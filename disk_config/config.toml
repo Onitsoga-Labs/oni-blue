@@ -1,0 +1,10 @@
+# Test-VM only: throwaway login. Do not reuse for real installs.
+[[customizations.user]]
+name = "oni"
+password = "oni"
+groups = ["wheel"]
+
+[customizations.filesystem]
+[[customizations.filesystem]]
+mountpoint = "/"
+minsize = "30 GiB"
