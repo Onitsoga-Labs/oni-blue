@@ -1,0 +1,34 @@
+# Oni Blue default Ghostty config. Edit freely; this is your copy.
+
+# Colors come from DMS: they follow your wallpaper / DMS theme automatically.
+theme = dankcolors
+
+# Frosted glass (blur and transparency)
+background-opacity = 0.5
+background-blur = true
+
+# Font (shipped in the image)
+font-family = "JetBrainsMono Nerd Font"
+font-size = 13
+
+# Shell: fish in the terminal, bash stays the login shell
+command = fish
+
+# New windows start in your home folder
+working-directory = home
+window-inherit-working-directory = false
+
+# Window
+window-decoration = false
+window-padding-x = 10
+window-padding-y = 10
+
+# Cursor
+cursor-style = block
+cursor-style-blink = true
+mouse-hide-while-typing = true
+
+# Cursor trail animation (comet-style tail when the cursor moves)
+# Shader: cursor_tail.glsl from sahaj-b/ghostty-cursor-shaders (MIT), shipped in the image.
+# Comment out to turn it off.
+custom-shader = /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl

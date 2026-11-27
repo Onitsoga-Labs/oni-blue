@@ -1,29 +1,303 @@
 # Oni Blue
 
-Custom Universal Blue (bootc) image: Fedora atomic base + Hyprland + DankMaterialShell.
+**A beautiful desktop with the reliability of Bluefin.**
 
-## Layout
-- `Containerfile` – image definition (base: `ghcr.io/ublue-os/base-main`)
-- `build_files/build.sh`, `packages.txt` – COPRs and packages
-- `system_files/` – files copied verbatim into the image (`/etc/skel` defaults etc.)
-- `.github/workflows/build.yml` – builds and pushes to GHCR daily and on push
+Oni Blue is a custom atomic Linux desktop in the [Universal Blue](https://universal-blue.org/)
+family. It's built on **Fedora Silverblue** with Bluefin's building blocks, and gives it a
+gorgeous **Hyprland** desktop powered by **[Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell)** (DMS).
 
-## Local build (needs podman)
-    podman build -t oni-blue:dev .
+> **Status: early days.** This README describes where Oni Blue is going. The repo
+> currently holds a first scaffold (plain Containerfile). Converting it to BlueBuild on
+> Fedora Silverblue is the next step. See [Roadmap](#roadmap).
+
+---
+
+## Editions
+
+Two editions, built from this one repo. Same desktop, same safety, same updates.
+
+| Edition | For | Image | Status |
+|---|---|---|---|
+| **Oni Blue** | Everyone, especially people coming from Windows. A complete desktop | `ghcr.io/onitsoga-labs/oni-blue` | Planned |
+| **Oni Blue DX** | Developers and power users. Everything in Oni Blue, **plus** developer tools | `ghcr.io/onitsoga-labs/oni-blue-dx` | **Primary**, built first |
+
+**Both editions** include all the everyday essentials: archive tools (zip, 7z, rar),
+USB writer, image viewer, video player, calculator, disk tools, task manager, Steam,
+Trayscale, the app stores and the AI tools menu.
+
+**DX adds:** Docker, Podman, VS Code, devcontainers, virtual machines and developer
+command-line tools. "DX" stands for *Developer Experience*.
+
+DX is built *on top of* Oni Blue, so everything in the base edition is always in DX too.
+
+---
+
+## What you get
+
+- 🎨 **A beautiful tiling desktop.** Hyprland with DMS: bar, launcher, notifications,
+  control center, lock screen, and colors that follow your wallpaper.
+- 🛟 **GNOME as a safety net.** Pick GNOME at the login screen if anything goes wrong.
+- 🔄 **Updates that can't brick your PC.** Updates install in the background and apply
+  on reboot. Didn't like it? Pick the previous version from the boot menu.
+- 🧑‍💻 **Developer-ready out of the box (DX).** Docker, Podman, VS Code, devcontainers,
+  virtual machines.
+- 💻 **Runs on x86 and ARM.** One OS for regular PCs and ARM machines.
+- 🤖 **AI tools that just work.** Claude Code, Gemini CLI and friends install with
+  Homebrew and run directly on your system, with full terminal access.
+- 📦 **Easy apps.** Bazaar app store for Flatpaks, Gear Lever for `.AppImage` downloads.
+- ⚡ **Fast install.** Goal: a few questions, a few minutes, done.
+
+---
+
+## How it works (the 60-second version)
+
+Most Linux distros update by changing files on your running system, one package at
+a time. If an update breaks halfway, you have a broken system.
+
+Oni Blue is **image-based** (also called *atomic* or *immutable*):
+
+1. Every night, GitHub builds a complete, fresh copy of the whole OS, like a snapshot.
+2. Your computer downloads the new snapshot in the background.
+3. On your next reboot, you're on the new version. The old one is still kept.
+4. If something's wrong, choose the old version from the boot menu. Done.
+
+Your files in `/home` are completely normal and are never touched by updates.
+
+---
+
+## The decisions, and why we made them
+
+### 1. Base: Fedora Silverblue + Bluefin's building blocks (x86 and ARM)
+
+| Option | What it is | Verdict |
+|---|---|---|
+| `bluefin-dx` | Bluefin (GNOME) + developer tools | ❌ x86 only. No ARM builds |
+| `bluefin-dx:lts` | Bluefin on CentOS | ❌ Has ARM, but no Hyprland packages and an older kernel |
+| **Fedora Silverblue + Bluefin layers** | Fedora's atomic GNOME desktop, plus Bluefin's shared layers | ✅ **Chosen.** x86 and ARM from one recipe |
+
+Fedora Silverblue is Fedora's original atomic desktop: the same image-based updates
+and boot-menu rollback as Bluefin (Bluefin is itself built on top of it).
+
+On top, we add the official Bluefin building blocks the Bluefin team publishes for
+exactly this ("build your own Bluefin", see [finpilot](https://github.com/projectbluefin/finpilot)):
+
+- **`projectbluefin/common`**: Bluefin's `ujust` commands, app lists, setup hooks,
+  auto-updater and security policies.
+- **`ublue-os/brew`**: Homebrew, set up the Bluefin way.
+
+The few things Bluefin-DX used to add, we add ourselves: developer tools (Docker,
+VS Code, virtual machines) and media codecs. NVIDIA drivers are x86-only and come
+later as an extra.
+
+**The plan: add first, remove later.** GNOME stays as a fallback session. Once
+Hyprland is solid, we trim GNOME pieces a few at a time.
+
+**About ARM laptops (Snapdragon X Elite and friends):** the image will build and be
+tested for ARM from day one. Real hardware support on Snapdragon laptops is still
+model by model in Linux (GPU, battery, webcam, sleep), so laptops get supported as
+that matures.
+
+### 2. Desktop: Hyprland + Dux Modular Shell
+
+- **Hyprland** is the window manager: tiling, smooth animations, keyboard-driven.
+- **DMS** is the "shell" on top: the bar, launcher, notifications, settings panels and
+  theming. It's built on Quickshell and does most of what makes a desktop
+  feel polished, in one maintained package.
+- We use the **stable** DMS release channel, not the bleeding-edge `-git` one.
+
+### 3. Build tool: BlueBuild
+
+| Option | What it is | Verdict |
+|---|---|---|
+| Plain Containerfile | Write every build step yourself | ❌ More control, more to maintain |
+| **[BlueBuild](https://blue-build.org/)** | Describe the OS in a simple `recipe.yml` | ✅ **Chosen** |
+
+BlueBuild has ready-made modules for exactly what we need: adding repos and packages,
+Flatpaks, image signing and ISO creation. Less code means less to break.
+
+**Known downsides:** error messages can be harder to trace, BlueBuild is a smaller
+project, and unusual changes need a small script. All manageable.
+
+### 4. Apps and app stores
+
+| Tool | For | Included? | Why |
+|---|---|---|---|
+| **Bazaar** | Flatpak apps | ✅ | Light, modern store. Bluefin's choice. |
+| **Homebrew** | CLI and AI tools | ✅ | Runs Claude Code, Gemini CLI etc. on the host |
+| **Gear Lever** | `.AppImage` files | ✅ | Double-click AppImage downloads to install them |
+| GNOME Software | Everything, incl. `.rpm` | ❌ | Heavy, and installing `.rpm` files on an atomic system is discouraged |
+
+**Which kind of app is safest?** Flatpaks run in a sandbox, so they're the safest.
+Homebrew tools and AppImages run like normal programs. Layered `.rpm` packages are
+the riskiest on this kind of system, so we avoid them.
+
+### 5. Updates: fresh *and* safe
+
+Security patches come out constantly, so **the OS itself is never frozen**. Every
+nightly build pulls the newest Fedora Silverblue, Bluefin layers and packages.
+
+**What floats (always newest):**
+
+| Piece | Source | How often |
+|---|---|---|
+| Base OS | Fedora Silverblue (`fedora-ostree-desktops/silverblue`) | Every nightly build |
+| Bluefin building blocks | `projectbluefin/common`, `ublue-os/brew` | Every nightly build |
+| Fedora and app packages | Fedora, COPRs | Every nightly build |
+| Hyprland, DMS | COPRs | Every nightly build |
+
+**What's locked, and updated by a bot within days:**
+
+| Piece | Why lock it |
+|---|---|
+| Build tools (GitHub Actions, BlueBuild) | Locking them is a *security* practice. It stops a hijacked tool from sneaking into our build. A bot (Renovate) updates them automatically. |
+| Fedora major version (e.g. 45 → 46) | Big jumps happen on purpose, in their own tested change |
+
+**How we keep broken builds away from you:**
+
+1. **Tested before publishing.** Each build checks that the key packages and
+   services are present and that the image passes `bootc container lint`. If any
+   check fails, nothing is published and your PC stays on the last good version.
+2. **Two channels.**
+   - `:testing` is every passing nightly. For the VM and brave testers.
+   - `:stable` is a `:testing` build that also booted in a VM. **Your PC uses this one.**
+3. **Signed images.** Each image is cryptographically signed. Your PC refuses an
+   update that wasn't signed by us, so a hacked download can't sneak in.
+4. **Boot-menu rollback.** The previous version is always one reboot away.
+5. **Automatic rollback (planned).** If a new version fails to boot properly a few
+   times, your PC goes back to the previous one by itself.
+6. **GNOME fallback.** If the Hyprland desktop breaks, log into GNOME instead.
+7. **Dated versions.** Every build is also saved by date, so you can go back to any day.
+8. **Failure alerts.** A failed nightly build sends an email, so nothing breaks silently.
+
+**Why this works:** if a community repo breaks one night, the build simply fails.
+You get yesterday's good image, and we get an email. This already happened once:
+the very first build caught a retired Hyprland repo before anything was published.
+
+### Apps update live, no restart
+
+Updates come in two kinds:
+
+| Kind | What's in it | How it updates |
+|---|---|---|
+| **The OS** (image) | Kernel, drivers, Hyprland, DMS, Ghostty, system services | Downloaded in the background, applied on your next restart. Safe to roll back |
+| **Your apps** | Helium, AI tools, editors, every Flatpak app (Steam, Trayscale, QDirStat...), Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
+
+**Where each app comes from:**
+
+| App | Source | Updater |
+|---|---|---|
+| Helium browser | Homebrew (official `helium-browser` package) | Bluefin's updater, automatically |
+| Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Aider | Homebrew | Bluefin's updater, automatically |
+| Cursor, Antigravity, Kiro | Homebrew | Bluefin's updater, automatically |
+| Steam, Trayscale, QDirStat, Celluloid, Zed... | Flathub | Bluefin's updater, automatically |
+| Claude Desktop | Anthropic's signed package | Our daily updater, automatically |
+
+When a running app was updated (for example Helium), a notification says
+*"Helium was updated, reopen it to finish."* Your work and the computer stay as they are.
+
+The browser was the main reason for this design: browser security fixes reach you
+within hours, without ever restarting your computer.
+
+### 6. Installing: a fast, offline ISO
+
+- **Offline ISO.** The whole OS is inside the ISO, so installing is mostly copying
+  to disk. No waiting on downloads.
+- **Few questions.** Disk, user, password, encryption. That's it.
+- **No setup wizard.** You land straight in Hyprland + DMS.
+- **Minimal first-boot downloads.** Only a couple of small Flatpaks, in the background.
+
+The trade-off: the ISO is several GB. That only affects the download, not the install.
+
+---
 
 ## Install
-From any bootc/Universal Blue system, once the image is on GHCR:
 
-    sudo bootc switch ghcr.io/Onitsoga-Labs/oni-blue:latest
+> Not ready yet. These are the intended steps.
 
-## TODO / unverified
-- Confirm COPR package names (`dms`, `hyprland`) resolve on Fedora 43; adjust `packages.txt`.
-- Display manager: greetd is installed but not yet configured (consider `dms-greeter`).
-- Image signing (cosign), ISO build via bootc-image-builder (`disk_config/`).
+**New install:** download the ISO from Releases, write it to a USB stick, boot it.
 
-## Test in a VM
-Requires podman (rootful), QEMU/KVM, Nix (for OVMF firmware).
+**Already on Bluefin, Aurora, Bazzite or another bootc system?** Switch over:
 
-    scripts/build.sh      # build image
-    scripts/make-disk.sh  # bootc-image-builder -> output/qcow2/disk.qcow2
-    scripts/run-vm.sh     # boot it (login oni / oni)
+```bash
+sudo bootc switch ghcr.io/onitsoga-labs/oni-blue-dx:stable
+```
+
+Reboot, and you're on Oni Blue DX. Switching back works the same way.
+
+---
+
+## Testing in a virtual machine
+
+For development: build the image and boot it in a VM before anyone gets it.
+
+**You need:** rootful podman, QEMU/KVM, and Nix (only for the UEFI firmware).
+On NixOS, add `virtualisation.podman.enable = true;` to your config and rebuild.
+
+```bash
+scripts/build.sh
+```
+
+```bash
+scripts/make-disk.sh
+```
+
+```bash
+scripts/run-vm.sh
+```
+
+1. `build.sh` builds the image.
+2. `make-disk.sh` turns it into a VM disk (`output/qcow2/disk.qcow2`).
+3. `run-vm.sh` boots it. Test login: `oni` / `oni`. This throwaway account exists
+   only in the test disk, never in real installs.
+
+---
+
+## Repo layout
+
+| Path | What's inside |
+|---|---|
+| `Containerfile` | Current image definition (to be replaced by `recipes/recipe.yml`) |
+| `build_files/` | Build script and package list |
+| `system_files/` | Files copied straight into the OS, like the default Hyprland config |
+| `disk_config/` | Settings for the test VM disk |
+| `scripts/` | Build, disk and VM test scripts |
+| `.github/workflows/` | Nightly build automation |
+
+---
+
+## Roadmap
+
+- [x] First scaffold, public repo
+- [ ] Convert to BlueBuild on Fedora Silverblue + Bluefin layers (Oni Blue DX first)
+- [ ] x86 and ARM builds
+- [ ] Hyprland + DMS working, GNOME as fallback
+- [ ] Bazaar, Homebrew, Gear Lever
+- [ ] Pre-publish tests and `:testing` / `:stable` channels
+- [ ] Image signing
+- [ ] Offline installer ISO, with install time measured
+- [ ] Full polish: themes, keybindings, wallpapers, first-run
+- [ ] Trim GNOME
+- [ ] Second edition: Oni Blue (no developer tools)
+
+---
+
+## FAQ
+
+**Is this a new distro?** Sort of. It's Fedora underneath, via Bluefin. We change
+the desktop and defaults, and Fedora and Universal Blue do the heavy lifting.
+
+**Can I install normal Linux apps?** Yes. Flatpaks through Bazaar, CLI tools through
+Homebrew, AppImages through Gear Lever, and anything else in a Distrobox container.
+
+**What if an update breaks something?** Reboot and pick the previous version in the
+boot menu. Then tell us in Issues.
+
+**How is this different from other Hyprland setups?** Most are install scripts on a
+traditional distro with package-by-package updates. Oni Blue gives you a polished
+Hyprland desktop on an image-based system that's much harder to break.
+
+## Credits
+
+Built on [Universal Blue](https://universal-blue.org/) and
+[Bluefin](https://projectbluefin.io/). Desktop by [Hyprland](https://hyprland.org/)
+and [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell).

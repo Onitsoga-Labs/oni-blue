@@ -1,4 +1,4 @@
-# Oni Blue: Universal Blue custom image, Hyprland + DankMaterialShell
+# Oni Blue: Universal Blue custom image, Hyprland + Dux Modular Shell
 ARG BASE_IMAGE=ghcr.io/ublue-os/base-main
 ARG FEDORA_VERSION=43
 

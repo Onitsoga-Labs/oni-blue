@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE_NAME: oni-blue
+  IMAGE_NAME: oni-blue-dx
 
 jobs:
   build:
