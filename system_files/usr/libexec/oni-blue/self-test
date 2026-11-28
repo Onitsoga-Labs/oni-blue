@@ -1,0 +1,72 @@
+#!/bin/bash
+# Oni Blue self-test: checks that a booted system works the way the image promises.
+# Run as root on a booted PC or VM:  sudo /usr/libexec/oni-blue/self-test [user]
+# [user] (default: the first normal user) is checked for the per-user parts, which
+# need that user logged in to the Hyprland desktop. Prints one line per check and
+# exits with the number of failures. Used by scripts/vm-check.sh.
+set -u
+U="${1:-$(getent passwd 1000 | cut -d: -f1)}"
+UID_="$(id -u "$U" 2>/dev/null || echo 1000)"
+H="$(getent passwd "$U" | cut -d: -f6)"
+pass=0 fail=0 skip=0
+ok()   { printf 'PASS  %s\n' "$1"; pass=$((pass + 1)); }
+bad()  { printf 'FAIL  %s\n' "$1"; fail=$((fail + 1)); }
+skp()  { printf 'SKIP  %s\n' "$1"; skip=$((skip + 1)); }
+t()    { local name="$1"; shift; if "$@" >/dev/null 2>&1; then ok "$name"; else bad "$name"; fi; }
+active()  { systemctl is-active --quiet "$1"; }
+uctl()    { systemctl --user -M "$U@" "$@"; }
+virt="$(systemd-detect-virt 2>/dev/null || echo none)"
+
+echo "== Boot"
+t "Boot finished (boot-complete.target)"          systemctl is-active --quiet boot-complete.target
+t "Health check passed (greenboot)"               active greenboot-healthcheck.service
+t "Splash theme is Oni Blue"                       grep -q '^Theme=oni-blue' /etc/plymouth/plymouthd.conf
+t "Splash shown at boot (rhgb quiet)"              grep -qw rhgb /proc/cmdline
+t "Name and logo say Oni Blue"                     grep -q '^LOGO=oni-blue' /usr/lib/os-release
+failed="$(systemctl --failed --plain --no-legend | awk '{print $1}' | tr '\n' ' ')"
+if [ -z "$failed" ]; then ok "No failed system services"; else bad "Failed system services: $failed"; fi
+
+echo "== Self-protection"
+for u in oni-disk-guard.timer rpm-ostreed-automatic.timer btrfs-scrub.timer oni-flatpak-update.timer brew-upgrade.timer brew-update.timer; do
+    t "Timer on: $u" active "$u"
+done
+t "Emergency disk reserve in place"                test -e /var/lib/oni-blue/reserve
+t "Updates staged in the background"               grep -q '^AutomaticUpdatePolicy=stage' /etc/rpm-ostreed.conf
+t "Compressed RAM swap (zram)"                     sh -c 'swapon --show=NAME --noheadings | grep -q zram'
+t "Memory guard (systemd-oomd)"                    active systemd-oomd.service
+if [ "$virt" = none ]; then t "Disk health monitoring (smartd)" active smartd.service
+else skp "Disk health monitoring (smartd does not run in a VM)"; fi
+t "ujust works"                                    sh -c 'ujust --summary | grep -q check-health'
+
+echo "== Apps"
+t "Homebrew unpacked"                              test -x /home/linuxbrew/.linuxbrew/bin/brew
+t "Welcome guide"                                  test -s /usr/share/oni-blue/guide/index.html
+t "Emoji list and typing tool"                     sh -c 'test -s /usr/share/unicode/emoji/emoji-test.txt && command -v wtype'
+t "Tailscale is an add-on (not installed)"         sh -c '! rpm -q tailscale && ! test -e /etc/containers/systemd/tailscaled.container'
+
+echo "== Desktop ($U)"
+if ! loginctl show-user "$U" >/dev/null 2>&1 || ! pgrep -u "$U" -x Hyprland >/dev/null; then
+    skp "Per-user checks: log in to the Hyprland session as $U first"
+else
+    t "DMS shell running"                          pgrep -u "$U" -f 'qs .*dms|quickshell'
+    t "Launcher button uses the comets mark"       grep -q 'oni-blue-comets-white.svg' "$H/.config/dms/settings.json"
+    t "Emoji picker plugin installed"              test -f "$H/.config/dms/plugins/emojiPicker/plugin.json"
+    t "Super+. bound to the emoji picker"          grep -q 'spotlight toggleQuery' "$H/.config/hypr/dms/binds.lua"
+    t "Disk warnings on (oni-disk-watch.timer)"    uctl is-active --quiet oni-disk-watch.timer
+    t "Weekly tidy-up on (oni-housekeeping.timer)" uctl is-active --quiet oni-housekeeping.timer
+    if [ -x "$H/Applications/Helium.AppImage" ]; then
+        ok "Helium installed"
+        t "Helium in the app menu"                 test -f "$H/.local/share/applications/helium.desktop"
+        t "Helium is the default browser" sudo -u "$U" XDG_RUNTIME_DIR="/run/user/$UID_" sh -c 'xdg-settings get default-web-browser | grep -q helium'
+    elif uctl is-active --quiet oni-helium-setup.service; then
+        skp "Helium still installing (first login downloads it)"
+    else
+        bad "Helium installed (see: journalctl --user -u oni-helium-setup)"
+    fi
+    ufailed="$(uctl --failed --plain --no-legend 2>/dev/null | awk '{print $1}' | tr '\n' ' ')"
+    if [ -z "$ufailed" ]; then ok "No failed user services"; else bad "Failed user services: $ufailed"; fi
+fi
+
+echo
+echo "RESULT: $pass passed, $fail failed, $skip skipped"
+exit "$fail"

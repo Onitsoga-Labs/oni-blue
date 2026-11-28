@@ -323,6 +323,13 @@ in real installs. At the login screen, pick the **Hyprland (uwsm-managed)** sess
 The steps also run on their own: `scripts/build.sh`, `scripts/make-disk.sh`,
 `scripts/run-vm.sh`.
 
+**Check everything at once:** with the VM running and `oni` logged in to Hyprland, run
+`scripts/vm-check.sh`. It runs the image's self-test (a PASS/FAIL list for boot health,
+the splash, self-protection, Homebrew, Helium, the emoji picker and more) and saves
+screenshots of the desktop, launcher, emoji picker and quick settings to
+`output/vm-shots/`. On any Oni Blue PC, `sudo /usr/libexec/oni-blue/self-test` runs the
+same checks.
+
 The VM matches your PC: x86 on Intel/AMD, ARM on ARM (for example an Ampere or
 Snapdragon machine). The same scripts work on both.
 

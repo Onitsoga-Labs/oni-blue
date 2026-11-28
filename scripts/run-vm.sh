@@ -44,11 +44,13 @@ else
   DISPLAY_DEV=(-device virtio-vga-gl)
 fi
 rm -f output/monitor.sock output/serial.sock
+mkdir -p output/vmshare   # shared folder: scripts/vm-check.sh gets screenshots back through it
 exec "${QEMU[@]}" -smp 6 -m 8G \
   "${FIRMWARE[@]}" \
   -drive file=output/qcow2/disk.qcow2,if=virtio \
   "${DISPLAY_DEV[@]}" -display gtk,gl=on \
   -nic user,model=virtio-net-pci \
+  -virtfs local,path=output/vmshare,mount_tag=oniout,security_model=none \
   -chardev socket,id=con0,path=output/serial.sock,server=on,wait=off,logfile=output/serial.log \
   -serial chardev:con0 \
   -monitor unix:output/monitor.sock,server,nowait

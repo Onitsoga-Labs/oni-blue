@@ -243,6 +243,7 @@ test -L /etc/systemd/user/graphical-session.target.wants/oni-helium-setup.servic
 # Tailscale is an add-on: its unit ships unused, never enabled in the image
 test -f /usr/share/oni-blue/tailscale/tailscaled.container && ! test -e /etc/containers/systemd/tailscaled.container
 ! rpm -q tailscale
+test -x /usr/libexec/oni-blue/self-test && bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
 # Self-protection
 test -L /etc/systemd/system/multi-user.target.wants/greenboot-healthcheck.service
 test -x /etc/greenboot/check/required.d/10-oni-blue-desktop.sh
