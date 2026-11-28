@@ -1,0 +1,84 @@
+#!/bin/bash
+# Installs or updates Claude Desktop for this user from Anthropic's signed apt
+# repository (the official Linux build is a .deb for Debian and Ubuntu). Checks the
+# chain apt would: the repository's signature against Anthropic's key fingerprint,
+# then the package index hash, then the package hash. Unpacks into
+# ~/.local/share/claude-desktop, keeps the previous version, adds a menu entry.
+# Nothing is layered onto the OS and no restart is needed.
+# Run by oni-claude-desktop-update.timer (daily) and `ujust install-claude-desktop`.
+set -euo pipefail
+REPO=https://downloads.claude.ai/claude-desktop/apt/stable
+KEY_URL=https://downloads.claude.ai/claude-desktop/key.asc
+FPR=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE     # from Anthropic's install guide
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+ROOT="$DATA/claude-desktop"
+case "$(uname -m)" in x86_64) ARCH=amd64 ;; aarch64) ARCH=arm64 ;; *) echo "Unsupported CPU" >&2; exit 1 ;; esac
+mkdir -p "$ROOT"
+W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
+export GNUPGHOME="$W/gnupg"; mkdir -m 700 "$GNUPGHOME"
+
+# 1. Anthropic's key, accepted only with the published fingerprint
+curl -fsSL "$KEY_URL" -o "$W/key.asc"
+gpg --quiet --import "$W/key.asc" 2>/dev/null
+gpg --with-colons --fingerprint | grep -q "^fpr:::::::::$FPR:" || { echo "Signing key fingerprint mismatch" >&2; exit 1; }
+
+# 2. The signed repository index
+curl -fsSL "$REPO/dists/stable/InRelease" -o "$W/InRelease"
+gpg --quiet --status-fd 1 --output "$W/Release" --decrypt "$W/InRelease" 2>/dev/null | grep -q "VALIDSIG $FPR" \
+    || { echo "Repository signature check failed" >&2; exit 1; }
+want="$(awk -v f="main/binary-$ARCH/Packages" '/^SHA256:/{s=1;next} /^[A-Za-z]/{s=0} s && $3==f {print $1}' "$W/Release")"
+curl -fsSL "$REPO/dists/stable/main/binary-$ARCH/Packages" -o "$W/Packages"
+echo "$want  $W/Packages" | sha256sum -c --quiet - || { echo "Package index hash mismatch" >&2; exit 1; }
+
+# 3. The newest claude-desktop package
+read -r ver file sum < <(awk '/^Package: /{p=$2} /^Version: /{v=$2} /^Filename: /{f=$2} /^SHA256: /{s=$2}
+    /^$/{ if (p=="claude-desktop") print v, f, s; p="" } END{ if (p=="claude-desktop") print v, f, s }' "$W/Packages" | sort -V | tail -1)
+[ -n "${ver:-}" ] || { echo "No Claude Desktop package for $ARCH" >&2; exit 1; }
+if [ "$(readlink "$ROOT/current" 2>/dev/null)" = "$ver" ]; then echo "Claude Desktop $ver is up to date."; exit 0; fi
+echo "Downloading Claude Desktop $ver…"
+curl -fL --progress-bar "$REPO/$file" -o "$W/claude.deb"
+echo "$sum  $W/claude.deb" | sha256sum -c --quiet - || { echo "Package hash mismatch" >&2; exit 1; }
+
+# 4. Unpack (a .deb is an ar archive holding data.tar.*)
+python3 - "$W/claude.deb" "$W" <<'PY'
+import sys
+deb, out = sys.argv[1], sys.argv[2]
+with open(deb, 'rb') as f:
+    assert f.read(8) == b'!<arch>\n', 'not a .deb'
+    while (hdr := f.read(60)) and len(hdr) == 60:
+        name, size = hdr[:16].decode().strip().rstrip('/'), int(hdr[48:58])
+        body = f.read(size); f.read(size % 2)
+        if name.startswith('data.tar'):
+            open(f'{out}/{name}', 'wb').write(body)
+PY
+mkdir -p "$ROOT/$ver.new"
+tar -xf "$W"/data.tar.* -C "$ROOT/$ver.new"
+rm -rf "${ROOT:?}/$ver"; mv "$ROOT/$ver.new" "$ROOT/$ver"
+
+# 5. Launcher: follow the package's own /usr/bin entry into our copy
+bin="$ROOT/$ver/usr/bin/claude-desktop"
+if [ -L "$bin" ]; then t="$(readlink "$bin")"; case "$t" in /*) bin="$ROOT/$ver$t" ;; *) bin="$(dirname "$bin")/$t" ;; esac; fi
+[ -x "$bin" ] || bin="$(find "$ROOT/$ver" -type f -name 'claude-desktop' -perm -u+x | head -1)"
+[ -x "$bin" ] || { echo "Couldn't find the app inside the package" >&2; exit 1; }
+mkdir -p "$HOME/.local/bin"
+cat > "$HOME/.local/bin/claude-desktop" <<SH
+#!/bin/sh
+exec "\$HOME/.local/share/claude-desktop/current/${bin#"$ROOT/$ver/"}" "\$@"
+SH
+chmod +x "$HOME/.local/bin/claude-desktop"
+ln -sfn "$ver" "$ROOT/current"
+
+mkdir -p "$DATA/applications" "$DATA/icons"
+for d in "$ROOT/$ver"/usr/share/applications/*.desktop; do
+    [ -f "$d" ] || continue
+    sed -E "s|^Exec=[^ ]+|Exec=$HOME/.local/bin/claude-desktop|; s|^TryExec=.*|TryExec=$HOME/.local/bin/claude-desktop|" "$d" > "$DATA/applications/$(basename "$d")"
+done
+[ -d "$ROOT/$ver/usr/share/icons" ] && cp -rf "$ROOT/$ver/usr/share/icons/." "$DATA/icons/"
+update-desktop-database "$DATA/applications" 2>/dev/null || true
+
+# Keep this version and the one before it
+ls -1 "$ROOT" | grep -v -e '^current$' -e '\.new$' | sort -V | head -n -2 | while read -r old; do rm -rf "${ROOT:?}/$old"; done
+echo "Claude Desktop $ver is installed."
+if pgrep -u "$(id -u)" -f "$ROOT/" >/dev/null && command -v notify-send >/dev/null; then
+    notify-send --app-name="Oni Blue" -i claude-desktop "Claude Desktop updated" "Restart Claude to use version $ver." || true
+fi

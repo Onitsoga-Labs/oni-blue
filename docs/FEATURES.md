@@ -155,6 +155,7 @@ makers are labeled "community package".
 | `ujust install-ventoy` | Ventoy, the most reliable way to make Windows install USBs |
 | `ujust install-mx-tools` | Choose OpenLogi or Solaar for Logitech MX devices |
 | `ujust setup-android` | Android apps menu (below) |
+| `ujust install-claude-desktop` | Claude Desktop (Chat, Cowork, Claude Code) from Anthropic's signed repository, x86 and ARM. Checks Anthropic's signature and hashes like apt does, installs into your home folder and updates daily with no restart. Anthropic officially supports Debian and Ubuntu; on Oni Blue it's community-supported. `--remove` undoes it |
 | `ujust install-tailscale` | Tailscale plus Trayscale (the Tailscale app, from Flathub, also in Bazaar). Tailscale runs from Tailscale's own official image and updates daily on its own, never with the OS and never needing a restart. Nothing is layered onto the system. `--remove` undoes it. (DMS Tailscale widget: planned) |
 
 Everything else (Obsidian, Signal...) is one click away in Bazaar instead of baked in.

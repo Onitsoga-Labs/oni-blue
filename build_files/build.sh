@@ -144,6 +144,7 @@ systemctl --global enable oni-housekeeping.timer   # weekly tidy-up: old trash, 
 # --- Homebrew and Helium (apps update without a restart) ------------------------
 systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
 systemctl --global enable oni-helium-setup.service  # first login: Helium from Homebrew, set as default browser
+systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
 
 # uwsm sets XDG_MENU_PREFIX=hyprland-; give it the standard Fedora app menu
 ln -sf applications.menu /etc/xdg/menus/hyprland-applications.menu
@@ -244,6 +245,7 @@ test -L /etc/systemd/user/graphical-session.target.wants/oni-helium-setup.servic
 test -f /usr/share/oni-blue/tailscale/tailscaled.container && ! test -e /etc/containers/systemd/tailscaled.container
 ! rpm -q tailscale
 test -x /usr/libexec/oni-blue/self-test && bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
+test -L /etc/systemd/user/timers.target.wants/oni-claude-desktop-update.timer
 # Self-protection
 test -L /etc/systemd/system/multi-user.target.wants/greenboot-healthcheck.service
 test -x /etc/greenboot/check/required.d/10-oni-blue-desktop.sh

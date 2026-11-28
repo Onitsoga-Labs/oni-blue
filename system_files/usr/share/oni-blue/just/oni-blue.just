@@ -26,6 +26,18 @@ test-image image="localhost/oni-blue-check":
 install-tailscale *args:
     /usr/libexec/oni-blue/tailscale-addon {{args}}
 
+# Claude Desktop from Anthropic's signed repository, updated daily (no restart). Add --remove to undo
+install-claude-desktop *args:
+    #!/bin/bash
+    set -eu
+    if [ "{{args}}" = "--remove" ]; then
+        rm -rf ~/.local/share/claude-desktop ~/.local/bin/claude-desktop ~/.local/share/applications/claude-desktop*.desktop
+        echo "Claude Desktop is removed. Your chats stay in your Claude account."
+        exit 0
+    fi
+    /usr/libexec/oni-blue/claude-desktop-update
+    echo "Open Claude from the launcher. It updates itself every day."
+
 # Free up disk space: old trash, unused app runtimes and container images, old system versions
 clean-system:
     #!/bin/bash

@@ -1,0 +1,12 @@
+# Claude Desktop updates (only for users who installed it: ujust install-claude-desktop)
+[Unit]
+Description=Update Claude Desktop from Anthropic's signed repository
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=%h/.local/share/claude-desktop/current
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/claude-desktop-update
+Nice=15
+IOSchedulingClass=idle
