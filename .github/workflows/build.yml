@@ -1,38 +1,123 @@
+# Oni Blue DX: build for x86 and ARM, boot-test, publish, sign.
+#
+#   :testing, :testing-YYYYMMDD   every build that passes the in-build checks
+#   :stable,  :stable-YYYYMMDD    a :testing build that also booted in a VM and passed
+#                                 the image's self-test (bcvk, x86). Your PC uses this.
+#   :<commit>                     every published build, for going back to any day
+#   :latest                       same as :testing (kept for older test setups)
+# Pull requests and runs on other branches build and test but publish nothing.
+# Actions are pinned by commit (a moved tag can't change what runs); Renovate
+# updates the pins. Signing turns on once the SIGNING_SECRET secret exists
+# (see docs/RELEASES.md).
 name: build-image
 on:
   push: { branches: [main] }
   pull_request:
-  schedule: [{ cron: '0 6 * * *' }]
+  schedule: [{ cron: '0 6 * * *' }]   # nightly, so Fedora and app updates flow in
   workflow_dispatch:
 
 env:
   IMAGE_NAME: oni-blue-dx
+  BCVK_VERSION: v0.22.0
+  BCVK_SHA256: eb72198c0d36fab75bfcadbb6794a87afa6f496a4da6b1b34d27728243fa6474
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    permissions: { contents: read, packages: write }
+    env:
+      PUBLISH: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Make room on the runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Build
+        run: sudo podman build --format docker -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .
+
+      # Boot the new image in a throwaway VM and run its own self-test (x86 runners have KVM)
+      - name: Enable KVM
+        if: matrix.arch == 'amd64'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Install bcvk
+        if: matrix.arch == 'amd64'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-x86 qemu-utils ovmf virtiofsd openssh-client
+          curl -fsSLO "https://github.com/bootc-dev/bcvk/releases/download/$BCVK_VERSION/bcvk-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$BCVK_SHA256  bcvk-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c -
+          tar -xzf bcvk-x86_64-unknown-linux-gnu.tar.gz
+          sudo install -m 0755 bcvk-x86_64-unknown-linux-gnu /usr/local/bin/bcvk
+      - name: Boot test (self-test in a VM)
+        id: boottest
+        if: matrix.arch == 'amd64'
+        continue-on-error: true
+        run: |
+          mkdir -p result
+          sudo bcvk ephemeral run-ssh --memory 6G "localhost/$IMAGE_NAME:amd64" \
+            'sleep 45; /usr/libexec/oni-blue/self-test --ephemeral' | tee result/self-test.txt
+          grep -q '^RESULT: .* 0 failed' result/self-test.txt
+      - name: Record the boot test result
+        if: matrix.arch == 'amd64'
+        run: echo "${{ steps.boottest.outcome }}" > result/boot-test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.arch == 'amd64'
+        with: { name: boot-test, path: result/ }
+
+      - name: Publish this architecture
+        if: env.PUBLISH == 'true'
+        run: |
+          IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
+          echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          sudo podman push "localhost/$IMAGE_NAME:${{ matrix.arch }}" "docker://$IMG:${GITHUB_SHA::12}-${{ matrix.arch }}"
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions: { contents: read, packages: write, id-token: write }
+    env:
+      COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
+      COSIGN_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
-      - id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
-          tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=sha
-      - uses: redhat-actions/buildah-build@v2
-        id: build
-        with:
-          containerfiles: ./Containerfile
-          image: ${{ env.IMAGE_NAME }}
-          tags: ${{ steps.meta.outputs.tags }}
-          oci: false
-      - if: github.event_name != 'pull_request'
-        uses: redhat-actions/push-to-registry@v2
-        with:
-          image: ${{ steps.build.outputs.image }}
-          tags: ${{ steps.build.outputs.tags }}
-          registry: ghcr.io/${{ github.repository_owner }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: boot-test, path: result }
+      - name: Join x86 and ARM into one image, tag :testing (and :stable if it booted)
+        id: tags
+        run: |
+          IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
+          SHA="${GITHUB_SHA::12}"; DATE="$(date -u +%Y%m%d)"
+          echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          podman manifest create oni
+          for a in amd64 arm64; do podman manifest add oni "docker://$IMG:$SHA-$a"; done
+          TAGS="$SHA testing testing-$DATE latest"
+          if [ "$(cat result/boot-test)" = success ]; then TAGS="$TAGS stable stable-$DATE"
+          else echo "::warning::Boot test failed: published :testing only, :stable stays on the last good build"; fi
+          for t in $TAGS; do podman manifest push --all oni "docker://$IMG:$t"; done
+          podman manifest push --all --digestfile digest oni "docker://$IMG:$SHA"
+          echo "ref=$IMG@$(cat digest)" >> "$GITHUB_OUTPUT"
+          cat result/self-test.txt 2>/dev/null | tail -3 || true
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        if: env.COSIGN_PRIVATE_KEY != ''
+      - name: Sign
+        if: env.COSIGN_PRIVATE_KEY != ''
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | cosign login ghcr.io -u "${{ github.actor }}" --password-stdin
+          cosign sign --yes --recursive --key env://COSIGN_PRIVATE_KEY "${{ steps.tags.outputs.ref }}"
+      - name: Unsigned (no signing key yet)
+        if: env.COSIGN_PRIVATE_KEY == ''
+        run: echo "::warning::Not signed. Add the SIGNING_SECRET secret (docs/RELEASES.md) to sign images."

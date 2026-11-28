@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "packageRules": [
+    {
+      "description": "Build tools are pinned for security; updates merge themselves once the build passes",
+      "matchManagers": ["github-actions"],
+      "automerge": true
+    }
+  ]
+}
