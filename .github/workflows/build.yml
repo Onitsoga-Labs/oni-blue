@@ -70,8 +70,23 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p result
-          bcvk ephemeral run-ssh --memory 6G "localhost/$IMAGE_NAME:amd64" \
-            'sleep 45; /usr/libexec/oni-blue/self-test --ephemeral' | tee result/self-test.txt
+          bcvk ephemeral run -d --rm -K --console --name oni-test --memory 6G --vcpus 4 "localhost/$IMAGE_NAME:amd64"
+          # Wait up to 10 minutes for the VM to boot and answer over SSH
+          up=0
+          for i in $(seq 60); do
+            if timeout 30 bcvk ephemeral ssh oni-test true 2>/dev/null; then up=1; break; fi
+            sleep 10
+          done
+          if [ "$up" = 1 ]; then
+            echo "VM is up after about $((i * 10)) s"
+            bcvk ephemeral ssh oni-test 'sleep 45; /usr/libexec/oni-blue/self-test --ephemeral' | tee result/self-test.txt || true
+          else
+            echo "VM never answered over SSH" | tee result/self-test.txt
+          fi
+          echo "::group::VM console (last 150 lines)"
+          podman logs oni-test 2>&1 | tail -150 | tee result/console.txt
+          echo "::endgroup::"
+          podman rm -f oni-test >/dev/null 2>&1 || true
           grep -q '^RESULT: .* 0 failed' result/self-test.txt
       - name: Record the boot test result
         if: matrix.arch == 'amd64'
