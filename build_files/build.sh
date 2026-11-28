@@ -12,6 +12,11 @@ for c in "${COPRS[@]}"; do dnf5 -y copr enable "$c"; done
 
 # --- Packages ----------------------------------------------------------
 mapfile -t PKGS < <(grep -vE '^\s*(#|$)' /ctx/packages.txt)
+# VM tools for this PC's own architecture (x86 and ARM builds come from one list)
+case "$(uname -m)" in
+  x86_64)  PKGS+=(qemu-system-x86-core qemu-device-display-virtio-vga-gl edk2-ovmf) ;;
+  aarch64) PKGS+=(qemu-system-aarch64-core qemu-device-display-virtio-gpu-gl edk2-aarch64) ;;
+esac
 dnf5 -y install "${PKGS[@]}"
 
 # --- Cursor not packaged in Fedora (fetched from the upstream release) ---
@@ -185,8 +190,11 @@ command -v nut-scanner upsc starship micro
 test -f /usr/share/fish/vendor_conf.d/oni-blue.fish
 [[ "$(getcap "$(command -v nethogs)")" == *cap_net_raw* ]]
 # DX can build and test Oni Blue itself (scripts/run-vm.sh finds this firmware)
-command -v qemu-system-x86_64 qemu-img socat podman
-ls /usr/share/edk2/ovmf/OVMF_CODE*.fd
+command -v qemu-img socat podman
+case "$(uname -m)" in
+  x86_64)  command -v qemu-system-x86_64; ls /usr/share/edk2/ovmf/OVMF_CODE*.fd ;;
+  aarch64) command -v qemu-system-aarch64; ls /usr/share/edk2/aarch64/QEMU_EFI*.fd ;;
+esac
 ! rpm -q gnome-system-monitor
 ! rpm -q rygel && ! rpm -q gnome-software && ! rpm -q firefox && ! rpm -q gnome-tour
 test -f /usr/share/oni-blue/hyprland/applications/oni-blue-shortcuts.desktop

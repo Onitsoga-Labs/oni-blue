@@ -67,12 +67,10 @@ jq
 waydroid
 # DX: build and test Oni Blue on Oni Blue (scripts/test-vm.sh, run-vm.sh, vm-exec.sh).
 # podman and sudo come with Silverblue; bootc-image-builder runs as a container.
-qemu-system-x86-core
+# The emulator and firmware for this PC's own architecture are added in build.sh.
 qemu-img
 qemu-ui-gtk
 qemu-ui-opengl
-qemu-device-display-virtio-vga-gl
-edk2-ovmf
 socat
 # Fonts
 rsms-inter-fonts
