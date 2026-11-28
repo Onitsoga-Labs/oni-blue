@@ -1,0 +1,181 @@
+# Welcome to Oni Blue
+
+A short guide for people coming from Windows, a Mac or another Linux. It explains what
+the pieces are, what works differently, and where to find things.
+
+**In 30 seconds:**
+- Press and release `Super` (the Windows key, or `⌘` on a Mac keyboard) to open apps.
+- Press `Super+/` to see every keyboard shortcut.
+- Get apps from **Bazaar**, the app store. They update on their own.
+- The system updates itself at night and switches over on your next restart.
+- If an update ever goes wrong, pick the previous version in the boot menu. Your files are never touched.
+
+---
+
+## The pieces, in plain words
+
+| Piece | What it is | Like… |
+|---|---|---|
+| **Oni Blue** | The whole operating system: everything below, set up to work together | Windows or macOS as a whole |
+| **Fedora Silverblue** | The foundation: the Linux system underneath, the drivers and the core programs. Oni Blue is built on it | The part of Windows you never see |
+| **Hyprland** | The *window manager*. It draws your windows, arranges them and animates them | The part of Windows that moves and snaps windows |
+| **DMS** (Dux Modular Shell) | Everything around your windows: the top bar, app launcher, notifications, quick settings, lock screen and settings app | The taskbar, Start menu, Action Center and lock screen together |
+| **GNOME** | A second, more traditional desktop, kept as a backup | A spare desktop for when you want something familiar |
+
+You don't need to know any of these names to use Oni Blue. They help when you search the
+web for help, or when someone says "that's a Hyprland thing".
+
+---
+
+## What works differently
+
+### Windows arrange themselves (tiling)
+
+Hyprland is a *tiling* window manager. New windows don't pile up on top of each other.
+They split the screen, so everything you opened stays visible.
+
+- Open a second window and the screen splits in two. Open a third and one half splits again.
+- `Super+J` flips the split from side-by-side to top-and-bottom.
+- Want a normal floating window? Press `Super+Shift+F`. Press it again to put it back.
+- Move a window with the mouse: hold `Super` and drag it. Resize it with `Super` and the right mouse button.
+- `Super+Left` / `Super+Right` snap a window to one side, and `Super+Up` maximizes it, like on Windows.
+- Dialogs and small pop-ups float on their own.
+
+### Title bars appear only where they're needed
+
+Many apps draw their own title bar with their own buttons, so Oni Blue adds no second one.
+Apps without one get a slim bar with close and maximize buttons. You can turn bars on or
+off per app in **DMS Settings → Title bars**.
+
+### Colors follow your wallpaper
+
+DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change
+the wallpaper (`Super+Y`) and the whole desktop follows. Light and dark mode each have their
+own wallpapers, and the wallpaper changes every 15 minutes. Windows are slightly see-through
+with a frosted-glass blur. You can turn that off in DMS Settings.
+
+### Desktops (workspaces)
+
+You have up to 10 desktops. `Super+1` to `Super+0` jump between them.
+`Super+Shift+1` to `0` move the current window there. `Super+Tab` shows everything at once.
+On a touchpad, swipe sideways with three fingers to switch desktops.
+
+### The system can't break itself
+
+Oni Blue is *image-based* (also called *atomic* or *immutable*):
+
+- The system files are read-only. Apps and updates can't damage them.
+- An update is a complete new copy of the system. It downloads in the background and
+  switches over when you restart. Nothing changes while you work.
+- The previous version stays on disk. If something is wrong after an update, restart and
+  choose the older entry in the boot menu.
+- Your home folder (documents, photos, settings) is separate. Updates and rollbacks never touch it.
+
+**Rolling back covers the system, not your files.** Keep backups of your own files, as on any computer.
+
+### Installing apps
+
+| You want… | Use |
+|---|---|
+| Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
+| An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
+| Android apps | Optional. Oni Blue can set up Android support (Waydroid) for you |
+| Command-line and developer tools | A *toolbox* container (`toolbox create`, then `toolbox enter`). Homebrew is coming |
+
+Apps update while you use them. They never need a full restart, only a restart of that app.
+
+---
+
+## Coming from Windows
+
+| On Windows | On Oni Blue |
+|---|---|
+| Start menu | Press and release `Super`, or click the logo top left |
+| Taskbar | The bar at the top of the screen |
+| System tray (clock, Wi-Fi, volume) | The right side of the top bar |
+| Action Center / quick settings | `Super+A` |
+| Settings | `Super+I` |
+| File Explorer | **Files**, `Super+E` |
+| Task Manager | **Mission Center**, `Ctrl+Shift+Esc` |
+| Snipping Tool | `Super+Shift+S` or `Print` |
+| Clipboard history | `Super+V` |
+| Lock | `Super+L` |
+| Show desktop | `Super+D` |
+| Snap Layouts | Automatic tiling, plus `Super+arrows` |
+| Task View / virtual desktops | `Super+Tab`, and `Super+Ctrl+Left/Right` |
+| `Alt+Tab`, `Alt+F4`, `Ctrl+Alt+Del` | The same |
+| Microsoft Store | **Bazaar** |
+| Windows Update | Automatic. It never restarts your computer for you |
+| System Restore | Choose the previous version in the boot menu |
+| PowerToys Color Picker | `Super+Shift+C` |
+
+**`.exe` programs don't run directly.** Most popular apps have a Linux version in Bazaar.
+Many others work as web apps. Steam runs most Windows games on its own.
+
+**Copy and paste are the same:** `Ctrl+C`, `Ctrl+V`. In a terminal, use `Ctrl+Shift+C` and `Ctrl+Shift+V`.
+
+---
+
+## Coming from a Mac
+
+The `⌘` key on a Mac keyboard works as `Super`. One big difference: **copy and paste use
+`Ctrl`, not `⌘`**: `Ctrl+C`, `Ctrl+V`, `Ctrl+Z`, `Ctrl+S`. `Super` is for the system:
+opening apps, moving windows and switching desktops.
+
+| On a Mac | On Oni Blue |
+|---|---|
+| Spotlight (`⌘+Space`) | `Super+Space`, or tap `Super` |
+| `⌘+Tab` | `Alt+Tab` |
+| `⌘+Q` | `Super+Q` (terminals ask first) |
+| Mission Control | `Super+Tab` |
+| Spaces | Desktops: `Super+1`…`0`, or a three-finger swipe |
+| Finder | **Files**, `Super+E` |
+| Activity Monitor | **Mission Center**, `Ctrl+Shift+Esc` |
+| System Settings | `Super+I`. Quick settings: `Super+A` |
+| Control Center | `Super+A` |
+| Screenshot (`⌘+Shift+4`) | `Super+Shift+S` |
+| App Store | **Bazaar** |
+| Dock | There's no dock. Open apps from the launcher and switch with `Alt+Tab` or `Super+Tab` |
+| The menu bar's app menus | Each app keeps its menus in its own window |
+| Time Machine | Rollback covers the system only. Use a backup app for your files |
+
+---
+
+## Coming from another Linux
+
+The parts that work differently from a classic distro:
+
+- **No `sudo dnf install` on the system.** The base is a read-only image. Get apps from Flathub.
+  Put CLI tools in a toolbox or distrobox container (Homebrew is coming). Layering RPMs with
+  `rpm-ostree install` works, but it slows updates and is the last resort.
+- **Updates are whole images.** They're built nightly and come in the background. They apply on
+  restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.
+- **It reports itself as Fedora.** `/etc/os-release` keeps `ID=fedora`, so toolbox, dnf and app
+  installers keep working. The name and logo say Oni Blue.
+- **Hyprland uses its Lua config** (`~/.config/hypr/hyprland.lua`), not the old `.conf` format.
+  DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit
+  those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in
+  `binds-user.lua` and your own files.
+- **The session runs under uwsm**, so apps start as systemd units. Start apps with `uwsm app -- <app>`
+  in your binds. Log out with `uwsm stop`.
+- **The shell is fish**, with starship, zoxide (`cd` jumps to folders you use often), eza and bat.
+  `micro` is the default editor. bash is still there.
+- **Two terminals:** Ghostty (`Super+T`) is the main one, and kitty is the backup.
+- **GNOME is a full second session.** Pick it at the login screen. It has its own settings and
+  doesn't share Hyprland's shortcuts.
+
+---
+
+## Keyboard shortcuts
+
+Press **`Super+/`** any time for the full list. It reads your current setup, so it also shows
+any shortcuts you changed. Change any of them in **DMS Settings → Keybinds**.
+
+The full default list is in [FEATURES.md](FEATURES.md#keybindings).
+
+## When something's wrong
+
+1. **An app misbehaves:** close it and open it again. Apps update separately from the system.
+2. **Something broke after an update:** restart and choose the previous version in the boot menu.
+3. **The desktop won't start:** choose **GNOME** at the login screen. It doesn't depend on Hyprland or DMS.
+4. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).

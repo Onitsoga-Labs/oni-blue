@@ -64,7 +64,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+L` | Lock |
 | `Super+D` / `Super+M` | Show desktop |
 | `Super+V` | Clipboard history |
-| `Super+.` | Emoji picker |
+| `Super+.` | Emoji picker (planned: not bound yet) |
 | `Super+I` | Settings |
 | `Super+A` | Quick settings (DMS control center) |
 | `Super+N` | Notifications |
@@ -90,7 +90,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 |---|---|
 | `Super+Space` | Launcher |
 | `Super+T`, `Ctrl+Alt+T` | Terminal (Ghostty) |
-| `Super+B` | Browser profile picker |
+| `Super+B` | Default browser (profile picker planned) |
 | `Super+Q` | Close window. Terminals ask "Quit?" first; press `Super+Q` again to confirm |
 | `Super+F` / `Super+Shift+F` | Fullscreen / float |
 | `Super+J` | Toggle split direction |

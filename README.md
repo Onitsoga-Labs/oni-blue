@@ -6,6 +6,10 @@ Oni Blue is a custom atomic Linux desktop in the [Universal Blue](https://univer
 family. It's built on **Fedora Silverblue** with Bluefin's building blocks, and gives it a
 gorgeous **Hyprland** desktop powered by **[Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell)** (DMS).
 
+> **New here, or switching from Windows, a Mac or another Linux?** Read the
+> [Welcome guide](docs/GUIDE.md): what Hyprland and DMS are, what works differently, and
+> where everything is.
+
 > **Status: early days.** This README describes where Oni Blue is going. The repo
 > currently holds a first scaffold (plain Containerfile). Converting it to BlueBuild on
 > Fedora Silverblue is the next step. See [Roadmap](#roadmap).
