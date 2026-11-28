@@ -31,7 +31,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: amd64, runner: ubuntu-26.04 }   # bcvk's own CI host
           - { arch: arm64, runner: ubuntu-24.04-arm }
     runs-on: ${{ matrix.runner }}
     permissions: { contents: read, packages: write }
@@ -52,7 +52,7 @@ jobs:
         with: { libvirt: 'true' }
 
       - name: Build
-        run: sudo podman build --format docker -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .
+        run: podman build --format docker -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .
 
       # Boot the new image in a throwaway VM and run its own self-test (x86 runners have KVM)
       - name: Install bcvk
@@ -63,13 +63,14 @@ jobs:
           echo "$BCVK_SHA256  bcvk-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c -
           tar -xzf bcvk-x86_64-unknown-linux-gnu.tar.gz
           sudo install -m 0755 bcvk-x86_64-unknown-linux-gnu /usr/local/bin/bcvk
+      # Rootless, as bcvk's own CI runs it (rootful fails to set up its helper container)
       - name: Boot test (self-test in a VM)
         id: boottest
         if: matrix.arch == 'amd64'
         continue-on-error: true
         run: |
           mkdir -p result
-          sudo bcvk ephemeral run-ssh --memory 6G "localhost/$IMAGE_NAME:amd64" \
+          bcvk ephemeral run-ssh --memory 6G "localhost/$IMAGE_NAME:amd64" \
             'sleep 45; /usr/libexec/oni-blue/self-test --ephemeral' | tee result/self-test.txt
           grep -q '^RESULT: .* 0 failed' result/self-test.txt
       - name: Record the boot test result
@@ -83,8 +84,8 @@ jobs:
         if: env.PUBLISH == 'true'
         run: |
           IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
-          echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
-          sudo podman push "localhost/$IMAGE_NAME:${{ matrix.arch }}" "docker://$IMG:${GITHUB_SHA::12}-${{ matrix.arch }}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          podman push "localhost/$IMAGE_NAME:${{ matrix.arch }}" "docker://$IMG:${GITHUB_SHA::12}-${{ matrix.arch }}"
 
   publish:
     needs: build
