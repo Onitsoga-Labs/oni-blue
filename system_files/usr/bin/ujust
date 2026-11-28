@@ -1,0 +1,3 @@
+#!/bin/bash
+# ujust: Oni Blue's one-command fixes and helpers. Run `ujust` to see them all.
+exec /usr/bin/just --justfile /usr/share/oni-blue/just/oni-blue.just --working-directory "$HOME" "$@"

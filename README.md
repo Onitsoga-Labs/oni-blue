@@ -198,8 +198,8 @@ nightly build pulls the newest Fedora Silverblue, Bluefin layers and packages.
 3. **Signed images.** Each image is cryptographically signed. Your PC refuses an
    update that wasn't signed by us, so a hacked download can't sneak in.
 4. **Boot-menu rollback.** The previous version is always one reboot away.
-5. **Automatic rollback (planned).** If a new version fails to boot properly a few
-   times, your PC goes back to the previous one by itself.
+5. **Automatic rollback.** If a new version fails its health checks on 3 boots in a
+   row, your PC goes back to the previous one by itself (greenboot).
 6. **GNOME fallback.** If the Hyprland desktop breaks, log into GNOME instead.
 7. **Dated versions.** Every build is also saved by date, so you can go back to any day.
 8. **Failure alerts.** A failed nightly build sends an email, so nothing breaks silently.

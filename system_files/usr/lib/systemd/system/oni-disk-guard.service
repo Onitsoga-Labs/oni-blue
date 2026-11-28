@@ -1,0 +1,10 @@
+# Keeps (or releases) the emergency disk reserve. See /usr/libexec/oni-blue/disk-guard
+[Unit]
+Description=Keep the emergency disk reserve
+RequiresMountsFor=/var
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/disk-guard
+Nice=10
+IOSchedulingClass=idle

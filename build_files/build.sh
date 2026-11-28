@@ -126,6 +126,16 @@ systemctl disable waydroid-container.service 2>/dev/null || true   # off until A
 systemctl --global enable oni-welcome.service      # first login: offer Steam, creative apps, dev tools
 systemctl enable oni-flatpak-update.timer          # Flathub apps update daily on their own
 
+# --- Self-protection (README section 7) ----------------------------------------
+systemctl enable smartd.service                    # disk health (SMART); skips itself in a VM
+systemctl enable greenboot-healthcheck.service     # health checks; 3 failed boots roll back by themselves
+systemctl enable btrfs-scrub.timer                 # monthly filesystem checkup
+sed -i 's|^BTRFS_SCRUB_MOUNTPOINTS=.*|BTRFS_SCRUB_MOUNTPOINTS="auto"|' /etc/sysconfig/btrfsmaintenance  # / is composefs, not Btrfs
+systemctl enable oni-disk-guard.timer              # emergency disk reserve
+systemctl enable rpm-ostreed-automatic.timer       # stage OS updates in the background (space-checked)
+systemctl --global enable oni-disk-watch.timer     # disk-full and disk-health notifications
+systemctl --global enable oni-housekeeping.timer   # weekly tidy-up: old trash, unused runtimes and images
+
 # uwsm sets XDG_MENU_PREFIX=hyprland-; give it the standard Fedora app menu
 ln -sf applications.menu /etc/xdg/menus/hyprland-applications.menu
 
@@ -213,6 +223,16 @@ test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
 jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="dankUpsMonitor")][0].enabled == false' \
   /etc/skel/.config/dms/settings.json
 test -x /usr/libexec/oni-blue/flatpak-install
+# Self-protection
+test -L /etc/systemd/system/multi-user.target.wants/greenboot-healthcheck.service
+test -x /etc/greenboot/check/required.d/10-oni-blue-desktop.sh
+grep -q '01_repository_dns_check' /etc/greenboot/greenboot.conf   # offline boots must not roll back
+for t in btrfs-scrub oni-disk-guard rpm-ostreed-automatic; do test -L "/etc/systemd/system/timers.target.wants/$t.timer"; done
+for t in oni-disk-watch oni-housekeeping; do test -L "/etc/systemd/user/timers.target.wants/$t.timer"; done
+grep -q '^BTRFS_SCRUB_MOUNTPOINTS="auto"' /etc/sysconfig/btrfsmaintenance
+grep -q 'smart-warn' /etc/smartmontools/smartd.conf
+grep -q '^AutomaticUpdatePolicy=stage' /etc/rpm-ostreed.conf
+ujust --summary | grep -q 'check-health' && ujust --summary | grep -q 'clean-system'
 # App downloads must never hold up boot (the desktop waits for boot to finish)
 grep -q '^Type=exec$' /usr/lib/systemd/system/oni-flatpak-install.service
 # DMS plugins must be real files, never links into another system

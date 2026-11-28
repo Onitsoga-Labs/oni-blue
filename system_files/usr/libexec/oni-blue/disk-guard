@@ -1,0 +1,26 @@
+#!/bin/bash
+# Keeps an emergency reserve file on the data disk (/var holds /home). When the
+# disk is critically full it's released, so the PC can still boot, log in and
+# clean up. It comes back once there's room again.
+set -eu
+DIR=/var/lib/oni-blue
+RESERVE=$DIR/reserve
+mkdir -p "$DIR"
+read -r total used avail < <(df -B1 --output=size,used,avail /var | tail -1)
+pct=$(( used * 100 / total ))
+gib=$((1024 * 1024 * 1024))
+size=$((2 * gib)); [ "$total" -lt $((64 * gib)) ] && size=$gib
+
+if [ -e "$RESERVE" ]; then
+    if [ "$pct" -ge 97 ]; then
+        rm -f "$RESERVE"
+        logger -t oni-blue -p user.warning "Disk ${pct}% full: released the emergency reserve"
+        echo "released=$(date -Is)" > "$DIR/reserve-state"
+    fi
+elif [ "$pct" -lt 90 ] && [ "$avail" -gt $((size * 3)) ]; then
+    touch "$RESERVE"
+    chattr +C "$RESERVE" 2>/dev/null || true   # Btrfs: no copy-on-write, so it truly holds the space
+    fallocate -l "$size" "$RESERVE"
+    chmod 0600 "$RESERVE"
+    echo "held=$(date -Is)" > "$DIR/reserve-state"
+fi

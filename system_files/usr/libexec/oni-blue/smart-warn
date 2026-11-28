@@ -1,0 +1,13 @@
+#!/bin/bash
+# Called by smartd when a disk shows a health problem. Records it; the user's
+# disk watcher (oni-disk-watch) turns it into a notification.
+set -u
+mkdir -p /var/lib/oni-blue
+{
+    echo "device=${SMARTD_DEVICESTRING:-unknown disk}"
+    echo "type=${SMARTD_FAILTYPE:-unknown}"
+    echo "message=${SMARTD_MESSAGE:-The disk reported a health problem.}"
+    echo "time=$(date -Is)"
+} > /var/lib/oni-blue/smart-warning
+chmod 0644 /var/lib/oni-blue/smart-warning
+logger -t oni-blue -p user.crit "Disk health problem on ${SMARTD_DEVICESTRING:-a disk}: ${SMARTD_MESSAGE:-}"

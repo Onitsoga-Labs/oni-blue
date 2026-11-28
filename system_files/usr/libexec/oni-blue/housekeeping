@@ -1,0 +1,25 @@
+#!/bin/bash
+# Weekly tidy-up of things that pile up unseen. Safe: it only removes what no app
+# uses any more. Also run by `ujust clean-system`.
+set -u
+say() { [ -t 1 ] && echo "$*"; true; }
+
+# Trash older than 30 days
+trash="${XDG_DATA_HOME:-$HOME/.local/share}/Trash"
+if [ -d "$trash/info" ]; then
+    n=0
+    while IFS= read -r -d '' info; do
+        name="$(basename "$info" .trashinfo)"
+        rm -rf -- "$trash/files/$name" "$info" && n=$((n + 1))
+    done < <(find "$trash/info" -maxdepth 1 -name '*.trashinfo' -mtime +30 -print0)
+    say "Trash: removed $n items older than 30 days"
+fi
+# Flatpak runtimes no app needs any more (your own installs; system ones go daily)
+flatpak uninstall --user --unused --noninteractive -y >/dev/null 2>&1 && say "Flatpak: removed unused runtimes"
+# Container images no container uses (DX)
+command -v podman >/dev/null && podman image prune -f >/dev/null 2>&1 && say "Containers: removed unused images"
+# Homebrew downloads
+command -v brew >/dev/null && brew cleanup --prune=30 >/dev/null 2>&1 && say "Homebrew: removed old downloads"
+# Thumbnails nobody looked at for 90 days
+find "${XDG_CACHE_HOME:-$HOME/.cache}/thumbnails" -type f -atime +90 -delete 2>/dev/null
+true

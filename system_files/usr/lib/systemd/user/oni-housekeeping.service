@@ -1,0 +1,8 @@
+[Unit]
+Description=Tidy up old trash, unused runtimes and container images
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/housekeeping
+Nice=15
+IOSchedulingClass=idle

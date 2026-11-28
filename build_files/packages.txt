@@ -81,3 +81,10 @@ jetbrains-mono-fonts
 fira-code-fonts
 # Boot splash (the Oni Blue theme is a Plymouth script theme)
 plymouth-plugin-script
+# Self-protection (README section 7): disk health, boot health checks with
+# automatic rollback, monthly Btrfs scrub, and ujust
+smartmontools
+greenboot
+greenboot-default-health-checks
+btrfsmaintenance
+just

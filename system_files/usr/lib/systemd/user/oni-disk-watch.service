@@ -1,0 +1,9 @@
+# Disk-full and disk-health notifications. See /usr/libexec/oni-blue/disk-watch
+[Unit]
+Description=Warn when the disk is nearly full or failing
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/disk-watch

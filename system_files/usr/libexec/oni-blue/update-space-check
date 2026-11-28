@@ -1,0 +1,8 @@
+#!/bin/bash
+# Exit 0 when the system disk has room for a new version (6 GB), 1 otherwise.
+need=$((6 * 1024 * 1024 * 1024))
+avail=$(df -B1 --output=avail /sysroot 2>/dev/null | tail -1 || df -B1 --output=avail / | tail -1)
+if [ "${avail:-0}" -lt "$need" ]; then
+    logger -t oni-blue -p user.warning "Skipping the system update: less than 6 GB free"
+    exit 1
+fi

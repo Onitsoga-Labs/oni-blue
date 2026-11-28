@@ -9,7 +9,7 @@ the pieces are, what works differently, and where to find things.
 - Press `Super+/` to see every keyboard shortcut.
 - Get apps from **Bazaar**, the app store. They update on their own.
 - The system updates itself at night and switches over on your next restart.
-- If an update ever goes wrong, pick the previous version in the boot menu. Your files are never touched.
+- If an update ever goes wrong, pick the previous version in the boot menu. If it can't start properly, your PC goes back by itself. Your files are never touched.
 
 ---
 
@@ -176,7 +176,8 @@ The full default list is in [FEATURES.md](FEATURES.md#keybindings).
 
 ## When something's wrong
 
-1. **An app misbehaves:** close it and open it again. Apps update separately from the system.
-2. **Something broke after an update:** restart and choose the previous version in the boot menu.
-3. **The desktop won't start:** choose **GNOME** at the login screen. It doesn't depend on Hyprland or DMS.
-4. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).
+1. **Not sure what's wrong?** Open a terminal and run `ujust check-health`. It checks updates, disks, space and services. `ujust clean-system` frees up space safely.
+2. **An app misbehaves:** close it and open it again. Apps update separately from the system.
+3. **Something broke after an update:** restart and choose the previous version in the boot menu.
+4. **The desktop won't start:** choose **GNOME** at the login screen. It doesn't depend on Hyprland or DMS.
+5. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).

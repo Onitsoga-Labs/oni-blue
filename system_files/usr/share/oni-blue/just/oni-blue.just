@@ -1,0 +1,67 @@
+# Oni Blue helpers. Run `ujust <name>`, for example `ujust check-health`.
+set shell := ["bash", "-cu"]
+
+# Show every command
+default:
+    @/usr/bin/just --justfile {{justfile()}} --list --list-heading $'Oni Blue commands (run: ujust <name>):\n'
+
+# Free up disk space: old trash, unused app runtimes and container images, old system versions
+clean-system:
+    #!/bin/bash
+    set -u
+    echo "Before: $(df -h --output=avail "$HOME" | tail -1 | tr -d ' ') free"
+    /usr/libexec/oni-blue/housekeeping
+    echo "System apps: removing runtimes no app needs…"
+    flatpak uninstall --system --unused --noninteractive -y >/dev/null 2>&1 || true
+    echo "System: removing cached update downloads and old versions beyond the last two…"
+    rpm-ostree cleanup --base --repomd >/dev/null 2>&1 || true
+    echo "After:  $(df -h --output=avail "$HOME" | tail -1 | tr -d ' ') free"
+    echo
+    echo "To see what else is big, open QDirStat: qdirstat ~"
+    read -rsn1 -p "Press any key to close." || true; echo
+
+# Check that the system is healthy: updates, disks, space, failed services
+check-health:
+    #!/bin/bash
+    set -u
+    ok()   { printf '  \e[32m✔\e[0m %s\n' "$*"; }
+    warn() { printf '  \e[33m!\e[0m %s\n' "$*"; }
+    bad()  { printf '  \e[31m✘\e[0m %s\n' "$*"; }
+    echo "System version"
+    rpm-ostree status --booted 2>/dev/null | sed -n 's/^● /  /p; s/^ *Version: /  Version: /p' | head -3
+    if rpm-ostree status 2>/dev/null | grep -q 'staged'; then ok "A new version is ready. It switches over when you restart"; fi
+    if systemctl is-active --quiet greenboot-healthcheck.service; then ok "This version passed its health checks at boot"
+    else warn "The boot health check hasn't passed (yet)"; fi
+    echo
+    echo "Disk space"
+    read -r total used avail < <(df -B1 --output=size,used,avail "$HOME" | tail -1)
+    pct=$(( used * 100 / total ))
+    msg="${pct}% full, $(( avail / 1024 / 1024 / 1024 )) GB free"
+    if [ "$pct" -ge 95 ]; then bad "$msg. Run: ujust clean-system"
+    elif [ "$pct" -ge 85 ]; then warn "$msg. Run: ujust clean-system"
+    else ok "$msg"; fi
+    if [ -e /var/lib/oni-blue/reserve ]; then ok "Emergency reserve is in place"
+    elif [ -f /var/lib/oni-blue/reserve-state ] && grep -q released /var/lib/oni-blue/reserve-state; then
+        warn "Emergency reserve was used. It comes back once there's room"
+    else warn "Emergency reserve not set up yet"; fi
+    echo
+    echo "Disk health"
+    if [ -f /var/lib/oni-blue/smart-warning ]; then
+        bad "$(sed -n 's/^device=//p' /var/lib/oni-blue/smart-warning): $(sed -n 's/^message=//p' /var/lib/oni-blue/smart-warning)"
+        bad "Back up your files soon"
+    elif systemctl is-active --quiet smartd.service; then ok "No disk has reported a problem"
+    else warn "Disk health monitoring isn't running (normal in a virtual machine)"; fi
+    if systemctl show -p Result --value btrfs-scrub.service 2>/dev/null | grep -qx success; then
+        ok "Last filesystem checkup: $(systemctl show -p ExecMainExitTimestamp --value btrfs-scrub.service | cut -d' ' -f2-3)"
+    else ok "Filesystem checkup runs monthly"; fi
+    echo
+    echo "Memory"
+    if swapon --show=NAME --noheadings | grep -q zram; then ok "Compressed RAM swap (zram) is on"; else warn "zram is off"; fi
+    if systemctl is-active --quiet systemd-oomd.service; then ok "Memory guard (systemd-oomd) is on"; else warn "Memory guard is off"; fi
+    echo
+    echo "Services"
+    sys=$(systemctl --failed --plain --no-legend | awk '{print $1}')
+    usr=$(systemctl --user --failed --plain --no-legend | awk '{print $1}')
+    if [ -z "$sys$usr" ]; then ok "Nothing has failed"
+    else for u in $sys $usr; do bad "$u failed. See: journalctl -b -u $u"; done; fi
+    echo

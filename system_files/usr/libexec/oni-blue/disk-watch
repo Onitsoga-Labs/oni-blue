@@ -1,0 +1,44 @@
+#!/bin/bash
+# Tells you, once per step, when your disk passes 85%, 90% and 95% full, and when
+# a disk reports a health problem (from smartd, via /var/lib/oni-blue/smart-warning).
+set -u
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
+mkdir -p "$STATE"
+
+# Answer a notification button
+act() {
+    case "$1" in
+        big)    setsid -f qdirstat "$HOME" >/dev/null 2>&1 ;;
+        clean)  setsid -f ghostty -e ujust clean-system >/dev/null 2>&1 ;;
+        health) setsid -f ghostty -e ujust check-health >/dev/null 2>&1 ;;
+    esac
+}
+
+# Disk space
+read -r total used avail < <(df -B1 --output=size,used,avail "$HOME" | tail -1)
+pct=$(( used * 100 / total ))
+free_gb=$(( avail / 1024 / 1024 / 1024 ))
+last=$(cat "$STATE/disk-warned" 2>/dev/null || echo 0)
+level=0
+for l in 85 90 95; do [ "$pct" -ge "$l" ] && level=$l; done
+if [ "$level" -gt "$last" ]; then
+    echo "$level" > "$STATE/disk-warned"
+    urgency=normal; [ "$level" -ge 95 ] && urgency=critical
+    choice=$(notify-send --app-name="Oni Blue" -i drive-harddisk -u "$urgency" \
+        -A big="See what's big" -A clean="Safe clean-up" \
+        "Your disk is ${pct}% full" "${free_gb} GB left. Free up some space to keep things running smoothly.")
+    [ -n "$choice" ] && act "$choice"
+elif [ "$pct" -lt 80 ] && [ "$last" != 0 ]; then
+    echo 0 > "$STATE/disk-warned"
+fi
+
+# Disk health
+W=/var/lib/oni-blue/smart-warning
+if [ -f "$W" ] && [ "$W" -nt "$STATE/smart-seen" ]; then
+    touch "$STATE/smart-seen"
+    dev=$(sed -n 's/^device=//p' "$W")
+    choice=$(notify-send --app-name="Oni Blue" -i drive-harddisk -u critical -A health="Details" \
+        "A disk may be failing" "${dev} reported a health problem. Back up your files soon.")
+    [ -n "$choice" ] && act "$choice"
+fi
+true
