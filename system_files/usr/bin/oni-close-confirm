@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+# oni-close-confirm: quit protection for Super+Q and Alt+F4.
+#
+# Protected apps (terminals by default) ask "Quit?" first. Everything else
+# closes at once. Press Super+Q again while the dialog shows to confirm.
+# The window is picked when you press the key, so moving focus never closes
+# the wrong one.
+#
+# Protected list: ~/.config/oni-blue/quit-protect.list if it exists,
+# otherwise /etc/oni-blue/quit-protect.list. One window class per line.
+
+set -euo pipefail
+
+RUNTIME="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+STATE_FILE="$RUNTIME/oni-close-confirm.pending"
+USER_LIST="${XDG_CONFIG_HOME:-$HOME/.config}/oni-blue/quit-protect.list"
+SYSTEM_LIST="/etc/oni-blue/quit-protect.list"
+
+# Close one window by address (Hyprland 0.55+ Lua IPC).
+close_by_address() {
+    local addr="$1"
+    [[ -z "$addr" || "$addr" == "null" ]] && return 0
+    hyprctl eval "hl.dispatch(hl.dsp.focus({ window = \"address:${addr}\" })); hl.dispatch(hl.dsp.window.close())" >/dev/null
+}
+
+# Second press while the dialog is open: confirm right away.
+if [[ -f "$STATE_FILE" ]]; then
+    saved=$(cat "$STATE_FILE")
+    rm -f "$STATE_FILE"
+    pkill -u "$(id -u)" -f "oni-close-confirm.rasi" 2>/dev/null || true
+    close_by_address "$saved"
+    exit 0
+fi
+
+window=$(hyprctl activewindow -j)
+class=$(jq -r '.class // empty' <<<"$window")
+addr=$(jq -r '.address // empty' <<<"$window")
+[[ -z "$addr" ]] && exit 0
+
+list="$SYSTEM_LIST"
+[[ -f "$USER_LIST" ]] && list="$USER_LIST"
+
+protected=false
+if [[ -f "$list" ]]; then
+    while IFS= read -r line; do
+        line="${line%%#*}"
+        line="${line//[[:space:]]/}"
+        [[ -n "$line" && "$line" == "$class" ]] && { protected=true; break; }
+    done <"$list"
+fi
+
+if [[ "$protected" != true ]]; then
+    close_by_address "$addr"
+    exit 0
+fi
+
+echo "$addr" >"$STATE_FILE"
+trap 'rm -f "$STATE_FILE"' EXIT
+
+# shellcheck source=/usr/share/oni-blue/rofi/colors.sh
+source /usr/share/oni-blue/rofi/colors.sh
+
+config="$RUNTIME/oni-close-confirm-config.rasi"
+theme="$RUNTIME/oni-close-confirm.rasi"
+
+cat >"$config" <<CONF
+configuration {
+    me-accept-entry: "MousePrimary";
+    me-select-entry: "";
+    hover-select:    false;
+    timeout { delay: 300; action: "kb-cancel"; }
+}
+CONF
+
+cat >"$theme" <<RASI
+/* Quit confirm: frosted glass in DMS wallpaper colors */
+* { font: "Inter Bold 13"; }
+window {
+    background-color: $(hex_rgba "$BG" 0.12);
+    border:           2px solid;
+    border-color:     $(hex_rgba "$OUTLINE" 0.35);
+    border-radius:    16px;
+    width:            340px;
+    location:         center;
+    anchor:           center;
+}
+mainbox  { background-color: transparent; children: [ message, listview ]; }
+message {
+    background-color: $(hex_rgba "$BG_CONTAINER" 0.20);
+    padding:          16px 20px;
+    border:           0 0 1px 0;
+    border-color:     $(hex_rgba "$OUTLINE" 0.25);
+    border-radius:    16px 16px 0 0;
+}
+textbox  { background-color: transparent; text-color: ${FG}; font: "Inter 12"; }
+listview {
+    background-color: transparent;
+    columns: 2; lines: 1; spacing: 10px; padding: 14px 18px; fixed-height: true;
+}
+element {
+    background-color: $(hex_rgba "$BG_HIGH" 0.18);
+    text-color:       ${FG};
+    padding:          10px 0;
+    border-radius:    10px;
+    cursor:           pointer;
+}
+element-text { background-color: inherit; text-color: inherit; horizontal-align: 0.5; }
+element.selected.normal { background-color: ${ERROR}; text-color: ${BG}; }
+inputbar { enabled: false; }
+RASI
+
+answer=$(printf '  Yes\n  No\n' | rofi -dmenu -config "$config" -theme "$theme" \
+    -p "" -mesg "   Quit ${class}?") || true
+answer=$(sed 's/^[[:space:]]*//; s/^. //' <<<"$answer")
+
+[[ "$answer" == "Yes" ]] && close_by_address "$addr"
+exit 0

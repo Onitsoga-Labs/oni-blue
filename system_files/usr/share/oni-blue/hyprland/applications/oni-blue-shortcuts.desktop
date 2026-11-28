@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Help: Keyboard Shortcuts
+GenericName=Help
+Comment=Every keyboard shortcut on this desktop, including the ones you changed
+Keywords=help;keys;keyboard;shortcuts;hotkeys;keybinds;
+Icon=preferences-desktop-keyboard-shortcuts
+Exec=dms ipc call keybinds toggle hyprland
+Terminal=false
+Categories=Utility;
+OnlyShowIn=Hyprland;

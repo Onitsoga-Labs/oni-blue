@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# At login: if a UPS is plugged in but not set up, offer to set it up. Asks once.
+set -uo pipefail
+
+ASKED="$HOME/.local/state/oni-blue/ups-asked"
+[ -e "$ASKED" ] && exit 0
+# Already set up and running? Nothing to ask.
+upsc ups@localhost >/dev/null 2>&1 && exit 0
+# UPower sees USB battery backups on its own, with no setup and no admin rights
+upower -e 2>/dev/null | grep -q '/ups_' || exit 0
+
+mkdir -p "${ASKED%/*}"
+choice="$(notify-send --app-name="Oni Blue" --icon=battery-good \
+  --action=setup="Set up" --action=later="Not now" --wait \
+  "Battery backup found" "Show it in the bar and shut down safely when its battery runs low?")"
+case "$choice" in
+  setup) touch "$ASKED"; exec ghostty -e sh -c 'oni-setup-ups; echo; read -rp "Press Enter to close" _' ;;
+  later) touch "$ASKED" ;;   # they can run oni-setup-ups any time
+esac

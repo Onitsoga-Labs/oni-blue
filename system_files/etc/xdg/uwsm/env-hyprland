@@ -1,0 +1,8 @@
+# Oni Blue: loaded by uwsm for the Hyprland session only.
+# Hidden copies of GNOME-only and duplicate apps come first, so the DMS launcher
+# doesn't show them here. The GNOME fallback session still shows them.
+case ":${XDG_DATA_DIRS:-}:" in
+  *flatpak/exports/share*) ;;
+  *) XDG_DATA_DIRS="${HOME}/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;
+esac
+export XDG_DATA_DIRS="/usr/share/oni-blue/hyprland:${XDG_DATA_DIRS}"

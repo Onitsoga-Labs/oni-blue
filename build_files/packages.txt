@@ -1,17 +1,72 @@
-# Compositor + shell
+# Compositor + session
 hyprland
+uwsm
 xdg-desktop-portal-hyprland
+hyprland-plugins
+# Hyprland's own dialogs (update notes, permission prompts)
+hyprland-guiutils
+# Shell
 dms
-# Session basics
-greetd
-kitty
-nautilus
-pipewire
-wireplumber
-brightnessctl
+quickshell
+matugen
+# Terminal + shell
+ghostty
+fish
+zoxide
+fzf
+eza
+bat
+ripgrep
+fd-find
+# Default terminal editor (EDITOR)
+micro
+# Desktop basics
 wl-clipboard
+cliphist
 grim
 slurp
-# Fonts / theming
-google-noto-fonts-all
+brightnessctl
+# Everyday apps and tools (system packages; desktop apps come from Flathub at first boot)
+dux-files
+kitty
+# Mission Center's "Additional Setup" (fans, CPU power, per-app network) needs these
+lm_sensors
+nethogs
+# File previews. Silverblue already brings the freedesktop thumbnailers (glycin for
+# photos incl. HEIC/JXL/WebP/AVIF/SVG, gst for video and audio, papers for PDF,
+# gsf for Office, epub/mobi) plus poppler-utils, qt6-qtpdf and bubblewrap.
+# ffmpegthumbnailer is Dux Files' own video path (faster than gst).
+ffmpegthumbnailer
+7zip
+unar
+qdirstat
+gnome-disk-utility
+# UPS monitor (DMS UPS plugin reads battery-backup status with upsc).
+# nut has the drivers and server that oni-setup-ups turns on when a UPS is plugged in.
+nut-client
+nut
+# Password prompts in Hyprland (apps asking for admin rights: Disks, Impression, setup scripts)
+hyprpolkitagent
+# Color picker plugin
+hyprpicker
+# Title bars settings dialog (hyprbars-toggle)
+zenity
+# AppImages (Gear Lever) need the FUSE 2 library
+fuse-libs
+# GTK3 apps follow the DMS colors
+adw-gtk3-theme
+# Tray icons: libraries native apps use for tray icons, and GNOME fallback support
+libayatana-appindicator-gtk3
+libappindicator-gtk3
+gnome-shell-extension-appindicator
+# Quit protection dialog (oni-close-confirm)
+rofi
+jq
+# Android apps (Waydroid). Installed but off: nothing runs until the user picks
+# Android in Oni Blue Extras (oni-android downloads Android itself then)
+waydroid
+# Fonts
+rsms-inter-fonts
+jetbrains-mono-fonts
+# DMS default monospace font
 fira-code-fonts

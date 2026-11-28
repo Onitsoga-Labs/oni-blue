@@ -10,7 +10,7 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-
 | Feature | Plan | Notes |
 |---|---|---|
 | Bibata-Modern-Classic cursor, size 24 | ✅ | Set once, in every place that needs it (GTK, Hyprland, XCursor) |
-| Frosted glass windows (blur, slight transparency) | ✅ | Plus the one-key frosted/solid toggle |
+| Frosted glass windows (blur, slight transparency) | ✅ | On by default. The Window transparency button in the bar switches windows to solid (the bar keeps its glass) |
 | Smooth slide animations | ✅ | |
 | Material You colors from wallpaper | 🎁 | DMS built-in |
 | Inter UI font, Nerd Font for terminals | 🔧 | Install the font the terminal actually asks for |
@@ -29,8 +29,13 @@ Matches the current NixOS setup:
 - **Off** for apps that already draw their own title bar, so there's never a double bar:
   browsers, editors (Cursor, VS Code, Antigravity, Zed), GNOME/libadwaita apps (Files,
   Calculator, Mission Center, Bazaar, Disk Usage...), Electron apps (Obsidian, Claude),
-  Steam, OBS, virt-manager, Trayscale, Celluloid, QDirStat, KDE apps and DMS's own windows.
+  Steam, OBS, virt-manager, Trayscale (add-on), Celluloid, QDirStat, KDE apps and DMS's own windows.
+- **Automatic for new apps:** our hyprbars build checks how each window asks to be
+  decorated. An app that asks the desktop for a title bar gets one. An app that draws its
+  own, or never asks (GTK, libadwaita, Chromium, Electron), gets none. So apps not on any
+  list still do the right thing. The lists above stay as a backup. X11 apps keep a bar.
 - **Per-app override** in DMS → Title bars tab (the existing plugin): force any app on or off.
+  This always wins over the automatic choice.
 - **Style:** 30 px bar, Inter 14, title on the left, close and maximize buttons on the
   right, opaque (no blur seam flicker). Bar colors follow the DMS theme instead of fixed gray.
 - **Source:** `hyprland-plugins` package from the same COPR as Hyprland, so it always
@@ -40,7 +45,9 @@ Matches the current NixOS setup:
 
 **Goal: a Windows user sits down and the keys just work.** `Super` is the Windows key.
 Where Windows has a standard shortcut, we use it. Where Windows has none, we use the
-Onitsoga Labs defaults. A cheatsheet is one key away (`Super+/`, DMS built-in).
+Onitsoga Labs defaults. A cheatsheet is one key away (`Super+/`, DMS built-in). It reads the
+live config, so it shows the shipped shortcuts and any you changed. In Hyprland the launcher's
+**Help** opens it; the GNOME session keeps GNOME's usual Help.
 
 **Editable in DMS Settings → Keybinds.** The defaults below ship as DMS's own binds file,
 so the built-in keybind editor owns them and users can change any of them without
@@ -65,7 +72,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+P` | Display settings (DMS) |
 | `Super+Tab` | Overview of all windows and desktops |
 | `Alt+Tab` | Switch windows |
-| `Alt+F4` | Close window |
+| `Alt+F4` | Close window (with quit protection, like `Super+Q`) |
 | `Super+Left/Right` | Snap window left/right |
 | `Super+Up` / `Super+Down` | Maximize / restore |
 | `Super+Shift+Left/Right` | Move window to other monitor |
@@ -83,7 +90,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+Space` | Launcher |
 | `Super+T`, `Ctrl+Alt+T` | Terminal (Ghostty) |
 | `Super+B` | Browser profile picker |
-| `Super+Q` | Close window (asks first for terminals and editors) |
+| `Super+Q` | Close window. Terminals ask "Quit?" first; press `Super+Q` again to confirm |
 | `Super+F` / `Super+Shift+F` | Fullscreen / float |
 | `Super+J` | Toggle split direction |
 | `Super+1–0` / `Super+Shift+1–0` | Go to / move window to desktop 1–10 |
@@ -96,6 +103,12 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 windows (desktops move to `Super+Ctrl+arrows`), and `Super+M` shows the desktop
 (processes stay on `Ctrl+Shift+Esc`). All of it can be changed back in DMS Settings.
 
+**Quit protection** (carried over from NixOS): a frosted-glass "Quit?" dialog in your
+wallpaper colors guards the apps in `/etc/oni-blue/quit-protect.list` (Ghostty, kitty,
+Ptyxis). Everything else closes at once. The window is picked when you press the key,
+so changing focus never closes the wrong one. To protect other apps, copy the list to
+`~/.config/oni-blue/quit-protect.list` and add their window class.
+
 ## Apps
 
 | Area | Ships with | Source |
@@ -103,7 +116,7 @@ windows (desktops move to `Super+Ctrl+arrows`), and `Super+M` shows the desktop
 | AI | **Your pick** from the AI tools menu (see below). None preinstalled | Homebrew / Flathub |
 | Editors | VS Code 🎁 | Bluefin-DX |
 | Terminals | **Ghostty (default)** with fish, colors from DMS (follow the wallpaper), frosted glass, JetBrainsMono Nerd Font 13, and a comet cursor trail. Kitty also installed | Default config in `system_files/etc/skel/.config/ghostty/config` |
-| Shell | **fish** inside the terminal; bash stays the login shell so AI tools and scripts keep working | |
+| Shell | **fish** inside the terminal (Ghostty and kitty); bash stays the login shell so AI tools and scripts keep working. Starship prompt, zoxide (`cd`), fzf, eza (`ls`, `ll`, `lt`), bat (`cat`), micro as the editor. `grep` and `find` stay the real ones so copied commands work | `/usr/share/fish/vendor_conf.d/oni-blue.fish` (updates with the OS); your own in `~/.config/fish/config.fish` |
 | Browsers | **Helium (default)**: privacy-first Chromium, built-in ad blocker, near-daily releases, installs Chrome Web Store extensions | Homebrew (`helium-browser`), **not** baked into the image, so it updates live with no computer restart. "Reopen to finish" notification after an update |
 | Dev | Docker, Podman, devcontainers, VMs 🎁, gh, lazygit, direnv | Bluefin-DX / Homebrew |
 | Task manager | Mission Center 🎁 | Flatpak |
@@ -118,9 +131,19 @@ windows (desktops move to `Super+Ctrl+arrows`), and `Super+M` shows the desktop
 | USB writer | Impression 🎁 (Linux ISOs). Ventoy via `ujust` for Windows ISOs | Flatpak / ujust |
 | Stores | Bazaar 🎁, Gear Lever, Flatseal 🎁, Warehouse 🎁 | Flatpak |
 | Display settings | DMS built in (monitor layout, scaling, profiles) | No separate app |
-| Network | Tailscale 🎁 + **Trayscale** (full Tailscale app), plus the DMS Tailscale widget for quick status | Flatpak |
+| Network | Tailscale is an add-on, not in the image (below) | `ujust` |
 
 🎁 = already ships with Bluefin-DX, nothing to add.
+
+### Oni Blue Extras (first login, and any time from the launcher)
+
+At first login a welcome window asks which optional apps you want: **Steam**, the
+**creative suite** (GIMP, Krita, Inkscape, Blender, darktable, Kdenlive, Audacity, OBS) and,
+on DX, **Obsidian** and **virtual machine tools** (Boxes, Virtual Machine Manager). Pick any,
+all or none. Open **Oni Blue Extras** from the launcher later to add or remove them (ticked =
+installed). Everything comes from Flathub and updates daily on its own
+(`oni-flatpak-update.timer`), with no restart. Apps packaged by volunteers rather than their
+makers are labeled "community package".
 
 ### One-command extras (`ujust`)
 
@@ -130,9 +153,36 @@ windows (desktops move to `Super+Ctrl+arrows`), and `Super+M` shows the desktop
 | `ujust install-creative` | Creative suite: GIMP, Krita, Inkscape, Blender, Darktable, Kdenlive, Audacity, OBS |
 | `ujust install-ventoy` | Ventoy, the most reliable way to make Windows install USBs |
 | `ujust install-mx-tools` | Choose OpenLogi or Solaar for Logitech MX devices |
+| `ujust setup-android` | Android apps menu (below) |
+| `ujust install-tailscale` | Tailscale plus Trayscale (full Tailscale app) and the DMS Tailscale widget. Tailscale updates on its own from Tailscale's signed releases, not with the OS. `--remove` undoes it |
 
 Everything else (Obsidian, Signal...) is one click away in Bazaar instead of baked in.
 Keeps the image lean.
+
+### Android apps
+
+Android apps run in **Waydroid**: a real Android in a sealed-off container, with each
+app in its own window next to your Linux apps. Waydroid is in the image but off; it only
+uses resources while an Android app is open. The welcome picker (and **Oni Blue Extras**)
+asks, and `oni-android setup nogoogle|google` does the same from a terminal:
+
+| Choice | What you get |
+|---|---|
+| **None** (default) | Nothing installed |
+| **No Google** (recommended) | **Aurora Store** (Play Store apps, no Google account needed), F-Droid, and double-click any `.apk` to install it |
+| **Google Play** | The real Play Store. The menu downloads it from Waydroid's own servers, then opens Google's official device-registration page with your device ID already copied |
+
+ARM translation (for ARM-only apps on Intel/AMD PCs) is planned. Its usual parts have
+license problems, so it needs research first.
+
+**Why Google Play isn't built in:** Google's apps are closed source and need a license
+from Google to be redistributed. So Oni Blue never ships or hosts them. The menu only
+fetches Waydroid's image on your own computer, at your request, the same way Waydroid's
+own docs and Bazzite do it.
+
+**Good to know:** apps with strict integrity checks (many banking apps, Netflix in HD,
+some games) refuse to run in Waydroid. Waydroid doesn't work on Apple Silicon Macs
+(see the README's Mac note).
 
 ### AI tools menu
 
@@ -166,7 +216,25 @@ Computer Use or dictation yet, and it needs an unlocked keyring to stay signed i
 | Window title bars | DMS plugin | Smart default (see Title bars above), override per app |
 | Browser profile picker (`Super+B`) | **Standalone Quickshell app**, separate from DMS | **Works with any browser.** Finds every installed browser and its profiles: Chromium family (Thorium, Helium, Chrome, Brave, Chromium, Edge, Vivaldi) and Firefox family (Firefox, LibreWolf, Zen). A column per profile with New Window, Private window and that profile's web apps. Configurable: which browsers and profiles show, order, default, pinned web apps. Uses DMS colors and can create web apps |
 | DMS settings | Shipped defaults | Copied from the NixOS setup: wallpaper-based colors, spotlight launcher, frame and blur, animation speed, dock |
-| Extra DMS plugins | Preinstalled | Color picker (for `Super+Shift+C`) and UPS monitor (battery-backup status in the bar) |
+| Extra DMS plugins | Preinstalled | Color picker (for `Super+Shift+C`) and UPS monitor (battery-backup status in the bar; hidden until a UPS is set up) |
+
+### Browser web apps show up as real apps
+
+When you "Install as app" in a Chromium-family browser (Helium, Chrome, Brave, Edge,
+Chromium), the web app appears in the launcher, the dock and the app list right away,
+with its own icon and window. The browser writes a standard app shortcut to
+`~/.local/share/applications`, and DMS picks it up live.
+
+What makes it reliable:
+- **Fixed browser paths.** A web-app shortcut remembers how to start its browser. On
+  NixOS that path changed with every update, which broke web apps and needed a fix-up
+  service. On Oni Blue, system and Flatpak browsers never move, so web apps keep working.
+- **Helium's updater follows the same rule.** It installs to one fixed folder and sets
+  `CHROME_WRAPPER` to a stable launcher, so Helium web apps survive its updates.
+- **Web apps tile like normal windows** and get no extra title bar.
+
+Firefox-family browsers can't make installable web apps on Linux. The browser picker
+can make one for any site using an installed Chromium-family browser.
 
 ## System
 
@@ -175,7 +243,7 @@ Computer Use or dictation yet, and it needs an unlocked keyring to stay signed i
 | Shell tools: starship, zoxide, fzf, eza, bat, ripgrep, fd | 🔧 | Same tools and aliases (`ls`→eza, `cat`→bat...), now in fish. fish has autosuggestions and highlighting built in, so no zsh plugins |
 | Firewall with "allow on my LAN only" dev-ports tool | 🔧 | Port the GUI to firewalld on Fedora |
 | Disk health alerts (SMART) | ✅ | Generic, not tied to one drive |
-| UPS (battery backup) support | ✅ | NUT installed by default: plug in a USB UPS and it's detected. Switches to power-saver on battery, safe shutdown when low. DMS UPS plugin shows status |
+| UPS (battery backup) support | ✅ | NUT installed by default. Plug in a USB UPS and a notice asks once: "Set up" finds it, turns on safe shutdown at low battery, and shows it in the bar. Run `oni-setup-ups` any time (`--off` to undo). No UPS means no widget and no error |
 | "Something is crashing" watcher | ✅ | Failed units, restart storms, coredumps, as a desktop notification |
 | Coredump size limits | ✅ | Stops a crashing app from thrashing the disk |
 | zram, fstrim, journal size cap | 🎁 | Fedora / Bluefin defaults |
@@ -196,6 +264,7 @@ Computer Use or dictation yet, and it needs an unlocked keyring to stay signed i
 | hyprbars reload races | Optional and off by default |
 | hyprlock vs DMS lock | DMS lock only |
 | Missing terminal font | Font installed in the image |
+| Apps with no tray icon in the DMS tray | Flatpak apps are allowed to show tray icons (blocked by Flatpak by default), Signal's tray icon is switched on, the tray libraries are in the image, and the GNOME fallback session shows tray icons too |
 
 ## Left out (machine-specific)
 

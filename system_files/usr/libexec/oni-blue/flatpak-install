@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Install Oni Blue's Flathub apps. Runs at boot from oni-flatpak-install.service.
+# Installs each app once: an app the user removed is remembered and left alone.
+set -uo pipefail
+
+LIST=/usr/share/oni-blue/flatpaks.list
+STATE=/var/lib/oni-blue/flatpaks-seen   # every app we've ever offered
+mkdir -p /var/lib/oni-blue
+touch "$STATE"
+
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+failed=0
+while IFS= read -r app; do
+  app="${app%%#*}"; app="${app//[[:space:]]/}"
+  [ -z "$app" ] && continue
+  grep -qxF "$app" "$STATE" && continue          # offered before: respect removals
+  if flatpak install --system --noninteractive --or-update flathub "$app"; then
+    echo "$app" >> "$STATE"
+  else
+    echo "Could not install $app (will retry)" >&2
+    failed=1
+  fi
+done < "$LIST"
+
+exit "$failed"

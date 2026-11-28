@@ -3,8 +3,4 @@
 name = "oni"
 password = "oni"
 groups = ["wheel"]
-
-[customizations.filesystem]
-[[customizations.filesystem]]
-mountpoint = "/"
-minsize = "30 GiB"
+# Disk size: the builder's default (30 GB). Size settings aren't supported for bootc qcow2 images.

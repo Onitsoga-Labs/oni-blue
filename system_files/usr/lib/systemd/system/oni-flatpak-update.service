@@ -1,0 +1,13 @@
+# Keeps every Flathub app up to date in the background. Apps update on their own,
+# no restart: an app picks up its update the next time it's opened.
+[Unit]
+Description=Update Flatpak apps
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/flatpak update --system --noninteractive -y
+ExecStartPost=-/usr/bin/flatpak uninstall --system --unused --noninteractive -y
+Nice=15
+IOSchedulingClass=idle

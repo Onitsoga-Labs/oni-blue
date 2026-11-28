@@ -8,7 +8,8 @@ background-opacity = 0.5
 background-blur = true
 
 # Font (shipped in the image)
-font-family = "JetBrainsMono Nerd Font"
+# Nerd Font icons come built into Ghostty, so plain JetBrains Mono is enough
+font-family = "JetBrains Mono"
 font-size = 13
 
 # Shell: fish in the terminal, bash stays the login shell

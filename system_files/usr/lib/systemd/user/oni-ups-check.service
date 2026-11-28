@@ -1,0 +1,14 @@
+# Offers to set up a UPS (battery backup) when one is plugged in. Asks once.
+[Unit]
+Description=Offer to set up a UPS
+PartOf=graphical-session.target
+After=graphical-session.target dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/sleep 10
+ExecStart=/usr/libexec/oni-blue/ups-check
+
+[Install]
+WantedBy=graphical-session.target

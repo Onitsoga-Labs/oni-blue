@@ -1,0 +1,14 @@
+{
+  "id": "titleBars",
+  "name": "Window title bars",
+  "description": "Show or hide the title bar for each open app.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "dash",
+  "capabilities": ["dash-tab"],
+  "component": "./TitleBarsTab.qml",
+  "icon": "web_asset",
+  "dash": {
+    "title": "Title bars"
+  }
+}

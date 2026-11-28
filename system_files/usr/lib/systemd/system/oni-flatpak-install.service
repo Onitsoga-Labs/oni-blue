@@ -1,0 +1,20 @@
+# Installs Oni Blue's desktop apps from Flathub (Mission Center, Steam, Celluloid...).
+# Runs at every boot but only installs apps it hasn't offered before, so it's quick.
+# Retries every 5 minutes if there's no internet yet.
+[Unit]
+Description=Install Oni Blue apps from Flathub
+Wants=network-online.target
+After=network-online.target oni-flatpak-tray.service
+
+[Service]
+# exec, not oneshot: a oneshot holds boot open until every download ends, and
+# the desktop (uwsm) waits for boot to finish. This runs alongside instead.
+Type=exec
+ExecStart=/usr/libexec/oni-blue/flatpak-install
+Restart=on-failure
+RestartSec=5min
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

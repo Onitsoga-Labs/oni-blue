@@ -1,0 +1,4 @@
+# CPU power draw for Mission Center (done ahead, so its "Additional Setup" isn't needed).
+# Readable by admin users (wheel) only, not everyone: the kernel locks energy_uj to root
+# because power readings can leak secrets to other users' programs (CVE-2020-8694).
+SUBSYSTEM=="powercap", KERNEL=="intel-rapl*", RUN+="/bin/sh -c 'chgrp wheel /sys%p/energy_uj && chmod g+r /sys%p/energy_uj'"

@@ -1,0 +1,20 @@
+# Optional apps offered by Oni Blue Extras (first login, and any time from the launcher).
+# All from Flathub, so they update on their own without a restart.
+# Format: edition|group|flatpak id|name|what it is
+#   edition: all, or dx (developer edition only)
+#   android:* entries set up Android (Waydroid) with oni-android instead of Flatpak.
+#   Apps marked "community package" are packaged by volunteers, not the app's makers.
+all|Games|com.valvesoftware.Steam|Steam|Games store and launcher (community package)
+all|Android|android:nogoogle|Aurora Store + F-Droid|Android apps, no Google account needed (recommended)
+all|Android|android:google|Google Play|Android apps from the real Play Store (you register with Google)
+all|Creative|org.gimp.GIMP|GIMP|Photo editing
+all|Creative|org.kde.krita|Krita|Digital painting and drawing
+all|Creative|org.inkscape.Inkscape|Inkscape|Vector art and logos
+all|Creative|org.blender.Blender|Blender|3D modeling and animation (community package)
+all|Creative|org.darktable.Darktable|darktable|RAW photo workflow (community package)
+all|Creative|org.kde.kdenlive|Kdenlive|Video editing
+all|Creative|org.audacityteam.Audacity|Audacity|Audio recording and editing (community package)
+all|Creative|com.obsproject.Studio|OBS Studio|Screen recording and streaming
+dx|Developer|md.obsidian.Obsidian|Obsidian|Notes and knowledge base
+dx|Developer|org.gnome.Boxes|Boxes|Simple virtual machines
+dx|Developer|org.virt_manager.virt-manager|Virtual Machine Manager|Advanced virtual machines

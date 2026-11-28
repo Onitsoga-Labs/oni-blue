@@ -1,0 +1,12 @@
+{
+  "id": "windowTransparency",
+  "name": "Window Transparency",
+  "description": "Toggle frosted opacity on app windows. Quickshell and Rofi stay blurred.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "widget",
+  "capabilities": ["dankbar-widget", "control-center"],
+  "component": "./WindowTransparencyWidget.qml",
+  "icon": "blur_on",
+  "permissions": ["settings_read", "settings_write"]
+}

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+HYPRCTL="${HYPRCTL:-hyprctl}"
+STAMP="${XDG_RUNTIME_DIR:-/tmp}/window-opacity-mode"
+mode="${1:-toggle}"
+
+current() {
+  local value
+  value="frosted"
+  if [[ -f "$STAMP" ]]; then
+    IFS= read -r value < "$STAMP" || value="frosted"
+  fi
+  printf '%s' "$value"
+}
+
+apply() {
+  local enable="$1"
+  local label="$2"
+  "$HYPRCTL" eval "hl.config({ decoration = { active_opacity = 0.75, inactive_opacity = 0.70, blur = { enabled = true } } }); session_solid_windows:set_enabled(${enable})"
+  printf '%s\n' "$label" > "$STAMP"
+  printf '%s\n' "$label"
+}
+
+case "$mode" in
+  solid) apply true solid ;;
+  frosted) apply false frosted ;;
+  status) current; printf '\n' ;;
+  toggle)
+    if [[ "$(current)" == solid ]]; then
+      apply false frosted
+    else
+      apply true solid
+    fi
+    ;;
+  *)
+    printf 'usage: toggle-window-opacity solid|frosted|toggle|status\n' >&2
+    exit 2
+    ;;
+esac
+

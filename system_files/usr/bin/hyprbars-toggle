@@ -1,0 +1,418 @@
+#!/usr/bin/env bash
+# Window title bars — Zenity settings.
+# First screen lists every window on screen. The choice is saved per app.
+# All-apps on/off and the button list are on that same screen.
+set -euo pipefail
+
+FILE="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprbars-user.txt"
+STYLE="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprbars-style.txt"
+BUTTONS="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprbars-buttons.txt"
+LOCK="${FILE}.lock"
+mkdir -p "$(dirname "$FILE")"
+touch "$FILE"
+exec 9>"$LOCK"
+flock 9
+
+ZENITY="${ZENITY:-zenity}"
+
+cell() {
+    printf '%s' "$1" | tr '\n|' '  ' | sed 's/&/+/g; s/</(/g; s/>/)/g'
+}
+
+mode_of() {
+    local class="$1" line
+    line=$(awk -F '\t' -v c="$class" '$1 == c && $1 !~ /^#/ { print $2; exit }' "$FILE")
+    case "$line" in
+        bar) printf 'On' ;;
+        nobar) printf 'Off' ;;
+        *) printf 'Built-in' ;;
+    esac
+}
+
+rex_class() {
+    printf '%s' "$1" | sed 's/[^A-Za-z0-9]/\\&/g' | sed 's/\\/\\\\/g'
+}
+
+rule_name() {
+    printf 'hyprbars-user-%s' "$(printf '%s' "$1" | sed 's/[^A-Za-z0-9]/_/g')"
+}
+
+apply_rule() {
+    local class="$1" mode="$2" flag re name
+    case "$mode" in
+        bar) flag=false ;;
+        nobar) flag=true ;;
+        *) return 1 ;;
+    esac
+    re=$(rex_class "$class")
+    name=$(rule_name "$class")
+    hyprctl eval 'hyprbars_user = hyprbars_user or {}; if hyprbars_user["'"$name"'"] then hyprbars_user["'"$name"'"]:set_enabled(false) end; hyprbars_user["'"$name"'"] = hl.window_rule({ name = "'"$name"'", match = { class = "^('"$re"')$" }, ["hyprbars:no_bar"] = '"$flag"' })' >/dev/null
+}
+
+drop_rule() {
+    local name
+    name=$(rule_name "$1")
+    hyprctl eval 'if hyprbars_user and hyprbars_user["'"$name"'"] then hyprbars_user["'"$name"'"]:set_enabled(false) end' >/dev/null || true
+}
+
+rewrite_class() {
+    local class="$1" mode="${2:-}" tmp
+    tmp=$(mktemp)
+    if ! grep -q '^#' "$FILE" 2>/dev/null; then
+        printf '%s\n' '# class<TAB>bar or nobar. Missing line = built-in list.' > "$tmp"
+    fi
+    awk -F '\t' -v c="$class" 'NF == 0 || $1 ~ /^#/ || $1 != c { print }' "$FILE" >> "$tmp"
+    if [[ -n "$mode" ]]; then
+        printf '%s\t%s\n' "$class" "$mode" >> "$tmp"
+    fi
+    mv "$tmp" "$FILE"
+}
+
+bars_enabled() {
+    local live
+    live=$(hyprctl getoption plugin:hyprbars:enabled -j 2>/dev/null | jq -r '.bool // true')
+    if [[ "$live" == "false" ]]; then
+        printf 'Off'
+    else
+        printf 'On'
+    fi
+}
+
+set_bars_enabled() {
+    local bit="$1" flag
+    if [[ "$bit" == "0" ]]; then
+        flag=false
+    else
+        flag=true
+        bit=1
+    fi
+    printf 'enabled=%s\n' "$bit" > "$STYLE"
+    hyprctl eval "hl.config({ plugin = { hyprbars = { enabled = $flag } } })" >/dev/null
+}
+
+# icon, action id, label
+button_catalog() {
+    cat <<'EOF'
+x	close	Close
+O	maximize	Maximize
+F	fullscreen	Fullscreen
+~	float	Float
+EOF
+}
+
+load_buttons() {
+    BUTTON_ICONS=()
+    BUTTON_IDS=()
+    BUTTON_LABELS=()
+    local src icon id label
+    if [[ -s "$BUTTONS" ]]; then
+        src="$BUTTONS"
+    else
+        src=""
+    fi
+    if [[ -n "$src" ]]; then
+        while IFS=$'\t' read -r icon id; do
+            [[ -z "$icon" || "$icon" == \#* ]] && continue
+            label=$(button_catalog | awk -F '\t' -v i="$id" '$2 == i { print $3; exit }')
+            [[ -n "$label" ]] || label="$id"
+            BUTTON_ICONS+=("$icon")
+            BUTTON_IDS+=("$id")
+            BUTTON_LABELS+=("$label")
+        done < "$src"
+    else
+        BUTTON_ICONS=(x O)
+        BUTTON_IDS=(close maximize)
+        BUTTON_LABELS=(Close Maximize)
+    fi
+}
+
+save_buttons() {
+    local tmp i
+    tmp=$(mktemp)
+    printf '%s\n' '# icon<TAB>action. Shows after the next login.' > "$tmp"
+    for i in "${!BUTTON_IDS[@]}"; do
+        printf '%s\t%s\n' "${BUTTON_ICONS[$i]}" "${BUTTON_IDS[$i]}" >> "$tmp"
+    done
+    mv "$tmp" "$BUTTONS"
+}
+
+# One JSON document for the shell page. Same files the Zenity screens write.
+emit_json() {
+    local global=on modes btn_json wins
+    [[ "$(bars_enabled)" == "Off" ]] && global=off
+    load_buttons
+    if [[ ${#BUTTON_IDS[@]} -eq 0 ]]; then
+        btn_json='[]'
+    else
+        btn_json=$(
+            for i in "${!BUTTON_IDS[@]}"; do
+                jq -nc \
+                    --arg id "${BUTTON_IDS[$i]}" \
+                    --arg label "${BUTTON_LABELS[$i]}" \
+                    --arg icon "${BUTTON_ICONS[$i]}" \
+                    '{id:$id,label:$label,icon:$icon}'
+            done | jq -s .
+        )
+    fi
+    modes=$(awk -F '\t' 'NF >= 2 && $1 !~ /^#/ { printf "%s\t%s\n", $1, $2 }' "$FILE" | jq -Rsc '
+        split("\n") | map(select(length > 0) | split("\t") | {(.[0]): .[1]}) | add // {}
+    ')
+    wins=$(hyprctl clients -j | jq -c '
+        [sort_by(.focusHistoryID) | .[] | select(.class != null and .class != "")]
+        | reduce .[] as $w ([];
+            if any(.[]; .class == $w.class)
+            then map(if .class == $w.class then .count += 1 else . end)
+            else . + [{class: $w.class, title: ($w.title // $w.class), count: 1}]
+            end)
+    ')
+    jq -nc \
+        --arg global "$global" \
+        --argjson buttons "$btn_json" \
+        --argjson modes "$modes" \
+        --argjson windows "$wins" \
+        '{
+            global: $global,
+            buttons: $buttons,
+            windows: ($windows | map(. + {
+                mode: (if $modes[.class] == "bar" or $modes[.class] == "nobar" then $modes[.class] else "builtin" end)
+            }))
+        }'
+}
+
+set_one() {
+    local class="$1" mode="$2"
+    [[ -n "$class" ]] || return 2
+    case "$mode" in
+        bar|nobar)
+            rewrite_class "$class" "$mode"
+            apply_rule "$class" "$mode"
+            ;;
+        builtin)
+            rewrite_class "$class"
+            drop_rule "$class"
+            ;;
+        *) return 2 ;;
+    esac
+}
+
+button_add() {
+    local id="$1" icon label i
+    case "$id" in
+        close|maximize|fullscreen|float) ;;
+        *) return 2 ;;
+    esac
+    load_buttons
+    for i in "${!BUTTON_IDS[@]}"; do
+        [[ "${BUTTON_IDS[$i]}" == "$id" ]] && return 0
+    done
+    icon=$(button_catalog | awk -F '\t' -v i="$id" '$2 == i { print $1; exit }')
+    label=$(button_catalog | awk -F '\t' -v i="$id" '$2 == i { print $3; exit }')
+    BUTTON_ICONS+=("$icon")
+    BUTTON_IDS+=("$id")
+    BUTTON_LABELS+=("$label")
+    save_buttons
+}
+
+button_remove() {
+    local id="$1" i
+    local -a ni=() nd=() nl=()
+    [[ -n "$id" ]] || return 2
+    load_buttons
+    for i in "${!BUTTON_IDS[@]}"; do
+        [[ "${BUTTON_IDS[$i]}" == "$id" ]] && continue
+        ni+=("${BUTTON_ICONS[$i]}")
+        nd+=("${BUTTON_IDS[$i]}")
+        nl+=("${BUTTON_LABELS[$i]}")
+    done
+    BUTTON_ICONS=()
+    BUTTON_IDS=()
+    BUTTON_LABELS=()
+    if [[ ${#nd[@]} -gt 0 ]]; then
+        BUTTON_ICONS=("${ni[@]}")
+        BUTTON_IDS=("${nd[@]}")
+        BUTTON_LABELS=("${nl[@]}")
+    fi
+    save_buttons
+}
+
+case "${1:-}" in
+    json)
+        emit_json
+        exit 0
+        ;;
+    set)
+        set_one "${2:-}" "${3:-}"
+        emit_json
+        exit 0
+        ;;
+    global)
+        case "${2:-}" in
+            on) set_bars_enabled 1 ;;
+            off) set_bars_enabled 0 ;;
+            *) exit 2 ;;
+        esac
+        emit_json
+        exit 0
+        ;;
+    button-add)
+        button_add "${2:-}"
+        emit_json
+        exit 0
+        ;;
+    button-remove)
+        button_remove "${2:-}"
+        emit_json
+        exit 0
+        ;;
+esac
+
+ask_window() {
+    local class="$1" title="$2" choice
+    choice=$("$ZENITY" --list \
+        --title="Title bar" \
+        --text="$(cell "$title") ($class). This is saved for every window of that app. Reopen it to see the change." \
+        --column=Choice \
+        --width=480 --height=280 \
+        --ok-label="Save" \
+        "Show title bar" \
+        "Hide title bar" \
+        "Use built-in") || return 0
+    case "$choice" in
+        "Show title bar")
+            rewrite_class "$class" bar
+            apply_rule "$class" bar
+            ;;
+        "Hide title bar")
+            rewrite_class "$class" nobar
+            apply_rule "$class" nobar
+            ;;
+        "Use built-in")
+            rewrite_class "$class"
+            drop_rule "$class"
+            ;;
+    esac
+}
+
+ask_global() {
+    local choice
+    choice=$("$ZENITY" --list \
+        --title="All title bars" \
+        --text="Turn title bars on or off for the whole desktop. Apps you set one by one stay as you set them." \
+        --column=Choice \
+        --width=460 --height=240 \
+        --ok-label="Save" \
+        "On" \
+        "Off") || return 0
+    case "$choice" in
+        On) set_bars_enabled 1 ;;
+        Off) set_bars_enabled 0 ;;
+    esac
+}
+
+edit_buttons() {
+    load_buttons
+    local -a args=() choice icon id label i keep
+    while true; do
+        args=()
+        if [[ ${#BUTTON_IDS[@]} -eq 0 ]]; then
+            args+=("::add" "Add a button" "")
+        else
+            for i in "${!BUTTON_IDS[@]}"; do
+                args+=("${BUTTON_IDS[$i]}" "$(cell "${BUTTON_LABELS[$i]}")" "$(cell "${BUTTON_ICONS[$i]}")")
+            done
+            args+=("::add" "Add a button" "")
+        fi
+        choice=$("$ZENITY" --list \
+            --title="Title bar buttons" \
+            --text="Close, maximize, fullscreen, and float. A new set shows up the next time you log in. Hyprland can only add buttons, not replace them, until then." \
+            --column=id --column=Button --column=Icon \
+            --hide-column=1 --print-column=1 \
+            --width=480 --height=360 \
+            --ok-label="Choose" \
+            "${args[@]}") || return 0
+        [[ -n "$choice" ]] || return 0
+        if [[ "$choice" == "::add" ]]; then
+            id=$("$ZENITY" --list \
+                --title="Add a button" \
+                --text="Pick an action." \
+                --column=id --column=Action \
+                --hide-column=1 --print-column=1 \
+                --width=360 --height=320 \
+                --ok-label="Add" \
+                close Close \
+                maximize Maximize \
+                fullscreen Fullscreen \
+                float Float) || continue
+            [[ -n "$id" ]] || continue
+            keep=0
+            for i in "${!BUTTON_IDS[@]}"; do
+                [[ "${BUTTON_IDS[$i]}" == "$id" ]] && keep=1
+            done
+            if [[ "$keep" == 1 ]]; then
+                "$ZENITY" --info --title="Title bar buttons" --text="That button is already in the list." --width=360 || true
+                continue
+            fi
+            icon=$(button_catalog | awk -F '\t' -v i="$id" '$2 == i { print $1; exit }')
+            label=$(button_catalog | awk -F '\t' -v i="$id" '$2 == i { print $3; exit }')
+            BUTTON_ICONS+=("$icon")
+            BUTTON_IDS+=("$id")
+            BUTTON_LABELS+=("$label")
+            save_buttons
+        else
+            local -a ni=() nd=() nl=()
+            for i in "${!BUTTON_IDS[@]}"; do
+                [[ "${BUTTON_IDS[$i]}" == "$choice" ]] && continue
+                ni+=("${BUTTON_ICONS[$i]}")
+                nd+=("${BUTTON_IDS[$i]}")
+                nl+=("${BUTTON_LABELS[$i]}")
+            done
+            BUTTON_ICONS=()
+            BUTTON_IDS=()
+            BUTTON_LABELS=()
+            if [[ ${#nd[@]} -gt 0 ]]; then
+                BUTTON_ICONS=("${ni[@]}")
+                BUTTON_IDS=("${nd[@]}")
+                BUTTON_LABELS=("${nl[@]}")
+            fi
+            save_buttons
+        fi
+    done
+}
+
+while true; do
+    args=()
+    while IFS=$'\t' read -r class title; do
+        [[ -z "$class" ]] && continue
+        args+=("$class" "$(cell "$title")  ·  $(cell "$class")" "$(mode_of "$class")")
+    done < <(hyprctl clients -j | jq -r '
+        sort_by(.focusHistoryID) | .[] |
+        select(.class != null and .class != "") |
+        [.class, (.title // .class)] | @tsv
+    ')
+    args+=("::global" "All title bars" "$(bars_enabled)")
+    args+=("::buttons" "Buttons" "Close, maximize, …")
+
+    if [[ ${#args[@]} -eq 0 ]]; then
+        "$ZENITY" --info --title="Window title bars" --text="No windows are open." --width=360 || true
+        exit 0
+    fi
+
+    choice=$("$ZENITY" --list \
+        --title="Window title bars" \
+        --text="Every window on screen is listed. Pick one to turn its title bar on or off. That choice is saved for the app." \
+        --column=id --column=Window --column="Title bar" \
+        --hide-column=1 --print-column=1 \
+        --width=720 --height=520 \
+        --ok-label="Change" \
+        "${args[@]}") || exit 0
+    [[ -n "$choice" ]] || exit 0
+
+    case "$choice" in
+        ::global) ask_global ;;
+        ::buttons) edit_buttons ;;
+        *)
+            title=$(hyprctl clients -j | jq -r --arg c "$choice" '[.[] | select(.class == $c) | .title][0] // $c')
+            ask_window "$choice" "$title"
+            ;;
+    esac
+done

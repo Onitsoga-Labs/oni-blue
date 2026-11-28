@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Android App
+Comment=Install an .apk file into Android (Waydroid)
+Icon=waydroid
+Exec=sh -c 'waydroid app install "$1" && notify-send "Android app installed" "Find it in the launcher."' sh %f
+MimeType=application/vnd.android.package-archive;
+NoDisplay=true
+Terminal=false

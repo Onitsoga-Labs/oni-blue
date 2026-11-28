@@ -1,0 +1,18 @@
+# Tray icons for Flatpak apps.
+# DMS shows tray icons through the StatusNotifier protocol. Flatpak's sandbox blocks
+# that by default, so tray icons silently never appear. This allows it for all
+# Flatpak apps, and turns on Signal's tray icon (off by default on Linux).
+# Runs at every boot (it's quick and idempotent) so new installs are covered too.
+[Unit]
+Description=Let Flatpak apps show tray icons in DMS
+After=local-fs.target
+ConditionPathExists=/usr/bin/flatpak
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/flatpak override --talk-name=org.kde.StatusNotifierWatcher --talk-name=org.freedesktop.StatusNotifierWatcher --talk-name=com.canonical.AppMenu.Registrar
+ExecStart=/usr/bin/flatpak override --env=SIGNAL_USE_TRAY_ICON=1 org.signal.Signal
+
+[Install]
+WantedBy=multi-user.target

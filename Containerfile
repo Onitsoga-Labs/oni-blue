@@ -1,18 +1,27 @@
-# Oni Blue: Universal Blue custom image, Hyprland + Dux Modular Shell
-ARG BASE_IMAGE=ghcr.io/ublue-os/base-main
-ARG FEDORA_VERSION=43
+# Oni Blue DX: VM test prototype.
+# Fedora Silverblue (GNOME, x86 + ARM) + Hyprland + Dux Modular Shell (DMS).
+# The real build moves to BlueBuild with the Bluefin layers; this is for VM testing.
+ARG FEDORA_VERSION=45
 
 # Build scripts live in a scratch stage so they never land in the final image
 FROM scratch AS ctx
 COPY build_files /
 
-FROM ${BASE_IMAGE}:${FEDORA_VERSION}
+# Throwaway stage: compile the hyprbars title-bar plugin (no Fedora package exists)
+FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS hyprbars
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache/libdnf5 \
+    /ctx/build-hyprbars.sh
+
+FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}
 
 COPY system_files/ /
+COPY --from=hyprbars /out/libhyprbars.so /usr/lib64/hyprland/plugins/libhyprbars.so
+COPY --from=hyprbars /out/hyprland-version /usr/lib64/hyprland/plugins/hyprbars.built-for
+COPY --from=hyprbars /out/LICENSE /usr/share/licenses/hyprbars/LICENSE
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
-    --mount=type=cache,dst=/var/cache \
-    --mount=type=cache,dst=/var/log \
+    --mount=type=cache,dst=/var/cache/libdnf5 \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build.sh
 

@@ -12,6 +12,28 @@ gorgeous **Hyprland** desktop powered by **[Dux Modular Shell](https://github.co
 
 ---
 
+## What we stand for
+
+Every decision in this project is checked against nine principles:
+
+1. **Easy to use. It just works.** Things work out of the box, without a terminal or a
+   wiki. Photos, videos, PDFs and documents show previews everywhere you'd expect.
+2. **Easy coming from Windows.** Familiar shortcuts, familiar ways of doing things.
+3. **Super stable.** Updates can't break your computer, and problems fix themselves.
+4. **Fast and light.** Fast to install, fast to boot, fast to use. Low memory use,
+   especially right after login with nothing open, so your apps get the RAM.
+5. **Secure.** Signed updates, fast security patches, safe defaults.
+6. **AI-forward.** AI is built into the desktop, works with the AI you choose, and only
+   uses memory while you're using it.
+7. **Modern.** Current tech, not legacy: Wayland, the latest Fedora, today's best
+   tools. Apps that stop being maintained get replaced.
+8. **Beautiful.** It looks good from the first boot: frosted glass, one theme across every
+   app, and our own wallpapers and fonts. Details matter.
+9. **Calm.** Quiet by default. Few pop-ups, no nagging and no clutter. It asks once, only
+   when it must, then gets out of your way.
+
+---
+
 ## Editions
 
 Two editions, built from this one repo. Same desktop, same safety, same updates.
@@ -23,7 +45,7 @@ Two editions, built from this one repo. Same desktop, same safety, same updates.
 
 **Both editions** include all the everyday essentials: archive tools (zip, 7z, rar),
 USB writer, image viewer, video player, calculator, disk tools, task manager, Steam,
-Trayscale, the app stores and the AI tools menu.
+the app stores and the AI tools menu. Tailscale is an add-on (`ujust install-tailscale`).
 
 **DX adds:** Docker, Podman, VS Code, devcontainers, virtual machines and developer
 command-line tools. "DX" stands for *Developer Experience*.
@@ -96,6 +118,15 @@ Hyprland is solid, we trim GNOME pieces a few at a time.
 tested for ARM from day one. Real hardware support on Snapdragon laptops is still
 model by model in Linux (GPU, battery, webcam, sleep), so laptops get supported as
 that matures.
+
+**About Macs (Apple M chips):** planned for M1 and M2 Macs once the core is stable, as
+separate images for both editions: `oni-blue-dx-asahi` (DX, first) and `oni-blue-asahi`.
+Each is our ARM image with the Asahi Linux kernel and
+graphics drivers, built on Fedora Asahi Remix (Fedora, like us). M3 and M4 support in
+Asahi is still early. Macs install from inside macOS with Asahi's installer, so the
+install path needs work first. Macs use a different memory page size than PCs, so a few
+things differ there: x86 apps and Steam run through a translation layer, and Android
+apps (Waydroid) don't work.
 
 ### 2. Desktop: Hyprland + Dux Modular Shell
 
@@ -180,7 +211,7 @@ Updates come in two kinds:
 | Kind | What's in it | How it updates |
 |---|---|---|
 | **The OS** (image) | Kernel, drivers, Hyprland, DMS, Ghostty, system services | Downloaded in the background, applied on your next restart. Safe to roll back |
-| **Your apps** | Helium, AI tools, editors, every Flatpak app (Steam, Trayscale, QDirStat...), Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
+| **Your apps** | Helium, AI tools, editors, every Flatpak app (Steam, QDirStat...), Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
 
 **Where each app comes from:**
 
@@ -189,7 +220,7 @@ Updates come in two kinds:
 | Helium browser | Homebrew (official `helium-browser` package) | Bluefin's updater, automatically |
 | Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Aider | Homebrew | Bluefin's updater, automatically |
 | Cursor, Antigravity, Kiro | Homebrew | Bluefin's updater, automatically |
-| Steam, Trayscale, QDirStat, Celluloid, Zed... | Flathub | Bluefin's updater, automatically |
+| Steam, QDirStat, Celluloid, Zed... | Flathub | Bluefin's updater, automatically |
 | Claude Desktop | Anthropic's signed package | Our daily updater, automatically |
 
 When a running app was updated (for example Helium), a notification says
@@ -207,6 +238,45 @@ within hours, without ever restarting your computer.
 - **Minimal first-boot downloads.** Only a couple of small Flatpaks, in the background.
 
 The trade-off: the ISO is several GB. That only affects the download, not the install.
+
+### 7. Self-protection: classic Linux problems, prevented
+
+Some classic problems simply can't happen on an image-based system. The rest we guard
+against on purpose.
+
+**Already impossible by design:**
+
+| Classic problem | Why it can't happen here |
+|---|---|
+| An update breaks halfway and the PC won't boot | The new version is prepared on the side and switched in all at once. The old one stays |
+| The boot partition fills up with old kernels | Only the current and previous versions are kept, always |
+| A bad driver or update ruins the system | Pick the previous version in the boot menu |
+| Accidentally deleting system files | The system part is read-only |
+
+**Disk full: four layers of protection**
+
+1. **Emergency reserve.** A few GB of space is set aside in a placeholder file. If the
+   disk gets critically full, it's released automatically, so the computer can still
+   boot, log in and clean up.
+2. **Early warnings.** A notification at 85%, 90% and 95% full, with a "Free up space"
+   button that shows what's big (Disk Usage Analyzer / QDirStat) and offers safe cleanups.
+3. **Automatic housekeeping.** Capped system logs, capped crash reports, old trash
+   emptied after 30 days, and unused Flatpak runtimes, Homebrew downloads and container
+   images (DX) cleaned up on a schedule.
+4. **Updates check first.** An update is only downloaded if there's room for it, so a
+   nearly full disk never leaves a half-prepared update.
+
+**More guards:**
+
+| Classic problem | Guard |
+|---|---|
+| New version boots but is broken | Health checks after boot. If they fail a few times, the PC rolls back to the previous version by itself |
+| System freezes when RAM runs out | Fedora's memory guard (systemd-oomd) closes the runaway app instead, plus compressed RAM swap (zram) |
+| Filesystem slowly degrades | Monthly filesystem checkup (Btrfs scrub) runs in the background |
+| Dying drive goes unnoticed | Disk health monitoring (SMART) warns you early |
+| Power cut during an update | Updates are atomic: you boot either the old or the new version, never a mix. A UPS is supported out of the box |
+| Clock wrong when dual-booting with Windows | Handled by the installer's dual-boot option |
+| "One command fixes it" | `ujust clean-system` and `ujust check-health` |
 
 ---
 
@@ -234,21 +304,18 @@ For development: build the image and boot it in a VM before anyone gets it.
 On NixOS, add `virtualisation.podman.enable = true;` to your config and rebuild.
 
 ```bash
-scripts/build.sh
+scripts/test-vm.sh
 ```
 
-```bash
-scripts/make-disk.sh
-```
+That one command builds the image, turns it into a VM disk
+(`output/qcow2/disk.qcow2`), and boots it. It asks for your password once. To boot the
+last disk again without rebuilding, run `scripts/test-vm.sh --boot`.
 
-```bash
-scripts/run-vm.sh
-```
+Test login: `oni` / `oni`. This throwaway account exists only in the test disk, never
+in real installs. At the login screen, pick the **Hyprland (uwsm-managed)** session.
 
-1. `build.sh` builds the image.
-2. `make-disk.sh` turns it into a VM disk (`output/qcow2/disk.qcow2`).
-3. `run-vm.sh` boots it. Test login: `oni` / `oni`. This throwaway account exists
-   only in the test disk, never in real installs.
+The steps also run on their own: `scripts/build.sh`, `scripts/make-disk.sh`,
+`scripts/run-vm.sh`.
 
 ---
 
@@ -278,6 +345,8 @@ scripts/run-vm.sh
 - [ ] Full polish: themes, keybindings, wallpapers, first-run
 - [ ] Trim GNOME
 - [ ] Second edition: Oni Blue (no developer tools)
+- [ ] Android apps menu (Waydroid, Aurora Store, optional Google Play)
+- [ ] Apple M1/M2 Macs via Asahi Linux, both editions (`oni-blue-dx-asahi`, `oni-blue-asahi`)
 
 ---
 

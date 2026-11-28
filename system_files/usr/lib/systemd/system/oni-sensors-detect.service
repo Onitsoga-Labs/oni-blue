@@ -1,0 +1,14 @@
+# Finds this computer's fan and temperature sensors once, on first boot, so Mission
+# Center and DMS show them without any setup. Re-run any time: sudo sensors-detect --auto
+[Unit]
+Description=Detect fan and temperature sensors (first boot)
+ConditionPathExists=!/var/lib/oni-blue/sensors-detected
+Before=lm_sensors.service
+
+[Service]
+Type=oneshot
+# Takes a few seconds. lm_sensors.service runs right after and loads what it found.
+ExecStart=/bin/sh -c 'sensors-detect --auto >/var/log/oni-sensors-detect.log 2>&1; mkdir -p /var/lib/oni-blue && touch /var/lib/oni-blue/sensors-detected'
+
+[Install]
+WantedBy=multi-user.target

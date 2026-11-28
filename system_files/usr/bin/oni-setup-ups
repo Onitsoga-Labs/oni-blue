@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Set up a USB UPS (battery backup) and show it in the DMS bar.
+#   oni-setup-ups          find the UPS, turn on its service, show the bar widget
+#   oni-setup-ups --off    turn the UPS service off and hide the widget
+set -euo pipefail
+
+SETTINGS="$HOME/.config/dms/settings.json"
+
+widget() {   # widget true|false: show or hide the UPS widget in the bar
+  [ -f "$SETTINGS" ] || return 0
+  local tmp; tmp="$(mktemp "$SETTINGS.XXXXXX")"
+  if jq --argjson on "$1" '(.barConfigs[]?.rightWidgets[]? | objects | select(.id=="dankUpsMonitor") | .enabled) = $on' \
+       "$SETTINGS" > "$tmp" && jq empty "$tmp"; then
+    mv "$tmp" "$SETTINGS"
+  else
+    rm -f "$tmp"; echo "Could not update $SETTINGS" >&2; return 1
+  fi
+}
+
+system_on() {   # runs as root
+  local found
+  found="$(nut-scanner -U -q 2>/dev/null | sed -n '/^\[/,$p')"
+  if [ -z "$found" ]; then
+    echo "No USB UPS found. Check that its USB cable is plugged in, then try again." >&2
+    exit 2
+  fi
+  # Keep only the first UPS and call it "ups" (the bar widget reads ups@localhost)
+  found="$(printf '%s\n' "$found" | awk 'NR==1{print "[ups]"; next} /^\[/{exit} {print}')"
+  install -d -m 0750 -g nut /etc/ups
+  if [ -f /etc/ups/ups.conf ] && [ ! -e /etc/ups/ups.conf.before-oni ]; then
+    cp -p /etc/ups/ups.conf /etc/ups/ups.conf.before-oni
+  fi
+  printf '# Written by oni-setup-ups\n%s\n' "$found" > /etc/ups/ups.conf
+  echo "MODE=standalone" > /etc/ups/nut.conf
+  local pass; pass="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')"
+  umask 027
+  printf '[upsmon]\n  password = %s\n  upsmon primary\n' "$pass" > /etc/ups/upsd.users
+  {
+    echo "# Written by oni-setup-ups. Shuts the computer down safely when the battery runs low."
+    echo "MONITOR ups@localhost 1 upsmon $pass primary"
+    echo "SHUTDOWNCMD \"/usr/bin/systemctl poweroff\""
+  } > /etc/ups/upsmon.conf
+  chgrp nut /etc/ups/ups.conf /etc/ups/upsd.users /etc/ups/upsmon.conf
+  systemctl enable --now nut-driver-enumerator.service nut-server.service nut-monitor.service
+  systemctl restart nut-driver-enumerator.service nut-server.service nut-monitor.service
+}
+
+system_off() {   # runs as root
+  systemctl disable --now nut-monitor.service nut-server.service nut-driver-enumerator.service || true
+}
+
+case "${1:-}" in
+  --system-on)  system_on ;;
+  --system-off) system_off ;;
+  --off)
+    pkexec "$0" --system-off
+    widget false
+    echo "UPS monitoring is off." ;;
+  "")
+    pkexec "$0" --system-on
+    widget true
+    mkdir -p "$HOME/.local/state/oni-blue" && touch "$HOME/.local/state/oni-blue/ups-asked"
+    echo "UPS is set up. It shows in the bar, and the computer shuts down safely on low battery." ;;
+  *) echo "Usage: oni-setup-ups [--off]" >&2; exit 1 ;;
+esac

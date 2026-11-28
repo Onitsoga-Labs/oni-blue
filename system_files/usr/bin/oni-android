@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# Android apps on Oni Blue (Waydroid: a real Android in a sealed-off container).
+# Off until you choose it. It only uses memory while an Android app is open.
+#   oni-android setup nogoogle   Aurora Store (Play Store apps, no Google account) + F-Droid
+#   oni-android setup google     Google Play (downloaded from Waydroid's own servers)
+#   oni-android remove           remove Android and everything in it
+#   oni-android status           print: none, nogoogle or google
+# Google Play isn't shipped in Oni Blue: Google licenses it only to certified devices.
+# Waydroid's servers provide it, and you register this "device" with Google yourself.
+set -euo pipefail
+
+MODE_FILE=/var/lib/oni-blue/android-mode
+APKS="$HOME/.local/share/oni-blue/android"
+title="Android apps"
+
+say()  { notify-send --app-name="Oni Blue" "$title" "$1" || true; }
+fail() { zenity --error --title="$title" --width=520 --text="$1" 2>/dev/null || echo "$1" >&2; exit 1; }
+
+status() { cat "$MODE_FILE" 2>/dev/null || echo none; }
+
+# --- root part (run through pkexec) ---------------------------------------
+root_init() {   # root_init nogoogle|google
+  local args=()
+  [ "$1" = google ] && args=(-s GAPPS)
+  waydroid init -f "${args[@]}"
+  systemctl enable --now waydroid-container.service
+  mkdir -p "${MODE_FILE%/*}"; echo "$1" > "$MODE_FILE"
+}
+root_remove() {
+  systemctl disable --now waydroid-container.service || true
+  rm -rf /var/lib/waydroid "$MODE_FILE"
+}
+root_android_id() {   # Google Services ID, needed for Google's registration page
+  local id
+  for _ in $(seq 1 30); do   # Google services need a moment after the first start
+    id="$(waydroid shell -- sh -c "sqlite3 /data/data/com.google.android.gsf/databases/gservices.db \"select value from main where name = 'android_id';\"" 2>/dev/null | tr -dc '0-9')"
+    [ -n "$id" ] && { echo "$id"; return 0; }
+    sleep 4
+  done
+  return 1
+}
+
+# --- user part -------------------------------------------------------------
+start_session() {
+  waydroid session start >/dev/null 2>&1 &
+  for _ in $(seq 1 90); do
+    waydroid status 2>/dev/null | grep -q 'Session:.*RUNNING' && return 0
+    sleep 2
+  done
+  return 1
+}
+
+fdroid_apk() {   # fdroid_apk <package> <out-file>: latest suggested build from f-droid.org
+  local code
+  code="$(curl -fsSL "https://f-droid.org/api/v1/packages/$1" | jq -r .suggestedVersionCode)"
+  curl -fsSL -o "$2" "https://f-droid.org/repo/${1}_${code}.apk"
+}
+
+setup() {   # setup nogoogle|google
+  local mode="$1"
+  [ "$(status)" = "$mode" ] && { say "Already set up."; return 0; }
+  [ "$(status)" != none ] && pkexec "$0" --root-remove
+  echo "# Downloading Android (about 1 GB, a few minutes)..."
+  pkexec "$0" --root-init "$mode" || fail "Android couldn't be set up. Check your internet and try again."
+
+  echo "# Starting Android..."
+  start_session || fail "Android was installed but didn't start. Try opening an Android app from the launcher."
+
+  mkdir -p "$APKS"
+  echo "# Adding F-Droid..."
+  curl -fsSL -o "$APKS/F-Droid.apk" https://f-droid.org/F-Droid.apk && waydroid app install "$APKS/F-Droid.apk" || true
+  if [ "$mode" = nogoogle ]; then
+    echo "# Adding Aurora Store..."
+    fdroid_apk com.aurora.store "$APKS/AuroraStore.apk" && waydroid app install "$APKS/AuroraStore.apk" || true
+    say "Ready. Open Aurora Store from the launcher to get Play Store apps without a Google account."
+  else
+    google_register
+  fi
+}
+
+google_register() {
+  local id
+  id="$(pkexec "$0" --root-android-id 2>/dev/null || true)"
+  if [ -z "$id" ]; then
+    zenity --info --title="$title" --width=560 --text="Google Play is installed. One step left: register this device with Google.\n\nRun <b>oni-android register</b> in a terminal in a minute, once Android has finished starting." || true
+    return 0
+  fi
+  printf '%s' "$id" | wl-copy
+  zenity --info --title="$title" --width=560 --text="Google Play needs one last step, on Google's own page:\n\n1. Your device ID <b>$id</b> is copied.\n2. Paste it on the page that opens and press Register.\n3. Wait a few minutes, then open Play Store and sign in." || true
+  xdg-open "https://www.google.com/android/uncertified" || true
+}
+
+remove() {
+  waydroid session stop >/dev/null 2>&1 || true
+  pkexec "$0" --root-remove
+  rm -rf "$HOME/.local/share/waydroid" "$APKS"
+  # Drop the per-app launchers Waydroid made
+  rm -f "$HOME"/.local/share/applications/waydroid.*.desktop
+  say "Android removed."
+}
+
+case "${1:-}" in
+  --root-init)       root_init "$2" ;;
+  --root-remove)     root_remove ;;
+  --root-android-id) root_android_id ;;
+  setup)
+    case "${2:-}" in nogoogle|google) ;; *) echo "Usage: oni-android setup nogoogle|google" >&2; exit 1 ;; esac
+    setup "$2" ;;
+  register) google_register ;;
+  remove)   remove ;;
+  status)   status ;;
+  *) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

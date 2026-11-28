@@ -1,21 +1,200 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+COPRS=(
+  nett00n/hyprland   # Hyprland, uwsm, hyprland-plugins (not in official Fedora repos)
+  duxlabs/dms        # Dux Modular Shell (DMS)
+  duxlabs/dux-repo   # Quickshell >= 0.3, Ghostty, Dux Files, matugen
+)
+
 # --- Repos -------------------------------------------------------------
-dnf5 -y install dnf5-plugins
-dnf5 -y copr enable duxlabs/dms           # Dux Modular Shell (DMS)
-dnf5 -y copr enable duxlabs/dux-repo      # Quickshell >= 0.3 and other DMS deps
-dnf5 -y copr enable nett00n/hyprland      # Hyprland (not in official Fedora repos)
+for c in "${COPRS[@]}"; do dnf5 -y copr enable "$c"; done
 
 # --- Packages ----------------------------------------------------------
 mapfile -t PKGS < <(grep -vE '^\s*(#|$)' /ctx/packages.txt)
 dnf5 -y install "${PKGS[@]}"
 
-# --- Cleanup: keep COPRs disabled in the shipped image -----------------
-for c in duxlabs/dms duxlabs/dux-repo nett00n/hyprland; do
-  dnf5 -y copr disable "$c" || true
-done
-dnf5 clean all
+# --- Cursor not packaged in Fedora (fetched from the upstream release) ---
+# (No Nerd Font download: Ghostty has JetBrains Mono and Nerd Font icons built in,
+#  and Fedora's jetbrains-mono-fonts covers other apps. Saves 233 MB.)
+mkdir -p /usr/share/icons
+curl -fsSL https://github.com/ful1e5/Bibata_Cursor/releases/latest/download/Bibata-Modern-Classic.tar.xz \
+  | tar -xJ -C /usr/share/icons
 
-# --- Services ----------------------------------------------------------
-systemctl enable podman.socket
+# --- DMS default fonts not packaged in Fedora (Google Fonts, SIL OFL 1.1) ---
+GF=https://raw.githubusercontent.com/google/fonts/main/ofl
+FD=/usr/share/fonts/oni-blue
+mkdir -p "$FD" /usr/share/licenses/oni-blue-fonts
+curl -fsSL -o "$FD/GoogleSansFlex.ttf" "$GF/googlesansflex/GoogleSansFlex%5BROND,opsz,slnt,wdth,wght%5D.ttf"
+curl -fsSL -o "$FD/DMSerifDisplay-Regular.ttf" "$GF/dmserifdisplay/DMSerifDisplay-Regular.ttf"
+curl -fsSL -o "$FD/DMSerifDisplay-Italic.ttf" "$GF/dmserifdisplay/DMSerifDisplay-Italic.ttf"
+curl -fsSL -o /usr/share/licenses/oni-blue-fonts/GoogleSansFlex-OFL.txt "$GF/googlesansflex/OFL.txt"
+curl -fsSL -o /usr/share/licenses/oni-blue-fonts/DMSerifDisplay-OFL.txt "$GF/dmserifdisplay/OFL.txt"
+fc-cache -f "$FD"
+
+# --- Starship prompt (official signed release; Fedora doesn't package it) ---
+SS_ARCH="$(uname -m)-unknown-linux-musl"
+SS_URL="https://github.com/starship/starship/releases/latest/download/starship-${SS_ARCH}.tar.gz"
+SS_DIR="$(mktemp -d)"
+curl -fsSL -o "$SS_DIR/s.tar.gz" "$SS_URL"
+curl -fsSL -o "$SS_DIR/s.sha256" "$SS_URL.sha256"
+echo "$(tr -d '[:space:]' < "$SS_DIR/s.sha256")  $SS_DIR/s.tar.gz" | sha256sum -c -
+tar -xzf "$SS_DIR/s.tar.gz" -C /usr/bin starship
+chmod 0755 /usr/bin/starship
+rm -rf "$SS_DIR"
+
+# --- Ghostty cursor trail shader (sahaj-b/ghostty-cursor-shaders, MIT) ---
+mkdir -p /usr/share/oni-blue/ghostty/shaders
+curl -fsSL -o /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl \
+  https://raw.githubusercontent.com/sahaj-b/ghostty-cursor-shaders/main/ghostty/cursor_tail.glsl
+
+# --- Branding: show "Oni Blue DX" instead of Fedora ------------------------
+# ID stays "fedora" (ID_LIKE too) so tools that check the distro (toolbox, dnf,
+# app installers) keep working. Only the names people see change.
+OSR=/usr/lib/os-release
+FEDORA_VER="$(. $OSR && echo "$VERSION_ID")"
+sed -i -e '/^NAME=/d;/^PRETTY_NAME=/d;/^VARIANT=/d;/^VARIANT_ID=/d;/^DEFAULT_HOSTNAME=/d;/^HOME_URL=/d;/^BUG_REPORT_URL=/d;/^SUPPORT_URL=/d;/^DOCUMENTATION_URL=/d' $OSR
+cat >>$OSR <<EOF
+NAME="Oni Blue DX"
+PRETTY_NAME="Oni Blue DX (Fedora ${FEDORA_VER})"
+VARIANT="DX"
+VARIANT_ID=oni-blue-dx
+DEFAULT_HOSTNAME="oni-blue"
+HOME_URL="https://github.com/Onitsoga-Labs/oni-blue"
+DOCUMENTATION_URL="https://github.com/Onitsoga-Labs/oni-blue#readme"
+SUPPORT_URL="https://github.com/Onitsoga-Labs/oni-blue/issues"
+BUG_REPORT_URL="https://github.com/Onitsoga-Labs/oni-blue/issues"
+EOF
+
+# --- Low RAM: lighter replacements and fewer always-on services -------------
+# power-profiles-daemon does the same job as tuned + tuned-ppd (DMS's power-mode
+# toggle uses the same D-Bus API) at a fraction of the memory. Saves ~75 MB.
+dnf5 -y swap tuned-ppd power-profiles-daemon
+dnf5 -y remove tuned
+systemctl enable power-profiles-daemon.service
+# Cellular modems are rare on desktops; it starts again if enabled for a modem.
+systemctl disable ModemManager.service
+# Evolution's calendar alarms are GNOME-only; don't autostart them in Hyprland.
+# (The location agent stays: DMS needs it for automatic night mode and weather.)
+f=/etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop
+sed -i 's/^NotShowIn=GNOME;$/NotShowIn=GNOME;Hyprland;/' "$f"
+grep -q '^NotShowIn=GNOME;Hyprland;$' "$f"
+
+# --- Mission Center: do its "Additional Setup" ahead, so it never asks ------
+# Same steps as its own setup script (missioncenter-magpie-setup-linux):
+# 1. per-app network use: nethogs gets the rights it needs to see other apps' traffic
+setcap "cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace+pe" "$(command -v nethogs)"
+# 2. CPU power draw: udev rule in /usr/lib/udev/rules.d/90-oni-blue-powercap.rules (admins only)
+# 3. fans: sensors are detected on first boot (oni-sensors-detect.service)
+systemctl enable oni-sensors-detect.service lm_sensors.service
+# One task manager: Mission Center replaces GNOME System Monitor (was showing twice)
+dnf5 -y remove gnome-system-monitor
+
+# --- App launcher cleanup ----------------------------------------------------
+# Remove apps we replace: Rygel (TV media sharing, unused network service),
+# GNOME Software (Bazaar replaces it), GNOME Tour (not our tour), Firefox RPM (apps must update without
+# a restart; Firefox comes back as a Flatpak from the browser menu).
+for p in rygel gnome-software firefox firefox-langpacks gnome-tour; do rpm -q "$p" >/dev/null && dnf5 -y remove "$p"; done
+# Hide rofi's own launcher entries everywhere (rofi is only for the quit dialog)
+for f in /usr/share/applications/rofi.desktop /usr/share/applications/rofi-theme-selector.desktop; do
+  sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$f"
+done
+# Hide in Hyprland only (GNOME fallback keeps them): every GNOME/KDE-only app
+# (DMS's launcher ignores OnlyShowIn), plus duplicates of our own apps.
+HID=/usr/share/oni-blue/hyprland/applications
+mkdir -p "$HID"
+hide() { [ -f "$1" ] || return 0; sed '/^\[Desktop Entry\]$/a NoDisplay=true' "$1" > "$HID/$(basename "$1")"; }
+for f in /usr/share/applications/*.desktop; do
+  osi="$(grep -m1 '^OnlyShowIn=' "$f" || true)"
+  [ -n "$osi" ] && [[ "$osi" != *Hyprland* ]] && hide "$f"
+done
+for id in org.gnome.Nautilus org.gnome.Ptyxis org.gnome.ColorProfileViewer org.gnome.Settings; do
+  hide "/usr/share/applications/$id.desktop"
+done
+
+# --- Services --------------------------------------------------------------
+systemctl enable oni-flatpak-tray.service   # tray icons for Flatpak apps
+systemctl enable oni-flatpak-install.service  # desktop apps from Flathub (first boot, then new ones)
+chmod 0755 /usr/libexec/oni-blue/flatpak-install
+systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
+systemctl --global enable hyprpolkitagent.service  # password prompts in Hyprland (see its drop-in)
+systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
+chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
+chmod 0755 /usr/bin/oni-extras /usr/bin/oni-android
+systemctl disable waydroid-container.service 2>/dev/null || true   # off until Android is chosen
+systemctl --global enable oni-welcome.service      # first login: offer Steam, creative apps, dev tools
+systemctl enable oni-flatpak-update.timer          # Flathub apps update daily on their own
+
+# uwsm sets XDG_MENU_PREFIX=hyprland-; give it the standard Fedora app menu
+ln -sf applications.menu /etc/xdg/menus/hyprland-applications.menu
+
+# GNOME fallback session: show tray icons too (AppIndicator extension on by default)
+dconf update
+
+# --- Smoke checks: fail the build if a key piece is missing -------------
+for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gnome-shell-extension-appindicator \
+         dux-files kitty lm_sensors nethogs 7zip unar qdirstat gnome-disk-utility nut-client nut \
+         hyprpolkitagent hyprpicker zenity fuse-libs adw-gtk3-theme fira-code-fonts; do rpm -q "$p"; done
+for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code'; do test -n "$(fc-list "$f")"; done
+command -v nut-scanner upsc starship micro
+test -f /usr/share/fish/vendor_conf.d/oni-blue.fish
+[[ "$(getcap "$(command -v nethogs)")" == *cap_net_raw* ]]
+! rpm -q gnome-system-monitor
+! rpm -q rygel && ! rpm -q gnome-software && ! rpm -q firefox && ! rpm -q gnome-tour
+test -f /usr/share/oni-blue/hyprland/applications/oni-blue-shortcuts.desktop
+test -f /etc/skel/.config/hypr/dms/outputs.lua
+grep -q '^require("dms.outputs")$' /etc/skel/.config/hypr/hyprland.lua
+# Removals must not take the GNOME fallback session with them
+rpm -q gnome-shell gnome-control-center nautilus gdm
+# File previews (Dux Files, Nautilus): photos, video, PDF, Office
+rpm -q ffmpegthumbnailer poppler-utils qt6-qtpdf bubblewrap
+for t in glycin-image-rs glycin-heif gst-video-thumbnailer papers gsf-office; do test -f "/usr/share/thumbnailers/$t.thumbnailer"; done
+test -f /usr/share/oni-blue/hyprland/applications/org.gnome.Settings.desktop
+test -f /usr/share/oni-blue/hyprland/applications/org.gnome.Nautilus.desktop
+grep -q '^NoDisplay=true' /usr/share/applications/rofi.desktop
+test -f /etc/xdg/uwsm/env-hyprland
+test -x /usr/bin/oni-extras && test -s /usr/share/oni-blue/extras.list
+rpm -q waydroid
+test -x /usr/bin/oni-android || { echo "FAIL: oni-android not executable"; exit 1; }
+wd_state="$(systemctl is-enabled waydroid-container.service 2>/dev/null || true)"
+echo "waydroid-container: ${wd_state:-unknown}"
+[ "$wd_state" != enabled ] || { echo "FAIL: Android must stay off until chosen"; exit 1; }
+# Android needs the binder driver in the kernel (warn only: checked again in the VM)
+kcfg="$(ls /usr/lib/modules/*/config 2>/dev/null | head -n1 || true)"
+if [ -n "$kcfg" ] && grep -E '^CONFIG_ANDROID_BINDER(FS|_IPC)=' "$kcfg"; then :; else
+  echo "WARNING: no Android binder setting found in kernel config (${kcfg:-none})"; fi
+test -L /etc/systemd/user/graphical-session.target.wants/oni-welcome.service
+test -L /etc/systemd/system/timers.target.wants/oni-flatpak-update.timer
+! grep -qx com.valvesoftware.Steam /usr/share/oni-blue/flatpaks.list   # Steam is offered, not forced
+# Keyboard shortcuts ship as DMS's own binds file
+grep -q 'cycle_next' /etc/skel/.config/hypr/dms/binds.lua
+# Dux Files asks for its own blur; it ships off, so turn it on (or it shows glass with no blur)
+jq -e '.blurEnabled == true and .floatingWindowTransparency < 1' /etc/skel/.config/dfiles/ui-settings.json
+# No stray git data in what new users get
+! find /etc/skel -name .git | grep -q .
+test -f /usr/lib/udev/rules.d/90-oni-blue-powercap.rules
+test -L /etc/systemd/user/graphical-session.target.wants/hyprpolkitagent.service
+test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
+# UPS widget stays hidden until a UPS is set up
+jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="dankUpsMonitor")][0].enabled == false' \
+  /etc/skel/.config/dms/settings.json
+test -x /usr/libexec/oni-blue/flatpak-install
+# App downloads must never hold up boot (the desktop waits for boot to finish)
+grep -q '^Type=exec$' /usr/lib/systemd/system/oni-flatpak-install.service
+# DMS plugins must be real files, never links into another system
+! find /etc/skel/.config/dms/plugins -type l | grep -q .
+test -f /etc/skel/.config/dms/plugins/titleBars/plugin.json
+test -f /etc/skel/.config/dms/plugins/windowTransparency/plugin.json
+test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (etc/accountsservice/user-templates)
+grep -q '^NAME="Oni Blue DX"' /usr/lib/os-release
+rpm -q power-profiles-daemon && ! rpm -q tuned
+test -f /etc/xdg/menus/hyprland-applications.menu
+test -L /etc/systemd/user/graphical-session.target.wants/dms.service
+test -d /usr/share/icons/Bibata-Modern-Classic
+test -s /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl
+# Title-bar plugin must be built for this exact Hyprland, or it won't load
+test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%{VERSION}' hyprland)"
+
+# --- Cleanup: keep COPRs disabled in the shipped image -----------------
+for c in "${COPRS[@]}"; do dnf5 -y copr disable "$c" || true; done
+dnf5 clean all
