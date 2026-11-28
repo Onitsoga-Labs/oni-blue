@@ -70,7 +70,9 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p result
-          bcvk ephemeral run -d --rm -K --console --name oni-test --memory 6G --vcpus 4 "localhost/$IMAGE_NAME:amd64"
+          # sshd is off on Oni Blue (a desktop); start it only in this test VM so bcvk can get in
+          bcvk ephemeral run -d --rm -K --console --name oni-test --memory 6G --vcpus 4 \
+            --karg systemd.wants=sshd.service "localhost/$IMAGE_NAME:amd64"
           # Wait up to 10 minutes for the VM to boot and answer over SSH
           up=0
           for i in $(seq 60); do
