@@ -5,6 +5,19 @@ set shell := ["bash", "-cu"]
 default:
     @/usr/bin/just --justfile {{justfile()}} --list --list-heading $'Oni Blue commands (run: ujust <name>):\n'
 
+# Update everything now: the system (applies on restart), apps and Homebrew tools
+update:
+    #!/bin/bash
+    set -u
+    echo "System…";   rpm-ostree upgrade || true
+    echo "Apps…";     flatpak update -y --noninteractive || true
+    if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then echo "Homebrew…"; /home/linuxbrew/.linuxbrew/bin/brew upgrade || true; fi
+    if rpm-ostree status | grep -q staged; then echo; echo "A new system version is ready. It switches over when you restart."; fi
+
+# Install (or repair) Helium, the default browser
+install-helium:
+    /usr/libexec/oni-blue/helium-setup
+
 # Free up disk space: old trash, unused app runtimes and container images, old system versions
 clean-system:
     #!/bin/bash

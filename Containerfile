@@ -28,6 +28,8 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 
 FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}
 
+# Homebrew (Universal Blue): unpacks on first boot, updates itself, no restart needed
+COPY --from=ghcr.io/ublue-os/brew:latest /system_files /
 COPY system_files/ /
 COPY --from=icons /out/ /
 COPY --from=hyprbars /out/libhyprbars.so /usr/lib64/hyprland/plugins/libhyprbars.so

@@ -136,6 +136,10 @@ systemctl enable rpm-ostreed-automatic.timer       # stage OS updates in the bac
 systemctl --global enable oni-disk-watch.timer     # disk-full and disk-health notifications
 systemctl --global enable oni-housekeeping.timer   # weekly tidy-up: old trash, unused runtimes and images
 
+# --- Homebrew and Helium (apps update without a restart) ------------------------
+systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
+systemctl --global enable oni-helium-setup.service  # first login: Helium from Homebrew, set as default browser
+
 # uwsm sets XDG_MENU_PREFIX=hyprland-; give it the standard Fedora app menu
 ln -sf applications.menu /etc/xdg/menus/hyprland-applications.menu
 
@@ -223,6 +227,11 @@ test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
 jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="dankUpsMonitor")][0].enabled == false' \
   /etc/skel/.config/dms/settings.json
 test -x /usr/libexec/oni-blue/flatpak-install
+# Homebrew and the default browser
+test -s /usr/share/homebrew.tar.zst
+test -L /etc/systemd/system/multi-user.target.wants/brew-setup.service
+test -L /etc/systemd/system/timers.target.wants/brew-upgrade.timer
+test -L /etc/systemd/user/graphical-session.target.wants/oni-helium-setup.service
 # Self-protection
 test -L /etc/systemd/system/multi-user.target.wants/greenboot-healthcheck.service
 test -x /etc/greenboot/check/required.d/10-oni-blue-desktop.sh

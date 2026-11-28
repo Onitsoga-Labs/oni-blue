@@ -81,7 +81,7 @@ Oni Blue is *image-based* (also called *atomic* or *immutable*):
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
 | Android apps | Optional. Oni Blue can set up Android support (Waydroid) for you |
-| Command-line and developer tools | A *toolbox* container (`toolbox create`, then `toolbox enter`). Homebrew is coming |
+| Command-line and developer tools | **Homebrew**: `brew install <name>`. Or a *toolbox* container (`toolbox create`, then `toolbox enter`) |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
 
@@ -107,6 +107,7 @@ Apps update while you use them. They never need a full restart, only a restart o
 | Task View / virtual desktops | `Super+Tab`, and `Super+Ctrl+Left/Right` |
 | `Alt+Tab`, `Alt+F4`, `Ctrl+Alt+Del` | The same |
 | Microsoft Store | **Bazaar** |
+| Edge / Chrome | **Helium**, a private Chromium browser. It installs at your first login. Chrome extensions work |
 | Windows Update | Automatic. It never restarts your computer for you |
 | System Restore | Choose the previous version in the boot menu |
 | PowerToys Color Picker | `Super+Shift+C` |
@@ -149,7 +150,7 @@ opening apps, moving windows and switching desktops.
 The parts that work differently from a classic distro:
 
 - **No `sudo dnf install` on the system.** The base is a read-only image. Get apps from Flathub.
-  Put CLI tools in a toolbox or distrobox container (Homebrew is coming). Layering RPMs with
+  Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with
   `rpm-ostree install` works, but it slows updates and is the last resort.
 - **Updates are whole images.** They're built nightly and come in the background. They apply on
   restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.
