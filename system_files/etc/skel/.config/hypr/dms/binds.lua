@@ -41,7 +41,7 @@ hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("dms ipc call powermenu toggle"),
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("dms ipc call spotlight toggle"), { description = "Launcher" })
 hl.bind("SUPER + T", hl.dsp.exec_cmd("uwsm app -- ghostty"), { description = "Terminal" })
 hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("uwsm app -- ghostty"), { description = "Terminal" })
-hl.bind("SUPER + B", hl.dsp.exec_cmd([[sh -c 'uwsm app -- "$(xdg-settings get default-web-browser)"']]), { description = "Browser" })
+hl.bind("SUPER + B", hl.dsp.exec_cmd("uwsm app -- /usr/libexec/oni-blue/browser-picker --show"), { description = "Browser profile picker" })
 hl.bind("SUPER + Q", hl.dsp.exec_cmd("oni-close-confirm"), { description = "Close window (terminals ask first)" })
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { description = "Fullscreen" })
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.float({ action = "toggle" }), { description = "Float window" })

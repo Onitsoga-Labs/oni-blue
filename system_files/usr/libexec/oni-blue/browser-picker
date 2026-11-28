@@ -397,6 +397,10 @@ def main(argv):
     open_settings = argv[:1] == ['--settings']
     if open_settings:
         argv = argv[1:]
+    # --show: always open the picker (Super+B), even with only one browser and profile
+    show = argv[:1] == ['--show']
+    if show:
+        argv = argv[1:]
     url = argv[0] if argv else ''
     if url and '://' not in url and not url.startswith(('about:', 'file:', 'mailto:')):
         url = 'https://' + url
@@ -411,7 +415,7 @@ def main(argv):
         print(json.dumps(data, indent=2))
         return 0
 
-    if not open_settings:
+    if not open_settings and not show:
         # Remembered site: open it there without asking
         rule = state['remember'].get(host) if host else None
         if rule and any(b['id'] == rule['browser'] for b in browsers):

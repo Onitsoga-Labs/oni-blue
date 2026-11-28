@@ -535,6 +535,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/) | The shell and its tools |
 | [Bazaar](https://github.com/kolunmi/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
 | [Waydroid](https://waydro.id/) | Android apps |
+| [KeePassXC](https://keepassxc.org/) | Password manager, linked to Helium for the KeePassXC-Browser extension |
 | [QDirStat](https://github.com/shundhammer/qdirstat), [NUT](https://networkupstools.org/), [greenboot](https://github.com/fedora-iot/greenboot) | Disk space, battery backups, boot health |
 
 #### 🎨 Type and art

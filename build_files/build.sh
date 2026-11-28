@@ -298,6 +298,9 @@ test -s /usr/share/oni-blue/starship.toml
 test -x /usr/libexec/oni-blue/browser-picker; test -s /usr/share/oni-blue/browser-picker/shell.qml
 desktop-file-validate /usr/share/applications/oni-browser-picker.desktop
 test -s /usr/share/icons/hicolor/scalable/apps/oni-browser-picker.svg
+# KeePassXC: the browser extension reaches it through this helper (Helium link in /etc/skel)
+test -x /usr/bin/keepassxc-proxy
+test -s /etc/skel/.config/net.imput.helium/NativeMessagingHosts/org.keepassxc.keepassxc_browser.json
 STARSHIP_CONFIG=/usr/share/oni-blue/starship.toml starship print-config >/dev/null
 # Title-bar plugin must be built for this exact Hyprland, or it won't load
 test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%{VERSION}' hyprland)"

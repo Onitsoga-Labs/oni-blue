@@ -122,6 +122,7 @@ so changing focus never closes the wrong one. To protect other apps, copy the li
 | Video | **Celluloid** (default player), Showtime 🎁 | Flatpak |
 | Images, text, calculator | Loupe 🎁, Text Editor 🎁, Calculator 🎁 | Flatpak |
 | Archives | File Roller 🎁, 7-Zip 🎁, unar (opens RAR) | Flatpak / RPM |
+| Passwords | **KeePassXC**. Helium is already linked for the KeePassXC-Browser extension: add the extension, then turn on Browser Integration in KeePassXC | RPM (a Flatpak can't talk to the browser extension) |
 | USB writer | Impression 🎁 (Linux ISOs). Ventoy via `ujust` for Windows ISOs | Flatpak / ujust |
 | Stores | Bazaar 🎁, Gear Lever, Flatseal 🎁, Warehouse 🎁 | Flatpak |
 | Display settings | DMS built in (monitor layout, scaling, profiles) | No separate app |
@@ -254,6 +255,7 @@ system, not your choices.
 | Default browser | Links go through the browser picker | Pick another browser and it stays picked |
 | Window glass | Frosted, terminals included | The DMS button remembers your choice |
 | Hyprland look (blur, opacity, gaps) | Oni Blue defaults in `/usr/share/oni-blue/hypr` | Anything you set in DMS Settings or in `hyprland.lua` wins, because it loads after them |
+| Screen scale | 1x on every screen (Hyprland would guess, often 1.5x on laptops) | Set a scale in DMS Settings → Displays and it wins: DMS saves its own rule after ours |
 | Prompt (starship) and shell aliases (fish) | The Oni Blue prompt and aliases, kept current by updates | Make `~/.config/starship.toml` or add to `~/.config/fish/config.fish`, and yours wins |
 
 The one trade-off: when we improve a default you already have a copy of (for example

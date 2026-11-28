@@ -72,6 +72,12 @@ end
 hl.exec_cmd([[hyprctl eval 'local en = true; local sf = io.open((os.getenv("HOME") or "") .. "/.config/hypr/hyprbars-style.txt"); if sf then local tx = sf:read("*a") or ""; sf:close(); if tx:find("enabled=0", 1, true) then en = false end end; hl.config({ plugin = { hyprbars = { enabled = en, bar_height = 31, bar_color = "rgb(28,28,28)", bar_blur = false, bar_text_font = "Inter", bar_text_size = 14, bar_text_align = "left", bar_title_enabled = true, bar_buttons_alignment = "right", bar_precedence_over_border = false, bar_part_of_window = true, bar_padding = 16, bar_button_padding = 14, icon_on_hover = false, inactive_button_color = "rgb(28,28,28)", ["col.text"] = "rgb(232,232,232)" } } })']])
 hl.exec_cmd([[hyprctl eval 'hl.config({ plugin = { hyprbars = { bar_height = 30 } } })']])
 
+-- ── Screens: 1x scale by default ──
+-- Without a rule Hyprland guesses a scale (1.5x on many laptops). Any screen you
+-- set in DMS Settings → Displays gets its own rule in dms/outputs.lua, which loads
+-- after this file and wins.
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+
 -- ── Windows, blur, layout ──
 hl.config({
     general = {
