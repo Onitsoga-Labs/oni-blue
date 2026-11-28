@@ -4,7 +4,7 @@
     python3 branding/wallpapers/build_wallpapers.py
 
 Writes the SVG sources next to this script. If `rsvg-convert` is installed it
-also renders 3840 x 2160 PNGs into system_files/usr/share/backgrounds/oni-blue/,
+also renders 3840 x 2160 PNGs into system_files/usr/share/backgrounds/oni-blue/{dark,light}/,
 which is where the image ships them.
 
 Seven designs, each in a dark and a light version. They follow BRAND.md:
@@ -362,9 +362,12 @@ def main():
         for mode, t in (("dark", DARK), ("light", LIGHT)):
             made.append(write(f"oni-blue-{base}-{mode}", art(t), t))
     if shutil.which("rsvg-convert"):
-        os.makedirs(PNG_OUT, exist_ok=True)
         for svg in made:
-            png = os.path.join(PNG_OUT, os.path.basename(svg)[:-4] + ".png")
+            name = os.path.basename(svg)[:-4]
+            # dark/ and light/ folders: DMS rotates within the current mode's folder
+            out_dir = os.path.join(PNG_OUT, "light" if name.endswith("-light") else "dark")
+            os.makedirs(out_dir, exist_ok=True)
+            png = os.path.join(out_dir, name + ".png")
             subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-o", png, svg], check=True)
             print("wrote", os.path.relpath(png, REPO))
     else:

@@ -1,0 +1,8 @@
+# GNOME fallback session: the same Oni Blue wallpaper pair as DMS, not Fedora's.
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/oni-blue/light/oni-blue-procession-light.png'
+picture-uri-dark='file:///usr/share/backgrounds/oni-blue/dark/oni-blue-procession-dark.png'
+picture-options='zoom'
+
+[org/gnome/desktop/screensaver]
+picture-uri='file:///usr/share/backgrounds/oni-blue/dark/oni-blue-procession-dark.png'

@@ -1,11 +1,22 @@
 {
-  "wallpaperPath": "/usr/share/backgrounds/oni-blue/onibi-night.png",
-  "wallpaperPathDark": "/usr/share/backgrounds/oni-blue/onibi-night.png",
-  "wallpaperPathLight": "/usr/share/backgrounds/oni-blue/blue-hour.png",
+  "wallpaperPath": "/usr/share/backgrounds/oni-blue/dark/oni-blue-procession-dark.png",
+  "wallpaperPathDark": "/usr/share/backgrounds/oni-blue/dark/oni-blue-procession-dark.png",
+  "wallpaperPathLight": "/usr/share/backgrounds/oni-blue/light/oni-blue-procession-light.png",
   "wallpaperTransition": "random",
-  "includedTransitions": ["wipe", "disc", "stripes", "iris bloom", "pixelate", "portal"],
+  "includedTransitions": [
+    "wipe",
+    "disc",
+    "stripes",
+    "iris bloom",
+    "pixelate",
+    "portal"
+  ],
   "nightModeEnabled": true,
   "nightModeTemperature": 5300,
   "nightModeAutoEnabled": true,
-  "showThirdPartyPlugins": true
+  "showThirdPartyPlugins": true,
+  "perModeWallpaper": true,
+  "wallpaperCyclingEnabled": true,
+  "wallpaperCyclingMode": "interval",
+  "wallpaperCyclingInterval": 900
 }

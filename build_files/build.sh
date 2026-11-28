@@ -132,6 +132,11 @@ ln -sf applications.menu /etc/xdg/menus/hyprland-applications.menu
 # GNOME fallback session: show tray icons too (AppIndicator extension on by default)
 dconf update
 
+# --- Wallpapers: images in all/ suit both modes. DMS rotates within the current
+# mode's folder, so copy them into dark/ and light/ (ostree de-duplicates them).
+WP=/usr/share/backgrounds/oni-blue
+find "$WP/all" -maxdepth 1 -type f ! -name README.md -exec cp -t "$WP/dark" {} + -exec cp -t "$WP/light" {} +
+
 # --- Oni Blue logo instead of Fedora's (files from the icons stage) ----------
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
 # The boot splash lives in the initramfs, so rebuild it to pick up our watermark
@@ -199,6 +204,10 @@ test -f /etc/skel/.config/dms/plugins/windowTransparency/plugin.json
 test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (etc/accountsservice/user-templates)
 grep -q '^NAME="Oni Blue DX"' /usr/lib/os-release
 grep -q '^LOGO=oni-blue$' /usr/lib/os-release
+# Wallpapers: the DMS and GNOME defaults exist, and each mode has its folder
+test -s /usr/share/backgrounds/oni-blue/dark/oni-blue-procession-dark.png
+test -s /usr/share/backgrounds/oni-blue/light/oni-blue-procession-light.png
+for p in $(jq -r '.wallpaperPath, .wallpaperPathDark, .wallpaperPathLight' /etc/skel/.local/state/dms/session.json); do test -s "$p"; done
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue.svg
 test -s /usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png
 test -s /usr/share/oni-blue/branding/oni-blue-small-white.svg       # DMS launcher logo
