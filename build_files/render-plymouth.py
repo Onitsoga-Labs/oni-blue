@@ -10,6 +10,7 @@ Boot and Shutdown motions of branding/BRAND.md. Every piece is drawn on the same
   comets.png            the three comets (rotated by the script)
   tick-N-off/on.png     the ticks (top, right, bottom, left), ring color / lit blue
   ring-00..23.png       the ring drawing in clockwise from 12 o'clock (23 = whole)
+  wordmark.png          ONI BLUE • DX • (optional 3rd argument: the words-only wordmark SVG)
 Needs rsvg-convert (librsvg2-tools).
 """
 import math
@@ -60,5 +61,10 @@ for k in range(FRAMES):
     large = 1 if frac > 0.5 else 0
     wedge = f"M200,200 L200,-20 A220,220 0 {large} 1 {x:.2f},{y:.2f} Z"
     render(f"ring-{k:02d}", f'<defs><clipPath id="w"><path d="{wedge}"/></clipPath></defs><g clip-path="url(#w)">{ring}</g>')
+
+# The words of the lockup (ONI BLUE • DX •), at the mark's scale: the mark is 344 of
+# the 400-unit canvas, and so is the words file's height.
+if len(sys.argv) > 3:
+    subprocess.run(["rsvg-convert", "-h", str(round(SIZE * 344 / 400)), "-o", os.path.join(out, "wordmark.png"), sys.argv[3]], check=True)
 
 print("rendered", len(os.listdir(out)), "splash pieces into", out)

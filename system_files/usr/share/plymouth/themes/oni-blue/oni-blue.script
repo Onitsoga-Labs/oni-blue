@@ -1,6 +1,7 @@
 # Oni Blue boot splash. Motions from branding/BRAND.md:
 #   Boot       centre opens, ticks fly out one by one, ring draws in, ticks light in
-#              turn, comets fly out and spin up, then cruise (1.4 s per turn)
+#              turn, comets fly out and spin up, then cruise (1.4 s per turn). Then the
+#              mark slides left and ONI BLUE • DX • fades in beside it (the lockup)
 #   Shutdown   boot in reverse: spin down landing "now" on top, comets sink in,
 #              ring retracts, ticks fall back in, centre closes
 #   Password   "needs attention": brake to a stop, ticks light, prompt below
@@ -50,6 +51,19 @@ for (i = 0; i < 4; i++) {
     tick_on_sp[i] = Sprite(tick_on_img[i]);   tick_on_sp[i].SetPosition(x0, y0, 3.5);
     tick_on_sp[i].SetOpacity(0);
 }
+# The words of the lockup, beside the mark once it slides aside
+global.ox = 0;           # how far the mark has slid from the centre (pixels)
+word_img = Image("wordmark.png");
+if (word_img && k < 1) word_img = word_img.Scale(Math.Int(word_img.GetWidth() * k), Math.Int(word_img.GetHeight() * k));
+word_sp = Sprite(); word_sp.SetZ(4); word_sp.SetOpacity(0);
+GAP = size * 44 / 400;   # clear space between mark and words = the ring's thickness
+MARK_W = size * 344 / 400;
+SLIDE = 0;
+if (word_img) {
+    # Only when the whole lockup fits the screen with room to spare
+    if (MARK_W + GAP + word_img.GetWidth() < Window.GetWidth() * 0.9) SLIDE = (GAP + word_img.GetWidth()) / 2;
+}
+
 msg_sp = Sprite();    msg_sp.SetZ(10);
 prompt_sp = Sprite(); prompt_sp.SetZ(10);
 bullets_sp = Sprite(); bullets_sp.SetZ(10);
@@ -70,14 +84,14 @@ fun sine_in_out(u) { u = clamp01(u); return 0.5 - Math.Cos(Math.Pi * u) / 2; }
 fun place_scaled(sprite, img, s) {
     if (s <= 0.02) { sprite.SetOpacity(0); return; }
     if (s >= 0.999) {
-        sprite.SetImage(img); sprite.SetX(x0); sprite.SetY(y0); sprite.SetOpacity(1);
+        sprite.SetImage(img); sprite.SetX(x0 + global.ox); sprite.SetY(y0); sprite.SetOpacity(1);
         return;
     }
     w = Math.Int(size * s);
     if (w < 1) w = 1;
     scaled = img.Scale(w, w);
     sprite.SetImage(scaled);
-    sprite.SetX(cx - w / 2);
+    sprite.SetX(cx + global.ox - w / 2);
     sprite.SetY(cy - w / 2);
     sprite.SetOpacity(1);
 }
@@ -87,8 +101,8 @@ fun place_tick(i, p, lit) {
     if (p <= 0) { tick_off_sp[i].SetOpacity(0); tick_on_sp[i].SetOpacity(0); return; }
     dx = -(1 - p) * tick_dx[i] * size / 400;
     dy = -(1 - p) * tick_dy[i] * size / 400;
-    tick_off_sp[i].SetX(x0 + dx); tick_off_sp[i].SetY(y0 + dy); tick_off_sp[i].SetOpacity(1);
-    tick_on_sp[i].SetX(x0 + dx);  tick_on_sp[i].SetY(y0 + dy);  tick_on_sp[i].SetOpacity(lit);
+    tick_off_sp[i].SetX(x0 + global.ox + dx); tick_off_sp[i].SetY(y0 + dy); tick_off_sp[i].SetOpacity(1);
+    tick_on_sp[i].SetX(x0 + global.ox + dx);  tick_on_sp[i].SetY(y0 + dy);  tick_on_sp[i].SetOpacity(lit);
 }
 
 fun place_ring(p) {
@@ -96,6 +110,7 @@ fun place_ring(p) {
     n = Math.Int(p * 24);
     if (n > 23) n = 23;
     ring_sp.SetImage(ring_img[n]);
+    ring_sp.SetX(x0 + global.ox);
     ring_sp.SetOpacity(1);
 }
 
@@ -121,7 +136,7 @@ fun spin_comets(scale) {
         w = Math.Int(size * scale);
         img = comets_img.Scale(w, w);
     } else {
-        comets_sp.SetX(x0); comets_sp.SetY(y0); comets_sp.SetOpacity(1);
+        comets_sp.SetX(x0 + global.ox); comets_sp.SetY(y0); comets_sp.SetOpacity(1);
     }
     comets_sp.SetImage(img.Rotate(global.angle));
 }
@@ -153,6 +168,16 @@ fun boot_frame() {
         if (global.speed > CRUISE) global.speed = CRUISE;
     }
     global.angle = global.angle + global.speed / FPS;
+
+    # At 2.9 s the mark slides left and the words fade in beside it
+    if (SLIDE > 0) {
+        global.ox = -SLIDE * sine_in_out((t - 2.9) / 0.8);
+        a = ease_out((t - 3.25) / 0.7);
+        word_sp.SetImage(word_img);
+        word_sp.SetX(cx + global.ox + MARK_W / 2 + GAP + (1 - a) * 28);
+        word_sp.SetY(cy - word_img.GetHeight() / 2);
+        word_sp.SetOpacity(a);
+    }
     spin_comets(0.35 + 0.65 * ease_out((t - 1.6) / 0.55));
 }
 

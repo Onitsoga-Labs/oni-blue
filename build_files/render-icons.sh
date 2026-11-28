@@ -43,6 +43,10 @@ for s in 16 22 24 32 36 48 96 256; do
   for n in start-here kmenu gnome-main-menu icon-panel-menu; do png oni-blue-app-icon.svg $s /usr/share/icons/Bluecurve/${s}x${s}/apps/$n.png; done
 done
 
+# --- The full mark at its own path (DMS dock launcher, via DMS settings) ---
+svg oni-blue-mark-on-dark.svg  /usr/share/oni-blue/logo/oni-blue-mark-on-dark.svg
+svg oni-blue-mark-on-light.svg /usr/share/oni-blue/logo/oni-blue-mark-on-light.svg
+
 # --- Fedora's logo files (same paths, our mark) ---
 svg oni-blue-mark-on-dark.svg  /usr/share/fedora-logos/fedora_darkbackground.svg
 svg oni-blue-mark-on-dark.svg  /usr/share/fedora-logos/fedora_logo_darkbackground.svg

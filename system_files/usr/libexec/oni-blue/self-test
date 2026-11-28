@@ -63,7 +63,7 @@ if ! loginctl show-user "$U" >/dev/null 2>&1 || ! pgrep -u "$U" -x Hyprland >/de
     skp "Per-user checks: log in to the Hyprland session as $U first"
 else
     t "DMS shell running"                          pgrep -u "$U" -f 'qs .*dms|quickshell'
-    t "Launcher button shows the OS logo"           grep -q '"launcherLogoMode": "os"' "$H/.config/dms/settings.json"
+    t "Dock has the app launcher (Oni Blue mark)"   grep -q '"launcherLogoCustomPath": "/usr/share/oni-blue/logo/' "$H/.config/dms/settings.json"
     t "Emoji picker plugin installed"              test -f "$H/.config/dms/plugins/emojiPicker/plugin.json"
     t "Super+. bound to the emoji picker"          grep -q 'spotlight toggleQuery' "$H/.config/hypr/dms/binds.lua"
     t "Disk warnings on (oni-disk-watch.timer)"    uctl is-active --quiet oni-disk-watch.timer
@@ -71,7 +71,7 @@ else
     if [ -x "$H/Applications/Helium.AppImage" ]; then
         ok "Helium installed"
         t "Helium in the app menu"                 test -f "$H/.local/share/applications/helium.desktop"
-        t "Helium is the default browser" sudo -u "$U" XDG_RUNTIME_DIR="/run/user/$UID_" sh -c 'xdg-settings get default-web-browser | grep -q helium'
+        t "Links open through Helium or the browser picker" sudo -u "$U" XDG_RUNTIME_DIR="/run/user/$UID_" sh -c 'xdg-settings get default-web-browser | grep -Eq "helium|oni-browser-picker"'
     elif uctl is-active --quiet oni-helium-setup.service; then
         skp "Helium still installing (first login downloads it)"
     else

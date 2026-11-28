@@ -153,13 +153,6 @@
       "showOnLastDisplay": true,
       "leftWidgets": [
         {
-          "id": "launcherButton",
-          "enabled": true,
-          "launcherLogoMode": "os",
-          "launcherLogoCustomPath": "",
-          "launcherLogoColorOverride": "primary"
-        },
-        {
           "id": "workspaceSwitcher",
           "enabled": true,
           "showWorkspacePadding": true,
@@ -366,9 +359,9 @@
       "borderColor": "surfaceText",
       "borderOpacity": 1,
       "borderThickness": 1,
-      "launcherEnabled": false,
-      "launcherLogoMode": "os",
-      "launcherLogoCustomPath": "",
+      "launcherEnabled": true,
+      "launcherLogoMode": "custom",
+      "launcherLogoCustomPath": "/usr/share/oni-blue/logo/oni-blue-mark-on-dark.svg",
       "launcherLogoColorOverride": "",
       "launcherLogoSizeOffset": 0,
       "launcherLogoBrightness": 0.5,

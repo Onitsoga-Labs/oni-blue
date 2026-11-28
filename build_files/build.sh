@@ -48,10 +48,8 @@ tar -xzf "$SS_DIR/s.tar.gz" -C /usr/bin starship
 chmod 0755 /usr/bin/starship
 rm -rf "$SS_DIR"
 
-# --- Ghostty cursor trail shader (sahaj-b/ghostty-cursor-shaders, MIT) ---
-mkdir -p /usr/share/oni-blue/ghostty/shaders
-curl -fsSL -o /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl \
-  https://raw.githubusercontent.com/sahaj-b/ghostty-cursor-shaders/main/ghostty/cursor_tail.glsl
+# Ghostty cursor trail shader: vendored in system_files/usr/share/oni-blue/ghostty/shaders
+# (sahaj-b/ghostty-cursor-shaders, MIT, pinned commit). No download at build time.
 
 # --- Identity: the system says it is Oni Blue, built on Fedora --------------
 # ID=oni-blue with ID_LIKE=fedora, as Bluefin does (ID=bluefin). Anything that
@@ -168,6 +166,12 @@ dconf update
 WP=/usr/share/backgrounds/oni-blue
 find "$WP/all" -maxdepth 1 -type f ! -name README.md -exec cp -t "$WP/dark" {} + -exec cp -t "$WP/light" {} +
 
+# --- A new account starts on Oni Blue's welcome, not DMS's "What's New" for the
+# release we ship. DMS skips it when its own marker (~/.config/dms/.changelog-X.Y)
+# exists. Only the new-user template gets it; later DMS releases still show theirs.
+DMS_LINE="$(rpm -q --qf '%{VERSION}' dms | grep -oE '^[0-9]+\.[0-9]+')"
+touch "/etc/skel/.config/dms/.changelog-$DMS_LINE"
+
 # --- Oni Blue logo instead of Fedora's (files from the icons stage) ----------
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
 # Boot splash: the Oni Blue theme (system_files + pieces from the icons stage).
@@ -273,12 +277,14 @@ for p in $(jq -r '.wallpaperPath, .wallpaperPathDark, .wallpaperPathLight' /etc/
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue.svg
 test -s /usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png
 test -s /usr/share/oni-blue/guide/index.html && test -f /usr/share/applications/oni-blue-welcome.desktop   # Welcome guide
-for p in $(jq -r '.barConfigs[].leftWidgets[] | objects | select(.id=="launcherButton") | .launcherLogoCustomPath' /etc/skel/.config/dms/settings.json); do test -s "$p"; done
+# The dock's launcher (left end of the dock) shows the full mark; its file must exist
+test -s "$(jq -r '.dockConfigs[0].launcherLogoCustomPath' /etc/skel/.config/dms/settings.json)"
+jq -e '.dockConfigs[0].launcherEnabled == true' /etc/skel/.config/dms/settings.json >/dev/null
 # Fedora's logo files now hold our mark (the SVG title says so)
 grep -q '<title>Oni Blue' /usr/share/fedora-logos/fedora_logo.svg
 grep -q '<title>Oni Blue' /usr/share/icons/hicolor/scalable/places/start-here.svg
 LSI="$(lsinitrd "/usr/lib/modules/$KVER/initramfs.img")"
-for f in oni-blue.script center.png comets.png ring-23.png tick-3-on.png; do
+for f in oni-blue.script center.png comets.png ring-23.png tick-3-on.png wordmark.png; do
     grep "plymouth/themes/oni-blue/$f" <<<"$LSI" >/dev/null
 done
 grep -q '^Theme=oni-blue' /etc/plymouth/plymouthd.conf
@@ -288,6 +294,11 @@ test -f /etc/xdg/menus/hyprland-applications.menu
 test -L /etc/systemd/user/graphical-session.target.wants/dms.service
 test -d /usr/share/icons/Bibata-Modern-Classic
 test -s /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl
+test -s /usr/share/oni-blue/starship.toml
+test -x /usr/libexec/oni-blue/browser-picker; test -s /usr/share/oni-blue/browser-picker/shell.qml
+desktop-file-validate /usr/share/applications/oni-browser-picker.desktop
+test -s /usr/share/icons/hicolor/scalable/apps/oni-browser-picker.svg
+STARSHIP_CONFIG=/usr/share/oni-blue/starship.toml starship print-config >/dev/null
 # Title-bar plugin must be built for this exact Hyprland, or it won't load
 test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%{VERSION}' hyprland)"
 

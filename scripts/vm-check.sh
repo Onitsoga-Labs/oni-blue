@@ -30,7 +30,7 @@ echo oni | sudo -S -p "" mount -t 9p -o trans=virtio,version=9p2000.L oniout /mn
 shot 1-desktop;
 as dms ipc call spotlight toggle >/dev/null; shot 2-launcher; as dms ipc call spotlight close >/dev/null;
 as dms ipc call spotlight toggleQuery ":" >/dev/null; shot 3-emoji; as dms ipc call spotlight close >/dev/null;
-as dms ipc call control-center toggle >/dev/null; shot 4-quick-settings; as dms ipc call control-center close >/dev/null;'
+as dms ipc call control-center toggle >/dev/null; shot 4-quick-settings; as dms ipc call control-center toggle >/dev/null;'
 [ "$LOCK" = 1 ] && SHOT="$SHOT as dms ipc call lock lock >/dev/null; sleep 2; shot 5-lock-screen;"
 SHOT="$SHOT ls /mnt/oniout"
 scripts/vm-exec.sh "$(tr -d '\n' <<<"$SHOT")" 25 >/dev/null

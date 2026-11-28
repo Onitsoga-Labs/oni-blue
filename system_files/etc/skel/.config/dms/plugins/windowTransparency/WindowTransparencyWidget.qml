@@ -9,25 +9,29 @@ import qs.Modules.Plugins
 PluginComponent {
     id: root
 
-    // true = frosted (Nix defaults). Re-applied when the shell starts.
-    // Hyprland reload reads the same choice from the runtime stamp.
-    property bool frosted: (pluginData.frosted === false) ? false : true
+    // "frosted" (the default: every window, terminals too) or "solid". Re-applied
+    // when the shell starts; a Hyprland reload reads the same choice from the
+    // runtime stamp. Older saves had a bool ("frosted") or a third mode ("all").
+    property string mode: (pluginData.mode === "solid" || (pluginData.mode === undefined && pluginData.frosted === false)) ? "solid" : "frosted"
+    readonly property bool frosted: mode !== "solid"
+    readonly property string modeText: frosted ? "Frosted glass" : "Solid"
+    readonly property string modeIcon: frosted ? "blur_on" : "blur_off"
 
-    ccWidgetIcon: frosted ? "blur_on" : "blur_off"
+    ccWidgetIcon: modeIcon
     ccWidgetPrimaryText: "Window Transparency"
-    ccWidgetSecondaryText: frosted ? "Frosted glass" : "Solid"
+    ccWidgetSecondaryText: modeText
     ccWidgetIsActive: frosted
 
     // pluginData is loaded in PluginComponent.onCompleted, which runs after
     // this component's onCompleted. Apply once that data is actually in.
     property bool didInitialApply: false
 
-    function applyMode(wantFrosted, announce) {
+    function applyMode(wantMode, announce) {
         if (modeProc.running)
             return
-        modeProc.wantFrosted = wantFrosted
+        modeProc.wantMode = wantMode
         modeProc.announce = announce
-        modeProc.command = ["bash", "-lc", "toggle-window-opacity " + (wantFrosted ? "frosted" : "solid")]
+        modeProc.command = ["toggle-window-opacity", wantMode]
         modeProc.running = true
     }
 
@@ -35,11 +39,11 @@ PluginComponent {
         if (didInitialApply || !pluginService || !pluginId)
             return
         didInitialApply = true
-        applyMode(frosted, false)
+        applyMode(mode, false)
     }
 
     function runToggle() {
-        applyMode(!frosted, true)
+        applyMode(frosted ? "solid" : "frosted", true)
     }
 
     // Bar hover-popouts normally call pillClickAction via triggerHoverPopout —
@@ -54,7 +58,7 @@ PluginComponent {
 
     Connections {
         target: root
-        function onFrostedChanged() {
+        function onModeChanged() {
             if (!root.didInitialApply)
                 Qt.callLater(root.maybeInitialApply)
         }
@@ -62,7 +66,7 @@ PluginComponent {
 
     Process {
         id: modeProc
-        property bool wantFrosted: true
+        property string wantMode: "frosted"
         property bool announce: false
 
         onExited: exitCode => {
@@ -73,15 +77,15 @@ PluginComponent {
             }
             // Keep the binding to pluginData. Saving reloads it and moves the icon.
             if (pluginService)
-                pluginService.savePluginData("windowTransparency", "frosted", wantFrosted)
+                pluginService.savePluginData("windowTransparency", "mode", wantMode)
             if (announce)
-                ToastService.showInfo("Window Transparency", wantFrosted ? "Frosted glass" : "Solid")
+                ToastService.showInfo("Window Transparency", wantMode === "solid" ? "Solid" : "Frosted glass")
         }
     }
 
     horizontalBarPill: Component {
         DankIcon {
-            name: root.frosted ? "blur_on" : "blur_off"
+            name: root.modeIcon
             size: Theme.iconSize - 2
             color: root.frosted ? Theme.primary : Theme.surfaceVariantText
             anchors.verticalCenter: parent.verticalCenter
@@ -90,7 +94,7 @@ PluginComponent {
 
     verticalBarPill: Component {
         DankIcon {
-            name: root.frosted ? "blur_on" : "blur_off"
+            name: root.modeIcon
             size: Theme.iconSize - 2
             color: root.frosted ? Theme.primary : Theme.surfaceVariantText
             anchors.horizontalCenter: parent.horizontalCenter

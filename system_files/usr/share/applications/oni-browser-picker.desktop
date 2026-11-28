@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Browser Profiles
+GenericName=Web Browser
+Comment=Pick a browser and profile, or open a web app
+Exec=/usr/libexec/oni-blue/browser-picker %u
+Icon=oni-browser-picker
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=browser;profile;helium;firefox;brave;chrome;web app;pwa;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=false

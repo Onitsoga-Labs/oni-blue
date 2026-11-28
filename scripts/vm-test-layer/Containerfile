@@ -1,0 +1,7 @@
+# Test VM only: the image plus a throwaway login (oni / oni). Never published.
+# scripts/make-disk.sh builds this on top of localhost/oni-blue-dx:dev.
+ARG BASE=localhost/oni-blue-dx:dev
+FROM ${BASE}
+RUN useradd -u 1000 -G wheel -M -d /var/home/oni -s /bin/bash -c Oni oni \
+ && echo 'oni:oni' | chpasswd
+COPY oni-test-user.conf /usr/lib/tmpfiles.d/oni-test-user.conf

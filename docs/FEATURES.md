@@ -9,9 +9,9 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-
 
 | Feature | Plan | Notes |
 |---|---|---|
-| Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, login screen, boot splash and the DMS launcher button (tinted by the theme; change it in DMS → Bar → Launcher). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
+| Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, login screen, boot splash and the app launcher at the left end of the DMS dock (the full mark; change it in DMS Settings → Dock). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
 | Bibata-Modern-Classic cursor, size 24 | ✅ | Set once, in every place that needs it (GTK, Hyprland, XCursor) |
-| Frosted glass windows (blur, slight transparency) | ✅ | On by default. The Window transparency button in the bar switches windows to solid (the bar keeps its glass) |
+| Frosted glass windows (blur, slight transparency) | ✅ | On by default, terminals included. The Window transparency button in the bar switches between Frosted and Solid (the bar keeps its glass) |
 | Smooth slide animations | ✅ | |
 | Material You colors from wallpaper | 🎁 | DMS built-in |
 | Inter UI font, Nerd Font for terminals | 🔧 | Install the font the terminal actually asks for |
@@ -83,7 +83,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 |---|---|
 | `Super+Space` | Launcher |
 | `Super+T`, `Ctrl+Alt+T` | Terminal (Ghostty) |
-| `Super+B` | Default browser (profile picker planned) |
+| `Super+B` | Browser profile picker |
 | `Super+Q` | Close window. Terminals ask "Quit?" first; press `Super+Q` again to confirm |
 | `Super+F` / `Super+Shift+F` | Fullscreen / float |
 | `Super+J` | Toggle split direction |
@@ -109,7 +109,7 @@ so changing focus never closes the wrong one. To protect other apps, copy the li
 |---|---|---|
 | AI | **Your pick** from the AI tools menu (see below). None preinstalled | Homebrew / Flathub |
 | Editors | VS Code 🎁 | Bluefin-DX |
-| Terminals | **Ghostty (default)** with fish, colors from DMS (follow the wallpaper), frosted glass, JetBrainsMono Nerd Font 13, and a comet cursor trail. Kitty also installed | Default config in `system_files/etc/skel/.config/ghostty/config` |
+| Terminals | **Ghostty (default)** with fish, colors from DMS (follow the wallpaper), a solid background frosted like every other window, JetBrainsMono Nerd Font 13, a comet cursor trail, and the starship prompt from the NixOS setup (time, folder and git pills with icons; old prompts shrink to the arrow). Kitty also installed | Default config in `system_files/etc/skel/.config/ghostty/config` |
 | Shell | **fish** inside the terminal (Ghostty and kitty); bash stays the login shell so AI tools and scripts keep working. Starship prompt, zoxide (`cd`), fzf, eza (`ls`, `ll`, `lt`), bat (`cat`), micro as the editor. `grep` and `find` stay the real ones so copied commands work | `/usr/share/fish/vendor_conf.d/oni-blue.fish` (updates with the OS); your own in `~/.config/fish/config.fish` |
 | Browsers | **Helium (default)**: privacy-first Chromium, built-in ad blocker, near-daily releases, installs Chrome Web Store extensions | Homebrew (`helium-browser`), **not** baked into the image, so it updates live with no computer restart. "Reopen to finish" notification after an update |
 | Dev | Docker, Podman, devcontainers, VMs 🎁, gh, lazygit, direnv | Bluefin-DX / Homebrew |
@@ -202,9 +202,9 @@ Computer Use or dictation yet, and it needs an unlocked keyring to stay signed i
 
 | Tool | Form | Notes |
 |---|---|---|
-| Window transparency toggle | DMS plugin | Frosted / solid per window |
+| Window transparency toggle | DMS plugin | Frosted / Solid |
 | Window title bars | DMS plugin | Auto by default (see Title bars above), On/Off per app |
-| Browser profile picker (`Super+B`) | **Standalone Quickshell app**, separate from DMS | **Works with any browser.** Finds every installed browser and its profiles: Chromium family (Thorium, Helium, Chrome, Brave, Chromium, Edge, Vivaldi) and Firefox family (Firefox, LibreWolf, Zen). A column per profile with New Window, Private window and that profile's web apps. Configurable: which browsers and profiles show, order, default, pinned web apps. Uses DMS colors and can create web apps |
+| Browser profile picker (`Super+B`, and every link you click) | **Standalone Quickshell app**, separate from DMS | **Works with any browser.** Finds every installed browser (native or Flatpak) and its profiles: Chromium family (Helium, Thorium, Chrome, Brave, Chromium, Edge, Vivaldi) and Firefox family (Firefox, LibreWolf, Zen). A card per profile with its own name, color and photo, New window or Open link, Private, and that profile's web apps with their real icons. Each browser shows in its brand color. Asks only when there's a choice; `R` remembers a site's profile. Colors follow DMS. **Settings** (the gear, or `S`): when links ask, a default profile, hide or reorder browsers and profiles, show or hide web apps, the private button, hints and the link's source, glass level, roomy or compact cards, and remembered sites you can forget. Saved in `~/.config/oni-blue/browser-picker.json`. `ujust browser-picker off` makes links open straight in Helium. Still to come: making web apps from the picker |
 | DMS settings | Shipped defaults | Copied from the NixOS setup: wallpaper-based colors, spotlight launcher, frame and blur, animation speed, dock |
 | Extra DMS plugins | Preinstalled | Color picker (for `Super+Shift+C`) and UPS monitor (battery-backup status in the bar; hidden until a UPS is set up) |
 
@@ -241,6 +241,24 @@ can make one for any site using an installed Chromium-family browser.
 | Keyring that just works for browsers | 🔧 | Was a recurring pain; test on day one |
 | Weekly antivirus scan (ClamAV) | ✅ | Daily signature updates, weekly low-priority scan of `/home`, desktop alert on a find |
 | Logitech MX mouse/keyboard | ➕ | Optional extra: the user chooses OpenLogi or Solaar from a `ujust` menu. The command makes sure only one runs, since they conflict |
+
+## Your settings are yours
+
+Oni Blue sets things up nicely once, then never takes them back. Updates change the
+system, not your choices.
+
+| What | First setup | After that |
+|---|---|---|
+| App settings: Ghostty, kitty, DMS, Hyprland, title bars | Copied into your home folder when your account is made | Yours. Updates never touch them |
+| Helium | A new profile starts in Compact layout with GTK colors (they follow your wallpaper) | Change the layout or theme in Helium; updates leave it alone |
+| Default browser | Links go through the browser picker | Pick another browser and it stays picked |
+| Window glass | Frosted, terminals included | The DMS button remembers your choice |
+| Hyprland look (blur, opacity, gaps) | Oni Blue defaults in `/usr/share/oni-blue/hypr` | Anything you set in DMS Settings or in `hyprland.lua` wins, because it loads after them |
+| Prompt (starship) and shell aliases (fish) | The Oni Blue prompt and aliases, kept current by updates | Make `~/.config/starship.toml` or add to `~/.config/fish/config.fish`, and yours wins |
+
+The one trade-off: when we improve a default you already have a copy of (for example
+the Ghostty config), your copy doesn't change. You can compare it with the new one in
+`/etc/skel/`.
 
 ## Pain points we fix by design
 

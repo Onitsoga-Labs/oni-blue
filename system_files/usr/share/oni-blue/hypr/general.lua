@@ -43,7 +43,9 @@ end
 local function no_bar(name, class_re)
     hl.exec_cmd("hyprctl eval 'hl.window_rule({ name = \"" .. name .. "\", match = { class = \"" .. class_re .. "\" }, [\"hyprbars:no_bar\"] = true })'")
 end
-no_bar("no-hyprbars-dms", [[^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$]])
+-- DMS and the other Dux Labs apps (Files, Notepad) draw their own header but don't
+-- say so to Hyprland, so Auto can't see it. Title Bars → On still overrides this.
+no_bar("no-hyprbars-dms", [[^(dev\\.duxlabs\\..*|com\\.danklinux\\..*)$]])
 
 -- Per-app overrides saved by hyprbars-toggle (~/.config/hypr/hyprbars-user.txt).
 -- Applied after the lists above, so one app can force its bar back on.

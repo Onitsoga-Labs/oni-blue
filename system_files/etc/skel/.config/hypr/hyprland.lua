@@ -1,6 +1,7 @@
 -- Your Hyprland config. Load order = ownership (later wins):
---   1. dms.* files               DMS Settings owns colors, gaps, rounding, monitors, cursor
---   2. /usr/share/oni-blue/hypr  Oni Blue look, title bars and rules (update with the OS)
+--   1. /usr/share/oni-blue/hypr  Oni Blue defaults: look, title bars and rules. They
+--                                update with the OS, but anything you set wins over them
+--   2. dms.* files               DMS Settings: colors, gaps, rounding, blur, monitors, cursor
 --   3. this file                 your own changes go here
 --   4. dms.binds(-user)          DMS Settings → Keybinds (editable there, must be last)
 --   5. dms.windowrules           DMS Settings → Window rules
@@ -19,6 +20,11 @@ hl.env("XCURSOR_SIZE", "24")
 
 hl.layer_rule({ match = { namespace = "dms" }, no_anim = true })
 
+-- Oni Blue defaults first (they update with the OS); DMS Settings and your own
+-- lines below load after them, so your choices always win.
+pcall(dofile, "/usr/share/oni-blue/hypr/general.lua")
+pcall(dofile, "/usr/share/oni-blue/hypr/rules.lua")
+
 -- Plain require lines: DMS Settings looks for exactly these. The files start
 -- empty (from /etc/skel) and DMS fills them in.
 require("dms.colors")
@@ -28,9 +34,6 @@ require("dms.animations")
 require("dms.cursor")
 require("dms.input")
 
--- Oni Blue defaults (shipped with the OS, so fixes reach you with updates)
-pcall(dofile, "/usr/share/oni-blue/hypr/general.lua")
-pcall(dofile, "/usr/share/oni-blue/hypr/rules.lua")
 
 -- DMS itself starts as a systemd user service (dms.service), not from here.
 hl.on("hyprland.start", function()

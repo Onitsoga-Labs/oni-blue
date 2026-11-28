@@ -44,6 +44,7 @@ else
   DISPLAY_DEV=(-device virtio-vga-gl)
 fi
 rm -f output/monitor.sock output/serial.sock
+
 mkdir -p output/vmshare   # shared folder: scripts/vm-check.sh gets screenshots back through it
 exec "${QEMU[@]}" -smp 6 -m 8G \
   "${FIRMWARE[@]}" \

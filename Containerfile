@@ -17,6 +17,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 # the welcome guide (docs/GUIDE.md) into an offline page, and the boot splash pieces
 FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS icons
 COPY branding/logo /logo
+COPY branding/wordmark/oni-blue-wordmark-dx-text-on-dark.svg /wordmark.svg
 COPY docs/GUIDE.md /guide.md
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache/libdnf5 \
@@ -24,7 +25,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     dnf5 -y install python3-markdown >/dev/null && \
     mkdir -p /out/usr/share/oni-blue/guide && \
     python3 /ctx/render-guide.py /guide.md /out/usr/share/oni-blue/guide/index.html && \
-    python3 /ctx/render-plymouth.py /logo/oni-blue-mark-on-dark.svg /out/usr/share/plymouth/themes/oni-blue
+    python3 /ctx/render-plymouth.py /logo/oni-blue-mark-on-dark.svg /out/usr/share/plymouth/themes/oni-blue /wordmark.svg
 
 FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}
 

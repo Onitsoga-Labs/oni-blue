@@ -21,7 +21,18 @@ type -q bat; and alias cat 'bat --paging=never'
 # grep and find stay the real ones: tutorials and copied commands expect them.
 # Use rg and fd directly for the fast versions.
 
-type -q starship; and starship init fish | source
+# Prompt: the Oni Blue starship layout, unless you made your own
+# ~/.config/starship.toml. Old prompts shrink to just the arrow (transient prompt).
+if type -q starship
+    if not set -q STARSHIP_CONFIG; and not test -e ~/.config/starship.toml
+        set -gx STARSHIP_CONFIG /usr/share/oni-blue/starship.toml
+    end
+    function starship_transient_prompt_func
+        starship module character
+    end
+    starship init fish | source
+    enable_transience
+end
 if type -q zoxide
     zoxide init fish | source
     alias cd z

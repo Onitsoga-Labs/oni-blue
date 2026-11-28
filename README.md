@@ -1,18 +1,55 @@
-# Oni Blue
+<div align="center">
 
-**A beautiful desktop with the reliability of Bluefin.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="branding/wordmark/oni-blue-wordmark-dx-on-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="branding/wordmark/oni-blue-wordmark-dx-on-light.svg">
+  <img alt="Oni Blue DX" src="branding/wordmark/oni-blue-wordmark-dx-on-dark.svg" width="520">
+</picture>
 
-Oni Blue is a custom atomic Linux desktop in the [Universal Blue](https://universal-blue.org/)
-family. It's built on **Fedora Silverblue** with Bluefin's building blocks, and gives it a
-gorgeous **Hyprland** desktop powered by **[Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell)** (DMS).
+### A calm, beautiful Linux that just works.
 
+Hyprland&nbsp;·&nbsp;DMS&nbsp;·&nbsp;Fedora&nbsp;Silverblue&nbsp;&nbsp;—&nbsp;&nbsp;image-based, self-healing, x86&nbsp;and&nbsp;ARM
+
+[![Build](https://img.shields.io/github/actions/workflow/status/Onitsoga-Labs/oni-blue/build.yml?branch=main&style=flat-square&label=nightly%20build&labelColor=0A1020&color=4F8DF5)](https://github.com/Onitsoga-Labs/oni-blue/actions/workflows/build.yml)
+![Fedora](https://img.shields.io/badge/Fedora-45-4F8DF5?style=flat-square&labelColor=0A1020&logo=fedora&logoColor=F3ECE0)
+![Arch](https://img.shields.io/badge/arch-x86__64%20%7C%20arm64-4F8DF5?style=flat-square&labelColor=0A1020)
+![Desktop](https://img.shields.io/badge/desktop-Hyprland%20%2B%20DMS-4F8DF5?style=flat-square&labelColor=0A1020)
+![Image](https://img.shields.io/badge/ghcr.io-oni--blue--dx-4F8DF5?style=flat-square&labelColor=0A1020&logo=github&logoColor=F3ECE0)
+
+**[Welcome guide](docs/GUIDE.md)** &nbsp;·&nbsp; **[Every feature](docs/FEATURES.md)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Try it in a VM](#testing-in-a-virtual-machine)**
+
+<br>
+
+<img alt="The Oni Blue desktop: the night wallpaper, the DMS bar on top and the dock with the Oni Blue launcher" src="docs/images/desktop.png" width="900">
+
+</div>
+
+<br>
+
+Oni Blue is an atomic Linux desktop in the [Universal Blue](https://universal-blue.org/)
+family. It's **Fedora Silverblue** with Bluefin's building blocks underneath, and a
+**Hyprland** desktop powered by **[Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell)** (DMS) on top.
+
+> [!TIP]
 > **New here, or switching from Windows, a Mac or another Linux?** Read the
 > [Welcome guide](docs/GUIDE.md): what Hyprland and DMS are, what works differently, and
 > where everything is.
 
-> **Status: early days.** This README describes where Oni Blue is going. The repo
-> currently holds a first scaffold (plain Containerfile). Converting it to BlueBuild on
-> Fedora Silverblue is the next step. See [Roadmap](#roadmap).
+> [!NOTE]
+> **Status: early, and working.** Nightly x86 and ARM images build and pass a boot test
+> before they're published. There's no installer ISO yet, so for now you switch to it
+> from another bootc system. See the [Roadmap](#roadmap).
+
+<table>
+<tr>
+<td width="50%"><img alt="App launcher" src="docs/images/launcher.png"></td>
+<td width="50%"><img alt="Quick settings" src="docs/images/quick-settings.png"></td>
+</tr>
+<tr>
+<td width="50%"><img alt="Terminal with the Oni Blue prompt" src="docs/images/terminal.png"></td>
+<td width="50%"><img alt="Emoji picker" src="docs/images/emoji.png"></td>
+</tr>
+</table>
 
 ---
 
@@ -60,18 +97,55 @@ DX is built *on top of* Oni Blue, so everything in the base edition is always in
 
 ## What you get
 
-- 🎨 **A beautiful tiling desktop.** Hyprland with DMS: bar, launcher, notifications,
-  control center, lock screen, and colors that follow your wallpaper.
-- 🛟 **GNOME as a safety net.** Pick GNOME at the login screen if anything goes wrong.
-- 🔄 **Updates that can't brick your PC.** Updates install in the background and apply
-  on reboot. Didn't like it? Pick the previous version from the boot menu.
-- 🧑‍💻 **Developer-ready out of the box (DX).** Docker, Podman, VS Code, devcontainers,
-  virtual machines.
-- 💻 **Runs on x86 and ARM.** One OS for regular PCs and ARM machines.
-- 🤖 **AI tools that just work.** Claude Code, Gemini CLI and friends install with
-  Homebrew and run directly on your system, with full terminal access.
-- 📦 **Easy apps.** Bazaar app store for Flatpaks, Gear Lever for `.AppImage` downloads.
-- ⚡ **Fast install.** Goal: a few questions, a few minutes, done.
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🎨 Beautiful
+A tiling desktop with frosted glass, colors that follow your wallpaper, and our own
+wallpapers, fonts and comet logo. Hyprland and DMS: bar, launcher, notifications,
+control center and lock screen.
+
+</td>
+<td width="33%" valign="top">
+
+### 🛟 Can't brick itself
+Updates install in the background and apply on reboot. The last version stays in the
+boot menu, and a bad boot rolls back on its own. GNOME is there as a safety net.
+
+</td>
+<td width="33%" valign="top">
+
+### 🪟 Easy to switch to
+Familiar shortcuts from Windows and macOS, a task manager on `Ctrl+Shift+Esc`, an emoji
+panel on `Super+.`, and a guide written for people who've never used Linux.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+### 🧑‍💻 Ready for developers (DX)
+Docker, Podman, VS Code, devcontainers, virtual machines, and a terminal that's set up
+properly: Ghostty, fish, starship, zoxide, eza and a comet cursor trail.
+
+</td>
+<td width="33%" valign="top">
+
+### 📦 Apps that update live
+Bazaar for Flatpaks, Gear Lever for AppImages, Homebrew for CLI tools. Apps update
+while you work and never need a full restart.
+
+</td>
+<td width="33%" valign="top">
+
+### 🤖 AI-forward, x86 and ARM
+Claude Code, Gemini CLI and friends install with Homebrew and run on your system. One
+OS for regular PCs and ARM machines.
+
+</td>
+</tr>
+</table>
 
 ---
 
@@ -304,21 +378,24 @@ Reboot, and you're on Oni Blue DX. Switching back works the same way.
 
 For development: build the image and boot it in a VM before anyone gets it.
 
-**You need:** rootful podman, QEMU/KVM, UEFI firmware and socat. Oni Blue DX ships all
-of them, so you can build and test Oni Blue on Oni Blue. On NixOS, the firmware comes
-from nixpkgs.
-On NixOS, add `virtualisation.podman.enable = true;` to your config and rebuild.
+**You need:** podman, QEMU/KVM, UEFI firmware and socat. Oni Blue DX ships all of them,
+so you can build and test Oni Blue on Oni Blue. On NixOS, the firmware comes from nixpkgs
+automatically; add `virtualisation.podman.enable = true;` to your config and rebuild.
+
+**No password needed.** Everything runs as you: rootless podman builds the image, and
+[bcvk](https://github.com/bootc-dev/bcvk) makes the disk from inside the image itself.
 
 ```bash
 scripts/test-vm.sh
 ```
 
 That one command builds the image, turns it into a VM disk
-(`output/qcow2/disk.qcow2`), and boots it. It asks for your password once. To boot the
+(`output/qcow2/disk.qcow2`), and boots it. To boot the
 last disk again without rebuilding, run `scripts/test-vm.sh --boot`.
 
-Test login: `oni` / `oni`. This throwaway account exists only in the test disk, never
-in real installs. At the login screen, pick the **Hyprland (uwsm-managed)** session.
+Test login: `oni` / `oni`. This throwaway account lives in a test-only layer that
+`scripts/make-disk.sh` adds for the VM disk (`scripts/vm-test-layer/`). The published
+image and real installs never have it. At the login screen, pick the **Hyprland (uwsm-managed)** session.
 
 The steps also run on their own: `scripts/build.sh`, `scripts/make-disk.sh`,
 `scripts/run-vm.sh`.
@@ -350,10 +427,12 @@ files. Use `scripts/test-vm.sh` when you want to see the desktop.
 
 | Path | What's inside |
 |---|---|
-| `Containerfile` | Current image definition (to be replaced by `recipes/recipe.yml`) |
+| `Containerfile` | The image definition |
+| `branding/` | Logo, wordmark, wallpapers and the brand guide (`BRAND.md`) |
+| `docs/` | Welcome guide, feature list, releases and branding notes |
 | `build_files/` | Build script and package list |
 | `system_files/` | Files copied straight into the OS, like the default Hyprland config |
-| `disk_config/` | Settings for the test VM disk |
+| `disk_config/` | bootc-image-builder settings (for ISO and disk builds) |
 | `scripts/` | Build, disk and VM test scripts |
 | `.github/workflows/` | Nightly build automation |
 
@@ -362,17 +441,18 @@ files. Use `scripts/test-vm.sh` when you want to see the desktop.
 ## Roadmap
 
 - [x] First scaffold, public repo
-- [ ] Convert to BlueBuild on Fedora Silverblue + Bluefin layers (Oni Blue DX first)
-- [ ] x86 and ARM builds
-- [ ] Hyprland + DMS working, GNOME as fallback
-- [ ] Bazaar, Homebrew, Gear Lever
-- [ ] Pre-publish tests and `:testing` / `:stable` channels
+- [x] Fedora Silverblue + Bluefin layers, Oni Blue DX first
+- [x] x86 and ARM builds, every night
+- [x] Hyprland + DMS working, GNOME as fallback
+- [x] Bazaar, Homebrew, Gear Lever, Helium as the default browser
+- [x] Boot test before publishing, `:testing` and `:stable` channels
+- [x] Own identity: name, logo, wordmark, splash and wallpapers
+- [x] Android apps, set up on request (`ujust setup-android`)
 - [ ] Image signing
 - [ ] Offline installer ISO, with install time measured
-- [ ] Full polish: themes, keybindings, wallpapers, first-run
+- [ ] Convert to BlueBuild
 - [ ] Trim GNOME
 - [ ] Second edition: Oni Blue (no developer tools)
-- [ ] Android apps menu (Waydroid, Aurora Store, optional Google Play)
 - [ ] Apple M1/M2 Macs via Asahi Linux, both editions (`oni-blue-dx-asahi`, `oni-blue-asahi`)
 
 ---
@@ -394,6 +474,61 @@ Hyprland desktop on an image-based system that's much harder to break.
 
 ## Credits
 
-Built on [Universal Blue](https://universal-blue.org/) and
-[Bluefin](https://projectbluefin.io/). Desktop by [Hyprland](https://hyprland.org/)
-and [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell).
+<div align="center">
+
+**Oni Blue stands on the work of a lot of generous people.** Thank you. 💙
+
+</div>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### 🧱 Foundation
+| | |
+|---|---|
+| [Fedora Silverblue](https://fedoraproject.org/atomic-desktops/silverblue/) | The base system: `quay.io/fedora-ostree-desktops/silverblue` and `registry.fedoraproject.org/fedora` |
+| [Universal Blue](https://universal-blue.org/) | The image-based way of doing all this, and Homebrew for atomic systems (`ghcr.io/ublue-os/brew`) |
+| [Bluefin](https://projectbluefin.io/) | Building blocks and the example we follow |
+| [bootc](https://github.com/bootc-dev/bootc) and [bcvk](https://github.com/bootc-dev/bcvk) | Bootable containers, and the VM tool our tests use |
+
+#### 🪟 Desktop
+| | |
+|---|---|
+| [Hyprland](https://hyprland.org/) | The window manager. Title bars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins) (hyprbars), packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/) |
+| [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
+| [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |
+| [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What DMS and our browser picker are built with, and wallpaper colors |
+| [DMS UPS Monitor](https://github.com/acmagn/DMS-UPS-Monitor) and [Color Picker](https://github.com/bernardopg/color-picker-dms) | DMS plugins we ship |
+| [uwsm](https://github.com/Vladimir-csp/uwsm) | Starts the session and every app as systemd units |
+
+</td>
+<td width="50%" valign="top">
+
+#### 🧰 Apps and terminal
+| | |
+|---|---|
+| [Helium](https://helium.computer/) | The default browser, by imput |
+| [Ghostty](https://ghostty.org/) and [kitty](https://sw.kovidgoyal.net/kitty/) | Terminals. Cursor trail from [ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders) by Sahaj Bhatt |
+| [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/) | The shell and its tools |
+| [Bazaar](https://github.com/kolunmi/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
+| [Waydroid](https://waydro.id/) | Android apps |
+| [QDirStat](https://github.com/shundhammer/qdirstat), [NUT](https://networkupstools.org/), [greenboot](https://github.com/fedora-iot/greenboot) | Disk space, battery backups, boot health |
+
+#### 🎨 Type and art
+| | |
+|---|---|
+| [Outfit](https://fonts.google.com/specimen/Outfit) and [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) | The wordmark |
+| [Inter](https://rsms.me/inter/), [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [Fira Code](https://github.com/tonsky/FiraCode) | Interface and code fonts |
+| [Google Sans Flex and DM Serif Display](https://github.com/google/fonts) | DMS's default fonts, from Google Fonts |
+| [Bibata cursors](https://github.com/ful1e5/Bibata_Cursor) | The mouse cursor, by Abdulkaiz Khatri |
+| [Material Symbols](https://fonts.google.com/icons) | Icons across DMS and our tools |
+
+</td>
+</tr>
+</table>
+
+<div align="center">
+<sub>Oni Blue's own logo, wordmark and wallpapers are made in this repo (<code>branding/</code>).
+Each project above keeps its own license. Missing someone? <a href="https://github.com/Onitsoga-Labs/oni-blue/issues">Tell us</a>.</sub>
+</div>

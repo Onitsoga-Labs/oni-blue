@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Browser Profiles</title>
+  <!-- Oni Blue browser picker: a globe with three profiles in front of it. Flat brand colors. -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="#0A1020"/>
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="29.25" fill="none" stroke="#4F8DF5" stroke-opacity=".28" stroke-width="1.5"/>
+  <!-- globe -->
+  <g fill="none" stroke="#F3ECE0" stroke-width="5" stroke-linecap="round">
+    <circle cx="64" cy="54" r="32"/>
+    <ellipse cx="64" cy="54" rx="13" ry="32"/>
+    <path d="M33.5 44h61M33.5 64h61"/>
+  </g>
+  <!-- three profiles, overlapping, each cut out of the one behind it -->
+  <g stroke="#0A1020" stroke-width="5">
+    <circle cx="40" cy="92" r="15" fill="#2B5FD0"/>
+    <circle cx="88" cy="92" r="15" fill="#8EB6FA"/>
+    <circle cx="64" cy="94" r="18" fill="#4F8DF5"/>
+  </g>
+  <circle cx="64" cy="88" r="5.5" fill="#0A1020"/>
+  <path d="M54.5 104.5a9.5 8 0 0 1 19 0z" fill="#0A1020"/>
+</svg>

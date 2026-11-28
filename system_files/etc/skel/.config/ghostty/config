@@ -3,9 +3,10 @@
 # Colors come from DMS: they follow your wallpaper / DMS theme automatically.
 theme = dankcolors
 
-# Frosted glass (blur and transparency)
-background-opacity = 0.5
-background-blur = true
+# Solid background in your DMS colors. The frosted glass comes from the Window
+# transparency button in the DMS bar, like every other window, so leave this at 1
+# or the terminal turns almost clear.
+background-opacity = 1
 
 # Font (shipped in the image)
 # Nerd Font icons come built into Ghostty, so plain JetBrains Mono is enough

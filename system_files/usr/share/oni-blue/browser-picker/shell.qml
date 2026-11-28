@@ -1,0 +1,959 @@
+// Oni Blue browser picker. Started by /usr/libexec/oni-blue/browser-picker, which
+// writes what to show (browsers, profiles, web apps, the link) to $ONI_PICKER_DATA.
+// Colors and fonts come from DMS (~/.cache/dms), so it follows the wallpaper. The panel
+// is see-through and Hyprland frosts it (layer rule in /usr/share/oni-blue/hypr/rules.lua).
+// No gradients: flat DMS colors only.
+//
+// Keys: 1-9 pick a profile, Shift+number private, Enter the default profile,
+// arrows move, Tab next browser, R remember this site, S settings, Esc close.
+// Settings (the gear) save as you change them, through the helper's --set.
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Io
+import Quickshell.Hyprland
+import Quickshell.Wayland
+import Quickshell.Widgets
+
+ShellRoot {
+    id: root
+
+    readonly property string helper: "/usr/libexec/oni-blue/browser-picker"
+
+    // ---- data ---------------------------------------------------------------
+    FileView {
+        id: dataFile
+        path: Quickshell.env("ONI_PICKER_DATA") || ""
+        blockLoading: true
+    }
+    readonly property var data: {
+        try { return JSON.parse(dataFile.text()) } catch (e) { return { url: "", browsers: [] } }
+    }
+    readonly property string url: data.url || ""
+    readonly property string host: data.host || ""
+    readonly property bool linkMode: url !== ""
+    readonly property var allBrowsers: data.all || data.browsers || []
+
+    // ---- settings (saved by the helper on every change) --------------------
+    property var settings: data.settings || ({})
+    property var remembered: data.remembered || []
+    property bool showSettings: !!data.openSettings
+    function opt(k, d) { return settings[k] === undefined ? d : settings[k] }
+    function setSetting(k, v, save) {
+        const s = Object.assign({}, settings)
+        s[k] = v
+        settings = s
+        if (save !== false) Quickshell.execDetached([helper, "--set", k, JSON.stringify(v)])
+    }
+    function forget(h) {
+        remembered = remembered.filter(r => r.host !== h)
+        Quickshell.execDetached([helper, "--forget", h])
+    }
+    function browserName(id) { const b = allBrowsers.find(x => x.id === id); return b ? b.name : id }
+    function profileName(bid, pid) {
+        const b = allBrowsers.find(x => x.id === bid)
+        const p = b ? b.profiles.find(x => x.id === pid) : null
+        return p ? p.name : pid
+    }
+    function isHidden(key) { return (opt("hidden", [])).indexOf(key) >= 0 }
+    function toggleHidden(key) {
+        const h = opt("hidden", []).slice()
+        const i = h.indexOf(key)
+        if (i >= 0) h.splice(i, 1); else h.push(key)
+        setSetting("hidden", h)
+    }
+    function moveBrowser(id, by) {
+        let o = opt("order", []).slice()
+        for (const b of allBrowsers) if (o.indexOf(b.id) < 0) o.push(b.id)
+        const i = o.indexOf(id), j = i + by
+        if (i < 0 || j < 0 || j >= o.length) return
+        o.splice(i, 1); o.splice(j, 0, id)
+        setSetting("order", o)
+    }
+    readonly property bool compact: opt("density", "comfortable") === "compact"
+    readonly property int cardW: compact ? 290 : 340
+
+    // Every browser in the user's order (settings list), and the ones to show
+    readonly property var orderedBrowsers: {
+        const o = opt("order", [])
+        return allBrowsers.slice().sort((a, b) => {
+            const ia = o.indexOf(a.id), ib = o.indexOf(b.id)
+            return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib)
+        })
+    }
+    readonly property var browsers: {
+        const out = []
+        for (const b of orderedBrowsers) {
+            if (isHidden(b.id)) continue
+            const ps = b.profiles.filter(p => !isHidden(b.id + "/" + p.id))
+            if (ps.length) out.push(Object.assign({}, b, { profiles: ps }))
+        }
+        return out.length ? out : allBrowsers
+    }
+    property int browserIndex: Math.max(0, browsers.findIndex(b => b.id === (data.default || {}).browser))
+    readonly property var browser: browsers.length ? browsers[Math.min(browserIndex, browsers.length - 1)] : null
+    readonly property var profiles: browser ? browser.profiles : []
+    function startIndex() {
+        const d = data.default || {}
+        const i = browser && browser.id === d.browser ? profiles.findIndex(p => p.id === d.profile) : -1
+        return Math.max(0, i >= 0 ? i : profiles.findIndex(p => p.last))
+    }
+    property int selected: startIndex()
+    property bool remember: false
+
+    // ---- colors and fonts (DMS, with Oni Blue night as the fallback) ---------
+    readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/dms"
+    FileView { id: colorFile; path: root.cacheDir + "/dms-colors.json"; blockLoading: true }
+    FileView { id: typeFile; path: root.cacheDir + "/dms-typography.json"; blockLoading: true }
+    readonly property var dms: {
+        try {
+            const c = JSON.parse(colorFile.text())
+            const m = c.mode === "light" ? "light" : "dark"
+            return (c.colors && c.colors[m]) || {}
+        } catch (e) { return {} }
+    }
+    function col(name, fallback) { return (dms && dms[name]) ? dms[name] : fallback }
+    readonly property color surface: col("surface_container", "#161A24")
+    readonly property color card: col("surface_container_high", "#1E2330")
+    readonly property color cardHi: col("surface_container_highest", "#272D3B")
+    readonly property color ink: col("on_surface", "#E2E2E9")
+    readonly property color dim: col("on_surface_variant", "#A9AEBC")
+    readonly property color primary: col("primary", "#ADC6FF")
+    readonly property color inkOnPrimary: col("on_primary", "#002E69")
+    readonly property color primaryContainer: col("primary_container", "#2D4678")
+    readonly property color inkOnPrimaryContainer: col("on_primary_container", "#D9E2FF")
+    readonly property color secondaryContainer: col("secondary_container", "#3F4759")
+    readonly property color inkOnSecondaryContainer: col("on_secondary_container", "#DBE2F9")
+    readonly property color outline: col("outline_variant", "#44474F")
+    readonly property string font: {
+        try { return JSON.parse(typeFile.text()).fontFamily || "Inter" } catch (e) { return "Inter" }
+    }
+    // DMS's own icon font, read from its install (DMS isn't changed)
+    FontLoader {
+        id: iconFont
+        source: "file:///usr/share/quickshell/dms/DCommon/assets/fonts/material-design-icons/variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf"
+    }
+    readonly property bool hasIcons: iconFont.status === FontLoader.Ready
+    readonly property string icons: iconFont.name || "Material Symbols Rounded"
+
+    function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
+
+    // ---- actions ------------------------------------------------------------
+    function openProfile(i, priv) {
+        const p = profiles[i]
+        if (!p || !browser) return
+        let cmd = [helper, "--launch", browser.id, p.id]
+        if (priv) cmd.push("--private")
+        if (remember && host && !priv) cmd.push("--remember", host)
+        if (url) cmd.push(url)
+        Quickshell.execDetached(cmd)
+        close()
+    }
+    function openApp(a) {
+        Quickshell.execDetached([helper, "--app", a.desktop])
+        close()
+    }
+    function close() { fade.start() }
+
+    PanelWindow {
+        id: win
+        // Only as big as the panel, so Hyprland frosts just the panel, not the screen.
+        // No anchors: the compositor centers it.
+        implicitWidth: panel.width
+        implicitHeight: panel.height
+        color: "transparent"
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+        WlrLayershell.namespace: "oni-browser-picker"
+
+        // A click anywhere outside the panel closes it
+        HyprlandFocusGrab {
+            active: root.opt("close_on_outside", true)
+            windows: [win]
+            onCleared: root.close()
+        }
+
+        SequentialAnimation {
+            id: fade
+            ParallelAnimation {
+                NumberAnimation { target: panel; property: "opacity"; to: 0; duration: 140 }
+                NumberAnimation { target: panel; property: "scale"; to: 0.97; duration: 140 }
+            }
+            ScriptAction { script: Qt.quit() }
+        }
+
+        Rectangle {
+            id: panel
+            anchors.centerIn: parent
+            width: Math.min((win.screen ? win.screen.width : 1920) - 80, content.implicitWidth + 64)
+            height: content.implicitHeight + 64
+            radius: 28
+            color: root.alpha(root.surface, root.opt("glass", 72) / 100)
+            border.color: root.alpha(root.outline, 0.8)
+            border.width: 1
+            opacity: 0
+            scale: 0.96
+            Component.onCompleted: { opacity = 1; scale = 1 }
+            Behavior on opacity { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+            Behavior on scale { NumberAnimation { duration: 320; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
+            MouseArea { anchors.fill: parent }   // clicks on the panel don't close it
+
+            focus: true
+            Keys.onPressed: e => {
+                if (root.showSettings) {
+                    if (e.key === Qt.Key_Escape) { root.showSettings = false; e.accepted = true }
+                    return
+                }
+                const n = e.key - Qt.Key_1
+                if (n >= 0 && n < 9 && n < root.profiles.length) { root.openProfile(n, e.modifiers & Qt.ShiftModifier); e.accepted = true; return }
+                // Shift+1 arrives as "!" etc. on most layouts
+                const shifted = "!@#$%^&*(".indexOf(e.text)
+                if (shifted >= 0 && shifted < root.profiles.length) { root.openProfile(shifted, true); e.accepted = true; return }
+                switch (e.key) {
+                case Qt.Key_Escape: root.close(); break
+                case Qt.Key_Return: case Qt.Key_Enter: root.openProfile(root.selected, e.modifiers & Qt.ShiftModifier); break
+                case Qt.Key_Right: root.selected = (root.selected + 1) % root.profiles.length; break
+                case Qt.Key_Left: root.selected = (root.selected + root.profiles.length - 1) % root.profiles.length; break
+                case Qt.Key_Tab: case Qt.Key_Backtab:
+                    if (root.browsers.length > 1) {
+                        root.browserIndex = (root.browserIndex + (e.key === Qt.Key_Backtab ? root.browsers.length - 1 : 1)) % root.browsers.length
+                        root.selected = root.startIndex()
+                    }
+                    break
+                case Qt.Key_R: if (root.linkMode) root.remember = !root.remember; break
+                case Qt.Key_S: root.showSettings = true; break
+                default: return
+                }
+                e.accepted = true
+            }
+
+            ColumnLayout {
+                id: content
+                anchors.centerIn: parent
+                spacing: 22
+
+                // Header: the link (or a title) and the browser switcher
+                RowLayout {
+                    spacing: 16
+                    Layout.fillWidth: true
+
+                    Rectangle {
+                        visible: root.linkMode && !root.showSettings
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 48
+                        Layout.minimumWidth: 520
+                        radius: 24
+                        color: root.alpha(root.card, 0.7)
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 18
+                            anchors.rightMargin: 18
+                            spacing: 10
+                            Text { visible: root.hasIcons; text: "link"; font.family: root.icons; font.pixelSize: 20; color: root.primary }
+                            Text {
+                                Layout.fillWidth: true
+                                text: root.url.replace(/^https?:\/\//, "")
+                                elide: Text.ElideMiddle
+                                font.family: root.font; font.pixelSize: 16; font.weight: Font.Medium
+                                color: root.ink
+                            }
+                            Text {
+                                visible: !!root.data.from && root.opt("show_source", true)
+                                text: "from " + root.data.from
+                                font.family: root.font; font.pixelSize: 13
+                                color: root.dim
+                            }
+                        }
+                    }
+                    Text {
+                        visible: !root.linkMode || root.showSettings
+                        Layout.fillWidth: true
+                        text: root.showSettings ? "Browser picker settings" : "Open a browser"
+                        font.family: root.font; font.pixelSize: 28; font.weight: Font.DemiBold
+                        color: root.ink
+                    }
+
+                    // Browser switcher: each browser in its own color, with its icon
+                    Rectangle {
+                        visible: root.browsers.length > 1 && !root.showSettings
+                        Layout.preferredHeight: 48
+                        Layout.preferredWidth: chips.implicitWidth + 12
+                        radius: 24
+                        color: root.alpha(root.card, 0.7)
+                        Row {
+                            id: chips
+                            anchors.centerIn: parent
+                            spacing: 4
+                            Repeater {
+                                model: root.browsers
+                                Rectangle {
+                                    required property var modelData
+                                    required property int index
+                                    readonly property bool on: index === root.browserIndex
+                                    width: chipRow.implicitWidth + 28
+                                    height: 38
+                                    radius: 19
+                                    color: on ? root.primaryContainer : "transparent"
+                                    Behavior on color { ColorAnimation { duration: 180 } }
+                                    Row {
+                                        id: chipRow
+                                        anchors.centerIn: parent
+                                        spacing: 8
+                                        Image {
+                                            visible: !!modelData.icon
+                                            source: modelData.icon ? "file://" + modelData.icon : ""
+                                            sourceSize: Qt.size(40, 40)
+                                            width: 20; height: 20
+                                            anchors.verticalCenter: parent.verticalCenter
+                                        }
+                                        Text {
+                                            text: modelData.name
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            font.family: root.font; font.pixelSize: 15; font.weight: on ? Font.DemiBold : Font.Medium
+                                            color: on ? root.inkOnPrimaryContainer : root.dim
+                                        }
+                                    }
+                                    MouseArea {
+                                        anchors.fill: parent
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: { root.browserIndex = index; root.selected = root.startIndex() }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Settings (gear), or back to the picker
+                    Rectangle {
+                        Layout.preferredWidth: 48; Layout.preferredHeight: 48
+                        radius: 24
+                        color: gearHover.hovered ? root.cardHi : root.alpha(root.card, 0.7)
+                        Behavior on color { ColorAnimation { duration: 150 } }
+                        Text {
+                            anchors.centerIn: parent
+                            visible: root.hasIcons
+                            text: root.showSettings ? "close" : "settings"
+                            font.family: root.icons; font.pixelSize: 22
+                            color: root.showSettings ? root.ink : root.dim
+                            rotation: gearHover.hovered && !root.showSettings ? 45 : 0
+                            Behavior on rotation { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
+                        }
+                        Text {
+                            anchors.centerIn: parent
+                            visible: !root.hasIcons
+                            text: root.showSettings ? "×" : "⚙"
+                            font.pixelSize: 20; color: root.dim
+                        }
+                        HoverHandler { id: gearHover; cursorShape: Qt.PointingHandCursor }
+                        TapHandler { onTapped: root.showSettings = !root.showSettings }
+                    }
+                }
+
+                // Profiles
+                Flow {
+                    id: cards
+                    visible: !root.showSettings
+                    Layout.preferredWidth: Math.min(root.profiles.length, 3) * root.cardW + (Math.min(root.profiles.length, 3) - 1) * 16
+                    spacing: 16
+                    Repeater {
+                        model: root.profiles
+                        delegate: ProfileCard {}
+                    }
+                }
+
+                SettingsView { visible: root.showSettings }
+
+                // Hints
+                Text {
+                    visible: !root.showSettings && root.opt("show_hints", true)
+                    Layout.alignment: Qt.AlignHCenter
+                    textFormat: Text.StyledText
+                    font.family: root.font; font.pixelSize: 13
+                    color: root.dim
+                    readonly property string n: root.profiles.length > 1 ? "1–" + Math.min(root.profiles.length, 9) : "1"
+                    text: root.linkMode
+                        ? `<b>${n}</b> pick a profile · <b>Enter</b> default · <b>Shift</b> private`
+                          + (root.browsers.length > 1 ? " · <b>Tab</b> browser" : "")
+                          + (root.host ? ` · <b>R</b> ${root.remember ? "<font color='" + root.primary + "'>will remember " + root.host + "</font>" : "remember for " + root.host}` : "")
+                          + " · <b>S</b> settings · <b>Esc</b> cancel"
+                        : `<b>${n}</b> new window · <b>Shift</b> private` + (root.browsers.length > 1 ? " · <b>Tab</b> browser" : "") + " · <b>S</b> settings · <b>Esc</b> close"
+                }
+            }
+        }
+    }
+
+    component ProfileCard: Rectangle {
+        id: pc
+        required property var modelData
+        required property int index
+        readonly property color tint: Qt.color(modelData.color)
+        readonly property bool sel: index === root.selected
+        readonly property var apps: modelData.apps || []
+        width: root.cardW
+        height: body.implicitHeight + (root.compact ? 28 : 40)
+        radius: 22
+        color: root.alpha(hover.hovered || sel ? root.cardHi : root.card, 0.7)
+        border.width: sel ? 2 : 1
+        border.color: sel ? root.primary : root.alpha(root.outline, 0.6)
+        Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on border.color { ColorAnimation { duration: 150 } }
+
+        // Arrive one after another
+        opacity: 0
+        transform: Translate { id: rise; y: 14 }
+        Component.onCompleted: appear.start()
+        SequentialAnimation {
+            id: appear
+            PauseAnimation { duration: 60 + pc.index * 55 }
+            ParallelAnimation {
+                NumberAnimation { target: pc; property: "opacity"; to: 1; duration: 260; easing.type: Easing.OutCubic }
+                NumberAnimation { target: rise; property: "y"; to: 0; duration: 340; easing.type: Easing.OutCubic }
+            }
+        }
+
+        HoverHandler { id: hover }
+        TapHandler { onTapped: root.selected = pc.index }
+
+        ColumnLayout {
+            id: body
+            anchors { left: parent.left; right: parent.right; top: parent.top; margins: root.compact ? 14 : 20 }
+            spacing: root.compact ? 12 : 16
+
+            RowLayout {
+                spacing: 14
+                // Avatar: the profile photo if it has one, else its initial in its color
+                Rectangle {
+                    Layout.preferredWidth: 52; Layout.preferredHeight: 52
+                    radius: 26
+                    color: "transparent"
+                    border.width: 2
+                    border.color: pc.tint
+                    ClippingRectangle {
+                        anchors.fill: parent
+                        anchors.margins: 4
+                        radius: width / 2
+                        color: pc.tint
+                        Text {
+                            anchors.centerIn: parent
+                            visible: !pc.modelData.photo
+                            text: (pc.modelData.name || "?").charAt(0).toUpperCase()
+                            font.family: root.font; font.pixelSize: 20; font.weight: Font.Bold
+                            color: Qt.darker(pc.tint, 3.2)
+                        }
+                        Image {
+                            anchors.fill: parent
+                            visible: !!pc.modelData.photo
+                            source: pc.modelData.photo ? "file://" + pc.modelData.photo : ""
+                            fillMode: Image.PreserveAspectCrop
+                            sourceSize: Qt.size(96, 96)
+                        }
+                    }
+                }
+                ColumnLayout {
+                    spacing: 3
+                    Layout.fillWidth: true
+                    Text {
+                        Layout.fillWidth: true
+                        text: pc.modelData.name
+                        elide: Text.ElideRight
+                        font.family: root.font; font.pixelSize: 19; font.weight: Font.DemiBold
+                        color: root.ink
+                    }
+                    Row {
+                        spacing: 8
+                        Text {
+                            text: pc.index < 9 ? "Press " + (pc.index + 1) : ""
+                            font.family: root.font; font.pixelSize: 13
+                            color: root.dim
+                        }
+                        Rectangle {
+                            visible: !!pc.modelData.last
+                            width: lastText.implicitWidth + 14; height: 19; radius: 10
+                            color: root.secondaryContainer
+                            Text {
+                                id: lastText
+                                anchors.centerIn: parent
+                                text: "Last used"
+                                font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold
+                                color: root.inkOnSecondaryContainer
+                            }
+                        }
+                    }
+                }
+            }
+
+            RowLayout {
+                spacing: 10
+                Layout.fillWidth: true
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 46
+                    radius: 23
+                    color: openHover.hovered ? Qt.lighter(root.primary, 1.08) : root.primary
+                    Row {
+                        anchors.centerIn: parent
+                        spacing: 8
+                        Text { visible: root.hasIcons; text: root.linkMode ? "open_in_new" : "add"; font.family: root.icons; font.pixelSize: 20; color: root.inkOnPrimary; anchors.verticalCenter: parent.verticalCenter }
+                        Text {
+                            text: root.linkMode ? "Open link here" : "New window"
+                            font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold
+                            color: root.inkOnPrimary
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                    }
+                    HoverHandler { id: openHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: root.openProfile(pc.index, false) }
+                }
+                Rectangle {
+                    visible: root.opt("show_private", true)
+                    Layout.preferredWidth: 52; Layout.preferredHeight: 46
+                    radius: 23
+                    color: privHover.hovered ? root.cardHi : "transparent"
+                    border.width: 1
+                    border.color: root.outline
+                    Text { anchors.centerIn: parent; visible: root.hasIcons; text: "visibility_off"; font.family: root.icons; font.pixelSize: 20; color: root.dim }
+                    Text { anchors.centerIn: parent; visible: !root.hasIcons; text: "Private"; font.family: root.font; font.pixelSize: 12; color: root.dim }
+                    HoverHandler { id: privHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: root.openProfile(pc.index, true) }
+                }
+            }
+
+            // Web apps installed from this profile, with their real icons
+            ColumnLayout {
+                visible: !root.linkMode && pc.apps.length > 0 && root.opt("show_web_apps", true)
+                spacing: 10
+                Text {
+                    text: "Web apps"
+                    font.family: root.font; font.pixelSize: 13; font.weight: Font.Medium; font.letterSpacing: 0.4
+                    color: root.dim
+                }
+                Flow {
+                    Layout.preferredWidth: root.cardW - 40
+                    spacing: 8
+                    Repeater {
+                        model: pc.apps
+                        Item {
+                            required property var modelData
+                            width: 68; height: 72
+                            Rectangle {
+                                id: tile
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                width: 46; height: 46; radius: 14
+                                color: appHover.hovered ? root.cardHi : root.alpha(root.surface, 0.6)
+                                scale: appHover.hovered ? 1.08 : 1
+                                Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutBack } }
+                                Behavior on color { ColorAnimation { duration: 140 } }
+                                Image {
+                                    anchors.centerIn: parent
+                                    visible: !!modelData.icon
+                                    source: modelData.icon ? "file://" + modelData.icon : ""
+                                    sourceSize: Qt.size(64, 64)
+                                    width: 32; height: 32
+                                    smooth: true
+                                }
+                                Text {
+                                    anchors.centerIn: parent
+                                    visible: !modelData.icon
+                                    text: (modelData.name || "?").charAt(0).toUpperCase()
+                                    font.family: root.font; font.pixelSize: 18; font.weight: Font.Bold
+                                    color: root.ink
+                                }
+                            }
+                            Text {
+                                anchors { top: tile.bottom; topMargin: 6; horizontalCenter: parent.horizontalCenter }
+                                width: 68
+                                horizontalAlignment: Text.AlignHCenter
+                                text: modelData.name
+                                elide: Text.ElideRight
+                                font.family: root.font; font.pixelSize: 11
+                                color: root.dim
+                            }
+                            HoverHandler { id: appHover; cursorShape: Qt.PointingHandCursor }
+                            TapHandler { onTapped: root.openApp(modelData) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // ---- settings screen ----------------------------------------------------
+    component SettingsView: Flickable {
+        id: sv
+        Layout.preferredWidth: 760
+        Layout.preferredHeight: Math.min(form.implicitHeight, (win.screen ? win.screen.height : 1080) - 240)
+        contentHeight: form.implicitHeight
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+
+        ColumnLayout {
+            id: form
+            width: sv.width
+            spacing: 14
+
+            Section {
+                title: "Links"
+                icon: "link"
+                Line {
+                    label: "When a link opens"
+                    Segmented {
+                        value: root.opt("ask", "choice")
+                        options: [{ v: "choice", t: "Ask if there's a choice" }, { v: "always", t: "Always ask" }, { v: "never", t: "Never ask" }]
+                        onPicked: v => root.setSetting("ask", v)
+                    }
+                }
+                Note { text: root.opt("ask", "choice") === "never" ? "Links go straight to the default profile below. Press Super+B to pick by hand." : "Sites you remember (R) always skip the question." }
+                Text {
+                    text: "Default profile (Enter, and links when it never asks)"
+                    font.family: root.font; font.pixelSize: 14; color: root.ink
+                }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 8
+                    Chip {
+                        text: "Last used"
+                        on: !root.opt("default", null)
+                        onPicked: root.setSetting("default", null)
+                    }
+                    Repeater {
+                        model: {
+                            const out = []
+                            for (const b of root.browsers) for (const p of b.profiles)
+                                out.push({ b: b.id, p: p.id, t: (root.browsers.length > 1 ? b.name + " · " : "") + p.name, c: p.color })
+                            return out
+                        }
+                        Chip {
+                            required property var modelData
+                            text: modelData.t
+                            dot: modelData.c
+                            readonly property var d: root.opt("default", null)
+                            on: !!d && d.browser === modelData.b && d.profile === modelData.p
+                            onPicked: root.setSetting("default", { browser: modelData.b, profile: modelData.p })
+                        }
+                    }
+                }
+            }
+
+            Section {
+                title: "Browsers and profiles"
+                icon: "tab_group"
+                Note { text: "Hide what you never use. Arrows change the order of the browser tabs." }
+                Repeater {
+                    model: root.orderedBrowsers
+                    ColumnLayout {
+                        id: brow
+                        required property var modelData
+                        required property int index
+                        readonly property bool shown: !root.isHidden(modelData.id)
+                        Layout.fillWidth: true
+                        spacing: 8
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 12
+                            Image {
+                                visible: !!brow.modelData.icon
+                                source: brow.modelData.icon ? "file://" + brow.modelData.icon : ""
+                                sourceSize: Qt.size(48, 48)
+                                Layout.preferredWidth: 24; Layout.preferredHeight: 24
+                                opacity: brow.shown ? 1 : 0.4
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: brow.modelData.name
+                                font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold
+                                color: brow.shown ? root.ink : root.dim
+                            }
+                            RoundButton { glyph: "arrow_upward"; fallback: "↑"; enabled: brow.index > 0; onPicked: root.moveBrowser(brow.modelData.id, -1) }
+                            RoundButton { glyph: "arrow_downward"; fallback: "↓"; enabled: brow.index < root.orderedBrowsers.length - 1; onPicked: root.moveBrowser(brow.modelData.id, 1) }
+                            Toggle { on: brow.shown; onPicked: root.toggleHidden(brow.modelData.id) }
+                        }
+                        Flow {
+                            visible: brow.shown
+                            Layout.fillWidth: true
+                            Layout.leftMargin: 36
+                            spacing: 8
+                            Repeater {
+                                model: brow.modelData.profiles
+                                Chip {
+                                    required property var modelData
+                                    text: modelData.name
+                                    dot: modelData.color
+                                    icon: on ? "visibility" : "visibility_off"
+                                    on: !root.isHidden(brow.modelData.id + "/" + modelData.id)
+                                    onPicked: root.toggleHidden(brow.modelData.id + "/" + modelData.id)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            Section {
+                title: "Show"
+                icon: "visibility"
+                Line { label: "Web apps under each profile"; Toggle { on: root.opt("show_web_apps", true); onPicked: root.setSetting("show_web_apps", !on) } }
+                Line { label: "Private window button"; Toggle { on: root.opt("show_private", true); onPicked: root.setSetting("show_private", !on) } }
+                Line { label: "Keyboard hints"; Toggle { on: root.opt("show_hints", true); onPicked: root.setSetting("show_hints", !on) } }
+                Line { label: "Which app the link came from"; Toggle { on: root.opt("show_source", true); onPicked: root.setSetting("show_source", !on) } }
+                Line { label: "Close on a click outside"; Toggle { on: root.opt("close_on_outside", true); onPicked: root.setSetting("close_on_outside", !on) } }
+            }
+
+            Section {
+                title: "Look"
+                icon: "palette"
+                Line {
+                    label: "Glass  " + root.opt("glass", 72) + "%"
+                    Slider {
+                        from: 40; to: 100
+                        value: root.opt("glass", 72)
+                        onMoved: v => root.setSetting("glass", v, false)
+                        onDone: v => root.setSetting("glass", v)
+                    }
+                }
+                Line {
+                    label: "Cards"
+                    Segmented {
+                        value: root.opt("density", "comfortable")
+                        options: [{ v: "comfortable", t: "Roomy" }, { v: "compact", t: "Compact" }]
+                        onPicked: v => root.setSetting("density", v)
+                    }
+                }
+                Note { text: "Colors and fonts follow DMS and your wallpaper. Hyprland frosts the panel." }
+            }
+
+            Section {
+                title: "Remembered sites"
+                icon: "bookmark"
+                Note { visible: root.remembered.length === 0; text: "None yet. When a link asks, press R to always open that site in the profile you pick." }
+                Repeater {
+                    model: root.remembered
+                    RowLayout {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        spacing: 12
+                        Text {
+                            text: modelData.host
+                            font.family: root.font; font.pixelSize: 15; font.weight: Font.Medium
+                            color: root.ink
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            text: "→ " + root.browserName(modelData.browser) + " · " + root.profileName(modelData.browser, modelData.profile)
+                            elide: Text.ElideRight
+                            font.family: root.font; font.pixelSize: 14
+                            color: root.dim
+                        }
+                        Chip { text: "Forget"; icon: "close"; on: false; onPicked: root.forget(modelData.host) }
+                    }
+                }
+            }
+
+            Text {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 4
+                text: "Changes save as you go · Esc goes back"
+                font.family: root.font; font.pixelSize: 13
+                color: root.dim
+            }
+        }
+    }
+
+    component Section: Rectangle {
+        id: sec
+        property string title
+        property string icon
+        default property alias items: col.data
+        Layout.fillWidth: true
+        implicitHeight: col.implicitHeight + 40
+        radius: 22
+        color: root.alpha(root.card, 0.7)
+        border.width: 1
+        border.color: root.alpha(root.outline, 0.6)
+        ColumnLayout {
+            id: col
+            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 20 }
+            spacing: 12
+            RowLayout {
+                spacing: 10
+                Text { visible: root.hasIcons; text: sec.icon; font.family: root.icons; font.pixelSize: 20; color: root.primary }
+                Text {
+                    text: sec.title
+                    font.family: root.font; font.pixelSize: 17; font.weight: Font.DemiBold
+                    color: root.ink
+                }
+            }
+        }
+    }
+
+    component Line: RowLayout {
+        property string label
+        default property alias control: slot.data
+        Layout.fillWidth: true
+        spacing: 16
+        Text {
+            Layout.fillWidth: true
+            text: parent.label
+            font.family: root.font; font.pixelSize: 15
+            color: root.ink
+        }
+        Item { id: slot; implicitWidth: childrenRect.width; implicitHeight: childrenRect.height }
+    }
+
+    component Note: Text {
+        Layout.fillWidth: true
+        wrapMode: Text.WordWrap
+        font.family: root.font; font.pixelSize: 13
+        color: root.dim
+    }
+
+    component Toggle: Rectangle {
+        id: tg
+        property bool on
+        signal picked()
+        width: 50; height: 28; radius: 14
+        color: on ? root.primary : root.alpha(root.cardHi, 0.9)
+        border.width: on ? 0 : 1
+        border.color: root.outline
+        Behavior on color { ColorAnimation { duration: 160 } }
+        Rectangle {
+            width: tg.on ? 20 : 16; height: width; radius: width / 2
+            anchors.verticalCenter: parent.verticalCenter
+            x: tg.on ? parent.width - width - 4 : 6
+            color: tg.on ? root.inkOnPrimary : root.dim
+            Behavior on x { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+            Behavior on width { NumberAnimation { duration: 180 } }
+        }
+        HoverHandler { cursorShape: Qt.PointingHandCursor }
+        TapHandler { onTapped: tg.picked() }
+    }
+
+    component Segmented: Rectangle {
+        id: seg
+        property var options: []
+        property var value
+        signal picked(var v)
+        implicitWidth: segRow.implicitWidth + 8
+        implicitHeight: 38
+        radius: 19
+        color: root.alpha(root.surface, 0.6)
+        Row {
+            id: segRow
+            anchors.centerIn: parent
+            spacing: 2
+            Repeater {
+                model: seg.options
+                Rectangle {
+                    required property var modelData
+                    readonly property bool on: modelData.v === seg.value
+                    width: segText.implicitWidth + 26; height: 30; radius: 15
+                    color: on ? root.primaryContainer : (segHover.hovered ? root.alpha(root.cardHi, 0.8) : "transparent")
+                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Text {
+                        id: segText
+                        anchors.centerIn: parent
+                        text: modelData.t
+                        font.family: root.font; font.pixelSize: 13; font.weight: on ? Font.DemiBold : Font.Medium
+                        color: on ? root.inkOnPrimaryContainer : root.dim
+                    }
+                    HoverHandler { id: segHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: seg.picked(modelData.v) }
+                }
+            }
+        }
+    }
+
+    component Chip: Rectangle {
+        id: chip
+        property string text
+        property string icon
+        property string dot
+        property bool on
+        signal picked()
+        width: chipRow2.implicitWidth + 24
+        height: 32
+        radius: 16
+        color: on ? root.primaryContainer : (chipHover.hovered ? root.alpha(root.cardHi, 0.9) : "transparent")
+        border.width: on ? 0 : 1
+        border.color: root.outline
+        Behavior on color { ColorAnimation { duration: 150 } }
+        Row {
+            id: chipRow2
+            anchors.centerIn: parent
+            spacing: 7
+            Rectangle {
+                visible: !!chip.dot
+                width: 10; height: 10; radius: 5
+                anchors.verticalCenter: parent.verticalCenter
+                color: chip.dot || "transparent"
+            }
+            Text {
+                visible: !!chip.icon && root.hasIcons
+                text: chip.icon
+                anchors.verticalCenter: parent.verticalCenter
+                font.family: root.icons; font.pixelSize: 16
+                color: chip.on ? root.inkOnPrimaryContainer : root.dim
+            }
+            Text {
+                text: chip.text
+                anchors.verticalCenter: parent.verticalCenter
+                font.family: root.font; font.pixelSize: 13; font.weight: chip.on ? Font.DemiBold : Font.Medium
+                color: chip.on ? root.inkOnPrimaryContainer : root.dim
+            }
+        }
+        HoverHandler { id: chipHover; cursorShape: Qt.PointingHandCursor }
+        TapHandler { onTapped: chip.picked() }
+    }
+
+    component RoundButton: Rectangle {
+        id: rb
+        property string glyph
+        property string fallback
+        signal picked()
+        width: 32; height: 32; radius: 16
+        opacity: enabled ? 1 : 0.3
+        color: rbHover.hovered && enabled ? root.cardHi : "transparent"
+        Text {
+            anchors.centerIn: parent
+            text: root.hasIcons ? rb.glyph : rb.fallback
+            font.family: root.hasIcons ? root.icons : root.font
+            font.pixelSize: 18
+            color: root.dim
+        }
+        HoverHandler { id: rbHover; cursorShape: rb.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor }
+        TapHandler { enabled: rb.enabled; onTapped: rb.picked() }
+    }
+
+    component Slider: Item {
+        id: sl
+        property real from: 0
+        property real to: 100
+        property real value: 50
+        signal moved(int v)
+        signal done(int v)
+        width: 240; height: 28
+        readonly property real frac: (value - from) / (to - from)
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width; height: 6; radius: 3
+            color: root.alpha(root.cardHi, 0.9)
+            Rectangle { width: parent.width * sl.frac; height: parent.height; radius: 3; color: root.primary }
+        }
+        Rectangle {
+            width: 22; height: 22; radius: 11
+            anchors.verticalCenter: parent.verticalCenter
+            x: sl.frac * (sl.width - width)
+            color: root.primary
+            border.width: 3
+            border.color: root.surface
+        }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            function at(mx) { return Math.round(sl.from + Math.max(0, Math.min(1, mx / sl.width)) * (sl.to - sl.from)) }
+            onPressed: m => sl.moved(at(m.x))
+            onPositionChanged: m => { if (pressed) sl.moved(at(m.x)) }
+            onReleased: m => sl.done(at(m.x))
+        }
+    }
+}

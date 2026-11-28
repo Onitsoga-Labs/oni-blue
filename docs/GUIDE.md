@@ -52,8 +52,9 @@ default. You can set any app to **On** or **Off** instead in **DMS Settings → 
 
 DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change
 the wallpaper (`Super+Y`) and the whole desktop follows. Light and dark mode each have their
-own wallpapers, and the wallpaper changes every 15 minutes. Windows are slightly see-through
-with a frosted-glass blur. You can turn that off in DMS Settings.
+own wallpapers, and the wallpaper changes every 15 minutes. Windows, terminals
+included, are slightly see-through with a frosted-glass blur. The **Window transparency**
+button in the top bar switches between *Frosted* and *Solid*.
 
 ### Desktops (workspaces)
 
@@ -91,7 +92,7 @@ Apps update while you use them. They never need a full restart, only a restart o
 
 | On Windows | On Oni Blue |
 |---|---|
-| Start menu | Press and release `Super`, or click the logo top left |
+| Start menu | Press and release `Super`, or click the Oni Blue logo at the left end of the dock |
 | Taskbar | The bar at the top of the screen |
 | System tray (clock, Wi-Fi, volume) | The right side of the top bar |
 | Action Center / quick settings | `Super+A` |
@@ -108,6 +109,7 @@ Apps update while you use them. They never need a full restart, only a restart o
 | `Alt+Tab`, `Alt+F4`, `Ctrl+Alt+Del` | The same |
 | Microsoft Store | **Bazaar** |
 | Edge / Chrome | **Helium**, a private Chromium browser. It installs at your first login. Chrome extensions work |
+| Choosing a browser profile | `Super+B`. Once you have more than one profile or browser, links ask which one to use. The gear (or `S`) opens its settings |
 | Windows Update | Automatic. It never restarts your computer for you |
 | System Restore | Choose the previous version in the boot menu |
 | PowerToys Color Picker | `Super+Shift+C` |

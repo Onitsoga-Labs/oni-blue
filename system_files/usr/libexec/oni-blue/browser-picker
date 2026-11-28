@@ -1,0 +1,440 @@
+#!/usr/bin/python3
+"""Oni Blue browser picker: choose a browser and profile for a link or a new window.
+
+  browser-picker [URL]          open URL (or a new window) after asking which profile
+  browser-picker --json [URL]   print what the picker shows (browsers, profiles, web apps)
+  browser-picker --launch BROWSER PROFILE [--private] [--remember HOST] [URL]
+  browser-picker --app DESKTOP_ID          open an installed web app (PWA)
+  browser-picker --forget HOST             forget a remembered choice
+  browser-picker --settings                open the picker on its settings screen
+  browser-picker --set KEY JSON            change one setting (see DEFAULTS)
+
+It asks only when there's a choice: one browser with one profile opens straight away,
+and a site you told it to remember (R in the picker) opens in that profile. If the
+picker window can't start, the link still opens in your default profile.
+
+Reads (never writes) each browser's own files: Chromium-family "Local State" for
+profiles, names, colors and photos, Firefox "profiles.ini", and the web-app menu
+entries the browsers create in ~/.local/share/applications.
+"""
+import configparser
+import glob
+import json
+import os
+import shlex
+import subprocess
+import sys
+from urllib.parse import urlparse
+
+HOME = os.path.expanduser('~')
+CONFIG = os.environ.get('XDG_CONFIG_HOME', os.path.join(HOME, '.config'))
+DATA = os.environ.get('XDG_DATA_HOME', os.path.join(HOME, '.local/share'))
+STATE = os.path.join(CONFIG, 'oni-blue', 'browser-picker.json')
+QML = '/usr/share/oni-blue/browser-picker/shell.qml'
+LAUNCH = '/usr/libexec/oni-blue/launch'
+
+# Known browsers: menu entries (native and Flatpak), where their profiles live, brand color.
+CHROMIUM = 'chromium'
+FIREFOX = 'firefox'
+BROWSERS = [
+    # id, name, kind, color, [(desktop id, profile dir)]
+    ('helium', 'Helium', CHROMIUM, '#5B8CFF', [
+        ('helium.desktop', '~/.config/net.imput.helium')]),
+    ('thorium', 'Thorium', CHROMIUM, '#4A90E2', [
+        ('thorium-browser.desktop', '~/.config/thorium')]),
+    ('brave', 'Brave', CHROMIUM, '#FB542B', [
+        ('brave-browser.desktop', '~/.config/BraveSoftware/Brave-Browser'),
+        ('com.brave.Browser.desktop', '~/.var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser')]),
+    ('chrome', 'Chrome', CHROMIUM, '#4285F4', [
+        ('google-chrome.desktop', '~/.config/google-chrome'),
+        ('com.google.Chrome.desktop', '~/.var/app/com.google.Chrome/config/google-chrome')]),
+    ('chromium', 'Chromium', CHROMIUM, '#7BAAF7', [
+        ('chromium-browser.desktop', '~/.config/chromium'),
+        ('chromium.desktop', '~/.config/chromium'),
+        ('org.chromium.Chromium.desktop', '~/.var/app/org.chromium.Chromium/config/chromium')]),
+    ('edge', 'Edge', CHROMIUM, '#1FA0E8', [
+        ('microsoft-edge.desktop', '~/.config/microsoft-edge'),
+        ('com.microsoft.Edge.desktop', '~/.var/app/com.microsoft.Edge/config/microsoft-edge')]),
+    ('vivaldi', 'Vivaldi', CHROMIUM, '#EF3939', [
+        ('vivaldi-stable.desktop', '~/.config/vivaldi'),
+        ('com.vivaldi.Vivaldi.desktop', '~/.var/app/com.vivaldi.Vivaldi/config/vivaldi')]),
+    ('firefox', 'Firefox', FIREFOX, '#FF7139', [
+        ('firefox.desktop', '~/.mozilla/firefox'),
+        ('org.mozilla.firefox.desktop', '~/.var/app/org.mozilla.firefox/.mozilla/firefox')]),
+    ('librewolf', 'LibreWolf', FIREFOX, '#00ACFF', [
+        ('librewolf.desktop', '~/.librewolf'),
+        ('io.gitlab.librewolf-community.desktop', '~/.var/app/io.gitlab.librewolf-community/.librewolf')]),
+    ('zen', 'Zen', FIREFOX, '#F76F53', [
+        ('app.zen_browser.zen.desktop', '~/.var/app/app.zen_browser.zen/.zen')]),
+]
+
+# Friendly colors for profiles that have none of their own
+PALETTE = ['#7FA8FF', '#5ED3B5', '#F2C25B', '#FF8FB8', '#B08CFF', '#E8857A', '#6CC6E8', '#A6D46A']
+
+
+def app_dirs():
+    dirs = [os.path.join(DATA, 'applications'),
+            os.path.join(DATA, 'flatpak/exports/share/applications'),
+            '/var/lib/flatpak/exports/share/applications']
+    for d in os.environ.get('XDG_DATA_DIRS', '/usr/local/share:/usr/share').split(':'):
+        if d:
+            dirs.append(os.path.join(d, 'applications'))
+    return dirs
+
+
+def find_desktop(desktop_id):
+    for d in app_dirs():
+        p = os.path.join(d, desktop_id)
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def read_desktop(path):
+    cp = configparser.RawConfigParser(interpolation=None, strict=False)
+    cp.optionxform = str
+    try:
+        cp.read(path, encoding='utf-8')
+        return dict(cp['Desktop Entry'])
+    except Exception:
+        return {}
+
+
+def exec_prefix(exec_line):
+    """The command from an Exec= line, without field codes (%U) or Flatpak's @@ markers."""
+    try:
+        args = shlex.split(exec_line)
+    except ValueError:
+        args = exec_line.split()
+    out = []
+    for a in args:
+        if a.startswith('%') or a in ('@@u', '@@', '@@U'):
+            continue
+        out.append(a)
+    return out
+
+
+def icon_path(name):
+    """A file for an icon name: the biggest PNG or an SVG in the user's or system icons."""
+    if not name:
+        return ''
+    if os.path.isabs(name):
+        return name if os.path.isfile(name) else ''
+    roots = [os.path.join(DATA, 'icons'), os.path.join(DATA, 'flatpak/exports/share/icons'),
+             '/var/lib/flatpak/exports/share/icons', '/usr/share/icons', '/usr/share/pixmaps']
+    for size in ('scalable', '512x512', '256x256', '192x192', '128x128', '96x96', '64x64', '48x48', '32x32'):
+        for r in roots:
+            for ext in ('svg', 'png'):
+                p = os.path.join(r, 'hicolor', size, 'apps', f'{name}.{ext}')
+                if os.path.isfile(p):
+                    return p
+    for ext in ('svg', 'png'):
+        p = f'/usr/share/pixmaps/{name}.{ext}'
+        if os.path.isfile(p):
+            return p
+    return ''
+
+
+def argb(v):
+    """Chromium stores colors as signed 32-bit ARGB ints."""
+    if not isinstance(v, int):
+        return ''
+    v &= 0xFFFFFFFF
+    return '#%06X' % (v & 0xFFFFFF)
+
+
+def read_json(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def chromium_profiles(root):
+    state = read_json(os.path.join(root, 'Local State')).get('profile', {})
+    cache = state.get('info_cache', {}) or {}
+    order = [d for d in state.get('profiles_order', []) if d in cache] or sorted(cache)
+    last = state.get('last_used', 'Default')
+    out = []
+    for i, d in enumerate(order):
+        info = cache.get(d, {})
+        pdir = os.path.join(root, d)
+        prefs = read_json(os.path.join(pdir, 'Preferences'))
+        color = argb(info.get('profile_highlight_color')) or argb(
+            prefs.get('browser', {}).get('theme', {}).get('user_color')) or argb(
+            prefs.get('autogenerated', {}).get('theme', {}).get('color')) or argb(
+            info.get('default_avatar_fill_color')) or PALETTE[i % len(PALETTE)]
+        photo = ''
+        pic = info.get('gaia_picture_file_name') or 'Google Profile Picture.png'
+        for cand in (os.path.join(pdir, pic), os.path.join(pdir, 'Google Profile Picture.png')):
+            if os.path.isfile(cand):
+                photo = cand
+                break
+        out.append({'id': d, 'name': info.get('name') or d, 'color': color, 'photo': photo,
+                    'last': d == last})
+    return out
+
+
+def firefox_profiles(root):
+    cp = configparser.RawConfigParser(interpolation=None, strict=False)
+    cp.optionxform = str
+    try:
+        cp.read(os.path.join(root, 'profiles.ini'), encoding='utf-8')
+    except Exception:
+        return []
+    default = ''
+    for s in cp.sections():
+        if s.startswith('Install') and cp.has_option(s, 'Default'):
+            default = cp.get(s, 'Default')
+    out = []
+    for s in cp.sections():
+        if not s.startswith('Profile') or not cp.has_option(s, 'Name'):
+            continue
+        path = cp.get(s, 'Path', fallback='')
+        is_def = (path == default) if default else cp.get(s, 'Default', fallback='0') == '1'
+        out.append({'id': cp.get(s, 'Name'), 'name': cp.get(s, 'Name'),
+                    'color': PALETTE[len(out) % len(PALETTE)], 'photo': '', 'last': is_def})
+    return out
+
+
+def web_apps():
+    """Installed web apps (PWAs): menu entries with --app-id and --profile-directory."""
+    apps = []
+    seen = set()
+    for d in (os.path.join(DATA, 'applications'), os.path.join(DATA, 'flatpak/exports/share/applications')):
+        for p in sorted(glob.glob(os.path.join(d, '*.desktop'))):
+            e = read_desktop(p)
+            ex = e.get('Exec', '')
+            if '--app-id=' not in ex or e.get('NoDisplay', '').lower() == 'true':
+                continue
+            args = exec_prefix(ex)
+            prof = next((a.split('=', 1)[1] for a in args if a.startswith('--profile-directory=')), 'Default')
+            did = os.path.basename(p)
+            if did in seen:
+                continue
+            seen.add(did)
+            apps.append({'desktop': did, 'name': e.get('Name', did), 'icon': icon_path(e.get('Icon', '')),
+                         'profile': prof, 'exec': ' '.join(args)})
+    return apps
+
+
+def installed():
+    browsers = []
+    apps = web_apps()
+    for bid, name, kind, color, places in BROWSERS:
+        for desktop_id, prof_root in places:
+            path = find_desktop(desktop_id)
+            if not path:
+                continue
+            e = read_desktop(path)
+            cmd = exec_prefix(e.get('Exec', ''))
+            if not cmd:
+                continue
+            root = os.path.expanduser(prof_root)
+            profiles = chromium_profiles(root) if kind == CHROMIUM else firefox_profiles(root)
+            if not profiles:
+                profiles = [{'id': 'Default' if kind == CHROMIUM else '', 'name': 'Default',
+                             'color': PALETTE[0], 'photo': '', 'last': True}]
+            # Web apps belong to the browser whose command they run
+            key = cmd[-1] if cmd[0].endswith('flatpak') else os.path.basename(cmd[0])
+            for p in profiles:
+                p['apps'] = [a for a in apps if a['profile'] == p['id'] and key in a['exec']]
+                for a in p['apps']:
+                    a.pop('exec', None)
+            browsers.append({'id': bid, 'name': name, 'kind': kind, 'color': color, 'desktop': desktop_id,
+                             'icon': icon_path(e.get('Icon', '')), 'cmd': cmd, 'profiles': profiles})
+            break
+    # The default browser comes first
+    try:
+        default = subprocess.run(['xdg-settings', 'get', 'default-web-browser'], capture_output=True,
+                                 text=True, timeout=3).stdout.strip()
+    except Exception:
+        default = ''
+    browsers.sort(key=lambda b: 0 if b['desktop'] == default else 1)
+    return browsers
+
+
+# Settings, changed only from the picker's settings screen (or by hand).
+DEFAULTS = {
+    'ask': 'choice',          # when links ask: 'choice' (only if there's one), 'always', 'never'
+    'default': None,          # {'browser': id, 'profile': id}: Enter, and links when ask is 'never'
+    'hidden': [],             # 'browser' or 'browser/profile' entries not shown
+    'order': [],              # browser ids, first shown first
+    'show_web_apps': True,    # web apps under each profile (new-window mode)
+    'show_private': True,     # the private-window button
+    'show_hints': True,       # the keyboard hints line
+    'show_source': True,      # "from Ghostty" next to the link
+    'close_on_outside': True, # a click outside closes the picker
+    'glass': 72,              # panel opacity, percent (Hyprland frosts what shows through)
+    'density': 'comfortable', # or 'compact'
+    'remember': {},           # host: {'browser', 'profile'}
+}
+
+
+def load_state():
+    s = dict(DEFAULTS)
+    s.update(read_json(STATE))
+    s['remember'] = dict(s.get('remember') or {})
+    return s
+
+
+def save_state(s):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    tmp = STATE + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(s, f, indent=2)
+    os.replace(tmp, STATE)
+
+
+def host_of(url):
+    try:
+        h = urlparse(url).hostname or ''
+    except ValueError:
+        h = ''
+    return h[4:] if h.startswith('www.') else h
+
+
+def launch(browsers, bid, pid, url='', private=False):
+    b = next((x for x in browsers if x['id'] == bid), None) or (browsers[0] if browsers else None)
+    if not b:
+        return subprocess.call(['xdg-open', url]) if url else 1
+    cmd = list(b['cmd'])
+    if b['kind'] == CHROMIUM:
+        if pid:
+            cmd.append(f'--profile-directory={pid}')
+        if private:
+            cmd.append('--incognito')
+        elif not url:
+            cmd.append('--new-window')
+    else:
+        if pid:
+            cmd += ['-P', pid]
+        cmd.append('--private-window' if private else '--new-window' if not url else '--new-tab')
+    if url:
+        cmd.append(url)
+    return subprocess.call([LAUNCH] + cmd)
+
+
+def source_app():
+    """The app the link came from (the focused window), for the picker's header."""
+    try:
+        out = subprocess.run(['hyprctl', 'activewindow', '-j'], capture_output=True, text=True, timeout=2).stdout
+        cls = json.loads(out).get('class', '') if out.strip().startswith('{') else ''
+    except Exception:
+        cls = ''
+    if not cls:
+        return ''
+    name = cls.split('.')[-1]
+    return name[:1].upper() + name[1:]
+
+
+def visible(browsers, state):
+    """Browsers and profiles the user didn't hide, in their order."""
+    hidden = set(state['hidden'])
+    order = state['order']
+    out = []
+    for b in sorted(browsers, key=lambda b: order.index(b['id']) if b['id'] in order else len(order)):
+        if b['id'] in hidden:
+            continue
+        profs = [p for p in b['profiles'] if f"{b['id']}/{p['id']}" not in hidden]
+        if profs:
+            out.append(dict(b, profiles=profs))
+    return out
+
+
+def default_choice(browsers, state):
+    d = state.get('default') or {}
+    for b in browsers:
+        if b['id'] == d.get('browser') and any(p['id'] == d.get('profile') for p in b['profiles']):
+            return b['id'], d['profile']
+    b = browsers[0] if browsers else None
+    if not b:
+        return '', ''
+    return b['id'], next((p['id'] for p in b['profiles'] if p['last']), b['profiles'][0]['id'])
+
+
+def set_setting(key, value):
+    """--set KEY JSON: change one setting (from the settings screen)."""
+    if key not in DEFAULTS or key == 'remember':
+        print(f'Unknown setting: {key}', file=sys.stderr)
+        return 2
+    s = load_state()
+    s[key] = json.loads(value)
+    save_state(s)
+    return 0
+
+
+def main(argv):
+    if argv[:1] == ['--app']:
+        return subprocess.call([LAUNCH, argv[1]])
+    if argv[:1] == ['--forget']:
+        s = load_state()
+        s['remember'].pop(argv[1], None)
+        save_state(s)
+        return 0
+    if argv[:1] == ['--set']:
+        return set_setting(argv[1], argv[2])
+    all_browsers = installed()
+    state = load_state()
+    browsers = visible(all_browsers, state) or all_browsers
+    if argv[:1] == ['--launch']:
+        bid, pid, rest = argv[1], argv[2], argv[3:]
+        private = '--private' in rest
+        remember = ''
+        if '--remember' in rest:
+            remember = rest[rest.index('--remember') + 1]
+        url = next((a for a in rest if '://' in a or a.startswith('about:')), '')
+        if remember:
+            s = load_state()
+            s['remember'][remember] = {'browser': bid, 'profile': pid}
+            save_state(s)
+        return launch(browsers, bid, pid, url, private)
+
+    as_json = argv[:1] == ['--json']
+    if as_json:
+        argv = argv[1:]
+    open_settings = argv[:1] == ['--settings']
+    if open_settings:
+        argv = argv[1:]
+    url = argv[0] if argv else ''
+    if url and '://' not in url and not url.startswith(('about:', 'file:', 'mailto:')):
+        url = 'https://' + url
+    host = host_of(url)
+    dflt = default_choice(browsers, state)
+    data = {'url': url, 'host': host, 'from': source_app() if url and state['show_source'] else '',
+            'browsers': browsers, 'all': all_browsers, 'default': {'browser': dflt[0], 'profile': dflt[1]},
+            'settings': {k: v for k, v in state.items() if k != 'remember'},
+            'remembered': [{'host': h, **r} for h, r in sorted(state['remember'].items())],
+            'openSettings': open_settings}
+    if as_json and not open_settings:
+        print(json.dumps(data, indent=2))
+        return 0
+
+    if not open_settings:
+        # Remembered site: open it there without asking
+        rule = state['remember'].get(host) if host else None
+        if rule and any(b['id'] == rule['browser'] for b in browsers):
+            return launch(browsers, rule['browser'], rule['profile'], url)
+        # Links when the user chose "never ask"
+        if url and state['ask'] == 'never':
+            return launch(browsers, dflt[0], dflt[1], url)
+        # Nothing to choose: open straight away (unless the user wants to be asked always)
+        choices = sum(len(b['profiles']) for b in browsers)
+        has_apps = any(p['apps'] for b in browsers for p in b['profiles']) and state['show_web_apps']
+        if choices <= 1 and state['ask'] != 'always' and not (has_apps and not url):
+            return launch(browsers, dflt[0], dflt[1], url)
+
+    run = os.path.join(os.environ.get('XDG_RUNTIME_DIR', '/tmp'), 'oni-browser-picker.json')
+    with open(run, 'w', encoding='utf-8') as f:
+        json.dump(data, f)
+    env = dict(os.environ, ONI_PICKER_DATA=run)
+    rc = subprocess.call(['qs', '-p', QML], env=env)
+    if rc != 0 and url:
+        # The picker couldn't start: never lose the link
+        return launch(browsers, dflt[0], dflt[1], url)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

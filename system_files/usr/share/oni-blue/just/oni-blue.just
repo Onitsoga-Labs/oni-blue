@@ -18,6 +18,18 @@ update:
 install-helium:
     /usr/libexec/oni-blue/helium-setup
 
+# Links: ask which browser and profile (on), or always open Helium (off)
+browser-picker state="on":
+    #!/usr/bin/env bash
+    case "{{state}}" in
+      on)  app=oni-browser-picker.desktop; msg="Links now ask which browser and profile (only when there's a choice)." ;;
+      off) app=helium.desktop; msg="Links now open straight in Helium." ;;
+      *)   echo "Use: ujust browser-picker on|off"; exit 1 ;;
+    esac
+    xdg-settings set default-web-browser "$app"
+    xdg-mime default "$app" x-scheme-handler/http x-scheme-handler/https text/html
+    echo "$msg"
+
 # Boot a bootc image in a throwaway VM and open a terminal in it (DX; x86 and ARM)
 test-image image="localhost/oni-blue-check":
     bcvk ephemeral run-ssh {{image}}

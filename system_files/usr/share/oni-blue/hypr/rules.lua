@@ -2,14 +2,18 @@
 
 shell_app_class = shell_app_class or "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
 
--- Every window is frosted glass (see-through + blur), switched by the Window
--- transparency button in DMS. No per-app exceptions: fullscreen windows (games,
--- video) are always solid anyway (decoration.fullscreen_opacity = 1.0).
+-- Every window is frosted glass (see-through + blur), terminals too, switched by the
+-- Window transparency button in DMS. Fullscreen windows (games, video) are always
+-- solid (decoration.fullscreen_opacity = 1.0).
 
 -- Windows games and apps (Proton, Wine): tiled
 for _, class in ipairs({ "^(.*\\.exe.*)$", "^(wine.*)$", "^(explorer\\.exe.*)$" }) do
     hl.window_rule({ match = { class = class }, tile = true })
 end
+
+-- Celluloid (video player) asks to open maximized; open it as a normal window.
+-- Fullscreen (F or double-click) still works.
+hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid)$" }, suppress_event = "maximize" })
 
 -- Browser web apps tile like normal windows
 hl.window_rule({ match = { class = "^(chrome-.*)$" }, tile = true })
@@ -21,11 +25,15 @@ hl.window_rule({ match = { class = shell_app_class }, opacity = "1.0 override 1.
 hl.window_rule({ match = { class = "^(popover|popup|dropdown-menu)$" }, opaque = true })
 hl.window_rule({ match = { title = "^(Context Menu)$" }, opaque = true })
 
+-- Browser picker (Quickshell): Hyprland frosts its see-through panel; the clear
+-- area around it (alpha 0) stays unblurred
+hl.layer_rule({ match = { namespace = "oni-browser-picker" }, blur = true, ignore_alpha = 0.3 })
+
 -- Rofi dialogs (quit confirm): frosted
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.05 })
 
--- "Solid windows" mode, switched by the Window transparency button in the DMS bar.
--- Windows start FROSTED (glass); the button switches them to solid. The DMS bar keeps its own
+-- Glass mode, switched by the Window transparency button in the DMS bar:
+-- frosted (default: every window, terminals too) or solid. The DMS bar keeps its own
 -- glass either way (it's a layer, not a window). The choice survives a Hyprland reload.
 local _opacity_stamp = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/window-opacity-mode"
 local _solid = false

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run a command inside the running test VM over its serial console and print the output.
-# Uses the throwaway test login from disk_config/config.toml. Test VM only.
+# Uses the throwaway test login (scripts/vm-test-layer). Test VM only.
 #   scripts/vm-exec.sh 'free -m'            (default wait: 6 s)
 #   scripts/vm-exec.sh 'long command' 20    (wait longer for slow commands)
 set -euo pipefail
