@@ -20,6 +20,13 @@ Every push to `main`, and every night at 06:00 UTC, GitHub builds Oni Blue DX fo
 If the boot test fails, `:testing` still updates but `:stable` stays on the last good
 build. GitHub emails the repo owner when a run fails.
 
+## Make the image public (one-time, owner only)
+
+New GitHub packages start private, and then PCs can't download updates. Open
+[the oni-blue-dx package](https://github.com/orgs/Onitsoga-Labs/packages/container/package/oni-blue-dx)
+→ **Package settings → Change visibility → Public**. Check it worked with
+`skopeo inspect docker://ghcr.io/onitsoga-labs/oni-blue-dx:stable` (no login needed).
+
 ## Signing (one-time setup, owner only)
 
 Images are signed with [cosign](https://docs.sigstore.dev/) once a key exists. The key is
