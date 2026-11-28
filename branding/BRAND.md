@@ -15,7 +15,7 @@ This is the single reference for the Oni Blue mark, its versions, colors, type a
 | A site that follows the visitor's dark or light mode | Both of the above in a `<picture>` | See [Dark and light mode on the web](#dark-and-light-mode-on-the-web). |
 | App launcher, dock, installer window, GitHub avatar | [`oni-blue-app-icon.svg`](logo/oni-blue-app-icon.svg) | Brings its own night tile, so it works on any ground. 48 px and up. |
 | Favicon, 16–32 px app icon sizes | [`oni-blue-app-icon-small.svg`](logo/oni-blue-app-icon-small.svg) | Simplified so it survives at tiny sizes. |
-| Tray, panel or other system icon that the theme recolors | [`oni-blue-small-black.svg`](logo/oni-blue-small-black.svg) | One color, simple shape. Use it as the source for a `-symbolic` icon. |
+| Tray, panel, launcher button or other small icon that the theme recolors | [`oni-blue-comets-white.svg`](logo/oni-blue-comets-white.svg) or [`-black`](logo/oni-blue-comets-black.svg) | The knockout's comets and open center, no ring or ticks, so the fire keeps its detail at bar size. One color, so the theme can tint it. Made by `build_comets.py`. The Oni Blue desktop uses these, not the small marks (owner's call, 2026-11-27). |
 | One-color print, sticker, stamp, laser engraving | [`oni-blue-mark-black.svg`](logo/oni-blue-mark-black.svg) or [`-white`](logo/oni-blue-mark-white.svg) | The knockouts. The fire's middle band is cut out, so the background shows through. |
 | Over a photo or video | [`oni-blue-mark-white.svg`](logo/oni-blue-mark-white.svg) | Only on a dark, calm area of the image. See [Grounds](#grounds). |
 | On a solid Onibi blue background | [`oni-blue-mark-black.svg`](logo/oni-blue-mark-black.svg) | Full color sinks into blue. Black or navy only. |

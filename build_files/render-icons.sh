@@ -3,10 +3,10 @@
 # Runs in a throwaway builder stage; the output tree is copied over the image root.
 # Which file goes where follows branding/BRAND.md ("Which file do I use?"):
 #   app icon (own night tile, any ground) .... About, menus, start-here, bootloader
-#   app icon small ........................... 16-36 px icon sizes, favicon
-#   small one-color mark ..................... symbolic icon the theme recolors
+#   comets mark (one color) .................. symbolic icon the theme recolors
 #   white knockout ........................... dark grounds: boot splash, login screen
 #   mark on light ............................ Fedora's "on light" logo slots
+# Owner rule: full detail only, never the simplified oni-blue-small-* files.
 # Fedora's wide wordmark slots get the square mark at the slot's height (48 px or more).
 set -euo pipefail
 L="$1"   # branding/logo
@@ -23,15 +23,18 @@ svg() { # svg <svg> <dest>
 
 # --- hicolor icons: our own name, plus Fedora's names so nothing shows Fedora ---
 for name in oni-blue fedora-logo-icon; do
-  for s in 16 22 24 32 36; do png oni-blue-app-icon-small.svg $s /usr/share/icons/hicolor/${s}x${s}/apps/$name.png; done
-  for s in 48 64 96 128 256 512; do png oni-blue-app-icon.svg $s /usr/share/icons/hicolor/${s}x${s}/apps/$name.png; done
+  for s in 16 22 24 32 36 48 64 96 128 256 512; do png oni-blue-app-icon.svg $s /usr/share/icons/hicolor/${s}x${s}/apps/$name.png; done
   svg oni-blue-app-icon.svg /usr/share/icons/hicolor/scalable/apps/$name.svg
 done
-svg oni-blue-small-black.svg /usr/share/icons/hicolor/symbolic/apps/oni-blue-symbolic.svg
-for s in 16 22 24 32 36; do png oni-blue-app-icon-small.svg $s /usr/share/icons/hicolor/${s}x${s}/places/start-here.png; done
-for s in 48 96 256; do png oni-blue-app-icon.svg $s /usr/share/icons/hicolor/${s}x${s}/places/start-here.png; done
+svg oni-blue-comets-black.svg /usr/share/icons/hicolor/symbolic/apps/oni-blue-symbolic.svg
+for s in 16 22 24 32 36 48 96 256; do png oni-blue-app-icon.svg $s /usr/share/icons/hicolor/${s}x${s}/places/start-here.png; done
 svg oni-blue-app-icon.svg /usr/share/icons/hicolor/scalable/apps/start-here.svg
 svg oni-blue-app-icon.svg /usr/share/icons/hicolor/scalable/places/start-here.svg
+
+# Old Bluecurve theme (from fedora-logos): its menu icons are the Fedora logo
+for s in 16 22 24 32 36 48 96 256; do
+  for n in start-here kmenu gnome-main-menu icon-panel-menu; do png oni-blue-app-icon.svg $s /usr/share/icons/Bluecurve/${s}x${s}/apps/$n.png; done
+done
 
 # --- Fedora's logo files (same paths, our mark) ---
 svg oni-blue-mark-on-dark.svg  /usr/share/fedora-logos/fedora_darkbackground.svg
@@ -45,10 +48,10 @@ png oni-blue-mark-white.svg    252 /usr/share/pixmaps/system-logo-white.png
 png oni-blue-mark-on-light.svg 164 /usr/share/pixmaps/fedora-logo.png
 png oni-blue-mark-on-light.svg 80  /usr/share/pixmaps/fedora_logo_med.png
 png oni-blue-mark-white.svg    80  /usr/share/pixmaps/fedora_whitelogo_med.png
-png oni-blue-small-on-light.svg 48 /usr/share/pixmaps/fedora-logo-small.png
+png oni-blue-mark-on-light.svg 48 /usr/share/pixmaps/fedora-logo-small.png
 png oni-blue-app-icon.svg      128 /usr/share/pixmaps/bootloader/bootlogo_128.png
 png oni-blue-app-icon.svg      256 /usr/share/pixmaps/bootloader/bootlogo_256.png
-png oni-blue-app-icon-small.svg 32 /etc/favicon.png
+png oni-blue-app-icon.svg     32 /etc/favicon.png
 # Login screen (GDM, dark ground) and boot splash watermark (night ground)
 png oni-blue-mark-white.svg    64  /usr/share/pixmaps/fedora-gdm-logo.png
 png oni-blue-mark-white.svg    96  /usr/share/plymouth/themes/spinner/watermark.png

@@ -144,6 +144,22 @@ KVER="$(ls /usr/lib/modules | head -1)"
 dracut --no-hostonly --kver "$KVER" --reproducible --zstd --add ostree -f "/usr/lib/modules/$KVER/initramfs.img"
 chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
 
+# --- DMS system logo (lock screen, user cards, process list) -----------------
+# DMS draws a Fedora glyph whenever ID=fedora and never reads LOGO=. We keep
+# ID=fedora (toolbox, dnf and app installers check it), so teach DMS our LOGO,
+# the same way it already handles CachyOS. The comets mark is one color, so the
+# theme tints it like the launcher button.
+python3 - <<'PY'
+p = "/usr/share/quickshell/dms/DCommon/Widgets/SystemLogo.qml"
+s = open(p).read()
+old_nf = "if (supportedDistroNFs.includes(distroId)) {"
+old_logo = 'if (logo === "cachyos") {'
+assert s.count(old_nf) == 1 and s.count(old_logo) == 1, "DMS SystemLogo changed; update this patch"
+s = s.replace(old_nf, 'if (supportedDistroNFs.includes(distroId) && distroId !== "fedora") {')
+s = s.replace(old_logo, 'if (logo === "oni-blue") {\n                    iconImage.source = "file:///usr/share/oni-blue/branding/oni-blue-comets-white.svg";\n                    return;\n                }\n                ' + old_logo)
+open(p, "w").write(s)
+PY
+
 # --- Smoke checks: fail the build if a key piece is missing -------------
 for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gnome-shell-extension-appindicator \
          dux-files kitty lm_sensors nethogs 7zip unar qdirstat gnome-disk-utility nut-client nut \
@@ -210,7 +226,9 @@ test -s /usr/share/backgrounds/oni-blue/light/oni-blue-procession-light.png
 for p in $(jq -r '.wallpaperPath, .wallpaperPathDark, .wallpaperPathLight' /etc/skel/.local/state/dms/session.json); do test -s "$p"; done
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue.svg
 test -s /usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png
-test -s /usr/share/oni-blue/branding/oni-blue-small-white.svg       # DMS launcher logo
+test -s /usr/share/oni-blue/branding/oni-blue-comets-white.svg      # DMS launcher logo
+for p in $(jq -r '.barConfigs[].leftWidgets[] | objects | select(.id=="launcherButton") | .launcherLogoCustomPath' /etc/skel/.config/dms/settings.json); do test -s "$p"; done
+grep -q 'oni-blue-comets-white.svg' /usr/share/quickshell/dms/DCommon/Widgets/SystemLogo.qml
 # Fedora's logo files now hold our mark (the SVG title says so)
 grep -q '<title>Oni Blue' /usr/share/fedora-logos/fedora_logo.svg
 grep -q '<title>Oni Blue' /usr/share/icons/hicolor/scalable/places/start-here.svg
