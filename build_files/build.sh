@@ -300,3 +300,6 @@ test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%
 # --- Cleanup: keep COPRs disabled in the shipped image -----------------
 for c in "${COPRS[@]}"; do dnf5 -y copr disable "$c" || true; done
 dnf5 clean all
+# Build logs stay out of the shipped image (they hold nothing personal,
+# but a clean /var keeps every install identical)
+rm -f /var/log/dnf5.log* /var/lib/dnf/system-repo.lock
