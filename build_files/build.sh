@@ -214,7 +214,7 @@ test -s /usr/share/oni-blue/branding/oni-blue-small-white.svg       # DMS launch
 # Fedora's logo files now hold our mark (the SVG title says so)
 grep -q '<title>Oni Blue' /usr/share/fedora-logos/fedora_logo.svg
 grep -q '<title>Oni Blue' /usr/share/icons/hicolor/scalable/places/start-here.svg
-lsinitrd "/usr/lib/modules/$KVER/initramfs.img" | grep -q 'plymouth/themes/spinner/watermark.png'
+lsinitrd "/usr/lib/modules/$KVER/initramfs.img" | grep 'plymouth/themes/spinner/watermark.png' >/dev/null
 rpm -q power-profiles-daemon && ! rpm -q tuned
 test -f /etc/xdg/menus/hyprland-applications.menu
 test -L /etc/systemd/user/graphical-session.target.wants/dms.service
