@@ -37,8 +37,9 @@ family. It's **Fedora Silverblue** with Bluefin's building blocks underneath, an
 
 > [!NOTE]
 > **Status: early, and working.** Nightly x86 and ARM images build and pass a boot test
-> before they're published. There's no installer ISO yet, so for now you switch to it
-> from another bootc system. See the [Roadmap](#roadmap).
+> before they're published. The installer ISO is new: you can build it yourself
+> (`scripts/make-iso.sh`) while it's tested, and it's not on Releases yet. Until then,
+> switch to Oni Blue from another bootc system. See the [Roadmap](#roadmap).
 
 <table>
 <tr>
@@ -360,9 +361,11 @@ against on purpose.
 
 ## Install
 
-> Not ready yet. These are the intended steps.
+> Early. The ISO isn't on Releases yet; build it with `scripts/make-iso.sh`.
 
-**New install:** download the ISO from Releases, write it to a USB stick, boot it.
+**New install:** write the ISO to a USB stick and boot it. The installer asks for the
+disk (encryption is a checkbox there) and your account, then copies Oni Blue over. No
+downloads. Nothing on your disks changes until you click **Begin Installation**.
 
 **Already on Bluefin, Aurora, Bazzite or another bootc system?** Switch over:
 
@@ -409,6 +412,24 @@ same checks.
 
 The VM matches your PC: x86 on Intel/AMD, ARM on ARM (for example an Ampere or
 Snapdragon machine). The same scripts work on both.
+
+**Try the installer:** build the ISO, then boot it in a VM with an empty disk:
+
+```bash
+scripts/make-iso.sh
+```
+
+```bash
+scripts/run-vm.sh --iso
+```
+
+`make-iso.sh` needs no password either. bootc-image-builder needs root, so it runs as
+root inside a throwaway VM of the image (bcvk again). Anaconda's own packages come from
+Fedora's repos. Settings: `disk_config/iso.toml` (no test user: you make your account in
+the installer). The installed system takes its updates from
+`ghcr.io/onitsoga-labs/oni-blue-dx:stable`. Add `VM_NOGL=1` before a `run-vm.sh` command
+if you need QEMU's `screendump` (it doesn't work with GPU acceleration). The ISO lands at `output/iso/install.iso`. The test install goes to
+`output/iso/target.qcow2`; after it, the same `--iso` command boots the installed disk.
 
 **Quick check without a disk (Oni Blue DX):** `bcvk`, the bootc project's VM tool,
 boots an image straight from container storage in a few seconds, on x86 and ARM, with
@@ -491,6 +512,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Universal Blue](https://universal-blue.org/) | The image-based way of doing all this, and Homebrew for atomic systems (`ghcr.io/ublue-os/brew`) |
 | [Bluefin](https://projectbluefin.io/) | Building blocks and the example we follow |
 | [bootc](https://github.com/bootc-dev/bootc) and [bcvk](https://github.com/bootc-dev/bcvk) | Bootable containers, and the VM tool our tests use |
+| [bootc-image-builder](https://github.com/osbuild/bootc-image-builder) and [Anaconda](https://github.com/rhinstaller/anaconda) | Turn the image into the installer ISO (`quay.io/centos-bootc/bootc-image-builder`), and the installer on it |
 
 #### 🪟 Desktop
 | | |

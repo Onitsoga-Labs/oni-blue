@@ -1,0 +1,19 @@
+# Installer ISO settings (bootc-image-builder, --type anaconda-iso).
+# No user here: the person makes their own account in the installer.
+#
+# Giving our own kickstart turns off the builder's unattended defaults (wipe every
+# disk, partition automatically, reboot). With only these lines, Anaconda asks for the
+# disk and the account. Language and time zone keep the installer's defaults; change
+# them later in Settings. The builder still adds the line that installs the OS from
+# the ISO, so nothing is downloaded.
+[customizations.installer.kickstart]
+contents = """
+# The root account stays locked, like on Fedora Silverblue: the account you make in the
+# installer is the administrator (sudo).
+rootpw --lock
+"""
+
+[customizations.iso]
+volume_id = "Oni-Blue-45"
+application_id = "Oni Blue"
+publisher = "Onitsoga Labs"

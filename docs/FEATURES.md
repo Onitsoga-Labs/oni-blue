@@ -9,7 +9,7 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-
 
 | Feature | Plan | Notes |
 |---|---|---|
-| Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, login screen, boot splash and the app launcher at the left end of the DMS dock (the full mark; change it in DMS Settings → Dock). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
+| Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, login screen, boot splash and the app launcher at the left end of the DMS dock (the full mark as a white knockout, which DMS tints in your theme's main color; change the color or logo in DMS Settings → Dock). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
 | Bibata-Modern-Classic cursor, size 24 | ✅ | Set once, in every place that needs it (GTK, Hyprland, XCursor) |
 | Frosted glass windows (blur, slight transparency) | ✅ | On by default, terminals included. The Window transparency button in the bar switches between Frosted and Solid (the bar keeps its glass). Known gap: GTK 4.24 apps (Celluloid, Text Editor, GNOME apps) tell Hyprland 0.57 "no blur", so in Frosted they are see-through without the blur. Ghostty asks for blur itself (`background-blur = true`), and Qt and Chromium apps are not affected |
 | Smooth slide animations | ✅ | |
@@ -88,7 +88,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+F` / `Super+Shift+F` | Fullscreen / float |
 | `Super+J` | Toggle split direction |
 | `Super+1–0` / `Super+Shift+1–0` | Go to / move window to desktop 1–10 |
-| `Super+Y` | Wallpaper picker |
+| `Super+W` (or `Super+Y`) | Wallpaper picker |
 | `Super+,` | Settings (same as `Super+I`) |
 | 3-finger swipe | Switch desktop; swipe up for overview |
 

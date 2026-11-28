@@ -10,7 +10,7 @@ Status: ✅ done and checked in the VM · 🟡 done, not checked by eye · ❌ s
 
 | Place | What it shows now | Source | Our version | Status |
 |---|---|---|---|---|
-| App launcher (left end of the dock) | Full mark, full color (owner's request, 2026-11-28, to see it at dock size) | DMS dock setting `launcherLogoMode: custom`, `launcherLogoCustomPath` in skel `settings.json`. The bar has no launcher button | `/usr/share/oni-blue/logo/oni-blue-mark-on-dark.svg` = `oni-blue-mark-on-dark.svg` | 🟡 |
+| App launcher (left end of the dock) | Full mark, white knockout, tinted by DMS in the theme's primary color (owner's request, 2026-11-28) | DMS dock settings in skel `settings.json`: `launcherLogoMode: custom`, `launcherLogoCustomPath`, `launcherLogoColorOverride: primary`, `launcherLogoBrightness: 0`. The bar has no launcher button | `/usr/share/oni-blue/logo/oni-blue-mark-white.svg` = `oni-blue-mark-white.svg` | 🟡 |
 | Lock screen user card | Solid comets, tinted by DMS | DMS `SystemLogo`, reads os-release | `oni-blue-logo` icon | 🟡 |
 | Control center user card (avatar badge) | Solid comets, tinted by DMS | DMS `SystemLogo`, reads os-release | `oni-blue-logo` icon | 🟡 |
 | Process list header | Solid comets, tinted with the accent | DMS `SystemLogo`, reads os-release | `oni-blue-logo` icon | 🟡 |

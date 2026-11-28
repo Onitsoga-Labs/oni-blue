@@ -51,7 +51,7 @@ default. You can set any app to **On** or **Off** instead in **DMS Settings → 
 ### Colors follow your wallpaper
 
 DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change
-the wallpaper (`Super+Y`) and the whole desktop follows. Light and dark mode each have their
+the wallpaper (`Super+W`) and the whole desktop follows. Light and dark mode each have their
 own wallpapers, and the wallpaper changes every 15 minutes. Windows, terminals
 included, are slightly see-through with a frosted-glass blur. The **Window transparency**
 button in the top bar switches between *Frosted* and *Solid*.

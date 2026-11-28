@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 # Boot the test disk in QEMU/KVM with UEFI. Login: oni / oni
+# --iso: boot output/iso/install.iso instead, with an empty disk to install to
+#        (output/iso/target.qcow2, kept between runs; delete it to start over).
+#        After the install, the same command boots the installed disk.
+# VM_NOGL=1: plain display without GPU acceleration, so "screendump" works.
 # Debug helpers (for troubleshooting a hung boot):
 #   output/serial.log   the boot log (kernel + systemd), written live
 #   output/serial.sock  a text login console into the VM: socat -,raw,echo=0 unix-connect:output/serial.sock
@@ -8,6 +12,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ARCH="$(uname -m)"   # the VM matches this PC: x86_64 or aarch64 (ARM)
+DISK=output/qcow2/disk.qcow2 VARSFILE="output/VARS-$ARCH.fd" EXTRA=()
+if [[ "${1:-}" == --iso ]]; then
+  [[ -f output/iso/install.iso ]] || { echo "No ISO yet. Run scripts/make-iso.sh first." >&2; exit 1; }
+  DISK=output/iso/target.qcow2 VARSFILE="output/iso/VARS-$ARCH.fd"
+  [[ -f "$DISK" ]] || qemu-img create -q -f qcow2 "$DISK" 64G
+  # The installer boots from the ISO until the disk has a system, then the disk wins
+  EXTRA=(-drive "file=output/iso/install.iso,media=cdrom,readonly=on" -boot order=dc)
+fi
 
 # UEFI firmware: from nixpkgs on NixOS, from Fedora's edk2 packages on Oni Blue / Fedora.
 CODE="" VARS=""
@@ -31,9 +43,9 @@ else
 fi
 [[ -n "$CODE" ]] || { echo "No UEFI firmware found. Install edk2-ovmf (x86) or edk2-aarch64 (ARM)." >&2; exit 1; }
 # The VM writes its boot settings to its own copy of the variables file.
-[[ -f "output/VARS-$ARCH.fd" ]] || { cp "$VARS" "output/VARS-$ARCH.fd"; chmod u+w "output/VARS-$ARCH.fd"; }
+[[ -f "$VARSFILE" ]] || { cp "$VARS" "$VARSFILE"; chmod u+w "$VARSFILE"; }
 FIRMWARE=(-drive "if=pflash,format=raw,readonly=on,file=$CODE"
-          -drive "if=pflash,format=raw,file=output/VARS-$ARCH.fd")
+          -drive "if=pflash,format=raw,file=$VARSFILE")
 
 if [[ "$ARCH" == aarch64 ]]; then
   # ARM's "virt" machine has no VGA and no PS/2: use virtio-gpu and USB input
@@ -43,13 +55,19 @@ else
   QEMU=(qemu-system-x86_64 -enable-kvm -cpu host)
   DISPLAY_DEV=(-device virtio-vga-gl)
 fi
+GL=on
+if [[ -n "${VM_NOGL:-}" ]]; then
+  GL=off
+  DISPLAY_DEV=("${DISPLAY_DEV[@]/virtio-vga-gl/virtio-vga}")
+  DISPLAY_DEV=("${DISPLAY_DEV[@]/virtio-gpu-gl-pci/virtio-gpu-pci}")
+fi
 rm -f output/monitor.sock output/serial.sock
 
 mkdir -p output/vmshare   # shared folder: scripts/vm-check.sh gets screenshots back through it
 exec "${QEMU[@]}" -smp 6 -m 8G \
   "${FIRMWARE[@]}" \
-  -drive file=output/qcow2/disk.qcow2,if=virtio \
-  "${DISPLAY_DEV[@]}" -display gtk,gl=on \
+  -drive "file=$DISK,if=virtio" "${EXTRA[@]}" \
+  "${DISPLAY_DEV[@]}" -display gtk,gl=$GL \
   -nic user,model=virtio-net-pci \
   -virtfs local,path=output/vmshare,mount_tag=oniout,security_model=none \
   -chardev socket,id=con0,path=output/serial.sock,server=on,wait=off,logfile=output/serial.log \

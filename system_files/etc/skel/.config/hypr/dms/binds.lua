@@ -46,6 +46,7 @@ hl.bind("SUPER + Q", hl.dsp.exec_cmd("oni-close-confirm"), { description = "Clos
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { description = "Fullscreen" })
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.float({ action = "toggle" }), { description = "Float window" })
 hl.bind("SUPER + J", hl.dsp.layout("togglesplit"), { description = "Toggle split direction" })
+hl.bind("SUPER + W", hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper"), { description = "Wallpaper picker" })
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper"), { description = "Wallpaper picker" })
 hl.bind("SUPER + comma", hl.dsp.exec_cmd("dms ipc call settings focusOrToggle"), { description = "Settings" })
 hl.bind("SUPER + Slash", hl.dsp.exec_cmd("dms ipc call keybinds toggle hyprland"), { description = "Show keyboard shortcuts" })
