@@ -227,6 +227,7 @@ for p in $(jq -r '.wallpaperPath, .wallpaperPathDark, .wallpaperPathLight' /etc/
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue.svg
 test -s /usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png
 test -s /usr/share/oni-blue/branding/oni-blue-comets-white.svg      # DMS launcher logo
+test -s /usr/share/oni-blue/guide/index.html && test -f /usr/share/applications/oni-blue-welcome.desktop   # Welcome guide
 for p in $(jq -r '.barConfigs[].leftWidgets[] | objects | select(.id=="launcherButton") | .launcherLogoCustomPath' /etc/skel/.config/dms/settings.json); do test -s "$p"; done
 grep -q 'oni-blue-comets-white.svg' /usr/share/quickshell/dms/DCommon/Widgets/SystemLogo.qml
 # Fedora's logo files now hold our mark (the SVG title says so)

@@ -4,6 +4,7 @@ A short guide for people coming from Windows, a Mac or another Linux. It explain
 the pieces are, what works differently, and where to find things.
 
 **In 30 seconds:**
+
 - Press and release `Super` (the Windows key, or `⌘` on a Mac keyboard) to open apps.
 - Press `Super+/` to see every keyboard shortcut.
 - Get apps from **Bazaar**, the app store. They update on their own.
