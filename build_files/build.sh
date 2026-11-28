@@ -53,12 +53,13 @@ curl -fsSL -o /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl \
 # app installers) keep working. Only the names people see change.
 OSR=/usr/lib/os-release
 FEDORA_VER="$(. $OSR && echo "$VERSION_ID")"
-sed -i -e '/^NAME=/d;/^PRETTY_NAME=/d;/^VARIANT=/d;/^VARIANT_ID=/d;/^DEFAULT_HOSTNAME=/d;/^HOME_URL=/d;/^BUG_REPORT_URL=/d;/^SUPPORT_URL=/d;/^DOCUMENTATION_URL=/d' $OSR
+sed -i -e '/^NAME=/d;/^PRETTY_NAME=/d;/^LOGO=/d;/^VARIANT=/d;/^VARIANT_ID=/d;/^DEFAULT_HOSTNAME=/d;/^HOME_URL=/d;/^BUG_REPORT_URL=/d;/^SUPPORT_URL=/d;/^DOCUMENTATION_URL=/d' $OSR
 cat >>$OSR <<EOF
 NAME="Oni Blue DX"
 PRETTY_NAME="Oni Blue DX (Fedora ${FEDORA_VER})"
 VARIANT="DX"
 VARIANT_ID=oni-blue-dx
+LOGO=oni-blue
 DEFAULT_HOSTNAME="oni-blue"
 HOME_URL="https://github.com/Onitsoga-Labs/oni-blue"
 DOCUMENTATION_URL="https://github.com/Onitsoga-Labs/oni-blue#readme"
@@ -131,6 +132,13 @@ ln -sf applications.menu /etc/xdg/menus/hyprland-applications.menu
 # GNOME fallback session: show tray icons too (AppIndicator extension on by default)
 dconf update
 
+# --- Oni Blue logo instead of Fedora's (files from the icons stage) ----------
+gtk-update-icon-cache -f -t /usr/share/icons/hicolor
+# The boot splash lives in the initramfs, so rebuild it to pick up our watermark
+KVER="$(ls /usr/lib/modules | head -1)"
+dracut --no-hostonly --kver "$KVER" --reproducible --zstd --add ostree -f "/usr/lib/modules/$KVER/initramfs.img"
+chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
+
 # --- Smoke checks: fail the build if a key piece is missing -------------
 for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gnome-shell-extension-appindicator \
          dux-files kitty lm_sensors nethogs 7zip unar qdirstat gnome-disk-utility nut-client nut \
@@ -139,6 +147,9 @@ for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code'; do test -n "$(fc-lis
 command -v nut-scanner upsc starship micro
 test -f /usr/share/fish/vendor_conf.d/oni-blue.fish
 [[ "$(getcap "$(command -v nethogs)")" == *cap_net_raw* ]]
+# DX can build and test Oni Blue itself (scripts/run-vm.sh finds this firmware)
+command -v qemu-system-x86_64 qemu-img socat podman
+ls /usr/share/edk2/ovmf/OVMF_CODE*.fd
 ! rpm -q gnome-system-monitor
 ! rpm -q rygel && ! rpm -q gnome-software && ! rpm -q firefox && ! rpm -q gnome-tour
 test -f /usr/share/oni-blue/hyprland/applications/oni-blue-shortcuts.desktop
@@ -187,6 +198,14 @@ test -f /etc/skel/.config/dms/plugins/titleBars/plugin.json
 test -f /etc/skel/.config/dms/plugins/windowTransparency/plugin.json
 test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (etc/accountsservice/user-templates)
 grep -q '^NAME="Oni Blue DX"' /usr/lib/os-release
+grep -q '^LOGO=oni-blue$' /usr/lib/os-release
+test -s /usr/share/icons/hicolor/scalable/apps/oni-blue.svg
+test -s /usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png
+test -s /usr/share/oni-blue/branding/oni-blue-small-white.svg       # DMS launcher logo
+# Fedora's logo files now hold our mark (the SVG title says so)
+grep -q '<title>Oni Blue' /usr/share/fedora-logos/fedora_logo.svg
+grep -q '<title>Oni Blue' /usr/share/icons/hicolor/scalable/places/start-here.svg
+lsinitrd "/usr/lib/modules/$KVER/initramfs.img" | grep -q 'plymouth/themes/spinner/watermark.png'
 rpm -q power-profiles-daemon && ! rpm -q tuned
 test -f /etc/xdg/menus/hyprland-applications.menu
 test -L /etc/systemd/user/graphical-session.target.wants/dms.service

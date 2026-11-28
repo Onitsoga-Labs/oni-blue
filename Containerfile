@@ -13,9 +13,17 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache/libdnf5 \
     /ctx/build-hyprbars.sh
 
+# Throwaway stage: render the Oni Blue logo into every place Fedora puts its own
+FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS icons
+COPY branding/logo /logo
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache/libdnf5 \
+    /ctx/render-icons.sh /logo /out
+
 FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}
 
 COPY system_files/ /
+COPY --from=icons /out/ /
 COPY --from=hyprbars /out/libhyprbars.so /usr/lib64/hyprland/plugins/libhyprbars.so
 COPY --from=hyprbars /out/hyprland-version /usr/lib64/hyprland/plugins/hyprbars.built-for
 COPY --from=hyprbars /out/LICENSE /usr/share/licenses/hyprbars/LICENSE

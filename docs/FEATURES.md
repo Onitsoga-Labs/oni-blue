@@ -9,6 +9,7 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-
 
 | Feature | Plan | Notes |
 |---|---|---|
+| Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, login screen, boot splash and the DMS launcher button (tinted by the theme; change it in DMS → Bar → Launcher). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
 | Bibata-Modern-Classic cursor, size 24 | ✅ | Set once, in every place that needs it (GTK, Hyprland, XCursor) |
 | Frosted glass windows (blur, slight transparency) | ✅ | On by default. The Window transparency button in the bar switches windows to solid (the bar keeps its glass) |
 | Smooth slide animations | ✅ | |

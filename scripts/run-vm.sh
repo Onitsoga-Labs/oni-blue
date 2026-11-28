@@ -7,10 +7,25 @@
 #     echo "screendump output/screen.ppm" | socat - unix-connect:output/monitor.sock
 set -euo pipefail
 cd "$(dirname "$0")/.."
-OVMF="$(nix build nixpkgs#OVMF.fd --no-link --print-out-paths | head -1)/FV/OVMF.fd"
+# UEFI firmware: from nixpkgs on NixOS, from the edk2-ovmf package on Oni Blue / Fedora.
+if command -v nix >/dev/null 2>&1; then
+  FIRMWARE=(-bios "$(nix build nixpkgs#OVMF.fd --no-link --print-out-paths | head -1)/FV/OVMF.fd")
+else
+  CODE="" VARS=""
+  for d in /usr/share/edk2/ovmf /usr/share/OVMF /usr/share/edk2/x64; do
+    for c in OVMF_CODE.fd OVMF_CODE_4M.fd; do
+      if [[ -z "$CODE" && -f "$d/$c" ]]; then CODE="$d/$c"; VARS="$d/${c/CODE/VARS}"; fi
+    done
+  done
+  [[ -n "$CODE" && -f "$VARS" ]] || { echo "No UEFI firmware found. Install edk2-ovmf." >&2; exit 1; }
+  # The VM writes its boot settings to its own copy of the variables file.
+  [[ -f output/OVMF_VARS.fd ]] || cp "$VARS" output/OVMF_VARS.fd
+  FIRMWARE=(-drive "if=pflash,format=raw,readonly=on,file=$CODE"
+            -drive "if=pflash,format=raw,file=output/OVMF_VARS.fd")
+fi
 rm -f output/monitor.sock output/serial.sock
 exec qemu-system-x86_64 -enable-kvm -cpu host -smp 6 -m 8G \
-  -bios "$OVMF" \
+  "${FIRMWARE[@]}" \
   -drive file=output/qcow2/disk.qcow2,if=virtio \
   -device virtio-vga-gl -display gtk,gl=on \
   -nic user,model=virtio-net-pci \

@@ -300,7 +300,9 @@ Reboot, and you're on Oni Blue DX. Switching back works the same way.
 
 For development: build the image and boot it in a VM before anyone gets it.
 
-**You need:** rootful podman, QEMU/KVM, and Nix (only for the UEFI firmware).
+**You need:** rootful podman, QEMU/KVM, UEFI firmware and socat. Oni Blue DX ships all
+of them, so you can build and test Oni Blue on Oni Blue. On NixOS, the firmware comes
+from nixpkgs.
 On NixOS, add `virtualisation.podman.enable = true;` to your config and rebuild.
 
 ```bash
