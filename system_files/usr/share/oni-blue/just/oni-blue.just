@@ -22,6 +22,10 @@ install-helium:
 test-image image="localhost/oni-blue-check":
     bcvk ephemeral run-ssh {{image}}
 
+# Tailscale add-on: the official Tailscale service plus the Trayscale app. Add --remove to undo
+install-tailscale *args:
+    /usr/libexec/oni-blue/tailscale-addon {{args}}
+
 # Free up disk space: old trash, unused app runtimes and container images, old system versions
 clean-system:
     #!/bin/bash

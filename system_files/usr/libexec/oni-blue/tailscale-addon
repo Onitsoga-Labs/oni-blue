@@ -1,0 +1,27 @@
+#!/bin/bash
+# ujust install-tailscale [--remove]: the Tailscale add-on.
+# Install: Tailscale's official container as a system service (updates daily on its
+# own), plus Trayscale from Flathub to sign in and control it. Nothing is layered
+# onto the OS. Remove: undoes all of it; your Tailscale login is kept unless you
+# also delete /var/lib/tailscale.
+set -euo pipefail
+UNIT=/etc/containers/systemd/tailscaled.container
+SRC=/usr/share/oni-blue/tailscale/tailscaled.container
+
+if [ "${1:-}" = "--remove" ]; then
+    flatpak uninstall -y --noninteractive dev.deedles.Trayscale 2>/dev/null || true
+    pkexec sh -c "systemctl stop tailscaled.service 2>/dev/null; rm -f $UNIT; systemctl daemon-reload"
+    echo "Tailscale is removed."
+    exit 0
+fi
+
+echo "Setting up Tailscale (you'll be asked for your password once)…"
+pkexec sh -c "install -Dm0644 $SRC $UNIT && systemctl daemon-reload && systemctl enable --now podman-auto-update.timer && systemctl start tailscaled.service"
+# Let you (not only root) control Tailscale, so Trayscale works without a password
+for _ in $(seq 30); do [ -S /run/tailscale/tailscaled.sock ] && break; sleep 1; done
+pkexec podman exec tailscaled tailscale set --operator="$USER" || true
+echo "Installing Trayscale from Flathub…"
+flatpak install -y --noninteractive flathub dev.deedles.Trayscale
+echo
+echo "Done. Open Trayscale from the launcher to sign in to Tailscale."
+setsid -f flatpak run dev.deedles.Trayscale >/dev/null 2>&1 || true

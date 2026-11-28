@@ -240,6 +240,9 @@ test -s /usr/share/homebrew.tar.zst
 test -L /etc/systemd/system/multi-user.target.wants/brew-setup.service
 test -L /etc/systemd/system/timers.target.wants/brew-upgrade.timer
 test -L /etc/systemd/user/graphical-session.target.wants/oni-helium-setup.service
+# Tailscale is an add-on: its unit ships unused, never enabled in the image
+test -f /usr/share/oni-blue/tailscale/tailscaled.container && ! test -e /etc/containers/systemd/tailscaled.container
+! rpm -q tailscale
 # Self-protection
 test -L /etc/systemd/system/multi-user.target.wants/greenboot-healthcheck.service
 test -x /etc/greenboot/check/required.d/10-oni-blue-desktop.sh

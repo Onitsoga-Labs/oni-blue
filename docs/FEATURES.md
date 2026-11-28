@@ -155,7 +155,7 @@ makers are labeled "community package".
 | `ujust install-ventoy` | Ventoy, the most reliable way to make Windows install USBs |
 | `ujust install-mx-tools` | Choose OpenLogi or Solaar for Logitech MX devices |
 | `ujust setup-android` | Android apps menu (below) |
-| `ujust install-tailscale` | Tailscale plus Trayscale (full Tailscale app) and the DMS Tailscale widget. Tailscale updates on its own from Tailscale's signed releases, not with the OS. `--remove` undoes it |
+| `ujust install-tailscale` | Tailscale plus Trayscale (the Tailscale app, from Flathub, also in Bazaar). Tailscale runs from Tailscale's own official image and updates daily on its own, never with the OS and never needing a restart. Nothing is layered onto the system. `--remove` undoes it. (DMS Tailscale widget: planned) |
 
 Everything else (Obsidian, Signal...) is one click away in Bazaar instead of baked in.
 Keeps the image lean.
