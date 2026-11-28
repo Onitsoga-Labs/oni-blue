@@ -14,7 +14,7 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-
 | Smooth slide animations | ✅ | |
 | Material You colors from wallpaper | 🎁 | DMS built-in |
 | Inter UI font, Nerd Font for terminals | 🔧 | Install the font the terminal actually asks for |
-| Wallpaper picker and 15-min rotation | ✅ | With our own Oni Blue wallpapers |
+| Wallpaper picker and 15-min rotation | ✅ | With seven Oni Blue wallpapers, each in a light and a dark version (`/usr/share/backgrounds/oni-blue/`, built by `branding/wallpapers/build_wallpapers.py`) |
 | Title bars on windows (hyprbars) | 🔧 | Same smart policy as now (see below), minus the reload hacks |
 | Lock screen | 🔧 | Use the DMS lock only; the old setup fought hyprlock vs DMS |
 | Dark mode | 🎁 | |
