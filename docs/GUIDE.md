@@ -100,6 +100,7 @@ Apps update while you use them. They never need a full restart, only a restart o
 | Task Manager | **Mission Center**, `Ctrl+Shift+Esc` |
 | Snipping Tool | `Super+Shift+S` or `Print` |
 | Clipboard history | `Super+V` |
+| Emoji panel (`Win+.`) | `Super+.` |
 | Lock | `Super+L` |
 | Show desktop | `Super+D` |
 | Snap Layouts | Automatic tiling, plus `Super+arrows` |
@@ -135,6 +136,7 @@ opening apps, moving windows and switching desktops.
 | System Settings | `Super+I`. Quick settings: `Super+A` |
 | Control Center | `Super+A` |
 | Screenshot (`⌘+Shift+4`) | `Super+Shift+S` |
+| Emoji & Symbols (`Ctrl+⌘+Space`) | `Super+.` |
 | App Store | **Bazaar** |
 | Dock | There's no dock. Open apps from the launcher and switch with `Alt+Tab` or `Super+Tab` |
 | The menu bar's app menus | Each app keeps its menus in its own window |

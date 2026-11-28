@@ -64,7 +64,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+L` | Lock |
 | `Super+D` / `Super+M` | Show desktop |
 | `Super+V` | Clipboard history |
-| `Super+.` | Emoji picker (planned: not bound yet) |
+| `Super+.` | Emoji: search by name, Enter types it and copies it (like Windows `Win+.`) |
 | `Super+I` | Settings |
 | `Super+A` | Quick settings (DMS control center) |
 | `Super+N` | Notifications |

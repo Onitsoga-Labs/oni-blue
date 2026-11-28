@@ -239,6 +239,11 @@ grep -q '^Type=exec$' /usr/lib/systemd/system/oni-flatpak-install.service
 ! find /etc/skel/.config/dms/plugins -type l | grep -q .
 test -f /etc/skel/.config/dms/plugins/titleBars/plugin.json
 test -f /etc/skel/.config/dms/plugins/windowTransparency/plugin.json
+# Emoji picker: plugin, its data, typing, and the Super+. bind
+test -f /etc/skel/.config/dms/plugins/emojiPicker/plugin.json
+test -s /usr/share/unicode/emoji/emoji-test.txt && command -v wtype
+grep -q 'spotlight toggleQuery' /etc/skel/.config/hypr/dms/binds.lua
+jq -e '.emojiPicker.enabled == true' /etc/skel/.config/dms/plugin_settings.json
 test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (etc/accountsservice/user-templates)
 grep -q '^NAME="Oni Blue DX"' /usr/lib/os-release
 grep -q '^LOGO=oni-blue$' /usr/lib/os-release

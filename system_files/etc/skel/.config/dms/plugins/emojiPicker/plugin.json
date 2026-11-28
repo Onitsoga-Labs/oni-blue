@@ -1,0 +1,13 @@
+{
+  "id": "emojiPicker",
+  "name": "Emoji",
+  "description": "Search every emoji by name. Enter types it and copies it. Opens with Super+.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "icon": "mood",
+  "type": "launcher",
+  "capabilities": ["clipboard"],
+  "component": "./EmojiLauncher.qml",
+  "trigger": ":",
+  "permissions": ["settings_read", "settings_write"]
+}

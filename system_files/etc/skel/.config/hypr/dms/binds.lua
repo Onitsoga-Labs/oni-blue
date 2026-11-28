@@ -9,6 +9,7 @@ hl.bind("SUPER + L", hl.dsp.exec_cmd("dms ipc call lock lock"), { description = 
 hl.bind("SUPER + D", hl.dsp.focus({ workspace = "empty" }), { description = "Show desktop" })
 hl.bind("SUPER + M", hl.dsp.focus({ workspace = "empty" }), { description = "Show desktop" })
 hl.bind("SUPER + V", hl.dsp.exec_cmd("dms ipc call clipboard toggle"), { description = "Clipboard history" })
+hl.bind("SUPER + period", hl.dsp.exec_cmd("dms ipc call spotlight toggleQuery ':'"), { description = "Emoji" })
 hl.bind("SUPER + I", hl.dsp.exec_cmd("dms ipc call settings focusOrToggle"), { description = "Settings" })
 hl.bind("SUPER + A", hl.dsp.exec_cmd("dms ipc call control-center toggle"), { description = "Quick settings" })
 hl.bind("SUPER + N", hl.dsp.exec_cmd("dms ipc call notifications toggle"), { description = "Notifications" })
