@@ -7,6 +7,10 @@ theme = dankcolors
 # transparency button in the DMS bar, like every other window, so leave this at 1
 # or the terminal turns almost clear.
 background-opacity = 1
+# Lets Hyprland frost what's behind the terminal. GTK 4.24 tells the compositor
+# "no blur" for every window unless the app asks for it, and Hyprland 0.57 listens,
+# so without this line the terminal is see-through but not frosted.
+background-blur = true
 
 # Font (shipped in the image)
 # Nerd Font icons come built into Ghostty, so plain JetBrains Mono is enough
