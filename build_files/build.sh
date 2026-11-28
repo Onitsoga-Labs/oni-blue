@@ -109,7 +109,7 @@ dnf5 -y remove gnome-system-monitor
 # --- App launcher cleanup ----------------------------------------------------
 # Remove apps we replace: Rygel (TV media sharing, unused network service),
 # GNOME Software (Bazaar replaces it), GNOME Tour (not our tour), Firefox RPM (apps must update without
-# a restart; Firefox comes back as a Flatpak from the browser menu).
+# a restart). Helium is the browser; anyone can add Firefox from Bazaar.
 for p in rygel gnome-software firefox firefox-langpacks gnome-tour; do rpm -q "$p" >/dev/null && dnf5 -y remove "$p"; done
 # Hide rofi's own launcher entries everywhere (rofi is only for the quit dialog)
 for f in /usr/share/applications/rofi.desktop /usr/share/applications/rofi-theme-selector.desktop; do
@@ -149,6 +149,10 @@ systemctl enable oni-disk-guard.timer              # emergency disk reserve
 systemctl enable rpm-ostreed-automatic.timer       # stage OS updates in the background (space-checked)
 systemctl --global enable oni-disk-watch.timer     # disk-full and disk-health notifications
 systemctl --global enable oni-housekeeping.timer   # weekly tidy-up: old trash, unused runtimes and images
+# Fedora's grub-boot-success timer writes a flag to /boot, which is read-only on an image
+# system: it failed on every login and set nothing. bootc and greenboot track boot health.
+systemctl --global mask grub-boot-success.timer grub-boot-success.service
+systemctl --global enable oni-browser-default.path # links always go through the browser picker (its own setting)
 
 # --- Homebrew and Helium (apps update without a restart) ------------------------
 systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
@@ -220,6 +224,7 @@ if [ -n "$kcfg" ] && grep -E '^CONFIG_ANDROID_BINDER(FS|_IPC)=' "$kcfg"; then :;
   echo "WARNING: no Android binder setting found in kernel config (${kcfg:-none})"; fi
 test -L /etc/systemd/system/timers.target.wants/oni-flatpak-update.timer
 ( ! grep -qx com.valvesoftware.Steam /usr/share/oni-blue/flatpaks.list )   # Steam is offered, not forced
+( ! grep -qx org.mozilla.firefox /usr/share/oni-blue/flatpaks.list )   # No Firefox: Helium is the browser; Firefox is one click in Bazaar
 # Keyboard shortcuts ship as DMS's own binds file
 grep -q 'cycle_next' /etc/skel/.config/hypr/dms/binds.lua
 # Dux Files asks for its own blur; it ships off, so turn it on (or it shows glass with no blur)
@@ -230,8 +235,9 @@ test -f /usr/lib/udev/rules.d/90-oni-blue-powercap.rules
 test -L /etc/systemd/user/graphical-session.target.wants/hyprpolkitagent.service
 test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
 # UPS widget stays hidden until a UPS is set up
-jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="dankUpsMonitor")][0].enabled == false' \
+jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")][0].enabled == false' \
   /etc/skel/.config/dms/settings.json
+test -f /etc/xdg/quickshell/dms-plugins/oniUps/plugin.json
 test -x /usr/libexec/oni-blue/flatpak-install
 # Homebrew and the default browser
 test -s /usr/share/homebrew.tar.zst
@@ -256,14 +262,30 @@ ujust --summary | grep -q 'check-health' && ujust --summary | grep -q 'clean-sys
 # App downloads must never hold up boot (the desktop waits for boot to finish)
 grep -q '^Type=exec$' /usr/lib/systemd/system/oni-flatpak-install.service
 # DMS plugins must be real files, never links into another system
-( ! find /etc/skel/.config/dms/plugins -type l | grep -q . )
-test -f /etc/skel/.config/dms/plugins/titleBars/plugin.json
-test -f /etc/skel/.config/dms/plugins/windowTransparency/plugin.json
+# No plugins in the home folder: ours are system plugins (below)
+test ! -e /etc/skel/.config/dms/plugins
+( ! find /etc/xdg/quickshell/dms-plugins -type l | grep -q . )
+# Oni Blue's own plugins: DMS's system plugin folder, so they update with the OS
+# and DMS skips its git update check. Home-folder plugins are off by policy
+# (/usr/share/dms/cli-policy.json; `ujust dms-plugins on` writes /etc/dms/ to allow them).
+test -f /etc/xdg/quickshell/dms-plugins/titleBars/plugin.json
+test -f /etc/xdg/quickshell/dms-plugins/windowTransparency/plugin.json
+jq -e '.disable_user_plugins == true and .disable_registries == true' /usr/share/dms/cli-policy.json >/dev/null
+test ! -e /etc/dms/cli-policy.json   # the user's override; never shipped
 # Emoji picker: plugin, its data, typing, and the Super+. bind
-test -f /etc/skel/.config/dms/plugins/emojiPicker/plugin.json
+test -f /etc/xdg/quickshell/dms-plugins/oniEmoji/plugin.json
 test -s /usr/share/unicode/emoji/emoji-test.txt && command -v wtype
 grep -q 'spotlight toggleQuery' /etc/skel/.config/hypr/dms/binds.lua
-jq -e '.emojiPicker.enabled == true' /etc/skel/.config/dms/plugin_settings.json
+jq -e '.oniEmoji.enabled == true' /etc/skel/.config/dms/plugin_settings.json
+# Wisp (shortcut feedback): a system DMS plugin, on for new accounts
+test -f /etc/xdg/quickshell/dms-plugins/wisp/plugin.json
+jq -e .wisp.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
+grep -q __oni_wisp /usr/share/oni-blue/hypr/general.lua
+test -f /etc/xdg/quickshell/dms-plugins/oniColorPicker/plugin.json
+jq -e .oniColorPicker.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
+grep -q 'oni-color-picker pick' /etc/skel/.config/hypr/dms/binds.lua
+# Default apps under Hyprland: images open in Loupe, not the browser
+grep -q "^image/png=org.gnome.Loupe.desktop" /usr/share/applications/hyprland-mimeapps.list
 test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (etc/accountsservice/user-templates)
 grep -q '^NAME="Oni Blue DX"' /usr/lib/os-release
 grep -q '^ID=oni-blue$' /usr/lib/os-release && grep -q '^ID_LIKE="fedora"$' /usr/lib/os-release
@@ -324,4 +346,5 @@ test -z "$(rpm -V dms | grep -v ' /etc/')"
 # Title bars: Auto by default, Ghostty ships as On
 grep -qP '^com\.mitchellh\.ghostty\tbar$' /etc/skel/.config/hypr/hyprbars-user.txt
 # Emoji picker reads its list on the first search (DMS doesn't refresh on late loads)
-grep -q 'ensureLoaded()' /etc/skel/.config/dms/plugins/emojiPicker/EmojiLauncher.qml
+grep -q 'ensureLoaded()' /etc/xdg/quickshell/dms-plugins/oniEmoji/OniEmoji.qml
+test -s /usr/share/unicode/cldr/common/annotations/en.xml   # emoji keywords (cldr-emoji-annotation)

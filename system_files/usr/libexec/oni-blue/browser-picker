@@ -24,6 +24,7 @@ import os
 import shlex
 import subprocess
 import sys
+from pathlib import Path
 from urllib.parse import urlparse
 
 HOME = os.path.expanduser('~')
@@ -257,7 +258,8 @@ def installed():
 
 # Settings, changed only from the picker's settings screen (or by hand).
 DEFAULTS = {
-    'ask': 'choice',          # when links ask: 'choice' (only if there's one), 'always', 'never'
+    'ask': 'always',          # when links ask: 'always', 'choice' (only if there's one), 'never'
+    'keep_default': True,     # put the picker back if a browser makes itself the default
     'default': None,          # {'browser': id, 'profile': id}: Enter, and links when ask is 'never'
     'hidden': [],             # 'browser' or 'browser/profile' entries not shown
     'order': [],              # browser ids, first shown first
@@ -270,6 +272,26 @@ DEFAULTS = {
     'density': 'comfortable', # or 'compact'
     'remember': {},           # host: {'browser', 'profile'}
 }
+
+
+PICKER = 'oni-browser-picker.desktop'
+WEB_TYPES = ('x-scheme-handler/http', 'x-scheme-handler/https', 'text/html')
+
+
+def keep_default():
+    """Run when ~/.config/mimeapps.list changes (oni-browser-default.path): if the
+    user's picker setting says so, put the picker back as the default browser."""
+    if not load_state().get('keep_default', True):
+        return 0
+    try:
+        cur = subprocess.run(['xdg-mime', 'query', 'default', 'x-scheme-handler/https'],
+                             capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return 0
+    if cur and cur != PICKER:
+        subprocess.call(['xdg-settings', 'set', 'default-web-browser', PICKER])
+        subprocess.call(['xdg-mime', 'default', PICKER, *WEB_TYPES])
+    return 0
 
 
 def load_state():
@@ -298,7 +320,11 @@ def host_of(url):
 def launch(browsers, bid, pid, url='', private=False):
     b = next((x for x in browsers if x['id'] == bid), None) or (browsers[0] if browsers else None)
     if not b:
-        return subprocess.call(['xdg-open', url]) if url else 1
+        # No browser yet (Helium installs in the background at first login). Never hand
+        # the link back to xdg-open: the picker is the default, so that would loop.
+        subprocess.call(['notify-send', '-a', 'Browser', '-i', 'oni-browser-picker',
+                         'No browser yet', 'Helium is still installing. Try again in a minute.'])
+        return 1
     cmd = list(b['cmd'])
     if b['kind'] == CHROMIUM:
         if pid:
@@ -375,6 +401,8 @@ def main(argv):
         return 0
     if argv[:1] == ['--set']:
         return set_setting(argv[1], argv[2])
+    if argv[:1] == ['--keep-default']:
+        return keep_default()
     all_browsers = installed()
     state = load_state()
     browsers = visible(all_browsers, state) or all_browsers
@@ -402,7 +430,10 @@ def main(argv):
     if show:
         argv = argv[1:]
     url = argv[0] if argv else ''
-    if url and '://' not in url and not url.startswith(('about:', 'file:', 'mailto:')):
+    # A local file (xdg-open /path/page.html) becomes a file:// link, not a web address
+    if url and '://' not in url and (url.startswith(('/', './', '~')) or os.path.exists(url)):
+        url = Path(os.path.expanduser(url)).resolve().as_uri()
+    elif url and '://' not in url and not url.startswith(('about:', 'file:', 'mailto:')):
         url = 'https://' + url
     host = host_of(url)
     dflt = default_choice(browsers, state)

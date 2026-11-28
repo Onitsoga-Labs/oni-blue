@@ -1,0 +1,12 @@
+# Keeps the browser picker as the default browser: when ~/.config/mimeapps.list
+# changes (a browser's "Make default" button, Settings), the picker checks its own
+# "Keep the picker as the default browser" setting and puts itself back.
+[Unit]
+Description=Watch the default browser
+
+[Path]
+PathChanged=%h/.config/mimeapps.list
+Unit=oni-browser-default.service
+
+[Install]
+WantedBy=default.target

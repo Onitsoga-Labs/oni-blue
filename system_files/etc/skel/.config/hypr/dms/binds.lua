@@ -33,7 +33,7 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("dms screenshot"), { description = 
 hl.bind("Print", hl.dsp.exec_cmd("dms screenshot"), { description = "Screenshot (area)" })
 hl.bind("CTRL + Print", hl.dsp.exec_cmd("dms screenshot full"), { description = "Screenshot (whole screen)" })
 hl.bind("ALT + Print", hl.dsp.exec_cmd("dms screenshot window"), { description = "Screenshot (window)" })
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("dms ipc call color-picker toggle"), { description = "Color picker" })
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("dms ipc call oni-color-picker pick"), { description = "Color picker" })
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("dms ipc call processlist focusOrToggle"), { description = "Task manager (DMS system monitor)" })
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("dms ipc call powermenu toggle"), { description = "Lock, log out or power" })
 

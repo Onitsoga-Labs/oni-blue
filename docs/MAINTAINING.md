@@ -1,0 +1,161 @@
+# Maintaining Oni Blue
+
+How the moving parts are put together, and what to do when one of them changes
+upstream. Written for whoever updates Oni Blue next, person or agent.
+
+> **Check before you trust this page.** Hyprland, DMS, Fedora, bootc and Helium all
+> change often. Before you follow a step, check it against the current source: the file
+> it names, the upstream code, the version in the image. If something here is wrong or
+> out of date, fix this page in the same change.
+
+Useful commands:
+
+```bash
+scripts/build.sh                 # build localhost/oni-blue-dx:dev
+scripts/vm-check.sh              # boot it in a VM and run the self-test
+scripts/make-iso.sh              # live installer ISO -> output/iso/install.iso
+VM_NOGL=1 scripts/run-vm.sh --iso   # try the installer in a VM
+scripts/check-credits.sh         # every upstream credited in README.md
+```
+
+Only one build or VM runs at a time on the build machine.
+
+## DMS (Dux Modular Shell)
+
+**Rule: DMS is never modified.** We change what it reads, never its code
+(`.claude/rules/dms.md`). The build fails if `rpm -V dms` shows a change.
+
+What we do instead:
+
+| What | Where | Notes |
+|---|---|---|
+| Settings, seeded once | `system_files/etc/skel/.config/dms/` | Only keys DMS has. Look each key up in DMS's `Common/settings/SettingsSpec.js` first |
+| Our plugins | `system_files/etc/xdg/quickshell/dms-plugins/<id>/` | DMS's system plugin folder. They update with the OS, and DMS skips its git update check there (no "repository does not exist") |
+| Which plugins are on | `system_files/etc/skel/.config/dms/plugin_settings.json` | `"<id>": {"enabled": true}` for new accounts. Older accounts switch a new plugin on in Settings → Plugins |
+| Plugin policy | `system_files/usr/share/dms/cli-policy.json` | Packager policy DMS reads at `dms run`: home-folder plugins and the plugin browser are off. `ujust dms-plugins on` writes `/etc/dms/cli-policy.json`, which wins. A policy file that fails to parse turns *every* DMS policy switch on, so keep it valid JSON |
+
+**When DMS updates** (new version in the COPR):
+
+1. Get its source (`output/dms-src`, `output/dms-core` for the Go side) at the new tag.
+2. Check the plugin API our plugins use: `Modules/Plugins/` (PluginComponent,
+   PluginSettings, the setting components), `Quickshell.Hyprland` events, `Theme` colors.
+3. Check every settings key in our seeded `settings.json` still exists in `SettingsSpec.js`.
+4. Check the policy keys in `core/internal/clipolicy/clipolicy.go`, and that
+   `/etc/xdg/quickshell/dms-plugins` is still the system plugin folder
+   (`Services/PluginService.qml`, and `HasUpdates` in `core/internal/plugins/manager.go`).
+5. Build, then test in the VM: each plugin loads, Settings → Plugins shows no errors.
+
+### Our plugins
+
+| Plugin (id) | What it does | Notes |
+|---|---|---|
+| Window transparency (`windowTransparency`) | Frosted / solid glass button | |
+| Title bars (`titleBars`) | Settings tab for hyprbars: Auto / On / Off per app, buttons | Writes `~/.config/hypr/hyprbars-*.txt` |
+| Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
+| Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
+| Oni Emoji (`oniEmoji`) | Launcher plugin, trigger `:` (`Super+.`) | Data: `unicode-emoji` + `cldr-emoji-annotation`. Recents in `~/.local/state/dms/plugins/` |
+| Oni UPS (`oniUps`) | Bar widget + daemon reading NUT (`upsc ups@localhost`) | `oni-setup-ups` sets NUT up and shows the widget |
+
+Third-party ideas we rebuilt as our own get a credit line in README.md → Credits, and keep
+the original MIT notice next to any code we kept.
+
+### Wisp
+
+- `system_files/usr/share/oni-blue/hypr/general.lua` wraps `hl.dsp.exec_cmd` and `hl.bind`.
+  Each exec shortcut writes `<count>\t<keys>\t<description>\t<command>` to
+  `$XDG_RUNTIME_DIR/oni-wisp`, then runs as before. Other binds pass through unchanged.
+  This only works because general.lua loads before DMS's `dms/binds.lua`.
+- The plugin watches that file, shows the pill on the focused screen (layer `oni-wisp`,
+  overlay, no input), and closes on the Hyprland events `openwindow`, `openlayer`
+  (not `dms*`) or `activewindowv2`.
+- "Apps only" means the command contains `uwsm app`, `app2unit`, `gtk-launch` or `flatpak run`.
+- **When Hyprland's Lua API changes** (`/usr/share/hypr/stubs/hl.meta.lua`): check
+  `hl.bind`, `hl.dispatch` and `hl.dsp.exec_cmd` still look the same. If the wrapper
+  fails, it does nothing (pcall), and shortcuts still work.
+
+## Title bars (hyprbars)
+
+- Built from `hyprland-plugins` for the exact Hyprland version in the image, in a
+  throwaway stage: `build_files/build-hyprbars.sh`. A plugin loads only in the Hyprland
+  version it was built for; the build checks `hyprbars.built-for`.
+- Two Oni Blue patches, each guarded by `grep -q` lines, so a changed upstream file stops
+  the build instead of building something wrong:
+  1. **Auto bars:** no bar on windows that draw their own (xdg-decoration).
+  2. **Button feedback:** hover lighten, pressed look, action on release
+     (`m_iOniPressed`, `oniButtonAt`).
+- Button colors and glyphs: `_hb_style` in `general.lua`. The saved
+  `~/.config/hypr/hyprbars-buttons.txt` only picks actions; the style comes from us.
+- **When Hyprland updates:** the plugins tag is `v<major>.<minor>.0`. Compile-test the
+  patch before a full build:
+
+  ```bash
+  podman run --rm -v ./build_files:/ctx:ro,z registry.fedoraproject.org/fedora:45 bash /ctx/build-hyprbars.sh
+  ```
+
+  If a guard fails, read the new `barDeco.cpp` and move the patch to the matching code.
+
+## Default apps
+
+- `system_files/usr/share/applications/hyprland-mimeapps.list`. Under Hyprland,
+  `XDG_CURRENT_DESKTOP=Hyprland`, so this list applies; GNOME's own list doesn't.
+  Without it, files open in whatever app claims the type (Helium claims images).
+- A user's choice (`~/.config/mimeapps.list`, Open with → Always use) always wins.
+- When an app in `flatpaks.list` changes, update this list to match.
+
+## Browser picker
+
+- `/usr/libexec/oni-blue/browser-picker`. Links go to it (it's the default browser).
+- `oni-browser-default.path` watches `~/.config/mimeapps.list`. If a browser makes itself
+  the default, `browser-picker --keep-default` puts the picker back, unless the user
+  turned off "Keep the picker as the default browser".
+
+## Helium
+
+- First profile seeded from `system_files/etc/skel/.config/net.imput.helium/`
+  ("Personal", Compact layout, GTK colors, welcome page seen, no "set as default" bar:
+  `browser.check_default_browser = false`). Only for new accounts. Helium's own setup tab
+  (`helium.completed_onboarding` in Local State) is left for the person to go through.
+- KeePassXC browser link: `NativeMessagingHosts/org.keepassxc.keepassxc_browser.json`.
+
+## Installer ISO
+
+- `scripts/make-iso.sh` builds `installer/` on top of the OS image (live boot plus our
+  wizard), then runs bootc-image-builder's `image-builder build generic-iso` inside a
+  throwaway VM (it needs real root).
+- The wizard is `installer/files/usr/share/oni-blue/installer/shell.qml`; the root
+  backend is `installer/files/usr/libexec/oni-blue/oni-install` (disks / start / finish).
+- Known traps, already handled:
+  - The builder's work folder must be on a real disk
+    (`-v …/osbuild:/var/cache/image-builder/store`). Overlay-on-overlay fails when it
+    copies the OS image into the ISO.
+  - `--anaconda` needs `--force-repo` (the builder only knows Fedora's OS names).
+  - The ISO carries the OS under `ghcr.io/onitsoga-labs/oni-blue-dx:stable`, so
+    installed systems update from there.
+- The dracut message "installing '/root' to '/root'" is harmless.
+
+## Welcome guide
+
+- An offline interactive page: `system_files/usr/share/oni-blue/guide/`
+  (`index.html`, `guide.css`, `guide.js`, `icon.svg`). No build step, no network.
+  `docs/GUIDE.md` is the text version for GitHub; keep the two saying the same things.
+- Shortcuts in the guide come from `system_files/etc/skel/.config/hypr/dms/binds.lua`.
+  When a bind changes, change the guide's keyboard data in `guide.js` too.
+- Wallpapers load from `../../backgrounds/oni-blue/` (that is
+  `/usr/share/backgrounds/oni-blue/` in the image).
+- Test it by opening `index.html` in a browser from `file://`: no console errors, no
+  network requests. Then open it in Helium on Oni Blue.
+
+## Software updates (DMS Settings → System integrations)
+
+- DMS runs `rpm-ostree upgrade --check` / `rpm-ostree upgrade` for the OS and
+  `flatpak update` for apps. It never rebases, so it can't move a PC to another image.
+  Its "Channel" is a read-only label for DMS's own build.
+- DMS updates only with the image: our COPRs ship disabled, `/usr` is read-only, and
+  `/usr/share/dms/cli-policy.json` blocks `dms switch` and `dms migrate`.
+- **The image must be public on GHCR.** PCs pull with no login. If the package is
+  private, every check fails with "rpm-ostree exit status 1". CI's
+  "Anyone can pull the image" step fails loudly when that happens.
+- **Version label:** CI sets `org.opencontainers.image.version` to
+  `<fedora>.<date>.<run>`. Without it two builds look the same and DMS says "Up to date".
+- DMS can't show rpm-ostree's error text or offer a reboot for an image update; that
+  would need a DMS change. Use `rpm-ostree upgrade --check` in a terminal to see the error.

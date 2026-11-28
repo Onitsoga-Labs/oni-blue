@@ -14,17 +14,15 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     /ctx/build-hyprbars.sh
 
 # Throwaway stage: render the Oni Blue logo into every place Fedora puts its own,
-# the welcome guide (docs/GUIDE.md) into an offline page, and the boot splash pieces
+# and the boot splash pieces. (The welcome guide is hand-built static files in
+# system_files/usr/share/oni-blue/guide/; docs/GUIDE.md is its text version.)
 FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS icons
 COPY branding/logo /logo
 COPY branding/wordmark/oni-blue-wordmark-dx-text-on-dark.svg /wordmark.svg
-COPY docs/GUIDE.md /guide.md
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache/libdnf5 \
     /ctx/render-icons.sh /logo /out && \
-    dnf5 -y install python3-markdown >/dev/null && \
-    mkdir -p /out/usr/share/oni-blue/guide && \
-    python3 /ctx/render-guide.py /guide.md /out/usr/share/oni-blue/guide/index.html && \
+    dnf5 -y install python3 >/dev/null && \
     python3 /ctx/render-plymouth.py /logo/oni-blue-mark-on-dark.svg /out/usr/share/plymouth/themes/oni-blue /wordmark.svg
 
 FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}

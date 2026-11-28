@@ -18,19 +18,31 @@ local _hb_btn_actions = {
     fullscreen = "hyprctl eval 'hl.dispatch(hl.dsp.window.fullscreen({ mode = \"fullscreen\", action = \"toggle\" }))'",
     float = "hyprctl eval 'hl.dispatch(hl.dsp.window.float())'"
 }
+-- Button look, by action (the saved icon letter only says which action):
+-- soft round dots, a glyph that shows while the cursor is near them, and our
+-- hyprbars patch lights a button on hover and presses it in while held.
+local _hb_style = {
+    close      = { bg = "rgb(238,99,94)",   icon = "×" },
+    maximize   = { bg = "rgb(79,141,245)",  icon = "+" },  -- Onibi blue
+    fullscreen = { bg = "rgb(243,236,224)", icon = "↗" },  -- cream
+    float      = { bg = "rgb(240,190,90)",  icon = "•" }
+}
+local function _hb_add(action)
+    local st = _hb_style[action]
+    if not st then return end
+    hl.plugin.hyprbars.add_button({ bg_color = st.bg, fg_color = "rgba(0a1020d9)", size = 14, icon = st.icon, action = _hb_btn_actions[action] })
+end
 if hl.plugin.hyprbars ~= nil and hl.plugin.hyprbars.add_button ~= nil then
     local f = io.open(_hb_buttons_user, "r")
     if f then
         for line in f:lines() do
             local icon, action = line:match("^([^#\t][^\t]*)\t([%a]+)%s*$")
-            if icon and _hb_btn_actions[action] then
-                hl.plugin.hyprbars.add_button({ bg_color = "rgb(55,55,55)", fg_color = "rgb(240,240,240)", size = 18, icon = icon, action = _hb_btn_actions[action] })
-            end
+            if icon and _hb_btn_actions[action] then _hb_add(action) end
         end
         f:close()
     else
-        hl.plugin.hyprbars.add_button({ bg_color = "rgb(55,55,55)", fg_color = "rgb(240,240,240)", size = 18, icon = "x", action = _hb_btn_actions.close })
-        hl.plugin.hyprbars.add_button({ bg_color = "rgb(55,55,55)", fg_color = "rgb(240,240,240)", size = 18, icon = "O", action = _hb_btn_actions.maximize })
+        _hb_add("close")
+        _hb_add("maximize")
     end
 end
 
@@ -69,8 +81,46 @@ if _hb_f then
 end
 
 -- Bar style: 30px, Inter 14, opaque. Height is bumped twice so title text redraws.
-hl.exec_cmd([[hyprctl eval 'local en = true; local sf = io.open((os.getenv("HOME") or "") .. "/.config/hypr/hyprbars-style.txt"); if sf then local tx = sf:read("*a") or ""; sf:close(); if tx:find("enabled=0", 1, true) then en = false end end; hl.config({ plugin = { hyprbars = { enabled = en, bar_height = 31, bar_color = "rgb(28,28,28)", bar_blur = false, bar_text_font = "Inter", bar_text_size = 14, bar_text_align = "left", bar_title_enabled = true, bar_buttons_alignment = "right", bar_precedence_over_border = false, bar_part_of_window = true, bar_padding = 16, bar_button_padding = 14, icon_on_hover = false, inactive_button_color = "rgb(28,28,28)", ["col.text"] = "rgb(232,232,232)" } } })']])
+hl.exec_cmd([[hyprctl eval 'local en = true; local sf = io.open((os.getenv("HOME") or "") .. "/.config/hypr/hyprbars-style.txt"); if sf then local tx = sf:read("*a") or ""; sf:close(); if tx:find("enabled=0", 1, true) then en = false end end; hl.config({ plugin = { hyprbars = { enabled = en, bar_height = 31, bar_color = "rgb(28,28,28)", bar_blur = false, bar_text_font = "Inter", bar_text_size = 14, bar_text_align = "left", bar_title_enabled = true, bar_buttons_alignment = "right", bar_precedence_over_border = false, bar_part_of_window = true, bar_padding = 14, bar_button_padding = 9, icon_on_hover = true, inactive_button_color = "rgb(70,72,78)", ["col.text"] = "rgb(232,232,232)" } } })']])
 hl.exec_cmd([[hyprctl eval 'hl.config({ plugin = { hyprbars = { bar_height = 30 } } })']])
+
+-- ── Wisp: tell the Wisp DMS plugin when a shortcut runs a command ──
+-- Loads before DMS's binds files. Each exec shortcut writes one line to
+-- $XDG_RUNTIME_DIR/oni-wisp (no new process), then runs as before; the plugin
+-- shows "Opening …" until the window appears. Other shortcuts are untouched.
+-- Turn the note off in DMS Settings → Plugins → Wisp.
+if hl.dsp and hl.dsp.exec_cmd and not hl.__oni_wisp then
+    hl.__oni_wisp = true
+    local cmds = setmetatable({}, { __mode = "k" })
+    local exec, bind = hl.dsp.exec_cmd, hl.bind
+    local file = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/oni-wisp"
+    local count = 0
+    local ok = pcall(function()
+        hl.dsp.exec_cmd = function(cmd, ...)
+            local d = exec(cmd, ...)
+            pcall(function() cmds[d] = cmd end)
+            return d
+        end
+    end)
+    if ok then
+        hl.bind = function(keys, action, opts)
+            local cmd = type(action) ~= "function" and cmds[action] or nil
+            if not cmd then return bind(keys, action, opts) end
+            local desc = ((opts and opts.description) or ""):gsub("[\t\n]", " ")
+            return bind(keys, function()
+                count = count + 1
+                pcall(function()
+                    local f = io.open(file, "w")
+                    if f then
+                        f:write(count, "\t", keys, "\t", desc, "\t", cmd, "\n")
+                        f:close()
+                    end
+                end)
+                hl.dispatch(action)
+            end, opts)
+        end
+    end
+end
 
 -- ── Screens: 1x scale by default ──
 -- Without a rule Hyprland guesses a scale (1.5x on many laptops). Any screen you

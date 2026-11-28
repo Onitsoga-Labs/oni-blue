@@ -1,0 +1,6 @@
+[Unit]
+Description=Keep the browser picker as the default browser
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/browser-picker --keep-default

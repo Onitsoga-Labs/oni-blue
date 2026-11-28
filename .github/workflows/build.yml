@@ -54,8 +54,15 @@ jobs:
         if: matrix.arch == 'amd64'
         with: { libvirt: 'true' }
 
+      # Our own version label. Without it the image keeps Silverblue's
+      # org.opencontainers.image.version (e.g. 45.20261128.0), so two Oni builds on one
+      # Fedora compose look the same to rpm-ostree and DMS ("Up to date").
       - name: Build
-        run: podman build --format docker -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .
+        run: |
+          FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
+          podman build --format docker \
+            --label "org.opencontainers.image.version=$FV.$(date -u +%Y%m%d).$GITHUB_RUN_NUMBER" \
+            -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .
 
       # Boot the new image in a throwaway VM and run its own self-test (x86 runners have KVM)
       - name: Install bcvk
@@ -134,6 +141,13 @@ jobs:
           podman manifest push --all --digestfile digest oni "docker://$IMG:$SHA"
           echo "ref=$IMG@$(cat digest)" >> "$GITHUB_OUTPUT"
           cat result/self-test.txt 2>/dev/null | tail -3 || true
+      # PCs pull updates with no login (rpm-ostreed runs as root). A private package
+      # makes every update check fail ("rpm-ostree exit status 1" in DMS).
+      - name: Anyone can pull the image
+        run: |
+          IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
+          skopeo inspect --no-creds --raw "docker://$IMG:testing" >/dev/null || {
+            echo "::error::$IMG is private, so PCs can't update. GitHub → Packages → $IMAGE_NAME → Package settings → Change visibility → Public."; exit 1; }
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: env.COSIGN_PRIVATE_KEY != ''
       - name: Sign

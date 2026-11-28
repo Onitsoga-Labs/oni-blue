@@ -1,0 +1,13 @@
+# Live installer only: make the throwaway live account before the login screen starts.
+[Unit]
+Description=Set up the Oni Blue live session
+Before=display-manager.service systemd-user-sessions.service
+After=systemd-sysusers.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/oni-blue/oni-live-setup
+
+[Install]
+WantedBy=multi-user.target

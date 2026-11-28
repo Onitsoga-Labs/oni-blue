@@ -30,6 +30,23 @@ browser-picker state="on":
     xdg-mime default "$app" x-scheme-handler/http x-scheme-handler/https text/html
     echo "$msg"
 
+# Plugins from the DMS plugin browser. Off at first: only Oni Blue's own plugins load
+# (they live in /etc/xdg/quickshell/dms-plugins and update with the system).
+# "on" lets you browse and add any plugin; "off" goes back. Your choice is kept.
+dms-plugins state="on":
+    #!/usr/bin/env bash
+    set -eu
+    case "{{state}}" in
+      on)  v=false; msg="The DMS plugin browser is on. Plugins you add go in ~/.config/dms/plugins." ;;
+      off) v=true;  msg="Only Oni Blue's own plugins load now." ;;
+      *)   echo "Use: ujust dms-plugins on|off"; exit 1 ;;
+    esac
+    # /etc/dms/cli-policy.json wins over our default in /usr/share/dms/cli-policy.json
+    printf '{\n  "policy_version": 1,\n  "disable_user_plugins": %s,\n  "disable_registries": %s\n}\n' "$v" "$v" \
+      | sudo sh -c 'mkdir -p /etc/dms && cat > /etc/dms/cli-policy.json'
+    systemctl --user restart dms.service 2>/dev/null || true
+    echo "$msg"
+
 # Boot a bootc image in a throwaway VM and open a terminal in it (DX; x86 and ARM)
 test-image image="localhost/oni-blue-check":
     bcvk ephemeral run-ssh {{image}}

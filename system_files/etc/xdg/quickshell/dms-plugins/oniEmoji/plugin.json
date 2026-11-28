@@ -1,0 +1,14 @@
+{
+  "id": "oniEmoji",
+  "name": "Emoji",
+  "description": "Search every emoji by name or keyword. Enter types it and copies it. Opens with Super+.",
+  "version": "2.0.0",
+  "author": "Onitsoga",
+  "icon": "mood",
+  "type": "launcher",
+  "capabilities": ["clipboard"],
+  "component": "./OniEmoji.qml",
+  "settings": "./OniEmojiSettings.qml",
+  "trigger": ":",
+  "permissions": ["settings_read", "settings_write"]
+}

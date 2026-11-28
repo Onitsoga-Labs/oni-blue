@@ -6,15 +6,31 @@ set -euo pipefail
 
 SETTINGS="$HOME/.config/dms/settings.json"
 
-widget() {   # widget true|false: show or hide the UPS widget in the bar
-  [ -f "$SETTINGS" ] || return 0
-  local tmp; tmp="$(mktemp "$SETTINGS.XXXXXX")"
-  if jq --argjson on "$1" '(.barConfigs[]?.rightWidgets[]? | objects | select(.id=="dankUpsMonitor") | .enabled) = $on' \
-       "$SETTINGS" > "$tmp" && jq empty "$tmp"; then
-    mv "$tmp" "$SETTINGS"
+PLUGINS="$HOME/.config/dms/plugin_settings.json"
+
+# Edit a JSON file in place, only if the result is valid
+jq_edit() {   # jq_edit FILE ARGS...
+  local f="$1"; shift
+  [ -f "$f" ] || return 0
+  local tmp; tmp="$(mktemp "$f.XXXXXX")"
+  if jq "$@" "$f" > "$tmp" && jq empty "$tmp"; then
+    mv "$tmp" "$f"
   else
-    rm -f "$tmp"; echo "Could not update $SETTINGS" >&2; return 1
+    rm -f "$tmp"; echo "Could not update $f" >&2; return 1
   fi
+}
+
+widget() {   # widget true|false: show or hide the UPS widget (Oni UPS) in the bar
+  # You asked for this, so it may change your settings: an older bar entry for the
+  # previous UPS plugin becomes Oni UPS, and one is added if the bar has none.
+  jq_edit "$SETTINGS" --argjson on "$1" '
+    (.barConfigs[]?.rightWidgets[]? | objects | select(.id=="dankUpsMonitor") | .id) = "oniUps"
+    | if (.barConfigs[0].rightWidgets? | type) == "array"
+         and ([.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")] | length) == 0
+      then .barConfigs[0].rightWidgets += [{"id": "oniUps", "enabled": $on}] else . end
+    | (.barConfigs[]?.rightWidgets[]? | objects | select(.id=="oniUps") | .enabled) = $on'
+  [ "$1" = true ] && jq_edit "$PLUGINS" '.oniUps.enabled = true'
+  return 0
 }
 
 system_on() {   # runs as root

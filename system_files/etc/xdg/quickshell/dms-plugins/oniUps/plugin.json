@@ -1,0 +1,17 @@
+{
+  "id": "oniUps",
+  "name": "Battery backup",
+  "description": "Your UPS in the bar: charge, time left, load, and whether you're on wall power or battery. Calm notes when the power goes out and comes back. Hidden until a UPS is set up.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "composite",
+  "capabilities": ["daemon", "dankbar-widget"],
+  "icon": "battery_charging_full",
+  "components": {
+    "daemon": "./OniUpsDaemon.qml",
+    "widget": "./OniUpsWidget.qml"
+  },
+  "settings": "./OniUpsSettings.qml",
+  "requires_dms": ">=1.5.0",
+  "permissions": ["settings_read", "settings_write"]
+}

@@ -1,0 +1,7 @@
+# Oni Blue live installer: the Oni Blue image itself, booted from the USB stick,
+# logged in as a throwaway "liveuser" with the installer wizard open full screen.
+# Built by scripts/make-iso.sh; never published as an OS image.
+ARG BASE=localhost/oni-blue-dx:dev
+FROM ${BASE}
+COPY files/ /
+RUN --mount=type=bind,source=build.sh,target=/tmp/build.sh bash /tmp/build.sh

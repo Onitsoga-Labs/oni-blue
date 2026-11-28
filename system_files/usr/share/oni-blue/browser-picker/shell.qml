@@ -598,12 +598,17 @@ ShellRoot {
                 Line {
                     label: "When a link opens"
                     Segmented {
-                        value: root.opt("ask", "choice")
+                        value: root.opt("ask", "always")
                         options: [{ v: "choice", t: "Ask if there's a choice" }, { v: "always", t: "Always ask" }, { v: "never", t: "Never ask" }]
                         onPicked: v => root.setSetting("ask", v)
                     }
                 }
-                Note { text: root.opt("ask", "choice") === "never" ? "Links go straight to the default profile below. Press Super+B to pick by hand." : "Sites you remember (R) always skip the question." }
+                Note { text: root.opt("ask", "always") === "never" ? "Links go straight to the default profile below. Press Super+B to pick by hand." : "Sites you remember (R) always skip the question." }
+                Line {
+                    label: "Keep the picker as the default browser"
+                    Toggle { on: root.opt("keep_default", true); onPicked: root.setSetting("keep_default", !on) }
+                }
+                Note { text: root.opt("keep_default", true) ? "If a browser makes itself the default, links come back here. To skip the question, choose Never ask." : "Browsers can make themselves the default again." }
                 Text {
                     text: "Default profile (Enter, and links when it never asks)"
                     font.family: root.font; font.pixelSize: 14; color: root.ink

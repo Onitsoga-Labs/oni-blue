@@ -1,0 +1,213 @@
+#!/bin/bash
+# Oni Blue installer backend. Runs as root on the live USB. The wizard
+# (/usr/share/oni-blue/installer/shell.qml) calls it in two steps, so the slow
+# copy runs while the person is still typing their account details:
+#
+#   oni-install disks                  list internal disks as JSON (never the USB stick)
+#   oni-install start DISK [--encrypt] erase DISK, partition, (encrypt), copy Oni Blue
+#   oni-install finish < account.json  wait for the copy, then add the account,
+#                                      computer name, time zone and keyboard
+#   oni-install status                 the start step's state: running / done / failed
+#
+# account.json: {"username","fullname","password","hostname","timezone","keymap"}
+# Progress lines on stdout: "STEP <id> <text>"; errors: "ERROR <text>".
+# Encryption: LUKS2 with a random temporary key at first (so the copy can start before
+# the password is known); finish adds the person's password and removes that key.
+set -euo pipefail
+
+RUN=/run/oni-install
+TARGET=/mnt/oni-target
+# The OS image on this USB (copied in when the ISO was built) and the name the
+# installed system takes its updates from. Both are the same image.
+IMAGE="$(cat /usr/share/oni-blue/installer/payload 2>/dev/null || echo ghcr.io/onitsoga-labs/oni-blue-dx:stable)"
+
+step() { echo "STEP $1 $2"; }
+die() { echo "ERROR $*"; [ -d "$RUN" ] && echo failed > "$RUN/state"; exit 1; }
+need_root() { [ "$(id -u)" = 0 ] || die "The installer needs admin rights."; }
+
+# The device the live system booted from: never offered, never touched.
+live_disk() {
+    local src
+    src="$(findmnt -no SOURCE /run/initramfs/live 2>/dev/null || true)"
+    [ -n "$src" ] && lsblk -no PKNAME "$src" 2>/dev/null | head -1
+}
+
+cmd_disks() {
+    local live
+    live="$(live_disk)"
+    lsblk -J -d -b -o NAME,SIZE,MODEL,VENDOR,TRAN,RM,TYPE,RO | jq --arg live "$live" '
+      [.blockdevices[]
+       | select(.type == "disk" and (.ro | not) and .name != $live)
+       | select(.name | test("^(zram|loop|sr|fd)") | not)
+       | select(.size >= 30000000000)
+       | {name, path: ("/dev/" + .name), size,
+          model: (((.vendor // "") + " " + (.model // "")) | gsub("^\\s+|\\s+$"; "") | if . == "" then "Disk" else . end),
+          removable: (.rm == true or .tran == "usb"), transport: (.tran // "")}]'
+}
+
+part() { # part DISK N -> partition device path (nvme0n1p1 vs sda1)
+    case "$1" in *[0-9]) echo "${1}p$2" ;; *) echo "$1$2" ;; esac
+}
+
+cmd_start() {
+    need_root
+    local disk="$1" encrypt=0
+    [ "${2:-}" = --encrypt ] && encrypt=1
+    [ -b "$disk" ] || die "$disk isn't a disk."
+    [ "$(basename "$disk")" != "$(live_disk)" ] || die "That's the USB stick Oni Blue is running from."
+
+    mkdir -p "$RUN"; chmod 700 "$RUN"
+    echo running > "$RUN/state"
+    echo "$disk" > "$RUN/disk"; echo "$encrypt" > "$RUN/encrypt"
+
+    step prepare "Getting the disk ready"
+    swapoff -a 2>/dev/null || true
+    for p in $(lsblk -lnpo NAME "$disk" | tail -n +2); do umount -R "$p" 2>/dev/null || true; done
+    vgchange -an 2>/dev/null || true
+    wipefs -af "$disk" >/dev/null
+    # ESP, /boot (outside the encryption, so the boot menu can load), root
+    local roottype
+    case "$(uname -m)" in
+        aarch64) roottype=b921b045-1df0-41c3-af44-4c6f280d3fae ;;
+        *)       roottype=4f68bce3-e8cd-4db1-96e7-fbcaf984b709 ;;
+    esac
+    sfdisk --quiet --wipe always "$disk" <<EOF
+label: gpt
+size=1GiB, type=uefi, name="EFI-SYSTEM"
+size=2GiB, type=linux, name="boot"
+type=$roottype, name="root"
+EOF
+    udevadm settle
+    local esp boot root rootdev
+    esp="$(part "$disk" 1)"; boot="$(part "$disk" 2)"; root="$(part "$disk" 3)"
+
+    step format "Formatting"
+    mkfs.fat -F 32 -n EFI-SYSTEM "$esp" >/dev/null
+    mkfs.ext4 -q -F -L boot "$boot"
+    rootdev="$root"
+    local kargs=()
+    if [ "$encrypt" = 1 ]; then
+        step encrypt "Setting up encryption"
+        head -c 64 /dev/urandom > "$RUN/tmpkey"; chmod 600 "$RUN/tmpkey"
+        cryptsetup luksFormat --batch-mode --type luks2 --key-file "$RUN/tmpkey" "$root"
+        local luks
+        luks="$(cryptsetup luksUUID "$root")"
+        cryptsetup open --key-file "$RUN/tmpkey" --allow-discards "$root" "luks-$luks"
+        rootdev="/dev/mapper/luks-$luks"
+        echo "$luks" > "$RUN/luks"
+        kargs+=(--karg "rd.luks.uuid=luks-$luks" --karg "rd.luks.options=discard")
+    fi
+    mkfs.btrfs -q -f -L root "$rootdev"
+    udevadm settle
+
+    mkdir -p "$TARGET"
+    mount "$rootdev" "$TARGET"
+    mkdir -p "$TARGET/boot"; mount "$boot" "$TARGET/boot"
+    mkdir -p "$TARGET/boot/efi"; mount "$esp" "$TARGET/boot/efi"
+
+    step copy "Copying Oni Blue to the disk"
+    local start=$SECONDS
+    bootc install to-filesystem \
+        --source-imgref "containers-storage:$IMAGE" \
+        --target-imgref "$IMAGE" \
+        --skip-fetch-check \
+        --root-mount-spec "UUID=$(blkid -s UUID -o value "$rootdev")" \
+        --boot-mount-spec "UUID=$(blkid -s UUID -o value "$boot")" \
+        "${kargs[@]}" \
+        "$TARGET" > "$RUN/bootc.log" 2>&1 || { tail -5 "$RUN/bootc.log" | sed 's/^/ERROR /'; die "Copying Oni Blue failed."; }
+    echo $((SECONDS - start)) > "$RUN/copy-seconds"
+    echo done > "$RUN/state"
+    step copied "Oni Blue is on the disk"
+}
+
+deployment() { # the installed system's root folder
+    local d
+    d="$(find "$TARGET/ostree/deploy" -mindepth 3 -maxdepth 3 -type d -path '*/deploy/*' | head -1)"
+    [ -n "$d" ] || die "Couldn't find the installed system."
+    echo "$d"
+}
+
+cmd_finish() {
+    need_root
+    local json
+    json="$(cat)"
+    get() { jq -r --arg k "$1" '.[$k] // ""' <<<"$json"; }
+    local user full pass host tz keymap
+    user="$(get username)"; full="$(get fullname)"; pass="$(get password)"
+    host="$(get hostname)"; tz="$(get timezone)"; keymap="$(get keymap)"
+    [[ "$user" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || die "That username can't be used."
+    [ -n "$pass" ] || die "A password is needed."
+    [[ "$host" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,62}$ ]] || host=oni-blue
+    [ -n "$tz" ] && [ -e "/usr/share/zoneinfo/$tz" ] || tz=UTC
+    [[ "$keymap" =~ ^[A-Za-z0-9_-]+$ ]] || keymap=us
+
+    # Wait for the copy (start runs in the background)
+    step wait "Finishing the copy"
+    while [ "$(cat "$RUN/state" 2>/dev/null)" = running ]; do sleep 1; done
+    [ "$(cat "$RUN/state" 2>/dev/null)" = done ] || die "Copying Oni Blue didn't finish."
+
+    local disk root
+    disk="$(cat "$RUN/disk")"; root="$(part "$disk" 3)"
+    if [ "$(cat "$RUN/encrypt")" = 1 ]; then
+        step password "Locking the disk with your password"
+        local pf="$RUN/pass"
+        ( umask 077; printf '%s' "$pass" > "$pf" )
+        cryptsetup luksAddKey --batch-mode --key-file "$RUN/tmpkey" "$root" "$pf"
+        cryptsetup luksRemoveKey --batch-mode "$root" "$RUN/tmpkey"
+        shred -u "$pf" "$RUN/tmpkey" 2>/dev/null || rm -f "$pf" "$RUN/tmpkey"
+    fi
+
+    step account "Creating your account"
+    local d var
+    d="$(deployment)"
+    var="$(dirname "$(dirname "$d")")/var"   # the stateroot's /var
+    mount --bind "$var" "$d/var"
+    for m in proc sys dev; do mount --rbind "/$m" "$d/$m"; done
+    mkdir -p "$d/var/home"
+    local hash
+    hash="$(printf '%s' "$pass" | openssl passwd -6 -stdin)"
+    chroot "$d" useradd -m -G wheel -c "$full" -p "$hash" "$user"
+    unset pass hash
+
+    step settings "Saving your settings"
+    echo "$host" > "$d/etc/hostname"
+    ln -sf "../usr/share/zoneinfo/$tz" "$d/etc/localtime"
+    echo "LANG=en_US.UTF-8" > "$d/etc/locale.conf"
+    echo "KEYMAP=$keymap" > "$d/etc/vconsole.conf"
+    if [ -s "$RUN/luks" ]; then
+        local luks
+        luks="$(cat "$RUN/luks")"
+        echo "luks-$luks UUID=$luks none discard" >> "$d/etc/crypttab"
+    fi
+    # Hyprland keyboard for the new account (seeded once, like the rest of /etc/skel;
+    # DMS Settings -> Keyboard changes it later)
+    if [ "$keymap" != us ]; then
+        local layout="${keymap%%-*}"
+        printf 'hl.config({ input = { kb_layout = "%s" } })\n' "$layout" >> "$d/var/home/$user/.config/hypr/hyprland.lua"
+    fi
+    # The live system's own first-boot setup must not run on the installed one
+    rm -f "$d/var/lib/gdm/run-initial-setup" 2>/dev/null || true
+
+    # SELinux labels for what we just wrote
+    local fc="$d/etc/selinux/targeted/contexts/files/file_contexts"
+    if [ -f "$fc" ]; then
+        setfiles -F -r "$d" "$fc" "$d/etc" "$d/var/home" >/dev/null 2>&1 || true
+    fi
+
+    step unmount "Wrapping up"
+    for m in dev sys proc; do umount -R "$d/$m" 2>/dev/null || true; done
+    umount "$d/var" 2>/dev/null || true
+    sync
+    umount -R "$TARGET"
+    [ -s "$RUN/luks" ] && cryptsetup close "luks-$(cat "$RUN/luks")"
+    echo finished > "$RUN/state"
+    step done "Oni Blue is installed"
+}
+
+case "${1:-}" in
+    disks) cmd_disks ;;
+    start) shift; cmd_start "$@" ;;
+    finish) cmd_finish ;;
+    status) cat "$RUN/state" 2>/dev/null || echo idle ;;
+    *) echo "Usage: oni-install disks | start DISK [--encrypt] | finish < account.json | status" >&2; exit 2 ;;
+esac

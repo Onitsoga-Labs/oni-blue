@@ -32,6 +32,11 @@ hl.layer_rule({ match = { namespace = "oni-browser-picker" }, blur = true, ignor
 -- Rofi dialogs (quit confirm): frosted
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.05 })
 
+-- Wisp (shortcut feedback, a DMS plugin): frost the pill only, and no Hyprland
+-- fade on top of its own animation
+hl.layer_rule({ match = { namespace = "oni-wisp" }, blur = true, ignore_alpha = 0.5, no_anim = true })
+hl.layer_rule({ match = { namespace = "oni-color-picker" }, blur = true, ignore_alpha = 0.5, no_anim = true })
+
 -- Glass mode, switched by the Window transparency button in the DMS bar:
 -- frosted (default: every window, terminals too) or solid. The DMS bar keeps its own
 -- glass either way (it's a layer, not a window). The choice survives a Hyprland reload.

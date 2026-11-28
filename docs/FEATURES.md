@@ -30,10 +30,17 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-
   own bar, but its profile picker doesn't, so the picker gets ours. X11 apps keep a bar.
 - **On / Off per app** in DMS → Title bars tab. This always wins over Auto. Ghostty ships
   as On (it draws no bar of its own); change it there like any other app.
-- **Style:** 30 px bar, Inter 14, title on the left, close and maximize buttons on the
-  right, opaque (no blur seam flicker). Bar colors follow the DMS theme instead of fixed gray.
-- **Source:** `hyprland-plugins` package from the same COPR as Hyprland, so it always
-  matches the Hyprland version. No `hyprpm` builds on the user's machine.
+- **Style:** 30 px bar, Inter 14, title on the left, opaque dark gray (no blur seam
+  flicker). Buttons on the right are small round dots: close in coral, maximize in Onibi
+  blue (fullscreen cream, float amber if you add them). Their glyphs (× + ↗ •) show when
+  the cursor comes near, and on windows you're not using the dots turn gray.
+- **Buttons feel like buttons:** a dot lights up under the cursor, presses in (darker,
+  a bit smaller) while you hold it, and acts when you let go, but only if you're still on
+  it, so you can drag off to cancel. Touch acts at once.
+- **Source:** built from `hyprland-plugins` for the exact Hyprland in the image, with two
+  small Oni Blue patches (`build_files/build-hyprbars.sh`): Auto bars, and the button
+  feedback. Colors and glyphs are in `/usr/share/oni-blue/hypr/general.lua`.
+  No `hyprpm` builds on the user's machine.
 
 ## Keybindings
 
@@ -57,13 +64,13 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+L` | Lock |
 | `Super+D` / `Super+M` | Show desktop |
 | `Super+V` | Clipboard history |
-| `Super+.` | Emoji: search by name, Enter types it and copies it (like Windows `Win+.`) |
+| `Super+.` | Emoji: search by name or everyday word ("lol", "+1", "jp"), recent and most-used first, your skin tone. Enter types it and copies it (like Windows `Win+.`) |
 | `Super+I` | Settings |
 | `Super+A` | Quick settings (DMS control center) |
 | `Super+N` | Notifications |
 | `Super+R` | Run a command (launcher) |
 | `Super+X` | Power menu |
-| `Super+P` | Display settings (DMS) |
+| `Super+P` | Display mode (next DMS display profile) |
 | `Super+Tab` | Overview of all windows and desktops |
 | `Alt+Tab` | Switch windows |
 | `Alt+F4` | Close window (with quit protection, like `Super+Q`) |
@@ -90,7 +97,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+1–0` / `Super+Shift+1–0` | Go to / move window to desktop 1–10 |
 | `Super+W` (or `Super+Y`) | Wallpaper picker |
 | `Super+,` | Settings (same as `Super+I`) |
-| 3-finger swipe | Switch desktop; swipe up for overview |
+| 3-finger swipe sideways | Switch desktop (`Super+Tab` for the overview) |
 
 **Changes from the NixOS setup, to match Windows:** clipboard moves to `Super+V`
 (split toggle moves to `Super+J`), lock moves to `Super+L`, `Super+arrows` now snap
@@ -205,9 +212,13 @@ Computer Use or dictation yet, and it needs an unlocked keyring to stay signed i
 |---|---|---|
 | Window transparency toggle | DMS plugin | Frosted / Solid |
 | Window title bars | DMS plugin | Auto by default (see Title bars above), On/Off per app |
+| Wisp: shortcut feedback | DMS plugin (system, in `/etc/xdg/quickshell/dms-plugins/wisp`) | Press a shortcut that opens an app (`Super+B`, `Super+T`, `Super+E`) and a small glowing pill shows "Opening …" with the keys you pressed, above every window. It turns into a check when the window appears, says "Still starting…" if the app is slow, and never takes clicks or keys. The name: *onibi* is the Japanese will-o'-the-wisp. **Settings** (DMS Settings → Plugins → Wisp): apps only or every shortcut, top / center / bottom, size, show keys, the check, and how long to wait. How it works: `/usr/share/oni-blue/hypr/general.lua` has each exec shortcut write one line to `$XDG_RUNTIME_DIR/oni-wisp` before it runs; DMS itself is not changed. On for new accounts; on an older account, switch it on in the plugin list |
 | Browser profile picker (`Super+B`, and every link you click) | **Standalone Quickshell app**, separate from DMS | **Works with any browser.** Finds every installed browser (native or Flatpak) and its profiles: Chromium family (Helium, Thorium, Chrome, Brave, Chromium, Edge, Vivaldi) and Firefox family (Firefox, LibreWolf, Zen). A card per profile with its own name, color and photo, New window or Open link, Private, and that profile's web apps with their real icons. Each browser shows in its brand color. Asks only when there's a choice; `R` remembers a site's profile. Colors follow DMS. **Settings** (the gear, or `S`): when links ask, a default profile, hide or reorder browsers and profiles, show or hide web apps, the private button, hints and the link's source, glass level, roomy or compact cards, and remembered sites you can forget. Saved in `~/.config/oni-blue/browser-picker.json`. `ujust browser-picker off` makes links open straight in Helium. Still to come: making web apps from the picker |
 | DMS settings | Shipped defaults | Copied from the NixOS setup: wallpaper-based colors, spotlight launcher, frame and blur, animation speed, dock |
-| Extra DMS plugins | Preinstalled | Color picker (for `Super+Shift+C`) and UPS monitor (battery-backup status in the bar; hidden until a UPS is set up) |
+| Oni Color Picker (`Super+Shift+C`) | DMS plugin (system) | Pick any color on screen. A card shows it with its nearest name and copies it (HEX by default; RGB, HSL, OKLCH, HSV, CMYK and Hyprland's own format too). Recent colors, shades, readability on white and black, and a typed-in color box in the bar popout. Settings: DMS → Plugins → Oni Color Picker. Inspired by bernardopg's Color Picker |
+| Oni Emoji (`Super+.`) | DMS plugin (system, launcher) | Search by name or everyday word, recent and most-used first, your skin tone, categories. Enter types it and copies it, or copy only |
+| Oni UPS | DMS plugin (system, bar widget) | Battery-backup status, hidden until a UPS answers. Calm notes when power goes out and comes back, a popout with charge, time left, load and a 24-hour graph. Grew from acmagn's DMS UPS Monitor |
+| Plugins from the DMS plugin browser | Off at first | Only Oni Blue's own plugins load, from `/etc/xdg/quickshell/dms-plugins`, and they update with the system. `ujust dms-plugins on` lets you add any plugin |
 
 ### Browser web apps show up as real apps
 
@@ -251,11 +262,16 @@ system, not your choices.
 | What | First setup | After that |
 |---|---|---|
 | App settings: Ghostty, kitty, DMS, Hyprland, title bars | Copied into your home folder when your account is made | Yours. Updates never touch them |
-| Helium | A new profile starts in Compact layout with GTK colors (they follow your wallpaper) | Change the layout or theme in Helium; updates leave it alone |
-| Default browser | Links go through the browser picker | Pick another browser and it stays picked |
+| Colors | DMS's own Material palette ("dms"), from the wallpaper | DMS Settings → Theme & Colors → Material palette (2021, 2025 or dms) |
+| Helium | A new profile ("Personal") starts in Compact layout with GTK colors (they follow your wallpaper), and doesn't nag to be the default browser (the browser picker is, on purpose) | Change the layout or theme in Helium; updates leave it alone |
+| Default browser | Links go through the browser picker, which asks every time and puts itself back if a browser makes itself the default | Picker settings (gear or `S`): "Never ask" opens your default profile straight away; turn off "Keep the picker as the default browser" to let another browser take over |
 | Window glass | Frosted, terminals included | The DMS button remembers your choice |
 | Hyprland look (blur, opacity, gaps) | Oni Blue defaults in `/usr/share/oni-blue/hypr` | Anything you set in DMS Settings or in `hyprland.lua` wins, because it loads after them |
 | Screen scale | 1x on every screen (Hyprland would guess, often 1.5x on laptops) | Set a scale in DMS Settings → Displays and it wins: DMS saves its own rule after ours |
+| Default apps (images, video, text, archives, folders) | Under Hyprland, images open in Loupe, video and music in Celluloid, text in Text Editor, archives in File Roller, folders in Files (`/usr/share/applications/hyprland-mimeapps.list`). PDFs and web pages go to the browser | Right-click → Open with → "Always use", or `~/.config/mimeapps.list`: yours wins |
+| Wisp (shortcut feedback) | On, at the top, apps only | DMS Settings → Plugins → Wisp. Turning it off sticks |
+| Oni Color Picker, Emoji, UPS | On. Color: HEX, card at the top for 6 s, 12 recent colors. Emoji: `:` trigger, type and copy. UPS: all notes on, low at 30% | DMS Settings → Plugins. Recent colors and emoji are kept in `~/.local/state/dms/plugins/` |
+| DMS plugin browser | Off: only Oni Blue's plugins | `ujust dms-plugins on` (writes `/etc/dms/cli-policy.json`, which wins over ours) |
 | Prompt (starship) and shell aliases (fish) | The Oni Blue prompt and aliases, kept current by updates | Make `~/.config/starship.toml` or add to `~/.config/fish/config.fish`, and yours wins |
 
 The one trade-off: when we improve a default you already have a copy of (for example

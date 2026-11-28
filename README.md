@@ -33,7 +33,8 @@ family. It's **Fedora Silverblue** with Bluefin's building blocks underneath, an
 > [!TIP]
 > **New here, or switching from Windows, a Mac or another Linux?** Read the
 > [Welcome guide](docs/GUIDE.md): what Hyprland and DMS are, what works differently, and
-> where everything is.
+> where everything is. On Oni Blue itself, the guide opens as an interactive page: try
+> tiling, a clickable keyboard, the browser picker and charge limits right there.
 
 > [!NOTE]
 > **Status: early, and working.** Nightly x86 and ARM images build and pass a boot test
@@ -105,7 +106,8 @@ DX is built *on top of* Oni Blue, so everything in the base edition is always in
 ### 🎨 Beautiful
 A tiling desktop with frosted glass, colors that follow your wallpaper, and our own
 wallpapers, fonts and comet logo. Hyprland and DMS: bar, launcher, notifications,
-control center and lock screen.
+control center and lock screen. Press a shortcut and a small glowing *Wisp* tells you
+what's opening, so a slow app never feels like a missed key.
 
 </td>
 <td width="33%" valign="top">
@@ -119,7 +121,7 @@ boot menu, and a bad boot rolls back on its own. GNOME is there as a safety net.
 
 ### 🪟 Easy to switch to
 Familiar shortcuts from Windows and macOS, a task manager on `Ctrl+Shift+Esc`, an emoji
-panel on `Super+.`, and a guide written for people who've never used Linux.
+panel on `Super+.`, and an interactive welcome guide written for people who've never used Linux.
 
 </td>
 </tr>
@@ -149,6 +151,28 @@ OS for regular PCs and ARM machines.
 </table>
 
 ---
+
+## Built in: the browser picker
+
+Work, personal, a client, a side project, school. Most of us live in several browser
+profiles now, each with its own logins, tabs and history. And every link you click
+lands in whichever one happened to be open last.
+
+Oni Blue asks first. Click a link anywhere (chat, email, terminal, a PDF) and the
+**browser picker** slides up with a card for every profile in every browser you have:
+its own name, color and photo. Pick one with a click or a number key. That's it: the
+link opens where it belongs, and the rest of your life stays out of the way.
+
+- **Every browser, every profile.** Helium, Chrome, Brave, Chromium, Edge, Vivaldi,
+  Firefox, LibreWolf, Zen. Native or Flatpak. Found automatically.
+- **Your web apps too.** Each profile's installed web apps sit under its card.
+- **Remembers when you want it to.** Press `R` and that site always opens in that
+  profile. Press `Shift` with a number for a private window.
+- **`Super+B` any time** to open a profile without a link.
+- **Always in charge.** If a browser makes itself the default, links come back to the
+  picker. Want no question at all? Picker settings → **Never ask**.
+
+It's built for keeping things apart, on screen and in your head.
 
 ## How it works (the 60-second version)
 
@@ -270,8 +294,9 @@ nightly build pulls the newest Fedora Silverblue, Bluefin layers and packages.
 2. **Two channels.**
    - `:testing` is every passing nightly. For the VM and brave testers.
    - `:stable` is a `:testing` build that also booted in a VM. **Your PC uses this one.**
-3. **Signed images.** Each image is cryptographically signed. Your PC refuses an
-   update that wasn't signed by us, so a hacked download can't sneak in.
+3. **Signed images (coming).** The build is ready to sign each image, and once the
+   signing key is in place your PC will refuse an update we didn't sign, so a hacked
+   download can't sneak in. Today images aren't signed yet (see the Roadmap).
 4. **Boot-menu rollback.** The previous version is always one reboot away.
 5. **Automatic rollback.** If a new version fails its health checks on 3 boots in a
    row, your PC goes back to the previous one by itself (greenboot).
@@ -450,7 +475,7 @@ files. Use `scripts/test-vm.sh` when you want to see the desktop.
 |---|---|
 | `Containerfile` | The image definition |
 | `branding/` | Logo, wordmark, wallpapers and the brand guide (`BRAND.md`) |
-| `docs/` | Welcome guide, feature list, releases and branding notes |
+| `docs/` | Welcome guide, feature list, releases, branding notes and the maintainer guide (`MAINTAINING.md`) |
 | `build_files/` | Build script and package list |
 | `system_files/` | Files copied straight into the OS, like the default Hyprland config |
 | `disk_config/` | bootc-image-builder settings (for ISO and disk builds) |
@@ -517,11 +542,13 @@ Hyprland desktop on an image-based system that's much harder to break.
 #### 🪟 Desktop
 | | |
 |---|---|
-| [Hyprland](https://hyprland.org/) | The window manager. Title bars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins) (hyprbars), packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/) |
+| [Hyprland](https://hyprland.org/) | The window manager, packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/). Title bars: hyprbars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins), which we build with two small patches |
 | [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
 | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |
 | [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What DMS and our browser picker are built with, and wallpaper colors |
-| [DMS UPS Monitor](https://github.com/acmagn/DMS-UPS-Monitor) and [Color Picker](https://github.com/bernardopg/color-picker-dms) | DMS plugins we ship |
+| [DMS UPS Monitor](https://github.com/acmagn/DMS-UPS-Monitor) by acmagn | Oni UPS, our battery-backup widget, grew from it and keeps parts of its code (MIT) |
+| [Color Picker](https://github.com/bernardopg/color-picker-dms) by bernardopg | The idea behind Oni Color Picker (`Super+Shift+C`) |
+| [hyprpicker](https://github.com/hyprwm/hyprpicker) and [OKLab](https://bottosson.github.io/posts/oklab/) by Björn Ottosson | Picking a color from the screen, and the OKLCH color math |
 | [uwsm](https://github.com/Vladimir-csp/uwsm) | Starts the session and every app as systemd units |
 
 </td>
@@ -536,6 +563,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Bazaar](https://github.com/kolunmi/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
 | [Waydroid](https://waydro.id/) | Android apps |
 | [KeePassXC](https://keepassxc.org/) | Password manager, linked to Helium for the KeePassXC-Browser extension |
+| [Unicode emoji data](https://unicode.org/emoji/), [CLDR](https://cldr.unicode.org/) and [wtype](https://github.com/atx/wtype) | The emoji picker: every emoji, everyday search words, and typing them in |
 | [QDirStat](https://github.com/shundhammer/qdirstat), [NUT](https://networkupstools.org/), [greenboot](https://github.com/fedora-iot/greenboot) | Disk space, battery backups, boot health |
 
 #### 🎨 Type and art

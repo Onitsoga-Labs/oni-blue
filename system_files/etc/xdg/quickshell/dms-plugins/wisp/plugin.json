@@ -1,0 +1,13 @@
+{
+  "id": "wisp",
+  "name": "Wisp",
+  "description": "A small glowing note when a shortcut opens an app, so you know it's on its way. Clears when the window shows up.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "daemon",
+  "capabilities": ["feedback", "keybinds"],
+  "component": "./Wisp.qml",
+  "icon": "auto_awesome",
+  "settings": "./WispSettings.qml",
+  "permissions": ["settings_read", "settings_write"]
+}

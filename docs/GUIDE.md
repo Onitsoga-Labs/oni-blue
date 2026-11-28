@@ -141,7 +141,7 @@ opening apps, moving windows and switching desktops.
 | Screenshot (`⌘+Shift+4`) | `Super+Shift+S` |
 | Emoji & Symbols (`Ctrl+⌘+Space`) | `Super+.` |
 | App Store | **Bazaar** |
-| Dock | There's no dock. Open apps from the launcher and switch with `Alt+Tab` or `Super+Tab` |
+| Dock | At the bottom, like the Mac dock, with the Oni Blue logo at the left end for the launcher. Switch windows with `Alt+Tab` or `Super+Tab` |
 | The menu bar's app menus | Each app keeps its menus in its own window |
 | Time Machine | Rollback covers the system only. Use a backup app for your files |
 

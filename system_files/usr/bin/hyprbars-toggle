@@ -94,10 +94,10 @@ set_bars_enabled() {
 # icon, action id, label
 button_catalog() {
     cat <<'EOF'
-x	close	Close
-O	maximize	Maximize
-F	fullscreen	Fullscreen
-~	float	Float
+×	close	Close
++	maximize	Maximize
+↗	fullscreen	Fullscreen
+•	float	Float
 EOF
 }
 
@@ -121,7 +121,7 @@ load_buttons() {
             BUTTON_LABELS+=("$label")
         done < "$src"
     else
-        BUTTON_ICONS=(x O)
+        BUTTON_ICONS=(× +)
         BUTTON_IDS=(close maximize)
         BUTTON_LABELS=(Close Maximize)
     fi

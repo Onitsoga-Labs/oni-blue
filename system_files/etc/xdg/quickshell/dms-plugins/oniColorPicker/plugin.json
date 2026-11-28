@@ -1,0 +1,18 @@
+{
+  "id": "oniColorPicker",
+  "name": "Oni Color Picker",
+  "description": "Pick a color from the screen with Super+Shift+C. It's copied as HEX, RGB, HSL, OKLCH, HSV, CMYK or Hyprland, and a small card shows it with its name and your recent colors.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "composite",
+  "capabilities": ["daemon", "dankbar-widget", "control-center", "clipboard"],
+  "components": {
+    "daemon": "./ColorDaemon.qml",
+    "widget": "./ColorWidget.qml"
+  },
+  "icon": "colorize",
+  "settings": "./ColorSettings.qml",
+  "requires_dms": ">=1.7.0",
+  "requires": ["hyprpicker"],
+  "permissions": ["settings_read", "settings_write"]
+}
