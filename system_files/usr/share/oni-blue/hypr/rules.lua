@@ -2,31 +2,24 @@
 
 shell_app_class = shell_app_class or "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
 
--- Windows games and apps (Proton, Wine): opaque and tiled
+-- Every window is frosted glass (see-through + blur), switched by the Window
+-- transparency button in DMS. No per-app exceptions: fullscreen windows (games,
+-- video) are always solid anyway (decoration.fullscreen_opacity = 1.0).
+
+-- Windows games and apps (Proton, Wine): tiled
 for _, class in ipairs({ "^(.*\\.exe.*)$", "^(wine.*)$", "^(explorer\\.exe.*)$" }) do
-    hl.window_rule({ match = { class = class }, opacity = "1.0 override 1.0 override", no_blur = true, tile = true })
+    hl.window_rule({ match = { class = class }, tile = true })
 end
 
 -- Browser web apps tile like normal windows
 hl.window_rule({ match = { class = "^(chrome-.*)$" }, tile = true })
 
--- Chrome: opaque (its own drawing fights frosted glass)
-for _, class in ipairs({ "^(Google-chrome)$", "^(google-chrome)$" }) do
-    hl.window_rule({ match = { class = class }, opacity = "1.0 override 1.0 override", no_blur = true })
-end
-
 -- DMS windows (Settings, etc.) keep their own glass, never the global opacity
 hl.window_rule({ match = { class = shell_app_class }, opacity = "1.0 override 1.0 override" })
 
--- Menus and XWayland overlays
+-- Menus stay solid so their text is readable
 hl.window_rule({ match = { class = "^(popover|popup|dropdown-menu)$" }, opaque = true })
 hl.window_rule({ match = { title = "^(Context Menu)$" }, opaque = true })
-hl.window_rule({ match = { xwayland = true }, opaque = true })
-
--- Photos and video: always opaque
-for _, class in ipairs({ "^(org\\.gnome\\.Loupe)$", "^(io\\.github\\.celluloid_player\\.Celluloid)$", "^(mpv)$", "^(vlc)$" }) do
-    hl.window_rule({ match = { class = class }, opaque = true, no_blur = true })
-end
 
 -- Rofi dialogs (quit confirm): frosted
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.05 })

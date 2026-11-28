@@ -34,19 +34,15 @@ if hl.plugin.hyprbars ~= nil and hl.plugin.hyprbars.add_button ~= nil then
     end
 end
 
--- Smart title bars: ON for apps without their own header (terminals, small tools),
--- OFF for apps that draw their own (browsers, IDEs, GNOME apps, Electron, Steam...).
--- Per-app overrides: DMS → Title bars (or `hyprbars-toggle`). Reopen windows to see changes.
+-- Title bars are AUTO: our hyprbars build (build-hyprbars.sh) gives a bar only to
+-- windows that don't draw their own, decided per window from what the app asks
+-- for (xdg-decoration). So a browser's main window has none, but its profile
+-- picker gets one. Per-app Auto/On/Off: DMS → Title bars (or `hyprbars-toggle`).
+-- Defaults that differ from Auto ship in /etc/skel/.config/hypr/hyprbars-user.txt
+-- (Ghostty: On), so they show in that tab and can be changed.
 local function no_bar(name, class_re)
     hl.exec_cmd("hyprctl eval 'hl.window_rule({ name = \"" .. name .. "\", match = { class = \"" .. class_re .. "\" }, [\"hyprbars:no_bar\"] = true })'")
 end
-no_bar("no-hyprbars-browsers", [[^(helium|Helium|thorium-.*|Google-chrome|google-chrome|chromium|chromium-browser|firefox|org\\.mozilla\\.firefox|librewolf|brave-browser|com\\.brave\\.Browser|microsoft-edge|chrome-.*|.*-Default|zen)$]])
-no_bar("no-hyprbars-ides", [[^(cursor|Cursor|code|code-oss|Code|antigravity|Antigravity|kiro|Kiro|jetbrains-.*|dev\\.zed\\.Zed|org\\.kde\\.kate|org\\.kde\\.kwrite)$]])
-no_bar("no-hyprbars-files", [[^(org\\.gnome\\.Nautilus|thunar|Thunar|dev\\.duxlabs\\.files|dux-files)$]])
-no_bar("no-hyprbars-libadwaita", [[^(io\\.missioncenter\\.MissionCenter|org\\.gnome\\..*|ca\\.desrt\\.dconf-editor|io\\.github\\.kolunmi\\.Bazaar|io\\.github\\.flattool\\.Warehouse|com\\.github\\.tchx84\\.Flatseal|it\\.mijorus\\.gearlever|io\\.gitlab\\.adhami3310\\.Impression|dev\\.deedles\\.Trayscale)$]])
-no_bar("no-hyprbars-electron", [[^(obsidian|md\\.Obsidian|com\\.anthropic\\.Claude|Claude|signal|Signal|org\\.signal\\.Signal|discord|vesktop|slack|Slack)$]])
-no_bar("no-hyprbars-heavy", [[^(com\\.obsproject\\.Studio|obs|steam|steam_app_.*|virt-manager|org\\.wireshark\\.Wireshark|org\\.openlogi\\.openlogi)$]])
-no_bar("no-hyprbars-tools", [[^(io\\.github\\.celluloid_player\\.Celluloid|qdirstat|nm-connection-editor|blueman-manager|blueman-adapters|firewall-config|org\\.kde\\..*)$]])
 no_bar("no-hyprbars-dms", [[^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$]])
 
 -- Per-app overrides saved by hyprbars-toggle (~/.config/hypr/hyprbars-user.txt).
@@ -86,6 +82,7 @@ hl.config({
     decoration = {
         active_opacity = 0.75,         -- frosted glass; DMS "Window transparency" switches it off
         inactive_opacity = 0.70,
+        fullscreen_opacity = 1.0,      -- fullscreen (games, video) always solid
         blur = {
             enabled = true,
             size = 10,

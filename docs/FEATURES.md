@@ -16,27 +16,20 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-
 | Material You colors from wallpaper | 🎁 | DMS built-in |
 | Inter UI font, Nerd Font for terminals | 🔧 | Install the font the terminal actually asks for |
 | Wallpaper picker and 15-min rotation | ✅ | Seven Oni Blue wallpapers, each in a light and a dark version (built by `branding/wallpapers/build_wallpapers.py`). `/usr/share/backgrounds/oni-blue/` has `dark/`, `light/` and `all/` (both modes). DMS uses a separate wallpaper per mode and rotates within that mode's folder every 15 minutes. Default: procession. GNOME uses the same pair |
-| Title bars on windows (hyprbars) | 🔧 | Same smart policy as now (see below), minus the reload hacks |
+| Title bars on windows (hyprbars) | ✅ | Auto per window, with On/Off per app (see below) |
 | Lock screen | 🔧 | Use the DMS lock only; the old setup fought hyprlock vs DMS |
 | Dark mode | 🎁 | |
 | No "recent files" tracking | ✅ | Privacy default |
 
-### Title bars: smart, not on/off
+### Title bars: Auto, On or Off
 
-Matches the current NixOS setup:
-
-- **On** for apps that have no title bar of their own (terminals, Signal, Volume Control...),
-  so every window can be grabbed, maximized and closed with the mouse, like on Windows.
-- **Off** for apps that already draw their own title bar, so there's never a double bar:
-  browsers, editors (Cursor, VS Code, Antigravity, Zed), GNOME/libadwaita apps (Files,
-  Calculator, Mission Center, Bazaar, Disk Usage...), Electron apps (Obsidian, Claude),
-  Steam, OBS, virt-manager, Trayscale (add-on), Celluloid, QDirStat, KDE apps and DMS's own windows.
-- **Automatic for new apps:** our hyprbars build checks how each window asks to be
-  decorated. An app that asks the desktop for a title bar gets one. An app that draws its
-  own, or never asks (GTK, libadwaita, Chromium, Electron), gets none. So apps not on any
-  list still do the right thing. The lists above stay as a backup. X11 apps keep a bar.
-- **Per-app override** in DMS → Title bars tab (the existing plugin): force any app on or off.
-  This always wins over the automatic choice.
+- **Auto (the default for every app):** our hyprbars build checks how each window asks
+  to be decorated. A window that asks the desktop for a title bar gets one. One that draws
+  its own, or never asks (GTK, libadwaita, Chromium, Electron), gets none, so there's
+  never a double bar. It decides per window, not per app: Helium's main window draws its
+  own bar, but its profile picker doesn't, so the picker gets ours. X11 apps keep a bar.
+- **On / Off per app** in DMS → Title bars tab. This always wins over Auto. Ghostty ships
+  as On (it draws no bar of its own); change it there like any other app.
 - **Style:** 30 px bar, Inter 14, title on the left, close and maximize buttons on the
   right, opaque (no blur seam flicker). Bar colors follow the DMS theme instead of fixed gray.
 - **Source:** `hyprland-plugins` package from the same COPR as Hyprland, so it always
@@ -81,7 +74,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+Ctrl+D` | New desktop |
 | `Super+Shift+S`, `Print` | Screenshot (area) to file and clipboard |
 | `Super+Shift+C` | Color picker (like PowerToys) |
-| `Ctrl+Shift+Esc` | Task manager (Mission Center) |
+| `Ctrl+Shift+Esc` | Task manager (DMS system monitor) |
 | `Ctrl+Alt+Del` | Lock / log out / power menu |
 
 **Onitsoga Labs extras** (no Windows equivalent)
@@ -120,7 +113,7 @@ so changing focus never closes the wrong one. To protect other apps, copy the li
 | Shell | **fish** inside the terminal (Ghostty and kitty); bash stays the login shell so AI tools and scripts keep working. Starship prompt, zoxide (`cd`), fzf, eza (`ls`, `ll`, `lt`), bat (`cat`), micro as the editor. `grep` and `find` stay the real ones so copied commands work | `/usr/share/fish/vendor_conf.d/oni-blue.fish` (updates with the OS); your own in `~/.config/fish/config.fish` |
 | Browsers | **Helium (default)**: privacy-first Chromium, built-in ad blocker, near-daily releases, installs Chrome Web Store extensions | Homebrew (`helium-browser`), **not** baked into the image, so it updates live with no computer restart. "Reopen to finish" notification after an update |
 | Dev | Docker, Podman, devcontainers, VMs 🎁, gh, lazygit, direnv | Bluefin-DX / Homebrew |
-| Task manager | Mission Center 🎁 | Flatpak |
+| Task manager | DMS system monitor | Built into DMS |
 | Disk usage | Disk Usage Analyzer 🎁, **QDirStat** | Flatpak |
 | Calculator | Calculator 🎁 | Flatpak |
 | Gaming | **Steam**, preinstalled with controller support | Flatpak |
@@ -136,15 +129,10 @@ so changing focus never closes the wrong one. To protect other apps, copy the li
 
 🎁 = already ships with Bluefin-DX, nothing to add.
 
-### Oni Blue Extras (first login, and any time from the launcher)
+### Optional apps
 
-At first login a welcome window asks which optional apps you want: **Steam**, the
-**creative suite** (GIMP, Krita, Inkscape, Blender, darktable, Kdenlive, Audacity, OBS) and,
-on DX, **Obsidian** and **virtual machine tools** (Boxes, Virtual Machine Manager). Pick any,
-all or none. Open **Oni Blue Extras** from the launcher later to add or remove them (ticked =
-installed). Everything comes from Flathub and updates daily on its own
-(`oni-flatpak-update.timer`), with no restart. Apps packaged by volunteers rather than their
-makers are labeled "community package".
+Steam, the creative suite, Obsidian and VM tools are one click away in **Bazaar** (the
+app store), or one command with `ujust` (below). Nothing pops up at first login.
 
 ### One-command extras (`ujust`)
 
@@ -165,8 +153,8 @@ Keeps the image lean.
 
 Android apps run in **Waydroid**: a real Android in a sealed-off container, with each
 app in its own window next to your Linux apps. Waydroid is in the image but off; it only
-uses resources while an Android app is open. The welcome picker (and **Oni Blue Extras**)
-asks, and `oni-android setup nogoogle|google` does the same from a terminal:
+uses resources while an Android app is open. `ujust setup-android` asks,
+and `oni-android setup nogoogle|google` does the same from a terminal:
 
 | Choice | What you get |
 |---|---|
@@ -215,7 +203,7 @@ Computer Use or dictation yet, and it needs an unlocked keyring to stay signed i
 | Tool | Form | Notes |
 |---|---|---|
 | Window transparency toggle | DMS plugin | Frosted / solid per window |
-| Window title bars | DMS plugin | Smart default (see Title bars above), override per app |
+| Window title bars | DMS plugin | Auto by default (see Title bars above), On/Off per app |
 | Browser profile picker (`Super+B`) | **Standalone Quickshell app**, separate from DMS | **Works with any browser.** Finds every installed browser and its profiles: Chromium family (Thorium, Helium, Chrome, Brave, Chromium, Edge, Vivaldi) and Firefox family (Firefox, LibreWolf, Zen). A column per profile with New Window, Private window and that profile's web apps. Configurable: which browsers and profiles show, order, default, pinned web apps. Uses DMS colors and can create web apps |
 | DMS settings | Shipped defaults | Copied from the NixOS setup: wallpaper-based colors, spotlight launcher, frame and blur, animation speed, dock |
 | Extra DMS plugins | Preinstalled | Color picker (for `Super+Shift+C`) and UPS monitor (battery-backup status in the bar; hidden until a UPS is set up) |

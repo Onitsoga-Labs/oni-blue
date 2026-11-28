@@ -22,9 +22,17 @@ Item {
             recent = pluginService.loadPluginData("emojiPicker", "recent", []) || []
     }
 
+    // DMS asks for results the moment the plugin is created, and doesn't ask again
+    // when a background load finishes. So the list is read on the first search.
     FileView {
+        id: emojiFile
         path: "/usr/share/unicode/emoji/emoji-test.txt"
-        onLoaded: root.parse(text())
+        blockLoading: true
+    }
+
+    function ensureLoaded() {
+        if (emojis.length === 0)
+            parse(emojiFile.text())
     }
 
     // Lines look like: 1F600 ; fully-qualified # 😀 E1.0 grinning face
@@ -54,6 +62,7 @@ Item {
     }
 
     function getItems(query) {
+        ensureLoaded()
         const q = (query || "").toLowerCase().trim()
         if (q === "") {
             // Recently used first, then the first faces and hands

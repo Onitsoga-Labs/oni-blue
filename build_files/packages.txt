@@ -29,7 +29,7 @@ brightnessctl
 # Everyday apps and tools (system packages; desktop apps come from Flathub at first boot)
 dux-files
 kitty
-# Mission Center's "Additional Setup" (fans, CPU power, per-app network) needs these
+# System monitor extras: fan and temperature sensors, per-app network use
 lm_sensors
 nethogs
 # File previews. Silverblue already brings the freedesktop thumbnailers (glycin for
@@ -63,7 +63,7 @@ gnome-shell-extension-appindicator
 rofi
 jq
 # Android apps (Waydroid). Installed but off: nothing runs until the user picks
-# Android in Oni Blue Extras (oni-android downloads Android itself then)
+# Android (ujust setup-android; oni-android downloads Android itself then)
 waydroid
 # DX: build and test Oni Blue on Oni Blue (scripts/test-vm.sh, run-vm.sh, vm-exec.sh).
 # podman and sudo come with Silverblue; bootc-image-builder runs as a container.

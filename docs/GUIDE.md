@@ -45,8 +45,8 @@ They split the screen, so everything you opened stays visible.
 ### Title bars appear only where they're needed
 
 Many apps draw their own title bar with their own buttons, so Oni Blue adds no second one.
-Apps without one get a slim bar with close and maximize buttons. You can turn bars on or
-off per app in **DMS Settings → Title bars**.
+Windows without one get a slim bar with close and maximize buttons. That's **Auto**, the
+default. You can set any app to **On** or **Off** instead in **DMS Settings → Title bars**.
 
 ### Colors follow your wallpaper
 
@@ -97,7 +97,7 @@ Apps update while you use them. They never need a full restart, only a restart o
 | Action Center / quick settings | `Super+A` |
 | Settings | `Super+I` |
 | File Explorer | **Files**, `Super+E` |
-| Task Manager | **Mission Center**, `Ctrl+Shift+Esc` |
+| Task Manager | **System monitor** (built into DMS), `Ctrl+Shift+Esc` |
 | Snipping Tool | `Super+Shift+S` or `Print` |
 | Clipboard history | `Super+V` |
 | Emoji panel (`Win+.`) | `Super+.` |
@@ -133,7 +133,7 @@ opening apps, moving windows and switching desktops.
 | Mission Control | `Super+Tab` |
 | Spaces | Desktops: `Super+1`…`0`, or a three-finger swipe |
 | Finder | **Files**, `Super+E` |
-| Activity Monitor | **Mission Center**, `Ctrl+Shift+Esc` |
+| Activity Monitor | **System monitor** (built into DMS), `Ctrl+Shift+Esc` |
 | System Settings | `Super+I`. Quick settings: `Super+A` |
 | Control Center | `Super+A` |
 | Screenshot (`⌘+Shift+4`) | `Super+Shift+S` |

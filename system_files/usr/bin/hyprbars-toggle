@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Window title bars — Zenity settings.
+# Window title bars. The DMS Title bars tab uses the json/set/global commands below;
+# the Zenity screens at the bottom are the fallback when run with no arguments.
 # First screen lists every window on screen. The choice is saved per app.
 # All-apps on/off and the button list are on that same screen.
 set -euo pipefail
@@ -25,7 +26,7 @@ mode_of() {
     case "$line" in
         bar) printf 'On' ;;
         nobar) printf 'Off' ;;
-        *) printf 'Built-in' ;;
+        *) printf 'Auto' ;;
     esac
 }
 
@@ -59,7 +60,7 @@ rewrite_class() {
     local class="$1" mode="${2:-}" tmp
     tmp=$(mktemp)
     if ! grep -q '^#' "$FILE" 2>/dev/null; then
-        printf '%s\n' '# class<TAB>bar or nobar. Missing line = built-in list.' > "$tmp"
+        printf '%s\n' '# class<TAB>bar or nobar. Missing line = Auto (a bar only if the app draws none).' > "$tmp"
     fi
     awk -F '\t' -v c="$class" 'NF == 0 || $1 ~ /^#/ || $1 != c { print }' "$FILE" >> "$tmp"
     if [[ -n "$mode" ]]; then
@@ -174,7 +175,7 @@ emit_json() {
             global: $global,
             buttons: $buttons,
             windows: ($windows | map(. + {
-                mode: (if $modes[.class] == "bar" or $modes[.class] == "nobar" then $modes[.class] else "builtin" end)
+                mode: (if $modes[.class] == "bar" or $modes[.class] == "nobar" then $modes[.class] else "auto" end)
             }))
         }'
 }
@@ -187,7 +188,7 @@ set_one() {
             rewrite_class "$class" "$mode"
             apply_rule "$class" "$mode"
             ;;
-        builtin)
+        auto|builtin)
             rewrite_class "$class"
             drop_rule "$class"
             ;;
@@ -276,7 +277,7 @@ ask_window() {
         --ok-label="Save" \
         "Show title bar" \
         "Hide title bar" \
-        "Use built-in") || return 0
+        "Auto") || return 0
     case "$choice" in
         "Show title bar")
             rewrite_class "$class" bar
@@ -286,7 +287,7 @@ ask_window() {
             rewrite_class "$class" nobar
             apply_rule "$class" nobar
             ;;
-        "Use built-in")
+        "Auto")
             rewrite_class "$class"
             drop_rule "$class"
             ;;

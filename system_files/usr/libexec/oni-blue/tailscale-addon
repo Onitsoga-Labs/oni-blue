@@ -24,4 +24,4 @@ echo "Installing Trayscale from Flathub…"
 flatpak install -y --noninteractive flathub dev.deedles.Trayscale
 echo
 echo "Done. Open Trayscale from the launcher to sign in to Tailscale."
-setsid -f flatpak run dev.deedles.Trayscale >/dev/null 2>&1 || true
+/usr/libexec/oni-blue/launch flatpak run dev.deedles.Trayscale >/dev/null 2>&1 || true

@@ -14,6 +14,6 @@ choice="$(notify-send --app-name="Oni Blue" --icon=battery-good \
   --action=setup="Set up" --action=later="Not now" --wait \
   "Battery backup found" "Show it in the bar and shut down safely when its battery runs low?")"
 case "$choice" in
-  setup) touch "$ASKED"; exec ghostty -e sh -c 'oni-setup-ups; echo; read -rp "Press Enter to close" _' ;;
+  setup) touch "$ASKED"; exec /usr/libexec/oni-blue/launch --terminal oni-setup-ups ;;
   later) touch "$ASKED" ;;   # they can run oni-setup-ups any time
 esac

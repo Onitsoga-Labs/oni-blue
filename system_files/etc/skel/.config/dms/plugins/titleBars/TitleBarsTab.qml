@@ -229,20 +229,21 @@ DashTabComponent {
                             Row {
                                 spacing: Theme.spacingS
 
+                                // Auto: a bar only when the app doesn't draw its own
                                 Chip {
-                                    label: "Show"
+                                    label: "Auto"
+                                    selected: modelData.mode !== "bar" && modelData.mode !== "nobar"
+                                    onPicked: root.run(["hyprbars-toggle", "set", modelData.class, "auto"])
+                                }
+                                Chip {
+                                    label: "On"
                                     selected: modelData.mode === "bar"
                                     onPicked: root.run(["hyprbars-toggle", "set", modelData.class, "bar"])
                                 }
                                 Chip {
-                                    label: "Hide"
+                                    label: "Off"
                                     selected: modelData.mode === "nobar"
                                     onPicked: root.run(["hyprbars-toggle", "set", modelData.class, "nobar"])
-                                }
-                                Chip {
-                                    label: "Built-in"
-                                    selected: modelData.mode !== "bar" && modelData.mode !== "nobar"
-                                    onPicked: root.run(["hyprbars-toggle", "set", modelData.class, "builtin"])
                                 }
                             }
                         }

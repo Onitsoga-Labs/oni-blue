@@ -86,14 +86,13 @@ f=/etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop
 sed -i 's/^NotShowIn=GNOME;$/NotShowIn=GNOME;Hyprland;/' "$f"
 grep -q '^NotShowIn=GNOME;Hyprland;$' "$f"
 
-# --- Mission Center: do its "Additional Setup" ahead, so it never asks ------
-# Same steps as its own setup script (missioncenter-magpie-setup-linux):
+# --- System monitor extras (DMS system monitor, Ctrl+Shift+Esc) ----------
 # 1. per-app network use: nethogs gets the rights it needs to see other apps' traffic
 setcap "cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace+pe" "$(command -v nethogs)"
 # 2. CPU power draw: udev rule in /usr/lib/udev/rules.d/90-oni-blue-powercap.rules (admins only)
 # 3. fans: sensors are detected on first boot (oni-sensors-detect.service)
 systemctl enable oni-sensors-detect.service lm_sensors.service
-# One task manager: Mission Center replaces GNOME System Monitor (was showing twice)
+# One task manager: the DMS system monitor (GNOME System Monitor would be a second one)
 dnf5 -y remove gnome-system-monitor
 
 # --- App launcher cleanup ----------------------------------------------------
@@ -126,9 +125,8 @@ systemctl --global enable dms.service       # DMS shell for every user (Hyprland
 systemctl --global enable hyprpolkitagent.service  # password prompts in Hyprland (see its drop-in)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
-chmod 0755 /usr/bin/oni-extras /usr/bin/oni-android
+chmod 0755 /usr/bin/oni-android
 systemctl disable waydroid-container.service 2>/dev/null || true   # off until Android is chosen
-systemctl --global enable oni-welcome.service      # first login: offer Steam, creative apps, dev tools
 systemctl enable oni-flatpak-update.timer          # Flathub apps update daily on their own
 
 # --- Self-protection (README section 7) ----------------------------------------
@@ -196,8 +194,8 @@ case "$(uname -m)" in
   x86_64)  command -v qemu-system-x86_64; ls /usr/share/edk2/ovmf/OVMF_CODE*.fd ;;
   aarch64) command -v qemu-system-aarch64; ls /usr/share/edk2/aarch64/QEMU_EFI*.fd ;;
 esac
-! rpm -q gnome-system-monitor
-! rpm -q rygel && ! rpm -q gnome-software && ! rpm -q firefox && ! rpm -q gnome-tour
+( ! rpm -q gnome-system-monitor )
+( ! rpm -q rygel && ! rpm -q gnome-software && ! rpm -q firefox && ! rpm -q gnome-tour )
 test -f /usr/share/oni-blue/hyprland/applications/oni-blue-shortcuts.desktop
 test -f /etc/skel/.config/hypr/dms/outputs.lua
 grep -q '^require("dms.outputs")$' /etc/skel/.config/hypr/hyprland.lua
@@ -210,7 +208,6 @@ test -f /usr/share/oni-blue/hyprland/applications/org.gnome.Settings.desktop
 test -f /usr/share/oni-blue/hyprland/applications/org.gnome.Nautilus.desktop
 grep -q '^NoDisplay=true' /usr/share/applications/rofi.desktop
 test -f /etc/xdg/uwsm/env-hyprland
-test -x /usr/bin/oni-extras && test -s /usr/share/oni-blue/extras.list
 rpm -q waydroid
 test -x /usr/bin/oni-android || { echo "FAIL: oni-android not executable"; exit 1; }
 wd_state="$(systemctl is-enabled waydroid-container.service 2>/dev/null || true)"
@@ -220,15 +217,14 @@ echo "waydroid-container: ${wd_state:-unknown}"
 kcfg="$(ls /usr/lib/modules/*/config 2>/dev/null | head -n1 || true)"
 if [ -n "$kcfg" ] && grep -E '^CONFIG_ANDROID_BINDER(FS|_IPC)=' "$kcfg"; then :; else
   echo "WARNING: no Android binder setting found in kernel config (${kcfg:-none})"; fi
-test -L /etc/systemd/user/graphical-session.target.wants/oni-welcome.service
 test -L /etc/systemd/system/timers.target.wants/oni-flatpak-update.timer
-! grep -qx com.valvesoftware.Steam /usr/share/oni-blue/flatpaks.list   # Steam is offered, not forced
+( ! grep -qx com.valvesoftware.Steam /usr/share/oni-blue/flatpaks.list )   # Steam is offered, not forced
 # Keyboard shortcuts ship as DMS's own binds file
 grep -q 'cycle_next' /etc/skel/.config/hypr/dms/binds.lua
 # Dux Files asks for its own blur; it ships off, so turn it on (or it shows glass with no blur)
 jq -e '.blurEnabled == true and .floatingWindowTransparency < 1' /etc/skel/.config/dfiles/ui-settings.json
 # No stray git data in what new users get
-! find /etc/skel -name .git | grep -q .
+( ! find /etc/skel -name .git | grep -q . )
 test -f /usr/lib/udev/rules.d/90-oni-blue-powercap.rules
 test -L /etc/systemd/user/graphical-session.target.wants/hyprpolkitagent.service
 test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
@@ -243,7 +239,7 @@ test -L /etc/systemd/system/timers.target.wants/brew-upgrade.timer
 test -L /etc/systemd/user/graphical-session.target.wants/oni-helium-setup.service
 # Tailscale is an add-on: its unit ships unused, never enabled in the image
 test -f /usr/share/oni-blue/tailscale/tailscaled.container && ! test -e /etc/containers/systemd/tailscaled.container
-! rpm -q tailscale
+( ! rpm -q tailscale )
 test -x /usr/libexec/oni-blue/self-test && bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
 test -L /etc/systemd/user/timers.target.wants/oni-claude-desktop-update.timer
 # Self-protection
@@ -259,7 +255,7 @@ ujust --summary | grep -q 'check-health' && ujust --summary | grep -q 'clean-sys
 # App downloads must never hold up boot (the desktop waits for boot to finish)
 grep -q '^Type=exec$' /usr/lib/systemd/system/oni-flatpak-install.service
 # DMS plugins must be real files, never links into another system
-! find /etc/skel/.config/dms/plugins -type l | grep -q .
+( ! find /etc/skel/.config/dms/plugins -type l | grep -q . )
 test -f /etc/skel/.config/dms/plugins/titleBars/plugin.json
 test -f /etc/skel/.config/dms/plugins/windowTransparency/plugin.json
 # Emoji picker: plugin, its data, typing, and the Super+. bind
@@ -303,3 +299,16 @@ dnf5 clean all
 # Build logs stay out of the shipped image (they hold nothing personal,
 # but a clean /var keeps every install identical)
 rm -f /var/log/dnf5.log* /var/lib/dnf/system-repo.lock
+
+# The first-login app picker (oni-extras) was removed; make sure it can't come back
+test ! -e /usr/bin/oni-extras
+test ! -e /usr/lib/systemd/user/oni-welcome.service
+# Notification buttons and helpers start apps with launch, so the app outlives the job
+test -x /usr/libexec/oni-blue/launch
+( ! grep -rn 'setsid -f' /usr/libexec/oni-blue /usr/bin/oni-android )
+# DMS runs from its patched system copy (logo badge), not its built-in one
+grep -q 'DMS_SHELL_DIR=/usr/share/quickshell/dms' /usr/lib/systemd/user/dms.service.d/10-oni-blue.conf
+# Title bars: Auto by default, Ghostty ships as On
+grep -qP '^com\.mitchellh\.ghostty\tbar$' /etc/skel/.config/hypr/hyprbars-user.txt
+# Emoji picker reads its list on the first search (DMS doesn't refresh on late loads)
+grep -q 'ensureLoaded()' /etc/skel/.config/dms/plugins/emojiPicker/EmojiLauncher.qml

@@ -8,9 +8,10 @@ mkdir -p "$STATE"
 # Answer a notification button
 act() {
     case "$1" in
-        big)    setsid -f qdirstat "$HOME" >/dev/null 2>&1 ;;
-        clean)  setsid -f ghostty -e ujust clean-system >/dev/null 2>&1 ;;
-        health) setsid -f ghostty -e ujust check-health >/dev/null 2>&1 ;;
+        # launch: the app outlives this job (setsid alone gets closed with it)
+        big)    /usr/libexec/oni-blue/launch qdirstat "$HOME" ;;
+        clean)  /usr/libexec/oni-blue/launch --terminal ujust clean-system ;;
+        health) /usr/libexec/oni-blue/launch --terminal ujust check-health ;;
     esac
 }
 

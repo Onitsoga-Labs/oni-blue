@@ -42,7 +42,8 @@ root_android_id() {   # Google Services ID, needed for Google's registration pag
 
 # --- user part -------------------------------------------------------------
 start_session() {
-  waydroid session start >/dev/null 2>&1 &
+  # own unit, so closing the terminal that ran this keeps Android running
+  /usr/libexec/oni-blue/launch waydroid session start >/dev/null 2>&1
   for _ in $(seq 1 90); do
     waydroid status 2>/dev/null | grep -q 'Session:.*RUNNING' && return 0
     sleep 2

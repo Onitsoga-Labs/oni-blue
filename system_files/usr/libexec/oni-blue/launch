@@ -1,0 +1,17 @@
+#!/bin/bash
+# Start an app as its own unit, so it keeps running after whatever started it ends.
+# Use this from notification buttons, timers, services and terminal helpers: an app
+# started with plain `cmd &` or `setsid` stays in the caller's cgroup, and systemd
+# closes it the moment the caller's job finishes (the click "does nothing").
+#   launch qdirstat ~
+#   launch --terminal ujust clean-system     (opens Ghostty, waits for Enter at the end)
+set -u
+if [ "${1:-}" = "--terminal" ]; then
+    shift
+    set -- ghostty -e bash -c '"$@"; status=$?; echo; read -rp "Done. Press Enter to close." _; exit $status' oni-launch "$@"
+fi
+# Hyprland session: uwsm puts the app in the app slice, like the launcher does
+if command -v uwsm >/dev/null 2>&1 && uwsm check is-active >/dev/null 2>&1; then
+    exec uwsm app -t service -- "$@"   # service: returns at once, app lives on
+fi
+exec systemd-run --user --collect --quiet -- "$@"
