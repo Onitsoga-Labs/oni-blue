@@ -82,6 +82,7 @@ jobs:
           if [ "$up" = 1 ]; then
             echo "VM is up after about $((i * 10)) s"
             bcvk ephemeral ssh oni-test 'sleep 45; /usr/libexec/oni-blue/self-test --ephemeral' | tee result/self-test.txt || true
+            bcvk ephemeral ssh oni-test 'journalctl -b --no-pager -u greenboot-healthcheck | tail -40; systemctl --failed --no-pager' > result/greenboot.txt 2>&1 || true
           else
             echo "VM never answered over SSH" | tee result/self-test.txt
           fi

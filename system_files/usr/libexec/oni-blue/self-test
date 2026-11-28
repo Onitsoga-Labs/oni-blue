@@ -28,7 +28,11 @@ ti "Health check passed (greenboot)"               active greenboot-healthcheck.
 t "Splash theme is Oni Blue"                       grep -q '^Theme=oni-blue' /etc/plymouth/plymouthd.conf
 ti "Splash shown at boot (rhgb quiet)"              grep -qw rhgb /proc/cmdline
 t "Name and logo say Oni Blue"                     grep -q '^LOGO=oni-blue' /usr/lib/os-release
+# Our own greenboot check, run directly: if it fails, installed PCs would roll back
+t "Oni Blue boot health check passes"            /etc/greenboot/check/required.d/10-oni-blue-desktop.sh
 failed="$(systemctl --failed --plain --no-legend | awk '{print $1}' | tr '\n' ' ')"
+# A VM booted straight from the image has no boot entries for greenboot to manage
+[ "$EPH" = 1 ] && failed="${failed//greenboot-healthcheck.service /}"
 if [ -z "$failed" ]; then ok "No failed system services"; else bad "Failed system services: $failed"; fi
 
 echo "== Self-protection"
