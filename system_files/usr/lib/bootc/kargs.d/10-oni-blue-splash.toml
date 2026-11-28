@@ -1,0 +1,3 @@
+# Show the Oni Blue boot splash instead of scrolling text. Press Esc during boot
+# to see the messages. Remove "quiet" with `rpm-ostree kargs --delete=quiet` to debug.
+kargs = ["rhgb", "quiet"]

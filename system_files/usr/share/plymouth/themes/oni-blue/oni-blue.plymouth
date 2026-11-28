@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Oni Blue
+Description=The Oni Blue mark: builds from the middle out on boot, spins while starting, folds back in on shutdown
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/oni-blue
+ScriptFile=/usr/share/plymouth/themes/oni-blue/oni-blue.script

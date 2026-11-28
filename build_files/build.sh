@@ -139,7 +139,9 @@ find "$WP/all" -maxdepth 1 -type f ! -name README.md -exec cp -t "$WP/dark" {} +
 
 # --- Oni Blue logo instead of Fedora's (files from the icons stage) ----------
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
-# The boot splash lives in the initramfs, so rebuild it to pick up our watermark
+# Boot splash: the Oni Blue theme (system_files + pieces from the icons stage).
+# It lives in the initramfs, so set it as default and rebuild that.
+plymouth-set-default-theme oni-blue
 KVER="$(ls /usr/lib/modules | head -1)"
 dracut --no-hostonly --kver "$KVER" --reproducible --zstd --add ostree -f "/usr/lib/modules/$KVER/initramfs.img"
 chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
@@ -233,7 +235,12 @@ grep -q 'oni-blue-comets-white.svg' /usr/share/quickshell/dms/DCommon/Widgets/Sy
 # Fedora's logo files now hold our mark (the SVG title says so)
 grep -q '<title>Oni Blue' /usr/share/fedora-logos/fedora_logo.svg
 grep -q '<title>Oni Blue' /usr/share/icons/hicolor/scalable/places/start-here.svg
-lsinitrd "/usr/lib/modules/$KVER/initramfs.img" | grep 'plymouth/themes/spinner/watermark.png' >/dev/null
+LSI="$(lsinitrd "/usr/lib/modules/$KVER/initramfs.img")"
+for f in oni-blue.script center.png comets.png ring-23.png tick-3-on.png; do
+    grep "plymouth/themes/oni-blue/$f" <<<"$LSI" >/dev/null
+done
+grep -q '^Theme=oni-blue' /etc/plymouth/plymouthd.conf
+grep -q 'rhgb' /usr/lib/bootc/kargs.d/10-oni-blue-splash.toml
 rpm -q power-profiles-daemon && ! rpm -q tuned
 test -f /etc/xdg/menus/hyprland-applications.menu
 test -L /etc/systemd/user/graphical-session.target.wants/dms.service

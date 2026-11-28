@@ -46,9 +46,9 @@ DMS tints it with one color, so the centre takes the accent too.
 | Place | What it shows now | Source | Our version | Status |
 |---|---|---|---|---|
 | Login screen (GDM) logo | White knockout | `pixmaps/fedora-gdm-logo.png` | White knockout, 64 px | 🟡 |
-| Boot splash (Plymouth) | **Not shown**: the boot has no `rhgb quiet`, so it shows text | `bgrt` theme + `spinner/watermark.png` in the initramfs | Our watermark is in. Turn the splash on with boot args | ❌ |
-| Boot animation | None | Plymouth theme | 🎬 Build an Oni Blue Plymouth theme with the **Boot** motion from BRAND.md (centre opens, ticks fly out, ring draws, comets spin up, spin-up finish) | 🎬 |
-| Shutdown / restart animation | None | Plymouth theme | 🎬 **Shutdown** motion | 🎬 |
+| Boot splash (Plymouth) | Oni Blue theme on the night background | `oni-blue` script theme in the initramfs; `rhgb quiet` from `/usr/lib/bootc/kargs.d/10-oni-blue-splash.toml` | Built and previewed in a browser, not yet booted | 🟡 |
+| Boot animation | Centre opens, ticks fly out, ring draws, ticks light in turn, comets spin up to cruise | `oni-blue.script`, pieces from `build_files/render-plymouth.py` | **Boot** motion from BRAND.md | 🟡 |
+| Shutdown / restart animation | Comets land "now" on top, then the mark folds back in | `oni-blue.script` | **Shutdown** motion. Disk passwords use **Needs attention** (brake, ticks lit) | 🟡 |
 | Firmware logo during boot | PC maker's logo (TianoCore in the VM) | UEFI firmware (BGRT) | ➖ Belongs to the hardware | ➖ |
 | Boot menu (GRUB) entries | "Oni Blue DX (Fedora 45)" text | os-release `PRETTY_NAME` | Done (text only, no theme) | 🟡 |
 
@@ -58,8 +58,8 @@ None are built yet. Each needs its own work in the place that owns it.
 
 | Motion | Where | Owner | Status |
 |---|---|---|---|
-| Boot, spin-up finish | Boot splash | Plymouth theme (script) | 🎬 |
-| Shutdown | Shut down, restart | Plymouth theme | 🎬 |
+| Boot, spin-up finish | Boot splash | Plymouth theme (script) | 🟡 |
+| Shutdown, needs attention | Shut down, restart, disk password | Plymouth theme | 🟡 |
 | Drift, unlock | Lock screen | DMS lock screen (QML) | 🎬 |
 | Sleep | Suspend | DMS lock screen | 🎬 |
 | Update step, rollback, needs attention | Update notices | Oni Blue update tool (not built) | 🎬 |

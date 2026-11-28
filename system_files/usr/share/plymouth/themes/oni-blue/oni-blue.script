@@ -1,0 +1,238 @@
+# Oni Blue boot splash. Motions from branding/BRAND.md:
+#   Boot       centre opens, ticks fly out one by one, ring draws in, ticks light in
+#              turn, comets fly out and spin up, then cruise (1.4 s per turn)
+#   Shutdown   boot in reverse: spin down landing "now" on top, comets sink in,
+#              ring retracts, ticks fall back in, centre closes
+#   Password   "needs attention": brake to a stop, ticks light, prompt below
+# Pieces come from build_files/render-plymouth.py, all on one square canvas.
+
+# --- Night background (Yoru #0A1020) ---------------------------------------
+Window.SetBackgroundTopColor(0.039, 0.063, 0.125);
+Window.SetBackgroundBottomColor(0.039, 0.063, 0.125);
+
+FPS = 50;
+SRC = 384;
+size = Math.Int(Math.Min(SRC, Window.GetHeight() * 0.34));
+k = size / SRC;
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+x0 = cx - size / 2;
+y0 = cy - size / 2;
+
+fun load(name) {
+    img = Image(name);
+    if (k < 1) img = img.Scale(size, size);
+    return img;
+}
+
+# --- Pieces -----------------------------------------------------------------
+center_img = load("center.png");
+comets_img = load("comets.png");
+for (i = 0; i < 24; i++) {
+    if (i < 10) ring_img[i] = load("ring-0" + i + ".png");
+    else ring_img[i] = load("ring-" + i + ".png");
+}
+for (i = 0; i < 4; i++) {
+    tick_off_img[i] = load("tick-" + i + "-off.png");
+    tick_on_img[i] = load("tick-" + i + "-on.png");
+}
+# Where each tick sits, from the centre (canvas units: top, right, bottom, left)
+tick_dx[0] = 0;    tick_dy[0] = -146;
+tick_dx[1] = 146;  tick_dy[1] = 0;
+tick_dx[2] = 0;    tick_dy[2] = 146;
+tick_dx[3] = -146; tick_dy[3] = 0;
+
+center_sp = Sprite(center_img);  center_sp.SetPosition(x0, y0, 4);
+comets_sp = Sprite(comets_img);  comets_sp.SetPosition(x0, y0, 5);
+ring_sp = Sprite(ring_img[23]);  ring_sp.SetPosition(x0, y0, 2);
+for (i = 0; i < 4; i++) {
+    tick_off_sp[i] = Sprite(tick_off_img[i]); tick_off_sp[i].SetPosition(x0, y0, 3);
+    tick_on_sp[i] = Sprite(tick_on_img[i]);   tick_on_sp[i].SetPosition(x0, y0, 3.5);
+    tick_on_sp[i].SetOpacity(0);
+}
+msg_sp = Sprite();    msg_sp.SetZ(10);
+prompt_sp = Sprite(); prompt_sp.SetZ(10);
+bullets_sp = Sprite(); bullets_sp.SetZ(10);
+
+# --- Helpers ----------------------------------------------------------------
+fun clamp01(v) { if (v < 0) return 0; if (v > 1) return 1; return v; }
+fun ease_out(u) { u = clamp01(u); return 1 - (1 - u) * (1 - u) * (1 - u); }
+fun ease_in(u) { u = clamp01(u); return u * u * u; }
+fun back_out(u) {
+    u = clamp01(u);
+    s = 1.70158;
+    v = u - 1;
+    return v * v * ((s + 1) * v + s) + 1;
+}
+fun sine_in_out(u) { u = clamp01(u); return 0.5 - Math.Cos(Math.Pi * u) / 2; }
+
+# Show a piece scaled around the centre (0 hides it)
+fun place_scaled(sprite, img, s) {
+    if (s <= 0.02) { sprite.SetOpacity(0); return; }
+    if (s >= 0.999) {
+        sprite.SetImage(img); sprite.SetX(x0); sprite.SetY(y0); sprite.SetOpacity(1);
+        return;
+    }
+    w = Math.Int(size * s);
+    if (w < 1) w = 1;
+    scaled = img.Scale(w, w);
+    sprite.SetImage(scaled);
+    sprite.SetX(cx - w / 2);
+    sprite.SetY(cy - w / 2);
+    sprite.SetOpacity(1);
+}
+
+# Ticks: p = 0 in the centre, 1 at home. lit = 0..1
+fun place_tick(i, p, lit) {
+    if (p <= 0) { tick_off_sp[i].SetOpacity(0); tick_on_sp[i].SetOpacity(0); return; }
+    dx = -(1 - p) * tick_dx[i] * size / 400;
+    dy = -(1 - p) * tick_dy[i] * size / 400;
+    tick_off_sp[i].SetX(x0 + dx); tick_off_sp[i].SetY(y0 + dy); tick_off_sp[i].SetOpacity(1);
+    tick_on_sp[i].SetX(x0 + dx);  tick_on_sp[i].SetY(y0 + dy);  tick_on_sp[i].SetOpacity(lit);
+}
+
+fun place_ring(p) {
+    if (p <= 0) { ring_sp.SetOpacity(0); return; }
+    n = Math.Int(p * 24);
+    if (n > 23) n = 23;
+    ring_sp.SetImage(ring_img[n]);
+    ring_sp.SetOpacity(1);
+}
+
+# --- State --------------------------------------------------------------------
+mode = Plymouth.GetMode();
+global.t = 0;            # seconds since the splash started (or since shutdown began)
+global.angle = 0;        # comet rotation, radians, clockwise
+global.speed = 0;        # radians per second
+global.attention = 0;    # 1 while a password or question waits
+global.lit_all = 0;      # tick glow while waiting (0..1)
+CRUISE = 2 * Math.Pi / 1.4;
+STEP = 2 * Math.Pi / 3;  # one comet: landing always ends "now" on top
+
+# Shutdown landing: spin down over 1 s, ending on a multiple of 120 degrees
+global.land_from = 0;
+global.land_dist = 0;
+
+fun spin_comets(scale) {
+    img = comets_img;
+    if (scale < 0.999) {
+        place_scaled(comets_sp, comets_img, scale);
+        if (scale <= 0.02) return;
+        w = Math.Int(size * scale);
+        img = comets_img.Scale(w, w);
+    } else {
+        comets_sp.SetX(x0); comets_sp.SetY(y0); comets_sp.SetOpacity(1);
+    }
+    comets_sp.SetImage(img.Rotate(global.angle));
+}
+
+# --- Boot (also updates and anything that isn't a shutdown) ---------------------
+fun boot_frame() {
+    t = global.t;
+    place_scaled(center_sp, center_img, ease_out(t / 0.4));
+    for (i = 0; i < 4; i++) {
+        start = 0.3 + 0.08 * i;
+        # Ticks light in turn (top, right, bottom, left) once the ring is drawn
+        on = 1.55 + 0.15 * i;
+        lit = sine_in_out((t - on) / 0.12) - sine_in_out((t - on - 0.45) / 0.12);
+        if (lit < global.lit_all) lit = global.lit_all;
+        place_tick(i, back_out((t - start) / 0.55), lit);
+    }
+    place_ring(ease_out((t - 0.85) / 0.6));
+
+    # Comets fly out at 1.6 s and spin up to cruise
+    if (t < 1.6) { comets_sp.SetOpacity(0); return; }
+    up = ease_in((t - 1.6) / 0.8);
+    if (global.attention) {
+        global.speed = global.speed - CRUISE / (0.4 * FPS);   # brake to a stop in 0.4 s
+        if (global.speed < 0) global.speed = 0;
+    } else if (t < 2.4) {
+        global.speed = CRUISE * up;
+    } else if (global.speed < CRUISE) {
+        global.speed = global.speed + CRUISE / (0.6 * FPS);   # ease back to cruise
+        if (global.speed > CRUISE) global.speed = CRUISE;
+    }
+    global.angle = global.angle + global.speed / FPS;
+    spin_comets(0.35 + 0.65 * ease_out((t - 1.6) / 0.55));
+}
+
+# --- Shutdown and restart --------------------------------------------------------
+fun shutdown_frame() {
+    t = global.t;
+    if (global.land_dist == 0) {
+        # Decide where to land: at least the coasting distance, rounded up to 120 degrees
+        global.land_from = global.angle;
+        coast = CRUISE * 1.0 / 3;
+        stop = Math.Int((global.angle + coast) / STEP + 0.999) * STEP;
+        global.land_dist = stop - global.angle;
+        if (global.land_dist <= 0) global.land_dist = STEP;
+    }
+    global.angle = global.land_from + global.land_dist * ease_out(t / 1.0);
+    spin_comets(1 - ease_in((t - 0.8) / 0.6) * 0.98);
+    place_ring(1 - ease_in((t - 1.2) / 0.6));
+    for (i = 0; i < 4; i++) {
+        fall = 1.6 + 0.12 * (3 - i);
+        place_tick(i, 1 - ease_in((t - fall) / 0.4), 0);
+    }
+    place_scaled(center_sp, center_img, 1 - ease_in((t - 2.2) / 0.5));
+}
+
+fun refresh() {
+    global.t = global.t + 1 / FPS;
+    if (mode == "shutdown" || mode == "reboot") shutdown_frame();
+    else boot_frame();
+}
+Plymouth.SetRefreshFunction(refresh);
+
+# Shutdown starts fully built, then folds in
+if (mode == "shutdown" || mode == "reboot") {
+    global.angle = 0;
+    global.speed = CRUISE;
+}
+
+# --- Text: messages, password and questions -----------------------------------------
+fun text_image(s, alpha) { return Image.Text(s, 0.953, 0.925, 0.878, alpha, "Sans 13"); }
+
+fun show_below(sprite, img, row) {
+    sprite.SetImage(img);
+    sprite.SetX(cx - img.GetWidth() / 2);
+    sprite.SetY(cy + size / 2 + 36 + row * 34);
+    sprite.SetOpacity(1);
+}
+
+fun message(text) {
+    img = text_image(text, 0.8);
+    msg_sp.SetImage(img);
+    msg_sp.SetX(cx - img.GetWidth() / 2);
+    msg_sp.SetY(Window.GetY() + Window.GetHeight() - img.GetHeight() - 40);
+    msg_sp.SetOpacity(1);
+}
+Plymouth.SetMessageFunction(message);
+
+fun display_password(prompt, bullets) {
+    global.attention = 1;
+    global.lit_all = 1;
+    if (prompt == "") prompt = "Password";
+    show_below(prompt_sp, text_image(prompt, 1), 0);
+    dots = "";
+    for (i = 0; i < bullets; i++) dots = dots + "●";
+    if (dots == "") dots = " ";
+    show_below(bullets_sp, text_image(dots, 1), 1);
+}
+Plymouth.SetDisplayPasswordFunction(display_password);
+
+fun display_question(prompt, entry) {
+    global.attention = 1;
+    global.lit_all = 1;
+    show_below(prompt_sp, text_image(prompt, 1), 0);
+    show_below(bullets_sp, text_image(entry + " ", 1), 1);
+}
+Plymouth.SetDisplayQuestionFunction(display_question);
+
+fun display_normal() {
+    global.attention = 0;
+    global.lit_all = 0;
+    prompt_sp.SetOpacity(0);
+    bullets_sp.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(display_normal);
