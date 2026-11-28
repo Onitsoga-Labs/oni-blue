@@ -53,24 +53,37 @@ mkdir -p /usr/share/oni-blue/ghostty/shaders
 curl -fsSL -o /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl \
   https://raw.githubusercontent.com/sahaj-b/ghostty-cursor-shaders/main/ghostty/cursor_tail.glsl
 
-# --- Branding: show "Oni Blue DX" instead of Fedora ------------------------
-# ID stays "fedora" (ID_LIKE too) so tools that check the distro (toolbox, dnf,
-# app installers) keep working. Only the names people see change.
+# --- Identity: the system says it is Oni Blue, built on Fedora --------------
+# ID=oni-blue with ID_LIKE=fedora, as Bluefin does (ID=bluefin). Anything that
+# asks "which OS is this?" (DMS, fastfetch, About pages) now gets Oni Blue and our
+# LOGO icon, with nothing patched. Tools that need the family read ID_LIKE
+# (bootc-image-builder, install scripts). The few that read ID alone are fixed
+# below: toolbox (would fall back to an old Fedora) and grub2-switch-to-blscfg.
 OSR=/usr/lib/os-release
 FEDORA_VER="$(. $OSR && echo "$VERSION_ID")"
-sed -i -e '/^NAME=/d;/^PRETTY_NAME=/d;/^LOGO=/d;/^VARIANT=/d;/^VARIANT_ID=/d;/^DEFAULT_HOSTNAME=/d;/^HOME_URL=/d;/^BUG_REPORT_URL=/d;/^SUPPORT_URL=/d;/^DOCUMENTATION_URL=/d' $OSR
+sed -i -e '/^ID=/d;/^ID_LIKE=/d;/^NAME=/d;/^PRETTY_NAME=/d;/^LOGO=/d;/^VARIANT=/d;/^VARIANT_ID=/d;/^DEFAULT_HOSTNAME=/d;/^HOME_URL=/d;/^BUG_REPORT_URL=/d;/^SUPPORT_URL=/d;/^DOCUMENTATION_URL=/d' $OSR
 cat >>$OSR <<EOF
+ID=oni-blue
+ID_LIKE="fedora"
 NAME="Oni Blue DX"
 PRETTY_NAME="Oni Blue DX (Fedora ${FEDORA_VER})"
 VARIANT="DX"
 VARIANT_ID=oni-blue-dx
-LOGO=oni-blue
+LOGO=oni-blue-logo
 DEFAULT_HOSTNAME="oni-blue"
 HOME_URL="https://github.com/Onitsoga-Labs/oni-blue"
 DOCUMENTATION_URL="https://github.com/Onitsoga-Labs/oni-blue#readme"
 SUPPORT_URL="https://github.com/Onitsoga-Labs/oni-blue/issues"
 BUG_REPORT_URL="https://github.com/Onitsoga-Labs/oni-blue/issues"
 EOF
+# toolbox picks its container from ID; give it the matching Fedora release
+mkdir -p /etc/containers
+printf '[general]\ndistro = "fedora"\nrelease = "%s"\n' "$FEDORA_VER" > /etc/containers/toolbox.conf
+# The EFI folder stays "fedora" (Fedora's shim and grub live there), as Bluefin does
+if [ -f /usr/sbin/grub2-switch-to-blscfg ]; then
+    sed -i 's|^EFIDIR=.*|EFIDIR="fedora"|' /usr/sbin/grub2-switch-to-blscfg
+    grep -q '^EFIDIR="fedora"$' /usr/sbin/grub2-switch-to-blscfg
+fi
 
 # --- Low RAM: lighter replacements and fewer always-on services -------------
 # power-profiles-daemon does the same job as tuned + tuned-ppd (DMS's power-mode
@@ -164,22 +177,6 @@ KVER="$(ls /usr/lib/modules | head -1)"
 dracut --no-hostonly --kver "$KVER" --reproducible --zstd --add ostree -f "/usr/lib/modules/$KVER/initramfs.img"
 chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
 
-# --- DMS system logo (lock screen, user cards, process list) -----------------
-# DMS draws a Fedora glyph whenever ID=fedora and never reads LOGO=. We keep
-# ID=fedora (toolbox, dnf and app installers check it), so teach DMS our LOGO,
-# the same way it already handles CachyOS. The comets mark is one color, so the
-# theme tints it like the launcher button.
-python3 - <<'PY'
-p = "/usr/share/quickshell/dms/DCommon/Widgets/SystemLogo.qml"
-s = open(p).read()
-old_nf = "if (supportedDistroNFs.includes(distroId)) {"
-old_logo = 'if (logo === "cachyos") {'
-assert s.count(old_nf) == 1 and s.count(old_logo) == 1, "DMS SystemLogo changed; update this patch"
-s = s.replace(old_nf, 'if (supportedDistroNFs.includes(distroId) && distroId !== "fedora") {')
-s = s.replace(old_logo, 'if (logo === "oni-blue") {\n                    iconImage.source = "file:///usr/share/oni-blue/branding/oni-blue-comets-white.svg";\n                    return;\n                }\n                ' + old_logo)
-open(p, "w").write(s)
-PY
-
 # --- Smoke checks: fail the build if a key piece is missing -------------
 for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gnome-shell-extension-appindicator \
          dux-files kitty lm_sensors nethogs 7zip unar qdirstat gnome-disk-utility nut-client nut \
@@ -265,17 +262,18 @@ grep -q 'spotlight toggleQuery' /etc/skel/.config/hypr/dms/binds.lua
 jq -e '.emojiPicker.enabled == true' /etc/skel/.config/dms/plugin_settings.json
 test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (etc/accountsservice/user-templates)
 grep -q '^NAME="Oni Blue DX"' /usr/lib/os-release
-grep -q '^LOGO=oni-blue$' /usr/lib/os-release
+grep -q '^ID=oni-blue$' /usr/lib/os-release && grep -q '^ID_LIKE="fedora"$' /usr/lib/os-release
+grep -q '^LOGO=oni-blue-logo$' /usr/lib/os-release
+test -s /usr/share/icons/hicolor/scalable/apps/oni-blue-logo.svg
+grep -q "^release = \"$FEDORA_VER\"$" /etc/containers/toolbox.conf
 # Wallpapers: the DMS and GNOME defaults exist, and each mode has its folder
 test -s /usr/share/backgrounds/oni-blue/dark/oni-blue-procession-dark.png
 test -s /usr/share/backgrounds/oni-blue/light/oni-blue-procession-light.png
 for p in $(jq -r '.wallpaperPath, .wallpaperPathDark, .wallpaperPathLight' /etc/skel/.local/state/dms/session.json); do test -s "$p"; done
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue.svg
 test -s /usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png
-test -s /usr/share/oni-blue/branding/oni-blue-comets-white.svg      # DMS launcher logo
 test -s /usr/share/oni-blue/guide/index.html && test -f /usr/share/applications/oni-blue-welcome.desktop   # Welcome guide
 for p in $(jq -r '.barConfigs[].leftWidgets[] | objects | select(.id=="launcherButton") | .launcherLogoCustomPath' /etc/skel/.config/dms/settings.json); do test -s "$p"; done
-grep -q 'oni-blue-comets-white.svg' /usr/share/quickshell/dms/DCommon/Widgets/SystemLogo.qml
 # Fedora's logo files now hold our mark (the SVG title says so)
 grep -q '<title>Oni Blue' /usr/share/fedora-logos/fedora_logo.svg
 grep -q '<title>Oni Blue' /usr/share/icons/hicolor/scalable/places/start-here.svg
@@ -306,8 +304,9 @@ test ! -e /usr/lib/systemd/user/oni-welcome.service
 # Notification buttons and helpers start apps with launch, so the app outlives the job
 test -x /usr/libexec/oni-blue/launch
 ( ! grep -rn 'setsid -f' /usr/libexec/oni-blue /usr/bin/oni-android )
-# DMS runs from its patched system copy (logo badge), not its built-in one
-grep -q 'DMS_SHELL_DIR=/usr/share/quickshell/dms' /usr/lib/systemd/user/dms.service.d/10-oni-blue.conf
+# DMS stays exactly as packaged: we change what it reads (os-release, icons), not DMS
+test -z "$(rpm -V dms | grep -v ' /etc/')"
+( ! grep -rq DMS_SHELL_DIR /usr/lib/systemd/user/dms.service.d )
 # Title bars: Auto by default, Ghostty ships as On
 grep -qP '^com\.mitchellh\.ghostty\tbar$' /etc/skel/.config/hypr/hyprbars-user.txt
 # Emoji picker reads its list on the first search (DMS doesn't refresh on late loads)

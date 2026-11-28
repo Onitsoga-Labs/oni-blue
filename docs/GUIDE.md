@@ -154,8 +154,10 @@ The parts that work differently from a classic distro:
   `rpm-ostree install` works, but it slows updates and is the last resort.
 - **Updates are whole images.** They're built nightly and come in the background. They apply on
   restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.
-- **It reports itself as Fedora.** `/etc/os-release` keeps `ID=fedora`, so toolbox, dnf and app
-  installers keep working. The name and logo say Oni Blue.
+- **It reports itself as Oni Blue, built on Fedora.** `/etc/os-release` says `ID=oni-blue` and
+  `ID_LIKE="fedora"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`; one that
+  checks only `ID=fedora` may say "unsupported", so use its Fedora instructions or a toolbox.
+  `toolbox create` makes a Fedora container matching this release.
 - **Hyprland uses its Lua config** (`~/.config/hypr/hyprland.lua`), not the old `.conf` format.
   DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit
   those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in

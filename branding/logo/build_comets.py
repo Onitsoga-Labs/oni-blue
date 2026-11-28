@@ -28,3 +28,23 @@ for src, dst in PAIRS:
     with open(os.path.join(HERE, dst + ".svg"), "w") as f:
         f.write(svg)
     print("wrote", dst + ".svg")
+
+# Solid comets: the same comets filled in, for the small DMS logo spots (launcher
+# button, avatar badge, lock screen). At 13-20 px the knockout's thin outlines blur
+# together; filled shapes stay crisp. Owner-approved exception to "full detail only",
+# for these spots only. Installed as the `oni-blue-logo` icon (os-release LOGO=).
+for color in ("white", "black"):
+    src = f"oni-blue-comets-{color}.svg"
+    svg = open(os.path.join(HERE, src)).read()
+    svg, holes = re.subn(r'<path fill="#000" d="[^"]*"/>', "", svg)   # the knockouts
+    assert holes == 3, f"{src}: expected 3 knockouts, found {holes}"
+    fill = "#FFFFFF" if color == "white" else "#000000"
+    outer = f'<circle cx="200" cy="200" r="39.68" fill="none" stroke="{fill}" stroke-width="8.64"/>'
+    inner = f'<circle cx="200" cy="200" r="24.32" fill="none" stroke="{fill}" stroke-width="8.64"/>'
+    assert outer in svg and inner in svg, f"{src}: centre rings changed"
+    svg = svg.replace(outer, outer.replace('stroke-width="8.64"', 'stroke-width="10"'))
+    svg = svg.replace(inner, f'<circle cx="200" cy="200" r="16" fill="{fill}"/>')
+    dst = f"oni-blue-comets-solid-{color}.svg"
+    with open(os.path.join(HERE, dst), "w") as f:
+        f.write(svg)
+    print("wrote", dst)

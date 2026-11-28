@@ -10,21 +10,28 @@ Status: ✅ done and checked in the VM · 🟡 done, not checked by eye · ❌ s
 
 | Place | What it shows now | Source | Our version | Status |
 |---|---|---|---|---|
-| Launcher button (bar, top left) | Comets mark (no ring or ticks), vector, tinted with the DMS accent color | DMS bar widget `launcherLogoCustomPath` + `launcherLogoColorOverride: primary` in skel `settings.json` | `oni-blue-comets-white.svg`, picked from mock-ups on 2026-11-27 | 🟡 |
-| Lock screen user card | Comets mark, tinted by DMS | DMS `SystemLogo` (patched at build time, see below) | `oni-blue-comets-white.svg` | 🟡 |
-| Control center user card | Comets mark, tinted by DMS | DMS `SystemLogo` (patched) | `oni-blue-comets-white.svg` | 🟡 |
-| Process list header | Comets mark, tinted with the accent | DMS `SystemLogo` (patched) | `oni-blue-comets-white.svg` | 🟡 |
-| Launcher button in "OS" mode | Comets mark | DMS `SystemLogo` (patched) | `oni-blue-comets-white.svg` | 🟡 |
+| Launcher button (bar, top left) | Solid comets, tinted with the DMS accent color | DMS "OS" logo mode (`launcherLogoMode: os` in skel `settings.json`), reads os-release `LOGO=` | `oni-blue-logo` icon = `oni-blue-comets-solid-white.svg` | 🟡 |
+| Lock screen user card | Solid comets, tinted by DMS | DMS `SystemLogo`, reads os-release | `oni-blue-logo` icon | 🟡 |
+| Control center user card (avatar badge) | Solid comets, tinted by DMS | DMS `SystemLogo`, reads os-release | `oni-blue-logo` icon | 🟡 |
+| Process list header | Solid comets, tinted with the accent | DMS `SystemLogo`, reads os-release | `oni-blue-logo` icon | 🟡 |
 | Wallpapers | Oni Blue scenes; "mark" has the logo | `/usr/share/backgrounds/oni-blue/` | Done | 🟡 |
 
-The four DMS spots share one fix, done in `build_files/build.sh`: DMS `SystemLogo.qml` is patched at
-build time so `LOGO=oni-blue` wins over the Fedora glyph (DMS already does this for CachyOS). The
-build fails if a DMS update changes that file. `ID=fedora` stays: toolbox, dnf and app installers check it.
+The DMS spots share one fix at the root, with **DMS left exactly as packaged** (the build checks
+`rpm -V dms`): the system says what it is. `/usr/lib/os-release` has `ID=oni-blue`,
+`ID_LIKE="fedora"` (as Bluefin does) and `LOGO=oni-blue-logo`, and `oni-blue-logo` is an icon in
+the hicolor theme. DMS shows Fedora's glyph only when `ID=fedora`; for any other system it shows
+the `LOGO` icon. Anything else that asks for the system logo finds ours the same way. Tools that
+need the Fedora family read `ID_LIKE`; toolbox gets `/etc/containers/toolbox.conf` and
+`grub2-switch-to-blscfg` keeps the `fedora` EFI folder (`build_files/build.sh`).
 
 **Desktop rule (owner, 2026-11-27):** use full-detail marks only. The simplified `oni-blue-small-*`
 files lose the ticks and comet cut-outs, so the desktop doesn't use them. Small tinted spots use the
 comets mark (`branding/logo/build_comets.py`): the knockout's comets and open centre, no ring or ticks.
 DMS tints it with one color, so the centre takes the accent too.
+
+**Exception (owner, 2026-11-28):** DMS's small logo spots (13-20 px) use the **solid comets**
+(`oni-blue-comets-solid-*.svg`, same generator). The knockout's thin outlines blurred together at
+that size; the filled comets stay crisp.
 
 ## GNOME fallback session and system apps
 

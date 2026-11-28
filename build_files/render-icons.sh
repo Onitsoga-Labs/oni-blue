@@ -4,9 +4,12 @@
 # Which file goes where follows branding/BRAND.md ("Which file do I use?"):
 #   app icon (own night tile, any ground) .... About, menus, start-here, bootloader
 #   comets mark (one color) .................. symbolic icon the theme recolors
+#   solid comets (one color) ................. oni-blue-logo: the OS logo (os-release
+#                                              LOGO=), which DMS tints in its small spots
 #   white knockout ........................... dark grounds: boot splash, login screen
 #   mark on light ............................ Fedora's "on light" logo slots
-# Owner rule: full detail only, never the simplified oni-blue-small-* files.
+# Owner rule: full detail only, never the simplified oni-blue-small-* files. One
+# owner-approved exception: the solid comets, for the OS logo in DMS's small spots.
 # Fedora's wide wordmark slots get the square mark at the slot's height (48 px or more).
 set -euo pipefail
 L="$1"   # branding/logo
@@ -27,6 +30,10 @@ for name in oni-blue fedora-logo-icon; do
   svg oni-blue-app-icon.svg /usr/share/icons/hicolor/scalable/apps/$name.svg
 done
 svg oni-blue-comets-black.svg /usr/share/icons/hicolor/symbolic/apps/oni-blue-symbolic.svg
+# The OS logo (os-release LOGO=oni-blue-logo). Apps that show "the system's logo"
+# look it up by this name, so they find ours on their own, with nothing patched.
+svg oni-blue-comets-solid-white.svg /usr/share/icons/hicolor/scalable/apps/oni-blue-logo.svg
+for s in 16 22 24 32 48 64 128 256; do png oni-blue-comets-solid-white.svg $s /usr/share/icons/hicolor/${s}x${s}/apps/oni-blue-logo.png; done
 for s in 16 22 24 32 36 48 96 256; do png oni-blue-app-icon.svg $s /usr/share/icons/hicolor/${s}x${s}/places/start-here.png; done
 svg oni-blue-app-icon.svg /usr/share/icons/hicolor/scalable/apps/start-here.svg
 svg oni-blue-app-icon.svg /usr/share/icons/hicolor/scalable/places/start-here.svg
