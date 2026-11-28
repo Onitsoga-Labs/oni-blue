@@ -323,6 +323,20 @@ in real installs. At the login screen, pick the **Hyprland (uwsm-managed)** sess
 The steps also run on their own: `scripts/build.sh`, `scripts/make-disk.sh`,
 `scripts/run-vm.sh`.
 
+The VM matches your PC: x86 on Intel/AMD, ARM on ARM (for example an Ampere or
+Snapdragon machine). The same scripts work on both.
+
+**Quick check without a disk (Oni Blue DX):** `bcvk`, the bootc project's VM tool,
+boots an image straight from container storage in a few seconds, on x86 and ARM, with
+no disk to build and no password:
+
+```bash
+ujust test-image localhost/oni-blue-check
+```
+
+It opens a terminal inside the running VM. Use it for fast checks of services and
+files. Use `scripts/test-vm.sh` when you want to see the desktop.
+
 ---
 
 ## Repo layout

@@ -68,6 +68,8 @@ waydroid
 # DX: build and test Oni Blue on Oni Blue (scripts/test-vm.sh, run-vm.sh, vm-exec.sh).
 # podman and sudo come with Silverblue; bootc-image-builder runs as a container.
 # The emulator and firmware for this PC's own architecture are added in build.sh.
+# bcvk boots a bootc image straight into a VM (ujust test-image), x86 and ARM
+bcvk
 qemu-img
 qemu-ui-gtk
 qemu-ui-opengl

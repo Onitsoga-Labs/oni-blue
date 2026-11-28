@@ -18,6 +18,10 @@ update:
 install-helium:
     /usr/libexec/oni-blue/helium-setup
 
+# Boot a bootc image in a throwaway VM and open a terminal in it (DX; x86 and ARM)
+test-image image="localhost/oni-blue-check":
+    bcvk ephemeral run-ssh {{image}}
+
 # Free up disk space: old trash, unused app runtimes and container images, old system versions
 clean-system:
     #!/bin/bash

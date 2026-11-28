@@ -190,7 +190,7 @@ command -v nut-scanner upsc starship micro
 test -f /usr/share/fish/vendor_conf.d/oni-blue.fish
 [[ "$(getcap "$(command -v nethogs)")" == *cap_net_raw* ]]
 # DX can build and test Oni Blue itself (scripts/run-vm.sh finds this firmware)
-command -v qemu-img socat podman
+command -v qemu-img socat podman bcvk
 case "$(uname -m)" in
   x86_64)  command -v qemu-system-x86_64; ls /usr/share/edk2/ovmf/OVMF_CODE*.fd ;;
   aarch64) command -v qemu-system-aarch64; ls /usr/share/edk2/aarch64/QEMU_EFI*.fd ;;
