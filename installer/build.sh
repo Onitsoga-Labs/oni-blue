@@ -68,7 +68,7 @@ done
 # load first (programs, their libraries, QML, fonts)
 {
   for b in /usr/bin/Hyprland /usr/bin/quickshell /usr/bin/dms; do
-    readlink -f "$b"; ldd "$b" 2>/dev/null | awk '$3 ~ /^\// {print $3}' | xargs -r readlink -f
+    readlink -f "$b"; { ldd "$b" 2>/dev/null || true; } | awk '$3 ~ /^\// {print $3}' | xargs -r readlink -f
   done
   find /usr/lib64/qt6/qml /usr/lib64/qt6/plugins /usr/share/quickshell/dms /usr/share/oni-blue/installer \
        /usr/share/fonts/rsms-inter-fonts /usr/share/plymouth/themes/oni-blue -type f

@@ -266,7 +266,7 @@ system, not your choices.
 | Helium | A new profile ("Personal") starts in Compact layout with GTK colors (they follow your wallpaper), and doesn't nag to be the default browser (the browser picker is, on purpose) | Change the layout or theme in Helium; updates leave it alone |
 | Default browser | Links go through the browser picker, which asks every time and puts itself back if a browser makes itself the default | Picker settings (gear or `S`): "Never ask" opens your default profile straight away; turn off "Keep the picker as the default browser" to let another browser take over |
 | Window glass | Frosted, terminals included | The DMS button remembers your choice |
-| Hyprland look (blur, opacity, gaps) | Oni Blue defaults in `/usr/share/oni-blue/hypr` | Anything you set in DMS Settings or in `hyprland.lua` wins, because it loads after them |
+| Hyprland look (blur, opacity, gaps) and notices (no update news or donation pop-ups) | Oni Blue defaults in `/usr/share/oni-blue/hypr` | Anything you set in DMS Settings or in `hyprland.lua` wins, because it loads after them |
 | Screen scale | 1x on every screen (Hyprland would guess, often 1.5x on laptops) | Set a scale in DMS Settings → Displays and it wins: DMS saves its own rule after ours |
 | Default apps (images, video, text, archives, folders) | Under Hyprland, images open in Loupe, video and music in Celluloid, text in Text Editor, archives in File Roller, folders in Files (`/usr/share/applications/hyprland-mimeapps.list`). PDFs and web pages go to the browser | Right-click → Open with → "Always use", or `~/.config/mimeapps.list`: yours wins |
 | Wisp (shortcut feedback) | On, at the top, apps only | DMS Settings → Plugins → Wisp. Turning it off sticks |

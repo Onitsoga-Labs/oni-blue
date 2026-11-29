@@ -168,6 +168,8 @@ hl.config({
 -- Night, like the boot splash, for the moment before the wallpaper loads (not grey).
 -- Its own call, so a problem here can't stop the rest of this file.
 pcall(hl.config, { misc = { background_color = "rgb(10,16,32)" } })
+-- No "Hyprland was updated" notice or donation pop-up: Oni Blue updates Hyprland for you
+pcall(hl.config, { ecosystem = { no_update_news = true, no_donation_nag = true } })
 
 -- ── Animations: smooth slide in/out ──
 hl.curve("slideSmooth", { type = "bezier", points = {{0.25, 1.0}, {0.5, 1.0}} })
