@@ -363,6 +363,9 @@ test -s /usr/share/oni-blue/guide/index.html && test -f /usr/share/applications/
 # The dock's launcher (left end of the dock) shows the full mark; its file must exist
 test -s "$(jq -r '.dockConfigs[0].launcherLogoCustomPath' /etc/skel/.config/dms/settings.json)"
 jq -e '.dockConfigs[0].launcherEnabled == true' /etc/skel/.config/dms/settings.json >/dev/null
+# Weather follows your location (GeoClue, which DMS's daemon runs anyway); no default city
+jq -e '.useAutoLocation == true' /etc/skel/.config/dms/settings.json >/dev/null
+jq -e '.weatherLocation == "" and .weatherCoordinates == ""' /etc/skel/.local/state/dms/session.json >/dev/null
 # Fedora's logo files now hold our mark (the SVG title says so)
 grep -q '<title>Oni Blue' /usr/share/fedora-logos/fedora_logo.svg
 grep -q '<title>Oni Blue' /usr/share/icons/hicolor/scalable/places/start-here.svg

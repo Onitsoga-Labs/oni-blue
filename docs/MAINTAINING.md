@@ -336,10 +336,11 @@ restart, and the screen stops updating after you switch to a text console and ba
   keeps it, whatever the settings (upstream `core/internal/geolocation`: GeoClue first,
   ip-api.com only when GeoClue is missing). Night mode and the automatic theme use it.
   No DMS setting stops it. Without the GeoClue demo agent, GeoClue refuses the client,
-  so those two features would lose the location. Weather doesn't use it unless "auto
-  location" is on: it looks up a typed city (DMS's default is "New York, NY") through
-  Open-Meteo. With auto location it asks the daemon, and ip-api.com only if that has
-  no location (`Services/WeatherService.qml`).
+  so those two features would lose the location. Weather uses it too: new accounts
+  start with `useAutoLocation: true` and no city (`weatherLocation: ""` in
+  `~/.local/state/dms/session.json`; DMS's own default is "New York, NY"). With auto
+  location, weather asks the daemon, and ip-api.com only if that has no location
+  (`Services/WeatherService.qml`).
 - Leaner Hyprland setups (reported near 800 MB) turn off blur and shadows, have no
   firewall daemon (ufw only loads rules) and no GeoClue. Those are the same parts as
   above; the rest is a similar stack (one quickshell process, Hyprland, Xwayland).
