@@ -273,6 +273,7 @@ system, not your choices.
 | Oni Color Picker, Emoji, UPS | On. Color: HEX, card at the top for 6 s, 12 recent colors. Emoji: `:` trigger, type and copy. UPS: all notes on, low at 30% | DMS Settings → Plugins. Recent colors and emoji are kept in `~/.local/state/dms/plugins/` |
 | DMS plugin browser | Off: only Oni Blue's plugins | `ujust dms-plugins on` (writes `/etc/dms/cli-policy.json`, which wins over ours) |
 | Boot menu | Hidden on a normal start (Shift or Esc shows it); shown for 10 s after a start that didn't finish, in the Oni Blue look. Copied to `/boot/grub2/oni-blue` when you install | Edit or delete `/boot/grub2/oni-blue/menu.cfg`; updates never rewrite it |
+| Start-up screen | After you log in, the Oni Blue mark turns with "Starting your desktop" until the bar and wallpaper are up (it only appears if that takes more than about half a second). Remembers your first login in `~/.local/state/oni-blue/desktop-started` | `systemctl --user mask oni-startup-screen.service` turns it off; updates leave that alone |
 | Prompt (starship) and shell aliases (fish) | The Oni Blue prompt and aliases, kept current by updates | Make `~/.config/starship.toml` or add to `~/.config/fish/config.fish`, and yours wins |
 
 The one trade-off: when we improve a default you already have a copy of (for example
