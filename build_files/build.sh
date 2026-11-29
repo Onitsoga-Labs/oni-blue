@@ -249,6 +249,9 @@ case "$(uname -m)" in
   aarch64) command -v qemu-system-aarch64; ls /usr/share/edk2/aarch64/QEMU_EFI*.fd ;;
 esac
 ( ! rpm -q gnome-system-monitor )
+# One clipboard history: DMS's own (Super+V). cliphist kept a second copy nothing read.
+( ! rpm -q cliphist )
+( ! grep -q cliphist /etc/skel/.config/hypr/hyprland.lua )
 ( ! rpm -q rygel && ! rpm -q gnome-software && ! rpm -q firefox && ! rpm -q gnome-tour )
 test -f /usr/share/oni-blue/hyprland/applications/oni-blue-shortcuts.desktop
 test -f /etc/skel/.config/hypr/dms/outputs.lua

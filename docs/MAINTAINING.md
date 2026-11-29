@@ -336,18 +336,31 @@ restart, and the screen stops updating after you switch to a text console and ba
   keeps it, whatever the settings (upstream `core/internal/geolocation`: GeoClue first,
   ip-api.com only when GeoClue is missing). Night mode and the automatic theme use it.
   No DMS setting stops it. Without the GeoClue demo agent, GeoClue refuses the client,
-  so those two features would lose the location. Weather doesn't use it: it looks the
-  place up by IP unless "auto location" is on.
+  so those two features would lose the location. Weather doesn't use it unless "auto
+  location" is on: it looks up a typed city (DMS's default is "New York, NY") through
+  Open-Meteo. With auto location it asks the daemon, and ip-api.com only if that has
+  no location (`Services/WeatherService.qml`).
 - Leaner Hyprland setups (reported near 800 MB) turn off blur and shadows, have no
   firewall daemon (ufw only loads rules) and no GeoClue. Those are the same parts as
   above; the rest is a similar stack (one quickshell process, Hyprland, Xwayland).
+  Window blur, shadows and the dock stay on: the owner's choice (2026-11-29), not a
+  place to save RAM.
+- Two programs for one job (checked 2026-11-29, every process and service after
+  login): only clipboard history was doubled. cliphist kept a second copy next to
+  DMS's own (Super+V), and nothing read it; it's gone. The rest each have one job:
+  chronyd (systemd-timesyncd off), NetworkManager, PipeWire, firewalld, one password
+  agent (DMS), one notification daemon (DMS), screenshots and color picking through
+  DMS (grim, slurp and hyprpicker stay as tools, not running). GNOME parts that run
+  do jobs DMS doesn't: the GTK portal (file pickers), gvfs (trash, phones, network
+  shares), accessibility, dconf, and colord (started by the login screen, about 2 MB).
 - The login screen (GDM) exits after login. Its daemon stays, at about 2 MB.
 
 **Cut so far:** tuned (power-profiles-daemon instead), ModemManager, the second
 password agent (hyprpolkitagent: about 40 MB, and it blocked DMS's own prompt), DMS's
 Digital wellbeing for new accounts (`wellbeingEnabled: false`: it logged app use to
 disk every minute), DMS's frame and background blur for new accounts (2026-11-29,
-software drawing: 1232 MB used before, 1166 MB after). Before adding anything that runs at every login, measure it this
+software drawing: 1232 MB used before, 1166 MB after), the second clipboard history
+(cliphist, 2026-11-29). Before adding anything that runs at every login, measure it this
 way. Differences under about 20 MB are within the noise between two boots.
 
 **DMS settings that don't help at idle** (checked in its source): the audio visualizer

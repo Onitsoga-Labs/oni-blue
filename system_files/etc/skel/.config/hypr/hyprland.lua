@@ -36,10 +36,7 @@ require("dms.input")
 
 
 -- DMS itself starts as a systemd user service (dms.service), not from here.
-hl.on("hyprland.start", function()
-    hl.exec_cmd("uwsm app -- wl-paste --type text --watch cliphist store")
-    hl.exec_cmd("uwsm app -- wl-paste --type image --watch cliphist store")
-end)
+-- Clipboard history (Super+V) is DMS's own too, so nothing else watches the clipboard.
 
 -- Keyboard shortcuts live in dms/binds.lua (Windows-style; edit them in
 -- DMS Settings → Keybinds). Super+/ shows them all.
