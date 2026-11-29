@@ -50,6 +50,9 @@ ShellRoot {
     property var tzOff: ({})            // zone -> minutes from UTC, right now
     property double now: Date.now()
     property bool tzOpen: false
+    // Weather on the bar: the person picks ("location", "city" or "off"); no default
+    property string weather: ""
+    property string weatherCity: ""
 
     property string copyState: "idle"   // idle, running, done, failed
     property real copyPct: 0
@@ -125,7 +128,8 @@ ShellRoot {
     readonly property bool userOk: /^[a-z_][a-z0-9_-]{0,31}$/.test(userName)
     readonly property bool hostOk: /^[A-Za-z0-9][A-Za-z0-9-]{0,62}$/.test(hostName)
     readonly property bool passOk: password.length >= 1 && password === password2
-    readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk
+    readonly property bool weatherOk: weather === "location" || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
+    readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk && weatherOk
     function mmss(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }
 
     // Password strength: only a tip. Any password is allowed.
@@ -325,7 +329,8 @@ ShellRoot {
         if (!accountOk) return
         accountFile.setText(JSON.stringify({
             username: userName, fullname: fullName.trim(), password: password,
-            hostname: hostName, timezone: timezone, keymap: keymap
+            hostname: hostName, timezone: timezone, keymap: keymap,
+            weather: weather, weathercity: weather === "city" ? weatherCity.trim() : ""
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
         page = 4
@@ -692,6 +697,31 @@ ShellRoot {
                                     }
                                 }
                             }
+                            Labeled {
+                                Layout.fillWidth: true
+                                label: "Weather on the bar"
+                                hint: root.weather === "location" ? "Follows where you are. Your location goes to Open-Meteo for the forecast and to OpenStreetMap for the place name."
+                                    : root.weather === "city" ? "Only the city's name is looked up, at Open-Meteo."
+                                    : root.weather === "off" ? "No weather. You can turn it on later in Settings → Weather."
+                                    : "Your choice. You can change it later in Settings → Weather."
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+                                    Chip { text: "📍  Use my location"; on: root.weather === "location"; onPicked: root.weather = "location" }
+                                    Chip { text: "🏙  Type a city"; on: root.weather === "city"; onPicked: { root.weather = "city"; cityField.focusIt() } }
+                                    Chip { text: "No weather"; on: root.weather === "off"; onPicked: root.weather = "off" }
+                                    Field {
+                                        id: cityField
+                                        visible: root.weather === "city"
+                                        Layout.fillWidth: true
+                                        text: root.weatherCity
+                                        placeholder: "Your city"
+                                        onEdited: t => root.weatherCity = t
+                                        onAccepted: root.accountOk ? root.install() : focusNext()
+                                    }
+                                    Item { visible: root.weather !== "city"; Layout.fillWidth: true; implicitHeight: 46 }
+                                }
+                            }
                             Item { Layout.fillHeight: true }
                         }
 
@@ -764,6 +794,16 @@ ShellRoot {
                                     Layout.fillWidth: true; elide: Text.ElideRight
                                     text: (root.zoneTime(root.timezone) || "—") + "  ·  " + root.zoneName(root.timezone)
                                     color: root.cream; font.family: root.font; font.pixelSize: 14
+                                }
+                                Item { height: 2 }
+                                Cap { text: "Weather" }
+                                Text {
+                                    Layout.fillWidth: true; elide: Text.ElideRight
+                                    text: root.weather === "location" ? "📍  Where you are"
+                                        : root.weather === "city" ? (root.weatherCity.trim() ? "🏙  " + root.weatherCity.trim() : "Your city")
+                                        : root.weather === "off" ? "Off" : "Not chosen yet"
+                                    color: root.weather === "" || (root.weather === "city" && !root.weatherCity.trim()) ? root.dim : root.cream
+                                    font.family: root.font; font.pixelSize: 14
                                 }
                             }
                         }
@@ -944,7 +984,9 @@ ShellRoot {
             Item { Layout.fillWidth: true }
             Text {
                 visible: root.page === 3 && !root.accountOk
-                text: root.password2 !== "" && !root.passOk ? "The passwords don't match" : ""
+                text: root.password2 !== "" && !root.passOk ? "The passwords don't match"
+                    : (root.fullName.trim() !== "" && root.userOk && root.passOk && root.hostOk && !root.weatherOk)
+                      ? (root.weather === "city" ? "Type your city for the weather" : "Choose how the weather works") : ""
                 color: root.warn; font.family: root.font; font.pixelSize: 14
             }
             Btn {

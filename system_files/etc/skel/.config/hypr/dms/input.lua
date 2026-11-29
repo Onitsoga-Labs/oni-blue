@@ -1,1 +1,1 @@
--- Managed by DMS Settings. Starts empty; DMS writes it.
+-- Managed by DMS Settings (keyboard, mouse and touchpad). Starts empty; DMS writes it.

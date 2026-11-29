@@ -1,1 +1,1 @@
--- Managed by DMS Settings. Starts empty; DMS writes it.
+-- Managed by DMS Settings (animations). Starts empty; DMS writes it.

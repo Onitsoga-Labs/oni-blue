@@ -220,7 +220,8 @@ find "$WP/all" -maxdepth 1 -type f ! -name README.md -exec cp -t "$WP/dark" {} +
 # release we ship. DMS skips it when its own marker (~/.config/dms/.changelog-X.Y)
 # exists. Only the new-user template gets it; later DMS releases still show theirs.
 DMS_LINE="$(rpm -q --qf '%{VERSION}' dms | grep -oE '^[0-9]+\.[0-9]+')"
-touch "/etc/skel/.config/dms/.changelog-$DMS_LINE"
+# (Not empty: no two files in /etc/skel may be the same, see the check further down)
+echo "Oni Blue: new accounts skip DMS $DMS_LINE's What's New" > "/etc/skel/.config/dms/.changelog-$DMS_LINE"
 
 # --- Oni Blue logo instead of Fedora's (files from the icons stage) ----------
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
@@ -255,6 +256,11 @@ esac
 ( ! rpm -q rygel && ! rpm -q gnome-software && ! rpm -q firefox && ! rpm -q gnome-tour )
 test -f /usr/share/oni-blue/hyprland/applications/oni-blue-shortcuts.desktop
 test -f /etc/skel/.config/hypr/dms/outputs.lua
+# No two files in /etc/skel may be the same: the repack (scripts/rechunk.sh) stores identical
+# files once, as hardlinks, and useradd keeps the links. DMS writing one of its Hyprland
+# files then wrote them all, and Hyprland showed config errors.
+dups="$(find /etc/skel -type f -exec sha256sum {} + | sort | uniq -w64 -D)"
+[ -z "$dups" ] || { echo "identical files in /etc/skel (give each its own text):"; echo "$dups"; exit 1; }
 grep -q '^require("dms.outputs")$' /etc/skel/.config/hypr/hyprland.lua
 # Removals must not take the GNOME fallback session with them
 rpm -q gnome-shell gnome-control-center nautilus gdm
@@ -363,8 +369,9 @@ test -s /usr/share/oni-blue/guide/index.html && test -f /usr/share/applications/
 # The dock's launcher (left end of the dock) shows the full mark; its file must exist
 test -s "$(jq -r '.dockConfigs[0].launcherLogoCustomPath' /etc/skel/.config/dms/settings.json)"
 jq -e '.dockConfigs[0].launcherEnabled == true' /etc/skel/.config/dms/settings.json >/dev/null
-# Weather follows your location (GeoClue, which DMS's daemon runs anyway); no default city
-jq -e '.useAutoLocation == true' /etc/skel/.config/dms/settings.json >/dev/null
+# Weather: nothing automatic and no default city. The installer asks (location, a city
+# or none) and writes the answer into the new account.
+jq -e '(.useAutoLocation // false) == false' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.weatherLocation == "" and .weatherCoordinates == ""' /etc/skel/.local/state/dms/session.json >/dev/null
 # Fedora's logo files now hold our mark (the SVG title says so)
 grep -q '<title>Oni Blue' /usr/share/fedora-logos/fedora_logo.svg

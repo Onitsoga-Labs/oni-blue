@@ -151,6 +151,14 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   compare update sizes.
 - If it breaks after an rpm-ostree update, check `rpm-ostree compose
   build-chunked-oci --help` inside the image.
+- Identical files become one file. The repack stores each content once, so identical
+  files come out as hardlinks (most of `/etc` is linked to its `/usr/etc` copy; that's
+  normal). In `/etc/skel` it was a bug: `useradd` keeps the links, so a new account's
+  DMS Hyprland files (`colors.lua`, `outputs.lua` and five more, all the same one-line
+  comment) were one file under eight names, and DMS writing them at once left broken
+  Lua (Hyprland's red "Your config has errors"). Each now has its own first line, and
+  the build fails if two files in `/etc/skel` are the same. Keep it that way for any
+  file a program rewrites in place.
 
 ## Installer ISO
 
@@ -163,6 +171,10 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   `PROGRESS pct done total` (bytes on the new disk against the image size) and
   `ERROR text`. Any failed command stops it with an ERROR naming the command; tool
   output goes to `/run/oni-install/install.log` (bootc's to `bootc.log`).
+- The account page also asks about the weather (use my location / type a city / no
+  weather; no default, Install stays off until one is picked). `finish` writes the
+  answer into the new account's DMS files with jq: `useAutoLocation` or
+  `weatherEnabled` in `settings.json`, the city in `session.json`.
 - The wizard's moving mark (`OniMark.qml`) stacks the boot splash's pieces from
   `/usr/share/plymouth/themes/oni-blue/` (made by `build_files/render-plymouth.py`).
   Rename or reshape a piece there and the splash, the installer and the start-up
@@ -336,11 +348,14 @@ restart, and the screen stops updating after you switch to a text console and ba
   keeps it, whatever the settings (upstream `core/internal/geolocation`: GeoClue first,
   ip-api.com only when GeoClue is missing). Night mode and the automatic theme use it.
   No DMS setting stops it. Without the GeoClue demo agent, GeoClue refuses the client,
-  so those two features would lose the location. Weather uses it too: new accounts
-  start with `useAutoLocation: true` and no city (`weatherLocation: ""` in
-  `~/.local/state/dms/session.json`; DMS's own default is "New York, NY"). With auto
-  location, weather asks the daemon, and ip-api.com only if that has no location
-  (`Services/WeatherService.qml`).
+  so those two features would lose the location. Weather uses it only if the person
+  picks "Use my location" in the installer (`useAutoLocation: true`); otherwise it
+  looks up the city they typed. /etc/skel has no city (`weatherLocation: ""` in
+  `~/.local/state/dms/session.json`; DMS's own default is "New York, NY") and auto
+  location off: the owner's rule is that nothing privacy-related (location, data sent
+  to a service) is on or pre-selected by default; the person chooses.
+  With auto location, weather asks the daemon, and ip-api.com only if that has no
+  location (`Services/WeatherService.qml`).
 - Leaner Hyprland setups (reported near 800 MB) turn off blur and shadows, have no
   firewall daemon (ufw only loads rules) and no GeoClue. Those are the same parts as
   above; the rest is a similar stack (one quickshell process, Hyprland, Xwayland).

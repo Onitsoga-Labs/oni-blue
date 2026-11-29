@@ -263,6 +263,22 @@ cmd_finish() {
         local layout="${keymap%%-*}"
         printf 'hl.config({ input = { kb_layout = "%s" } })\n' "$layout" >> "$d/var/home/$user/.config/hypr/hyprland.lua"
     fi
+    # Weather on the bar, as the person chose in the wizard (seeded once; DMS Settings ->
+    # Weather changes it later). location: follow GeoClue; city: that place; off: no weather.
+    local weather city h="$d/var/home/$user"
+    weather="$(get weather)"; city="$(get weathercity)"
+    [ "$weather" != city ] || [ -n "$city" ] || weather=off
+    setjson() { # file, then jq arguments; keeps the file's owner and mode
+        local f="$1"; shift
+        [ -f "$f" ] || return 0
+        jq "$@" "$f" > "$f.new" && cat "$f.new" > "$f"; rm -f "$f.new"
+    }
+    case "$weather" in
+        location) setjson "$h/.config/dms/settings.json" '.useAutoLocation = true' ;;
+        city) setjson "$h/.local/state/dms/session.json" --arg c "$city" '.weatherLocation = $c | .weatherCoordinates = ""' ;;
+        off) setjson "$h/.config/dms/settings.json" '.weatherEnabled = false' ;;
+    esac
+    echo "weather: ${weather:-not chosen}" >> "$LOG"
     # The live system's own first-boot setup must not run on the installed one
     rm -f "$d/var/lib/gdm/run-initial-setup" 2>/dev/null || true
 
