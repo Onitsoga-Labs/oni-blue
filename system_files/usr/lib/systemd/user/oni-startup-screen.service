@@ -1,0 +1,19 @@
+# The start-up screen: the moving mark and "Starting your desktop" from the moment
+# Hyprland draws until DMS is ready, then it fades away. Starts alongside DMS (it
+# doesn't wait for it, and DMS doesn't wait for it). Hyprland session only.
+[Unit]
+Description=Oni Blue start-up screen
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/qs -p /usr/share/oni-blue/startup/shell.qml
+# It quits by itself; never leave it covering the desktop
+TimeoutStartSec=10
+RuntimeMaxSec=120
+Restart=no
+
+[Install]
+WantedBy=graphical-session.target

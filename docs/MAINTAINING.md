@@ -133,11 +133,15 @@ the original MIT notice next to any code we kept.
   output goes to `/run/oni-install/install.log` (bootc's to `bootc.log`).
 - The wizard's moving mark (`OniMark.qml`) stacks the boot splash's pieces from
   `/usr/share/plymouth/themes/oni-blue/` (made by `build_files/render-plymouth.py`).
-  Rename or reshape a piece there and both the splash and the installer change.
-- Test the wizard's look without building an ISO: copy `shell.qml` and `OniMark.qml`,
-  swap `PanelWindow` for a `FloatingWindow`, and run it in the OS image with
-  `QT_QPA_PLATFORM=offscreen qs -p shell.qml`; `grabToImage` on a full-window item
-  saves each page as a PNG.
+  Rename or reshape a piece there and the splash, the installer and the start-up
+  screen all change. The file lives in `system_files/usr/share/oni-blue/mark/`; the
+  installer and the start-up screen each have a link to it named `OniMark.qml`,
+  because Quickshell only loads QML from the program's own folder ("Module path is
+  outside of the config folder").
+- Test the wizard's look without building an ISO: copy `shell.qml` and `OniMark.qml`
+  (the real file, not the link), swap `PanelWindow` for a `FloatingWindow`, and run it
+  in the OS image with `QT_QPA_PLATFORM=offscreen qs -p shell.qml`; `grabToImage` on a
+  full-window item saves each page as a PNG.
 - Known traps, already handled:
   - The builder's work folder must be on a real disk
     (`-v …/osbuild:/var/cache/image-builder/store`). Overlay-on-overlay fails when it
@@ -171,10 +175,10 @@ the original MIT notice next to any code we kept.
     `TTYVTDisallocate=no`, or getty puts tty1 back in text mode and the login line
     flashes up. Hyprland's background is night until the wallpaper
     loads (`misc.background_color` in `/usr/share/oni-blue/hypr/general.lua`).
-  - `oni-live-preload.service` reads what Hyprland, DMS and the installer load first
-    (about 200 MB, listed in `/usr/share/oni-blue/installer/preload.list` by
-    `installer/build.sh`) while the splash plays, so a slow USB stick opens the
-    installer sooner.
+  - `oni-preload.service` (from the OS image, see First boot and login) reads what
+    Hyprland, DMS and the installer load first while the splash plays, so a slow USB
+    stick opens the installer sooner. `installer/build.sh` adds the installer's files
+    to `/usr/share/oni-blue/preload.list`.
   - The ISO carries the OS under `ghcr.io/onitsoga-labs/oni-blue-dx:stable`, so
     installed systems update from there.
 - The dracut message "installing '/root' to '/root'" is harmless.
@@ -220,6 +224,49 @@ the original MIT notice next to any code we kept.
   when the PC has none. `build.sh` rewrites it to "Oni Blue"; the installer also makes
   the entry itself.
 
+## First boot and login
+
+What shows on screen from the boot splash to the desktop, and what keeps first-boot
+work out of the way. Each piece is there because of a slow laptop with Secure Boot
+(2026-11-28): after logging in, a half-built mark (ring and dots, no comets) stayed
+frozen for about a minute, then Hyprland showed no bar for a long time.
+
+- **No wait for the whole boot.** `uwsm start` waits up to 60 s (then 5 s more) for
+  `graphical.target` before it starts Hyprland. On a first boot Homebrew's unpacking,
+  the man page index and the Flathub apps' wait for the network hold the boot open.
+  `build.sh` adds `-g -1` to the Exec line of Hyprland's
+  `/usr/share/wayland-sessions/hyprland-uwsm.desktop` (the build checks it). When
+  Hyprland's package changes that line, the `sed` stops matching and the build fails:
+  fix the pattern.
+- **The half-built mark.** Plymouth draws its first frames on simpledrm (the
+  firmware's framebuffer) until the real graphics driver loads (Fedora's
+  `UseSimpledrmNoLuks=1`; with disk encryption only after `DeviceTimeout`, 8 s).
+  Intel graphics keep that firmware framebuffer as the console framebuffer and show it
+  whenever no program draws: between the login screen and the desktop, and on logout.
+  It still held the splash's frame from about 1.5 s in. Plymouth's own source says so
+  (`plymouthd-settings.c`, Red Hat bug 2359283). `oni-boot-backdrop.service` paints
+  the splash's last frame (night, whole mark, words; layout as in `oni-blue.script`)
+  into every `/dev/fb*` once Plymouth has quit (`/usr/libexec/oni-blue/boot-backdrop`,
+  Python with GdkPixbuf, about 0.1 s). It never shows while it paints: another program
+  owns the screen then. A VM (virtio-gpu) never kept the old frame, so it never showed
+  there; test the backdrop by stopping GDM (`systemctl stop gdm`) from a text console.
+- **The start-up screen.** `oni-startup-screen.service` (user, Hyprland only) runs
+  `qs -p /usr/share/oni-blue/startup/shell.qml` next to DMS: a night overlay with the
+  mark turning (OniMark `cycle`), "Starting your desktop" (first login: "Setting up
+  your desktop" and a line about apps being added). The mark fades in after 0.6 s, so
+  a quick start shows nothing new. It fades out and quits when `dms.service` is
+  active (DMS is `Type=notify`), failed, or after 90 s. First login = no
+  `~/.local/state/oni-blue/desktop-started` yet (written once). If DMS changes how it
+  signals ready, check that the overlay still leaves on time.
+- **First-boot work runs behind the desktop.** Drop-ins give `brew-setup`,
+  `fedora-atomic-desktop-mandb-update` and `-appstream-cache-refresh` `Nice=15` and
+  idle disk priority. `oni-flatpak-install` already had both.
+- **Preload.** `oni-preload.service` reads `/usr/share/oni-blue/preload.list` (made in
+  `build.sh`: Hyprland, Quickshell, DMS, uwsm, Python, their libraries, Qt's QML and
+  plugins, fonts, our screens; about 200 MB) at low disk priority from early boot, so
+  the desktop opens from memory after the login screen. Add a folder there when
+  something new loads at login.
+
 ## Boot splash (Plymouth)
 
 - `system_files/usr/share/plymouth/themes/oni-blue/oni-blue.script` animates pieces
@@ -230,6 +277,17 @@ the original MIT notice next to any code we kept.
   the caret blinks.
 - When the logo changes, the script's dot positions (`tick_dx`, `tick_dy`) must match
   the new mark. `render-plymouth.py` stops the build if the mark's parts change shape.
+- **Real time, not frames.** Plymouth calls the script's refresh 50 times a second at
+  best; a slow PC drawing a large screen manages fewer, and frame-counted motions ran
+  slower there. The script takes the time from `Plymouth.SetBootProgressFunction`
+  (about 30 updates a second, in every mode) and moves on by at least one frame each
+  refresh, so it skips frames on a slow PC but never freezes, even if that clock pauses.
+- **Shutdown and restart.** `plymouthd --mode=shutdown` is not spared at the end of
+  shutdown (only the boot plymouthd is), so the motion must end before systemd-shutdown
+  kills it. It lasts 1.7 s (`SHUTDOWN_END`) and ends on an empty night screen.
+  `oni-splash-finish.service` runs after `shutdown.target` and waits for whatever is
+  left of it, at most 1 s (`/usr/libexec/oni-blue/splash-finish`, from plymouthd's
+  start time). Change both if the motion's length changes.
 
 ## Welcome guide
 

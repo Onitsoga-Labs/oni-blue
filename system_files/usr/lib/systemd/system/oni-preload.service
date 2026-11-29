@@ -1,0 +1,24 @@
+# Reads what the desktop opens first (Hyprland, DMS, Quickshell, Qt, fonts; about
+# 200 MB, listed in /usr/share/oni-blue/preload.list at build time) into memory while
+# the boot splash and the login screen show. Then the desktop opens from memory
+# instead of in thousands of small reads from a slow or encrypted disk. Read once,
+# in order, at low priority; nothing waits for it.
+[Unit]
+Description=Read the desktop into memory early
+DefaultDependencies=no
+After=local-fs.target
+Before=shutdown.target
+Conflicts=shutdown.target
+ConditionPathExists=/usr/share/oni-blue/preload.list
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/xargs -d \n -a /usr/share/oni-blue/preload.list cat --
+StandardOutput=null
+StandardError=null
+Nice=5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+
+[Install]
+WantedBy=sysinit.target

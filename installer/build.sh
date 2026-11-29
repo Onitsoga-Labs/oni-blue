@@ -64,16 +64,10 @@ for u in oni-helium-setup.service oni-claude-desktop-update.timer oni-housekeepi
   systemctl --global mask "$u" 2>/dev/null || true
 done
 
-# Read early at boot by oni-live-preload.service: what Hyprland, DMS and the installer
-# load first (programs, their libraries, QML, fonts)
-{
-  for b in /usr/bin/Hyprland /usr/bin/quickshell /usr/bin/dms; do
-    readlink -f "$b"; { ldd "$b" 2>/dev/null || true; } | awk '$3 ~ /^\// {print $3}' | xargs -r readlink -f
-  done
-  find /usr/lib64/qt6/qml /usr/lib64/qt6/plugins /usr/share/quickshell/dms /usr/share/oni-blue/installer \
-       /usr/share/fonts/rsms-inter-fonts /usr/share/plymouth/themes/oni-blue -type f
-} | sort -u > /usr/share/oni-blue/installer/preload.list
-systemctl enable oni-live-preload.service
+# The live session reads the installer early too (oni-preload.service, from the OS
+# image, reads this list while the splash plays)
+find /usr/share/oni-blue/installer -type f >> /usr/share/oni-blue/preload.list
+sort -u -o /usr/share/oni-blue/preload.list /usr/share/oni-blue/preload.list
 
 # The OS image this USB installs (image-builder copies it into containers-storage)
 echo "ghcr.io/onitsoga-labs/oni-blue-dx:stable" > /usr/share/oni-blue/installer/payload
@@ -85,8 +79,8 @@ systemctl -q is-enabled getty@tty1.service
 test "$(systemctl is-enabled kmsconvt@tty1.service)" = masked
 command -v mksquashfs xorrisofs implantisomd5 >/dev/null   # ISO tools for image-builder
 test -s /usr/share/oni-blue/installer/shell.qml
-test "$(wc -l < /usr/share/oni-blue/installer/preload.list)" -gt 500
-systemctl -q is-enabled oni-live-preload.service
+grep -q /usr/share/oni-blue/installer/shell.qml /usr/share/oni-blue/preload.list
+systemctl -q is-enabled oni-preload.service
 grep -q retain-splash /usr/lib/systemd/system/plymouth-quit.service.d/oni-live.conf
 ls /usr/lib/dracut/modules.d | grep -q dmsquash-live
 ls /boot/efi/EFI/*/shim*.efi

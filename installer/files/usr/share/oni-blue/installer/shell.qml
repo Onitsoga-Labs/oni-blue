@@ -5,7 +5,8 @@
 // Account (the copy already runs here) -> Installing -> Done.
 // The copy starts the moment the erase is confirmed, so most of it happens while
 // the person types their name and password.
-// The mark moves as in branding/BRAND.md (OniMark.qml): Boot on the welcome screen,
+// The mark moves as in branding/BRAND.md (OniMark.qml, a link to the copy the
+// start-up screen shares in /usr/share/oni-blue/mark): Boot on the welcome screen,
 // Progress while installing, the Spin-up finish when done, Needs attention on errors.
 // Brand colors only: night #0A1020, cream #F3ECE0, Onibi blue #4F8DF5.
 import QtQuick

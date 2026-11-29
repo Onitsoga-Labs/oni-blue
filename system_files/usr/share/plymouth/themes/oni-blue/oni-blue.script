@@ -3,10 +3,14 @@
 #              turn, comets fly out and spin up, then cruise (1.4 s per turn). Then the
 #              mark slides left and ONI BLUE • DX • fades in beside it (the lockup)
 #   Shutdown   boot in reverse: spin down landing "now" on top, comets sink in,
-#              ring retracts, dots fall back in, centre closes
+#              ring retracts, dots fall back in, centre closes. Short (1.7 s), so it
+#              ends before the power goes off; oni-splash-finish.service waits for
+#              the rest (at most 1 s) when a shutdown is faster than that
 #   Password   "needs attention": brake to a stop, dots light, a password box below
 #              (drawn dots and a blinking caret, so typing always shows)
 # Pieces come from build_files/render-plymouth.py, all on one square canvas.
+# Time is real time (the boot progress clock), not frames: on a slow PC that draws
+# fewer frames per second the motions skip frames but keep their length.
 
 # --- Night background (Yoru #0A1020) ---------------------------------------
 Window.SetBackgroundTopColor(0.039, 0.063, 0.125);
@@ -129,6 +133,9 @@ fun place_ring(p) {
 # --- State --------------------------------------------------------------------
 mode = Plymouth.GetMode();
 global.t = 0;            # seconds since the splash started (or since shutdown began)
+global.dt = 1 / FPS;     # seconds since the last frame
+global.clock = -1;       # plymouth's own clock (seconds), from the progress callback
+global.clock0 = -1;      # the clock when this splash started
 global.angle = 0;        # comet rotation, radians, clockwise
 global.speed = 0;        # radians per second
 global.attention = 0;    # 1 while a password or question waits
@@ -136,7 +143,7 @@ global.lit_all = 0;      # tick glow while waiting (0..1)
 CRUISE = 2 * Math.Pi / 1.4;
 STEP = 2 * Math.Pi / 3;  # one comet: landing always ends "now" on top
 
-# Shutdown landing: spin down over 1 s, ending on a multiple of 120 degrees
+# Shutdown landing: spin down over 0.7 s, ending on a multiple of 120 degrees
 global.land_from = 0;
 global.land_dist = 0;
 
@@ -171,15 +178,15 @@ fun boot_frame() {
     if (t < 1.6) { comets_sp.SetOpacity(0); return; }
     up = ease_in((t - 1.6) / 0.8);
     if (global.attention) {
-        global.speed = global.speed - CRUISE / (0.4 * FPS);   # brake to a stop in 0.4 s
+        global.speed = global.speed - CRUISE * global.dt / 0.4;   # brake to a stop in 0.4 s
         if (global.speed < 0) global.speed = 0;
     } else if (t < 2.4) {
         global.speed = CRUISE * up;
     } else if (global.speed < CRUISE) {
-        global.speed = global.speed + CRUISE / (0.6 * FPS);   # ease back to cruise
+        global.speed = global.speed + CRUISE * global.dt / 0.6;   # ease back to cruise
         if (global.speed > CRUISE) global.speed = CRUISE;
     }
-    global.angle = global.angle + global.speed / FPS;
+    global.angle = global.angle + global.speed * global.dt;
 
     # At 2.9 s the mark slides left and the words fade in beside it
     if (SLIDE > 0) {
@@ -194,28 +201,43 @@ fun boot_frame() {
 }
 
 # --- Shutdown and restart --------------------------------------------------------
+# Ends at 1.7 s on a finished frame: an empty night screen.
+SHUTDOWN_END = 1.7;
 fun shutdown_frame() {
     t = global.t;
     if (global.land_dist == 0) {
         # Decide where to land: at least the coasting distance, rounded up to 120 degrees
         global.land_from = global.angle;
-        coast = CRUISE * 1.0 / 3;
+        coast = CRUISE * 0.7 / 3;
         stop = Math.Int((global.angle + coast) / STEP + 0.999) * STEP;
         global.land_dist = stop - global.angle;
         if (global.land_dist <= 0) global.land_dist = STEP;
     }
-    global.angle = global.land_from + global.land_dist * ease_out(t / 1.0);
-    spin_comets(1 - ease_in((t - 0.8) / 0.6) * 0.98);
-    place_ring(1 - ease_in((t - 1.2) / 0.6));
+    global.angle = global.land_from + global.land_dist * ease_out(t / 0.7);
+    spin_comets(1 - ease_in((t - 0.5) / 0.4) * 0.98);
+    place_ring(1 - ease_in((t - 0.75) / 0.4));
     for (i = 0; i < 4; i++) {
-        fall = 1.6 + 0.12 * (3 - i);
-        place_tick(i, 1 - ease_in((t - fall) / 0.4), 0);
+        fall = 1.0 + 0.08 * (3 - i);
+        place_tick(i, 1 - ease_in((t - fall) / 0.3), 0);
     }
-    place_scaled(center_sp, center_img, 1 - ease_in((t - 2.2) / 0.5));
+    place_scaled(center_sp, center_img, 1 - ease_in((t - 1.35) / 0.35));
 }
 
+# Plymouth's clock, about 30 times a second (it runs in every mode)
+fun progress_tick(duration, progress) {
+    if (global.clock0 < 0) global.clock0 = duration - global.t;
+    global.clock = duration;
+}
+Plymouth.SetBootProgressFunction(progress_tick);
+
 fun refresh() {
-    global.t = global.t + 1 / FPS;
+    # One frame on, or more when frames come slower than real time. Never back, and
+    # never stuck: if the clock pauses, frames still move the motion on.
+    nt = global.t + 1 / FPS;
+    if (global.clock0 >= 0 && global.clock - global.clock0 > nt) nt = global.clock - global.clock0;
+    global.dt = nt - global.t;
+    if (global.dt > 0.1) global.dt = 0.1;
+    global.t = nt;
     # The caret blinks while the password box shows (0.5 s on, 0.5 s off)
     if (global.typing) {
         if (Math.Int(global.t * 2) % 2 == 0) caret_sp.SetOpacity(1);

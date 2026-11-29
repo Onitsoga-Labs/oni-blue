@@ -1,0 +1,16 @@
+#!/bin/sh
+# Shutdown and restart: let the splash's Shutdown motion finish before the power goes
+# off (oni-splash-finish.service, at the very end of shutdown). The motion lasts
+# 1.7 s from when plymouthd starts (SHUTDOWN_END in oni-blue.script); usually the
+# shutdown takes longer and this returns at once. Never waits more than 1 s.
+END=1.8   # the motion plus a frame or two to draw its last frame
+pid="$(cat /run/plymouth/pid 2>/dev/null)" || exit 0
+[ -n "$pid" ] && [ -r "/proc/$pid/stat" ] || exit 0
+# Seconds plymouthd has been running: now (uptime) minus its start (clock ticks)
+wait="$(awk -v end="$END" -v hz="$(getconf CLK_TCK)" '
+    NR == FNR { up = $1; next }
+    { sub(/^.*\) /, ""); start = $20 / hz
+      w = end - (up - start); if (w > 1) w = 1; if (w < 0) w = 0; printf "%.2f", w }
+' /proc/uptime "/proc/$pid/stat")"
+[ -n "$wait" ] && [ "$wait" != 0.00 ] && sleep "$wait"
+exit 0
