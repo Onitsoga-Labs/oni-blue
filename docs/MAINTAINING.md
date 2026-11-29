@@ -18,7 +18,10 @@ VM_NOGL=1 scripts/run-vm.sh --iso   # try the installer in a VM
 scripts/check-credits.sh         # every upstream credited in README.md
 ```
 
-Only one build or VM runs at a time on the build machine.
+Only one build or VM runs at a time on the build machine. When two sessions share it,
+give each VM its own socket folder, so keys and screenshots never reach the other VM:
+`VM_SOCKETS=output/<name> VM_HEADLESS=1 VM_NOGL=1 scripts/run-vm.sh --iso`
+(`VM_HEADLESS=1` opens no window; drive it through `<name>/monitor.sock`).
 
 ## DMS (Dux Modular Shell)
 

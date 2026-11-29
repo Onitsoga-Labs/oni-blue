@@ -4,6 +4,9 @@
 #        (output/iso/target.qcow2, kept between runs; delete it to start over).
 #        After the install, the same command boots the installed disk.
 # VM_NOGL=1: plain display without GPU acceleration, so "screendump" works.
+# VM_HEADLESS=1: no window on this PC (drive it through the monitor socket).
+# VM_SOCKETS=<dir>: put the sockets and serial.log there instead of output/, so two
+#   VMs (two sessions) never share a monitor socket.
 # Debug helpers (for troubleshooting a hung boot):
 #   output/serial.log   the boot log (kernel + systemd), written live
 #   output/serial.sock  a text login console into the VM: socat -,raw,echo=0 unix-connect:output/serial.sock
@@ -61,15 +64,18 @@ if [[ -n "${VM_NOGL:-}" ]]; then
   DISPLAY_DEV=("${DISPLAY_DEV[@]/virtio-vga-gl/virtio-vga}")
   DISPLAY_DEV=("${DISPLAY_DEV[@]/virtio-gpu-gl-pci/virtio-gpu-pci}")
 fi
-rm -f output/monitor.sock output/serial.sock
+DISPLAY_OPT="gtk,gl=$GL"
+[[ -n "${VM_HEADLESS:-}" ]] && { [[ $GL == on ]] && DISPLAY_OPT=egl-headless || DISPLAY_OPT=none; }
+SOCK="${VM_SOCKETS:-output}"; mkdir -p "$SOCK"
+rm -f "$SOCK/monitor.sock" "$SOCK/serial.sock"
 
 mkdir -p output/vmshare   # shared folder: scripts/vm-check.sh gets screenshots back through it
 exec "${QEMU[@]}" -smp 6 -m 8G \
   "${FIRMWARE[@]}" \
   -drive "file=$DISK,if=virtio" "${EXTRA[@]}" \
-  "${DISPLAY_DEV[@]}" -display gtk,gl=$GL \
+  "${DISPLAY_DEV[@]}" -display "$DISPLAY_OPT" \
   -nic user,model=virtio-net-pci \
   -virtfs local,path=output/vmshare,mount_tag=oniout,security_model=none \
-  -chardev socket,id=con0,path=output/serial.sock,server=on,wait=off,logfile=output/serial.log \
+  -chardev socket,id=con0,path=$SOCK/serial.sock,server=on,wait=off,logfile=$SOCK/serial.log \
   -serial chardev:con0 \
-  -monitor unix:output/monitor.sock,server,nowait
+  -monitor "unix:$SOCK/monitor.sock,server,nowait"
