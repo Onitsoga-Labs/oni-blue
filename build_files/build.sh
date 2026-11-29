@@ -97,10 +97,14 @@ done
 dnf5 -y swap tuned-ppd power-profiles-daemon
 dnf5 -y remove tuned
 systemctl enable power-profiles-daemon.service
+# Password prompts come from DMS itself (its polkit agent, themed like the shell).
+# No second agent: hyprpolkitagent took the session first, so DMS's prompt never
+# showed, and it cost ~40 MB at every login.
 # Cellular modems are rare on desktops; it starts again if enabled for a modem.
 systemctl disable ModemManager.service
 # Evolution's calendar alarms are GNOME-only; don't autostart them in Hyprland.
-# (The location agent stays: DMS needs it for automatic night mode and weather.)
+# (The location agent stays: DMS's daemon takes the location from GeoClue for night
+# mode and the automatic theme, and GeoClue answers only apps an agent allows.)
 f=/etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop
 sed -i 's/^NotShowIn=GNOME;$/NotShowIn=GNOME;Hyprland;/' "$f"
 grep -q '^NotShowIn=GNOME;Hyprland;$' "$f"
@@ -113,6 +117,16 @@ setcap "cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace+pe" "$(comm
 systemctl enable oni-sensors-detect.service lm_sensors.service
 # One task manager: the DMS system monitor (GNOME System Monitor would be a second one)
 dnf5 -y remove gnome-system-monitor
+
+# --- A smaller image: less to copy at install and to download in updates -----
+# (Removing only hides a base package; scripts/rechunk.sh, run after the build, is what
+# leaves it out of the published image.)
+# Leaf packages from the Silverblue base that nothing here needs (~230 MB): the AWS
+# SDK (only an optional upload target of the sos report tool), GNOME's help pages and
+# GNOME's own wallpapers (dconf and DMS point at ours everywhere).
+for p in python3-boto3 python3-botocore python3-s3transfer gnome-user-docs gnome-backgrounds; do
+  if rpm -q "$p" >/dev/null; then dnf5 -y remove "$p"; fi
+done
 
 # --- App launcher cleanup ----------------------------------------------------
 # Remove apps we replace: Rygel (TV media sharing, unused network service),
@@ -141,7 +155,6 @@ systemctl enable oni-flatpak-tray.service   # tray icons for Flatpak apps
 systemctl enable oni-flatpak-install.service  # desktop apps from Flathub (first boot, then new ones)
 chmod 0755 /usr/libexec/oni-blue/flatpak-install
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
-systemctl --global enable hyprpolkitagent.service  # password prompts in Hyprland (see its drop-in)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
 chmod 0755 /usr/bin/oni-android
@@ -221,7 +234,7 @@ chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
 # --- Smoke checks: fail the build if a key piece is missing -------------
 for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gnome-shell-extension-appindicator \
          dux-files kitty lm_sensors nethogs 7zip unar qdirstat gnome-disk-utility nut-client nut \
-         hyprpolkitagent hyprpicker zenity fuse-libs adw-gtk3-theme fira-code-fonts; do rpm -q "$p"; done
+         hyprpicker zenity fuse-libs adw-gtk3-theme fira-code-fonts; do rpm -q "$p"; done
 for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code'; do test -n "$(fc-list "$f")"; done
 command -v nut-scanner upsc starship micro
 test -f /usr/share/fish/vendor_conf.d/oni-blue.fish
@@ -268,7 +281,8 @@ jq -e '.blurEnabled == true and .floatingWindowTransparency < 1' /etc/skel/.conf
 # No stray git data in what new users get
 ( ! find /etc/skel -name .git | grep -q . )
 test -f /usr/lib/udev/rules.d/90-oni-blue-powercap.rules
-test -L /etc/systemd/user/graphical-session.target.wants/hyprpolkitagent.service
+# One password prompt: DMS's own (a second agent would take the session first)
+( ! rpm -q hyprpolkitagent >/dev/null )
 test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
 # UPS widget stays hidden until a UPS is set up
 jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")][0].enabled == false' \

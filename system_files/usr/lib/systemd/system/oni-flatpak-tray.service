@@ -5,7 +5,9 @@
 # Runs at every boot (it's quick and idempotent) so new installs are covered too.
 [Unit]
 Description=Let Flatpak apps show tray icons in DMS
-After=local-fs.target
+# After Fedora sets up the system Flatpak repo: on the first boot both ran at once, and
+# flatpak failed on the half-made repo ("opendir(objects)")
+After=local-fs.target flatpak-add-fedora-repos.service
 ConditionPathExists=/usr/bin/flatpak
 
 [Service]

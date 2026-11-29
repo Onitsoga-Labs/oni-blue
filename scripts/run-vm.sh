@@ -5,6 +5,7 @@
 #        After the install, the same command boots the installed disk.
 # VM_NOGL=1: plain display without GPU acceleration, so "screendump" works.
 # VM_HEADLESS=1: no window on this PC (drive it through the monitor socket).
+# VM_RES=2560x1600: the screen size the VM reports (default: QEMU's, 1280x800).
 # VM_SOCKETS=<dir>: put the sockets and serial.log there instead of output/, so two
 #   VMs (two sessions) never share a monitor socket.
 # Debug helpers (for troubleshooting a hung boot):
@@ -63,6 +64,9 @@ if [[ -n "${VM_NOGL:-}" ]]; then
   GL=off
   DISPLAY_DEV=("${DISPLAY_DEV[@]/virtio-vga-gl/virtio-vga}")
   DISPLAY_DEV=("${DISPLAY_DEV[@]/virtio-gpu-gl-pci/virtio-gpu-pci}")
+fi
+if [[ -n "${VM_RES:-}" ]]; then
+  DISPLAY_DEV[1]+=",edid=on,xres=${VM_RES%x*},yres=${VM_RES#*x}"
 fi
 DISPLAY_OPT="gtk,gl=$GL"
 [[ -n "${VM_HEADLESS:-}" ]] && { [[ $GL == on ]] && DISPLAY_OPT=egl-headless || DISPLAY_OPT=none; }

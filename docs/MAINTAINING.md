@@ -11,7 +11,7 @@ upstream. Written for whoever updates Oni Blue next, person or agent.
 Useful commands:
 
 ```bash
-scripts/build.sh                 # build localhost/oni-blue-dx:dev
+scripts/build.sh                 # build and repack localhost/oni-blue-dx:dev
 scripts/vm-check.sh              # boot it in a VM and run the self-test
 scripts/make-iso.sh              # live installer ISO -> output/iso/install.iso
 VM_NOGL=1 scripts/run-vm.sh --iso   # try the installer in a VM
@@ -27,6 +27,9 @@ give each VM its own socket folder, so keys and screenshots never reach the othe
 
 **Rule: DMS is never modified.** We change what it reads, never its code
 (`.claude/rules/dms.md`). The build fails if `rpm -V dms` shows a change.
+
+DMS is also the password prompt (its `PolkitService`). Don't add another polkit agent:
+the first one to start takes the session, and DMS's prompt then never shows.
 
 What we do instead:
 
@@ -119,6 +122,35 @@ the original MIT notice next to any code we kept.
   `browser.check_default_browser = false`). Only for new accounts. Helium's own setup tab
   (`helium.completed_onboarding` in Local State) is left for the person to go through.
 - KeePassXC browser link: `NativeMessagingHosts/org.keepassxc.keepassxc_browser.json`.
+
+## Image layers (rechunk)
+
+`scripts/rechunk.sh` repacks the built image with `rpm-ostree compose
+build-chunked-oci`, run from the image itself. CI runs it right after the build, and
+the boot test and publishing use the repacked image. `scripts/build.sh` runs it too
+(about 3 minutes; `ONI_RECHUNK=0` skips it), so local tests match what ships.
+
+- Why: a Containerfile only adds layers. A package that `build.sh` removes stays in
+  Silverblue's layers, hidden, so it is still downloaded, copied at install and kept
+  on disk. Our own build was one 1.4 GB layer that changed every night, so every
+  update downloaded all of it. Repacking writes the image again from its final files,
+  with packages grouped into layers.
+- Result (2026-11-29): 265 layers and 7.63 GB before, 97 layers and 6.58 GB after.
+  The ISO went from 4.63 to 4.06 GB, and the install's copy step from 161 s to 127 s
+  (VM, same disk). File capabilities, setuid bits, SELinux labels and `/var` came
+  through unchanged.
+- Each run removes the previous run's result (tagged `:dev-last-repack`), unless an
+  image built on it still exists.
+- It runs rootless: a privileged container of the image sees your podman storage at
+  its real path. In the image `/home` is a link to `/var/home`, so a home folder is
+  mounted under `/var`, and a `storage.conf` names the real path (the storage database
+  remembers it and refuses another).
+- `--max-layers 96`. Labels (bootc, version) carry over from the built image.
+- Not yet: `--previous-build`, which keeps the layer plan the same between builds so
+  updates download even less. Add it once a repacked `:testing` is published, then
+  compare update sizes.
+- If it breaks after an rpm-ostree update, check `rpm-ostree compose
+  build-chunked-oci --help` inside the image.
 
 ## Installer ISO
 
@@ -266,6 +298,59 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
   plugins, fonts, our screens; about 200 MB) at low disk priority from early boot, so
   the desktop opens from memory after the login screen. Add a folder there when
   something new loads at login.
+
+## Idle memory (RAM)
+
+Goal (README principle 4): little RAM in use right after login with nothing open.
+"Used" means `MemTotal - MemAvailable` (what `free` and DMS show).
+
+**Measure it.** Install from the ISO into a VM, log in, reboot, log in again, wait 3
+minutes, then run `scripts/vm-mem-report.sh` as root inside the VM (README → Testing
+in a virtual machine shows how; it writes back to `output/vmshare/`). It lists used RAM, each process's private memory, cgroups, kernel
+slabs, running services and boot times. Measure after a reboot. Restarting DMS in
+place doesn't give a fair reading: Hyprland keeps about 120 MB more after each DMS
+restart, and the screen stops updating after you switch to a text console and back.
+
+**Where it goes** (2026-11-29, 8 GB VM, 1280x800, after login):
+
+| | Software drawing (`VM_NOGL=1`) | GPU drawing |
+|---|---|---|
+| Used | 1241 MB | 1083 MB |
+| DMS (`qs`), private | 318 MB | 205 MB |
+| Hyprland, private | 123 MB | 75 MB |
+
+- The kernel's share is fixed: about 110 MB of slab, 66 MB `min_free_kbytes` (set by
+  the kernel for large pages) and other reserves count as used.
+- Screen size barely matters: 2560x1600 used 12 MB more than 1280x800 (`VM_RES`).
+- DMS is the biggest part. Its windows load on demand already (LazyLoader). DMS sets
+  its own allocator options (`MALLOC_CONF`), so changing them saved nothing.
+  `QSG_RENDER_LOOP=basic` saved nothing. Turning off our six DMS plugins made no
+  measurable difference.
+- DMS's frame and blur (`frameEnabled`, `blurEnabled`) cost about 48 MB in `qs`.
+- Other always-on parts: firewalld 32 MB, GeoClue 21 MB, Xwayland 17 MB (Hyprland
+  can't start it on demand yet: "TODO: lazy mode" in its `xwayland/Server.cpp`),
+  portals, PipeWire and system services under 10 MB each.
+- GeoClue runs because DMS's daemon (`dms`) opens a GeoClue client at every start and
+  keeps it, whatever the settings (upstream `core/internal/geolocation`: GeoClue first,
+  ip-api.com only when GeoClue is missing). Night mode and the automatic theme use it.
+  No DMS setting stops it. Without the GeoClue demo agent, GeoClue refuses the client,
+  so those two features would lose the location. Weather doesn't use it: it looks the
+  place up by IP unless "auto location" is on.
+- Leaner Hyprland setups (reported near 800 MB) turn off blur and shadows, have no
+  firewall daemon (ufw only loads rules) and no GeoClue. Those are the same parts as
+  above; the rest is a similar stack (one quickshell process, Hyprland, Xwayland).
+- The login screen (GDM) exits after login. Its daemon stays, at about 2 MB.
+
+**Cut so far:** tuned (power-profiles-daemon instead), ModemManager, the second
+password agent (hyprpolkitagent: about 40 MB, and it blocked DMS's own prompt), DMS's
+Digital wellbeing for new accounts (`wellbeingEnabled: false`: it logged app use to
+disk every minute). Before adding anything that runs at every login, measure it this
+way. Differences under about 20 MB are within the noise between two boots.
+
+**DMS settings that don't help at idle** (checked in its source): the audio visualizer
+runs `cava` only while music plays; the CPU and RAM bar widgets poll the daemon every
+3 s but hold almost nothing; wallpapers are decoded at screen size, so a 4K file costs
+no more than a small one.
 
 ## Boot splash (Plymouth)
 

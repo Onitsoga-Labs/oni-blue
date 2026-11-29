@@ -428,7 +428,8 @@ Test login: `oni` / `oni`. This throwaway account lives in a test-only layer tha
 image and real installs never have it. At the login screen, pick the **Hyprland (uwsm-managed)** session.
 
 The steps also run on their own: `scripts/build.sh`, `scripts/make-disk.sh`,
-`scripts/run-vm.sh`.
+`scripts/run-vm.sh`. `scripts/build.sh` also repacks the image into package-sized
+layers, as CI does before publishing (`scripts/rechunk.sh`; `ONI_RECHUNK=0` skips it).
 
 **Check everything at once:** with the VM running and `oni` logged in to Hyprland, run
 `scripts/vm-check.sh`. It runs the image's self-test (a PASS/FAIL list for boot health,
@@ -450,13 +451,28 @@ scripts/make-iso.sh
 scripts/run-vm.sh --iso
 ```
 
-`make-iso.sh` needs no password either. bootc-image-builder needs root, so it runs as
-root inside a throwaway VM of the image (bcvk again). Anaconda's own packages come from
-Fedora's repos. Settings: `disk_config/iso.toml` (no test user: you make your account in
-the installer). The installed system takes its updates from
-`ghcr.io/onitsoga-labs/oni-blue-dx:stable`. Add `VM_NOGL=1` before a `run-vm.sh` command
-if you need QEMU's `screendump` (it doesn't work with GPU acceleration). The ISO lands at `output/iso/install.iso`. The test install goes to
-`output/iso/target.qcow2`; after it, the same `--iso` command boots the installed disk.
+`make-iso.sh` needs no password either. The image builder needs root, so it runs as
+root inside a throwaway VM of the image (bcvk again). The ISO is a live Oni Blue with our
+own install wizard; `make-iso.sh --anaconda` builds Fedora's Anaconda installer instead
+(settings in `disk_config/iso.toml`). Neither has a test user: you make your account in
+the installer. The installed system takes its updates from
+`ghcr.io/onitsoga-labs/oni-blue-dx:stable`. The ISO lands at `output/iso/install.iso`. The
+test install goes to `output/iso/target.qcow2`; after it, the same `--iso` command boots
+the installed disk.
+
+Options for `run-vm.sh`, put before the command:
+
+| Option | What it does |
+|---|---|
+| `VM_NOGL=1` | No GPU acceleration, so QEMU's `screendump` works |
+| `VM_HEADLESS=1` | No window; drive the VM through its monitor socket |
+| `VM_RES=2560x1600` | The screen size the VM reports |
+| `VM_SOCKETS=output/<name>` | Its own monitor and serial sockets, so two VMs never mix up keys |
+
+**Idle memory:** copy `scripts/vm-mem-report.sh` into `output/vmshare/`, then inside an
+installed VM run `sudo mount -t 9p oniout /mnt && sudo bash /mnt/vm-mem-report.sh`. It
+writes a report of used RAM and what uses it back to that folder. See
+docs/MAINTAINING.md → Idle memory.
 
 **Quick check without a disk (Oni Blue DX):** `bcvk`, the bootc project's VM tool,
 boots an image straight from container storage in a few seconds, on x86 and ARM, with
@@ -539,6 +555,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Universal Blue](https://universal-blue.org/) | The image-based way of doing all this, and Homebrew for atomic systems (`ghcr.io/ublue-os/brew`) |
 | [Bluefin](https://projectbluefin.io/) | Building blocks and the example we follow |
 | [bootc](https://github.com/bootc-dev/bootc) and [bcvk](https://github.com/bootc-dev/bcvk) | Bootable containers, and the VM tool our tests use |
+| [rpm-ostree](https://github.com/coreos/rpm-ostree) | Repacks each build into package-sized layers, for smaller installs and updates |
 | [bootc-image-builder](https://github.com/osbuild/bootc-image-builder) and [Anaconda](https://github.com/rhinstaller/anaconda) | Turn the image into the installer ISO (`quay.io/centos-bootc/bootc-image-builder`), and the installer on it |
 
 #### 🪟 Desktop

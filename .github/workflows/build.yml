@@ -64,6 +64,12 @@ jobs:
             --label "org.opencontainers.image.version=$FV.$(date -u +%Y%m%d).$GITHUB_RUN_NUMBER" \
             -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .
 
+      # Repack into package-sized layers: packages we removed from the base really go
+      # (about 1 GB less to install), and an update downloads only the packages that
+      # changed. The boot test below runs on the repacked image.
+      - name: Repack (rechunk)
+        run: scripts/rechunk.sh "localhost/$IMAGE_NAME:${{ matrix.arch }}"
+
       # Boot the new image in a throwaway VM and run its own self-test (x86 runners have KVM)
       - name: Install bcvk
         if: matrix.arch == 'amd64'
