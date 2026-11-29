@@ -326,7 +326,9 @@ restart, and the screen stops updating after you switch to a text console and ba
   its own allocator options (`MALLOC_CONF`), so changing them saved nothing.
   `QSG_RENDER_LOOP=basic` saved nothing. Turning off our six DMS plugins made no
   measurable difference.
-- DMS's frame and blur (`frameEnabled`, `blurEnabled`) cost about 48 MB in `qs`.
+- DMS's screen frame and background blur (`frameEnabled`, `blurEnabled`) cost about
+  48 MB in `qs` and 15 MB in Hyprland, so new accounts start with both off (DMS's own
+  defaults). Window blur is Hyprland's and stays.
 - Other always-on parts: firewalld 32 MB, GeoClue 21 MB, Xwayland 17 MB (Hyprland
   can't start it on demand yet: "TODO: lazy mode" in its `xwayland/Server.cpp`),
   portals, PipeWire and system services under 10 MB each.
@@ -344,7 +346,8 @@ restart, and the screen stops updating after you switch to a text console and ba
 **Cut so far:** tuned (power-profiles-daemon instead), ModemManager, the second
 password agent (hyprpolkitagent: about 40 MB, and it blocked DMS's own prompt), DMS's
 Digital wellbeing for new accounts (`wellbeingEnabled: false`: it logged app use to
-disk every minute). Before adding anything that runs at every login, measure it this
+disk every minute), DMS's frame and background blur for new accounts (2026-11-29,
+software drawing: 1232 MB used before, 1166 MB after). Before adding anything that runs at every login, measure it this
 way. Differences under about 20 MB are within the noise between two boots.
 
 **DMS settings that don't help at idle** (checked in its source): the audio visualizer
