@@ -58,7 +58,7 @@ that size; the filled comets stay crisp.
 | Shutdown / restart animation | Comets land "now" on top, then the mark folds back in | `oni-blue.script` | **Shutdown** motion. Disk passwords use **Needs attention** (brake, dots lit) with a drawn password box: a dot per character and a blinking caret | 🟡 |
 | Firmware logo during boot | PC maker's logo (TianoCore in the VM) | UEFI firmware (BGRT) | ➖ Belongs to the hardware | ➖ |
 | Boot menu (GRUB) entries | "Oni Blue DX (Fedora 45)" text | os-release `PRETTY_NAME` | Done | 🟡 |
-| Boot menu (GRUB) look | Night background, mark, words, blue pill, countdown line | `build_files/render-grub-theme.py` → `/usr/share/oni-blue/grub`; USB via `installer/theme-iso.sh`, installed via `/boot/grub2/oni-blue` | Done, VM-tested on the USB menu | 🟡 |
+| Boot menu (GRUB) look | Night background, mark, words, blue pill, countdown line | `build_files/render-grub-theme.py` → `/usr/share/oni-blue/grub`; USB via `installer/theme-iso.sh`, installed via `/boot/grub2/oni-blue` | Done, VM-tested with and without Secure Boot (with it, installed entries use GRUB's own font) | 🟡 |
 | PC boot entry (firmware menu) | "Oni Blue" | shim's `BOOTX64.CSV` (rewritten in `build.sh`) and the installer's `efibootmgr` | Done | 🟡 |
 
 ## Animations (from BRAND.md "Motion")

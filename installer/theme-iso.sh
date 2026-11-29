@@ -31,10 +31,15 @@ for cfg in "$w/efi.cfg" "$w/bios.cfg"; do
 \\
 # Oni Blue: the menu's look (installer/theme-iso.sh)\\
 set oni_theme=(\$root)/EFI/BOOT/oni-blue\\
+set oni_theme_txt=theme-usb.txt\\
 if [ -f \$oni_theme/theme.cfg ]; then\\
   source \$oni_theme/theme.cfg\\
 fi" "$cfg"
     grep -q 'source $oni_theme/theme.cfg' "$cfg"
+    # The entries' names are pictures in the theme (icons/<class>.png)
+    sed -i -e "s/^menuentry 'Install Oni Blue' --class fedora /menuentry 'Install Oni Blue' --class oni-install --class fedora /" \
+           -e "s/^menuentry 'Install Oni Blue (safe graphics)' --class fedora /menuentry 'Install Oni Blue (safe graphics)' --class oni-safe --class fedora /" "$cfg"
+    grep -q -- '--class oni-install' "$cfg" && grep -q -- '--class oni-safe' "$cfg"
 done
 mcopy -o -i "$w/esp.img" "$w/efi.cfg" ::/EFI/BOOT/grub.cfg
 

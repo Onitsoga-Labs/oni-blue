@@ -165,6 +165,10 @@ hl.config({
     layout = { single_window_aspect_ratio = {16, 9} }
 })
 
+-- Night, like the boot splash, for the moment before the wallpaper loads (not grey).
+-- Its own call, so a problem here can't stop the rest of this file.
+pcall(hl.config, { misc = { background_color = "rgb(10,16,32)" } })
+
 -- ── Animations: smooth slide in/out ──
 hl.curve("slideSmooth", { type = "bezier", points = {{0.25, 1.0}, {0.5, 1.0}} })
 hl.animation({ leaf = "windowsIn", enabled = true, speed = 4, bezier = "slideSmooth", style = "slide bottom" })

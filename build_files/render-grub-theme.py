@@ -5,14 +5,23 @@ Usage: render-grub-theme.py <mark-on-dark.svg> <wordmark-text-centered-on-dark.s
 
 Writes into <out dir> (installed as /usr/share/oni-blue/grub):
   theme.txt          the layout: mark, words, menu, countdown line, key hint
+  theme-usb.txt      the same for the USB stick, whose two entries are pictures
+                     (icons/oni-install.png, icons/oni-safe.png)
   theme.cfg          GRUB script that loads the fonts and turns the theme on;
                      sourced with $oni_theme set to this folder
   background.png     night, with the soft circle of the installer wizard
   mark.png, words.png
   select_*.png       the chosen entry: an Onibi-blue rounded box (9 pieces)
+  hint.png           "↑ ↓ choose · Enter start", as a picture
   *.pf2              Inter, cut down to the characters the menu uses
 The USB stick's menu (installer/theme-iso.sh) and installed systems' menu
-(menu.cfg, beside these files) both use it. Needs rsvg-convert and grub2-mkfont.
+(menu.cfg, beside these files) both use it. Needs rsvg-convert, Inter in
+fontconfig and grub2-mkfont.
+
+Secure Boot: Fedora's GRUB then refuses every font file ("prohibited by secure
+boot policy") but shows pictures. theme.cfg loads the fonts only when GRUB isn't
+locked down ($lockdown), and the parts that must look right are pictures. Entry
+names on installed systems fall back to GRUB's own font there.
 """
 import os
 import struct
@@ -64,6 +73,20 @@ for k, (cx, cy) in quarter.items():
 for k, (w, h) in {"n": (8, r), "s": (8, r), "w": (r, 8), "e": (r, 8), "c": (8, 8)}.items():
     svg_png(f"select_{k}", w, h, f'<rect width="{w}" height="{h}" fill="{BLUE}"/>')
 
+# Text as pictures (rsvg draws it with Inter, found through fontconfig)
+def text_png(name, w, h, text, size, weight, color, anchor="start"):
+    x = w / 2 if anchor == "middle" else 0
+    svg_png(name, w, h, f'<text xml:space="preserve" x="{x}" y="{h / 2}" dominant-baseline="central" text-anchor="{anchor}" '
+                        f'font-family="Inter" font-size="{size}" font-weight="{weight}" fill="{color}">{text}</text>')
+
+
+HINT_W, HINT_H = 520, 24
+text_png("hint", HINT_W, HINT_H, "↑ ↓  choose      ·      Enter  start", 16, 400, MUTED, "middle")
+LABEL_W = MENU_W - 2 * (PAD + 20)
+os.makedirs(os.path.join(out, "icons"), exist_ok=True)
+for cls, label in [("oni-install", "Install Oni Blue"), ("oni-safe", "Install Oni Blue (safe graphics)")]:
+    text_png(f"icons/{cls}", LABEL_W, ITEM_H, label, 22, 500, CREAM)
+
 # --- Fonts: only the characters the menu shows, so each file stays small ------------
 RANGES = ["0x20-0x7E", "0xA0-0x17F", "0x2010-0x2027", "0x2190-0x2193"]
 font_names = {}
@@ -108,7 +131,7 @@ terminal-font: "{font_names['hint']}"
   file = "words.png"
 }}
 + boot_menu {{
-  left = 50%-{MENU_W // 2}
+  left = 50%-{MENU_W // 2 + 2 * (PAD + 20) - PAD}
   top = {menu_top}
   width = {MENU_W}
   height = {menu_h}
@@ -136,35 +159,49 @@ terminal-font: "{font_names['hint']}"
   bg_color = "{TRACK}"
   border_color = "{TRACK}"
 }}
-+ label {{
-  left = 0
++ image {{
+  left = 50%-{HINT_W // 2}
   top = 100%-64
-  width = 100%
-  height = 24
-  align = "center"
-  font = "{font_names['hint']}"
-  color = "{MUTED}"
-  text = "↑ ↓  choose      ·      Enter  start"
+  width = {HINT_W}
+  height = {HINT_H}
+  file = "hint.png"
 }}
 """
 open(os.path.join(out, "theme.txt"), "w").write(theme)
+
+# The USB stick: its entries (classes oni-install and oni-safe, added by theme-iso.sh)
+# show their name as a picture in the icon slot. GRUB still draws the text after it,
+# in the colour behind it, so GRUB's own font never shows when Inter can't load.
+OLD_COLORS = f'  item_color = "{CREAM}"\n  selected_item_color = "{NIGHT}"'
+OLD_ICONS = "  icon_width = 0\n  icon_height = 0"
+assert OLD_COLORS in theme and OLD_ICONS in theme
+usb = (theme.replace(OLD_COLORS, f'  item_color = "{NIGHT}"\n  selected_item_color = "{BLUE}"')
+            .replace(OLD_ICONS, f"  icon_width = {LABEL_W}\n  icon_height = {ITEM_H}"))
+open(os.path.join(out, "theme-usb.txt"), "w").write(usb)
 
 cfg = """# Turn on the Oni Blue boot menu theme. Set $oni_theme to this folder first.
 # Made by build_files/render-grub-theme.py.
 insmod gfxterm
 insmod gfxmenu
 insmod png
-loadfont $oni_theme/item.pf2
-loadfont $oni_theme/chosen.pf2
-loadfont $oni_theme/hint.pf2
+# With Secure Boot GRUB refuses font files, and the errors would cover the menu
+if [ "$lockdown" != "y" ]; then
+  loadfont $oni_theme/item.pf2
+  loadfont $oni_theme/chosen.pf2
+  loadfont $oni_theme/hint.pf2
+fi
 set gfxmode=auto
 terminal_output gfxterm
 # GRUB's own text window: night, not black
 background_color "#0A1020"
-set theme=$oni_theme/theme.txt
+# The USB stick sets oni_theme_txt=theme-usb.txt
+if [ -z "$oni_theme_txt" ]; then
+  set oni_theme_txt=theme.txt
+fi
+set theme=$oni_theme/$oni_theme_txt
 export theme
 """
 open(os.path.join(out, "theme.cfg"), "w").write(cfg)
 
-total = sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out))
-print(f"boot menu theme: {len(os.listdir(out))} files, {total // 1024} KB, fonts {font_names}")
+files = [os.path.join(d, f) for d, _, fs in os.walk(out) for f in fs]
+print(f"boot menu theme: {len(files)} files, {sum(map(os.path.getsize, files)) // 1024} KB, fonts {font_names}")

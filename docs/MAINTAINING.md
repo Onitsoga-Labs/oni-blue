@@ -162,6 +162,14 @@ the original MIT notice next to any code we kept.
     ("CBackend::create() failed"). Starting Hyprland before the splash quits fails
     too (DRM "Permission denied"). Installed systems are fine: they log in at GDM's
     login screen, after the splash.
+  - At the end of the live boot the splash's last frame stays up (`plymouth quit
+    --retain-splash`, a `plymouth-quit.service` drop-in) until Hyprland draws, so no
+    text console shows in between. Hyprland's background is night until the wallpaper
+    loads (`misc.background_color` in `/usr/share/oni-blue/hypr/general.lua`).
+  - `oni-live-preload.service` reads what Hyprland, DMS and the installer load first
+    (about 200 MB, listed in `/usr/share/oni-blue/installer/preload.list` by
+    `installer/build.sh`) while the splash plays, so a slow USB stick opens the
+    installer sooner.
   - The ISO carries the OS under `ghcr.io/onitsoga-labs/oni-blue-dx:stable`, so
     installed systems update from there.
 - The dracut message "installing '/root' to '/root'" is harmless.
@@ -176,6 +184,18 @@ the original MIT notice next to any code we kept.
   words, blue pill for the chosen entry, countdown line, Inter fonts as `.pf2`) into
   `/usr/share/oni-blue/grub`. Fedora's signed GRUB has gfxmenu, png and font built in,
   so it works with Secure Boot.
+- **Secure Boot:** Fedora's GRUB is locked down then (`$lockdown` is `y`) and refuses
+  every font file, even its own ("prohibited by secure boot policy"). Pictures still
+  load. So `theme.cfg` loads the `.pf2` fonts only when not locked down (an error would
+  open GRUB's text box over the menu), the key hint is a picture (`hint.png`), and the
+  USB stick's two entries show their names as pictures: `theme-iso.sh` gives them the
+  classes `oni-install` and `oni-safe`, and `theme-usb.txt` shows `icons/<class>.png` in
+  the icon slot while GRUB's text is drawn in the colour behind it. Installed systems'
+  entries (names vary) use GRUB's own font with Secure Boot on. Test with Fedora's
+  `OVMF_CODE.secboot.fd` (package `edk2-ovmf`): `-machine q35,smm=on -global
+  driver=cfi.pflash01,property=secure,value=on`.
+- GRUB draws the chosen entry's box from the menu's `item_padding` outward, so the menu's
+  `left` is shifted to centre the box, not the menu.
 - GRUB layout traps: a position takes one offset after a percentage (`24%+212`, never
   `24%+200+12`). Every Inter weight calls itself "Inter Regular", so each `.pf2` gets
   its own name (`grub2-mkfont -n "Oni item"`); the theme asks for that name.
