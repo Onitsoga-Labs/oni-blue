@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the Oni Blue boot menu theme (GRUB gfxmenu).
 
-Usage: render-grub-theme.py <mark-on-dark.svg> <wordmark-text-on-dark.svg> <fonts dir> <out dir>
+Usage: render-grub-theme.py <mark-on-dark.svg> <wordmark-text-centered-on-dark.svg> <fonts dir> <out dir>
 
 Writes into <out dir> (installed as /usr/share/oni-blue/grub):
   theme.txt          the layout: mark, words, menu, countdown line, key hint

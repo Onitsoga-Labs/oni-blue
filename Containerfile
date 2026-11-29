@@ -19,12 +19,13 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS icons
 COPY branding/logo /logo
 COPY branding/wordmark/oni-blue-wordmark-dx-text-on-dark.svg /wordmark.svg
+COPY branding/wordmark/oni-blue-wordmark-dx-text-centered-on-dark.svg /wordmark-centered.svg
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache/libdnf5 \
     /ctx/render-icons.sh /logo /out && \
     dnf5 -y install python3 grub2-tools-extra rsms-inter-fonts >/dev/null && \
     python3 /ctx/render-plymouth.py /logo/oni-blue-mark-on-dark.svg /out/usr/share/plymouth/themes/oni-blue /wordmark.svg && \
-    python3 /ctx/render-grub-theme.py /logo/oni-blue-mark-on-dark.svg /wordmark.svg /usr/share/fonts/rsms-inter-fonts /out/usr/share/oni-blue/grub
+    python3 /ctx/render-grub-theme.py /logo/oni-blue-mark-on-dark.svg /wordmark-centered.svg /usr/share/fonts/rsms-inter-fonts /out/usr/share/oni-blue/grub
 
 FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}
 

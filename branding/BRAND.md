@@ -188,6 +188,11 @@ The desktop's colors come from the wallpaper through DankMaterialShell, and that
 
 The wordmark is **ONI BLUE** in Outfit 800, all caps, with the edition between two dots underneath: **• DX •**. This follows the Onitsoga badge's name-and-tag layout.
 
+How the tag lines up depends on where the words sit (owner's rule, 2026-11-28):
+
+- **Beside the mark** (horizontal lockup, boot splash): **• DX •** starts flush left under ONI BLUE.
+- **Under the mark** (boot menu, welcome guide, any stacked layout): **• DX •** is centered under ONI BLUE, on the mark's axis. Use `wordmark/oni-blue-wordmark-dx-text-centered-on-dark.svg`.
+
 ---
 
 ## Motion

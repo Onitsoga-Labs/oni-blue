@@ -12,7 +12,9 @@ Writes to branding/wordmark/:
   oni-blue-wordmark[-dx]-white.svg     one-color knockout, white
   oni-blue-wordmark[-dx]-black.svg     one-color knockout, black
   oni-blue-wordmark[-dx]-navy.svg      one-color knockout, dark blue
-  oni-blue-wordmark-dx-text-on-dark.svg  words only, for the boot splash
+  oni-blue-wordmark-dx-text-on-dark.svg  words only, for the boot splash (beside the mark)
+  oni-blue-wordmark-dx-text-centered-on-dark.svg  words only, "• DX •" centered
+                                       under ONI BLUE, for anywhere the words sit under the mark
   oni-blue-social-preview.svg          GitHub social preview, 1280 x 640
 
 Needs fontTools (pip install fonttools). Fonts are OFL: Outfit, Plus Jakarta Sans.
@@ -140,6 +142,23 @@ def main():
     open(os.path.join(OUT, 'oni-blue-wordmark-dx-text-on-dark.svg'), 'w').write(
         svg(w - H - GAP, h, body, title='Oni Blue DX'))
     print('oni-blue-wordmark-dx-text-on-dark.svg')
+
+    # Words only, stacked and centered: for places that put the words under the mark
+    # (boot menu, welcome guide). Same height as above; both lines centered on one axis.
+    na, nd = metrics(OUTFIT, NAME_SIZE)
+    ta, td = metrics(JAKARTA, TAG_SIZE)
+    tag_top = NAME_SIZE + TAG_GAP * TAG_SIZE
+    top = (H - (tag_top + TAG_SIZE)) / 2
+    name_base = top + (NAME_SIZE - (na + nd)) / 2 + na
+    tag_base = top + tag_top + (TAG_SIZE - (ta + td)) / 2 + ta
+    _, nw = text_paths(OUTFIT, [('ONI ', CREAM), ('BLUE', FIRE)], NAME_SIZE, NAME_TRACK, 0, 0)
+    _, tw = text_paths(JAKARTA, [('• DX •', MIST)], TAG_SIZE, TAG_TRACK, 0, 0)
+    w = max(nw, tw)
+    name, _ = text_paths(OUTFIT, [('ONI ', CREAM), ('BLUE', FIRE)], NAME_SIZE, NAME_TRACK, (w - nw) / 2, name_base)
+    tag, _ = text_paths(JAKARTA, [('• DX •', MIST)], TAG_SIZE, TAG_TRACK, (w - tw) / 2, tag_base)
+    open(os.path.join(OUT, 'oni-blue-wordmark-dx-text-centered-on-dark.svg'), 'w').write(
+        svg(w, H, name + tag, title='Oni Blue DX'))
+    print('oni-blue-wordmark-dx-text-centered-on-dark.svg', f'{w:.0f}x{H:.0f}')
 
     # GitHub social preview: D2 on night, with the one-line pitch under it
     W, Hs = 1280, 640
