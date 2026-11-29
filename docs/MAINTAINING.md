@@ -164,7 +164,9 @@ the original MIT notice next to any code we kept.
     login screen, after the splash.
   - At the end of the live boot the splash's last frame stays up (`plymouth quit
     --retain-splash`, a `plymouth-quit.service` drop-in) until Hyprland draws, so no
-    text console shows in between. Hyprland's background is night until the wallpaper
+    text console shows in between. The `getty@tty1` drop-in sets `TTYReset=no` and
+    `TTYVTDisallocate=no`, or getty puts tty1 back in text mode and the login line
+    flashes up. Hyprland's background is night until the wallpaper
     loads (`misc.background_color` in `/usr/share/oni-blue/hypr/general.lua`).
   - `oni-live-preload.service` reads what Hyprland, DMS and the installer load first
     (about 200 MB, listed in `/usr/share/oni-blue/installer/preload.list` by
