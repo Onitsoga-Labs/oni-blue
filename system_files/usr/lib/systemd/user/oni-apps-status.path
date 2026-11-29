@@ -1,0 +1,12 @@
+# Watches the first-boot app download (written by flatpak-install, as root)
+[Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
+Description=Watch the app downloads
+
+[Path]
+PathChanged=/run/oni-blue/apps
+Unit=oni-apps-status.service
+
+[Install]
+WantedBy=graphical-session.target

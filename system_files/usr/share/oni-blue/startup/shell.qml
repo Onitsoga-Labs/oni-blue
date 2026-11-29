@@ -21,7 +21,14 @@ ShellRoot {
     property bool ready: false
     // First login on this account: DMS builds its caches, apps are set up
     property bool firstLogin: false
+    // The live USB: what starts is the installer, not a desktop of your own
+    property bool live: false
 
+    Process {
+        command: ["test", "-e", "/usr/libexec/oni-blue/oni-install"]
+        running: true
+        onExited: code => root.live = code === 0
+    }
     Process {
         // (The live USB is never a first login: nothing is set up there)
         command: ["sh", "-c", "test -e /usr/libexec/oni-blue/oni-install || test -e \"${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue/desktop-started\""]
@@ -101,7 +108,8 @@ ShellRoot {
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: root.firstLogin ? "Setting up your desktop" : "Starting your desktop"
+                        text: root.live ? "Getting the installer ready"
+                              : root.firstLogin ? "Setting up your desktop" : "Starting your desktop"
                         color: root.cream
                         font { family: "Inter"; pixelSize: 22; weight: Font.Medium }
                     }

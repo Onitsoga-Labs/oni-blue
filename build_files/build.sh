@@ -168,12 +168,15 @@ done
 # --- Services --------------------------------------------------------------
 systemctl enable oni-flatpak-tray.service   # tray icons for Flatpak apps
 systemctl enable oni-flatpak-install.service  # desktop apps from Flathub (first boot, then new ones)
-chmod 0755 /usr/libexec/oni-blue/flatpak-install
+systemctl --global enable oni-apps-status.service oni-apps-status.path  # a notice while they download
+chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
 chmod 0755 /usr/bin/oni-android
 systemctl disable waydroid-container.service 2>/dev/null || true   # off until Android is chosen
+systemctl enable oni-android-setup.service       # first boot: Android, only if the installer's Android screen asked
+systemctl --global enable oni-android-apps.path  # then, in that session: start it, add the app stores (once)
 systemctl enable oni-flatpak-update.timer          # Flathub apps update daily on their own
 
 # --- Self-protection (README section 7) ----------------------------------------
@@ -192,7 +195,8 @@ systemctl --global enable oni-browser-default.path # links always go through the
 
 # --- Homebrew and Helium (apps update without a restart) ------------------------
 systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
-systemctl --global enable oni-helium-setup.service  # first login: Helium from Homebrew, set as default browser
+systemctl --global enable oni-browser-setup.service  # first login: the browsers picked in the installer (else Helium), links via the picker
+systemctl --global enable oni-thorium-update.timer   # daily Thorium update, only once installed (it can't update itself)
 systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
 
 # --- First boot and login: the screen always shows something ---------------------
@@ -287,6 +291,9 @@ esac
 ( ! grep -q cliphist /etc/skel/.config/hypr/hyprland.lua )
 ( ! rpm -q rygel && ! rpm -q gnome-software && ! rpm -q firefox && ! rpm -q gnome-tour )
 test -f /usr/share/oni-blue/hyprland/applications/oni-blue-shortcuts.desktop
+# Our menu entries never run `dms` directly: DMS's process list would name DMS after them
+test -x /usr/libexec/oni-blue/keyboard-help
+( ! grep -rlq '^Exec=dms ' /usr/share/oni-blue/hyprland/applications/ )
 test -f /etc/skel/.config/hypr/dms/outputs.lua
 # No two files in /etc/skel may be the same: the repack (scripts/rechunk.sh) stores identical
 # files once, as hardlinks, and useradd keeps the links. DMS writing one of its Hyprland
@@ -305,6 +312,9 @@ grep -q '^NoDisplay=true' /usr/share/applications/rofi.desktop
 test -f /etc/xdg/uwsm/env-hyprland
 rpm -q waydroid
 test -x /usr/bin/oni-android || { echo "FAIL: oni-android not executable"; exit 1; }
+bash -n /usr/bin/oni-android
+test -f /usr/lib/systemd/system/oni-android-setup.service && test -f /usr/lib/systemd/user/oni-android-apps.path && test -f /usr/lib/systemd/user/oni-android-apps.service
+grep -q '^setup-android' /usr/share/oni-blue/just/oni-blue.just   # the docs name it
 wd_state="$(systemctl is-enabled waydroid-container.service 2>/dev/null || true)"
 echo "waydroid-container: ${wd_state:-unknown}"
 [ "$wd_state" != enabled ] || { echo "FAIL: Android must stay off until chosen"; exit 1; }
@@ -330,11 +340,32 @@ jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")][0].enab
   /etc/skel/.config/dms/settings.json
 test -f /etc/xdg/quickshell/dms-plugins/oniUps/plugin.json
 test -x /usr/libexec/oni-blue/flatpak-install
+test -x /usr/libexec/oni-blue/apps-status && sh -n /usr/libexec/oni-blue/apps-status
+test -f /usr/lib/systemd/user/oni-apps-status.service && test -f /usr/lib/systemd/user/oni-apps-status.path
+# Our user services skip the login screen: GDM's greeter user (group gdm) runs user units too
+for u in /usr/lib/systemd/user/oni-*; do
+  grep -q '^\[Install\]' "$u" && { grep -q '^ConditionGroup=!gdm$' "$u" || { echo "$u: add ConditionGroup=!gdm"; exit 1; }; }
+done
 # Homebrew and the default browser
 test -s /usr/share/homebrew.tar.zst
 test -L /etc/systemd/system/multi-user.target.wants/brew-setup.service
 test -L /etc/systemd/system/timers.target.wants/brew-upgrade.timer
-test -L /etc/systemd/user/graphical-session.target.wants/oni-helium-setup.service
+test -L /etc/systemd/user/graphical-session.target.wants/oni-browser-setup.service
+test -L /etc/systemd/user/timers.target.wants/oni-thorium-update.timer
+# The installer's Browser screen and first login read one list: every entry complete,
+# Flathub ones by app id, ids the browser picker knows
+jq -e 'length >= 2 and all(.[]; (.id | test("^[a-z0-9_-]+$")) and .name and .text and .source
+       and (.how | IN("homebrew", "flathub", "github")) and .app) and any(.[]; .pick)' /usr/share/oni-blue/browsers.json >/dev/null
+# Bazaar adds and removes the Flathub ones. Every other browser's card names the ujust
+# command that removes it, and that command exists (owner, 2026-11-29)
+jq -e 'all(.[]; .how == "flathub" or (.remove // "" | test("^ujust [a-z0-9-]+$")))' /usr/share/oni-blue/browsers.json >/dev/null
+# Each Flathub browser carries Bazaar's rating and Flathub's verified flag for its card
+# (scripts/check-browsers.py --write refreshes them)
+jq -e 'all(.[]; .how != "flathub" or ((.bazaar | IN("Safe", "Low Risk", "Medium Risk", "High Risk")) and (.verified | type == "boolean")))' /usr/share/oni-blue/browsers.json >/dev/null
+for r in $(jq -r '.[] | .remove // empty | sub("^ujust "; "")' /usr/share/oni-blue/browsers.json); do
+  grep -q "^$r:" /usr/share/oni-blue/just/oni-blue.just
+done
+for x in browser-setup thorium-setup wait-online helium-setup flatpak-install; do test -x "/usr/libexec/oni-blue/$x"; bash -n "/usr/libexec/oni-blue/$x"; done
 # Tailscale is an add-on: its unit ships unused, never enabled in the image
 test -f /usr/share/oni-blue/tailscale/tailscaled.container && ! test -e /etc/containers/systemd/tailscaled.container
 ( ! rpm -q tailscale )
@@ -367,6 +398,19 @@ test ! -e /etc/dms/cli-policy.json   # the user's override; never shipped
 test -f /etc/xdg/quickshell/dms-plugins/oniEmoji/plugin.json
 test -s /usr/share/unicode/emoji/emoji-test.txt && command -v wtype
 grep -q 'spotlight toggleQuery' /etc/skel/.config/hypr/dms/binds.lua
+# Touchpad gestures: the Gestures plugin (on for new accounts) and gestures.lua, which
+# reads its choices; three fingers up opens the overview by default. None are left in
+# the seeded binds file, where they'd be skipped anyway.
+test -f /etc/xdg/quickshell/dms-plugins/oniGestures/plugin.json
+test -f /etc/xdg/quickshell/dms-plugins/oniGestures/GesturesSettings.qml
+jq -e '.oniGestures.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
+grep -q 'swipe3up = "overview"' /usr/share/oni-blue/hypr/gestures.lua
+grep -q 'oni-blue/hypr/gestures.lua' /usr/share/oni-blue/hypr/general.lua
+( ! grep -q '^hl.gesture' /etc/skel/.config/hypr/dms/binds.lua )
+jq -e '.touchpadNaturalScroll == true and .touchpadClickMethod == "clickfinger"' /etc/skel/.config/dms/settings.json >/dev/null
+jq -e '.launcherStyle == "full"' /etc/skel/.config/dms/settings.json >/dev/null
+# Frosted glass on the bar and DMS panels (owner, 2026-11-29); the screen frame stays off
+jq -e '.blurEnabled == true and .frameEnabled == false' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.oniEmoji.enabled == true' /etc/skel/.config/dms/plugin_settings.json
 # Wisp (shortcut feedback): a system DMS plugin, on for new accounts
 test -f /etc/xdg/quickshell/dms-plugins/wisp/plugin.json
@@ -397,10 +441,16 @@ test -s /usr/share/backgrounds/oni-blue/light/oni-blue-procession-light.png
 for p in $(jq -r '.wallpaperPath, .wallpaperPathDark, .wallpaperPathLight' /etc/skel/.local/state/dms/session.json); do test -s "$p"; done
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue.svg
 test -s /usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png
-test -s /usr/share/oni-blue/guide/index.html && test -f /usr/share/applications/oni-blue-welcome.desktop   # Welcome guide
+# Welcome guide: its own window (WebKitGTK), so it opens before any browser is installed
+test -s /usr/share/oni-blue/guide/index.html && test -f /usr/share/applications/com.onitsoga.OniBlue.Welcome.desktop
+test ! -e /usr/share/applications/oni-blue-welcome.desktop
+/usr/libexec/oni-blue/welcome --check
+( ! grep -q xdg-open /usr/share/applications/com.onitsoga.OniBlue.Welcome.desktop )
 # The dock's launcher (left end of the dock) shows the full mark; its file must exist
 test -s "$(jq -r '.dockConfigs[0].launcherLogoCustomPath' /etc/skel/.config/dms/settings.json)"
 jq -e '.dockConfigs[0].launcherEnabled == true' /etc/skel/.config/dms/settings.json >/dev/null
+# Dock look (owner, 2026-11-29): primary-colored 2 px border, no magnification
+jq -e '.dockConfigs[0] | .borderEnabled == true and .borderColor == "primary" and .borderThickness == 2 and .magnification == false' /etc/skel/.config/dms/settings.json >/dev/null
 # Weather: nothing automatic and no default city. The installer asks (location, a city
 # or none) and writes the answer into the new account.
 jq -e '(.useAutoLocation // false) == false' /etc/skel/.config/dms/settings.json >/dev/null

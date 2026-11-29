@@ -2,6 +2,8 @@
 # Hyprland draws until DMS is ready, then it fades away. Starts alongside DMS (it
 # doesn't wait for it, and DMS doesn't wait for it). Hyprland session only.
 [Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
 Description=Oni Blue start-up screen
 PartOf=graphical-session.target
 After=graphical-session.target

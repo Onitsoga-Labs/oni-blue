@@ -1,4 +1,6 @@
 [Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
 Description=Check for Claude Desktop updates every day
 
 [Timer]

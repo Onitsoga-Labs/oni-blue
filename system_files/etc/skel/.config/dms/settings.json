@@ -3,7 +3,7 @@
   "currentThemeCategory": "dynamic",
   "matugenSpec": "dms",
   "motionEffect": 2,
-  "blurEnabled": false,
+  "blurEnabled": true,
   "controlCenterWidgets": [
     {
       "id": "user",
@@ -106,7 +106,9 @@
     "apps": "tile"
   },
   "launcherUseOverlayLayer": true,
-  "launcherStyle": "spotlight",
+  "launcherStyle": "full",
+  "touchpadNaturalScroll": true,
+  "touchpadClickMethod": "clickfinger",
   "cursorSettings": {
     "theme": "System Default",
     "size": 24,
@@ -356,10 +358,10 @@
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
-      "borderEnabled": false,
-      "borderColor": "surfaceText",
+      "borderEnabled": true,
+      "borderColor": "primary",
       "borderOpacity": 1,
-      "borderThickness": 1,
+      "borderThickness": 2,
       "launcherEnabled": true,
       "launcherLogoMode": "custom",
       "launcherLogoCustomPath": "/usr/share/oni-blue/logo/oni-blue-mark-white.svg",
@@ -373,7 +375,7 @@
       "showTrash": false,
       "trashFileManager": "default",
       "trashCustomCommand": "",
-      "magnification": true,
+      "magnification": false,
       "magnificationScale": 140,
       "magnificationProfile": "parabolic",
       "magnificationExpand": true,

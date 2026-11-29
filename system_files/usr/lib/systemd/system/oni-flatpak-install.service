@@ -1,6 +1,7 @@
-# Installs Oni Blue's desktop apps from Flathub (Steam, Celluloid...).
-# Runs at every boot but only installs apps it hasn't offered before, so it's quick.
-# Retries every 5 minutes if there's no internet yet.
+# Installs Oni Blue's desktop apps from Flathub (Bazaar, Celluloid...) and the Flathub
+# browsers picked in the installer. Runs at every boot but only installs apps it hasn't
+# offered before, so it's quick. Without internet it waits and starts once connected;
+# a failed download is tried again 5 minutes later.
 [Unit]
 Description=Install Oni Blue apps from Flathub
 Wants=network-online.target

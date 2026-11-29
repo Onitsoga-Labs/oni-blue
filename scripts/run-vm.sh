@@ -6,6 +6,7 @@
 # VM_NOGL=1: plain display without GPU acceleration, so "screendump" works.
 # VM_HEADLESS=1: no window on this PC (drive it through the monitor socket).
 # VM_RES=2560x1600: the screen size the VM reports (default: QEMU's, 1280x800).
+# VM_NONET=1: no network card, like a laptop with no Wi-Fi set up (offline paths).
 # VM_SOCKETS=<dir>: put the sockets and serial.log there instead of output/, so two
 #   VMs (two sessions) never share a monitor socket.
 # Debug helpers (for troubleshooting a hung boot):
@@ -73,12 +74,13 @@ DISPLAY_OPT="gtk,gl=$GL"
 SOCK="${VM_SOCKETS:-output}"; mkdir -p "$SOCK"
 rm -f "$SOCK/monitor.sock" "$SOCK/serial.sock"
 
+NIC="-nic user,model=virtio-net-pci"; [[ -n "${VM_NONET:-}" ]] && NIC="-nic none"
 mkdir -p output/vmshare   # shared folder: scripts/vm-check.sh gets screenshots back through it
 exec "${QEMU[@]}" -smp 6 -m 8G \
   "${FIRMWARE[@]}" \
   -drive "file=$DISK,if=virtio" "${EXTRA[@]}" \
   "${DISPLAY_DEV[@]}" -display "$DISPLAY_OPT" \
-  -nic user,model=virtio-net-pci \
+  $NIC \
   -virtfs local,path=output/vmshare,mount_tag=oniout,security_model=none \
   -chardev socket,id=con0,path=$SOCK/serial.sock,server=on,wait=off,logfile=$SOCK/serial.log \
   -serial chardev:con0 \

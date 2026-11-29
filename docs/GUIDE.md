@@ -5,8 +5,8 @@ the pieces are, what works differently, and where to find things.
 
 **In 30 seconds:**
 
-- Press and release `Super` (the Windows key, or `⌘` on a Mac keyboard) to open apps.
-- Press `Super+/` to see every keyboard shortcut.
+- Click the Oni Blue logo in the dock to open your apps, or tap `Super` (the Windows key, or `⌘` on a Mac keyboard).
+- Shortcuts are optional. Everything works with a mouse, touchpad or touch screen: the dock, the bar's menus, Settings and the title bar buttons. When you want to go faster, `Super+/` lists every shortcut.
 - Get apps from **Bazaar**, the app store. They update on their own.
 - The system updates itself at night and switches over on your next restart.
 - If an update ever goes wrong, pick the previous version in the boot menu (hold Shift while the PC starts to see it). If it can't start properly, your PC goes back by itself. Your files are never touched.
@@ -38,14 +38,17 @@ They split the screen, so everything you opened stays visible.
 - Open a second window and the screen splits in two. Open a third and one half splits again.
 - `Super+J` flips the split from side-by-side to top-and-bottom.
 - Want a normal floating window? Press `Super+Shift+F`. Press it again to put it back.
-- Move a window with the mouse: hold `Super` and drag it. Resize it with `Super` and the right mouse button.
+- Move a window with the mouse: drag it by its title bar. Drop it on another window and it
+  takes the side nearest your pointer: left, right, top or bottom. You can also hold `Super`
+  and drag anywhere in a window. Resize with `Super` and the right mouse button, or drag the
+  edge between two windows.
 - `Super+Left` / `Super+Right` snap a window to one side, and `Super+Up` maximizes it, like on Windows.
 - Dialogs and small pop-ups float on their own.
 
 ### Title bars appear only where they're needed
 
 Many apps draw their own title bar with their own buttons, so Oni Blue adds no second one.
-Windows without one get a slim bar with close and maximize buttons. That's **Auto**, the
+Windows without one get a slim bar with buttons to float, maximize or close them. That's **Auto**, the
 default. You can set any app to **On** or **Off** instead in **DMS Settings → Title bars**.
 
 ### Colors follow your wallpaper
@@ -81,10 +84,38 @@ Oni Blue is *image-based* (also called *atomic* or *immutable*):
 |---|---|
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
-| Android apps | Optional. Oni Blue can set up Android support (Waydroid) for you |
+| Android apps | Optional. The installer asks (Not now, without Google, or Google Play), and `ujust setup-android` changes it later |
 | Command-line and developer tools | **Homebrew**: `brew install <name>`. Or a *toolbox* container (`toolbox create`, then `toolbox enter`) |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
+
+### Already on your computer
+
+Apps marked *Flathub* download the first time you're online. A notice says when they're
+waiting for the internet, downloading, and ready. If you remove one, it stays removed.
+
+| App | What it's for | |
+|---|---|---|
+| **Bazaar** | The app store. Search for an app, install it, and it updates by itself | Flathub |
+| **Warehouse** | Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source | Flathub |
+| **Flatseal** | See and change what each app may use: your files, camera, microphone, the internet | Flathub |
+| **Gear Lever** | For apps that come as an AppImage. Adds them to the launcher and keeps them updated | Flathub |
+| **Files** | Your files and folders. Drives and USB sticks show up here too | Built in |
+| **Text Editor** | Notes and plain text files | Flathub |
+| **Calculator** | Sums, plus a scientific mode and unit conversion | Flathub |
+| **Image Viewer** | Opens photos and pictures | Flathub |
+| **Celluloid** | Plays videos and music, in nearly any format | Flathub |
+| **File Roller** | Opens and makes archives: zip, 7z, tar, and opens rar too | Flathub |
+| **KeePassXC** | A password manager. Your passwords stay in one locked file on this computer | Built in |
+| **Ghostty** (and kitty) | The terminal, for typed commands | Built in |
+| **Disk Usage Analyzer** | A picture of what fills your disk | Flathub |
+| **QDirStat** | The same in detail: find the biggest files and folders | Built in |
+| **Disks** | Format a drive, check its health, or make a disk image | Built in |
+| **Impression** | Writes an installer (.iso file) to a USB stick | Flathub |
+| Archive tools | `7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd` in the terminal | Built in |
+
+Missing one of the Flathub apps after you connected? Run
+`sudo systemctl restart oni-flatpak-install.service` to try the download again now.
 
 ---
 

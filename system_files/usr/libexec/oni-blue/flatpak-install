@@ -1,26 +1,59 @@
 #!/usr/bin/env bash
-# Install Oni Blue's Flathub apps. Runs at boot from oni-flatpak-install.service.
+# Install Oni Blue's Flathub apps, and the Flathub browsers picked in the installer.
+# Runs at boot from oni-flatpak-install.service.
 # Installs each app once: an app the user removed is remembered and left alone.
+# No internet yet (a laptop that wasn't on Wi-Fi when it was set up): it waits, and
+# starts the moment a connection comes up.
 set -uo pipefail
 
 LIST=/usr/share/oni-blue/flatpaks.list
-STATE=/var/lib/oni-blue/flatpaks-seen   # every app we've ever offered
-mkdir -p /var/lib/oni-blue
+CATALOG=/usr/share/oni-blue/browsers.json   # what the installer's Browser screen offers
+CHOSEN=/etc/oni-blue/browsers               # the ids picked there (only when it was shown)
+STATE=/var/lib/oni-blue/flatpaks-seen       # every app we've ever offered
+STATUS=/run/oni-blue/apps                   # how it's going, for apps-status (a notice)
+mkdir -p /var/lib/oni-blue /run/oni-blue
 touch "$STATE"
+status() { printf '%s %s\n' "$1" "$2" > "$STATUS.new" && mv -f "$STATUS.new" "$STATUS"; }
+
+apps() {
+  while IFS= read -r app; do
+    app="${app%%#*}"; app="${app//[[:space:]]/}"
+    [ -n "$app" ] && echo "$app"
+  done < "$LIST"
+  if [ -r "$CHOSEN" ] && [ -r "$CATALOG" ]; then
+    jq -r --rawfile c "$CHOSEN" '($c | split("\n") | map(select(. != ""))) as $ids
+      | .[] | select(.how == "flathub" and (.id | IN($ids[]))) | .app' "$CATALOG"
+  fi
+}
+
+todo=()
+while IFS= read -r app; do
+  grep -qxF "$app" "$STATE" && continue          # offered before: respect removals
+  case " ${todo[*]-} " in *" $app "*) continue ;; esac
+  todo+=("$app")
+done < <(apps)
+[ "${#todo[@]}" -eq 0 ] && exit 0
+
+# Wait for the internet. nm-online returns as soon as NetworkManager is connected.
+# Each step goes in $STATUS, so the person sees a notice instead of missing apps.
+if ! nm-online -q -t 30; then
+  echo "No internet yet: waiting to install ${todo[*]}"
+  status waiting "${#todo[@]}"
+  until nm-online -q -t 3600; do sleep 5; done
+fi
+status installing "${#todo[@]}"
 
 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 failed=0
-while IFS= read -r app; do
-  app="${app%%#*}"; app="${app//[[:space:]]/}"
-  [ -z "$app" ] && continue
-  grep -qxF "$app" "$STATE" && continue          # offered before: respect removals
+for app in "${todo[@]}"; do
   if flatpak install --system --noninteractive --or-update flathub "$app"; then
     echo "$app" >> "$STATE"
   else
     echo "Could not install $app (will retry)" >&2
     failed=1
   fi
-done < "$LIST"
+done
 
+if [ "$failed" = 0 ]; then status done "${#todo[@]}"; else status retry "${#todo[@]}"; fi
 exit "$failed"

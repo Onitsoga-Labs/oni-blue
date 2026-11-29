@@ -3,7 +3,7 @@
 What ships ready on first boot. Drawn from the current Onitsoga Labs NixOS setup:
 what worked, what was painful, and what Bluefin-DX + DMS already solve.
 
-Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-DX / DMS · ❌ leave out
+Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Fedora / DMS · ❌ leave out
 
 ## Look and feel
 
@@ -15,12 +15,16 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-
 | Smooth slide animations | ✅ | |
 | Material You colors from wallpaper | 🎁 | DMS built-in |
 | Inter UI font, Nerd Font for terminals | 🔧 | Install the font the terminal actually asks for |
-| Wallpaper picker and 15-min rotation | ✅ | Seven Oni Blue wallpapers, each in a light and a dark version (built by `branding/wallpapers/build_wallpapers.py`). `/usr/share/backgrounds/oni-blue/` has `dark/`, `light/` and `all/` (both modes). The installer adds 53 more in seven styles (anime, cinematic, cosmic, painterly, photo, pixel Oni, pixel vivid) on its own Wallpapers screen. All start picked; leave out the dark or light ones, a style, or single pictures. The kept ones go in your Pictures → Wallpapers (Dark and Light, by how bright they are). That folder is yours: delete or add pictures, and updates never add or bring back any. WebP works (qt6-qtimageformats). DMS uses a separate wallpaper per mode and rotates within that mode's folder every 15 minutes. Default: procession. GNOME, and accounts made later, use the same set from the system |
+| Wallpaper picker and 15-min rotation | ✅ | Seven Oni Blue wallpapers, each in a light and a dark version (built by `branding/wallpapers/build_wallpapers.py`). `/usr/share/backgrounds/oni-blue/` has `dark/`, `light/` and `all/` (both modes). Every install gets them. The installer's Wallpapers screen offers 53 extras in seven styles (anime, cinematic, cosmic, painterly, photo, pixel Oni, pixel vivid). All start picked; leave out the dark or light ones, a style, single pictures, or all of them. Oni Blue's own and the kept extras go in your Pictures → Wallpapers (Dark and Light, by how bright they are). That folder is yours: delete or add pictures, and updates never add or bring back any. WebP works (qt6-qtimageformats). DMS uses a separate wallpaper per mode and rotates within that mode's folder every 15 minutes. Default: procession. GNOME, and accounts made later, use the same set from the system |
 | Title bars on windows (hyprbars) | ✅ | Auto per window, with On/Off per app (see below) |
 | Lock screen | 🔧 | Use the DMS lock only; the old setup fought hyprlock vs DMS |
 | Dark mode | 🎁 | |
 | No "recent files" tracking | ✅ | Privacy default |
-| Nothing shared unless you say so | ✅ | Privacy default. The installer has a Privacy screen: the weather (your location, a city, or none; no default) and three switches, all off: Fedora's weekly install count (countme), Homebrew's analytics, and NetworkManager's Wi-Fi sign-in check (asks fedoraproject.org every 5 minutes). `ujust privacy` shows what's on and how to change it |
+| Wi-Fi in the installer | ✅ | Optional Internet screen: shows a cable connection, lists Wi-Fi networks to join (or Skip). The installed system keeps the network you joined, so your browser and apps download at first boot. Hidden and work (802.1X) networks: set them up after installing |
+| Pick your browser in the installer | ✅ | Only when the installer is online: Helium, Firefox, Chrome, Chromium, Brave, Zen, LibreWolf, Vivaldi, Edge, Thorium, Tor Browser, or "I'll install my own later". Each Flathub card shows how Bazaar rates it (Safe to High Risk, verified or not, and why). See Browsers below |
+| Android apps in the installer | ✅ | Only when the installer is online, after the browsers: Not now (starts picked), Android without Google (Aurora Store and F-Droid), or Google Play. First boot downloads it. See Android apps below |
+| Privacy always marked in setup | ✅ | Every setup choice that touches privacy (computer name, browsers, Android, weather, sharing) carries a blue PRIVACY note saying who gets what, and the Privacy screen lists them all with a Change button |
+| Nothing shared unless you say so | ✅ | Privacy default. The installer has a Privacy screen: the weather (your location, which starts picked; a city; or none) and three switches, all off: Fedora's weekly install count (countme), Homebrew's analytics, and NetworkManager's Wi-Fi sign-in check (asks fedoraproject.org every 5 minutes). `ujust privacy` shows what's on and how to change it |
 
 ### Title bars: Auto, On or Off
 
@@ -32,15 +36,21 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Bluefin-
 - **On / Off per app** in DMS → Title bars tab. This always wins over Auto. Ghostty ships
   as On (it draws no bar of its own); change it there like any other app.
 - **Style:** 30 px bar, Inter 14, title on the left, opaque dark gray (no blur seam
-  flicker). Buttons on the right are small round dots: close in coral, maximize in Onibi
-  blue (fullscreen cream, float amber if you add them). Their glyphs (× + ↗ •) show when
-  the cursor comes near, and on windows you're not using the dots turn gray.
+  flicker). Buttons on the right are small round dots in DMS's theme colors, so they
+  follow the wallpaper and dark or light mode like the window borders. From the right:
+  close in the theme's error color, maximize in its primary color, and float (take the
+  window out of the tiles, or put it back) in its tertiary color. Fullscreen, if you add
+  it, is tertiary too. Their glyphs (× + ▢ ↗) show when the cursor comes near,
+  dark on light dots and light on dark ones. On windows you're not using, the dots take
+  the theme's outline color, as the borders do. Until DMS has made its colors (a new
+  account's first seconds), they're coral and Onibi blue.
 - **Buttons feel like buttons:** a dot lights up under the cursor, presses in (darker,
   a bit smaller) while you hold it, and acts when you let go, but only if you're still on
   it, so you can drag off to cancel. Touch acts at once.
 - **Source:** built from `hyprland-plugins` for the exact Hyprland in the image, with two
   small Oni Blue patches (`build_files/build-hyprbars.sh`): Auto bars, and the button
-  feedback. Colors and glyphs are in `/usr/share/oni-blue/hypr/general.lua`.
+  feedback. Glyphs and which theme color each button takes are in
+  `/usr/share/oni-blue/hypr/general.lua`; it only reads DMS's colors.
   No `hyprpm` builds on the user's machine.
 
 ## Keybindings
@@ -98,7 +108,12 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+1–0` / `Super+Shift+1–0` | Go to / move window to desktop 1–10 |
 | `Super+W` (or `Super+Y`) | Wallpaper picker |
 | `Super+,` | Settings (same as `Super+I`) |
-| 3-finger swipe sideways | Switch desktop (`Super+Tab` for the overview) |
+| 3-finger swipe sideways | Next or previous desktop (as Spaces on a Mac) |
+| 3-finger swipe up / down | Open / close the overview of desktops and windows (as Mission Control, or `Super+Tab`) |
+| Pinch in with thumb and 3 fingers | All apps (as Launchpad) |
+| Spread thumb and 3 fingers | Show the desktop (as `Super+D`) |
+| Touchpad | Natural scrolling, and a two-finger click is a right-click (as on a Mac). DMS Settings → Mouse & touchpad changes both |
+| Change the gestures | DMS Settings → Plugins → **Gestures**: what each swipe and pinch does, four-finger swipes, Mac-style three-finger drag, swipe distance |
 
 **Changes from the NixOS setup, to match Windows:** clipboard moves to `Super+V`
 (split toggle moves to `Super+J`), lock moves to `Super+L`, `Super+arrows` now snap
@@ -115,42 +130,44 @@ so changing focus never closes the wrong one. To protect other apps, copy the li
 
 | Area | Ships with | Source |
 |---|---|---|
-| AI | **Your pick** from the AI tools menu (see below). None preinstalled | Homebrew / Flathub |
-| Editors | VS Code 🎁 | Bluefin-DX |
+| AI | None preinstalled. `brew install` or Bazaar today, `ujust install-claude-desktop` for Claude Desktop. An AI tools menu is planned (see below) | Homebrew / Flathub |
+| Editors | Text Editor. VS Code, Zed and others are in Bazaar. VS Code built in: planned | Flathub |
 | Terminals | **Ghostty (default)** with fish, colors from DMS (follow the wallpaper), a solid background frosted like every other window, JetBrainsMono Nerd Font 13, a comet cursor trail, and the starship prompt from the NixOS setup (time, folder and git pills with icons; old prompts shrink to the arrow). Kitty also installed | Default config in `system_files/etc/skel/.config/ghostty/config` |
 | Shell | **fish** inside the terminal (Ghostty and kitty); bash stays the login shell so AI tools and scripts keep working. Starship prompt, zoxide (`cd`), fzf, eza (`ls`, `ll`, `lt`), bat (`cat`), micro as the editor. `grep` and `find` stay the real ones so copied commands work | `/usr/share/fish/vendor_conf.d/oni-blue.fish` (updates with the OS); your own in `~/.config/fish/config.fish` |
-| Browsers | **Helium (default)**: privacy-first Chromium, built-in ad blocker, near-daily releases, installs Chrome Web Store extensions | Homebrew (`helium-browser`), **not** baked into the image, so it updates live with no computer restart. "Reopen to finish" notification after an update |
-| Dev | Docker, Podman, devcontainers, VMs 🎁, gh, lazygit, direnv | Bluefin-DX / Homebrew |
-| Task manager | DMS system monitor | Built into DMS |
-| Disk usage | Disk Usage Analyzer 🎁, **QDirStat** | Flatpak |
-| Calculator | Calculator 🎁 | Flatpak |
-| Gaming | **Steam**, preinstalled with controller support | Flatpak |
-| Disks | GNOME Disks 🎁 | |
-| Files | **Dux Files** (DMS's file manager: tabs, split panes, opens zip/7z/rar itself). Nautilus 🎁 stays for the GNOME session. No Dolphin | RPM from the Dux COPR |
-| Video | **Celluloid** (default player), Showtime 🎁 | Flatpak |
-| Images, text, calculator | Loupe 🎁, Text Editor 🎁, Calculator 🎁 | Flatpak |
-| Archives | File Roller 🎁, 7-Zip 🎁, unar (opens RAR) | Flatpak / RPM |
+| Browsers | **You pick in the installer** (its Browser screen, shown when it's online): Helium (Oni Blue's pick, starts picked: privacy-first Chromium, built-in ad blocker, near-daily releases, Chrome Web Store extensions), Firefox, Google Chrome, Chromium, Brave, Zen, LibreWolf, Vivaldi, Microsoft Edge, Thorium or Tor Browser, any number, or none. Each card says who makes it, who packages it and what it sends home; Thorium's warns that its security fixes come late. Installed without internet: Helium. They download at first boot (no internet then: they wait for it, with a notice) | None is baked into the image, so all update live with no computer restart. Helium: Homebrew (`helium-browser`), "Reopen to finish" notification after an update. Flathub ones: system-wide, updated daily by `oni-flatpak-update.timer`. Thorium: an AppImage from its GitHub releases (checked against GitHub's checksum), updated daily by `oni-thorium-update.timer`; `ujust install-thorium`. Bazaar adds and removes the Flathub ones; Helium and Thorium aren't in Bazaar, so their installer cards show `ujust remove-helium` / `ujust remove-thorium` in a highlighted box |
+| Dev | Podman, toolbox, QEMU/KVM, Homebrew. Docker, devcontainers, gh, lazygit and direnv: planned (today: `brew install gh lazygit direnv`) | RPM / Homebrew |
+| Task manager | DMS process list | Built into DMS |
+| Disk usage | Disk Usage Analyzer, **QDirStat** | Flathub / RPM |
+| Gaming | **Steam**, one click in Bazaar (not preinstalled) | Flathub |
+| Disks | GNOME Disks | RPM |
+| Files | **Dux Files** (DMS's file manager: tabs, split panes, opens zip/7z/rar itself). Nautilus stays for the GNOME session. No Dolphin | RPM from the Dux COPR |
+| Video | **Celluloid** (default player) | Flathub |
+| Images, text, calculator | Image Viewer (Loupe), Text Editor, Calculator | Flathub |
+| Archives | File Roller. In the terminal: `7z` (7-Zip), `zip`, `unzip`, `unar` (opens RAR), `xz`, `zstd` | Flathub / RPM |
 | Passwords | **KeePassXC**. Helium is already linked for the KeePassXC-Browser extension: add the extension, then turn on Browser Integration in KeePassXC | RPM (a Flatpak can't talk to the browser extension) |
-| USB writer | Impression 🎁 (Linux ISOs). Ventoy via `ujust` for Windows ISOs | Flatpak / ujust |
-| Stores | Bazaar 🎁, Gear Lever, Flatseal 🎁, Warehouse 🎁 | Flatpak |
+| USB writer | Impression (Linux ISOs). Ventoy for Windows ISOs: planned | Flathub |
+| Stores | Bazaar, Gear Lever, Flatseal, Warehouse | Flathub |
 | Display settings | DMS built in (monitor layout, scaling, profiles) | No separate app |
 | Network | Tailscale is an add-on, not in the image (below) | `ujust` |
 
-🎁 = already ships with Bluefin-DX, nothing to add.
+**Flathub** apps are listed in `system_files/usr/share/oni-blue/flatpaks.list`. They download at first boot,
+once online, and a notice says when they wait, download and are ready (`oni-apps-status`).
+A removed one stays removed. **RPM** ones are in the image. The welcome guide (Apps
+chapter) and `docs/GUIDE.md` explain each one: keep them in step with these lists.
 
 ### Optional apps
 
 Steam, the creative suite, Obsidian and VM tools are one click away in **Bazaar** (the
-app store), or one command with `ujust` (below). Nothing pops up at first login.
+app store). Nothing pops up at first login.
 
 ### One-command extras (`ujust`)
 
 | Command | Installs |
 |---|---|
-| `ujust install-ai-tools` | AI tools menu (below) |
-| `ujust install-creative` | Creative suite: GIMP, Krita, Inkscape, Blender, Darktable, Kdenlive, Audacity, OBS |
-| `ujust install-ventoy` | Ventoy, the most reliable way to make Windows install USBs |
-| `ujust install-mx-tools` | Choose OpenLogi or Solaar for Logitech MX devices |
+| `ujust install-ai-tools` | **Planned.** AI tools menu (below) |
+| `ujust install-creative` | **Planned.** Creative suite: GIMP, Krita, Inkscape, Blender, Darktable, Kdenlive, Audacity, OBS |
+| `ujust install-ventoy` | **Planned.** Ventoy, the most reliable way to make Windows install USBs |
+| `ujust install-mx-tools` | **Planned.** Choose OpenLogi or Solaar for Logitech MX devices |
 | `ujust setup-android` | Android apps menu (below) |
 | `ujust install-claude-desktop` | Claude Desktop (Chat, Cowork, Claude Code) from Anthropic's signed repository, x86 and ARM. Checks Anthropic's signature and hashes like apt does, installs into your home folder and updates daily with no restart. Anthropic officially supports Debian and Ubuntu; on Oni Blue it's community-supported. `--remove` undoes it |
 | `ujust install-tailscale` | Tailscale plus Trayscale (the Tailscale app, from Flathub, also in Bazaar). Tailscale runs from Tailscale's own official image and updates daily on its own, never with the OS and never needing a restart. Nothing is layered onto the system. `--remove` undoes it. (DMS Tailscale widget: planned) |
@@ -162,8 +179,11 @@ Keeps the image lean.
 
 Android apps run in **Waydroid**: a real Android in a sealed-off container, with each
 app in its own window next to your Linux apps. Waydroid is in the image but off; it only
-uses resources while an Android app is open. `ujust setup-android` asks,
-and `oni-android setup nogoogle|google` does the same from a terminal:
+uses resources while an Android app is open. The installer asks on its
+Android screen (only with internet; "Not now" starts picked), and first boot downloads
+it once. Later, `ujust setup-android` shows the same choices (or remove), and
+`ujust setup-android nogoogle|google|remove` or `oni-android setup nogoogle|google` do
+it from a terminal:
 
 | Choice | What you get |
 |---|---|
@@ -185,9 +205,9 @@ some games) refuse to run in Waydroid. Waydroid doesn't work on Apple Silicon Ma
 
 ### AI tools menu
 
-A checklist: pick any number, or none. Shown on first login (welcome screen) and
-anytime with `ujust install-ai-tools`. Everything installs per user and **stays on the
-latest version automatically** (Bluefin's updater upgrades Homebrew and Flatpaks).
+**Planned, not built yet.** A checklist: pick any number, or none, anytime with
+`ujust install-ai-tools`. Everything installs per user and **stays on the latest version
+automatically** (Homebrew's daily upgrade and our daily Flatpak update).
 
 | Tool | Kind | Source |
 |---|---|---|
@@ -213,12 +233,13 @@ Computer Use or dictation yet, and it needs an unlocked keyring to stay signed i
 |---|---|---|
 | Window transparency toggle | DMS plugin | Frosted / Solid |
 | Window title bars | DMS plugin | Auto by default (see Title bars above), On/Off per app |
-| Wisp: shortcut feedback | DMS plugin (system, in `/etc/xdg/quickshell/dms-plugins/wisp`) | Press a shortcut that opens an app (`Super+B`, `Super+T`, `Super+E`) and a small glowing pill shows "Opening …" with the keys you pressed, above every window. It turns into a check when the window appears, says "Still starting…" if the app is slow, and never takes clicks or keys. The name: *onibi* is the Japanese will-o'-the-wisp. **Settings** (DMS Settings → Plugins → Wisp): apps only or every shortcut, top / center / bottom, size, show keys, the check, and how long to wait. How it works: `/usr/share/oni-blue/hypr/general.lua` has each exec shortcut write one line to `$XDG_RUNTIME_DIR/oni-wisp` before it runs; DMS itself is not changed. On for new accounts; on an older account, switch it on in the plugin list |
+| Wisp: shortcut feedback | DMS plugin (system, in `/etc/xdg/quickshell/dms-plugins/wisp`) | Press a shortcut that opens an app (`Super+B`, `Super+T`, `Super+E`) and a small glowing pill shows "Opening …" with the keys you pressed, above every window. Its words never change while it's on screen: it fades away when the window appears, and never takes clicks or keys. The name: *onibi* is the Japanese will-o'-the-wisp. **Settings** (DMS Settings → Plugins → Wisp): apps only or every shortcut, top / center / bottom, size, show keys, and how long to wait. How it works: `/usr/share/oni-blue/hypr/general.lua` has each exec shortcut write one line to `$XDG_RUNTIME_DIR/oni-wisp` before it runs; DMS itself is not changed. On for new accounts; on an older account, switch it on in the plugin list |
 | Browser profile picker (`Super+B`, and every link you click) | **Standalone Quickshell app**, separate from DMS | **Works with any browser.** Finds every installed browser (native or Flatpak) and its profiles: Chromium family (Helium, Thorium, Chrome, Brave, Chromium, Edge, Vivaldi) and Firefox family (Firefox, LibreWolf, Zen). A card per profile with its own name, color and photo, New window or Open link, Private, and that profile's web apps with their real icons. Each browser shows in its brand color. Asks only when there's a choice; `R` remembers a site's profile. Colors follow DMS. **Settings** (the gear, or `S`): when links ask, a default profile, hide or reorder browsers and profiles, show or hide web apps, the private button, hints and the link's source, glass level, roomy or compact cards, and remembered sites you can forget. Saved in `~/.config/oni-blue/browser-picker.json`. `ujust browser-picker off` makes links open straight in Helium. Still to come: making web apps from the picker |
-| DMS settings | Shipped defaults | Copied from the NixOS setup: wallpaper-based colors, spotlight launcher, animation speed, dock. The screen frame and DMS's own background blur start off (about 65 MB less RAM); windows stay frosted |
+| DMS settings | Shipped defaults | Copied from the NixOS setup: wallpaper-based colors, animation speed, dock. The dock has a 2 px border in the theme's primary color and no magnification (DMS Settings → Dock changes both). `Super` and `Super+Space` open the Spotlight search; the dock's Applications button opens the full launcher with all apps (DMS's launcher Default action: Full). The screen frame and DMS's own background blur start off (about 65 MB less RAM); windows stay frosted |
 | Oni Color Picker (`Super+Shift+C`) | DMS plugin (system) | Pick any color on screen. A card shows it with its nearest name and copies it (HEX by default; RGB, HSL, OKLCH, HSV, CMYK and Hyprland's own format too). Recent colors, shades, readability on white and black, and a typed-in color box in the bar popout. Settings: DMS → Plugins → Oni Color Picker. Inspired by bernardopg's Color Picker |
 | Oni Emoji (`Super+.`) | DMS plugin (system, launcher) | Search by name or everyday word, recent and most-used first, your skin tone, categories. Enter types it and copies it, or copy only |
 | Oni UPS | DMS plugin (system, bar widget) | Battery-backup status, hidden until a UPS answers. Calm notes when power goes out and comes back, a popout with charge, time left, load and a 24-hour graph. Grew from acmagn's DMS UPS Monitor |
+| App download notice | Notification (`oni-apps-status`) | The apps from Flathub download at first boot. A notice says when they wait for the internet, download, are ready, or will be tried again in 5 minutes. The welcome guide shows the same line |
 | Plugins from the DMS plugin browser | Off at first | Only Oni Blue's own plugins load, from `/etc/xdg/quickshell/dms-plugins`, and they update with the system. `ujust dms-plugins on` lets you add any plugin |
 
 ### Browser web apps show up as real apps
@@ -265,17 +286,23 @@ system, not your choices.
 | App settings: Ghostty, kitty, DMS, Hyprland, title bars | Copied into your home folder when your account is made | Yours. Updates never touch them |
 | Colors | DMS's own Material palette ("dms"), from the wallpaper | DMS Settings → Theme & Colors → Material palette (2021, 2025 or dms) |
 | Helium | A new profile ("Personal") starts in Compact layout with GTK colors (they follow your wallpaper), and doesn't nag to be the default browser (the browser picker is, on purpose) | Change the layout or theme in Helium; updates leave it alone |
+| Browsers | The ones you picked in the installer (Helium if it had no internet), installed once | Add or remove the Flathub ones in Bazaar. Helium and Thorium aren't in Bazaar: `ujust remove-helium` / `ujust remove-thorium` (profiles stay; `ujust install-…` brings them back). Updates never put a removed one back |
+| Wi-Fi | The network you joined in the installer | DMS's network settings (forget it, or join others) |
 | Default browser | Links go through the browser picker, which asks every time and puts itself back if a browser makes itself the default | Picker settings (gear or `S`): "Never ask" opens your default profile straight away; turn off "Keep the picker as the default browser" to let another browser take over |
 | Window glass | Frosted, terminals included | The DMS button remembers your choice |
 | Hyprland look (blur, opacity, gaps) and notices (no update news or donation pop-ups) | Oni Blue defaults in `/usr/share/oni-blue/hypr` | Anything you set in DMS Settings or in `hyprland.lua` wins, because it loads after them |
+| Touchpad | Natural scrolling, and a two-finger click is a right-click (DMS's `touchpadNaturalScroll` and `touchpadClickMethod: clickfinger`) | DMS Settings → Mouse & touchpad |
+| Touchpad gestures | Mac-like: 3 fingers sideways, up and down; thumb and 3 fingers pinch. Our Gestures plugin is on for new accounts; older accounts keep the lines in `~/.config/hypr/dms/binds.lua` until they switch the plugin on | DMS Settings → Plugins → Gestures. Your own `hl.gesture` lines in `binds-user.lua` win |
 | Screen scale | 1x on every screen (Hyprland would guess, often 1.5x on laptops) | Set a scale in DMS Settings → Displays and it wins: DMS saves its own rule after ours |
-| Default apps (images, video, text, archives, folders) | Under Hyprland, images open in Loupe, video and music in Celluloid, text in Text Editor, archives in File Roller, folders in Files (`/usr/share/applications/hyprland-mimeapps.list`). PDFs and web pages go to the browser | Right-click → Open with → "Always use", or `~/.config/mimeapps.list`: yours wins |
+| Default apps (images, video, text, archives, folders) | Under Hyprland, images open in Loupe, video and music in Celluloid, text in Text Editor, archives in File Roller, folders in Files (`/usr/share/applications/hyprland-mimeapps.list`). PDFs and web pages go to the browser. The welcome guide shows what your computer really uses | DMS Settings → Default apps, or right-click → Open with → "Always use": yours wins |
+| Android apps | What you picked on the installer's Android screen ("Not now" starts picked), downloaded once at first boot | `ujust setup-android` to add, change or remove it. Removing it sticks: first boot's download never runs again |
 | Wisp (shortcut feedback) | On, at the top, apps only | DMS Settings → Plugins → Wisp. Turning it off sticks |
+| Gestures plugin | On, with the Mac-like gestures above; three-finger drag off | DMS Settings → Plugins → Gestures. Off means Oni Blue's defaults |
 | Oni Color Picker, Emoji, UPS | On. Color: HEX, card at the top for 6 s, 12 recent colors. Emoji: `:` trigger, type and copy. UPS: all notes on, low at 30% | DMS Settings → Plugins. Recent colors and emoji are kept in `~/.local/state/dms/plugins/` |
-| DMS screen frame and background blur | Off: a plain top bar and solid DMS panels, about 65 MB less RAM. Windows are still frosted (that is Hyprland's blur) | DMS Settings → Bar → Frame, and Interface style → Background blur |
+| DMS screen frame and background blur | Frame off: a plain top bar. Background blur on: the bar and DMS's panels are frosted glass, like the windows (owner, 2026-11-29) | DMS Settings → Bar → Frame, and Interface style → Background blur |
 | Digital wellbeing (screen time) | Off: DMS keeps no log of which apps you use (it would write one every minute) | DMS Settings → Digital wellbeing: turn it on and it stays on |
-| Weather location | You choose on the installer's Privacy screen: your location (GeoClue finds you from nearby Wi-Fi or your internet address, at BeaconDB; if it can't, DMS asks ip-api.com by your internet address), a city you type, or no weather. Nothing is on by itself, and there's no default city. GeoClue's helper (its agent) starts at login only if you chose your location; without it GeoClue tells no app where you are. Accounts made later start with no place set, so the bar shows "--" until you pick one. The forecast comes from Open-Meteo, a place name from OpenStreetMap | DMS Settings → Weather (Auto location, or type a city; or turn weather off). `ujust location on` or `off` starts or stops GeoClue's helper |
-| Wallpapers | The ones you kept in the installer, in Pictures → Wallpapers (Dark and Light). The desktop rotates through them every 15 minutes | Delete or add pictures there, or pick another wallpaper or folder in DMS Settings → Wallpaper. Updates never add or bring back wallpapers |
+| Weather location | You choose on the installer's Privacy screen: your location (GeoClue finds you from nearby Wi-Fi or your internet address, at BeaconDB; if it can't, DMS asks ip-api.com by your internet address), a city you type, or no weather. "Use my location" starts picked there, one tap to change; there's no default city. GeoClue's helper (its agent) starts at login only if you chose your location; without it GeoClue tells no app where you are. Accounts made later start with no place set, so the bar shows "--" until you pick one. The forecast comes from Open-Meteo, a place name from OpenStreetMap | DMS Settings → Weather (Auto location, or type a city; or turn weather off). `ujust location on` or `off` starts or stops GeoClue's helper |
+| Wallpapers | Oni Blue's own and the extras you kept in the installer, in Pictures → Wallpapers (Dark and Light). The desktop rotates through them every 15 minutes | Delete or add pictures there, or pick another wallpaper or folder in DMS Settings → Wallpaper. Updates never add or bring back wallpapers |
 | Sharing: install count, Homebrew analytics, Wi-Fi sign-in check | Off, unless you switched one on on the installer's Privacy screen. Homebrew's switch is set once, when it first unpacks | `ujust countme on`, `brew analytics on` and `ujust connectivity-check on` (each also takes `off`). `ujust privacy` lists them. Updates keep your choice |
 | DMS plugin browser | Off: only Oni Blue's plugins | `ujust dms-plugins on` (writes `/etc/dms/cli-policy.json`, which wins over ours) |
 | Boot menu | Hidden on a normal start (Shift or Esc shows it); shown for 10 s after a start that didn't finish, in the Oni Blue look. Copied to `/boot/grub2/oni-blue` when you install | Edit or delete `/boot/grub2/oni-blue/menu.cfg`; updates never rewrite it |

@@ -20,6 +20,11 @@ ripgrep
 fd-find
 # Default terminal editor (EDITOR)
 micro
+# The welcome guide's window: the system web engine (WebKitGTK, GTK 4 + libadwaita,
+# from Python). Fedora's Help app pulls these in already; listed so they stay.
+webkitgtk6.0
+libadwaita
+python3-gobject
 # Desktop basics
 wl-clipboard
 grim

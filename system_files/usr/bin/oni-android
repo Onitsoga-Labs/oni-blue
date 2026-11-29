@@ -5,11 +5,17 @@
 #   oni-android setup google     Google Play (downloaded from Waydroid's own servers)
 #   oni-android remove           remove Android and everything in it
 #   oni-android status           print: none, nogoogle or google
+#   oni-android finish           start Android once and add the app stores (first login
+#                                after the installer's Android screen; oni-android-apps)
+# The installer's choice is /etc/oni-blue/android. First boot downloads Android then
+# (oni-android-setup.service, as root: --root-firstboot), only once.
 # Google Play isn't shipped in Oni Blue: Google licenses it only to certified devices.
 # Waydroid's servers provide it, and you register this "device" with Google yourself.
 set -euo pipefail
 
 MODE_FILE=/var/lib/oni-blue/android-mode
+CHOICE_FILE=/etc/oni-blue/android                    # written by the installer
+FIRSTBOOT_DONE=/var/lib/oni-blue/android-firstboot   # that choice is done: never again
 APKS="$HOME/.local/share/oni-blue/android"
 title="Android apps"
 
@@ -25,6 +31,17 @@ root_init() {   # root_init nogoogle|google
   waydroid init -f "${args[@]}"
   systemctl enable --now waydroid-container.service
   mkdir -p "${MODE_FILE%/*}"; echo "$1" > "$MODE_FILE"
+}
+root_firstboot() {   # the installer's choice, once (oni-android-setup.service)
+  local mode
+  mode="$(tr -dc 'a-z' < "$CHOICE_FILE" 2>/dev/null || true)"
+  case "$mode" in nogoogle|google) ;; *) echo "No Android chosen in the installer."; return 0 ;; esac
+  if [ "$(status)" != "$mode" ]; then
+    /usr/libexec/oni-blue/wait-online "Android"
+    root_init "$mode"
+  fi
+  # Done for good: removing Android later never brings it back at the next boot
+  touch "$FIRSTBOOT_DONE"
 }
 root_remove() {
   systemctl disable --now waydroid-container.service || true
@@ -67,6 +84,11 @@ setup() {   # setup nogoogle|google
   echo "# Starting Android..."
   start_session || fail "Android was installed but didn't start. Try opening an Android app from the launcher."
 
+  add_stores "$mode"
+}
+
+add_stores() {   # add_stores nogoogle|google: F-Droid, then Aurora Store or Google's registration
+  local mode="$1"
   mkdir -p "$APKS"
   echo "# Adding F-Droid..."
   curl -fsSL -o "$APKS/F-Droid.apk" https://f-droid.org/F-Droid.apk && waydroid app install "$APKS/F-Droid.apk" || true
@@ -77,6 +99,15 @@ setup() {   # setup nogoogle|google
   else
     google_register
   fi
+}
+
+finish() {   # first login after the installer's choice: Android downloaded at first boot
+  local mode
+  mode="$(status)"
+  case "$mode" in nogoogle|google) ;; *) return 0 ;; esac
+  say "Android is downloaded. Starting it for the first time..."
+  start_session || { say "Android is installed. Open an Android app from the launcher to start it."; return 1; }
+  add_stores "$mode"
 }
 
 google_register() {
@@ -102,13 +133,15 @@ remove() {
 
 case "${1:-}" in
   --root-init)       root_init "$2" ;;
+  --root-firstboot)  root_firstboot ;;
   --root-remove)     root_remove ;;
   --root-android-id) root_android_id ;;
   setup)
     case "${2:-}" in nogoogle|google) ;; *) echo "Usage: oni-android setup nogoogle|google" >&2; exit 1 ;; esac
     setup "$2" ;;
   register) google_register ;;
+  finish)   finish ;;
   remove)   remove ;;
   status)   status ;;
-  *) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

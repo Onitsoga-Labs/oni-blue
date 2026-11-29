@@ -9,7 +9,7 @@ PluginSettings {
 
     StyledText {
         width: parent.width
-        text: "A small glowing note when a shortcut opens something, so a slow app never looks like a missed key. It clears when the window shows up."
+        text: "A small glowing note that says what's opening when you press a shortcut, so a slow app never looks like a missed key. It fades away when the window shows up."
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap
@@ -52,13 +52,6 @@ PluginSettings {
         settingKey: "showKeys"
         label: "Show the keys you pressed"
         description: "Little keycaps, like Super + B. A handy way to learn shortcuts."
-        defaultValue: true
-    }
-
-    ToggleSetting {
-        settingKey: "showDone"
-        label: "Show a check when it's open"
-        description: "Off: the note just fades out when the window appears."
         defaultValue: true
     }
 

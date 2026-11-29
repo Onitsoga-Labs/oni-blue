@@ -1,8 +1,13 @@
 // Oni Blue installer. Runs full screen in the live session (oni-installer.service)
 // and drives /usr/libexec/oni-blue/oni-install (as root, through sudo -n).
 //
-// Screens: Welcome (keyboard) -> Disk (+ encryption) -> Confirm erase ->
-// Account (the copy already runs here) -> Wallpapers -> Installing -> Done.
+// Screens: Welcome (keyboard) -> Internet (optional) -> Disk (+ encryption) ->
+// Confirm erase -> Account (the copy already runs here) -> Wallpapers ->
+// Browser and Android apps (only with internet) -> Privacy -> Installing -> Done.
+// Privacy in setup (owner, 2026-11-29): every choice that sends something off this
+// computer, uses your location or signs in to an account carries a PrivacyNote, and
+// the Privacy screen lists the ones from other screens (privacyElsewhere). Add, change
+// or remove such a choice: update both. See docs/MAINTAINING.md → Privacy in setup.
 // The copy starts the moment the erase is confirmed, so most of it happens while
 // the person types their name and password.
 // The mark moves as in branding/BRAND.md (OniMark.qml, a link to the copy the
@@ -32,7 +37,7 @@ ShellRoot {
     readonly property string mono: "JetBrains Mono"
 
     // ---- state --------------------------------------------------------------
-    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 8 privacy, 4 installing, 5 done, 6 error
+    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 9 internet, 10 browser, 11 android, 8 privacy, 4 installing, 5 done, 6 error
     property var disks: []
     property var disk: null
     property bool encrypt: true
@@ -51,7 +56,7 @@ ShellRoot {
     property double now: Date.now()
     property bool tzOpen: false
     // Weather on the bar: the person picks ("location", "city" or "off"); no default
-    property string weather: ""
+    property string weather: "location" // starts picked, so Install works at once (owner, 2026-11-29)
     property string weatherCity: ""
     // Privacy screen: what this PC shares. All off; the person turns single things on.
     property bool shareCountme: false   // Fedora's weekly install count
@@ -60,6 +65,61 @@ ShellRoot {
     // Wallpapers screen: every picture starts picked; the kept ones go in the new home folder
     property var wallList: []           // /usr/share/oni-blue/wallpapers/index.json (installer/build.sh)
     property var wallsOff: ({})         // id -> true when the person left it out
+    // Internet screen: optional. A cable just works; Wi-Fi is joined here, and the
+    // installed system keeps the network (oni-install finish copies it).
+    property bool online: false
+    property bool cable: false
+    property string wifiNow: ""         // the Wi-Fi network joined, if any
+    property bool hasWifi: false
+    property var wifiList: []           // [{ ssid, signal, secure, on }], strongest first
+    property string wifiPick: ""        // the network whose password is being typed
+    property string wifiErr: ""
+    property bool wifiBusy: false
+    // Browser screen: only shown with internet. Picks from /usr/share/oni-blue/browsers.json;
+    // first login installs them. Without the screen, first login installs Helium.
+    property var browserList: []
+    property var browsers: []           // picked ids; empty: "I'll install my own later"
+    property bool browserAsked: false   // the screen was shown, so its answer counts
+    readonly property bool askBrowser: (online || browserAsked) && browserList.length > 0
+    // Android screen: only with internet, after Browser. Nothing is picked to start with;
+    // first boot downloads Android only if asked (oni-android-setup.service).
+    property string android: ""         // "" (not now), "nogoogle" or "google"
+    property bool androidAsked: false   // the screen was shown, so its answer counts
+    readonly property bool askAndroid: online || androidAsked
+    readonly property var androidChoices: [
+        { id: "", name: "Not now", tag: "",
+          text: "Nothing downloads. Add Android apps any time: type ujust setup-android in a terminal.",
+          privacy: "", source: "" },
+        { id: "nogoogle", name: "Android without Google", tag: "Oni Blue's pick",
+          text: "Aurora Store gets you apps from the Play Store with no Google account. F-Droid has free, open-source apps. You can also double-click any .apk file to install it.",
+          privacy: "Aurora Store borrows a shared, anonymous Google account from Aurora's own server, then downloads from Google Play. Aurora and Google see your internet address and device type, not who you are. F-Droid needs no account.",
+          source: "Aurora Store and F-Droid come from f-droid.org" },
+        { id: "google", name: "Google Play", tag: "",
+          text: "The real Play Store, signed in with your Google account. One step after setup: register this computer on Google's own page. Oni Blue copies the code for you.",
+          privacy: "You sign in to Google, and Google Play Services run inside Android. Google sees your account, your apps and this computer, as on an Android phone.",
+          source: "From Waydroid's servers: Google doesn't license Play for PCs, so Oni Blue can't include it" }
+    ]
+    function androidChoice(id) {
+        for (const c of androidChoices) if (c.id === id) return c
+        return androidChoices[0]
+    }
+    // Privacy choices made on other screens, listed on the Privacy screen with a way back
+    readonly property var privacyElsewhere: {
+        const out = [{
+            page: askBrowser ? 10 : -1, what: "Browser",
+            picked: !askBrowser ? "Helium, at first start" : browsers.length === 0 ? "None for now" : browsers.map(id => browserName(id)).join(", "),
+            note: "Each browser has its own privacy settings: tracking, sync, sign-in and what it reports to its maker. Oni Blue leaves them to you."
+        }]
+        if (askAndroid) {
+            const c = androidChoice(android)
+            out.push({ page: 11, what: "Android apps", picked: c.name, note: c.privacy || "Nothing downloads, nothing is shared." })
+        }
+        out.push({
+            page: 3, what: "Computer name", picked: hostName,
+            note: "Other devices on your network see this name. It doesn't include your own name unless you type it in."
+        })
+        return out
+    }
 
     property string copyState: "idle"   // idle, running, done, failed
     property real copyPct: 0
@@ -104,7 +164,8 @@ ShellRoot {
         { z: "Asia/Seoul", n: "Korea (Seoul)" }, { z: "Australia/Sydney", n: "Australia Eastern (Sydney)" },
         { z: "Pacific/Auckland", n: "New Zealand (Auckland)" }, { z: "UTC", n: "UTC (no time zone)" }
     ]
-    // Computer names: oni-blue-<word>. Light, space, fire, elements, gems and stones.
+    // Computer names start as oni-blue-<word>; the whole name can be changed.
+    // Words: light, space, fire, elements, gems and stones.
     readonly property var words: [
         "neon", "argon", "xenon", "krypton", "radon", "cobalt", "titan", "ion", "photon", "plasma",
         "quasar", "pulsar", "nebula", "nova", "comet", "orbit", "zenith", "aurora", "lumen", "halo",
@@ -127,9 +188,17 @@ ShellRoot {
         if (p.length === 0) return "?"
         return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase()
     }
+    // Shuffle keeps the first part (yours, if you typed one) and changes only the word
+    // at the end: "ago-laptop" -> "ago-laptop-ember" -> "ago-laptop-quartz".
     function newHostName() {
+        const parts = hostName.replace(/^-+|-+$/g, "").split("-").filter(p => p !== "")
+        if (parts.length > 1 && words.indexOf(parts[parts.length - 1].toLowerCase()) >= 0) parts.pop()
+        const base = parts.join("-") || "oni-blue"
         let w = hostName
-        while (w === hostName) w = "oni-blue-" + words[Math.floor(Math.random() * words.length)]
+        while (w === hostName) {
+            const word = words[Math.floor(Math.random() * words.length)]
+            w = base.slice(0, 62 - word.length).replace(/-+$/, "") + "-" + word
+        }
         hostName = w
     }
     readonly property bool userOk: /^[a-z_][a-z0-9_-]{0,31}$/.test(userName)
@@ -137,27 +206,53 @@ ShellRoot {
     readonly property bool passOk: password.length >= 1 && password === password2
     readonly property bool weatherOk: weather === "location" || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
     readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk
-    readonly property var wallsKept: wallList.filter(w => !wallsOff[w.id])
+    // Oni Blue's own wallpapers ("always" in the list) always come along and aren't
+    // shown; the Wallpapers screen offers only the extras.
+    readonly property var wallChoices: wallList.filter(w => !w.always)
+    readonly property var wallsKept: wallList.filter(w => w.always || !wallsOff[w.id])
+    readonly property var extrasKept: wallChoices.filter(w => !wallsOff[w.id])
     readonly property bool wallsOk: wallList.length === 0 || wallsKept.length > 0
     readonly property var wallStyles: {
         const s = []
-        for (const w of wallList) if (s.indexOf(w.style) < 0) s.push(w.style)
+        for (const w of wallChoices) if (s.indexOf(w.style) < 0) s.push(w.style)
         return s
     }
     // [picked, all] for the pictures that match, and switching them all on or off
     function wallCount(match) {
         let on = 0, all = 0
-        for (const w of wallList) if (match(w)) { all++; if (!wallsOff[w.id]) on++ }
+        for (const w of wallChoices) if (match(w)) { all++; if (!wallsOff[w.id]) on++ }
         return [on, all]
     }
     function toggleWalls(match) {
         const c = wallCount(match), o = Object.assign({}, wallsOff)
-        for (const w of wallList) if (match(w)) { if (c[0] < c[1]) delete o[w.id]; else o[w.id] = true }
+        for (const w of wallChoices) if (match(w)) { if (c[0] < c[1]) delete o[w.id]; else o[w.id] = true }
         wallsOff = o
     }
     function accountNext() {
         if (!accountOk) return
-        page = wallList.length > 0 ? 7 : 8
+        page = wallChoices.length > 0 ? 7 : 9
+    }
+    function toggleBrowser(id) {
+        const b = browsers.slice(), i = b.indexOf(id)
+        if (i >= 0) b.splice(i, 1); else b.push(id)
+        browsers = b
+    }
+    function browserName(id) {
+        for (const b of browserList) if (b.id === id) return b.name
+        return id
+    }
+    // nmcli -t lines: fields split at ":", with "\:" and "\\" inside a field
+    function nmFields(l) {
+        const out = []
+        let cur = ""
+        for (let i = 0; i < l.length; i++) {
+            const ch = l[i]
+            if (ch === "\\" && i + 1 < l.length) { cur += l[++i]; continue }
+            if (ch === ":") { out.push(cur); cur = ""; continue }
+            cur += ch
+        }
+        out.push(cur)
+        return out
     }
     function mmss(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }
 
@@ -248,7 +343,7 @@ ShellRoot {
             if (copyTotal <= 0) return details["copy"] || ""
             // The disk holds a bit more than the image (file system overhead), and
             // bootc still writes the boot loader after the last byte lands
-            if (copyBytes >= copyTotal * 0.98) return human(copyTotal) + " copied · setting up start-up"
+            if (copyBytes >= copyTotal * 0.98) return human(copyTotal) + " copied · getting it ready to start"
             let d = human(copyBytes) + " of " + human(copyTotal)
             const t = elapsed - rateT0
             if (rateT0 >= 0 && t > 8 && copyBytes > rateB0) {
@@ -305,7 +400,89 @@ ShellRoot {
         running: true
         stdout: StdioCollector { onStreamFinished: { try { root.wallList = JSON.parse(text) } catch (e) { root.wallList = [] } } }
     }
+    Process {
+        id: listBrowsers
+        command: ["cat", "/usr/share/oni-blue/browsers.json"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try { root.browserList = JSON.parse(text) } catch (e) { root.browserList = [] }
+                root.browsers = root.browserList.filter(b => b.pick).map(b => b.id)
+            }
+        }
+    }
     Timer { interval: 15000; repeat: true; running: true; onTriggered: root.now = Date.now() }
+
+    // Internet: what's connected, checked every few seconds until the install starts
+    Process {
+        id: netState
+        command: ["nmcli", "-t", "-f", "TYPE,STATE,CONNECTION", "device"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let cable = false, wifi = "", hasWifi = false
+                for (const l of text.split("\n")) {
+                    const f = root.nmFields(l)
+                    if (f.length < 3) continue
+                    if (f[0] === "wifi") hasWifi = true
+                    if (f[1] !== "connected") continue
+                    if (f[0] === "ethernet") cable = true
+                    else if (f[0] === "wifi") wifi = f[2]
+                }
+                root.cable = cable; root.wifiNow = wifi; root.hasWifi = hasWifi
+                root.online = cable || wifi !== ""
+            }
+        }
+    }
+    Timer {
+        interval: root.page === 9 ? 3000 : 8000; repeat: true; triggeredOnStart: true
+        running: root.page !== 4 && root.page !== 5 && root.page !== 6
+        onTriggered: if (!netState.running) netState.running = true
+    }
+    Process {
+        id: wifiScan
+        property bool rescan: false
+        command: ["nmcli", "-t", "-f", "IN-USE,SSID,SIGNAL,SECURITY", "device", "wifi", "list", "--rescan", rescan ? "yes" : "auto"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const best = {}
+                for (const l of text.split("\n")) {
+                    const f = root.nmFields(l)
+                    if (f.length < 4 || f[1] === "") continue
+                    const w = { ssid: f[1], signal: parseInt(f[2]) || 0, secure: f[3] !== "" && f[3] !== "--", on: f[0] === "*" }
+                    const o = best[w.ssid]
+                    if (!o || w.on || (!o.on && w.signal > o.signal)) best[w.ssid] = w
+                }
+                root.wifiList = Object.values(best).sort((a, b) => (b.on - a.on) || (b.signal - a.signal)).slice(0, 12)
+            }
+        }
+        onExited: rescan = false
+    }
+    Timer {
+        interval: 12000; repeat: true; triggeredOnStart: true
+        running: root.page === 9 && root.hasWifi
+        onTriggered: if (!wifiScan.running) wifiScan.running = true
+    }
+    // Joining a Wi-Fi network: the password goes to the backend in a file only this
+    // account can read (never on a command line), and the file is removed at once
+    FileView { id: wifiFile; blockWrites: true; path: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/oni-wifi.json" }
+    Process {
+        id: wifiJoin
+        command: ["sh", "-c", "sudo -n \"$0\" wifi < \"$1\"; rc=$?; rm -f \"$1\"; exit $rc", root.backend, wifiFile.path]
+        stdout: SplitParser { onRead: l => { if (l.startsWith("ERROR ")) root.wifiErr = l.slice(6) } }
+        onExited: code => {
+            root.wifiBusy = false
+            if (code === 0) { root.wifiErr = ""; root.wifiPick = "" }
+            else if (root.wifiErr === "") root.wifiErr = "Couldn't join that network. Try again."
+            netState.running = true
+            wifiScan.running = true
+        }
+    }
+    function joinWifi(ssid, pass) {
+        if (wifiBusy) return
+        wifiErr = ""; wifiBusy = true
+        wifiFile.setText(JSON.stringify({ ssid: ssid, password: pass }))
+        wifiJoin.running = true
+    }
 
     function handle(l, proc) {
         if (l.startsWith("STEP ")) {
@@ -336,7 +513,7 @@ ShellRoot {
             root.copyState = code === 0 ? "done" : "failed"
             if (code === 0) { root.copyPct = 100; root.copyTime = root.elapsed }
             else {
-                if (root.errorText === "") root.errorText = startErr.text || ("The copy step stopped (exit code " + code + ").")
+                if (root.errorText === "") root.errorText = startErr.text || ("Copying stopped unexpectedly (code " + code + ").")
                 if (root.page !== 6) root.page = 6
             }
         }
@@ -349,7 +526,7 @@ ShellRoot {
         stderr: StdioCollector { id: finishErr }
         onExited: code => {
             if (code === 0) { root.installed = true; return }   // the mark lands, then Done
-            if (root.errorText === "") root.errorText = finishErr.text || ("The last step stopped (exit code " + code + ").")
+            if (root.errorText === "") root.errorText = finishErr.text || ("The last step stopped unexpectedly (code " + code + ").")
             root.page = 6
         }
     }
@@ -367,7 +544,9 @@ ShellRoot {
             hostname: hostName, timezone: timezone, keymap: keymap,
             weather: weather, weathercity: weather === "city" ? weatherCity.trim() : "",
             walls: wallsKept.map(w => w.id).join(" "),
-            countme: shareCountme ? "1" : "", brewanalytics: shareBrew ? "1" : "", netcheck: netCheck ? "1" : ""
+            countme: shareCountme ? "1" : "", brewanalytics: shareBrew ? "1" : "", netcheck: netCheck ? "1" : "",
+            browserasked: browserAsked ? "1" : "", browsers: browsers.join(" "),
+            androidasked: androidAsked ? "1" : "", android: androidAsked ? android : ""
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
         page = 4
@@ -379,10 +558,11 @@ ShellRoot {
         page = 1
     }
     Timer { interval: 1000; repeat: true; running: root.copyState === "running" || (root.page === 4 && !root.installed); onTriggered: root.elapsed++ }
+    Timer { id: tryQuit; interval: 1200; onTriggered: Qt.quit() }
 
     // Each page puts the keyboard on its main action. The erase page starts on Back,
     // so Enter alone never erases a disk.
-    onPageChanged: focusTimer.start()
+    onPageChanged: { focusTimer.start(); if (page === 10) browserAsked = true; if (page === 11) androidAsked = true }
     Timer {
         id: focusTimer; interval: 280
         onTriggered: {
@@ -390,7 +570,10 @@ ShellRoot {
             else if (root.page === 1) { if (!root.disk) { const own = root.disks.filter(d => !d.removable); if (own.length === 1) root.disk = own[0] } nextBtn.forceActiveFocus() }
             else if (root.page === 2) backBtn.forceActiveFocus()
             else if (root.page === 3) nameField.focusIt()
+            else if (root.page === 9) netNext.forceActiveFocus()
             else if (root.page === 7) { wallFlick.contentY = 0; wallAll.forceActiveFocus() }
+            else if (root.page === 10) { browserFlick.contentY = 0; browserNext.forceActiveFocus() }
+            else if (root.page === 11) androidNext.forceActiveFocus()
             else if (root.page === 8) wLoc.forceActiveFocus()
             else if (root.page === 5) restartBtn.forceActiveFocus()
             else if (root.page === 6) againBtn.forceActiveFocus()
@@ -429,12 +612,23 @@ ShellRoot {
             Text { text: "Oni Blue"; color: root.cream; font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold }
             Item { Layout.fillWidth: true }
             Repeater {
-                model: ["Welcome", "Disk", "Account", "Wallpapers", "Privacy", "Install"]
+                id: stepsRep
+                // Each step and its pages; Apps (browser, Android) only with internet
+                readonly property var steps: [
+                    { t: "Welcome", p: [0] }, { t: "Disk", p: [1, 2] }, { t: "Account", p: [3] },
+                    { t: "Wallpapers", p: [7] }, { t: "Internet", p: [9] }, { t: "Apps", p: [10, 11] },
+                    { t: "Privacy", p: [8] }, { t: "Install", p: [4, 6] }
+                ].filter(x => x.t !== "Apps" || root.askBrowser || root.askAndroid)
+                readonly property int stepOf: {
+                    if (root.page === 5) return steps.length          // done: every step ticked
+                    for (let i = 0; i < steps.length; i++) if (steps[i].p.indexOf(root.page) >= 0) return i
+                    return 0
+                }
+                model: steps.map(x => x.t)
                 delegate: RowLayout {
                     required property int index
                     required property string modelData
-                    readonly property int stepOf: root.page <= 0 ? 0 : root.page <= 2 ? 1 : root.page === 3 ? 2
-                        : root.page === 7 ? 3 : root.page === 8 ? 4 : root.page === 5 ? 6 : 5
+                    readonly property int stepOf: stepsRep.stepOf
                     spacing: 8
                     Rectangle {
                         width: 26; height: 26; radius: 13
@@ -449,7 +643,7 @@ ShellRoot {
                         }
                     }
                     Text { text: modelData; color: index === stepOf ? root.cream : root.muted; font.family: root.font; font.pixelSize: 14 }
-                    Rectangle { visible: index < 5; width: 28; height: 2; color: index < stepOf ? root.blue : root.line }
+                    Rectangle { visible: index < stepsRep.count - 1; width: stepsRep.count > 7 ? 18 : 28; height: 2; color: index < stepOf ? root.blue : root.line }
                 }
             }
         }
@@ -534,7 +728,7 @@ ShellRoot {
                         }
                         Text {
                             visible: root.disks.length === 0
-                            text: listDisks.running ? "Looking for disks…" : "No disk of 30 GB or more was found."
+                            text: listDisks.running ? "Looking for disks…" : "No disk big enough was found. Oni Blue needs one of at least 30 GB."
                             color: root.muted; font.family: root.font; font.pixelSize: 16
                         }
                         Item { height: 4 }
@@ -563,11 +757,11 @@ ShellRoot {
                         Title { text: "Erase " + (root.disk ? root.disk.model : "") + "?"; Layout.alignment: Qt.AlignHCenter }
                         Sub {
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560
-                            text: "Everything on this " + (root.disk ? root.human(root.disk.size) : "") + " disk will be deleted, including any other system on it. This can't be undone."
+                            text: "Everything on this " + (root.disk ? root.human(root.disk.size) : "") + " disk will be erased, including Windows or any other system on it. This can't be undone, so copy anything you want to keep first."
                         }
                         Sub {
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter
-                            text: root.encrypt ? "The disk will be encrypted with the password you choose next." : "The disk won't be encrypted."
+                            text: root.encrypt ? "Your files will be encrypted. Only your password, which you choose next, can unlock them." : "The disk won't be encrypted, so anyone who has it can read your files."
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -585,7 +779,7 @@ ShellRoot {
                             Layout.fillHeight: true
                             spacing: 14
                             Title { text: "Make your account" }
-                            Sub { text: "You'll be the administrator of this computer." + (root.encrypt ? " Your password also unlocks the disk when it starts." : "") }
+                            Sub { text: "You're in charge of this computer: you can install apps and change any setting." + (root.encrypt ? " Your password also unlocks the disk each time it starts." : "") }
                             Item { height: 2 }
                             RowLayout {
                                 Layout.fillWidth: true
@@ -608,7 +802,7 @@ ShellRoot {
                                 Labeled {
                                     Layout.fillWidth: true
                                     label: "Username"
-                                    hint: root.userName !== "" && !root.userOk ? "Small letters, numbers, - and _ only. Starts with a letter." : "Your short name, for the terminal and your files."
+                                    hint: root.userName !== "" && !root.userOk ? "Use small letters, numbers, - or _, and start with a letter." : "A short name for your home folder and the terminal."
                                     hintWarn: root.userName !== "" && !root.userOk
                                     Field {
                                         Layout.fillWidth: true
@@ -688,7 +882,7 @@ ShellRoot {
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
                                     label: "Computer name"
-                                    hint: root.hostOk ? "How this computer shows up on your network." : "Letters, numbers and - only."
+                                    hint: root.hostOk ? "How other devices on your network see it. Change it if you like." : "Use only letters, numbers and -."
                                     hintWarn: !root.hostOk
                                     RowLayout {
                                         Layout.fillWidth: true
@@ -737,6 +931,7 @@ ShellRoot {
                                     }
                                 }
                             }
+                            PrivacyNote { Layout.topMargin: 6; text: "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in." }
                             Item { Layout.fillHeight: true }
                         }
 
@@ -822,11 +1017,11 @@ ShellRoot {
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 12
-                        Title { text: "Pick your wallpapers" }
+                        Title { text: "Pick extra wallpapers" }
                         Sub {
-                            text: "They're all picked. Leave out the dark or the light ones, a whole style, or single pictures. "
-                                + "Dark ones show in dark mode and light ones in light mode, and the desktop moves to the next one every 15 minutes. "
-                                + "They go in your Pictures → Wallpapers folder: yours to keep or delete. Updates never add more."
+                            text: "Oni Blue's own wallpapers always come along, and all of these extras are picked too. Leave out any you don't want: the dark or light ones, a whole style, or one at a time. "
+                                + "Dark ones show in dark mode and light ones in light mode, with a new one every 15 minutes. "
+                                + "They go in your Pictures → Wallpapers folder, yours to keep or delete. Updates never add more."
                         }
                         Flow {
                             Layout.fillWidth: true
@@ -859,8 +1054,8 @@ ShellRoot {
                             }
                         }
                         Text {
-                            text: root.wallsKept.length + " of " + root.wallList.length + " picked · "
-                                + Math.round(root.wallsKept.reduce((a, w) => a + w.bytes, 0) / 1e6) + " MB"
+                            text: root.extrasKept.length + " of " + root.wallChoices.length + " picked · "
+                                + Math.round(root.extrasKept.reduce((a, w) => a + w.bytes, 0) / 1e6) + " MB"
                             color: root.muted; font.family: root.font; font.pixelSize: 14
                         }
                         Item {
@@ -888,7 +1083,7 @@ ShellRoot {
                                                 width: sec.width
                                                 spacing: 10
                                                 Repeater {
-                                                    model: root.wallList.filter(w => w.style === sec.modelData)
+                                                    model: root.wallChoices.filter(w => w.style === sec.modelData)
                                                     Rectangle {
                                                         id: wt
                                                         required property var modelData
@@ -958,52 +1153,561 @@ ShellRoot {
                 // 8 — Privacy: weather and location (no default), and what this PC shares (all off)
                 Page {
                     pages: [8]
+                    wide: true
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 14
                         Title { text: "Your privacy" }
-                        Sub { text: "Nothing is shared unless you turn it on here. You can change each of these later: type ujust privacy in a terminal to see how." }
-                        Labeled {
+                        Sub { text: "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal." }
+                        RowLayout {
                             Layout.fillWidth: true
-                            Layout.topMargin: 4
-                            label: "Weather on the bar"
-                            hint: root.weather === "location" ? "Follows where you are: GeoClue finds you from nearby Wi-Fi or your internet address, at BeaconDB. Open-Meteo gives the forecast, OpenStreetMap the place name."
-                                : root.weather === "city" ? "Only the city's name is looked up, at Open-Meteo."
-                                : root.weather === "off" ? "No weather. You can turn it on later in Settings → Weather."
-                                : "Your choice. You can change it later in Settings → Weather."
-                            RowLayout {
+                            Layout.fillHeight: true
+                            spacing: 28
+                            ColumnLayout {
                                 Layout.fillWidth: true
-                                spacing: 8
-                                Chip { id: wLoc; text: "📍  Use my location"; on: root.weather === "location"; onPicked: root.weather = "location" }
-                                Chip { text: "🏙  Type a city"; on: root.weather === "city"; onPicked: { root.weather = "city"; cityField.focusIt() } }
-                                Chip { text: "No weather"; on: root.weather === "off"; onPicked: root.weather = "off" }
-                                Field {
-                                    id: cityField
-                                    visible: root.weather === "city"
+                                Layout.preferredWidth: 3
+                                Layout.alignment: Qt.AlignTop
+                                spacing: 14
+                                Labeled {
                                     Layout.fillWidth: true
-                                    text: root.weatherCity
-                                    placeholder: "Your city"
-                                    onEdited: t => root.weatherCity = t
-                                    onAccepted: focusNext()
+                                    Layout.topMargin: 4
+                                    label: "Weather on the bar"
+                                    hint: root.weather === "location" ? "The forecast follows you when you travel. Your location comes from nearby Wi-Fi networks or your internet address, looked up at BeaconDB. Open-Meteo sends the forecast and OpenStreetMap the place name."
+                                    : root.weather === "city" ? "Only your city's name is sent, to Open-Meteo, for its forecast."
+                                    : root.weather === "off" ? "No weather. You can turn it on later in Settings → Weather."
+                                    : "Your choice. You can change it later in Settings → Weather."
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 8
+                                        Chip { id: wLoc; text: "📍  Use my location"; on: root.weather === "location"; onPicked: root.weather = "location" }
+                                        Chip { text: "🏙  Type a city"; on: root.weather === "city"; onPicked: { root.weather = "city"; cityField.focusIt() } }
+                                        Chip { text: "No weather"; on: root.weather === "off"; onPicked: root.weather = "off" }
+                                        Field {
+                                            id: cityField
+                                            visible: root.weather === "city"
+                                            Layout.fillWidth: true
+                                            text: root.weatherCity
+                                            placeholder: "Your city"
+                                            onEdited: t => root.weatherCity = t
+                                            onAccepted: focusNext()
+                                        }
+                                        Item { visible: root.weather !== "city"; Layout.fillWidth: true; implicitHeight: 46 }
+                                    }
                                 }
-                                Item { visible: root.weather !== "city"; Layout.fillWidth: true; implicitHeight: 46 }
+                                Label { text: "Sharing"; Layout.topMargin: 6 }
+                                ShareRow {
+                                    title: "Help Fedora count its users"
+                                    text: "Once a week, this computer tells Fedora it's in use, with its Fedora version and roughly how long it's been installed. No name or ID is sent. Fedora sees your internet address, as any website does."
+                                    on: root.shareCountme; onPicked: root.shareCountme = !root.shareCountme
+                                }
+                                ShareRow {
+                                    title: "Homebrew analytics"
+                                    text: "When you install a terminal app with Homebrew, it tells Homebrew which app, and your system's version. No name or ID. It helps Homebrew decide what to support."
+                                    on: root.shareBrew; onPicked: root.shareBrew = !root.shareBrew
+                                }
+                                ShareRow {
+                                    title: "Check for Wi-Fi sign-in pages"
+                                    text: "Every 5 minutes, this computer asks fedoraproject.org if the internet works, so it notices when hotel or café Wi‑Fi wants you to sign in. Without it, just open any website to sign in."
+                                    on: root.netCheck; onPicked: root.netCheck = !root.netCheck
+                                }
+                                Item { Layout.fillHeight: true }
+                            }
+                            // Privacy choices from the other screens, each with a way back to it
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 2
+                                Layout.alignment: Qt.AlignTop
+                                spacing: 10
+                                Label { text: "Also in setup"; Layout.topMargin: 4 }
+                                Repeater {
+                                    model: root.privacyElsewhere
+                                    Rectangle {
+                                        id: pe
+                                        required property var modelData
+                                        Layout.fillWidth: true
+                                        implicitHeight: pel.implicitHeight + 24
+                                        radius: 14
+                                        color: Qt.rgba(0.31, 0.55, 0.96, 0.06)
+                                        border.color: Qt.rgba(0.31, 0.55, 0.96, 0.45)
+                                        ColumnLayout {
+                                            id: pel
+                                            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 16; rightMargin: 12 }
+                                            spacing: 6
+                                            RowLayout {
+                                                Layout.fillWidth: true
+                                                spacing: 10
+                                                PrivacyTag {}
+                                                Label { text: pe.modelData.what; Layout.fillWidth: true; elide: Text.ElideRight }
+                                                Chip { visible: pe.modelData.page >= 0; text: "Change"; onPicked: root.page = pe.modelData.page }
+                                            }
+                                            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: pe.modelData.picked; color: root.cream; font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold }
+                                            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: pe.modelData.note; color: root.muted; font.family: root.font; font.pixelSize: 12 }
+                                        }
+                                    }
+                                }
+                                Item { Layout.fillHeight: true }
                             }
                         }
-                        Label { text: "Sharing"; Layout.topMargin: 6 }
-                        ShareRow {
-                            title: "Help Fedora count its users"
-                            text: "Once a week, this PC tells Fedora's servers it exists, with its Fedora version and about how long it's been installed. No ID. Fedora sees your internet address, as any website does."
-                            on: root.shareCountme; onPicked: root.shareCountme = !root.shareCountme
+                    }
+                }
+
+                // 9 — Internet: optional. A cable just works; join Wi-Fi here, or skip
+                Page {
+                    pages: [9]
+                    ColumnLayout {
+                        anchors.fill: parent
+                        spacing: 14
+                        Title { text: "Connect to the internet" }
+                        Sub { text: "Optional, but handy: once you're online, you can pick your browser next. No internet here? Skip this step. Your browser and apps download the first time you connect." }
+                        Rectangle {
+                            Layout.fillWidth: true
+                            implicitHeight: 64; radius: 14
+                            color: root.panel
+                            border.color: root.online ? root.blue : root.line
+                            RowLayout {
+                                anchors { fill: parent; leftMargin: 18; rightMargin: 18 }
+                                spacing: 14
+                                Rectangle { width: 12; height: 12; radius: 6; color: root.online ? root.blue : root.dim }
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 1
+                                    Label { text: root.cable ? "Connected by cable" : root.wifiNow !== "" ? "Connected to " + root.wifiNow : "Not connected" }
+                                    Text {
+                                        Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                        text: root.online ? (root.cable ? "You're online. Nothing to set up here." : "You're online. Oni Blue remembers this Wi-Fi, so you'll be connected after you install too.")
+                                            : root.hasWifi ? "Plug in a cable, or pick a Wi-Fi network below."
+                                            : "This computer has no Wi-Fi. Plug in a network cable, or skip this step."
+                                        color: root.muted; font.family: root.font; font.pixelSize: 13
+                                    }
+                                }
+                            }
                         }
-                        ShareRow {
-                            title: "Homebrew analytics"
-                            text: "When you install a terminal app with Homebrew, it tells Homebrew which one, with your system's version. No ID. It helps Homebrew decide what to support."
-                            on: root.shareBrew; onPicked: root.shareBrew = !root.shareBrew
+                        RowLayout {
+                            visible: root.hasWifi
+                            Layout.fillWidth: true
+                            Layout.topMargin: 4
+                            Label { text: "Wi-Fi networks" }
+                            Item { Layout.fillWidth: true }
+                            Chip {
+                                text: wifiScan.running ? "Looking…" : "↻  Look again"
+                                onPicked: if (!wifiScan.running) { wifiScan.rescan = true; wifiScan.running = true }
+                            }
                         }
-                        ShareRow {
-                            title: "Check for Wi-Fi sign-in pages"
-                            text: "Every 5 minutes, asks fedoraproject.org whether the internet works, so apps notice when hotel or café Wi‑Fi wants you to sign in. Without it, open any website to sign in."
-                            on: root.netCheck; onPicked: root.netCheck = !root.netCheck
+                        Item {
+                            visible: root.hasWifi
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            Layout.preferredHeight: wifiCol.implicitHeight // the password goes right below it
+                            Layout.maximumHeight: wifiCol.implicitHeight
+                            clip: true
+                            Flickable {
+                                id: wifiFlick
+                                anchors.fill: parent
+                                contentHeight: wifiCol.implicitHeight
+                                boundsBehavior: Flickable.StopAtBounds
+                                Column {
+                                    id: wifiCol
+                                    width: wifiFlick.width
+                                    spacing: 6
+                                    Text {
+                                        visible: root.wifiList.length === 0
+                                        text: wifiScan.running ? "Looking for networks…" : "No networks found yet. Move closer to your router, or look again."
+                                        color: root.muted; font.family: root.font; font.pixelSize: 14
+                                    }
+                                    Repeater {
+                                        model: root.wifiList
+                                        Rectangle {
+                                            id: wr
+                                            required property var modelData
+                                            required property int index
+                                            readonly property bool picked: root.wifiPick === modelData.ssid
+                                            function choose() {
+                                                if (modelData.on) return
+                                                root.wifiErr = ""
+                                                if (modelData.secure) { root.wifiPick = modelData.ssid; wifiPassField.text = ""; wifiPassField.focusIt() }
+                                                else { root.wifiPick = modelData.ssid; root.joinWifi(modelData.ssid, "") }
+                                            }
+                                            width: wifiCol.width
+                                            height: 50; radius: 12
+                                            color: picked || modelData.on ? Qt.rgba(0.31, 0.55, 0.96, 0.14) : (wra.containsMouse ? root.panel2 : root.panel)
+                                            border.color: activeFocus ? root.cream : (picked || modelData.on ? root.blue : root.line)
+                                            border.width: activeFocus ? 2 : 1
+                                            activeFocusOnTab: true
+                                            Keys.onReturnPressed: choose()
+                                            Keys.onSpacePressed: choose()
+                                            RowLayout {
+                                                anchors { fill: parent; leftMargin: 16; rightMargin: 16 }
+                                                spacing: 14
+                                                // Signal: four bars
+                                                Row {
+                                                    spacing: 2
+                                                    Layout.alignment: Qt.AlignVCenter
+                                                    Repeater {
+                                                        model: 4
+                                                        Rectangle {
+                                                            required property int index
+                                                            width: 4; height: 5 + index * 4; radius: 1
+                                                            anchors.bottom: parent.bottom
+                                                            color: wr.modelData.signal > index * 25 ? root.blue : root.line
+                                                        }
+                                                    }
+                                                }
+                                                Text { Layout.fillWidth: true; elide: Text.ElideRight; text: wr.modelData.ssid; color: root.cream; font.family: root.font; font.pixelSize: 15 }
+                                                Text {
+                                                    visible: text !== ""
+                                                    text: wr.modelData.on ? "Connected" : (root.wifiBusy && wr.picked ? "Joining…" : "")
+                                                    color: root.blue; font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold
+                                                }
+                                                // Same place on every row: a lock for a network with a password
+                                                Item {
+                                                    Layout.preferredWidth: 18; Layout.preferredHeight: 18
+                                                    Text { anchors.centerIn: parent; visible: wr.modelData.secure; text: "🔒"; font.pixelSize: 13 }
+                                                }
+                                            }
+                                            MouseArea { id: wra; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: wr.choose() }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        // The password for the picked network
+                        RowLayout {
+                            visible: root.hasWifi && root.wifiPick !== "" && root.wifiPick !== root.wifiNow
+                                     && root.wifiList.some(w => w.ssid === root.wifiPick && w.secure)
+                            Layout.fillWidth: true
+                            spacing: 10
+                            Field {
+                                id: wifiPassField
+                                Layout.fillWidth: true
+                                secret: true
+                                placeholder: "Password for " + root.wifiPick
+                                onAccepted: if (text !== "") root.joinWifi(root.wifiPick, text)
+                            }
+                            Btn {
+                                text: root.wifiBusy ? "Joining…" : "Join"
+                                enabled: !root.wifiBusy && wifiPassField.text !== ""
+                                onPicked: root.joinWifi(root.wifiPick, wifiPassField.text)
+                            }
+                        }
+                        Text {
+                            visible: root.wifiErr !== ""
+                            Layout.fillWidth: true; wrapMode: Text.WordWrap
+                            text: root.wifiErr
+                            color: root.warn; font.family: root.font; font.pixelSize: 14
+                        }
+                        Item { Layout.fillHeight: true }
+                    }
+                }
+
+                // 10 — Browser: shown only with internet; first login installs the picks
+                Page {
+                    pages: [10]
+                    wide: true
+                    ColumnLayout {
+                        anchors.fill: parent
+                        spacing: 12
+                        Title { text: "Pick your browser" }
+                        Sub { text: "Pick as many as you like, or none. They download the first time you start Oni Blue and keep themselves up to date. Add or remove them later in Bazaar, the app store. Helium and Thorium aren't in Bazaar: their cards say how to remove them." }
+                        PrivacyNote { text: "Browsers can report to their maker and sync with your account. Each one has its own privacy settings, and Oni Blue never changes them. Look through them the first time you open it." }
+                        Text {
+                            text: root.browsers.length === 0 ? "None picked: you'll install your own later"
+                                : root.browsers.length + " picked: " + root.browsers.map(id => root.browserName(id)).join(", ")
+                            color: root.muted; font.family: root.font; font.pixelSize: 14
+                        }
+                        Item {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            clip: true
+                            Flickable {
+                                id: browserFlick
+                                anchors.fill: parent
+                                contentHeight: browserCol.implicitHeight + 8
+                                boundsBehavior: Flickable.StopAtBounds
+                                Column {
+                                id: browserCol
+                                width: browserFlick.width - 14
+                                spacing: 12
+                                // The browser picker: why several browsers and profiles are easy here
+                                Rectangle {
+                                    width: browserCol.width
+                                    height: Math.max(pkText.implicitHeight, pkDemo.implicitHeight) + 28
+                                    radius: 14
+                                    color: Qt.rgba(0.31, 0.55, 0.96, 0.08)
+                                    border.color: Qt.rgba(0.31, 0.55, 0.96, 0.45)
+                                    RowLayout {
+                                        anchors { fill: parent; margins: 14; leftMargin: 18; rightMargin: 18 }
+                                        spacing: 20
+                                        ColumnLayout {
+                                            id: pkText
+                                            Layout.fillWidth: true
+                                            spacing: 4
+                                            Cap { text: "Built in: the browser picker"; color: root.blue }
+                                            Label { text: "Every link lands in the right profile"; font.pixelSize: 17 }
+                                            Text {
+                                                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                                text: "Work, personal, school: click a link anywhere (chat, email, a PDF) and the picker slides up with a card "
+                                                    + "for every profile in every browser you have, each with its own name, color and photo. One click or a number key, "
+                                                    + "and the link opens where it belongs. Press R and a site always opens in the same profile. "
+                                                    + "Super+B summons it any time. Works with every browser here, so picking several is easy."
+                                                color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1
+                                            }
+                                        }
+                                        // A tiny picker: the picked browsers, each with a profile or two
+                                        Row {
+                                            id: pkDemo
+                                            spacing: 8
+                                            Layout.alignment: Qt.AlignVCenter
+                                            readonly property var cards: {
+                                                const ids = root.browsers.length > 0 ? root.browsers : ["helium"]
+                                                const by = {}
+                                                for (const b of root.browserList) by[b.id] = b
+                                                const names = ["Personal", "Work", "School"], colors = ["#7FA8FF", "#5ED3B5", "#F2C25B"]
+                                                const out = []
+                                                for (let i = 0; out.length < 3 && i < 6; i++) {
+                                                    const b = by[ids[i % ids.length]]
+                                                    if (!b) break
+                                                    const k = Math.floor(i / ids.length)
+                                                    if (ids.length >= 3 && k > 0) break
+                                                    out.push({ icon: b.icon || "", letter: b.name[0], color: b.color || root.blue, profile: names[k], pc: colors[k] })
+                                                }
+                                                return out
+                                            }
+                                            Repeater {
+                                                model: pkDemo.cards
+                                                Rectangle {
+                                                    required property var modelData
+                                                    width: 76; height: 84; radius: 12
+                                                    color: root.panel; border.color: root.line
+                                                    Column {
+                                                        anchors.centerIn: parent
+                                                        spacing: 6
+                                                        Item {
+                                                            width: 36; height: 36
+                                                            anchors.horizontalCenter: parent.horizontalCenter
+                                                            Rectangle {
+                                                                anchors.fill: parent; radius: 18; color: modelData.pc
+                                                                Text { anchors.centerIn: parent; text: modelData.profile[0]; color: root.night; font.family: root.font; font.pixelSize: 15; font.weight: Font.Bold }
+                                                            }
+                                                            Image {
+                                                                width: 18; height: 18
+                                                                anchors { right: parent.right; bottom: parent.bottom; rightMargin: -4; bottomMargin: -4 }
+                                                                source: modelData.icon; sourceSize.width: 36; sourceSize.height: 36
+                                                                asynchronous: true; smooth: true; mipmap: true
+                                                            }
+                                                        }
+                                                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: modelData.profile; color: root.cream; font.family: root.font; font.pixelSize: 12 }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                Grid {
+                                    id: browserGrid
+                                    width: browserCol.width
+                                    columns: 2
+                                    spacing: 10
+                                    Repeater {
+                                        model: root.browserList.concat([{ id: "", name: "I'll install my own later", maker: "", engine: "",
+                                            text: "No browser for now. Get one any time from Bazaar, the app store, or from the browser's own website.",
+                                            source: "Until then, clicking a link tells you how to get one" }])
+                                        Rectangle {
+                                            id: bc
+                                            required property var modelData
+                                            readonly property bool none: modelData.id === ""
+                                            readonly property bool on: none ? root.browsers.length === 0 : root.browsers.indexOf(modelData.id) >= 0
+                                            function toggle() { if (none) root.browsers = []; else root.toggleBrowser(modelData.id) }
+                                            width: (browserGrid.width - browserGrid.spacing) / 2
+                                            height: Math.max(bcl.implicitHeight + 28, 150)
+                                            radius: 14
+                                            color: on ? Qt.rgba(0.31, 0.55, 0.96, 0.12) : (bcm.containsMouse ? root.panel2 : root.panel)
+                                            border.color: activeFocus ? root.cream : (on ? root.blue : root.line)
+                                            border.width: activeFocus || on ? 2 : 1
+                                            activeFocusOnTab: true
+                                            Keys.onReturnPressed: toggle()
+                                            Keys.onSpacePressed: toggle()
+                                            onActiveFocusChanged: if (activeFocus) {
+                                                const y = mapToItem(browserCol, 0, 0).y
+                                                if (y < browserFlick.contentY) browserFlick.contentY = Math.max(0, y - 10)
+                                                else if (y + height > browserFlick.contentY + browserFlick.height)
+                                                    browserFlick.contentY = y + height - browserFlick.height + 10
+                                            }
+                                            Behavior on color { ColorAnimation { duration: 140 } }
+                                            MouseArea { id: bcm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bc.toggle() }
+                                            ColumnLayout {
+                                                id: bcl
+                                                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14; leftMargin: 16 }
+                                                spacing: 5
+                                                RowLayout {
+                                                    Layout.fillWidth: true
+                                                    spacing: 10
+                                                    // The browser's own icon, as it publishes it (Flathub's listing, or its
+                                                    // code repository); its letter until that loads, or without internet
+                                                    Item {
+                                                        width: 34; height: 34
+                                                        Rectangle {
+                                                            anchors.centerIn: parent
+                                                            visible: bcIcon.status !== Image.Ready
+                                                            width: 30; height: 30; radius: 15
+                                                            color: bc.none ? root.line : (bc.modelData.color || root.blue)
+                                                            Text {
+                                                                anchors.centerIn: parent
+                                                                text: bc.none ? "…" : bc.modelData.name[0]
+                                                                color: "white"; font.family: root.font; font.pixelSize: 15; font.weight: Font.Bold
+                                                            }
+                                                        }
+                                                        Image {
+                                                            id: bcIcon
+                                                            anchors.fill: parent
+                                                            source: bc.modelData.icon || ""
+                                                            sourceSize.width: 68; sourceSize.height: 68
+                                                            fillMode: Image.PreserveAspectFit
+                                                            smooth: true; mipmap: true
+                                                            asynchronous: true
+                                                            visible: status === Image.Ready
+                                                        }
+                                                    }
+                                                    ColumnLayout {
+                                                        Layout.fillWidth: true
+                                                        spacing: 0
+                                                        Label { text: bc.modelData.name; Layout.fillWidth: true; elide: Text.ElideRight }
+                                                        Text {
+                                                            visible: !bc.none
+                                                            text: bc.modelData.maker + "  ·  " + bc.modelData.engine + " engine"
+                                                            color: root.dim; font.family: root.font; font.pixelSize: 12
+                                                        }
+                                                    }
+                                                    Rectangle {
+                                                        visible: !!bc.modelData.pick
+                                                        implicitWidth: pickT.implicitWidth + 16; implicitHeight: 22; radius: 11
+                                                        color: "transparent"; border.color: root.blue
+                                                        Text { id: pickT; anchors.centerIn: parent; text: "Oni Blue's pick"; color: root.blue; font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold }
+                                                    }
+                                                    Rectangle {
+                                                        width: 22; height: 22; radius: bc.none ? 11 : 6
+                                                        color: bc.on ? root.blue : "transparent"
+                                                        border.color: bc.on ? root.blue : root.line; border.width: 2
+                                                        Text { visible: bc.on; anchors.centerIn: parent; text: "✓"; color: root.night; font.pixelSize: 12; font.weight: Font.Bold }
+                                                    }
+                                                }
+                                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: bc.modelData.text; color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1 }
+                                                Text {
+                                                    visible: !!bc.modelData.warn
+                                                    Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                                    text: "⚠  " + (bc.modelData.warn || "")
+                                                    color: root.warn; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
+                                                }
+                                                // How Bazaar rates it, as Bazaar shows it (scripts/check-browsers.py saves it)
+                                                Text {
+                                                    visible: !!bc.modelData.bazaar
+                                                    Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                                    text: "Bazaar says " + (bc.modelData.bazaar || "") + (bc.modelData.verified ? ", verified" : ", not verified")
+                                                        + (bc.modelData.bazaarWhy ? ": " + bc.modelData.bazaarWhy : "") + "."
+                                                    color: bc.modelData.bazaar === "High Risk" ? root.warn : root.muted
+                                                    font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
+                                                }
+                                                // Not from Flathub, so Bazaar can't remove it: say how, where it's easy to see
+                                                Rectangle {
+                                                    visible: !!bc.modelData.remove
+                                                    Layout.fillWidth: true
+                                                    implicitHeight: rmT.implicitHeight + 12
+                                                    radius: 8
+                                                    color: Qt.rgba(0.31, 0.55, 0.96, 0.10)
+                                                    border.color: Qt.rgba(0.31, 0.55, 0.96, 0.55)
+                                                    Text {
+                                                        id: rmT
+                                                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 10; rightMargin: 10 }
+                                                        wrapMode: Text.WordWrap
+                                                        text: "Not in Bazaar. To remove it, type " + (bc.modelData.remove || "") + " in a terminal."
+                                                        color: root.cream; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
+                                                    }
+                                                }
+                                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: bc.modelData.source; color: root.dim; font.family: root.font; font.pixelSize: 11 }
+                                            }
+                                        }
+                                    }
+                                }
+                                }
+                            }
+                            Rectangle {
+                                visible: browserFlick.contentHeight > browserFlick.height
+                                anchors.right: parent.right
+                                width: 4; radius: 2
+                                color: root.line
+                                y: browserFlick.visibleArea.yPosition * browserFlick.height
+                                height: browserFlick.visibleArea.heightRatio * browserFlick.height
+                            }
+                        }
+                    }
+                }
+
+                // 11 — Android apps: only with internet, after Browser. "Not now" to start with;
+                // first boot downloads Android only if asked (oni-android-setup.service)
+                Page {
+                    pages: [11]
+                    wide: true
+                    ColumnLayout {
+                        anchors.fill: parent
+                        spacing: 12
+                        Title { text: "Android apps?" }
+                        Sub { text: "Run Android apps in their own windows, next to your other apps. If you want them, Android downloads after you first start Oni Blue (about 1 GB), and a notice says when it's ready. It uses no memory until you open an Android app. Change your mind any time: type ujust setup-android in a terminal." }
+                        RowLayout {
+                            id: andRow
+                            Layout.fillWidth: true
+                            Layout.topMargin: 4
+                            spacing: 10
+                            Repeater {
+                                model: root.androidChoices
+                                Rectangle {
+                                    id: ac
+                                    required property var modelData
+                                    readonly property bool on: root.android === modelData.id
+                                    function choose() { root.android = modelData.id }
+                                    Layout.fillWidth: true
+                                    Layout.preferredWidth: 1
+                                    Layout.alignment: Qt.AlignTop
+                                    implicitHeight: acl.implicitHeight + 28
+                                    radius: 14
+                                    color: on ? Qt.rgba(0.31, 0.55, 0.96, 0.12) : (acm.containsMouse ? root.panel2 : root.panel)
+                                    border.color: activeFocus ? root.cream : (on ? root.blue : root.line)
+                                    border.width: activeFocus || on ? 2 : 1
+                                    activeFocusOnTab: true
+                                    Keys.onReturnPressed: choose()
+                                    Keys.onSpacePressed: choose()
+                                    Behavior on color { ColorAnimation { duration: 140 } }
+                                    MouseArea { id: acm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ac.choose() }
+                                    ColumnLayout {
+                                        id: acl
+                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14; leftMargin: 16 }
+                                        spacing: 6
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 10
+                                            Label { text: ac.modelData.name; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+                                            Rectangle {
+                                                visible: ac.modelData.tag !== ""
+                                                implicitWidth: acTag.implicitWidth + 16; implicitHeight: 22; radius: 11
+                                                color: "transparent"; border.color: root.blue
+                                                Text { id: acTag; anchors.centerIn: parent; text: ac.modelData.tag; color: root.blue; font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold }
+                                            }
+                                            Rectangle {
+                                                width: 22; height: 22; radius: 11
+                                                color: ac.on ? root.blue : "transparent"
+                                                border.color: ac.on ? root.blue : root.line; border.width: 2
+                                                Text { visible: ac.on; anchors.centerIn: parent; text: "✓"; color: root.night; font.pixelSize: 12; font.weight: Font.Bold }
+                                            }
+                                        }
+                                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: ac.modelData.text; color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1 }
+                                        PrivacyNote { visible: ac.modelData.privacy !== ""; text: ac.modelData.privacy }
+                                        Text { visible: ac.modelData.source !== ""; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: ac.modelData.source; color: root.dim; font.family: root.font; font.pixelSize: 11 }
+                                    }
+                                }
+                            }
+                        }
+                        Text {
+                            Layout.fillWidth: true; wrapMode: Text.WordWrap
+                            text: "Good to know: some apps refuse to run on a PC, such as many banking apps, Netflix in HD and games with strict checks."
+                            color: root.dim; font.family: root.font; font.pixelSize: 13
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -1154,7 +1858,7 @@ ShellRoot {
                                 }
                             }
                         }
-                        Sub { text: "The full logs are in /run/oni-install (install.log and bootc.log)."; Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter }
+                        Sub { text: "If you ask someone for help, share the logs in /run/oni-install (install.log and bootc.log)."; Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter }
                         Item { Layout.fillHeight: true }
                     }
                 }
@@ -1170,16 +1874,25 @@ ShellRoot {
                 visible: root.page === 0
                 text: "Try Oni Blue first"
                 ghost: true
-                onPicked: Qt.quit()
+                // The live session starts without DMS (lighter). Start it and the
+                // start-up screen, then step aside once that screen is up.
+                onPicked: {
+                    Quickshell.execDetached(["systemctl", "--user", "start", "oni-startup-screen.service", "dms.service"])
+                    tryQuit.start()
+                }
             }
             Btn {
                 id: backBtn
-                visible: root.page === 1 || root.page === 2 || root.page === 7 || root.page === 8
+                visible: [1, 2, 7, 9, 10, 11, 8].indexOf(root.page) >= 0
                 text: "Back"
                 ghost: true
-                onPicked: root.page = root.page === 7 ? 3 : root.page === 8 ? (root.wallList.length > 0 ? 7 : 3) : root.page - 1
+                onPicked: root.page = root.page === 1 ? 0 : root.page === 2 ? 1 : root.page === 7 ? 3
+                    : root.page === 9 ? (root.wallChoices.length > 0 ? 7 : 3)
+                    : root.page === 10 ? 9
+                    : root.page === 11 ? (root.askBrowser ? 10 : 9)
+                    : root.askAndroid ? 11 : root.askBrowser ? 10 : 9
             }
-            CopyBar { visible: root.page === 3 || root.page === 7 || root.page === 8; Layout.fillWidth: true; Layout.maximumWidth: 520 }
+            CopyBar { visible: [3, 7, 9, 10, 11, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
             Item { Layout.fillWidth: true }
             Text {
                 visible: root.page === 3 && !root.accountOk
@@ -1191,6 +1904,13 @@ ShellRoot {
                 visible: root.page === 0
                 text: "Install Oni Blue"
                 onPicked: root.page = 1
+            }
+            Btn {
+                id: netNext
+                visible: root.page === 9
+                text: root.online ? "Next" : "Skip"
+                ghost: !root.online
+                onPicked: root.page = root.askBrowser ? 10 : root.askAndroid ? 11 : 8
             }
             Btn {
                 id: nextBtn
@@ -1212,7 +1932,7 @@ ShellRoot {
             }
             Text {
                 visible: root.page === 8 && !root.weatherOk
-                text: root.weather === "city" ? "Type your city for the weather" : "Choose how the weather works"
+                text: root.weather === "city" ? "Type your city for the weather" : "Pick an option for the weather"
                 color: root.warn; font.family: root.font; font.pixelSize: 14
             }
             Btn {
@@ -1225,6 +1945,18 @@ ShellRoot {
                 visible: root.page === 7
                 text: "Next"
                 enabled: root.wallsOk
+                onPicked: root.page = 9
+            }
+            Btn {
+                id: browserNext
+                visible: root.page === 10
+                text: "Next"
+                onPicked: root.page = root.askAndroid ? 11 : 8
+            }
+            Btn {
+                id: androidNext
+                visible: root.page === 11
+                text: "Next"
                 onPicked: root.page = 8
             }
             Btn {
@@ -1440,6 +2172,30 @@ ShellRoot {
             Behavior on x { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
         }
         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: t.picked() }
+    }
+    // Privacy in setup: a choice that sends something off this computer, uses your location
+    // or signs in to an account gets this tag and a note saying who gets what. The same
+    // look everywhere, so it's easy to spot (owner, 2026-11-29; docs/MAINTAINING.md).
+    component PrivacyTag: Rectangle {
+        implicitWidth: ptT.implicitWidth + 14; implicitHeight: 20; radius: 10
+        color: root.blue
+        Text { id: ptT; anchors.centerIn: parent; text: "PRIVACY"; color: root.night; font.family: root.font; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1 }
+    }
+    component PrivacyNote: Rectangle {
+        id: pn
+        property string text: ""
+        Layout.fillWidth: true
+        implicitHeight: pnl.implicitHeight + 14
+        radius: 8
+        color: Qt.rgba(0.31, 0.55, 0.96, 0.10)
+        border.color: Qt.rgba(0.31, 0.55, 0.96, 0.55)
+        RowLayout {
+            id: pnl
+            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 10; rightMargin: 10 }
+            spacing: 10
+            PrivacyTag { Layout.alignment: Qt.AlignTop }
+            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: pn.text; color: root.cream; font.family: root.font; font.pixelSize: 12 }
+        }
     }
     // One thing this PC could share: what it is, what it sends, and a switch (off at first).
     // The whole row is clickable; Tab stops on the switch.

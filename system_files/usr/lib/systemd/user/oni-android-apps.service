@@ -1,0 +1,17 @@
+# Started by oni-android-apps.path. Once per account: F-Droid and Aurora Store, or
+# Google Play's registration step, then a notice that Android apps are ready.
+[Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
+Description=Finish setting up Android apps
+After=graphical-session.target
+ConditionPathExists=!%h/.local/state/oni-blue/android-ready
+
+[Service]
+Type=oneshot
+# Stays "active" after it ends, so the path unit doesn't start it again this session
+RemainAfterExit=yes
+ExecStart=/usr/bin/oni-android finish
+ExecStartPost=/usr/bin/mkdir -p %h/.local/state/oni-blue
+ExecStartPost=/usr/bin/touch %h/.local/state/oni-blue/android-ready
+Nice=10

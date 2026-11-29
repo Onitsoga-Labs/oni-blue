@@ -54,7 +54,7 @@ t "ujust works"                                    sh -c 'ujust --summary | grep
 
 echo "== Apps"
 ti "Homebrew unpacked"                              test -x /home/linuxbrew/.linuxbrew/bin/brew
-t "Welcome guide"                                  test -s /usr/share/oni-blue/guide/index.html
+t "Welcome guide (its own window, no browser needed)" /usr/libexec/oni-blue/welcome --check
 t "Emoji list and typing tool"                     sh -c 'test -s /usr/share/unicode/emoji/emoji-test.txt && command -v wtype'
 t "Tailscale is an add-on (not installed)"         sh -c '! rpm -q tailscale && ! test -e /etc/containers/systemd/tailscaled.container'
 
@@ -68,14 +68,21 @@ else
     t "Super+. bound to the emoji picker"          grep -q 'spotlight toggleQuery' "$H/.config/hypr/dms/binds.lua"
     t "Disk warnings on (oni-disk-watch.timer)"    uctl is-active --quiet oni-disk-watch.timer
     t "Weekly tidy-up on (oni-housekeeping.timer)" uctl is-active --quiet oni-housekeeping.timer
-    if [ -x "$H/Applications/Helium.AppImage" ]; then
-        ok "Helium installed"
-        t "Helium in the app menu"                 test -f "$H/.local/share/applications/helium.desktop"
-        t "Links open through Helium or the browser picker" sudo -u "$U" XDG_RUNTIME_DIR="/run/user/$UID_" sh -c 'xdg-settings get default-web-browser | grep -Eq "helium|oni-browser-picker"'
-    elif uctl is-active --quiet oni-helium-setup.service; then
-        skp "Helium still installing (first login downloads it)"
+    # The browsers picked in the installer (/etc/oni-blue/browsers), or Helium if it didn't ask
+    picked=helium; [ -r /etc/oni-blue/browsers ] && picked="$(tr '\n' ' ' < /etc/oni-blue/browsers)"
+    if [ -e "$H/.local/state/oni-blue/browsers-installed" ]; then
+        ok "Browsers set up (${picked:-none picked})"
+        case " $picked " in *" helium "*)
+            t "Helium installed"                   test -x "$H/Applications/Helium.AppImage"
+            t "Helium in the app menu"             test -f "$H/.local/share/applications/helium.desktop" ;; esac
+        case " $picked " in *" thorium "*)
+            t "Thorium installed"                  test -x "$H/Applications/Thorium.AppImage"
+            t "Thorium in the app menu"            test -f "$H/.local/share/applications/thorium-browser.desktop" ;; esac
+        t "Links open through the browser picker or a browser" sudo -u "$U" XDG_RUNTIME_DIR="/run/user/$UID_" sh -c 'xdg-settings get default-web-browser | grep -q .'
+    elif uctl is-active --quiet oni-browser-setup.service; then
+        skp "Browser still installing (first login downloads it)"
     else
-        bad "Helium installed (see: journalctl --user -u oni-helium-setup)"
+        bad "Browser set up (see: journalctl --user -u oni-browser-setup)"
     fi
     ufailed="$(uctl --failed --plain --no-legend 2>/dev/null | awk '{print $1}' | tr '\n' ' ')"
     if [ -z "$ufailed" ]; then ok "No failed user services"; else bad "Failed user services: $ufailed"; fi

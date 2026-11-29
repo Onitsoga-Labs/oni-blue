@@ -1,0 +1,6 @@
+#!/bin/sh
+# Opens DMS's list of keyboard shortcuts (the "Help: Keyboard Shortcuts" menu entry).
+# A wrapper on purpose: DMS's process list names its own programs (the shell and
+# `dms run`) after the first menu entry whose Exec runs `dms`. With Exec=dms ... in our
+# entry, DMS showed up there as "Help: Keyboard Shortcuts".
+exec dms ipc call keybinds toggle hyprland

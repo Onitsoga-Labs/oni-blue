@@ -8,9 +8,12 @@
 #   oni-install finish < account.json  wait for the copy, then add the account,
 #                                      computer name, time zone and keyboard
 #   oni-install status                 the start step's state: running / done / failed
+#   oni-install wifi < wifi.json       join a Wi-Fi network in the live session:
+#                                      {"ssid","password"} (password "" for an open one)
 #
 # account.json: {"username","fullname","password","hostname","timezone","keymap",
-#   "weather","weathercity","walls","countme","brewanalytics","netcheck"}
+#   "weather","weathercity","walls","countme","brewanalytics","netcheck",
+#   "browserasked","browsers","androidasked","android"}
 # Lines on stdout for the wizard:
 #   STEP <id> <text>          a new step
 #   DETAIL <text>             more about the current step
@@ -306,11 +309,12 @@ cmd_finish() {
             '[connectivity]' 'enabled=true' > "$d/etc/NetworkManager/conf.d/60-oni-blue-connectivity.conf"
     fi
     echo "sharing: countme ${countme:-0}, homebrew analytics ${brewa:-0}, connectivity check ${netcheck:-0}" >> "$LOG"
-    # Wallpapers the person kept on the Wallpapers screen, copied from this live system
-    # into Pictures/Wallpapers: dark ones in Dark, light ones in Light. They're theirs to
-    # delete or add to, and updates never touch them. DMS rotates through the folder of
-    # the current wallpaper, per mode. Only pictures in the installer's list are copied.
-    local idx=/usr/share/oni-blue/wallpapers/index.json walls home wd id file tone
+    # Oni Blue's own wallpapers ("always" in the list) plus the extras the person kept on
+    # the Wallpapers screen, copied from this live system into Pictures/Wallpapers: dark
+    # ones in Dark, light ones in Light. They're theirs to delete or add to, and updates
+    # never touch them. DMS rotates through the folder of the current wallpaper, per mode.
+    # Only pictures in the installer's list are copied.
+    local idx=/usr/share/oni-blue/wallpapers/index.json walls home wd id file tone always
     local defd defl dk="" lt="" n=0
     local -a wl=()
     local -A want=()
@@ -321,11 +325,11 @@ cmd_finish() {
     # Start on Oni Blue's default pair when it was kept (what /etc/skel points at)
     defd="$(jq -r '.wallpaperPathDark // ""' "$h/.local/state/dms/session.json" 2>/dev/null || true)"; defd="${defd##*/}"
     defl="$(jq -r '.wallpaperPathLight // ""' "$h/.local/state/dms/session.json" 2>/dev/null || true)"; defl="${defl##*/}"
-    if [ "${#wl[@]}" -gt 0 ] && [ -n "$home" ] && [ -f "$idx" ]; then
+    if [ -n "$home" ] && [ -f "$idx" ]; then
         detail "Copying your wallpapers"
         mkdir -p "$wd/Dark" "$wd/Light"
-        while IFS=$'\t' read -r id file tone; do
-            [ -n "${want[$id]:-}" ] && [ -f "$file" ] || continue
+        while IFS=$'\t' read -r id file tone always; do
+            { [ "$always" = true ] || [ -n "${want[$id]:-}" ]; } && [ -f "$file" ] || continue
             if [ "$tone" = dark ]; then
                 cp "$file" "$wd/Dark/"
                 if [ -z "$dk" ] || [ "$id" = "$defd" ]; then dk="Dark/$id"; fi
@@ -334,7 +338,7 @@ cmd_finish() {
                 if [ -z "$lt" ] || [ "$id" = "$defl" ]; then lt="Light/$id"; fi
             fi
             n=$((n + 1))
-        done < <(jq -r '.[] | [.id, .file, .tone] | @tsv' "$idx")
+        done < <(jq -r '.[] | [.id, .file, .tone, (.always // false)] | @tsv' "$idx")
         chown -R --reference="$h" "$h/Pictures"
         # Only dark ones kept: light mode shows them too (and the other way round)
         dk="${dk:-$lt}"; lt="${lt:-$dk}"
@@ -345,6 +349,46 @@ cmd_finish() {
         fi
     fi
     echo "wallpapers: $n copied, dark ${dk:-none}, light ${lt:-none}" >> "$LOG"
+    # Browsers picked on the Browser screen (shown only with internet): saved for first
+    # boot, which installs them (oni-flatpak-install for Flathub ones, browser-setup at
+    # first login for Helium and Thorium). Only ids from the list are kept; none at all
+    # means "I'll install my own later". Without the screen, no file: first login
+    # installs Helium.
+    if [ "$(get browserasked)" = 1 ]; then
+        local cat=/usr/share/oni-blue/browsers.json b picked=""
+        mkdir -p "$d/etc/oni-blue"
+        : > "$d/etc/oni-blue/browsers"
+        for b in $(get browsers); do
+            if [[ "$b" =~ ^[a-z0-9_-]+$ ]] && jq -e --arg b "$b" 'any(.[]; .id == $b)' "$cat" >/dev/null; then
+                echo "$b" >> "$d/etc/oni-blue/browsers"; picked+=" $b"
+            fi
+        done
+        echo "browsers:${picked:- none}" >> "$LOG"
+    else
+        echo "browsers: not asked (no internet), Helium at first login" >> "$LOG"
+    fi
+    # Android apps (the Android screen, only with internet): nogoogle or google, saved for
+    # first boot, which downloads Android once (oni-android-setup.service). Nothing is
+    # picked to start with; "not now" leaves no file.
+    local android=""
+    [ "$(get androidasked)" = 1 ] && android="$(get android)"
+    case "$android" in
+        nogoogle|google)
+            mkdir -p "$d/etc/oni-blue"
+            echo "$android" > "$d/etc/oni-blue/android"
+            echo "android: $android, downloads at first boot" >> "$LOG" ;;
+        *) echo "android: not now" >> "$LOG" ;;
+    esac
+    # The Wi-Fi network joined on the Internet screen, so the new system is online at
+    # once (first boot downloads the browser and apps). Only Wi-Fi made in this live
+    # session; kept root-only, as NetworkManager wants.
+    local nc n_wifi=0
+    for nc in /etc/NetworkManager/system-connections/*.nmconnection; do
+        [ -f "$nc" ] && grep -qx 'type=wifi' "$nc" || continue
+        install -D -m 600 -o root -g root "$nc" "$d/etc/NetworkManager/system-connections/${nc##*/}"
+        n_wifi=$((n_wifi + 1))
+    done
+    echo "wifi: $n_wifi network(s) kept" >> "$LOG"
     # The live system's own first-boot setup must not run on the installed one
     rm -f "$d/var/lib/gdm/run-initial-setup" 2>/dev/null || true
 
@@ -366,10 +410,38 @@ cmd_finish() {
     step done "Oni Blue is installed"
 }
 
+# Join a Wi-Fi network (the wizard's Internet screen). The password comes on stdin, in
+# JSON, so it's never on sudo's command line or in the journal. NetworkManager saves the
+# network in /etc/NetworkManager/system-connections; finish copies it to the new system.
+cmd_wifi() {
+    need_root
+    local json ssid pass out
+    json="$(cat)"
+    ssid="$(jq -r '.ssid // ""' <<<"$json")"; pass="$(jq -r '.password // ""' <<<"$json")"
+    unset json
+    [ -n "$ssid" ] || { echo "ERROR No network name."; exit 1; }
+    # A wrong password earlier leaves a saved network behind: start clean
+    nmcli connection delete id "$ssid" >/dev/null 2>&1 || true
+    if [ -n "$pass" ]; then
+        out="$(nmcli --wait 45 device wifi connect "$ssid" password "$pass" 2>&1)" && exit 0
+    else
+        out="$(nmcli --wait 45 device wifi connect "$ssid" 2>&1)" && exit 0
+    fi
+    unset pass
+    nmcli connection delete id "$ssid" >/dev/null 2>&1 || true
+    case "$out" in
+        *[Ss]ecrets*|*802-11-wireless-security*|*psk*) echo "ERROR That password didn't work. Check it and try again." ;;
+        *"No network with SSID"*) echo "ERROR $ssid is out of range now. Move closer, or look again." ;;
+        *) echo "ERROR Couldn't join $ssid: ${out#Error: }" | head -1 ;;
+    esac
+    exit 1
+}
+
 case "${1:-}" in
     disks) cmd_disks ;;
     start) shift; cmd_start "$@" ;;
     finish) cmd_finish ;;
     status) cat "$RUN/state" 2>/dev/null || echo idle ;;
-    *) echo "Usage: oni-install disks | start DISK [--encrypt] | finish < account.json | status" >&2; exit 2 ;;
+    wifi) cmd_wifi ;;
+    *) echo "Usage: oni-install disks | start DISK [--encrypt] | finish < account.json | status | wifi < wifi.json" >&2; exit 2 ;;
 esac

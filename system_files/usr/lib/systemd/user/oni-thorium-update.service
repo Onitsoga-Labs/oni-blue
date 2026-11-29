@@ -1,0 +1,13 @@
+# Thorium (an AppImage, picked in the installer) doesn't update itself: this fetches a
+# newer release when there is one. Only for accounts that have Thorium.
+[Unit]
+Description=Update Thorium
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=%h/Applications/Thorium.AppImage
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/thorium-setup --update
+Nice=15
+IOSchedulingClass=idle

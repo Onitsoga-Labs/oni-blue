@@ -61,9 +61,34 @@ What we do instead:
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
 | Oni Emoji (`oniEmoji`) | Launcher plugin, trigger `:` (`Super+.`) | Data: `unicode-emoji` + `cldr-emoji-annotation`. Recents in `~/.local/state/dms/plugins/` |
 | Oni UPS (`oniUps`) | Bar widget + daemon reading NUT (`upsc ups@localhost`) | `oni-setup-ups` sets NUT up and shows the widget |
+| Gestures (`oniGestures`) | Settings page for touchpad swipes and pinches | See below. Writes nothing; DMS saves its choices |
 
 Third-party ideas we rebuilt as our own get a credit line in README.md → Credits, and keep
 the original MIT notice next to any code we kept.
+
+### Gestures
+
+- DMS has no touchpad gesture settings for Hyprland (checked in 2.1.2 and upstream,
+  2026-11-29: "Pinch sensitivity" is niri-only), and no plugin in DMS's registry does
+  it. So the owner asked for our own plugin; DMS itself isn't changed.
+- `oniGestures` is a daemon plugin with a settings page (DMS Settings → Plugins →
+  Gestures). A plugin can't add its own item to the Settings sidebar; its page sits
+  under Plugins, and Settings search finds it. DMS saves the choices in
+  `~/.config/dms/plugin_settings.json`; after a change the page runs `hyprctl reload`.
+- `/usr/share/oni-blue/hypr/gestures.lua` (loaded from `general.lua`) reads that file
+  (never writes it) and calls `hl.gesture`. Defaults are in both `gestures.lua` and
+  `GesturesSettings.qml`: keep them the same. No `oniGestures` entry (accounts made
+  before the plugin): it does nothing, and the old lines in `dms/binds.lua` work.
+- It wraps `hl.gesture`: later 3- and 4-finger lines from `dms/binds.lua` are skipped
+  (older accounts have copies of the defaults there), and lines from anywhere else
+  (`binds-user.lua`, `hyprland.lua`) unset ours and win. Two gestures on the same
+  fingers and direction make a Hyprland config error, which this avoids.
+- Hyprland 0.57's Lua has no `dispatcher` gesture action: commands are Lua functions.
+  `hl.gesture` returns nothing and `unset` needs the same fingers, direction and mods.
+- Test without a VM: `Hyprland --i-am-really-stupid --verify-config -c test.lua` in
+  the image, with a test `HOME` and a `test.lua` that wraps `hl.gesture` to log calls,
+  then `dofile`s `general.lua`, `dms/binds.lua` and `binds-user.lua`. Note
+  `debug.getinfo` levels: called through `pcall` adds one.
 
 ### Wisp
 
@@ -72,8 +97,11 @@ the original MIT notice next to any code we kept.
   `$XDG_RUNTIME_DIR/oni-wisp`, then runs as before. Other binds pass through unchanged.
   This only works because general.lua loads before DMS's `dms/binds.lua`.
 - The plugin watches that file, shows the pill on the focused screen (layer `oni-wisp`,
-  overlay, no input), and closes on the Hyprland events `openwindow`, `openlayer`
+  overlay, no input), and fades out on the Hyprland events `openwindow`, `openlayer`
   (not `dms*`) or `activewindowv2`.
+- Calm on purpose (owner, 2026-11-29): it says "Opening <app>" and nothing else, no
+  "Still starting…" and no check. The surface is a full-width strip, so it never
+  resizes; a second shortcut fades the words over and eases the pill's width.
 - "Apps only" means the command contains `uwsm app`, `app2unit`, `gtk-launch` or `flatpak run`.
 - **When Hyprland's Lua API changes** (`/usr/share/hypr/stubs/hl.meta.lua`): check
   `hl.bind`, `hl.dispatch` and `hl.dsp.exec_cmd` still look the same. If the wrapper
@@ -89,8 +117,21 @@ the original MIT notice next to any code we kept.
   1. **Auto bars:** no bar on windows that draw their own (xdg-decoration).
   2. **Button feedback:** hover lighten, pressed look, action on release
      (`m_iOniPressed`, `oniButtonAt`).
-- Button colors and glyphs: `_hb_style` in `general.lua`. The saved
+- Button glyphs and colors: `_hb_style` in `general.lua`. The saved
   `~/.config/hypr/hyprbars-buttons.txt` only picks actions; the style comes from us.
+- Default buttons, right to left: close, maximize, float (owner, 2026-11-29). They're
+  the `_hb_add` lines in `general.lua` and the defaults in `/usr/bin/hyprbars-toggle`;
+  keep the two the same. A user's own `hyprbars-buttons.txt` wins over both.
+- Button colors come from DMS's theme: `general.lua` reads (never writes)
+  `~/.config/hypr/dms/colors.lua`, which DMS makes from its template
+  `/usr/share/quickshell/dms/matugen/templates/hypr-colors.lua`. It takes
+  `active_border` (primary: maximize), `inactive_border` (outline: unfocused dots),
+  `border_locked_active` (error: close) and the hex in `decoration.blur.aurora.color2`
+  (tertiary: fullscreen, float). DMS rewrites the file when the wallpaper or mode
+  changes, Hyprland reloads, and the buttons follow. Glyphs are dark on light dots,
+  light on dark ones. Until the file exists, our fixed colors. **When DMS updates,**
+  check the template still has those four lines; if a name changes, the reader falls
+  back to our colors (nothing breaks, the buttons just stop following the theme).
 - **When Hyprland updates:** the plugins tag is `v<major>.<minor>.0`. Compile-test the
   patch before a full build:
 
@@ -102,6 +143,9 @@ the original MIT notice next to any code we kept.
 
 ## Default apps
 
+- People change them in **DMS Settings → Default apps** (web browser, PDF reader and the
+  rest). Nothing sets a PDF reader yet; PDFs open in whatever claims them (usually a
+  browser).
 - `system_files/usr/share/applications/hyprland-mimeapps.list`. Under Hyprland,
   `XDG_CURRENT_DESKTOP=Hyprland`, so this list applies; GNOME's own list doesn't.
   Without it, files open in whatever app claims the type (Helium claims images).
@@ -114,6 +158,58 @@ the original MIT notice next to any code we kept.
 - `oni-browser-default.path` watches `~/.config/mimeapps.list`. If a browser makes itself
   the default, `browser-picker --keep-default` puts the picker back, unless the user
   turned off "Keep the picker as the default browser".
+
+## Browsers
+
+- One list, `system_files/usr/share/oni-blue/browsers.json`, for the installer's Browser
+  screen and for first boot: id (the browser picker's id), name, maker, engine, brand
+  color, icon (an address, see Installer ISO), how (`homebrew`, `flathub` or `github`), app (cask, Flathub id or GitHub
+  repo), the card's text and source line, `pick` (starts picked), `warn`, `remove`, and
+  for Flathub ones `verified` and `bazaar` (+ `bazaarWhy`). The build checks every entry.
+- **Bazaar's rating on the cards** (owner, 2026-11-29: "verify all the browsers"):
+  `scripts/check-browsers.py` reads Flathub's public data and rates each Flathub browser
+  with Bazaar's own rules (`bz-app-permissions.c`, `bz-safety-calculator.c` in
+  bazaar-org/bazaar: highest permission level wins, open source goes down one).
+  `--write` saves it. The installer card shows "Bazaar says …, verified or not: why",
+  in the warning color for High Risk. Rerun it when you touch browsers, and when Bazaar
+  changes its rules. Firefox is in Bazaar but not on its front page: search for it.
+- **Adding and removing later.** Bazaar adds and removes the Flathub ones. Helium
+  (Homebrew) and Thorium (an AppImage) aren't in Bazaar, so their entries carry
+  `remove` (`ujust remove-helium`, `ujust remove-thorium`), and the installer shows it
+  on their cards in a highlighted box (owner, 2026-11-29). The build fails if a browser
+  that isn't from Flathub has no `remove`, or names a recipe `oni-blue.just` doesn't
+  have. Removing keeps the profiles; `ujust install-helium` / `install-thorium` bring
+  them back. Nothing reinstalls a removed browser: first login runs once, and Thorium's
+  update timer only runs while the AppImage is there. Keep the text true: who packages it on Flathub
+  (`flathub::verification` in `https://flathub.org/api/v2/appstream/<id>`) and what it
+  sends home.
+- Who installs what: `oni-flatpak-install.service` installs the picked Flathub ones for
+  the whole computer, with the rest of `flatpaks.list` (remembered in
+  `/var/lib/oni-blue/flatpaks-seen`, so a browser the person removes stays removed).
+  `oni-browser-setup.service` (user, first login, `browser-setup`) installs Helium
+  (`helium-setup`, Homebrew) and Thorium (`thorium-setup`) in the home folder, sets the
+  browser picker as the default browser once, and notifies when done. No
+  `/etc/oni-blue/browsers` (the installer had no internet, or an older install):
+  Helium. Done once per account: `~/.local/state/oni-blue/browsers-installed`.
+- Without internet, all of them wait (`nm-online`) and start the moment a connection
+  comes up; first login shows one "Waiting for the internet" notification
+  (`/usr/libexec/oni-blue/wait-online`). Before 2026-11-29 Helium gave up after 5
+  minutes and the Flathub apps retried every 5 minutes, so a laptop set up without
+  Wi-Fi had no browser (the owner's laptop).
+- **Thorium** isn't on Flathub or Homebrew for Linux. `thorium-setup` takes the
+  AppImage for the processor (AVX2, AVX, SSE4, SSE3) from the latest release of the
+  repo in the list, checks it against the SHA-256 GitHub lists for it (the API's
+  `digest`), and keeps it in `~/Applications/Thorium.AppImage` with a menu entry
+  (`thorium-browser.desktop`, the picker's id). `oni-thorium-update.timer` (user,
+  daily, only when Thorium is there) updates it; `ujust install-thorium` does it now.
+  The repo is `gz83/thorium`: since M138 (2026-02) the founder's repo
+  (`Alex313031/thorium`) publishes releases without Linux files, and its latest release
+  notes point to gz83, a project collaborator, for current builds (checked
+  2026-11-29). **Check this when you touch it:** if Alex313031's releases carry Linux
+  AppImages again, switch `app` back.
+- Adding a browser: an entry in `browsers.json`, and (for its profiles) a line in the
+  browser picker's `BROWSERS`. A new `how` needs code in `flatpak-install` or
+  `browser-setup`.
 
 ## Helium
 
@@ -171,16 +267,46 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   `PROGRESS pct done total` (bytes on the new disk against the image size) and
   `ERROR text`. Any failed command stops it with an ERROR naming the command; tool
   output goes to `/run/oni-install/install.log` (bootc's to `bootc.log`).
-- Steps: Welcome, Disk, Account, Wallpapers, Privacy, Install. One screen per topic;
-  page numbers in `shell.qml`: 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers,
-  8 privacy, 4 installing, 5 done, 6 error. Account → Wallpapers → Privacy use Next;
-  Install is on the Privacy screen.
-- After the account page comes the Wallpapers screen (page 7): every picture starts
-  picked, with switches for all, the dark ones, the light ones and each style, and a
-  tile per picture. At least one stays. `finish` copies the kept ones from the live
-  system into the new home folder (see Wallpapers).
+- Steps: Welcome, Disk, Account, Wallpapers, Internet, Browser (only with internet),
+  Privacy, Install (owner's order, 2026-11-29). One screen per topic; page numbers in
+  `shell.qml`: 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 9 internet,
+  10 browser, 8 privacy, 4 installing, 5 done, 6 error. The step bar is built from a
+  list of steps and their pages (`stepsRep.steps`). The copy starts at "Erase and
+  install", so everything after Disk happens while it runs; nothing before the
+  Internet screen needs the internet (wallpaper previews and time zones are on the
+  stick). Account → Wallpapers → Internet → Browser → Privacy use Next; Install is on
+  the Privacy screen.
+- Words on every screen are for someone who has never installed a system: short, plain,
+  say what happens and what they can change later. Keep that when you add text.
+- The Internet screen (page 9, owner 2026-11-29) is optional: Skip, or Next once
+  online. It shows whether a cable is connected (`nmcli -t device`, checked every few
+  seconds until the install starts) and lists Wi-Fi networks (`nmcli device wifi
+  list`, strongest first, one row per name). Joining sends `{"ssid","password"}` to
+  `oni-install wifi` in a file in `$XDG_RUNTIME_DIR` (removed at once), so the password
+  is never on sudo's command line or in the journal; the backend runs `nmcli device
+  wifi connect` and turns its errors into plain words. `finish` copies every Wi-Fi
+  network saved in the live session (`/etc/NetworkManager/system-connections/*`,
+  `type=wifi`, mode 600) into the new system, so first boot is online. Hidden and
+  work (802.1X) networks aren't offered there; set them up after installing.
+- The Browser screen (page 10) is in the flow only when the installer is online (or
+  was shown once already). Each card shows the browser's own icon, loaded while the
+  screen is open from where the browser publishes it (`icon` in the list: Flathub's
+  listing, or Helium's and Thorium's code repositories), never copied into Oni Blue;
+  its letter shows until then. The Privacy screen says browsers keep their own privacy
+  settings and that Oni Blue doesn't change them (owner, 2026-11-29). It lists `/usr/share/oni-blue/browsers.json` (see Browsers)
+  with a card each, plus "I'll install my own later"; any number can be picked, Helium
+  starts picked (`"pick": true`). `finish` writes the picked ids to
+  `/etc/oni-blue/browsers` (an empty file means none). Not shown: no file, and first
+  login installs Helium.
+- After the account page comes the Wallpapers screen (page 7). Oni Blue's own set
+  (`"always": true` in `index.json`) always comes along and isn't shown (owner,
+  2026-11-29). The screen offers only the extras: every one starts picked, with
+  switches for all, the dark ones, the light ones and each style, and a tile per
+  picture. Leaving out every extra is fine. `finish` copies the own set and the kept
+  extras from the live system into the new home folder (see Wallpapers).
 - The Privacy screen (page 8) asks about the weather (use my location / type a city / no
-  weather; no default, Install stays off until one is picked). `finish` writes the
+  weather). "Use my location" starts picked, so Install works at once (owner's call,
+  2026-11-29; the sharing switches stay off). `finish` writes the
   answer into the new account's DMS files with jq: `useAutoLocation` or
   `weatherEnabled` in `settings.json`, the city in `session.json`. "Use my location"
   also writes `~/.config/autostart/geoclue-demo-agent.desktop` (the system entry without
@@ -217,6 +343,10 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   - `/proc`, `/sys` and `/dev` are bound into the new system with `--rbind` and then
     `--make-rslave`. Without rslave, unmounting them also unmounts the live system's
     `/dev/pts` (sudo then fails with "unable to allocate pty").
+  - The live session doesn't start DMS or the start-up screen (owner, 2026-11-29: keep
+    it light; the installer covers the whole screen anyway). "Try Oni Blue first"
+    starts both with `systemctl --user start`, then closes the installer; the "Install
+    Oni Blue" app opens it again.
   - The live session has no GDM. tty1 logs `liveuser` in (a `getty@tty1` drop-in;
     `kmsconvt@tty1` is masked, because Fedora's kmscon owns tty1 otherwise) and
     `/etc/profile.d/oni-live.sh` starts Hyprland with `uwsm start -g -1` (no
@@ -314,7 +444,8 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
 - **The start-up screen.** `oni-startup-screen.service` (user, Hyprland only) runs
   `qs -p /usr/share/oni-blue/startup/shell.qml` next to DMS: a night overlay with the
   mark turning (OniMark `cycle`), "Starting your desktop" (first login: "Setting up
-  your desktop" and a line about apps being added). The mark fades in after 0.6 s, so
+  your desktop" and a line about apps being added; the live USB, which has
+  `/usr/libexec/oni-blue/oni-install`: "Getting the installer ready"). The mark fades in after 0.6 s, so
   a quick start shows nothing new. It fades out and quits when `dms.service` is
   active (DMS is `Type=notify`), failed, or after 90 s. First login = no
   `~/.local/state/oni-blue/desktop-started` yet (written once). If DMS changes how it
@@ -330,20 +461,60 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
 - **Helium waits for Homebrew.** `brew` exists before `brew-setup` is done (it still
   sets the owner and turns analytics off), so `helium-setup` waits until the service
   is no longer `activating`.
+- **Downloads wait for the internet.** The Flathub apps and the browsers wait with
+  `nm-online` instead of giving up (see Browsers).
+- **A notice while apps download.** `flatpak-install` writes how it's going to
+  `/run/oni-blue/apps` (`waiting N`, `installing N`, `done N` or `retry N`; nothing
+  when there's nothing to download). `oni-apps-status.path` (user, global) runs
+  `/usr/libexec/oni-blue/apps-status` when that file changes, and the `.service` runs it
+  at login: one `notify-send` per state per session. At login it runs before DMS can
+  show notices, so the unit is `After=dms.service` and the script waits for
+  `org.freedesktop.Notifications` on the bus; a state counts as shown only once
+  `notify-send` succeeds. The welcome guide reads the same
+  file (Apps chapter). Owner's laptop, 2026-11-29: first boot was offline and the
+  apps were silently missing; this says why.
+- **Not on the login screen.** GDM's greeter runs as its own user (group `gdm`, a
+  dynamic uid such as 60578) with a user manager, so `systemctl --global enable` units
+  start there too. Every `oni-*` user unit with an `[Install]` section has
+  `ConditionGroup=!gdm` (the build checks it). Found 2026-11-29: the app notice showed on
+  the login screen.
+- **The list of included apps.** `flatpaks.list` (Flathub) and `packages.txt` (RPM).
+  When one changes, update the welcome guide's `HAVE` list in `guide.js`, the table in
+  `docs/GUIDE.md` → Already on your computer, and `docs/FEATURES.md` → Apps.
 
 ## Privacy defaults
 
 Owner's rule (2026-11-29): nothing privacy-related (location, data sent to a service,
 tracking, sharing) is on or pre-selected by default. Ask in the installer, or leave it
-off with an obvious way to turn it on. When unsure, ask the owner.
+off with an obvious way to turn it on. When unsure, ask the owner. One exception, the
+owner's call (2026-11-29): the installer's weather question starts on "Use my location"
+(shown on the same screen, one tap to change).
 
 | What | Default | Where it's set | Turn on |
 |---|---|---|---|
-| Location (GeoClue's agent) | Off, unless "Use my location" in the installer | `build.sh` (`Hidden=true`), `oni-install` writes the user's autostart file | `ujust location on` |
+| Location (GeoClue's agent) | Off, unless "Use my location" in the installer (it starts picked there) | `build.sh` (`Hidden=true`), `oni-install` writes the user's autostart file | `ujust location on` |
 | Fedora's install count (countme) | Off, unless switched on in the installer | `build.sh`: `systemctl disable rpm-ostree-countme.timer` | `ujust countme on` |
 | Homebrew analytics | Off, unless switched on in the installer; set once | `brew-setup.service.d/10-oni-blue.conf`: `homebrew.analyticsdisabled` in Homebrew's own git config, skipped when `/etc/oni-blue/homebrew-analytics-on` exists | `brew analytics on` |
 | NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
 | DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
+| Android apps (Aurora Store, Google Play) | Not set up, unless picked on the installer's Android screen ("Not now" starts picked) | `oni-install` writes `/etc/oni-blue/android`; `oni-android-setup.service` downloads it once | `ujust setup-android` |
+| Computer name | `oni-blue-<random word>`, never the person's name | installer `newHostName()` | Settings, or the installer's Account screen |
+
+### Privacy in setup: always visible
+
+Owner's rule (2026-11-29): the person always knows where privacy is touched, on every
+setup screen.
+
+- A choice that sends something off the computer, uses location, signs in to an account
+  or is seen by others on the network shows a `PrivacyNote` next to it (blue PRIVACY
+  tag plus one line: who gets what). Today: Account (computer name), Browser, Android
+  (Aurora Store, Google Play), and the Privacy screen itself (weather, sharing).
+- The Privacy screen's "Also in setup" column lists the choices from the other screens,
+  with what was picked and a Change button (`privacyElsewhere` in `shell.qml`).
+- `installer/build.sh` fails when a screen has a `PrivacyNote` but no `page:` entry in
+  `privacyElsewhere`.
+- Adding, changing or removing such a choice: update its note, `privacyElsewhere`,
+  `ujust privacy` and the table above in the same change.
 
 `ujust privacy` lists each one with its state. Network protections (private Wi-Fi
 address, IPv6 temporary addresses, hiding from the local network) and encrypted DNS are
@@ -386,9 +557,16 @@ restart, and the screen stops updating after you switch to a text console and ba
   its own allocator options (`MALLOC_CONF`), so changing them saved nothing.
   `QSG_RENDER_LOOP=basic` saved nothing. Turning off our six DMS plugins made no
   measurable difference.
-- DMS's screen frame and background blur (`frameEnabled`, `blurEnabled`) cost about
-  48 MB in `qs` and 15 MB in Hyprland, so new accounts start with both off (DMS's own
-  defaults). Window blur is Hyprland's and stays.
+- DMS is two programs: the shell (`qs -p /run/user/…/dms-shell/…`, the big one) and its
+  helper `dms run` (about 90 MB PSS, but only about 10 MB its own; the rest is its
+  program file, shared and reclaimable). DMS's process list names both after the first
+  menu entry whose Exec runs `dms`, so our entries never do: "Help: Keyboard Shortcuts"
+  runs `/usr/libexec/oni-blue/keyboard-help` (the build checks). Before that, DMS
+  showed up there as two "Help: Keyboard Shortcuts" (owner's laptop, 2026-11-29).
+- DMS's screen frame and background blur (`frameEnabled`, `blurEnabled`) together cost
+  about 48 MB in `qs` and 15 MB in Hyprland. New accounts start with the frame off and
+  background blur on: the owner wants the frosted bar and panels (2026-11-29). Window
+  blur is Hyprland's and stays.
 - Other always-on parts: firewalld 32 MB, GeoClue 21 MB (only for accounts that chose
   "Use my location"; otherwise it stops 60 s after login, checked 2026-11-29), Xwayland 17 MB (Hyprland
   can't start it on demand yet: "TODO: lazy mode" in its `xwayland/Server.cpp`),
@@ -430,8 +608,9 @@ restart, and the screen stops updating after you switch to a text console and ba
 **Cut so far:** tuned (power-profiles-daemon instead), ModemManager, the second
 password agent (hyprpolkitagent: about 40 MB, and it blocked DMS's own prompt), DMS's
 Digital wellbeing for new accounts (`wellbeingEnabled: false`: it logged app use to
-disk every minute), DMS's frame and background blur for new accounts (2026-11-29,
-software drawing: 1232 MB used before, 1166 MB after), the second clipboard history
+disk every minute), DMS's frame for new accounts (2026-11-29; frame and background blur together, software
+drawing: 1232 MB used before, 1166 MB after; background blur came back the same day for
+the look), the second clipboard history
 (cliphist, 2026-11-29). Before adding anything that runs at every login, measure it this
 way. Differences under about 20 MB are within the noise between two boots.
 
@@ -478,11 +657,12 @@ no more than a small one.
 - `installer/build.sh` writes `/usr/share/oni-blue/wallpapers/index.json` and a
   thumbnail per picture (Pillow, in the OS image). Each entry has a style and a look:
   Oni Blue's by folder, the others by average brightness (light from 0.30, `LIGHT`).
-- The installer's Wallpapers screen shows that list, all picked. `finish` copies the
-  kept ones into `~/Pictures/Wallpapers/Dark` and `Light` by their look, and points
-  DMS there (`wallpaperPath`, `wallpaperPathDark`, `wallpaperPathLight` in
-  `~/.local/state/dms/session.json`): Oni Blue's default pair if kept, else the first
-  kept one. If only one look is kept, both modes use it. DMS rotates through the folder
+- Oni Blue's own entries have `"always": true` (the build checks there's a dark and a
+  light one). The installer's Wallpapers screen shows only the others, all picked.
+  `finish` copies the always ones and the kept extras into `~/Pictures/Wallpapers/Dark`
+  and `Light` by their look, and points DMS there (`wallpaperPath`, `wallpaperPathDark`,
+  `wallpaperPathLight` in `~/.local/state/dms/session.json`): Oni Blue's default pair
+  (always there), else the first one copied. If only one look is kept, both modes use it. DMS rotates through the folder
   of the current wallpaper, so it shows only what's there. The person can delete or add
   pictures; updates never touch the home folder. The backend copies only ids that are
   in the list.
@@ -500,9 +680,35 @@ no more than a small one.
   on the ISO, never in an update. A way for installed PCs to add new ones on request
   (for example a `ujust` download) isn't built yet (board card ONI-109).
 
+## Android apps
+
+- `/usr/bin/oni-android` does everything (Waydroid). `ujust setup-android` is its menu.
+- The installer's Android screen (page 11, after Browser, only with internet) saves
+  `nogoogle` or `google` in `/etc/oni-blue/android`. "Not now" starts picked and leaves
+  no file.
+- First boot: `oni-android-setup.service` (system) runs `oni-android --root-firstboot`:
+  waits for the internet, `waydroid init` (with `-s GAPPS` for Google), then touches
+  `/var/lib/oni-blue/android-firstboot` so it never runs again, even after a remove.
+- Then `oni-android-apps.path` (user, global) sees that file and starts
+  `oni-android-apps.service`: `oni-android finish` starts Android, adds F-Droid and
+  Aurora Store (or opens Google's registration step), and marks the account done in
+  `~/.local/state/oni-blue/android-ready`.
+- The live ISO masks both (`installer/build.sh`). Test: pick each option in the VM
+  installer, boot, check `journalctl -u oni-android-setup` and the user unit.
+
 ## Welcome guide
 
-- An offline interactive page: `system_files/usr/share/oni-blue/guide/`
+- Its own window, `/usr/libexec/oni-blue/welcome` (Python, GTK 4, libadwaita, WebKitGTK
+  6.0): the system web engine, so it opens before any browser is installed and adds no
+  download (Help and GNOME's apps pull it in; `packages.txt` lists it so it stays).
+  Menu entry `com.onitsoga.OniBlue.Welcome.desktop` (the app id; one window, a second
+  start brings it forward). Links that leave the guide open in the default browser.
+  Theme choice and tour ticks live in `~/.local/share/oni-blue/welcome`.
+- It tells the page which apps really open each file type (`window.oniDefaults`, from
+  GIO's defaults; `welcome --defaults` prints it), so "What opens your files" names
+  them. Without it (the page on the web), the examples name Oni Blue's own apps and no
+  browser. `welcome --check` is the build and self-test check.
+- The page: `system_files/usr/share/oni-blue/guide/`
   (`index.html`, `guide.css`, `guide.js`, `icon.svg`). No build step, no network.
   `docs/GUIDE.md` is the text version for GitHub; keep the two saying the same things.
 - Shortcuts in the guide come from `system_files/etc/skel/.config/hypr/dms/binds.lua`.
@@ -513,8 +719,10 @@ no more than a small one.
   to `icon.svg`.
 - Wallpapers load from `../../backgrounds/oni-blue/` (that is
   `/usr/share/backgrounds/oni-blue/` in the image).
-- Test it by opening `index.html` in a browser from `file://`: no console errors, no
-  network requests. Then open it in Helium on Oni Blue.
+- Test the page with `.claude/launch.json` → "guide" (a local web server; a `file://`
+  page in the browser pane loads without scripts): no console errors, no network
+  requests. Then in the VM: open Welcome to Oni Blue from the launcher, check the
+  frosted glass and "What opens your files".
 
 ## Software updates (DMS Settings → System integrations)
 

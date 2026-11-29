@@ -59,7 +59,9 @@ hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true, description =
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window (drag)" })
 hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }), { description = "Next desktop" })
 hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }), { description = "Previous desktop" })
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+-- Touchpad gestures (3 fingers sideways: desktops; up / down: overview; thumb and 3
+-- fingers pinch: all apps / empty desktop) are chosen in DMS Settings → Plugins →
+-- Gestures. Your own hl.gesture lines go in binds-user.lua, where they win.
 
 -- === Media and brightness keys ===
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("dms ipc call audio increment 3"), { locked = true, repeating = true })

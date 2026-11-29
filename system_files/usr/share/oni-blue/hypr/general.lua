@@ -11,26 +11,61 @@ pcall(hl.plugin.load, "/usr/lib64/hyprland/plugins/libhyprbars.so")
 
 -- Buttons: hyprbars clears them on every reload and this file runs again,
 -- so add_button lives here. A user list (hyprbars-toggle) replaces the default.
-local _hb_buttons_user = (os.getenv("XDG_CONFIG_HOME") or ((os.getenv("HOME") or "") .. "/.config")) .. "/hypr/hyprbars-buttons.txt"
+-- The user's config folder (an empty XDG_CONFIG_HOME counts as unset, as the spec says)
+local function _hb_cfg()
+    local x = os.getenv("XDG_CONFIG_HOME")
+    if not x or x == "" then x = (os.getenv("HOME") or "") .. "/.config" end
+    return x
+end
+local _hb_buttons_user = _hb_cfg() .. "/hypr/hyprbars-buttons.txt"
 local _hb_btn_actions = {
     close = "hyprctl eval 'hl.dispatch(hl.dsp.window.close())'",
     maximize = "hyprctl eval 'hl.dispatch(hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\" }))'",
     fullscreen = "hyprctl eval 'hl.dispatch(hl.dsp.window.fullscreen({ mode = \"fullscreen\", action = \"toggle\" }))'",
-    float = "hyprctl eval 'hl.dispatch(hl.dsp.window.float())'"
+    float = "hyprctl eval 'hl.dispatch(hl.dsp.window.float({ action = \"toggle\" }))'"
 }
+-- Button colors follow DMS's theme, like the window borders: we read the colors DMS
+-- writes for Hyprland (~/.config/hypr/dms/colors.lua: primary, outline, error,
+-- tertiary of the current wallpaper and mode). Only read, never written. DMS rewrites
+-- that file when the wallpaper or mode changes, Hyprland reloads, and this runs again.
+-- Before DMS has written it (a new account's first seconds), our own colors.
+local function _hb_dms_palette()
+    local p = {}
+    local f = io.open(_hb_cfg() .. "/hypr/dms/colors.lua", "r")
+    if not f then return p end
+    local t = f:read("*a") or ""
+    f:close()
+    p.primary  = t:match('%f[%w_]active_border%s*=%s*"rgb%((%x%x%x%x%x%x)%)"')
+    p.outline  = t:match('%f[%w_]inactive_border%s*=%s*"rgb%((%x%x%x%x%x%x)%)"')
+    p.error    = t:match('border_locked_active%s*=%s*"rgb%((%x%x%x%x%x%x)%)"')
+    p.tertiary = t:match('aurora%.color2"%s*,%s*"rgba%((%x%x%x%x%x%x)')
+    return p
+end
+local _hb_pal = _hb_dms_palette()
+local function _hb_col(name, fallback)
+    local hex = _hb_pal[name]
+    return hex and ("rgb(" .. hex .. ")") or fallback, hex
+end
+-- Glyph: night on light buttons, cream on dark ones (light mode has darker colors)
+local function _hb_glyph(hex)
+    if not hex then return "rgba(0a1020d9)" end
+    local r, g, b = tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16)
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 140 and "rgba(0a1020d9)" or "rgba(f3ece0e6)"
+end
 -- Button look, by action (the saved icon letter only says which action):
 -- soft round dots, a glyph that shows while the cursor is near them, and our
 -- hyprbars patch lights a button on hover and presses it in while held.
 local _hb_style = {
-    close      = { bg = "rgb(238,99,94)",   icon = "×" },
-    maximize   = { bg = "rgb(79,141,245)",  icon = "+" },  -- Onibi blue
-    fullscreen = { bg = "rgb(243,236,224)", icon = "↗" },  -- cream
-    float      = { bg = "rgb(240,190,90)",  icon = "•" }
+    close      = { color = "error",    fallback = "rgb(238,99,94)",   icon = "×" },
+    maximize   = { color = "primary",  fallback = "rgb(79,141,245)",  icon = "+" },  -- Onibi blue
+    fullscreen = { color = "tertiary", fallback = "rgb(243,236,224)", icon = "↗" },  -- cream
+    float      = { color = "tertiary", fallback = "rgb(240,190,90)",  icon = "▢" }   -- float / back to the tiles
 }
 local function _hb_add(action)
     local st = _hb_style[action]
     if not st then return end
-    hl.plugin.hyprbars.add_button({ bg_color = st.bg, fg_color = "rgba(0a1020d9)", size = 14, icon = st.icon, action = _hb_btn_actions[action] })
+    local bg, hex = _hb_col(st.color, st.fallback)
+    hl.plugin.hyprbars.add_button({ bg_color = bg, fg_color = _hb_glyph(hex), size = 14, icon = st.icon, action = _hb_btn_actions[action] })
 end
 if hl.plugin.hyprbars ~= nil and hl.plugin.hyprbars.add_button ~= nil then
     local f = io.open(_hb_buttons_user, "r")
@@ -41,8 +76,10 @@ if hl.plugin.hyprbars ~= nil and hl.plugin.hyprbars.add_button ~= nil then
         end
         f:close()
     else
+        -- Right to left: close, maximize, float (owner, 2026-11-29)
         _hb_add("close")
         _hb_add("maximize")
+        _hb_add("float")
     end
 end
 
@@ -62,7 +99,7 @@ no_bar("no-hyprbars-dms", [[^(dev\\.duxlabs\\..*|com\\.danklinux\\..*)$]])
 -- Per-app overrides saved by hyprbars-toggle (~/.config/hypr/hyprbars-user.txt).
 -- Applied after the lists above, so one app can force its bar back on.
 -- Format: class<TAB>bar   or   class<TAB>nobar
-local _hb_user = (os.getenv("XDG_CONFIG_HOME") or ((os.getenv("HOME") or "") .. "/.config")) .. "/hypr/hyprbars-user.txt"
+local _hb_user = _hb_cfg() .. "/hypr/hyprbars-user.txt"
 local _hb_f = io.open(_hb_user, "r")
 if _hb_f then
     for line in _hb_f:lines() do
@@ -81,7 +118,8 @@ if _hb_f then
 end
 
 -- Bar style: 30px, Inter 14, opaque. Height is bumped twice so title text redraws.
-hl.exec_cmd([[hyprctl eval 'local en = true; local sf = io.open((os.getenv("HOME") or "") .. "/.config/hypr/hyprbars-style.txt"); if sf then local tx = sf:read("*a") or ""; sf:close(); if tx:find("enabled=0", 1, true) then en = false end end; hl.config({ plugin = { hyprbars = { enabled = en, bar_height = 31, bar_color = "rgb(28,28,28)", bar_blur = false, bar_text_font = "Inter", bar_text_size = 14, bar_text_align = "left", bar_title_enabled = true, bar_buttons_alignment = "right", bar_precedence_over_border = false, bar_part_of_window = true, bar_padding = 14, bar_button_padding = 9, icon_on_hover = true, inactive_button_color = "rgb(70,72,78)", ["col.text"] = "rgb(232,232,232)" } } })']])
+-- Unfocused windows' buttons take DMS's outline color (as their borders do).
+hl.exec_cmd([[hyprctl eval 'local en = true; local sf = io.open((os.getenv("HOME") or "") .. "/.config/hypr/hyprbars-style.txt"); if sf then local tx = sf:read("*a") or ""; sf:close(); if tx:find("enabled=0", 1, true) then en = false end end; hl.config({ plugin = { hyprbars = { enabled = en, bar_height = 31, bar_color = "rgb(28,28,28)", bar_blur = false, bar_text_font = "Inter", bar_text_size = 14, bar_text_align = "left", bar_title_enabled = true, bar_buttons_alignment = "right", bar_precedence_over_border = false, bar_part_of_window = true, bar_padding = 14, bar_button_padding = 9, icon_on_hover = true, inactive_button_color = "]] .. _hb_col("outline", "rgb(70,72,78)") .. [[", ["col.text"] = "rgb(232,232,232)" } } })']])
 hl.exec_cmd([[hyprctl eval 'hl.config({ plugin = { hyprbars = { bar_height = 30 } } })']])
 
 -- ── Wisp: tell the Wisp DMS plugin when a shortcut runs a command ──
@@ -178,3 +216,6 @@ hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "slideSm
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, bezier = "slideSmooth", style = "slide" })
 hl.animation({ leaf = "fadeIn", enabled = true, speed = 3, bezier = "slideSmooth" })
 hl.animation({ leaf = "fadeOut", enabled = true, speed = 2, bezier = "slideSmooth" })
+
+-- Touchpad gestures: DMS Settings → Plugins → Gestures (see gestures.lua)
+pcall(dofile, "/usr/share/oni-blue/hypr/gestures.lua")

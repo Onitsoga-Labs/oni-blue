@@ -14,9 +14,46 @@ update:
     if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then echo "Homebrew…"; /home/linuxbrew/.linuxbrew/bin/brew upgrade || true; fi
     if rpm-ostree status | grep -q staged; then echo; echo "A new system version is ready. It switches over when you restart."; fi
 
-# Install (or repair) Helium, the default browser
+# Install (or repair) Helium, Oni Blue's own pick of browser
 install-helium:
     /usr/libexec/oni-blue/helium-setup
+
+# Remove Helium (it isn't in Bazaar). Your profiles stay; install-helium brings it back
+remove-helium:
+    #!/usr/bin/env bash
+    set -u
+    BREW=/home/linuxbrew/.linuxbrew/bin/brew
+    D="${XDG_DATA_HOME:-$HOME/.local/share}"
+    if [ -x "$BREW" ] && "$BREW" list --cask helium-browser >/dev/null 2>&1; then
+        HOMEBREW_NO_ENV_HINTS=1 "$BREW" uninstall --cask helium-browser || exit 1
+    fi
+    rm -f "$D/applications/helium.desktop" "$D/icons/hicolor/256x256/apps/helium.png"
+    update-desktop-database "$D/applications" 2>/dev/null || true
+    # Links set to open straight in Helium would go nowhere: send them to the picker
+    if [ "$(xdg-settings get default-web-browser 2>/dev/null)" = helium.desktop ]; then
+        xdg-settings set default-web-browser oni-browser-picker.desktop
+        xdg-mime default oni-browser-picker.desktop x-scheme-handler/http x-scheme-handler/https text/html
+    fi
+    echo "Helium is removed. Its updates stop, and nothing puts it back."
+    echo "Your Helium profiles are still in ~/.config/net.imput.helium: delete that folder to remove them too."
+    echo "Want it back? ujust install-helium"
+
+# Install Thorium, or update it now (it checks for updates every day by itself)
+install-thorium:
+    /usr/libexec/oni-blue/thorium-setup
+
+# Remove Thorium (it isn't in Bazaar). Your profiles stay; install-thorium brings it back
+remove-thorium:
+    #!/usr/bin/env bash
+    set -u
+    D="${XDG_DATA_HOME:-$HOME/.local/share}"
+    S="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
+    rm -f "$HOME/Applications/Thorium.AppImage" "$HOME/Applications/Thorium.AppImage.part" "$S/thorium-version"
+    rm -f "$D/applications/thorium-browser.desktop" "$D/icons/hicolor/256x256/apps/thorium-browser.png"
+    update-desktop-database "$D/applications" 2>/dev/null || true
+    echo "Thorium is removed. Its daily update check stops, and nothing puts it back."
+    echo "Your Thorium profiles are still in ~/.config/thorium: delete that folder to remove them too."
+    echo "Want it back? ujust install-thorium"
 
 # Links: ask which browser and profile (on), or always open Helium (off)
 browser-picker state="on":
@@ -70,6 +107,11 @@ privacy:
     echo "  $cnt  Fedora's weekly install count   ujust countme on|off"
     echo "  $brew  Homebrew analytics              brew analytics on|off"
     echo "  $net  Wi-Fi sign-in check             ujust connectivity-check on|off"
+    case "$(oni-android status 2>/dev/null)" in
+        nogoogle) echo "  on   Android: Aurora Store, F-Droid     ujust setup-android" ;;
+        google)   echo "  on   Android: Google Play (Google)      ujust setup-android" ;;
+        *)        echo "  off  Android apps                    ujust setup-android" ;;
+    esac
     echo
     echo "Weather: DMS Settings -> Weather. Its Auto location asks ip-api.com, by your internet address."
 
@@ -143,6 +185,34 @@ install-claude-desktop *args:
     fi
     /usr/libexec/oni-blue/claude-desktop-update
     echo "Open Claude from the launcher. It updates itself every day."
+
+# Android apps (Waydroid): without Google (Aurora Store, F-Droid), Google Play, or remove
+setup-android choice="":
+    #!/usr/bin/env bash
+    set -u
+    now="$(oni-android status)"
+    pick="{{choice}}"
+    if [ -z "$pick" ]; then
+        case "$now" in nogoogle) shown="Android without Google" ;; google) shown="Google Play" ;; *) shown="Not set up" ;; esac
+        pick="$(zenity --list --radiolist --title="Android apps" --width=660 --height=360 \
+            --text="Android apps run in their own windows. Android is about 1 GB and uses no memory until you open an app.\nNow: $shown" \
+            --column="" --column=id --column="Choice" --hide-column=2 --print-column=2 \
+            FALSE nogoogle "Without Google: Aurora Store (Play Store apps, no Google account) and F-Droid" \
+            FALSE google "Google Play: the real Play Store, signed in with your Google account" \
+            FALSE remove "Remove Android and everything in it" 2>/dev/null)" || exit 0
+    fi
+    case "$pick" in
+      nogoogle|google)
+        if [ -t 1 ] && [ -n "{{choice}}" ]; then oni-android setup "$pick"
+        else oni-android setup "$pick" | zenity --progress --pulsate --auto-close --no-cancel --title="Android apps" --width=480 --text="Starting..." 2>/dev/null; fi ;;
+      remove)
+        [ "$now" = none ] && { echo "Android isn't set up."; exit 0; }
+        if [ -n "{{choice}}" ] || zenity --question --title="Android apps" --width=480 \
+            --text="Remove Android and all its apps and data?" --ok-label="Remove" 2>/dev/null; then
+            oni-android remove && echo "Android is removed. Want it back? ujust setup-android"
+        fi ;;
+      *) echo "Use: ujust setup-android [nogoogle|google|remove]"; exit 1 ;;
+    esac
 
 # Free up disk space: old trash, unused app runtimes and container images, old system versions
 clean-system:

@@ -1,0 +1,23 @@
+#!/bin/sh
+# A notice about the apps Oni Blue downloads at first boot (and after an update adds
+# new ones): waiting for the internet, getting them, ready, or trying again. Reads
+# /run/oni-blue/apps, written by flatpak-install (as root). Runs at login and whenever
+# that file changes (oni-apps-status.path). Each state is shown once per session.
+f=/run/oni-blue/apps
+[ -r "$f" ] || exit 0
+read -r state n < "$f" || exit 0
+seen="${XDG_RUNTIME_DIR:-/tmp}/oni-apps-status"
+[ "$(cat "$seen" 2>/dev/null)" = "$state $n" ] && exit 0
+apps="$n apps"; [ "$n" = 1 ] && apps="1 app"
+case "$state" in
+    waiting)    t="Waiting for the internet"; b="Connect to Wi-Fi or a cable. Then Oni Blue downloads $apps from Flathub: the app store, video player and more." ;;
+    installing) t="Getting your apps"; b="Downloading $apps. Each one shows up in the launcher as it finishes." ;;
+    done)       t="Your apps are ready"; b="Find them in the launcher. Bazaar, the app store, has more." ;;
+    retry)      t="Some apps didn't download"; b="Oni Blue tries again in 5 minutes. They show up in the launcher once they're in." ;;
+    *) exit 0 ;;
+esac
+# At login this runs before the desktop can show notices: wait for it (DMS, or GNOME),
+# and count a state as shown only once a notice really went out.
+gdbus wait --session --timeout 60 org.freedesktop.Notifications 2>/dev/null || true
+notify-send -a "Oni Blue" -i oni-blue "$t" "$b" 2>/dev/null && echo "$state $n" > "$seen"
+exit 0

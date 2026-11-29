@@ -320,10 +320,18 @@ def host_of(url):
 def launch(browsers, bid, pid, url='', private=False):
     b = next((x for x in browsers if x['id'] == bid), None) or (browsers[0] if browsers else None)
     if not b:
-        # No browser yet (Helium installs in the background at first login). Never hand
-        # the link back to xdg-open: the picker is the default, so that would loop.
-        subprocess.call(['notify-send', '-a', 'Browser', '-i', 'oni-browser-picker',
-                         'No browser yet', 'Helium is still installing. Try again in a minute.'])
+        # No browser yet: still downloading at first login, or the person picked none in
+        # the installer (an empty /etc/oni-blue/browsers). Never hand the link back to
+        # xdg-open: the picker is the default, so that would loop.
+        try:
+            none_picked = os.path.getsize('/etc/oni-blue/browsers') == 0
+        except OSError:
+            none_picked = False
+        if none_picked:
+            msg = ('No browser installed', 'Get one in Bazaar, the app store: search for "browser".')
+        else:
+            msg = ('No browser yet', 'Your browser is still installing. Try again in a minute.')
+        subprocess.call(['notify-send', '-a', 'Browser', '-i', 'oni-browser-picker', *msg])
         return 1
     cmd = list(b['cmd'])
     if b['kind'] == CHROMIUM:

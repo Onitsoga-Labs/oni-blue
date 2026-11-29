@@ -323,6 +323,15 @@
       return { dir: n.dir, ratio: n.ratio, a: rep(n.a), b: rep(n.b) };
     })(tree);
   }
+  // A window dropped on another (Hyprland dwindle, precise_mouse_move): it takes the
+  // side of that window nearest the pointer, l r t or b
+  function insertAt(tree, target, id, side) {
+    var dir = side === 'l' || side === 'r' ? 'h' : 'v', first = side === 'l' || side === 't';
+    return (function rep(n) {
+      if (n.leaf != null) return n.leaf === target ? { dir: dir, a: first ? { leaf: id } : n, b: first ? n : { leaf: id } } : n;
+      return { dir: n.dir, ratio: n.ratio, a: rep(n.a), b: rep(n.b) };
+    })(tree);
+  }
   function removeLeaf(n, id) {
     if (!n) return null;
     if (n.leaf != null) return n.leaf === id ? null : n;
@@ -387,12 +396,10 @@
     var wispEl = $('#twisp'), wispT = [];
     function wisp(app, combo) {
       wispT.forEach(clearTimeout); wispT = [];
-      wispEl.classList.remove('ok');
       $('.wtxt', wispEl).textContent = 'Opening ' + APPS[app].name;
       $('.wkeys', wispEl).innerHTML = splitCombo(combo).map(function (k) { return '<kbd>' + esc(keyLabel(k)) + '</kbd>'; }).join('');
       wispEl.classList.add('show');
-      wispT.push(setTimeout(function () { wispEl.classList.add('ok'); }, calm() ? 400 : 650));
-      wispT.push(setTimeout(function () { wispEl.classList.remove('show'); }, calm() ? 1600 : 1700));
+      wispT.push(setTimeout(function () { wispEl.classList.remove('show'); }, calm() ? 700 : 900));
     }
     function render() {
       var rects = layout(tree, AREA, {});
@@ -401,6 +408,7 @@
         if (full === id) r = FULL;
         else if (maxed === id) r = AREA;
         else if (w.floating) r = w.frect;
+        else if (w.lifted) r = w.lifted;
         else r = rects[id];
         if (r) place(w.el, r);
         w.el.classList.toggle('focus', focus === id);
@@ -420,6 +428,7 @@
       var w = { app: app, el: winEl(app), floating: false };
       wins[id] = w;
       w.el.dataset.id = id;
+      if (app !== 'dialog') addBarButtons(w.el, id);
       w.el.classList.add('enter');
       area.appendChild(w.el);
       if (app === 'dialog') {
@@ -498,7 +507,7 @@
         w.floating = true;
         floats = (floats + 1) % 4;
         w.frect = { x: 22 + floats * 4, y: 20 + floats * 4, w: 50, h: 54 };
-        say('<b>Floating.</b> Drag it around. On your desktop, hold ' + comboHTML('Super') + ' and drag. Press ' + comboHTML('Super+Shift+F') + ' again to tile it.');
+        say('<b>Floating.</b> Drag it around by its title bar. Click <b>▢</b> again, or press ' + comboHTML('Super+Shift+F') + ', to tile it.');
       }
       if (maxed === focus) maxed = null;
       render();
@@ -543,23 +552,113 @@
     }
     function closeLauncher() { launcher.classList.remove('open'); }
 
-    function wire(e, id) {
-      e.addEventListener('pointerdown', function (ev) {
-        if (launcher.classList.contains('open')) closeLauncher();
-        setFocus(id);
-        var w = wins[id];
-        if (!w || !w.floating) return;
-        ev.preventDefault();
-        var rect = desk.getBoundingClientRect(), sx = ev.clientX, sy = ev.clientY, fx = w.frect.x, fy = w.frect.y;
-        e.classList.add('dragging'); e.style.transition = 'none';
-        function mv(m) {
-          w.frect.x = Math.max(-10, Math.min(80, fx + (m.clientX - sx) / rect.width * 100));
-          w.frect.y = Math.max(0, Math.min(80, fy + (m.clientY - sy) / rect.height * 100));
-          place(e, w.frect);
+    // Oni Blue's title bar buttons (hyprbars): float, maximize, then close at the far
+    // right. Their glyphs show while the pointer is on the bar.
+    function addBarButtons(e, id) {
+      var b = el('span', 'tbtns', '<button type="button" class="tbtn flt" tabindex="-1" aria-label="Float or tile">▢</button><button type="button" class="tbtn max" tabindex="-1" aria-label="Maximize">+</button><button type="button" class="tbtn cls" tabindex="-1" aria-label="Close">×</button>');
+      $('.wtitle', e).appendChild(b);
+      $('.flt', b).addEventListener('click', function (ev) { ev.stopPropagation(); focus = id; float(); });
+      $('.max', b).addEventListener('click', function (ev) { ev.stopPropagation(); focus = id; maximize(maxed !== id); });
+      // A plain close, as on your desktop (only Super+Q makes terminals ask first)
+      $('.cls', b).addEventListener('click', function (ev) { ev.stopPropagation(); focus = id; close(id, true); });
+    }
+
+    // Drag by the title bar, as on your desktop. A floating window just moves. A tiled
+    // one lifts out of its tile (the others close the gap) and, dropped on another
+    // window, takes the side of it nearest the pointer (left, right, top or bottom).
+    var SIDE = { l: 'left', r: 'right', t: 'top', b: 'bottom' };
+    function sideOf(r, px, py) {
+      var rx = (px - r.x) / r.w, ry = (py - r.y) / r.h;
+      if (ry < rx && ry < 1 - rx) return 't';
+      if (ry > rx && ry > 1 - rx) return 'b';
+      return rx < 0.5 ? 'l' : 'r';
+    }
+    function halfOf(r, s) {
+      if (s === 'l') return { x: r.x, y: r.y, w: r.w / 2, h: r.h };
+      if (s === 'r') return { x: r.x + r.w / 2, y: r.y, w: r.w / 2, h: r.h };
+      if (s === 't') return { x: r.x, y: r.y, w: r.w, h: r.h / 2 };
+      return { x: r.x, y: r.y + r.h / 2, w: r.w, h: r.h / 2 };
+    }
+    function track(mv, up) {
+      function end(ev) {
+        window.removeEventListener('pointermove', mv);
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
+        up(ev);
+      }
+      window.addEventListener('pointermove', mv);
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+    }
+    function dragFloating(e, w, ev) {
+      var rect = desk.getBoundingClientRect(), sx = ev.clientX, sy = ev.clientY, fx = w.frect.x, fy = w.frect.y;
+      e.classList.add('dragging');
+      track(function (m) {
+        w.frect.x = Math.max(-10, Math.min(80, fx + (m.clientX - sx) / rect.width * 100));
+        w.frect.y = Math.max(0, Math.min(80, fy + (m.clientY - sy) / rect.height * 100));
+        place(e, w.frect);
+      }, function () { e.classList.remove('dragging'); });
+    }
+    function dragTiled(e, id, ev) {
+      var w = wins[id], rect = desk.getBoundingClientRect(), sx = ev.clientX, sy = ev.clientY;
+      var before = JSON.parse(JSON.stringify(tree)), r0 = layout(tree, AREA, {})[id];
+      if (!r0) return;
+      var gx = (sx - rect.left) / rect.width * 100 - r0.x, gy = (sy - rect.top) / rect.height * 100 - r0.y;
+      var started = false, drop = null, hint = null;
+      track(function (m) {
+        if (!started) {
+          if (Math.abs(m.clientX - sx) + Math.abs(m.clientY - sy) < 6) return;   // a click, not a drag
+          started = true;
+          tree = removeLeaf(tree, id);
+          w.lifted = { x: r0.x, y: r0.y, w: r0.w, h: r0.h };
+          e.classList.add('dragging', 'lifted');
+          hint = el('div', 'drophint');
+          area.appendChild(hint);
+          render();
         }
-        function up() { e.style.transition = ''; e.classList.remove('dragging'); window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); }
-        window.addEventListener('pointermove', mv);
-        window.addEventListener('pointerup', up);
+        var px = (m.clientX - rect.left) / rect.width * 100, py = (m.clientY - rect.top) / rect.height * 100;
+        w.lifted.x = px - gx; w.lifted.y = py - gy;
+        place(e, w.lifted);
+        var rects = layout(tree, AREA, {});
+        drop = null;
+        Object.keys(rects).forEach(function (k) {
+          var r = rects[k];
+          if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) drop = { id: Number(k), side: sideOf(r, px, py), r: r };
+        });
+        if (drop) { place(hint, halfOf(drop.r, drop.side)); hint.classList.add('show'); }
+        else hint.classList.remove('show');
+      }, function () {
+        if (!started) return;
+        if (hint) hint.remove();
+        e.classList.remove('dragging', 'lifted');
+        delete w.lifted;
+        if (drop && wins[drop.id]) {
+          tree = insertAt(tree, drop.id, id, drop.side);
+          say('Moved: it took the <b>' + SIDE[drop.side] + '</b> side of ' + esc(APPS[wins[drop.id].app].name) + '. Drop it near another edge to pick a different side.');
+        } else if (!tree) {
+          tree = { leaf: id };
+          say('With one window there\'s nowhere else to go. Open another one, then drag again.');
+        } else {
+          tree = before;
+          say('Dropped on no window, so it went back. Drop it on another window to move it there.');
+        }
+        focus = id;
+        render();
+      });
+    }
+
+    function wire(e, id) {
+      e.addEventListener('pointerdown', function () {
+        if (launcher.classList.contains('open')) closeLauncher();
+        if (focus !== id) setFocus(id);
+      });
+      $('.wtitle', e).addEventListener('pointerdown', function (ev) {
+        if (ev.button !== 0 || ev.target.closest('.tbtn')) return;
+        var w = wins[id];
+        if (!w || full === id) return;
+        ev.preventDefault();
+        if (maxed === id) { say('A maximized window stays put. Click its <b>+</b> again, or press ' + comboHTML('Super+Down') + ', to put it back in its tile.'); return; }
+        if (w.floating) dragFloating(e, w, ev); else dragTiled(e, id, ev);
       });
     }
 
@@ -626,7 +725,7 @@
       wins = {}; tree = null; focus = null; maxed = null; full = null;
       closeLauncher();
       open('helium');
-      say('One window fills the screen. Now open a second one.');
+      say('One window fills the screen. Open a second one, then drag one by its title bar.');
     }
 
     REDRAW.push(drawCtl);
@@ -709,8 +808,9 @@
         ['Spotlight (⌘+Space)', '{Super+Space}, or tap {Super}'],
         ['⌘+Tab', '{Alt+Tab}'],
         ['⌘+Q', '{Super+Q} (terminals ask first)'],
-        ['Mission Control', '{Super+Tab}'],
-        ['Spaces', 'Desktops: {Super+1} … {Super+0}, or a three-finger swipe'],
+        ['Mission Control', '{Super+Tab}, or swipe up with three fingers'],
+        ['Spaces', 'Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers'],
+        ['Launchpad', 'Pinch in with your thumb and three fingers'],
         ['Finder', '**Files**, {Super+E}'],
         ['Activity Monitor', '**System monitor** (built into DMS), {Ctrl+Shift+Esc}'],
         ['System Settings', '{Super+I}. Quick settings: {Super+A}'],
@@ -846,7 +946,7 @@
       { name: 'Helium', own: true, asks: false, def: 'auto', body: 'lines',
         say: { auto: 'Helium draws its own bar, with tabs and buttons. Auto adds nothing.', on: 'Forced On, it gets a second bar on top of its own. That\'s why Auto is the default.', off: 'Off looks the same as Auto here, because Helium brings its own bar.' } },
       { name: 'Ghostty', own: false, asks: false, def: 'on', body: 'term',
-        say: { auto: 'Ghostty draws no bar and doesn\'t ask for one, so Auto would give it none.', on: 'Ghostty ships set to On, so it gets the slim bar with close and maximize.', off: 'No bar at all. Close it with Super+Q.' } },
+        say: { auto: 'Ghostty draws no bar and doesn\'t ask for one, so Auto would give it none.', on: 'Ghostty ships set to On, so it gets the slim bar with float, maximize and close.', off: 'No bar at all. Close it with Super+Q.' } },
       { name: 'Helium\'s profile picker', own: false, asks: true, def: 'auto', body: 'grid',
         say: { auto: 'This small window draws no bar of its own and asks for one, so Auto gives it ours.', on: 'On: the same slim bar, always.', off: 'Off: no bar, even though it asked.' } }
     ];
@@ -854,7 +954,7 @@
     W.forEach(function (w, i) {
       var box = el('div', 'tb');
       var head = '<h3>' + esc(w.name) + '</h3>';
-      var win = '<div class="tb-win"><div class="tb-bar"><span>' + esc(w.name) + '</span><span class="btns" aria-hidden="true"><i></i><i></i></span></div>' +
+      var win = '<div class="tb-win"><div class="tb-bar"><span>' + esc(w.name) + '</span><span class="btns" aria-hidden="true"><i></i><i></i><i></i></span></div>' +
         (w.own ? '<div class="tb-own"><span class="tabchip">New tab</span><span class="tabchip" style="opacity:.6">Docs</span><span class="sp"></span><span class="wb"><i></i><i></i><i></i></span></div>' : '') +
         (w.body === 'term' ? '<div class="tb-body term"><p><span>❯</span> echo hello</p><p>hello</p></div>' : w.body === 'grid' ? '<div class="tb-body" style="grid-template-columns:1fr 1fr 1fr"><i style="height:38px;width:auto"></i><i style="height:38px;width:auto"></i><i style="height:38px;width:auto"></i></div>' : '<div class="tb-body"><i></i><i></i><i></i></div>') +
         '<div class="tb-double">Two title bars</div></div>';
@@ -1214,7 +1314,7 @@
     var A = [
       { k: 'desktop', icon: 'store', q: 'Desktop apps', sub: 'Browsers, chat, office, games, creative apps', a: 'Bazaar', t: 'The app store. Apps come from Flathub and update daily on their own.' },
       { k: 'appimage', icon: 'box', q: 'An AppImage', sub: 'An app that\'s only offered as an AppImage', a: 'Gear Lever', t: 'It installs and updates AppImages.' },
-      { k: 'android', icon: 'phone', q: 'Android apps', sub: 'Optional', a: 'Waydroid', t: 'Optional. Oni Blue can set up Android support (Waydroid) for you.' },
+      { k: 'android', icon: 'phone', q: 'Android apps', sub: 'Optional', a: 'Waydroid', t: 'Optional. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later: type `ujust setup-android` in a terminal.' },
       { k: 'cli', icon: 'term', q: 'Command-line and developer tools', sub: 'brew, containers', a: 'Homebrew or a toolbox', t: 'Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.' }
     ];
     var box = $('#want'), ans = $('#wantans');
@@ -1229,6 +1329,60 @@
       box.appendChild(b);
     });
     pick(A[0]);
+    initHave();
+  }
+
+  /* What comes with Oni Blue. fh: downloads from Flathub at first start (flatpaks.list);
+     the rest are in the image. Keep in step with flatpaks.list and packages.txt. */
+  var HAVE = [
+    { g: 'Get and manage apps', apps: [
+      { n: 'Bazaar', fh: 1, t: 'The app store. Search for an app, install it, and it updates by itself.' },
+      { n: 'Warehouse', fh: 1, t: 'Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.' },
+      { n: 'Flatseal', fh: 1, t: 'See and change what each app may use: your files, camera, microphone, the internet.' },
+      { n: 'Gear Lever', fh: 1, t: 'For apps that come as an AppImage. It adds them to the launcher and keeps them updated.' }
+    ] },
+    { g: 'Everyday', apps: [
+      { n: 'Files', t: 'Your files and folders. Drives and USB sticks show up here too.' },
+      { n: 'Text Editor', fh: 1, t: 'Notes and plain text files.' },
+      { n: 'Calculator', fh: 1, t: 'Sums, plus a scientific mode and unit conversion.' },
+      { n: 'Image Viewer', fh: 1, t: 'Opens photos and pictures.' },
+      { n: 'Celluloid', fh: 1, t: 'Plays videos and music. It opens nearly any format.' },
+      { n: 'File Roller', fh: 1, t: 'Opens and makes archives: zip, 7z, tar, and opens rar too.' },
+      { n: 'KeePassXC', t: 'A password manager. Your passwords stay in one locked file on this computer.' },
+      { n: 'Ghostty', t: 'The terminal, for typed commands. kitty is there too.' }
+    ] },
+    { g: 'Disks and storage', apps: [
+      { n: 'Disk Usage Analyzer', fh: 1, t: 'A picture of what fills your disk.' },
+      { n: 'QDirStat', t: 'The same in detail: find the biggest files and folders.' },
+      { n: 'Disks', t: 'Format a drive, check its health, or make a disk image.' },
+      { n: 'Impression', fh: 1, t: 'Writes an installer (.iso file) to a USB stick.' }
+    ] },
+    { g: 'In the terminal', apps: [
+      { n: 'Archive tools', t: '`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.' },
+      { n: 'Homebrew', t: 'Command-line tools: `brew install <name>`.' },
+      { n: 'Toolbox', t: 'A container with its own package manager: `toolbox create`, then `toolbox enter`.' }
+    ] }
+  ];
+  function initHave() {
+    var box = $('#have');
+    HAVE.forEach(function (grp) {
+      var g = el('div', 'have-g');
+      g.appendChild(el('h4', '', esc(grp.g)));
+      var list = el('div', 'have-list');
+      grp.apps.forEach(function (a) {
+        list.appendChild(el('div', 'have-app', '<div class="have-top"><b>' + esc(a.n) + '</b><span class="src' + (a.fh ? ' fh' : '') + '">' +
+          (a.fh ? 'Flathub' : 'Built in') + '</span></div><p>' + fmt(a.t) + '</p>'));
+      });
+      g.appendChild(list);
+      box.appendChild(g);
+    });
+    // The welcome app passes on how the first-start download is going (/run/oni-blue/apps)
+    var st = String((window.oniDefaults || {}).apps || '').split(' '), n = st[1] || '';
+    var apps = n === '1' ? '1 app' : n + ' apps';
+    var msg = { waiting: 'Waiting for the internet. Connect, and Oni Blue downloads ' + apps + ' from Flathub.',
+                installing: 'Downloading ' + apps + ' now. Each one shows up in the launcher as it finishes.',
+                retry: 'Some apps didn\'t download. Oni Blue tries again in 5 minutes.' }[st[0]];
+    if (msg) { var p = $('#havenow'); p.textContent = msg; p.hidden = false; }
   }
 
   /* ------------------------------------------------------------ keyboard */
@@ -1434,7 +1588,11 @@
         ['Super + drag', 'Move a window'],
         ['Super + right-drag', 'Resize a window'],
         ['Super + scroll wheel', 'Next or previous desktop'],
-        ['Three fingers sideways', 'Switch desktop on a touchpad']
+        ['Three fingers sideways', 'Switch desktop on a touchpad'],
+        ['Three fingers up / down', 'Open / close the overview of desktops and windows'],
+        ['Pinch in / spread out', 'With your thumb and three fingers: all apps / show the desktop'],
+        ['Two-finger click', 'Right-click'],
+        ['Change gestures', 'Settings → Plugins → Gestures']
       ].map(function (m) { return '<div class="note"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v3"/></svg></span><div><b>' + esc(m[0].replace('Super', keyLabel('Super'))) + '</b><p>' + esc(m[1]) + '</p></div></div>'; }).join('');
     }
     // Full list
@@ -1601,14 +1759,13 @@
     var wisp = $('#wisp'), wt = [], wctl = $('#wispctl');
     function play(name, combo, slow) {
       wt.forEach(clearTimeout); wt = [];
-      wisp.classList.remove('ok', 'show');
+      wisp.classList.remove('show');
       $('.wtxt', wisp).textContent = 'Opening ' + name;
       $('.wkeys', wisp).innerHTML = splitCombo(combo).map(function (k) { return '<kbd>' + esc(keyLabel(k)) + '</kbd>'; }).join('');
       void wisp.offsetWidth;
       wisp.classList.add('show');
-      if (slow) wt.push(setTimeout(function () { $('.wtxt', wisp).textContent = 'Still starting…'; }, calm() ? 600 : 1800));
-      wt.push(setTimeout(function () { wisp.classList.add('ok'); $('.wtxt', wisp).textContent = name; }, slow ? (calm() ? 1400 : 3600) : (calm() ? 500 : 900)));
-      wt.push(setTimeout(function () { wisp.classList.remove('show'); }, slow ? 5000 : 2300));
+      // It says the same thing until the window shows up, then fades away
+      wt.push(setTimeout(function () { wisp.classList.remove('show'); }, slow ? (calm() ? 2000 : 4500) : (calm() ? 700 : 1100)));
     }
     function wdraw() {
       wctl.innerHTML = '';
@@ -1682,15 +1839,16 @@
       batt.setAttribute('aria-label', 'Battery at ' + Math.round(level) + ' percent');
       if (!plugged) state.innerHTML = 'On battery.' + (level < 20 ? ' Running low: plug it in.' : '');
       else if (level < cap) state.innerHTML = '<b>Charging</b> to ' + cap + '%…';
-      else state.innerHTML = unsupported ? '<b>Full at 100%.</b> No limit on this laptop.' : '<b>Holding at ' + cap + '%.</b> Plugged in, not charging. The battery rests.';
+      else if (unsupported) state.innerHTML = '<b>Full at 100%.</b> No limit on this laptop.';
+      else if (level > cap) state.innerHTML = '<b>Not charging.</b> It\'s above the ' + cap + '% limit, so it stays at ' + Math.round(level) + '%. It only goes down as you use it on battery.';
+      else state.innerHTML = '<b>Holding at ' + cap + '%.</b> Plugged in, not charging. The battery rests.';
     }
     function run() {
       clearInterval(timer);
       timer = setInterval(function () {
         var cap = unsupported ? 100 : applied;
-        if (plugged) level = Math.min(cap, level + 1);
+        if (plugged) { if (level < cap) level = Math.min(cap, level + 1); }   // above the limit: holds, never drains
         else level = Math.max(8, level - 0.5);
-        if (plugged && level > cap) level = cap;
         draw();
       }, calm() ? 400 : 90);
     }
@@ -1703,18 +1861,13 @@
     });
     range.addEventListener('input', function () {
       limit = Number(range.value); out.textContent = limit + '%';
-      $('#auth').hidden = true;
     });
     scale.addEventListener('change', function () {
       $('#scalehint').textContent = scale.checked ? 'On: a battery held at the limit reads as 100%.' : 'Off: the bar shows the real level.';
       draw();
     });
-    $('#applybtn').addEventListener('click', function () { $('#auth').hidden = false; $('#authok').focus(); });
-    $('#authno').addEventListener('click', function () { $('#auth').hidden = true; range.value = applied; out.textContent = applied + '%'; });
-    $('#authok').addEventListener('click', function () {
-      $('#auth').hidden = true;
-      applied = limit;
-      if (level > applied && plugged) level = applied;
+    $('#applybtn').addEventListener('click', function () {
+      applied = limit;   // a battery above the new limit stays where it is
       draw();
       toast.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent)"><path d="m5 12 5 5 9-10"/></svg>Charge limit applied';
       toast.classList.add('show');
@@ -1727,7 +1880,6 @@
       $('span', b).textContent = unsupported ? 'Back to a laptop with support' : 'Try a laptop without support';
       $('#unsup').hidden = !unsupported;
       panel.classList.toggle('dim', unsupported);
-      $('#auth').hidden = true;
       draw();
     });
     draw(); run();
@@ -1822,15 +1974,23 @@
       folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
     };
     function ic(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
+    // The welcome app tells the page what this computer really uses (window.oniDefaults).
+    // On the web, or before it knows, the examples name Oni Blue's own apps and no browser.
+    var D = window.oniDefaults || {};
+    function app(k, ours) { return D[k] || ours; }
+    var browsers = D.browsers || [];
     var F = [
-      ['photo.jpg', 'img', 'Loupe', 'Images open in Loupe.'],
-      ['song.mp3', 'music', 'Celluloid', 'Music and video play in Celluloid.'],
-      ['clip.mp4', 'video', 'Celluloid', 'Music and video play in Celluloid.'],
-      ['notes.txt', 'text', 'Text Editor', 'Text files open in Text Editor.'],
-      ['photos.zip', 'zip', 'File Roller', 'Archives open in File Roller.'],
-      ['manual.pdf', 'pdf', 'Helium', 'PDFs open in your browser, Helium by default. The browser picker asks which profile when you have a choice.'],
-      ['a web link', 'link', 'Helium', 'Web pages open in your browser, through the browser picker.'],
-      ['Documents', 'folder', 'Files', 'Folders open in Files.']
+      ['photo.jpg', 'img', app('img', 'Loupe'), 'Images open in ' + app('img', 'Loupe') + '.'],
+      ['song.mp3', 'music', app('music', 'Celluloid'), 'Music plays in ' + app('music', 'Celluloid') + '.'],
+      ['clip.mp4', 'video', app('video', 'Celluloid'), 'Videos play in ' + app('video', 'Celluloid') + '.'],
+      ['notes.txt', 'text', app('text', 'Text Editor'), 'Text files open in ' + app('text', 'Text Editor') + '.'],
+      ['photos.zip', 'zip', app('zip', 'File Roller'), 'Archives open in ' + app('zip', 'File Roller') + '.'],
+      D.pdf ? ['manual.pdf', 'pdf', D.pdf, 'PDFs open in ' + D.pdf + '. Pick another in DMS Settings → Default apps → PDF reader.']
+            : ['manual.pdf', 'pdf', 'Your PDF reader', 'PDFs open in your PDF reader, or in your browser when there\'s none. Pick one in DMS Settings → Default apps → PDF reader.'],
+      browsers.length ? ['a web link', 'link', browsers.length === 1 ? browsers[0] : 'The browser picker',
+                         'Web pages open in ' + browsers.join(', ') + ', through the browser picker when you have more than one browser or profile.']
+                      : ['a web link', 'link', 'Your browser', 'Web pages open in your browser, through the browser picker. No browser yet? Get one from Bazaar, the app store.'],
+      ['Documents', 'folder', app('folder', 'Files'), 'Folders open in ' + app('folder', 'Files') + '.']
     ];
     var box = $('#files'), out = $('#opener');
     function pick(i) {

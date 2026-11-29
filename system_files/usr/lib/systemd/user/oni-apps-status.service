@@ -1,0 +1,15 @@
+# A notice about the apps Oni Blue downloads at first boot: at login, and each time
+# the download moves on (oni-apps-status.path). Quiet when there's nothing to download.
+[Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
+Description=Tell you how the app downloads are going
+# After DMS is ready (it's Type=notify), so the notice has somewhere to show
+After=graphical-session.target dms.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/apps-status
+
+[Install]
+WantedBy=graphical-session.target

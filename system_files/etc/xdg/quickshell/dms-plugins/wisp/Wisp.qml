@@ -9,8 +9,10 @@ import qs.Widgets
 import qs.Modules.Plugins
 
 // Wisp: a small glowing note when a shortcut opens something, so a slow app
-// (Helium on an older laptop) never looks like a missed key press. It clears
-// as soon as the new window shows up.
+// (Helium on an older laptop) never looks like a missed key press. It says
+// "Opening <app>" and nothing else, then fades out as soon as the window shows up.
+// Its words never change while it's on screen (owner, 2026-11-29: changing text
+// is hard on the eye). A second shortcut fades the words over and eases the width.
 //
 // Hyprland tells us about the key press: /usr/share/oni-blue/hypr/general.lua
 // wraps exec shortcuts so each press writes one line to $XDG_RUNTIME_DIR/oni-wisp:
@@ -24,24 +26,19 @@ PluginComponent {
     readonly property string scope: pluginData.scope || "apps"
     readonly property string size: pluginData.size || "normal"
     readonly property bool showKeys: pluginData.showKeys !== false
-    readonly property bool showDone: pluginData.showDone !== false
     readonly property int timeoutSec: pluginData.timeout || 12
     readonly property real s: size === "small" ? 0.85 : size === "large" ? 1.2 : 1.0
 
     // ── The note on screen now ──
     property bool shown: false      // layer surface mapped
     property bool open: false       // pill showing (drives the animations)
-    property string phase: "work"   // work | slow | done
     property bool waits: false      // an app: wait for its window. Otherwise just flash.
+    property string caption: ""     // "Opening", or "Shortcut" for the rest
     property string title: ""
     property var keys: []
     property var targetScreen: null
     property string lastLine: ""
     property real startedAt: 0
-
-    readonly property string caption: phase === "done" ? (waits ? "Ready" : "Done")
-                                    : phase === "slow" ? "Still starting…"
-                                    : waits ? "Opening" : "Shortcut"
 
     readonly property string runtimeFile: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/oni-wisp"
 
@@ -89,40 +86,46 @@ PluginComponent {
 
     function show(keyStr, desc, cmd, isApp) {
         unmapTimer.stop();
-        closeTimer.stop();
-        targetScreen = focusedScreen();
-        keys = splitKeys(keyStr);
-        title = desc || nameFrom(cmd);
+        const next = {
+            caption: isApp ? "Opening" : "Shortcut",
+            title: desc || nameFrom(cmd),
+            keys: splitKeys(keyStr)
+        };
         waits = isApp;
-        phase = "work";
         startedAt = Date.now();
-        shown = true;
-        open = true;
+        if (shown) {
+            // On screen (or still fading out): fade the words over and ease the width
+            open = true;
+            swap.next = next;
+            swap.restart();
+        } else {
+            swap.stop();
+            words.opacity = 1;
+            apply(next);
+            targetScreen = focusedScreen();
+            shown = true;
+            open = true;
+        }
         if (waits) {
-            slowTimer.restart();
+            flashTimer.stop();
             giveUpTimer.interval = Math.max(3, timeoutSec) * 1000;
             giveUpTimer.restart();
         } else {
+            giveUpTimer.stop();
             flashTimer.restart();
         }
     }
 
-    function finish() {
-        if (!open || phase === "done")
-            return;
-        slowTimer.stop();
-        giveUpTimer.stop();
-        if (!showDone)
-            return close();
-        phase = "done";
-        closeTimer.restart();
+    function apply(n) {
+        caption = n.caption;
+        title = n.title;
+        keys = n.keys;
     }
 
+    // The window is here: just fade away
     function close() {
-        slowTimer.stop();
         giveUpTimer.stop();
         flashTimer.stop();
-        closeTimer.stop();
         open = false;
         unmapTimer.restart();
     }
@@ -165,27 +168,33 @@ PluginComponent {
         return n.charAt(0).toUpperCase() + n.slice(1);
     }
 
-    Timer { id: slowTimer; interval: 2500; onTriggered: if (root.phase === "work") root.phase = "slow" }
     Timer { id: giveUpTimer; onTriggered: root.close() }
-    Timer { id: flashTimer; interval: 260; onTriggered: root.finish() }
-    Timer { id: closeTimer; interval: 900; onTriggered: root.close() }
+    Timer { id: flashTimer; interval: 1100; onTriggered: root.close() }
     Timer { id: unmapTimer; interval: 380; onTriggered: root.shown = false }
+
+    SequentialAnimation {
+        id: swap
+        property var next: null
+        NumberAnimation { target: words; property: "opacity"; to: 0; duration: 110; easing.type: Easing.InCubic }
+        ScriptAction { script: if (swap.next) root.apply(swap.next) }
+        NumberAnimation { target: words; property: "opacity"; to: 1; duration: 200; easing.type: Easing.OutCubic }
+    }
 
     // The app showed up: a new window, a launcher/picker layer, or focus moving
     // to an app that was already open.
     Connections {
         target: Hyprland
-        enabled: root.open && root.waits && root.phase !== "done"
+        enabled: root.open && root.waits
         function onRawEvent(event) {
             const n = event.name;
             if (n === "openwindow") {
-                root.finish();
+                root.close();
             } else if (n === "openlayer") {
                 const ns = String(event.data || "");
                 if (ns !== "" && ns !== "oni-wisp" && !ns.startsWith("dms"))
-                    root.finish();
+                    root.close();
             } else if (n === "activewindowv2" && Date.now() - root.startedAt > 150) {
-                root.finish();
+                root.close();
             }
         }
     }
@@ -202,12 +211,15 @@ PluginComponent {
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         exclusiveZone: 0   // keep clear of the bar, reserve nothing
 
+        // A full-width strip, so the surface never resizes: the pill eases between
+        // widths inside it. It takes no clicks (mask below), so the width costs nothing.
+        anchors.left: true
+        anchors.right: true
         anchors.top: root.position === "top"
         anchors.bottom: root.position === "bottom"
         margins.top: Math.round(10 * root.s)
         margins.bottom: Math.round(28 * root.s)
 
-        implicitWidth: Math.ceil(pill.implicitWidth + glowPad * 2)
         implicitHeight: Math.ceil(pill.implicitHeight + glowPad * 2)
         readonly property real glowPad: 28 * root.s
 
@@ -234,18 +246,18 @@ PluginComponent {
                 implicitWidth: Math.round(row.implicitWidth + padH * 2 + 6 * root.s)
                 width: implicitWidth
                 height: implicitHeight
-                Behavior on width { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
+                // Only while it's on screen: a fresh note starts at its own width
+                Behavior on width { enabled: root.open; NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
 
                 radius: height / 2
                 color: Theme.withAlpha(Theme.surfaceContainer, 0.86)
                 border.width: 1
-                border.color: Theme.withAlpha(root.phase === "done" ? Theme.primary : Theme.outline, root.phase === "done" ? 0.6 : 0.28)
-                Behavior on border.color { ColorAnimation { duration: 300 } }
+                border.color: Theme.withAlpha(Theme.outline, 0.28)
 
                 layer.enabled: true
                 layer.effect: MultiEffect {
                     shadowEnabled: true
-                    shadowColor: Theme.withAlpha(Theme.primary, root.phase === "done" ? 0.55 : 0.38)
+                    shadowColor: Theme.withAlpha(Theme.primary, 0.38)
                     shadowBlur: 1.0
                     blurMax: Math.round(28 * root.s)
                     shadowVerticalOffset: 0
@@ -264,7 +276,7 @@ PluginComponent {
                         width: 34 * root.s
                         height: width
                         anchors.verticalCenter: parent.verticalCenter
-                        readonly property bool alive: root.open && root.phase !== "done"
+                        readonly property bool alive: root.open
 
                         Repeater {
                             model: 2
@@ -300,11 +312,10 @@ PluginComponent {
                         Rectangle {
                             id: core
                             anchors.centerIn: parent
-                            width: (root.phase === "done" ? 28 : 15) * root.s
+                            width: 15 * root.s
                             height: width
                             radius: width / 2
                             color: Theme.primary
-                            Behavior on width { NumberAnimation { duration: 360; easing.type: Easing.OutBack; easing.overshoot: 2.2 } }
 
                             SequentialAnimation on scale {
                                 running: orb.alive
@@ -315,7 +326,6 @@ PluginComponent {
 
                             // a small highlight, so it reads as a glowing flame, not a dot
                             Rectangle {
-                                visible: root.phase !== "done"
                                 width: parent.width * 0.38
                                 height: width
                                 radius: width / 2
@@ -323,65 +333,60 @@ PluginComponent {
                                 y: parent.height * 0.16
                                 color: Qt.rgba(1, 1, 1, 0.55)
                             }
-
-                            DankIcon {
-                                anchors.centerIn: parent
-                                name: "check"
-                                size: Math.round(18 * root.s)
-                                color: Theme.primaryText
-                                opacity: root.phase === "done" ? 1 : 0
-                                scale: root.phase === "done" ? 1 : 0.4
-                                Behavior on opacity { NumberAnimation { duration: 200 } }
-                                Behavior on scale { NumberAnimation { duration: 320; easing.type: Easing.OutBack } }
-                            }
-                        }
-                    }
-
-                    Column {
-                        anchors.verticalCenter: parent.verticalCenter
-                        spacing: 1 * root.s
-
-                        StyledText {
-                            text: root.caption.toUpperCase()
-                            font.pixelSize: Math.round(Theme.fontSizeXSmall * root.s)
-                            font.weight: Theme.fontWeightMedium
-                            font.letterSpacing: 1.4 * root.s
-                            color: Theme.primary
-                        }
-                        StyledText {
-                            text: root.title
-                            font.pixelSize: Math.round(Theme.fontSizeLarge * root.s)
-                            font.weight: Theme.fontWeightMedium
-                            color: Theme.surfaceText
-                            elide: Text.ElideRight
-                            width: Math.min(implicitWidth, 360 * root.s)
                         }
                     }
 
                     Row {
-                        visible: root.showKeys && root.keys.length > 0
+                        id: words
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: 4 * root.s
-                        leftPadding: 4 * root.s
+                        spacing: 12 * root.s
 
-                        Repeater {
-                            model: root.keys
-                            Rectangle {
-                                required property string modelData
-                                height: Math.round(24 * root.s)
-                                width: Math.max(height, keyText.implicitWidth + 14 * root.s)
-                                radius: 7 * root.s
-                                color: Theme.withAlpha(Theme.surfaceText, 0.07)
-                                border.width: 1
-                                border.color: Theme.withAlpha(Theme.outline, 0.35)
+                        Column {
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 1 * root.s
 
-                                StyledText {
-                                    id: keyText
-                                    anchors.centerIn: parent
-                                    text: modelData
-                                    font.pixelSize: Math.round(Theme.fontSizeSmall * root.s)
-                                    font.weight: Theme.fontWeightMedium
-                                    color: Theme.surfaceVariantText
+                            StyledText {
+                                text: root.caption.toUpperCase()
+                                font.pixelSize: Math.round(Theme.fontSizeXSmall * root.s)
+                                font.weight: Theme.fontWeightMedium
+                                font.letterSpacing: 1.4 * root.s
+                                color: Theme.primary
+                            }
+                            StyledText {
+                                text: root.title
+                                font.pixelSize: Math.round(Theme.fontSizeLarge * root.s)
+                                font.weight: Theme.fontWeightMedium
+                                color: Theme.surfaceText
+                                elide: Text.ElideRight
+                                width: Math.min(implicitWidth, 360 * root.s)
+                            }
+                        }
+
+                        Row {
+                            visible: root.showKeys && root.keys.length > 0
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 4 * root.s
+                            leftPadding: 4 * root.s
+
+                            Repeater {
+                                model: root.keys
+                                Rectangle {
+                                    required property string modelData
+                                    height: Math.round(24 * root.s)
+                                    width: Math.max(height, keyText.implicitWidth + 14 * root.s)
+                                    radius: 7 * root.s
+                                    color: Theme.withAlpha(Theme.surfaceText, 0.07)
+                                    border.width: 1
+                                    border.color: Theme.withAlpha(Theme.outline, 0.35)
+
+                                    StyledText {
+                                        id: keyText
+                                        anchors.centerIn: parent
+                                        text: modelData
+                                        font.pixelSize: Math.round(Theme.fontSizeSmall * root.s)
+                                        font.weight: Theme.fontWeightMedium
+                                        color: Theme.surfaceVariantText
+                                    }
                                 }
                             }
                         }
@@ -396,7 +401,7 @@ PluginComponent {
                     width: pill.width - pill.radius * 2
                     height: 2
                     clip: true
-                    visible: root.waits && root.phase !== "done"
+                    visible: root.waits
 
                     Rectangle {
                         id: shimmer
@@ -410,7 +415,7 @@ PluginComponent {
                             GradientStop { position: 1; color: "transparent" }
                         }
                         NumberAnimation on x {
-                            running: root.open && root.waits && root.phase !== "done"
+                            running: root.open && root.waits
                             loops: Animation.Infinite
                             from: -shimmer.width
                             to: shimmer.parent.width

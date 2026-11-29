@@ -1,0 +1,50 @@
+#!/bin/bash
+# First login (oni-browser-setup.service): sets up this account's browsers.
+#
+# The installer's Browser screen (shown only when the installer had internet) saves the
+# picks in /etc/oni-blue/browsers, one id from /usr/share/oni-blue/browsers.json per
+# line, or an empty file for "I'll install my own later". Flathub browsers are installed
+# for the whole computer by oni-flatpak-install.service; this installs the ones that
+# live in each home folder: Helium (Homebrew) and Thorium (GitHub). Without that file
+# (no internet during the install, or an older install) it installs Helium.
+#
+# Links go through the browser picker: it opens the only browser straight away and
+# asks once there's a choice. Set once; never changed again here.
+set -u
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
+CHOSEN=/etc/oni-blue/browsers
+mkdir -p "$STATE"
+
+want=(helium)
+[ -r "$CHOSEN" ] && mapfile -t want < <(grep -Eo '^[a-z0-9_-]+' "$CHOSEN")
+has() { local w; for w in "${want[@]}"; do [ "$w" = "$1" ] && return 0; done; return 1; }
+
+current="$(xdg-settings get default-web-browser 2>/dev/null || true)"
+if [ -z "$current" ] || [ ! -f "$STATE/browser-chosen" ]; then
+    xdg-settings set default-web-browser oni-browser-picker.desktop
+    xdg-mime default oni-browser-picker.desktop x-scheme-handler/http x-scheme-handler/https text/html
+    touch "$STATE/browser-chosen"
+fi
+
+names=()
+has helium && [ ! -e "$STATE/helium-installed" ] && names+=(Helium)
+has thorium && [ ! -x "$HOME/Applications/Thorium.AppImage" ] && names+=(Thorium)
+if [ "${#names[@]}" -gt 0 ]; then
+    /usr/libexec/oni-blue/wait-online "${names[*]}"
+fi
+
+rc=0
+if has helium && [ ! -e "$STATE/helium-installed" ]; then
+    /usr/libexec/oni-blue/helium-setup || rc=1
+fi
+if has thorium; then
+    /usr/libexec/oni-blue/thorium-setup || rc=1
+fi
+if [ "${#names[@]}" -gt 0 ] && [ "$rc" = 0 ]; then
+    list="${names[0]}"; [ "${#names[@]}" -gt 1 ] && list="${names[0]} and ${names[1]}"
+    notify-send -a "Oni Blue" -i oni-browser-picker "Your browser is ready" \
+        "$list is installed. Press Super+B to open it." 2>/dev/null || true
+fi
+# Done for this account (a failure tries again at the next login)
+[ "$rc" = 0 ] && touch "$STATE/browsers-installed"
+exit "$rc"

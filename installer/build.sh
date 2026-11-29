@@ -49,20 +49,42 @@ echo 'liveuser ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/oni-live
 chmod 440 /etc/sudoers.d/oni-live
 systemctl enable oni-live-setup.service
 systemctl --global enable oni-installer.service
+# Keep the live session light (owner, 2026-11-29): the installer covers the whole screen,
+# so DMS and the start-up screen don't start behind it. "Try Oni Blue first" starts them
+# (disabled, not masked, so it can).
+systemctl --global disable dms.service oni-startup-screen.service
 
 # Nothing installs, updates or downloads in the live session
 for u in brew-setup.service oni-flatpak-install.service flatpak-add-fedora-repos.service \
          bootloader-update.service rpm-ostreed-automatic.timer rpm-ostree-countme.timer \
          brew-update.timer brew-upgrade.timer oni-flatpak-update.timer oni-disk-guard.timer \
-         fedora-atomic-desktop-mandb-update.service; do
+         fedora-atomic-desktop-mandb-update.service oni-android-setup.service; do
   systemctl disable "$u" 2>/dev/null || true
   systemctl mask "$u" 2>/dev/null || true
 done
-for u in oni-helium-setup.service oni-claude-desktop-update.timer oni-housekeeping.timer \
-         oni-disk-watch.timer grub-boot-success.timer oni-ups-check.service; do
+for u in oni-browser-setup.service oni-thorium-update.timer oni-claude-desktop-update.timer oni-housekeeping.timer \
+         oni-disk-watch.timer grub-boot-success.timer oni-ups-check.service oni-android-apps.path \
+         oni-apps-status.service oni-apps-status.path; do
   systemctl --global disable "$u" 2>/dev/null || true
   systemctl --global mask "$u" 2>/dev/null || true
 done
+
+# Privacy in setup (owner, 2026-11-29): every screen with a PrivacyNote is listed on the
+# Privacy screen (privacyElsewhere), so the person sees all of them in one place
+python3 - <<'EOF'
+import re, sys
+s = open("/usr/share/oni-blue/installer/shell.qml", encoding="utf-8").read()
+body = s[:s.index("\n    component ")]
+marks = [(m.start(), int(m.group(1))) for m in re.finditer(r"^\s*// (\d+) — ", body, re.M)]
+pe = s[s.index("readonly property var privacyElsewhere"):]
+pe = pe[:pe.index("\n    }\n")]
+listed = {int(m.group(1)) for m in re.finditer(r"page:[^,\n]*?(\d+)", pe)}
+bad = [n for k, (pos, n) in enumerate(marks)
+       if n != 8 and "PrivacyNote" in body[pos:(marks[k + 1][0] if k + 1 < len(marks) else len(body))] and n not in listed]
+if bad:
+    sys.exit(f"FAIL: screens {bad} have a PrivacyNote but aren't listed on the Privacy screen (privacyElsewhere)")
+print(f"privacy in setup: screens {sorted(listed)} listed")
+EOF
 
 # The live session reads the installer early too (oni-preload.service, from the OS
 # image, reads this list while the splash plays)
@@ -84,7 +106,7 @@ STYLES = {"anime": "Anime", "cinematic": "Cinematic", "cosmic": "Cosmic", "paint
           "photo": "Photo", "pixel-oni": "Pixel Oni", "pixel-vivid": "Pixel Vivid"}
 LIGHT = 0.30   # average brightness (0 black, 1 white) from which a picture counts as light
 
-def entry(path, style, tone=None):
+def entry(path, style, tone=None, always=False):
     name = os.path.basename(path)
     with Image.open(path) as im:
         im = im.convert("RGB")
@@ -95,15 +117,17 @@ def entry(path, style, tone=None):
         thumb = f"{W}/thumbs/{os.path.splitext(name)[0]}.jpg"
         im.save(thumb, quality=82)
     return {"id": name, "file": path, "thumb": thumb, "style": style, "tone": tone,
-            "bytes": os.path.getsize(path)}
+            "bytes": os.path.getsize(path), "always": always}
 
+# Oni Blue's own set is "always": every install gets it, and the screen doesn't show it
+# (owner, 2026-11-29), so leaving out every extra still leaves wallpapers.
 out = []
 own = "/usr/share/backgrounds/oni-blue"
 for dark in sorted(glob.glob(own + "/dark/*.png")):
-    out.append(entry(dark, "Oni Blue", "dark"))
+    out.append(entry(dark, "Oni Blue", "dark", always=True))
     light = own + "/light/" + os.path.basename(dark).replace("-dark.", "-light.")
     if os.path.isfile(light):
-        out.append(entry(light, "Oni Blue", "light"))
+        out.append(entry(light, "Oni Blue", "light", always=True))
 order = list(STYLES.values())
 inspired = []
 for path in sorted(glob.glob(W + "/inspired/*")):
@@ -118,6 +142,8 @@ with open(W + "/index.json", "w") as f:
 print(len(out), "wallpapers:", sum(e["tone"] == "dark" for e in out), "dark,", sum(e["tone"] == "light" for e in out), "light")
 PY
 jq -e 'length >= 14 and all(.[]; (.thumb | test("^/")) and .bytes > 0)' /usr/share/oni-blue/wallpapers/index.json >/dev/null
+jq -e '[.[] | select(.always)] | length >= 2 and any(.[]; .tone == "dark") and any(.[]; .tone == "light")' \
+    /usr/share/oni-blue/wallpapers/index.json >/dev/null
 for t in $(jq -r '.[].thumb' /usr/share/oni-blue/wallpapers/index.json); do test -s "$t"; done
 
 # The OS image this USB installs (image-builder copies it into containers-storage)
@@ -127,6 +153,8 @@ echo "ghcr.io/onitsoga-labs/oni-blue-dx:stable" > /usr/share/oni-blue/installer/
 test -x /usr/libexec/oni-blue/oni-install
 if systemctl -q is-enabled gdm.service; then echo 'gdm is still on'; exit 1; fi   # tty1 logs in, not GDM
 systemctl -q is-enabled getty@tty1.service
+test ! -e /etc/systemd/user/graphical-session.target.wants/dms.service      # no DMS behind the installer
+test ! -e /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.service
 test "$(systemctl is-enabled kmsconvt@tty1.service)" = masked
 command -v mksquashfs xorrisofs implantisomd5 >/dev/null   # ISO tools for image-builder
 test -s /usr/share/oni-blue/installer/shell.qml

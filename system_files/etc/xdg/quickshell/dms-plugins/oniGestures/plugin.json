@@ -1,0 +1,13 @@
+{
+  "id": "oniGestures",
+  "name": "Gestures",
+  "description": "Choose what touchpad swipes and pinches do: switch desktops, open the overview, show all your apps and more. Starts out like a Mac trackpad.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "daemon",
+  "capabilities": ["touchpad"],
+  "component": "./Gestures.qml",
+  "icon": "swipe",
+  "settings": "./GesturesSettings.qml",
+  "permissions": ["settings_read", "settings_write"]
+}

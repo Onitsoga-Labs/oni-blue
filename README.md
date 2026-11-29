@@ -16,7 +16,7 @@ Hyprland&nbsp;·&nbsp;DMS&nbsp;·&nbsp;Fedora&nbsp;Silverblue&nbsp;&nbsp;—&nbs
 ![Desktop](https://img.shields.io/badge/desktop-Hyprland%20%2B%20DMS-4F8DF5?style=flat-square&labelColor=0A1020)
 ![Image](https://img.shields.io/badge/ghcr.io-oni--blue--dx-4F8DF5?style=flat-square&labelColor=0A1020&logo=github&logoColor=F3ECE0)
 
-**[Welcome guide](docs/GUIDE.md)** &nbsp;·&nbsp; **[Every feature](docs/FEATURES.md)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Try it in a VM](#testing-in-a-virtual-machine)** &nbsp;·&nbsp; **[Public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc)**
+**[Welcome guide](docs/GUIDE.md)** &nbsp;·&nbsp; **[Every feature](docs/FEATURES.md)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Try it in a VM](#testing-in-a-virtual-machine)** &nbsp;·&nbsp; **[Public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide)**
 
 <br>
 
@@ -27,21 +27,22 @@ Hyprland&nbsp;·&nbsp;DMS&nbsp;·&nbsp;Fedora&nbsp;Silverblue&nbsp;&nbsp;—&nbs
 <br>
 
 Oni Blue is an atomic Linux desktop in the [Universal Blue](https://universal-blue.org/)
-family. It's **Fedora Silverblue** with Bluefin's building blocks underneath, and a
+family. It's **Fedora Silverblue** with Universal Blue's Homebrew underneath, and a
 **Hyprland** desktop powered by **[Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell)** (DMS) on top.
 
 > [!TIP]
 > **New here, or switching from Windows, a Mac or another Linux?** Read the
 > [Welcome guide](docs/GUIDE.md): what Hyprland and DMS are, what works differently, and
-> where everything is. On Oni Blue itself, the guide opens as an interactive page: try
-> tiling, a clickable keyboard, the browser picker and charge limits right there.
+> where everything is. On Oni Blue itself, the guide opens in its own window, before any
+> browser is installed: try tiling, a clickable keyboard, the browser picker and charge
+> limits right there.
 
 > [!NOTE]
 > **Status: early, and working.** Nightly x86 and ARM images build and pass a boot test
 > before they're published. The installer ISO is new: you can build it yourself
 > (`scripts/make-iso.sh`) while it's tested, and it's not on Releases yet. Until then,
 > switch to Oni Blue from another bootc system. See the [Roadmap](#roadmap), or follow the
-> work as it happens on the [public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc).
+> work as it happens on the [public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide).
 
 <table>
 <tr>
@@ -87,12 +88,14 @@ Two editions, built from this one repo. Same desktop, same safety, same updates.
 | **Oni Blue** | Everyone, especially people coming from Windows. A complete desktop | `ghcr.io/onitsoga-labs/oni-blue` | Planned |
 | **Oni Blue DX** | Developers and power users. Everything in Oni Blue, **plus** developer tools | `ghcr.io/onitsoga-labs/oni-blue-dx` | **Primary**, built first |
 
-**Both editions** include all the everyday essentials: archive tools (zip, 7z, rar),
-USB writer, image viewer, video player, calculator, disk tools, task manager, Steam,
-the app stores and the AI tools menu. Tailscale is an add-on (`ujust install-tailscale`).
+**Both editions** include the everyday essentials: archive tools (zip, 7z, rar), USB
+writer, image viewer, video player, text editor, calculator, disk tools, task manager,
+a password manager and the app stores. The Flathub ones download at first start, once
+you're online. Steam and the rest are one click away in Bazaar. Tailscale is an add-on
+(`ujust install-tailscale`).
 
-**DX adds:** Docker, Podman, VS Code, devcontainers, virtual machines and developer
-command-line tools. "DX" stands for *Developer Experience*.
+**DX adds:** Podman and toolbox containers, QEMU for virtual machines, and Homebrew for
+developer command-line tools. Docker and VS Code are planned. "DX" stands for *Developer Experience*.
 
 DX is built *on top of* Oni Blue, so everything in the base edition is always in DX too.
 
@@ -108,7 +111,8 @@ DX is built *on top of* Oni Blue, so everything in the base edition is always in
 A tiling desktop with frosted glass, colors that follow your wallpaper, and our own
 wallpapers, fonts and comet logo. Hyprland and DMS: bar, launcher, notifications,
 control center and lock screen. Press a shortcut and a small glowing *Wisp* tells you
-what's opening, so a slow app never feels like a missed key.
+what's opening, so a slow app never feels like a missed key. Touchpad swipes work like
+a Mac's, and you pick what each one does in Settings.
 
 </td>
 <td width="33%" valign="top">
@@ -121,8 +125,9 @@ boot menu, and a bad boot rolls back on its own. GNOME is there as a safety net.
 <td width="33%" valign="top">
 
 ### 🪟 Easy to switch to
-Familiar shortcuts from Windows and macOS, a task manager on `Ctrl+Shift+Esc`, an emoji
-panel on `Super+.`, and an interactive welcome guide written for people who've never used Linux.
+Works with just a mouse or touchpad; shortcuts are there when you want them, familiar
+from Windows and macOS. A task manager on `Ctrl+Shift+Esc`, an emoji panel on `Super+.`,
+and an interactive welcome guide written for people who've never used Linux.
 
 </td>
 </tr>
@@ -130,8 +135,7 @@ panel on `Super+.`, and an interactive welcome guide written for people who've n
 <td width="33%" valign="top">
 
 ### 🧑‍💻 Ready for developers (DX)
-Docker, Podman, VS Code, devcontainers, virtual machines, and a terminal that's set up
-properly: Ghostty, fish, starship, zoxide, eza and a comet cursor trail.
+Podman, toolbox containers, Homebrew and QEMU, and a terminal that's set up properly: Ghostty, fish, starship, zoxide, eza and a comet cursor trail.
 
 </td>
 <td width="33%" valign="top">
@@ -194,27 +198,25 @@ Your files in `/home` are completely normal and are never touched by updates.
 
 ## The decisions, and why we made them
 
-### 1. Base: Fedora Silverblue + Bluefin's building blocks (x86 and ARM)
+### 1. Base: Fedora Silverblue, built the Universal Blue way (x86 and ARM)
 
 | Option | What it is | Verdict |
 |---|---|---|
 | `bluefin-dx` | Bluefin (GNOME) + developer tools | ❌ x86 only. No ARM builds |
 | `bluefin-dx:lts` | Bluefin on CentOS | ❌ Has ARM, but no Hyprland packages and an older kernel |
-| **Fedora Silverblue + Bluefin layers** | Fedora's atomic GNOME desktop, plus Bluefin's shared layers | ✅ **Chosen.** x86 and ARM from one recipe |
+| **Fedora Silverblue + our own layers** | Fedora's atomic GNOME desktop, plus Universal Blue's Homebrew and our own setup | ✅ **Chosen.** x86 and ARM from one recipe |
 
 Fedora Silverblue is Fedora's original atomic desktop: the same image-based updates
 and boot-menu rollback as Bluefin (Bluefin is itself built on top of it).
 
-On top, we add the official Bluefin building blocks the Bluefin team publishes for
-exactly this ("build your own Bluefin", see [finpilot](https://github.com/projectbluefin/finpilot)):
+On top, we add Universal Blue's Homebrew layer, **`ublue-os/brew`**: Homebrew set up for
+an atomic system, upgrading itself daily. The rest is ours, following Bluefin's example
+("build your own Bluefin", see [finpilot](https://github.com/projectbluefin/finpilot)):
+our own `ujust` commands, app list, first-boot setup and updaters.
 
-- **`projectbluefin/common`**: Bluefin's `ujust` commands, app lists, setup hooks,
-  auto-updater and security policies.
-- **`ublue-os/brew`**: Homebrew, set up the Bluefin way.
-
-The few things Bluefin-DX used to add, we add ourselves: developer tools (Docker,
-VS Code, virtual machines) and media codecs. NVIDIA drivers are x86-only and come
-later as an extra.
+What Bluefin-DX adds, we add ourselves as we need it: Podman, toolbox, QEMU and
+Fedora's free media codecs now; Docker and VS Code later. NVIDIA drivers are x86-only
+and come later as an extra.
 
 **The plan: add first, remove later.** GNOME stays as a fallback session. Once
 Hyprland is solid, we trim GNOME pieces a few at a time.
@@ -270,14 +272,14 @@ the riskiest on this kind of system, so we avoid them.
 ### 5. Updates: fresh *and* safe
 
 Security patches come out constantly, so **the OS itself is never frozen**. Every
-nightly build pulls the newest Fedora Silverblue, Bluefin layers and packages.
+nightly build pulls the newest Fedora Silverblue, Homebrew layer and packages.
 
 **What floats (always newest):**
 
 | Piece | Source | How often |
 |---|---|---|
 | Base OS | Fedora Silverblue (`fedora-ostree-desktops/silverblue`) | Every nightly build |
-| Bluefin building blocks | `projectbluefin/common`, `ublue-os/brew` | Every nightly build |
+| Homebrew layer | `ublue-os/brew` | Every nightly build |
 | Fedora and app packages | Fedora, COPRs | Every nightly build |
 | Hyprland, DMS | COPRs | Every nightly build |
 
@@ -317,16 +319,17 @@ Updates come in two kinds:
 | Kind | What's in it | How it updates |
 |---|---|---|
 | **The OS** (image) | Kernel, drivers, Hyprland, DMS, Ghostty, system services | Downloaded in the background, applied on your next restart. Safe to roll back |
-| **Your apps** | Helium, AI tools, editors, every Flatpak app (Steam, QDirStat...), Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
+| **Your apps** | Helium, every Flatpak app (Bazaar, Celluloid...), Homebrew tools, Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
 
 **Where each app comes from:**
 
 | App | Source | Updater |
 |---|---|---|
-| Helium browser | Homebrew (official `helium-browser` package) | Bluefin's updater, automatically |
-| Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Aider | Homebrew | Bluefin's updater, automatically |
-| Cursor, Antigravity, Kiro | Homebrew | Bluefin's updater, automatically |
-| Steam, QDirStat, Celluloid, Zed... | Flathub | Bluefin's updater, automatically |
+| Helium browser | Homebrew (official `helium-browser` package) | Homebrew's daily upgrade, automatically |
+| Firefox, Chrome, Brave, Zen and the other browsers you pick in the installer | Flathub | Our daily Flatpak update, automatically |
+| Thorium (if you pick it) | Its GitHub releases, checked against GitHub's checksum | Our daily updater, automatically |
+| Command-line tools you add (Claude Code, Codex, Aider...) | Homebrew | Homebrew's daily upgrade, automatically |
+| Bazaar, Celluloid, File Roller and every app you get in Bazaar (Steam, Zed...) | Flathub | Our daily Flatpak update, automatically |
 | Claude Desktop | Anthropic's signed package | Our daily updater, automatically |
 
 When a running app was updated (for example Helium), a notification says
@@ -339,12 +342,16 @@ within hours, without ever restarting your computer.
 
 - **Offline ISO.** The whole OS is inside the ISO, so installing is mostly copying
   to disk. No waiting on downloads.
-- **Few questions.** Disk, user, password, encryption, which wallpapers to keep
-  (Oni Blue's own and 53 more in seven styles), and your privacy: whether the bar shows
-  the weather (your location, a city you type, or none) and what, if anything, this PC
-  shares. Every sharing switch starts off. That's it.
+- **Few questions.** Disk, user, password, encryption, which of 53 extra wallpapers in
+  seven styles to add (Oni Blue's own always come), Wi-Fi (optional), your browser
+  (only when the installer is online: Helium, Firefox, Chrome, Chromium, Brave, Zen,
+  LibreWolf, Vivaldi, Edge, Thorium, Tor Browser, or none, each described), and your
+  privacy: whether the bar shows the weather (your location, a city you type, or none)
+  and what, if anything, this PC shares. Every sharing switch starts off. That's it.
 - **No setup wizard.** You land straight in Hyprland + DMS.
-- **Minimal first-boot downloads.** Only a couple of small Flatpaks, in the background.
+- **First-boot downloads in the background.** Your browser and a few Flatpak apps
+  (Bazaar, Gear Lever...). The Wi-Fi you joined in the installer comes along; with no
+  internet they wait and start the moment you connect.
 
 The trade-off: the ISO is several GB. That only affects the download, not the install.
 
@@ -394,8 +401,9 @@ against on purpose.
 > Early. The ISO isn't on Releases yet; build it with `scripts/make-iso.sh`.
 
 **New install:** write the ISO to a USB stick and boot it. The installer asks for your
-keyboard, the disk (encrypted by default), your account, your wallpapers and your privacy
-choices (all sharing starts off). It starts copying the moment
+keyboard, the disk (encrypted by default), your account, extra wallpapers, Wi-Fi
+(optional), your browser (when it's online) and your privacy choices (all sharing starts
+off). It starts copying the moment
 you confirm, so most of the copy is done while you type your name and password. No
 downloads. Nothing on your disks changes until you click **Erase and install**.
 
@@ -473,6 +481,7 @@ Options for `run-vm.sh`, put before the command:
 | `VM_HEADLESS=1` | No window; drive the VM through its monitor socket |
 | `VM_RES=2560x1600` | The screen size the VM reports |
 | `VM_SOCKETS=output/<name>` | Its own monitor and serial sockets, so two VMs never mix up keys |
+| `VM_NONET=1` | No network, like a laptop with no Wi-Fi set up (the installer skips the Browser screen) |
 
 **Idle memory:** copy `scripts/vm-mem-report.sh` into `output/vmshare/`, then inside an
 installed VM run `sudo mount -t 9p oniout /mnt && sudo bash /mnt/vm-mem-report.sh`. It
@@ -510,19 +519,21 @@ files. Use `scripts/test-vm.sh` when you want to see the desktop.
 ## Roadmap
 
 What's being worked on, what's next and what just landed are on the
-[public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc): a
+[public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide): a
 read-only copy of the board we work from, with every card and question.
 
 - [x] First scaffold, public repo
-- [x] Fedora Silverblue + Bluefin layers, Oni Blue DX first
+- [x] Fedora Silverblue base, Oni Blue DX first
 - [x] x86 and ARM builds, every night
 - [x] Hyprland + DMS working, GNOME as fallback
 - [x] Bazaar, Homebrew, Gear Lever, Helium as the default browser
+- [x] Pick your browser and join Wi-Fi in the installer
 - [x] Boot test before publishing, `:testing` and `:stable` channels
 - [x] Own identity: name, logo, wordmark, splash and wallpapers
-- [x] Android apps, set up on request (`ujust setup-android`)
+- [x] Android apps, set up on request: the installer asks, or `ujust setup-android`
 - [ ] Image signing
 - [ ] Offline installer ISO, with install time measured
+- [ ] Unlock the disk with the TPM chip plus a short PIN, offered in the installer
 - [ ] Convert to BlueBuild
 - [ ] Trim GNOME
 - [ ] Second edition: Oni Blue (no developer tools)
@@ -532,7 +543,7 @@ read-only copy of the board we work from, with every card and question.
 
 ## FAQ
 
-**Is this a new distro?** Sort of. It's Fedora underneath, via Bluefin. We change
+**Is this a new distro?** Sort of. It's Fedora Silverblue underneath. We change
 the desktop and defaults, and Fedora and Universal Blue do the heavy lifting.
 
 **Can I install normal Linux apps?** Yes. Flatpaks through Bazaar, CLI tools through
@@ -562,7 +573,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 |---|---|
 | [Fedora Silverblue](https://fedoraproject.org/atomic-desktops/silverblue/) | The base system: `quay.io/fedora-ostree-desktops/silverblue` and `registry.fedoraproject.org/fedora` |
 | [Universal Blue](https://universal-blue.org/) | The image-based way of doing all this, and Homebrew for atomic systems (`ghcr.io/ublue-os/brew`) |
-| [Bluefin](https://projectbluefin.io/) | Building blocks and the example we follow |
+| [Bluefin](https://projectbluefin.io/) | The example we follow, and finpilot, its "build your own" template |
 | [bootc](https://github.com/bootc-dev/bootc) and [bcvk](https://github.com/bootc-dev/bcvk) | Bootable containers, and the VM tool our tests use |
 | [rpm-ostree](https://github.com/coreos/rpm-ostree) | Repacks each build into package-sized layers, for smaller installs and updates |
 | [bootc-image-builder](https://github.com/osbuild/bootc-image-builder) and [Anaconda](https://github.com/rhinstaller/anaconda) | Turn the image into the installer ISO (`quay.io/centos-bootc/bootc-image-builder`), and the installer on it |
@@ -585,11 +596,13 @@ Hyprland desktop on an image-based system that's much harder to break.
 #### 🧰 Apps and terminal
 | | |
 |---|---|
-| [Helium](https://helium.computer/) | The default browser, by imput |
+| [Helium](https://helium.computer/) ([source](https://github.com/imputnet/helium)) | Oni Blue's pick of browser, by imput |
+| [Firefox](https://www.mozilla.org/firefox/), [Google Chrome](https://www.google.com/chrome/), [Chromium](https://www.chromium.org/), [Brave](https://brave.com/), [Zen](https://zen-browser.app/), [LibreWolf](https://librewolf.net/), [Vivaldi](https://vivaldi.com/), [Microsoft Edge](https://www.microsoft.com/edge), [Thorium](https://github.com/Alex313031/thorium) (Linux builds by [gz83](https://github.com/gz83/thorium)) and [Tor Browser](https://www.torproject.org/) | Browsers the installer offers; they download from [Flathub](https://flathub.org/) at first boot (Thorium from its GitHub releases) |
 | [Ghostty](https://ghostty.org/) and [kitty](https://sw.kovidgoyal.net/kitty/) | Terminals. Cursor trail from [ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders) by Sahaj Bhatt |
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/) | The shell and its tools |
-| [Bazaar](https://github.com/kolunmi/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
-| [Waydroid](https://waydro.id/) | Android apps |
+| [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
+| [Waydroid](https://waydro.id/), with [F-Droid](https://f-droid.org/) and [Aurora Store](https://gitlab.com/AuroraOSS/AuroraStore) | Android apps, and the app stores it adds when you pick Android without Google |
+| [WebKitGTK](https://webkitgtk.org/) and [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita) | The welcome guide's window: Fedora's own web engine, so it opens before any browser |
 | [KeePassXC](https://keepassxc.org/) | Password manager, linked to Helium for the KeePassXC-Browser extension |
 | [Unicode emoji data](https://unicode.org/emoji/), [CLDR](https://cldr.unicode.org/) and [wtype](https://github.com/atx/wtype) | The emoji picker: every emoji, everyday search words, and typing them in |
 | [QDirStat](https://github.com/shundhammer/qdirstat), [NUT](https://networkupstools.org/), [greenboot](https://github.com/fedora-iot/greenboot) | Disk space, battery backups, boot health |

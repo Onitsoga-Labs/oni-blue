@@ -2,6 +2,8 @@
 # changes (a browser's "Make default" button, Settings), the picker checks its own
 # "Keep the picker as the default browser" setting and puts itself back.
 [Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
 Description=Watch the default browser
 
 [Path]

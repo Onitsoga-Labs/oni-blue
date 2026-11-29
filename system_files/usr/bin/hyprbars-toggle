@@ -97,7 +97,7 @@ button_catalog() {
 ×	close	Close
 +	maximize	Maximize
 ↗	fullscreen	Fullscreen
-•	float	Float
+▢	float	Float
 EOF
 }
 
@@ -121,9 +121,9 @@ load_buttons() {
             BUTTON_LABELS+=("$label")
         done < "$src"
     else
-        BUTTON_ICONS=(× +)
-        BUTTON_IDS=(close maximize)
-        BUTTON_LABELS=(Close Maximize)
+        BUTTON_ICONS=(× + ▢)
+        BUTTON_IDS=(close maximize float)
+        BUTTON_LABELS=(Close Maximize Float)
     fi
 }
 

@@ -1,7 +1,8 @@
 #!/bin/bash
-# Installs Helium, the default browser, from Homebrew (the helium-browser cask) and
-# makes it the default. Homebrew keeps it updated with no restart (brew-upgrade.timer).
-# Runs at first login (oni-helium-setup.service) and from `ujust install-helium`.
+# Installs Helium from Homebrew (the helium-browser cask). Homebrew keeps it updated
+# with no restart (brew-upgrade.timer). Runs at first login when Helium was picked in
+# the installer, or when the installer didn't ask (browser-setup), and from
+# `ujust install-helium`.
 set -u
 BREW=/home/linuxbrew/.linuxbrew/bin/brew
 APP="$HOME/Applications/Helium.AppImage"
@@ -20,7 +21,8 @@ done
 [ -x "$BREW" ] || { echo "Homebrew isn't ready yet. Try again later: ujust install-helium" >&2; exit 1; }
 
 if [ ! -x "$APP" ]; then
-    # Retry while the network comes up
+    # No internet yet (a laptop set up without Wi-Fi): wait for it, then download
+    /usr/libexec/oni-blue/wait-online Helium
     for i in 1 2 3 4 5; do
         HOMEBREW_NO_ENV_HINTS=1 "$BREW" install --cask helium-browser && break
         [ "$i" = 5 ] && { echo "Couldn't download Helium. Try again later: ujust install-helium" >&2; exit 1; }
@@ -69,14 +71,7 @@ if [ ! -e "$PROFILE/Preferences" ]; then
     printf '%s\n' '{"helium":{"browser":{"layout":1}},"extensions":{"theme":{"system_theme":1}}}' > "$PROFILE/Preferences"
 fi
 
-# Links go through the browser picker (Browser Profiles). It opens Helium straight
-# away while there's nothing to choose, and asks only once you have more than one
-# browser or profile. Set once, at first setup: running this again (ujust
-# install-helium, a repair) never changes a browser the user picked since.
-current="$(xdg-settings get default-web-browser 2>/dev/null || true)"
-if [ -z "$current" ] || [ ! -f "$STATE/browser-chosen" ]; then
-    xdg-settings set default-web-browser oni-browser-picker.desktop
-    xdg-mime default oni-browser-picker.desktop x-scheme-handler/http x-scheme-handler/https text/html
-fi
-touch "$STATE/helium-installed" "$STATE/browser-chosen"
-echo "Helium is installed and set as your browser."
+# The default browser (links go through the browser picker) is set once, by
+# browser-setup at first login, so a repair here never changes it.
+touch "$STATE/helium-installed"
+echo "Helium is installed."
