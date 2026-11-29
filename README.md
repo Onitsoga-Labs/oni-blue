@@ -16,7 +16,7 @@ Hyprland&nbsp;·&nbsp;DMS&nbsp;·&nbsp;Fedora&nbsp;Silverblue&nbsp;&nbsp;—&nbs
 ![Desktop](https://img.shields.io/badge/desktop-Hyprland%20%2B%20DMS-4F8DF5?style=flat-square&labelColor=0A1020)
 ![Image](https://img.shields.io/badge/ghcr.io-oni--blue--dx-4F8DF5?style=flat-square&labelColor=0A1020&logo=github&logoColor=F3ECE0)
 
-**[Welcome guide](docs/GUIDE.md)** &nbsp;·&nbsp; **[Every feature](docs/FEATURES.md)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Try it in a VM](#testing-in-a-virtual-machine)**
+**[Welcome guide](docs/GUIDE.md)** &nbsp;·&nbsp; **[Every feature](docs/FEATURES.md)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Try it in a VM](#testing-in-a-virtual-machine)** &nbsp;·&nbsp; **[Public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc)**
 
 <br>
 
@@ -40,7 +40,8 @@ family. It's **Fedora Silverblue** with Bluefin's building blocks underneath, an
 > **Status: early, and working.** Nightly x86 and ARM images build and pass a boot test
 > before they're published. The installer ISO is new: you can build it yourself
 > (`scripts/make-iso.sh`) while it's tested, and it's not on Releases yet. Until then,
-> switch to Oni Blue from another bootc system. See the [Roadmap](#roadmap).
+> switch to Oni Blue from another bootc system. See the [Roadmap](#roadmap), or follow the
+> work as it happens on the [public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc).
 
 <table>
 <tr>
@@ -505,6 +506,10 @@ files. Use `scripts/test-vm.sh` when you want to see the desktop.
 ---
 
 ## Roadmap
+
+What's being worked on, what's next and what just landed are on the
+[public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc): a
+read-only copy of the board we work from, with every card and question.
 
 - [x] First scaffold, public repo
 - [x] Fedora Silverblue + Bluefin layers, Oni Blue DX first
