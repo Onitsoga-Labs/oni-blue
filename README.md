@@ -184,7 +184,8 @@ Oni Blue is **image-based** (also called *atomic* or *immutable*):
 1. Every night, GitHub builds a complete, fresh copy of the whole OS, like a snapshot.
 2. Your computer downloads the new snapshot in the background.
 3. On your next reboot, you're on the new version. The old one is still kept.
-4. If something's wrong, choose the old version from the boot menu. Done.
+4. If something's wrong, choose the old version from the boot menu (hold Shift
+   while the PC starts to see it). Done.
 
 Your files in `/home` are completely normal and are never touched by updates.
 
@@ -512,8 +513,8 @@ the desktop and defaults, and Fedora and Universal Blue do the heavy lifting.
 **Can I install normal Linux apps?** Yes. Flatpaks through Bazaar, CLI tools through
 Homebrew, AppImages through Gear Lever, and anything else in a Distrobox container.
 
-**What if an update breaks something?** Reboot and pick the previous version in the
-boot menu. Then tell us in Issues.
+**What if an update breaks something?** Reboot, hold Shift to see the boot menu, and
+pick the previous version. Then tell us in Issues.
 
 **How is this different from other Hyprland setups?** Most are install scripts on a
 traditional distro with package-by-package updates. Oni Blue gives you a polished
@@ -571,7 +572,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | | |
 |---|---|
 | [Outfit](https://fonts.google.com/specimen/Outfit) and [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) | The wordmark |
-| [Inter](https://rsms.me/inter/), [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [Fira Code](https://github.com/tonsky/FiraCode) | Interface and code fonts |
+| [Inter](https://rsms.me/inter/), [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [Fira Code](https://github.com/tonsky/FiraCode) | Interface and code fonts. Inter also draws the boot menu |
 | [Google Sans Flex and DM Serif Display](https://github.com/google/fonts) | DMS's default fonts, from Google Fonts |
 | [Bibata cursors](https://github.com/ful1e5/Bibata_Cursor) | The mouse cursor, by Abdulkaiz Khatri |
 | [Material Symbols](https://fonts.google.com/icons) | Icons across DMS and our tools |

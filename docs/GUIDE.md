@@ -9,7 +9,7 @@ the pieces are, what works differently, and where to find things.
 - Press `Super+/` to see every keyboard shortcut.
 - Get apps from **Bazaar**, the app store. They update on their own.
 - The system updates itself at night and switches over on your next restart.
-- If an update ever goes wrong, pick the previous version in the boot menu. If it can't start properly, your PC goes back by itself. Your files are never touched.
+- If an update ever goes wrong, pick the previous version in the boot menu (hold Shift while the PC starts to see it). If it can't start properly, your PC goes back by itself. Your files are never touched.
 
 ---
 
@@ -70,7 +70,7 @@ Oni Blue is *image-based* (also called *atomic* or *immutable*):
 - An update is a complete new copy of the system. It downloads in the background and
   switches over when you restart. Nothing changes while you work.
 - The previous version stays on disk. If something is wrong after an update, restart and
-  choose the older entry in the boot menu.
+  choose the older entry in the boot menu (hold Shift while the PC starts to see it).
 - Your home folder (documents, photos, settings) is separate. Updates and rollbacks never touch it.
 
 **Rolling back covers the system, not your files.** Keep backups of your own files, as on any computer.

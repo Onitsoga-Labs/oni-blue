@@ -82,6 +82,14 @@ if [ -f /usr/sbin/grub2-switch-to-blscfg ]; then
     sed -i 's|^EFIDIR=.*|EFIDIR="fedora"|' /usr/sbin/grub2-switch-to-blscfg
     grep -q '^EFIDIR="fedora"$' /usr/sbin/grub2-switch-to-blscfg
 fi
+# ...but the PC's boot menu names it "Oni Blue". Shim's BOOT<arch>.CSV gives that name
+# when the firmware's entry is (re)made from the fallback path. UTF-16LE, as shipped.
+for csv in /usr/lib/efi/shim/*/EFI/fedora/BOOT*.CSV; do
+    [ -f "$csv" ] || continue
+    loader="$(iconv -f UTF-16 -t UTF-8 "$csv" | cut -d, -f1)"
+    printf '%s,Oni Blue,,This is the boot entry for Oni Blue\n' "$loader" | iconv -f UTF-8 -t UTF-16 > "$csv"
+    iconv -f UTF-16 -t UTF-8 "$csv" | grep -q ',Oni Blue,,'
+done
 
 # --- Low RAM: lighter replacements and fewer always-on services -------------
 # power-profiles-daemon does the same job as tuned + tuned-ppd (DMS's power-mode
@@ -192,6 +200,9 @@ for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gno
 for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code'; do test -n "$(fc-list "$f")"; done
 command -v nut-scanner upsc starship micro
 test -f /usr/share/fish/vendor_conf.d/oni-blue.fish
+# Boot menu: theme (rendered in the icons stage), installed systems' menu rules
+test -f /usr/share/oni-blue/grub/theme.txt -a -f /usr/share/oni-blue/grub/theme.cfg -a -f /usr/share/oni-blue/grub/menu.cfg
+test -f /usr/lib/bootupd/grub2-static/configs.d/05_oni-blue.cfg
 [[ "$(getcap "$(command -v nethogs)")" == *cap_net_raw* ]]
 # DX can build and test Oni Blue itself (scripts/run-vm.sh finds this firmware)
 command -v qemu-img socat podman bcvk

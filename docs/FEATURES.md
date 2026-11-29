@@ -272,6 +272,7 @@ system, not your choices.
 | Wisp (shortcut feedback) | On, at the top, apps only | DMS Settings → Plugins → Wisp. Turning it off sticks |
 | Oni Color Picker, Emoji, UPS | On. Color: HEX, card at the top for 6 s, 12 recent colors. Emoji: `:` trigger, type and copy. UPS: all notes on, low at 30% | DMS Settings → Plugins. Recent colors and emoji are kept in `~/.local/state/dms/plugins/` |
 | DMS plugin browser | Off: only Oni Blue's plugins | `ujust dms-plugins on` (writes `/etc/dms/cli-policy.json`, which wins over ours) |
+| Boot menu | Hidden on a normal start (Shift or Esc shows it); shown for 10 s after a start that didn't finish, in the Oni Blue look. Copied to `/boot/grub2/oni-blue` when you install | Edit or delete `/boot/grub2/oni-blue/menu.cfg`; updates never rewrite it |
 | Prompt (starship) and shell aliases (fish) | The Oni Blue prompt and aliases, kept current by updates | Make `~/.config/starship.toml` or add to `~/.config/fish/config.fish`, and yours wins |
 
 The one trade-off: when we improve a default you already have a copy of (for example

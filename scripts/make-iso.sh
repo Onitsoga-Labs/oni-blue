@@ -98,4 +98,10 @@ podman run --rm --privileged --device /dev/kvm --device /dev/fuse --security-opt
     "$IMAGE" bash /run/virtiofs-mnt-iso/inner.sh
 
 rm -f output/iso/scratch.img output/iso/inner.sh
+if [ "$MODE" = live ]; then
+  # The USB stick's boot menu in Oni Blue's look (the builder writes a plain one)
+  podman run --rm --pull=never -v "$PWD/output/iso:/iso:z" \
+    -v "$PWD/installer/theme-iso.sh:/theme-iso.sh:ro,z" --entrypoint bash \
+    "$INSTALLER" /theme-iso.sh /iso/install.iso
+fi
 ls -lh output/iso/install.iso

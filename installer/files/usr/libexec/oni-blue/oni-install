@@ -86,6 +86,8 @@ cmd_start() {
     swapoff -a 2>/dev/null || true
     for p in $(lsblk -lnpo NAME "$disk" | tail -n +2); do umount -R "$p" 2>/dev/null || true; done
     vgchange -an 2>/dev/null || true
+    # The PC's boot entries for systems on this disk point at these; boot_setup removes them
+    lsblk -lno PARTUUID "$disk" 2>/dev/null | grep . > "$RUN/old-partuuids" || true
     wipefs -af "$disk" >/dev/null
     # ESP, /boot (outside the encryption, so the boot menu can load), root
     local roottype
@@ -151,8 +153,40 @@ EOF
     kill "$watch" 2>/dev/null || true
     echo "copy: $(df -B1 --output=used "$TARGET" | tail -n 1) bytes on disk, image $total" >> "$LOG"
     echo $((SECONDS - start)) > "$RUN/copy-seconds"
+    boot_setup "$disk" "$esp"
     echo done > "$RUN/state"
     step copied "Oni Blue is on the disk"
+}
+
+# The boot menu's theme and rules (/boot/grub2/oni-blue, sourced by 05_oni-blue.cfg in
+# grub.cfg), and the PC's own boot entry, named "Oni Blue" (Fedora's shim would call it
+# "Fedora"). Entries left by systems this disk held before are removed. Never fails the
+# install: without any of this it still starts, from the EFI fallback path.
+boot_setup() {
+    local disk="$1" esp="$2"
+    ( trap - ERR; set +e
+      mount -o remount,rw "$TARGET/boot" 2>/dev/null
+      if [ -f /usr/share/oni-blue/grub/menu.cfg ] && [ -d "$TARGET/boot/grub2" ]; then
+          mkdir -p "$TARGET/boot/grub2/oni-blue"
+          cp -r /usr/share/oni-blue/grub/. "$TARGET/boot/grub2/oni-blue/" && echo "boot menu: theme in /boot/grub2/oni-blue" >> "$LOG"
+      fi
+      [ -d /sys/firmware/efi/efivars ] && command -v efibootmgr >/dev/null || exit 0
+      local shim n id ids
+      case "$(uname -m)" in aarch64) shim=shimaa64.efi ;; *) shim=shimx64.efi ;; esac
+      [ -f "$TARGET/boot/efi/EFI/fedora/$shim" ] || exit 0
+      ids="$(cat "$RUN/old-partuuids" 2>/dev/null; lsblk -dno PARTUUID "$esp")"
+      efibootmgr -v 2>/dev/null | grep '^Boot[0-9A-Fa-f]\{4\}' | while IFS= read -r line; do
+          n="${line:4:4}"
+          for id in $ids; do
+              if grep -qi -- "$id" <<<"$line"; then
+                  efibootmgr -q -b "$n" -B && echo "boot entry $n removed: $line" >> "$LOG"
+                  break
+              fi
+          done
+      done
+      efibootmgr -q --create --disk "$disk" --part 1 --loader "\\EFI\\fedora\\$shim" --label "Oni Blue" \
+          && echo "boot entry: Oni Blue -> EFI/fedora/$shim on $disk" >> "$LOG"
+    )
 }
 
 deployment() { # the installed system's root folder: ostree/deploy/<stateroot>/deploy/<checksum>.<n>

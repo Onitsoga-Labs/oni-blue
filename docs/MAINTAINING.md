@@ -151,7 +151,11 @@ the original MIT notice next to any code we kept.
     `/dev/pts` (sudo then fails with "unable to allocate pty").
   - The live session has no GDM. tty1 logs `liveuser` in (a `getty@tty1` drop-in;
     `kmsconvt@tty1` is masked, because Fedora's kmscon owns tty1 otherwise) and
-    `/etc/profile.d/oni-live.sh` starts Hyprland with `uwsm start`. With GDM's
+    `/etc/profile.d/oni-live.sh` starts Hyprland with `uwsm start -g -1` (no
+    `uwsm check may-start`: it waits for the whole boot and said no on a laptop,
+    leaving a bare login prompt). The script shows "Starting Oni Blue...", starts the
+    desktop again if it closes, and after three quick failures prints help (the
+    "safe graphics" menu entry) and the log path. With GDM's
     auto-login, GDM holds the boot splash for 10 s before it counts a non-GNOME
     session as started ("Will register display in 10 seconds"), and uwsm waits for
     that. In the live boot GDM then opened its own login screen and Hyprland crashed
@@ -161,6 +165,35 @@ the original MIT notice next to any code we kept.
   - The ISO carries the OS under `ghcr.io/onitsoga-labs/oni-blue-dx:stable`, so
     installed systems update from there.
 - The dracut message "installing '/root' to '/root'" is harmless.
+- The backend's `boot_setup` (after the copy, never fatal) puts the boot menu theme in
+  `/boot/grub2/oni-blue` and makes the PC's boot entry "Oni Blue" with `efibootmgr`.
+  It first removes entries that point at this disk's old or new partitions (their
+  PARTUUIDs are saved before the disk is wiped), so reinstalls don't pile up entries.
+
+## Boot menu (GRUB)
+
+- `build_files/render-grub-theme.py` renders a gfxmenu theme (night background, mark,
+  words, blue pill for the chosen entry, countdown line, Inter fonts as `.pf2`) into
+  `/usr/share/oni-blue/grub`. Fedora's signed GRUB has gfxmenu, png and font built in,
+  so it works with Secure Boot.
+- GRUB layout traps: a position takes one offset after a percentage (`24%+212`, never
+  `24%+200+12`). Every Inter weight calls itself "Inter Regular", so each `.pf2` gets
+  its own name (`grub2-mkfont -n "Oni item"`); the theme asks for that name.
+- **USB stick:** `installer/theme-iso.sh`, run by `make-iso.sh` after image-builder.
+  GRUB on a stick reads `EFI/BOOT/grub.cfg` from the small EFI partition appended to the
+  ISO, so the script copies that partition out, patches its grub.cfg (and the ISO's two
+  copies) to load the theme from `/EFI/BOOT/oni-blue`, and rebuilds the ISO with
+  `xorriso … -boot_image any replay -append_partition 2 …`. Safe to run twice. The menu
+  entries and the 3 s timeout come from `iso.yaml` in `installer/build.sh`.
+- **Installed systems:** bootupd builds `/boot/grub2/grub.cfg` from
+  `/usr/lib/bootupd/grub2-static/configs.d/`. Our `05_oni-blue.cfg` sources
+  `/boot/grub2/oni-blue/menu.cfg`, copied there by the installer. A normal start skips
+  the menu (hold Shift or press Esc to see it). After a start that didn't finish
+  (greenboot leaves `boot_success=0`), it shows for 10 s with the theme. The theme is
+  copied once at install: updates never rewrite it.
+- **Firmware entry name:** shim's `BOOTX64.CSV` (UTF-16) names the entry shim makes
+  when the PC has none. `build.sh` rewrites it to "Oni Blue"; the installer also makes
+  the entry itself.
 
 ## Boot splash (Plymouth)
 

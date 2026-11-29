@@ -27,12 +27,12 @@ for d in /usr/lib/bootc-image-builder /usr/lib/image-builder/bootc; do
   cat > "$d/iso.yaml" <<YAML
 label: "$LABEL"
 grub2:
-  timeout: 5
+  timeout: 3
   entries:
     - name: "Install Oni Blue"
       linux: "/images/pxeboot/vmlinuz quiet rhgb splash root=live:CDLABEL=$LABEL rd.live.image enforcing=0"
       initrd: "/images/pxeboot/initrd.img"
-    - name: "Install Oni Blue (basic graphics)"
+    - name: "Install Oni Blue (safe graphics)"
       linux: "/images/pxeboot/vmlinuz quiet rhgb splash root=live:CDLABEL=$LABEL rd.live.image enforcing=0 nomodeset"
       initrd: "/images/pxeboot/initrd.img"
 YAML

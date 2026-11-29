@@ -1165,7 +1165,7 @@
           $('#bootnow').textContent = 'Oni Blue (Version ' + st.now + ')';
           $('#bootbefore').textContent = 'Oni Blue (Version ' + st.before + ', previous)';
           $('#bootbefore').focus();
-          status.innerHTML = 'Restart, and the boot menu lists both versions. Pick the previous one.';
+          status.innerHTML = 'Restart and hold Shift: the boot menu lists both versions. Pick the previous one.';
         }
       });
     });
@@ -1482,7 +1482,7 @@
     var H = [
       { q: 'I\'m not sure what\'s wrong', t: 'Run a health check', p: ['Open a terminal with {Super+T} and run:'], cmds: ['ujust check-health'], p2: 'It checks updates, disks, space and services. To free up space safely:', cmds2: ['ujust clean-system'] },
       { q: 'An app misbehaves', t: 'Close it and open it again', p: ['Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.'] },
-      { q: 'Something broke after an update', t: 'Go back one version', p: ['Restart and choose the previous version in the boot menu. Your files are never touched.'], link: ['#safe', 'See how it works'] },
+      { q: 'Something broke after an update', t: 'Go back one version', p: ['Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.'], link: ['#safe', 'See how it works'] },
       { q: 'The desktop won\'t start', t: 'Use the spare desktop', p: ['Choose **GNOME** at the login screen. It doesn\'t depend on Hyprland or DMS.'] },
       { q: 'I\'m still stuck', t: 'Ask for help', p: ['Open an issue and say what you see. Include what you tried.'], ext: ['https://github.com/Onitsoga-Labs/oni-blue/issues', 'github.com/Onitsoga-Labs/oni-blue/issues'] }
     ];
