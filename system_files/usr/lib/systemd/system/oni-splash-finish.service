@@ -1,0 +1,16 @@
+# Shutdown and restart: the splash's Shutdown motion always finishes on screen.
+# Runs after every other service has stopped and waits only for what is left of the
+# 1.7 s motion (at most 1 s). See /usr/libexec/oni-blue/splash-finish.
+[Unit]
+Description=Let the shutdown animation finish
+DefaultDependencies=no
+After=shutdown.target plymouth-poweroff.service plymouth-reboot.service plymouth-halt.service plymouth-kexec.service
+Before=final.target systemd-poweroff.service systemd-reboot.service systemd-halt.service systemd-kexec.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/splash-finish
+TimeoutStartSec=3
+
+[Install]
+WantedBy=final.target

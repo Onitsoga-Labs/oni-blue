@@ -1,0 +1,16 @@
+# Paints the boot splash's last frame into the framebuffer console once the splash is
+# done, so the moments when nothing else draws (login screen to desktop, Intel
+# graphics' firmware-framebuffer fallback) show the finished mark, never a half-built
+# one. Takes well under a second; nothing waits for it. See /usr/libexec/oni-blue/boot-backdrop.
+[Unit]
+Description=Paint the boot splash's last frame behind the desktop
+After=plymouth-quit-wait.service systemd-user-sessions.service
+ConditionPathExists=/usr/share/plymouth/themes/oni-blue/wordmark.png
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/oni-blue/boot-backdrop
+Nice=10
+
+[Install]
+WantedBy=graphical.target

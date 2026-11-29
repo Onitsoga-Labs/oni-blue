@@ -1,0 +1,110 @@
+#!/usr/bin/python3
+"""Paint the boot splash's last frame (night, the whole mark, the words) into the
+kernel's framebuffer console (/dev/fb*), once per boot (oni-boot-backdrop.service).
+
+Why: the screen falls back to this buffer whenever no program is drawing, for example
+between the login screen and the desktop. Intel graphics even reuse the firmware's own
+framebuffer for it, where the boot splash drew its first frames before the graphics
+driver loaded: a half-built mark (ring and dots, no comets) stayed there and showed at
+login. Painting the finished frame there makes every such moment look like the end
+of the boot splash instead. Nothing shows while it paints: another program owns the
+screen then. Layout and sizes follow oni-blue.script (the splash's last frame).
+"""
+import glob
+import os
+import sys
+
+import gi
+
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import GdkPixbuf  # noqa: E402
+
+THEME = "/usr/share/plymouth/themes/oni-blue/"
+NIGHT = 0x0A1020FF
+SRC = 384
+
+
+def device_scale(w, h):
+    # Plymouth's guess when the screen's physical size is unknown (ply-utils.c)
+    if h > w:
+        w, h = h, w
+    if w / h == 1.5:
+        return 2 if (w >= 1800 and h >= 1200) else 1
+    return 2 if (w >= 2880 and h >= 1620) else 1
+
+
+def load(name, w, h):
+    return GdkPixbuf.Pixbuf.new_from_file_at_scale(THEME + name, max(1, w), max(1, h), False)
+
+
+def put(base, piece, x, y):
+    """Composite piece onto base at (x, y), clipped to the screen."""
+    x, y = int(round(x)), int(round(y))
+    pw, ph = piece.get_width(), piece.get_height()
+    dx, dy = max(0, x), max(0, y)
+    dw = min(base.get_width(), x + pw) - dx
+    dh = min(base.get_height(), y + ph) - dy
+    if dw > 0 and dh > 0:
+        piece.composite(base, dx, dy, dw, dh, x, y, 1, 1, GdkPixbuf.InterpType.BILINEAR, 255)
+
+
+def frame(W, H):
+    s = device_scale(W, H)
+    lw, lh = W / s, H / s
+    size = int(min(SRC, lh * 0.34))
+    k = size / SRC
+    cx, cy = lw / 2, lh / 2
+    word = GdkPixbuf.Pixbuf.new_from_file(THEME + "wordmark.png")
+    ww, wh = word.get_width(), word.get_height()
+    if k < 1:
+        ww, wh = int(ww * k), int(wh * k)
+    gap = size * 44 / 400
+    mark_w = size * 344 / 400
+    slide = (gap + ww) / 2 if mark_w + gap + ww < lw * 0.9 else 0
+
+    base = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, W, H)
+    base.fill(NIGHT)
+    px = size * s
+    x0, y0 = (cx - size / 2 - slide) * s, (cy - size / 2) * s
+    for name in ["ring-23.png"] + [f"tick-{i}-off.png" for i in range(4)] + ["center.png", "comets.png"]:
+        put(base, load(name, px, px), x0, y0)
+    if slide > 0:
+        put(base, load("wordmark.png", int(ww * s), int(wh * s)),
+            (cx - slide + mark_w / 2 + gap) * s, (cy - wh / 2) * s)
+    return base
+
+
+def paint(fb):
+    sysfs = "/sys/class/graphics/" + os.path.basename(fb)
+    try:
+        bpp = int(open(sysfs + "/bits_per_pixel").read())
+        W, H = (int(v) for v in open(sysfs + "/virtual_size").read().split(","))
+        stride = int(open(sysfs + "/stride").read())
+    except (OSError, ValueError):
+        return
+    if bpp != 32 or W < 320 or H < 240 or stride < W * 4:
+        return  # only the usual XRGB8888 layout
+    rgba = frame(W, H)
+    src, rs = rgba.get_pixels(), rgba.get_rowstride()
+    out = bytearray(stride * H)
+    row = bytearray(W * 4)
+    for y in range(H):
+        line = src[y * rs:y * rs + W * 4]
+        row[:] = line
+        row[0::4] = line[2::4]   # XRGB8888 in memory: B, G, R, X
+        row[2::4] = line[0::4]
+        out[y * stride:y * stride + W * 4] = row
+    with open(fb, "r+b", buffering=0) as f:
+        f.write(out)
+
+
+def main():
+    for fb in sorted(glob.glob("/dev/fb[0-9]*")):
+        try:
+            paint(fb)
+        except Exception as e:  # never fail the boot over a picture
+            print(f"{fb}: {e}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

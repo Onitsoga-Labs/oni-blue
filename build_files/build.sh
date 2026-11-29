@@ -167,6 +167,30 @@ systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
 systemctl --global enable oni-helium-setup.service  # first login: Helium from Homebrew, set as default browser
 systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
 
+# --- First boot and login: the screen always shows something ---------------------
+# uwsm waits up to 65 s for the whole boot (graphical.target) before it starts
+# Hyprland. On a first boot, Homebrew's unpacking, the man page index and the
+# Flathub apps' wait for the network all hold the boot open, so the login sat on a
+# frozen screen for a minute. -g -1: start the desktop as soon as you log in.
+f=/usr/share/wayland-sessions/hyprland-uwsm.desktop
+sed -i 's|^Exec=uwsm start -e |Exec=uwsm start -g -1 -e |' "$f"
+grep -q '^Exec=uwsm start -g -1 -e ' "$f"
+systemctl --global enable oni-startup-screen.service  # the moving mark until DMS is up
+systemctl enable oni-boot-backdrop.service   # the splash's last frame behind the desktop
+systemctl enable oni-splash-finish.service   # the shutdown motion finishes on screen
+systemctl enable oni-preload.service         # the desktop read into memory during the login screen
+chmod 0755 /usr/libexec/oni-blue/boot-backdrop /usr/libexec/oni-blue/splash-finish
+# What the desktop opens first: programs, their libraries, Qt's QML and plugins, DMS,
+# fonts and our own screens. installer/build.sh adds the installer.
+{
+  for b in /usr/bin/Hyprland /usr/bin/quickshell /usr/bin/dms /usr/bin/uwsm /usr/bin/python3; do
+    readlink -f "$b"; ldd "$b" 2>/dev/null | awk '$3 ~ /^\// {print $3}' | xargs -r readlink -f
+  done
+  find /usr/lib64/qt6/qml /usr/lib64/qt6/plugins /usr/share/quickshell/dms /usr/share/uwsm \
+       /usr/share/oni-blue/mark /usr/share/oni-blue/startup /usr/share/oni-blue/hypr \
+       /usr/share/fonts/rsms-inter-fonts /usr/share/plymouth/themes/oni-blue -type f
+} | sort -u > /usr/share/oni-blue/preload.list
+
 # uwsm sets XDG_MENU_PREFIX=hyprland-; give it the standard Fedora app menu
 ln -sf applications.menu /etc/xdg/menus/hyprland-applications.menu
 
@@ -298,6 +322,14 @@ grep -q 'oni-color-picker pick' /etc/skel/.config/hypr/dms/binds.lua
 # Default apps under Hyprland: images open in Loupe, not the browser
 grep -q "^image/png=org.gnome.Loupe.desktop" /usr/share/applications/hyprland-mimeapps.list
 test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (etc/accountsservice/user-templates)
+# First boot and login: no wait for the whole boot, start-up screen, splash backdrop
+grep -q '^Exec=uwsm start -g -1 ' /usr/share/wayland-sessions/hyprland-uwsm.desktop
+test -L /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.service
+test -s /usr/share/oni-blue/startup/shell.qml && test -s /usr/share/oni-blue/mark/OniMark.qml
+for u in oni-boot-backdrop oni-splash-finish oni-preload; do systemctl -q is-enabled "$u.service"; done
+test "$(wc -l < /usr/share/oni-blue/preload.list)" -gt 500
+python3 -c 'import gi; gi.require_version("GdkPixbuf", "2.0"); from gi.repository import GdkPixbuf'   # boot-backdrop
+grep -q 'SetBootProgressFunction' /usr/share/plymouth/themes/oni-blue/oni-blue.script   # real-time splash
 grep -q '^NAME="Oni Blue DX"' /usr/lib/os-release
 grep -q '^ID=oni-blue$' /usr/lib/os-release && grep -q '^ID_LIKE="fedora"$' /usr/lib/os-release
 grep -q '^LOGO=oni-blue-logo$' /usr/lib/os-release
