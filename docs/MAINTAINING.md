@@ -124,14 +124,54 @@ the original MIT notice next to any code we kept.
   throwaway VM (it needs real root).
 - The wizard is `installer/files/usr/share/oni-blue/installer/shell.qml`; the root
   backend is `installer/files/usr/libexec/oni-blue/oni-install` (disks / start / finish).
+  The backend talks to the wizard in lines: `STEP id text`, `DETAIL text`,
+  `PROGRESS pct done total` (bytes on the new disk against the image size) and
+  `ERROR text`. Any failed command stops it with an ERROR naming the command; tool
+  output goes to `/run/oni-install/install.log` (bootc's to `bootc.log`).
+- The wizard's moving mark (`OniMark.qml`) stacks the boot splash's pieces from
+  `/usr/share/plymouth/themes/oni-blue/` (made by `build_files/render-plymouth.py`).
+  Rename or reshape a piece there and both the splash and the installer change.
+- Test the wizard's look without building an ISO: copy `shell.qml` and `OniMark.qml`,
+  swap `PanelWindow` for a `FloatingWindow`, and run it in the OS image with
+  `QT_QPA_PLATFORM=offscreen qs -p shell.qml`; `grabToImage` on a full-window item
+  saves each page as a PNG.
 - Known traps, already handled:
   - The builder's work folder must be on a real disk
     (`-v …/osbuild:/var/cache/image-builder/store`). Overlay-on-overlay fails when it
     copies the OS image into the ISO.
+  - image-builder runs its ISO steps inside the installer image, so that image
+    carries squashfs-tools, xorriso and isomd5sum (`installer/build.sh`).
   - `--anaconda` needs `--force-repo` (the builder only knows Fedora's OS names).
+  - `bootc install to-filesystem` leaves the new root mounted read-only. The finish step
+    remounts it read-write before it adds the account.
+  - The installed system is `ostree/deploy/<stateroot>/deploy/<checksum>.<n>`. Look for
+    exactly that; a loose "any folder under deploy/" also matches `<stateroot>/var/cache`.
+  - `/proc`, `/sys` and `/dev` are bound into the new system with `--rbind` and then
+    `--make-rslave`. Without rslave, unmounting them also unmounts the live system's
+    `/dev/pts` (sudo then fails with "unable to allocate pty").
+  - The live session has no GDM. tty1 logs `liveuser` in (a `getty@tty1` drop-in;
+    `kmsconvt@tty1` is masked, because Fedora's kmscon owns tty1 otherwise) and
+    `/etc/profile.d/oni-live.sh` starts Hyprland with `uwsm start`. With GDM's
+    auto-login, GDM holds the boot splash for 10 s before it counts a non-GNOME
+    session as started ("Will register display in 10 seconds"), and uwsm waits for
+    that. In the live boot GDM then opened its own login screen and Hyprland crashed
+    ("CBackend::create() failed"). Starting Hyprland before the splash quits fails
+    too (DRM "Permission denied"). Installed systems are fine: they log in at GDM's
+    login screen, after the splash.
   - The ISO carries the OS under `ghcr.io/onitsoga-labs/oni-blue-dx:stable`, so
     installed systems update from there.
 - The dracut message "installing '/root' to '/root'" is harmless.
+
+## Boot splash (Plymouth)
+
+- `system_files/usr/share/plymouth/themes/oni-blue/oni-blue.script` animates pieces
+  rendered at build time by `build_files/render-plymouth.py` from the mark. The Boot,
+  Shutdown and Needs attention motions follow `branding/BRAND.md`.
+- The disk password box is drawn from pictures (`field.png`, `bullet.png`, `caret.png`),
+  not text, because the boot font may lack a "●". Each typed character shows a dot and
+  the caret blinks.
+- When the logo changes, the script's dot positions (`tick_dx`, `tick_dy`) must match
+  the new mark. `render-plymouth.py` stops the build if the mark's parts change shape.
 
 ## Welcome guide
 
@@ -140,6 +180,10 @@ the original MIT notice next to any code we kept.
   `docs/GUIDE.md` is the text version for GitHub; keep the two saying the same things.
 - Shortcuts in the guide come from `system_files/etc/skel/.config/hypr/dms/binds.lua`.
   When a bind changes, change the guide's keyboard data in `guide.js` too.
+- The guide's mark is split into parts in `index.html` (`#m-frame`, `#m-comets`,
+  `#m-center`) so it can move them. When the logo changes, run
+  `branding/logo/sync_guide_mark.py` after `build_logo.py`; it also copies the app icon
+  to `icon.svg`.
 - Wallpapers load from `../../backgrounds/oni-blue/` (that is
   `/usr/share/backgrounds/oni-blue/` in the image).
 - Test it by opening `index.html` in a browser from `file://`: no console errors, no

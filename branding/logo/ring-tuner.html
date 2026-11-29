@@ -1,0 +1,263 @@
+<title>Oni Blue Ring Tuner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a workbench. Big live mark on the left with size strip below, a scrolling panel of grouped sliders on the right. */
+:root{
+  --bg:#F3ECE0; --panel:#FBF7F0; --line:#DDD3C2; --fg:#0F1B31; --muted:#5B6782; --accent:#2B5FD0; --accent-fg:#FFFFFF;
+  --f-display:"Outfit",system-ui,sans-serif; --f-body:"Plus Jakarta Sans",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1020; --panel:#121D36; --line:#24314F; --fg:#F3ECE0; --muted:#8E9DBF; --accent:#4F8DF5; --accent-fg:#0A1020; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1020; --panel:#121D36; --line:#24314F; --fg:#F3ECE0; --muted:#8E9DBF; --accent:#4F8DF5; --accent-fg:#0A1020; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px}
+.wrap{padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto;display:grid;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+h1{font-family:var(--f-display);font-weight:800;font-size:26px;letter-spacing:.02em;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:60ch}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{display:grid;gap:14px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--fg);font:500 13px var(--f-body);padding:7px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.canvas{border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;aspect-ratio:1/1;max-height:620px;max-width:100%;overflow:hidden}
+.canvas svg{width:88%;height:88%}
+.sizes{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;padding:14px;border:1px solid var(--line);border-radius:14px}
+.sizes figure{margin:0;display:grid;justify-items:center;gap:6px}
+.sizes .chip{display:grid;place-items:center;padding:6px;border-radius:6px}
+.sizes figcaption{font:400 11px var(--f-mono);color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 16px 16px;display:grid;gap:4px;min-width:0}
+details{border-bottom:1px solid var(--line);padding-block:6px}
+details:last-of-type{border-bottom:0}
+summary{font:600 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding-block:8px;cursor:pointer;color:var(--fg)}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr) 52px;gap:10px;align-items:center;padding-block:5px}
+.row label{color:var(--muted);font-size:13px}
+.row output{font:400 12px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row.toggle{grid-template-columns:118px minmax(0,1fr)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
+.btn{border:1px solid var(--line);background:transparent;color:var(--fg);font:500 13px var(--f-body);padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.note{font-size:12px;color:var(--muted);margin:4px 0 0}
+pre{font:400 11px var(--f-mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;margin:8px 0 0;max-height:160px}
+.toast{min-height:1.2em;font-size:12px;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Oni Blue Ring Tuner</h1>
+    <p>Change the ring, circles, comets and center and see the mark update live. When you like it, copy the settings and send them to Claude to build into the logo files.</p>
+  </header>
+  <div class="main">
+    <section class="stage" aria-label="Preview">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Ground">
+          <button id="g-light" data-ground="light">Cream</button>
+          <button id="g-dark" data-ground="dark">Night</button>
+          <button id="g-tile" data-ground="tile">App tile</button>
+        </div>
+        <div class="seg" role="group" aria-label="Version">
+          <button id="v-color" data-ver="color">Full color</button>
+          <button id="v-mono" data-ver="mono">One color</button>
+          <button id="v-solid" data-ver="solid">Solid comets</button>
+        </div>
+        <div class="seg" role="group" aria-label="Compare">
+          <button id="cmp" aria-pressed="false">Show current next to it</button>
+        </div>
+      </div>
+      <div class="canvas" id="canvas"></div>
+      <div class="sizes" id="sizes" aria-label="Small sizes"></div>
+    </section>
+    <aside class="panel" id="panel" aria-label="Controls"></aside>
+  </div>
+</div>
+
+<script>
+(() => {
+const COL = {
+  light:{ground:"#F3ECE0", ink:"#0F1B31"},
+  dark:{ground:"#0A1020", ink:"#F3ECE0"},
+  tile:{ground:"#121D36", ink:"#F3ECE0"},
+  deep:"#2B5FD0", blue:"#4F8DF5", core:"#E4EEFF"
+};
+// ---- controls schema ----
+const GROUPS = [
+  ["Ring", [
+    ["arcs","Arcs",2,8,1],
+    ["ringR","Radius",100,175,1],
+    ["ringW","Weight",6,50,1],
+    ["gap","Gap (clear)",0,80,1],
+    ["ringRot","Rotation°",-45,45,1],
+    ["caps","Round ends","toggle"],
+  ]],
+  ["Circles", [
+    ["dots","Show","toggle"],
+    ["dotR","Size",2,24,0.5],
+    ["dotDist","Distance",90,195,1],
+    ["dotRot","Shift°",-45,45,1],
+  ]],
+  ["Comets", [
+    ["cometR","Orbit radius",50,115,1],
+    ["head","Head width",24,80,1],
+    ["tail","Tail length°",50,170,1],
+    ["tipW","Tail tip",1,12,0.5],
+    ["cometRot","Rotation°",-180,180,1],
+    ["bands","Band widths",0.6,1.3,0.01],
+  ]],
+  ["Center", [
+    ["center","Style","select",["double","single","dot","none"]],
+    ["cR","Radius",10,60,1],
+    ["cW","Weight",6,40,1],
+  ]],
+  ["Frame", [
+    ["pad","Margin",0,60,1],
+  ]],
+];
+const PRESETS = {
+  "Current (buoy)": {arcs:4,ringR:146,ringW:44,gap:40,ringRot:0,caps:false,dots:false,ticks:true,dotR:8,dotDist:146,dotRot:0,cometR:80,head:50,tail:112,tipW:4.5,cometRot:0,bands:1,center:"double",cR:32,cW:24,pad:0},
+  "Even round arcs": {arcs:4,ringR:146,ringW:28,gap:44,ringRot:0,caps:true,dots:true,ticks:false,dotR:10,dotDist:146,dotRot:0,cometR:80,head:50,tail:112,tipW:4.5,cometRot:0,bands:1,center:"double",cR:32,cW:24,pad:0},
+};
+let S = Object.assign({}, PRESETS["Even round arcs"]);
+let view = {ground:"light", ver:"color", cmp:false};
+try{ const s = JSON.parse(localStorage.getItem("oni-ring-tuner")||"null"); if(s&&s.S) {S=Object.assign(S,s.S); view=Object.assign(view,s.view||{});} }catch(e){}
+const save = () => { try{ localStorage.setItem("oni-ring-tuner", JSON.stringify({S,view})); }catch(e){} };
+
+// ---- geometry (ported from build_logo.py) ----
+const CX=200, CY=200, HEADS=[-90,30,150];
+const P=(r,a)=>{const t=a*Math.PI/180; return [CX+r*Math.cos(t), CY+r*Math.sin(t)];};
+const f=x=>x.toFixed(1);
+const swoosh=w0=>t=>Math.max(w0*((1+Math.cos(Math.PI*t))/2),0.6);
+function tailEnd(w,wmin){for(let i=0;i<=2000;i++){const t=i/2000; if(w(t)<=wmin) return t;} return 1;}
+function rbody(aHead,sweep,R,w,wmin,n=120,d=-1){
+  const te=tailEnd(w,wmin), outer=[], inner=[];
+  for(let i=0;i<=n;i++){const t=te*i/n, a=aHead+d*sweep*t, ww=w(t); outer.push(P(R+ww/2,a)); inner.push(P(R-ww/2,a));}
+  const cap=(aDeg,r,fwd)=>{const a=aDeg*Math.PI/180, u=[Math.cos(a),Math.sin(a)], tg=[-Math.sin(a),Math.cos(a)], s=fwd?-d:d, fw=[s*tg[0],s*tg[1]], C=P(R,aDeg), out=[];
+    for(let k=0;k<=16;k++){const ph=Math.PI*k/16; out.push([C[0]+r*(u[0]*Math.cos(ph)+fw[0]*Math.sin(ph)), C[1]+r*(u[1]*Math.cos(ph)+fw[1]*Math.sin(ph))]);} return out;};
+  const head=cap(aHead,w(0)/2,true), tip=cap(aHead+d*sweep*te,w(te)/2,false);
+  const pts=head.concat(inner, tip.reverse(), outer.reverse());
+  return "M"+pts.map(p=>f(p[0])+","+f(p[1])).join(" L")+" Z";
+}
+function comets(s, w0mul, k){
+  const w0=s.head*w0mul;
+  return HEADS.map(a=>rbody(a+s.cometRot, s.tail*k, s.cometR, swoosh(w0), s.tipW*w0/50));
+}
+const deepD=s=>comets(s,1,1), bandD=s=>comets(s,0.68*s.bands,0.72), coreD=s=>comets(s,0.34*s.bands,0.40);
+
+function arcPath(r,a0,a1){const [x0,y0]=P(r,a0),[x1,y1]=P(r,a1); const large=((a1-a0+360)%360)>180?1:0; return `M${f(x0)},${f(y0)} A${r},${r} 0 ${large} 1 ${f(x1)},${f(y1)}`;}
+function ring(s,ink){
+  const n=s.arcs, step=360/n;
+  // clear gap in units between arc ends; round caps eat half the weight at each end
+  const gapUnits = s.gap + (s.caps ? s.ringW : 0);
+  const gdeg = Math.min(step-1, gapUnits/s.ringR*180/Math.PI);
+  let out="";
+  if(gdeg<=0){ out=`<circle cx="200" cy="200" r="${s.ringR}" fill="none" stroke="${ink}" stroke-width="${s.ringW}"/>`; }
+  else for(let i=0;i<n;i++){
+    const g = -90 + s.ringRot + i*step; // gap centers, first at 12 o'clock
+    out+=`<path d="${arcPath(s.ringR,g+gdeg/2,g+step-gdeg/2)}" fill="none" stroke="${ink}" stroke-width="${s.ringW}" stroke-linecap="${s.caps?"round":"butt"}"/>`;
+  }
+  if(s.dots) for(let i=0;i<n;i++){const [x,y]=P(s.dotDist,-90+s.ringRot+s.dotRot+i*step); out+=`<circle cx="${f(x)}" cy="${f(y)}" r="${s.dotR}" fill="${ink}"/>`;}
+  if(s.ticks) for(let i=0;i<n;i++){const a=-90+s.ringRot+i*step,[x1,y1]=P(s.ringR-10,a),[x2,y2]=P(s.ringR+10,a); out+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${ink}" stroke-width="16" stroke-linecap="round"/>`;}
+  return out;
+}
+function center(s,ink){
+  const T=s.cW*0.36;
+  if(s.center==="double") return `<circle cx="200" cy="200" r="${(s.cR+s.cW/2-T/2).toFixed(2)}" fill="none" stroke="${ink}" stroke-width="${T.toFixed(2)}"/><circle cx="200" cy="200" r="${(s.cR-s.cW/2+T/2).toFixed(2)}" fill="none" stroke="${ink}" stroke-width="${T.toFixed(2)}"/>`;
+  if(s.center==="single") return `<circle cx="200" cy="200" r="${s.cR}" fill="none" stroke="${ink}" stroke-width="${s.cW*0.6}"/>`;
+  if(s.center==="dot") return `<circle cx="200" cy="200" r="${s.cR*0.6}" fill="${ink}"/>`;
+  return "";
+}
+let uid=0;
+function mark(s, ver, ink, bg){
+  const id="m"+(uid++);
+  let fire="";
+  if(ver==="color") fire = deepD(s).map(d=>`<path fill="${COL.deep}" d="${d}"/>`).join("")+bandD(s).map(d=>`<path fill="${COL.blue}" d="${d}"/>`).join("")+coreD(s).map(d=>`<path fill="${COL.core}" d="${d}"/>`).join("");
+  else if(ver==="solid") fire = deepD(s).map(d=>`<path fill="${bg==="#F3ECE0"?COL.deep:COL.blue}" d="${d}"/>`).join("");
+  else fire = `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">`+deepD(s).map(d=>`<path fill="#fff" d="${d}"/>`).join("")+bandD(s).map(d=>`<path fill="#000" d="${d}"/>`).join("")+coreD(s).map(d=>`<path fill="#fff" d="${d}"/>`).join("")+`</mask></defs><rect width="400" height="400" fill="${ink}" mask="url(#${id})"/>`;
+  return ring(s,ink)+fire+center(s,ink);
+}
+function extent(s){
+  let e = s.ringR + s.ringW/2;
+  if(s.dots) e=Math.max(e, s.dotDist+s.dotR);
+  if(s.ticks) e=Math.max(e, s.ringR+18);
+  e=Math.max(e, s.cometR+s.head/2);
+  return e + s.pad;
+}
+function svg(s, ver, ground, px){
+  const c=COL[ground], e=extent(s), vb=`${f(200-e)} ${f(200-e)} ${f(2*e)} ${f(2*e)}`;
+  let inner;
+  if(ground==="tile"){ // tile is drawn round the mark
+    const T=e/0.8, ink=c.ink;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(200-T)} ${f(200-T)} ${f(2*T)} ${f(2*T)}"${px?` width="${px}" height="${px}"`:""}><rect x="${f(200-T)}" y="${f(200-T)}" width="${f(2*T)}" height="${f(2*T)}" rx="${f(T*0.44)}" fill="${c.ground}"/>${mark(s,ver,ink,c.ground)}</svg>`;
+  }
+  inner = mark(s,ver,c.ink,c.ground);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${px?` width="${px}" height="${px}"`:""}><title>Oni Blue</title>${inner}</svg>`;
+}
+
+// ---- UI ----
+const panel=document.getElementById("panel");
+const outputs={};
+GROUPS.forEach(([name,items],gi)=>{
+  const det=document.createElement("details"); det.open=true;
+  det.innerHTML=`<summary>${name}</summary>`;
+  items.forEach(([key,label,a,b,step])=>{
+    const row=document.createElement("div");
+    if(a==="toggle"){ row.className="row toggle"; row.innerHTML=`<label for="c-${key}">${label}</label><input type="checkbox" id="c-${key}">`; const i=row.querySelector("input"); i.checked=!!S[key]; i.onchange=()=>{S[key]=i.checked; render();}; }
+    else if(a==="select"){ row.className="row toggle"; row.innerHTML=`<label for="c-${key}">${label}</label><select id="c-${key}">${b.map(o=>`<option>${o}</option>`).join("")}</select>`; const i=row.querySelector("select"); i.value=S[key]; i.onchange=()=>{S[key]=i.value; render();}; }
+    else { row.className="row"; row.innerHTML=`<label for="c-${key}">${label}</label><input type="range" id="c-${key}" min="${a}" max="${b}" step="${step}"><output for="c-${key}"></output>`; const i=row.querySelector("input"), o=row.querySelector("output"); i.value=S[key]; outputs[key]=[i,o]; i.oninput=()=>{S[key]=+i.value; render();}; }
+    det.appendChild(row);
+  });
+  panel.appendChild(det);
+});
+// tick toggle lives under circles
+(() => { const det=panel.querySelectorAll("details")[1]; const row=document.createElement("div"); row.className="row toggle"; row.innerHTML=`<label for="c-ticks">Old bar ticks</label><input type="checkbox" id="c-ticks">`; det.appendChild(row); const i=row.querySelector("input"); i.checked=!!S.ticks; i.onchange=()=>{S.ticks=i.checked; render();}; })();
+
+const act=document.createElement("div"); act.className="actions";
+act.innerHTML=`${Object.keys(PRESETS).map(k=>`<button class="btn" data-preset="${k}">${k}</button>`).join("")}
+<button class="btn primary" id="copy-set">Copy settings</button><button class="btn" id="copy-svg">Copy SVG</button>
+<div class="toast" id="toast" role="status"></div>
+<p class="note">Settings use the same 400-unit grid as build_logo.py (ring radius 146, comet orbit 80). "Gap" is the clear space between arc ends.</p>
+<pre id="json"></pre>`;
+panel.appendChild(act);
+
+function syncInputs(){
+  for(const k in S){ const el=document.getElementById("c-"+k); if(!el) continue; if(el.type==="checkbox") el.checked=!!S[k]; else el.value=S[k]; }
+}
+act.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{S=Object.assign({},PRESETS[b.dataset.preset]); syncInputs(); render();});
+const toast=m=>{const t=document.getElementById("toast"); t.textContent=m; clearTimeout(toast.t); toast.t=setTimeout(()=>t.textContent="",2200);};
+function copy(text, what, fallbackEl){
+  try{ navigator.clipboard.writeText(text).then(()=>toast(what+" copied"),()=>{sel(fallbackEl); toast("Select and copy the text below");}); }
+  catch(e){ sel(fallbackEl); toast("Select and copy the text below"); }
+}
+function sel(el){ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+document.getElementById("copy-set").onclick=()=>copy(JSON.stringify(S), "Settings", document.getElementById("json"));
+document.getElementById("copy-svg").onclick=()=>{ const t=svg(S,view.ver,view.ground==="tile"?"tile":view.ground); document.getElementById("json").textContent=t; copy(t,"SVG",document.getElementById("json")); };
+
+document.querySelectorAll("[data-ground]").forEach(b=>b.onclick=()=>{view.ground=b.dataset.ground; render();});
+document.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{view.ver=b.dataset.ver; render();});
+document.getElementById("cmp").onclick=()=>{view.cmp=!view.cmp; render();};
+
+function render(){
+  uid=0;
+  for(const k in outputs){ const [i,o]=outputs[k]; o.textContent=(+S[k]).toFixed(+i.step<1?(+i.step<0.1?2:1):0); }
+  document.querySelectorAll("[data-ground]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ground===view.ground));
+  document.querySelectorAll("[data-ver]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ver===view.ver));
+  document.getElementById("cmp").setAttribute("aria-pressed", view.cmp);
+  const cv=document.getElementById("canvas"), g=COL[view.ground];
+  cv.style.background = view.ground==="tile" ? COL.dark.ground : g.ground;
+  if(view.cmp){
+    cv.style.gridTemplateColumns="1fr 1fr"; cv.style.aspectRatio="2/1";
+    cv.innerHTML = svg(S,view.ver,view.ground) + svg(PRESETS["Current (buoy)"],view.ver,view.ground);
+  } else { cv.style.gridTemplateColumns=""; cv.style.aspectRatio="1/1"; cv.innerHTML=svg(S,view.ver,view.ground); }
+  const sizes=[16,24,32,48,96];
+  document.getElementById("sizes").innerHTML = ["light","dark"].map(gr=>sizes.map(px=>`<figure><div class="chip" style="background:${COL[gr].ground}">${svg(S, px<=24&&view.ver==="color"?"solid":view.ver, gr, px)}</div><figcaption>${px}px</figcaption></figure>`).join("")).join("");
+  document.getElementById("json").textContent=JSON.stringify(S,null,1);
+  save();
+}
+render();
+})();
+</script>

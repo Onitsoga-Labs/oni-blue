@@ -1,10 +1,11 @@
 # Oni Blue boot splash. Motions from branding/BRAND.md:
-#   Boot       centre opens, ticks fly out one by one, ring draws in, ticks light in
+#   Boot       centre opens, dots fly out one by one, ring draws in, dots light in
 #              turn, comets fly out and spin up, then cruise (1.4 s per turn). Then the
 #              mark slides left and ONI BLUE • DX • fades in beside it (the lockup)
 #   Shutdown   boot in reverse: spin down landing "now" on top, comets sink in,
-#              ring retracts, ticks fall back in, centre closes
-#   Password   "needs attention": brake to a stop, ticks light, prompt below
+#              ring retracts, dots fall back in, centre closes
+#   Password   "needs attention": brake to a stop, dots light, a password box below
+#              (drawn dots and a blinking caret, so typing always shows)
 # Pieces come from build_files/render-plymouth.py, all on one square canvas.
 
 # --- Night background (Yoru #0A1020) ---------------------------------------
@@ -37,11 +38,12 @@ for (i = 0; i < 4; i++) {
     tick_off_img[i] = load("tick-" + i + "-off.png");
     tick_on_img[i] = load("tick-" + i + "-on.png");
 }
-# Where each tick sits, from the centre (canvas units: top, right, bottom, left)
-tick_dx[0] = 0;    tick_dy[0] = -146;
-tick_dx[1] = 146;  tick_dy[1] = 0;
-tick_dx[2] = 0;    tick_dy[2] = 146;
-tick_dx[3] = -146; tick_dy[3] = 0;
+# Where each dot ("tick") sits, from the centre, in canvas units: the ring's four
+# diagonal gaps, clockwise from top right. 108.4 = 153.3 (dot distance) x cos 45.
+tick_dx[0] = 108.4;  tick_dy[0] = -108.4;
+tick_dx[1] = 108.4;  tick_dy[1] = 108.4;
+tick_dx[2] = -108.4; tick_dy[2] = 108.4;
+tick_dx[3] = -108.4; tick_dy[3] = -108.4;
 
 center_sp = Sprite(center_img);  center_sp.SetPosition(x0, y0, 4);
 comets_sp = Sprite(comets_img);  comets_sp.SetPosition(x0, y0, 5);
@@ -56,7 +58,7 @@ global.ox = 0;           # how far the mark has slid from the centre (pixels)
 word_img = Image("wordmark.png");
 if (word_img && k < 1) word_img = word_img.Scale(Math.Int(word_img.GetWidth() * k), Math.Int(word_img.GetHeight() * k));
 word_sp = Sprite(); word_sp.SetZ(4); word_sp.SetOpacity(0);
-GAP = size * 44 / 400;   # clear space between mark and words = the ring's thickness
+GAP = size * 44 / 400;   # clear space between mark and words (BRAND.md: X, 1/8 of the mark)
 MARK_W = size * 344 / 400;
 SLIDE = 0;
 if (word_img) {
@@ -67,6 +69,16 @@ if (word_img) {
 msg_sp = Sprite();    msg_sp.SetZ(10);
 prompt_sp = Sprite(); prompt_sp.SetZ(10);
 bullets_sp = Sprite(); bullets_sp.SetZ(10);
+# The password box, drawn from pictures (render-plymouth.py), so it shows whatever
+# font the boot screen has: a field, one dot per character, a blinking caret.
+field_img = Image("field.png");
+bullet_img = Image("bullet.png");
+caret_img = Image("caret.png");
+field_sp = Sprite(field_img); field_sp.SetZ(10); field_sp.SetOpacity(0);
+caret_sp = Sprite(caret_img); caret_sp.SetZ(12); caret_sp.SetOpacity(0);
+MAXDOTS = 24;
+for (i = 0; i < MAXDOTS; i++) { dot_sp[i] = Sprite(bullet_img); dot_sp[i].SetZ(11); dot_sp[i].SetOpacity(0); }
+global.typing = 0;       # 1 while the password box shows
 
 # --- Helpers ----------------------------------------------------------------
 fun clamp01(v) { if (v < 0) return 0; if (v > 1) return 1; return v; }
@@ -147,7 +159,7 @@ fun boot_frame() {
     place_scaled(center_sp, center_img, ease_out(t / 0.4));
     for (i = 0; i < 4; i++) {
         start = 0.3 + 0.08 * i;
-        # Ticks light in turn (top, right, bottom, left) once the ring is drawn
+        # Dots light in turn (clockwise from top right) once the ring is drawn
         on = 1.55 + 0.15 * i;
         lit = sine_in_out((t - on) / 0.12) - sine_in_out((t - on - 0.45) / 0.12);
         if (lit < global.lit_all) lit = global.lit_all;
@@ -204,6 +216,11 @@ fun shutdown_frame() {
 
 fun refresh() {
     global.t = global.t + 1 / FPS;
+    # The caret blinks while the password box shows (0.5 s on, 0.5 s off)
+    if (global.typing) {
+        if (Math.Int(global.t * 2) % 2 == 0) caret_sp.SetOpacity(1);
+        else caret_sp.SetOpacity(0);
+    }
     if (mode == "shutdown" || mode == "reboot") shutdown_frame();
     else boot_frame();
 }
@@ -237,12 +254,24 @@ Plymouth.SetMessageFunction(message);
 fun display_password(prompt, bullets) {
     global.attention = 1;
     global.lit_all = 1;
-    if (prompt == "") prompt = "Password";
+    # The disk asks in system words ("Please enter passphrase for disk root (luks-…)").
+    # Say it plainly instead: it's the password chosen when Oni Blue was installed.
+    if (prompt == "" || prompt.SubString(0, 12) == "Please enter") prompt = "Type your password to unlock this computer, then press Enter";
     show_below(prompt_sp, text_image(prompt, 1), 0);
-    dots = "";
-    for (i = 0; i < bullets; i++) dots = dots + "●";
-    if (dots == "") dots = " ";
-    show_below(bullets_sp, text_image(dots, 1), 1);
+    fx = cx - field_img.GetWidth() / 2;
+    fy = cy + size / 2 + 36 + 38;
+    field_sp.SetPosition(fx, fy, 10); field_sp.SetOpacity(1);
+    n = bullets;
+    if (n > MAXDOTS) n = MAXDOTS;
+    w = n * 14;
+    x = cx - w / 2;
+    for (i = 0; i < MAXDOTS; i++) {
+        if (i < n) { dot_sp[i].SetPosition(x + i * 14 + 1, fy + 18, 11); dot_sp[i].SetOpacity(1); }
+        else dot_sp[i].SetOpacity(0);
+    }
+    caret_sp.SetPosition(x + w + 3, fy + 13, 12);
+    global.typing = 1;
+    bullets_sp.SetOpacity(0);
 }
 Plymouth.SetDisplayPasswordFunction(display_password);
 
@@ -259,5 +288,9 @@ fun display_normal() {
     global.lit_all = 0;
     prompt_sp.SetOpacity(0);
     bullets_sp.SetOpacity(0);
+    global.typing = 0;
+    field_sp.SetOpacity(0);
+    caret_sp.SetOpacity(0);
+    for (i = 0; i < MAXDOTS; i++) dot_sp[i].SetOpacity(0);
 }
 Plymouth.SetDisplayNormalFunction(display_normal);

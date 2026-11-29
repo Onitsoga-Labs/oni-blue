@@ -388,9 +388,10 @@ against on purpose.
 
 > Early. The ISO isn't on Releases yet; build it with `scripts/make-iso.sh`.
 
-**New install:** write the ISO to a USB stick and boot it. The installer asks for the
-disk (encryption is a checkbox there) and your account, then copies Oni Blue over. No
-downloads. Nothing on your disks changes until you click **Begin Installation**.
+**New install:** write the ISO to a USB stick and boot it. The installer asks for your
+keyboard, the disk (encrypted by default) and your account. It starts copying the moment
+you confirm, so most of the copy is done while you type your name and password. No
+downloads. Nothing on your disks changes until you click **Erase and install**.
 
 **Already on Bluefin, Aurora, Bazzite or another bootc system?** Switch over:
 

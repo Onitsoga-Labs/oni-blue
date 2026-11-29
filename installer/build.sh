@@ -8,6 +8,8 @@ case "$ARCH" in
   x86_64)  dnf5 -y install dracut-live grub2-efi-x64-cdboot ;;
   aarch64) dnf5 -y install dracut-live grub2-efi-aa64-cdboot ;;
 esac
+# image-builder uses this image as its toolbox while it writes the ISO
+dnf5 -y install squashfs-tools xorriso isomd5sum dosfstools mtools erofs-utils
 cat > /usr/lib/dracut/dracut.conf.d/40-oni-live.conf <<'CONF'
 compress="zstd"
 add_dracutmodules+=" dmsquash-live dmsquash-live-autooverlay "
@@ -37,11 +39,11 @@ YAML
 done
 
 # --- Live session: auto-login to Hyprland, installer on screen ----------------------
-cat > /etc/gdm/custom.conf <<'CONF'
-[daemon]
-AutomaticLoginEnable=True
-AutomaticLogin=liveuser
-CONF
+# No GDM: tty1 logs liveuser in and starts Hyprland (getty@tty1 drop-in, profile.d)
+# (Fedora runs kmscon on tty1, which keeps getty off it; other consoles stay kmscon)
+systemctl disable gdm.service
+systemctl mask kmsconvt@tty1.service
+systemctl enable getty@tty1.service
 # liveuser is made at boot (oni-live-setup.service); passwordless admin, live only
 echo 'liveuser ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/oni-live
 chmod 440 /etc/sudoers.d/oni-live
@@ -67,6 +69,10 @@ echo "ghcr.io/onitsoga-labs/oni-blue-dx:stable" > /usr/share/oni-blue/installer/
 
 # Checks
 test -x /usr/libexec/oni-blue/oni-install
+if systemctl -q is-enabled gdm.service; then echo 'gdm is still on'; exit 1; fi   # tty1 logs in, not GDM
+systemctl -q is-enabled getty@tty1.service
+test "$(systemctl is-enabled kmsconvt@tty1.service)" = masked
+command -v mksquashfs xorrisofs implantisomd5 >/dev/null   # ISO tools for image-builder
 test -s /usr/share/oni-blue/installer/shell.qml
 ls /usr/lib/dracut/modules.d | grep -q dmsquash-live
 ls /boot/efi/EFI/*/shim*.efi

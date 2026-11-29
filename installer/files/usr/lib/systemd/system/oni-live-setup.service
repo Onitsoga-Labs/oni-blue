@@ -1,7 +1,7 @@
-# Live installer only: make the throwaway live account before the login screen starts.
+# Live installer only: make the throwaway live account before tty1 logs it in.
 [Unit]
 Description=Set up the Oni Blue live session
-Before=display-manager.service systemd-user-sessions.service
+Before=systemd-user-sessions.service getty@tty1.service
 After=systemd-sysusers.service
 
 [Service]

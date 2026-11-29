@@ -25,8 +25,8 @@ need the Fedora family read `ID_LIKE`; toolbox gets `/etc/containers/toolbox.con
 `grub2-switch-to-blscfg` keeps the `fedora` EFI folder (`build_files/build.sh`).
 
 **Desktop rule (owner, 2026-11-27):** use full-detail marks only. The simplified `oni-blue-small-*`
-files lose the ticks and comet cut-outs, so the desktop doesn't use them. Small tinted spots use the
-comets mark (`branding/logo/build_comets.py`): the knockout's comets and open centre, no ring or ticks.
+files lose the dots and comet cut-outs, so the desktop doesn't use them. Small tinted spots use the
+comets mark (`branding/logo/build_comets.py`): the knockout's comets and open centre, no ring or dots.
 DMS tints it with one color, so the centre takes the accent too.
 
 **Exception (owner, 2026-11-28):** DMS's small logo spots (13-20 px) use the **solid comets**
@@ -44,7 +44,7 @@ that size; the filled comets stay crisp.
 | GNOME background | Procession pair | dconf `20-oni-blue-background` | Done | 🟡 |
 | Old Bluecurve theme menu icons (`start-here`, `kmenu`, `gnome-main-menu`, `icon-panel-menu`) | Oni Blue app icon | `icons/Bluecurve/*/apps/` from `fedora-logos` | Full-color app icon | 🟡 |
 | KDE Oxygen `start-here-kde-fedora` | Fedora logo | `oxygen/*/places/` | ➖ KDE only, not shipped as a desktop | ➖ |
-| Installer icon `org.fedoraproject.AnacondaInstaller` | Fedora installer | hicolor and oxygen | Replace when we ship our own installer (ISO) | ❌ |
+| Installer icon `org.fedoraproject.AnacondaInstaller` | Fedora installer | hicolor and oxygen | Only the Anaconda ISO (`make-iso.sh --anaconda`) shows it. Our own wizard uses the mark | 🟡 |
 | GNOME Online Accounts "Fedora" provider | Fedora logo | `goa-account-fedora.svg` | ➖ It is the Fedora account service, so the logo is correct | ➖ |
 | Software catalog icons (`swcatalog/icons/fedora/`) | Package icons | appstream data | ➖ Icons of other apps, not our logo | ➖ |
 
@@ -54,19 +54,21 @@ that size; the filled comets stay crisp.
 |---|---|---|---|---|
 | Login screen (GDM) logo | White knockout | `pixmaps/fedora-gdm-logo.png` | White knockout, 64 px | 🟡 |
 | Boot splash (Plymouth) | Oni Blue theme on the night background | `oni-blue` script theme in the initramfs; `rhgb quiet` from `/usr/lib/bootc/kargs.d/10-oni-blue-splash.toml` | Built and previewed in a browser, not yet booted | 🟡 |
-| Boot animation | Centre opens, ticks fly out, ring draws, ticks light in turn, comets spin up to cruise | `oni-blue.script`, pieces from `build_files/render-plymouth.py` | **Boot** motion from BRAND.md | 🟡 |
-| Shutdown / restart animation | Comets land "now" on top, then the mark folds back in | `oni-blue.script` | **Shutdown** motion. Disk passwords use **Needs attention** (brake, ticks lit) | 🟡 |
+| Boot animation | Centre opens, dots fly out, ring draws, dots light in turn, comets spin up to cruise | `oni-blue.script`, pieces from `build_files/render-plymouth.py` | **Boot** motion from BRAND.md | 🟡 |
+| Shutdown / restart animation | Comets land "now" on top, then the mark folds back in | `oni-blue.script` | **Shutdown** motion. Disk passwords use **Needs attention** (brake, dots lit) with a drawn password box: a dot per character and a blinking caret | 🟡 |
 | Firmware logo during boot | PC maker's logo (TianoCore in the VM) | UEFI firmware (BGRT) | ➖ Belongs to the hardware | ➖ |
 | Boot menu (GRUB) entries | "Oni Blue DX (Fedora 45)" text | os-release `PRETTY_NAME` | Done (text only, no theme) | 🟡 |
 
 ## Animations (from BRAND.md "Motion")
 
-None are built yet. Each needs its own work in the place that owns it.
+Each needs its own work in the place that owns it.
 
 | Motion | Where | Owner | Status |
 |---|---|---|---|
 | Boot, spin-up finish | Boot splash | Plymouth theme (script) | 🟡 |
 | Shutdown, needs attention | Shut down, restart, disk password | Plymouth theme | 🟡 |
+| Boot, progress, spin-up finish, needs attention, drift | Installer wizard (welcome, copy, done, error) | `installer/.../OniMark.qml`, using the splash pieces | 🟡 |
+| Drift, spin-up finish | Welcome guide | `guide.css` / `guide.js` (parts from `sync_guide_mark.py`) | 🟡 |
 | Drift, unlock | Lock screen | DMS lock screen (QML) | 🎬 |
 | Sleep | Suspend | DMS lock screen | 🎬 |
 | Update step, rollback, needs attention | Update notices | Oni Blue update tool (not built) | 🎬 |

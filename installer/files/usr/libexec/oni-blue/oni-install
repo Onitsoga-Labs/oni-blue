@@ -10,38 +10,59 @@
 #   oni-install status                 the start step's state: running / done / failed
 #
 # account.json: {"username","fullname","password","hostname","timezone","keymap"}
-# Progress lines on stdout: "STEP <id> <text>"; errors: "ERROR <text>".
+# Lines on stdout for the wizard:
+#   STEP <id> <text>          a new step
+#   DETAIL <text>             more about the current step
+#   PROGRESS <pct> <done> <total>   the copy, in percent and bytes
+#   ERROR <text>              what went wrong (a failed command always says which)
+# Everything the tools print goes to /run/oni-install/install.log.
 # Encryption: LUKS2 with a random temporary key at first (so the copy can start before
 # the password is known); finish adds the person's password and removes that key.
-set -euo pipefail
+set -Eeuo pipefail
 
 RUN=/run/oni-install
+LOG=$RUN/install.log
 TARGET=/mnt/oni-target
 # The OS image on this USB (copied in when the ISO was built) and the name the
 # installed system takes its updates from. Both are the same image.
 IMAGE="$(cat /usr/share/oni-blue/installer/payload 2>/dev/null || echo ghcr.io/onitsoga-labs/oni-blue-dx:stable)"
 
 step() { echo "STEP $1 $2"; }
-die() { echo "ERROR $*"; [ -d "$RUN" ] && echo failed > "$RUN/state"; exit 1; }
+detail() { echo "DETAIL $*"; }
+die() {
+    trap - ERR
+    echo "ERROR $*"
+    [ -s "$LOG" ] && tail -n 6 "$LOG" | sed 's/^/ERROR   /'
+    [ -d "$RUN" ] && echo failed > "$RUN/state"
+    exit 1
+}
+# Any command that fails stops the install and says which one, with its last log lines
+trap 'die "This step failed: $BASH_COMMAND (line $LINENO)"' ERR
+# Tools write their messages to the log, so an error never goes missing
+logto() { mkdir -p "$RUN"; chmod 700 "$RUN"; exec 2>>"$LOG"; }
 need_root() { [ "$(id -u)" = 0 ] || die "The installer needs admin rights."; }
 
 # The device the live system booted from: never offered, never touched.
 live_disk() {
     local src
     src="$(findmnt -no SOURCE /run/initramfs/live 2>/dev/null || true)"
-    [ -n "$src" ] && lsblk -no PKNAME "$src" 2>/dev/null | head -1
+    [ -n "$src" ] && lsblk -no PKNAME "$src" 2>/dev/null | head -1 || true
 }
 
 cmd_disks() {
     local live
     live="$(live_disk)"
-    lsblk -J -d -b -o NAME,SIZE,MODEL,VENDOR,TRAN,RM,TYPE,RO | jq --arg live "$live" '
+    lsblk -J -d -b -o NAME,SIZE,MODEL,VENDOR,TRAN,RM,TYPE,RO,ROTA | jq --arg live "$live" '
       [.blockdevices[]
        | select(.type == "disk" and (.ro | not) and .name != $live)
        | select(.name | test("^(zram|loop|sr|fd)") | not)
        | select(.size >= 30000000000)
-       | {name, path: ("/dev/" + .name), size,
-          model: (((.vendor // "") + " " + (.model // "")) | gsub("^\\s+|\\s+$"; "") | if . == "" then "Disk" else . end),
+       # Disk names people recognize: drop hex vendor IDs (virtio says "0x1af4"), and
+       # when there is no model, say what kind of drive it is
+       | ((((.vendor // "") | if test("^0x") then "" else . end) + " " + (.model // "")) | gsub("^\\s+|\\s+$"; "")) as $m
+       | (if (.name | startswith("nvme")) then "NVMe drive" elif (.name | startswith("vd")) then "Virtual disk"
+          elif .rota == true then "Hard drive" else "Drive" end) as $kind
+       | {name, path: ("/dev/" + .name), size, model: (if $m == "" then $kind else $m end), kind: $kind,
           removable: (.rm == true or .tran == "usb"), transport: (.tran // "")}]'
 }
 
@@ -56,11 +77,12 @@ cmd_start() {
     [ -b "$disk" ] || die "$disk isn't a disk."
     [ "$(basename "$disk")" != "$(live_disk)" ] || die "That's the USB stick Oni Blue is running from."
 
-    mkdir -p "$RUN"; chmod 700 "$RUN"
+    logto
     echo running > "$RUN/state"
     echo "$disk" > "$RUN/disk"; echo "$encrypt" > "$RUN/encrypt"
 
     step prepare "Getting the disk ready"
+    detail "Erasing $disk ($(lsblk -dnbo SIZE "$disk" | awk '{printf "%d GB", $1/1e9}'))"
     swapoff -a 2>/dev/null || true
     for p in $(lsblk -lnpo NAME "$disk" | tail -n +2); do umount -R "$p" 2>/dev/null || true; done
     vgchange -an 2>/dev/null || true
@@ -81,6 +103,7 @@ EOF
     local esp boot root rootdev
     esp="$(part "$disk" 1)"; boot="$(part "$disk" 2)"; root="$(part "$disk" 3)"
 
+    detail "Three parts: start-up (1 GB), boot (2 GB) and Oni Blue (the rest)"
     step format "Formatting"
     mkfs.fat -F 32 -n EFI-SYSTEM "$esp" >/dev/null
     mkfs.ext4 -q -F -L boot "$boot"
@@ -88,6 +111,7 @@ EOF
     local kargs=()
     if [ "$encrypt" = 1 ]; then
         step encrypt "Setting up encryption"
+        detail "LUKS2, with a temporary key until your password is set"
         head -c 64 /dev/urandom > "$RUN/tmpkey"; chmod 600 "$RUN/tmpkey"
         cryptsetup luksFormat --batch-mode --type luks2 --key-file "$RUN/tmpkey" "$root"
         local luks
@@ -106,7 +130,16 @@ EOF
     mkdir -p "$TARGET/boot/efi"; mount "$esp" "$TARGET/boot/efi"
 
     step copy "Copying Oni Blue to the disk"
-    local start=$SECONDS
+    local start=$SECONDS total
+    total="$(podman image inspect --format '{{.Size}}' "$IMAGE" 2>/dev/null || echo 0)"
+    detail "From this USB stick, no internet needed"
+    # Real progress: what's on the new disk so far against the size of the OS image
+    ( trap - ERR; set +e
+      while sleep 1; do
+          used="$(df -B1 --output=used "$TARGET" 2>/dev/null | tail -n 1 | tr -d ' ')"
+          [ -n "$used" ] && [ "${total:-0}" -gt 0 ] && echo "PROGRESS $((used * 100 / total)) $used $total"
+      done ) &
+    local watch=$!
     bootc install to-filesystem \
         --source-imgref "containers-storage:$IMAGE" \
         --target-imgref "$IMAGE" \
@@ -114,21 +147,26 @@ EOF
         --root-mount-spec "UUID=$(blkid -s UUID -o value "$rootdev")" \
         --boot-mount-spec "UUID=$(blkid -s UUID -o value "$boot")" \
         "${kargs[@]}" \
-        "$TARGET" > "$RUN/bootc.log" 2>&1 || { tail -5 "$RUN/bootc.log" | sed 's/^/ERROR /'; die "Copying Oni Blue failed."; }
+        "$TARGET" > "$RUN/bootc.log" 2>&1 || { kill "$watch" 2>/dev/null; tail -5 "$RUN/bootc.log" | sed 's/^/ERROR /'; die "Copying Oni Blue failed."; }
+    kill "$watch" 2>/dev/null || true
+    echo "copy: $(df -B1 --output=used "$TARGET" | tail -n 1) bytes on disk, image $total" >> "$LOG"
     echo $((SECONDS - start)) > "$RUN/copy-seconds"
     echo done > "$RUN/state"
     step copied "Oni Blue is on the disk"
 }
 
-deployment() { # the installed system's root folder
+deployment() { # the installed system's root folder: ostree/deploy/<stateroot>/deploy/<checksum>.<n>
+    # (Not "any folder under a deploy/ folder": that also matches <stateroot>/var/cache.)
     local d
-    d="$(find "$TARGET/ostree/deploy" -mindepth 3 -maxdepth 3 -type d -path '*/deploy/*' | head -1)"
-    [ -n "$d" ] || die "Couldn't find the installed system."
-    echo "$d"
+    for d in "$TARGET"/ostree/deploy/*/deploy/*.[0-9]*; do
+        [ -d "$d" ] && [ -e "$d/usr/lib/os-release" ] && { echo "$d"; return 0; }
+    done
+    return 1
 }
 
 cmd_finish() {
     need_root
+    logto
     local json
     json="$(cat)"
     get() { jq -r --arg k "$1" '.[$k] // ""' <<<"$json"; }
@@ -150,6 +188,7 @@ cmd_finish() {
     disk="$(cat "$RUN/disk")"; root="$(part "$disk" 3)"
     if [ "$(cat "$RUN/encrypt")" = 1 ]; then
         step password "Locking the disk with your password"
+        detail "Adding your password, then removing the temporary key"
         local pf="$RUN/pass"
         ( umask 077; printf '%s' "$pass" > "$pf" )
         cryptsetup luksAddKey --batch-mode --key-file "$RUN/tmpkey" "$root" "$pf"
@@ -157,12 +196,16 @@ cmd_finish() {
         shred -u "$pf" "$RUN/tmpkey" 2>/dev/null || rm -f "$pf" "$RUN/tmpkey"
     fi
 
+    # bootc leaves the new system mounted read-only when it finishes; we still write to it
+    mount -o remount,rw "$TARGET"
+
     step account "Creating your account"
+    detail "$user, administrator of this computer"
     local d var
-    d="$(deployment)"
+    d="$(deployment)" || die "Couldn't find the installed system on the disk."
     var="$(dirname "$(dirname "$d")")/var"   # the stateroot's /var
     mount --bind "$var" "$d/var"
-    for m in proc sys dev; do mount --rbind "/$m" "$d/$m"; done
+    for m in proc sys dev; do mount --rbind "/$m" "$d/$m"; mount --make-rslave "$d/$m"; done
     mkdir -p "$d/var/home"
     local hash
     hash="$(printf '%s' "$pass" | openssl passwd -6 -stdin)"
@@ -170,6 +213,7 @@ cmd_finish() {
     unset pass hash
 
     step settings "Saving your settings"
+    detail "$host · $tz · $keymap keyboard"
     echo "$host" > "$d/etc/hostname"
     ln -sf "../usr/share/zoneinfo/$tz" "$d/etc/localtime"
     echo "LANG=en_US.UTF-8" > "$d/etc/locale.conf"
@@ -195,11 +239,13 @@ cmd_finish() {
     fi
 
     step unmount "Wrapping up"
-    for m in dev sys proc; do umount -R "$d/$m" 2>/dev/null || true; done
-    umount "$d/var" 2>/dev/null || true
+    detail "Writing everything to the disk"
+    for m in dev sys proc; do umount -R "$d/$m" 2>/dev/null || umount -R -l "$d/$m" 2>/dev/null || true; done
+    umount "$d/var" 2>/dev/null || umount -l "$d/var" 2>/dev/null || true
     sync
-    umount -R "$TARGET"
-    [ -s "$RUN/luks" ] && cryptsetup close "luks-$(cat "$RUN/luks")"
+    # Everything is written (sync). A busy mount or an open disk only stays until restart.
+    umount -R "$TARGET" 2>/dev/null || umount -R -l "$TARGET" || true
+    if [ -s "$RUN/luks" ]; then cryptsetup close "luks-$(cat "$RUN/luks")" || true; fi
     echo finished > "$RUN/state"
     step done "Oni Blue is installed"
 }
