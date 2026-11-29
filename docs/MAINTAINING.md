@@ -174,7 +174,13 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
 - The account page also asks about the weather (use my location / type a city / no
   weather; no default, Install stays off until one is picked). `finish` writes the
   answer into the new account's DMS files with jq: `useAutoLocation` or
-  `weatherEnabled` in `settings.json`, the city in `session.json`.
+  `weatherEnabled` in `settings.json`, the city in `session.json`. "Use my location"
+  also writes `~/.config/autostart/geoclue-demo-agent.desktop` (the system entry without
+  `Hidden=true`), so GeoClue's agent starts at login for that account only.
+- After the account page comes the Wallpapers screen (page 7 in `shell.qml`): every
+  picture starts picked, with switches for all, the dark ones, the light ones and each
+  style, and a tile per picture. At least one stays. `finish` copies the kept ones from
+  the live system into the new home folder (see Wallpapers).
 - The wizard's moving mark (`OniMark.qml`) stacks the boot splash's pieces from
   `/usr/share/plymouth/themes/oni-blue/` (made by `build_files/render-plymouth.py`).
   Rename or reshape a piece there and the splash, the installer and the start-up
@@ -341,21 +347,25 @@ restart, and the screen stops updating after you switch to a text console and ba
 - DMS's screen frame and background blur (`frameEnabled`, `blurEnabled`) cost about
   48 MB in `qs` and 15 MB in Hyprland, so new accounts start with both off (DMS's own
   defaults). Window blur is Hyprland's and stays.
-- Other always-on parts: firewalld 32 MB, GeoClue 21 MB, Xwayland 17 MB (Hyprland
+- Other always-on parts: firewalld 32 MB, GeoClue 21 MB (only for accounts that chose
+  "Use my location"; otherwise it stops 60 s after login, checked 2026-11-29), Xwayland 17 MB (Hyprland
   can't start it on demand yet: "TODO: lazy mode" in its `xwayland/Server.cpp`),
   portals, PipeWire and system services under 10 MB each.
-- GeoClue runs because DMS's daemon (`dms`) opens a GeoClue client at every start and
-  keeps it, whatever the settings (upstream `core/internal/geolocation`: GeoClue first,
-  ip-api.com only when GeoClue is missing). Night mode and the automatic theme use it.
-  No DMS setting stops it. Without the GeoClue demo agent, GeoClue refuses the client,
-  so those two features would lose the location. Weather uses it only if the person
-  picks "Use my location" in the installer (`useAutoLocation: true`); otherwise it
-  looks up the city they typed. /etc/skel has no city (`weatherLocation: ""` in
+- GeoClue: DMS's daemon (`dms`) opens a GeoClue client at every start and keeps it,
+  whatever the settings (upstream `core/internal/geolocation`). No DMS setting stops it.
+  GeoClue answers only when its agent runs, and the agent is off in the image
+  (`Hidden=true` in `/etc/xdg/autostart/geoclue-demo-agent.desktop`, set in
+  `build_files/build.sh`). It starts only for accounts that chose "Use my location" in
+  the installer, or after `ujust location on`. The owner's rule: nothing
+  privacy-related (location, data sent to a service) is on or pre-selected by default.
+  GeoClue looks the place up at BeaconDB (nearby Wi-Fi, or the internet address).
+- Without a fix from GeoClue, the daemon's `GetLocation()` asks ip-api.com once. It runs
+  only when something wants a location: weather with Auto location
+  (`Services/LocationService.qml` subscribes only then), or night mode and the automatic
+  theme set to follow the location. None of those is on in /etc/skel.
+- Weather: /etc/skel has no city (`weatherLocation: ""` in
   `~/.local/state/dms/session.json`; DMS's own default is "New York, NY") and auto
-  location off: the owner's rule is that nothing privacy-related (location, data sent
-  to a service) is on or pre-selected by default; the person chooses.
-  With auto location, weather asks the daemon, and ip-api.com only if that has no
-  location (`Services/WeatherService.qml`).
+  location off. The installer writes the person's answer (see Installer ISO).
 - Leaner Hyprland setups (reported near 800 MB) turn off blur and shadows, have no
   firewall daemon (ufw only loads rules) and no GeoClue. Those are the same parts as
   above; the rest is a similar stack (one quickshell process, Hyprland, Xwayland).
@@ -405,6 +415,43 @@ no more than a small one.
   `oni-splash-finish.service` runs after `shutdown.target` and waits for whatever is
   left of it, at most 1 s (`/usr/libexec/oni-blue/splash-finish`, from plymouthd's
   start time). Change both if the motion's length changes.
+
+## Wallpapers
+
+- Oni Blue's own set: made by `branding/wallpapers/build_wallpapers.py` (SVG to PNG),
+  seven designs, each in a light and a dark look. The image has them in
+  `/usr/share/backgrounds/oni-blue/` (`dark/`, `light/`; `all/` is copied into both by
+  `build_files/build.sh`).
+- The inspired set: 53 pictures (8K WebP) in seven styles, on the installer only:
+  `installer/files/usr/share/oni-blue/wallpapers/inspired/`. Not in git yet (about
+  100 MB; git-ignored until the owner decides, board card ONI-104): copy them there
+  before `scripts/make-iso.sh`. Without them the screen shows Oni Blue's own set. The style comes from the
+  file name's start (`anime-`, `cinematic-`, `cosmic-`, `painterly-`, `photo-`,
+  `pixel-oni-`, `pixel-vivid-`; the list is `STYLES` in `installer/build.sh`).
+- `installer/build.sh` writes `/usr/share/oni-blue/wallpapers/index.json` and a
+  thumbnail per picture (Pillow, in the OS image). Each entry has a style and a look:
+  Oni Blue's by folder, the others by average brightness (light from 0.30, `LIGHT`).
+- The installer's Wallpapers screen shows that list, all picked. `finish` copies the
+  kept ones into `~/Pictures/Wallpapers/Dark` and `Light` by their look, and points
+  DMS there (`wallpaperPath`, `wallpaperPathDark`, `wallpaperPathLight` in
+  `~/.local/state/dms/session.json`): Oni Blue's default pair if kept, else the first
+  kept one. If only one look is kept, both modes use it. DMS rotates through the folder
+  of the current wallpaper, so it shows only what's there. The person can delete or add
+  pictures; updates never touch the home folder. The backend copies only ids that are
+  in the list.
+- WebP needs `qt6-qtimageformats` in the image (Qt's WebP plugin); the build checks for
+  `libqwebp.so`.
+- Accounts made later (not by the installer) and GNOME use Oni Blue's set in `/usr`, as
+  `/etc/skel` and dconf say. It's read-only there.
+- **The set in the image is frozen.** Don't add or change wallpapers in
+  `system_files/usr/share/backgrounds/oni-blue/`: every PC would download them in the
+  next update, and accounts on the `/usr` set would see them. Files that don't change
+  cost nothing in updates (they stay in the same image layer). The build checks the
+  count (seven of each look).
+- New wallpapers go on the installer only: drop them in the inspired folder with a
+  style prefix (add a new prefix to `STYLES`, or it shows under its first word). They're
+  on the ISO, never in an update. A way for installed PCs to add new ones on request
+  (for example a `ujust` download) isn't built yet.
 
 ## Welcome guide
 

@@ -274,11 +274,59 @@ cmd_finish() {
         jq "$@" "$f" > "$f.new" && cat "$f.new" > "$f"; rm -f "$f.new"
     }
     case "$weather" in
-        location) setjson "$h/.config/dms/settings.json" '.useAutoLocation = true' ;;
+        location)
+            setjson "$h/.config/dms/settings.json" '.useAutoLocation = true'
+            # GeoClue's agent is off in the image; start it at login for this account only
+            local auto="$h/.config/autostart" agent="$d/etc/xdg/autostart/geoclue-demo-agent.desktop"
+            if [ -f "$agent" ]; then
+                mkdir -p "$auto" && chown --reference="$h" "$auto"
+                grep -v '^Hidden=' "$agent" > "$auto/geoclue-demo-agent.desktop"
+                chown --reference="$h" "$auto/geoclue-demo-agent.desktop"
+            fi
+            ;;
         city) setjson "$h/.local/state/dms/session.json" --arg c "$city" '.weatherLocation = $c | .weatherCoordinates = ""' ;;
         off) setjson "$h/.config/dms/settings.json" '.weatherEnabled = false' ;;
     esac
     echo "weather: ${weather:-not chosen}" >> "$LOG"
+    # Wallpapers the person kept on the Wallpapers screen, copied from this live system
+    # into Pictures/Wallpapers: dark ones in Dark, light ones in Light. They're theirs to
+    # delete or add to, and updates never touch them. DMS rotates through the folder of
+    # the current wallpaper, per mode. Only pictures in the installer's list are copied.
+    local idx=/usr/share/oni-blue/wallpapers/index.json walls home wd id file tone
+    local defd defl dk="" lt="" n=0
+    local -a wl=()
+    local -A want=()
+    walls="$(get walls)"; read -r -a wl <<<"$walls"   # (read, not $walls: no globbing)
+    for id in "${wl[@]}"; do want["$id"]=1; done
+    home="$(awk -F: -v u="$user" '$1 == u { print $6 }' "$d/etc/passwd")"
+    wd="$h/Pictures/Wallpapers"
+    # Start on Oni Blue's default pair when it was kept (what /etc/skel points at)
+    defd="$(jq -r '.wallpaperPathDark // ""' "$h/.local/state/dms/session.json" 2>/dev/null || true)"; defd="${defd##*/}"
+    defl="$(jq -r '.wallpaperPathLight // ""' "$h/.local/state/dms/session.json" 2>/dev/null || true)"; defl="${defl##*/}"
+    if [ "${#wl[@]}" -gt 0 ] && [ -n "$home" ] && [ -f "$idx" ]; then
+        detail "Copying your wallpapers"
+        mkdir -p "$wd/Dark" "$wd/Light"
+        while IFS=$'\t' read -r id file tone; do
+            [ -n "${want[$id]:-}" ] && [ -f "$file" ] || continue
+            if [ "$tone" = dark ]; then
+                cp "$file" "$wd/Dark/"
+                if [ -z "$dk" ] || [ "$id" = "$defd" ]; then dk="Dark/$id"; fi
+            else
+                cp "$file" "$wd/Light/"
+                if [ -z "$lt" ] || [ "$id" = "$defl" ]; then lt="Light/$id"; fi
+            fi
+            n=$((n + 1))
+        done < <(jq -r '.[] | [.id, .file, .tone] | @tsv' "$idx")
+        chown -R --reference="$h" "$h/Pictures"
+        # Only dark ones kept: light mode shows them too (and the other way round)
+        dk="${dk:-$lt}"; lt="${lt:-$dk}"
+        if [ -n "$dk" ]; then
+            setjson "$h/.local/state/dms/session.json" \
+                --arg dk "$home/Pictures/Wallpapers/$dk" --arg lt "$home/Pictures/Wallpapers/$lt" \
+                '.wallpaperPath = $dk | .wallpaperPathDark = $dk | .wallpaperPathLight = $lt'
+        fi
+    fi
+    echo "wallpapers: $n copied, dark ${dk:-none}, light ${lt:-none}" >> "$LOG"
     # The live system's own first-boot setup must not run on the installed one
     rm -f "$d/var/lib/gdm/run-initial-setup" 2>/dev/null || true
 

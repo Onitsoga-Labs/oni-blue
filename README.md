@@ -338,8 +338,9 @@ within hours, without ever restarting your computer.
 
 - **Offline ISO.** The whole OS is inside the ISO, so installing is mostly copying
   to disk. No waiting on downloads.
-- **Few questions.** Disk, user, password, encryption, and whether the bar shows the
-  weather (your location, a city you type, or none). That's it.
+- **Few questions.** Disk, user, password, encryption, whether the bar shows the
+  weather (your location, a city you type, or none), and which wallpapers to keep
+  (Oni Blue's own and 53 more in seven styles). That's it.
 - **No setup wizard.** You land straight in Hyprland + DMS.
 - **Minimal first-boot downloads.** Only a couple of small Flatpaks, in the background.
 

@@ -47,6 +47,28 @@ dms-plugins state="on":
     systemctl --user restart dms.service 2>/dev/null || true
     echo "$msg"
 
+# Location for apps (GeoClue's agent, at login). Off unless you chose "Use my location"
+# in the installer. "on" lets apps such as DMS's weather and night mode ask where you
+# are; "off" stops that. Your choice is kept.
+location state="on":
+    #!/usr/bin/env bash
+    set -eu
+    f="$HOME/.config/autostart/geoclue-demo-agent.desktop"
+    unit='app-geoclue\x2ddemo\x2dagent@autostart.service'
+    case "{{state}}" in
+      on)  mkdir -p "${f%/*}"
+           grep -v '^Hidden=' /etc/xdg/autostart/geoclue-demo-agent.desktop > "$f"
+           systemctl --user daemon-reload
+           systemctl --user start "$unit" 2>/dev/null || true
+           echo "Location is on: apps can ask GeoClue where you are. DMS Settings -> Weather has Auto location." ;;
+      off) systemctl --user stop "$unit" 2>/dev/null || true
+           rm -f "$f"
+           systemctl --user daemon-reload
+           echo "Location is off: GeoClue tells no app where you are."
+           echo "(If DMS Settings -> Weather has Auto location on, DMS guesses from your internet address at ip-api.com: turn it off there or type a city.)" ;;
+      *)   echo "Use: ujust location on|off"; exit 1 ;;
+    esac
+
 # Boot a bootc image in a throwaway VM and open a terminal in it (DX; x86 and ARM)
 test-image image="localhost/oni-blue-check":
     bcvk ephemeral run-ssh {{image}}

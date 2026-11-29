@@ -69,6 +69,57 @@ done
 find /usr/share/oni-blue/installer -type f >> /usr/share/oni-blue/preload.list
 sort -u -o /usr/share/oni-blue/preload.list /usr/share/oni-blue/preload.list
 
+# --- Wallpapers screen: a list with thumbnails --------------------------------------
+# Oni Blue's own set comes from the OS image. The inspired set is on the installer only
+# (files/usr/share/oni-blue/wallpapers/inspired), so updates never download it. Each
+# picture gets a thumbnail, a style (from its name) and a look: dark or light, by how
+# bright it is. finish copies dark ones to Pictures/Wallpapers/Dark and light ones to
+# Light; DMS rotates through the folder of the current mode.
+python3 - <<'PY'
+import json, os, glob
+from PIL import Image, ImageStat
+W = "/usr/share/oni-blue/wallpapers"
+os.makedirs(W + "/thumbs", exist_ok=True)
+STYLES = {"anime": "Anime", "cinematic": "Cinematic", "cosmic": "Cosmic", "painterly": "Painterly",
+          "photo": "Photo", "pixel-oni": "Pixel Oni", "pixel-vivid": "Pixel Vivid"}
+LIGHT = 0.30   # average brightness (0 black, 1 white) from which a picture counts as light
+
+def entry(path, style, tone=None):
+    name = os.path.basename(path)
+    with Image.open(path) as im:
+        im = im.convert("RGB")
+        if tone is None:
+            bright = ImageStat.Stat(im.resize((96, 60)).convert("L")).mean[0] / 255
+            tone = "light" if bright >= LIGHT else "dark"
+        im.thumbnail((320, 200))
+        thumb = f"{W}/thumbs/{os.path.splitext(name)[0]}.jpg"
+        im.save(thumb, quality=82)
+    return {"id": name, "file": path, "thumb": thumb, "style": style, "tone": tone,
+            "bytes": os.path.getsize(path)}
+
+out = []
+own = "/usr/share/backgrounds/oni-blue"
+for dark in sorted(glob.glob(own + "/dark/*.png")):
+    out.append(entry(dark, "Oni Blue", "dark"))
+    light = own + "/light/" + os.path.basename(dark).replace("-dark.", "-light.")
+    if os.path.isfile(light):
+        out.append(entry(light, "Oni Blue", "light"))
+order = list(STYLES.values())
+inspired = []
+for path in sorted(glob.glob(W + "/inspired/*")):
+    name = os.path.basename(path)
+    two, one = "-".join(name.split("-")[:2]), name.split("-")[0]
+    style = STYLES.get(two) or STYLES.get(one) or one.capitalize()
+    inspired.append(entry(path, style))
+inspired.sort(key=lambda e: (order.index(e["style"]) if e["style"] in order else len(order), e["style"], e["id"]))
+out += inspired
+with open(W + "/index.json", "w") as f:
+    json.dump(out, f, indent=1)
+print(len(out), "wallpapers:", sum(e["tone"] == "dark" for e in out), "dark,", sum(e["tone"] == "light" for e in out), "light")
+PY
+jq -e 'length >= 14 and all(.[]; (.thumb | test("^/")) and .bytes > 0)' /usr/share/oni-blue/wallpapers/index.json >/dev/null
+for t in $(jq -r '.[].thumb' /usr/share/oni-blue/wallpapers/index.json); do test -s "$t"; done
+
 # The OS image this USB installs (image-builder copies it into containers-storage)
 echo "ghcr.io/onitsoga-labs/oni-blue-dx:stable" > /usr/share/oni-blue/installer/payload
 

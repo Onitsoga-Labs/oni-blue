@@ -2,7 +2,7 @@
 // and drives /usr/libexec/oni-blue/oni-install (as root, through sudo -n).
 //
 // Screens: Welcome (keyboard) -> Disk (+ encryption) -> Confirm erase ->
-// Account (the copy already runs here) -> Installing -> Done.
+// Account (the copy already runs here) -> Wallpapers -> Installing -> Done.
 // The copy starts the moment the erase is confirmed, so most of it happens while
 // the person types their name and password.
 // The mark moves as in branding/BRAND.md (OniMark.qml, a link to the copy the
@@ -32,7 +32,7 @@ ShellRoot {
     readonly property string mono: "JetBrains Mono"
 
     // ---- state --------------------------------------------------------------
-    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 4 installing, 5 done, 6 error
+    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 4 installing, 5 done, 6 error
     property var disks: []
     property var disk: null
     property bool encrypt: true
@@ -53,6 +53,9 @@ ShellRoot {
     // Weather on the bar: the person picks ("location", "city" or "off"); no default
     property string weather: ""
     property string weatherCity: ""
+    // Wallpapers screen: every picture starts picked; the kept ones go in the new home folder
+    property var wallList: []           // /usr/share/oni-blue/wallpapers/index.json (installer/build.sh)
+    property var wallsOff: ({})         // id -> true when the person left it out
 
     property string copyState: "idle"   // idle, running, done, failed
     property real copyPct: 0
@@ -130,6 +133,28 @@ ShellRoot {
     readonly property bool passOk: password.length >= 1 && password === password2
     readonly property bool weatherOk: weather === "location" || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
     readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk && weatherOk
+    readonly property var wallsKept: wallList.filter(w => !wallsOff[w.id])
+    readonly property bool wallsOk: wallList.length === 0 || wallsKept.length > 0
+    readonly property var wallStyles: {
+        const s = []
+        for (const w of wallList) if (s.indexOf(w.style) < 0) s.push(w.style)
+        return s
+    }
+    // [picked, all] for the pictures that match, and switching them all on or off
+    function wallCount(match) {
+        let on = 0, all = 0
+        for (const w of wallList) if (match(w)) { all++; if (!wallsOff[w.id]) on++ }
+        return [on, all]
+    }
+    function toggleWalls(match) {
+        const c = wallCount(match), o = Object.assign({}, wallsOff)
+        for (const w of wallList) if (match(w)) { if (c[0] < c[1]) delete o[w.id]; else o[w.id] = true }
+        wallsOff = o
+    }
+    function accountNext() {
+        if (!accountOk) return
+        if (wallList.length > 0) page = 7; else install()
+    }
     function mmss(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }
 
     // Password strength: only a tip. Any password is allowed.
@@ -270,6 +295,12 @@ ShellRoot {
             }
         }
     }
+    Process {
+        id: listWalls
+        command: ["cat", "/usr/share/oni-blue/wallpapers/index.json"]
+        running: true
+        stdout: StdioCollector { onStreamFinished: { try { root.wallList = JSON.parse(text) } catch (e) { root.wallList = [] } } }
+    }
     Timer { interval: 15000; repeat: true; running: true; onTriggered: root.now = Date.now() }
 
     function handle(l, proc) {
@@ -330,7 +361,8 @@ ShellRoot {
         accountFile.setText(JSON.stringify({
             username: userName, fullname: fullName.trim(), password: password,
             hostname: hostName, timezone: timezone, keymap: keymap,
-            weather: weather, weathercity: weather === "city" ? weatherCity.trim() : ""
+            weather: weather, weathercity: weather === "city" ? weatherCity.trim() : "",
+            walls: wallsKept.map(w => w.id).join(" ")
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
         page = 4
@@ -353,6 +385,7 @@ ShellRoot {
             else if (root.page === 1) { if (!root.disk) { const own = root.disks.filter(d => !d.removable); if (own.length === 1) root.disk = own[0] } nextBtn.forceActiveFocus() }
             else if (root.page === 2) backBtn.forceActiveFocus()
             else if (root.page === 3) nameField.focusIt()
+            else if (root.page === 7) { wallFlick.contentY = 0; wallAll.forceActiveFocus() }
             else if (root.page === 5) restartBtn.forceActiveFocus()
             else if (root.page === 6) againBtn.forceActiveFocus()
         }
@@ -390,11 +423,11 @@ ShellRoot {
             Text { text: "Oni Blue"; color: root.cream; font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold }
             Item { Layout.fillWidth: true }
             Repeater {
-                model: ["Welcome", "Disk", "Account", "Install"]
+                model: ["Welcome", "Disk", "Account", "Wallpapers", "Install"]
                 delegate: RowLayout {
                     required property int index
                     required property string modelData
-                    readonly property int stepOf: root.page <= 0 ? 0 : root.page <= 2 ? 1 : root.page === 3 ? 2 : root.page === 5 ? 4 : 3
+                    readonly property int stepOf: root.page <= 0 ? 0 : root.page <= 2 ? 1 : root.page === 3 ? 2 : root.page === 7 ? 3 : root.page === 5 ? 5 : 4
                     spacing: 8
                     Rectangle {
                         width: 26; height: 26; radius: 13
@@ -409,7 +442,7 @@ ShellRoot {
                         }
                     }
                     Text { text: modelData; color: index === stepOf ? root.cream : root.muted; font.family: root.font; font.pixelSize: 14 }
-                    Rectangle { visible: index < 3; width: 28; height: 2; color: index < stepOf ? root.blue : root.line }
+                    Rectangle { visible: index < 4; width: 28; height: 2; color: index < stepOf ? root.blue : root.line }
                 }
             }
         }
@@ -562,7 +595,7 @@ ShellRoot {
                                             root.fullName = t
                                             if (!root.userNameEdited) root.userName = root.slug(t.split(" ")[0] || "")
                                         }
-                                        onAccepted: root.accountOk ? root.install() : focusNext()
+                                        onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                     }
                                 }
                                 Labeled {
@@ -577,7 +610,7 @@ ShellRoot {
                                         mono: true
                                         bad: root.userName !== "" && !root.userOk
                                         onEdited: t => { root.userName = t; root.userNameEdited = true }
-                                        onAccepted: root.accountOk ? root.install() : focusNext()
+                                        onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                     }
                                 }
                             }
@@ -595,7 +628,7 @@ ShellRoot {
                                         Field {
                                             Layout.fillWidth: true; secret: !root.showPassword; placeholder: "Choose a password"
                                             onEdited: t => root.password = t
-                                            onAccepted: root.accountOk ? root.install() : focusNext()
+                                            onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                         }
                                         Chip { tabStop: false; text: root.showPassword ? "Hide" : "Show"; on: root.showPassword; onPicked: root.showPassword = !root.showPassword }
                                     }
@@ -637,7 +670,7 @@ ShellRoot {
                                         Layout.fillWidth: true; secret: !root.showPassword; placeholder: "Same password"
                                         bad: root.password2 !== "" && root.password2 !== root.password
                                         onEdited: t => root.password2 = t
-                                        onAccepted: root.accountOk ? root.install() : focusNext()
+                                        onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                     }
                                 }
                             }
@@ -660,7 +693,7 @@ ShellRoot {
                                             bad: !root.hostOk
                                             placeholder: "oni-blue"
                                             onEdited: t => root.hostName = t.replace(/[^A-Za-z0-9-]/g, "-")
-                                            onAccepted: root.accountOk ? root.install() : focusNext()
+                                            onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                         }
                                         Chip { tabStop: false; text: "🎲  Shuffle"; onPicked: root.newHostName() }
                                     }
@@ -700,7 +733,7 @@ ShellRoot {
                             Labeled {
                                 Layout.fillWidth: true
                                 label: "Weather on the bar"
-                                hint: root.weather === "location" ? "Follows where you are. Your location goes to Open-Meteo for the forecast and to OpenStreetMap for the place name."
+                                hint: root.weather === "location" ? "Follows where you are: GeoClue finds you from nearby Wi-Fi or your internet address, at BeaconDB. Open-Meteo gives the forecast, OpenStreetMap the place name."
                                     : root.weather === "city" ? "Only the city's name is looked up, at Open-Meteo."
                                     : root.weather === "off" ? "No weather. You can turn it on later in Settings → Weather."
                                     : "Your choice. You can change it later in Settings → Weather."
@@ -717,7 +750,7 @@ ShellRoot {
                                         text: root.weatherCity
                                         placeholder: "Your city"
                                         onEdited: t => root.weatherCity = t
-                                        onAccepted: root.accountOk ? root.install() : focusNext()
+                                        onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                     }
                                     Item { visible: root.weather !== "city"; Layout.fillWidth: true; implicitHeight: 46 }
                                 }
@@ -805,6 +838,146 @@ ShellRoot {
                                     color: root.weather === "" || (root.weather === "city" && !root.weatherCity.trim()) ? root.dim : root.cream
                                     font.family: root.font; font.pixelSize: 14
                                 }
+                            }
+                        }
+                    }
+                }
+
+                // 7 — Wallpapers: all picked; leave out a look, a style or single pictures
+                Page {
+                    pages: [7]
+                    wide: true
+                    ColumnLayout {
+                        anchors.fill: parent
+                        spacing: 12
+                        Title { text: "Pick your wallpapers" }
+                        Sub {
+                            text: "They're all picked. Leave out the dark or the light ones, a whole style, or single pictures. "
+                                + "Dark ones show in dark mode and light ones in light mode, and the desktop moves to the next one every 15 minutes. "
+                                + "They go in your Pictures → Wallpapers folder: yours to keep or delete. Updates never add more."
+                        }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 8
+                            Chip {
+                                id: wallAll
+                                readonly property var c: root.wallCount(w => true)
+                                text: "All  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                onPicked: root.toggleWalls(w => true)
+                            }
+                            Chip {
+                                readonly property var c: root.wallCount(w => w.tone === "dark")
+                                text: "☾  Dark  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                onPicked: root.toggleWalls(w => w.tone === "dark")
+                            }
+                            Chip {
+                                readonly property var c: root.wallCount(w => w.tone === "light")
+                                text: "☀  Light  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                onPicked: root.toggleWalls(w => w.tone === "light")
+                            }
+                            Rectangle { width: 1; height: 36; color: root.line }
+                            Repeater {
+                                model: root.wallStyles
+                                Chip {
+                                    required property string modelData
+                                    readonly property var c: root.wallCount(w => w.style === modelData)
+                                    text: modelData + "  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                    onPicked: root.toggleWalls(w => w.style === modelData)
+                                }
+                            }
+                        }
+                        Text {
+                            text: root.wallsKept.length + " of " + root.wallList.length + " picked · "
+                                + Math.round(root.wallsKept.reduce((a, w) => a + w.bytes, 0) / 1e6) + " MB"
+                            color: root.muted; font.family: root.font; font.pixelSize: 14
+                        }
+                        Item {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            clip: true
+                            Flickable {
+                                id: wallFlick
+                                anchors.fill: parent
+                                contentHeight: wallCol.implicitHeight + 8
+                                boundsBehavior: Flickable.StopAtBounds
+                                Column {
+                                    id: wallCol
+                                    width: wallFlick.width - 14
+                                    spacing: 6
+                                    Repeater {
+                                        model: root.wallStyles
+                                        Column {
+                                            id: sec
+                                            required property string modelData
+                                            width: wallCol.width
+                                            spacing: 8
+                                            Cap { text: sec.modelData; topPadding: 8 }
+                                            Flow {
+                                                width: sec.width
+                                                spacing: 10
+                                                Repeater {
+                                                    model: root.wallList.filter(w => w.style === sec.modelData)
+                                                    Rectangle {
+                                                        id: wt
+                                                        required property var modelData
+                                                        readonly property bool on: !root.wallsOff[modelData.id]
+                                                        function toggle() {
+                                                            const o = Object.assign({}, root.wallsOff)
+                                                            if (o[modelData.id]) delete o[modelData.id]; else o[modelData.id] = true
+                                                            root.wallsOff = o
+                                                        }
+                                                        width: 156; height: 98; radius: 10
+                                                        color: root.panel
+                                                        border.color: activeFocus ? root.cream : (on ? root.blue : root.line); border.width: activeFocus || on ? 2 : 1
+                                                        activeFocusOnTab: true
+                                                        Keys.onReturnPressed: toggle()
+                                                        Keys.onSpacePressed: toggle()
+                                                        // Keep the focused picture in view while tabbing
+                                                        onActiveFocusChanged: if (activeFocus) {
+                                                            const y = mapToItem(wallCol, 0, 0).y
+                                                            if (y < wallFlick.contentY) wallFlick.contentY = Math.max(0, y - 30)
+                                                            else if (y + height > wallFlick.contentY + wallFlick.height)
+                                                                wallFlick.contentY = y + height - wallFlick.height + 12
+                                                        }
+                                                        scale: wma.pressed ? 0.96 : 1
+                                                        Behavior on scale { NumberAnimation { duration: 90 } }
+                                                        Image {
+                                                            anchors { fill: parent; margins: 4 }
+                                                            source: "file://" + wt.modelData.thumb
+                                                            fillMode: Image.PreserveAspectCrop
+                                                            asynchronous: true
+                                                            opacity: wt.on ? 1 : 0.25
+                                                            Behavior on opacity { NumberAnimation { duration: 140 } }
+                                                        }
+                                                        Rectangle {
+                                                            visible: wt.on
+                                                            anchors { right: parent.right; top: parent.top; margins: 8 }
+                                                            width: 20; height: 20; radius: 10
+                                                            color: root.blue
+                                                            Text { anchors.centerIn: parent; text: "✓"; color: root.night; font.pixelSize: 12; font.weight: Font.Bold }
+                                                        }
+                                                        Rectangle {
+                                                            anchors { left: parent.left; bottom: parent.bottom; margins: 8 }
+                                                            width: 22; height: 20; radius: 10
+                                                            color: Qt.rgba(0.04, 0.06, 0.13, 0.75)
+                                                            Text { anchors.centerIn: parent; text: wt.modelData.tone === "dark" ? "☾" : "☀"; color: root.cream; font.pixelSize: 12 }
+                                                        }
+                                                        MouseArea { id: wma; anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: wt.toggle() }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            // Scroll position
+                            Rectangle {
+                                visible: wallFlick.contentHeight > wallFlick.height
+                                anchors.right: parent.right
+                                width: 4; radius: 2
+                                color: root.line
+                                y: wallFlick.visibleArea.yPosition * wallFlick.height
+                                height: wallFlick.visibleArea.heightRatio * wallFlick.height
                             }
                         }
                     }
@@ -975,12 +1148,12 @@ ShellRoot {
             }
             Btn {
                 id: backBtn
-                visible: root.page === 1 || root.page === 2
+                visible: root.page === 1 || root.page === 2 || root.page === 7
                 text: "Back"
                 ghost: true
-                onPicked: root.page = root.page - 1
+                onPicked: root.page = root.page === 7 ? 3 : root.page - 1
             }
-            CopyBar { visible: root.page === 3; Layout.fillWidth: true; Layout.maximumWidth: 520 }
+            CopyBar { visible: root.page === 3 || root.page === 7; Layout.fillWidth: true; Layout.maximumWidth: 520 }
             Item { Layout.fillWidth: true }
             Text {
                 visible: root.page === 3 && !root.accountOk
@@ -1008,10 +1181,21 @@ ShellRoot {
                 danger: true
                 onPicked: root.confirmErase()
             }
+            Text {
+                visible: root.page === 7 && !root.wallsOk
+                text: "Pick at least one wallpaper"
+                color: root.warn; font.family: root.font; font.pixelSize: 14
+            }
             Btn {
                 visible: root.page === 3
-                text: "Install"
+                text: root.wallList.length > 0 ? "Next" : "Install"
                 enabled: root.accountOk
+                onPicked: root.accountNext()
+            }
+            Btn {
+                visible: root.page === 7
+                text: "Install"
+                enabled: root.accountOk && root.wallsOk
                 onPicked: root.install()
             }
             Btn {

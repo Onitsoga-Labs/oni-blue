@@ -103,11 +103,15 @@ systemctl enable power-profiles-daemon.service
 # Cellular modems are rare on desktops; it starts again if enabled for a modem.
 systemctl disable ModemManager.service
 # Evolution's calendar alarms are GNOME-only; don't autostart them in Hyprland.
-# (The location agent stays: DMS's daemon takes the location from GeoClue for night
-# mode and the automatic theme, and GeoClue answers only apps an agent allows.)
 f=/etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop
 sed -i 's/^NotShowIn=GNOME;$/NotShowIn=GNOME;Hyprland;/' "$f"
 grep -q '^NotShowIn=GNOME;Hyprland;$' "$f"
+# Location is the person's choice: GeoClue answers no app unless its agent runs, and the
+# agent starts only for accounts that chose "Use my location" in the installer (it writes
+# ~/.config/autostart/geoclue-demo-agent.desktop; `ujust location on|off` changes it later).
+f=/etc/xdg/autostart/geoclue-demo-agent.desktop
+grep -q '^Hidden=' "$f" || echo 'Hidden=true' >> "$f"
+grep -q '^Hidden=true$' "$f"
 
 # --- System monitor extras (DMS system monitor, Ctrl+Shift+Esc) ----------
 # 1. per-app network use: nethogs gets the rights it needs to see other apps' traffic
@@ -215,6 +219,9 @@ dconf update
 # mode's folder, so copy them into dark/ and light/ (ostree de-duplicates them).
 WP=/usr/share/backgrounds/oni-blue
 find "$WP/all" -maxdepth 1 -type f ! -name README.md -exec cp -t "$WP/dark" {} + -exec cp -t "$WP/light" {} +
+# The set in the image is frozen: new wallpapers would download on every PC at the next
+# update. New ones go on the installer only (docs/MAINTAINING.md -> Wallpapers).
+[ "$(find "$WP/dark" -type f | wc -l)" -eq 7 ] && [ "$(find "$WP/light" -type f | wc -l)" -eq 7 ]
 
 # --- A new account starts on Oni Blue's welcome, not DMS's "What's New" for the
 # release we ship. DMS skips it when its own marker (~/.config/dms/.changelog-X.Y)
@@ -238,7 +245,10 @@ for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gno
          hyprpicker zenity fuse-libs adw-gtk3-theme fira-code-fonts; do rpm -q "$p"; done
 for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code'; do test -n "$(fc-list "$f")"; done
 command -v nut-scanner upsc starship micro
+test -f /usr/lib64/qt6/plugins/imageformats/libqwebp.so   # .webp wallpapers (qt6-qtimageformats)
 test -f /usr/share/fish/vendor_conf.d/oni-blue.fish
+# A bare --icons makes eza read the next word as its value, so `ls folder` fails
+( ! grep -nE -- "--icons( |')" /usr/share/fish/vendor_conf.d/oni-blue.fish )
 # Boot menu: theme (rendered in the icons stage), installed systems' menu rules
 test -f /usr/share/oni-blue/grub/theme.txt -a -f /usr/share/oni-blue/grub/theme.cfg -a -f /usr/share/oni-blue/grub/menu.cfg
 test -f /usr/lib/bootupd/grub2-static/configs.d/05_oni-blue.cfg

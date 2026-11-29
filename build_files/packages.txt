@@ -39,6 +39,9 @@ nethogs
 # gsf for Office, epub/mobi) plus poppler-utils, qt6-qtpdf and bubblewrap.
 # ffmpegthumbnailer is Dux Files' own video path (faster than gst).
 ffmpegthumbnailer
+# WebP (and TIFF) for Qt apps: DMS shows .webp wallpapers and its file pickers offer
+# them. Without it, Qt here reads AVIF, JXL and HEIF (kimageformats) but not WebP.
+qt6-qtimageformats
 7zip
 unar
 qdirstat

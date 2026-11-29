@@ -13,9 +13,10 @@ fish_add_path -g $HOME/.local/bin
 
 # Modern tools under familiar names
 if type -q eza
-    alias ls 'eza --icons'
-    alias ll 'eza -l --icons --git -a'
-    alias lt 'eza --tree --level=2 --icons'
+    # --icons=auto, not a bare --icons: eza would read the next word (a folder) as its value
+    alias ls 'eza --icons=auto'
+    alias ll 'eza -l --icons=auto --git -a'
+    alias lt 'eza --tree --level=2 --icons=auto'
 end
 type -q bat; and alias cat 'bat --paging=never'
 # grep and find stay the real ones: tutorials and copied commands expect them.
