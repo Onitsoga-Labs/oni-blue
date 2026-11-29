@@ -10,8 +10,13 @@ ICONS="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
 mkdir -p "$STATE" "$APPS"
 
-# On first boot Homebrew is still unpacking (brew-setup.service): wait up to 15 min
-for _ in $(seq 90); do [ -x "$BREW" ] && break; sleep 10; done
+# On first boot Homebrew is still unpacking (brew-setup.service): wait up to 15 min.
+# brew appears before the service is done (it still sets the owner and turns analytics
+# off), so wait for the service too.
+for _ in $(seq 90); do
+    [ -x "$BREW" ] && [ "$(systemctl show -P ActiveState brew-setup.service 2>/dev/null)" != activating ] && break
+    sleep 10
+done
 [ -x "$BREW" ] || { echo "Homebrew isn't ready yet. Try again later: ujust install-helium" >&2; exit 1; }
 
 if [ ! -x "$APP" ]; then

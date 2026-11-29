@@ -9,7 +9,8 @@
 #                                      computer name, time zone and keyboard
 #   oni-install status                 the start step's state: running / done / failed
 #
-# account.json: {"username","fullname","password","hostname","timezone","keymap"}
+# account.json: {"username","fullname","password","hostname","timezone","keymap",
+#   "weather","weathercity","walls","countme","brewanalytics","netcheck"}
 # Lines on stdout for the wizard:
 #   STEP <id> <text>          a new step
 #   DETAIL <text>             more about the current step
@@ -288,6 +289,23 @@ cmd_finish() {
         off) setjson "$h/.config/dms/settings.json" '.weatherEnabled = false' ;;
     esac
     echo "weather: ${weather:-not chosen}" >> "$LOG"
+    # Sharing, as chosen on the Privacy screen. All of it is off in the image; these turn
+    # single things on, once. Later: `ujust privacy` shows each one and how to change it.
+    local countme brewa netcheck
+    countme="$(get countme)"; brewa="$(get brewanalytics)"; netcheck="$(get netcheck)"
+    if [ "$countme" = 1 ]; then
+        systemctl --root="$d" enable rpm-ostree-countme.timer >/dev/null 2>&1 \
+            || echo "countme: couldn't turn it on" >> "$LOG"
+    fi
+    if [ "$brewa" = 1 ]; then   # brew-setup (first boot) leaves analytics on when this is there
+        mkdir -p "$d/etc/oni-blue" && : > "$d/etc/oni-blue/homebrew-analytics-on"
+    fi
+    if [ "$netcheck" = 1 ]; then  # loads after the image's 50-oni-blue-connectivity.conf (off)
+        mkdir -p "$d/etc/NetworkManager/conf.d"
+        printf '%s\n' "# Chosen in the installer's Privacy screen. Change it: ujust connectivity-check on|off" \
+            '[connectivity]' 'enabled=true' > "$d/etc/NetworkManager/conf.d/60-oni-blue-connectivity.conf"
+    fi
+    echo "sharing: countme ${countme:-0}, homebrew analytics ${brewa:-0}, connectivity check ${netcheck:-0}" >> "$LOG"
     # Wallpapers the person kept on the Wallpapers screen, copied from this live system
     # into Pictures/Wallpapers: dark ones in Dark, light ones in Light. They're theirs to
     # delete or add to, and updates never touch them. DMS rotates through the folder of

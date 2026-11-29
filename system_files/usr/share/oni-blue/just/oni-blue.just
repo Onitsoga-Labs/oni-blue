@@ -47,9 +47,50 @@ dms-plugins state="on":
     systemctl --user restart dms.service 2>/dev/null || true
     echo "$msg"
 
-# Location for apps (GeoClue's agent, at login). Off unless you chose "Use my location"
-# in the installer. "on" lets apps such as DMS's weather and night mode ask where you
-# are; "off" stops that. Your choice is kept.
+# Location, Fedora's install count, Homebrew analytics and the Wi-Fi sign-in check.
+# All off unless you turned them on in the installer's Privacy screen or here.
+# What this PC shares, and how to change it
+privacy:
+    #!/usr/bin/env bash
+    set -u
+    state() { if "$@" >/dev/null 2>&1; then echo "on "; else echo "off"; fi; }
+    agent="$HOME/.config/autostart/geoclue-demo-agent.desktop"
+    loc=$(state sh -c "test -f '$agent' && ! grep -q '^Hidden=true' '$agent'")
+    cnt=$(state systemctl -q is-enabled rpm-ostree-countme.timer)
+    cfg=/home/linuxbrew/.linuxbrew/Homebrew/.git/config
+    if [ -f "$cfg" ]; then
+        brew=$(state sh -c "[ -z \"\${HOMEBREW_NO_ANALYTICS:-}\" ] && [ \"\$(git config --file '$cfg' --get homebrew.analyticsdisabled)\" != true ]")
+    else
+        brew=$(state test -e /etc/oni-blue/homebrew-analytics-on)
+    fi
+    net=$(state sh -c "busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager ConnectivityCheckEnabled | grep -q true")
+    echo "What this PC shares. Each is off unless you turned it on."
+    echo
+    echo "  $loc  Location for apps (GeoClue)     ujust location on|off"
+    echo "  $cnt  Fedora's weekly install count   ujust countme on|off"
+    echo "  $brew  Homebrew analytics              brew analytics on|off"
+    echo "  $net  Wi-Fi sign-in check             ujust connectivity-check on|off"
+    echo
+    echo "Weather: DMS Settings -> Weather. Its Auto location asks ip-api.com, by your internet address."
+
+# Every 5 minutes, NetworkManager asks fedoraproject.org whether the internet works, so
+# apps notice Wi-Fi sign-in pages (hotels, cafés). Off on Oni Blue unless you turn it on.
+# Wi-Fi sign-in check: on or off (your choice is kept)
+connectivity-check state="on":
+    #!/usr/bin/env bash
+    set -eu
+    case "{{state}}" in
+      on)  v=true;  msg="On: every 5 minutes, NetworkManager asks fedoraproject.org whether the internet works." ;;
+      off) v=false; msg="Off: NetworkManager doesn't check. On Wi-Fi with a sign-in page, open any website to sign in." ;;
+      *)   echo "Use: ujust connectivity-check on|off"; exit 1 ;;
+    esac
+    busctl set-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager \
+        org.freedesktop.NetworkManager ConnectivityCheckEnabled b "$v"
+    echo "$msg"
+
+# GeoClue's agent, at login. Off unless you chose "Use my location" in the installer.
+# "on" lets apps such as DMS's weather and night mode ask where you are.
+# Location for apps: on or off (your choice is kept)
 location state="on":
     #!/usr/bin/env bash
     set -eu
@@ -67,6 +108,20 @@ location state="on":
            echo "Location is off: GeoClue tells no app where you are."
            echo "(If DMS Settings -> Weather has Auto location on, DMS guesses from your internet address at ip-api.com: turn it off there or type a city.)" ;;
       *)   echo "Use: ujust location on|off"; exit 1 ;;
+    esac
+
+# Once a week, rpm-ostree tells Fedora's servers that this PC exists (Fedora version and
+# roughly how long it's been installed, no ID). Off on Oni Blue unless you turn it on.
+# Fedora's install count (countme): on or off (your choice is kept)
+countme state="on":
+    #!/usr/bin/env bash
+    set -eu
+    case "{{state}}" in
+      on)  sudo systemctl enable --now rpm-ostree-countme.timer
+           echo "On: once a week, Fedora counts this PC (no ID). Thanks for being counted." ;;
+      off) sudo systemctl disable --now rpm-ostree-countme.timer
+           echo "Off: Fedora doesn't count this PC." ;;
+      *)   echo "Use: ujust countme on|off"; exit 1 ;;
     esac
 
 # Boot a bootc image in a throwaway VM and open a terminal in it (DX; x86 and ARM)

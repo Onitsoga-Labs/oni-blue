@@ -32,7 +32,7 @@ ShellRoot {
     readonly property string mono: "JetBrains Mono"
 
     // ---- state --------------------------------------------------------------
-    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 4 installing, 5 done, 6 error
+    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 8 privacy, 4 installing, 5 done, 6 error
     property var disks: []
     property var disk: null
     property bool encrypt: true
@@ -53,6 +53,10 @@ ShellRoot {
     // Weather on the bar: the person picks ("location", "city" or "off"); no default
     property string weather: ""
     property string weatherCity: ""
+    // Privacy screen: what this PC shares. All off; the person turns single things on.
+    property bool shareCountme: false   // Fedora's weekly install count
+    property bool shareBrew: false      // Homebrew analytics
+    property bool netCheck: false       // NetworkManager's connectivity check
     // Wallpapers screen: every picture starts picked; the kept ones go in the new home folder
     property var wallList: []           // /usr/share/oni-blue/wallpapers/index.json (installer/build.sh)
     property var wallsOff: ({})         // id -> true when the person left it out
@@ -132,7 +136,7 @@ ShellRoot {
     readonly property bool hostOk: /^[A-Za-z0-9][A-Za-z0-9-]{0,62}$/.test(hostName)
     readonly property bool passOk: password.length >= 1 && password === password2
     readonly property bool weatherOk: weather === "location" || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
-    readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk && weatherOk
+    readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk
     readonly property var wallsKept: wallList.filter(w => !wallsOff[w.id])
     readonly property bool wallsOk: wallList.length === 0 || wallsKept.length > 0
     readonly property var wallStyles: {
@@ -153,7 +157,7 @@ ShellRoot {
     }
     function accountNext() {
         if (!accountOk) return
-        if (wallList.length > 0) page = 7; else install()
+        page = wallList.length > 0 ? 7 : 8
     }
     function mmss(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }
 
@@ -357,12 +361,13 @@ ShellRoot {
         page = 3
     }
     function install() {
-        if (!accountOk) return
+        if (!accountOk || !wallsOk || !weatherOk) return
         accountFile.setText(JSON.stringify({
             username: userName, fullname: fullName.trim(), password: password,
             hostname: hostName, timezone: timezone, keymap: keymap,
             weather: weather, weathercity: weather === "city" ? weatherCity.trim() : "",
-            walls: wallsKept.map(w => w.id).join(" ")
+            walls: wallsKept.map(w => w.id).join(" "),
+            countme: shareCountme ? "1" : "", brewanalytics: shareBrew ? "1" : "", netcheck: netCheck ? "1" : ""
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
         page = 4
@@ -386,6 +391,7 @@ ShellRoot {
             else if (root.page === 2) backBtn.forceActiveFocus()
             else if (root.page === 3) nameField.focusIt()
             else if (root.page === 7) { wallFlick.contentY = 0; wallAll.forceActiveFocus() }
+            else if (root.page === 8) wLoc.forceActiveFocus()
             else if (root.page === 5) restartBtn.forceActiveFocus()
             else if (root.page === 6) againBtn.forceActiveFocus()
         }
@@ -423,11 +429,12 @@ ShellRoot {
             Text { text: "Oni Blue"; color: root.cream; font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold }
             Item { Layout.fillWidth: true }
             Repeater {
-                model: ["Welcome", "Disk", "Account", "Wallpapers", "Install"]
+                model: ["Welcome", "Disk", "Account", "Wallpapers", "Privacy", "Install"]
                 delegate: RowLayout {
                     required property int index
                     required property string modelData
-                    readonly property int stepOf: root.page <= 0 ? 0 : root.page <= 2 ? 1 : root.page === 3 ? 2 : root.page === 7 ? 3 : root.page === 5 ? 5 : 4
+                    readonly property int stepOf: root.page <= 0 ? 0 : root.page <= 2 ? 1 : root.page === 3 ? 2
+                        : root.page === 7 ? 3 : root.page === 8 ? 4 : root.page === 5 ? 6 : 5
                     spacing: 8
                     Rectangle {
                         width: 26; height: 26; radius: 13
@@ -442,7 +449,7 @@ ShellRoot {
                         }
                     }
                     Text { text: modelData; color: index === stepOf ? root.cream : root.muted; font.family: root.font; font.pixelSize: 14 }
-                    Rectangle { visible: index < 4; width: 28; height: 2; color: index < stepOf ? root.blue : root.line }
+                    Rectangle { visible: index < 5; width: 28; height: 2; color: index < stepOf ? root.blue : root.line }
                 }
             }
         }
@@ -730,31 +737,6 @@ ShellRoot {
                                     }
                                 }
                             }
-                            Labeled {
-                                Layout.fillWidth: true
-                                label: "Weather on the bar"
-                                hint: root.weather === "location" ? "Follows where you are: GeoClue finds you from nearby Wi-Fi or your internet address, at BeaconDB. Open-Meteo gives the forecast, OpenStreetMap the place name."
-                                    : root.weather === "city" ? "Only the city's name is looked up, at Open-Meteo."
-                                    : root.weather === "off" ? "No weather. You can turn it on later in Settings → Weather."
-                                    : "Your choice. You can change it later in Settings → Weather."
-                                RowLayout {
-                                    Layout.fillWidth: true
-                                    spacing: 8
-                                    Chip { text: "📍  Use my location"; on: root.weather === "location"; onPicked: root.weather = "location" }
-                                    Chip { text: "🏙  Type a city"; on: root.weather === "city"; onPicked: { root.weather = "city"; cityField.focusIt() } }
-                                    Chip { text: "No weather"; on: root.weather === "off"; onPicked: root.weather = "off" }
-                                    Field {
-                                        id: cityField
-                                        visible: root.weather === "city"
-                                        Layout.fillWidth: true
-                                        text: root.weatherCity
-                                        placeholder: "Your city"
-                                        onEdited: t => root.weatherCity = t
-                                        onAccepted: root.accountOk ? root.accountNext() : focusNext()
-                                    }
-                                    Item { visible: root.weather !== "city"; Layout.fillWidth: true; implicitHeight: 46 }
-                                }
-                            }
                             Item { Layout.fillHeight: true }
                         }
 
@@ -827,16 +809,6 @@ ShellRoot {
                                     Layout.fillWidth: true; elide: Text.ElideRight
                                     text: (root.zoneTime(root.timezone) || "—") + "  ·  " + root.zoneName(root.timezone)
                                     color: root.cream; font.family: root.font; font.pixelSize: 14
-                                }
-                                Item { height: 2 }
-                                Cap { text: "Weather" }
-                                Text {
-                                    Layout.fillWidth: true; elide: Text.ElideRight
-                                    text: root.weather === "location" ? "📍  Where you are"
-                                        : root.weather === "city" ? (root.weatherCity.trim() ? "🏙  " + root.weatherCity.trim() : "Your city")
-                                        : root.weather === "off" ? "Off" : "Not chosen yet"
-                                    color: root.weather === "" || (root.weather === "city" && !root.weatherCity.trim()) ? root.dim : root.cream
-                                    font.family: root.font; font.pixelSize: 14
                                 }
                             }
                         }
@@ -980,6 +952,60 @@ ShellRoot {
                                 height: wallFlick.visibleArea.heightRatio * wallFlick.height
                             }
                         }
+                    }
+                }
+
+                // 8 — Privacy: weather and location (no default), and what this PC shares (all off)
+                Page {
+                    pages: [8]
+                    ColumnLayout {
+                        anchors.fill: parent
+                        spacing: 14
+                        Title { text: "Your privacy" }
+                        Sub { text: "Nothing is shared unless you turn it on here. You can change each of these later: type ujust privacy in a terminal to see how." }
+                        Labeled {
+                            Layout.fillWidth: true
+                            Layout.topMargin: 4
+                            label: "Weather on the bar"
+                            hint: root.weather === "location" ? "Follows where you are: GeoClue finds you from nearby Wi-Fi or your internet address, at BeaconDB. Open-Meteo gives the forecast, OpenStreetMap the place name."
+                                : root.weather === "city" ? "Only the city's name is looked up, at Open-Meteo."
+                                : root.weather === "off" ? "No weather. You can turn it on later in Settings → Weather."
+                                : "Your choice. You can change it later in Settings → Weather."
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+                                Chip { id: wLoc; text: "📍  Use my location"; on: root.weather === "location"; onPicked: root.weather = "location" }
+                                Chip { text: "🏙  Type a city"; on: root.weather === "city"; onPicked: { root.weather = "city"; cityField.focusIt() } }
+                                Chip { text: "No weather"; on: root.weather === "off"; onPicked: root.weather = "off" }
+                                Field {
+                                    id: cityField
+                                    visible: root.weather === "city"
+                                    Layout.fillWidth: true
+                                    text: root.weatherCity
+                                    placeholder: "Your city"
+                                    onEdited: t => root.weatherCity = t
+                                    onAccepted: focusNext()
+                                }
+                                Item { visible: root.weather !== "city"; Layout.fillWidth: true; implicitHeight: 46 }
+                            }
+                        }
+                        Label { text: "Sharing"; Layout.topMargin: 6 }
+                        ShareRow {
+                            title: "Help Fedora count its users"
+                            text: "Once a week, this PC tells Fedora's servers it exists, with its Fedora version and about how long it's been installed. No ID. Fedora sees your internet address, as any website does."
+                            on: root.shareCountme; onPicked: root.shareCountme = !root.shareCountme
+                        }
+                        ShareRow {
+                            title: "Homebrew analytics"
+                            text: "When you install a terminal app with Homebrew, it tells Homebrew which one, with your system's version. No ID. It helps Homebrew decide what to support."
+                            on: root.shareBrew; onPicked: root.shareBrew = !root.shareBrew
+                        }
+                        ShareRow {
+                            title: "Check for Wi-Fi sign-in pages"
+                            text: "Every 5 minutes, asks fedoraproject.org whether the internet works, so apps notice when hotel or café Wi‑Fi wants you to sign in. Without it, open any website to sign in."
+                            on: root.netCheck; onPicked: root.netCheck = !root.netCheck
+                        }
+                        Item { Layout.fillHeight: true }
                     }
                 }
 
@@ -1148,18 +1174,16 @@ ShellRoot {
             }
             Btn {
                 id: backBtn
-                visible: root.page === 1 || root.page === 2 || root.page === 7
+                visible: root.page === 1 || root.page === 2 || root.page === 7 || root.page === 8
                 text: "Back"
                 ghost: true
-                onPicked: root.page = root.page === 7 ? 3 : root.page - 1
+                onPicked: root.page = root.page === 7 ? 3 : root.page === 8 ? (root.wallList.length > 0 ? 7 : 3) : root.page - 1
             }
-            CopyBar { visible: root.page === 3 || root.page === 7; Layout.fillWidth: true; Layout.maximumWidth: 520 }
+            CopyBar { visible: root.page === 3 || root.page === 7 || root.page === 8; Layout.fillWidth: true; Layout.maximumWidth: 520 }
             Item { Layout.fillWidth: true }
             Text {
                 visible: root.page === 3 && !root.accountOk
-                text: root.password2 !== "" && !root.passOk ? "The passwords don't match"
-                    : (root.fullName.trim() !== "" && root.userOk && root.passOk && root.hostOk && !root.weatherOk)
-                      ? (root.weather === "city" ? "Type your city for the weather" : "Choose how the weather works") : ""
+                text: root.password2 !== "" && !root.passOk ? "The passwords don't match" : ""
                 color: root.warn; font.family: root.font; font.pixelSize: 14
             }
             Btn {
@@ -1186,16 +1210,27 @@ ShellRoot {
                 text: "Pick at least one wallpaper"
                 color: root.warn; font.family: root.font; font.pixelSize: 14
             }
+            Text {
+                visible: root.page === 8 && !root.weatherOk
+                text: root.weather === "city" ? "Type your city for the weather" : "Choose how the weather works"
+                color: root.warn; font.family: root.font; font.pixelSize: 14
+            }
             Btn {
                 visible: root.page === 3
-                text: root.wallList.length > 0 ? "Next" : "Install"
+                text: "Next"
                 enabled: root.accountOk
                 onPicked: root.accountNext()
             }
             Btn {
                 visible: root.page === 7
+                text: "Next"
+                enabled: root.wallsOk
+                onPicked: root.page = 8
+            }
+            Btn {
+                visible: root.page === 8
                 text: "Install"
-                enabled: root.accountOk && root.wallsOk
+                enabled: root.accountOk && root.wallsOk && root.weatherOk
                 onPicked: root.install()
             }
             Btn {
@@ -1405,6 +1440,34 @@ ShellRoot {
             Behavior on x { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
         }
         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: t.picked() }
+    }
+    // One thing this PC could share: what it is, what it sends, and a switch (off at first).
+    // The whole row is clickable; Tab stops on the switch.
+    component ShareRow: Rectangle {
+        id: sr
+        property string title: ""
+        property string text: ""
+        property bool on: false
+        signal picked()
+        Layout.fillWidth: true
+        implicitHeight: srl.implicitHeight + 24
+        radius: 14
+        color: srm.containsMouse ? root.panel2 : root.panel
+        border.color: sr.on ? root.blue : root.line
+        Behavior on border.color { ColorAnimation { duration: 140 } }
+        MouseArea { id: srm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: sr.picked() }
+        RowLayout {
+            id: srl
+            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 18; rightMargin: 16 }
+            spacing: 16
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 3
+                Label { text: sr.title }
+                Text { Layout.fillWidth: true; text: sr.text; wrapMode: Text.WordWrap; color: root.muted; font.family: root.font; font.pixelSize: 13 }
+            }
+            Toggle { on: sr.on; onPicked: sr.picked() }
+        }
     }
     // A text field. Tab and Shift+Tab move between fields; Enter says accepted().
     component Field: Rectangle {

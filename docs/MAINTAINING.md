@@ -171,16 +171,25 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   `PROGRESS pct done total` (bytes on the new disk against the image size) and
   `ERROR text`. Any failed command stops it with an ERROR naming the command; tool
   output goes to `/run/oni-install/install.log` (bootc's to `bootc.log`).
-- The account page also asks about the weather (use my location / type a city / no
+- Steps: Welcome, Disk, Account, Wallpapers, Privacy, Install. One screen per topic;
+  page numbers in `shell.qml`: 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers,
+  8 privacy, 4 installing, 5 done, 6 error. Account → Wallpapers → Privacy use Next;
+  Install is on the Privacy screen.
+- After the account page comes the Wallpapers screen (page 7): every picture starts
+  picked, with switches for all, the dark ones, the light ones and each style, and a
+  tile per picture. At least one stays. `finish` copies the kept ones from the live
+  system into the new home folder (see Wallpapers).
+- The Privacy screen (page 8) asks about the weather (use my location / type a city / no
   weather; no default, Install stays off until one is picked). `finish` writes the
   answer into the new account's DMS files with jq: `useAutoLocation` or
   `weatherEnabled` in `settings.json`, the city in `session.json`. "Use my location"
   also writes `~/.config/autostart/geoclue-demo-agent.desktop` (the system entry without
   `Hidden=true`), so GeoClue's agent starts at login for that account only.
-- After the account page comes the Wallpapers screen (page 7 in `shell.qml`): every
-  picture starts picked, with switches for all, the dark ones, the light ones and each
-  style, and a tile per picture. At least one stays. `finish` copies the kept ones from
-  the live system into the new home folder (see Wallpapers).
+- The Privacy screen's sharing switches all start off (see Privacy defaults). `finish`
+  turns on only what was switched on: `systemctl --root enable rpm-ostree-countme.timer`,
+  `/etc/oni-blue/homebrew-analytics-on` (read by `brew-setup` at first boot), and
+  `/etc/NetworkManager/conf.d/60-oni-blue-connectivity.conf` (`enabled=true`). The
+  install log has a `sharing:` line.
 - The wizard's moving mark (`OniMark.qml`) stacks the boot splash's pieces from
   `/usr/share/plymouth/themes/oni-blue/` (made by `build_files/render-plymouth.py`).
   Rename or reshape a piece there and the splash, the installer and the start-up
@@ -190,8 +199,10 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   outside of the config folder").
 - Test the wizard's look without building an ISO: copy `shell.qml` and `OniMark.qml`
   (the real file, not the link), swap `PanelWindow` for a `FloatingWindow`, and run it
-  in the OS image with `QT_QPA_PLATFORM=offscreen qs -p shell.qml`; `grabToImage` on a
-  full-window item saves each page as a PNG.
+  in the installer image with `QT_QPA_PLATFORM=offscreen qs -p shell.qml` (it has the
+  wallpaper list). The window itself can't be grabbed offscreen ("item has no QML
+  engine"): `grabToImage` the `header`, `pages` and `footer` items and stitch the PNGs.
+  The grab is asynchronous, so wait a second before changing the page again.
 - Known traps, already handled:
   - The builder's work folder must be on a real disk
     (`-v …/osbuild:/var/cache/image-builder/store`). Overlay-on-overlay fails when it
@@ -316,6 +327,37 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
   plugins, fonts, our screens; about 200 MB) at low disk priority from early boot, so
   the desktop opens from memory after the login screen. Add a folder there when
   something new loads at login.
+- **Helium waits for Homebrew.** `brew` exists before `brew-setup` is done (it still
+  sets the owner and turns analytics off), so `helium-setup` waits until the service
+  is no longer `activating`.
+
+## Privacy defaults
+
+Owner's rule (2026-11-29): nothing privacy-related (location, data sent to a service,
+tracking, sharing) is on or pre-selected by default. Ask in the installer, or leave it
+off with an obvious way to turn it on. When unsure, ask the owner.
+
+| What | Default | Where it's set | Turn on |
+|---|---|---|---|
+| Location (GeoClue's agent) | Off, unless "Use my location" in the installer | `build.sh` (`Hidden=true`), `oni-install` writes the user's autostart file | `ujust location on` |
+| Fedora's install count (countme) | Off, unless switched on in the installer | `build.sh`: `systemctl disable rpm-ostree-countme.timer` | `ujust countme on` |
+| Homebrew analytics | Off, unless switched on in the installer; set once | `brew-setup.service.d/10-oni-blue.conf`: `homebrew.analyticsdisabled` in Homebrew's own git config, skipped when `/etc/oni-blue/homebrew-analytics-on` exists | `brew analytics on` |
+| NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
+| DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
+
+`ujust privacy` lists each one with its state. Network protections (private Wi-Fi
+address, IPv6 temporary addresses, hiding from the local network) and encrypted DNS are
+later work (board cards).
+
+After updates, check:
+- **Homebrew.** The build checks that Homebrew's tarball still has
+  `Homebrew/.git/config`. If Homebrew renames the setting (`disabled?` in
+  `Library/Homebrew/utils/analytics.rb` reads `analyticsdisabled`), fix the drop-in.
+  Don't use `HOMEBREW_NO_ANALYTICS`: it would override a person who turns analytics on.
+- **New timers.** `systemctl list-unit-files --state=enabled '*.timer'` in the image.
+  A new one that sends data is off by default, or a question for the owner.
+- dnf's own countme isn't used: `dnf-makecache` never runs on an image system
+  (`ConditionPathExists=!/run/ostree-booted`).
 
 ## Idle memory (RAM)
 
@@ -351,6 +393,10 @@ restart, and the screen stops updating after you switch to a text console and ba
   "Use my location"; otherwise it stops 60 s after login, checked 2026-11-29), Xwayland 17 MB (Hyprland
   can't start it on demand yet: "TODO: lazy mode" in its `xwayland/Server.cpp`),
   portals, PipeWire and system services under 10 MB each.
+- `systemd-homed` is off (about 2 MB; nothing uses it, and PAM doesn't ask it).
+  `gssproxy` (about 2.5 MB) stays: `nfs-client.target` starts it, for NFS with Kerberos.
+  `QS_DISABLE_FILE_WATCHER` would save almost nothing (DMS's files never change while
+  it runs on an image system) and would stop plugin edits reloading, so it isn't set.
 - GeoClue: DMS's daemon (`dms`) opens a GeoClue client at every start and keeps it,
   whatever the settings (upstream `core/internal/geolocation`). No DMS setting stops it.
   GeoClue answers only when its agent runs, and the agent is off in the image
@@ -422,10 +468,11 @@ no more than a small one.
   seven designs, each in a light and a dark look. The image has them in
   `/usr/share/backgrounds/oni-blue/` (`dark/`, `light/`; `all/` is copied into both by
   `build_files/build.sh`).
-- The inspired set: 53 pictures (8K WebP) in seven styles, on the installer only:
-  `installer/files/usr/share/oni-blue/wallpapers/inspired/`. Not in git yet (about
-  100 MB; git-ignored until the owner decides, board card ONI-104): copy them there
-  before `scripts/make-iso.sh`. Without them the screen shows Oni Blue's own set. The style comes from the
+- The inspired set: 53 pictures in seven styles, on the installer only:
+  `installer/files/usr/share/oni-blue/wallpapers/inspired/`. Made for Oni Blue with AI
+  image tools, so they're ours and need no credit (owner, 2026-11-29). In git at 4K
+  (3840x2400 WebP, quality 82, about 30 MB; the 8K originals stay with the owner).
+  Shrink new ones the same way before you add them. The style comes from the
   file name's start (`anime-`, `cinematic-`, `cosmic-`, `painterly-`, `photo-`,
   `pixel-oni-`, `pixel-vivid-`; the list is `STYLES` in `installer/build.sh`).
 - `installer/build.sh` writes `/usr/share/oni-blue/wallpapers/index.json` and a
@@ -451,7 +498,7 @@ no more than a small one.
 - New wallpapers go on the installer only: drop them in the inspired folder with a
   style prefix (add a new prefix to `STYLES`, or it shows under its first word). They're
   on the ISO, never in an update. A way for installed PCs to add new ones on request
-  (for example a `ujust` download) isn't built yet.
+  (for example a `ujust` download) isn't built yet (board card ONI-109).
 
 ## Welcome guide
 

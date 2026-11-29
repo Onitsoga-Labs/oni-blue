@@ -102,6 +102,10 @@ systemctl enable power-profiles-daemon.service
 # showed, and it cost ~40 MB at every login.
 # Cellular modems are rare on desktops; it starts again if enabled for a modem.
 systemctl disable ModemManager.service
+# systemd-homed manages portable home folders; nothing here uses it (accounts are classic
+# ones and PAM doesn't ask it). Off saves a root service (~2 MB). `systemctl enable
+# --now systemd-homed` turns it back on.
+systemctl disable systemd-homed.service systemd-homed-activate.service
 # Evolution's calendar alarms are GNOME-only; don't autostart them in Hyprland.
 f=/etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop
 sed -i 's/^NotShowIn=GNOME;$/NotShowIn=GNOME;Hyprland;/' "$f"
@@ -112,6 +116,13 @@ grep -q '^NotShowIn=GNOME;Hyprland;$' "$f"
 f=/etc/xdg/autostart/geoclue-demo-agent.desktop
 grep -q '^Hidden=' "$f" || echo 'Hidden=true' >> "$f"
 grep -q '^Hidden=true$' "$f"
+# Nothing that sends data to a service is on by default (owner's rule); the installer's
+# Privacy screen turns single things on. Fedora's countme tells Fedora's servers once a
+# week that this PC exists: off (`ujust countme on`). Homebrew's analytics are switched
+# off once, when Homebrew is first unpacked (brew-setup.service.d/10-oni-blue.conf).
+# NetworkManager's connectivity check: off (NetworkManager/conf.d/50-oni-blue-connectivity.conf).
+# `ujust privacy` shows all of them.
+systemctl disable rpm-ostree-countme.timer
 
 # --- System monitor extras (DMS system monitor, Ctrl+Shift+Esc) ----------
 # 1. per-app network use: nethogs gets the rights it needs to see other apps' traffic
@@ -246,6 +257,17 @@ for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gno
 for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code'; do test -n "$(fc-list "$f")"; done
 command -v nut-scanner upsc starship micro
 test -f /usr/lib64/qt6/plugins/imageformats/libqwebp.so   # .webp wallpapers (qt6-qtimageformats)
+# Off by default: Fedora's countme ping, systemd-homed. Homebrew's analytics switch
+# goes into this file inside Homebrew's tarball (brew-setup.service.d/10-oni-blue.conf).
+( ! systemctl -q is-enabled rpm-ostree-countme.timer )
+( ! systemctl -q is-enabled systemd-homed.service )
+tar --zstd -tf /usr/share/homebrew.tar.zst home/linuxbrew/.linuxbrew/Homebrew/.git/config >/dev/null
+grep -q 'homebrew.analyticsdisabled true' /usr/lib/systemd/system/brew-setup.service.d/10-oni-blue.conf
+# NetworkManager's connectivity check is off (50-oni-blue-connectivity.conf wins over
+# Fedora's 20-connectivity-fedora.conf)
+NetworkManager --print-config > /tmp/nm.conf 2>/dev/null
+sed -n '/^\[connectivity\]/,/^\[/p' /tmp/nm.conf > /tmp/nm-connectivity.conf
+grep -qx 'enabled=false' /tmp/nm-connectivity.conf
 test -f /usr/share/fish/vendor_conf.d/oni-blue.fish
 # A bare --icons makes eza read the next word as its value, so `ls folder` fails
 ( ! grep -nE -- "--icons( |')" /usr/share/fish/vendor_conf.d/oni-blue.fish )
