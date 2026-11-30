@@ -1,1 +1,2 @@
--- Managed by DMS Settings (animations). Starts empty; DMS writes it.
+-- Kept for DMS (it looks for this require line). DMS 2.1.2 doesn't write it; Oni Blue's
+-- animations are in /usr/share/oni-blue/hypr/general.lua. Your own go in hyprland.lua.

@@ -1,147 +1,477 @@
 #!/usr/bin/env bash
 # Android apps on Oni Blue (Waydroid: a real Android in a sealed-off container).
-# Off until you choose it. It only uses memory while an Android app is open.
-#   oni-android setup nogoogle   Aurora Store (Play Store apps, no Google account) + F-Droid
-#   oni-android setup google     Google Play (downloaded from Waydroid's own servers)
+# Off until you choose it. It uses memory only while Android runs.
+# The Android apps app (/usr/libexec/oni-blue/android-app) shows each step below and
+# runs the fixes. Every command also works from a terminal:
+#   oni-android setup nogoogle|google|both  the app stores: Aurora Store (Play Store
+#                                apps, no Google account), Google Play, or both.
+#                                F-Droid comes with each.
+#   oni-android repair           check every step and fix what's missing
+#   oni-android start | stop     start Android, or stop it to free its memory
+#   oni-android register         Google Play: copy this computer's ID, open Google's page
+#   oni-android reset-play       clear the Play Store's data (fixes most Play Store errors)
 #   oni-android remove           remove Android and everything in it
-#   oni-android status           print: none, nogoogle or google
-#   oni-android finish           start Android once and add the app stores (first login
-#                                after the installer's Android screen; oni-android-apps)
+#   oni-android status [--json]  none, nogoogle, google or both (--json: every check)
+#   oni-android report           what's set up and what failed, for a bug report
+#   oni-android finish           first login after the installer's Android screen
+#   oni-android job CMD...       run CMD in the background, logged (the app uses this)
 # The installer's choice is /etc/oni-blue/android. First boot downloads Android then
 # (oni-android-setup.service, as root: --root-firstboot), only once.
 # Google Play isn't shipped in Oni Blue: Google licenses it only to certified devices.
 # Waydroid's servers provide it, and you register this "device" with Google yourself.
 set -euo pipefail
 
-MODE_FILE=/var/lib/oni-blue/android-mode
+SELF="$(readlink -f "$0")"   # pkexec and systemd-run need the full path
+MODE_FILE=/var/lib/oni-blue/android-mode             # the Android downloaded: nogoogle or google
 CHOICE_FILE=/etc/oni-blue/android                    # written by the installer
 FIRSTBOOT_DONE=/var/lib/oni-blue/android-firstboot   # that choice is done: never again
-APKS="$HOME/.local/share/oni-blue/android"
+WAYDROID_CFG=/var/lib/waydroid/waydroid.cfg
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
+STORES_FILE="$STATE/android-stores"                  # the stores you picked: nogoogle, google or both
+READY_FILE="$STATE/android-ready"                    # first-login step done (oni-android-apps)
+REGISTERED_FILE="$STATE/android-registered"          # the day you opened Google's page
+LOG="$STATE/android.log"                             # the last job's output (the app shows it)
+JOB_FILE="$STATE/android-job"                        # what the last job was
+APKS="${XDG_DATA_HOME:-$HOME/.local/share}/oni-blue/android"
+LAUNCHERS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+PLAY=com.android.vending
+AURORA=com.aurora.store
+FDROID=org.fdroid.fdroid
+JOB=oni-android-job
+REGISTER_URL=https://www.google.com/android/uncertified
 title="Android apps"
+APP_MODE="${ONI_ANDROID_UI:-}"   # "app": plain lines for the app (# step, OK:, ERROR:, ID:)
 
-say()  { notify-send --app-name="Oni Blue" "$title" "$1" || true; }
-fail() { zenity --error --title="$title" --width=520 --text="$1" 2>/dev/null || echo "$1" >&2; exit 1; }
+# --- messages ----------------------------------------------------------------
+step() { echo "# $1"; }   # progress (the app and zenity --progress show "# " lines)
+note() {                  # the result
+    echo "OK: $1"
+    [ -t 1 ] || [ -n "${NO_NOTIFY:-}" ] || notify-send --app-name="Oni Blue" -i waydroid "$title" "$1" 2>/dev/null || true
+}
+FAILED=""
+fail() {
+    FAILED=1
+    if [ -n "$APP_MODE" ]; then
+        echo "ERROR: $1"
+        [ -n "${NO_NOTIFY:-}" ] || notify-send --app-name="Oni Blue" -i waydroid -u critical "$title" "$1" 2>/dev/null || true
+    elif [ -t 1 ]; then
+        echo "$1" >&2
+    else
+        zenity --error --title="$title" --width=520 --text="$1" 2>/dev/null || echo "$1" >&2
+    fi
+    exit 1
+}
+on_exit() {
+    local rc=$?
+    if [ "$rc" -ne 0 ] && [ -z "$FAILED" ] && [ -n "$APP_MODE" ]; then
+        echo "ERROR: Something went wrong (code $rc). Copy the report to see where."
+    fi
+}
+# pkexec: 126 = the password prompt was closed, 127 = no permission
+as_root() {
+    local rc=0
+    pkexec "$SELF" "$@" || rc=$?
+    case "$rc" in
+        0) return 0 ;;
+        126|127) fail "That needs your password. Nothing was changed." ;;
+        *) return "$rc" ;;
+    esac
+}
 
-status() { cat "$MODE_FILE" 2>/dev/null || echo none; }
+# --- what's there (no root needed) -------------------------------------------
+word() { [ -r "$1" ] && tr -dc 'a-z' < "$1" || true; }   # word FILE: its letters, or nothing
+images_dir() { sed -n 's/^images_path *= *//p' "$WAYDROID_CFG" 2>/dev/null | head -1; }
+images_ok() {
+    local d; d="$(images_dir)"; d="${d:-/var/lib/waydroid/images}"
+    [ -s "$d/system.img" ] && [ -s "$d/vendor.img" ]
+}
+image() {   # the Android that's downloaded: nogoogle, google or none
+    local m; m="$(word "$MODE_FILE")"
+    case "$m" in nogoogle|google) images_ok && { echo "$m"; return; } ;; esac
+    echo none
+}
+valid_mode() { case "${1:-}" in nogoogle|google|both) return 0 ;; esac; return 1; }
+wanted() {  # the stores you picked; else what's downloaded; else the installer's choice
+    local m
+    for m in "$(word "$STORES_FILE")" "$(image)" \
+             "$(word "$CHOICE_FILE")"; do
+        valid_mode "$m" && { echo "$m"; return; }
+    done
+    echo none
+}
+image_for() { [ "$1" = nogoogle ] && echo nogoogle || echo google; }
+# An Android app is in the launcher (Waydroid writes these while Android runs)
+listed() {
+    local f="$LAUNCHERS/waydroid.$1.desktop"
+    [ -f "$f" ] && ! grep -q '^NoDisplay=true' "$f"
+}
+status() {  # what's really there: none, nogoogle, google or both
+    case "$(image)" in
+        google) if listed "$AURORA"; then echo both; else echo google; fi ;;
+        nogoogle) echo nogoogle ;;
+        *) echo none ;;
+    esac
+}
+container_on() { systemctl -q is-active waydroid-container.service; }
+running() { container_on && waydroid status 2>/dev/null | grep -q 'Session:.*RUNNING'; }
+booted() { [ "$(timeout 15 waydroid prop get sys.boot_completed 2>/dev/null | tr -dc '0-9')" = 1 ]; }
+binder_ok() { grep -qw binder /proc/filesystems 2>/dev/null || [ -e /dev/binder ]; }
+firstboot_state() {   # the installer's download: none, done, running, retrying, failed, waiting
+    [ -e "$CHOICE_FILE" ] || { echo none; return; }
+    [ -e "$FIRSTBOOT_DONE" ] && { echo done; return; }
+    local a s
+    a="$(systemctl show -p ActiveState --value oni-android-setup.service 2>/dev/null || true)"
+    s="$(systemctl show -p SubState --value oni-android-setup.service 2>/dev/null || true)"
+    case "$a/$s" in
+        */auto-restart) echo retrying ;;
+        active/*|activating/*) echo running ;;
+        failed/*) echo failed ;;
+        *) echo waiting ;;
+    esac
+}
+busy() {   # what's running now: job, finish, firstboot or nothing
+    if systemctl --user -q is-active "$JOB.service" 2>/dev/null; then echo job
+    elif [ "$(systemctl --user show -p SubState --value oni-android-apps.service 2>/dev/null)" = start ]; then echo finish
+    elif [ "$(firstboot_state)" = running ]; then echo firstboot
+    fi
+}
 
-# --- root part (run through pkexec) ---------------------------------------
-root_init() {   # root_init nogoogle|google
-  local args=()
-  [ "$1" = google ] && args=(-s GAPPS)
-  waydroid init -f "${args[@]}"
-  systemctl enable --now waydroid-container.service
-  mkdir -p "${MODE_FILE%/*}"; echo "$1" > "$MODE_FILE"
+status_json() {
+    local img run=false boot=false cont=false st
+    img="$(image)"
+    if [ "$img" != none ] && container_on; then
+        cont=true
+        st="$(waydroid status 2>/dev/null || true)"
+        if grep -q 'Session:.*RUNNING' <<<"$st"; then
+            run=true
+            # Waydroid pauses ("freezes") Android while no Android window is open. Asking
+            # it anything would wake it, so a paused Android counts as started.
+            if grep -q 'Container:.*FROZEN' <<<"$st" || booted; then boot=true; fi
+        fi
+    fi
+    local last=""
+    [ -f "$LOG" ] && last="$(grep -E '^(OK|ERROR): ' "$LOG" | tail -1 || true)"
+    jq -n \
+        --arg status "$(status)" --arg wanted "$(wanted)" --arg image "$img" \
+        --arg installer "$(word "$CHOICE_FILE")" \
+        --arg firstboot "$(firstboot_state)" --arg busy "$(busy)" \
+        --arg job "$(cat "$JOB_FILE" 2>/dev/null || true)" --arg last "$last" \
+        --arg registered "$(cat "$REGISTERED_FILE" 2>/dev/null || true)" \
+        --arg log "$LOG" \
+        --argjson container "$cont" --argjson running "$run" --argjson booted "$boot" \
+        --argjson binder "$(binder_ok && echo true || echo false)" \
+        --argjson play "$(listed "$PLAY" && echo true || echo false)" \
+        --argjson aurora "$(listed "$AURORA" && echo true || echo false)" \
+        --argjson fdroid "$(listed "$FDROID" && echo true || echo false)" \
+        '{status: $status, wanted: $wanted, image: $image, installer: $installer,
+          firstboot: $firstboot, busy: $busy, job: $job, last: $last, log: $log,
+          registered: $registered, binder: $binder, container: $container,
+          running: $running, booted: $booted,
+          apps: {play: $play, aurora: $aurora, fdroid: $fdroid}}'
+}
+
+# --- root part (run through pkexec) -------------------------------------------
+root_init() {   # root_init nogoogle|google [firstboot]: download that Android
+    local args=()
+    [ "$1" = google ] && args=(-s GAPPS)
+    # A setup from the app or ujust also answers the installer's choice: stop that
+    # first-boot download (it may be waiting to retry), so the two never overlap
+    if [ "${2:-}" != firstboot ] && [ -e "$CHOICE_FILE" ]; then
+        systemctl stop oni-android-setup.service 2>/dev/null || true
+    fi
+    # Unbuffered, so the download's progress reaches the app as it happens
+    PYTHONUNBUFFERED=1 waydroid init -f "${args[@]}"
+    systemctl enable --now waydroid-container.service
+    mkdir -p "${MODE_FILE%/*}"
+    echo "$1" > "$MODE_FILE"
+    if [ -e "$CHOICE_FILE" ]; then touch "$FIRSTBOOT_DONE"; fi
 }
 root_firstboot() {   # the installer's choice, once (oni-android-setup.service)
-  local mode
-  mode="$(tr -dc 'a-z' < "$CHOICE_FILE" 2>/dev/null || true)"
-  case "$mode" in nogoogle|google) ;; *) echo "No Android chosen in the installer."; return 0 ;; esac
-  if [ "$(status)" != "$mode" ]; then
-    /usr/libexec/oni-blue/wait-online "Android"
-    root_init "$mode"
-  fi
-  # Done for good: removing Android later never brings it back at the next boot
-  touch "$FIRSTBOOT_DONE"
+    local mode
+    mode="$(word "$CHOICE_FILE")"
+    case "$mode" in nogoogle|google) ;; *) echo "No Android chosen in the installer."; return 0 ;; esac
+    if [ "$(image)" != "$mode" ]; then
+        /usr/libexec/oni-blue/wait-online "Android"
+        root_init "$mode" firstboot
+    fi
+    # Done for good: removing Android later never brings it back at the next boot
+    touch "$FIRSTBOOT_DONE"
 }
+root_start() { systemctl enable --now waydroid-container.service; }
 root_remove() {
-  systemctl disable --now waydroid-container.service || true
-  rm -rf /var/lib/waydroid "$MODE_FILE"
+    systemctl disable --now waydroid-container.service || true
+    rm -rf /var/lib/waydroid "$MODE_FILE"
 }
 root_android_id() {   # Google Services ID, needed for Google's registration page
-  local id
-  for _ in $(seq 1 30); do   # Google services need a moment after the first start
-    id="$(waydroid shell -- sh -c "sqlite3 /data/data/com.google.android.gsf/databases/gservices.db \"select value from main where name = 'android_id';\"" 2>/dev/null | tr -dc '0-9')"
-    [ -n "$id" ] && { echo "$id"; return 0; }
-    sleep 4
-  done
-  return 1
+    local id
+    for _ in $(seq 1 30); do   # Google services need a moment after the first start
+        id="$(waydroid shell -- sh -c "sqlite3 /data/data/com.google.android.gsf/databases/gservices.db \"select value from main where name = 'android_id';\"" 2>/dev/null | tr -dc '0-9')"
+        [ -n "$id" ] && { echo "$id"; return 0; }
+        sleep 4
+    done
+    return 1
+}
+root_clear() {   # root_clear <package>: clear one app's data (only the Play Store)
+    case "$1" in "$PLAY") ;; *) echo "Not allowed: $1" >&2; return 1 ;; esac
+    waydroid shell -- am force-stop "$1" || true
+    waydroid shell -- pm clear "$1"
 }
 
 # --- user part -------------------------------------------------------------
-start_session() {
-  # own unit, so closing the terminal that ran this keeps Android running
-  /usr/libexec/oni-blue/launch waydroid session start >/dev/null 2>&1
-  for _ in $(seq 1 90); do
-    waydroid status 2>/dev/null | grep -q 'Session:.*RUNNING' && return 0
-    sleep 2
-  done
-  return 1
+lock() {   # one change at a time (the app, ujust and first login share this)
+    mkdir -p "$STATE"
+    exec 9>"$STATE/android.lock"
+    flock "${1:--n}" 9 || fail "Another Android task is running. Try again when it's done."
 }
 
+start_android() {
+    [ "$(image)" != none ] || return 1
+    if ! container_on; then
+        step "Turning on Android's service..."
+        as_root --root-start || return 1
+    fi
+    if ! running; then
+        step "Starting Android..."
+        # Its own unit, so Android keeps running after this ends
+        /usr/libexec/oni-blue/launch waydroid session start >/dev/null 2>&1 || true
+        for _ in $(seq 1 60); do running && break; sleep 2; done
+        running || return 1
+    fi
+    booted && return 0
+    step "Waiting for Android to finish starting (the first time takes a few minutes)..."
+    for _ in $(seq 1 100); do booted && return 0; sleep 3; done
+    return 1
+}
+stop_android() {
+    running || return 0
+    step "Stopping Android..."
+    waydroid session stop >/dev/null 2>&1 || true
+}
+start_failed() {
+    local why="Android didn't start."
+    binder_ok || why="Android didn't start: this kernel has no binder (Android's messaging), so Waydroid can't run."
+    fail "$why Press Repair to try again, or Copy report and send it to us."
+}
+
+has_app() { timeout 30 waydroid app list 2>/dev/null | grep -q "^packageName: $1\$"; }
 fdroid_apk() {   # fdroid_apk <package> <out-file>: latest suggested build from f-droid.org
-  local code
-  code="$(curl -fsSL "https://f-droid.org/api/v1/packages/$1" | jq -r .suggestedVersionCode)"
-  curl -fsSL -o "$2" "https://f-droid.org/repo/${1}_${code}.apk"
+    local code
+    code="$(curl -fsSL "https://f-droid.org/api/v1/packages/$1" | jq -r .suggestedVersionCode)"
+    [ -n "$code" ] && [ "$code" != null ] || return 1
+    curl -fsSL -o "$2" "https://f-droid.org/repo/${1}_${code}.apk"
+}
+install_app() {   # install_app <package> <name> <apk>: download (already done) and add it
+    has_app "$1" && return 0
+    waydroid app install "$3" >/dev/null 2>&1 || true
+    for _ in $(seq 1 20); do has_app "$1" && return 0; sleep 2; done
+    return 1
+}
+add_stores() {   # add_stores nogoogle|google|both
+    local mode="$1" missing=()
+    mkdir -p "$APKS"
+    if ! has_app "$FDROID"; then
+        step "Adding F-Droid..."
+        { curl -fsSL -o "$APKS/F-Droid.apk" https://f-droid.org/F-Droid.apk &&
+          install_app "$FDROID" F-Droid "$APKS/F-Droid.apk"; } || missing+=(F-Droid)
+    fi
+    case "$mode" in
+        nogoogle|both)
+            if ! has_app "$AURORA"; then
+                step "Adding Aurora Store..."
+                { fdroid_apk "$AURORA" "$APKS/AuroraStore.apk" &&
+                  install_app "$AURORA" "Aurora Store" "$APKS/AuroraStore.apk"; } || missing+=("Aurora Store")
+            fi ;;
+        google)
+            if has_app "$AURORA"; then
+                step "Removing Aurora Store (you picked Google Play only)..."
+                waydroid app remove "$AURORA" >/dev/null 2>&1 || true
+            fi ;;
+    esac
+    if [ "$mode" != nogoogle ] && ! has_app "$PLAY"; then missing+=("Play Store"); fi
+    [ ${#missing[@]} -eq 0 ] || fail "$(IFS=,; echo "${missing[*]}" | sed 's/,/, /g') didn't install. Check your internet, then press Repair."
+}
+# Waydroid writes the launcher entries when Android starts. If an app is there but its
+# launcher entry isn't, start Android again so Waydroid writes them again.
+check_launchers() {
+    local mode="$1" pkg gone=0
+    local pkgs=("$FDROID")
+    case "$mode" in nogoogle) pkgs+=("$AURORA") ;; google) pkgs+=("$PLAY") ;; both) pkgs+=("$PLAY" "$AURORA") ;; esac
+    for pkg in "${pkgs[@]}"; do listed "$pkg" || gone=1; done
+    [ "$gone" = 1 ] || return 0
+    step "Adding the launcher entries again..."
+    stop_android
+    sleep 2
+    start_android || start_failed
+    for _ in $(seq 1 15); do
+        gone=0
+        for pkg in "${pkgs[@]}"; do listed "$pkg" || gone=1; done
+        [ "$gone" = 0 ] && return 0
+        sleep 2
+    done
+    fail "The apps are installed, but Waydroid didn't add them to the launcher. Copy the report and send it to us."
 }
 
-setup() {   # setup nogoogle|google
-  local mode="$1"
-  [ "$(status)" = "$mode" ] && { say "Already set up."; return 0; }
-  [ "$(status)" != none ] && pkexec "$0" --root-remove
-  echo "# Downloading Android (about 1 GB, a few minutes)..."
-  pkexec "$0" --root-init "$mode" || fail "Android couldn't be set up. Check your internet and try again."
-
-  echo "# Starting Android..."
-  start_session || fail "Android was installed but didn't start. Try opening an Android app from the launcher."
-
-  add_stores "$mode"
+repair() {
+    local mode img
+    mode="$(wanted)"
+    valid_mode "$mode" || fail "Android isn't set up yet. Pick an app store first."
+    mkdir -p "$STATE"
+    touch "$READY_FILE"   # this does the first-login step, so it never runs as well
+    img="$(image_for "$mode")"
+    if [ "$(image)" != "$img" ]; then
+        stop_android
+        if [ "$img" = google ]; then step "Downloading Android with Google Play (about 1 GB, a few minutes)..."
+        else step "Downloading Android (about 1 GB, a few minutes)..."; fi
+        as_root --root-init "$img" || fail "Android couldn't be downloaded. Check your internet, then press Repair."
+    fi
+    start_android || start_failed
+    add_stores "$mode"
+    check_launchers "$mode"
+    case "$mode" in
+        nogoogle) note "Ready. Open Aurora Store or F-Droid from the launcher." ;;
+        *) if [ -s "$REGISTERED_FILE" ]; then note "Ready. Open Play Store from the launcher."
+           else note "Ready. One step left for Google Play: register this computer."; fi ;;
+    esac
 }
-
-add_stores() {   # add_stores nogoogle|google: F-Droid, then Aurora Store or Google's registration
-  local mode="$1"
-  mkdir -p "$APKS"
-  echo "# Adding F-Droid..."
-  curl -fsSL -o "$APKS/F-Droid.apk" https://f-droid.org/F-Droid.apk && waydroid app install "$APKS/F-Droid.apk" || true
-  if [ "$mode" = nogoogle ]; then
-    echo "# Adding Aurora Store..."
-    fdroid_apk com.aurora.store "$APKS/AuroraStore.apk" && waydroid app install "$APKS/AuroraStore.apk" || true
-    say "Ready. Open Aurora Store from the launcher to get Play Store apps without a Google account."
-  else
-    google_register
-  fi
-}
-
-finish() {   # first login after the installer's choice: Android downloaded at first boot
-  local mode
-  mode="$(status)"
-  case "$mode" in nogoogle|google) ;; *) return 0 ;; esac
-  say "Android is downloaded. Starting it for the first time..."
-  start_session || { say "Android is installed. Open an Android app from the launcher to start it."; return 1; }
-  add_stores "$mode"
+setup() {   # setup nogoogle|google|both
+    mkdir -p "$STATE"
+    echo "$1" > "$STORES_FILE"
+    repair
 }
 
 google_register() {
-  local id
-  id="$(pkexec "$0" --root-android-id 2>/dev/null || true)"
-  if [ -z "$id" ]; then
-    zenity --info --title="$title" --width=560 --text="Google Play is installed. One step left: register this device with Google.\n\nRun <b>oni-android register</b> in a terminal in a minute, once Android has finished starting." || true
-    return 0
-  fi
-  printf '%s' "$id" | wl-copy
-  zenity --info --title="$title" --width=560 --text="Google Play needs one last step, on Google's own page:\n\n1. Your device ID <b>$id</b> is copied.\n2. Paste it on the page that opens and press Register.\n3. Wait a few minutes, then open Play Store and sign in." || true
-  xdg-open "https://www.google.com/android/uncertified" || true
+    [ "$(image)" = google ] || fail "Google Play isn't set up."
+    start_android || start_failed
+    step "Getting this computer's ID from Google Play Services..."
+    local id
+    id="$(as_root --root-android-id 2>/dev/null || true)"
+    [ -n "$id" ] || fail "Google Play Services aren't ready yet. Wait a minute, then press Register again."
+    mkdir -p "$STATE"
+    date +%F > "$REGISTERED_FILE"
+    if [ -n "$APP_MODE" ]; then
+        # The app copies it and opens Google's page (a background job can't hold the clipboard)
+        echo "ID: $id"
+        note "Paste the ID on Google's page and press Register. Wait a few minutes, then open Play Store."
+        return 0
+    fi
+    printf '%s' "$id" | wl-copy
+    /usr/libexec/oni-blue/launch xdg-open "$REGISTER_URL" || true
+    if [ -t 1 ]; then
+        echo "Your device ID $id is copied. Paste it on Google's page and press Register."
+        echo "Wait a few minutes, then open Play Store and sign in."
+    else
+        zenity --info --title="$title" --width=560 --text="Google Play needs one last step, on Google's own page:\n\n1. Your device ID <b>$id</b> is copied.\n2. Paste it on the page that opens and press Register.\n3. Wait a few minutes, then open Play Store and sign in." 2>/dev/null || true
+    fi
+}
+
+reset_play() {
+    [ "$(image)" = google ] || fail "Google Play isn't set up."
+    start_android || start_failed
+    step "Clearing the Play Store's data..."
+    as_root --root-clear "$PLAY" >/dev/null || fail "The Play Store couldn't be reset."
+    note "Play Store is reset. Open it again: the first start takes a minute."
+}
+
+finish() {   # first login after the installer's choice: Android downloaded at first boot
+    lock -w3600   # wait for a setup that's running in the app
+    [ -e "$READY_FILE" ] && return 0   # that setup did it
+    local mode
+    mode="$(wanted)"
+    [ "$(image)" != none ] || return 0
+    valid_mode "$mode" || return 0
+    notify-send --app-name="Oni Blue" -i waydroid "$title" "Android is downloaded. Starting it for the first time..." 2>/dev/null || true
+    if ! (APP_MODE=app; NO_NOTIFY=1; start_android && add_stores "$mode" && check_launchers "$mode") > "$LOG" 2>&1; then
+        notify-send --app-name="Oni Blue" -i waydroid -u critical "$title" \
+            "Android needs a hand. Open Android apps from the launcher and press Repair." 2>/dev/null || true
+        return 1
+    fi
+    if [ "$mode" = nogoogle ]; then
+        notify-send --app-name="Oni Blue" -i waydroid "$title" "Ready. Open Aurora Store or F-Droid from the launcher." 2>/dev/null || true
+    else
+        # One step left: the app shows it (register this computer with Google)
+        /usr/libexec/oni-blue/launch /usr/libexec/oni-blue/android-app || true
+    fi
 }
 
 remove() {
-  waydroid session stop >/dev/null 2>&1 || true
-  pkexec "$0" --root-remove
-  rm -rf "$HOME/.local/share/waydroid" "$APKS"
-  # Drop the per-app launchers Waydroid made
-  rm -f "$HOME"/.local/share/applications/waydroid.*.desktop
-  say "Android removed."
+    stop_android
+    as_root --root-remove
+    rm -rf "$HOME/.local/share/waydroid" "$APKS"
+    rm -f "$STORES_FILE" "$REGISTERED_FILE"
+    # Drop the per-app launchers Waydroid made
+    rm -f "$LAUNCHERS"/waydroid.*.desktop
+    note "Android is removed."
+}
+
+job() {   # job CMD...: run it as its own background unit, its output in $LOG
+    case "${1:-}" in setup|repair|start|stop|register|reset-play|remove) ;; *) echo "Not a job: ${1:-}" >&2; exit 1 ;; esac
+    mkdir -p "$STATE"
+    systemctl --user -q is-active "$JOB.service" 2>/dev/null && { echo "Another Android task is running." >&2; exit 1; }
+    systemctl --user reset-failed "$JOB.service" 2>/dev/null || true
+    printf '%s\n' "$*" > "$JOB_FILE"
+    : > "$LOG"
+    systemd-run --user --unit="$JOB" --collect --quiet \
+        -p StandardOutput="truncate:$LOG" -p StandardError=inherit \
+        --setenv=ONI_ANDROID_UI=app -- "$SELF" "$@"
+}
+
+report() {   # for a bug report: no names, IDs or addresses
+    echo "Oni Blue Android report, $(date '+%F %R')"
+    grep -E '^(VERSION|IMAGE_VERSION|OSTREE_VERSION)=' /etc/os-release 2>/dev/null || true
+    echo "Kernel: $(uname -r)   Waydroid: $(rpm -q waydroid 2>/dev/null || echo '?')"
+    echo "Graphics: $(for d in /sys/class/drm/renderD*/device/driver; do basename "$(readlink -f "$d")"; done 2>/dev/null | sort -u | tr '\n' ' ')"
+    echo
+    status_json
+    echo
+    echo "== waydroid status"
+    waydroid status 2>&1 | grep -vE 'IP address|Session user' || true
+    echo
+    echo "== first boot (oni-android-setup)"
+    systemctl show -p ActiveState,SubState,Result,NRestarts oni-android-setup.service 2>/dev/null || true
+    journalctl -u oni-android-setup.service -n 25 --no-pager -o short-monotonic 2>/dev/null | cut -c1-220 || true
+    echo
+    echo "== first login (oni-android-apps)"
+    systemctl --user show -p ActiveState,SubState,Result oni-android-apps.service 2>/dev/null || true
+    journalctl --user -u oni-android-apps.service -n 15 --no-pager -o short-monotonic 2>/dev/null | cut -c1-220 || true
+    echo
+    echo "== container"
+    systemctl show -p ActiveState,SubState,Result waydroid-container.service 2>/dev/null || true
+    journalctl -u waydroid-container.service -n 15 --no-pager -o short-monotonic 2>/dev/null | cut -c1-220 || true
+    echo
+    echo "== launcher entries"
+    ls "$LAUNCHERS" 2>/dev/null | grep '^waydroid\.' || echo "(none)"
+    echo
+    echo "== last task: $(cat "$JOB_FILE" 2>/dev/null || echo none)"
+    if [ -f "$LOG" ]; then
+        # The download's progress line is one long line of updates: keep its end
+        tr '\r' '\n' < "$LOG" | grep -v '^\[Downloading\]' | grep -v '^ID: ' | tail -40 | cut -c1-220
+    fi
 }
 
 case "${1:-}" in
-  --root-init)       root_init "$2" ;;
-  --root-firstboot)  root_firstboot ;;
-  --root-remove)     root_remove ;;
-  --root-android-id) root_android_id ;;
-  setup)
-    case "${2:-}" in nogoogle|google) ;; *) echo "Usage: oni-android setup nogoogle|google" >&2; exit 1 ;; esac
-    setup "$2" ;;
-  register) google_register ;;
-  finish)   finish ;;
-  remove)   remove ;;
-  status)   status ;;
-  *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    --root-init)       root_init "$2" ;;
+    --root-firstboot)  root_firstboot ;;
+    --root-start)      root_start ;;
+    --root-remove)     root_remove ;;
+    --root-android-id) root_android_id ;;
+    --root-clear)      root_clear "$2" ;;
+    status)   if [ "${2:-}" = --json ]; then status_json; else status; fi ;;
+    report)   report ;;
+    job)      shift; job "$@" ;;
+    finish)   finish ;;
+    setup|repair|start|stop|register|reset-play|remove)
+        trap on_exit EXIT
+        cmd="$1"
+        case "$cmd" in
+            setup)
+                valid_mode "${2:-}" || { echo "Usage: oni-android setup nogoogle|google|both" >&2; exit 1; }
+                lock; setup "$2" ;;
+            repair)     lock; repair ;;
+            start)      lock; start_android || start_failed; note "Android is running." ;;
+            stop)       stop_android; note "Android is stopped. It uses no memory now." ;;
+            register)   lock; google_register ;;
+            reset-play) lock; reset_play ;;
+            remove)     lock; remove ;;
+        esac ;;
+    *) sed -n '2,20p' "$SELF" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

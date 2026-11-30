@@ -225,6 +225,17 @@ PluginComponent {
 
         mask: Region {}
 
+        // Blur behind the pill, only while it shows and only when DMS's Background
+        // blur is on (DMS's own WindowBlur, the way its popups ask for it)
+        WindowBlur {
+            targetWindow: win
+            blurEnabled: root.open
+            surfaceColor: pill.color
+            blurX: pill.x; blurY: pill.y
+            blurWidth: pill.width; blurHeight: pill.height
+            blurRadius: pill.radius
+        }
+
         Item {
             id: stage
             anchors.fill: parent
@@ -250,7 +261,8 @@ PluginComponent {
                 Behavior on width { enabled: root.open; NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
 
                 radius: height / 2
-                color: Theme.withAlpha(Theme.surfaceContainer, 0.86)
+                // Glass like DMS's popups: its popup transparency, and its blur below
+                color: Theme.withAlpha(Theme.surfaceContainer, Theme.popupTransparency)
                 border.width: 1
                 border.color: Theme.withAlpha(Theme.outline, 0.28)
 

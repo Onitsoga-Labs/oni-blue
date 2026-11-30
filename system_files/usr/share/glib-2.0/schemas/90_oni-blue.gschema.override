@@ -1,0 +1,7 @@
+# Oni Blue system defaults for GTK apps and DMS. Your own setting (gsettings, DMS
+# Settings) always wins over these; they only change what "default" means.
+#
+# Bibata is Oni Blue's cursor. DMS Settings → Cursor's "System Default" reads this key,
+# so DMS shows and keeps Bibata, also when you only change the size.
+[org.gnome.desktop.interface]
+cursor-theme='Bibata-Modern-Classic'

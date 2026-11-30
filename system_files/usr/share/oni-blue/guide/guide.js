@@ -81,6 +81,7 @@
     ['System', 'Super+P', 'Display mode (next profile)'],
     ['System', 'Super+W', 'Wallpaper picker', 'Change the wallpaper'],
     ['System', 'Super+Y', 'Wallpaper picker'],
+    ['System', 'Super+Shift+W', 'Next wallpaper (random)', 'Switch to another wallpaper'],
     ['System', 'Super+/', 'Show every keyboard shortcut', 'Show every keyboard shortcut'],
     ['System', 'Ctrl+Shift+Esc', 'Task manager (system monitor)', 'Open the task manager'],
     ['System', 'Ctrl+Alt+Del', 'Lock, log out or power'],
@@ -507,7 +508,7 @@
         w.floating = true;
         floats = (floats + 1) % 4;
         w.frect = { x: 22 + floats * 4, y: 20 + floats * 4, w: 50, h: 54 };
-        say('<b>Floating.</b> Drag it around by its title bar. Click <b>▢</b> again, or press ' + comboHTML('Super+Shift+F') + ', to tile it.');
+        say('<b>Floating.</b> Drag it around by its title bar. Press ' + comboHTML('Super+Shift+F') + ' again to tile it.');
       }
       if (maxed === focus) maxed = null;
       render();
@@ -552,12 +553,11 @@
     }
     function closeLauncher() { launcher.classList.remove('open'); }
 
-    // Oni Blue's title bar buttons (hyprbars): float, maximize, then close at the far
-    // right. Their glyphs show while the pointer is on the bar.
+    // Oni Blue's title bar buttons (hyprbars): maximize, then close at the far right.
+    // Their glyphs show while the pointer is on the bar.
     function addBarButtons(e, id) {
-      var b = el('span', 'tbtns', '<button type="button" class="tbtn flt" tabindex="-1" aria-label="Float or tile">▢</button><button type="button" class="tbtn max" tabindex="-1" aria-label="Maximize">+</button><button type="button" class="tbtn cls" tabindex="-1" aria-label="Close">×</button>');
+      var b = el('span', 'tbtns', '<button type="button" class="tbtn max" tabindex="-1" aria-label="Maximize">+</button><button type="button" class="tbtn cls" tabindex="-1" aria-label="Close">×</button>');
       $('.wtitle', e).appendChild(b);
-      $('.flt', b).addEventListener('click', function (ev) { ev.stopPropagation(); focus = id; float(); });
       $('.max', b).addEventListener('click', function (ev) { ev.stopPropagation(); focus = id; maximize(maxed !== id); });
       // A plain close, as on your desktop (only Super+Q makes terminals ask first)
       $('.cls', b).addEventListener('click', function (ev) { ev.stopPropagation(); focus = id; close(id, true); });
@@ -834,7 +834,7 @@
     ['Hyprland uses its Lua config', '`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.'],
     ['The session runs under uwsm', 'Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.'],
     ['The shell is fish', 'With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.'],
-    ['Two terminals', 'Ghostty ({Super+T}) is the main one, and kitty is the backup.'],
+    ['The terminal is Ghostty', '{Super+T} opens it. The GNOME session has GNOME\'s own terminal.'],
     ['GNOME is a full second session', 'Pick it at the login screen. It has its own settings and doesn\'t share Hyprland\'s shortcuts.']
   ];
   // The demo terminal explains commands. It never pretends to run them.
@@ -860,7 +860,7 @@
     [/^micro\b/, ['# The default editor.']],
     [/^bash\b/, ['# Still there. Terminals start fish, and bash stays the login shell.']],
     [/^ghostty\b/, ['# The main terminal. ' + 'Super+T opens it.']],
-    [/^kitty\b/, ['# The backup terminal.']],
+    [/^kitty\b/, ['# Not installed. Ghostty is the terminal: Super+T opens it.']],
     [/^(sudo|su)\b/, ['# The system files are read-only, so most sudo habits don\'t apply.', '# Type help for the commands this demo knows.']]
   ];
   var FROM = (function () {
@@ -946,7 +946,7 @@
       { name: 'Helium', own: true, asks: false, def: 'auto', body: 'lines',
         say: { auto: 'Helium draws its own bar, with tabs and buttons. Auto adds nothing.', on: 'Forced On, it gets a second bar on top of its own. That\'s why Auto is the default.', off: 'Off looks the same as Auto here, because Helium brings its own bar.' } },
       { name: 'Ghostty', own: false, asks: false, def: 'on', body: 'term',
-        say: { auto: 'Ghostty draws no bar and doesn\'t ask for one, so Auto would give it none.', on: 'Ghostty ships set to On, so it gets the slim bar with float, maximize and close.', off: 'No bar at all. Close it with Super+Q.' } },
+        say: { auto: 'Ghostty draws no bar and doesn\'t ask for one, so Auto would give it none.', on: 'Ghostty ships set to On, so it gets the slim bar with maximize and close.', off: 'No bar at all. Close it with Super+Q.' } },
       { name: 'Helium\'s profile picker', own: false, asks: true, def: 'auto', body: 'grid',
         say: { auto: 'This small window draws no bar of its own and asks for one, so Auto gives it ours.', on: 'On: the same slim bar, always.', off: 'Off: no bar, even though it asked.' } }
     ];
@@ -1052,7 +1052,7 @@
       bt.addEventListener('click', function () {
         var solid = bt.dataset.glass === 'solid';
         desk.classList.toggle('solid', solid);
-        $('#cglasslbl').textContent = solid ? 'Solid' : 'Frosted';
+        $('#cglasslbl').textContent = solid ? 'Solid' : 'See-through';
         $$('#cglass button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === bt)); });
       });
     });
@@ -1346,12 +1346,14 @@
       { n: 'Text Editor', fh: 1, t: 'Notes and plain text files.' },
       { n: 'Calculator', fh: 1, t: 'Sums, plus a scientific mode and unit conversion.' },
       { n: 'Image Viewer', fh: 1, t: 'Opens photos and pictures.' },
+      { n: 'Camera', fh: 1, t: 'Takes photos and videos with your webcam.' },
       { n: 'Celluloid', fh: 1, t: 'Plays videos and music. It opens nearly any format.' },
       { n: 'File Roller', fh: 1, t: 'Opens and makes archives: zip, 7z, tar, and opens rar too.' },
+      { n: 'Akizip', fh: 1, t: 'A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.' },
       { n: 'PDF Viewer', t: 'Reads PDFs: search, zoom, print and fill in forms. Oni Blue\'s own.' },
       { n: 'ArtCraft launcher', src: 'If you added it', t: 'Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: ujust artcraft on|off.' },
       { n: 'KeePassXC', t: 'A password manager. Your passwords stay in one locked file on this computer.' },
-      { n: 'Ghostty', t: 'The terminal, for typed commands. kitty is there too.' }
+      { n: 'Ghostty', t: 'The terminal, for typed commands.' }
     ] },
     { g: 'Disks and storage', apps: [
       { n: 'Disk Usage Analyzer', fh: 1, t: 'A picture of what fills your disk.' },
@@ -1782,7 +1784,8 @@
 
     // Plugin cards
     var PL = [
-      ['Window transparency', 'Frosted or solid windows, from a button in the bar.', 'glass'],
+      ['Window transparency', 'Solid windows, or see-through at your DMS Window opacity, from a button in the bar.', 'glass'],
+      ['Light or dark', 'Switches DMS between light and dark mode, from a button in the bar.', 'light'],
       ['Title bars', 'Auto per window, with On or Off per app. See the title bar chapter.', 'bars'],
       ['Wisp', 'Says what\'s opening when you press a shortcut. Oni Blue\'s own.', 'wisp'],
       ['Color picker', 'Pick any color on the screen with {Super+Shift+C}, like PowerToys.', 'color'],
@@ -1796,6 +1799,7 @@
         var c = el('article', 'plug');
         var pv = '';
         if (x[2] === 'glass') pv = '<span class="blob"></span><span class="blob"></span><button type="button" class="glasswin" aria-label="Switch between frosted and solid"></button>';
+        else if (x[2] === 'light') pv = '<span class="ups"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Next to the weather</span>';
         else if (x[2] === 'bars') pv = '<a class="ctl" href="#titlebars">See title bars →</a>';
         else if (x[2] === 'wisp') pv = '<span class="wisp show" style="transform:scale(.85)"><span class="wdot"></span><span class="wtxt">Opening Files</span></span>';
         else if (x[2] === 'color') pv = '<span class="sws"><button type="button" style="background:#4F8DF5" data-hex="#4F8DF5" aria-label="Pick #4F8DF5"></button><button type="button" style="background:#F3ECE0" data-hex="#F3ECE0" aria-label="Pick #F3ECE0"></button><button type="button" style="background:#2B5FD0" data-hex="#2B5FD0" aria-label="Pick #2B5FD0"></button></span><span class="hex" aria-live="polite">#4F8DF5</span>';

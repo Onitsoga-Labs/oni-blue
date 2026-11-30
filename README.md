@@ -72,7 +72,7 @@ Every decision in this project is checked against nine principles:
    uses memory while you're using it.
 7. **Modern.** Current tech, not legacy: Wayland, the latest Fedora, today's best
    tools. Apps that stop being maintained get replaced.
-8. **Beautiful.** It looks good from the first boot: frosted glass, one theme across every
+8. **Beautiful.** It looks good from the first boot: a frosted-glass bar, one theme across every
    app, and our own wallpapers and fonts. Details matter.
 9. **Calm.** Quiet by default. Few pop-ups, no nagging and no clutter. It asks once, only
    when it must, then gets out of your way.
@@ -90,8 +90,8 @@ Two editions, built from this one repo. Same desktop, same safety, same updates.
 
 **Both editions** include the everyday essentials: archive tools (zip, 7z, rar), USB
 writer, image viewer, video player, text editor, calculator, disk tools, task manager,
-a password manager, a PDF reader (our own) and the app stores. The Flathub ones come on
-the installer USB stick, so they're there at first start, even offline, and update by
+a password manager, a PDF reader (our own) and the app stores. The Flathub ones come
+with the installer, so they're there at first start, even offline, and update by
 themselves. ArtCraft's office, media and design apps are an option in the installer. Steam and the rest are one click away in Bazaar. Tailscale is an add-on
 (`ujust install-tailscale`).
 
@@ -109,7 +109,7 @@ DX is built *on top of* Oni Blue, so everything in the base edition is always in
 <td width="33%" valign="top">
 
 ### 🎨 Beautiful
-A tiling desktop with frosted glass, colors that follow your wallpaper, and our own
+A tiling desktop with a frosted-glass bar, colors that follow your wallpaper, and our own
 wallpapers, fonts and comet logo. Hyprland and DMS: bar, launcher, notifications,
 control center and lock screen. Press a shortcut and a small glowing *Wisp* tells you
 what's opening, so a slow app never feels like a missed key. Touchpad swipes work like
@@ -171,12 +171,15 @@ link opens where it belongs, and the rest of your life stays out of the way.
 
 - **Every browser, every profile.** Helium, Chrome, Brave, Chromium, Edge, Vivaldi,
   Firefox, LibreWolf, Zen. Native or Flatpak. Found automatically.
-- **Your web apps too.** Each profile's installed web apps sit under its card.
+- **Your web apps too.** Each profile's installed web apps sit under its card. In the
+  app launcher they say which profile they open, like "Gmail · Work", so the two Gmails
+  don't look the same.
 - **Remembers when you want it to.** Press `R` and that site always opens in that
   profile. Press `Shift` with a number for a private window.
 - **`Super+B` any time** to open a profile without a link.
-- **Always in charge.** If a browser makes itself the default, links come back to the
-  picker. Want no question at all? Picker settings → **Never ask**.
+- **Your call.** The picker starts as the default browser. Pick another in DMS Settings →
+  Default apps and it stays, or turn on **Keep the picker as the default browser** so no
+  browser can take over. Want no question at all? Picker settings → **Never ask**.
 
 It's built for keeping things apart, on screen and in your head.
 
@@ -531,7 +534,7 @@ read-only copy of the board we work from, with every card and question.
 - [x] Pick your browser and join Wi-Fi in the installer
 - [x] Boot test before publishing, `:testing` and `:stable` channels
 - [x] Own identity: name, logo, wordmark, splash and wallpapers
-- [x] Android apps, set up on request: the installer asks, or `ujust setup-android`
+- [x] Android apps, set up on request: the installer asks, or the Android apps app (`ujust setup-android`), which also repairs it
 - [ ] Image signing
 - [ ] Offline installer ISO, with install time measured
 - [ ] Unlock the disk with the TPM chip plus a short PIN, offered in the installer
@@ -582,7 +585,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 #### 🪟 Desktop
 | | |
 |---|---|
-| [Hyprland](https://hyprland.org/) | The window manager, packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/). Title bars: hyprbars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins), which we build with two small patches |
+| [Hyprland](https://hyprland.org/) | The window manager, packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/). Title bars: hyprbars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins), which we build with four small patches |
 | [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
 | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |
 | [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What DMS and our browser picker are built with, and wallpaper colors |
@@ -599,10 +602,11 @@ Hyprland desktop on an image-based system that's much harder to break.
 |---|---|
 | [Helium](https://helium.computer/) ([source](https://github.com/imputnet/helium)) | Oni Blue's pick of browser, by imput |
 | [Firefox](https://www.mozilla.org/firefox/), [Google Chrome](https://www.google.com/chrome/), [Chromium](https://www.chromium.org/), [Brave](https://brave.com/), [Zen](https://zen-browser.app/), [LibreWolf](https://librewolf.net/), [Vivaldi](https://vivaldi.com/), [Microsoft Edge](https://www.microsoft.com/edge), [Thorium](https://github.com/Alex313031/thorium) (Linux builds by [gz83](https://github.com/gz83/thorium)) and [Tor Browser](https://www.torproject.org/) | Browsers the installer offers; they download from [Flathub](https://flathub.org/) at first boot (Thorium from its GitHub releases) |
-| [Ghostty](https://ghostty.org/) and [kitty](https://sw.kovidgoyal.net/kitty/) | Terminals. Cursor trail from [ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders) by Sahaj Bhatt |
+| [Ghostty](https://ghostty.org/) | The terminal. Cursor trail from [ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders) by Sahaj Bhatt |
+| [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec) | Opens your default terminal for apps that need one, by Vladimir Kudrya (Fedora package) |
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/) | The shell and its tools |
 | [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
-| [Celluloid](https://celluloid-player.github.io/), GNOME's [Image Viewer](https://apps.gnome.org/Loupe/), [Text Editor](https://apps.gnome.org/TextEditor/), [Calculator](https://apps.gnome.org/Calculator/), [File Roller](https://gitlab.gnome.org/GNOME/file-roller) and [Disk Usage Analyzer](https://apps.gnome.org/Baobab/), [Impression](https://gitlab.com/adhami3310/Impression), [Flatseal](https://github.com/tchx84/Flatseal), [Warehouse](https://github.com/flattool/warehouse), all from [Flathub](https://flathub.org/) | Everyday apps. The installer stick carries them, with their GNOME and Freedesktop runtimes |
+| [Celluloid](https://celluloid-player.github.io/), GNOME's [Image Viewer](https://apps.gnome.org/Loupe/), [Text Editor](https://apps.gnome.org/TextEditor/), [Calculator](https://apps.gnome.org/Calculator/), [Camera](https://apps.gnome.org/Snapshot/), [File Roller](https://gitlab.gnome.org/GNOME/file-roller) and [Disk Usage Analyzer](https://apps.gnome.org/Baobab/), [Akizip](https://github.com/AkiZip/AkiZip), [Impression](https://gitlab.com/adhami3310/Impression), [Flatseal](https://github.com/tchx84/Flatseal), [Warehouse](https://github.com/flattool/warehouse), all from [Flathub](https://flathub.org/) | Everyday apps. The installer stick carries them, with their GNOME and Freedesktop runtimes |
 | [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, inside WebKitGTK | PDF Viewer, Oni Blue's own PDF reader |
 | [ArtCraft](https://getartcraft.com/) ([launcher source](https://github.com/storytold/craft-launcher)) by the ArtCraft team | The office, media and design apps you can add in the installer |
 | [Waydroid](https://waydro.id/), with [F-Droid](https://f-droid.org/) and [Aurora Store](https://gitlab.com/AuroraOSS/AuroraStore) | Android apps, and the app stores it adds when you pick Android without Google |
@@ -619,6 +623,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Google Sans Flex and DM Serif Display](https://github.com/google/fonts) | DMS's default fonts, from Google Fonts |
 | [Bibata cursors](https://github.com/ful1e5/Bibata_Cursor) | The mouse cursor, by Abdulkaiz Khatri |
 | [Material Symbols](https://fonts.google.com/icons) | Icons across DMS and our tools |
+| [Phosphor Icons](https://github.com/phosphor-icons/web) | The bold glyphs on the title bar buttons, by Helena Zhang and Tobias Fried (MIT) |
 
 </td>
 </tr>

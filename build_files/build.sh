@@ -37,6 +37,17 @@ curl -fsSL -o /usr/share/licenses/oni-blue-fonts/GoogleSansFlex-OFL.txt "$GF/goo
 curl -fsSL -o /usr/share/licenses/oni-blue-fonts/DMSerifDisplay-OFL.txt "$GF/dmserifdisplay/OFL.txt"
 fc-cache -f "$FD"
 
+# --- Phosphor icons, Bold (MIT, phosphor-icons/web): the title bar buttons' glyphs
+# (hyprbars, build-hyprbars.sh patch 3). Pinned to a tag and checked, so a glyph never
+# moves under us. The font's license sits next to it.
+PH_VER=2.1.2
+PH=https://raw.githubusercontent.com/phosphor-icons/web/v$PH_VER
+mkdir -p /usr/share/fonts/phosphor
+curl -fsSL -o /usr/share/fonts/phosphor/Phosphor-Bold.ttf "$PH/src/bold/Phosphor-Bold.ttf"
+echo "10a0a1cb4f8156a420f9f84cf34c4e9871e58ed2ddea1f6a8079ad07243a7fb2  /usr/share/fonts/phosphor/Phosphor-Bold.ttf" | sha256sum -c -
+curl -fsSL -o /usr/share/fonts/phosphor/LICENSE "$PH/LICENSE"
+fc-cache -f /usr/share/fonts/phosphor
+
 # --- Starship prompt (official signed release; Fedora doesn't package it) ---
 SS_ARCH="$(uname -m)-unknown-linux-musl"
 SS_URL="https://github.com/starship/starship/releases/latest/download/starship-${SS_ARCH}.tar.gz"
@@ -173,7 +184,10 @@ chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-stat
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
-chmod 0755 /usr/bin/oni-android
+chmod 0755 /usr/bin/oni-android /usr/libexec/oni-blue/android-app
+chmod 0755 /usr/libexec/oni-blue/wallpaper-any
+systemctl --global enable oni-wallpaper-any.path  # a picture put in Wallpapers/Any shows in dark and light mode
+test -f /usr/lib/systemd/user/oni-wallpaper-any.service
 systemctl disable waydroid-container.service 2>/dev/null || true   # off until Android is chosen
 systemctl enable oni-android-setup.service       # first boot: Android, only if the installer's Android screen asked
 systemctl --global enable oni-android-apps.path  # then, in that session: start it, add the app stores (once)
@@ -256,9 +270,16 @@ chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
 
 # --- Smoke checks: fail the build if a key piece is missing -------------
 for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gnome-shell-extension-appindicator \
-         dux-files kitty lm_sensors nethogs 7zip unar qdirstat gnome-disk-utility nut-client nut \
+         dux-files lm_sensors nethogs 7zip unar qdirstat gnome-disk-utility nut-client nut \
          hyprpicker zenity fuse-libs adw-gtk3-theme fira-code-fonts; do rpm -q "$p"; done
-for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code'; do test -n "$(fc-list "$f")"; done
+# One terminal: Ghostty. kitty was dropped (2026-11-29); nothing needs it.
+( ! rpm -q kitty >/dev/null 2>&1 ) || { echo "FAIL: kitty is installed again" >&2; exit 1; }
+test ! -e /etc/skel/.config/kitty
+# By family name: a pattern like "Phosphor-Bold" would read "-Bold" as a size, and
+# fc-list prints the name escaped (Phosphor\-Bold), so the backslashes go first
+for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code' 'Phosphor-Bold'; do
+  fc-list : family | tr ',' '\n' | tr -d '\\' | grep -qxF "$f" || { echo "FAIL: font $f missing" >&2; exit 1; }
+done
 command -v nut-scanner upsc starship micro
 test -f /usr/lib64/qt6/plugins/imageformats/libqwebp.so   # .webp wallpapers (qt6-qtimageformats)
 # Off by default: Fedora's countme ping, systemd-homed. Homebrew's analytics switch
@@ -275,6 +296,11 @@ grep -qx 'enabled=false' /tmp/nm-connectivity.conf
 test -f /usr/share/fish/vendor_conf.d/oni-blue.fish
 # A bare --icons makes eza read the next word as its value, so `ls folder` fails
 ( ! grep -nE -- "--icons( |')" /usr/share/fish/vendor_conf.d/oni-blue.fish )
+# cd goes through zoxide; it broke once (fish 4 has no cd.fish file). It must still move.
+mkdir -p /tmp/fishcheck
+fish_cd=$(HOME=/tmp/fishcheck fish -i -c 'cd /usr; pwd' 2>&1 | tail -1)
+[ "$fish_cd" = /usr ] || { echo "FAIL: cd in fish ended in '$fish_cd'" >&2; exit 1; }
+rm -rf /tmp/fishcheck
 # Boot menu: theme (rendered in the icons stage), installed systems' menu rules
 test -f /usr/share/oni-blue/grub/theme.txt -a -f /usr/share/oni-blue/grub/theme.cfg -a -f /usr/share/oni-blue/grub/menu.cfg
 test -f /usr/lib/bootupd/grub2-static/configs.d/05_oni-blue.cfg
@@ -317,6 +343,10 @@ rpm -q waydroid
 test -x /usr/bin/oni-android || { echo "FAIL: oni-android not executable"; exit 1; }
 bash -n /usr/bin/oni-android
 test -f /usr/lib/systemd/system/oni-android-setup.service && test -f /usr/lib/systemd/user/oni-android-apps.path && test -f /usr/lib/systemd/user/oni-android-apps.service
+# The Android apps window: its launcher entry, its opener and its QML
+test -x /usr/libexec/oni-blue/android-app && test -f /usr/share/oni-blue/android/shell.qml
+desktop-file-validate /usr/share/applications/oni-blue-android.desktop
+grep -q 'oni-android-app' /usr/share/oni-blue/hypr/rules.lua
 grep -q '^setup-android' /usr/share/oni-blue/just/oni-blue.just   # the docs name it
 wd_state="$(systemctl is-enabled waydroid-container.service 2>/dev/null || true)"
 echo "waydroid-container: ${wd_state:-unknown}"
@@ -395,6 +425,31 @@ test ! -e /etc/skel/.config/dms/plugins
 # (/usr/share/dms/cli-policy.json; `ujust dms-plugins on` writes /etc/dms/ to allow them).
 test -f /etc/xdg/quickshell/dms-plugins/titleBars/plugin.json
 test -f /etc/xdg/quickshell/dms-plugins/windowTransparency/plugin.json
+# Window opacity and blur are DMS's (Settings → Hyprland, Theme → Surfaces). Ours must
+# not set them, or DMS's slider stops working (owner, 2026-11-29). The bar button only
+# sets DMS's own key; docs/MAINTAINING.md → "Frosted glass (handed to DMS)".
+( ! grep -Eq 'active_opacity|inactive_opacity|blur *= *\{' /usr/share/oni-blue/hypr/general.lua )
+[ -z "$(grep -E 'opacity *=|opaque *=|no_blur|blur *= *true' /usr/share/oni-blue/hypr/rules.lua | grep -v 'namespace = "rofi"' || true)" ]
+( ! grep -q 'toggle-window-opacity\|hyprctl' /etc/xdg/quickshell/dms-plugins/windowTransparency/WindowTransparencyWidget.qml )
+test ! -e /usr/bin/toggle-window-opacity
+# Light or dark button: in the bar right after weather, before window transparency
+test -f /etc/xdg/quickshell/dms-plugins/oniLightDark/plugin.json
+jq -e '.oniLightDark.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
+jq -e '[.barConfigs[0].centerWidgets[] | if type == "object" then .id else . end]
+       | (index("weather") + 1) == index("oniLightDark") and (index("oniLightDark") + 1) == index("windowTransparency")' \
+   /etc/skel/.config/dms/settings.json >/dev/null
+# Resize on any window edge: DMS's own setting (its layout.lua would undo ours)
+jq -e '.hyprlandResizeOnBorder == true' /etc/skel/.config/dms/settings.json >/dev/null
+# Updates never rewrite DMS settings (owner, 2026-11-29). DMS's files are seeded once
+# from /etc/skel; the installer sets the new account's choices once. On the system,
+# only these may name DMS's settings files: oni-setup-ups (writes, only when the user
+# runs it) and self-test (reads). A new one must be added here on purpose. Only our
+# own files count: one a package owns (DMS's own /usr/bin/dms) is skipped.
+dms_touch=$(grep -rlE 'dms/(settings|plugin_settings|session)\.json' /usr/bin /usr/libexec/oni-blue \
+    /usr/lib/systemd /etc/profile.d /etc/xdg/autostart /usr/share/oni-blue/just 2>/dev/null \
+    | while read -r f; do rpm -qf "$f" >/dev/null 2>&1 || echo "$f"; done | sort | tr '\n' ' ')
+[ "$dms_touch" = "/usr/bin/oni-setup-ups /usr/libexec/oni-blue/self-test " ] \
+    || { echo "FAIL: unexpected file names DMS's settings files: $dms_touch" >&2; exit 1; }
 jq -e '.disable_user_plugins == true and .disable_registries == true' /usr/share/dms/cli-policy.json >/dev/null
 test ! -e /etc/dms/cli-policy.json   # the user's override; never shipped
 # Emoji picker: plugin, its data, typing, and the Super+. bind
@@ -410,7 +465,7 @@ jq -e '.oniGestures.enabled == true' /etc/skel/.config/dms/plugin_settings.json 
 grep -q 'swipe3up = "overview"' /usr/share/oni-blue/hypr/gestures.lua
 grep -q 'oni-blue/hypr/gestures.lua' /usr/share/oni-blue/hypr/general.lua
 ( ! grep -q '^hl.gesture' /etc/skel/.config/hypr/dms/binds.lua )
-jq -e '.touchpadNaturalScroll == true and .touchpadClickMethod == "clickfinger"' /etc/skel/.config/dms/settings.json >/dev/null
+jq -e '.touchpadNaturalScroll == false and .touchpadClickMethod == "clickfinger"' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.launcherStyle == "full"' /etc/skel/.config/dms/settings.json >/dev/null
 # Frosted glass on the bar and DMS panels (owner, 2026-11-29); the screen frame stays off
 jq -e '.blurEnabled == true and .frameEnabled == false' /etc/skel/.config/dms/settings.json >/dev/null
@@ -422,10 +477,23 @@ grep -q __oni_wisp /usr/share/oni-blue/hypr/general.lua
 test -f /etc/xdg/quickshell/dms-plugins/oniColorPicker/plugin.json
 jq -e .oniColorPicker.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
 grep -q 'oni-color-picker pick' /etc/skel/.config/hypr/dms/binds.lua
+# Web apps: labeled by browser and profile in the launcher (oniWebApps), on for new
+# accounts. It reads the browser picker's scan, so that flag must be there.
+test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/plugin.json
+test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/OniWebApps.qml
+test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/OniWebAppsSettings.qml
+jq -e .oniWebApps.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
+grep -q -- '--web-apps-json' /usr/libexec/oni-blue/browser-picker
 # Default apps under Hyprland: images open in Loupe, not the browser
 grep -q "^image/png=org.gnome.Loupe.desktop" /usr/share/applications/hyprland-mimeapps.list
 # PDFs: Oni Blue's own PDF Viewer (WebKitGTK with PDF.js), not the browser
 grep -qx "application/pdf=com.onitsoga.OniBlue.PdfViewer.desktop" /usr/share/applications/hyprland-mimeapps.list
+grep -qx "application/vnd.openxmlformats-officedocument.wordprocessingml.document=org.gnome.FileRoller.desktop" /usr/share/applications/hyprland-mimeapps.list
+# Default terminal: DMS Settings → Default apps reads ~/.config/xdg-terminals.list
+rpm -q xdg-terminal-exec
+grep -qx "com.mitchellh.ghostty.desktop" /etc/skel/.config/xdg-terminals.list
+grep -qx "com.mitchellh.ghostty.desktop" /etc/xdg/xdg-terminals.list
+test -f /usr/share/applications/com.mitchellh.ghostty.desktop
 test -f /usr/share/applications/com.onitsoga.OniBlue.PdfViewer.desktop
 /usr/libexec/oni-blue/pdf-viewer --check
 # Installs and updates from ArtCraft's OCI source need a session bus of their own
@@ -478,6 +546,10 @@ rpm -q power-profiles-daemon && ! rpm -q tuned
 test -f /etc/xdg/menus/hyprland-applications.menu
 test -L /etc/systemd/user/graphical-session.target.wants/dms.service
 test -d /usr/share/icons/Bibata-Modern-Classic
+# Bibata is the system cursor default (DMS's "System Default" reads this key)
+glib-compile-schemas /usr/share/glib-2.0/schemas 2>&1 | grep -v "are deprecated" || true
+[ "$(gsettings get org.gnome.desktop.interface cursor-theme 2>/dev/null)" = "'Bibata-Modern-Classic'" ] \
+  || { echo "FAIL: cursor-theme default is not Bibata" >&2; exit 1; }
 test -s /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl
 test -s /usr/share/oni-blue/starship.toml
 test -x /usr/libexec/oni-blue/browser-picker; test -s /usr/share/oni-blue/browser-picker/shell.qml

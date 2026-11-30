@@ -2,9 +2,10 @@
 
 shell_app_class = shell_app_class or "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
 
--- Every window is frosted glass (see-through + blur), terminals too, switched by the
--- Window transparency button in DMS. Fullscreen windows (games, video) are always
--- solid (decoration.fullscreen_opacity = 1.0).
+-- Window opacity and blur are DMS's (Settings → Hyprland → Window opacity, and
+-- Theme → Surfaces → Background blur). No rule here changes a window's opacity or
+-- blur, so DMS's settings always take effect. The old frosted-glass rules are in
+-- docs/MAINTAINING.md → "Frosted glass (handed to DMS)".
 
 -- Windows games and apps (Proton, Wine): tiled
 for _, class in ipairs({ "^(.*\\.exe.*)$", "^(wine.*)$", "^(explorer\\.exe.*)$" }) do
@@ -15,41 +16,17 @@ end
 -- Fullscreen (F or double-click) still works.
 hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid)$" }, suppress_event = "maximize" })
 
+-- The Android apps window (Quickshell) floats in the middle, like a settings window
+hl.window_rule({ name = "oni-android-app", match = { title = "^(Android apps)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
+
 -- Browser web apps tile like normal windows
 hl.window_rule({ match = { class = "^(chrome-.*)$" }, tile = true })
-
--- DMS windows (Settings, etc.) keep their own glass, never the global opacity
-hl.window_rule({ match = { class = shell_app_class }, opacity = "1.0 override 1.0 override" })
-
--- Menus stay solid so their text is readable
-hl.window_rule({ match = { class = "^(popover|popup|dropdown-menu)$" }, opaque = true })
-hl.window_rule({ match = { title = "^(Context Menu)$" }, opaque = true })
-
--- Browser picker (Quickshell): Hyprland frosts its see-through panel; the clear
--- area around it (alpha 0) stays unblurred
-hl.layer_rule({ match = { namespace = "oni-browser-picker" }, blur = true, ignore_alpha = 0.3 })
 
 -- Rofi dialogs (quit confirm): frosted
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.05 })
 
--- Wisp (shortcut feedback, a DMS plugin): frost the pill only, and no Hyprland
--- fade on top of its own animation
-hl.layer_rule({ match = { namespace = "oni-wisp" }, blur = true, ignore_alpha = 0.5, no_anim = true })
-hl.layer_rule({ match = { namespace = "oni-color-picker" }, blur = true, ignore_alpha = 0.5, no_anim = true })
-
--- Glass mode, switched by the Window transparency button in the DMS bar:
--- frosted (default: every window, terminals too) or solid. The DMS bar keeps its own
--- glass either way (it's a layer, not a window). The choice survives a Hyprland reload.
-local _opacity_stamp = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/window-opacity-mode"
-local _solid = false
-do
-    local f = io.open(_opacity_stamp, "r")
-    if f then _solid = (f:read("*l") == "solid"); f:close() end
-end
-session_solid_windows = hl.window_rule({
-    name = "session-solid-windows",
-    match = { class = "negative:" .. shell_app_class },
-    opacity = "1.0 override 1.0 override",
-    no_blur = true
-})
-session_solid_windows:set_enabled(_solid)
+-- Wisp and the color picker (DMS plugins) and the browser picker ask for their own
+-- blur, the way DMS's popups do, and only when DMS's Background blur is on. Here:
+-- no Hyprland fade on top of their own animation.
+hl.layer_rule({ match = { namespace = "oni-wisp" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "oni-color-picker" }, no_anim = true })

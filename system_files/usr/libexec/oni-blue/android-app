@@ -1,0 +1,4 @@
+#!/bin/sh
+# Open the Android apps window (/usr/share/oni-blue/android/shell.qml): set up Android,
+# pick its app stores, see every step and repair it. One window at a time.
+exec qs -n -p /usr/share/oni-blue/android/shell.qml

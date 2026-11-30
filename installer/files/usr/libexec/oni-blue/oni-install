@@ -10,6 +10,8 @@
 #   oni-install status                 the start step's state: running / done / failed
 #   oni-install wifi < wifi.json       join a Wi-Fi network in the live session:
 #                                      {"ssid","password"} (password "" for an open one)
+#   oni-install unplug-watch           after the install: restart once the stick is out
+#                                      (prints STICK <disk> usb|other, or STICK none)
 #
 # account.json: {"username","fullname","password","hostname","timezone","keymap",
 #   "weather","weathercity","walls","countme","brewanalytics","netcheck",
@@ -79,7 +81,7 @@ cmd_start() {
     local disk="$1" encrypt=0
     [ "${2:-}" = --encrypt ] && encrypt=1
     [ -b "$disk" ] || die "$disk isn't a disk."
-    [ "$(basename "$disk")" != "$(live_disk)" ] || die "That's the USB stick Oni Blue is running from."
+    [ "$(basename "$disk")" != "$(live_disk)" ] || die "That's the drive Oni Blue is running from."
 
     logto
     echo running > "$RUN/state"
@@ -133,12 +135,19 @@ EOF
     mkdir -p "$TARGET"
     mount "$rootdev" "$TARGET"
     mkdir -p "$TARGET/boot"; mount "$boot" "$TARGET/boot"
-    mkdir -p "$TARGET/boot/efi"; mount "$esp" "$TARGET/boot/efi"
+    mkdir -p "$TARGET/boot/efi"
+    # Label the ESP's mount point on /boot now, while nothing covers it: afterwards the
+    # ESP sits on top and no relabel reaches it, so it stayed unlabeled_t and
+    # systemd-logind was denied a look at it (AVC getattr) at every start.
+    chcon system_u:object_r:boot_t:s0 "$TARGET/boot/efi" \
+        && echo "selinux: /boot/efi mount point labeled boot_t" >> "$LOG" \
+        || echo "selinux: couldn't label /boot/efi (SELinux off in the live system?)" >> "$LOG"
+    mount "$esp" "$TARGET/boot/efi"
 
     step copy "Copying Oni Blue to the disk"
     local start=$SECONDS total
     total="$(podman image inspect --format '{{.Size}}' "$IMAGE" 2>/dev/null || echo 0)"
-    detail "From this USB stick, no internet needed"
+    detail "From the installer, no internet needed"
     # Real progress: what's on the new disk so far against the size of the OS image
     ( trap - ERR; set +e
       while sleep 1; do
@@ -205,7 +214,7 @@ apps_copy() {
     local n
     n="$(find "$APPS/app" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l || true)"
     step apps "Adding your apps"
-    detail "$n apps from this USB stick, no internet needed"
+    detail "$n apps from the installer, no internet needed"
     ( trap - ERR; set +e
       mount -o remount,rw "$TARGET"
       d="$(deployment)" || { echo "apps: no system found to add them to" >> "$LOG"; exit 0; }
@@ -301,12 +310,6 @@ cmd_finish() {
         luks="$(cat "$RUN/luks")"
         echo "luks-$luks UUID=$luks none discard" >> "$d/etc/crypttab"
     fi
-    # Hyprland keyboard for the new account (seeded once, like the rest of /etc/skel;
-    # DMS Settings -> Keyboard changes it later)
-    if [ "$keymap" != us ]; then
-        local layout="${keymap%%-*}"
-        printf 'hl.config({ input = { kb_layout = "%s" } })\n' "$layout" >> "$d/var/home/$user/.config/hypr/hyprland.lua"
-    fi
     # Weather on the bar, as the person chose in the wizard (seeded once; DMS Settings ->
     # Weather changes it later). location: follow GeoClue; city: that place; off: no weather.
     local weather city h="$d/var/home/$user"
@@ -317,6 +320,13 @@ cmd_finish() {
         [ -f "$f" ] || return 0
         jq "$@" "$f" > "$f.new" && cat "$f.new" > "$f"; rm -f "$f.new"
     }
+    # Keyboard for the new account, in DMS's own setting (Settings → Keyboard), so DMS
+    # shows it and changes it later. Seeded once, like the rest of /etc/skel. (Until
+    # 2026-11-29 this was a kb_layout line at the end of hyprland.lua, which loads
+    # after DMS's file and so beat DMS Settings.)
+    if [ "$keymap" != us ]; then
+        setjson "$h/.config/dms/settings.json" --arg l "${keymap%%-*}" '.keyboardLayouts = $l'
+    fi
     case "$weather" in
         location)
             setjson "$h/.config/dms/settings.json" '.useAutoLocation = true'
@@ -351,9 +361,12 @@ cmd_finish() {
     echo "sharing: countme ${countme:-0}, homebrew analytics ${brewa:-0}, connectivity check ${netcheck:-0}" >> "$LOG"
     # Oni Blue's own wallpapers ("always" in the list) plus the extras the person kept on
     # the Wallpapers screen, copied from this live system into Pictures/Wallpapers: dark
-    # ones in Dark, light ones in Light. They're theirs to delete or add to, and updates
-    # never touch them. DMS rotates through the folder of the current wallpaper, per mode.
-    # Only pictures in the installer's list are copied.
+    # ones in Dark, light ones in Light, colorful ones that suit both in Any, with a link
+    # to each in Dark and in Light. DMS rotates through, and its picker shows, the folder
+    # of the current mode's wallpaper, so each mode sees its own and the Any ones. (A
+    # picture added to Any later gets its links from oni-wallpaper-any.path.) They're
+    # theirs to delete or add to, and updates never touch them. Only pictures in the
+    # installer's list are copied.
     local idx=/usr/share/oni-blue/wallpapers/index.json walls home wd id file tone always
     local defd defl dk="" lt="" n=0
     local -a wl=()
@@ -367,10 +380,18 @@ cmd_finish() {
     defl="$(jq -r '.wallpaperPathLight // ""' "$h/.local/state/dms/session.json" 2>/dev/null || true)"; defl="${defl##*/}"
     if [ -n "$home" ] && [ -f "$idx" ]; then
         detail "Copying your wallpapers"
-        mkdir -p "$wd/Dark" "$wd/Light"
+        mkdir -p "$wd/Dark" "$wd/Light" "$wd/Any"
+        anyseen=""
         while IFS=$'\t' read -r id file tone always; do
             { [ "$always" = true ] || [ -n "${want[$id]:-}" ]; } && [ -f "$file" ] || continue
-            if [ "$tone" = dark ]; then
+            if [ "$tone" = any ]; then
+                cp "$file" "$wd/Any/"
+                ln -sfn "../Any/$id" "$wd/Dark/$id"
+                ln -sfn "../Any/$id" "$wd/Light/$id"
+                anyseen+="$id"$'\n'
+                [ -n "$dk" ] || dk="Dark/$id"
+                [ -n "$lt" ] || lt="Light/$id"
+            elif [ "$tone" = dark ]; then
                 cp "$file" "$wd/Dark/"
                 if [ -z "$dk" ] || [ "$id" = "$defd" ]; then dk="Dark/$id"; fi
             else
@@ -379,7 +400,13 @@ cmd_finish() {
             fi
             n=$((n + 1))
         done < <(jq -r '.[] | [.id, .file, .tone, (.always // false)] | @tsv' "$idx")
-        chown -R --reference="$h" "$h/Pictures"
+        chown -R -h --reference="$h" "$h/Pictures"
+        # Linked already: wallpaper-any then never remakes a link the person deletes
+        if [ -n "$anyseen" ]; then
+            mkdir -p "$h/.local/state/oni-blue"
+            printf '%s' "$anyseen" | sort > "$h/.local/state/oni-blue/wallpaper-any.seen"
+            chown -R --reference="$h" "$h/.local/state/oni-blue"
+        fi
         # Only dark ones kept: light mode shows them too (and the other way round)
         dk="${dk:-$lt}"; lt="${lt:-$dk}"
         if [ -n "$dk" ]; then
@@ -492,11 +519,59 @@ cmd_wifi() {
     exit 1
 }
 
+# After the install: watch the drive the installer started from. The Done screen asks
+# the person to take it out, and the computer restarts into Oni Blue the moment it's
+# out, so "when do I unplug it?" has a clear answer. (Leaving it in is fine too: the new
+# disk's boot entry comes first, and Restart works as before.)
+# Prints "STICK <disk> usb|other", or "STICK none" when there's nothing to take out
+# (a DVD, a virtual machine's disc, or the install isn't finished).
+# The watcher runs from a copy of bash in RAM (/run) and uses only bash's own commands:
+# once the stick is out, nothing on it can be read. The new disk is already written,
+# synced and closed (finish), and the live system keeps nothing, so a direct restart
+# (the kernel's sysrq "b", after an emergency sync) loses nothing.
+cmd_unplug_watch() {
+    need_root
+    trap - ERR; set +e   # never an ERROR here: the install is already done
+    [ "$(cat "$RUN/state" 2>/dev/null)" = finished ] || { echo "STICK none"; return 0; }
+    local src disk tran w ld
+    src="$(findmnt -no SOURCE /run/initramfs/live 2>/dev/null || true)"
+    [ -n "$src" ] || { echo "STICK none"; return 0; }
+    disk="$(lsblk -nrso NAME,TYPE "$src" 2>/dev/null | awk '$2 == "disk" { print $1; exit }')"
+    [ -n "$disk" ] && [ -e "/sys/class/block/$disk" ] || { echo "STICK none"; return 0; }
+    tran="$(lsblk -dno TRAN "/dev/$disk" 2>/dev/null | tr -d ' ')"
+    w=/run/oni-unplug
+    if [ ! -e "$w/started" ]; then
+        rm -rf "$w"; mkdir -p "$w"; chmod 700 "$w"
+        cp /usr/bin/bash "$w/bash"
+        ldd /usr/bin/bash | grep -o '/[^ ]*' | while read -r lib; do cp "$lib" "$w/"; done
+        ld="$(ldd /usr/bin/bash | grep -o '/[^ ]*ld-linux[^ ]*' | head -1)"
+        [ -n "$ld" ] && [ -x "$w/${ld##*/}" ] || { echo "STICK none"; return 0; }
+        mkfifo "$w/tick"
+        cat > "$w/watch.sh" <<'WATCH'
+# oni-install unplug-watch: runs from RAM, bash builtins only (the stick may be gone)
+disk="$1"
+exec 3<>"${0%/*}/tick"   # read -t on this pipe is the pause: nothing ever writes to it
+while [ -e "/sys/class/block/$disk" ]; do read -r -t 0.4 -u 3 _; done
+echo unplugged > /run/oni-install/unplugged   # the Done screen shows "Restarting"
+read -r -t 1.5 -u 3 _
+echo 1 > /proc/sys/kernel/sysrq
+echo s > /proc/sysrq-trigger
+read -r -t 0.5 -u 3 _
+echo b > /proc/sysrq-trigger
+WATCH
+        setsid "$w/${ld##*/}" --library-path "$w" "$w/bash" "$w/watch.sh" "$disk" </dev/null >/dev/null 2>&1 &
+        touch "$w/started"
+        echo "unplug: watching $disk ($tran) to restart when it's out" >> "$LOG"
+    fi
+    [ "$tran" = usb ] && echo "STICK $disk usb" || echo "STICK $disk other"
+}
+
 case "${1:-}" in
     disks) cmd_disks ;;
+    unplug-watch) cmd_unplug_watch ;;
     start) shift; cmd_start "$@" ;;
     finish) cmd_finish ;;
     status) cat "$RUN/state" 2>/dev/null || echo idle ;;
     wifi) cmd_wifi ;;
-    *) echo "Usage: oni-install disks | start DISK [--encrypt] | finish < account.json | status | wifi < wifi.json" >&2; exit 2 ;;
+    *) echo "Usage: oni-install disks | start DISK [--encrypt] | finish < account.json | status | wifi < wifi.json | unplug-watch" >&2; exit 2 ;;
 esac

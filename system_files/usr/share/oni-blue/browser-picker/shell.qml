@@ -1,11 +1,13 @@
 // Oni Blue browser picker. Started by /usr/libexec/oni-blue/browser-picker, which
 // writes what to show (browsers, profiles, web apps, the link) to $ONI_PICKER_DATA.
-// Colors and fonts come from DMS (~/.cache/dms), so it follows the wallpaper. The panel
-// is see-through and Hyprland frosts it (layer rule in /usr/share/oni-blue/hypr/rules.lua).
+// Colors and fonts come from DMS (~/.cache/dms), so it follows the wallpaper. Its glass
+// is DMS's too, like DMS's own popups: popup transparency and Background blur (DMS
+// Settings → Theme → Surfaces), read from ~/.config/dms/settings.json (never written).
 // No gradients: flat DMS colors only.
 //
-// Keys: 1-9 pick a profile, Shift+number private, Enter the default profile,
-// arrows move, Tab next browser, R remember this site, S settings, Esc close.
+// Keys: 1-9 pick a profile, Shift+number private, arrows move (between profiles,
+// their buttons and web apps), Enter or Space opens what's chosen (Shift+Enter
+// private), Tab next browser, R remember this site, S settings, Esc close.
 // Settings (the gear) save as you change them, through the helper's --set.
 import QtQuick
 import QtQuick.Layouts
@@ -101,6 +103,64 @@ ShellRoot {
     property int selected: startIndex()
     property bool remember: false
 
+    // ---- keyboard: where the arrows are, inside the chosen profile card -------
+    // spot 0 is the Open / New window button, 1 the private button (if shown),
+    // then one per web app. The ring shows once an arrow key is used.
+    property int spot: 0
+    property bool keyNav: false
+    readonly property int perRow: 3   // cards per row (see the Flow below)
+    readonly property int buttons: opt("show_private", true) ? 2 : 1
+    readonly property int appsPerRow: Math.max(1, Math.floor((cardW - 32) / 76))
+    function appsOf(i) {
+        const p = profiles[i]
+        return (!linkMode && opt("show_web_apps", true) && p && p.apps) ? p.apps : []
+    }
+    function goCard(i, s) { selected = i; spot = s }
+    function move(dx, dy) {
+        keyNav = true
+        const n = profiles.length
+        if (!n) return
+        const apps = appsOf(selected).length
+        if (dx !== 0) {
+            if (spot < buttons) {
+                // Along the buttons, then on to the next card's
+                const s = spot + dx
+                if (s >= 0 && s < buttons) { spot = s; return }
+                goCard((selected + dx + n) % n, dx > 0 ? 0 : buttons - 1)
+            } else {
+                // Along the web apps, then on to the next card
+                const a = spot - buttons + dx
+                if (a >= 0 && a < apps) { spot = buttons + a; return }
+                const next = (selected + dx + n) % n
+                const na = appsOf(next).length
+                goCard(next, na ? buttons + (dx > 0 ? 0 : na - 1) : 0)
+            }
+            return
+        }
+        if (dy > 0) {
+            // Down: buttons, then web apps, then the next row of cards
+            if (spot < buttons && apps) { spot = buttons; return }
+            if (spot >= buttons && spot - buttons + appsPerRow < apps) { spot += appsPerRow; return }
+            if (selected + perRow < n) goCard(selected + perRow, 0)
+            else if (Math.floor(selected / perRow) < Math.floor((n - 1) / perRow)) goCard(n - 1, 0)
+        } else {
+            // Up: web apps, then buttons, then the row of cards above
+            if (spot >= buttons) {
+                const a = spot - buttons - appsPerRow
+                spot = a >= 0 ? buttons + a : 0
+                return
+            }
+            if (selected - perRow >= 0) goCard(selected - perRow, 0)
+        }
+    }
+    function activate(shift) {
+        if (spot >= buttons) {
+            const a = appsOf(selected)[spot - buttons]
+            if (a) { openApp(a); return }
+        }
+        openProfile(selected, shift || spot === 1)
+    }
+
     // ---- colors and fonts (DMS, with Oni Blue night as the fallback) ---------
     readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/dms"
     FileView { id: colorFile; path: root.cacheDir + "/dms-colors.json"; blockLoading: true }
@@ -138,6 +198,25 @@ ShellRoot {
 
     function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 
+    // ---- glass: DMS's own settings, so it matches DMS's popups ---------------
+    // popupTransparency (0-1, or a percent in older files; DMS's default 1 = solid)
+    // and blurEnabled. Read only: DMS's file is never written here.
+    FileView {
+        id: dmsSettingsFile
+        path: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/dms/settings.json"
+        blockLoading: true
+    }
+    readonly property var dmsSettings: {
+        try { return JSON.parse(dmsSettingsFile.text()) } catch (e) { return {} }
+    }
+    readonly property real glass: {
+        let v = Number(dmsSettings.popupTransparency)
+        if (!isFinite(v) || dmsSettings.popupTransparency === undefined) return 1
+        if (v > 1) v = v / 100
+        return Math.max(0, Math.min(1, v))
+    }
+    readonly property bool glassBlur: !!dmsSettings.blurEnabled && glass < 1
+
     // ---- actions ------------------------------------------------------------
     function openProfile(i, priv) {
         const p = profiles[i]
@@ -153,7 +232,8 @@ ShellRoot {
         Quickshell.execDetached([helper, "--app", a.desktop])
         close()
     }
-    function close() { fade.start() }
+    property bool closing: false
+    function close() { closing = true; fade.start() }
 
     PanelWindow {
         id: win
@@ -166,6 +246,16 @@ ShellRoot {
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
         WlrLayershell.namespace: "oni-browser-picker"
+
+        // Blur behind the panel only, and only when DMS's Background blur is on
+        // (the same ext-background-effect request DMS's own popups make)
+        BackgroundEffect.blurRegion: root.glassBlur && !root.closing ? panelBlur : null
+        Region {
+            id: panelBlur
+            x: panel.x; y: panel.y
+            width: panel.width; height: panel.height
+            radius: panel.radius
+        }
 
         // A click anywhere outside the panel closes it
         HyprlandFocusGrab {
@@ -189,7 +279,7 @@ ShellRoot {
             width: Math.min((win.screen ? win.screen.width : 1920) - 80, content.implicitWidth + 64)
             height: content.implicitHeight + 64
             radius: 28
-            color: root.alpha(root.surface, root.opt("glass", 72) / 100)
+            color: root.alpha(root.surface, root.glass)
             border.color: root.alpha(root.outline, 0.8)
             border.width: 1
             opacity: 0
@@ -207,18 +297,22 @@ ShellRoot {
                 }
                 const n = e.key - Qt.Key_1
                 if (n >= 0 && n < 9 && n < root.profiles.length) { root.openProfile(n, e.modifiers & Qt.ShiftModifier); e.accepted = true; return }
-                // Shift+1 arrives as "!" etc. on most layouts
-                const shifted = "!@#$%^&*(".indexOf(e.text)
+                // Shift+1 arrives as "!" etc. on most layouts. Only a key that types one
+                // character: arrows and Shift type none, and indexOf("") is 0, which
+                // opened the first profile in a private window.
+                const shifted = e.text.length === 1 ? "!@#$%^&*(".indexOf(e.text) : -1
                 if (shifted >= 0 && shifted < root.profiles.length) { root.openProfile(shifted, true); e.accepted = true; return }
                 switch (e.key) {
                 case Qt.Key_Escape: root.close(); break
-                case Qt.Key_Return: case Qt.Key_Enter: root.openProfile(root.selected, e.modifiers & Qt.ShiftModifier); break
-                case Qt.Key_Right: root.selected = (root.selected + 1) % root.profiles.length; break
-                case Qt.Key_Left: root.selected = (root.selected + root.profiles.length - 1) % root.profiles.length; break
+                case Qt.Key_Return: case Qt.Key_Enter: case Qt.Key_Space: root.activate(e.modifiers & Qt.ShiftModifier); break
+                case Qt.Key_Right: root.move(1, 0); break
+                case Qt.Key_Left: root.move(-1, 0); break
+                case Qt.Key_Down: root.move(0, 1); break
+                case Qt.Key_Up: root.move(0, -1); break
                 case Qt.Key_Tab: case Qt.Key_Backtab:
                     if (root.browsers.length > 1) {
                         root.browserIndex = (root.browserIndex + (e.key === Qt.Key_Backtab ? root.browsers.length - 1 : 1)) % root.browsers.length
-                        root.selected = root.startIndex()
+                        root.goCard(root.startIndex(), 0)
                     }
                     break
                 case Qt.Key_R: if (root.linkMode) root.remember = !root.remember; break
@@ -317,7 +411,7 @@ ShellRoot {
                                     MouseArea {
                                         anchors.fill: parent
                                         cursorShape: Qt.PointingHandCursor
-                                        onClicked: { root.browserIndex = index; root.selected = root.startIndex() }
+                                        onClicked: { root.browserIndex = index; root.goCard(root.startIndex(), 0) }
                                     }
                                 }
                             }
@@ -373,14 +467,27 @@ ShellRoot {
                     color: root.dim
                     readonly property string n: root.profiles.length > 1 ? "1–" + Math.min(root.profiles.length, 9) : "1"
                     text: root.linkMode
-                        ? `<b>${n}</b> pick a profile · <b>Enter</b> default · <b>Shift</b> private`
+                        ? `<b>${n}</b> pick a profile · <b>Arrows</b> move · <b>Enter</b> open · <b>Shift</b> private`
                           + (root.browsers.length > 1 ? " · <b>Tab</b> browser" : "")
                           + (root.host ? ` · <b>R</b> ${root.remember ? "<font color='" + root.primary + "'>will remember " + root.host + "</font>" : "remember for " + root.host}` : "")
                           + " · <b>S</b> settings · <b>Esc</b> cancel"
-                        : `<b>${n}</b> new window · <b>Shift</b> private` + (root.browsers.length > 1 ? " · <b>Tab</b> browser" : "") + " · <b>S</b> settings · <b>Esc</b> close"
+                        : `<b>${n}</b> new window · <b>Arrows</b> move · <b>Enter</b> open · <b>Shift</b> private` + (root.browsers.length > 1 ? " · <b>Tab</b> browser" : "") + " · <b>S</b> settings · <b>Esc</b> close"
                 }
             }
         }
+    }
+
+    // Where the arrow keys are: a ring just outside the button
+    component Ring: Rectangle {
+        property bool on: false
+        anchors.fill: parent
+        anchors.margins: -4
+        radius: parent.radius + 4
+        color: "transparent"
+        border.width: 2
+        border.color: root.primary
+        opacity: on ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 120 } }
     }
 
     component ProfileCard: Rectangle {
@@ -413,7 +520,7 @@ ShellRoot {
         }
 
         HoverHandler { id: hover }
-        TapHandler { onTapped: root.selected = pc.index }
+        TapHandler { onTapped: root.goCard(pc.index, 0) }
 
         ColumnLayout {
             id: body
@@ -491,6 +598,7 @@ ShellRoot {
                     Layout.preferredHeight: 46
                     radius: 23
                     color: openHover.hovered ? Qt.lighter(root.primary, 1.08) : root.primary
+                    Ring { on: root.keyNav && pc.sel && root.spot === 0 }
                     Row {
                         anchors.centerIn: parent
                         spacing: 8
@@ -509,7 +617,8 @@ ShellRoot {
                     visible: root.opt("show_private", true)
                     Layout.preferredWidth: 52; Layout.preferredHeight: 46
                     radius: 23
-                    color: privHover.hovered ? root.cardHi : "transparent"
+                    color: privHover.hovered || (root.keyNav && pc.sel && root.spot === 1) ? root.cardHi : "transparent"
+                    Ring { on: root.keyNav && pc.sel && root.spot === 1 }
                     border.width: 1
                     border.color: root.outline
                     Text { anchors.centerIn: parent; visible: root.hasIcons; text: "visibility_off"; font.family: root.icons; font.pixelSize: 20; color: root.dim }
@@ -535,13 +644,16 @@ ShellRoot {
                         model: pc.apps
                         Item {
                             required property var modelData
+                            required property int index
+                            readonly property bool keyed: root.keyNav && pc.sel && root.spot === root.buttons + index
                             width: 68; height: 72
                             Rectangle {
                                 id: tile
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 width: 46; height: 46; radius: 14
-                                color: appHover.hovered ? root.cardHi : root.alpha(root.surface, 0.6)
-                                scale: appHover.hovered ? 1.08 : 1
+                                color: appHover.hovered || parent.keyed ? root.cardHi : root.alpha(root.surface, 0.6)
+                                scale: appHover.hovered || parent.keyed ? 1.08 : 1
+                                Ring { on: parent.parent.keyed }
                                 Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutBack } }
                                 Behavior on color { ColorAnimation { duration: 140 } }
                                 Image {
@@ -606,9 +718,9 @@ ShellRoot {
                 Note { text: root.opt("ask", "always") === "never" ? "Links go straight to the default profile below. Press Super+B to pick by hand." : "Sites you remember (R) always skip the question." }
                 Line {
                     label: "Keep the picker as the default browser"
-                    Toggle { on: root.opt("keep_default", true); onPicked: root.setSetting("keep_default", !on) }
+                    Toggle { on: root.opt("keep_default", false); onPicked: root.setSetting("keep_default", !on) }
                 }
-                Note { text: root.opt("keep_default", true) ? "If a browser makes itself the default, links come back here. To skip the question, choose Never ask." : "Browsers can make themselves the default again." }
+                Note { text: root.opt("keep_default", false) ? "If anything else becomes the default browser, even one you pick in DMS Settings, links come back here." : "Links come here while the picker is the default. Pick another default browser in DMS Settings → Default apps." }
                 Text {
                     text: "Default profile (Enter, and links when it never asks)"
                     font.family: root.font; font.pixelSize: 14; color: root.ink
@@ -698,6 +810,7 @@ ShellRoot {
                 title: "Show"
                 icon: "visibility"
                 Line { label: "Web apps under each profile"; Toggle { on: root.opt("show_web_apps", true); onPicked: root.setSetting("show_web_apps", !on) } }
+                Note { text: "Web apps in the app launcher: DMS Settings → Plugins → Web apps. Label them by profile, or hide them there." }
                 Line { label: "Private window button"; Toggle { on: root.opt("show_private", true); onPicked: root.setSetting("show_private", !on) } }
                 Line { label: "Keyboard hints"; Toggle { on: root.opt("show_hints", true); onPicked: root.setSetting("show_hints", !on) } }
                 Line { label: "Which app the link came from"; Toggle { on: root.opt("show_source", true); onPicked: root.setSetting("show_source", !on) } }
@@ -708,15 +821,6 @@ ShellRoot {
                 title: "Look"
                 icon: "palette"
                 Line {
-                    label: "Glass  " + root.opt("glass", 72) + "%"
-                    Slider {
-                        from: 40; to: 100
-                        value: root.opt("glass", 72)
-                        onMoved: v => root.setSetting("glass", v, false)
-                        onDone: v => root.setSetting("glass", v)
-                    }
-                }
-                Line {
                     label: "Cards"
                     Segmented {
                         value: root.opt("density", "comfortable")
@@ -724,7 +828,7 @@ ShellRoot {
                         onPicked: v => root.setSetting("density", v)
                     }
                 }
-                Note { text: "Colors and fonts follow DMS and your wallpaper. Hyprland frosts the panel." }
+                Note { text: "Colors and fonts follow DMS and your wallpaper. Glass follows DMS too: popup transparency and Background blur, in DMS Settings → Theme → Surfaces." }
             }
 
             Section {

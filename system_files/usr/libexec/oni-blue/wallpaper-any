@@ -1,0 +1,58 @@
+#!/bin/bash
+# Pictures/Wallpapers/Any: colorful wallpapers that suit both modes. DMS shows one
+# folder per mode (Dark, Light), so each picture in Any gets a link in both:
+# Dark/name -> ../Any/name. Run by oni-wallpaper-any.path when Any changes.
+#
+# Only the user's own action starts it (adding or removing a picture in Any), and it
+# never undoes their choices:
+# - A picture gets its links once. Its name goes in a list, so a link you delete
+#   isn't made again.
+# - A name already in Dark or Light (your own picture, or a link you made) is left.
+# - Our own links to a picture that's gone from Any are removed, so DMS doesn't list
+#   broken ones. Its name leaves the list, so putting it back links it again.
+set -u
+W="$HOME/Pictures/Wallpapers"
+ANY="$W/Any"
+SEEN="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue/wallpaper-any.seen"
+[ -d "$ANY" ] || exit 0
+mkdir -p "${SEEN%/*}" && touch "$SEEN" || exit 0
+exec 9>"$SEEN.lock"
+flock 9
+
+declare -A seen=()
+while IFS= read -r n; do [ -n "$n" ] && seen[$n]=1; done < "$SEEN"
+
+declare -A now=()
+for f in "$ANY"/*; do
+    [ -f "$f" ] || continue
+    n="${f##*/}"
+    case "${n,,}" in
+        .*|*$'\n'*) continue ;;
+        *.jpg|*.jpeg|*.png|*.webp|*.jxl|*.avif|*.gif|*.bmp|*.tif|*.tiff) ;;
+        *) continue ;;
+    esac
+    now[$n]=1
+    [ -n "${seen[$n]:-}" ] && continue
+    for m in Dark Light; do
+        mkdir -p "$W/$m"
+        [ -e "$W/$m/$n" ] || [ -L "$W/$m/$n" ] || ln -s "../Any/$n" "$W/$m/$n"
+    done
+    seen[$n]=1
+done
+
+# Our links whose picture left Any
+for m in Dark Light; do
+    for l in "$W/$m"/*; do
+        [ -L "$l" ] && [ ! -e "$l" ] || continue
+        n="${l##*/}"
+        [ "$(readlink -- "$l")" = "../Any/$n" ] && rm -f -- "$l"
+    done
+done
+
+# The list keeps only names still in Any
+tmp="$SEEN.new"
+: > "$tmp"
+for n in "${!seen[@]}"; do
+    [ -n "${now[$n]:-}" ] && printf '%s\n' "$n" >> "$tmp"
+done
+sort -o "$tmp" "$tmp" && mv -f "$tmp" "$SEEN"

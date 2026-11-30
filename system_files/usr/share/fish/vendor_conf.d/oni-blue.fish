@@ -35,6 +35,12 @@ if type -q starship
     enable_transience
 end
 if type -q zoxide
+    # zoxide (0.9.8) copies fish's cd from $__fish_data_dir/functions/cd.fish, but fish 4
+    # keeps its functions inside the fish binary, so that copy failed and cd broke.
+    # Copy fish's own cd first; zoxide then skips its copy.
+    if not functions -q __zoxide_cd_internal; and functions -q cd
+        functions --copy cd __zoxide_cd_internal
+    end
     zoxide init fish | source
     alias cd z
 end

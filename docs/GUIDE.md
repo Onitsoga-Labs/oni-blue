@@ -54,10 +54,13 @@ default. You can set any app to **On** or **Off** instead in **DMS Settings → 
 ### Colors follow your wallpaper
 
 DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change
-the wallpaper (`Super+W`) and the whole desktop follows. Light and dark mode each have their
-own wallpapers, and the wallpaper changes every 15 minutes. Windows, terminals
-included, are slightly see-through with a frosted-glass blur. The **Window transparency**
-button in the top bar switches between *Frosted* and *Solid*.
+the wallpaper (`Super+W`, or `Super+Shift+W` for a random next one) and the whole desktop
+follows. Light and dark mode each have their own wallpapers, the colorful ones in
+Pictures → Wallpapers → Any show in both, and the wallpaper changes every 15 minutes. Windows start solid. To see
+through them, set **Window opacity** in DMS Settings → Hyprland; **Background blur** in
+Theme → Surfaces frosts what shows through. The **Window transparency** button in the top
+bar switches between solid and your setting, and the sun and moon button next to the
+weather switches light and dark.
 
 ### Desktops (workspaces)
 
@@ -104,19 +107,21 @@ waiting for the internet, downloading, and ready. If you remove one, it stays re
 | **Text Editor** | Notes and plain text files | Flathub |
 | **Calculator** | Sums, plus a scientific mode and unit conversion | Flathub |
 | **Image Viewer** | Opens photos and pictures | Flathub |
+| **Camera** | Takes photos and videos with your webcam | Flathub |
 | **Celluloid** | Plays videos and music, in nearly any format | Flathub |
 | **File Roller** | Opens and makes archives: zip, 7z, tar, and opens rar too | Flathub |
+| **Akizip** | A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz | Flathub |
 | **PDF Viewer** | Reads PDFs: search, zoom, print and fill in forms. Oni Blue's own | Built in |
 | **ArtCraft launcher** | Office, photo, video, design and 3D apps to pick from (WordCraft, PhotoCraft, FilmCraft, CADCraft and more). Only if you added it in the installer, or with `ujust artcraft on` | ArtCraft (getartcraft.com) |
 | **KeePassXC** | A password manager. Your passwords stay in one locked file on this computer | Built in |
-| **Ghostty** (and kitty) | The terminal, for typed commands | Built in |
+| **Ghostty** | The terminal, for typed commands | Built in |
 | **Disk Usage Analyzer** | A picture of what fills your disk | Flathub |
 | **QDirStat** | The same in detail: find the biggest files and folders | Built in |
 | **Disks** | Format a drive, check its health, or make a disk image | Built in |
 | **Impression** | Writes an installer (.iso file) to a USB stick | Flathub |
 | Archive tools | `7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd` in the terminal | Built in |
 
-They come on the installer USB stick, so they're there the first time you start, even
+They come with the installer, so they're there the first time you start, even
 offline, and update by themselves once you're online. Missing one of the Flathub apps?
 Run `sudo systemctl restart oni-flatpak-install.service` to try the download again now.
 
@@ -202,7 +207,7 @@ The parts that work differently from a classic distro:
   in your binds. Log out with `uwsm stop`.
 - **The shell is fish**, with starship, zoxide (`cd` jumps to folders you use often), eza and bat.
   `micro` is the default editor. bash is still there.
-- **Two terminals:** Ghostty (`Super+T`) is the main one, and kitty is the backup.
+- **The terminal is Ghostty** (`Super+T`). The GNOME session has GNOME's own terminal.
 - **GNOME is a full second session.** Pick it at the login screen. It has its own settings and
   doesn't share Hyprland's shortcuts.
 

@@ -1,0 +1,14 @@
+{
+  "id": "oniWebApps",
+  "name": "Web apps",
+  "description": "Web apps you install from your browser show which browser and profile they open, like \"Gmail · Work\". Or hide them from the launcher. New ones are labeled by themselves.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "daemon",
+  "capabilities": ["launcher", "web-apps"],
+  "component": "./OniWebApps.qml",
+  "icon": "web",
+  "settings": "./OniWebAppsSettings.qml",
+  "requires_dms": ">=2.1.0",
+  "permissions": ["settings_read", "settings_write"]
+}

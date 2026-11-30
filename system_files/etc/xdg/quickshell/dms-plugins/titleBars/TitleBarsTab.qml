@@ -308,8 +308,7 @@ DashTabComponent {
                             model: [
                                 { id: "close", label: "Close" },
                                 { id: "maximize", label: "Maximize" },
-                                { id: "fullscreen", label: "Fullscreen" },
-                                { id: "float", label: "Float" }
+                                { id: "fullscreen", label: "Fullscreen" }
                             ]
 
                             delegate: Chip {

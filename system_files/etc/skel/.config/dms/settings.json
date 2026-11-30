@@ -107,7 +107,7 @@
   },
   "launcherUseOverlayLayer": true,
   "launcherStyle": "full",
-  "touchpadNaturalScroll": true,
+  "touchpadNaturalScroll": false,
   "touchpadClickMethod": "clickfinger",
   "cursorSettings": {
     "theme": "System Default",
@@ -126,6 +126,13 @@
     }
   },
   "textRenderType": 1,
+  "hyprlandResizeOnBorder": true,
+  "hyprlandTilingLayout": "dwindle",
+  "hyprlandDwindlePreserveSplit": true,
+  "hyprlandDwindleSmartSplit": false,
+  "hyprlandDwindleForceSplit": 2,
+  "keyboardNumlock": true,
+  "hyprlandBorderGrabArea": 24,
   "soundLogin": true,
   "notificationOverlayEnabled": true,
   "modalDarkenBackground": false,
@@ -191,6 +198,10 @@
         },
         {
           "id": "weather",
+          "enabled": true
+        },
+        {
+          "id": "oniLightDark",
           "enabled": true
         },
         {

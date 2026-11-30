@@ -88,4 +88,15 @@ DESKTOP
 fi
 rm -rf "$tmp"
 update-desktop-database "$APPS" 2>/dev/null || true
+
+# Starting look for a new profile only: Thorium draws its own title bar, with its own
+# close, maximize and minimize buttons ("Use system title bar and borders" off), so
+# Oni Blue's title bar doesn't add a second one. Never touches a profile that already
+# exists, so the user's own choice stays.
+#   browser.custom_chrome_frame: true = Thorium's own frame, false = the system's
+PROFILE="${XDG_CONFIG_HOME:-$HOME/.config}/thorium/Default"
+if [ ! -e "$PROFILE/Preferences" ]; then
+    mkdir -p "$PROFILE"
+    printf '%s\n' '{"browser":{"custom_chrome_frame":true}}' > "$PROFILE/Preferences"
+fi
 echo "Thorium $tag is installed."

@@ -14,7 +14,7 @@ on the screen. The color goes to the clipboard, and a small card shows it.
   recent color to use it again. Press the pick button to pick again. It hides after a
   few seconds and stays while the mouse is on it. After a click on it, `1`–`7` copy a
   format, `P` picks again and Esc closes it.
-- **The bar pill** (a dropper with a dot of the last color): click for the full view,
+- **The bar pill** (a dropper): click for the full view,
   right-click to pick at once.
 - **The full view** (bar popout and the Control Center page): every format with a copy
   button, a row of shades (even steps in OKLCH lightness), how readable white and black

@@ -115,6 +115,7 @@ privacy:
     case "$(oni-android status 2>/dev/null)" in
         nogoogle) echo "  on   Android: Aurora Store, F-Droid     ujust setup-android" ;;
         google)   echo "  on   Android: Google Play (Google)      ujust setup-android" ;;
+        both)     echo "  on   Android: Google Play and Aurora    ujust setup-android" ;;
         *)        echo "  off  Android apps                    ujust setup-android" ;;
     esac
     echo
@@ -213,32 +214,20 @@ install-claude-desktop *args:
     /usr/libexec/oni-blue/claude-desktop-update
     echo "Open Claude from the launcher. It updates itself every day."
 
-# Android apps (Waydroid): without Google (Aurora Store, F-Droid), Google Play, or remove
+# Android apps (Waydroid): opens the Android apps window. Or straight from here:
+# ujust setup-android nogoogle|google|both|repair|remove
 setup-android choice="":
     #!/usr/bin/env bash
     set -u
-    now="$(oni-android status)"
-    pick="{{choice}}"
-    if [ -z "$pick" ]; then
-        case "$now" in nogoogle) shown="Android without Google" ;; google) shown="Google Play" ;; *) shown="Not set up" ;; esac
-        pick="$(zenity --list --radiolist --title="Android apps" --width=660 --height=360 \
-            --text="Android apps run in their own windows. Android is about 1 GB and uses no memory until you open an app.\nNow: $shown" \
-            --column="" --column=id --column="Choice" --hide-column=2 --print-column=2 \
-            FALSE nogoogle "Without Google: Aurora Store (Play Store apps, no Google account) and F-Droid" \
-            FALSE google "Google Play: the real Play Store, signed in with your Google account" \
-            FALSE remove "Remove Android and everything in it" 2>/dev/null)" || exit 0
-    fi
-    case "$pick" in
-      nogoogle|google)
-        if [ -t 1 ] && [ -n "{{choice}}" ]; then oni-android setup "$pick"
-        else oni-android setup "$pick" | zenity --progress --pulsate --auto-close --no-cancel --title="Android apps" --width=480 --text="Starting..." 2>/dev/null; fi ;;
+    case "{{choice}}" in
+      "") exec /usr/libexec/oni-blue/launch /usr/libexec/oni-blue/android-app ;;
+      nogoogle|google|both) oni-android setup "{{choice}}" ;;
+      repair) oni-android repair ;;
       remove)
-        [ "$now" = none ] && { echo "Android isn't set up."; exit 0; }
-        if [ -n "{{choice}}" ] || zenity --question --title="Android apps" --width=480 \
-            --text="Remove Android and all its apps and data?" --ok-label="Remove" 2>/dev/null; then
-            oni-android remove && echo "Android is removed. Want it back? ujust setup-android"
-        fi ;;
-      *) echo "Use: ujust setup-android [nogoogle|google|remove]"; exit 1 ;;
+        [ "$(oni-android status)" = none ] && { echo "Android isn't set up."; exit 0; }
+        read -rp "Remove Android and all its apps and data? [y/N] " a
+        case "$a" in y|Y|yes) oni-android remove && echo "Android is removed. Want it back? ujust setup-android" ;; esac ;;
+      *) echo "Use: ujust setup-android [nogoogle|google|both|repair|remove]"; exit 1 ;;
     esac
 
 # Free up disk space: old trash, unused app runtimes and container images, old system versions

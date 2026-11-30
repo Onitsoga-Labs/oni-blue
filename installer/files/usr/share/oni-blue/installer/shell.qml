@@ -48,6 +48,12 @@ ShellRoot {
     property string password: ""
     property string password2: ""
     property bool showPassword: false
+    // Done screen: the drive the installer started from (oni-install unplug-watch).
+    // "" until known, "none" when there's nothing to take out (a DVD, a VM's disc).
+    property string stickDisk: ""
+    property bool stickUsb: false
+    property bool unplugged: false      // taken out: the computer restarts by itself
+    readonly property bool hasStick: stickDisk !== "" && stickDisk !== "none"
     property string hostName: ""
     property string timezone: "America/New_York"
     property bool tzPicked: false
@@ -104,7 +110,7 @@ ShellRoot {
     // download (first boot, once online), never on the stick.
     property var stickApps: []          // app names, /usr/share/oni-blue/installer/apps.json
     property bool artcraft: false
-    readonly property string artcraftNote: "The launcher and the apps you pick download from ArtCraft (getartcraft.com) and GitHub, and check there for updates. Font previews come from ArtCraft's preview server; turn that off in the launcher's Settings. These servers see your internet address, as any website does."
+    readonly property string artcraftNote: "The launcher and the apps you pick download from ArtCraft (getartcraft.com) and GitHub, and check there for updates. Font previews come from ArtCraft's preview server. These servers see your internet address, as any website does. ArtCraft and its apps have their own privacy settings, which you manage in each app."
     // What the launcher offers, grouped so the choice is clear before picking it
     readonly property var artcraftSuites: [
         { t: "Office", apps: "Documents (WordCraft), spreadsheets (GridCraft), slides (DeckCraft), PDFs (PdfCraft)" },
@@ -562,6 +568,32 @@ ShellRoot {
             root.page = 6
         }
     }
+    // Done: the backend restarts the computer once the stick is out (it watches from
+    // RAM); here the card says so. The disk's size file in /sys goes when it's out.
+    Process {
+        id: unplugWatch
+        command: ["sudo", "-n", root.backend, "unplug-watch"]
+        stdout: SplitParser {
+            onRead: l => {
+                const p = l.split(" ")
+                if (p[0] !== "STICK") return
+                root.stickUsb = p[2] === "usb"
+                root.stickDisk = p[1] || "none"
+            }
+        }
+        onExited: code => { if (root.stickDisk === "") root.stickDisk = "none" }
+    }
+    FileView {
+        id: stickSize
+        path: root.hasStick ? "/sys/class/block/" + root.stickDisk + "/size" : ""
+        printErrors: false
+        onLoadFailed: if (root.hasStick) root.unplugged = true
+    }
+    Timer {
+        interval: 400; repeat: true
+        running: root.page === 5 && root.hasStick && !root.unplugged
+        onTriggered: stickSize.reload()
+    }
     function confirmErase() {
         copyState = "running"
         elapsed = 0; copyPct = 0; copyBytes = 0; copyTotal = 0; rateT0 = -1; rateSamples = []; copyTime = 0
@@ -595,7 +627,12 @@ ShellRoot {
 
     // Each page puts the keyboard on its main action. The erase page starts on Back,
     // so Enter alone never erases a disk.
-    onPageChanged: { focusTimer.start(); if (page === 10) browserAsked = true; if (page === 11) androidAsked = true }
+    onPageChanged: {
+        focusTimer.start()
+        if (page === 10) browserAsked = true
+        if (page === 11) androidAsked = true
+        if (page === 5 && stickDisk === "") unplugWatch.running = true
+    }
     Timer {
         id: focusTimer; interval: 280
         onTriggered: {
@@ -730,7 +767,7 @@ ShellRoot {
                         anchors.fill: parent
                         spacing: 16
                         Title { text: "Where should Oni Blue go?" }
-                        Sub { text: "Pick the disk inside this computer. The USB stick you started from isn't listed." }
+                        Sub { text: "Pick the disk inside this computer. The drive you started from isn't listed." }
                         Repeater {
                             model: root.disks
                             delegate: Rectangle {
@@ -858,15 +895,12 @@ ShellRoot {
                                     Layout.preferredWidth: 1
                                     spacing: 6
                                     Label { text: "Password" }
-                                    RowLayout {
-                                        Layout.fillWidth: true
-                                        spacing: 8
-                                        Field {
-                                            Layout.fillWidth: true; secret: !root.showPassword; placeholder: "Choose a password"
-                                            onEdited: t => root.password = t
-                                            onAccepted: root.accountOk ? root.accountNext() : focusNext()
-                                        }
-                                        Chip { tabStop: false; text: root.showPassword ? "Hide" : "Show"; on: root.showPassword; onPicked: root.showPassword = !root.showPassword }
+                                    Field {
+                                        Layout.fillWidth: true; secret: true; placeholder: "Choose a password"
+                                        revealed: root.showPassword; sharedReveal: true
+                                        onRevealClicked: root.showPassword = !root.showPassword
+                                        onEdited: t => root.password = t
+                                        onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                     }
                                     // Strength: a tip, never a rule
                                     RowLayout {
@@ -903,7 +937,9 @@ ShellRoot {
                                     hint: root.password2 === "" ? "To make sure there's no typo." : (root.password2 === root.password ? "✓ They match." : "They don't match yet.")
                                     hintWarn: root.password2 !== "" && root.password2 !== root.password
                                     Field {
-                                        Layout.fillWidth: true; secret: !root.showPassword; placeholder: "Same password"
+                                        Layout.fillWidth: true; secret: true; placeholder: "Same password"
+                                        revealed: root.showPassword; sharedReveal: true
+                                        onRevealClicked: root.showPassword = !root.showPassword
                                         bad: root.password2 !== "" && root.password2 !== root.password
                                         onEdited: t => root.password2 = t
                                         onAccepted: root.accountOk ? root.accountNext() : focusNext()
@@ -1055,7 +1091,7 @@ ShellRoot {
                         Title { text: "Pick extra wallpapers" }
                         Sub {
                             text: "Oni Blue's own wallpapers always come along, and all of these extras are picked too. Leave out any you don't want: the dark or light ones, a whole style, or one at a time. "
-                                + "Dark ones show in dark mode and light ones in light mode, with a new one every 15 minutes. "
+                                + "Dark ones show in dark mode, light ones in light mode and the colorful ones (◐) in both, with a new one every 15 minutes. "
                                 + "They go in your Pictures → Wallpapers folder, yours to keep or delete. Updates never add more."
                         }
                         Flow {
@@ -1076,6 +1112,13 @@ ShellRoot {
                                 readonly property var c: root.wallCount(w => w.tone === "light")
                                 text: "☀  Light  " + c[0] + "/" + c[1]; on: c[0] === c[1]
                                 onPicked: root.toggleWalls(w => w.tone === "light")
+                            }
+                            Chip {
+                                // Colorful ones that suit both modes: they show up in dark and in light.
+                                readonly property var c: root.wallCount(w => w.tone === "any")
+                                visible: c[1] > 0
+                                text: "◐  Any  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                onPicked: root.toggleWalls(w => w.tone === "any")
                             }
                             Rectangle { width: 1; height: 36; color: root.line }
                             Repeater {
@@ -1162,7 +1205,7 @@ ShellRoot {
                                                             anchors { left: parent.left; bottom: parent.bottom; margins: 8 }
                                                             width: 22; height: 20; radius: 10
                                                             color: Qt.rgba(0.04, 0.06, 0.13, 0.75)
-                                                            Text { anchors.centerIn: parent; text: wt.modelData.tone === "dark" ? "☾" : "☀"; color: root.cream; font.pixelSize: 12 }
+                                                            Text { anchors.centerIn: parent; text: wt.modelData.tone === "dark" ? "☾" : wt.modelData.tone === "any" ? "◐" : "☀"; color: root.cream; font.pixelSize: 12 }
                                                         }
                                                         MouseArea { id: wma; anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: wt.toggle() }
                                                     }
@@ -1293,7 +1336,7 @@ ShellRoot {
                         anchors.fill: parent
                         spacing: 14
                         Title { text: "Connect to the internet" }
-                        Sub { text: "Optional, but handy: once you're online, you can pick your browser in a moment. No internet here? Skip this step. Your apps are on this USB stick, and your browser downloads the first time you connect." }
+                        Sub { text: "Optional, but handy: once you're online, you can pick your browser in a moment. No internet here? Skip this step. Your apps come with the installer, and your browser downloads the first time you connect." }
                         Rectangle {
                             Layout.fillWidth: true
                             implicitHeight: 64; radius: 14
@@ -1443,7 +1486,7 @@ ShellRoot {
                         spacing: 12
                         Title { text: "Pick your browser" }
                         Sub { text: "Pick as many as you like, or none. They download the first time you start Oni Blue and keep themselves up to date. Add or remove them later in Bazaar, the app store. Helium and Thorium aren't in Bazaar: their cards say how to remove them." }
-                        PrivacyNote { text: "Browsers can report to their maker and sync with your account. Each one has its own privacy settings, and Oni Blue never changes them. Look through them the first time you open it." }
+                        PrivacyNote { text: "Browsers can report to their maker and sync with your account. Each one has its own privacy settings, which you manage in the browser. Oni Blue never changes them." }
                         Text {
                             text: root.browsers.length === 0 ? "None picked: you'll install your own later"
                                 : root.browsers.length + " picked: " + root.browsers.map(id => root.browserName(id)).join(", ")
@@ -1758,7 +1801,7 @@ ShellRoot {
                         anchors.fill: parent
                         spacing: 12
                         Title { text: "Your apps" }
-                        Sub { text: "These come with Oni Blue, straight from this USB stick, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more." }
+                        Sub { text: "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more." }
                         Flow {
                             Layout.fillWidth: true
                             Layout.topMargin: 4
@@ -1845,11 +1888,42 @@ ShellRoot {
                         Sub {
                             visible: root.page === 5
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560
-                            text: "Oni Blue is installed. Restart, and take out the USB stick when the screen goes dark." + (root.encrypt ? " Then type your password to unlock the disk." : "")
+                            text: root.hasStick ? "Oni Blue is installed. One last step:"
+                                : root.stickDisk === "" ? "Oni Blue is installed."
+                                : "Oni Blue is installed. Restart, and take out the drive you installed from when the screen goes dark." + (root.encrypt ? " Then type your password to unlock the disk." : "")
                         }
                         Item { height: 8 }
+                        // Done, from a stick: take it out now, and the computer restarts by
+                        // itself (oni-install unplug-watch), so when to unplug is never a guess
+                        Rectangle {
+                            visible: root.page === 5 && root.hasStick
+                            Layout.alignment: Qt.AlignHCenter
+                            Layout.preferredWidth: 560
+                            implicitHeight: unplugCol.implicitHeight + 40
+                            radius: 18
+                            color: root.panel; border.color: root.unplugged ? root.blue : root.line
+                            Behavior on border.color { ColorAnimation { duration: 300 } }
+                            ColumnLayout {
+                                id: unplugCol
+                                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 20 }
+                                spacing: 8
+                                Unplug { Layout.alignment: Qt.AlignHCenter; done: root.unplugged }
+                                Text {
+                                    Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                                    text: root.unplugged ? "Restarting…" : root.stickUsb ? "Take out the USB stick now" : "Take out the drive you installed from now"
+                                    color: root.cream; font.family: root.font; font.pixelSize: 20; font.weight: Font.DemiBold
+                                }
+                                Text {
+                                    Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                                    text: root.unplugged ? "Oni Blue starts in a moment." + (root.encrypt ? " Type your password to unlock the disk." : "")
+                                        : "Your computer then restarts into Oni Blue by itself." + (root.encrypt ? " Type your password to unlock the disk." : "")
+                                    color: root.muted; font.family: root.font; font.pixelSize: 15
+                                }
+                            }
+                        }
                         // The steps, with what each one is doing right now
                         Rectangle {
+                            visible: !(root.page === 5 && root.hasStick)
                             Layout.alignment: Qt.AlignHCenter
                             Layout.preferredWidth: 560
                             implicitHeight: stepList.implicitHeight + 32
@@ -2082,7 +2156,9 @@ ShellRoot {
             Btn {
                 id: restartBtn
                 visible: root.page === 5 || root.page === 6
-                text: "Restart"
+                // With a stick to take out, taking it out restarts; this is for keeping it in
+                text: root.page === 5 && root.hasStick ? "Restart now" : "Restart"
+                ghost: root.page === 5 && root.hasStick
                 onPicked: Quickshell.execDetached(["systemctl", "reboot"])
             }
         }
@@ -2338,10 +2414,13 @@ ShellRoot {
         property alias text: input.text
         property string placeholder: ""
         property bool secret: false
+        property bool revealed: false       // a secret field showing its text (the eye button)
+        property bool sharedReveal: false   // true: the page keeps 'revealed' (two fields, one state)
         property bool bad: false
         property bool mono: false
         signal edited(string t)
         signal accepted()
+        signal revealClicked()
         function focusIt() { input.forceActiveFocus() }
         function focusNext() { input.nextItemInFocusChain(true).forceActiveFocus() }
         implicitHeight: 46; radius: 12
@@ -2350,13 +2429,13 @@ ShellRoot {
         Behavior on border.color { ColorAnimation { duration: 120 } }
         TextInput {
             id: input
-            anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
+            anchors { fill: parent; leftMargin: 14; rightMargin: f.secret ? 46 : 14 }
             verticalAlignment: TextInput.AlignVCenter
             activeFocusOnTab: true
             color: root.cream; font.family: f.mono ? root.mono : root.font; font.pixelSize: f.mono ? 15 : 16
             selectionColor: root.blue
             selectByMouse: true
-            echoMode: f.secret ? TextInput.Password : TextInput.Normal
+            echoMode: f.secret && !f.revealed ? TextInput.Password : TextInput.Normal
             passwordCharacter: "•"
             clip: true
             onTextEdited: f.edited(text)
@@ -2369,6 +2448,29 @@ ShellRoot {
             }
         }
         MouseArea { anchors.fill: parent; cursorShape: Qt.IBeamCursor; onPressed: mouse => { input.forceActiveFocus(); mouse.accepted = false } }
+        // Show or hide the password: an eye, and the eye with a slash while it shows.
+        // Out of the Tab order, like the old Show button, so Tab goes field to field.
+        Item {
+            visible: f.secret
+            anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter }
+            width: 36; height: 36
+            Accessible.role: Accessible.Button
+            Accessible.name: f.revealed ? "Hide password" : "Show password"
+            Image {
+                anchors.centerIn: parent
+                width: 20; height: 20; sourceSize: Qt.size(40, 40)
+                source: "file:///usr/share/oni-blue/installer/" + (f.revealed ? "eye-off.svg" : "eye.svg")
+                opacity: eyeMa.containsMouse ? 1 : 0.6
+                scale: eyeMa.pressed ? 0.9 : 1
+                Behavior on opacity { NumberAnimation { duration: 120 } }
+                Behavior on scale { NumberAnimation { duration: 90 } }
+            }
+            MouseArea {
+                id: eyeMa
+                anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                onClicked: { if (f.sharedReveal) f.revealClicked(); else f.revealed = !f.revealed; input.forceActiveFocus() }
+            }
+        }
     }
     // The copy, shown while the person fills in the account page
     component CopyBar: Rectangle {
@@ -2398,7 +2500,7 @@ ShellRoot {
                 Text {
                     Layout.fillWidth: true; elide: Text.ElideRight
                     text: root.copyState === "done" ? "Ready when you are"
-                        : root.startIdx >= root.startOrder.indexOf("apps") ? (root.details["apps"] || "From this USB stick")
+                        : root.startIdx >= root.startOrder.indexOf("apps") ? (root.details["apps"] || "From the installer")
                         : (root.copyTotal > 0 ? root.human(Math.min(root.copyBytes, root.copyTotal)) + " of " + root.human(root.copyTotal) : (root.current ? root.current.t : "Starting") + "…")
                     color: root.muted; font.family: root.font; font.pixelSize: 12
                 }

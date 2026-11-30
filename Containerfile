@@ -23,7 +23,7 @@ COPY branding/wordmark/oni-blue-wordmark-dx-text-centered-on-dark.svg /wordmark-
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache/libdnf5 \
     /ctx/render-icons.sh /logo /out && \
-    dnf5 -y install python3 grub2-tools-extra rsms-inter-fonts >/dev/null && \
+    dnf5 -y install python3 grub2-tools-extra rsms-inter-fonts jetbrains-mono-fonts >/dev/null && \
     python3 /ctx/render-plymouth.py /logo/oni-blue-mark-on-dark.svg /out/usr/share/plymouth/themes/oni-blue /wordmark.svg && \
     python3 /ctx/render-grub-theme.py /logo/oni-blue-mark-on-dark.svg /wordmark-centered.svg /usr/share/fonts/rsms-inter-fonts /out/usr/share/oni-blue/grub
 

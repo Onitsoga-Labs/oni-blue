@@ -48,6 +48,7 @@ hl.bind("SUPER + SHIFT + F", hl.dsp.window.float({ action = "toggle" }), { descr
 hl.bind("SUPER + J", hl.dsp.layout("togglesplit"), { description = "Toggle split direction" })
 hl.bind("SUPER + W", hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper"), { description = "Wallpaper picker" })
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper"), { description = "Wallpaper picker" })
+hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("dms ipc call wallpaper next"), { description = "Next wallpaper (random order)" })
 hl.bind("SUPER + comma", hl.dsp.exec_cmd("dms ipc call settings focusOrToggle"), { description = "Settings" })
 hl.bind("SUPER + Slash", hl.dsp.exec_cmd("dms ipc call keybinds toggle hyprland"), { description = "Show keyboard shortcuts" })
 for i = 1, 10 do

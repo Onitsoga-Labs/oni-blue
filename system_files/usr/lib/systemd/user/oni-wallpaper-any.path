@@ -1,0 +1,15 @@
+# Pictures/Wallpapers/Any holds the colorful wallpapers that suit dark and light mode.
+# DMS shows (and rotates through) one folder per mode, so each picture in Any gets a
+# link in Dark and in Light. The installer makes the first links. This adds them for a
+# picture you put in Any later. A link you delete stays deleted.
+[Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
+Description=Show new pictures in Wallpapers/Any in dark and light mode
+
+[Path]
+PathChanged=%h/Pictures/Wallpapers/Any
+Unit=oni-wallpaper-any.service
+
+[Install]
+WantedBy=default.target

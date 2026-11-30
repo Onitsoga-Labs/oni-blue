@@ -1,0 +1,12 @@
+{
+  "id": "oniLightDark",
+  "name": "Light or Dark",
+  "description": "One click between DMS's light and dark mode, from the bar.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "widget",
+  "capabilities": ["dankbar-widget", "control-center"],
+  "component": "./LightDarkWidget.qml",
+  "icon": "contrast",
+  "permissions": ["settings_read", "settings_write"]
+}

@@ -36,7 +36,6 @@ slurp
 brightnessctl
 # Everyday apps and tools (system packages; desktop apps come from Flathub at first boot)
 dux-files
-kitty
 # Password manager. A system package (not the Flatpak) so the KeePassXC-Browser
 # extension can reach it through keepassxc-proxy; Helium is pre-linked in /etc/skel
 keepassxc
@@ -53,6 +52,9 @@ ffmpegthumbnailer
 qt6-qtimageformats
 7zip
 unar
+# The default terminal for apps that open one (Terminal=true, "Open in terminal"):
+# reads xdg-terminals.list, the file DMS Settings → Default apps → Terminal writes.
+xdg-terminal-exec
 qdirstat
 gnome-disk-utility
 # UPS monitor (DMS UPS plugin reads battery-backup status with upsc).

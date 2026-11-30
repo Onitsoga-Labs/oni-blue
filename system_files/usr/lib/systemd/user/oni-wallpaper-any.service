@@ -1,0 +1,10 @@
+[Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
+Description=Link new pictures in Wallpapers/Any into Dark and Light
+# Copying many pictures at once starts this many times in a row
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/wallpaper-any

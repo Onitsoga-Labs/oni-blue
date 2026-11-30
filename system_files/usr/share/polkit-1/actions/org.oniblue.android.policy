@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Oni Blue: the password prompt for Android apps (/usr/bin/oni-android, run through
+     pkexec) says what it's for, instead of showing the command. An admin password is
+     still needed; it's remembered for a few minutes, so one setup asks once. -->
+<policyconfig>
+  <vendor>Oni Blue</vendor>
+  <action id="org.oniblue.android">
+    <description>Set up Android apps</description>
+    <message>Android apps needs your password to set up, start or change Android on this computer.</message>
+    <icon_name>waydroid</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/oni-android</annotate>
+  </action>
+</policyconfig>

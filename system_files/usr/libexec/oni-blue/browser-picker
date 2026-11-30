@@ -3,6 +3,8 @@
 
   browser-picker [URL]          open URL (or a new window) after asking which profile
   browser-picker --json [URL]   print what the picker shows (browsers, profiles, web apps)
+  browser-picker --web-apps-json   print only the web apps, with browser and profile names
+                                   (quick: for the launcher's Web apps plugin, oniWebApps)
   browser-picker --launch BROWSER PROFILE [--private] [--remember HOST] [URL]
   browser-picker --app DESKTOP_ID          open an installed web app (PWA)
   browser-picker --forget HOST             forget a remembered choice
@@ -24,6 +26,7 @@ import os
 import shlex
 import subprocess
 import sys
+import traceback
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -152,7 +155,9 @@ def read_json(path):
         return {}
 
 
-def chromium_profiles(root):
+def chromium_profiles(root, light=False):
+    """Profiles from "Local State". light: names only (no colors or photos, which need
+    each profile's big Preferences file)."""
     state = read_json(os.path.join(root, 'Local State')).get('profile', {})
     cache = state.get('info_cache', {}) or {}
     order = [d for d in state.get('profiles_order', []) if d in cache] or sorted(cache)
@@ -160,6 +165,9 @@ def chromium_profiles(root):
     out = []
     for i, d in enumerate(order):
         info = cache.get(d, {})
+        if light:
+            out.append({'id': d, 'name': info.get('name') or d, 'last': d == last})
+            continue
         pdir = os.path.join(root, d)
         prefs = read_json(os.path.join(pdir, 'Preferences'))
         color = argb(info.get('profile_highlight_color')) or argb(
@@ -199,53 +207,89 @@ def firefox_profiles(root):
     return out
 
 
-def web_apps():
-    """Installed web apps (PWAs): menu entries with --app-id and --profile-directory."""
+def warn(what):
+    """Say what went wrong (the journal, through uwsm) and carry on: a file we can't
+    read must never stop the picker, or every link with it."""
+    print(f'browser-picker: skipped {what}:', file=sys.stderr)
+    traceback.print_exc(file=sys.stderr)
+
+
+def web_apps(icons=True):
+    """Installed web apps (PWAs): menu entries with --app-id and --profile-directory.
+    Each has 'args' (its command), used to find its browser; installed() drops it."""
     apps = []
     seen = set()
     for d in (os.path.join(DATA, 'applications'), os.path.join(DATA, 'flatpak/exports/share/applications')):
         for p in sorted(glob.glob(os.path.join(d, '*.desktop'))):
-            e = read_desktop(p)
-            ex = e.get('Exec', '')
-            if '--app-id=' not in ex or e.get('NoDisplay', '').lower() == 'true':
-                continue
-            args = exec_prefix(ex)
-            prof = next((a.split('=', 1)[1] for a in args if a.startswith('--profile-directory=')), 'Default')
-            did = os.path.basename(p)
-            if did in seen:
-                continue
-            seen.add(did)
-            apps.append({'desktop': did, 'name': e.get('Name', did), 'icon': icon_path(e.get('Icon', '')),
-                         'profile': prof, 'exec': ' '.join(args)})
+            try:
+                e = read_desktop(p)
+                ex = e.get('Exec', '')
+                if '--app-id=' not in ex or e.get('NoDisplay', '').lower() == 'true':
+                    continue
+                args = exec_prefix(ex)
+                prof = next((a.split('=', 1)[1] for a in args if a.startswith('--profile-directory=')), 'Default')
+                did = os.path.basename(p)
+                if did in seen:
+                    continue
+                seen.add(did)
+                app_id = next((a.split('=', 1)[1] for a in args if a.startswith('--app-id=')), '')
+                apps.append({'desktop': did, 'name': e.get('Name', did),
+                             'icon': icon_path(e.get('Icon', '')) if icons else '',
+                             'profile': prof, 'appId': app_id, 'args': args})
+            except Exception:
+                warn(f'web app {p}')
     return apps
 
 
-def installed():
+def runs_browser(args, cmd):
+    """Does a web app's command start this browser? Flatpak: the same app id in the
+    command. Native: the same program, or its name in the web app's path (a browser's
+    menu entry may run a wrapper, and the web app the real binary next to it)."""
+    if not args or not cmd:
+        return False
+    if cmd[0].endswith('flatpak'):
+        return cmd[-1] in args
+    prog = os.path.basename(cmd[0])
+    return os.path.basename(args[0]) == prog or prog in args[0]
+
+
+def installed(light=False):
+    """Browsers found, each with its profiles and their web apps. light: skip colors,
+    photos and the default-browser lookup (see --web-apps-json)."""
     browsers = []
-    apps = web_apps()
+    apps = web_apps(icons=not light)
+    claimed = set()
     for bid, name, kind, color, places in BROWSERS:
         for desktop_id, prof_root in places:
-            path = find_desktop(desktop_id)
-            if not path:
-                continue
-            e = read_desktop(path)
-            cmd = exec_prefix(e.get('Exec', ''))
-            if not cmd:
-                continue
-            root = os.path.expanduser(prof_root)
-            profiles = chromium_profiles(root) if kind == CHROMIUM else firefox_profiles(root)
-            if not profiles:
-                profiles = [{'id': 'Default' if kind == CHROMIUM else '', 'name': 'Default',
-                             'color': PALETTE[0], 'photo': '', 'last': True}]
-            # Web apps belong to the browser whose command they run
-            key = cmd[-1] if cmd[0].endswith('flatpak') else os.path.basename(cmd[0])
-            for p in profiles:
-                p['apps'] = [a for a in apps if a['profile'] == p['id'] and key in a['exec']]
-                for a in p['apps']:
-                    a.pop('exec', None)
-            browsers.append({'id': bid, 'name': name, 'kind': kind, 'color': color, 'desktop': desktop_id,
-                             'icon': icon_path(e.get('Icon', '')), 'cmd': cmd, 'profiles': profiles})
-            break
+            try:
+                path = find_desktop(desktop_id)
+                if not path:
+                    continue
+                e = read_desktop(path)
+                cmd = exec_prefix(e.get('Exec', ''))
+                if not cmd:
+                    continue
+                root = os.path.expanduser(prof_root)
+                profiles = chromium_profiles(root, light) if kind == CHROMIUM else firefox_profiles(root)
+                if not profiles:
+                    profiles = [{'id': 'Default' if kind == CHROMIUM else '', 'name': 'Default',
+                                 'color': PALETTE[0], 'photo': '', 'last': True}]
+                # Web apps belong to the browser whose command they run, each to one
+                # browser only. Copies without 'args': the list is shared by every
+                # browser (changing it in place crashed the picker, 2026-11-29).
+                for p in profiles:
+                    mine = [a for a in apps if a['desktop'] not in claimed
+                            and a['profile'] == p['id'] and runs_browser(a['args'], cmd)]
+                    claimed.update(a['desktop'] for a in mine)
+                    p['apps'] = [{k: v for k, v in a.items() if k != 'args'} for a in mine]
+                browsers.append({'id': bid, 'name': name, 'kind': kind, 'color': color, 'desktop': desktop_id,
+                                 'icon': '' if light else icon_path(e.get('Icon', '')), 'cmd': cmd,
+                                 'profiles': profiles})
+                break
+            except Exception:
+                warn(f'{name} ({desktop_id})')
+    if light:
+        return browsers
     # The default browser comes first
     try:
         default = subprocess.run(['xdg-settings', 'get', 'default-web-browser'], capture_output=True,
@@ -256,10 +300,43 @@ def installed():
     return browsers
 
 
+def web_apps_json():
+    """--web-apps-json: every web app with the browser and profile it opens, for the
+    launcher's Web apps plugin (oniWebApps). Reads the same files as the picker, but
+    skips colors, photos and icons, so it stays quick."""
+    apps, profiles, claimed = [], [], set()
+    for b in installed(light=True):
+        for p in b['profiles']:
+            if not p['apps']:
+                continue
+            profiles.append({'browser': b['id'], 'browserName': b['name'], 'profile': p['id'],
+                             'profileName': p['name'], 'apps': len(p['apps'])})
+            for a in p['apps']:
+                claimed.add(a['desktop'])
+                apps.append({'desktop': a['desktop'], 'name': a['name'], 'appId': a['appId'],
+                             'browser': b['id'], 'browserName': b['name'],
+                             'profile': p['id'], 'profileName': p['name']})
+    # Web apps of a browser the picker doesn't know (or a profile that's gone): still
+    # listed, with the profile folder as its name
+    other = {}
+    for a in web_apps(icons=False):
+        if a['desktop'] in claimed:
+            continue
+        apps.append({'desktop': a['desktop'], 'name': a['name'], 'appId': a['appId'],
+                     'browser': '', 'browserName': '', 'profile': a['profile'],
+                     'profileName': a['profile']})
+        other[a['profile']] = other.get(a['profile'], 0) + 1
+    for prof, n in sorted(other.items()):
+        profiles.append({'browser': '', 'browserName': '', 'profile': prof, 'profileName': prof, 'apps': n})
+    return {'apps': apps, 'profiles': profiles}
+
+
 # Settings, changed only from the picker's settings screen (or by hand).
 DEFAULTS = {
     'ask': 'always',          # when links ask: 'always', 'choice' (only if there's one), 'never'
-    'keep_default': True,     # put the picker back if a browser makes itself the default
+    'keep_default': False,    # put the picker back if anything else becomes the default.
+                              # Off (owner, 2026-11-29): a browser picked in DMS Settings →
+                              # Default apps stays the default
     'default': None,          # {'browser': id, 'profile': id}: Enter, and links when ask is 'never'
     'hidden': [],             # 'browser' or 'browser/profile' entries not shown
     'order': [],              # browser ids, first shown first
@@ -268,7 +345,6 @@ DEFAULTS = {
     'show_hints': True,       # the keyboard hints line
     'show_source': True,      # "from Ghostty" next to the link
     'close_on_outside': True, # a click outside closes the picker
-    'glass': 72,              # panel opacity, percent (Hyprland frosts what shows through)
     'density': 'comfortable', # or 'compact'
     'remember': {},           # host: {'browser', 'profile'}
 }
@@ -281,7 +357,7 @@ WEB_TYPES = ('x-scheme-handler/http', 'x-scheme-handler/https', 'text/html')
 def keep_default():
     """Run when ~/.config/mimeapps.list changes (oni-browser-default.path): if the
     user's picker setting says so, put the picker back as the default browser."""
-    if not load_state().get('keep_default', True):
+    if not load_state().get('keep_default', False):
         return 0
     try:
         cur = subprocess.run(['xdg-mime', 'query', 'default', 'x-scheme-handler/https'],
@@ -411,6 +487,9 @@ def main(argv):
         return set_setting(argv[1], argv[2])
     if argv[:1] == ['--keep-default']:
         return keep_default()
+    if argv[:1] == ['--web-apps-json']:
+        print(json.dumps(web_apps_json()))
+        return 0
     all_browsers = installed()
     state = load_state()
     browsers = visible(all_browsers, state) or all_browsers

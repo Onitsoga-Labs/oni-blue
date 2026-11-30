@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Common
 import qs.DCommon.Widgets
+import qs.Widgets as DmsWidgets
 import "ColorMath.js" as CM
 
 // The card that shows up after a pick: the color, its name, the copied text,
@@ -45,6 +46,17 @@ PanelWindow {
         item: card
     }
 
+    // Blur behind the card, only while it's open and only when DMS's Background blur
+    // is on (DMS's own WindowBlur, the way its popups ask for it)
+    DmsWidgets.WindowBlur {
+        targetWindow: win
+        blurEnabled: win.api.cardOpen
+        surfaceColor: card.color
+        blurX: card.x; blurY: card.y
+        blurWidth: card.width; blurHeight: card.height
+        blurRadius: card.radius
+    }
+
     Item {
         id: stage
         anchors.fill: parent
@@ -83,7 +95,8 @@ PanelWindow {
             width: 420
             height: body.implicitHeight + Theme.spacingL * 2
             radius: Theme.cornerRadiusXL
-            color: Theme.withAlpha(Theme.surfaceContainer, 0.9)
+            // Glass like DMS's popups: its popup transparency, and its blur (below)
+            color: Theme.withAlpha(Theme.surfaceContainer, Theme.popupTransparency)
             border.width: 1
             border.color: Theme.withAlpha(Theme.outline, 0.22)
 

@@ -7,6 +7,8 @@
 # VM_HEADLESS=1: no window on this PC (drive it through the monitor socket).
 # VM_RES=2560x1600: the screen size the VM reports (default: QEMU's, 1280x800).
 # VM_NONET=1: no network card, like a laptop with no Wi-Fi set up (offline paths).
+# VM_ISO_MBPS=5: read the ISO at 5 MB/s, like a slow USB stick (to see what the boot
+#   menu and splash show while the stick is read).
 # VM_SOCKETS=<dir>: put the sockets and serial.log there instead of output/, so two
 #   VMs (two sessions) never share a monitor socket.
 # Debug helpers (for troubleshooting a hung boot):
@@ -23,7 +25,8 @@ if [[ "${1:-}" == --iso ]]; then
   DISK=output/iso/target.qcow2 VARSFILE="output/iso/VARS-$ARCH.fd"
   [[ -f "$DISK" ]] || qemu-img create -q -f qcow2 "$DISK" 64G
   # The installer boots from the ISO until the disk has a system, then the disk wins
-  EXTRA=(-drive "file=output/iso/install.iso,media=cdrom,readonly=on" -boot order=dc)
+  THROTTLE=""; [[ -n "${VM_ISO_MBPS:-}" ]] && THROTTLE=",throttling.bps-read=$((VM_ISO_MBPS * 1000000))"
+  EXTRA=(-drive "file=output/iso/install.iso,media=cdrom,readonly=on$THROTTLE" -boot order=dc)
 fi
 
 # UEFI firmware: from nixpkgs on NixOS, from Fedora's edk2 packages on Oni Blue / Fedora.

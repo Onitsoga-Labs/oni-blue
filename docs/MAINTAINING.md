@@ -55,16 +55,68 @@ What we do instead:
 
 | Plugin (id) | What it does | Notes |
 |---|---|---|
-| Window transparency (`windowTransparency`) | Frosted / solid glass button | |
+| Window transparency (`windowTransparency`) | Bar button: solid windows, or DMS's Window opacity | Only sets DMS's `hyprlandWindowOpacity` (100, or the value it remembers in its plugin data). Never Hyprland itself |
+| Light or Dark (`oniLightDark`) | Bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
 | Title bars (`titleBars`) | Settings tab for hyprbars: Auto / On / Off per app, buttons | Writes `~/.config/hypr/hyprbars-*.txt` |
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
 | Oni Emoji (`oniEmoji`) | Launcher plugin, trigger `:` (`Super+.`) | Data: `unicode-emoji` + `cldr-emoji-annotation`. Recents in `~/.local/state/dms/plugins/` |
 | Oni UPS (`oniUps`) | Bar widget + daemon reading NUT (`upsc ups@localhost`) | `oni-setup-ups` sets NUT up and shows the widget |
 | Gestures (`oniGestures`) | Settings page for touchpad swipes and pinches | See below. Writes nothing; DMS saves its choices |
+| Web apps (`oniWebApps`) | Daemon: labels web apps in the launcher by browser and profile, or hides them | See below. Changes DMS only through `SessionData`'s own per-app functions |
 
 Third-party ideas we rebuilt as our own get a credit line in README.md → Credits, and keep
 the original MIT notice next to any code we kept.
+
+### Updates never rewrite DMS settings
+
+Owner rule (2026-11-29): a choice made in DMS stays. DMS's files
+(`~/.config/dms/settings.json`, `plugin_settings.json`, `~/.local/state/dms/session.json`)
+are seeded once from `/etc/skel` when the account is made, and the installer writes the
+new account's choices once. Nothing at login or after an update writes them. Plugins
+change DMS only through DMS (`SettingsData.set`, `savePluginData`), and only on a click.
+The build fails if any file in `/usr/bin`, `/usr/libexec/oni-blue`, systemd, profile.d,
+autostart or our just files names those files, except `oni-setup-ups` (writes, only when
+the user runs it) and `self-test` (reads). Adding one means adding it to that check on
+purpose, and it must never run by itself. A new default goes in `/etc/skel` and reaches
+new accounts only.
+
+### Where DMS has a setting, the default goes in DMS's setting
+
+If we set a Hyprland key ourselves that DMS also has a setting for, DMS Settings shows
+one thing while ours does another, or the user's change does nothing. So the default
+goes in DMS's own key (seeded in skel `settings.json`, or by the installer), and our Lua
+leaves it alone. Found and fixed on 2026-11-29:
+
+| What | DMS key | Was |
+|---|---|---|
+| Num Lock at startup | `keyboardNumlock: true` | `numlock_by_default` in `general.lua`: DMS's switch showed off and turning it off did nothing |
+| Tiling layout | `hyprlandTilingLayout: "dwindle"`, `hyprlandDwindlePreserveSplit: true`, `hyprlandDwindleSmartSplit: false`, `hyprlandDwindleForceSplit: 2` (Right) | DMS showed Layout "Off". Our dwindle values stay in `general.lua` for older accounts; DMS's file wins once Layout is set |
+| Keyboard layout from the installer | `keyboardLayouts` (installer `setjson`) | A `kb_layout` line at the end of `hyprland.lua`, after DMS's file, so DMS Settings → Keyboard couldn't change it |
+| Cursor | DMS's "System Default" reads gsettings `cursor-theme`: `/usr/share/glib-2.0/schemas/90_oni-blue.gschema.override` makes that Bibata | "System Default" meant Adwaita, so changing only the size switched the cursor to Adwaita |
+| DMS's own title bars | `floatingWindowTitleBars` is read (never written) | Our no-bar rule left DMS windows with no title bar when that setting was off |
+
+Still ours, with no DMS setting: window corner shape (`rounding_power`), dwindle
+`precise_mouse_move`, `hover_icon_on_border`, the 1x scale for unknown screens (DMS's
+`outputs.lua` replaces it once Displays is saved), animations (DMS 2.1.2 doesn't write
+`animations.lua`).
+
+Default browser: DMS wins (owner, 2026-11-29). The browser picker's "Keep the picker as
+the default browser" used to start on, so `oni-browser-default.path` undid a browser
+picked in DMS Settings → Default apps. It now starts off; the picker is set as the
+default once at first login (`browser-setup`). Accounts whose picker settings were
+saved before keep their saved value (we don't rewrite them).
+
+### Moving DMS settings to another computer
+
+`dms backup create -o file.tar.gz` saves `~/.config/dms` (settings, plugin settings,
+themes, plugins); `dms backup restore file.tar.gz` puts it back and moves the current
+one aside. It leaves out `~/.local/state/dms/session.json` (wallpapers, light or dark,
+night light) and the Hyprland files DMS writes (`~/.config/hypr/dms/`, including
+your keybinds in `binds-user.lua`). Copy those by hand. To turn someone's settings into
+Oni Blue defaults: diff them against `system_files/etc/skel/.config/dms/settings.json`,
+take only the keys we mean to change, and drop personal ones (weather location,
+wallpaper paths with a user name, recent items).
 
 ### Gestures
 
@@ -107,31 +159,84 @@ the original MIT notice next to any code we kept.
   `hl.bind`, `hl.dispatch` and `hl.dsp.exec_cmd` still look the same. If the wrapper
   fails, it does nothing (pcall), and shortcuts still work.
 
+### Web apps
+
+- A daemon plugin (`OniWebApps.qml`) plus a settings page. It finds web apps in DMS's own
+  list (`DesktopEntries.applications`, entries whose `Exec` has `--app-id=`), and gets the
+  browser and profile names from `browser-picker --web-apps-json` (one parser for the
+  browsers' files). It joins them by desktop id, or by app id + profile folder.
+- **Labeled** writes an override per app: `comment` "Helium · Work", and `name`
+  "Gmail · Work" when the same name shows in 2+ profiles. **Hidden** hides the raw entry.
+  The real entries stay, so grid, list, search, pins and usage history keep working.
+- It writes only through DMS's functions, never `session.json` (DMS keeps that file in
+  memory and its next save would undo an outside edit): `SessionData.setAppOverride`,
+  `getAppOverride`, `clearAppOverride`, `hideApp`, `showApp`, `isAppHidden`. It waits for
+  `SessionData._hasLoaded` (and no `_parseError`), because DMS drops saves before that.
+- What it set is in plugin state (`~/.local/state/dms/plugins/oniWebApps_state.json`):
+  `owned` (per app: the override it wrote, whether it hid it), `releasedName` and
+  `releasedHide`. If an override no longer equals what we wrote, or an app we hid is shown,
+  the person took over: that app goes on a released list and is never renamed or hidden
+  again. An override or hide we didn't make is never touched.
+- It runs again when DMS reloads menu entries (`DesktopEntries` `applicationsChanged`), when
+  `appOverrides` or `hiddenApps` change, when a setting changes, and every 5 minutes (profile
+  renames change no file DMS watches). Switching the plugin off (Settings → Plugins sets
+  `enabled: false`, then destroys the daemon) undoes what it set; a shell restart doesn't.
+- `dms ipc call oniWebApps status` prints what it owns and sees; `refresh` scans again.
+- **When DMS updates**, check in the source: those six `SessionData` functions and the
+  `appOverrides` / `hiddenApps` keys (`Common/settings/SessionSpec.js`); that the launcher
+  still uses the override's `name` and `comment` (`transformApp` in
+  `Modals/DLauncherV2/ItemTransformers.js`, `applyAppOverride` and the search index in
+  `Services/AppSearchService.qml`); that DMS still doesn't reload `session.json` from disk;
+  and that `PluginService.disablePlugin` still saves `enabled: false` before unloading.
+
 ## Title bars (hyprbars)
 
 - Built from `hyprland-plugins` for the exact Hyprland version in the image, in a
   throwaway stage: `build_files/build-hyprbars.sh`. A plugin loads only in the Hyprland
   version it was built for; the build checks `hyprbars.built-for`.
-- Two Oni Blue patches, each guarded by `grep -q` lines, so a changed upstream file stops
+- Four Oni Blue patches, each guarded by `grep -q` lines, so a changed upstream file stops
   the build instead of building something wrong:
-  1. **Auto bars:** no bar on windows that draw their own (xdg-decoration).
+  1. **Auto bars:** no bar on windows that draw their own: xdg-decoration's request,
+     then KDE server-decoration's, then for X11 `_MOTIF_WM_HINTS` (read on Hyprland's
+     own XWM connection). A window that asked for neither gets no bar.
   2. **Button feedback:** hover lighten, pressed look, action on release
      (`m_iOniPressed`, `oniButtonAt`).
-- Button glyphs and colors: `_hb_style` in `general.lua`. The saved
+  3. **Big bold glyphs, centered:** the glyph font is `Phosphor-Bold` (installed by
+     `build.sh`, sha256-checked; the title font is the fallback), drawn at 0.95 of the
+     button instead of 0.62. Hyprland centers a text's line box, not the glyph, so
+     `oniInkOffset` measures the glyph once with the same Pango layout and moves it.
+     Links `pangocairo`.
+  4. **Squircle buttons:** `roundingPower` 4 instead of 2 on the button box (owner,
+     2026-11-29). Window corners match: `decoration.rounding_power = 4` in
+     `general.lua` (DMS sets the radius, never the power).
+- Button glyphs and colors: `_hb_style` in `general.lua`. Glyphs are Phosphor code
+  points written as UTF-8 bytes (x U+E4F6, plus U+E3D4, corners-out U+E1D0); look a new
+  one up in Phosphor's `Phosphor-Bold` font, not in Inter. The saved
   `~/.config/hypr/hyprbars-buttons.txt` only picks actions; the style comes from us.
-- Default buttons, right to left: close, maximize, float (owner, 2026-11-29). They're
+- Default buttons, right to left: close, maximize (owner, 2026-11-29; the float button
+  went: it dropped windows under the DMS bar, out of reach). They're
   the `_hb_add` lines in `general.lua` and the defaults in `/usr/bin/hyprbars-toggle`;
   keep the two the same. A user's own `hyprbars-buttons.txt` wins over both.
-- Button colors come from DMS's theme: `general.lua` reads (never writes)
-  `~/.config/hypr/dms/colors.lua`, which DMS makes from its template
-  `/usr/share/quickshell/dms/matugen/templates/hypr-colors.lua`. It takes
-  `active_border` (primary: maximize), `inactive_border` (outline: unfocused dots),
-  `border_locked_active` (error: close) and the hex in `decoration.blur.aurora.color2`
-  (tertiary: fullscreen, float). DMS rewrites the file when the wallpaper or mode
-  changes, Hyprland reloads, and the buttons follow. Glyphs are dark on light dots,
-  light on dark ones. Until the file exists, our fixed colors. **When DMS updates,**
-  check the template still has those four lines; if a name changes, the reader falls
-  back to our colors (nothing breaks, the buttons just stop following the theme).
+- Colors come from DMS's theme, like GTK apps' own header bars: `general.lua` reads
+  (never writes) `~/.cache/dms/dms-colors.json`, the whole palette DMS writes about
+  40 ms before `~/.config/hypr/dms/colors.lua`. Hyprland reloads on colors.lua, so the
+  JSON is fresh by then. It takes the current `"mode"`'s block under `"colors"`:
+  - the bar is `surface_container`, the title `on_surface`;
+  - close is `error`, maximize `primary`, fullscreen `tertiary`, each glyph its
+    `on_` color; unfocused windows' buttons are `outline`.
+  - Contrast is checked (WCAG): text and glyphs need 4.5:1, a button against the bar
+    3:1. If a pair falls short, night `0a1020` or cream `f3ece0` is used, whichever
+    reads better.
+  - Older DMS without the JSON: colors.lua's border colors (`active_border`,
+    `inactive_border`, `border_locked_active`, `aurora.color2`). Neither file yet (a
+    new account's first seconds): our fixed colors.
+  - **When DMS updates,** check `dms-colors.json` still has `mode` and
+    `colors.dark/light` with those names. If a name changes, the reader falls back to
+    our colors: nothing breaks, the bar just stops following the theme.
+- DMS's own windows (`dev.duxlabs.*`, `com.danklinux.*`) get no bar: they draw their
+  own header. When DMS Settings → Theme → Title bars (`floatingWindowTitleBars`) is
+  off, DMS leaves its windows to the compositor, so `general.lua` adds a rule that
+  gives the shell's windows our bar (read from `settings.json` at each reload).
 - **When Hyprland updates:** the plugins tag is `v<major>.<minor>.0`. Compile-test the
   patch before a full build:
 
@@ -141,20 +246,76 @@ the original MIT notice next to any code we kept.
 
   If a guard fails, read the new `barDeco.cpp` and move the patch to the matching code.
 
-## Frosted glass for GTK apps
+## Window glass: DMS's (handed over 2026-11-29)
 
-- Every window is frosted (`general.lua`: opacity and blur). GTK 4.24 also asks Hyprland
-  for its own blur area through `ext_background_effect_manager_v1`, and leaves it empty.
-  Hyprland 0.57 then draws the window see-through with no blur. It keeps coming back,
-  so it has a build check and a VM check.
+Owner rule (2026-11-29): DMS controls window opacity and blur. Oni Blue sets none of it,
+so DMS's settings always work. Where each part lives now:
+
+- **Window opacity:** DMS Settings → Hyprland → Window opacity (`hyprlandWindowOpacity`,
+  default 100 = solid). DMS writes `active_opacity` and `inactive_opacity` into
+  `~/.config/hypr/dms/layout.lua`, which loads after our files. At 100 it writes nothing,
+  so any opacity we set would win. That's why we set none.
+- **Blur:** DMS Settings → Theme → Surfaces → Background blur (`blurEnabled`,
+  `blurStrength`). DMS writes `decoration.blur` size and passes in the same file, only
+  when they differ from Hyprland's defaults (8 and 1). Same reason: we set no blur.
+- **The bar button** (`windowTransparency` plugin) sets DMS's own key, nothing else:
+  see-through → 100 (remembering the old value in its plugin data), solid → that value
+  (85 the first time). `SettingsData.set` saves it and DMS rewrites `layout.lua`.
+- **Our Quickshell surfaces** (browser picker, Wisp, color picker) look like DMS's popups:
+  panel alpha = DMS's popup transparency (`popupTransparency`, Theme → Surfaces), blur only
+  when DMS's Background blur is on. The plugins use DMS's `WindowBlur`; the picker reads
+  `~/.config/dms/settings.json` (read only) and sets `BackgroundEffect.blurRegion`. Both
+  are the ext-background-effect request DMS's own popups make. No layer rule blurs them.
+- **Resize on any edge** is DMS's too (`hyprlandResizeOnBorder`, `hyprlandBorderGrabArea`,
+  seeded once in `/etc/skel`): DMS's `layout.lua` always writes `resize_on_border`, so ours
+  in `general.lua` never took effect.
+- Build checks: `general.lua` has no opacity or blur, `rules.lua` has no opacity, opaque or
+  blur rule (Rofi's dialog layer excepted), the plugin never runs `hyprctl`.
+- Still ours, on purpose: Rofi's layer blur (the quit dialog, not a window), Ghostty's
+  `background-blur = true` and Dux Files' own blur (each app's own setting, seeded once),
+  and the GTK fix below.
+
+### Frosted glass we used to set (to bring it back)
+
+Removed 2026-11-29 because DMS's Window opacity couldn't override it. The last commit
+with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window opacity
+75, Background blur on, popup transparency about 72) over restoring this code.
+
+- `general.lua`, `hl.config({ decoration = { ... } })`:
+  `active_opacity = 0.75`, `inactive_opacity = 0.70`, `fullscreen_opacity = 1.0`, and
+  `blur = { enabled = true, size = 10, passes = 3, new_optimizations = false, xray = false,
+  ignore_opacity = true, popups = true, noise = 0.02, contrast = 0.9, brightness = 0.95,
+  vibrancy = 0.2, vibrancy_darkness = 0.3 }`. Also `general.resize_on_border = true`,
+  `extend_border_grab_area = 24` (now DMS settings).
+- `rules.lua`: DMS windows `opacity = "1.0 override 1.0 override"` (class
+  `shell_app_class`); menus `opaque = true` (classes `popover|popup|dropdown-menu`, title
+  `Context Menu`); layer `blur = true` for `oni-browser-picker` (`ignore_alpha = 0.3`),
+  `oni-wisp` and `oni-color-picker` (`ignore_alpha = 0.5`); and the `session-solid-windows`
+  rule (all non-DMS windows `opacity = "1.0 override 1.0 override"`, `no_blur = true`),
+  switched on by `$XDG_RUNTIME_DIR/window-opacity-mode` = `solid`.
+- `/usr/bin/toggle-window-opacity` wrote that stamp and ran
+  `hyprctl eval "session_solid_windows:set_enabled(true|false)"`; the old plugin (1.1.0)
+  ran it at start and on click, and kept `mode` (`frosted` / `solid`) in plugin data.
+- The browser picker had its own Glass slider (`glass`, 40-100, default 72) in its
+  settings, used as the panel's alpha.
+- Why it fought DMS: at DMS's 100% DMS writes no opacity, so our 0.75 stayed; and the
+  solid rule's `override` beat any DMS value.
+
+### GTK apps and blur
+
+- GTK 4.24 asks Hyprland for its own blur area through `ext_background_effect_manager_v1`,
+  and leaves it empty. Hyprland 0.57 then draws a see-through window with no blur. It
+  keeps coming back, so it has a build check and a VM check.
 - The fix: `GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1` in
   `/etc/xdg/uwsm/env-hyprland`. GTK skips the protocol and Hyprland blurs the window
-  like any other. uwsm puts it in the session, so DMS, Flatpak apps and apps from a
-  terminal get it. Hyprland session only; the GNOME fallback session doesn't read it.
+  like any other (when DMS's Window opacity is under 100). uwsm puts it in the session,
+  so DMS, Flatpak apps and apps from a terminal get it. Hyprland session only; the GNOME
+  fallback session doesn't read it.
 - Yours wins: uwsm loads `/etc/xdg/uwsm/` first and `~/.config/uwsm/env-hyprland` last
   (`/usr/libexec/uwsm/prepare-env.sh`).
-- **When GTK or Hyprland updates:** open a GTK app over a busy wallpaper (Calculator,
-  Bazaar, Files). Sharp detail behind it means no blur. Check the variable is set:
+- **When GTK or Hyprland updates:** set DMS's Window opacity under 100, then open a GTK
+  app over a busy wallpaper (Calculator, Bazaar, Files). Sharp detail behind it means no
+  blur. Check the variable is set:
   `systemctl --user show-environment | grep GDK_WAYLAND_DISABLE`. To see whether the fix
   is still needed, run one app without it: `GDK_WAYLAND_DISABLE= flatpak run
   org.gnome.Calculator`. If that one is frosted too, Hyprland now handles GTK's request:
@@ -176,13 +337,34 @@ the original MIT notice next to any code we kept.
   Without it, files open in whatever app claims the type (Helium claims images).
 - A user's choice (`~/.config/mimeapps.list`, Open with → Always use) always wins.
 - When an app in `flatpaks.list` changes, update this list to match.
+- Office documents: no office app ships, so the zip-based ones (docx, xlsx, pptx, odt,
+  ods, odp) go to File Roller for now (owner, 2026-11-29), with `[Added Associations]`
+  so it shows in Open with (it doesn't list those types itself). `.doc`, `.xls`,
+  `.ppt` and RTF aren't zip files, so they have no default; CSV stays in Text Editor.
+  When an office app is added, point these at it.
+- Terminal has no MIME type. DMS Settings → Default apps → Terminal reads and writes
+  `~/.config/xdg-terminals.list` (first line wins), the file `xdg-terminal-exec` uses
+  (installed, so apps that open a terminal follow it). Skel seeds it with Ghostty, so
+  DMS shows it; `/etc/xdg/xdg-terminals.list` is the default for accounts without one.
+  DMS's own launcher runs terminal apps with its session `terminalOverride`, or
+  `$TERMINAL`, not this list.
 
 ## Browser picker
 
 - `/usr/libexec/oni-blue/browser-picker`. Links go to it (it's the default browser).
-- `oni-browser-default.path` watches `~/.config/mimeapps.list`. If a browser makes itself
-  the default, `browser-picker --keep-default` puts the picker back, unless the user
-  turned off "Keep the picker as the default browser".
+- `oni-browser-default.path` watches `~/.config/mimeapps.list`. If something else became
+  the default, `browser-picker --keep-default` puts the picker back, but only when the
+  user turned on "Keep the picker as the default browser" (off by default since
+  2026-11-29, so DMS Settings → Default apps wins).
+- Keys (`Keys.onPressed` in its `shell.qml`): arrows move between profiles, their
+  buttons and web apps; Enter or Space opens what's chosen. Shift+number arrives as
+  `!@#…`: match it only when the key typed one character, since `indexOf("")` is 0
+  (arrows and Shift once opened profile 1 in a private window, 2026-11-29).
+- Its glass is DMS's (see Window glass): no Glass setting of its own.
+- `browser-picker --web-apps-json` prints every web app with its browser and profile names
+  for the Web apps plugin (`oniWebApps`). It skips colors, photos, icons and the
+  default-browser lookup, so it stays quick (about 40 ms). Keep its keys (`desktop`, `appId`,
+  `browser`, `browserName`, `profile`, `profileName`, and `profiles[].apps`) when you change it.
 
 ## Browsers
 
@@ -398,6 +580,27 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     links to `/var/mnt`, and with the link it labels nothing ("Not a directory", exit
     255). Until 2026-11-29 that went unseen (output to /dev/null) and the stick's apps
     landed unlabeled (`unlabeled_t`, kmscon denied). Now `realpath` and the log.
+  - The ESP's mount point `/boot/efi` (a folder on the `/boot` file system) is labeled
+    `boot_t` with `chcon` before the ESP is mounted on it. Once the ESP covers it, no
+    relabel reaches it: it stayed `unlabeled_t`, and systemd-logind was denied a
+    `getattr` on it at every start (found 2026-11-29).
+  - GRUB on the stick reads the kernel and the live initramfs before anything else
+    shows: about a minute at USB 2 speed when the initramfs was 264 MB (107 MB of it
+    NVIDIA firmware). `installer/build.sh` leaves graphics drivers and network out of it
+    (the splash uses simpledrm until the live system loads the real driver) and fails
+    the build past 160 MB. While GRUB reads, each entry prints "Starting the installer"
+    in GRUB's text window (`starting.cfg` from `render-grub-theme.py`, run by
+    `theme-iso.sh`). That window is an opaque black box GRUB sizes to at least 80 x 24
+    characters of its font, and Fedora's signed GRUB has no `background_image` or
+    `background_color` command: text through `echo` is all it can show. Test a slow
+    stick with `VM_ISO_MBPS=5 scripts/run-vm.sh --iso` (and a fresh VARS file so the
+    ISO boots first).
+  - Done screen: `oni-install unplug-watch` finds the stick under `/run/initramfs/live`
+    and starts a watcher from a copy of bash in `/run` (bash builtins only: once the
+    stick is out, nothing on it can be read). When the stick's `/sys/class/block` entry
+    goes, it restarts with sysrq (emergency sync, then reboot); the new disk is already
+    synced and closed. The wizard sees the same thing in `/sys` and shows "Restarting".
+    A DVD or a VM's disc prints `STICK none` and the screen keeps its Restart button.
   - The installed system is `ostree/deploy/<stateroot>/deploy/<checksum>.<n>`. Look for
     exactly that; a loose "any folder under deploy/" also matches `<stateroot>/var/cache`.
   - `/proc`, `/sys` and `/dev` are bound into the new system with `--rbind` and then
@@ -633,7 +836,7 @@ restart, and the screen stops updating after you switch to a text console and ba
 - DMS's screen frame and background blur (`frameEnabled`, `blurEnabled`) together cost
   about 48 MB in `qs` and 15 MB in Hyprland. New accounts start with the frame off and
   background blur on: the owner wants the frosted bar and panels (2026-11-29). Window
-  blur is Hyprland's and stays.
+  opacity and blur are DMS's settings (see Window glass).
 - Other always-on parts: firewalld 32 MB, GeoClue 21 MB (only for accounts that chose
   "Use my location"; otherwise it stops 60 s after login, checked 2026-11-29), Xwayland 17 MB (Hyprland
   can't start it on demand yet: "TODO: lazy mode" in its `xwayland/Server.cpp`),
@@ -723,16 +926,32 @@ no more than a small one.
   `pixel-oni-`, `pixel-vivid-`; the list is `STYLES` in `installer/build.sh`).
 - `installer/build.sh` writes `/usr/share/oni-blue/wallpapers/index.json` and a
   thumbnail per picture (Pillow, in the OS image). Each entry has a style and a look:
-  Oni Blue's by folder, the others by average brightness (light from 0.30, `LIGHT`).
+  Oni Blue's by folder, the others by average brightness (light from 0.30, `LIGHT`), or
+  **any**: colorful (Hasler-Süsstrunk colorfulness from 65, `ANY_COLOR`) and neither
+  very dark nor very light (brightness 0.22 to 0.58, `ANY_BRIGHT`). On the 2026-11 set
+  that's 15 pictures. The wizard marks them ◐ and has an Any chip.
 - Oni Blue's own entries have `"always": true` (the build checks there's a dark and a
   light one). The installer's Wallpapers screen shows only the others, all picked.
-  `finish` copies the always ones and the kept extras into `~/Pictures/Wallpapers/Dark`
-  and `Light` by their look, and points DMS there (`wallpaperPath`, `wallpaperPathDark`,
+  `finish` copies the always ones and the kept extras into `~/Pictures/Wallpapers/Dark`,
+  `Light` or `Any` by their look, with a link to each Any one in Dark and in Light
+  (`Dark/x.webp -> ../Any/x.webp`), and points DMS there (`wallpaperPath`, `wallpaperPathDark`,
   `wallpaperPathLight` in `~/.local/state/dms/session.json`): Oni Blue's default pair
   (always there), else the first one copied. If only one look is kept, both modes use it. DMS rotates through the folder
   of the current wallpaper, so it shows only what's there. The person can delete or add
   pictures; updates never touch the home folder. The backend copies only ids that are
   in the list.
+- Why links: DMS shows one folder per mode, both in its picker (DDash's wallpaper tab
+  lists files only, no subfolders) and in rotation (`wallpaper next` and cycling stay
+  in the current wallpaper's folder). Its lister follows file links, and folder links
+  only when recursive, so a file link per picture is what both see. A picture added to
+  `Any` later gets its links from `oni-wallpaper-any.path` (user, global) running
+  `/usr/libexec/oni-blue/wallpaper-any`. It runs only when Any changes (never at
+  login), remembers linked names in `~/.local/state/oni-blue/wallpaper-any.seen` (the
+  installer writes the first list) so a deleted link stays deleted, leaves a name
+  already in Dark or Light alone, and removes its own links to pictures gone from Any.
+- `Super+Shift+W`: `dms ipc call wallpaper next` (skel `binds.lua`). Random because
+  skel `session.json` seeds `wallpaperCyclingRandom: true` (DMS Settings → Wallpaper →
+  Cycling → Random); the same setting makes the 15-minute rotation random.
 - WebP needs `qt6-qtimageformats` in the image (Qt's WebP plugin); the build checks for
   `libqwebp.so`.
 - Accounts made later (not by the installer) and GNOME use Oni Blue's set in `/usr`, as
@@ -749,7 +968,25 @@ no more than a small one.
 
 ## Android apps
 
-- `/usr/bin/oni-android` does everything (Waydroid). `ujust setup-android` is its menu.
+- `/usr/bin/oni-android` does everything (Waydroid). Its app, **Android apps**
+  (`/usr/share/oni-blue/android/shell.qml`, Quickshell, opened by
+  `/usr/libexec/oni-blue/android-app` or `ujust setup-android`), shows what's set up and
+  fixes it: pick Aurora Store, Google Play or both, Repair, Reset Play Store, register
+  with Google, Remove, Copy report.
+  - The app runs every change as `oni-android job …`: a `systemd-run --user` unit
+    (`oni-android-job`), so closing the window doesn't stop it. Output goes to
+    `~/.local/state/oni-blue/android.log`, which the app follows (`# step`, `OK:`,
+    `ERROR:` lines, Waydroid's download progress).
+  - It polls `oni-android status --json` (every 2 s while busy, else 8 s). Status never
+    wakes a frozen Android.
+  - Root steps go through `pkexec oni-android --root-…` with our polkit action
+    `org.oniblue.android` (a plain message instead of a command line). The root
+    commands are an allow-list.
+  - Test the window without Android: `ONI_ANDROID_CMD` points it at a fake helper, and
+    `ONI_ANDROID_SHOT=file.png` saves a picture and quits.
+  - Bug reports: `oni-android report` (also the app's Copy report) prints the OS,
+    graphics, status, unit journals and the log tail. It drops IP addresses and
+    Google device ids.
 - The installer's Android screen (page 11, after Browser, only with internet) saves
   `nogoogle` or `google` in `/etc/oni-blue/android`. "Not now" starts picked and leaves
   no file.
@@ -762,6 +999,19 @@ no more than a small one.
   `~/.local/state/oni-blue/android-ready`.
 - The live ISO masks both (`installer/build.sh`). Test: pick each option in the VM
   installer, boot, check `journalctl -u oni-android-setup` and the user unit.
+
+## Shell (fish)
+
+- Our defaults: `system_files/usr/share/fish/vendor_conf.d/oni-blue.fish` (starship,
+  zoxide, eza, bat). The user's `config.fish` loads after it and wins.
+- `cd` is zoxide (`alias cd z`). zoxide 0.9.8 copies fish's `cd` from
+  `$__fish_data_dir/functions/cd.fish`, which fish 4 no longer has (its functions are
+  inside the binary). That broke `cd` in every terminal. Our file copies fish's own `cd`
+  to `__zoxide_cd_internal` first, so zoxide skips that step.
+- When zoxide is updated, run `zoxide init fish | grep cd.fish`. If nothing matches,
+  zoxide fixed it, and our copy step can go.
+- `build_files/build.sh` fails the build if `cd /usr` in an interactive fish doesn't end
+  in `/usr`.
 
 ## Welcome guide
 

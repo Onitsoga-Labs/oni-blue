@@ -97,7 +97,6 @@ button_catalog() {
 ×	close	Close
 +	maximize	Maximize
 ↗	fullscreen	Fullscreen
-▢	float	Float
 EOF
 }
 
@@ -121,9 +120,9 @@ load_buttons() {
             BUTTON_LABELS+=("$label")
         done < "$src"
     else
-        BUTTON_ICONS=(× + ▢)
-        BUTTON_IDS=(close maximize float)
-        BUTTON_LABELS=(Close Maximize Float)
+        BUTTON_ICONS=(× +)
+        BUTTON_IDS=(close maximize)
+        BUTTON_LABELS=(Close Maximize)
     fi
 }
 
@@ -199,7 +198,7 @@ set_one() {
 button_add() {
     local id="$1" icon label i
     case "$id" in
-        close|maximize|fullscreen|float) ;;
+        close|maximize|fullscreen) ;;
         *) return 2 ;;
     esac
     load_buttons
@@ -325,7 +324,7 @@ edit_buttons() {
         fi
         choice=$("$ZENITY" --list \
             --title="Title bar buttons" \
-            --text="Close, maximize, fullscreen, and float. A new set shows up the next time you log in. Hyprland can only add buttons, not replace them, until then." \
+            --text="Close, maximize and fullscreen. A new set shows up the next time you log in. Hyprland can only add buttons, not replace them, until then." \
             --column=id --column=Button --column=Icon \
             --hide-column=1 --print-column=1 \
             --width=480 --height=360 \
@@ -342,8 +341,7 @@ edit_buttons() {
                 --ok-label="Add" \
                 close Close \
                 maximize Maximize \
-                fullscreen Fullscreen \
-                float Float) || continue
+                fullscreen Fullscreen) || continue
             [[ -n "$id" ]] || continue
             keep=0
             for i in "${!BUTTON_IDS[@]}"; do

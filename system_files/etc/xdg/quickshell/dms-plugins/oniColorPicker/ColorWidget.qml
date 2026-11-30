@@ -93,18 +93,8 @@ PluginComponent {
             color: pill.api.picking ? Theme.primary : Theme.widgetIconColor
         }
 
-        // The last color, as a small dot
-        Rectangle {
-            visible: pill.api.current !== ""
-            width: Math.max(6, Math.round(pill.api.iconSize * 0.36))
-            height: width
-            radius: width / 2
-            x: icon.width - width * 0.8
-            y: icon.height - height * 0.8
-            color: pill.api.current !== "" ? pill.api.current : "transparent"
-            border.width: 1
-            border.color: Theme.withAlpha(Theme.surfaceContainer, 0.9)
-        }
+        // Just the dropper: no dot of the last color on the bar (the owner's call,
+        // 2026-11-29: it distracts). The last color is in the popout and the card.
     }
 
     horizontalBarPill: Component {
