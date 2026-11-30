@@ -347,6 +347,7 @@ test -f /usr/lib/systemd/system/oni-android-setup.service && test -f /usr/lib/sy
 test -x /usr/libexec/oni-blue/android-app && test -f /usr/share/oni-blue/android/shell.qml
 desktop-file-validate /usr/share/applications/oni-blue-android.desktop
 grep -q 'oni-android-app' /usr/share/oni-blue/hypr/rules.lua
+grep -q 'oni-file-dialogs' /usr/share/oni-blue/hypr/rules.lua   # Dux Files' open/save dialogs float
 grep -q '^setup-android' /usr/share/oni-blue/just/oni-blue.just   # the docs name it
 wd_state="$(systemctl is-enabled waydroid-container.service 2>/dev/null || true)"
 echo "waydroid-container: ${wd_state:-unknown}"
@@ -399,6 +400,10 @@ for r in $(jq -r '.[] | .remove // empty | sub("^ujust "; "")' /usr/share/oni-bl
   grep -q "^$r:" /usr/share/oni-blue/just/oni-blue.just
 done
 for x in browser-setup thorium-setup wait-online helium-setup flatpak-install; do test -x "/usr/libexec/oni-blue/$x"; bash -n "/usr/libexec/oni-blue/$x"; done
+# Thorium starts through our launcher, which gives its web apps a lasting path
+test -x /usr/libexec/oni-blue/thorium; sh -n /usr/libexec/oni-blue/thorium
+grep -q 'CHROME_WRAPPER=/usr/libexec/oni-blue/thorium' /usr/libexec/oni-blue/thorium
+grep -q 'Exec=$LAUNCHER' /usr/libexec/oni-blue/thorium-setup
 # Tailscale is an add-on: its unit ships unused, never enabled in the image
 test -f /usr/share/oni-blue/tailscale/tailscaled.container && ! test -e /etc/containers/systemd/tailscaled.container
 ( ! rpm -q tailscale )
@@ -489,6 +494,8 @@ grep -q "^image/png=org.gnome.Loupe.desktop" /usr/share/applications/hyprland-mi
 # PDFs: Oni Blue's own PDF Viewer (WebKitGTK with PDF.js), not the browser
 grep -qx "application/pdf=com.onitsoga.OniBlue.PdfViewer.desktop" /usr/share/applications/hyprland-mimeapps.list
 grep -qx "application/vnd.openxmlformats-officedocument.wordprocessingml.document=org.gnome.FileRoller.desktop" /usr/share/applications/hyprland-mimeapps.list
+# A desktop-specific list may only set defaults (GLib ignores other groups and warns)
+[ "$(grep '^\[' /usr/share/applications/hyprland-mimeapps.list)" = "[Default Applications]" ]
 # Default terminal: DMS Settings → Default apps reads ~/.config/xdg-terminals.list
 rpm -q xdg-terminal-exec
 grep -qx "com.mitchellh.ghostty.desktop" /etc/skel/.config/xdg-terminals.list
@@ -553,6 +560,17 @@ glib-compile-schemas /usr/share/glib-2.0/schemas 2>&1 | grep -v "are deprecated"
 test -s /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl
 test -s /usr/share/oni-blue/starship.toml
 test -x /usr/libexec/oni-blue/browser-picker; test -s /usr/share/oni-blue/browser-picker/shell.qml
+python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/browser-picker').read())"
+# Site icons are read from the browsers' own databases with Python's sqlite3
+python3 -c 'import sqlite3, fcntl'
+grep -q -- '--refresh-icons' /usr/share/oni-blue/browser-picker/shell.qml
+# The picker's Copy button puts the link on the clipboard with wl-copy
+command -v wl-copy >/dev/null
+# Open and save dialogs: Dux Files' portal must exist for our portals.conf to name it
+grep -q 'org.freedesktop.impl.portal.FileChooser=dfiles' /etc/xdg/xdg-desktop-portal/hyprland-portals.conf
+grep -q 'Interfaces=.*org.freedesktop.impl.portal.FileChooser' /usr/share/xdg-desktop-portal/portals/dfiles.portal
+grep -q '^default=hyprland;gtk' /usr/share/xdg-desktop-portal/hyprland-portals.conf \
+    || { echo "FAIL: Hyprland's own portals.conf changed; check /etc/xdg/xdg-desktop-portal/hyprland-portals.conf still matches it" >&2; exit 1; }
 desktop-file-validate /usr/share/applications/oni-browser-picker.desktop
 test -s /usr/share/icons/hicolor/scalable/apps/oni-browser-picker.svg
 # KeePassXC: the browser extension reaches it through this helper (Helium link in /etc/skel)

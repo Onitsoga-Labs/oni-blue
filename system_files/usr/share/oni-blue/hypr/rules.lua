@@ -19,6 +19,21 @@ hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid
 -- The Android apps window (Quickshell) floats in the middle, like a settings window
 hl.window_rule({ name = "oni-android-app", match = { title = "^(Android apps)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
 
+-- Open and save dialogs (Dux Files' portal backend) float in the middle, like GTK's.
+-- Dux Files doesn't link its dialog to the app's window, and the dialog has the same
+-- class as the Files window, so the app's dialog title is what tells them apart
+-- ("Open a PDF", "Save As", "Select Folder"). Files windows are titled by their folder.
+-- Only checked when the window opens. A DMS window rule of yours loads later and wins.
+hl.window_rule({
+    name = "oni-file-dialogs",
+    match = {
+        class = "^(dev\\.duxlabs\\.files)$",
+        title = "(?i)^(open|save|select|choose|pick|upload|file upload|import|export|insert|attach|add|browse|load|enter name)\\b.*$",
+    },
+    float = true,
+    center = true,
+})
+
 -- Browser web apps tile like normal windows
 hl.window_rule({ match = { class = "^(chrome-.*)$" }, tile = true })
 

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Starts Thorium (~/Applications/Thorium.AppImage) and tells it the path to start it by.
+#
+# Chromium writes that path into every web app it makes ("Install as app"). It takes
+# it from CHROME_WRAPPER, or else its own program file. Thorium's AppImage doesn't set
+# CHROME_WRAPPER, and its program file sits in a temporary /tmp/.mount_… folder, so
+# its web apps stopped working once Thorium closed. With this script as
+# CHROME_WRAPPER, web apps start Thorium through here, whatever version is installed.
+APP="$HOME/Applications/Thorium.AppImage"
+if [ ! -x "$APP" ]; then
+    notify-send -a Thorium -i thorium-browser "Thorium isn't installed" \
+        "Install it again with: ujust install-thorium" 2>/dev/null
+    exit 1
+fi
+export CHROME_WRAPPER=/usr/libexec/oni-blue/thorium
+exec "$APP" "$@"

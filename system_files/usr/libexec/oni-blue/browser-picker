@@ -7,6 +7,7 @@
                                    (quick: for the launcher's Web apps plugin, oniWebApps)
   browser-picker --launch BROWSER PROFILE [--private] [--remember HOST] [URL]
   browser-picker --app DESKTOP_ID          open an installed web app (PWA)
+  browser-picker --refresh-icons [HOST...]  update the icon cache (see below), print paths
   browser-picker --forget HOST             forget a remembered choice
   browser-picker --settings                open the picker on its settings screen
   browser-picker --set KEY JSON            change one setting (see DEFAULTS)
@@ -18,14 +19,25 @@ picker window can't start, the link still opens in your default profile.
 Reads (never writes) each browser's own files: Chromium-family "Local State" for
 profiles, names, colors and photos, Firefox "profiles.ini", and the web-app menu
 entries the browsers create in ~/.local/share/applications.
+
+Site and web-app icons come only from what the browsers already saved on this computer
+(their Favicons databases and web-app icon folders), never from the internet. The
+picker keeps copies in ~/.cache/oni-blue/browser-icons, shows those at once, and
+refreshes them in the background (--refresh-icons, run by the picker window).
 """
 import configparser
+import fcntl
 import glob
+import hashlib
 import json
 import os
 import shlex
+import shutil
+import sqlite3
 import subprocess
 import sys
+import tempfile
+import time
 import traceback
 from pathlib import Path
 from urllib.parse import urlparse
@@ -34,6 +46,7 @@ HOME = os.path.expanduser('~')
 CONFIG = os.environ.get('XDG_CONFIG_HOME', os.path.join(HOME, '.config'))
 DATA = os.environ.get('XDG_DATA_HOME', os.path.join(HOME, '.local/share'))
 STATE = os.path.join(CONFIG, 'oni-blue', 'browser-picker.json')
+ICONS = os.path.join(os.environ.get('XDG_CACHE_HOME', os.path.join(HOME, '.cache')), 'oni-blue', 'browser-icons')
 QML = '/usr/share/oni-blue/browser-picker/shell.qml'
 LAUNCH = '/usr/libexec/oni-blue/launch'
 
@@ -214,6 +227,407 @@ def warn(what):
     traceback.print_exc(file=sys.stderr)
 
 
+# ---- Icons: site favicons and web-app icons ------------------------------------------
+# Only from files the browsers already keep on this computer; nothing is downloaded.
+#
+# Sites (the link's site, remembered sites): the browsers' favicon databases, Chromium
+# family "<profile>/Favicons" and Firefox family "favicons.sqlite". Web apps: their menu
+# entry's icon, then the browser's own copy in "<profile>/Web Applications/Manifest
+# Resources/<app id>/Icons".
+#
+# Copies live in ICONS with an index (index.json). The rules:
+# - A good icon is never replaced by nothing. A browser that's busy, a database we
+#   can't read, or a site with no saved icon right now keeps the copy we have.
+# - Never stale: the databases are read again whenever one of them changed, and the
+#   newest icon a browser saved wins (the biggest sharp one among the newest).
+# - A site's copy goes when every browser could be read and none knows the site any
+#   more (the person cleared their history, or removed the browser), unless the site is
+#   remembered in the picker. Every copy is checked again each time a database changes.
+#   Copies not shown for 30 days go too, and web-app copies go with their web app.
+# - Only sites with an icon are listed, so the cache is no list of links opened.
+# - Only images Qt can show, under 1 MB, are kept. Names are content hashes, written
+#   atomically, so a half-written file is never shown.
+ICON_MAX = 1 << 20
+SITE_DAYS = 30
+HAS_WEBP = bool(glob.glob('/usr/lib*/qt6/plugins/imageformats/libqwebp.so'))
+
+
+def image_ext(data):
+    """The file type of icon bytes we can show, or '' (empty, broken or unknown)."""
+    if not data or len(data) > ICON_MAX:
+        return ''
+    if data[:8] == b'\x89PNG\r\n\x1a\n' and len(data) >= 33:
+        w, h = int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')
+        return 'png' if w > 1 and h > 1 else ''
+    if data[:4] == b'\x00\x00\x01\x00' and len(data) >= 22:
+        return 'ico'
+    if data[:6] in (b'GIF87a', b'GIF89a'):
+        return 'gif'
+    if data[:3] == b'\xff\xd8\xff':
+        return 'jpg'
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        return 'webp' if HAS_WEBP else ''
+    head = data[:4096].lstrip().lower()
+    if head.startswith((b'<svg', b'<?xml', b'<!--')) and b'<svg' in head:
+        return 'svg'
+    return ''
+
+
+def url_host(url):
+    """The host of a page address, lower case, without "www." (fast: no full parse)."""
+    i = url.find('://')
+    if i < 0 or not url.startswith(('http', 'HTTP')):
+        return ''
+    h = url[i + 3:]
+    for c in '/?#':
+        j = h.find(c)
+        if j >= 0:
+            h = h[:j]
+    h = h.rsplit('@', 1)[-1]
+    if h.startswith('['):
+        h = h[:h.find(']') + 1]
+    else:
+        h = h.split(':', 1)[0]
+    h = h.lower().rstrip('.')
+    return h[4:] if h.startswith('www.') else h
+
+
+def site_key(host):
+    """A host as the browsers store it: lower case, punycode, no "www."."""
+    h = (host or '').strip().lower().rstrip('.')
+    try:
+        h = h.encode('idna').decode('ascii')
+    except UnicodeError:
+        pass
+    return h[4:] if h.startswith('www.') else h
+
+
+def host_levels(host):
+    """The site, then the sites it belongs to: mail.google.com, google.com."""
+    parts = host.split('.')
+    if host.startswith('[') or host.replace('.', '').isdigit() or len(parts) < 3:
+        return [host]
+    return ['.'.join(parts[i:]) for i in range(len(parts) - 1)]
+
+
+def firefox_dirs(root):
+    cp = configparser.RawConfigParser(interpolation=None, strict=False)
+    cp.optionxform = str
+    try:
+        cp.read(os.path.join(root, 'profiles.ini'), encoding='utf-8')
+    except Exception:
+        return []
+    out = []
+    for sec in cp.sections():
+        path = cp.get(sec, 'Path', fallback='')
+        if sec.startswith('Profile') and path:
+            rel = cp.get(sec, 'IsRelative', fallback='1') == '1'
+            out.append(os.path.join(root, path) if rel else path)
+    return out
+
+
+def favicon_sources():
+    """Every favicon database of every known browser profile: [(kind, path)]."""
+    out = []
+    for _bid, _name, kind, _color, places in BROWSERS:
+        for _desktop, prof_root in places:
+            root = os.path.expanduser(prof_root)
+            if not os.path.isdir(root):
+                continue
+            if kind == CHROMIUM:
+                dbs = glob.glob(os.path.join(glob.escape(root), '*', 'Favicons'))
+            else:
+                dbs = [os.path.join(d, 'favicons.sqlite') for d in firefox_dirs(root)]
+            out += [(kind, d) for d in sorted(dbs) if os.path.isfile(d)]
+    return out
+
+
+def sources_sig(sources):
+    """Changes whenever any favicon database (or its write-ahead log) changes."""
+    h = hashlib.sha1()
+    for _kind, path in sources:
+        for f in (path, path + '-wal', path + '-journal'):
+            try:
+                st = os.stat(f)
+                h.update(f'{f}\0{st.st_size}\0{st.st_mtime_ns}\0'.encode())
+            except OSError:
+                pass
+    return h.hexdigest()
+
+
+def open_copy(path, tmp):
+    """Open a browser's database without touching it: a running browser locks it, so
+    read a copy (with its log, so the newest icons are there). A very big one is read
+    in place, as an unchanging file."""
+    if os.path.getsize(path) > 64 << 20:
+        return sqlite3.connect(f'file:{path}?mode=ro&immutable=1', uri=True)
+    dst = os.path.join(tmp, hashlib.sha1(path.encode()).hexdigest())
+    shutil.copyfile(path, dst)
+    for ext in ('-wal', '-journal'):
+        if os.path.isfile(path + ext):
+            shutil.copyfile(path + ext, dst + ext)
+    return sqlite3.connect(dst)
+
+
+def read_chromium(db, want):
+    """{host: [(fresh, width, bytes)]} for the hosts in want, from a Chromium Favicons db."""
+    ids = {}
+    for page, icon in db.execute('SELECT page_url, icon_id FROM icon_mapping'):
+        h = url_host(page or '')
+        if h in want:
+            ids.setdefault(icon, set()).add(h)
+    out = {}
+    if not ids:
+        return out
+    marks = ','.join('?' * len(ids))
+    for icon, data, width, updated in db.execute(
+            f'SELECT icon_id, image_data, width, last_updated FROM favicon_bitmaps WHERE icon_id IN ({marks})',
+            list(ids)):
+        # last_updated: microseconds since 1601; 0 when the browser marked it out of date
+        fresh = (updated or 0) / 1e6 - 11644473600 if updated else 0
+        for h in ids[icon]:
+            out.setdefault(h, []).append((fresh, width or 0, bytes(data or b'')))
+    return out
+
+
+def read_firefox(db, want):
+    ids = {}
+    for page, icon in db.execute('SELECT p.page_url, ip.icon_id FROM moz_pages_w_icons p '
+                                 'JOIN moz_icons_to_pages ip ON ip.page_id = p.id'):
+        h = url_host(page or '')
+        if h in want:
+            ids.setdefault(icon, set()).add(h)
+    # A site's /favicon.ico is stored once for the whole site ("root" icons)
+    for icon, url in db.execute('SELECT id, icon_url FROM moz_icons WHERE root = 1'):
+        h = url_host(url or '')
+        if h in want:
+            ids.setdefault(icon, set()).add(h)
+    out = {}
+    if not ids:
+        return out
+    marks = ','.join('?' * len(ids))
+    for icon, data, width, expire in db.execute(
+            f'SELECT id, data, width, expire_ms FROM moz_icons WHERE id IN ({marks})', list(ids)):
+        fresh = (expire or 0) / 1000 - 7 * 86400   # Firefox keeps an icon about a week
+        for h in ids[icon]:
+            out.setdefault(h, []).append((fresh, width or 0, bytes(data or b'')))
+    return out
+
+
+def best_icon(found):
+    """The icon to show from [(fresh, width, bytes)]: among the newest (within 30 days
+    of the newest), a sharp picture at least 32 px wide closest to 64 px, else an SVG,
+    else whatever is biggest."""
+    good = [(f, w, d, image_ext(d)) for f, w, d in found]
+    good = [g for g in good if g[3]]
+    if not good:
+        return None
+    newest = max(g[0] for g in good)
+    pool = [g for g in good if g[0] >= newest - 30 * 86400]
+
+    def rank(g):
+        f, w, _d, ext = g
+        if ext == 'svg' or w >= 0xFFFF:              # Firefox stores SVGs as width 65535
+            return (1, 0, -f)
+        return (0 if w >= 32 else 2, abs(w - 64) if w >= 32 else -w, -f)
+    _f, _w, data, ext = min(pool, key=rank)
+    return data, ext
+
+
+def lookup_sites(hosts):
+    """Read every favicon database once. Returns ({host: (bytes, ext)}, hosts any
+    browser knows, whether every database could be read)."""
+    sources = favicon_sources()
+    want = {lvl for h in hosts for lvl in host_levels(h)}
+    found, all_read = {}, True
+    tmp = tempfile.mkdtemp(prefix='oni-icons-', dir=os.environ.get('XDG_RUNTIME_DIR') or None)
+    try:
+        for kind, path in sources:
+            try:
+                db = open_copy(path, tmp)
+                try:
+                    part = read_chromium(db, want) if kind == CHROMIUM else read_firefox(db, want)
+                finally:
+                    db.close()
+                for h, lst in part.items():
+                    found.setdefault(h, []).extend(lst)
+            except Exception:
+                all_read = False
+                warn(f'favicons in {path}')
+            finally:
+                for f in glob.glob(os.path.join(tmp, '*')):
+                    try:
+                        os.remove(f)
+                    except OSError:
+                        pass
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    icons, known = {}, set()
+    for h in hosts:
+        for lvl in host_levels(h):              # the site's own icon before its parent's
+            if lvl in found:
+                known.add(h)
+                pick = best_icon(found[lvl])
+                if pick:
+                    icons[h] = pick
+                    break
+    return icons, known, all_read
+
+
+def load_index():
+    i = read_json(os.path.join(ICONS, 'index.json'))
+    if not isinstance(i, dict) or i.get('v') != 1:
+        i = {'v': 1}
+    for k in ('sites', 'apps'):
+        if not isinstance(i.get(k), dict):
+            i[k] = {}
+    return i
+
+
+def cached(index, kind, key):
+    """The path of our copy, or '' (none, or its file is gone)."""
+    e = index[kind].get(key) or {}
+    f = e.get('file', '')
+    p = os.path.join(ICONS, f) if f and '/' not in f else ''
+    return p if p and os.path.isfile(p) else ''
+
+
+def store(entry, prefix, data, ext):
+    """Keep icon bytes under a name made from their content; returns True if new."""
+    name = f'{prefix}-{hashlib.sha256(data).hexdigest()[:20]}.{ext}'
+    if entry.get('file') == name and os.path.isfile(os.path.join(ICONS, name)):
+        return False
+    fd, tmp = tempfile.mkstemp(dir=ICONS, prefix='.part-')
+    try:
+        with os.fdopen(fd, 'wb') as f:
+            f.write(data)
+        os.replace(tmp, os.path.join(ICONS, name))
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+    entry['file'] = name
+    return True
+
+
+def manifest_icon(root, profile, app_id):
+    """A Chromium web app's own icon, kept by the browser in the profile."""
+    if not (root and app_id and profile):
+        return ''
+    d = os.path.join(root, profile, 'Web Applications', 'Manifest Resources', app_id, 'Icons')
+    best, size = '', -1
+    for p in glob.glob(os.path.join(glob.escape(d), '*.png')):
+        try:
+            n = int(os.path.splitext(os.path.basename(p))[0])
+        except ValueError:
+            continue
+        if size < n <= 512 or (size > 512 and n < size):
+            best, size = p, n
+    return best
+
+
+def app_icon_sources():
+    """{desktop id: the icon file each web app has right now ('' if none)}."""
+    roots = {}
+    for b in installed(light=True):
+        for p in b['profiles']:
+            for a in p['apps']:
+                roots[a['desktop']] = (b['root'], p['id'], a['appId'])
+    out = {}
+    for a in web_apps(icons=True):
+        root, prof, app_id = roots.get(a['desktop'], ('', a['profile'], a['appId']))
+        out[a['desktop']] = a['icon'] or manifest_icon(root, prof, app_id)
+    return out
+
+
+def site_icons(hosts, index=None):
+    """{host as given: our copy of its icon} for the hosts that have one."""
+    index = index or load_index()
+    out = {}
+    for h in hosts:
+        p = cached(index, 'sites', site_key(h)) if h else ''
+        if p:
+            out[h] = p
+    return out
+
+
+def refresh_icons(asked):
+    """--refresh-icons: bring the copies up to date for these sites and every web app.
+    Returns {"favicons": {host: path}, "apps": {desktop id: path}} for the picker."""
+    os.makedirs(ICONS, mode=0o700, exist_ok=True)
+    now = time.time()
+    remembered = {site_key(h) for h in load_state()['remember']}
+    hosts = list(dict.fromkeys(site_key(h) for h in asked if site_key(h)))
+    with open(os.path.join(ICONS, '.lock'), 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        index = load_index()
+        sites, apps = index['sites'], index['apps']
+
+        # Sites: when a database changed, check every copy; else only new sites
+        sig = sources_sig(favicon_sources())
+        if index.get('sig') != sig:
+            todo = list(dict.fromkeys(list(sites) + hosts))
+        else:
+            todo = [h for h in hosts if not cached(index, 'sites', h)]
+        if todo:
+            icons, known, all_read = lookup_sites(todo)
+            for h in todo:
+                e = dict(sites.get(h) or {})
+                if h in icons:
+                    store(e, 'site', *icons[h])
+                elif all_read and h not in known and h not in remembered:
+                    e.pop('file', None)          # no browser knows it any more: let it go
+                sites[h] = e
+            if all_read:
+                index['sig'] = sig               # else check again next time
+        for h in hosts:
+            sites.setdefault(h, {})['seen'] = now
+
+        # Web apps: copy each one's current icon; keep the copy while the app exists
+        try:
+            current = app_icon_sources()
+        except Exception:
+            warn('web-app icons')
+            current = None
+        if current is not None:
+            for did, src in current.items():
+                e = dict(apps.get(did) or {})
+                try:
+                    with open(src, 'rb') as f:
+                        data = f.read(ICON_MAX + 1)
+                    ext = image_ext(data)
+                    if ext:
+                        store(e, 'app', data, ext)
+                except OSError:
+                    pass                         # no icon right now: keep the copy
+                apps[did] = e
+            for did in list(apps):
+                if did not in current:
+                    del apps[did]                # the web app is gone
+
+        # Forget sites with no icon, or not shown for a while; then files nothing uses
+        for h in list(sites):
+            if not sites[h].get('file') or (
+                    h not in remembered and now - sites[h].get('seen', 0) > SITE_DAYS * 86400):
+                del sites[h]
+        keep = {e.get('file') for e in list(sites.values()) + list(apps.values())}
+        for f in os.listdir(ICONS):
+            if f.startswith(('site-', 'app-', '.part-')) and f not in keep:
+                try:
+                    if not f.startswith('.part-') or now - os.path.getmtime(os.path.join(ICONS, f)) > 600:
+                        os.remove(os.path.join(ICONS, f))
+                except OSError:
+                    pass
+        tmp = os.path.join(ICONS, 'index.json.tmp')
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump(index, f)
+        os.replace(tmp, os.path.join(ICONS, 'index.json'))
+    return {'favicons': site_icons(asked, index),
+            'apps': {d: cached(index, 'apps', d) for d in apps if cached(index, 'apps', d)}}
+
+
 def web_apps(icons=True):
     """Installed web apps (PWAs): menu entries with --app-id and --profile-directory.
     Each has 'args' (its command), used to find its browser; installed() drops it."""
@@ -244,13 +658,29 @@ def web_apps(icons=True):
 def runs_browser(args, cmd):
     """Does a web app's command start this browser? Flatpak: the same app id in the
     command. Native: the same program, or its name in the web app's path (a browser's
-    menu entry may run a wrapper, and the web app the real binary next to it)."""
+    menu entry may run a wrapper, and the web app the real binary next to it), or the
+    web app's program name in the browser's (Thorium's old web apps run a temporary
+    /tmp/.mount_…/usr/bin/thorium, and Thorium's entry ~/Applications/Thorium.AppImage)."""
     if not args or not cmd:
         return False
     if cmd[0].endswith('flatpak'):
         return cmd[-1] in args
     prog = os.path.basename(cmd[0])
-    return os.path.basename(args[0]) == prog or prog in args[0]
+    mine = os.path.basename(args[0])
+    return mine == prog or prog in args[0] or (len(mine) >= 5 and mine.lower() in prog.lower())
+
+
+def open_web_app(desktop_id):
+    """--app: start a web app from its menu entry. If its program is gone (a Thorium
+    web app made before 2026-11-30 points at a temporary folder; thorium-setup fixes
+    those daily), start it through its browser instead, with the same arguments."""
+    path = find_desktop(desktop_id)
+    args = exec_prefix(read_desktop(path).get('Exec', '')) if path else []
+    if args and os.path.isabs(args[0]) and not os.path.exists(args[0]):
+        for b in installed(light=True):
+            if runs_browser(args, b['cmd']):
+                return subprocess.call([LAUNCH] + b['cmd'] + args[1:])
+    return subprocess.call([LAUNCH, desktop_id])
 
 
 def installed(light=False):
@@ -259,6 +689,7 @@ def installed(light=False):
     browsers = []
     apps = web_apps(icons=not light)
     claimed = set()
+    index = None if light else load_index()
     for bid, name, kind, color, places in BROWSERS:
         for desktop_id, prof_root in places:
             try:
@@ -282,9 +713,13 @@ def installed(light=False):
                             and a['profile'] == p['id'] and runs_browser(a['args'], cmd)]
                     claimed.update(a['desktop'] for a in mine)
                     p['apps'] = [{k: v for k, v in a.items() if k != 'args'} for a in mine]
+                    # No icon in the menu entry's theme: the browser's own copy, then ours
+                    for a in p['apps'] if not light else []:
+                        if not a['icon']:
+                            a['icon'] = manifest_icon(root, p['id'], a['appId']) or cached(index, 'apps', a['desktop'])
                 browsers.append({'id': bid, 'name': name, 'kind': kind, 'color': color, 'desktop': desktop_id,
                                  'icon': '' if light else icon_path(e.get('Icon', '')), 'cmd': cmd,
-                                 'profiles': profiles})
+                                 'root': root, 'profiles': profiles})
                 break
             except Exception:
                 warn(f'{name} ({desktop_id})')
@@ -477,7 +912,7 @@ def set_setting(key, value):
 
 def main(argv):
     if argv[:1] == ['--app']:
-        return subprocess.call([LAUNCH, argv[1]])
+        return open_web_app(argv[1])
     if argv[:1] == ['--forget']:
         s = load_state()
         s['remember'].pop(argv[1], None)
@@ -489,6 +924,9 @@ def main(argv):
         return keep_default()
     if argv[:1] == ['--web-apps-json']:
         print(json.dumps(web_apps_json()))
+        return 0
+    if argv[:1] == ['--refresh-icons']:
+        print(json.dumps(refresh_icons(argv[1:])))
         return 0
     all_browsers = installed()
     state = load_state()
@@ -528,6 +966,7 @@ def main(argv):
             'browsers': browsers, 'all': all_browsers, 'default': {'browser': dflt[0], 'profile': dflt[1]},
             'settings': {k: v for k, v in state.items() if k != 'remember'},
             'remembered': [{'host': h, **r} for h, r in sorted(state['remember'].items())],
+            'favicons': site_icons([host] + list(state['remember'])),
             'openSettings': open_settings}
     if as_json and not open_settings:
         print(json.dumps(data, indent=2))

@@ -176,6 +176,9 @@ link opens where it belongs, and the rest of your life stays out of the way.
   don't look the same.
 - **Remembers when you want it to.** Press `R` and that site always opens in that
   profile. Press `Shift` with a number for a private window.
+- **Or just copy it.** **Copy** (or `C`) puts the link on the clipboard instead of
+  opening it. The link shows its site's icon, taken from what your browsers already
+  saved, never fetched from the internet.
 - **`Super+B` any time** to open a profile without a link.
 - **Your call.** The picker starts as the default browser. Pick another in DMS Settings →
   Default apps and it stays, or turn on **Keep the picker as the default browser** so no
@@ -587,6 +590,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 |---|---|
 | [Hyprland](https://hyprland.org/) | The window manager, packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/). Title bars: hyprbars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins), which we build with four small patches |
 | [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
+| [Dux Files](https://github.com/duxlabs-dev/dux-files) | The file manager, and every app's open and save dialog, from the same COPRs |
 | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |
 | [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What DMS and our browser picker are built with, and wallpaper colors |
 | [DMS UPS Monitor](https://github.com/acmagn/DMS-UPS-Monitor) by acmagn | Oni UPS, our battery-backup widget, grew from it and keeps parts of its code (MIT) |

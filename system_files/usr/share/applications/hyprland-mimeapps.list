@@ -86,12 +86,3 @@ application/vnd.openxmlformats-officedocument.presentationml.presentation=org.gn
 application/vnd.oasis.opendocument.presentation=org.gnome.FileRoller.desktop
 # PDFs: Oni Blue's own PDF Viewer (/usr/libexec/oni-blue/pdf-viewer)
 application/pdf=com.onitsoga.OniBlue.PdfViewer.desktop
-
-# File Roller doesn't list office types itself; this puts it in Open with for them too.
-[Added Associations]
-application/vnd.openxmlformats-officedocument.wordprocessingml.document=org.gnome.FileRoller.desktop;
-application/vnd.oasis.opendocument.text=org.gnome.FileRoller.desktop;
-application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=org.gnome.FileRoller.desktop;
-application/vnd.oasis.opendocument.spreadsheet=org.gnome.FileRoller.desktop;
-application/vnd.openxmlformats-officedocument.presentationml.presentation=org.gnome.FileRoller.desktop;
-application/vnd.oasis.opendocument.presentation=org.gnome.FileRoller.desktop;

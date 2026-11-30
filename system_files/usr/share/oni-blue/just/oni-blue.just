@@ -136,6 +136,33 @@ connectivity-check state="on":
         org.freedesktop.NetworkManager ConnectivityCheckEnabled b "$v"
     echo "$msg"
 
+# Open and save dialogs: Dux Files (DMS's file manager, the default) or GTK's dialog.
+# Changes ~/.config/xdg-desktop-portal/hyprland-portals.conf, keeping its other lines.
+# File dialogs: dux or gtk (your choice is kept)
+file-dialogs state="dux":
+    #!/usr/bin/env bash
+    set -eu
+    f="$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
+    key=org.freedesktop.impl.portal.FileChooser
+    case "{{state}}" in
+      dux) v="dfiles;gtk"; msg="Open and save dialogs now come from Dux Files." ;;
+      gtk) v="gtk";        msg="Open and save dialogs now come from GTK's file dialog." ;;
+      *)   echo "Use: ujust file-dialogs dux|gtk"; exit 1 ;;
+    esac
+    if [ -f "$f" ] && grep -q "^$key=" "$f"; then
+        sed -i "s|^$key=.*|$key=$v|" "$f"
+    elif [ -f "$f" ] && grep -q '^\[preferred\]' "$f"; then
+        sed -i "/^\[preferred\]/a $key=$v" "$f"
+    elif [ -f "$f" ]; then
+        printf '\n[preferred]\n%s=%s\n' "$key" "$v" >> "$f"
+    elif [ "{{state}}" = gtk ]; then
+        mkdir -p "${f%/*}"
+        printf '[preferred]\ndefault=hyprland;gtk\n%s=%s\n' "$key" "$v" > "$f"
+    fi
+    # The portal reads its settings when it starts. Restarting it closes open dialogs.
+    systemctl --user restart xdg-desktop-portal.service 2>/dev/null || true
+    echo "$msg"
+
 # GeoClue's agent, at login. Off unless you chose "Use my location" in the installer.
 # "on" lets apps such as DMS's weather and night mode ask where you are.
 # Location for apps: on or off (your choice is kept)

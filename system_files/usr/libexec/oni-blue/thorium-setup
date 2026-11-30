@@ -9,8 +9,12 @@
 # Picks the build for this processor (AVX2, AVX, SSE4 or SSE3), checks the download
 # against the SHA-256 GitHub lists for it, and swaps it in whole. A running Thorium
 # keeps working and uses the new version after a restart.
+#
+# The menu entry starts Thorium through /usr/libexec/oni-blue/thorium, which gives it
+# a lasting path for its web apps (see that file).
 set -u
 APP="$HOME/Applications/Thorium.AppImage"
+LAUNCHER=/usr/libexec/oni-blue/thorium
 APPS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 ICONS="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
@@ -18,8 +22,29 @@ REPO="$(jq -r '.[] | select(.id == "thorium") | .app' /usr/share/oni-blue/browse
 [[ "$REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || REPO=gz83/thorium
 mkdir -p "$STATE" "$APPS" "$HOME/Applications"
 
+# Before 2026-11-30 our menu entry started the AppImage straight, so Thorium wrote a
+# temporary /tmp/.mount_…/usr/bin/thorium into each web app it made, and those stopped
+# working once Thorium closed. Point both at the launcher. Only the first word of an
+# Exec line changes, and only when it is that temporary path (or, in our own entry,
+# the AppImage), so flags someone added stay.
+fix_entries() {
+    local f changed=0
+    for f in "$APPS"/*.desktop; do
+        [ -f "$f" ] && [ ! -L "$f" ] || continue
+        grep -qE '^Exec=/tmp/\.mount_[^/ ]*/usr/bin/thorium( |$)' "$f" \
+            || { [ "$(basename "$f")" = thorium-browser.desktop ] && grep -qF "Exec=$APP" "$f"; } \
+            || continue
+        sed -i -E "s#^Exec=/tmp/\.mount_[^/ ]*/usr/bin/thorium( |\$)#Exec=$LAUNCHER\1#" "$f"
+        [ "$(basename "$f")" = thorium-browser.desktop ] && sed -i "s#^Exec=$APP\( \|\$\)#Exec=$LAUNCHER\1#" "$f"
+        changed=1
+    done
+    [ "$changed" = 1 ] && update-desktop-database "$APPS" 2>/dev/null
+    return 0
+}
+
 if [ "${1:-}" = --update ]; then
     [ -x "$APP" ] || exit 0
+    fix_entries
     nm-online -q -t 30 || exit 0          # no internet now: the next check tries again
 else
     /usr/libexec/oni-blue/wait-online Thorium
@@ -44,6 +69,7 @@ case "$url" in "https://github.com/$REPO/releases/download/"*) ;; *) echo "Unexp
 [[ "$sum" =~ ^[0-9a-f]{64}$ ]] || { echo "GitHub lists no SHA-256 for $url" >&2; exit 1; }
 
 if [ -x "$APP" ] && [ "$(cat "$STATE/thorium-version" 2>/dev/null)" = "$tag" ]; then
+    fix_entries
     [ "${1:-}" = --update ] || echo "Thorium $tag is up to date."
     exit 0
 fi
@@ -72,14 +98,15 @@ if [ -n "$icon" ]; then
 fi
 src="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.desktop' | head -1)"
 if [ -n "$src" ]; then
-    sed -E "s|^Exec=[^ ]+|Exec=$APP|; s|^TryExec=.*|TryExec=$APP|; s|^Icon=.*|Icon=thorium-browser|" "$src" > "$APPS/thorium-browser.desktop"
+    sed -E "s|^Exec=[^ ]+|Exec=$LAUNCHER|; s|^TryExec=.*|TryExec=$APP|; s|^Icon=.*|Icon=thorium-browser|" "$src" > "$APPS/thorium-browser.desktop"
 else
     cat > "$APPS/thorium-browser.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Thorium
 GenericName=Web Browser
-Exec=$APP %U
+Exec=$LAUNCHER %U
+TryExec=$APP
 Icon=thorium-browser
 Categories=Network;WebBrowser;
 MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
@@ -88,6 +115,7 @@ DESKTOP
 fi
 rm -rf "$tmp"
 update-desktop-database "$APPS" 2>/dev/null || true
+fix_entries
 
 # Starting look for a new profile only: Thorium draws its own title bar, with its own
 # close, maximize and minimize buttons ("Use system title bar and borders" off), so

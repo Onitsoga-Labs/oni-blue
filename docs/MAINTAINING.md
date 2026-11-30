@@ -338,8 +338,10 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
 - A user's choice (`~/.config/mimeapps.list`, Open with → Always use) always wins.
 - When an app in `flatpaks.list` changes, update this list to match.
 - Office documents: no office app ships, so the zip-based ones (docx, xlsx, pptx, odt,
-  ods, odp) go to File Roller for now (owner, 2026-11-29), with `[Added Associations]`
-  so it shows in Open with (it doesn't list those types itself). `.doc`, `.xls`,
+  ods, odp) go to File Roller for now (owner, 2026-11-29). File Roller doesn't list those
+  types itself, but GLib lists a default app under Open with anyway (`gio mime <type>`
+  shows it). Don't add `[Added Associations]` here: a desktop-specific list may only set
+  defaults, GLib ignores that group and warns on every start (the build checks). `.doc`, `.xls`,
   `.ppt` and RTF aren't zip files, so they have no default; CSV stays in Text Editor.
   When an office app is added, point these at it.
 - Terminal has no MIME type. DMS Settings → Default apps → Terminal reads and writes
@@ -349,6 +351,37 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   DMS's own launcher runs terminal apps with its session `terminalOverride`, or
   `$TERMINAL`, not this list.
 
+### Open and save dialogs (Dux Files)
+
+- Apps ask the desktop portal (`xdg-desktop-portal`) for a file dialog: GTK 4 apps such
+  as the PDF Viewer always do, Flatpak apps and Chromium browsers too. The portal hands
+  the dialog to a backend. Since 2026-11-30 that is Dux Files (owner: "the native file
+  browser"), which ships its own backend (`dfiles.portal`, D-Bus activated by
+  `dfiles run --hidden --portal-activated`). Before, it was GTK's
+  (`xdg-desktop-portal-gtk`), the one in `hyprland-portals.conf`.
+- `system_files/etc/xdg/xdg-desktop-portal/hyprland-portals.conf` says so. It replaces
+  Hyprland's own `/usr/share/xdg-desktop-portal/hyprland-portals.conf` (the portal reads
+  only the first file it finds, not both), so it repeats that file's `default=` line.
+  The build fails if Hyprland's file changes: then copy its new lines over.
+- System default, the user's file wins: `~/.config/xdg-desktop-portal/hyprland-portals.conf`.
+  `ujust file-dialogs gtk|dux` changes only its FileChooser line; `dfiles portal
+  install|uninstall` writes the same file. The portal reads it when it starts, so both
+  restart `xdg-desktop-portal` (that closes open dialogs).
+- `dfiles;gtk` falls back to GTK only when Dux Files' backend isn't installed. If Dux
+  Files is installed but its dialog fails, apps get no dialog: test open, save, folder
+  pick and a Flatpak app after a DMS or Dux Files update.
+- Floating: GTK's dialog links itself to the app's window, so Hyprland floats it. Dux
+  Files' dialog (`Modules/ChooserWindow.qml`, a Quickshell `FloatingWindow`) doesn't,
+  and has the Files window's class `dev.duxlabs.files`, so it tiled. The rule
+  `oni-file-dialogs` in `hypr/rules.lua` floats and centers Dux Files windows whose
+  title starts like a dialog's (Open, Save, Select, Choose, Export…, any case). Files
+  windows are titled by their folder (`TabManager.folderTitle`), so they still tile,
+  unless one opens straight into a folder whose name starts with such a word. Dialog
+  titles in another language don't match and tile. If Dux Files ever links the dialog
+  to its app (xdg-foreign), drop the rule.
+- Testing from a script: call the portal from a client that stays connected and waits
+  for `Response` (`gdbus call` exits at once, and the portal then closes the dialog).
+
 ## Browser picker
 
 - `/usr/libexec/oni-blue/browser-picker`. Links go to it (it's the default browser).
@@ -357,7 +390,8 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   user turned on "Keep the picker as the default browser" (off by default since
   2026-11-29, so DMS Settings → Default apps wins).
 - Keys (`Keys.onPressed` in its `shell.qml`): arrows move between profiles, their
-  buttons and web apps; Enter or Space opens what's chosen. Shift+number arrives as
+  buttons and web apps; Enter or Space opens what's chosen; C (or the Copy button in the
+  link bar) copies the link with `wl-copy` and closes. Shift+number arrives as
   `!@#…`: match it only when the key typed one character, since `indexOf("")` is 0
   (arrows and Shift once opened profile 1 in a private window, 2026-11-29).
 - Its glass is DMS's (see Window glass): no Glass setting of its own.
@@ -365,6 +399,47 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   for the Web apps plugin (`oniWebApps`). It skips colors, photos, icons and the
   default-browser lookup, so it stays quick (about 40 ms). Keep its keys (`desktop`, `appId`,
   `browser`, `browserName`, `profile`, `profileName`, and `profiles[].apps`) when you change it.
+- `browser-picker --app ID` opens a web app. If its program is gone (a Thorium web app from
+  before 2026-11-30, see Browsers), it starts it through its browser with the same arguments.
+
+### Site and web-app icons
+
+Owner, 2026-11-29: favicons, "reliable, and something that doesn't stay stale", and a
+good icon never replaced by nothing. Only from files the browsers already keep on the
+computer; nothing is downloaded (privacy rule).
+
+- Where: the link bar (the link's site), Settings → Remembered sites, and web-app tiles.
+- Sources, read only:
+  - Chromium family: `<profile>/Favicons` (SQLite). `icon_mapping(page_url, icon_id)` →
+    `favicon_bitmaps(icon_id, image_data, width, last_updated)`. `last_updated` is
+    microseconds since 1601; 0 means the browser marked it out of date.
+  - Firefox family: `<profile>/favicons.sqlite` (WAL). `moz_pages_w_icons` →
+    `moz_icons_to_pages` → `moz_icons(data, width, expire_ms)`. A site's `/favicon.ico`
+    is a `root = 1` row with no page link. SVGs have width 65535.
+  - Web apps: the menu entry's `Icon=` in the icon theme, then the browser's own copy in
+    `<profile>/Web Applications/Manifest Resources/<app id>/Icons/<size>.png`.
+- A running browser locks its database, so `open_copy()` copies it (and its `-wal`) to
+  `$XDG_RUNTIME_DIR` and reads the copy. Databases over 64 MB are read in place as
+  immutable instead.
+- Cache: `~/.cache/oni-blue/browser-icons/` (folder 0700), `index.json` plus files named
+  by content hash (`site-…`, `app-…`), written to a temp name and renamed.
+- `--refresh-icons HOST…` (run by the picker window in the background; it shows the
+  saved copies at once):
+  - Reads the databases only when one changed since last time (`index.sig`: size and
+    time of each file). Then it checks every saved site, not just the asked ones.
+  - Picks, among icons within 30 days of the newest, a picture ≥ 32 px closest to 64 px,
+    else an SVG, else the biggest. The site's own icon before its parent domain's
+    (`mail.google.com`, then `google.com`). Hosts are compared in punycode, without `www.`.
+  - Keeps only PNG, ICO, GIF, JPEG, SVG (WebP when Qt's plugin is there), under 1 MB,
+    wider than 1 px.
+  - Keeps the old copy when a database can't be read or a site has no good icon now.
+    Drops it when every database was read and no browser knows the site any more
+    (cleared history, browser removed), unless the site is remembered.
+  - Lists only sites that have an icon, and forgets one not shown for 30 days, so the
+    cache is no list of opened links. A web app's copy goes with the web app.
+- After a browser update changes these tables, the read fails and the old copies stay
+  (the journal says `browser-picker: skipped favicons in …`). Check the schema and fix
+  `read_chromium()` / `read_firefox()`.
 
 ## Browsers
 
@@ -409,6 +484,17 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   `digest`), and keeps it in `~/Applications/Thorium.AppImage` with a menu entry
   (`thorium-browser.desktop`, the picker's id). `oni-thorium-update.timer` (user,
   daily, only when Thorium is there) updates it; `ujust install-thorium` does it now.
+- **Thorium starts through `/usr/libexec/oni-blue/thorium`.** Chromium writes into each
+  web app the path in `CHROME_WRAPPER`, or else its own program file. Thorium's AppImage
+  `AppRun` (`infra/APPIMAGE/Thorium.yml` in the Thorium repo) runs `usr/bin/thorium`
+  straight and sets no `CHROME_WRAPPER`, so web apps got the temporary
+  `/tmp/.mount_…/usr/bin/thorium` and broke once Thorium closed (found 2026-11-30).
+  Helium's AppImage sets `CHROME_WRAPPER="${APPIMAGE}"`, so Helium is fine. Our launcher
+  sets `CHROME_WRAPPER` to itself and runs the AppImage; the menu entry runs the
+  launcher. `thorium-setup` (also daily, before it looks for a new version) points old
+  entries at the launcher: only an Exec line starting with `/tmp/.mount_*/usr/bin/thorium`,
+  or our own entry's AppImage path, and only its first word. If Thorium's `AppRun` ever
+  sets `CHROME_WRAPPER` to `$APPIMAGE`, the launcher can go.
   The repo is `gz83/thorium`: since M138 (2026-02) the founder's repo
   (`Alex313031/thorium`) publishes releases without Linux files, and its latest release
   notes point to gz83, a project collaborator, for current builds (checked

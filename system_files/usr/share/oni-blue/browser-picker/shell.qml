@@ -7,7 +7,8 @@
 //
 // Keys: 1-9 pick a profile, Shift+number private, arrows move (between profiles,
 // their buttons and web apps), Enter or Space opens what's chosen (Shift+Enter
-// private), Tab next browser, R remember this site, S settings, Esc close.
+// private), Tab next browser, R remember this site, C copy the link (instead of opening
+// it), S settings, Esc close.
 // Settings (the gear) save as you change them, through the helper's --set.
 import QtQuick
 import QtQuick.Layouts
@@ -217,6 +218,27 @@ ShellRoot {
     }
     readonly property bool glassBlur: !!dmsSettings.blurEnabled && glass < 1
 
+    // ---- icons: site favicons and web-app icons ------------------------------
+    // The helper hands over its saved copies at once (data.favicons). Then it reads the
+    // browsers' own icon files in the background and sends what changed. Only files
+    // already on this computer; nothing is downloaded. A missing icon keeps the glyph.
+    property var favicons: data.favicons || ({})
+    property var appIcons: ({})
+    function appIcon(a) { return (a && (a.icon || appIcons[a.desktop])) || "" }
+    Process {
+        command: [root.helper, "--refresh-icons"].concat([root.host].concat(root.remembered.map(r => r.host)).filter(h => !!h))
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const o = JSON.parse(text)
+                    root.favicons = o.favicons || {}
+                    root.appIcons = o.apps || {}
+                } catch (e) {}
+            }
+        }
+    }
+
     // ---- actions ------------------------------------------------------------
     function openProfile(i, priv) {
         const p = profiles[i]
@@ -232,6 +254,16 @@ ShellRoot {
         Quickshell.execDetached([helper, "--app", a.desktop])
         close()
     }
+    // Copy the link instead of opening it. wl-copy keeps it on the clipboard after the
+    // picker closes; "Copied" shows for a moment first.
+    property bool copied: false
+    function copyLink() {
+        if (!url || copied) return
+        Quickshell.execDetached(["wl-copy", "--", url])
+        copied = true
+        copiedTimer.start()
+    }
+    Timer { id: copiedTimer; interval: 700; onTriggered: root.close() }
     property bool closing: false
     function close() { closing = true; fade.start() }
 
@@ -316,6 +348,7 @@ ShellRoot {
                     }
                     break
                 case Qt.Key_R: if (root.linkMode) root.remember = !root.remember; break
+                case Qt.Key_C: if (root.linkMode) root.copyLink(); break
                 case Qt.Key_S: root.showSettings = true; break
                 default: return
                 }
@@ -342,9 +375,26 @@ ShellRoot {
                         RowLayout {
                             anchors.fill: parent
                             anchors.leftMargin: 18
-                            anchors.rightMargin: 18
+                            anchors.rightMargin: 8
                             spacing: 10
-                            Text { visible: root.hasIcons; text: "link"; font.family: root.icons; font.pixelSize: 20; color: root.primary }
+                            // The site's own icon, from the browsers; the link glyph until then
+                            Item {
+                                implicitWidth: 22; implicitHeight: 22
+                                Image {
+                                    id: linkFav
+                                    anchors.fill: parent
+                                    source: root.favicons[root.host] ? "file://" + root.favicons[root.host] : ""
+                                    sourceSize: Qt.size(44, 44)
+                                    fillMode: Image.PreserveAspectFit
+                                    asynchronous: true
+                                    smooth: true
+                                }
+                                Text {
+                                    anchors.centerIn: parent
+                                    visible: root.hasIcons && linkFav.status !== Image.Ready
+                                    text: "link"; font.family: root.icons; font.pixelSize: 20; color: root.primary
+                                }
+                            }
                             Text {
                                 Layout.fillWidth: true
                                 text: root.url.replace(/^https?:\/\//, "")
@@ -357,6 +407,12 @@ ShellRoot {
                                 text: "from " + root.data.from
                                 font.family: root.font; font.pixelSize: 13
                                 color: root.dim
+                            }
+                            Chip {
+                                text: root.copied ? "Copied" : "Copy"
+                                icon: root.copied ? "check" : "content_copy"
+                                on: root.copied
+                                onPicked: root.copyLink()
                             }
                         }
                     }
@@ -470,7 +526,7 @@ ShellRoot {
                         ? `<b>${n}</b> pick a profile · <b>Arrows</b> move · <b>Enter</b> open · <b>Shift</b> private`
                           + (root.browsers.length > 1 ? " · <b>Tab</b> browser" : "")
                           + (root.host ? ` · <b>R</b> ${root.remember ? "<font color='" + root.primary + "'>will remember " + root.host + "</font>" : "remember for " + root.host}` : "")
-                          + " · <b>S</b> settings · <b>Esc</b> cancel"
+                          + " · <b>C</b> copy · <b>S</b> settings · <b>Esc</b> cancel"
                         : `<b>${n}</b> new window · <b>Arrows</b> move · <b>Enter</b> open · <b>Shift</b> private` + (root.browsers.length > 1 ? " · <b>Tab</b> browser" : "") + " · <b>S</b> settings · <b>Esc</b> close"
                 }
             }
@@ -657,16 +713,18 @@ ShellRoot {
                                 Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutBack } }
                                 Behavior on color { ColorAnimation { duration: 140 } }
                                 Image {
+                                    id: appImg
                                     anchors.centerIn: parent
-                                    visible: !!modelData.icon
-                                    source: modelData.icon ? "file://" + modelData.icon : ""
+                                    readonly property string file: root.appIcon(modelData)
+                                    visible: status === Image.Ready
+                                    source: file ? "file://" + file : ""
                                     sourceSize: Qt.size(64, 64)
                                     width: 32; height: 32
                                     smooth: true
                                 }
                                 Text {
                                     anchors.centerIn: parent
-                                    visible: !modelData.icon
+                                    visible: appImg.status !== Image.Ready
                                     text: (modelData.name || "?").charAt(0).toUpperCase()
                                     font.family: root.font; font.pixelSize: 18; font.weight: Font.Bold
                                     color: root.ink
@@ -838,9 +896,27 @@ ShellRoot {
                 Repeater {
                     model: root.remembered
                     RowLayout {
+                        id: siteRow
                         required property var modelData
                         Layout.fillWidth: true
                         spacing: 12
+                        Item {
+                            implicitWidth: 20; implicitHeight: 20
+                            Image {
+                                id: siteFav
+                                anchors.fill: parent
+                                source: root.favicons[siteRow.modelData.host] ? "file://" + root.favicons[siteRow.modelData.host] : ""
+                                sourceSize: Qt.size(40, 40)
+                                fillMode: Image.PreserveAspectFit
+                                asynchronous: true
+                                smooth: true
+                            }
+                            Text {
+                                anchors.centerIn: parent
+                                visible: root.hasIcons && siteFav.status !== Image.Ready
+                                text: "public"; font.family: root.icons; font.pixelSize: 18; color: root.dim
+                            }
+                        }
                         Text {
                             text: modelData.host
                             font.family: root.font; font.pixelSize: 15; font.weight: Font.Medium
