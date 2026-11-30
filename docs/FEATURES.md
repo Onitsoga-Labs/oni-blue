@@ -11,7 +11,7 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Fedora /
 |---|---|---|
 | Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, login screen, boot splash and the app launcher at the left end of the DMS dock (the full mark as a white knockout, which DMS tints in your theme's main color; change the color or logo in DMS Settings → Dock). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
 | Bibata-Modern-Classic cursor, size 24 | ✅ | Set once, in every place that needs it (GTK, Hyprland, XCursor) |
-| Frosted glass windows (blur, slight transparency) | ✅ | On by default, terminals included. The Window transparency button in the bar switches between Frosted and Solid (the bar keeps its glass). Known gap: GTK 4.24 apps (Celluloid, Text Editor, GNOME apps) tell Hyprland 0.57 "no blur", so in Frosted they are see-through without the blur. Ghostty asks for blur itself (`background-blur = true`), and Qt and Chromium apps are not affected |
+| Frosted glass windows (blur, slight transparency) | ✅ | On by default, terminals included. The Window transparency button in the bar switches between Frosted and Solid (the bar keeps its glass). GTK 4 apps (GNOME apps, Celluloid, Bazaar, Files) are frosted too: the session keeps GTK from asking Hyprland for an empty blur area (`/etc/xdg/uwsm/env-hyprland`). Ghostty asks for blur itself (`background-blur = true`) |
 | Smooth slide animations | ✅ | |
 | Material You colors from wallpaper | 🎁 | DMS built-in |
 | Inter UI font, Nerd Font for terminals | 🔧 | Install the font the terminal actually asks for |
@@ -143,6 +143,8 @@ so changing focus never closes the wrong one. To protect other apps, copy the li
 | Files | **Dux Files** (DMS's file manager: tabs, split panes, opens zip/7z/rar itself). Nautilus stays for the GNOME session. No Dolphin | RPM from the Dux COPR |
 | Video | **Celluloid** (default player) | Flathub |
 | Images, text, calculator | Image Viewer (Loupe), Text Editor, Calculator | Flathub |
+| PDFs | **PDF Viewer**, Oni Blue's own (pages, search, zoom, print, filled-in forms): WebKitGTK with the PDF.js reader Firefox uses | Image |
+| Office, photo, video, design, 3D | Optional: the **ArtCraft launcher**, from the installer's Apps screen or `ujust artcraft on`. Pick apps in it: WordCraft, GridCraft, DeckCraft, PdfCraft, PhotoCraft, FilmCraft, VectorCraft, CADCraft and more | Downloads from ArtCraft (getartcraft.com) |
 | Archives | File Roller. In the terminal: `7z` (7-Zip), `zip`, `unzip`, `unar` (opens RAR), `xz`, `zstd` | Flathub / RPM |
 | Passwords | **KeePassXC**. Helium is already linked for the KeePassXC-Browser extension: add the extension, then turn on Browser Integration in KeePassXC | RPM (a Flatpak can't talk to the browser extension) |
 | USB writer | Impression (Linux ISOs). Ventoy for Windows ISOs: planned | Flathub |
@@ -150,9 +152,11 @@ so changing focus never closes the wrong one. To protect other apps, copy the li
 | Display settings | DMS built in (monitor layout, scaling, profiles) | No separate app |
 | Network | Tailscale is an add-on, not in the image (below) | `ujust` |
 
-**Flathub** apps are listed in `system_files/usr/share/oni-blue/flatpaks.list`. They download at first boot,
-once online, and a notice says when they wait, download and are ready (`oni-apps-status`).
-A removed one stays removed. **RPM** ones are in the image. The welcome guide (Apps
+**Flathub** apps are listed in `system_files/usr/share/oni-blue/flatpaks.list`. They come on the
+installer USB stick and are copied while you type your account, so they're there at first start,
+even offline; they update by themselves once online. Anything still missing (an app an OS update
+added, a Flathub browser picked in the installer) downloads at first boot, and a notice says when it
+waits, downloads and is ready (`oni-apps-status`). A removed one stays removed. **RPM** ones are in the image. The welcome guide (Apps
 chapter) and `docs/GUIDE.md` explain each one: keep them in step with these lists.
 
 ### Optional apps
@@ -239,7 +243,7 @@ Computer Use or dictation yet, and it needs an unlocked keyring to stay signed i
 | Oni Color Picker (`Super+Shift+C`) | DMS plugin (system) | Pick any color on screen. A card shows it with its nearest name and copies it (HEX by default; RGB, HSL, OKLCH, HSV, CMYK and Hyprland's own format too). Recent colors, shades, readability on white and black, and a typed-in color box in the bar popout. Settings: DMS → Plugins → Oni Color Picker. Inspired by bernardopg's Color Picker |
 | Oni Emoji (`Super+.`) | DMS plugin (system, launcher) | Search by name or everyday word, recent and most-used first, your skin tone, categories. Enter types it and copies it, or copy only |
 | Oni UPS | DMS plugin (system, bar widget) | Battery-backup status, hidden until a UPS answers. Calm notes when power goes out and comes back, a popout with charge, time left, load and a 24-hour graph. Grew from acmagn's DMS UPS Monitor |
-| App download notice | Notification (`oni-apps-status`) | The apps from Flathub download at first boot. A notice says when they wait for the internet, download, are ready, or will be tried again in 5 minutes. The welcome guide shows the same line |
+| App download notice | Notification (`oni-apps-status`) | The included apps come on the installer stick. Apps that still need a download (Flathub browsers, apps an update adds) get a notice: waiting for the internet, downloading, ready, or tried again in 5 minutes. The welcome guide shows the same line |
 | Plugins from the DMS plugin browser | Off at first | Only Oni Blue's own plugins load, from `/etc/xdg/quickshell/dms-plugins`, and they update with the system. `ujust dms-plugins on` lets you add any plugin |
 
 ### Browser web apps show up as real apps
@@ -290,11 +294,12 @@ system, not your choices.
 | Wi-Fi | The network you joined in the installer | DMS's network settings (forget it, or join others) |
 | Default browser | Links go through the browser picker, which asks every time and puts itself back if a browser makes itself the default | Picker settings (gear or `S`): "Never ask" opens your default profile straight away; turn off "Keep the picker as the default browser" to let another browser take over |
 | Window glass | Frosted, terminals included | The DMS button remembers your choice |
+| Frosted GTK apps | GTK 4 apps get Hyprland's blur like every other window: `GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1` in `/etc/xdg/uwsm/env-hyprland` (GTK 4.24 asked for no blur) | `export GDK_WAYLAND_DISABLE=` in `~/.config/uwsm/env-hyprland` gives GTK its own blur request back. Yours loads after ours |
 | Hyprland look (blur, opacity, gaps) and notices (no update news or donation pop-ups) | Oni Blue defaults in `/usr/share/oni-blue/hypr` | Anything you set in DMS Settings or in `hyprland.lua` wins, because it loads after them |
 | Touchpad | Natural scrolling, and a two-finger click is a right-click (DMS's `touchpadNaturalScroll` and `touchpadClickMethod: clickfinger`) | DMS Settings → Mouse & touchpad |
 | Touchpad gestures | Mac-like: 3 fingers sideways, up and down; thumb and 3 fingers pinch. Our Gestures plugin is on for new accounts; older accounts keep the lines in `~/.config/hypr/dms/binds.lua` until they switch the plugin on | DMS Settings → Plugins → Gestures. Your own `hl.gesture` lines in `binds-user.lua` win |
 | Screen scale | 1x on every screen (Hyprland would guess, often 1.5x on laptops) | Set a scale in DMS Settings → Displays and it wins: DMS saves its own rule after ours |
-| Default apps (images, video, text, archives, folders) | Under Hyprland, images open in Loupe, video and music in Celluloid, text in Text Editor, archives in File Roller, folders in Files (`/usr/share/applications/hyprland-mimeapps.list`). PDFs and web pages go to the browser. The welcome guide shows what your computer really uses | DMS Settings → Default apps, or right-click → Open with → "Always use": yours wins |
+| Default apps (images, video, text, archives, folders) | Under Hyprland, images open in Loupe, video and music in Celluloid, text in Text Editor, archives in File Roller, folders in Files, PDFs in PDF Viewer (`/usr/share/applications/hyprland-mimeapps.list`). Web pages go to the browser. The welcome guide shows what your computer really uses | DMS Settings → Default apps, or right-click → Open with → "Always use": yours wins |
 | Android apps | What you picked on the installer's Android screen ("Not now" starts picked), downloaded once at first boot | `ujust setup-android` to add, change or remove it. Removing it sticks: first boot's download never runs again |
 | Wisp (shortcut feedback) | On, at the top, apps only | DMS Settings → Plugins → Wisp. Turning it off sticks |
 | Gestures plugin | On, with the Mac-like gestures above; three-finger drag off | DMS Settings → Plugins → Gestures. Off means Oni Blue's defaults |

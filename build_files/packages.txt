@@ -25,6 +25,10 @@ micro
 webkitgtk6.0
 libadwaita
 python3-gobject
+# dbus-run-session: Flatpak sources on an OCI registry (ArtCraft's) log in through a
+# session-bus helper, which boot-time installs and the daily update don't have otherwise.
+# The system bus stays dbus-broker.
+dbus-daemon
 # Desktop basics
 wl-clipboard
 grim

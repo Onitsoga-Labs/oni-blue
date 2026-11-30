@@ -90,8 +90,9 @@ Two editions, built from this one repo. Same desktop, same safety, same updates.
 
 **Both editions** include the everyday essentials: archive tools (zip, 7z, rar), USB
 writer, image viewer, video player, text editor, calculator, disk tools, task manager,
-a password manager and the app stores. The Flathub ones download at first start, once
-you're online. Steam and the rest are one click away in Bazaar. Tailscale is an add-on
+a password manager, a PDF reader (our own) and the app stores. The Flathub ones come on
+the installer USB stick, so they're there at first start, even offline, and update by
+themselves. ArtCraft's office, media and design apps are an option in the installer. Steam and the rest are one click away in Bazaar. Tailscale is an add-on
 (`ujust install-tailscale`).
 
 **DX adds:** Podman and toolbox containers, QEMU for virtual machines, and Homebrew for
@@ -601,6 +602,9 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Ghostty](https://ghostty.org/) and [kitty](https://sw.kovidgoyal.net/kitty/) | Terminals. Cursor trail from [ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders) by Sahaj Bhatt |
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/) | The shell and its tools |
 | [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
+| [Celluloid](https://celluloid-player.github.io/), GNOME's [Image Viewer](https://apps.gnome.org/Loupe/), [Text Editor](https://apps.gnome.org/TextEditor/), [Calculator](https://apps.gnome.org/Calculator/), [File Roller](https://gitlab.gnome.org/GNOME/file-roller) and [Disk Usage Analyzer](https://apps.gnome.org/Baobab/), [Impression](https://gitlab.com/adhami3310/Impression), [Flatseal](https://github.com/tchx84/Flatseal), [Warehouse](https://github.com/flattool/warehouse), all from [Flathub](https://flathub.org/) | Everyday apps. The installer stick carries them, with their GNOME and Freedesktop runtimes |
+| [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, inside WebKitGTK | PDF Viewer, Oni Blue's own PDF reader |
+| [ArtCraft](https://getartcraft.com/) ([launcher source](https://github.com/storytold/craft-launcher)) by the ArtCraft team | The office, media and design apps you can add in the installer |
 | [Waydroid](https://waydro.id/), with [F-Droid](https://f-droid.org/) and [Aurora Store](https://gitlab.com/AuroraOSS/AuroraStore) | Android apps, and the app stores it adds when you pick Android without Google |
 | [WebKitGTK](https://webkitgtk.org/) and [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita) | The welcome guide's window: Fedora's own web engine, so it opens before any browser |
 | [KeePassXC](https://keepassxc.org/) | Password manager, linked to Helium for the KeePassXC-Browser extension |

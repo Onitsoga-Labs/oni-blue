@@ -1,36 +1,44 @@
 #!/usr/bin/env bash
-# Install Oni Blue's Flathub apps, and the Flathub browsers picked in the installer.
-# Runs at boot from oni-flatpak-install.service.
+# Install Oni Blue's Flathub apps, the Flathub browsers picked in the installer, and the
+# ArtCraft launcher when it was picked there. Runs at boot from oni-flatpak-install.service.
 # Installs each app once: an app the user removed is remembered and left alone.
-# No internet yet (a laptop that wasn't on Wi-Fi when it was set up): it waits, and
-# starts the moment a connection comes up.
+# The installer usually copied the apps from the USB stick already: those count as done,
+# with no download. No internet yet (a laptop that wasn't on Wi-Fi when it was set up):
+# it waits, and starts the moment a connection comes up.
 set -uo pipefail
 
 LIST=/usr/share/oni-blue/flatpaks.list
 CATALOG=/usr/share/oni-blue/browsers.json   # what the installer's Browser screen offers
 CHOSEN=/etc/oni-blue/browsers               # the ids picked there (only when it was shown)
+ARTCRAFT=/etc/oni-blue/artcraft             # ArtCraft's launcher, picked on the Apps screen
 STATE=/var/lib/oni-blue/flatpaks-seen       # every app we've ever offered
 STATUS=/run/oni-blue/apps                   # how it's going, for apps-status (a notice)
 mkdir -p /var/lib/oni-blue /run/oni-blue
 touch "$STATE"
 status() { printf '%s %s\n' "$1" "$2" > "$STATUS.new" && mv -f "$STATUS.new" "$STATUS"; }
 
-apps() {
+apps() {   # "remote app" per line
   while IFS= read -r app; do
     app="${app%%#*}"; app="${app//[[:space:]]/}"
-    [ -n "$app" ] && echo "$app"
+    [ -n "$app" ] && echo "flathub $app"
   done < "$LIST"
   if [ -r "$CHOSEN" ] && [ -r "$CATALOG" ]; then
     jq -r --rawfile c "$CHOSEN" '($c | split("\n") | map(select(. != ""))) as $ids
-      | .[] | select(.how == "flathub" and (.id | IN($ids[]))) | .app' "$CATALOG"
+      | .[] | select(.how == "flathub" and (.id | IN($ids[]))) | "flathub " + .app' "$CATALOG"
   fi
+  # From ArtCraft's own signed source (getartcraft.com), not Flathub
+  [ -e "$ARTCRAFT" ] && echo "artcraft-oci ai.storyteller.artcraft-launcher"
 }
 
 todo=()
-while IFS= read -r app; do
+while read -r remote app; do
   grep -qxF "$app" "$STATE" && continue          # offered before: respect removals
-  case " ${todo[*]-} " in *" $app "*) continue ;; esac
-  todo+=("$app")
+  if flatpak info --system "$app" >/dev/null 2>&1; then
+    echo "$app" >> "$STATE"                       # already here (from the USB stick)
+    continue
+  fi
+  case " ${todo[*]-} " in *" $remote:$app "*) continue ;; esac
+  todo+=("$remote:$app")
 done < <(apps)
 [ "${#todo[@]}" -eq 0 ] && exit 0
 
@@ -44,10 +52,16 @@ fi
 status installing "${#todo[@]}"
 
 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+case " ${todo[*]} " in *" artcraft-oci:"*)
+  flatpak remote-add --system --if-not-exists artcraft-oci https://getartcraft.com/artcraft-oci.flatpakrepo ;;
+esac
 
 failed=0
-for app in "${todo[@]}"; do
-  if flatpak install --system --noninteractive --or-update flathub "$app"; then
+for item in "${todo[@]}"; do
+  remote="${item%%:*}"; app="${item#*:}"
+  # OCI sources (ArtCraft's) log in through a helper on a session bus; boot has none
+  run=(); [ "$remote" = flathub ] || run=(dbus-run-session --)
+  if "${run[@]}" flatpak install --system --noninteractive --or-update "$remote" "$app"; then
     echo "$app" >> "$STATE"
   else
     echo "Could not install $app (will retry)" >&2

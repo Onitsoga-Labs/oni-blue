@@ -107,6 +107,11 @@ privacy:
     echo "  $cnt  Fedora's weekly install count   ujust countme on|off"
     echo "  $brew  Homebrew analytics              brew analytics on|off"
     echo "  $net  Wi-Fi sign-in check             ujust connectivity-check on|off"
+    if flatpak remotes --system --columns=name 2>/dev/null | grep -qx artcraft-oci; then
+        echo "  on   ArtCraft apps (getartcraft.com)  ujust artcraft on|off"
+    else
+        echo "  off  ArtCraft apps                    ujust artcraft on|off"
+    fi
     case "$(oni-android status 2>/dev/null)" in
         nogoogle) echo "  on   Android: Aurora Store, F-Droid     ujust setup-android" ;;
         google)   echo "  on   Android: Google Play (Google)      ujust setup-android" ;;
@@ -164,6 +169,28 @@ countme state="on":
       off) sudo systemctl disable --now rpm-ostree-countme.timer
            echo "Off: Fedora doesn't count this PC." ;;
       *)   echo "Use: ujust countme on|off"; exit 1 ;;
+    esac
+
+# ArtCraft's launcher: pick office, photo, video, design and 3D apps in it (WordCraft,
+# PhotoCraft, FilmCraft, CADCraft and more). From ArtCraft's own signed source
+# (getartcraft.com, not Flathub), which sees your internet address when it checks for
+# updates. "off" removes the launcher, every app from that source, and the source.
+# ArtCraft apps: add or remove the launcher (your choice is kept)
+artcraft state="on":
+    #!/usr/bin/env bash
+    set -eu
+    case "{{state}}" in
+      on)  flatpak remote-add --system --if-not-exists artcraft-oci https://getartcraft.com/artcraft-oci.flatpakrepo
+           flatpak install --system -y artcraft-oci ai.storyteller.artcraft-launcher
+           echo "The ArtCraft launcher is in your apps. Open it to pick the apps you want." ;;
+      off) for a in $(flatpak list --system --app --columns=application,origin | awk '$2 == "artcraft-oci" { print $1 }'); do
+               flatpak uninstall --system -y "$a" || true
+           done
+           flatpak uninstall --system -y --unused >/dev/null 2>&1 || true
+           flatpak remote-delete --system --force artcraft-oci 2>/dev/null || true
+           echo "ArtCraft's launcher and apps are gone, and nothing asks getartcraft.com any more."
+           echo "Apps the launcher put in your home folder itself, if any, stay: remove them in the launcher first." ;;
+      *)   echo "Use: ujust artcraft on|off"; exit 1 ;;
     esac
 
 # Boot a bootc image in a throwaway VM and open a terminal in it (DX; x86 and ARM)

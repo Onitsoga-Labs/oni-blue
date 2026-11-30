@@ -36,8 +36,18 @@ if [ "$MODE" = live ]; then
   IMAGES="$IMAGES $INSTALLER"
 fi
 
-# Scratch disk for the VM: the image copies and the builder's work files (sparse)
+# Scratch disk for the VM: the image copies and the builder's work files (sparse). It
+# grows to about 60 GB with the apps on the stick, so check there's room first: a full
+# disk breaks more than the build. Removed at the end, also when the build fails.
+NEED=70
+FREE="$(df -BG --output=avail output/iso | tail -n 1 | tr -dc 0-9)"
+if [ "$FREE" -lt "$NEED" ]; then
+  echo "Only ${FREE} GB free here; the ISO build needs about ${NEED} GB." >&2
+  echo "Old build leftovers usually free plenty: podman image prune -f --filter until=3h" >&2
+  exit 1
+fi
 rm -f output/iso/scratch.img output/iso/install.iso
+trap 'rm -f output/iso/scratch.img' EXIT
 truncate -s 120G output/iso/scratch.img
 
 if [ "$MODE" = live ]; then

@@ -146,6 +146,28 @@ jq -e '[.[] | select(.always)] | length >= 2 and any(.[]; .tone == "dark") and a
     /usr/share/oni-blue/wallpapers/index.json >/dev/null
 for t in $(jq -r '.[].thumb' /usr/share/oni-blue/wallpapers/index.json); do test -s "$t"; done
 
+# --- Apps on the stick ---------------------------------------------------------------
+# The desktop apps first boot would download from Flathub (flatpaks.list), installed here
+# into a Flatpak installation of their own. oni-install start copies it to the new
+# system's /var/lib/flatpak while the person types, so the apps are there at first start,
+# with no internet. They stay linked to Flathub, so they update as usual; the OS image
+# never carries them. (The ArtCraft launcher, an option, is a download: never on here.)
+BUNDLE=/usr/share/oni-blue/flatpak
+mapfile -t APPS < <(sed 's/#.*//; s/[[:space:]]//g; /^$/d' /usr/share/oni-blue/flatpaks.list)
+(
+  export FLATPAK_SYSTEM_DIR="$BUNDLE"
+  flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  flatpak install --system --noninteractive flathub "${APPS[@]}"
+  for a in "${APPS[@]}"; do
+    flatpak info --system "$a" >/dev/null || { echo "$a is missing from the stick's apps"; exit 1; }
+  done
+  # The Apps screen lists them by name
+  flatpak list --system --app --columns=name | sort -f | jq -R . | jq -s . > /usr/share/oni-blue/installer/apps.json
+)
+jq -e --argjson n "${#APPS[@]}" 'length == $n' /usr/share/oni-blue/installer/apps.json >/dev/null
+rm -rf "$BUNDLE/repo/tmp/"* "$BUNDLE/.changed" 2>/dev/null || true
+echo "apps on the stick: ${#APPS[@]}, $(du -sh "$BUNDLE" | cut -f1)"
+
 # The OS image this USB installs (image-builder copies it into containers-storage)
 echo "ghcr.io/onitsoga-labs/oni-blue-dx:stable" > /usr/share/oni-blue/installer/payload
 

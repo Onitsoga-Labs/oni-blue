@@ -6,3 +6,10 @@ case ":${XDG_DATA_DIRS:-}:" in
   *) XDG_DATA_DIRS="${HOME}/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;
 esac
 export XDG_DATA_DIRS="/usr/share/oni-blue/hyprland:${XDG_DATA_DIRS}"
+# Frosted glass for GTK 4 apps. GTK 4.24 asks for its own blur area through the
+# background-effect protocol (ext_background_effect_manager_v1) and leaves it empty;
+# Hyprland 0.57 then draws the window see-through with no blur. Without that protocol,
+# Hyprland blurs GTK apps like every other window (Flatpak apps get this too).
+# Yours wins: ~/.config/uwsm/env-hyprland loads after this file, so
+# `export GDK_WAYLAND_DISABLE=` there gives GTK the protocol back.
+export GDK_WAYLAND_DISABLE="${GDK_WAYLAND_DISABLE:-ext_background_effect_manager_v1}"

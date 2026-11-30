@@ -141,11 +141,36 @@ the original MIT notice next to any code we kept.
 
   If a guard fails, read the new `barDeco.cpp` and move the patch to the matching code.
 
+## Frosted glass for GTK apps
+
+- Every window is frosted (`general.lua`: opacity and blur). GTK 4.24 also asks Hyprland
+  for its own blur area through `ext_background_effect_manager_v1`, and leaves it empty.
+  Hyprland 0.57 then draws the window see-through with no blur. It keeps coming back,
+  so it has a build check and a VM check.
+- The fix: `GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1` in
+  `/etc/xdg/uwsm/env-hyprland`. GTK skips the protocol and Hyprland blurs the window
+  like any other. uwsm puts it in the session, so DMS, Flatpak apps and apps from a
+  terminal get it. Hyprland session only; the GNOME fallback session doesn't read it.
+- Yours wins: uwsm loads `/etc/xdg/uwsm/` first and `~/.config/uwsm/env-hyprland` last
+  (`/usr/libexec/uwsm/prepare-env.sh`).
+- **When GTK or Hyprland updates:** open a GTK app over a busy wallpaper (Calculator,
+  Bazaar, Files). Sharp detail behind it means no blur. Check the variable is set:
+  `systemctl --user show-environment | grep GDK_WAYLAND_DISABLE`. To see whether the fix
+  is still needed, run one app without it: `GDK_WAYLAND_DISABLE= flatpak run
+  org.gnome.Calculator`. If that one is frosted too, Hyprland now handles GTK's request:
+  drop the line and its build check.
+- Qt apps (DMS) and Chromium apps (Helium) don't use this protocol.
+
 ## Default apps
 
 - People change them in **DMS Settings → Default apps** (web browser, PDF reader and the
-  rest). Nothing sets a PDF reader yet; PDFs open in whatever claims them (usually a
-  browser).
+  rest). PDFs open in Oni Blue's own **PDF Viewer** (`/usr/libexec/oni-blue/pdf-viewer`,
+  `com.onitsoga.OniBlue.PdfViewer.desktop`). Owner, 2026-11-29: a real PDF reader by
+  default, built like the welcome guide. It's WebKitGTK with its built-in PDF.js (the
+  `PDFJSViewer` feature, on by default since 2.42; `--check` fails the build without
+  it): pages, search, zoom, print, and the reader's Save goes to Downloads (never over a
+  file). An ephemeral network session keeps nothing; links open in the browser. After a
+  WebKitGTK update, open a PDF in the VM and check it still shows.
 - `system_files/usr/share/applications/hyprland-mimeapps.list`. Under Hyprland,
   `XDG_CURRENT_DESKTOP=Hyprland`, so this list applies; GNOME's own list doesn't.
   Without it, files open in whatever app claims the type (Helium claims images).
@@ -261,21 +286,52 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
 - `scripts/make-iso.sh` builds `installer/` on top of the OS image (live boot plus our
   wizard), then runs bootc-image-builder's `image-builder build generic-iso` inside a
   throwaway VM (it needs real root).
+- **Disk space.** The VM's scratch disk (`output/iso/scratch.img`, sparse) grows to about
+  60 GB since the apps came on the stick. `make-iso.sh` stops if less than 70 GB is free
+  and removes the scratch disk at exit, also after a failure (2026-11-29: a failed run
+  left 36 GB behind and filled the host). Each image build leaves untagged layers
+  behind; `podman image prune -f --filter until=3h` frees them and keeps the newest
+  build's cache.
 - The wizard is `installer/files/usr/share/oni-blue/installer/shell.qml`; the root
   backend is `installer/files/usr/libexec/oni-blue/oni-install` (disks / start / finish).
   The backend talks to the wizard in lines: `STEP id text`, `DETAIL text`,
   `PROGRESS pct done total` (bytes on the new disk against the image size) and
   `ERROR text`. Any failed command stops it with an ERROR naming the command; tool
   output goes to `/run/oni-install/install.log` (bootc's to `bootc.log`).
-- Steps: Welcome, Disk, Account, Wallpapers, Internet, Browser (only with internet),
-  Privacy, Install (owner's order, 2026-11-29). One screen per topic; page numbers in
-  `shell.qml`: 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 9 internet,
-  10 browser, 8 privacy, 4 installing, 5 done, 6 error. The step bar is built from a
+- Steps: Welcome, Disk, Account, Wallpapers, Internet, Apps (the stick's apps, then
+  Browser and Android, those two only with internet), Privacy, Install (owner's order,
+  2026-11-29). One screen per topic; page numbers in `shell.qml`: 0 welcome, 1 disk,
+  2 confirm, 3 account, 7 wallpapers, 9 internet, 12 apps, 10 browser, 11 android,
+  8 privacy, 4 installing, 5 done, 6 error. The step bar is built from a
   list of steps and their pages (`stepsRep.steps`). The copy starts at "Erase and
   install", so everything after Disk happens while it runs; nothing before the
   Internet screen needs the internet (wallpaper previews and time zones are on the
-  stick). Account → Wallpapers → Internet → Browser → Privacy use Next; Install is on
+  stick). Account → Wallpapers → Internet → Apps → Browser → Android → Privacy use Next; Install is on
   the Privacy screen.
+- **Apps on the stick** (owner, 2026-11-29, ONI-125). `installer/build.sh` installs
+  `flatpaks.list` from Flathub into a Flatpak installation of its own,
+  `/usr/share/oni-blue/flatpak` (`FLATPAK_SYSTEM_DIR`), on the installer image only. It
+  writes the names for the Apps screen to `installer/apps.json` and fails if an app is
+  missing. About 5 GB installed, about 1.7 GB more on the ISO: the apps use several
+  GNOME runtime versions, each with its Mesa (GL) extensions. `oni-install start`
+  copies it (`cp -a`, hard links kept) to the stateroot's `var/lib/flatpak` after bootc
+  (step `apps`, "Add your apps"); a failed copy only logs, and first boot downloads
+  instead. Right after the copy it labels them for SELinux (`setfiles -r` on the
+  stateroot; the stick's copy has no labels, about 6 s). The apps keep Flathub as their
+  source, so `oni-flatpak-update.timer` and Bazaar update them. Silverblue's
+  `flatpak-add-fedora-repos.service` still adds Fedora Flatpaks at first boot (the copy
+  has no `.fedora-initialized`).
+- The Apps screen (page 12) lists the stick's apps and offers the ArtCraft launcher
+  (owner, 2026-11-29): off to start with, never on the stick, a download at first boot
+  (`/etc/oni-blue/artcraft`, then `flatpak-install`). Its card groups what the launcher
+  offers (`artcraftSuites`: office, photo/video/sound, design, 3D and industrial design)
+  so people know what they pick, has a PRIVACY note (getartcraft.com, GitHub, the font
+  preview server) and a line on the Privacy screen. ArtCraft's source is
+  `artcraft-oci`, `https://getartcraft.com/artcraft-oci.flatpakrepo`, an OCI registry:
+  installs and updates log in through a helper on a session bus, so `flatpak-install`
+  and `oni-flatpak-update.service` run flatpak in `dbus-run-session` (package
+  `dbus-daemon`; the system bus stays dbus-broker). When ArtCraft's list of apps
+  changes, update `artcraftSuites` and `ujust artcraft`'s comment.
 - Words on every screen are for someone who has never installed a system: short, plain,
   say what happens and what they can change later. Keep that when you add text.
 - The Internet screen (page 9, owner 2026-11-29) is optional: Skip, or Next once
@@ -338,6 +394,10 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   - `--anaconda` needs `--force-repo` (the builder only knows Fedora's OS names).
   - `bootc install to-filesystem` leaves the new root mounted read-only. The finish step
     remounts it read-write before it adds the account.
+  - SELinux labels: `setfiles -r ROOT` needs real paths. In the live session `/mnt`
+    links to `/var/mnt`, and with the link it labels nothing ("Not a directory", exit
+    255). Until 2026-11-29 that went unseen (output to /dev/null) and the stick's apps
+    landed unlabeled (`unlabeled_t`, kmscon denied). Now `realpath` and the log.
   - The installed system is `ostree/deploy/<stateroot>/deploy/<checksum>.<n>`. Look for
     exactly that; a loose "any folder under deploy/" also matches `<stateroot>/var/cache`.
   - `/proc`, `/sys` and `/dev` are bound into the new system with `--rbind` and then
@@ -481,6 +541,12 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
 - **The list of included apps.** `flatpaks.list` (Flathub) and `packages.txt` (RPM).
   When one changes, update the welcome guide's `HAVE` list in `guide.js`, the table in
   `docs/GUIDE.md` → Already on your computer, and `docs/FEATURES.md` → Apps.
+- **Apps from the stick.** The installer copies the Flathub apps into
+  `/var/lib/flatpak` (Installer ISO → Apps on the stick). `flatpak-install` counts an
+  app that's already installed as done, so with all of them there it exits at once,
+  with no internet and no notice. It still installs what's missing: a Flathub browser
+  picked in the installer, an app a later OS update adds to `flatpaks.list`, and the
+  ArtCraft launcher when it was picked (`/etc/oni-blue/artcraft`).
 
 ## Privacy defaults
 
@@ -497,6 +563,7 @@ owner's call (2026-11-29): the installer's weather question starts on "Use my lo
 | Homebrew analytics | Off, unless switched on in the installer; set once | `brew-setup.service.d/10-oni-blue.conf`: `homebrew.analyticsdisabled` in Homebrew's own git config, skipped when `/etc/oni-blue/homebrew-analytics-on` exists | `brew analytics on` |
 | NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
 | DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
+| ArtCraft launcher (downloads from getartcraft.com and GitHub, font previews from ArtCraft's server) | Not added, unless switched on on the installer's Apps screen; then first boot downloads it | `oni-install` (finish) writes `/etc/oni-blue/artcraft`; `flatpak-install` | `ujust artcraft on` (`off` removes it, its apps and the source) |
 | Android apps (Aurora Store, Google Play) | Not set up, unless picked on the installer's Android screen ("Not now" starts picked) | `oni-install` writes `/etc/oni-blue/android`; `oni-android-setup.service` downloads it once | `ujust setup-android` |
 | Computer name | `oni-blue-<random word>`, never the person's name | installer `newHostName()` | Settings, or the installer's Account screen |
 

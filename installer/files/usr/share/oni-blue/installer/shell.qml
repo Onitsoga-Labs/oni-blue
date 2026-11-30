@@ -2,8 +2,8 @@
 // and drives /usr/libexec/oni-blue/oni-install (as root, through sudo -n).
 //
 // Screens: Welcome (keyboard) -> Internet (optional) -> Disk (+ encryption) ->
-// Confirm erase -> Account (the copy already runs here) -> Wallpapers ->
-// Browser and Android apps (only with internet) -> Privacy -> Installing -> Done.
+// Confirm erase -> Account (the copy already runs here) -> Wallpapers -> Internet ->
+// Apps -> Browser and Android apps (only with internet) -> Privacy -> Installing -> Done.
 // Privacy in setup (owner, 2026-11-29): every choice that sends something off this
 // computer, uses your location or signs in to an account carries a PrivacyNote, and
 // the Privacy screen lists the ones from other screens (privacyElsewhere). Add, change
@@ -37,7 +37,7 @@ ShellRoot {
     readonly property string mono: "JetBrains Mono"
 
     // ---- state --------------------------------------------------------------
-    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 9 internet, 10 browser, 11 android, 8 privacy, 4 installing, 5 done, 6 error
+    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 9 internet, 12 apps, 10 browser, 11 android, 8 privacy, 4 installing, 5 done, 6 error
     property var disks: []
     property var disk: null
     property bool encrypt: true
@@ -99,6 +99,19 @@ ShellRoot {
           privacy: "You sign in to Google, and Google Play Services run inside Android. Google sees your account, your apps and this computer, as on an Android phone.",
           source: "From Waydroid's servers: Google doesn't license Play for PCs, so Oni Blue can't include it" }
     ]
+    // Apps screen: the apps on this stick (installer/build.sh lists them), copied while the
+    // person types, and the ArtCraft launcher, an extra: not picked to start with. It's a
+    // download (first boot, once online), never on the stick.
+    property var stickApps: []          // app names, /usr/share/oni-blue/installer/apps.json
+    property bool artcraft: false
+    readonly property string artcraftNote: "The launcher and the apps you pick download from ArtCraft (getartcraft.com) and GitHub, and check there for updates. Font previews come from ArtCraft's preview server; turn that off in the launcher's Settings. These servers see your internet address, as any website does."
+    // What the launcher offers, grouped so the choice is clear before picking it
+    readonly property var artcraftSuites: [
+        { t: "Office", apps: "Documents (WordCraft), spreadsheets (GridCraft), slides (DeckCraft), PDFs (PdfCraft)" },
+        { t: "Photo, video and sound", apps: "Photo editing (PhotoCraft), photo library and raw (LightCraft), video (FilmCraft), audio (SoundCraft), animation (AniCraft), effects (EffectCraft)" },
+        { t: "Design", apps: "Illustration (VectorCraft), page layout (DesignCraft), app and web design (FigCraft)" },
+        { t: "3D and industrial design", apps: "CAD (CADCraft), materials (MaterialCraft), 3D texture painting (TextureCraft)" }
+    ]
     function androidChoice(id) {
         for (const c of androidChoices) if (c.id === id) return c
         return androidChoices[0]
@@ -114,6 +127,8 @@ ShellRoot {
             const c = androidChoice(android)
             out.push({ page: 11, what: "Android apps", picked: c.name, note: c.privacy || "Nothing downloads, nothing is shared." })
         }
+        out.push({ page: 12, what: "ArtCraft apps", picked: artcraft ? "Launcher added" : "Not added",
+                   note: artcraft ? artcraftNote : "Not added, so nothing asks ArtCraft's servers." })
         out.push({
             page: 3, what: "Computer name", picked: hostName,
             note: "Other devices on your network see this name. It doesn't include your own name unless you type it in."
@@ -127,6 +142,7 @@ ShellRoot {
     property double copyTotal: 0
     property double rateT0: -1          // first progress sample, for the time left
     property double rateB0: 0
+    property var rateSamples: []        // the last 20 seconds of progress, for the speed
     property int startIdx: -1           // how far the copy step got (startOrder)
     property int finishIdx: -1          // how far the finish step got (finishOrder)
     property bool installed: false
@@ -134,7 +150,7 @@ ShellRoot {
     property string errorText: ""
     property int elapsed: 0
 
-    readonly property var startOrder: ["prepare", "format", "encrypt", "copy", "copied"]
+    readonly property var startOrder: ["prepare", "format", "encrypt", "copy", "apps", "copied"]
     readonly property var finishOrder: ["wait", "password", "account", "settings", "unmount", "done"]
 
     readonly property var keymaps: [
@@ -321,7 +337,8 @@ ShellRoot {
     readonly property var plan: [
         { key: "disk", proc: "start", ids: ["prepare", "format"], t: "Get the disk ready" },
         { key: "encrypt", proc: "start", ids: ["encrypt"], t: "Encrypt the disk", only: "encrypt" },
-        { key: "copy", proc: "start", ids: ["copy", "copied"], t: "Copy Oni Blue" },
+        { key: "copy", proc: "start", ids: ["copy"], t: "Copy Oni Blue" },
+        { key: "apps", proc: "start", ids: ["apps", "copied"], t: "Add your apps" },
         { key: "password", proc: "finish", ids: ["password"], t: "Lock the disk with your password", only: "encrypt" },
         { key: "account", proc: "finish", ids: ["account"], t: "Create your account" },
         { key: "settings", proc: "finish", ids: ["settings"], t: "Save your settings" },
@@ -333,7 +350,7 @@ ShellRoot {
         const first = order.indexOf(s.ids[0]), last = order.indexOf(s.ids[s.ids.length - 1])
         if (installed) return "done"
         if (s.proc === "start" && copyState === "done") return "done"
-        if (s.key === "copy" && at >= first) return "now"
+        if (s.key === "apps" && at >= first) return "now"
         if (at > last) return "done"
         if (at >= first) return "now"
         return "todo"
@@ -345,11 +362,16 @@ ShellRoot {
             // bootc still writes the boot loader after the last byte lands
             if (copyBytes >= copyTotal * 0.98) return human(copyTotal) + " copied · getting it ready to start"
             let d = human(copyBytes) + " of " + human(copyTotal)
+            // The first seconds are slow (the copy is still starting up), so a guess then is
+            // far off. Say nothing until 20 seconds and 3% are in, then use the last 20
+            // seconds' speed.
             const t = elapsed - rateT0
-            if (rateT0 >= 0 && t > 8 && copyBytes > rateB0) {
-                const left = (copyTotal - copyBytes) / ((copyBytes - rateB0) / t)
-                d += left < 60 ? " · less than a minute left" : " · about " + Math.ceil(left / 60) + " min left"
-            }
+            if (rateT0 < 0 || t < 20 || copyBytes - rateB0 < copyTotal * 0.03) return d + " · working out the time left"
+            const s0 = rateSamples.length ? rateSamples[0] : null
+            const rate = s0 && elapsed - s0.t >= 5 && copyBytes > s0.b ? (copyBytes - s0.b) / (elapsed - s0.t)
+                                                                      : (copyBytes - rateB0) / t
+            const left = (copyTotal - copyBytes) / rate
+            d += left < 60 ? " · less than a minute left" : " · about " + Math.ceil(left / 60) + " min left"
             return d
         }
         if (s.key === "copy" && stepState(s) === "done") return "Copied in " + mmss(copyTime)
@@ -393,6 +415,12 @@ ShellRoot {
                 root.tzOff = off
             }
         }
+    }
+    Process {
+        id: listStickApps
+        command: ["cat", "/usr/share/oni-blue/installer/apps.json"]
+        running: true
+        stdout: StdioCollector { onStreamFinished: { try { root.stickApps = JSON.parse(text) } catch (e) { root.stickApps = [] } } }
     }
     Process {
         id: listWalls
@@ -489,6 +517,7 @@ ShellRoot {
             const parts = l.split(" ")
             const id = parts[1]
             if (proc === "start") root.startIdx = Math.max(root.startIdx, root.startOrder.indexOf(id))
+            if (proc === "start" && (id === "apps" || id === "copied") && !root.copyTime) root.copyTime = root.elapsed
             else root.finishIdx = Math.max(root.finishIdx, root.finishOrder.indexOf(id))
             root.lastStep = id
         } else if (l.startsWith("DETAIL ")) {
@@ -500,6 +529,9 @@ ShellRoot {
             root.copyPct = Math.min(99, parseFloat(p[1]))
             root.copyBytes = parseFloat(p[2]); root.copyTotal = parseFloat(p[3])
             if (root.rateT0 < 0 && root.copyBytes > 0) { root.rateT0 = root.elapsed; root.rateB0 = root.copyBytes }
+            const keep = root.rateSamples.filter(x => root.elapsed - x.t <= 20)
+            keep.push({ t: root.elapsed, b: root.copyBytes })
+            root.rateSamples = keep
         } else if (l.startsWith("ERROR ")) root.errorText += l.slice(6) + "\n"
     }
     property string lastStep: ""
@@ -511,7 +543,7 @@ ShellRoot {
         stderr: StdioCollector { id: startErr }
         onExited: code => {
             root.copyState = code === 0 ? "done" : "failed"
-            if (code === 0) { root.copyPct = 100; root.copyTime = root.elapsed }
+            if (code === 0) { root.copyPct = 100; if (!root.copyTime) root.copyTime = root.elapsed }
             else {
                 if (root.errorText === "") root.errorText = startErr.text || ("Copying stopped unexpectedly (code " + code + ").")
                 if (root.page !== 6) root.page = 6
@@ -532,7 +564,7 @@ ShellRoot {
     }
     function confirmErase() {
         copyState = "running"
-        elapsed = 0; copyPct = 0; copyBytes = 0; copyTotal = 0; rateT0 = -1
+        elapsed = 0; copyPct = 0; copyBytes = 0; copyTotal = 0; rateT0 = -1; rateSamples = []; copyTime = 0
         startIdx = -1; finishIdx = -1; details = ({}); errorText = ""
         startCopy.running = true
         page = 3
@@ -546,7 +578,8 @@ ShellRoot {
             walls: wallsKept.map(w => w.id).join(" "),
             countme: shareCountme ? "1" : "", brewanalytics: shareBrew ? "1" : "", netcheck: netCheck ? "1" : "",
             browserasked: browserAsked ? "1" : "", browsers: browsers.join(" "),
-            androidasked: androidAsked ? "1" : "", android: androidAsked ? android : ""
+            androidasked: androidAsked ? "1" : "", android: androidAsked ? android : "",
+            artcraft: artcraft ? "1" : ""
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
         page = 4
@@ -574,6 +607,7 @@ ShellRoot {
             else if (root.page === 7) { wallFlick.contentY = 0; wallAll.forceActiveFocus() }
             else if (root.page === 10) { browserFlick.contentY = 0; browserNext.forceActiveFocus() }
             else if (root.page === 11) androidNext.forceActiveFocus()
+            else if (root.page === 12) appsNext.forceActiveFocus()
             else if (root.page === 8) wLoc.forceActiveFocus()
             else if (root.page === 5) restartBtn.forceActiveFocus()
             else if (root.page === 6) againBtn.forceActiveFocus()
@@ -613,12 +647,13 @@ ShellRoot {
             Item { Layout.fillWidth: true }
             Repeater {
                 id: stepsRep
-                // Each step and its pages; Apps (browser, Android) only with internet
+                // Each step and its pages; Apps: the stick's apps, then browser and Android
+                // (those two only with internet)
                 readonly property var steps: [
                     { t: "Welcome", p: [0] }, { t: "Disk", p: [1, 2] }, { t: "Account", p: [3] },
-                    { t: "Wallpapers", p: [7] }, { t: "Internet", p: [9] }, { t: "Apps", p: [10, 11] },
+                    { t: "Wallpapers", p: [7] }, { t: "Internet", p: [9] }, { t: "Apps", p: [12, 10, 11] },
                     { t: "Privacy", p: [8] }, { t: "Install", p: [4, 6] }
-                ].filter(x => x.t !== "Apps" || root.askBrowser || root.askAndroid)
+                ]
                 readonly property int stepOf: {
                     if (root.page === 5) return steps.length          // done: every step ticked
                     for (let i = 0; i < steps.length; i++) if (steps[i].p.indexOf(root.page) >= 0) return i
@@ -1258,7 +1293,7 @@ ShellRoot {
                         anchors.fill: parent
                         spacing: 14
                         Title { text: "Connect to the internet" }
-                        Sub { text: "Optional, but handy: once you're online, you can pick your browser next. No internet here? Skip this step. Your browser and apps download the first time you connect." }
+                        Sub { text: "Optional, but handy: once you're online, you can pick your browser in a moment. No internet here? Skip this step. Your apps are on this USB stick, and your browser downloads the first time you connect." }
                         Rectangle {
                             Layout.fillWidth: true
                             implicitHeight: 64; radius: 14
@@ -1713,6 +1748,71 @@ ShellRoot {
                     }
                 }
 
+                // 12 — Apps: what comes on this stick (copied while the person types, so it's
+                // there with no internet), and the ArtCraft launcher: an extra download, not
+                // picked to start with
+                Page {
+                    pages: [12]
+                    wide: true
+                    ColumnLayout {
+                        anchors.fill: parent
+                        spacing: 12
+                        Title { text: "Your apps" }
+                        Sub { text: "These come with Oni Blue, straight from this USB stick, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more." }
+                        Flow {
+                            Layout.fillWidth: true
+                            Layout.topMargin: 4
+                            spacing: 8
+                            Repeater {
+                                model: root.stickApps
+                                Rectangle {
+                                    required property var modelData
+                                    implicitWidth: saT.implicitWidth + 22; implicitHeight: 32; radius: 16
+                                    color: root.panel; border.color: root.line
+                                    Text { id: saT; anchors.centerIn: parent; text: parent.modelData; color: root.cream; font.family: root.font; font.pixelSize: 13 }
+                                }
+                            }
+                        }
+                        Label { text: "Want more?"; Layout.topMargin: 10 }
+                        ShareRow {
+                            title: "ArtCraft: office, media and design apps"
+                            text: "Adds the ArtCraft launcher. Open it to pick the apps you want; each one downloads then and keeps itself up to date. The launcher downloads the first time you're online. Free and open source. Add or remove it later: ujust artcraft on|off."
+                            on: root.artcraft; onPicked: root.artcraft = !root.artcraft
+                        }
+                        GridLayout {
+                            Layout.fillWidth: true
+                            columns: 2
+                            columnSpacing: 10; rowSpacing: 8
+                            Repeater {
+                                model: root.artcraftSuites
+                                Rectangle {
+                                    required property var modelData
+                                    Layout.fillWidth: true
+                                    Layout.preferredWidth: 1
+                                    Layout.fillHeight: true
+                                    implicitHeight: suL.implicitHeight + 18
+                                    radius: 12
+                                    color: "transparent"; border.color: root.line
+                                    ColumnLayout {
+                                        id: suL
+                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 9; leftMargin: 14; rightMargin: 14 }
+                                        spacing: 2
+                                        Text { text: parent.parent.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold }
+                                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: parent.parent.modelData.apps; color: root.muted; font.family: root.font; font.pixelSize: 12 }
+                                    }
+                                }
+                            }
+                        }
+                        PrivacyNote { text: root.artcraftNote }
+                        Text {
+                            Layout.fillWidth: true; wrapMode: Text.WordWrap
+                            text: "From ArtCraft (storytold on GitHub), signed by them. Young and still early: the launcher says alpha. Bazaar shows its apps as not from Flathub."
+                            color: root.dim; font.family: root.font; font.pixelSize: 11
+                        }
+                        Item { Layout.fillHeight: true }
+                    }
+                }
+
                 // 4 — Installing, 5 — Done (one screen, so the mark lands where it spun)
                 Page {
                     pages: [4, 5]
@@ -1883,16 +1983,17 @@ ShellRoot {
             }
             Btn {
                 id: backBtn
-                visible: [1, 2, 7, 9, 10, 11, 8].indexOf(root.page) >= 0
+                visible: [1, 2, 7, 12, 9, 10, 11, 8].indexOf(root.page) >= 0
                 text: "Back"
                 ghost: true
                 onPicked: root.page = root.page === 1 ? 0 : root.page === 2 ? 1 : root.page === 7 ? 3
                     : root.page === 9 ? (root.wallChoices.length > 0 ? 7 : 3)
-                    : root.page === 10 ? 9
-                    : root.page === 11 ? (root.askBrowser ? 10 : 9)
-                    : root.askAndroid ? 11 : root.askBrowser ? 10 : 9
+                    : root.page === 12 ? 9
+                    : root.page === 10 ? 12
+                    : root.page === 11 ? (root.askBrowser ? 10 : 12)
+                    : root.askAndroid ? 11 : root.askBrowser ? 10 : 12
             }
-            CopyBar { visible: [3, 7, 9, 10, 11, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
+            CopyBar { visible: [3, 7, 12, 9, 10, 11, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
             Item { Layout.fillWidth: true }
             Text {
                 visible: root.page === 3 && !root.accountOk
@@ -1910,7 +2011,7 @@ ShellRoot {
                 visible: root.page === 9
                 text: root.online ? "Next" : "Skip"
                 ghost: !root.online
-                onPicked: root.page = root.askBrowser ? 10 : root.askAndroid ? 11 : 8
+                onPicked: root.page = 12
             }
             Btn {
                 id: nextBtn
@@ -1946,6 +2047,12 @@ ShellRoot {
                 text: "Next"
                 enabled: root.wallsOk
                 onPicked: root.page = 9
+            }
+            Btn {
+                id: appsNext
+                visible: root.page === 12
+                text: "Next"
+                onPicked: root.page = root.askBrowser ? 10 : root.askAndroid ? 11 : 8
             }
             Btn {
                 id: browserNext
@@ -2284,12 +2391,15 @@ ShellRoot {
                 Layout.fillWidth: true
                 spacing: 0
                 Text {
-                    text: root.copyState === "done" ? "Oni Blue is on the disk" : "Copying Oni Blue in the background"
+                    text: root.copyState === "done" ? "Oni Blue is on the disk"
+                        : root.startIdx >= root.startOrder.indexOf("apps") ? "Adding your apps in the background" : "Copying Oni Blue in the background"
                     color: root.cream; font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold
                 }
                 Text {
                     Layout.fillWidth: true; elide: Text.ElideRight
-                    text: root.copyState === "done" ? "Ready when you are" : (root.copyTotal > 0 ? root.human(Math.min(root.copyBytes, root.copyTotal)) + " of " + root.human(root.copyTotal) : (root.current ? root.current.t : "Starting") + "…")
+                    text: root.copyState === "done" ? "Ready when you are"
+                        : root.startIdx >= root.startOrder.indexOf("apps") ? (root.details["apps"] || "From this USB stick")
+                        : (root.copyTotal > 0 ? root.human(Math.min(root.copyBytes, root.copyTotal)) + " of " + root.human(root.copyTotal) : (root.current ? root.current.t : "Starting") + "…")
                     color: root.muted; font.family: root.font; font.pixelSize: 12
                 }
             }

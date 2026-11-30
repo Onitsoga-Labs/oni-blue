@@ -106,6 +106,8 @@ waiting for the internet, downloading, and ready. If you remove one, it stays re
 | **Image Viewer** | Opens photos and pictures | Flathub |
 | **Celluloid** | Plays videos and music, in nearly any format | Flathub |
 | **File Roller** | Opens and makes archives: zip, 7z, tar, and opens rar too | Flathub |
+| **PDF Viewer** | Reads PDFs: search, zoom, print and fill in forms. Oni Blue's own | Built in |
+| **ArtCraft launcher** | Office, photo, video, design and 3D apps to pick from (WordCraft, PhotoCraft, FilmCraft, CADCraft and more). Only if you added it in the installer, or with `ujust artcraft on` | ArtCraft (getartcraft.com) |
 | **KeePassXC** | A password manager. Your passwords stay in one locked file on this computer | Built in |
 | **Ghostty** (and kitty) | The terminal, for typed commands | Built in |
 | **Disk Usage Analyzer** | A picture of what fills your disk | Flathub |
@@ -114,8 +116,9 @@ waiting for the internet, downloading, and ready. If you remove one, it stays re
 | **Impression** | Writes an installer (.iso file) to a USB stick | Flathub |
 | Archive tools | `7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd` in the terminal | Built in |
 
-Missing one of the Flathub apps after you connected? Run
-`sudo systemctl restart oni-flatpak-install.service` to try the download again now.
+They come on the installer USB stick, so they're there the first time you start, even
+offline, and update by themselves once you're online. Missing one of the Flathub apps?
+Run `sudo systemctl restart oni-flatpak-install.service` to try the download again now.
 
 ---
 

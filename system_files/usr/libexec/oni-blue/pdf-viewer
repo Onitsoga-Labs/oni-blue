@@ -1,0 +1,250 @@
+#!/usr/bin/python3
+"""PDF Viewer: Oni Blue's own reader for PDF files.
+
+It shows a PDF in WebKitGTK, the system's own web engine (the welcome guide uses it
+too), with PDF.js inside it: the PDF reader Firefox uses. Pages, search, zoom, print,
+and saving a filled-in form. Nothing to download: both come with Fedora. Links in a
+PDF open in your browser. Owner, 2026-11-29: a real PDF reader by default, not the
+browser.
+
+    pdf-viewer [FILE...]   open each PDF in its own window (none: an Open button)
+    pdf-viewer --check     build check: the libraries load and PDF.js is there (no window)
+"""
+import os
+import sys
+
+import gi
+
+gi.require_version("Gdk", "4.0")
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+gi.require_version("WebKit", "6.0")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, WebKit  # noqa: E402
+
+APP_ID = "com.onitsoga.OniBlue.PdfViewer"   # its menu entry: /usr/share/applications/<APP_ID>.desktop
+NAME = "PDF Viewer"
+ICON = "x-office-document"
+PDFJS = "PDFJSViewer"                       # WebKit's built-in PDF.js (on by default since 2.42)
+OUTSIDE = ("http", "https", "mailto", "ftp", "tel")
+
+
+def pdfjs_feature():
+    feats = WebKit.Settings.get_all_features()
+    for i in range(feats.get_length()):
+        if feats.get(i).get_identifier() == PDFJS:
+            return feats.get(i)
+    return None
+
+
+def open_outside(uri):
+    """Links in a PDF: the default browser (or the app for mailto: and the rest)."""
+    try:
+        Gio.AppInfo.launch_default_for_uri(uri, None)
+    except GLib.Error as e:
+        print(f"Couldn't open {uri}: {e.message}", file=sys.stderr)
+
+
+def is_pdf(gfile):
+    try:
+        info = gfile.query_info("standard::content-type", Gio.FileQueryInfoFlags.NONE, None)
+    except GLib.Error:
+        return False
+    return Gio.content_type_is_a(info.get_content_type() or "", "application/pdf")
+
+
+def display_name(gfile):
+    try:
+        return gfile.query_info("standard::display-name", Gio.FileQueryInfoFlags.NONE,
+                                None).get_display_name()
+    except GLib.Error:
+        return gfile.get_basename() or NAME
+
+
+class Viewer(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN)
+        self.session = None
+        self.feature = None
+
+    def do_startup(self):
+        Adw.Application.do_startup(self)
+        Gtk.Window.set_default_icon_name(ICON)
+        self.feature = pdfjs_feature()
+        for name, keys, fn in [
+            ("open", ["<Control>o"], lambda *_: self.pick(self.get_active_window())),
+            ("close", ["<Control>w"], lambda *_: self.get_active_window() and self.get_active_window().close()),
+            ("quit", ["<Control>q"], lambda *_: self.quit()),
+        ]:
+            act = Gio.SimpleAction.new(name, None)
+            act.connect("activate", fn)
+            self.add_action(act)
+            self.set_accels_for_action("app." + name, keys)
+
+    def do_activate(self):
+        Window(self, None).present()
+
+    def do_open(self, files, _n, _hint):
+        for f in files:
+            Window(self, f).present()
+
+    def net(self):
+        # Nothing is kept between runs: no cookies, no history, no cache on disk
+        if self.session is None:
+            self.session = WebKit.NetworkSession.new_ephemeral()
+            self.session.connect("download-started", self.on_download)
+        return self.session
+
+    def pick(self, win):
+        dlg = Gtk.FileDialog(title="Open a PDF")
+        filt = Gtk.FileFilter(name="PDF files")
+        filt.add_mime_type("application/pdf")
+        store = Gio.ListStore.new(Gtk.FileFilter)
+        store.append(filt)
+        dlg.set_filters(store)
+        dlg.set_default_filter(filt)
+
+        def done(d, res):
+            try:
+                f = d.open_finish(res)
+            except GLib.Error:
+                return                                  # closed without a pick
+            if win is not None and win.file is None:
+                win.load(f)
+            else:
+                Window(self, f).present()
+        dlg.open(win, None, done)
+
+    # "Save" in the reader (a filled-in form, say): straight to Downloads, never over a file
+    def on_download(self, _session, download):
+        download.connect("decide-destination", self.on_destination)
+
+    def on_destination(self, download, suggested):
+        folder = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD) \
+            or os.path.join(GLib.get_home_dir(), "Downloads")
+        os.makedirs(folder, exist_ok=True)
+        name = os.path.basename(suggested or "") or "document.pdf"
+        base, ext = os.path.splitext(name)
+        path, i = os.path.join(folder, name), 2
+        while os.path.exists(path):
+            path, i = os.path.join(folder, f"{base} ({i}){ext}"), i + 1
+        download.set_allow_overwrite(False)
+        download.set_destination(path)
+        view = download.get_web_view()
+        win = view.get_root() if view else None
+        if isinstance(win, Window):
+            download.connect("finished", lambda *_: win.saved(path))
+        return True
+
+
+class Window(Adw.ApplicationWindow):
+    def __init__(self, app, gfile):
+        super().__init__(application=app, title=NAME, default_width=1000, default_height=900)
+        self.app = app
+        self.file = None
+        self.view = None
+
+        self.wtitle = Adw.WindowTitle(title=NAME)
+        header = Adw.HeaderBar(title_widget=self.wtitle)
+        opener = Gtk.Button(icon_name="document-open-symbolic", tooltip_text="Open a PDF (Ctrl+O)")
+        opener.connect("clicked", lambda *_: app.pick(self))
+        header.pack_start(opener)
+
+        empty = Adw.StatusPage(icon_name=ICON, title="Open a PDF",
+                               description="Or drop one here. PDFs you open in Files show up here too.")
+        button = Gtk.Button(label="Open a PDF…", halign=Gtk.Align.CENTER)
+        button.add_css_class("pill")
+        button.add_css_class("suggested-action")
+        button.connect("clicked", lambda *_: app.pick(self))
+        empty.set_child(button)
+
+        self.stack = Gtk.Stack()
+        self.stack.add_named(empty, "empty")
+        self.toasts = Adw.ToastOverlay(child=self.stack)
+        bar = Adw.ToolbarView(content=self.toasts)
+        bar.add_top_bar(header)
+        self.set_content(bar)
+
+        drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        drop.connect("drop", self.on_drop)
+        self.add_controller(drop)
+        if gfile is not None:
+            self.load(gfile)
+
+    def make_view(self):
+        view = WebKit.WebView(network_session=self.app.net())
+        view.get_context().set_cache_model(WebKit.CacheModel.DOCUMENT_VIEWER)
+        s = view.get_settings()
+        if self.app.feature is not None:
+            s.set_feature_enabled(self.app.feature, True)
+        s.set_enable_developer_extras(False)
+        s.set_enable_write_console_messages_to_stdout(False)
+        s.set_enable_smooth_scrolling(True)
+        view.connect("decide-policy", self.on_policy)
+        view.connect("create", self.on_create)
+        self.stack.add_named(view, "pdf")
+        self.view = view
+
+    def load(self, gfile):
+        if self.view is None:
+            self.make_view()
+        self.file = gfile
+        name = display_name(gfile)
+        self.wtitle.set_title(name)
+        parent = gfile.get_parent()
+        self.wtitle.set_subtitle(parent.get_path() or "" if parent else "")
+        self.set_title(f"{name} – {NAME}")
+        self.stack.set_visible_child_name("pdf")
+        self.view.load_uri(gfile.get_uri())
+
+    def saved(self, path):
+        toast = Adw.Toast(title=f"Saved in Downloads as {os.path.basename(path)}", button_label="Show")
+        toast.connect("button-clicked",
+                      lambda *_: Gtk.FileLauncher.new(Gio.File.new_for_path(path)).open_containing_folder(self, None, None))
+        self.toasts.add_toast(toast)
+
+    def on_drop(self, _target, value, _x, _y):
+        files = [f for f in value.get_files() if is_pdf(f)]
+        for i, f in enumerate(files):
+            if i == 0 and self.file is None:
+                self.load(f)
+            else:
+                Window(self.app, f).present()
+        return bool(files)
+
+    def open_link(self, uri):
+        scheme = (GLib.Uri.peek_scheme(uri) or "").lower()
+        if scheme in OUTSIDE:
+            open_outside(uri)
+        elif scheme == "file":
+            g = Gio.File.new_for_uri(uri)
+            if is_pdf(g):
+                Window(self.app, g).present()
+            else:
+                open_outside(uri)
+
+    def on_policy(self, _view, decision, kind):
+        if kind == WebKit.PolicyDecisionType.RESPONSE:
+            return False
+        uri = decision.get_navigation_action().get_request().get_uri() or ""
+        mine = self.file.get_uri() if self.file else ""
+        if kind == WebKit.PolicyDecisionType.NAVIGATION_ACTION and uri.split("#")[0] == mine:
+            return False                        # this PDF (and its page links)
+        scheme = (GLib.Uri.peek_scheme(uri) or "").lower()
+        if scheme in OUTSIDE or scheme == "file" or kind == WebKit.PolicyDecisionType.NEW_WINDOW_ACTION:
+            decision.ignore()                   # the web, mail, other files: the system's apps
+            self.open_link(uri)
+            return True
+        return False                            # the reader's own pages
+
+    def on_create(self, _view, action):
+        uri = action.get_request().get_uri() or ""
+        if uri:
+            self.open_link(uri)
+        return None                             # never a second web view
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--check"]:
+        # Build check: every library above loaded, and this WebKit has PDF.js
+        sys.exit(0 if pdfjs_feature() is not None else 1)
+    sys.exit(Viewer().run(sys.argv))

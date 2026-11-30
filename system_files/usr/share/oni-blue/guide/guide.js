@@ -1348,6 +1348,8 @@
       { n: 'Image Viewer', fh: 1, t: 'Opens photos and pictures.' },
       { n: 'Celluloid', fh: 1, t: 'Plays videos and music. It opens nearly any format.' },
       { n: 'File Roller', fh: 1, t: 'Opens and makes archives: zip, 7z, tar, and opens rar too.' },
+      { n: 'PDF Viewer', t: 'Reads PDFs: search, zoom, print and fill in forms. Oni Blue\'s own.' },
+      { n: 'ArtCraft launcher', src: 'If you added it', t: 'Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: ujust artcraft on|off.' },
       { n: 'KeePassXC', t: 'A password manager. Your passwords stay in one locked file on this computer.' },
       { n: 'Ghostty', t: 'The terminal, for typed commands. kitty is there too.' }
     ] },
@@ -1371,7 +1373,7 @@
       var list = el('div', 'have-list');
       grp.apps.forEach(function (a) {
         list.appendChild(el('div', 'have-app', '<div class="have-top"><b>' + esc(a.n) + '</b><span class="src' + (a.fh ? ' fh' : '') + '">' +
-          (a.fh ? 'Flathub' : 'Built in') + '</span></div><p>' + fmt(a.t) + '</p>'));
+          esc(a.src || (a.fh ? 'Flathub' : 'Built in')) + '</span></div><p>' + fmt(a.t) + '</p>'));
       });
       g.appendChild(list);
       box.appendChild(g);
@@ -1986,7 +1988,7 @@
       ['notes.txt', 'text', app('text', 'Text Editor'), 'Text files open in ' + app('text', 'Text Editor') + '.'],
       ['photos.zip', 'zip', app('zip', 'File Roller'), 'Archives open in ' + app('zip', 'File Roller') + '.'],
       D.pdf ? ['manual.pdf', 'pdf', D.pdf, 'PDFs open in ' + D.pdf + '. Pick another in DMS Settings → Default apps → PDF reader.']
-            : ['manual.pdf', 'pdf', 'Your PDF reader', 'PDFs open in your PDF reader, or in your browser when there\'s none. Pick one in DMS Settings → Default apps → PDF reader.'],
+            : ['manual.pdf', 'pdf', 'PDF Viewer', 'PDFs open in PDF Viewer. Pick another in DMS Settings → Default apps → PDF reader.'],
       browsers.length ? ['a web link', 'link', browsers.length === 1 ? browsers[0] : 'The browser picker',
                          'Web pages open in ' + browsers.join(', ') + ', through the browser picker when you have more than one browser or profile.']
                       : ['a web link', 'link', 'Your browser', 'Web pages open in your browser, through the browser picker. No browser yet? Get one from Bazaar, the app store.'],

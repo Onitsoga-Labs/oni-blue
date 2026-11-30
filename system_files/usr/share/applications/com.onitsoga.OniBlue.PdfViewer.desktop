@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Viewer
+GenericName=PDF reader
+Comment=Read, search and print PDF files
+Exec=/usr/libexec/oni-blue/pdf-viewer %U
+Icon=x-office-document
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.onitsoga.OniBlue.PdfViewer
+MimeType=application/pdf;
+Categories=Office;Viewer;
+Keywords=pdf;document;reader;viewer;print;form;

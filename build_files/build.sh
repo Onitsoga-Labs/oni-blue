@@ -169,7 +169,7 @@ done
 systemctl enable oni-flatpak-tray.service   # tray icons for Flatpak apps
 systemctl enable oni-flatpak-install.service  # desktop apps from Flathub (first boot, then new ones)
 systemctl --global enable oni-apps-status.service oni-apps-status.path  # a notice while they download
-chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status
+chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status /usr/libexec/oni-blue/pdf-viewer
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
@@ -310,6 +310,9 @@ test -f /usr/share/oni-blue/hyprland/applications/org.gnome.Settings.desktop
 test -f /usr/share/oni-blue/hyprland/applications/org.gnome.Nautilus.desktop
 grep -q '^NoDisplay=true' /usr/share/applications/rofi.desktop
 test -f /etc/xdg/uwsm/env-hyprland
+sh -n /etc/xdg/uwsm/env-hyprland
+# GTK 4 apps frosted: GTK must not ask Hyprland for an empty blur area (see the file)
+grep -q '^export GDK_WAYLAND_DISABLE=.*ext_background_effect_manager_v1' /etc/xdg/uwsm/env-hyprland
 rpm -q waydroid
 test -x /usr/bin/oni-android || { echo "FAIL: oni-android not executable"; exit 1; }
 bash -n /usr/bin/oni-android
@@ -421,6 +424,13 @@ jq -e .oniColorPicker.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/n
 grep -q 'oni-color-picker pick' /etc/skel/.config/hypr/dms/binds.lua
 # Default apps under Hyprland: images open in Loupe, not the browser
 grep -q "^image/png=org.gnome.Loupe.desktop" /usr/share/applications/hyprland-mimeapps.list
+# PDFs: Oni Blue's own PDF Viewer (WebKitGTK with PDF.js), not the browser
+grep -qx "application/pdf=com.onitsoga.OniBlue.PdfViewer.desktop" /usr/share/applications/hyprland-mimeapps.list
+test -f /usr/share/applications/com.onitsoga.OniBlue.PdfViewer.desktop
+/usr/libexec/oni-blue/pdf-viewer --check
+# Installs and updates from ArtCraft's OCI source need a session bus of their own
+command -v dbus-run-session >/dev/null && systemctl -q is-enabled dbus-broker.service
+grep -q "dbus-run-session" /usr/lib/systemd/system/oni-flatpak-update.service
 test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (etc/accountsservice/user-templates)
 # First boot and login: no wait for the whole boot, start-up screen, splash backdrop
 grep -q '^Exec=uwsm start -g -1 ' /usr/share/wayland-sessions/hyprland-uwsm.desktop

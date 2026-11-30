@@ -13,7 +13,7 @@
 #
 # account.json: {"username","fullname","password","hostname","timezone","keymap",
 #   "weather","weathercity","walls","countme","brewanalytics","netcheck",
-#   "browserasked","browsers","androidasked","android"}
+#   "browserasked","browsers","androidasked","android","artcraft"}
 # Lines on stdout for the wizard:
 #   STEP <id> <text>          a new step
 #   DETAIL <text>             more about the current step
@@ -158,6 +158,7 @@ EOF
     echo "copy: $(df -B1 --output=used "$TARGET" | tail -n 1) bytes on disk, image $total" >> "$LOG"
     echo $((SECONDS - start)) > "$RUN/copy-seconds"
     boot_setup "$disk" "$esp"
+    apps_copy
     echo done > "$RUN/state"
     step copied "Oni Blue is on the disk"
 }
@@ -190,6 +191,45 @@ boot_setup() {
       done
       efibootmgr -q --create --disk "$disk" --part 1 --loader "\\EFI\\fedora\\$shim" --label "Oni Blue" \
           && echo "boot entry: Oni Blue -> EFI/fedora/$shim on $disk" >> "$LOG"
+    )
+}
+
+# The desktop apps on this stick (installer/build.sh put them in a Flatpak installation of
+# their own) go in the new system's /var/lib/flatpak, while the person still types. So
+# they're there at first start, with no internet. They stay linked to Flathub, so they
+# update as usual. Never fails the install: without them,
+# first boot downloads the apps instead (oni-flatpak-install).
+APPS=/usr/share/oni-blue/flatpak
+apps_copy() {
+    [ -d "$APPS/repo" ] || { echo "apps: none on this stick, first boot downloads them" >> "$LOG"; return 0; }
+    local n
+    n="$(find "$APPS/app" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l || true)"
+    step apps "Adding your apps"
+    detail "$n apps from this USB stick, no internet needed"
+    ( trap - ERR; set +e
+      mount -o remount,rw "$TARGET"
+      d="$(deployment)" || { echo "apps: no system found to add them to" >> "$LOG"; exit 0; }
+      var="$(dirname "$(dirname "$d")")/var"
+      case "$var" in "$TARGET"/ostree/deploy/*/var) ;; *) echo "apps: odd /var path $var" >> "$LOG"; exit 0 ;; esac
+      t=$SECONDS
+      rm -rf "$var/lib/flatpak.new"
+      mkdir -p "$var/lib"
+      if cp -a "$APPS" "$var/lib/flatpak.new"; then
+          rm -rf "$var/lib/flatpak"            # a new, empty system: nothing of the person's
+          mv "$var/lib/flatpak.new" "$var/lib/flatpak"
+          echo "apps: $n copied in $((SECONDS - t)) s, $(du -sh "$var/lib/flatpak" | cut -f1)" >> "$LOG"
+          # SELinux labels: the copy has none. setfiles wants real paths (here /mnt is a
+          # link to /var/mnt; with the link it labels nothing).
+          fc="$d/etc/selinux/targeted/contexts/files/file_contexts"
+          root="$(realpath "$(dirname "$var")")"
+          t=$SECONDS
+          setfiles -F -r "$root" "$fc" "$root/var/lib/flatpak" 2>&1 | grep -v "conflicting specifications" | tail -5 >> "$LOG"
+          if [ "${PIPESTATUS[0]}" = 0 ]; then echo "apps: labeled in $((SECONDS - t)) s" >> "$LOG"
+          else echo "apps: labeling failed" >> "$LOG"; fi
+      else
+          rm -rf "$var/lib/flatpak.new"
+          echo "apps: copy failed, first boot downloads them" >> "$LOG"
+      fi
     )
 }
 
@@ -379,6 +419,14 @@ cmd_finish() {
             echo "android: $android, downloads at first boot" >> "$LOG" ;;
         *) echo "android: not now" >> "$LOG" ;;
     esac
+    # The ArtCraft launcher (the Apps screen; not picked to start with): a download, never
+    # on the stick. Picked, first boot installs it once online (oni-flatpak-install).
+    if [ "$(get artcraft)" = 1 ]; then
+        mkdir -p "$d/etc/oni-blue" && : > "$d/etc/oni-blue/artcraft"
+        echo "artcraft: launcher downloads at first boot" >> "$LOG"
+    else
+        echo "artcraft: not added" >> "$LOG"
+    fi
     # The Wi-Fi network joined on the Internet screen, so the new system is online at
     # once (first boot downloads the browser and apps). Only Wi-Fi made in this live
     # session; kept root-only, as NetworkManager wants.
@@ -392,10 +440,17 @@ cmd_finish() {
     # The live system's own first-boot setup must not run on the installed one
     rm -f "$d/var/lib/gdm/run-initial-setup" 2>/dev/null || true
 
-    # SELinux labels for what we just wrote
-    local fc="$d/etc/selinux/targeted/contexts/files/file_contexts"
+    # SELinux labels for what we just wrote (the apps were labeled when copied).
+    # setfiles needs the real path: here /mnt is a link to /var/mnt, and with the link
+    # in -r it labels nothing ("Not a directory"). Errors go to the log.
+    local fc="$d/etc/selinux/targeted/contexts/files/file_contexts" rd
+    rd="$(realpath "$d")"
     if [ -f "$fc" ]; then
-        setfiles -F -r "$d" "$fc" "$d/etc" "$d/var/home" >/dev/null 2>&1 || true
+        if setfiles -F -r "$rd" "$fc" "$rd/etc" "$rd/var/home" 2>&1 | tail -5 >> "$LOG"; [ "${PIPESTATUS[0]}" = 0 ]; then
+            echo "selinux: labeled /etc and /var/home" >> "$LOG"
+        else
+            echo "selinux: setfiles failed (see above)" >> "$LOG"
+        fi
     fi
 
     step unmount "Wrapping up"
