@@ -95,7 +95,8 @@ with the installer, so they're there at first start, even offline, and update by
 themselves. ArtCraft's office, media and design apps are an option in the installer. Steam and the rest are one click away in Bazaar. Tailscale is an add-on
 (`ujust install-tailscale`).
 
-**DX adds:** Podman and toolbox containers, QEMU for virtual machines, and Homebrew for
+**DX adds:** Podman and toolbox containers, virtual machines (QEMU, virt-manager and
+virt-viewer), and Homebrew for
 developer command-line tools. Docker and VS Code are planned. "DX" stands for *Developer Experience*.
 
 DX is built *on top of* Oni Blue, so everything in the base edition is always in DX too.
@@ -113,7 +114,8 @@ A tiling desktop with a frosted-glass bar, colors that follow your wallpaper, an
 wallpapers, fonts and comet logo. Hyprland and DMS: bar, launcher, notifications,
 control center and lock screen. Press a shortcut and a small glowing *Wisp* tells you
 what's opening, so a slow app never feels like a missed key. Touchpad swipes work like
-a Mac's, and you pick what each one does in Settings.
+a Mac's, and you pick what each one does in Settings. The **Wallpapers** app sorts your own
+pictures for dark and light mode, in groups you make.
 
 </td>
 <td width="33%" valign="top">
@@ -136,7 +138,7 @@ and an interactive welcome guide written for people who've never used Linux.
 <td width="33%" valign="top">
 
 ### 🧑‍💻 Ready for developers (DX)
-Podman, toolbox containers, Homebrew and QEMU, and a terminal that's set up properly: Ghostty, fish, starship, zoxide, eza and a comet cursor trail.
+Podman, toolbox containers, Homebrew, virt-manager for virtual machines, and a terminal that's set up properly: Ghostty, fish, starship, zoxide, eza and a comet cursor trail.
 
 </td>
 <td width="33%" valign="top">
@@ -180,9 +182,10 @@ link opens where it belongs, and the rest of your life stays out of the way.
   opening it. The link shows its site's icon, taken from what your browsers already
   saved, never fetched from the internet.
 - **`Super+B` any time** to open a profile without a link.
-- **Your call.** The picker starts as the default browser. Pick another in DMS Settings →
-  Default apps and it stays, or turn on **Keep the picker as the default browser** so no
-  browser can take over. Want no question at all? Picker settings → **Never ask**.
+- **No browser takes over.** When a browser makes itself the default, links still come
+  to the picker, and that browser moves to the front. Rather send links straight to one
+  browser? Turn off **Keep the picker as the default browser** in the picker's settings.
+  Want no question at all? Picker settings → **Never ask**.
 
 It's built for keeping things apart, on screen and in your head.
 
@@ -221,8 +224,8 @@ an atomic system, upgrading itself daily. The rest is ours, following Bluefin's 
 ("build your own Bluefin", see [finpilot](https://github.com/projectbluefin/finpilot)):
 our own `ujust` commands, app list, first-boot setup and updaters.
 
-What Bluefin-DX adds, we add ourselves as we need it: Podman, toolbox, QEMU and
-Fedora's free media codecs now; Docker and VS Code later. NVIDIA drivers are x86-only
+What Bluefin-DX adds, we add ourselves as we need it: Podman, toolbox, QEMU with
+virt-manager and Fedora's free media codecs now; Docker and VS Code later. NVIDIA drivers are x86-only
 and come later as an extra.
 
 **The plan: add first, remove later.** GNOME stays as a fallback session. Once
@@ -428,9 +431,11 @@ Reboot, and you're on Oni Blue DX. Switching back works the same way.
 
 For development: build the image and boot it in a VM before anyone gets it.
 
-**You need:** podman, QEMU/KVM, UEFI firmware and socat. Oni Blue DX ships all of them,
-so you can build and test Oni Blue on Oni Blue. On NixOS, the firmware comes from nixpkgs
-automatically; add `virtualisation.podman.enable = true;` to your config and rebuild.
+**You need:** podman, QEMU/KVM, UEFI firmware, socat and virt-viewer. Oni Blue DX ships all
+of them, so you can build and test Oni Blue on Oni Blue. On NixOS, the firmware comes from
+nixpkgs automatically; add `virtualisation.podman.enable = true;` and `virt-viewer` (in
+`environment.systemPackages`) to your config and rebuild. Without virt-viewer, the VM opens
+in QEMU's own window instead.
 
 **No password needed.** Everything runs as you: rootless podman builds the image, and
 [bcvk](https://github.com/bootc-dev/bcvk) makes the disk from inside the image itself.
@@ -489,6 +494,12 @@ Options for `run-vm.sh`, put before the command:
 | `VM_RES=2560x1600` | The screen size the VM reports |
 | `VM_SOCKETS=output/<name>` | Its own monitor and serial sockets, so two VMs never mix up keys |
 | `VM_NONET=1` | No network, like a laptop with no Wi-Fi set up (the installer skips the Browser screen) |
+
+The VM opens in virt-viewer's window. Your cursor moves in and out freely, because the
+VM gets a USB tablet as its mouse. While the window has focus, every key goes to the VM,
+Super shortcuts too; press Ctrl+Alt to get your keys back. **Send key** in its menu sends
+Ctrl+Alt+F3 and the like. Closing the window turns the VM off. `VM_GTK=1` uses QEMU's own
+window instead (there, Ctrl+Alt+G sends every key to the VM).
 
 **Idle memory:** copy `scripts/vm-mem-report.sh` into `output/vmshare/`, then inside an
 installed VM run `sudo mount -t 9p oniout /mnt && sudo bash /mnt/vm-mem-report.sh`. It
@@ -571,10 +582,6 @@ Hyprland desktop on an image-based system that's much harder to break.
 
 </div>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
 #### 🧱 Foundation
 | | |
 |---|---|
@@ -598,9 +605,6 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [hyprpicker](https://github.com/hyprwm/hyprpicker) and [OKLab](https://bottosson.github.io/posts/oklab/) by Björn Ottosson | Picking a color from the screen, and the OKLCH color math |
 | [uwsm](https://github.com/Vladimir-csp/uwsm) | Starts the session and every app as systemd units |
 
-</td>
-<td width="50%" valign="top">
-
 #### 🧰 Apps and terminal
 | | |
 |---|---|
@@ -610,6 +614,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec) | Opens your default terminal for apps that need one, by Vladimir Kudrya (Fedora package) |
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/) | The shell and its tools |
 | [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
+| [QEMU](https://www.qemu.org/), [libvirt](https://libvirt.org/), [virt-manager and virt-viewer](https://virt-manager.org/), [SPICE](https://www.spice-space.org/) and [swtpm](https://github.com/stefanberger/swtpm) | Virtual machines in DX, and the window our VM tests open in |
 | [Celluloid](https://celluloid-player.github.io/), GNOME's [Image Viewer](https://apps.gnome.org/Loupe/), [Text Editor](https://apps.gnome.org/TextEditor/), [Calculator](https://apps.gnome.org/Calculator/), [Camera](https://apps.gnome.org/Snapshot/), [File Roller](https://gitlab.gnome.org/GNOME/file-roller) and [Disk Usage Analyzer](https://apps.gnome.org/Baobab/), [Akizip](https://github.com/AkiZip/AkiZip), [Impression](https://gitlab.com/adhami3310/Impression), [Flatseal](https://github.com/tchx84/Flatseal), [Warehouse](https://github.com/flattool/warehouse), all from [Flathub](https://flathub.org/) | Everyday apps. The installer stick carries them, with their GNOME and Freedesktop runtimes |
 | [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, inside WebKitGTK | PDF Viewer, Oni Blue's own PDF reader |
 | [ArtCraft](https://getartcraft.com/) ([launcher source](https://github.com/storytold/craft-launcher)) by the ArtCraft team | The office, media and design apps you can add in the installer |
@@ -627,11 +632,8 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Google Sans Flex and DM Serif Display](https://github.com/google/fonts) | DMS's default fonts, from Google Fonts |
 | [Bibata cursors](https://github.com/ful1e5/Bibata_Cursor) | The mouse cursor, by Abdulkaiz Khatri |
 | [Material Symbols](https://fonts.google.com/icons) | Icons across DMS and our tools |
-| [Phosphor Icons](https://github.com/phosphor-icons/web) | The bold glyphs on the title bar buttons, by Helena Zhang and Tobias Fried (MIT) |
+| [Phosphor Icons](https://github.com/phosphor-icons/web) | The bold glyphs on the title bar buttons and the duotone icons on the browser picker's buttons, by Helena Zhang and Tobias Fried (MIT) |
 
-</td>
-</tr>
-</table>
 
 <div align="center">
 <sub>Oni Blue's own logo, wordmark and wallpapers are made in this repo (<code>branding/</code>).

@@ -37,14 +37,17 @@ curl -fsSL -o /usr/share/licenses/oni-blue-fonts/GoogleSansFlex-OFL.txt "$GF/goo
 curl -fsSL -o /usr/share/licenses/oni-blue-fonts/DMSerifDisplay-OFL.txt "$GF/dmserifdisplay/OFL.txt"
 fc-cache -f "$FD"
 
-# --- Phosphor icons, Bold (MIT, phosphor-icons/web): the title bar buttons' glyphs
-# (hyprbars, build-hyprbars.sh patch 3). Pinned to a tag and checked, so a glyph never
-# moves under us. The font's license sits next to it.
+# --- Phosphor icons (MIT, phosphor-icons/web). Bold: the title bar buttons' glyphs
+# (hyprbars, build-hyprbars.sh patch 3). Duotone: the browser picker's New window and
+# private buttons. Pinned to a tag and checked, so a glyph never moves under us. The
+# fonts' license sits next to them.
 PH_VER=2.1.2
 PH=https://raw.githubusercontent.com/phosphor-icons/web/v$PH_VER
 mkdir -p /usr/share/fonts/phosphor
 curl -fsSL -o /usr/share/fonts/phosphor/Phosphor-Bold.ttf "$PH/src/bold/Phosphor-Bold.ttf"
 echo "10a0a1cb4f8156a420f9f84cf34c4e9871e58ed2ddea1f6a8079ad07243a7fb2  /usr/share/fonts/phosphor/Phosphor-Bold.ttf" | sha256sum -c -
+curl -fsSL -o /usr/share/fonts/phosphor/Phosphor-Duotone.ttf "$PH/src/duotone/Phosphor-Duotone.ttf"
+echo "80e6f0d6fa8ce96a9933f48aaabddc592c5d2b52caf8f010a7e54a17c74084bf  /usr/share/fonts/phosphor/Phosphor-Duotone.ttf" | sha256sum -c -
 curl -fsSL -o /usr/share/fonts/phosphor/LICENSE "$PH/LICENSE"
 fc-cache -f /usr/share/fonts/phosphor
 
@@ -187,6 +190,8 @@ chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
 chmod 0755 /usr/bin/oni-android /usr/libexec/oni-blue/android-app
 chmod 0755 /usr/libexec/oni-blue/wallpaper-any
 systemctl --global enable oni-wallpaper-any.path  # a picture put in Wallpapers/Any shows in dark and light mode
+chmod 0755 /usr/libexec/oni-blue/wallpapers
+systemctl --global enable oni-wallpaper-next.path  # a wallpaper picked for the other mode (Wallpapers app) is used on the switch
 test -f /usr/lib/systemd/user/oni-wallpaper-any.service
 systemctl disable waydroid-container.service 2>/dev/null || true   # off until Android is chosen
 systemctl enable oni-android-setup.service       # first boot: Android, only if the installer's Android screen asked
@@ -210,6 +215,7 @@ systemctl --global enable oni-browser-default.path # links always go through the
 # --- Homebrew and Helium (apps update without a restart) ------------------------
 systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
 systemctl --global enable oni-browser-setup.service  # first login: the browsers picked in the installer (else Helium), links via the picker
+systemctl --global enable oni-welcome-guide.service  # a new account's first login: the welcome guide opens, once
 systemctl --global enable oni-thorium-update.timer   # daily Thorium update, only once installed (it can't update itself)
 systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
 
@@ -277,7 +283,7 @@ for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gno
 test ! -e /etc/skel/.config/kitty
 # By family name: a pattern like "Phosphor-Bold" would read "-Bold" as a size, and
 # fc-list prints the name escaped (Phosphor\-Bold), so the backslashes go first
-for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code' 'Phosphor-Bold'; do
+for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code' 'Phosphor-Bold' 'Phosphor-Duotone'; do
   fc-list : family | tr ',' '\n' | tr -d '\\' | grep -qxF "$f" || { echo "FAIL: font $f missing" >&2; exit 1; }
 done
 command -v nut-scanner upsc starship micro
@@ -307,6 +313,9 @@ test -f /usr/lib/bootupd/grub2-static/configs.d/05_oni-blue.cfg
 [[ "$(getcap "$(command -v nethogs)")" == *cap_net_raw* ]]
 # DX can build and test Oni Blue itself (scripts/run-vm.sh finds this firmware)
 command -v qemu-img socat podman bcvk
+# VM apps: virt-viewer's window (run-vm.sh), virt-manager, libvirt by socket activation
+command -v remote-viewer virt-manager swtpm
+systemctl is-enabled virtqemud.socket virtnetworkd.socket
 case "$(uname -m)" in
   x86_64)  command -v qemu-system-x86_64; ls /usr/share/edk2/ovmf/OVMF_CODE*.fd ;;
   aarch64) command -v qemu-system-aarch64; ls /usr/share/edk2/aarch64/QEMU_EFI*.fd ;;
@@ -349,6 +358,42 @@ desktop-file-validate /usr/share/applications/oni-blue-android.desktop
 grep -q 'oni-android-app' /usr/share/oni-blue/hypr/rules.lua
 grep -q 'oni-file-dialogs' /usr/share/oni-blue/hypr/rules.lua   # Dux Files' open/save dialogs float
 grep -q '^setup-android' /usr/share/oni-blue/just/oni-blue.just   # the docs name it
+# Wallpapers app (docs/MAINTAINING.md -> Wallpapers app)
+test -x /usr/libexec/oni-blue/wallpapers && test -s /usr/share/oni-blue/wallpapers-app/shell.qml
+python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/wallpapers').read())"
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Wallpapers.desktop
+test -f /usr/lib/systemd/user/oni-wallpaper-next.path && test -f /usr/lib/systemd/user/oni-wallpaper-next.service
+grep -q 'ConditionPathExists=%S/oni-blue/wallpaper-next.json' /usr/lib/systemd/user/oni-wallpaper-next.service   # never runs without a pending choice
+grep -q 'oni-wallpapers-app' /usr/share/oni-blue/hypr/rules.lua
+# The same lock and seen list as wallpaper-any, or a deleted Any link comes back
+grep -q 'wallpaper-any.seen' /usr/libexec/oni-blue/wallpapers && grep -q 'SEEN.lock' /usr/libexec/oni-blue/wallpaper-any
+# Never modify DMS: wallpapers only through its IPC, and its session.json is never written
+grep -q "dms_ipc('wallpaper', 'set'" /usr/libexec/oni-blue/wallpapers
+( ! grep -n 'usr/share/quickshell/dms' /usr/libexec/oni-blue/wallpapers )
+( ! grep -n 'write_atomic(SESSION' /usr/libexec/oni-blue/wallpapers )
+# DMS's formats: the app accepts what DMS lists
+for e in jpg jpeg png webp gif bmp avif jxl heif exr svg; do
+    grep -q "\"$e\"" /usr/share/quickshell/dms/Common/WallpaperFormats.js || { echo "FAIL: DMS dropped .$e: update IMAGE_EXT in the wallpapers helper"; exit 1; }
+done
+grep -q 'IpcHandler' /usr/share/oni-blue/wallpapers-app/shell.qml
+# Look numbers match the installer's
+grep -q 'ANY_COLOR, ANY_BRIGHT = 65, (0.22, 0.58)' /usr/libexec/oni-blue/wallpapers
+# A quick run with a fake home: list, add, look, trash, restore
+(
+  set -e
+  t=$(mktemp -d); export HOME=$t XDG_STATE_HOME=$t/s XDG_CACHE_HOME=$t/c XDG_DATA_HOME=$t/d XDG_CONFIG_HOME=$t/cfg ONI_WALLPAPERS_DMS=/bin/false
+  w=/usr/libexec/oni-blue/wallpapers
+  $w list | jq -e '.pictures == [] and .exists == false' >/dev/null
+  $w add-builtin | jq -e '.ok' >/dev/null
+  test "$(ls "$t/Pictures/Wallpapers/Dark" | wc -l)" -ge 7
+  id=$($w list | jq -r '[.pictures[] | select(.look == "dark")][0].id')
+  $w look any "$id" | jq -e '.ok' >/dev/null
+  n=${id#Dark/}; test -L "$t/Pictures/Wallpapers/Light/$n"
+  $w trash "Any/$n" > "$t/undo.json"; jq '.undo' "$t/undo.json" > "$t/u.json"
+  $w restore "$t/u.json" | jq -e '.ok' >/dev/null
+  test -f "$t/Pictures/Wallpapers/Any/$n"
+  rm -rf "$t"
+)
 wd_state="$(systemctl is-enabled waydroid-container.service 2>/dev/null || true)"
 echo "waydroid-container: ${wd_state:-unknown}"
 [ "$wd_state" != enabled ] || { echo "FAIL: Android must stay off until chosen"; exit 1; }
@@ -448,12 +493,13 @@ jq -e '.hyprlandResizeOnBorder == true' /etc/skel/.config/dms/settings.json >/de
 # Updates never rewrite DMS settings (owner, 2026-11-29). DMS's files are seeded once
 # from /etc/skel; the installer sets the new account's choices once. On the system,
 # only these may name DMS's settings files: oni-setup-ups (writes, only when the user
-# runs it) and self-test (reads). A new one must be added here on purpose. Only our
+# runs it), self-test (reads) and oni-wallpaper-next.path (watches session.json for a
+# mode switch; never writes). A new one must be added here on purpose. Only our
 # own files count: one a package owns (DMS's own /usr/bin/dms) is skipped.
 dms_touch=$(grep -rlE 'dms/(settings|plugin_settings|session)\.json' /usr/bin /usr/libexec/oni-blue \
     /usr/lib/systemd /etc/profile.d /etc/xdg/autostart /usr/share/oni-blue/just 2>/dev/null \
     | while read -r f; do rpm -qf "$f" >/dev/null 2>&1 || echo "$f"; done | sort | tr '\n' ' ')
-[ "$dms_touch" = "/usr/bin/oni-setup-ups /usr/libexec/oni-blue/self-test " ] \
+[ "$dms_touch" = "/usr/bin/oni-setup-ups /usr/lib/systemd/user/oni-wallpaper-next.path /usr/libexec/oni-blue/self-test " ] \
     || { echo "FAIL: unexpected file names DMS's settings files: $dms_touch" >&2; exit 1; }
 jq -e '.disable_user_plugins == true and .disable_registries == true' /usr/share/dms/cli-policy.json >/dev/null
 test ! -e /etc/dms/cli-policy.json   # the user's override; never shipped
@@ -472,9 +518,15 @@ grep -q 'oni-blue/hypr/gestures.lua' /usr/share/oni-blue/hypr/general.lua
 ( ! grep -q '^hl.gesture' /etc/skel/.config/hypr/dms/binds.lua )
 jq -e '.touchpadNaturalScroll == false and .touchpadClickMethod == "clickfinger"' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.launcherStyle == "full"' /etc/skel/.config/dms/settings.json >/dev/null
-# Frosted glass on the bar and DMS panels (owner, 2026-11-29); the screen frame stays off
-jq -e '.blurEnabled == true and .frameEnabled == false' /etc/skel/.config/dms/settings.json >/dev/null
+# Frosted glass on the bar and DMS panels (owner, 2026-11-29). The owner's DMS look
+# (2026-11-30): the connected screen frame on, windows see-through at 87%
+jq -e '.blurEnabled == true and .frameEnabled == true and .hyprlandWindowOpacity == 87' /etc/skel/.config/dms/settings.json >/dev/null
+jq -e '.windowTransparency.seeThroughOpacity == 87' /etc/skel/.config/dms/plugin_settings.json >/dev/null
+# The weather's location is the installer's privacy question, never a default
+jq -e 'has("useAutoLocation") | not' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.oniEmoji.enabled == true' /etc/skel/.config/dms/plugin_settings.json
+# Settings → Plugins lists switched-off plugins too (DMS's own cache key, seeded once)
+jq -e '.pluginViewFilter == "all" and .configVersion == 3' /etc/skel/.cache/dms/cache.json >/dev/null
 # Wisp (shortcut feedback): a system DMS plugin, on for new accounts
 test -f /etc/xdg/quickshell/dms-plugins/wisp/plugin.json
 jq -e .wisp.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
@@ -531,6 +583,12 @@ test -s /usr/share/oni-blue/guide/index.html && test -f /usr/share/applications/
 test ! -e /usr/share/applications/oni-blue-welcome.desktop
 /usr/libexec/oni-blue/welcome --check
 ( ! grep -q xdg-open /usr/share/applications/com.onitsoga.OniBlue.Welcome.desktop )
+# It opens by itself once, at a new account's first login: the marker comes only from
+# /etc/skel (never for accounts made before an update), and never on the live USB
+test -s /etc/skel/.local/state/oni-blue/welcome-guide-pending
+test -L /etc/systemd/user/graphical-session.target.wants/oni-welcome-guide.service
+grep -q '^ConditionPathExists=%h/.local/state/oni-blue/welcome-guide-pending$' /usr/lib/systemd/user/oni-welcome-guide.service
+grep -q '^ConditionPathExists=!/usr/libexec/oni-blue/oni-install$' /usr/lib/systemd/user/oni-welcome-guide.service
 # The dock's launcher (left end of the dock) shows the full mark; its file must exist
 test -s "$(jq -r '.dockConfigs[0].launcherLogoCustomPath' /etc/skel/.config/dms/settings.json)"
 jq -e '.dockConfigs[0].launcherEnabled == true' /etc/skel/.config/dms/settings.json >/dev/null
@@ -564,6 +622,10 @@ python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/browser-picker').r
 # Site icons are read from the browsers' own databases with Python's sqlite3
 python3 -c 'import sqlite3, fcntl'
 grep -q -- '--refresh-icons' /usr/share/oni-blue/browser-picker/shell.qml
+grep -q 'fonts/phosphor/Phosphor-Duotone.ttf' /usr/share/oni-blue/browser-picker/shell.qml   # duotone buttons
+# The picker keeps the default browser unless the person turns it off (owner, 2026-11-30)
+grep -q "'keep_default': True" /usr/libexec/oni-blue/browser-picker
+grep -q 'opt("keep_default", true)' /usr/share/oni-blue/browser-picker/shell.qml
 # The picker's Copy button puts the link on the clipboard with wl-copy
 command -v wl-copy >/dev/null
 # Open and save dialogs: Dux Files' portal must exist for our portals.conf to name it
@@ -589,7 +651,7 @@ rm -f /var/log/dnf5.log* /var/lib/dnf/system-repo.lock
 
 # The first-login app picker (oni-extras) was removed; make sure it can't come back
 test ! -e /usr/bin/oni-extras
-test ! -e /usr/lib/systemd/user/oni-welcome.service
+test ! -e /usr/lib/systemd/user/oni-welcome.service   # (the app picker's; the guide's is oni-welcome-guide)
 # Notification buttons and helpers start apps with launch, so the app outlives the job
 test -x /usr/libexec/oni-blue/launch
 ( ! grep -rn 'setsid -f' /usr/libexec/oni-blue /usr/bin/oni-android )

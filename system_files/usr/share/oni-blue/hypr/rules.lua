@@ -18,6 +18,8 @@ hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid
 
 -- The Android apps window (Quickshell) floats in the middle, like a settings window
 hl.window_rule({ name = "oni-android-app", match = { title = "^(Android apps)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
+-- The Wallpapers app (Quickshell) too
+hl.window_rule({ name = "oni-wallpapers-app", match = { title = "^(Wallpapers)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
 
 -- Open and save dialogs (Dux Files' portal backend) float in the middle, like GTK's.
 -- Dux Files doesn't link its dialog to the app's window, and the dialog has the same

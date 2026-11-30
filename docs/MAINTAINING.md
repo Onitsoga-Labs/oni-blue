@@ -23,6 +23,14 @@ give each VM its own socket folder, so keys and screenshots never reach the othe
 `VM_SOCKETS=output/<name> VM_HEADLESS=1 VM_NOGL=1 scripts/run-vm.sh --iso`
 (`VM_HEADLESS=1` opens no window; drive it through `<name>/monitor.sock`).
 
+The VM window: `run-vm.sh` serves the screen over SPICE on `<sockets>/spice.sock` and
+opens virt-viewer's `remote-viewer` on it, when that's installed and QEMU has SPICE
+(`-chardev help` lists `spicevmc`); else QEMU's GTK window (`VM_GTK=1` forces it).
+Closing the viewer stops QEMU. On x86 the VM gets a USB tablet (the ARM machine already
+had one), so neither window grabs the cursor (owner, 2026-11-30: the cursor kept
+vanishing in QEMU's window). Screenshots: `screendump` on the monitor still needs
+`VM_NOGL=1`, with either window.
+
 ## DMS (Dux Modular Shell)
 
 **Rule: DMS is never modified.** We change what it reads, never its code
@@ -37,6 +45,7 @@ What we do instead:
 |---|---|---|
 | Settings, seeded once | `system_files/etc/skel/.config/dms/` | Only keys DMS has. Look each key up in DMS's `Common/settings/SettingsSpec.js` first |
 | Our plugins | `system_files/etc/xdg/quickshell/dms-plugins/<id>/` | DMS's system plugin folder. They update with the OS, and DMS skips its git update check there (no "repository does not exist") |
+| Plugins page shows all | `system_files/etc/skel/.cache/dms/cache.json` | DMS's own cache: `pluginViewFilter: "all"` and its `configVersion` (3 in DMS 2.1.2; check `Common/CacheData.qml` when DMS updates). DMS's default is "enabled", which hides a plugin once it's switched off (owner approved, 2026-11-30). Accounts made earlier, or a cleared `~/.cache`, get DMS's default |
 | Which plugins are on | `system_files/etc/skel/.config/dms/plugin_settings.json` | `"<id>": {"enabled": true}` for new accounts. Older accounts switch a new plugin on in Settings → Plugins |
 | Plugin policy | `system_files/usr/share/dms/cli-policy.json` | Packager policy DMS reads at `dms run`: home-folder plugins and the plugin browser are off. `ujust dms-plugins on` writes `/etc/dms/cli-policy.json`, which wins. A policy file that fails to parse turns *every* DMS policy switch on, so keep it valid JSON |
 
@@ -71,8 +80,8 @@ the original MIT notice next to any code we kept.
 ### Updates never rewrite DMS settings
 
 Owner rule (2026-11-29): a choice made in DMS stays. DMS's files
-(`~/.config/dms/settings.json`, `plugin_settings.json`, `~/.local/state/dms/session.json`)
-are seeded once from `/etc/skel` when the account is made, and the installer writes the
+(`~/.config/dms/settings.json`, `plugin_settings.json`, `~/.local/state/dms/session.json`,
+`~/.cache/dms/cache.json`) are seeded once from `/etc/skel` when the account is made, and the installer writes the
 new account's choices once. Nothing at login or after an update writes them. Plugins
 change DMS only through DMS (`SettingsData.set`, `savePluginData`), and only on a click.
 The build fails if any file in `/usr/bin`, `/usr/libexec/oni-blue`, systemd, profile.d,
@@ -101,11 +110,16 @@ Still ours, with no DMS setting: window corner shape (`rounding_power`), dwindle
 `outputs.lua` replaces it once Displays is saved), animations (DMS 2.1.2 doesn't write
 `animations.lua`).
 
-Default browser: DMS wins (owner, 2026-11-29). The browser picker's "Keep the picker as
-the default browser" used to start on, so `oni-browser-default.path` undid a browser
-picked in DMS Settings → Default apps. It now starts off; the picker is set as the
-default once at first login (`browser-setup`). Accounts whose picker settings were
-saved before keep their saved value (we don't rewrite them).
+Default browser: the picker keeps links (owner, 2026-11-30). Browsers make themselves
+the default (Helium's "Make default", Chromium's `xdg-settings`, Firefox through GIO),
+and that showed in DMS Settings → Default apps and took links from the picker. So "Keep
+the picker as the default browser" starts on again (it was off from 2026-11-29, when DMS
+won). `oni-browser-default.path` puts the picker back and shows that browser first in
+it, with a notice saying how to turn this off. A pick in DMS Settings can't be told
+apart from a browser's own (Firefox writes the same four types DMS does), so it's
+treated the same; the person turns the setting off (or `ujust browser-picker off`) to
+let another default stay. Accounts whose picker settings were saved with the old
+default keep their saved value (we don't rewrite them).
 
 ### Moving DMS settings to another computer
 
@@ -252,7 +266,9 @@ Owner rule (2026-11-29): DMS controls window opacity and blur. Oni Blue sets non
 so DMS's settings always work. Where each part lives now:
 
 - **Window opacity:** DMS Settings → Hyprland → Window opacity (`hyprlandWindowOpacity`,
-  default 100 = solid). DMS writes `active_opacity` and `inactive_opacity` into
+  DMS's default 100 = solid; new accounts start at 87, the owner's pick of 2026-11-30, in
+  `/etc/skel/.config/dms/settings.json`, and the bar button remembers 87 in
+  `plugin_settings.json`). DMS writes `active_opacity` and `inactive_opacity` into
   `~/.config/hypr/dms/layout.lua`, which loads after our files. At 100 it writes nothing,
   so any opacity we set would win. That's why we set none.
 - **Blur:** DMS Settings → Theme → Surfaces → Background blur (`blurEnabled`,
@@ -385,16 +401,33 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
 ## Browser picker
 
 - `/usr/libexec/oni-blue/browser-picker`. Links go to it (it's the default browser).
-- `oni-browser-default.path` watches `~/.config/mimeapps.list`. If something else became
-  the default, `browser-picker --keep-default` puts the picker back, but only when the
-  user turned on "Keep the picker as the default browser" (off by default since
-  2026-11-29, so DMS Settings → Default apps wins).
+- `oni-browser-default.path` watches `~/.config/mimeapps.list` (where DMS, `xdg-mime`
+  and GIO write). If a browser became the default, `browser-picker --keep-default` puts
+  the picker back, saves that browser as `claimed` (shown first while the person hasn't
+  ordered the browsers by hand) and sends one notice. Skipped when "Keep the picker as
+  the default browser" is off (on by default since 2026-11-30). If
+  `~/.config/mimeapps.list` already names the picker, a higher-ranked file
+  (`hyprland-mimeapps.list`) decides and it does nothing, so it never loops.
+  `ujust browser-picker off` turns the setting off before it hands links to Helium.
 - Keys (`Keys.onPressed` in its `shell.qml`): arrows move between profiles, their
   buttons and web apps; Enter or Space opens what's chosen; C (or the Copy button in the
   link bar) copies the link with `wl-copy` and closes. Shift+number arrives as
   `!@#…`: match it only when the key typed one character, since `indexOf("")` is 0
   (arrows and Shift once opened profile 1 in a private window, 2026-11-29).
 - Its glass is DMS's (see Window glass): no Glass setting of its own.
+- Icons: Material Symbols from DMS's own install, except the New window, Open link
+  here and private buttons: Phosphor Duotone (`app-window`, `arrow-square-out`,
+  `detective`), from `/usr/share/fonts/phosphor/Phosphor-Duotone.ttf` (pinned with its
+  sha256 in build.sh, next to Phosphor-Bold). A duotone icon is two glyphs drawn on top
+  of each other: the fill at 20% opacity, then the outline (`DuoIcon` and `root.duo` in
+  `shell.qml`). Phosphor has no "incognito" glyph; `detective` (hat and glasses) is the
+  incognito look. To change one, take both code points from
+  `src/duotone/style.css` (`:before` is the fill, `:after` the outline) at the pinned tag.
+  When `PH_VER` changes, check these code points still match the names.
+- Look at it without a VM: copy `shell.qml`, make `PanelWindow` a `FloatingWindow`, drop
+  the layer-shell, blur and focus-grab lines, point the two fonts at local copies, and
+  `grabToImage` the `panel` item. Run with `QT_QPA_PLATFORM=offscreen` and
+  `ONI_PICKER_DATA` set to a small JSON file (`url`, `host`, `browsers` with `profiles`).
 - `browser-picker --web-apps-json` prints every web app with its browser and profile names
   for the Web apps plugin (`oniWebApps`). It skips colors, photos, icons and the
   default-browser lookup, so it stays quick (about 40 ms). Keep its keys (`desktop`, `appId`,
@@ -920,8 +953,8 @@ restart, and the screen stops updating after you switch to a text console and ba
   runs `/usr/libexec/oni-blue/keyboard-help` (the build checks). Before that, DMS
   showed up there as two "Help: Keyboard Shortcuts" (owner's laptop, 2026-11-29).
 - DMS's screen frame and background blur (`frameEnabled`, `blurEnabled`) together cost
-  about 48 MB in `qs` and 15 MB in Hyprland. New accounts start with the frame off and
-  background blur on: the owner wants the frosted bar and panels (2026-11-29). Window
+  about 48 MB in `qs` and 15 MB in Hyprland. New accounts start with both on: the frosted
+  bar and panels (owner, 2026-11-29) and the connected frame (owner, 2026-11-30). Window
   opacity and blur are DMS's settings (see Window glass).
 - Other always-on parts: firewalld 32 MB, GeoClue 21 MB (only for accounts that chose
   "Use my location"; otherwise it stops 60 s after login, checked 2026-11-29), Xwayland 17 MB (Hyprland
@@ -1016,6 +1049,16 @@ no more than a small one.
   **any**: colorful (Hasler-Süsstrunk colorfulness from 65, `ANY_COLOR`) and neither
   very dark nor very light (brightness 0.22 to 0.58, `ANY_BRIGHT`). On the 2026-11 set
   that's 15 pictures. The wizard marks them ◐ and has an Any chip.
+- The owner's sorting wins over those guesses:
+  `installer/files/usr/share/oni-blue/wallpapers/groups.json`, as
+  `{"file.webp": {"tone": "dark" | "light" | "any", "style": "Name"}}` (either key may be
+  left out; keys starting with `_` are notes). A new style name becomes a new heading
+  after the seven known ones. The build fails on a name that isn't in `inspired/`, or on
+  any other tone, so rename or delete a picture and its line together. The owner sorts
+  on the "Oni Blue wallpaper groups" artifact (2026-11-30): each card saves to the
+  artifact's store (`choices/<name>`), which Claude reads back with ArtifactData and
+  turns into `groups.json`. A picture marked "leave out" is deleted from `inspired/`
+  instead, after the owner confirms.
 - Oni Blue's own entries have `"always": true` (the build checks there's a dark and a
   light one). The installer's Wallpapers screen shows only the others, all picked.
   `finish` copies the always ones and the kept extras into `~/Pictures/Wallpapers/Dark`,
@@ -1035,6 +1078,7 @@ no more than a small one.
   login), remembers linked names in `~/.local/state/oni-blue/wallpaper-any.seen` (the
   installer writes the first list) so a deleted link stays deleted, leaves a name
   already in Dark or Light alone, and removes its own links to pictures gone from Any.
+  The Wallpapers app (below) makes and removes the same links under the same lock.
 - `Super+Shift+W`: `dms ipc call wallpaper next` (skel `binds.lua`). Random because
   skel `session.json` seeds `wallpaperCyclingRandom: true` (DMS Settings → Wallpaper →
   Cycling → Random); the same setting makes the 15-minute rotation random.
@@ -1051,6 +1095,101 @@ no more than a small one.
   style prefix (add a new prefix to `STYLES`, or it shows under its first word). They're
   on the ISO, never in an update. A way for installed PCs to add new ones on request
   (for example a `ujust` download) isn't built yet (board card ONI-109).
+
+## Wallpapers app
+
+Owner, 2026-11-30: an app so people add, sort and group their own wallpapers without
+touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
+
+- Two parts, like the Android apps app:
+  - `/usr/libexec/oni-blue/wallpapers`: Python. With no arguments (or files) it opens
+    the window (`qs -n -p /usr/share/oni-blue/wallpapers-app/shell.qml`). With a
+    command it does one job and prints JSON: `list`, `thumbs`, `analyze`, `pick`, `add`,
+    `add-builtin`, `look`, `pause`, `resume`, `group-*`, `use`, `trash`, `restore`,
+    `cleanup`, `flatten`, `fix-folders`, `fix-current`, `show`, `apply-pending`.
+    `wallpapers --help` lists them.
+  - `shell.qml`: Quickshell. It only shows and asks; every change is one helper call.
+    Colors and fonts from DMS's cache, like the Android apps window.
+- One window: `qs -n`. Started again while open, the helper calls the window's
+  IpcHandler (`qs ipc -p … call wallpapers open '[files]'`) and focuses it with
+  `hyprctl` (title `Wallpapers`, class `org.quickshell`). Hyprland rule
+  `oni-wallpapers-app` floats and centers it.
+- Folders (the same as before): `Pictures/Wallpapers/Dark`, `Light`, `Any`. "Both" in the
+  app is Any, with a link in Dark and in Light. The base is the XDG Pictures folder's
+  `Wallpapers` if that exists, else `~/Pictures/Wallpapers` (the installer's path).
+  `ONI_WALLPAPERS_DIR` overrides it for tests.
+- Out of rotation ("Paused"): `Wallpapers/Paused/Dark|Light|Any`. It's next to the mode
+  folders, not inside, so DMS never lists it, not even with recursive cycling on.
+- Groups: `Wallpapers/.groups.json`, next to the pictures, so they move with the folder.
+  `{"version": 1, "groups": [{"name", "paused"}], "pictures": {"file.webp": {"group", "qh"}}}`.
+  `qh` is a quick hash (size, first and last 64 KB): a picture renamed in Files keeps
+  its group. Written only when the person changes something. An unreadable file is
+  kept as `.groups.json.bad` on the next change, never thrown away. The installer's
+  `finish` writes the first one from the styles in `index.json` (Anime, Pixel Oni,
+  Oni Blue…), only if there's none.
+- Links and `wallpaper-any`: the helper makes and removes the `Dark/x -> ../Any/x` links
+  itself, under the same lock (`flock` on `~/.local/state/oni-blue/wallpaper-any.seen.lock`)
+  and updates the same seen list. So a link the person deleted stays deleted, and
+  asking for Both again (A) brings it back on purpose. A real file in Dark with the
+  same name as an Any picture is a clash: the app shows it, and Fix renames the Any one
+  (" (2)") and links it.
+- Setting the wallpaper: only DMS's IPC, `dms ipc call wallpaper set PATH`, which sets
+  the current mode's wallpaper. The path given is always inside that mode's folder
+  (`Dark/x.webp`, the link for a Both picture), so DMS keeps rotating in the right
+  folder. DMS 2.1 has no IPC for the other mode, and it doesn't reload `session.json`
+  when the file changes (its FileView has no `onFileChanged`), so writing the file
+  while DMS runs would be lost. "Use in light mode" while dark saves the choice in
+  `~/.local/state/oni-blue/wallpaper-next.json`. `oni-wallpaper-next.path` watches
+  DMS's `session.json` (DMS saves it on a mode switch) and runs
+  `wallpapers apply-pending`; the service has `ConditionPathExists` on that file, so
+  nothing runs without a pending choice. It also keeps what DMS had for that mode: if
+  DMS has another one at the switch (picked in DMS since), DMS's choice wins and the
+  pending one is dropped. DMS's `session.json` is DMS's own and never
+  written here, not even when DMS isn't running (GNOME session): then the choice is
+  saved as pending the same way, and GNOME's `picture-uri(-dark)` is set. Per-screen
+  wallpapers on: it says so and changes nothing.
+- The current wallpaper is kept on a real file. After a move, pause or trash, if a
+  mode's wallpaper path is gone or was the picture changed, the helper sets the same
+  picture's new path in that mode, else another picture of that mode (random when
+  DMS's Random is on). Wallpapers outside the folder (Oni Blue's set in `/usr`) are
+  left alone. `fix-current` does the same after a delete in Files.
+- Adding: copy, never move (except a picture lying loose in `Wallpapers/` itself, which
+  DMS never shows: "Sort them" moves it). `analyze` reads each picture once and
+  suggests a look with the installer's numbers (`LIGHT`, `ANY_COLOR`, `ANY_BRIGHT`: keep
+  them the same as `installer/build.sh`). Duplicates: same size, then sha256. Name
+  clashes: " (2)". Copies land as hidden `.adding-*.part` and are renamed, so DMS and
+  `wallpaper-any` never see half a file.
+- Formats: what DMS lists (`Common/WallpaperFormats.js`): jpg, jpeg, png, webp, gif,
+  bmp, avif, jxl, heif, exr, svg, and videos (mp4, webm, mkv, mov, m4v, avi). `.jpe`
+  and `.jfif` are saved as `.jpg` (same bytes). HEIC and TIFF are decoded and saved as
+  JPEG (PNG with transparency), because DMS doesn't list them; HEIC needs a decoder
+  (no HEVC in Fedora's libheif), else the app says to save it as JPEG. Over 16K (270
+  megapixels) is refused; over 40 megapixels gets a memory warning. If DMS adds a
+  format, add it to `IMAGE_EXT`.
+- Thumbnails: `~/.cache/oni-blue/wallpapers/thumbs/` (0700), 512×320 JPEG, named by a
+  hash of path, size and modification time (a changed picture gets a new one).
+  Pillow first, then GdkPixbuf (glycin: AVIF, JPEG XL, HEIF, SVG), then ImageMagick;
+  `ffmpegthumbnailer` for videos. Up to 4 worker processes. `info.json` keeps sizes.
+  Old ones are deleted on the next run. When none can be made, the window shows the
+  file itself (Qt's kimageformats may read it).
+- Remove is `gio trash`, with Undo (the window keeps the list; `restore` finds each in
+  `~/.local/share/Trash/info` by its path and puts it back, with its links). Nothing
+  is deleted for good. `cleanup` removes only broken links.
+- Live: the window watches the folders (`FolderListModel`) and DMS's `session.json`,
+  and reloads `list` (about 0.1 s for 2000 pictures). Nothing polls.
+- DMS settings stay in DMS: rotation interval, Random and per-screen are shown and
+  linked (`dms ipc call settings openWith wallpaper_cycling`), never copied.
+- Test without a desktop: checks like ONI-156's `test_helper.py` run the helper with a fake
+  HOME and `ONI_WALLPAPERS_DMS` pointing at a fake `dms`. For pictures of the window,
+  `ONI_WALLPAPERS_CMD` swaps the helper, `ONI_WALLPAPERS_SHOT=file.png` saves one and
+  quits, `ONI_WALLPAPERS_DEMO='{"view": "dark", "select": [ids], "menu": true}'` sets the
+  scene, `QT_QPA_PLATFORM=offscreen`. Run the container as root (no `--userns=keep-id`:
+  it chowns the whole image and holds podman's lock for many minutes).
+- After a DMS update: check `wallpaper` IPC still has `get` and `set`, `theme getMode`,
+  `settings openWith wallpaper_cycling`, the `session.json` keys (`perModeWallpaper`,
+  `isLightMode`, `wallpaperPath*`, `perMonitorWallpaper`, `wallpaperCycling*`) and
+  `WallpaperFormats.js`. If DMS gets a "set for mode" IPC, use it in `set_wallpaper()`
+  and drop `oni-wallpaper-next`.
 
 ## Android apps
 
@@ -1114,6 +1253,14 @@ no more than a small one.
 - The page: `system_files/usr/share/oni-blue/guide/`
   (`index.html`, `guide.css`, `guide.js`, `icon.svg`). No build step, no network.
   `docs/GUIDE.md` is the text version for GitHub; keep the two saying the same things.
+- **Opens once at a new account's first login** (owner, 2026-11-30). `/etc/skel` has
+  `.local/state/oni-blue/welcome-guide-pending`; `oni-welcome-guide.service` (user,
+  global, Hyprland only) runs when that file exists, after `dms.service` is ready and
+  2 s for the start-up screen to fade. It removes the file first, then opens the guide
+  with `launch`, so a crash or a closed window never brings it back. Only new accounts
+  have the file (skel is copied once), so an update never opens it on an existing one.
+  Never on the live USB (`ConditionPathExists=!/usr/libexec/oni-blue/oni-install`).
+  The old first-login app picker was `oni-welcome.service`; the build checks it stays gone.
 - Shortcuts in the guide come from `system_files/etc/skel/.config/hypr/dms/binds.lua`.
   When a bind changes, change the guide's keyboard data in `guide.js` too.
 - The guide's mark is split into parts in `index.html` (`#m-frame`, `#m-comets`,

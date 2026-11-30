@@ -3,6 +3,11 @@
 # --iso: boot output/iso/install.iso instead, with an empty disk to install to
 #        (output/iso/target.qcow2, kept between runs; delete it to start over).
 #        After the install, the same command boots the installed disk.
+# Window: virt-viewer's SPICE window (remote-viewer) when it's installed, else QEMU's own.
+#   Keys go to the VM while its window has focus, Super shortcuts too; Ctrl+Alt lets go.
+#   "Send key" in the window's menu sends Ctrl+Alt+F3 and the like. Closing the window
+#   turns the VM off.
+# VM_GTK=1: QEMU's own window even when virt-viewer is installed.
 # VM_NOGL=1: plain display without GPU acceleration, so "screendump" works.
 # VM_HEADLESS=1: no window on this PC (drive it through the monitor socket).
 # VM_RES=2560x1600: the screen size the VM reports (default: QEMU's, 1280x800).
@@ -61,7 +66,9 @@ if [[ "$ARCH" == aarch64 ]]; then
   DISPLAY_DEV=(-device virtio-gpu-gl-pci -device qemu-xhci -device usb-kbd -device usb-tablet)
 else
   QEMU=(qemu-system-x86_64 -enable-kvm -cpu host)
-  DISPLAY_DEV=(-device virtio-vga-gl)
+  # The USB tablet points absolutely, so the window never grabs this PC's cursor and
+  # QEMU's own menus stay reachable. Ctrl+Alt+G sends every key (Super too) to the VM.
+  DISPLAY_DEV=(-device virtio-vga-gl -device qemu-xhci -device usb-tablet)
 fi
 GL=on
 if [[ -n "${VM_NOGL:-}" ]]; then
@@ -72,19 +79,42 @@ fi
 if [[ -n "${VM_RES:-}" ]]; then
   DISPLAY_DEV[1]+=",edid=on,xres=${VM_RES%x*},yres=${VM_RES#*x}"
 fi
-DISPLAY_OPT="gtk,gl=$GL"
-[[ -n "${VM_HEADLESS:-}" ]] && { [[ $GL == on ]] && DISPLAY_OPT=egl-headless || DISPLAY_OPT=none; }
-SOCK="${VM_SOCKETS:-output}"; mkdir -p "$SOCK"
-rm -f "$SOCK/monitor.sock" "$SOCK/serial.sock"
+SOCK="${VM_SOCKETS:-output}"; mkdir -p "$SOCK"; SOCK_ABS="$(cd "$SOCK" && pwd)"
+rm -f "$SOCK/monitor.sock" "$SOCK/serial.sock" "$SOCK/spice.sock"
+DISPLAY_ARGS=(-display "gtk,gl=$GL")
+VIEWER=""
+if [[ -n "${VM_HEADLESS:-}" ]]; then
+  [[ $GL == on ]] && DISPLAY_ARGS=(-display egl-headless) || DISPLAY_ARGS=(-display none)
+elif [[ -z "${VM_GTK:-}" ]] && command -v remote-viewer >/dev/null 2>&1 \
+     && "${QEMU[0]}" -chardev help 2>/dev/null | grep -w spicevmc >/dev/null; then
+  # SPICE on a local socket, shown by virt-viewer. The vdagent channel is for guests
+  # that run spice-vdagent (clipboard, screen size); Oni Blue resizes without it.
+  VIEWER=remote-viewer
+  SPICE="unix=on,addr=$SOCK_ABS/spice.sock,disable-ticketing=on"
+  [[ $GL == on ]] && SPICE+=",gl=on"
+  DISPLAY_ARGS=(-display none -spice "$SPICE" -device virtio-serial-pci
+    -chardev spicevmc,id=vdagent,name=vdagent -device virtserialport,chardev=vdagent,name=com.redhat.spice.0)
+fi
 
 NIC="-nic user,model=virtio-net-pci"; [[ -n "${VM_NONET:-}" ]] && NIC="-nic none"
 mkdir -p output/vmshare   # shared folder: scripts/vm-check.sh gets screenshots back through it
-exec "${QEMU[@]}" -smp 6 -m 8G \
-  "${FIRMWARE[@]}" \
-  -drive "file=$DISK,if=virtio" "${EXTRA[@]}" \
-  "${DISPLAY_DEV[@]}" -display "$DISPLAY_OPT" \
-  $NIC \
-  -virtfs local,path=output/vmshare,mount_tag=oniout,security_model=none \
-  -chardev socket,id=con0,path=$SOCK/serial.sock,server=on,wait=off,logfile=$SOCK/serial.log \
-  -serial chardev:con0 \
-  -monitor "unix:$SOCK/monitor.sock,server,nowait"
+VM=("${QEMU[@]}" -smp 6 -m 8G
+  "${FIRMWARE[@]}"
+  -drive "file=$DISK,if=virtio" "${EXTRA[@]}"
+  "${DISPLAY_DEV[@]}" "${DISPLAY_ARGS[@]}"
+  $NIC
+  -virtfs local,path=output/vmshare,mount_tag=oniout,security_model=none
+  -chardev "socket,id=con0,path=$SOCK/serial.sock,server=on,wait=off,logfile=$SOCK/serial.log"
+  -serial chardev:con0
+  -monitor "unix:$SOCK/monitor.sock,server,nowait")
+[[ -z "$VIEWER" ]] && exec "${VM[@]}"
+
+# With virt-viewer: start the VM, open its window, and stop the VM when the window closes
+"${VM[@]}" & QPID=$!
+for _ in $(seq 100); do [[ -S "$SOCK/spice.sock" ]] && break; kill -0 "$QPID" 2>/dev/null || break; sleep 0.1; done
+[[ -S "$SOCK/spice.sock" ]] || { wait "$QPID"; exit 1; }
+remote-viewer --title "Oni Blue VM" "spice+unix://$SOCK_ABS/spice.sock" & VPID=$!
+wait -n "$QPID" "$VPID" || true
+kill "$VPID" 2>/dev/null || true
+kill "$QPID" 2>/dev/null || true
+wait "$QPID" 2>/dev/null || true

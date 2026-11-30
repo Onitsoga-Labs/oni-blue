@@ -1,0 +1,1761 @@
+#!/usr/bin/python3
+"""Wallpapers: Oni Blue's app to add, sort, group and pick your own wallpapers.
+
+    wallpapers [FILE...]        open the window (with files: ready to add them)
+    wallpapers list             print everything the window shows (JSON)
+    wallpapers thumbs           make missing thumbnails, one JSON line per picture
+    wallpapers analyze PATH...  look at pictures (or folders) before adding: one JSON line each
+    wallpapers pick [--folder]  ask the desktop's file dialog for pictures (or a folder)
+    wallpapers add [FILE]       add pictures: JSON (FILE or stdin) {"items": [{"src", "look", "group"}], "group"}
+    wallpapers add-builtin      copy Oni Blue's own set into the folders
+    wallpapers look LOOK ID...  dark, light or any ("Both"): show the pictures in that mode
+    wallpapers pause ID... | resume ID...    out of rotation and back (nothing deleted)
+    wallpapers group-set NAME ID...          put pictures in a group ("" for none)
+    wallpapers group-new NAME | group-rename OLD NEW | group-delete NAME
+    wallpapers group-pause NAME on|off       a whole group out of rotation and back
+    wallpapers use now|dark|light ID [--make-fit]   use it as the wallpaper
+    wallpapers trash ID...      move to the Trash; prints an undo list
+    wallpapers restore [FILE]   undo a trash: the undo list as JSON (FILE or stdin)
+    wallpapers cleanup          remove broken links in the folders
+    wallpapers flatten ID       move the pictures in a subfolder up, so DMS sees them
+    wallpapers fix-folders      make the Dark, Light and Any folders
+    wallpapers fix-current      a mode's wallpaper was deleted in Files: use another one
+    wallpapers show [ID]        show a picture (or the folder) in Files
+    wallpapers apply-pending    run by oni-wallpaper-next.path: use a picture chosen for
+                                the other mode once DMS switches to it
+
+How it fits DMS (docs/MAINTAINING.md -> Wallpapers app). DMS shows, and rotates through,
+the files of one folder per mode: Pictures/Wallpapers/Dark and Light. A picture for both
+lives in Any, with a link to it in Dark and in Light (`Dark/x.webp -> ../Any/x.webp`),
+the same links /usr/libexec/oni-blue/wallpaper-any makes. Both take the same lock and
+share its list of linked names, so a link you delete stays deleted. Pictures out of
+rotation live in Wallpapers/Paused/<look>, a folder DMS never reads. Groups are kept in
+Wallpapers/.groups.json, next to the pictures, so they move with the folder.
+
+Everything here runs only when you act in the window: nothing at login or on updates.
+Pictures you add are copied (the originals stay where they were); removing one moves it
+to the Trash, and Undo brings it back. Wallpapers are set through DMS's own IPC
+(`dms ipc call wallpaper set`), never by changing DMS. Nothing leaves the computer.
+"""
+import errno
+import fcntl
+import hashlib
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.parse
+import warnings
+
+HOME = os.path.expanduser('~')
+CONFIG = os.environ.get('XDG_CONFIG_HOME') or os.path.join(HOME, '.config')
+STATE_HOME = os.environ.get('XDG_STATE_HOME') or os.path.join(HOME, '.local/state')
+CACHE_HOME = os.environ.get('XDG_CACHE_HOME') or os.path.join(HOME, '.cache')
+DATA_HOME = os.environ.get('XDG_DATA_HOME') or os.path.join(HOME, '.local/share')
+QML = os.environ.get('ONI_WALLPAPERS_QML') or '/usr/share/oni-blue/wallpapers-app/shell.qml'
+DMS = os.environ.get('ONI_WALLPAPERS_DMS') or 'dms'       # tests swap in a fake
+LAUNCH = '/usr/libexec/oni-blue/launch'
+STATE = os.path.join(STATE_HOME, 'oni-blue')
+SEEN = os.path.join(STATE, 'wallpaper-any.seen')          # shared with wallpaper-any
+LOCK = SEEN + '.lock'                                     # the same lock wallpaper-any takes
+NEXT = os.path.join(STATE, 'wallpaper-next.json')         # picked for the other mode
+SESSION = os.path.join(STATE_HOME, 'dms', 'session.json')  # DMS's: read here, never written
+CACHE = os.path.join(CACHE_HOME, 'oni-blue', 'wallpapers')
+THUMBS = os.path.join(CACHE, 'thumbs')
+INFO = os.path.join(CACHE, 'info.json')
+BUILTIN = '/usr/share/backgrounds/oni-blue'
+
+LOOKS = ('dark', 'light', 'any')
+FOLDER = {'dark': 'Dark', 'light': 'Light', 'any': 'Any'}
+WORD = {'dark': 'Dark', 'light': 'Light', 'any': 'Both'}  # what the window calls them
+PAUSED = 'Paused'
+GROUPS_FILE = '.groups.json'
+# DMS's own list (Common/WallpaperFormats.js): it shows only these, by extension
+IMAGE_EXT = {'jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'avif', 'jxl', 'heif', 'exr', 'svg'}
+VIDEO_EXT = {'mp4', 'webm', 'mkv', 'mov', 'm4v', 'avi'}
+# Other pictures we can read: saved in a format DMS shows (the original is never changed)
+RENAME_EXT = {'jpe': 'jpg', 'jfif': 'jpg'}               # the same bytes, a name DMS knows
+CONVERT_EXT = {'heic', 'hif', 'tif', 'tiff'}             # decoded, saved as JPEG (PNG with transparency)
+MAX_PIXELS = 270_000_000      # 16K x 16K; bigger is refused (it would take GBs of memory)
+BIG_PIXELS = 40_000_000       # above about 8K: works, but warn about memory
+MAX_FOLDER_FILES = 5000       # a folder dropped at once: look at this many at most
+THUMB_BOX = (512, 320)
+# How a picture's look is guessed: the installer's numbers (installer/build.sh)
+LIGHT = 0.30                  # average brightness from which a picture counts as light
+ANY_COLOR, ANY_BRIGHT = 65, (0.22, 0.58)   # colorful and in between: suits both modes
+
+
+class Fail(Exception):
+    """A problem to show the person, in plain words."""
+
+
+# ---------------------------------------------------------------- small helpers
+def out(obj):
+    sys.stdout.write(json.dumps(obj, ensure_ascii=False) + '\n')
+    sys.stdout.flush()
+
+
+def read_json(path, default=None):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def write_atomic(path, text, mode=0o644):
+    d = os.path.dirname(path)
+    os.makedirs(d, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix='.' + os.path.basename(path) + '.', dir=d)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            f.write(text)
+        os.chmod(tmp, mode)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def ext_of(name):
+    return name.rsplit('.', 1)[-1].lower() if '.' in name.lstrip('.') else ''
+
+
+def kind_of(name):
+    e = ext_of(name)
+    return 'image' if e in IMAGE_EXT else 'video' if e in VIDEO_EXT else ''
+
+
+def pictures_dir():
+    """The XDG Pictures folder (user-dirs.dirs), else ~/Pictures."""
+    try:
+        with open(os.path.join(CONFIG, 'user-dirs.dirs'), encoding='utf-8') as f:
+            for line in f:
+                m = re.match(r'\s*XDG_PICTURES_DIR\s*=\s*"(.*)"\s*$', line)
+                if m:
+                    v = os.path.normpath(m.group(1).replace('$HOME', HOME))
+                    if v != os.path.normpath(HOME) and os.path.isabs(v):
+                        return v
+    except OSError:
+        pass
+    return os.path.join(HOME, 'Pictures')
+
+
+def base_dir():
+    """Pictures/Wallpapers. The installer and wallpaper-any use ~/Pictures/Wallpapers;
+    a translated Pictures folder wins only when it already has one, or neither does."""
+    env = os.environ.get('ONI_WALLPAPERS_DIR')
+    if env:
+        return os.path.normpath(env)
+    a = os.path.join(pictures_dir(), 'Wallpapers')
+    b = os.path.join(HOME, 'Pictures', 'Wallpapers')
+    for c in (a, b):
+        if os.path.isdir(c):
+            return c
+    return a
+
+
+def folder(base, look, paused=False):
+    return os.path.join(base, PAUSED, FOLDER[look]) if paused else os.path.join(base, FOLDER[look])
+
+
+def rel_id(look, paused, name):
+    return (PAUSED + '/' if paused else '') + FOLDER[look] + '/' + name
+
+
+def quick_hash(path):
+    """Size plus the first and last 64 KB: finds a picture again after a rename."""
+    h = hashlib.sha1()
+    try:
+        size = os.path.getsize(path)
+        h.update(str(size).encode())
+        with open(path, 'rb') as f:
+            h.update(f.read(65536))
+            if size > 131072:
+                f.seek(-65536, os.SEEK_END)
+                h.update(f.read(65536))
+    except OSError:
+        return ''
+    return h.hexdigest()[:20]
+
+
+def full_hash(path, _cache={}):
+    if path in _cache:
+        return _cache[path]
+    h = hashlib.sha256()
+    try:
+        with open(path, 'rb') as f:
+            for chunk in iter(lambda: f.read(1 << 20), b''):
+                h.update(chunk)
+        v = h.hexdigest()
+    except OSError:
+        v = ''
+    _cache[path] = v
+    return v
+
+
+def thumb_key(real, size, mtime):
+    return hashlib.sha1(f'{real}|{size}|{mtime}'.encode()).hexdigest()[:24]
+
+
+def free_name(dirs, name, ignore=None):
+    """name, or "name (2).ext", "name (3).ext"... free in every folder of dirs."""
+    stem, dot, ext = name.rpartition('.')
+    if not stem:
+        stem, dot, ext = name, '', ''
+    m = re.match(r'^(.*) \((\d+)\)$', stem)
+    root, n = (m.group(1), int(m.group(2))) if m else (stem, 1)
+    cand = name
+    while True:
+        clash = False
+        for d in dirs:
+            p = os.path.join(d, cand)
+            if os.path.lexists(p) and (ignore is None or os.path.abspath(p) != os.path.abspath(ignore)):
+                clash = True
+                break
+        if not clash:
+            return cand
+        n += 1
+        cand = f'{root} ({n}){dot}{ext}'
+
+
+def safe_name(name):
+    """A file name that's fine in our folders: no line breaks, not hidden."""
+    name = name.replace('\n', ' ').replace('\r', ' ').replace('/', '-').strip()
+    name = name.lstrip('.') or 'wallpaper'
+    if len(name.encode()) > 200:
+        stem, _, ext = name.rpartition('.')
+        name = stem.encode()[:180].decode(errors='ignore') + ('.' + ext if ext else '')
+    return name
+
+
+class Lock:
+    """The lock wallpaper-any takes too (flock on wallpaper-any.seen.lock)."""
+    def __enter__(self):
+        os.makedirs(STATE, exist_ok=True)
+        self.f = open(LOCK, 'a')
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *a):
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
+
+
+def read_seen():
+    try:
+        with open(SEEN, encoding='utf-8') as f:
+            return {l.rstrip('\n') for l in f if l.strip()}
+    except OSError:
+        return set()
+
+
+def write_seen(names):
+    write_atomic(SEEN, ''.join(n + '\n' for n in sorted(names)))
+
+
+# ---------------------------------------------------------------- the folders
+def scan(base):
+    """Everything in the folders, read only."""
+    lib = {'base': base, 'exists': os.path.isdir(base), 'pics': [], 'byid': {},
+           'anylinks': {'dark': {}, 'light': {}}, 'broken': [], 'others': [], 'subdirs': [],
+           'missing': [], 'unreadable': [], 'realnames': {'dark': set(), 'light': set()}}
+    for paused in (False, True):
+        for look in LOOKS:
+            scan_folder(lib, look, paused)
+    lib['loose'] = []   # pictures right in Wallpapers/: DMS never shows them
+    try:
+        for e in sorted(os.scandir(base), key=lambda e: e.name.lower()):
+            if not e.name.startswith('.') and e.is_file(follow_symlinks=False) and incoming_kind(e.name)[0]:
+                lib['loose'].append(e.path)
+    except OSError:
+        pass
+    for p in lib['pics']:
+        if p['look'] == 'any' and not p['paused']:
+            for m in ('dark', 'light'):
+                if lib['anylinks'][m].get(p['name']):
+                    p['shows'][m] = True
+                elif p['name'] in lib['realnames'][m]:
+                    p['clash'] = m      # another picture with this name is in Dark (or Light)
+                else:
+                    p['missing'].append(m)   # its link was deleted (on purpose, maybe)
+    for m in ('dark', 'light'):
+        for n, ok in lib['anylinks'][m].items():
+            if not ok:
+                lib['broken'].append({'id': FOLDER[m] + '/' + n, 'path': os.path.join(base, FOLDER[m], n), 'ours': True})
+    return lib
+
+
+def scan_folder(lib, look, paused):
+    d = folder(lib['base'], look, paused)
+    rel = (PAUSED + '/' if paused else '') + FOLDER[look]
+    if not os.path.isdir(d):
+        if not paused:
+            lib['missing'].append(FOLDER[look])
+        return
+    try:
+        entries = sorted(os.scandir(d), key=lambda e: e.name.lower())
+    except OSError:
+        lib['unreadable'].append(rel)
+        return
+    for e in entries:
+        n = e.name
+        if n.startswith('.') or '\n' in n:
+            continue
+        path = os.path.join(d, n)
+        try:
+            islink = e.is_symlink()
+            if islink:
+                t = os.readlink(path)
+                if not paused and look in ('dark', 'light') and t == '../Any/' + n:
+                    lib['anylinks'][look][n] = os.path.exists(path)
+                    continue
+                if not os.path.exists(path):
+                    lib['broken'].append({'id': rel + '/' + n, 'path': path, 'ours': False})
+                    continue
+            if e.is_dir():
+                cnt = count_pictures(path)
+                if cnt:
+                    lib['subdirs'].append({'id': rel + '/' + n, 'path': path, 'count': cnt, 'look': look, 'paused': paused})
+                continue
+            if not e.is_file():
+                continue
+            kind = kind_of(n)
+            if not kind:
+                lib['others'].append(rel + '/' + n)
+                continue
+            st = os.stat(path)
+        except OSError:
+            continue
+        if not paused and look in ('dark', 'light'):
+            lib['realnames'][look].add(n)
+        pic = {'id': rel + '/' + n, 'name': n, 'look': look, 'paused': paused, 'path': path,
+               'real': os.path.realpath(path), 'link': islink, 'kind': kind,
+               'size': st.st_size, 'mtime': st.st_mtime_ns,
+               'shows': {'dark': look == 'dark' and not paused, 'light': look == 'light' and not paused},
+               'clash': '', 'missing': []}
+        lib['pics'].append(pic)
+        lib['byid'][pic['id']] = pic
+
+
+def count_pictures(d, limit=2000):
+    n = 0
+    for root, dirs, files in os.walk(d):
+        dirs[:] = [x for x in dirs if not x.startswith('.')]
+        n += sum(1 for f in files if kind_of(f) and not f.startswith('.'))
+        if n >= limit:
+            break
+    return n
+
+
+def dms_path(lib, pic, mode):
+    """The path DMS should get for this picture in this mode: inside that mode's folder."""
+    if pic['paused']:
+        return ''
+    if pic['look'] == mode:
+        return pic['path']
+    if pic['look'] == 'any' and pic['shows'].get(mode):
+        return os.path.join(lib['base'], FOLDER[mode], pic['name'])
+    return ''
+
+
+def find_pic(lib, path):
+    if not path:
+        return None
+    for p in lib['pics']:
+        if p['path'] == path:
+            return p
+    for m in ('dark', 'light'):
+        for p in lib['pics']:
+            if dms_path(lib, p, m) == path:
+                return p
+    real = os.path.realpath(path)
+    for p in lib['pics']:
+        if p['real'] == real:
+            return p
+    return None
+
+
+# ---------------------------------------------------------------- groups
+def load_groups(base):
+    path = os.path.join(base, GROUPS_FILE)
+    data = {'version': 1, 'groups': [], 'pictures': {}}
+    if not os.path.exists(path):
+        return data, True
+    raw = read_json(path)
+    if not isinstance(raw, dict) or not isinstance(raw.get('groups', []), list) \
+            or not isinstance(raw.get('pictures', {}), dict):
+        return data, False
+    for g in raw.get('groups', []):
+        if isinstance(g, dict) and isinstance(g.get('name'), str) and g['name'].strip():
+            data['groups'].append({'name': g['name'], 'paused': bool(g.get('paused'))})
+    for k, v in raw.get('pictures', {}).items():
+        if isinstance(v, dict) and isinstance(v.get('group'), str):
+            data['pictures'][k] = {'group': v['group'], 'qh': str(v.get('qh', ''))}
+    return data, True
+
+
+def save_groups(base, data, ok=True):
+    path = os.path.join(base, GROUPS_FILE)
+    if not ok and os.path.exists(path):
+        # Unreadable (edited by hand?): kept aside, never thrown away
+        os.replace(path, path + '.bad')
+    write_atomic(path, json.dumps(data, indent=1, ensure_ascii=False) + '\n')
+
+
+def group_names(data):
+    return [g['name'] for g in data['groups']]
+
+
+def find_group(data, name):
+    for g in data['groups']:
+        if g['name'].casefold() == (name or '').casefold():
+            return g
+    return None
+
+
+def attach_groups(lib, data):
+    """Each picture's group, found by name, or by content after a rename in Files."""
+    names = {p['name'] for p in lib['pics']}
+    orphans = {k: v for k, v in data['pictures'].items() if k not in names and v.get('qh')}
+    byqh = {}
+    for k, v in orphans.items():
+        byqh.setdefault(v['qh'], k)
+    hashed = 0
+    for p in lib['pics']:
+        e = data['pictures'].get(p['name'])
+        p['group'] = e['group'] if e else ''
+        if not e and byqh and hashed < 1000:
+            hashed += 1
+            old = byqh.get(quick_hash(p['real']))
+            if old:
+                p['group'] = data['pictures'][old]['group']
+                p['regroup'] = old
+    known = {g.casefold() for g in group_names(data)}
+    for p in lib['pics']:   # a group named only in pictures{} (edited by hand) still shows
+        if p['group'] and p['group'].casefold() not in known:
+            data['groups'].append({'name': p['group'], 'paused': False})
+            known.add(p['group'].casefold())
+
+
+def reconcile(lib, data):
+    """Before a write: pictures renamed in Files keep their group under the new name."""
+    for p in lib['pics']:
+        old = p.get('regroup')
+        if old and old in data['pictures'] and p['name'] not in data['pictures']:
+            data['pictures'][p['name']] = data['pictures'].pop(old)
+
+
+def set_group(data, name, group, path=None):
+    if group:
+        data['pictures'][name] = {'group': group, 'qh': quick_hash(path) if path else ''}
+    else:
+        data['pictures'].pop(name, None)
+
+
+# ---------------------------------------------------------------- DMS
+def dms_ipc(*args, timeout=4):
+    try:
+        r = subprocess.run([DMS, 'ipc', 'call', *args], capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired):
+        return False, ''
+    txt = (r.stdout or '').strip()
+    return r.returncode == 0 and not txt.startswith('ERROR') and 'not running' not in txt.lower(), txt
+
+
+def dms_state():
+    s = read_json(SESSION, {}) or {}
+    ok, mode = dms_ipc('theme', 'getMode')
+    running = ok and mode in ('light', 'dark')
+    light = (mode == 'light') if running else bool(s.get('isLightMode'))
+    st = {'running': running, 'mode': 'light' if light else 'dark',
+          'perMode': bool(s.get('perModeWallpaper', False)),
+          'perMonitor': bool(s.get('perMonitorWallpaper', False)),
+          'now': s.get('wallpaperPath') or '',
+          'dark': s.get('wallpaperPathDark') or '', 'light': s.get('wallpaperPathLight') or '',
+          'cycling': bool(s.get('wallpaperCyclingEnabled', False)),
+          'cyclingMode': s.get('wallpaperCyclingMode') or 'interval',
+          'interval': int(s.get('wallpaperCyclingInterval') or 300),
+          'time': s.get('wallpaperCyclingTime') or '06:00',
+          'random': bool(s.get('wallpaperCyclingRandom', False)),
+          'recursive': bool(s.get('wallpaperCyclingRecursive', False)),
+          'cyclingFolder': (s.get('wallpaperCyclingFolderPath') or '').rstrip('/')}
+    if running and not st['perMonitor']:
+        ok, p = dms_ipc('wallpaper', 'get')
+        if ok and p.startswith('/'):
+            st['now'] = p
+    if not st['perMode']:
+        st['dark'] = st['light'] = st['now']
+    else:
+        st[st['mode']] = st['now']
+    return st
+
+
+def gnome_set(mode, path):
+    """In the GNOME session (the fallback), its own setting too."""
+    if 'GNOME' not in os.environ.get('XDG_CURRENT_DESKTOP', '').upper():
+        return
+    key = 'picture-uri-dark' if mode == 'dark' else 'picture-uri'
+    try:
+        subprocess.run(['gsettings', 'set', 'org.gnome.desktop.background', key,
+                        'file://' + urllib.parse.quote(path)], timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+NEXT_PICK = 'next'   # in wallpaper-next.json: let DMS pick its next one at the switch
+
+
+def builtin_default(mode):
+    """Oni Blue's own picture for a mode, in /usr (always there): only when a mode has none."""
+    for f in (f'oni-blue-procession-{mode}.png',):
+        if os.path.isfile(os.path.join(BUILTIN, mode, f)):
+            return os.path.join(BUILTIN, mode, f)
+    try:
+        names = sorted(n for n in os.listdir(os.path.join(BUILTIN, mode)) if not n.startswith('.'))
+    except OSError:
+        names = []
+    return os.path.join(BUILTIN, mode, names[0]) if names else ''
+
+
+def next_wallpaper(dms, mode, fallback):
+    """DMS picks the next one itself, from the folder it rotates (its order, or Random).
+    fallback: a picture of that mode, used only if DMS can't (and for GNOME's setting)."""
+    if not dms['running']:
+        gnome_set(mode, fallback)
+        save_wish(mode, NEXT_PICK, dms[mode])
+        return 'now' if 'GNOME' in os.environ.get('XDG_CURRENT_DESKTOP', '').upper() else 'later'
+    if dms['perMonitor']:
+        raise Fail("Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there.")
+    if dms['perMode'] and mode != dms['mode']:
+        save_wish(mode, NEXT_PICK, dms[mode])
+        return 'later'
+    was = dms['now']
+    ok, _ = dms_ipc('wallpaper', 'next')
+    if ok:
+        for _ in range(25):            # DMS lists the folder, then switches (async)
+            time.sleep(0.1)
+            ok2, now = dms_ipc('wallpaper', 'get')
+            if ok2 and now.startswith('/') and now != was and os.path.exists(now):
+                return 'now'
+    # DMS couldn't (its folder is gone or empty): one of that mode's pictures
+    return set_wallpaper(dms, mode, fallback)
+
+
+def save_wish(mode, path, was=''):
+    """Keep a choice DMS can't take now; oni-wallpaper-next applies it later.
+    was: that mode's wallpaper in DMS right now. If DMS has another one by the time the
+    mode switches (the person picked one in DMS since), DMS's choice wins."""
+    wish = read_json(NEXT, {}) or {}
+    if not isinstance(wish, dict):
+        wish = {}
+    wish[mode] = path
+    w = wish.get('was') if isinstance(wish.get('was'), dict) else {}
+    w[mode] = was or ''
+    wish['was'] = w
+    write_atomic(NEXT, json.dumps(wish, indent=1) + '\n')
+
+
+def set_wallpaper(dms, mode, path):
+    """Use path in mode. Returns 'now', 'later' (next switch to that mode) or raises."""
+    gnome_set(mode, path)
+    if not dms['running']:
+        # DMS isn't running (the GNOME session, or it stopped). DMS's files are DMS's own
+        # and never written here (owner rule): GNOME's setting is set above, and DMS takes
+        # the choice when it next saves its session (oni-wallpaper-next).
+        save_wish(mode, path, dms[mode])
+        return 'now' if 'GNOME' in os.environ.get('XDG_CURRENT_DESKTOP', '').upper() else 'later'
+    if dms['perMonitor']:
+        raise Fail("Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there.")
+    if not dms['perMode'] or mode == dms['mode']:
+        ok, txt = dms_ipc('wallpaper', 'set', path)
+        if not ok:
+            raise Fail("DMS didn't take the wallpaper" + (': ' + txt if txt else '.'))
+        return 'now'
+    save_wish(mode, path, dms[mode])
+    return 'later'
+
+
+def fix_wallpapers(before, after, dms, moved, touched):
+    """Keep DMS pointing at a real picture in the right folder after a change.
+    The same picture's new path when it still shows in that mode; else DMS picks its
+    own next one (DMS is always the winner: it rotates, we only sort).
+    moved: old id -> new id. touched: ids changed (moved, paused, trashed)."""
+    notes = []
+    base = after['base']
+    modes = ('dark', 'light') if dms['perMode'] else (dms['mode'],)
+    for m in modes:
+        p = dms[m]
+        if not p or not p.startswith(base + '/'):
+            continue        # not one of ours (Oni Blue's set in /usr, or elsewhere): left alone
+        old = find_pic(before, p)
+        gone = not os.path.exists(p)
+        if not gone and not (old and old['id'] in touched):
+            continue
+        cand = ''
+        new = after['byid'].get(moved.get(old['id'], '')) if old else None
+        if new:
+            cand = dms_path(after, new, m)
+        if not cand and not gone and os.path.dirname(p) == os.path.join(base, FOLDER[m]):
+            continue
+        try:
+            if cand:
+                if cand != p:
+                    notes.append({'mode': m, 'path': cand, 'when': set_wallpaper(dms, m, cand)})
+                continue
+            pool = [x for x in (dms_path(after, q, m) for q in after['pics'] if q['kind'] == 'image') if x]
+            if pool:
+                fb = random.choice(pool) if dms['random'] else pool[0]
+                notes.append({'mode': m, 'path': fb, 'next': True, 'when': next_wallpaper(dms, m, fb)})
+            elif builtin_default(m) and builtin_default(m) != p:
+                # that mode has no pictures left: Oni Blue's own until some are added
+                fb = builtin_default(m)
+                notes.append({'mode': m, 'path': fb, 'builtin': True, 'when': set_wallpaper(dms, m, fb)})
+        except Fail as e:
+            notes.append({'mode': m, 'error': str(e)})
+    return notes
+
+
+# ---------------------------------------------------------------- moving pictures
+def link_any(base, name, seen):
+    for m in ('dark', 'light'):
+        d = os.path.join(base, FOLDER[m])
+        os.makedirs(d, exist_ok=True)
+        p = os.path.join(d, name)
+        if not os.path.lexists(p):
+            os.symlink('../Any/' + name, p)
+    seen.add(name)
+
+
+def unlink_any(base, name, seen):
+    had = []
+    for m in ('dark', 'light'):
+        p = os.path.join(base, FOLDER[m], name)
+        if os.path.islink(p) and os.readlink(p) == '../Any/' + name:
+            os.unlink(p)
+            had.append(m)
+    seen.discard(name)
+    return had
+
+
+def place(base, src_path, is_link, name, look, paused, seen, move=True):
+    """Put a picture (file or the person's own link) at look/paused with a free name."""
+    dest = folder(base, look, paused)
+    os.makedirs(dest, exist_ok=True)
+    dirs = [dest]
+    if look == 'any' and not paused:
+        dirs += [os.path.join(base, 'Dark'), os.path.join(base, 'Light')]
+    new = free_name(dirs, name, ignore=src_path if move else None)
+    target = os.path.join(dest, new)
+    if os.path.abspath(target) != os.path.abspath(src_path):
+        if is_link:
+            real = os.path.realpath(src_path)
+            os.symlink(real, target)
+            if move:
+                os.unlink(src_path)
+        elif move:
+            try:
+                os.rename(src_path, target)
+            except OSError as e:
+                if e.errno != errno.EXDEV:
+                    raise
+                shutil.move(src_path, target)
+    if look == 'any' and not paused:
+        link_any(base, new, seen)
+    return new
+
+
+def move_pic(lib, data, pic, look, paused, seen):
+    base = lib['base']
+    if pic['look'] == look and pic['paused'] == paused:
+        if look == 'any' and not paused and (pic['clash'] or pic['missing']):
+            if pic['clash']:   # a different picture has its name in Dark or Light: rename ours
+                unlink_any(base, pic['name'], seen)
+                tmp = free_name([folder(base, 'any'), os.path.join(base, 'Dark'), os.path.join(base, 'Light')], pic['name'])
+                os.rename(pic['path'], os.path.join(folder(base, 'any'), tmp))
+                link_any(base, tmp, seen)
+                rename_group(data, pic['name'], tmp)
+                return rel_id('any', False, tmp)
+            link_any(base, pic['name'], seen)   # asked for Both again: the deleted link comes back
+        return pic['id']
+    if pic['look'] == 'any' and not pic['paused']:
+        unlink_any(base, pic['name'], seen)
+    new = place(base, pic['path'], pic['link'], pic['name'], look, paused, seen)
+    if new != pic['name']:
+        rename_group(data, pic['name'], new)
+    return rel_id(look, paused, new)
+
+
+def rename_group(data, old, new):
+    if old in data['pictures'] and old != new:
+        data['pictures'][new] = data['pictures'].pop(old)
+
+
+# ---------------------------------------------------------------- commands that change things
+class Change:
+    """One action: under the lock; keeps DMS on real pictures; saves groups and the list."""
+    def __init__(self, need_dms=True):
+        self.need_dms = need_dms
+
+    def __enter__(self):
+        self.lock = Lock().__enter__()
+        self.base = base_dir()
+        if not os.path.isdir(self.base):
+            os.makedirs(self.base, exist_ok=True)
+        self.lib = scan(self.base)
+        self.data, self.groups_ok = load_groups(self.base)
+        attach_groups(self.lib, self.data)
+        reconcile(self.lib, self.data)
+        self.seen = read_seen()
+        self.seen0 = set(self.seen)
+        self.groups0 = json.dumps(self.data, sort_keys=True)
+        self.moved, self.touched = {}, set()
+        self.dms = dms_state() if self.need_dms else None
+        self.notes = []
+        return self
+
+    def __exit__(self, et, ev, tb):
+        try:
+            if self.seen != self.seen0:
+                write_seen(self.seen)
+            if json.dumps(self.data, sort_keys=True) != self.groups0 or not self.groups_ok:
+                if self.groups_ok or self.data['groups'] or self.data['pictures']:
+                    save_groups(self.base, self.data, self.groups_ok)
+            if self.dms and self.touched:
+                after = scan(self.base)
+                self.notes = fix_wallpapers(self.lib, after, self.dms, self.moved, self.touched)
+        finally:
+            self.lock.__exit__(None, None, None)
+        return False
+
+    def pics(self, ids):
+        found = [self.lib['byid'][i] for i in ids if i in self.lib['byid']]
+        if not found:
+            raise Fail("Those pictures aren't there any more. The list is up to date now.")
+        return found
+
+
+def cmd_look(look, ids):
+    if look not in LOOKS:
+        raise Fail('Look must be dark, light or any.')
+    with Change() as c:
+        n = 0
+        for p in c.pics(ids):
+            new = move_pic(c.lib, c.data, p, look, p['paused'], c.seen)
+            if new != p['id'] or look == 'any':
+                n += 1
+            c.moved[p['id']] = new
+            c.touched.add(p['id'])
+    return {'ok': True, 'ids': list(c.moved.values()), 'wallpaper': c.notes,
+            'message': f"{plural(n, 'picture')} set to {WORD[look]}." if n else 'Nothing to change.'}
+
+
+def cmd_pause(ids, paused):
+    with Change() as c:
+        n = 0
+        for p in c.pics(ids):
+            if p['paused'] == paused:
+                continue
+            c.moved[p['id']] = move_pic(c.lib, c.data, p, p['look'], paused, c.seen)
+            c.touched.add(p['id'])
+            n += 1
+    if not n:
+        return {'ok': True, 'message': 'Nothing to change.'}
+    return {'ok': True, 'ids': list(c.moved.values()), 'wallpaper': c.notes,
+            'message': (f"{plural(n, 'picture')} paused. They stay here, out of rotation." if paused
+                        else f"{plural(n, 'picture')} back in rotation.")}
+
+
+def cmd_group_set(name, ids):
+    name = (name or '').strip()
+    with Change() as c:
+        g = find_group(c.data, name) if name else None
+        if name and not g:
+            g = {'name': clean_group(name, c.data), 'paused': False}
+            c.data['groups'].append(g)
+        for p in c.pics(ids):
+            old = find_group(c.data, p['group']) if p['group'] else None
+            set_group(c.data, p['name'], g['name'] if g else '', p['real'])
+            want_paused = bool(g and g['paused']) or (p['paused'] and not (old and old['paused']))
+            if want_paused != p['paused']:
+                c.moved[p['id']] = move_pic(c.lib, c.data, p, p['look'], want_paused, c.seen)
+                c.touched.add(p['id'])
+    n = len(ids)
+    return {'ok': True, 'wallpaper': c.notes,
+            'message': f"{plural(n, 'picture')} moved to {g['name']}." if g else f"{plural(n, 'picture')} taken out of their group."}
+
+
+def clean_group(name, data, old=None):
+    name = re.sub(r'\s+', ' ', (name or '')).strip()
+    if not name:
+        raise Fail('Give the group a name.')
+    if len(name) > 40:
+        raise Fail('Group names can be 40 letters at most.')
+    g = find_group(data, name)
+    if g and (old is None or g['name'].casefold() != old.casefold()):
+        raise Fail(f'There is a group called {g["name"]} already.')
+    return name
+
+
+def cmd_group_new(name):
+    with Change(need_dms=False) as c:
+        name = clean_group(name, c.data)
+        c.data['groups'].append({'name': name, 'paused': False})
+    return {'ok': True, 'group': name, 'message': f'Group {name} made. Select pictures and press G to add them.'}
+
+
+def cmd_group_rename(old, new):
+    with Change(need_dms=False) as c:
+        g = find_group(c.data, old)
+        if not g:
+            raise Fail(f'There is no group called {old}.')
+        new = clean_group(new, c.data, old=g['name'])
+        for v in c.data['pictures'].values():
+            if v['group'].casefold() == g['name'].casefold():
+                v['group'] = new
+        g['name'] = new
+    return {'ok': True, 'group': new, 'message': f'Renamed to {new}.'}
+
+
+def cmd_group_delete(name):
+    with Change(need_dms=False) as c:
+        g = find_group(c.data, name)
+        if not g:
+            raise Fail(f'There is no group called {name}.')
+        c.data['groups'].remove(g)
+        n = 0
+        for k in [k for k, v in c.data['pictures'].items() if v['group'].casefold() == g['name'].casefold()]:
+            del c.data['pictures'][k]
+            n += 1
+    return {'ok': True, 'message': f"Group {g['name']} removed. Its {plural(n, 'picture')} stay in your wallpapers."}
+
+
+def cmd_group_pause(name, on):
+    with Change() as c:
+        g = find_group(c.data, name)
+        if not g:
+            raise Fail(f'There is no group called {name}.')
+        g['paused'] = on
+        n = 0
+        for p in c.lib['pics']:
+            if p['group'].casefold() == g['name'].casefold() and p['paused'] != on:
+                c.moved[p['id']] = move_pic(c.lib, c.data, p, p['look'], on, c.seen)
+                c.touched.add(p['id'])
+                n += 1
+    return {'ok': True, 'wallpaper': c.notes,
+            'message': (f"{g['name']} paused: its {plural(n, 'picture')} stay here, out of rotation." if on
+                        else f"{g['name']} is back in rotation.")}
+
+
+def cmd_use(mode, pid, make_fit=False):
+    with Change() as c:
+        pic = c.pics([pid])[0]
+        m = c.dms['mode'] if mode == 'now' else mode
+        if m not in ('dark', 'light'):
+            raise Fail('Mode must be now, dark or light.')
+        if c.dms['perMode'] and not dms_path(c.lib, pic, m):
+            need = 'resume' if pic['paused'] else 'both'
+            if not make_fit:
+                return {'ok': False, 'needs': need, 'mode': m}
+            look = pic['look'] if pic['look'] in (m, 'any') else 'any'
+            new = move_pic(c.lib, c.data, pic, look, False, c.seen)
+            c.lib = scan(c.base)
+            pic = c.lib['byid'][new]
+        elif pic['paused']:
+            if not make_fit:
+                return {'ok': False, 'needs': 'resume', 'mode': m}
+            new = move_pic(c.lib, c.data, pic, pic['look'], False, c.seen)
+            c.lib = scan(c.base)
+            pic = c.lib['byid'][new]
+        path = dms_path(c.lib, pic, m) or pic['path']
+        when = set_wallpaper(c.dms, m, path)
+    word = 'dark' if m == 'dark' else 'light'
+    if when == 'later':
+        return {'ok': True, 'when': 'later', 'mode': m,
+                'message': f'It shows next time you switch to {word} mode.'}
+    return {'ok': True, 'when': 'now', 'mode': m,
+            'message': 'Wallpaper changed.' if mode == 'now' or not c.dms['perMode'] else f'Wallpaper for {word} mode changed.'}
+
+
+def cmd_trash(ids):
+    undo = []
+    with Change() as c:
+        for p in c.pics(ids):
+            links = unlink_any(c.base, p['name'], c.seen) if p['look'] == 'any' and not p['paused'] else []
+            r = subprocess.run(['gio', 'trash', '--', p['path']], capture_output=True, text=True)
+            if r.returncode != 0:
+                if links:
+                    link_any(c.base, p['name'], c.seen)
+                raise Fail(f"Couldn't move {p['name']} to the Trash" +
+                           (f": {r.stderr.strip()}" if r.stderr.strip() else '.'))
+            undo.append({'id': p['id'], 'path': p['path'], 'name': p['name'], 'look': p['look'],
+                         'paused': p['paused'], 'group': p['group'], 'links': links, 'time': int(time.time())})
+            c.touched.add(p['id'])
+    return {'ok': True, 'undo': undo, 'wallpaper': c.notes,
+            'message': f"{plural(len(undo), 'picture')} moved to the Trash."}
+
+
+def trash_dirs():
+    return [os.path.join(DATA_HOME, 'Trash')]
+
+
+def find_in_trash(path, since):
+    best = None
+    for t in trash_dirs():
+        info = os.path.join(t, 'info')
+        try:
+            names = os.listdir(info)
+        except OSError:
+            continue
+        for n in names:
+            if not n.endswith('.trashinfo'):
+                continue
+            try:
+                with open(os.path.join(info, n), encoding='utf-8') as f:
+                    txt = f.read()
+            except OSError:
+                continue
+            m = re.search(r'^Path=(.*)$', txt, re.M)
+            d = re.search(r'^DeletionDate=(.*)$', txt, re.M)
+            if not m or urllib.parse.unquote(m.group(1)) != path:
+                continue
+            when = d.group(1) if d else ''
+            if best is None or when > best[0]:
+                best = (when, os.path.join(t, 'files', n[:-len('.trashinfo')]), os.path.join(info, n))
+    return best
+
+
+def cmd_restore(items):
+    back, lost = [], []
+    with Change(need_dms=False) as c:
+        for e in items:
+            found = find_in_trash(e['path'], e.get('time', 0))
+            if not found or not os.path.lexists(found[1]):
+                lost.append(e['name'])
+                continue
+            d = os.path.dirname(e['path'])
+            os.makedirs(d, exist_ok=True)
+            dirs = [d]
+            live_any = e['look'] == 'any' and not e['paused']
+            if live_any:
+                dirs += [os.path.join(c.base, 'Dark'), os.path.join(c.base, 'Light')]
+            name = free_name(dirs, e['name'])
+            os.rename(found[1], os.path.join(d, name))
+            try:
+                os.unlink(found[2])
+            except OSError:
+                pass
+            if live_any:
+                for m in e.get('links') or ['dark', 'light']:
+                    p = os.path.join(c.base, FOLDER[m], name)
+                    if not os.path.lexists(p):
+                        os.symlink('../Any/' + name, p)
+                c.seen.add(name)
+            if name != e['name']:
+                rename_group(c.data, e['name'], name)
+            back.append(name)
+    msg = f"{plural(len(back), 'picture')} back." if back else ''
+    if lost:
+        msg += (' ' if msg else '') + f"Not in the Trash any more: {', '.join(lost[:3])}" + ('...' if len(lost) > 3 else '.')
+    return {'ok': not lost, 'message': msg}
+
+
+def cmd_cleanup():
+    with Change(need_dms=False) as c:
+        n = 0
+        for b in c.lib['broken']:
+            if os.path.islink(b['path']) and not os.path.exists(b['path']):
+                os.unlink(b['path'])
+                n += 1
+    return {'ok': True, 'message': f"{plural(n, 'broken link')} removed." if n else 'Nothing to clean up.'}
+
+
+def cmd_flatten(sid):
+    with Change(need_dms=False) as c:
+        sub = next((s for s in c.lib['subdirs'] if s['id'] == sid), None)
+        if not sub:
+            raise Fail("That folder isn't there any more.")
+        n = 0
+        for root, dirs, files in os.walk(sub['path']):
+            dirs[:] = [x for x in dirs if not x.startswith('.')]
+            for f in sorted(files):
+                if f.startswith('.') or not kind_of(f):
+                    continue
+                p = os.path.join(root, f)
+                place(c.base, p, os.path.islink(p), safe_name(f), sub['look'], sub['paused'], c.seen)
+                n += 1
+        for root, dirs, files in os.walk(sub['path'], topdown=False):
+            try:
+                os.rmdir(root)     # only empty folders; anything else stays
+            except OSError:
+                pass
+    return {'ok': True, 'message': f"{plural(n, 'picture')} moved up, so they show now."}
+
+
+def cmd_fix_current():
+    """The wallpaper of a mode was moved or deleted in Files: use another one there."""
+    with Change() as c:
+        for m in (('dark', 'light') if c.dms['perMode'] else (c.dms['mode'],)):
+            p = c.dms[m]
+            if p and p.startswith(c.base + '/') and not os.path.exists(p):
+                c.touched.add('?missing')
+    fixed = [n for n in c.notes if 'path' in n]
+    if not fixed:
+        return {'ok': False, 'message': (c.notes[0]['error'] if c.notes else 'There are no wallpapers to switch to. Add some first.')}
+    return {'ok': True, 'wallpaper': c.notes, 'message': 'Wallpaper fixed.'}
+
+
+def cmd_fix_folders():
+    base = base_dir()
+    for look in LOOKS:
+        os.makedirs(folder(base, look), exist_ok=True)
+    return {'ok': True, 'message': 'Folders made.'}
+
+
+# ---------------------------------------------------------------- previews (thumbnails, looks)
+class TooBig(Exception):
+    pass
+
+
+def preview(src, kind, box=THUMB_BOX):
+    """A small RGB copy of the picture, and its full size."""
+    from PIL import Image, ImageOps
+    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+    warnings.simplefilter('ignore', Image.DecompressionBombWarning)   # we check the size ourselves
+    if kind == 'video':
+        fd, tmp = tempfile.mkstemp(suffix='.png')
+        os.close(fd)
+        try:
+            subprocess.run(['ffmpegthumbnailer', '-i', src, '-o', tmp, '-s', str(box[0]), '-c', 'png'],
+                           capture_output=True, timeout=60, check=True)
+            im = Image.open(tmp)
+            im.load()
+        finally:
+            os.unlink(tmp)
+        return flatten(im), None
+    try:
+        im = Image.open(src)
+        w, h = im.size
+        if w * h > MAX_PIXELS:
+            raise TooBig((w, h))
+        if im.format == 'JPEG':
+            im.draft('RGB', (box[0] * 2, box[1] * 2))
+        im = ImageOps.exif_transpose(im)
+        if (im.width > im.height) != (w > h) and w != h:
+            w, h = h, w
+        im.thumbnail((box[0] * 2, box[1] * 2))
+    except TooBig:
+        raise
+    except Exception:
+        try:
+            im, (w, h) = pixbuf_preview(src, box)
+        except TooBig:
+            raise
+        except Exception:
+            im, (w, h) = magick_preview(src, box)
+    im.thumbnail(box)
+    return flatten(im), (w, h)
+
+
+def pixbuf_preview(src, box):
+    """Formats Pillow can't read (AVIF, JPEG XL, HEIF, SVG, EXR): GdkPixbuf (glycin)."""
+    import gi
+    gi.require_version('GdkPixbuf', '2.0')
+    from gi.repository import GdkPixbuf
+    from PIL import Image
+    info = GdkPixbuf.Pixbuf.get_file_info(src)
+    if not info or info[0] is None:
+        raise ValueError('unreadable')
+    w, h = info[1], info[2]
+    if w * h > MAX_PIXELS:
+        raise TooBig((w, h))
+    pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(src, box[0] * 2, box[1] * 2, True)
+    mode = 'RGBA' if pb.get_has_alpha() else 'RGB'
+    im = Image.frombytes(mode, (pb.get_width(), pb.get_height()), pb.get_pixels(), 'raw', mode, pb.get_rowstride())
+    return im, (w, h)
+
+
+def magick_preview(src, box):
+    """Last try: ImageMagick (JPEG XL, SVG and more), first frame only, no network."""
+    import io
+    from PIL import Image
+    r = subprocess.run(['magick', 'identify', '-format', '%w %h\n', src + '[0]'],
+                       capture_output=True, text=True, timeout=30)
+    w, h = (int(x) for x in r.stdout.split()[:2])
+    if w * h > MAX_PIXELS:
+        raise TooBig((w, h))
+    r = subprocess.run(['magick', src + '[0]', '-thumbnail', f'{box[0] * 2}x{box[1] * 2}', 'png:-'],
+                       capture_output=True, timeout=60, check=True)
+    im = Image.open(io.BytesIO(r.stdout))
+    im.load()
+    return im, (w, h)
+
+
+def flatten(im):
+    from PIL import Image
+    if im.mode in ('RGBA', 'LA', 'P', 'PA'):
+        im = im.convert('RGBA')
+        bg = Image.new('RGBA', im.size, (128, 128, 128, 255))
+        return Image.alpha_composite(bg, im).convert('RGB')
+    return im.convert('RGB')
+
+
+def colorful(im):
+    px = list(getattr(im, 'get_flattened_data', im.getdata)())
+    rg = [r - g for r, g, _ in px]
+    yb = [0.5 * (r + g) - b for r, g, b in px]
+
+    def mean(v): return sum(v) / len(v)
+
+    def sd(v):
+        m = mean(v)
+        return (sum((x - m) ** 2 for x in v) / len(v)) ** 0.5
+    return (sd(rg) ** 2 + sd(yb) ** 2) ** 0.5 + 0.3 * (mean(rg) ** 2 + mean(yb) ** 2) ** 0.5
+
+
+def guess_look(im):
+    from PIL import ImageStat
+    small = im.resize((96, 60))
+    bright = ImageStat.Stat(small.convert('L')).mean[0] / 255
+    color = colorful(small)
+    if color >= ANY_COLOR and ANY_BRIGHT[0] <= bright <= ANY_BRIGHT[1]:
+        return 'any', bright, color
+    return ('light' if bright >= LIGHT else 'dark'), bright, color
+
+
+def make_thumb(src, kind, dest):
+    """Worker: the thumbnail as JPEG at dest, plus size and guessed look."""
+    try:
+        im, size = preview(src, kind)
+        look, bright, color = guess_look(im)
+        tmp = dest + '.part'
+        im.save(tmp, 'JPEG', quality=82)
+        os.replace(tmp, dest)
+        r = {'ok': True, 'thumb': dest, 'guess': look, 'bright': round(bright, 3), 'color': round(color, 1)}
+        if size:
+            r['w'], r['h'] = size
+        return r
+    except TooBig as e:
+        return {'ok': False, 'error': 'too-big', 'w': e.args[0][0], 'h': e.args[0][1]}
+    except Exception as e:   # noqa: BLE001 - any decoder error means "can't read it here"
+        return {'ok': False, 'error': 'unreadable', 'detail': str(e)[:200]}
+
+
+def pool():
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing
+    n = max(1, min(4, (os.cpu_count() or 2) // 2))
+    # fork: the workers need nothing from this process but the function (no GTK loaded here)
+    return ProcessPoolExecutor(max_workers=n, mp_context=multiprocessing.get_context('fork'))
+
+
+def cmd_thumbs():
+    """Missing thumbnails, newest first in the window's order; a line per picture."""
+    from concurrent.futures import as_completed
+    base = base_dir()
+    lib = scan(base)
+    os.makedirs(THUMBS, mode=0o700, exist_ok=True)
+    info = read_json(INFO, {}) or {}
+    keep, todo = set(), []
+    for p in lib['pics']:
+        k = thumb_key(p['real'], p['size'], p['mtime'])
+        keep.add(k)
+        dest = os.path.join(THUMBS, k + '.jpg')
+        if not os.path.exists(dest) and info.get(k, {}).get('error') != 'too-big':
+            todo.append((p, k, dest))
+    out({'todo': len(todo)})
+    if todo:
+        with pool() as ex:
+            futs = {ex.submit(make_thumb, p['real'], p['kind'], dest): (p, k) for p, k, dest in todo}
+            for f in as_completed(futs):
+                p, k = futs[f]
+                r = f.result()
+                info[k] = {x: r[x] for x in ('w', 'h', 'guess', 'error') if x in r}
+                out({'id': p['id'], **{x: r.get(x) for x in ('thumb', 'w', 'h', 'error')}})
+    # Old thumbnails (pictures gone or changed) go; previews for adding stay a day
+    now = time.time()
+    try:
+        for n in os.listdir(THUMBS):
+            k = n.split('.')[0]
+            path = os.path.join(THUMBS, n)
+            if k in keep or (k.startswith('add-') and now - os.path.getmtime(path) < 86400):
+                continue
+            os.unlink(path)
+            info.pop(k, None)
+    except OSError:
+        pass
+    info = {k: v for k, v in info.items() if k in keep or k.startswith('add-')}
+    write_atomic(INFO, json.dumps(info), 0o600)
+    out({'done': True})
+
+
+# ---------------------------------------------------------------- adding
+def incoming_kind(name):
+    e = ext_of(name)
+    if e in IMAGE_EXT:
+        return 'image', ''
+    if e in VIDEO_EXT:
+        return 'video', ''
+    if e in RENAME_EXT:
+        return 'image', RENAME_EXT[e]
+    if e in CONVERT_EXT:
+        return 'image', 'convert'
+    return '', ''
+
+
+NOT_PICTURE = {'pdf': 'PDF files can’t be wallpapers.', 'zip': 'Unzip it first, then add the pictures.',
+               'psd': 'Photoshop files can’t be wallpapers. Export a PNG or JPEG first.',
+               'raw': 'Camera RAW files can’t be wallpapers. Export a JPEG first.',
+               'cr2': 'Camera RAW files can’t be wallpapers. Export a JPEG first.',
+               'nef': 'Camera RAW files can’t be wallpapers. Export a JPEG first.',
+               'dng': 'Camera RAW files can’t be wallpapers. Export a JPEG first.'}
+
+
+def expand(paths):
+    """Files as given; folders: the pictures in them (and their subfolders)."""
+    files, skipped = [], 0
+    for p in paths:
+        p = urllib.parse.unquote(p[7:]) if p.startswith('file://') else p
+        p = os.path.abspath(os.path.expanduser(p))
+        if os.path.isdir(p):
+            for root, dirs, fs in os.walk(p):
+                dirs[:] = sorted(d for d in dirs if not d.startswith('.'))
+                for f in sorted(fs):
+                    if f.startswith('.'):
+                        continue
+                    if incoming_kind(f)[0]:
+                        if len(files) < MAX_FOLDER_FILES:
+                            files.append((os.path.join(root, f), True))
+                        else:
+                            skipped += 1
+                    else:
+                        skipped += 1
+        else:
+            files.append((p, False))
+    return files, skipped
+
+
+def target_name(src, conv):
+    name = safe_name(os.path.basename(src))
+    stem = name.rsplit('.', 1)[0]
+    if conv in ('jpg', 'png'):
+        return stem + '.' + conv
+    return name
+
+
+def cmd_analyze(paths):
+    """A line per picture: can it be added, its guessed look, and duplicates."""
+    from concurrent.futures import as_completed
+    base = base_dir()
+    lib = scan(base)
+    breal = os.path.realpath(base) + os.sep
+    files, skipped = expand(paths)
+    bysize = {}
+    for p in lib['pics']:
+        bysize.setdefault(p['size'], []).append(p)
+    os.makedirs(THUMBS, mode=0o700, exist_ok=True)
+    out({'count': len(files), 'skipped': skipped})
+    seen_batch = {}
+    jobs = []
+    for src, from_folder in files:
+        name = os.path.basename(src)
+        item = {'src': src, 'name': name, 'ok': False}
+        kind, conv = incoming_kind(name)
+        try:
+            st = os.stat(src)
+        except OSError:
+            item['reason'] = 'It isn’t there any more.'
+            out(item)
+            continue
+        if not kind:
+            item['reason'] = NOT_PICTURE.get(ext_of(name), 'Not a picture.')
+            out(item)
+            continue
+        if not os.access(src, os.R_OK):
+            item['reason'] = 'You don’t have permission to read it.'
+            out(item)
+            continue
+        if st.st_size == 0:
+            item['reason'] = 'The file is empty.'
+            out(item)
+            continue
+        item.update(kind=kind, size=st.st_size, name=target_name(src, 'jpg' if conv == 'convert' else conv))
+        if conv:
+            item['convert'] = conv
+        real = os.path.realpath(src)
+        if real.startswith(breal) and os.path.dirname(real) + os.sep != breal:
+            here = find_pic(lib, src) or find_pic(lib, real)
+            item['reason'] = 'Already in your wallpapers.'
+            item['dup'] = here['id'] if here else ''
+            out(item)
+            continue
+        dup = None
+        for p in bysize.get(st.st_size, []):
+            if full_hash(p['real']) and full_hash(p['real']) == full_hash(real):
+                dup = p
+                break
+        if dup:
+            item['reason'] = f"Already in your wallpapers as {dup['name']}."
+            item['dup'] = dup['id']
+            out(item)
+            continue
+        key = (st.st_size, quick_hash(real))
+        twin = next((o for o in seen_batch.get(key, []) if full_hash(o) == full_hash(real)), None)
+        if twin:
+            item['reason'] = f"The same picture as {os.path.basename(twin)}, above."
+            out(item)
+            continue
+        seen_batch.setdefault(key, []).append(real)
+        free = free_name([os.path.join(base, f) for f in FOLDER.values()], item['name'])
+        if free != item['name']:
+            item['saveAs'] = free
+        k = 'add-' + thumb_key(real, st.st_size, st.st_mtime_ns)
+        jobs.append((item, os.path.join(THUMBS, k + '.jpg')))
+    if jobs:
+        with pool() as ex:
+            futs = {ex.submit(make_thumb, it['src'], it['kind'], dest): it for it, dest in jobs}
+            for f in as_completed(futs):
+                it = futs[f]
+                r = f.result()
+                if r['ok']:
+                    it.update(ok=True, thumb=r['thumb'], guess=r['guess'])
+                    if 'w' in r:
+                        it.update(w=r['w'], h=r['h'], big=r['w'] * r['h'] > BIG_PIXELS)
+                elif r['error'] == 'too-big':
+                    it['reason'] = f"Too big ({r['w']} × {r['h']}). Shrink it below 16K first."
+                elif it['kind'] == 'image' and ext_of(it['src']) in IMAGE_EXT:
+                    # Pillow and GdkPixbuf can't read it, but Qt (what DMS uses) may: add it,
+                    # with no thumbnail and no guess; the window shows the file itself
+                    it.update(ok=True, thumb='', guess='', unsure=True)
+                elif it['kind'] == 'video':
+                    it.update(ok=True, thumb='', guess='')
+                else:
+                    it['reason'] = ('This iPhone photo (HEIC) can’t be read here. Save it as JPEG first.'
+                                    if ext_of(it['src']) in ('heic', 'hif') else 'It can’t be read. Is it damaged?')
+                out(it)
+    out({'done': True})
+
+
+def convert_to(src, dest_part):
+    """HEIC or TIFF: decoded once, saved as JPEG (or PNG when it has transparency)."""
+    from PIL import Image, ImageOps
+    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+    warnings.simplefilter('ignore', Image.DecompressionBombWarning)   # we check the size ourselves
+    try:
+        im = Image.open(src)
+        im = ImageOps.exif_transpose(im)
+        im.load()
+    except Exception:
+        import gi
+        gi.require_version('GdkPixbuf', '2.0')
+        from gi.repository import GdkPixbuf
+        pb = GdkPixbuf.Pixbuf.new_from_file(src)
+        mode = 'RGBA' if pb.get_has_alpha() else 'RGB'
+        im = Image.frombytes(mode, (pb.get_width(), pb.get_height()), pb.get_pixels(), 'raw', mode, pb.get_rowstride())
+    alpha = im.mode in ('RGBA', 'LA', 'PA') or (im.mode == 'P' and 'transparency' in im.info)
+    if alpha:
+        im.convert('RGBA').save(dest_part, 'PNG')
+        return 'png'
+    im.convert('RGB').save(dest_part, 'JPEG', quality=92)
+    return 'jpg'
+
+
+def cmd_add(req, builtin=False):
+    items = req.get('items') or []
+    top_group = (req.get('group') or '').strip()
+    added, failed = [], []
+    with Change(need_dms=False) as c:
+        for look in LOOKS:
+            os.makedirs(folder(c.base, look), exist_ok=True)
+        def group(name):
+            if not name:
+                return None
+            found = find_group(c.data, name)
+            if not found:
+                found = {'name': clean_group(name, c.data), 'paused': False}
+                c.data['groups'].append(found)
+            return found
+        g = group(top_group)
+        loose_dir = os.path.realpath(c.base)
+        for it in items:
+            src, look = it.get('src', ''), it.get('look', '')
+            if look not in LOOKS:
+                failed.append({'src': src, 'reason': 'Pick Dark, Light or Both first.'})
+                continue
+            if not os.path.isfile(src):
+                failed.append({'src': src, 'reason': 'It isn’t there any more.'})
+                continue
+            grp = group(it['group'].strip()) if (it.get('group') or '').strip() else g
+            paused = bool(grp and grp['paused'])
+            # A picture lying loose in Wallpapers/ itself (never shown): moved, not copied
+            loose = os.path.dirname(os.path.realpath(src)) == loose_dir and not os.path.islink(src)
+            kind, conv = incoming_kind(os.path.basename(src))
+            name = target_name(src, 'jpg' if conv == 'convert' else conv)
+            dest = folder(c.base, look, paused)
+            os.makedirs(dest, exist_ok=True)
+            dirs = [dest] + ([os.path.join(c.base, 'Dark'), os.path.join(c.base, 'Light')] if look == 'any' and not paused else [])
+            part = os.path.join(dest, '.adding-' + str(os.getpid()) + '.part')
+            try:
+                if conv == 'convert':
+                    ext = convert_to(src, part)
+                    name = name.rsplit('.', 1)[0] + '.' + ext
+                elif loose:
+                    os.rename(src, part)
+                else:
+                    shutil.copyfile(src, part)
+                os.chmod(part, 0o644)
+                name = free_name(dirs, name)
+                os.rename(part, os.path.join(dest, name))
+            except OSError as e:
+                try:
+                    os.unlink(part)
+                except OSError:
+                    pass
+                if e.errno == errno.ENOSPC:
+                    failed.append({'src': src, 'reason': 'The disk is full.'})
+                    break
+                failed.append({'src': src, 'reason': e.strerror or 'It couldn’t be copied.'})
+                continue
+            except Exception:   # noqa: BLE001 - a decoder failed on convert
+                try:
+                    os.unlink(part)
+                except OSError:
+                    pass
+                failed.append({'src': src, 'reason': 'It can’t be read. Is it damaged?'})
+                continue
+            if look == 'any' and not paused:
+                link_any(c.base, name, c.seen)
+            if grp:
+                set_group(c.data, name, grp['name'], os.path.join(dest, name))
+            added.append({'src': src, 'id': rel_id(look, paused, name), 'name': name,
+                          'renamed': name != os.path.basename(src)})
+    msg = f"{plural(len(added), 'picture')} added." if added else 'Nothing was added.'
+    if failed:
+        msg += f" {plural(len(failed), 'picture')} couldn’t be added: {failed[0]['reason']}"
+    return {'ok': not failed, 'added': added, 'failed': failed, 'message': msg}
+
+
+def cmd_add_builtin():
+    items = []
+    for look in ('dark', 'light'):
+        d = os.path.join(BUILTIN, look)
+        try:
+            for n in sorted(os.listdir(d)):
+                if kind_of(n) == 'image':
+                    items.append({'src': os.path.join(d, n), 'look': look})
+        except OSError:
+            pass
+    if not items:
+        raise Fail("Oni Blue's own wallpapers aren't on this computer.")
+    # Skip the ones already here (same content)
+    lib = scan(base_dir())
+    have = {(p['size'], full_hash(p['real'])) for p in lib['pics']}
+    items = [i for i in items if (os.path.getsize(i['src']), full_hash(i['src'])) not in have]
+    if not items:
+        return {'ok': True, 'message': "Oni Blue's own wallpapers are all here already."}
+    return cmd_add({'items': items, 'group': 'Oni Blue'})
+
+
+# ---------------------------------------------------------------- reading
+def plural(n, word):
+    return f'{n} {word}' + ('' if n == 1 else 's')
+
+
+def cmd_list():
+    base = base_dir()
+    lib = scan(base)
+    data, gok = load_groups(base)
+    attach_groups(lib, data)
+    dms = dms_state()
+    info = read_json(INFO, {}) or {}
+    pics = []
+    cur = {}
+    for m in ('dark', 'light'):
+        p = find_pic(lib, dms[m])
+        cur[m] = p['id'] if p else ''
+    for p in lib['pics']:
+        k = thumb_key(p['real'], p['size'], p['mtime'])
+        t = os.path.join(THUMBS, k + '.jpg')
+        i = info.get(k, {})
+        pics.append({'id': p['id'], 'name': p['name'], 'look': p['look'], 'paused': p['paused'],
+                     'kind': p['kind'], 'size': p['size'], 'mtime': p['mtime'] // 1_000_000_000,
+                     'path': p['path'], 'link': p['link'], 'group': p['group'],
+                     'shows': p['shows'], 'clash': p['clash'], 'missing': p['missing'],
+                     'thumb': t if os.path.exists(t) else '', 'w': i.get('w', 0), 'h': i.get('h', 0),
+                     'thumbError': i.get('error', ''),
+                     'current': {m: cur[m] == p['id'] for m in ('dark', 'light')}})
+    groups = []
+    for g in data['groups']:
+        cnt = sum(1 for p in lib['pics'] if p['group'].casefold() == g['name'].casefold())
+        groups.append({'name': g['name'], 'paused': g['paused'], 'count': cnt})
+    problems = []
+    if lib['exists'] and not os.access(base, os.W_OK):
+        problems.append({'kind': 'readonly', 'text': "The Wallpapers folder is read-only, so nothing here can change."})
+    for f in lib['unreadable']:
+        problems.append({'kind': 'unreadable', 'text': f"The {f} folder can't be read."})
+    if lib['broken']:
+        problems.append({'kind': 'broken', 'count': len(lib['broken']),
+                         'text': (f"{plural(len(lib['broken']), 'link')} in the folders point to pictures that are gone." if len(lib['broken']) > 1
+                                  else "A link in the folders points to a picture that's gone.")})
+    if lib['subdirs'] and not dms['recursive']:
+        for s in [s for s in lib['subdirs'] if not s['paused']]:
+            problems.append({'kind': 'subdir', 'id': s['id'], 'count': s['count'],
+                             'text': f"{plural(s['count'], 'picture')} in the folder {s['id']} never " + ('shows' if s['count'] == 1 else 'show')
+                                     + ": DMS reads only the top of each folder."})
+    for p in lib['pics']:
+        if p['clash']:
+            problems.append({'kind': 'clash', 'id': p['id'],
+                             'text': f"{p['name']} (Both) doesn't show in {p['clash']} mode: another picture there has the same name."})
+    if lib['loose']:
+        problems.append({'kind': 'loose', 'count': len(lib['loose']), 'paths': lib['loose'][:MAX_FOLDER_FILES],
+                         'text': (f"{plural(len(lib['loose']), 'picture')} sit loose in the Wallpapers folder, so they never show. Sort them into a look."
+                                  if len(lib['loose']) > 1 else "A picture sits loose in the Wallpapers folder, so it never shows. Sort it into a look.")})
+    if lib['others']:
+        problems.append({'kind': 'others', 'count': len(lib['others']),
+                         'text': (f"{plural(len(lib['others']), 'file')} in the folders aren't pictures. They're never used."
+                                  if len(lib['others']) > 1 else "A file in the folders isn't a picture. It's never used.")})
+    for m in ('dark', 'light'):
+        if dms[m] and dms[m].startswith(base + '/') and not os.path.exists(dms[m]):
+            problems.append({'kind': 'current-missing', 'mode': m,
+                             'text': f"The {m} mode wallpaper was moved or deleted outside this app."})
+    cyc, now = dms.get('cyclingFolder', ''), dms['now']
+    if (cyc and now.startswith(cyc + '/') and dms['cycling']
+            and cyc != os.path.join(base, FOLDER[dms['mode']])
+            and (cyc == base or cyc.startswith(base + '/') or base.startswith(cyc + '/'))):
+        rel = 'Wallpapers' + cyc[len(base):] if cyc.startswith(base) else cyc.replace(HOME + '/', '~/', 1)
+        problems.append({'kind': 'dms-folder', 'folder': cyc,
+                         'text': f"DMS takes turns through {rel} (its cycling folder), not the {FOLDER[dms['mode']]} folder, so the looks here don't decide what shows. Change it in DMS Settings → Wallpaper."})
+    if not gok:
+        problems.append({'kind': 'groups', 'text': "The groups file can't be read. Your next change starts a new one and keeps the old one as .groups.json.bad."})
+    wish = read_json(NEXT, {}) or {}
+    pending = {}
+    if isinstance(wish, dict):
+        for m, path in wish.items():
+            p = find_pic(lib, path) if m in ('dark', 'light') and isinstance(path, str) else None
+            if p:
+                pending[m] = p['id']
+    builtin = os.path.isdir(BUILTIN)
+    return {'base': base, 'exists': lib['exists'], 'writable': (not lib['exists']) or os.access(base, os.W_OK),
+            'pictures': pics, 'groups': groups, 'groupsOk': gok, 'dms': dms, 'current': cur,
+            'currentPaths': {m: dms[m] for m in ('dark', 'light')}, 'pending': pending,
+            'problems': problems, 'builtin': builtin, 'missing': lib['missing']}
+
+
+def cmd_apply_pending():
+    """Run by oni-wallpaper-next.path when DMS saves its session (a mode switch, say).
+    Under the app's lock, and the wish file is updated before DMS is asked: asking makes
+    DMS save its session again, and that second run must find nothing left to do."""
+    with Lock():
+        wish = read_json(NEXT, None)
+        if not isinstance(wish, dict):
+            try:
+                os.unlink(NEXT)
+            except OSError:
+                pass
+            return {'ok': True}
+        dms = dms_state()
+        if not dms['running']:
+            return {'ok': True}
+        was = wish.pop('was', None)
+        was = was if isinstance(was, dict) else {}
+        m = dms['mode']
+        path = wish.pop(m, None)
+        before = was.pop(m, '')
+        ask = None
+        if isinstance(before, str) and before and dms['now'] != before:
+            pass   # another one was picked in DMS since: DMS's choice wins, never fight it
+        elif path == NEXT_PICK:
+            if dms['now'] and not os.path.exists(dms['now']):
+                ask = ('wallpaper', 'next')     # DMS picks from that mode's folder
+        elif isinstance(path, str) and os.path.exists(path) and dms['now'] != path:
+            ask = ('wallpaper', 'set', path)
+        wish = {k: v for k, v in wish.items()
+                if k in ('dark', 'light') and isinstance(v, str) and (v == NEXT_PICK or os.path.exists(v))}
+        was = {k: v for k, v in was.items() if k in wish and isinstance(v, str)}
+        if was:
+            wish['was'] = was
+        if wish:
+            write_atomic(NEXT, json.dumps(wish, indent=1) + '\n')
+        else:
+            try:
+                os.unlink(NEXT)
+            except OSError:
+                pass
+        applied = bool(ask) and dms_ipc(*ask)[0]
+    return {'ok': True, 'applied': applied}
+
+
+def cmd_pick(want_folder):
+    """The desktop's file dialog (the portal: Dux Files or GTK). Prints the paths."""
+    import gi
+    gi.require_version('Gio', '2.0')
+    from gi.repository import Gio, GLib
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+    token = 'oniwallpapers%d' % os.getpid()
+    sender = bus.get_unique_name()[1:].replace('.', '_')
+    handle = f'/org/freedesktop/portal/desktop/request/{sender}/{token}'
+    res = {'uris': [], 'code': 2}
+    loop = GLib.MainLoop()
+
+    def done(conn, snd, path, iface, sig, params, *a):
+        code, results = params.unpack()
+        res['code'] = code
+        res['uris'] = list(results.get('uris', []))
+        loop.quit()
+    bus.signal_subscribe('org.freedesktop.portal.Desktop', 'org.freedesktop.portal.Request', 'Response',
+                         handle, None, Gio.DBusSignalFlags.NONE, done)
+    filters = [('Pictures', [(1, 'image/*')]), ('Pictures and videos', [(1, 'image/*'), (1, 'video/*')])]
+    opts = {'handle_token': GLib.Variant('s', token),
+            'modal': GLib.Variant('b', True),
+            'multiple': GLib.Variant('b', not want_folder),
+            'directory': GLib.Variant('b', want_folder),
+            'current_folder': GLib.Variant('ay', (pictures_dir() + '\0').encode())}
+    if not want_folder:
+        opts['filters'] = GLib.Variant('a(sa(us))', filters)
+    title = 'Choose a folder of wallpapers' if want_folder else 'Choose wallpapers to add'
+    try:
+        bus.call_sync('org.freedesktop.portal.Desktop', '/org/freedesktop/portal/desktop',
+                      'org.freedesktop.portal.FileChooser', 'OpenFile',
+                      GLib.Variant('(ssa{sv})', ('', title, opts)), GLib.VariantType('(o)'),
+                      Gio.DBusCallFlags.NONE, -1, None)
+    except GLib.Error as e:
+        raise Fail("The file dialog didn't open. Drag pictures from Files onto this window instead.") from e
+    loop.run()
+    paths = [urllib.parse.unquote(u[7:]) for u in res['uris'] if u.startswith('file://')]
+    return {'ok': True, 'paths': paths, 'cancelled': res['code'] != 0}
+
+
+def cmd_show(pid):
+    base = base_dir()
+    target = base
+    if pid:
+        lib = scan(base)
+        p = lib['byid'].get(pid)
+        if p:
+            target = p['path']
+        elif os.path.isdir(os.path.join(base, pid)):
+            target = os.path.join(base, pid)
+    if not os.path.isdir(base):
+        os.makedirs(base, exist_ok=True)
+    if os.path.isfile(target) or os.path.islink(target):
+        uri = 'file://' + urllib.parse.quote(target)
+        try:
+            r = subprocess.run(['gdbus', 'call', '--session', '--dest', 'org.freedesktop.FileManager1',
+                                '--object-path', '/org/freedesktop/FileManager1',
+                                '--method', 'org.freedesktop.FileManager1.ShowItems', f"['{uri}']", ''],
+                               capture_output=True, timeout=4)
+            if r.returncode == 0:
+                return {'ok': True}
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        target = os.path.dirname(target)
+    cmd = [LAUNCH, 'xdg-open', target] if os.access(LAUNCH, os.X_OK) else ['xdg-open', target]
+    subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    return {'ok': True}
+
+
+def raise_window():
+    """Hyprland: bring the open Wallpapers window to the front (by title and Quickshell's class)."""
+    try:
+        r = subprocess.run(['hyprctl', 'clients', '-j'], capture_output=True, text=True, timeout=3)
+        for c in json.loads(r.stdout or '[]'):
+            if c.get('title') == 'Wallpapers' and 'quickshell' in (c.get('class') or '').lower():
+                subprocess.run(['hyprctl', 'dispatch', 'focuswindow', 'address:' + c['address']],
+                               capture_output=True, timeout=3)
+                return
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        pass
+
+
+def open_window(files):
+    # Open already? It takes the files, and comes to the front (one window at a time)
+    try:
+        r = subprocess.run(['qs', 'ipc', '-p', QML, 'call', 'wallpapers', 'open',
+                            json.dumps([os.path.abspath(f) for f in files])],
+                           capture_output=True, text=True, timeout=4)
+        if r.returncode == 0:
+            raise_window()
+            return
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    env = dict(os.environ)
+    if files:
+        env['ONI_WALLPAPERS_ADD'] = json.dumps([os.path.abspath(f) for f in files])
+    env['ONI_WALLPAPERS_CMD'] = os.path.abspath(__file__)
+    os.execvpe('qs', ['qs', '-n', '-p', QML], env)
+
+
+def main(argv):
+    if not argv or (argv[0] not in COMMANDS and not argv[0].startswith('-')):
+        open_window(argv)
+        return
+    cmd, args = argv[0], argv[1:]
+    try:
+        r = COMMANDS[cmd](args) if cmd in COMMANDS else None
+        if r is None and cmd not in COMMANDS:
+            print(__doc__)
+            sys.exit(2)
+    except Fail as e:
+        r = {'ok': False, 'message': str(e)}
+    except PermissionError as e:
+        r = {'ok': False, 'message': f"No permission to change {e.filename or 'a file'}."}
+    except OSError as e:
+        r = {'ok': False, 'message': ('The disk is full.' if e.errno == errno.ENOSPC
+                                      else f"Something went wrong: {e.strerror or e}" + (f' ({e.filename})' if e.filename else ''))}
+    if r is not None:
+        out(r)
+
+
+def need(args, n, usage):
+    if len(args) < n:
+        raise Fail('Usage: wallpapers ' + usage)
+    return args
+
+
+def json_input(args):
+    """JSON from a file named in args (the window writes one), else from stdin."""
+    try:
+        if args and args[0] != '-':
+            with open(args[0], encoding='utf-8') as f:
+                return json.load(f)
+        return json.load(sys.stdin)
+    except (OSError, ValueError) as e:
+        raise Fail('Bad input.') from e
+
+
+COMMANDS = {
+    'list': lambda a: cmd_list(),
+    'thumbs': lambda a: cmd_thumbs(),
+    'analyze': lambda a: cmd_analyze(a),
+    'pick': lambda a: cmd_pick('--folder' in a),
+    'add': lambda a: cmd_add(json_input(a)),
+    'add-builtin': lambda a: cmd_add_builtin(),
+    'look': lambda a: cmd_look(need(a, 2, 'look LOOK ID...')[0], a[1:]),
+    'pause': lambda a: cmd_pause(need(a, 1, 'pause ID...'), True),
+    'resume': lambda a: cmd_pause(need(a, 1, 'resume ID...'), False),
+    'group-set': lambda a: cmd_group_set(need(a, 2, 'group-set NAME ID...')[0], a[1:]),
+    'group-new': lambda a: cmd_group_new(need(a, 1, 'group-new NAME')[0]),
+    'group-rename': lambda a: cmd_group_rename(*need(a, 2, 'group-rename OLD NEW')[:2]),
+    'group-delete': lambda a: cmd_group_delete(need(a, 1, 'group-delete NAME')[0]),
+    'group-pause': lambda a: cmd_group_pause(need(a, 2, 'group-pause NAME on|off')[0], a[1] == 'on'),
+    'use': lambda a: cmd_use(need(a, 2, 'use now|dark|light ID')[0], a[1], '--make-fit' in a[2:]),
+    'trash': lambda a: cmd_trash(need(a, 1, 'trash ID...')),
+    'restore': lambda a: cmd_restore(json_input(a)),
+    'cleanup': lambda a: cmd_cleanup(),
+    'flatten': lambda a: cmd_flatten(need(a, 1, 'flatten ID')[0]),
+    'fix-folders': lambda a: cmd_fix_folders(),
+    'fix-current': lambda a: cmd_fix_current(),
+    'show': lambda a: cmd_show(a[0] if a else ''),
+    'apply-pending': lambda a: cmd_apply_pending(),
+}
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

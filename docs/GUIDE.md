@@ -2,6 +2,8 @@
 
 A short guide for people coming from Windows, a Mac or another Linux. It explains what
 the pieces are, what works differently, and where to find things.
+It opens by itself the first time you log in. Open it again any time: **Welcome to Oni
+Blue** in the launcher.
 
 **In 30 seconds:**
 
@@ -56,11 +58,29 @@ default. You can set any app to **On** or **Off** instead in **DMS Settings → 
 DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change
 the wallpaper (`Super+W`, or `Super+Shift+W` for a random next one) and the whole desktop
 follows. Light and dark mode each have their own wallpapers, the colorful ones in
-Pictures → Wallpapers → Any show in both, and the wallpaper changes every 15 minutes. Windows start solid. To see
-through them, set **Window opacity** in DMS Settings → Hyprland; **Background blur** in
+Pictures → Wallpapers → Any show in both, and the wallpaper changes every 15 minutes. Windows start see-through,
+at 87%. Change how much in **Window opacity** in DMS Settings → Hyprland; **Background blur** in
 Theme → Surfaces frosts what shows through. The **Window transparency** button in the top
 bar switches between solid and your setting, and the sun and moon button next to the
 weather switches light and dark.
+
+### Your wallpapers
+
+Open **Wallpapers** from the launcher to add and sort your own pictures.
+
+- **Add pictures** (or **Add a folder**), or drag pictures from Files onto the window.
+  They're copied into Pictures → Wallpapers; the originals stay where they are. Each
+  one gets a suggested look. Check it and press Add.
+- Every picture is **Dark**, **Light** or **Both**. Dark mode takes turns through the
+  Dark and Both ones, light mode through the Light and Both ones. Select pictures and
+  press D, L or A to change them, many at once.
+- **Groups** are yours: Anime, Nature, Family. Select pictures, press G, pick a group.
+  **Pause** a group (or one picture, P) to keep it without seeing it as a wallpaper.
+- **Use now** (or double-click) sets it right away. Right-click → "Use in light mode"
+  sets it for the other mode; you see it next time you switch.
+- **Delete** moves pictures to the Trash. Undo brings them back.
+- How often it changes, and in which order, is in DMS Settings → Wallpaper. The app
+  links there.
 
 ### Desktops (workspaces)
 

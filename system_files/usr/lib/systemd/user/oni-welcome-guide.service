@@ -1,0 +1,23 @@
+# A new account's first desktop login: open the welcome guide, once. /etc/skel gives
+# every new account the marker file, and this removes it before the guide opens, so the
+# guide never opens by itself again. Accounts made before an update have no marker and
+# never get it. Hyprland session only; never on the live USB (the installer runs there).
+[Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
+Description=Open the welcome guide (first login)
+After=graphical-session.target dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+ConditionPathExists=%h/.local/state/oni-blue/welcome-guide-pending
+ConditionPathExists=!/usr/libexec/oni-blue/oni-install
+
+[Service]
+Type=oneshot
+# DMS is ready (After=dms.service); give the start-up screen time to fade
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/rm -f %h/.local/state/oni-blue/welcome-guide-pending
+# Its own app unit, so the window outlives this job
+ExecStart=/usr/libexec/oni-blue/launch /usr/libexec/oni-blue/welcome
+
+[Install]
+WantedBy=graphical-session.target

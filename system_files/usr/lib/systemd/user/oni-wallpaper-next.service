@@ -1,0 +1,11 @@
+[Unit]
+ConditionGroup=!gdm
+# Only when the Wallpapers app saved a choice for the other mode
+ConditionPathExists=%S/oni-blue/wallpaper-next.json
+Description=Use the wallpaper picked for this mode in the Wallpapers app
+# DMS saves its session often: never hit systemd's start limit
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/wallpapers apply-pending

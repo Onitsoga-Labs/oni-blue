@@ -113,8 +113,10 @@ sort -u -o /usr/share/oni-blue/preload.list /usr/share/oni-blue/preload.list
 # modes. finish copies dark ones to Pictures/Wallpapers/Dark, light ones to Light, and
 # any ones to Any with a link in Dark and in Light; DMS rotates through the folder of
 # the current mode, and its picker shows that folder, so each mode sees its own and Any.
+# The owner's sorting wins over these guesses: wallpapers/groups.json (see
+# docs/MAINTAINING.md -> Installer wallpapers).
 python3 - <<'PY'
-import json, os, glob
+import json, os, glob, sys
 from PIL import Image, ImageStat
 W = "/usr/share/oni-blue/wallpapers"
 os.makedirs(W + "/thumbs", exist_ok=True)
@@ -126,7 +128,8 @@ LIGHT = 0.30   # average brightness (0 black, 1 white) from which a picture coun
 ANY_COLOR, ANY_BRIGHT = 65, (0.22, 0.58)
 
 def colorful(im):
-    px = list(im.getdata())
+    # get_flattened_data replaces getdata (deprecated; gone in Pillow 14)
+    px = list(getattr(im, "get_flattened_data", im.getdata)())
     rg = [r - g for r, g, _ in px]
     yb = [0.5 * (r + g) - b for r, g, b in px]
     def mean(v): return sum(v) / len(v)
@@ -162,17 +165,33 @@ for dark in sorted(glob.glob(own + "/dark/*.png")):
     if os.path.isfile(light):
         out.append(entry(light, "Oni Blue", "light", always=True))
 order = list(STYLES.values())
+# groups.json: {"file.webp": {"tone": "dark" | "light" | "any", "style": "Name"}}, either key
+# optional; keys starting with "_" are notes. A name that isn't in inspired/ fails the
+# build, so a renamed or removed picture can't leave a stale line behind.
+groups = {}
+if os.path.isfile(W + "/groups.json"):
+    with open(W + "/groups.json") as f:
+        groups = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+names = {os.path.basename(p) for p in glob.glob(W + "/inspired/*")}
+if sorted(set(groups) - names):
+    sys.exit(f"FAIL: groups.json names pictures that aren't in inspired/: {sorted(set(groups) - names)}")
+bad = [k for k, v in groups.items() if v.get("tone") not in (None, "dark", "light", "any")
+       or not isinstance(v.get("style", ""), str)]
+if bad:
+    sys.exit(f"FAIL: groups.json has a tone that isn't dark, light or any, or a bad style: {bad}")
 inspired = []
 for path in sorted(glob.glob(W + "/inspired/*")):
     name = os.path.basename(path)
     two, one = "-".join(name.split("-")[:2]), name.split("-")[0]
     style = STYLES.get(two) or STYLES.get(one) or one.capitalize()
-    inspired.append(entry(path, style))
+    g = groups.get(name, {})
+    inspired.append(entry(path, g.get("style") or style, g.get("tone")))
 inspired.sort(key=lambda e: (order.index(e["style"]) if e["style"] in order else len(order), e["style"], e["id"]))
 out += inspired
 with open(W + "/index.json", "w") as f:
     json.dump(out, f, indent=1)
-print(len(out), "wallpapers:", *[f'{sum(e["tone"] == t for e in out)} {t}' for t in ("dark", "light", "any")])
+print(len(out), "wallpapers:", *[f'{sum(e["tone"] == t for e in out)} {t}' for t in ("dark", "light", "any")],
+      f"({len(groups)} sorted by hand)")
 PY
 jq -e 'length >= 14 and all(.[]; (.thumb | test("^/")) and .bytes > 0)' /usr/share/oni-blue/wallpapers/index.json >/dev/null
 jq -e '[.[] | select(.always)] | length >= 2 and any(.[]; .tone == "dark") and any(.[]; .tone == "light")' \

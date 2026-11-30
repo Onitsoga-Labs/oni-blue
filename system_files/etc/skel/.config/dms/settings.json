@@ -130,7 +130,7 @@
   "hyprlandTilingLayout": "dwindle",
   "hyprlandDwindlePreserveSplit": true,
   "hyprlandDwindleSmartSplit": false,
-  "hyprlandDwindleForceSplit": 2,
+  "hyprlandDwindleForceSplit": 0,
   "keyboardNumlock": true,
   "hyprlandBorderGrabArea": 24,
   "soundLogin": true,
@@ -170,7 +170,12 @@
         },
         {
           "id": "focusedWindow",
-          "enabled": true
+          "enabled": true,
+          "overflowMode": "section",
+          "background": true,
+          "focusedWindowCompactMode": false,
+          "focusedWindowShowIcon": true,
+          "focusedWindowSize": 1
         }
       ],
       "centerWidgets": [
@@ -207,10 +212,6 @@
         {
           "id": "windowTransparency",
           "enabled": true
-        },
-        {
-          "id": "colorPicker",
-          "enabled": false
         },
         {
           "id": "oniColorPicker",
@@ -272,13 +273,13 @@
         }
       ],
       "spacing": 4,
-      "innerPadding": 4,
+      "innerPadding": 5,
       "barInsetPadding": -1,
       "bottomGap": 0,
-      "transparency": 0.35,
+      "transparency": 0.4,
       "widgetTransparency": 1,
       "squareCorners": false,
-      "noBackground": false,
+      "noBackground": true,
       "maximizeWidgetIcons": true,
       "maximizeWidgetText": true,
       "widgetPadding": 8,
@@ -294,7 +295,7 @@
       "widgetOutlineOpacity": 0.36,
       "widgetOutlineThickness": 2,
       "fontScale": 1,
-      "iconScale": 1,
+      "iconScale": 1.1,
       "autoHide": false,
       "autoHideStrict": false,
       "autoHideDelay": 250,
@@ -314,11 +315,12 @@
       "shadowCustomColor": "#000000",
       "clickThrough": false,
       "hoverPopouts": true,
-      "hoverPopoutDelay": 410,
+      "hoverPopoutDelay": 244,
       "attachToScreenEdge": false,
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": true,
-      "widgetStyle": "pills"
+      "widgetStyle": "pills",
+      "surfaceColor": "primaryContainer"
     }
   ],
   "builtInPluginSettings": {
@@ -327,13 +329,19 @@
     },
     "dms_clipboard_search": {
       "trigger": "cb"
+    },
+    "dms_qr_generator": {
+      "trigger": "qrg"
+    },
+    "dms_power": {
+      "trigger": "pw"
     }
   },
-  "frameEnabled": false,
+  "frameEnabled": true,
   "frameThickness": 2,
   "frameRounding": 18,
-  "frameBarSize": 37,
-  "frameBarInsetPadding": 17,
+  "frameBarSize": 40,
+  "frameBarInsetPadding": 10,
   "configVersion": 42,
   "radiusStrength": 38,
   "animationDuration": 139,
@@ -349,6 +357,7 @@
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
+      "middleClickAction": "close",
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 56,
@@ -420,5 +429,17 @@
   "widgetColorMode": "default",
   "widgetBackgroundColor": "sth",
   "frameBlurEnabled": true,
-  "wellbeingEnabled": false
+  "wellbeingEnabled": false,
+  "hyprlandWindowOpacity": 87,
+  "hyprlandBlurProportional": true,
+  "hyprlandDragCenterWindow": false,
+  "hyprlandLayoutBorderSize": 1,
+  "hyprlandGroupbarTextPadding": 1,
+  "hyprlandGlowRange": 23,
+  "hyprlandGlowRenderPower": 4,
+  "hyprlandMotionBlurSamples": 1,
+  "hyprlandWobbleMass": 40,
+  "hyprlandWobbleMesh": 3,
+  "hyprlandWobbleDamping": 10,
+  "hyprlandWobbleStiffness": 646
 }

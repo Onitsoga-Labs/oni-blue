@@ -196,6 +196,15 @@ ShellRoot {
     }
     readonly property bool hasIcons: iconFont.status === FontLoader.Ready
     readonly property string icons: iconFont.name || "Material Symbols Rounded"
+    // Phosphor Duotone (MIT, pinned in build.sh) for the open and private buttons. Each
+    // icon is two glyphs: a soft fill at 20% and the outline on top, as Phosphor draws it.
+    FontLoader { id: duoFont; source: "file:///usr/share/fonts/phosphor/Phosphor-Duotone.ttf" }
+    readonly property bool hasDuo: duoFont.status === FontLoader.Ready
+    readonly property var duo: ({
+        "app-window": ["", ""],        // New window
+        "arrow-square-out": ["", ""],  // Open link here
+        "detective": ["", ""]          // Private (incognito) window
+    })
 
     function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 
@@ -658,7 +667,12 @@ ShellRoot {
                     Row {
                         anchors.centerIn: parent
                         spacing: 8
-                        Text { visible: root.hasIcons; text: root.linkMode ? "open_in_new" : "add"; font.family: root.icons; font.pixelSize: 20; color: root.inkOnPrimary; anchors.verticalCenter: parent.verticalCenter }
+                        DuoIcon {
+                            name: root.linkMode ? "arrow-square-out" : "app-window"
+                            fallback: root.linkMode ? "open_in_new" : "add"
+                            color: root.inkOnPrimary; size: 22
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
                         Text {
                             text: root.linkMode ? "Open link here" : "New window"
                             font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold
@@ -677,8 +691,8 @@ ShellRoot {
                     Ring { on: root.keyNav && pc.sel && root.spot === 1 }
                     border.width: 1
                     border.color: root.outline
-                    Text { anchors.centerIn: parent; visible: root.hasIcons; text: "visibility_off"; font.family: root.icons; font.pixelSize: 20; color: root.dim }
-                    Text { anchors.centerIn: parent; visible: !root.hasIcons; text: "Private"; font.family: root.font; font.pixelSize: 12; color: root.dim }
+                    DuoIcon { id: privIcon; anchors.centerIn: parent; name: "detective"; fallback: "visibility_off"; size: 24 }
+                    Text { anchors.centerIn: parent; visible: !privIcon.visible; text: "Private"; font.family: root.font; font.pixelSize: 12; color: root.dim }
                     HoverHandler { id: privHover; cursorShape: Qt.PointingHandCursor }
                     TapHandler { onTapped: root.openProfile(pc.index, true) }
                 }
@@ -776,9 +790,9 @@ ShellRoot {
                 Note { text: root.opt("ask", "always") === "never" ? "Links go straight to the default profile below. Press Super+B to pick by hand." : "Sites you remember (R) always skip the question." }
                 Line {
                     label: "Keep the picker as the default browser"
-                    Toggle { on: root.opt("keep_default", false); onPicked: root.setSetting("keep_default", !on) }
+                    Toggle { on: root.opt("keep_default", true); onPicked: root.setSetting("keep_default", !on) }
                 }
-                Note { text: root.opt("keep_default", false) ? "If anything else becomes the default browser, even one you pick in DMS Settings, links come back here." : "Links come here while the picker is the default. Pick another default browser in DMS Settings → Default apps." }
+                Note { text: root.opt("keep_default", true) ? "If a browser makes itself the default, or you pick one in DMS Settings, links still come here, and that browser comes first." : "Links come here while the picker is the default. A browser that makes itself the default, or one you pick in DMS Settings → Default apps, then gets links straight away." }
                 Text {
                     text: "Default profile (Enter, and links when it never asks)"
                     font.family: root.font; font.pixelSize: 14; color: root.ink
@@ -1088,6 +1102,31 @@ ShellRoot {
         }
         HoverHandler { id: chipHover; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: chip.picked() }
+    }
+
+    // A Phosphor duotone icon; falls back to a Material glyph, then to nothing
+    component DuoIcon: Item {
+        id: di
+        property string name
+        property string fallback        // Material Symbols glyph
+        property color color: root.dim
+        property int size: 20
+        visible: root.hasDuo || (root.hasIcons && fallback !== "")
+        width: size; height: size
+        Text {
+            anchors.centerIn: parent
+            visible: root.hasDuo
+            text: root.hasDuo ? root.duo[di.name][0] : ""
+            font.family: duoFont.name; font.pixelSize: di.size
+            color: di.color; opacity: 0.2
+        }
+        Text {
+            anchors.centerIn: parent
+            text: root.hasDuo ? root.duo[di.name][1] : di.fallback
+            font.family: root.hasDuo ? duoFont.name : root.icons
+            font.pixelSize: di.size
+            color: di.color
+        }
     }
 
     component RoundButton: Rectangle {

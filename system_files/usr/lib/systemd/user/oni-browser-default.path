@@ -1,7 +1,8 @@
-# Keeps the browser picker as the default browser, only if you turned on "Keep the
-# picker as the default browser" in its settings (off by default since 2026-11-29, so a
-# browser picked in DMS Settings → Default apps stays). When ~/.config/mimeapps.list
-# changes, the picker checks that setting and, if it's on, puts itself back.
+# Keeps the browser picker as the default browser while "Keep the picker as the default
+# browser" is on in its settings (on by default since 2026-11-30). When
+# ~/.config/mimeapps.list changes and a browser became the default (it asked, or someone
+# picked it in DMS Settings → Default apps), the picker puts itself back and shows that
+# browser first. Turned off, another default stays.
 [Unit]
 # Not for the login screen: its greeter user (group gdm) runs user services too
 ConditionGroup=!gdm

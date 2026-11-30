@@ -55,16 +55,22 @@ remove-thorium:
     echo "Your Thorium profiles are still in ~/.config/thorium: delete that folder to remove them too."
     echo "Want it back? ujust install-thorium"
 
-# Links: ask which browser and profile (on), or always open Helium (off)
+# Links: ask which browser and profile (on), or always open Helium (off).
+# "on" also keeps the picker as the default when a browser makes itself the default;
+# "off" lets the default change (the picker's "Keep the picker as the default browser").
 browser-picker state="on":
     #!/usr/bin/env bash
+    picker=/usr/libexec/oni-blue/browser-picker
     case "{{state}}" in
-      on)  app=oni-browser-picker.desktop; msg="Links now ask which browser and profile (only when there's a choice)." ;;
-      off) app=helium.desktop; msg="Links now open straight in Helium." ;;
+      on)  app=oni-browser-picker.desktop; keep=true; msg="Links now ask which browser and profile (only when there's a choice). A browser that makes itself the default goes first in the picker." ;;
+      off) app=helium.desktop; keep=false; msg="Links now open straight in Helium." ;;
       *)   echo "Use: ujust browser-picker on|off"; exit 1 ;;
     esac
+    # Off: let go first, or the picker would take links straight back
+    [ "$keep" = false ] && "$picker" --set keep_default false
     xdg-settings set default-web-browser "$app"
     xdg-mime default "$app" x-scheme-handler/http x-scheme-handler/https text/html
+    [ "$keep" = true ] && "$picker" --set keep_default true
     echo "$msg"
 
 # Plugins from the DMS plugin browser. Off at first: only Oni Blue's own plugins load

@@ -725,12 +725,15 @@ def installed(light=False):
                 warn(f'{name} ({desktop_id})')
     if light:
         return browsers
-    # The default browser comes first
+    # The default browser comes first. While the picker is the default, that's the
+    # browser that last tried to become the default (keep_default took links back).
     try:
         default = subprocess.run(['xdg-settings', 'get', 'default-web-browser'], capture_output=True,
                                  text=True, timeout=3).stdout.strip()
     except Exception:
         default = ''
+    if default in ('', PICKER):
+        default = load_state().get('claimed') or ''
     browsers.sort(key=lambda b: 0 if b['desktop'] == default else 1)
     return browsers
 
@@ -769,9 +772,12 @@ def web_apps_json():
 # Settings, changed only from the picker's settings screen (or by hand).
 DEFAULTS = {
     'ask': 'always',          # when links ask: 'always', 'choice' (only if there's one), 'never'
-    'keep_default': False,    # put the picker back if anything else becomes the default.
-                              # Off (owner, 2026-11-29): a browser picked in DMS Settings →
-                              # Default apps stays the default
+    'keep_default': True,     # put the picker back if anything else becomes the default.
+                              # On (owner, 2026-11-30): a browser that makes itself the
+                              # default doesn't take links from the picker; it goes first in
+                              # the picker instead. Off: another default stays.
+    'claimed': '',            # the browser (desktop id) that last made itself the default;
+                              # shown first, unless the browsers were put in order by hand
     'default': None,          # {'browser': id, 'profile': id}: Enter, and links when ask is 'never'
     'hidden': [],             # 'browser' or 'browser/profile' entries not shown
     'order': [],              # browser ids, first shown first
@@ -790,18 +796,46 @@ WEB_TYPES = ('x-scheme-handler/http', 'x-scheme-handler/https', 'text/html')
 
 
 def keep_default():
-    """Run when ~/.config/mimeapps.list changes (oni-browser-default.path): if the
-    user's picker setting says so, put the picker back as the default browser."""
-    if not load_state().get('keep_default', False):
+    """Run when ~/.config/mimeapps.list changes (oni-browser-default.path). Unless the
+    user turned "Keep the picker as the default browser" off: put the picker back, show
+    the browser that asked first in the picker, and say so once."""
+    s = load_state()
+    if not s.get('keep_default', True):
         return 0
     try:
         cur = subprocess.run(['xdg-mime', 'query', 'default', 'x-scheme-handler/https'],
                              capture_output=True, text=True).stdout.strip()
     except OSError:
         return 0
-    if cur and cur != PICKER:
-        subprocess.call(['xdg-settings', 'set', 'default-web-browser', PICKER])
-        subprocess.call(['xdg-mime', 'default', PICKER, *WEB_TYPES])
+    if not cur or cur == PICKER:
+        return 0
+    # Our write goes to ~/.config/mimeapps.list. If that already names the picker, a file
+    # that ranks higher (hyprland-mimeapps.list) decides: leave it, so we never loop.
+    try:
+        mine = os.path.join(CONFIG, 'mimeapps.list')
+        cp = configparser.RawConfigParser(interpolation=None, strict=False)
+        cp.optionxform = str
+        cp.read(mine, encoding='utf-8')
+        first = cp.get('Default Applications', 'x-scheme-handler/https', fallback='').split(';')[0]
+        if first == PICKER:
+            return 0
+    except Exception:
+        pass
+    subprocess.call(['xdg-settings', 'set', 'default-web-browser', PICKER])
+    subprocess.call(['xdg-mime', 'default', PICKER, *WEB_TYPES])
+    s['claimed'] = cur
+    save_state(s)
+    path = find_desktop(cur)
+    name = read_desktop(path).get('Name', '') if path else ''
+    name = name or cur.removesuffix('.desktop')
+    try:
+        subprocess.call(['notify-send', '-a', 'Browser', '-i', 'oni-browser-picker',
+                         'Links still open in Browser Profiles',
+                         f'{name} was made the default browser, so it comes first in the picker now. '
+                         'To send links straight to a browser instead, turn off "Keep the picker '
+                         'as the default browser" in the picker\'s settings (Super+B, then S).'])
+    except OSError:
+        pass
     return 0
 
 

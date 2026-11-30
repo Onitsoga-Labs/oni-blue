@@ -1,0 +1,15 @@
+# The Wallpapers app can pick a picture for the mode you're not in ("Use in light
+# mode" while dark). DMS only sets the current mode's wallpaper, so the app saves the
+# choice in ~/.local/state/oni-blue/wallpaper-next.json. When DMS saves its session
+# (a switch to light mode, say), this uses it. Nothing runs unless that file is there.
+[Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
+Description=Use a wallpaper picked for the other mode once DMS switches to it
+
+[Path]
+PathChanged=%S/dms/session.json
+Unit=oni-wallpaper-next.service
+
+[Install]
+WantedBy=default.target

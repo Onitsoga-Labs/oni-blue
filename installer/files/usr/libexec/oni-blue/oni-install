@@ -367,8 +367,8 @@ cmd_finish() {
     # picture added to Any later gets its links from oni-wallpaper-any.path.) They're
     # theirs to delete or add to, and updates never touch them. Only pictures in the
     # installer's list are copied.
-    local idx=/usr/share/oni-blue/wallpapers/index.json walls home wd id file tone always
-    local defd defl dk="" lt="" n=0
+    local idx=/usr/share/oni-blue/wallpapers/index.json walls home wd id file tone always style
+    local defd defl dk="" lt="" n=0 grouped=
     local -a wl=()
     local -A want=()
     walls="$(get walls)"; read -r -a wl <<<"$walls"   # (read, not $walls: no globbing)
@@ -382,8 +382,9 @@ cmd_finish() {
         detail "Copying your wallpapers"
         mkdir -p "$wd/Dark" "$wd/Light" "$wd/Any"
         anyseen=""
-        while IFS=$'\t' read -r id file tone always; do
+        while IFS=$'\t' read -r id file tone always style; do
             { [ "$always" = true ] || [ -n "${want[$id]:-}" ]; } && [ -f "$file" ] || continue
+            grouped+="$id"$'\t'"$style"$'\n'
             if [ "$tone" = any ]; then
                 cp "$file" "$wd/Any/"
                 ln -sfn "../Any/$id" "$wd/Dark/$id"
@@ -399,7 +400,19 @@ cmd_finish() {
                 if [ -z "$lt" ] || [ "$id" = "$defl" ]; then lt="Light/$id"; fi
             fi
             n=$((n + 1))
-        done < <(jq -r '.[] | [.id, .file, .tone, (.always // false)] | @tsv' "$idx")
+        done < <(jq -r '.[] | [.id, .file, .tone, (.always // false), (.style // "")] | @tsv' "$idx")
+        # The installer's styles become the Wallpapers app's groups (Anime, Pixel Oni...),
+        # once. The app keeps them in Wallpapers/.groups.json; the person renames, pauses
+        # or deletes them there, and nothing writes this file again.
+        if [ -n "$grouped" ] && [ ! -e "$wd/.groups.json" ]; then
+            printf '%s' "$grouped" | jq -R -s '
+                [split("\n")[] | select(length > 0) | split("\t") | select(.[1] != "")] as $r
+                | {version: 1,
+                   groups: ([$r[] | .[1]] | reduce .[] as $g ([]; if index([$g]) then . else . + [$g] end)
+                            | map({name: ., paused: false})),
+                   pictures: ([$r[] | {key: .[0], value: {group: .[1], qh: ""}}] | from_entries)}' \
+                > "$wd/.groups.json" || rm -f "$wd/.groups.json"
+        fi
         chown -R -h --reference="$h" "$h/Pictures"
         # Linked already: wallpaper-any then never remakes a link the person deletes
         if [ -n "$anyseen" ]; then

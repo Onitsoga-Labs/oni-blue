@@ -88,6 +88,16 @@ qemu-img
 qemu-ui-gtk
 qemu-ui-opengl
 socat
+# VM apps (owner, 2026-11-30). virt-viewer: the SPICE window for VMs started with QEMU
+# or bcvk (run-vm.sh opens it). virt-manager: make and run VMs through libvirt, with
+# its NAT network and a TPM (swtpm) for Windows 11. libvirt's daemons are socket-
+# activated; the boot-time virtqemud exits after 2 idle minutes. About 56 MiB.
+virt-viewer
+virt-manager
+libvirt-daemon-kvm
+libvirt-daemon-config-network
+swtpm
+swtpm-tools
 # Fonts
 rsms-inter-fonts
 jetbrains-mono-fonts
