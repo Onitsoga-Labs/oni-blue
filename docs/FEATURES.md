@@ -9,7 +9,7 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Fedora /
 
 | Feature | Plan | Notes |
 |---|---|---|
-| Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, boot splash and the app launcher at the left end of the DMS dock (the full mark as a white knockout, which DMS tints in your theme's main color; change the color or logo in DMS Settings → Dock). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
+| Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, boot splash and the app launcher at the left end of the DMS dock (the full mark on a disc in your theme's main color, the mark in that color's matching ink, so it stays clear on a see-through dock; change the color or logo in DMS Settings → Dock). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
 | Bibata-Modern-Classic cursor, size 24 | ✅ | Set once, in every place that needs it (GTK's default `cursor-theme`, which DMS's "System Default" reads, Hyprland, XCursor) |
 | Window glass (see-through windows, blur) | ✅ | DMS controls it: Settings → Hyprland → Window opacity (windows start see-through at 87%), and Theme → Surfaces → Background blur. The Window transparency button in the bar switches between solid and your opacity. The bar and DMS's panels are frosted glass. GTK 4 apps (GNOME apps, Celluloid, Bazaar, Files) get the blur too: the session keeps GTK from asking Hyprland for an empty blur area (`/etc/xdg/uwsm/env-hyprland`). Ghostty asks for blur itself (`background-blur = true`) |
 | Smooth slide animations | ✅ | |

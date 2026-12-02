@@ -21,7 +21,7 @@ clipboard, settings, power and DMS plugins, and draws its own view on top. It ad
 | File | What it does |
 |---|---|
 | `LauncherDaemon.qml` | Holds the window, the IPC (`dms ipc call oniLauncher …`) and the dock swap. |
-| `LauncherWidget.qml` | The dock button. |
+| `LauncherWidget.qml` | The dock button: the mark on a disc in DMS's logo color (Settings → Dock), the mark in the matching ink. |
 | `LauncherSettings.qml` | DMS Settings → Plugins → Oni Launcher. |
 | `DmsBridge.qml` | The only file that calls DMS. Recheck it after a DMS update. |
 | `LauncherModel.qml` | State: text, mode chip, sections, selection, actions. |
