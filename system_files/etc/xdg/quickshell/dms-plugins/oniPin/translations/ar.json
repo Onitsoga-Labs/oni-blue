@@ -1,0 +1,86 @@
+{
+  "%1 hours": {
+    "%1 hours": "%1 ساعات"
+  },
+  "1 week": {
+    "1 week": "أسبوع واحد"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "يحتاج رمز PIN إلى قرص مشفّر، وهذا القرص غير مشفّر."
+  },
+  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "يضبط كل شخص رمز PIN الخاص به هنا. يمكن للمسؤول إيقاف رمز PIN لحساب آخر من الطرفية: ujust pin off NAME. في الطرفية: ujust pin."
+  },
+  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
+    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "بصمة الإصبع: أضف بصمة من الطرفية بالأمر fprintd-enroll، ثم شغّلها من الإعدادات → الأمان → شاشة القفل. تفتح قفل الشاشة؛ وبعد إعادة التشغيل، سجّل الدخول بكلمة مرورك."
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "المدة التي يعمل فيها رمز PIN بعد كلمة مرورك"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "مثل الهاتف: بعد أن تكتب كلمة مرورك، يسجّل لك رمز PIN قصير الدخول ويفتح قفل الشاشة. تظل كلمة مرورك مطلوبة بعد إعادة التشغيل وكل 72 ساعة، أو المدة التي تختارها أدناه. بعد 5 رموز PIN خاطئة، تُطلب كلمة المرور من جديد. كلمة مرورك تعمل دائمًا."
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "رمز PIN جديد من 4 إلى 12 رقمًا (فارغ: يبقى كما هو)"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "تم تغيير رمز PIN. يعمل الآن."
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "رمز PIN متوقف. تسجّل الدخول وتفتح القفل بكلمة مرورك."
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "رمز PIN مفعّل. يعمل الآن."
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "رمز PIN من 4 إلى 12 رقمًا"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN: متوقف. تسجّل الدخول وتفتح القفل بكلمة مرورك."
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN: مفعّل. يعمل الآن حتى %1."
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN: مفعّل. أخطأت في رمز PIN مرات كثيرة: اكتب كلمة مرورك مرة واحدة، ثم يعمل رمز PIN من جديد."
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: مفعّل. اكتب كلمة مرورك مرة واحدة (عند تسجيل الدخول أو فتح القفل)، ثم يعمل رمز PIN."
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "اختر المدة التي يعمل فيها رمز PIN."
+  },
+  "Save": {
+    "Save": "حفظ"
+  },
+  "Saved.": {
+    "Saved.": "تم الحفظ."
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "كلمة المرور هذه غير صحيحة."
+  },
+  "The PIN again": {
+    "The PIN again": "رمز PIN مرة أخرى"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "يجب أن يتكوّن رمز PIN من 4 إلى 12 رقمًا."
+  },
+  "The PIN service didn't answer. Your password still works.": {
+    "The PIN service didn't answer. Your password still works.": "لم تستجب خدمة PIN. كلمة مرورك ما زالت تعمل."
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "رمزا PIN غير متطابقين."
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "قرص هذا الحاسوب غير مشفّر، لذا رمز PIN متوقف. سجّل الدخول بكلمة مرورك. (يُختار التشفير عند تثبيت Oni Blue.)"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "إيقاف رمز PIN"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "تشغيل رمز PIN"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "كلمة مرورك، للتأكد أنك أنت"
+  }
+}

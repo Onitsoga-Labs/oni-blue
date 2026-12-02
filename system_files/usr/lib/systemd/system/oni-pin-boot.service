@@ -1,0 +1,23 @@
+# Oni Blue PIN login (ONI-192): the disk password typed at start-up also starts the PIN's
+# time for the account whose password it is. systemd-cryptsetup keeps it in root's
+# keyring ("cryptsetup") for 150 s. Only when an account has a PIN.
+[Unit]
+Description=Oni Blue PIN login: start the PIN's time with the disk password
+After=cryptsetup.target local-fs.target
+Before=display-manager.service systemd-user-sessions.service
+ConditionDirectoryNotEmpty=/var/lib/oni-blue/pin
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/oni-pin boot
+KeyringMode=shared
+RuntimeDirectory=oni-pin
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

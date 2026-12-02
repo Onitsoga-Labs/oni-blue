@@ -8,6 +8,8 @@
 #     Never rewritten: edit it as root to change the login screen's layout.
 #  2. -C back on the greeter's command line when `dms-greeter sync` (DMS Settings ->
 #     Greeter) wrote its own line without it. Only that flag; the rest stays as DMS wrote it.
+#  3. `service = "oni-greetd"` under [general] (the PIN login's PAM file) when a sync wrote
+#     a file without any service there.
 # docs/MAINTAINING.md -> Login screen. ONI_GREETD_DIR: a test folder instead of /etc/greetd.
 set -eu
 dir="${ONI_GREETD_DIR:-/etc/greetd}"
@@ -55,4 +57,20 @@ if [ "$missing" = yes ]; then
     # sed -i keeps the file's owner, mode and SELinux label
     sed -i '/^[[:space:]]*\[default_session\]/,/^[[:space:]]*\[/ s|^\([[:space:]]*command[[:space:]]*=[[:space:]]*".*dms-greeter[^"]*\)"[[:space:]]*$|\1 -C '"$lua"'"|' "$cfg"
     echo "login screen keyboard: -C $lua added back to $cfg"
+fi
+
+# 3. Logins go through /usr/lib/pam.d/oni-greetd (the PIN login, ONI-192). A file with no
+#    `service` under [general] (a sync that wrote its own) gets ours back; one that names
+#    any service (say "greetd", Fedora's file alone) is kept.
+has="$(awk '
+    /^[[:space:]]*\[/ { sect = $0; gsub(/[[:space:]\[\]]/, "", sect); next }
+    sect == "general" && /^[[:space:]]*service[[:space:]]*=/ { print "yes" }
+' "$cfg")"
+if [ "$has" != yes ]; then
+    if grep -q '^[[:space:]]*\[general\]' "$cfg"; then
+        sed -i '0,/^[[:space:]]*\[general\][[:space:]]*$/ s//[general]\nservice = "oni-greetd"/' "$cfg"
+    else
+        printf '\n[general]\nservice = "oni-greetd"\n' >> "$cfg"
+    fi
+    echo "login screen: PIN login (service oni-greetd) added back to $cfg"
 fi

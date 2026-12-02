@@ -21,6 +21,9 @@
 #   file (passed as QEMU fw_cfg opt/oni-blue/autoinstall, which only a VM has), installs,
 #   restarts into the new system, and gives it the serial login, so scripts/vm-exec.sh
 #   works there. Test only: docs/MAINTAINING.md -> Installer ISO.
+# VM_TPM=1: a TPM 2.0 chip (swtpm, from PATH or nixpkgs), for the installer's "PIN at
+#   start-up". Its state stays in <sockets>/tpm between boots, like a real chip; delete
+#   that folder with the target disk to start over.
 # Debug helpers (for troubleshooting a hung boot):
 #   output/serial.log   the boot log (kernel + systemd), written live
 #   output/serial.sock  a text login console into the VM: socat -,raw,echo=0 unix-connect:output/serial.sock
@@ -112,10 +115,26 @@ elif [[ -z "${VM_GTK:-}" ]] && command -v remote-viewer >/dev/null 2>&1 \
 fi
 
 NIC="-nic user,model=virtio-net-pci"; [[ -n "${VM_NONET:-}" ]] && NIC="-nic none"
+TPM=()
+if [[ -n "${VM_TPM:-}" ]]; then
+  SWTPM="$(command -v swtpm || true)"
+  if [[ -z "$SWTPM" ]]; then
+    for o in $(nix build nixpkgs#swtpm --no-link --print-out-paths); do
+      [[ -x "$o/bin/swtpm" ]] && SWTPM="$o/bin/swtpm"
+    done
+  fi
+  [[ -n "$SWTPM" ]] || { echo "VM_TPM needs swtpm (or nix)" >&2; exit 1; }
+  mkdir -p "$SOCK/tpm"; rm -f "$SOCK/tpm/swtpm.sock"
+  # swtpm stops by itself when QEMU does (QEMU sends it shutdown on the control socket)
+  "$SWTPM" socket --tpm2 --tpmstate "dir=$SOCK_ABS/tpm" --ctrl "type=unixio,path=$SOCK_ABS/tpm/swtpm.sock" \
+    --log "file=$SOCK_ABS/tpm/swtpm.log" &
+  for _ in $(seq 50); do [[ -S "$SOCK/tpm/swtpm.sock" ]] && break; sleep 0.1; done
+  TPM=(-chardev "socket,id=chrtpm,path=$SOCK_ABS/tpm/swtpm.sock" -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-tis,tpmdev=tpm0)
+fi
 mkdir -p output/vmshare   # shared folder: scripts/vm-check.sh gets screenshots back through it
 VM=("${QEMU[@]}" -smp 6 -m 8G
   "${FIRMWARE[@]}"
-  -drive "file=$DISK,if=virtio" "${EXTRA[@]}"
+  -drive "file=$DISK,if=virtio" "${EXTRA[@]}" "${TPM[@]}"
   "${DISPLAY_DEV[@]}" "${DISPLAY_ARGS[@]}"
   $NIC
   -virtfs local,path=output/vmshare,mount_tag=oniout,security_model=none

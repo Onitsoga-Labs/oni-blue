@@ -48,6 +48,10 @@ mapfile -t ORPH < <(rpm -q --qf '%{NAME}\n' gnome-shell-common mutter-common gno
 rm -f /etc/greetd/config.toml.rpmnew /etc/greetd/config.toml.backup-*
 systemctl enable greetd.service oni-greeter-keyboard.service
 chmod 0755 /usr/libexec/oni-blue/greeter-keyboard /usr/libexec/oni-blue/safe-mode /usr/libexec/oni-blue/safe-mode-note
+# PIN login (ONI-192): a socket, no daemon; the start-up step only runs once an account
+# has a PIN, and the TPM enrolment once after an install that asked for it
+systemctl enable oni-pin.socket oni-pin-boot.service oni-tpm-enroll.service
+chmod 0755 /usr/libexec/oni-blue/oni-pin /usr/libexec/oni-blue/tpm
 # The greeter's Oni Blue look until someone syncs their own (tmpfiles oni-blue-greeter.conf):
 # the colors DMS makes from a new account's wallpaper, made here the same way, as nobody
 mkdir -p /usr/share/oni-blue/greeter /tmp/greeter-colors/cfg
@@ -416,6 +420,11 @@ test -f /etc/skel/.config/hypr/dms/outputs.lua
 dups="$(find /etc/skel -type f -exec sha256sum {} + | sort | uniq -w64 -D)"
 [ -z "$dups" ] || { echo "identical files in /etc/skel (give each its own text):"; echo "$dups"; exit 1; }
 grep -q '^require("dms.outputs")$' /etc/skel/.config/hypr/hyprland.lua
+# Terminal logo (ujust fastfetch): our layout parses and shows our logo, never Fedora's
+test -s /usr/share/oni-blue/fastfetch/logo.png
+test -s /usr/share/oni-blue/fastfetch/logo.txt
+ff="$(fastfetch --config /etc/xdg/fastfetch/config.jsonc --pipe false -s os 2>&1)"
+grep -q "Oni Blue" <<<"$ff" || { echo "fastfetch doesn't show Oni Blue:"; echo "$ff"; exit 1; }
 # Login screen (docs/MAINTAINING.md -> Login screen): GNOME's desktop and GDM are gone;
 # greetd runs DMS's greeter on Hyprland; the keyring unlocks at login (pam_oo7)
 ( ! rpm -q gdm gnome-shell mutter gnome-session gnome-control-center nautilus ptyxis gnome-online-accounts >/dev/null )
@@ -453,6 +462,28 @@ grep -q 'pam_oo7.so auto_start' /usr/lib/pam.d/greetd && test ! -e /etc/pam.d/gr
   cmp -s "$t/before" "$t/g/config.toml" && grep -q 'kb_layout = "de"' "$t/g/dms-hypr.lua"   # written once, kept
   rm -rf "$t"
 )
+# PIN login and TPM (docs/MAINTAINING.md -> PIN and TPM): the rules (wrong PINs, the
+# window, who may ask), the login and lock screens' PAM files, and the pieces they use.
+# scripts/test-pin/run.sh runs the PAM files themselves.
+python3 -I /usr/libexec/oni-blue/oni-pin selftest
+grep -qx 'service = "oni-greetd"' /etc/greetd/config.toml
+grep -q '^auth  *substack  *greetd$' /usr/lib/pam.d/oni-greetd
+grep -q 'pam_systemd_loadkey.so keyname=oni-pin$' /usr/lib/pam.d/oni-greetd
+grep -q '^auth  *substack  *system-auth$' /etc/pam.d/dankshell
+( ! grep -q 'BEGIN DMS' /etc/pam.d/dankshell )   # ours, so `dms auth sync` leaves it alone
+for m in pam_exec pam_systemd_loadkey pam_unix pam_faildelay pam_oo7; do test -f "/usr/lib64/security/$m.so"; done
+command -v keyctl systemd-cryptenroll findmnt lsblk >/dev/null
+systemctl -q is-enabled oni-pin.socket oni-pin-boot.service oni-tpm-enroll.service
+# The login screen (greetd, xdm_t) may only write a socket labelled xdm_var_run_t: Fedora's
+# policy gives /run/greetd*.sock that label. Else its PIN quietly fails (seen in the VM).
+grep -qx 'ListenStream=/run/greetd-oni-pin.sock' /usr/lib/systemd/system/oni-pin.socket
+matchpathcon -m sock_file /run/greetd-oni-pin.sock | grep -q ':xdm_var_run_t:'
+( ! grep -qs '^Wants=.*tpm2.target' /usr/lib/systemd/system/oni-*.service )   # no TPM wait at every start
+test ! -e /var/lib/oni-blue/pin   # nobody has a PIN in the image
+bash -n /usr/libexec/oni-blue/tpm
+test -f /etc/xdg/quickshell/dms-plugins/oniPin/plugin.json
+test -f /etc/xdg/quickshell/dms-plugins/oniPin/OniPinSettings.qml
+jq -e '.oniPin.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
 # The greeter's default look: links where DMS looks, to a new account's files and colors
 jq -e '.colors.dark.primary | test("^#[0-9a-f]{6}$")' /usr/share/oni-blue/greeter/colors.json >/dev/null
 for l in $(awk '$1 == "L" {print $7}' /usr/lib/tmpfiles.d/oni-blue-greeter.conf); do test -s "$l"; done
@@ -909,6 +940,8 @@ LSI="$(lsinitrd "/usr/lib/modules/$KVER/initramfs.img")"
 for f in oni-blue.script center.png comets.png ring-23.png tick-3-on.png wordmark.png; do
     grep "plymouth/themes/oni-blue/$f" <<<"$LSI" >/dev/null
 done
+# TPM + PIN unlock at start-up (ONI-117): systemd-cryptsetup and the TPM library it loads
+grep -q 'usr/bin/systemd-cryptsetup$' <<<"$LSI" && grep -q 'libtss2-esys' <<<"$LSI"
 grep -q '^Theme=oni-blue' /etc/plymouth/plymouthd.conf
 grep -q 'rhgb' /usr/lib/bootc/kargs.d/10-oni-blue-splash.toml
 rpm -q power-profiles-daemon && ! rpm -q tuned

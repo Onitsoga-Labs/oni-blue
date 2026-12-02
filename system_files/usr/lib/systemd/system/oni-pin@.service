@@ -1,0 +1,24 @@
+# One answer for oni-pin.socket. The instance name ends in the asker's uid (systemd,
+# SO_PEERCRED): a person may only ask about their own account. KeyringMode=shared
+# links root's user keyring, where the password waits for the PIN's time.
+[Unit]
+Description=Oni Blue PIN login (answer)
+CollectMode=inactive-or-failed
+
+[Service]
+ExecStart=/usr/libexec/oni-blue/oni-pin serve %i
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+KeyringMode=shared
+RuntimeMaxSec=30
+StateDirectory=oni-blue/pin
+StateDirectoryMode=0711
+RuntimeDirectory=oni-pin
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict

@@ -1,0 +1,581 @@
+#!/usr/bin/python3 -I
+"""Oni Blue PIN login (ONI-192). Like a phone: the full password after a restart, then a
+short PIN logs you in and unlocks the screen for a while (the window, 72 hours unless you
+pick another), then the full password again.
+
+The window opens when the disk password unlocks the computer at start-up (the account
+whose password it is) and at every login or unlock with the full password. It closes
+at a restart, when its time is up, and after 5 wrong PINs. The full password always
+works. Only on an encrypted disk.
+
+The real password waits in root's kernel keyring (memory only, gone at shutdown, timed
+out with the window), so a PIN login opens the password store (pam_oo7) too: the login
+screen's PAM file hands it on with pam_systemd_loadkey. The PIN itself is kept only as
+a yescrypt hash, root-only. docs/MAINTAINING.md -> PIN and TPM.
+
+Root's side is oni-pin.socket: one short-lived oni-pin@.service per question, which
+knows who asks (systemd puts the asker's uid in the instance name). Nothing runs in
+between. A person can only ask about their own account; root about any.
+
+  oni-pin status [USER] [--json]   on or off, how long it works, whether it works now
+  oni-pin set                      turn on or change: your password, then the PIN twice
+                                   (stdin when not a terminal: password, PIN, [hours])
+  oni-pin window HOURS             how long the PIN works after the password (1-720)
+  oni-pin off [USER]               turn it off (another account's: as root)
+PAM (pam_exec, PAM_USER):  has-pin | pin | open     (the PIN typed is on stdin)
+systemd:                   serve INSTANCE | boot
+Tests:                     selftest
+"""
+import ctypes
+import getpass
+import hmac
+import json
+import os
+import pwd
+import re
+import socket
+import subprocess
+import sys
+import time
+
+SOCK = "/run/greetd-oni-pin.sock"   # this name: SELinux, see oni-pin.socket
+STATE = "/var/lib/oni-blue/pin"   # <user>: {"hash", "hours"}; files root-only, folder 0711
+RUN = "/run/oni-pin"              # <user>.json: {"until", "fails"}; root-only
+KEY = "oni-pin:"                  # root's user keyring: the password, for the window
+HANDOFF = "oni-pin"               # the login screen's session keyring, for pam_systemd_loadkey
+MAX_FAILS = 5
+HOURS = 72
+PIN_RE = re.compile(r"[0-9]{4,12}")
+USER_RE = re.compile(r"[a-z_][a-z0-9_.-]{0,31}")
+I18N = "/usr/share/oni-blue/i18n"
+
+
+# ---- Hashes (libxcrypt, the library pam_unix uses) ----------------------------------
+_lc = None
+
+
+def _crypt():
+    global _lc
+    if _lc is None:
+        _lc = ctypes.CDLL("libcrypt.so.2")
+        _lc.crypt.restype = ctypes.c_char_p
+        _lc.crypt.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
+        _lc.crypt_gensalt.restype = ctypes.c_char_p
+        _lc.crypt_gensalt.argtypes = [ctypes.c_char_p, ctypes.c_ulong, ctypes.c_char_p, ctypes.c_int]
+    return _lc
+
+
+def make_hash(secret):
+    salt = _crypt().crypt_gensalt(b"$y$", 0, None, 0)   # yescrypt, random salt from the kernel
+    h = _crypt().crypt(secret.encode(), salt) if salt else None
+    if not h or h.startswith(b"*"):
+        raise OSError("crypt failed")
+    return h.decode()
+
+
+def matches(secret, h):
+    if not secret or "\0" in secret or not h or h[0] in "!*":
+        return False
+    out = _crypt().crypt(secret.encode(), h.encode())
+    return bool(out) and hmac.compare_digest(out, h.encode())
+
+
+def password_ok(user, password):
+    """The account's own password, as pam_unix checks it (/etc/shadow)."""
+    try:
+        with open("/etc/shadow", encoding="utf-8", errors="replace") as f:
+            for line in f:
+                p = line.rstrip("\n").split(":")
+                if p[0] == user and len(p) > 1:
+                    return matches(password, p[1])
+    except OSError:
+        pass
+    return False
+
+
+# ---- Root's keyring (keyctl) --------------------------------------------------------
+def keyctl(*args, data=None):
+    try:
+        r = subprocess.run(["keyctl", *args], input=data, capture_output=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+def key_id(desc, ring="@u"):
+    out = keyctl("search", ring, "user", desc)
+    return out.decode().strip() if out else None
+
+
+def key_read(user):
+    kid = key_id(KEY + user)
+    return keyctl("pipe", kid) if kid else None
+
+
+def key_put(user, password, secs, ring="@u", desc=None):
+    out = keyctl("padd", "user", desc or KEY + user, ring, data=password)
+    kid = out.decode().strip() if out else None
+    if kid:
+        keyctl("timeout", kid, str(int(secs)))
+    return kid
+
+
+def key_drop(user):
+    kid = key_id(KEY + user)
+    if kid:
+        keyctl("revoke", kid)
+        keyctl("unlink", kid, "@u")
+
+
+# ---- Files --------------------------------------------------------------------------
+def write_json(path, data, mode=0o600):
+    tmp = path + ".new"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
+    with os.fdopen(fd, "w") as f:
+        json.dump(data, f)
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+
+
+def read_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def record(user):
+    r = read_json(os.path.join(STATE, user))
+    return r if r and isinstance(r.get("hash"), str) else None
+
+
+def save_record(user, rec):
+    os.makedirs(STATE, exist_ok=True)
+    os.chmod(STATE, 0o711)   # anyone may ask "is there a PIN for me?" (has-pin), never read one
+    write_json(os.path.join(STATE, user), rec)
+
+
+def window(user):
+    w = read_json(os.path.join(RUN, user + ".json")) or {}
+    return {"until": float(w.get("until") or 0), "fails": int(w.get("fails") or 0)}
+
+
+def save_window(user, w):
+    os.makedirs(RUN, mode=0o700, exist_ok=True)
+    write_json(os.path.join(RUN, user + ".json"), w)
+
+
+def hours_of(rec):
+    h = rec.get("hours", HOURS) if rec else HOURS
+    return h if isinstance(h, int) and 1 <= h <= 720 else HOURS
+
+
+def open_window(user, password, rec):
+    secs = hours_of(rec) * 3600
+    if not key_put(user, password.encode("utf-8", "surrogateescape"), secs):
+        return False
+    save_window(user, {"until": time.time() + secs, "fails": 0})
+    return True
+
+
+def close_window(user, fails=0):
+    key_drop(user)
+    save_window(user, {"until": 0, "fails": fails})
+
+
+def encrypted():
+    """The system disk is on LUKS: a crypt device under the root file system."""
+    for mnt in ("/sysroot", "/"):
+        r = subprocess.run(["findmnt", "-nvo", "SOURCE", mnt], capture_output=True, text=True)
+        src = r.stdout.strip().splitlines()[0] if r.returncode == 0 and r.stdout.strip() else ""
+        if src.startswith("/dev/"):
+            t = subprocess.run(["lsblk", "-nso", "TYPE", src], capture_output=True, text=True)
+            return "crypt" in t.stdout.split()
+    return False
+
+
+# ---- Root's side: one question, one answer ------------------------------------------
+def no(why):
+    return {"ok": False, "why": why}
+
+
+def answer(peer, req):
+    op = req.get("op")
+    user = req.get("user") or ""
+    if peer != 0:   # a person asks about their own account only
+        try:
+            me = pwd.getpwuid(peer).pw_name
+        except KeyError:
+            return no("who")
+        user = user or me
+        if user != me:
+            return no("who")
+    if not isinstance(user, str) or not USER_RE.fullmatch(user):
+        return no("who")
+    try:
+        pwd.getpwnam(user)
+    except KeyError:
+        return no("who")
+    token = req.get("token") if isinstance(req.get("token"), str) else ""
+    rec = record(user)
+    now = time.time()
+
+    if op == "status":
+        w = window(user)
+        is_open = bool(rec) and w["until"] > now and w["fails"] < MAX_FAILS and key_id(KEY + user) is not None
+        return {"ok": True, "on": bool(rec), "hours": hours_of(rec), "open": is_open,
+                "until": int(w["until"]) if is_open else 0, "locked": bool(rec) and w["fails"] >= MAX_FAILS,
+                "encrypted": encrypted(), "max": MAX_FAILS}
+
+    if op == "pin":
+        if not rec:
+            return no("off")
+        w = window(user)
+        if w["fails"] >= MAX_FAILS:
+            return no("locked")
+        password = key_read(user) if w["until"] > now else None
+        if password is None:
+            return no("closed")
+        if matches(token, rec["hash"]):
+            if w["fails"]:
+                save_window(user, {"until": w["until"], "fails": 0})
+            r = {"ok": True}
+            if peer == 0:   # the login screen hands it on to the password store
+                r["password"] = password.decode("utf-8", "surrogateescape")
+            return r
+        if not PIN_RE.fullmatch(token):
+            return no("wrong")   # a password, not a PIN: the password step decides
+        fails = w["fails"] + 1
+        if fails >= MAX_FAILS:
+            close_window(user, fails)
+            return no("locked")
+        save_window(user, {"until": w["until"], "fails": fails})
+        return no("wrong")
+
+    if op == "open":   # a login or unlock with the full password
+        if not rec:
+            return no("off")
+        if not password_ok(user, token):
+            return no("wrong")
+        return {"ok": open_window(user, token, rec)}
+
+    if op in ("set", "window"):
+        password = req.get("password") if isinstance(req.get("password"), str) else ""
+        hours = req.get("hours", hours_of(rec))
+        if not isinstance(hours, int) or not 1 <= hours <= 720:
+            return no("hours")
+        if op == "set":
+            if not encrypted():
+                return no("plain")
+            if not PIN_RE.fullmatch(req.get("pin") or ""):
+                return no("pin")
+        elif not rec:
+            return no("off")
+        if not password_ok(user, password):
+            time.sleep(2)   # like pam_faildelay
+            return no("password")
+        rec = {"hash": make_hash(req["pin"]) if op == "set" else rec["hash"], "hours": hours}
+        save_record(user, rec)
+        # The password was just typed: the PIN works from now on
+        return {"ok": True, "open": open_window(user, password, rec)}
+
+    if op == "off":
+        try:
+            os.remove(os.path.join(STATE, user))
+        except FileNotFoundError:
+            pass
+        close_window(user)
+        return {"ok": True}
+
+    return no("op")
+
+
+def serve(instance):
+    """oni-pin@.service: systemd names an AF_UNIX instance after the peer (SO_PEERCRED),
+    ending in its uid: <n>-<pid>-<uid> before systemd 258, <n>-<inode>-<pid>_<pidfd id>-<uid>
+    in 262 (seen in the VM)."""
+    m = re.fullmatch(r"[\d_-]*\d-(\d+)", instance or "")
+    req = {}
+    try:
+        req = json.loads(sys.stdin.buffer.readline(16384) or b"{}")
+        r = answer(int(m.group(1)), req) if m and isinstance(req, dict) else no("who")
+    except (ValueError, OSError) as e:
+        print(f"oni-pin: {e}", file=sys.stderr)
+        r = no("error")
+    sys.stdout.write(json.dumps(r) + "\n")
+    sys.stdout.flush()
+    if r.get("why") not in (None, "wrong", "closed", "off"):
+        print(f"oni-pin: {req.get('op') if isinstance(req, dict) else '?'}: {r.get('why')}", file=sys.stderr)
+
+
+def boot():
+    """oni-pin-boot.service: the disk password just unlocked the computer. Open the
+    window for the account whose password it is (systemd-cryptsetup keeps it in root's
+    keyring as "cryptsetup" for 150 s)."""
+    if not os.path.isdir(STATE):
+        return 0
+    kid = key_id("cryptsetup")
+    raw = keyctl("pipe", kid) if kid else None
+    if not raw:
+        print("oni-pin: no disk password to start the PIN window with (TPM, or no encryption)")
+        return 0
+    words = [p.decode("utf-8", "surrogateescape") for p in raw.split(b"\0") if p]
+    for user in sorted(os.listdir(STATE)):
+        rec = record(user) if USER_RE.fullmatch(user) else None
+        if not rec:
+            continue
+        for p in words:
+            if password_ok(user, p):
+                if open_window(user, p, rec):
+                    print(f"oni-pin: PIN works for {user} for {hours_of(rec)} hours")
+                break
+    return 0
+
+
+# ---- The asking side ----------------------------------------------------------------
+def ask(req):
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+            s.settimeout(15)
+            s.connect(SOCK)
+            s.sendall(json.dumps(req).encode() + b"\n")
+            data = b""
+            while not data.endswith(b"\n"):
+                chunk = s.recv(65536)
+                if not chunk:
+                    break
+                data += chunk
+        r = json.loads(data or b"{}")
+        return r if isinstance(r, dict) else no("error")
+    except (OSError, ValueError):
+        return no("error")
+
+
+def pam_token():
+    # pam_exec writes the typed text and a NUL
+    return sys.stdin.buffer.read(4096).split(b"\0")[0].decode("utf-8", "surrogateescape")
+
+
+def say(text):
+    """A line the lock or login screen shows (pam_exec's stdout), in the person's language."""
+    try:
+        if not os.environ.get("LANG"):
+            for line in open("/etc/locale.conf", encoding="utf-8"):
+                if line.startswith("LANG="):
+                    os.environ["LANG"] = line[5:].strip().strip('"')
+        sys.path.insert(0, I18N)
+        sys.dont_write_bytecode = True   # /usr is read-only; under greetd SELinux logs the try
+        from oni_i18n import load_tr
+        text = load_tr()(text)
+    except Exception:   # English then, never a failed login
+        pass
+    print(text, flush=True)
+
+
+def pam(mode):
+    user = os.environ.get("PAM_USER", "")
+    if not USER_RE.fullmatch(user):
+        return 1
+    if mode == "has-pin":
+        return 0 if os.path.exists(os.path.join(STATE, user)) else 1
+    token = pam_token()
+    if mode == "open":
+        return 0 if ask({"op": "open", "user": user, "token": token}).get("ok") else 1
+    r = ask({"op": "pin", "user": user, "token": token})
+    if r.get("ok"):
+        if "password" in r:   # the login screen: hand the password to pam_systemd_loadkey
+            key_put(user, r["password"].encode("utf-8", "surrogateescape"), 15, ring="@s", desc=HANDOFF)
+        return 0
+    if PIN_RE.fullmatch(token):
+        if r.get("why") == "closed":
+            say("Type your password this time. Then your PIN works again.")
+        elif r.get("why") == "locked":
+            say("Too many wrong PINs. Type your password.")
+    return 1
+
+
+# ---- People (ujust pin, the Login and PIN page) -------------------------------------
+WHY = {
+    "who": "That account isn't yours. Turning off another account's PIN needs an admin: sudo oni-pin off NAME",
+    "plain": "A PIN login needs an encrypted disk, and this one isn't encrypted.",
+    "pin": "The PIN must be 4 to 12 digits.",
+    "password": "That password isn't right.",
+    "hours": "Pick 1 to 720 hours.",
+    "off": "There's no PIN for this account. Set one with: ujust pin set",
+    "error": "The PIN service didn't answer (oni-pin.socket).",
+}
+
+
+def lines_in(n):
+    if sys.stdin.isatty():
+        return None
+    return [sys.stdin.readline().rstrip("\n") for _ in range(n)]
+
+
+def show_status(r, as_json):
+    if as_json:
+        print(json.dumps(r))
+        return 0 if r.get("ok") else 1
+    if not r.get("ok"):
+        print(WHY.get(r.get("why"), "Not possible."))
+        return 1
+    if not r["on"]:
+        print("PIN login: off." + ("" if r["encrypted"] else " (It needs an encrypted disk.)"))
+        return 0
+    print(f"PIN login: on. After your password, the PIN works for {r['hours']} hours.")
+    if r["open"]:
+        print("It works now, until " + time.strftime("%a %d %b %H:%M", time.localtime(r["until"])) + ".")
+    elif r["locked"]:
+        print(f"{r['max']} wrong PINs: type your password once, then the PIN works again.")
+    else:
+        print("Type your password once (log in or unlock); then the PIN works.")
+    return 0
+
+
+def cli(argv):
+    cmd = argv[0] if argv else "status"
+    as_json = "--json" in argv
+    args = [a for a in argv[1:] if a != "--json"]
+    if cmd == "status":
+        return show_status(ask({"op": "status", "user": args[0] if args else ""}), as_json)
+    if cmd == "off":
+        r = ask({"op": "off", "user": args[0] if args else ""})
+        if not as_json:
+            print("PIN login is off. Log in and unlock with your password." if r.get("ok") else WHY.get(r.get("why"), "Not possible."))
+        else:
+            print(json.dumps(r))
+        return 0 if r.get("ok") else 1
+    if cmd in ("set", "change", "window"):
+        hours = None
+        if cmd == "window":
+            if not args or not args[0].isdigit():
+                print("Use: oni-pin window HOURS (1-720)")
+                return 2
+            hours = int(args[0])
+            got = lines_in(1)
+            password = got[0] if got else getpass.getpass("Your password: ")
+            req = {"op": "window", "password": password, "hours": hours}
+        else:
+            got = lines_in(3)
+            if got:
+                password, pin = got[0], got[1]
+                hours = int(got[2]) if got[2].strip().isdigit() else None
+            else:
+                password = getpass.getpass("Your password: ")
+                pin = getpass.getpass("New PIN (4-12 digits): ")
+                if getpass.getpass("The PIN again: ") != pin:
+                    print("The two PINs don't match.")
+                    return 1
+            req = {"op": "set", "password": password, "pin": pin}
+            if hours is not None:
+                req["hours"] = hours
+        r = ask(req)
+        if as_json:
+            print(json.dumps(r))
+        elif r.get("ok"):
+            print("Done. The PIN works now, and again after each time you type your password.")
+        else:
+            print(WHY.get(r.get("why"), "Not possible."))
+        return 0 if r.get("ok") else 1
+    print(__doc__.split("\n\n")[-1])
+    return 2
+
+
+# ---- Self-test (build_files/build.sh): the rules, with a fake keyring and folders ----
+def selftest():
+    import tempfile
+    global STATE, RUN
+    t = tempfile.mkdtemp()
+    STATE, RUN = t + "/state", t + "/run"
+    ring = {}
+    g = globals()
+    g["key_put"] = lambda user, pw, secs, ring_="@u", desc=None, **k: ring.__setitem__(KEY + user, pw) or "1"
+    g["key_read"] = lambda user: ring.get(KEY + user)
+    g["key_id"] = lambda desc, r="@u": "1" if desc in ring else None
+    g["key_drop"] = lambda user: ring.pop(KEY + user, None)
+    g["encrypted"] = lambda: True
+    shadow = {"ada": make_hash("correct horse")}
+    g["password_ok"] = lambda user, p: matches(p, shadow.get(user, "!"))
+    me = pwd.getpwuid(os.getuid()).pw_name
+    shadow[me] = shadow["ada"]
+    u = me   # an account that exists on this computer
+    ask_ = lambda peer, **req: answer(peer, req)
+
+    assert matches("1234", make_hash("1234")) and not matches("1235", make_hash("1234"))
+    assert not matches("", make_hash("")) and not matches("x", "!locked")
+    assert ask_(0, op="pin", user=u, token="1234")["why"] == "off"
+    assert ask_(0, op="set", user=u, password="wrong", pin="1234")["why"] == "password"
+    assert ask_(0, op="set", user=u, password="correct horse", pin="12a4")["why"] == "pin"
+    assert ask_(0, op="set", user=u, password="correct horse", pin="123")["why"] == "pin"
+    assert ask_(0, op="set", user=u, password="correct horse", pin="1234", hours=0)["why"] == "hours"
+    r = ask_(0, op="set", user=u, password="correct horse", pin="2468")
+    assert r["ok"] and r["open"], r
+    assert oct(os.stat(os.path.join(STATE, u)).st_mode & 0o777) == "0o600"
+    assert "2468" not in open(os.path.join(STATE, u)).read()
+    # The PIN works in the window; root (the login screen) gets the password with it
+    r = ask_(0, op="pin", user=u, token="2468")
+    assert r["ok"] and r["password"] == "correct horse", r
+    # A person's own question never gets the password; another account's is refused
+    if os.getuid() != 0:
+        assert ask_(os.getuid(), op="pin", user=u, token="2468") == {"ok": True}
+        assert ask_(os.getuid(), op="status", user="root")["why"] == "who"
+    # The password typed in the PIN step is no PIN: not counted
+    assert ask_(0, op="pin", user=u, token="correct horse")["why"] == "wrong"
+    assert window(u)["fails"] == 0
+    # Five wrong PINs close the window; then even the right PIN waits for the password
+    for i in range(4):
+        assert ask_(0, op="pin", user=u, token="0000")["why"] == "wrong"
+    assert ask_(0, op="pin", user=u, token="0000")["why"] == "locked"
+    assert ask_(0, op="pin", user=u, token="2468")["why"] == "locked"
+    assert KEY + u not in ring
+    assert ask_(0, op="open", user=u, token="nope")["why"] == "wrong"
+    assert ask_(0, op="open", user=u, token="correct horse")["ok"]
+    assert ask_(0, op="pin", user=u, token="2468")["ok"]
+    # The window ends: the PIN waits for the password
+    save_window(u, {"until": time.time() - 1, "fails": 0})
+    assert ask_(0, op="pin", user=u, token="2468")["why"] == "closed"
+    s = ask_(0, op="status", user=u)
+    assert s["on"] and not s["open"] and s["hours"] == HOURS, s
+    # How long it works
+    assert ask_(0, op="window", user=u, password="correct horse", hours=8)["ok"]
+    assert record(u)["hours"] == 8 and ask_(0, op="pin", user=u, token="2468")["ok"]
+    # A restart: nothing in the keyring, so the window is closed
+    ring.clear()
+    assert ask_(0, op="pin", user=u, token="2468")["why"] == "closed"
+    # Off: no PIN at all; the file is gone
+    assert ask_(0, op="off", user=u)["ok"] and not os.path.exists(os.path.join(STATE, u))
+    assert ask_(0, op="pin", user=u, token="2468")["why"] == "off"
+    # Not encrypted: no PIN
+    g["encrypted"] = lambda: False
+    assert ask_(0, op="set", user=u, password="correct horse", pin="1234")["why"] == "plain"
+    # Bad names never reach a path
+    for bad in ("../etc", "Root", "a/b", "", "x" * 40):
+        assert ask_(0, op="status", user=bad)["why"] == "who", bad
+    print("oni-pin selftest: OK")
+    return 0
+
+
+def main(argv):
+    if not argv:
+        return cli([])
+    cmd = argv[0]
+    if cmd in ("has-pin", "pin", "open"):
+        try:
+            return pam(cmd)
+        except Exception as e:   # never a crash in a login: the password path stays
+            print(f"oni-pin: {e}", file=sys.stderr)
+            return 1
+    if cmd == "serve":
+        serve(argv[1] if len(argv) > 1 else "")
+        return 0
+    if cmd == "boot":
+        return boot()
+    if cmd == "selftest":
+        return selftest()
+    return cli(argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

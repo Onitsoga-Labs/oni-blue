@@ -354,6 +354,37 @@ firewall action="status" port="":
       *) echo "Use: ujust firewall status|open PORT/tcp|close PORT/tcp|use-firewalld|use-oni"; exit 1 ;;
     esac
 
+# PIN login, like a phone: after you type your password (at start-up, a login or an
+# unlock) a short PIN logs you in and unlocks the screen for 72 hours (or what you
+# pick), until a restart or 5 wrong PINs. Then the password again; it always works.
+# Only on an encrypted disk. "set" turns it on or changes it (your password, then the
+# PIN twice), "window 8" picks the hours, "off" turns it off. An administrator can
+# turn off another account's PIN: "ujust pin off NAME". DMS Settings -> Plugins ->
+# Login and PIN does the same.
+# PIN login: status, set, change, window HOURS, off [NAME]
+pin action="status" arg="":
+    #!/usr/bin/env bash
+    set -eu
+    case "{{action}}" in
+      status|set|change|window) exec /usr/libexec/oni-blue/oni-pin "{{action}}" {{ if arg != "" { quote(arg) } else { "" } }} ;;
+      off) if [ -n "{{arg}}" ] && [ "{{arg}}" != "$USER" ]; then exec sudo /usr/libexec/oni-blue/oni-pin off "{{arg}}"; fi
+           exec /usr/libexec/oni-blue/oni-pin off ;;
+      *) echo "Use: ujust pin status|set|change|window HOURS|off [NAME]"; exit 1 ;;
+    esac
+
+# Unlock the disk at start-up with the computer's TPM chip and a PIN instead of the
+# disk password. The password keeps working as a backup. "on" sets it up or changes
+# the PIN (it asks the disk password first), "off" goes back to the password alone.
+# It works from the next start. A firmware or Secure Boot change asks for the password.
+# TPM unlock at start-up: status, on, off
+tpm action="status":
+    #!/usr/bin/env bash
+    set -eu
+    case "{{action}}" in
+      status|on|off) exec sudo /usr/libexec/oni-blue/tpm "{{action}}" ;;
+      *) echo "Use: ujust tpm status|on|off"; exit 1 ;;
+    esac
+
 # Blur and see-through windows cost memory (more on big screens and built-in graphics).
 # RAM saver turns off DMS's blur, its screen frame and the see-through button, and makes
 # windows solid. "off" brings back what it changed; a setting you changed in DMS
@@ -361,6 +392,20 @@ firewall action="status" port="":
 # RAM saver: on, off or status (your choice is kept)
 ram-saver state="status":
     @/usr/libexec/oni-blue/ram-saver {{state}}
+
+# The Oni Blue logo and system info when you open a terminal (fastfetch, in Ghostty).
+# On by default. "off" keeps it off for you until you turn it on again. Type
+# `fastfetch` any time to see it.
+# Terminal logo: on, off or status
+fastfetch state="status":
+    #!/usr/bin/env bash
+    f="$HOME/.config/oni-blue/fastfetch-off"
+    case "{{state}}" in
+        on)  rm -f "$f"; echo "On: new terminal windows show the logo and system info." ;;
+        off) mkdir -p "$(dirname "$f")"; : > "$f"; echo "Off: terminal windows open straight to the prompt. Turn it back on: ujust fastfetch on" ;;
+        status) if [ -e "$f" ]; then echo "Off (ujust fastfetch on turns it on)"; else echo "On (ujust fastfetch off turns it off)"; fi ;;
+        *) echo "Use: ujust fastfetch on|off|status" >&2; exit 1 ;;
+    esac
 
 # ArtCraft's launcher: pick office, photo, video, design and 3D apps in it (WordCraft,
 # PhotoCraft, FilmCraft, CADCraft and more). From ArtCraft's own signed source

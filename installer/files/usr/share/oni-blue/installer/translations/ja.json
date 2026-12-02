@@ -1042,5 +1042,71 @@
   },
   "Your city couldn't be found (no internet, or the lookup failed). Type it instead.": {
     "Your city couldn't be found (no internet, or the lookup failed). Type it instead.": "都市が見つかりませんでした (インターネットがないか、検索に失敗しました)。代わりに入力してください。"
+  },
+  "Don't encrypt": {
+    "Don't encrypt": "暗号化しない"
+  },
+  "Anyone who has the disk can read your files.": {
+    "Anyone who has the disk can read your files.": "ディスクを手にした人は、誰でもファイルを読めます。"
+  },
+  "Password at start-up": {
+    "Password at start-up": "起動時にパスワード"
+  },
+  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
+    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "おすすめ。コンピューターを起動するたびにパスワードを入力するので、ノートパソコンをなくしてもファイルは守られます。"
+  },
+  "Password at start-up, then a PIN": {
+    "Password at start-up, then a PIN": "起動時にパスワード、そのあとPIN"
+  },
+  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
+    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "スマートフォンと同じです。パスワードのあとは、短いPINでログインと画面のロック解除ができます(72時間)。"
+  },
+  "PIN at start-up": {
+    "PIN at start-up": "起動時にPIN"
+  },
+  "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
+    "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "短いPINを入力すると、このコンピューターのセキュリティチップ(TPM)がディスクのロックを解除します。パスワードも使えます。"
+  },
+  "Your PIN": {
+    "Your PIN": "あなたのPIN"
+  },
+  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
+    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "4〜12桁。起動のたびに入力します。ログインにも使えます。"
+  },
+  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
+    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "4〜12桁。再起動後はパスワードを一度入力します。そのあと72時間、PINが使えます。"
+  },
+  "Digits only": {
+    "Digits only": "数字のみ"
+  },
+  "Your password always works too. A fingerprint can be added after the install.": {
+    "Your password always works too. A fingerprint can be added after the install.": "パスワードもいつでも使えます。指紋はインストール後に追加できます。"
+  },
+  "Same PIN": {
+    "Same PIN": "同じPIN"
+  },
+  "Your files will be encrypted. Your PIN unlocks them at start-up, with this computer's security chip. Your password, which you choose next, works too.": {
+    "Your files will be encrypted. Your PIN unlocks them at start-up, with this computer's security chip. Your password, which you choose next, works too.": "ファイルは暗号化されます。起動時には、このコンピューターのセキュリティチップを使って、PINでロックが解除されます。次に決めるパスワードも使えます。"
+  },
+  "From the next start, your PIN does.": {
+    "From the next start, your PIN does.": "次の起動からは、PINで解除されます。"
+  },
+  "This computer has no TPM 2.0 chip. Pick another way to unlock the disk.": {
+    "This computer has no TPM 2.0 chip. Pick another way to unlock the disk.": "このコンピューターにはTPM 2.0チップがありません。ディスクのロックを解除する別の方法を選んでください。"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PINは4〜12桁にしてください。"
+  },
+  "A PIN is needed.": {
+    "A PIN is needed.": "PINが必要です。"
+  },
+  "Couldn't save the PIN.": {
+    "Couldn't save the PIN.": "PINを保存できませんでした。"
+  },
+  "Show the logo in the terminal": {
+    "Show the logo in the terminal": "ターミナルにロゴを表示"
+  },
+  "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
+    "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "ターミナルを開くと Oni Blue のロゴとシステム情報を表示します。いつでもオフにできます: ujust fastfetch off"
   }
 }

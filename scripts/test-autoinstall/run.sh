@@ -72,6 +72,15 @@ echo '{"disk":"/dev/vda","username":"oni","password":"oni","ramsaver":false}' > 
 check "RAM saver can be turned off" j '.ramsaver == false' <<<"$(answers)"
 echo '{"disk":"/dev/vda","username":"oni","password":"oni"}' > "$tmp/fwcfg"
 check "RAM saver not given: the wizard's recommendation decides" j '.ramsaver == null' <<<"$(answers)"
+check "terminal logo not given: on" j '.fastfetch == true' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","fastfetch":false}' > "$tmp/fwcfg"
+check "terminal logo can be turned off" j '.fastfetch == false' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni"}' > "$tmp/fwcfg"
+check "unlock not given: the disk password alone, no PIN" j '.unlock == "password" and .pin == ""' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"pin","pin":"2468"}' > "$tmp/fwcfg"
+check "PIN login can be asked for" j '.unlock == "pin" and .pin == "2468"' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"tpm","pin":"2468"}' > "$tmp/fwcfg"
+check "TPM and PIN can be asked for" j '.unlock == "tpm" and .pin == "2468"' <<<"$(answers)"
 cp "$repo/scripts/autoinstall.example.json" "$tmp/fwcfg"
 check "example: no language (English or the live system's)" j '.lang == ""' <<<"$(answers)"
 check "answers turn single things on" j '.encrypt and .weather == "city" and .weathercity == "Lisbon" and .browsers == ["firefox"] and .walls == [] and .countme' <<<"$out"
@@ -94,6 +103,10 @@ bad "a language the wizard doesn't have" '{"disk":"/dev/vda","username":"oni","p
 bad "walls as text" '{"disk":"/dev/vda","username":"oni","password":"oni","walls":"none"}'
 bad "not JSON" 'disk=/dev/vda'
 bad "a list, not an object" '[1,2]'
+bad "a PIN without encryption" '{"disk":"/dev/vda","username":"oni","password":"oni","unlock":"pin","pin":"2468"}'
+bad "a PIN with letters" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"pin","pin":"24a8"}'
+bad "a PIN too short" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"tpm","pin":"123"}'
+bad "an unknown unlock" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"face","pin":"2468"}'
 check "the reason is logged" grep -q "answers not used" "$tmp/err"
 
 echo "== backend: serial login and automatic login only for test installs"
@@ -113,6 +126,24 @@ check "test install: ...into Hyprland, login screen kept" \
 check "normal install: no automatic login" cmp -s "$tmp/sys2/etc/greetd/config.toml" "$repo/system_files/etc/greetd/config.toml"
 # start's console= arguments sit behind auto_answers (the fw_cfg answers), nowhere else
 check "console= sits behind the fw_cfg answers" grep -q 'if auto="$(auto_answers 2>/dev/null)" && \[ "$(jq -r .serial <<<"$auto")" = true \]' "$BACKEND"
+
+echo "== backend: finish's PIN and TPM choice"
+unlockof() { # unlockof ENCRYPT TPM UNLOCK PIN: finish's choice, as "unlock pin", or "refused"
+    local RUN="$tmp/run-unlock" json
+    mkdir -p "$RUN"; echo "$1" > "$RUN/encrypt"; echo "$2" > "$RUN/tpm"
+    json="$(jq -n --arg u "$3" --arg p "$4" '{unlock: $u, pin: $p}')"
+    ( die() { echo refused; exit 0; }
+      get() { jq -r --arg k "$1" '.[$k] // ""' <<<"$json"; }
+      eval "$(sed -n '/# PIN login (and TPM unlock): only on an encrypted disk/,/|| die "A PIN is needed."/p' "$BACKEND")"
+      echo "$unlock $pin" )
+}
+check "finish: a PIN on an encrypted disk" test "$(unlockof 1 0 pin 2468)" = "pin 2468"
+check "finish: no PIN on a plain disk, whatever was asked" test "$(unlockof 0 0 pin 2468)" = "password "
+check "finish: the TPM only when start set it up" test "$(unlockof 1 1 tpm 2468)" = "tpm 2468" -a "$(unlockof 1 0 tpm 2468)" = "pin 2468"
+check "finish: a PIN with letters or none is refused" test "$(unlockof 1 0 pin 24a8)" = refused -a "$(unlockof 1 1 tpm '')" = refused
+check "finish: the password alone keeps no PIN" test "$(unlockof 1 0 password 2468)" = "password "
+check "start: --tpm only on a computer with a TPM 2.0 chip" grep -q 'tpm_version_major 2>/dev/null)" = 2 \] \\$' "$BACKEND"
+check "start: --tpm uses systemd's own TPM2 code (a wrong PIN goes to the password)" grep -q 'tpm" = 1 \] && kargs+=(--karg systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0)' "$BACKEND"
 
 echo "== backend: the wizard's language is the system's language"
 langblock() { # langblock LANG [KEYMAP]: finish's lines on a fake system; prints locale.conf
@@ -161,6 +192,19 @@ check "notch: only a 400 px Spacer in the middle" j '.c == [{"id": "spacer", "en
 check "notch: monitors and music end the left side, the clock starts the right" j '.l[-3:] == ["cpuUsage", "memUsage", "music"] and .r[0] == "clock"' <<<"$nb"
 check "notch: every widget kept, on the left or the right" test "$(jq '(.l | length) + (.r | length)' <<<"$nb")" = "$skelbar"
 check "no notch: the bar stays as /etc/skel has it" test "$(notchblock '' | jq -c .c)" = "$(jq -c '.barConfigs[0].centerWidgets' "$repo/system_files/etc/skel/.config/dms/settings.json")"
+
+echo "== backend: finish turns the terminal logo off only when asked"
+ffblock() { # ffblock 1|"": finish's lines on an empty home; prints "marker" when it's off
+    local h="$tmp/ff-$1" json
+    json="$(jq -n --arg n "$1" '{fastfetch: $n}')"
+    mkdir -p "$h"
+    get() { jq -r --arg k "$1" '.[$k] // ""' <<<"$json"; }
+    eval "$(sed -n '/^    local fastfetch=on$/,/^    fi$/p' "$BACKEND")"
+    [ -f "$h/.config/oni-blue/fastfetch-off" ] && echo marker || echo none
+}
+check "terminal logo on: no marker" test "$(ffblock 1)" = none
+check "terminal logo off: the marker ujust fastfetch uses" test "$(ffblock '')" = marker
+check "the marker is the one fastfetch's fish file checks" grep -q 'fastfetch-off' "$repo/system_files/usr/share/fish/vendor_conf.d/oni-blue-fastfetch.fish"
 
 echo "== backend: finish seeds RAM saver only when asked"
 ramblock() { # ramblock 1|"": finish's lines on a copy of /etc/skel's DMS files; prints the settings it set
@@ -247,9 +291,10 @@ EOF
     check "account.json: privacy choices off" j '.weather == "off" and .countme == "" and .brewanalytics == "" and .netcheck == "" and .android == "" and .artcraft == ""' "$acc"
     check "account.json: online, so the Browser screen's own pick (Helium)" j '.browserasked == "1" and .browsers == "helium" and .androidasked == "1"' "$acc"
     check "account.json: every wallpaper kept, as the screen starts" j '(.walls | split(" ") | length) >= 14' "$acc"
-    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","browserasked","browsers","androidasked","android","artcraft","light","from","scroll","cmdcopy","tbside","notch","ramsaver","lang"] | sort)' "$acc"
+    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","browserasked","browsers","androidasked","android","artcraft","light","from","scroll","cmdcopy","tbside","notch","ramsaver","fastfetch","unlock","pin","lang"] | sort)' "$acc"
     check "account.json: window buttons on the right (not coming from a Mac)" j '.tbside == "right"' "$acc"
     check "account.json: no notch, as the screen starts" j '.notch == ""' "$acc"
+    check "account.json: terminal logo on, no PIN (as the answers say)" j '.fastfetch == "1" and .unlock == "password" and .pin == ""' "$acc"
     check "account.json: the language picked (German), for the system language" j '.lang == "de"' "$acc"
     check "wizard: no QML errors" test -z "$(grep -E 'ERROR|TypeError|ReferenceError|is not defined|Cannot assign' "$w/out/qs.log")"
     check "restarted at the end" grep -q "systemctl reboot" "$w/out/calls.log"

@@ -1,0 +1,120 @@
+#!/usr/bin/bash
+# Oni Blue: unlock the disk at start-up with the TPM chip plus a PIN (ONI-117).
+# The disk password always stays as a second way in (its own LUKS key slot).
+#   tpm status       is it on? (root: reads the disk's header)
+#   tpm on           turn it on or change the PIN: asks the disk password, then a PIN
+#   tpm off          remove the TPM key; the password alone unlocks the disk again
+#   tpm first-boot   oni-tpm-enroll.service, once after an install that asked for it:
+#                    enrols with the installer's one-time key, then removes that key
+# Bound to PCR 7 (Secure Boot state and keys), so OS updates don't break it; a firmware
+# or Secure Boot change does, and then the disk password works. docs/MAINTAINING.md ->
+# PIN and TPM.
+set -euo pipefail
+STASH="${ONI_TPM_STASH:-/var/lib/oni-blue/tpm-enroll}"
+OPT=tpm2-device=auto
+# systemd-cryptsetup's own TPM2 code, not libcryptsetup's token module: that one asks for
+# the PIN again and again and never offers the password (only Ctrl+D on an empty PIN);
+# this one asks once, and a wrong PIN goes to the password (seen in the VM, systemd 262)
+NOTOKMOD=systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0
+
+die() { echo "tpm: $*" >&2; exit 1; }
+need_root() { [ "$(id -u)" = 0 ] || die "run it as root (ujust tpm $1 does)"; }
+has_tpm() { [ "$(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null)" = 2 ]; }
+
+# The LUKS partition under the running system's root, else the first one on the computer
+luks_dev() {
+    local src dev
+    src="$(findmnt -nvo SOURCE /sysroot 2>/dev/null || findmnt -nvo SOURCE /)"
+    dev="$(lsblk -nslpo NAME,FSTYPE "$src" 2>/dev/null | awk '$2 == "crypto_LUKS" { print $1; exit }')"
+    [ -n "$dev" ] || dev="$(lsblk -nlpo NAME,FSTYPE | awk '$2 == "crypto_LUKS" { print $1; exit }')"
+    [ -n "$dev" ] || die "this computer's disk isn't encrypted"
+    echo "$dev"
+}
+
+enrolled() { cryptsetup luksDump "$1" 2>/dev/null | grep -q 'systemd-tpm2'; }
+
+# rd.luks.options on the kernel line, with or without tpm2-device=auto, and $NOTOKMOD
+# (next boot on)
+set_karg() {
+    local cur new
+    cur="$(tr ' ' '\n' </proc/cmdline | sed -n 's/^rd\.luks\.options=//p' | head -n1)"
+    new="$(tr ',' '\n' <<<"$cur" | grep -v -e '^$' -e "^$OPT\$" | paste -sd, -)"
+    [ "$1" = on ] && new="${new:+$new,}$OPT"
+    if [ "$1" = on ] && ! grep -qw -- "$NOTOKMOD" /proc/cmdline; then
+        rpm-ostree kargs --append="$NOTOKMOD"
+    elif [ "$1" = off ] && grep -qw -- "$NOTOKMOD" /proc/cmdline; then
+        rpm-ostree kargs --delete="$NOTOKMOD"
+    fi
+    [ "$new" = "$cur" ] && return 0
+    if [ -z "$cur" ]; then
+        rpm-ostree kargs --append="rd.luks.options=$new"
+    elif [ -z "$new" ]; then
+        rpm-ostree kargs --delete="rd.luks.options=$cur"
+    else
+        rpm-ostree kargs --replace="rd.luks.options=$cur=$new"
+    fi
+}
+
+# /etc/crypttab's options for the disk, kept in step with the kernel line
+set_crypttab() {
+    [ -f /etc/crypttab ] || return 0
+    sed -i -E "s/,$OPT//; s/ $OPT,/ /" /etc/crypttab
+    [ "$1" = on ] && sed -i -E "/^luks-/ s/ (none|-) ([^ ]+)\$/ \1 \2,$OPT/" /etc/crypttab
+    return 0
+}
+
+enrol() {   # enrol DEV [extra systemd-cryptenroll args]; the PIN comes from NEWPIN or a prompt
+    local dev="$1"; shift
+    systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-with-pin=yes \
+        --tpm2-pcrs=7 "$@" "$dev"
+}
+
+case "${1:-status}" in
+status)
+    if ! has_tpm; then echo "TPM 2.0 chip: none. The disk password unlocks the disk."; exit 0; fi
+    echo "TPM 2.0 chip: yes"
+    if [ -d "$STASH" ]; then echo "TPM unlock: being set up (finishes at the next start)"; exit 0; fi
+    [ "$(id -u)" = 0 ] || { echo "TPM unlock: run 'ujust tpm status' to see more"; exit 0; }
+    dev="$(luks_dev)"
+    if enrolled "$dev"; then
+        echo "TPM unlock: on. At start-up, type your PIN; the disk password works too."
+    else
+        echo "TPM unlock: off. At start-up, type the disk password."
+    fi
+    ;;
+on)
+    need_root on
+    has_tpm || die "this computer has no TPM 2.0 chip"
+    dev="$(luks_dev)"
+    echo "First the disk password, then a PIN (digits or words) to type at each start-up."
+    echo "The disk password keeps working as a backup."
+    enrol "$dev"
+    set_karg on; set_crypttab on
+    echo "Done. From the next start, type your PIN."
+    ;;
+off)
+    need_root off
+    dev="$(luks_dev)"
+    if enrolled "$dev"; then systemd-cryptenroll --wipe-slot=tpm2 "$dev"; fi
+    set_karg off; set_crypttab off
+    echo "Done. At start-up, type the disk password."
+    ;;
+first-boot)
+    need_root first-boot
+    [ -s "$STASH/key" ] || exit 0
+    dev="$(cat "$STASH/device")"
+    ok=0
+    if has_tpm && NEWPIN="$(cat "$STASH/pin")" enrol "$dev" --unlock-key-file="$STASH/key"; then
+        ok=1
+    else
+        echo "tpm: enrolment failed; the disk password unlocks the disk (ujust tpm on tries again)" >&2
+        set_karg off || true; set_crypttab off
+    fi
+    # The installer's one-time key and the PIN never stay on the disk
+    cryptsetup luksRemoveKey --batch-mode "$dev" "$STASH/key" || echo "tpm: couldn't remove the one-time key" >&2
+    shred -u "$STASH"/* 2>/dev/null || rm -f "$STASH"/*
+    rmdir "$STASH"
+    [ "$ok" = 1 ] && echo "TPM unlock: on"
+    ;;
+*) die "usage: tpm status|on|off" ;;
+esac

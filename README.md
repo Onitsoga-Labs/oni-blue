@@ -359,7 +359,9 @@ within hours, without ever restarting your computer.
 
 - **Offline ISO.** The whole OS is inside the ISO, so installing is mostly copying
   to disk. No waiting on downloads.
-- **Few questions.** Disk, user, password, encryption, which of 53 extra wallpapers in
+- **Few questions.** Disk, user, password, encryption (and how to unlock it: the
+  disk password, or a TPM chip plus a PIN), a PIN to log in after the disk password,
+  which of 53 extra wallpapers in
   seven styles to add (Oni Blue's own always come), Wi-Fi (optional), your browser
   (only when the installer is online: Helium, Firefox, Chrome, Brave, Zen, LibreWolf,
   Vivaldi, Edge, Thorium, Tor Browser, or none, each described), and your
@@ -525,6 +527,7 @@ Options for `run-vm.sh`, put before the command:
 | `VM_SOCKETS=output/<name>` | Its own monitor and serial sockets, so two VMs never mix up keys |
 | `VM_NONET=1` | No network, like a laptop with no Wi-Fi set up (the installer skips the Browser screen) |
 | `VM_AUTOINSTALL=answers.json` | A fresh test install from the ISO with no typing (example: `scripts/autoinstall.example.json`) |
+| `VM_TPM=1` | A TPM 2.0 chip (swtpm), to test "PIN at start-up" |
 
 The VM opens in virt-viewer's window. Your cursor moves in and out freely, because the
 VM gets a USB tablet as its mouse. While the window has focus, every key goes to the VM,
@@ -582,6 +585,7 @@ read-only copy of the board we work from, with every card and question.
 - [x] Own identity: name, logo, wordmark, splash and wallpapers
 - [x] Trim GNOME: DMS's own login screen, no GNOME desktop, safe mode instead
 - [x] Android apps, set up on request: the installer asks, or the Android apps app (`ujust setup-android`), which also repairs it
+- [x] A short PIN to log in and unlock the screen after the disk password; the password always works
 - [ ] Image signing
 - [ ] Offline installer ISO, with install time measured
 - [ ] Unlock the disk with the TPM chip plus a short PIN, offered in the installer
@@ -653,7 +657,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Chromium](https://www.chromium.org/) | The open-source base of Helium, Chrome, Edge, Vivaldi, Brave and Thorium; the browser picker knows it too |
 | [Ghostty](https://ghostty.org/) | The terminal. Cursor trail from [ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders) by Sahaj Bhatt |
 | [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec) | Opens your default terminal for apps that need one, by Vladimir Kudrya (Fedora package) |
-| [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/) | The shell and its tools |
+| [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [chafa](https://hpjansson.org/chafa/) (draws the text logo at build time) | The shell and its tools, and the terminal logo |
 | [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
 | [QEMU](https://www.qemu.org/), [libvirt](https://libvirt.org/), [virt-manager and virt-viewer](https://virt-manager.org/), [SPICE](https://www.spice-space.org/) and [swtpm](https://github.com/stefanberger/swtpm) | Virtual machines in DX, and the window our VM tests open in |
 | [Celluloid](https://celluloid-player.github.io/), GNOME's [Image Viewer](https://apps.gnome.org/Loupe/), [Text Editor](https://apps.gnome.org/TextEditor/), [Calculator](https://apps.gnome.org/Calculator/), [Camera](https://apps.gnome.org/Snapshot/), [File Roller](https://gitlab.gnome.org/GNOME/file-roller) and [Disk Usage Analyzer](https://apps.gnome.org/Baobab/), [Akizip](https://github.com/AkiZip/AkiZip), [Impression](https://gitlab.com/adhami3310/Impression), [Flatseal](https://github.com/tchx84/Flatseal), [Warehouse](https://github.com/flattool/warehouse), all from [Flathub](https://flathub.org/) | Everyday apps. The installer stick carries them, with their GNOME and Freedesktop runtimes |

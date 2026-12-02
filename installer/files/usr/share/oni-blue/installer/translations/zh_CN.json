@@ -1042,5 +1042,71 @@
   },
   "Your city couldn't be found (no internet, or the lookup failed). Type it instead.": {
     "Your city couldn't be found (no internet, or the lookup failed). Type it instead.": "找不到你的城市（没有网络，或查找失败）。请改为输入。"
+  },
+  "Don't encrypt": {
+    "Don't encrypt": "不加密"
+  },
+  "Anyone who has the disk can read your files.": {
+    "Anyone who has the disk can read your files.": "任何拿到磁盘的人都能读取你的文件。"
+  },
+  "Password at start-up": {
+    "Password at start-up": "启动时输入密码"
+  },
+  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
+    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "推荐。每次电脑启动时输入密码，这样即使笔记本丢了，你的文件也不会泄露。"
+  },
+  "Password at start-up, then a PIN": {
+    "Password at start-up, then a PIN": "启动时输入密码，之后用 PIN 码"
+  },
+  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
+    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "像手机一样：输入密码后，用简短的 PIN 码登录并解锁屏幕，72 小时内有效。"
+  },
+  "PIN at start-up": {
+    "PIN at start-up": "启动时输入 PIN 码"
+  },
+  "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
+    "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "输入简短的 PIN 码，这台电脑的安全芯片（TPM）就会解锁磁盘。你的密码也可以用。"
+  },
+  "Your PIN": {
+    "Your PIN": "你的 PIN 码"
+  },
+  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
+    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "4 到 12 位数字。每次启动时输入，也用于登录。"
+  },
+  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
+    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "4 到 12 位数字。重启后输入一次密码，之后 PIN 码 72 小时内有效。"
+  },
+  "Digits only": {
+    "Digits only": "仅限数字"
+  },
+  "Your password always works too. A fingerprint can be added after the install.": {
+    "Your password always works too. A fingerprint can be added after the install.": "你的密码始终可用。指纹可以在安装后添加。"
+  },
+  "Same PIN": {
+    "Same PIN": "相同的 PIN 码"
+  },
+  "Your files will be encrypted. Your PIN unlocks them at start-up, with this computer's security chip. Your password, which you choose next, works too.": {
+    "Your files will be encrypted. Your PIN unlocks them at start-up, with this computer's security chip. Your password, which you choose next, works too.": "你的文件将被加密。启动时，你的 PIN 码通过这台电脑的安全芯片解锁文件。你接下来设置的密码也可以用。"
+  },
+  "From the next start, your PIN does.": {
+    "From the next start, your PIN does.": "从下次启动起，用 PIN 码解锁。"
+  },
+  "This computer has no TPM 2.0 chip. Pick another way to unlock the disk.": {
+    "This computer has no TPM 2.0 chip. Pick another way to unlock the disk.": "这台电脑没有 TPM 2.0 芯片。请选择其他方式解锁磁盘。"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PIN 码必须是 4 到 12 位数字。"
+  },
+  "A PIN is needed.": {
+    "A PIN is needed.": "需要输入 PIN 码。"
+  },
+  "Couldn't save the PIN.": {
+    "Couldn't save the PIN.": "无法保存 PIN 码。"
+  },
+  "Show the logo in the terminal": {
+    "Show the logo in the terminal": "在终端中显示标志"
+  },
+  "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
+    "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "打开终端时显示 Oni Blue 标志和系统信息。随时可以关闭：ujust fastfetch off"
   }
 }

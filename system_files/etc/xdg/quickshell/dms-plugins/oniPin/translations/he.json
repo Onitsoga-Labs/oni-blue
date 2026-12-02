@@ -1,0 +1,86 @@
+{
+  "%1 hours": {
+    "%1 hours": "%1 שעות"
+  },
+  "1 week": {
+    "1 week": "שבוע אחד"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "קוד PIN דורש דיסק מוצפן, והדיסק הזה אינו מוצפן."
+  },
+  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "כל אחד מגדיר כאן את קוד ה-PIN שלו. מנהל מערכת יכול לכבות את קוד ה-PIN של חשבון אחר בטרמינל: ujust pin off NAME. בטרמינל: ujust pin."
+  },
+  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
+    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "טביעת אצבע: הוסיפו אחת בטרמינל עם fprintd-enroll, ואז הפעילו אותה בהגדרות → אבטחה → מסך הנעילה. היא פותחת את מסך הנעילה; אחרי הפעלה מחדש, היכנסו עם הסיסמה שלכם."
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "כמה זמן קוד ה-PIN פועל אחרי הסיסמה שלכם"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "כמו בטלפון: אחרי שתקלידו את הסיסמה, קוד PIN קצר מחבר אתכם ופותח את מסך הנעילה. הסיסמה שלכם עדיין נדרשת אחרי הפעלה מחדש ובכל 72 שעות, או לפי הזמן שתבחרו למטה. אחרי 5 קודי PIN שגויים, שוב הסיסמה. הסיסמה שלכם תמיד עובדת."
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "קוד PIN חדש, 4 עד 12 ספרות (ריק: להשאיר)"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "קוד ה-PIN שונה. הוא פועל עכשיו."
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "קוד ה-PIN כבוי. אתם נכנסים ופותחים את הנעילה עם הסיסמה שלכם."
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "קוד ה-PIN מופעל. הוא פועל עכשיו."
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "קוד PIN, 4 עד 12 ספרות"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "קוד PIN: כבוי. אתם נכנסים ופותחים את הנעילה עם הסיסמה שלכם."
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "קוד PIN: מופעל. הוא פועל עכשיו, עד %1."
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "קוד PIN: מופעל. יותר מדי קודי PIN שגויים: הקלידו את הסיסמה פעם אחת, ואז קוד ה-PIN יעבוד שוב."
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "קוד PIN: מופעל. הקלידו את הסיסמה פעם אחת (כניסה או פתיחת נעילה), ואז קוד ה-PIN יעבוד."
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "בחרו כמה זמן קוד ה-PIN פועל."
+  },
+  "Save": {
+    "Save": "שמירה"
+  },
+  "Saved.": {
+    "Saved.": "נשמר."
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "הסיסמה הזאת אינה נכונה."
+  },
+  "The PIN again": {
+    "The PIN again": "קוד ה-PIN שוב"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "קוד ה-PIN חייב להיות באורך 4 עד 12 ספרות."
+  },
+  "The PIN service didn't answer. Your password still works.": {
+    "The PIN service didn't answer. Your password still works.": "שירות ה-PIN לא הגיב. הסיסמה שלכם עדיין עובדת."
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "שני קודי ה-PIN אינם תואמים."
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "הדיסק של המחשב הזה אינו מוצפן, ולכן קוד ה-PIN כבוי. היכנסו עם הסיסמה שלכם. (ההצפנה נבחרת בעת ההתקנה של Oni Blue.)"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "כיבוי קוד PIN"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "הפעלת קוד PIN"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "הסיסמה שלכם, כדי לאשר שזה אתם"
+  }
+}

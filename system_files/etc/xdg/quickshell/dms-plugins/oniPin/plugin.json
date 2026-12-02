@@ -1,0 +1,14 @@
+{
+  "id": "oniPin",
+  "name": "Login and PIN",
+  "description": "Log in and unlock with a short PIN, like a phone. Your password is still needed after a restart and every 72 hours. Only on an encrypted disk.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "daemon",
+  "capabilities": ["login"],
+  "component": "./OniPin.qml",
+  "icon": "pin",
+  "settings": "./OniPinSettings.qml",
+  "requires_dms": ">=2.1.0",
+  "permissions": ["settings_read", "settings_write"]
+}

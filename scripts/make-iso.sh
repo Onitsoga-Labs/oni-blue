@@ -99,6 +99,23 @@ $BUILD
 echo ISO-OK
 EOF_INNER
 
+# The builder VM is the OS image, and bcvk gets in over ssh. Two things in the image keep
+# it out ("Timeout waiting for readiness after 240s"), so for this VM only: Oni Blue's
+# firewall closes port 22 (masked here), and systemd 262's provision.conf makes
+# /root/.ssh (bcvk's key) before tmpfiles makes /var/roothome, which /root links to
+# (this unit makes the folder first). The installed system keeps both as they are.
+mkdir -p output/iso/units/system
+cat > output/iso/units/system/oni-roothome.service <<'EOF_UNIT'
+[Unit]
+Description=Make /var/roothome before tmpfiles (bcvk's ssh key goes in /root/.ssh)
+DefaultDependencies=no
+After=local-fs.target
+Before=systemd-tmpfiles-setup.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/mkdir -p -m 0700 /var/roothome
+EOF_UNIT
+
 podman run --rm --privileged --device /dev/kvm --device /dev/fuse --security-opt label=disable \
   -v "$STORE:$INSIDE" \
   -v "$PWD/output/tools/storage.conf:/etc/containers/storage.conf:ro" \
@@ -106,6 +123,8 @@ podman run --rm --privileged --device /dev/kvm --device /dev/fuse --security-opt
   "$IMAGE" \
   bcvk ephemeral run-ssh --memory 8G --vcpus "$(nproc)" --bind-storage-ro \
     --bind /iso:iso --mount-disk-file /iso/scratch.img:scratch \
+    --systemd-units /iso/units --karg systemd.wants=oni-roothome.service \
+    --karg systemd.mask=oni-firewall.service \
     --karg systemd.wants=sshd.service --log-dir console=/iso/logs \
     "$IMAGE" bash /run/virtiofs-mnt-iso/inner.sh
 

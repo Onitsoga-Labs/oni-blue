@@ -193,6 +193,28 @@ ShellRoot {
     property var disks: []
     property var disk: null
     property bool encrypt: true
+    // How the encrypted disk unlocks: "password" at start-up, "pin" (the password at
+    // start-up, then a PIN logs in for 72 hours) or "tpm" (the TPM chip and a PIN at
+    // start-up; the password stays as a backup). docs/MAINTAINING.md -> PIN and TPM.
+    property string unlock: "password"
+    property string pin: ""
+    property string pin2: ""
+    property bool showPin: false
+    property bool hasTpm: false
+    readonly property string unlockMode: encrypt ? unlock : "none"
+    readonly property string tpmLater: encrypt && unlock === "tpm" ? " " + i18n.tr("From the next start, your PIN does.") : ""
+    readonly property bool usesPin: encrypt && unlock !== "password"
+    readonly property bool pinOk: !usesPin || (/^[0-9]{4,12}$/.test(pin) && pin === pin2)
+    function pickUnlock(k) {
+        encrypt = k !== "none"
+        if (k !== "none") unlock = k
+    }
+    readonly property var unlockChoices: [
+        { k: "none", icon: "hard-drive", t: i18n.tr("Don't encrypt"), d: i18n.tr("Anyone who has the disk can read your files.") },
+        { k: "password", icon: "lock-key", t: i18n.tr("Password at start-up"), d: i18n.tr("Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.") },
+        { k: "pin", icon: "sign-in", t: i18n.tr("Password at start-up, then a PIN"), d: i18n.tr("Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.") },
+        { k: "tpm", icon: "shield-check", t: i18n.tr("PIN at start-up"), d: i18n.tr("This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.") }
+    ].filter(c => c.k !== "tpm" || hasTpm)
     property string keymap: "us"
     property string fullName: ""
     property string userName: ""
@@ -290,6 +312,7 @@ ShellRoot {
     // RAM saver (not privacy-related): starts picked when this computer is small or draws in
     // software (ram-saver recommend); finish seeds the new account's DMS files once
     property var ramSaverPick: null
+    property bool fastfetch: true   // the logo and system info in new terminals (owner: on)
     property bool ramSaverRecommended: false
     readonly property bool ramSaver: ramSaverPick !== null ? ramSaverPick : ramSaverRecommended
     readonly property bool naturalScroll: naturalPick !== null ? naturalPick : comingFrom !== "default"
@@ -771,7 +794,7 @@ ShellRoot {
 
     Process {
         id: startCopy
-        command: ["sudo", "-n", root.backend, "start", root.disk ? root.disk.path : "/dev/null"].concat(root.encrypt ? ["--encrypt"] : [])
+        command: ["sudo", "-n", root.backend, "start", root.disk ? root.disk.path : "/dev/null"].concat(root.encrypt ? ["--encrypt"].concat(root.unlock === "tpm" ? ["--tpm"] : []) : [])
         stdout: SplitParser { onRead: l => root.handle(l, "start") }
         stderr: StdioCollector { id: startErr }
         onExited: code => {
@@ -811,6 +834,12 @@ ShellRoot {
         onExited: code => { if (root.stickDisk === "") root.stickDisk = "none" }
     }
     FileView {
+        // A TPM 2.0 chip: "PIN at start-up" is offered only then
+        path: "/sys/class/tpm/tpm0/tpm_version_major"
+        printErrors: false
+        onLoaded: root.hasTpm = text().trim() === "2"
+    }
+    FileView {
         id: stickSize
         path: root.hasStick ? "/sys/class/block/" + root.stickDisk + "/size" : ""
         printErrors: false
@@ -832,6 +861,7 @@ ShellRoot {
         if (!accountOk || !wallsOk || !weatherOk) return
         accountFile.setText(JSON.stringify({
             username: userName, fullname: fullName.trim(), password: password,
+            unlock: encrypt ? unlock : "password", pin: usesPin ? pin : "",
             hostname: hostName, timezone: timezone, keymap: keymap,
             weather: weather, weathercity: weather === "city" ? weatherCity.trim() : "",
             weatherplace: weather === "location" && weatherPlace ? JSON.stringify(weatherPlace) : "",
@@ -845,6 +875,7 @@ ShellRoot {
             tbside: tbLeft ? "left" : "right",
             notch: screenNotch ? "1" : "",
             ramsaver: ramSaver ? "1" : "",
+            fastfetch: fastfetch ? "1" : "",
             lang: uiLang !== "en" ? uiLang : ""
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
@@ -923,8 +954,10 @@ ShellRoot {
             artcraft = a.artcraft
             lightMode = a.light; pickFrom(a.from); naturalPick = a.naturalscroll; cmdCopy = a.cmdcopy; tbLeftPick = a.tbleft; screenNotch = a.notch
             if (a.ramsaver !== null) ramSaverPick = a.ramsaver
+            fastfetch = a.fastfetch
             if (a.lang !== "") setLang(a.lang)
             encrypt = a.encrypt
+            unlock = a.unlock; pin = a.pin; pin2 = a.pin
             disk = d[0]
             if (!accountOk || !wallsOk || !weatherOk) return autoStop("the answers don't fill the account screen")
             console.warn("autoinstall: erasing " + a.disk + (encrypt ? ", encrypted" : "") + ", online " + online)
@@ -1183,14 +1216,79 @@ ShellRoot {
                             color: root.muted; font.family: root.font; font.pixelSize: 16
                         }
                         Item { height: 4 }
+                        Label { icon: "lock-key"; text: i18n.tr("Encrypt the disk"); font.pixelSize: 16 }
+                        GridLayout {
+                            Layout.fillWidth: true
+                            columns: 2; columnSpacing: 10; rowSpacing: 10
+                            Repeater {
+                                model: root.unlockChoices
+                                delegate: Rectangle {
+                                    id: uc
+                                    required property var modelData
+                                    readonly property bool picked: root.unlockMode === modelData.k
+                                    Layout.fillWidth: true; Layout.preferredWidth: 1
+                                    implicitHeight: Math.max(64, ucl.implicitHeight + 20); radius: 12
+                                    color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (uca.containsMouse ? root.panel2 : root.panel)
+                                    border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
+                                    border.width: 2
+                                    activeFocusOnTab: true
+                                    Keys.onReturnPressed: root.pickUnlock(uc.modelData.k)
+                                    Keys.onSpacePressed: root.pickUnlock(uc.modelData.k)
+                                    Behavior on color { ColorAnimation { duration: 140 } }
+                                    RowLayout {
+                                        id: ucl
+                                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 14; rightMargin: 14 }
+                                        spacing: 12
+                                        Icon { name: uc.picked ? "check-circle" : uc.modelData.icon; size: 24; color: uc.picked ? root.blue : root.muted; Layout.alignment: Qt.AlignTop }
+                                        ColumnLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 2
+                                            Text { text: uc.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+                                            Text { text: uc.modelData.d; color: root.muted; font.family: root.font; font.pixelSize: 13; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+                                        }
+                                    }
+                                    MouseArea { id: uca; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.pickUnlock(uc.modelData.k) }
+                                }
+                            }
+                        }
                         RowLayout {
+                            visible: root.usesPin
                             Layout.fillWidth: true
                             spacing: 16
-                            Toggle { on: root.encrypt; onPicked: root.encrypt = !root.encrypt }
-                            ColumnLayout {
-                                spacing: 2
-                                Label { icon: "lock-key"; text: i18n.tr("Encrypt the disk"); font.pixelSize: 16 }
-                                Text { text: i18n.tr("Recommended. Your password unlocks it each time the computer starts, so a lost laptop keeps your files private."); color: root.muted; font.family: root.font; font.pixelSize: 14; wrapMode: Text.WordWrap; Layout.maximumWidth: 600 }
+                            Labeled {
+                                Layout.fillWidth: true; Layout.preferredWidth: 1
+                                Layout.alignment: Qt.AlignTop
+                                label: i18n.tr("Your PIN"); icon: "lock-simple"
+                                hint: root.unlock === "tpm" ? i18n.tr("4 to 12 digits. You type it at each start-up, and it logs you in too.")
+                                    : i18n.tr("4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.")
+                                Field {
+                                    Layout.fillWidth: true; secret: true; mono: true
+                                    text: root.pin
+                                    placeholder: i18n.tr("Digits only")
+                                    revealed: root.showPin; sharedReveal: true
+                                    onRevealClicked: root.showPin = !root.showPin
+                                    bad: root.pin !== "" && root.pin.length < 4
+                                    onEdited: t => root.pin = t.replace(/[^0-9]/g, "").slice(0, 12)
+                                    onAccepted: focusNext()
+                                }
+                            }
+                            Labeled {
+                                Layout.fillWidth: true; Layout.preferredWidth: 1
+                                Layout.alignment: Qt.AlignTop
+                                label: i18n.tr("Type it again"); icon: "lock-simple"
+                                hint: root.pin2 === "" ? i18n.tr("Your password always works too. A fingerprint can be added after the install.")
+                                    : (root.pin2 === root.pin ? "✓ " + i18n.tr("They match.") : i18n.tr("They don't match yet."))
+                                hintWarn: root.pin2 !== "" && root.pin2 !== root.pin
+                                Field {
+                                    Layout.fillWidth: true; secret: true; mono: true
+                                    text: root.pin2
+                                    placeholder: i18n.tr("Same PIN")
+                                    revealed: root.showPin; sharedReveal: true
+                                    onRevealClicked: root.showPin = !root.showPin
+                                    bad: root.pin2 !== "" && root.pin2 !== root.pin
+                                    onEdited: t => root.pin2 = t.replace(/[^0-9]/g, "").slice(0, 12)
+                                    onAccepted: if (root.disk !== null && root.pinOk) root.page = 2
+                                }
                             }
                         }
                         Item { Layout.fillHeight: true }
@@ -1212,7 +1310,9 @@ ShellRoot {
                         }
                         Sub {
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter
-                            text: root.encrypt ? i18n.tr("Your files will be encrypted. Only your password, which you choose next, can unlock them.") : i18n.tr("The disk won't be encrypted, so anyone who has it can read your files.")
+                            text: !root.encrypt ? i18n.tr("The disk won't be encrypted, so anyone who has it can read your files.")
+                                : root.unlock === "tpm" ? i18n.tr("Your files will be encrypted. Your PIN unlocks them at start-up, with this computer's security chip. Your password, which you choose next, works too.")
+                                : i18n.tr("Your files will be encrypted. Only your password, which you choose next, can unlock them.")
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -1667,6 +1767,12 @@ ShellRoot {
                                 title: i18n.tr("RAM saver"); icon: "memory"
                                 text: i18n.tr("Turns off blur and see-through windows, so the desktop uses less memory.") + (root.ramSaverRecommended ? " " + i18n.tr("Recommended for this computer.") : "")
                                 on: root.ramSaver; onPicked: root.ramSaverPick = !root.ramSaver
+                            }
+                            ShareRow {
+                                Layout.preferredWidth: 1
+                                title: i18n.tr("Show the logo in the terminal"); icon: "sparkle"
+                                text: i18n.tr("The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off")
+                                on: root.fastfetch; onPicked: root.fastfetch = !root.fastfetch
                             }
                         }
                         Item { Layout.fillHeight: true }
@@ -2545,9 +2651,9 @@ ShellRoot {
                                 }
                                 Text {
                                     Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-                                    text: root.unplugged ? i18n.tr("Oni Blue starts in a moment.") + (root.encrypt ? " " + i18n.tr("Type your password to unlock the disk.") : "")
+                                    text: root.unplugged ? i18n.tr("Oni Blue starts in a moment.") + (root.encrypt ? " " + i18n.tr("Type your password to unlock the disk.") : "") + root.tpmLater
                                         : i18n.tr("Your computer then restarts into Oni Blue by itself. Not using a USB stick? Eject the disc or unmount the ISO, then press Restart.")
-                                          + (root.encrypt ? " " + i18n.tr("Then type your password to unlock the disk.") : "")
+                                          + (root.encrypt ? " " + i18n.tr("Then type your password to unlock the disk.") : "") + root.tpmLater
                                     color: root.muted; font.family: root.font; font.pixelSize: 15
                                 }
                             }
@@ -2739,7 +2845,7 @@ ShellRoot {
                 visible: root.page === 1
                 text: i18n.tr("Next")
                 iconAfter: "arrow-right"
-                enabled: root.disk !== null
+                enabled: root.disk !== null && root.pinOk
                 onPicked: root.page = 2
             }
             Btn {

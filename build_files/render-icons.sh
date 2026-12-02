@@ -14,7 +14,7 @@
 set -euo pipefail
 L="$1"   # branding/logo
 O="$2"   # output root
-dnf5 -y install librsvg2-tools >/dev/null
+dnf5 -y install librsvg2-tools chafa >/dev/null
 
 png() { # png <svg> <size> <dest>
   mkdir -p "$(dirname "$O$3")"
@@ -67,6 +67,13 @@ png oni-blue-app-icon.svg      256 /usr/share/pixmaps/bootloader/bootlogo_256.pn
 png oni-blue-app-icon.svg     32 /etc/favicon.png
 # Boot splash watermark (night ground)
 png oni-blue-mark-white.svg    96  /usr/share/plymouth/themes/spinner/watermark.png
+
+# fastfetch: the mark on dark, for the terminal logo (Ghostty draws the picture)
+png oni-blue-mark-on-dark.svg 512 /usr/share/oni-blue/fastfetch/logo.png
+# and as text art (256 colors) for terminals that can't show pictures: fastfetch's own
+# chafa mode needs the terminal's pixel size and falls back to Fedora's logo without it
+chafa --format symbols --symbols block+border+space -c 256 --size 28x14 --bg 000000 \
+      "$O/usr/share/oni-blue/fastfetch/logo.png" > "$O/usr/share/oni-blue/fastfetch/logo.txt"
 
 # The logo files themselves, for anything else that wants them
 for f in "$L"/oni-blue-*.svg; do svg "$(basename "$f")" "/usr/share/oni-blue/branding/$(basename "$f")"; done

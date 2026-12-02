@@ -1,0 +1,86 @@
+{
+  "%1 hours": {
+    "%1 hours": "%1 時間"
+  },
+  "1 week": {
+    "1 week": "1 週間"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "PINには暗号化されたディスクが必要ですが、このディスクは暗号化されていません。"
+  },
+  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "PINは一人ひとりがここで設定します。管理者は、ターミナルで別のアカウントのPINをオフにできます: ujust pin off NAME。ターミナルでは: ujust pin。"
+  },
+  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
+    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "指紋: ターミナルで fprintd-enroll を使って登録し、設定 → セキュリティ → ロック画面 でオンにします。画面のロックを解除できます。再起動後は、パスワードでログインします。"
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "パスワードのあと、PINが使える期間"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "スマートフォンと同じです。パスワードを入力すると、短いPINでログインと画面のロック解除ができます。再起動後と、72時間ごと(または下で選んだ期間ごと)に、またパスワードが必要です。PINを5回間違えると、またパスワードが必要です。パスワードはいつでも使えます。"
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "新しいPIN、4〜12桁(空欄: そのまま)"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PINを変更しました。すぐに使えます。"
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "PINはオフです。ログインとロック解除はパスワードで行います。"
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "PINはオンです。すぐに使えます。"
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN、4〜12桁"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN: オフ。ログインとロック解除はパスワードで行います。"
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN: オン。%1 まで使えます。"
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN: オン。PINの間違いが多すぎます。パスワードを一度入力すると、またPINが使えます。"
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: オン。パスワードを一度入力する(ログインまたはロック解除)と、PINが使えます。"
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "PINが使える期間を選んでください。"
+  },
+  "Save": {
+    "Save": "保存"
+  },
+  "Saved.": {
+    "Saved.": "保存しました。"
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "パスワードが正しくありません。"
+  },
+  "The PIN again": {
+    "The PIN again": "もう一度PIN"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PINは4〜12桁にしてください。"
+  },
+  "The PIN service didn't answer. Your password still works.": {
+    "The PIN service didn't answer. Your password still works.": "PINサービスが応答しませんでした。パスワードは引き続き使えます。"
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "2つのPINが一致しません。"
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "このコンピューターのディスクは暗号化されていないため、PINはオフです。パスワードでログインしてください。(暗号化はOni Blueのインストール時に選びます。)"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "PINをオフにする"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "PINをオンにする"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "本人確認のため、パスワードを入力"
+  }
+}

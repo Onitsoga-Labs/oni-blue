@@ -11,4 +11,6 @@ if command -v python3 >/dev/null; then "${check[@]}"
 elif podman image exists localhost/oni-blue-dx:dev; then podman run --rm -v "$PWD:/w:ro,z" -w /w localhost/oni-blue-dx:dev "${check[@]}"
 else podman run --rm -v "$PWD:/w:ro,z" -w /w registry.fedoraproject.org/fedora:45 sh -c "dnf -yq install python3 >/dev/null && ${check[*]}"; fi
 podman build -t localhost/oni-blue-dx:dev .
+# The PIN login must never lock anyone out (real PAM files, libpam, ~2 min)
+pin="$(scripts/test-pin/run.sh 2>&1 | tail -n 3 || true)"; echo "$pin"; grep -q "failed 0$" <<<"$pin"
 [ "${ONI_RECHUNK:-1}" = 0 ] || scripts/rechunk.sh

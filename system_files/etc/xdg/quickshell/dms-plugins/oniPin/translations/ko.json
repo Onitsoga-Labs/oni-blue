@@ -1,0 +1,86 @@
+{
+  "%1 hours": {
+    "%1 hours": "%1시간"
+  },
+  "1 week": {
+    "1 week": "1주일"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN에는 암호화된 디스크가 필요한데, 이 디스크는 암호화되어 있지 않습니다."
+  },
+  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "각자 여기에서 자신의 PIN을 설정합니다. 관리자는 터미널에서 다른 계정의 PIN을 끌 수 있습니다: ujust pin off NAME. 터미널에서: ujust pin."
+  },
+  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
+    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "지문: 터미널에서 fprintd-enroll로 추가한 다음, 설정 → 보안 → 잠금 화면에서 켜세요. 화면 잠금을 풉니다. 다시 시작한 뒤에는 비밀번호로 로그인하세요."
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "비밀번호 입력 후 PIN이 작동하는 기간"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "휴대폰처럼, 비밀번호를 입력하면 짧은 PIN으로 로그인하고 화면 잠금을 풀 수 있습니다. 다시 시작한 뒤와 72시간마다(또는 아래에서 고른 시간마다) 비밀번호가 다시 필요합니다. PIN을 5번 잘못 입력하면 다시 비밀번호가 필요합니다. 비밀번호는 언제나 사용할 수 있습니다."
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "새 PIN, 4~12자리 (비워 두면 그대로)"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PIN이 변경되었습니다. 지금부터 작동합니다."
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "PIN이 꺼져 있습니다. 비밀번호로 로그인하고 잠금을 풉니다."
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "PIN이 켜졌습니다. 지금부터 작동합니다."
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN, 4~12자리"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN: 꺼짐. 비밀번호로 로그인하고 잠금을 풉니다."
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN: 켜짐. 지금부터 %1까지 작동합니다."
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN: 켜짐. PIN을 너무 많이 틀렸습니다. 비밀번호를 한 번 입력하면 PIN이 다시 작동합니다."
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: 켜짐. 비밀번호를 한 번 입력하면(로그인 또는 잠금 해제) PIN이 작동합니다."
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "PIN이 작동하는 기간을 고르세요."
+  },
+  "Save": {
+    "Save": "저장"
+  },
+  "Saved.": {
+    "Saved.": "저장되었습니다."
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "비밀번호가 맞지 않습니다."
+  },
+  "The PIN again": {
+    "The PIN again": "PIN 다시 입력"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PIN은 4~12자리여야 합니다."
+  },
+  "The PIN service didn't answer. Your password still works.": {
+    "The PIN service didn't answer. Your password still works.": "PIN 서비스가 응답하지 않았습니다. 비밀번호는 계속 사용할 수 있습니다."
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "두 PIN이 일치하지 않습니다."
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "이 컴퓨터의 디스크는 암호화되어 있지 않아서 PIN이 꺼져 있습니다. 비밀번호로 로그인하세요. (암호화는 Oni Blue를 설치할 때 고릅니다.)"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "PIN 끄기"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "PIN 켜기"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "본인 확인을 위한 비밀번호"
+  }
+}

@@ -1,0 +1,17 @@
+# Oni Blue PIN login (ONI-192): the login and lock screens, ujust pin and the Login and
+# PIN page ask here; each question starts one short oni-pin@.service as root, which
+# knows who asks. Nothing runs in between. docs/MAINTAINING.md -> PIN and TPM.
+[Unit]
+Description=Oni Blue PIN login
+
+[Socket]
+# The name is for SELinux: Fedora's policy labels /run/greetd*.sock xdm_var_run_t, which
+# the login screen (greetd, xdm_t) may write; /run/oni-pin.sock (var_run_t) it may not.
+ListenStream=/run/greetd-oni-pin.sock
+SocketMode=0666
+Accept=yes
+MaxConnections=16
+MaxConnectionsPerSource=4
+
+[Install]
+WantedBy=sockets.target

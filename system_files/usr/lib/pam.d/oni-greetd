@@ -1,0 +1,26 @@
+#%PAM-1.0
+# Oni Blue's login screen (greetd: `service = "oni-greetd"` in /etc/greetd/config.toml).
+# An account without a PIN goes through Fedora's greetd file as it is (the last line),
+# so DMS's greeter sync (DMS Settings -> Greeter, /etc/pam.d/greetd) keeps working.
+# An account with a PIN (ONI-192, oni-pin): the one box takes the PIN while the PIN
+# works, and the full password always. A PIN login hands the real password, kept in
+# root's keyring for the PIN's time, to the password store (pam_systemd_loadkey, then
+# pam_oo7). Any failure in oni-pin leaves the password path. Jumps skip whole lines:
+# count them when you change one. docs/MAINTAINING.md -> PIN and TPM.
+# ignore=ignore on the first line: the greeter and automatic login start with no password
+# check, and pam_exec answers that (setcred) with IGNORE; a jump there fails the start.
+auth     [success=ignore ignore=ignore default=9]  pam_exec.so quiet quiet_log /usr/libexec/oni-blue/oni-pin has-pin
+auth     required                    pam_env.so
+auth     required                    pam_faildelay.so delay=2000000
+auth     [success=3 default=ignore]  pam_exec.so quiet quiet_log stdout expose_authtok /usr/libexec/oni-blue/oni-pin pin
+auth     [success=ok default=die]    pam_unix.so use_first_pass nullok
+auth     optional                    pam_exec.so quiet quiet_log expose_authtok /usr/libexec/oni-blue/oni-pin open
+auth     [success=1 default=die]     pam_permit.so
+auth     optional                    pam_systemd_loadkey.so keyname=oni-pin
+-auth    optional                    pam_oo7.so
+auth     [success=done default=die]  pam_permit.so
+auth     substack                    greetd
+
+account  include                     greetd
+password include                     greetd
+session  include                     greetd

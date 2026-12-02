@@ -1,0 +1,19 @@
+#%PAM-1.0
+# Oni Blue: DMS's lock screen. DMS uses /etc/pam.d/dankshell when it's there, and its
+# own `dms auth sync` leaves a file without its managed block alone (DMS's
+# core/internal/pam). Without a PIN this is what DMS would make from /etc/pam.d/login:
+# system-auth. With a PIN (ONI-192, oni-pin): the PIN while it works, the full password
+# always; the password (re)starts the PIN's time. Fingerprint and security keys stay
+# DMS's own (its separate fprint and u2f stacks). Any failure in oni-pin leaves the
+# password path. Jumps skip whole lines. docs/MAINTAINING.md -> PIN and TPM.
+auth     [success=ignore default=5]  pam_exec.so quiet quiet_log /usr/libexec/oni-blue/oni-pin has-pin
+auth     required                    pam_faildelay.so delay=2000000
+auth     [success=done default=ignore]  pam_exec.so quiet quiet_log stdout expose_authtok /usr/libexec/oni-blue/oni-pin pin
+auth     [success=ok default=die]    pam_unix.so use_first_pass nullok
+auth     optional                    pam_exec.so quiet quiet_log expose_authtok /usr/libexec/oni-blue/oni-pin open
+auth     [success=done default=die]  pam_permit.so
+auth     substack                    system-auth
+
+account  include                     system-auth
+password required                    pam_deny.so
+session  required                    pam_permit.so

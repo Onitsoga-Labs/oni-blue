@@ -4,7 +4,8 @@
 # copy runs while the person is still typing their account details:
 #
 #   oni-install disks                  list internal disks as JSON (never the USB stick)
-#   oni-install start DISK [--encrypt] erase DISK, partition, (encrypt), copy Oni Blue
+#   oni-install start DISK [--encrypt [--tpm]]  erase DISK, partition, (encrypt), copy Oni
+#                                      Blue (--tpm: TPM chip and PIN at start-up, set up at first start)
 #   oni-install finish < account.json  wait for the copy, then add the account,
 #                                      computer name, time zone and keyboard
 #   oni-install status                 the start step's state: running / done / failed
@@ -21,7 +22,8 @@
 # account.json: {"username","fullname","password","hostname","timezone","keymap",
 #   "weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck",
 #   "browserasked","browsers","androidasked","android","artcraft",
-#   "light","from","scroll","cmdcopy","tbside","notch","ramsaver"}   (the last seven: the Your style screen)
+#   "light","from","scroll","cmdcopy","tbside","notch","ramsaver","fastfetch",   (those eight: the Your style screen)
+#   "unlock","pin"}   (unlock: password, pin or tpm; pin: 4-12 digits for pin and tpm)
 # Lines on stdout for the wizard:
 #   STEP <id> <text>          a new step
 #   DETAIL <text>             more about the current step
@@ -114,13 +116,14 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
            walls: list("walls"; "all"), browsers: list("browsers"; null),
            android: text("android"; ""), artcraft: flag("artcraft"; false),
            light: flag("light"; false), from: text("from"; "default"), cmdcopy: flag("cmdcopy"; false), notch: flag("notch"; false),
-           lang: text("lang"; ""),
+           lang: text("lang"; ""), unlock: text("unlock"; "password"), pin: text("pin"; ""),
            naturalscroll: ((if has("naturalscroll") then .naturalscroll else null end)
                | if . == null or type == "boolean" then . else error("naturalscroll must be true or false") end),
            tbleft: ((if has("tbleft") then .tbleft else null end)
                | if . == null or type == "boolean" then . else error("tbleft must be true or false") end),
            ramsaver: ((if has("ramsaver") then .ramsaver else null end)
                | if . == null or type == "boolean" then . else error("ramsaver must be true or false") end),
+           fastfetch: flag("fastfetch"; true),
            countme: flag("countme"; false), brewanalytics: flag("brewanalytics"; false),
            netcheck: flag("netcheck"; false), serial: flag("serial"; true),
            autologin: flag("autologin"; true), reboot: flag("reboot"; true)}
@@ -132,6 +135,9 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
         | need(.weather == "off" or .weather == "location" or (.weather == "city" and .weathercity != ""); "weather must be off, location, or city with a weathercity")
         | need(.android == "" or .android == "nogoogle" or .android == "google"; "android must be \"\", nogoogle or google")
         | need(.from == "windows" or .from == "mac" or .from == "gnome" or .from == "default"; "from must be windows, mac, gnome or default")
+        | need(.unlock == "password" or .unlock == "pin" or .unlock == "tpm"; "unlock must be password, pin or tpm")
+        | need(.unlock == "password" or .encrypt; "unlock pin or tpm needs encrypt true")
+        | need(.unlock == "password" or (.pin | test("^[0-9]{4,12}$")); "pin must be 4 to 12 digits")
         | need(.lang as $l | $l == "" or $l == "en" or ($langs | split(" ") | index($l)); "lang must be \"\", en or one of: \($langs)")
         | .fullname = (if .fullname == "" then .username else .fullname end)' <<<"$raw"
 }
@@ -142,14 +148,17 @@ part() { # part DISK N -> partition device path (nvme0n1p1 vs sda1)
 
 cmd_start() {
     need_root
-    local disk="$1" encrypt=0
+    local disk="$1" encrypt=0 tpm=0
     [ "${2:-}" = --encrypt ] && encrypt=1
+    [ "$encrypt" = 1 ] && [ "${3:-}" = --tpm ] && tpm=1
+    [ "$tpm" = 0 ] || [ "$(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null)" = 2 ] \
+        || die "This computer has no TPM 2.0 chip. Pick another way to unlock the disk."
     [ -b "$disk" ] || die "$disk isn't a disk."
     [ "$(basename "$disk")" != "$(live_disk)" ] || die "That's the drive Oni Blue is running from."
 
     logto
     echo running > "$RUN/state"
-    echo "$disk" > "$RUN/disk"; echo "$encrypt" > "$RUN/encrypt"
+    echo "$disk" > "$RUN/disk"; echo "$encrypt" > "$RUN/encrypt"; echo "$tpm" > "$RUN/tpm"
 
     step prepare "Getting the disk ready"
     detail "Erasing $disk ($(lsblk -dnbo SIZE "$disk" | awk '{printf "%d GB", $1/1e9}'))"
@@ -191,7 +200,13 @@ EOF
         cryptsetup open --key-file "$RUN/tmpkey" --allow-discards "$root" "luks-$luks"
         rootdev="/dev/mapper/luks-$luks"
         echo "$luks" > "$RUN/luks"
-        kargs+=(--karg "rd.luks.uuid=luks-$luks" --karg "rd.luks.options=discard")
+        # tpm2-device=auto: the TPM chip and PIN, once oni-tpm-enroll.service set them up at
+        # the first start (PCR 7 is measured there, not on this USB); the password until then
+        local opts=discard
+        [ "$tpm" = 1 ] && opts=discard,tpm2-device=auto
+        kargs+=(--karg "rd.luks.uuid=luks-$luks" --karg "rd.luks.options=$opts")
+        # systemd's own TPM2 code: a wrong PIN goes to the password (/usr/libexec/oni-blue/tpm)
+        [ "$tpm" = 1 ] && kargs+=(--karg systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0)
     fi
     # Test installs only: the serial login, as on scripts/make-disk.sh's disks (a normal
     # install never gets it: no fw_cfg answers, no console= arguments)
@@ -382,6 +397,16 @@ cmd_finish() {
     [[ "$host" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,62}$ ]] || host=oni-blue
     [ -n "$tz" ] && [ -e "/usr/share/zoneinfo/$tz" ] || tz=UTC
     [[ "$keymap" =~ ^[A-Za-z0-9_-]+$ ]] || keymap=us
+    # PIN login (and TPM unlock): only on an encrypted disk, the PIN digits only
+    local unlock pin
+    unlock="$(get unlock)"; pin="$(get pin)"
+    if [ "$(cat "$RUN/encrypt" 2>/dev/null)" != 1 ]; then unlock=password
+    elif [ "$(cat "$RUN/tpm" 2>/dev/null)" = 1 ]; then unlock=tpm
+    elif [ "$unlock" = pin ] || [ "$unlock" = tpm ]; then unlock=pin
+    else unlock=password; fi
+    [ "$unlock" = password ] && pin=""
+    [ -z "$pin" ] || [[ "$pin" =~ ^[0-9]{4,12}$ ]] || die "The PIN must be 4 to 12 digits."
+    [ "$unlock" = password ] || [ -n "$pin" ] || die "A PIN is needed."
 
     # Wait for the copy (start runs in the background)
     step wait "Finishing the copy"
@@ -396,7 +421,10 @@ cmd_finish() {
         local pf="$RUN/pass"
         ( umask 077; printf '%s' "$pass" > "$pf" )
         cryptsetup luksAddKey --batch-mode --key-file "$RUN/tmpkey" "$root" "$pf"
-        cryptsetup luksRemoveKey --batch-mode "$root" "$RUN/tmpkey"
+        # TPM: the temporary key stays until the first start enrols the chip with it
+        # (oni-tpm-enroll.service), which then removes it
+        if [ "$unlock" = tpm ]; then mv "$RUN/tmpkey" "$RUN/tpmkey"
+        else cryptsetup luksRemoveKey --batch-mode "$root" "$RUN/tmpkey"; fi
         shred -u "$pf" "$RUN/tmpkey" 2>/dev/null || rm -f "$pf" "$RUN/tmpkey"
     fi
 
@@ -441,10 +469,34 @@ cmd_finish() {
     echo "system language: ${loc}.UTF-8" >> "$LOG"
     echo "KEYMAP=$keymap" > "$d/etc/vconsole.conf"
     if [ -s "$RUN/luks" ]; then
-        local luks
+        local luks opts=discard
         luks="$(cat "$RUN/luks")"
-        echo "luks-$luks UUID=$luks none discard" >> "$d/etc/crypttab"
+        [ "$unlock" = tpm ] && opts=discard,tpm2-device=auto
+        echo "luks-$luks UUID=$luks none $opts" >> "$d/etc/crypttab"
     fi
+    # PIN login (ONI-192): only the PIN's hash, made by the installed system's oni-pin;
+    # the PIN works once the password was typed (at start-up, or the first login)
+    if [ -n "$pin" ]; then
+        local pinhash
+        pinhash="$(printf '%s' "$pin" | chroot "$d" /usr/bin/python3 -I -c 'import runpy, sys
+print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_hash"](sys.stdin.read()))')"
+        [[ "$pinhash" == '$'* ]] || die "Couldn't save the PIN."
+        install -d -m 0711 "$d/var/lib/oni-blue" "$d/var/lib/oni-blue/pin"
+        ( umask 077; jq -cn --arg h "$pinhash" '{hash: $h, hours: 72}' > "$d/var/lib/oni-blue/pin/$user" )
+        echo "PIN login: on for $user" >> "$LOG"
+    fi
+    # TPM unlock (ONI-117): the one-time key, the PIN and the disk for the first start, on
+    # the encrypted disk, root-only; oni-tpm-enroll.service uses them once and deletes them
+    if [ "$unlock" = tpm ]; then
+        local st="$d/var/lib/oni-blue/tpm-enroll"
+        install -d -m 0700 "$st"
+        ( umask 077
+          mv "$RUN/tpmkey" "$st/key"
+          printf '%s' "$pin" > "$st/pin"
+          echo "/dev/disk/by-uuid/$(cat "$RUN/luks")" > "$st/device" )
+        echo "TPM unlock: set up at the first start" >> "$LOG"
+    fi
+    unset pin
     # Weather on the bar, as the person chose in the wizard (seeded once; DMS Settings ->
     # Weather changes it later). location: the city found once (the wizard's, or looked up
     # now), never followed later; city: that place; off: no weather.
@@ -515,7 +567,16 @@ cmd_finish() {
     if [ "$(get ramsaver)" = 1 ]; then
         python3 -I "$d/usr/libexec/oni-blue/ram-saver" seed "$h" && ramsaver=on
     fi
-    echo "style: $([ "$light" = 1 ] && echo light || echo dark), from $from, scroll $scroll, cmd keys $cmdcopy, window buttons $tbside, notch $notch, RAM saver $ramsaver" >> "$LOG"
+    # The terminal logo (fastfetch): on unless turned off here; off is a marker in the
+    # home folder, the same one `ujust fastfetch off` writes
+    local fastfetch=on
+    if [ "$(get fastfetch)" != 1 ]; then
+        fastfetch=off
+        mkdir -p "$h/.config/oni-blue"
+        : > "$h/.config/oni-blue/fastfetch-off"
+        chown -R --reference="$h" "$h/.config/oni-blue"
+    fi
+    echo "style: $([ "$light" = 1 ] && echo light || echo dark), from $from, scroll $scroll, cmd keys $cmdcopy, window buttons $tbside, notch $notch, RAM saver $ramsaver, terminal logo $fastfetch" >> "$LOG"
     case "$weather" in
         location)
             # DMS's own place keys, as for a typed city; with the name too, DMS asks no
@@ -695,7 +756,7 @@ cmd_finish() {
     local fc="$d/etc/selinux/targeted/contexts/files/file_contexts" rd
     rd="$(realpath "$d")"
     if [ -f "$fc" ]; then
-        if setfiles -F -r "$rd" "$fc" "$rd/etc" "$rd/var/home" 2>&1 | tail -5 >> "$LOG"; [ "${PIPESTATUS[0]}" = 0 ]; then
+        if setfiles -F -r "$rd" "$fc" "$rd/etc" "$rd/var/home" $([ -d "$rd/var/lib/oni-blue" ] && echo "$rd/var/lib/oni-blue") 2>&1 | tail -5 >> "$LOG"; [ "${PIPESTATUS[0]}" = 0 ]; then
             echo "selinux: labeled /etc and /var/home" >> "$LOG"
         else
             echo "selinux: setfiles failed (see above)" >> "$LOG"

@@ -1,0 +1,86 @@
+{
+  "%1 hours": {
+    "%1 hours": "%1 小时"
+  },
+  "1 week": {
+    "1 week": "1 周"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN 码需要加密的磁盘，而这块磁盘没有加密。"
+  },
+  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "每个人在这里设置自己的 PIN 码。管理员可以在终端里关闭其他账户的 PIN 码：ujust pin off NAME。在终端里：ujust pin。"
+  },
+  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
+    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "指纹：在终端里用 fprintd-enroll 添加，然后在 设置 → 安全性 → 锁屏 中打开。它可以解锁屏幕；重启后请用密码登录。"
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "输入密码后，PIN 码能用多久"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "像手机一样：输入密码后，用一个简短的 PIN 码即可登录并解锁屏幕。重启后以及每过 72 小时（或你在下面选的时间），仍需要输入密码。输错 5 次 PIN 码后，需要再次输入密码。密码始终可用。"
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "新 PIN 码，4 到 12 位数字（留空：保持不变）"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PIN 码已更改，现在就能用。"
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "PIN 码已关闭。你用密码登录和解锁。"
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "PIN 码已开启，现在就能用。"
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN 码，4 到 12 位数字"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN 码：已关闭。你用密码登录和解锁。"
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN 码：已开启。现在就能用，直到 %1。"
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN 码：已开启。PIN 码输错次数太多：输入一次密码，PIN 码就能再次使用。"
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN 码：已开启。输入一次密码（登录或解锁时），PIN 码就能使用。"
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "选择 PIN 码的有效时间。"
+  },
+  "Save": {
+    "Save": "保存"
+  },
+  "Saved.": {
+    "Saved.": "已保存。"
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "密码不正确。"
+  },
+  "The PIN again": {
+    "The PIN again": "再次输入 PIN 码"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PIN 码必须是 4 到 12 位数字。"
+  },
+  "The PIN service didn't answer. Your password still works.": {
+    "The PIN service didn't answer. Your password still works.": "PIN 服务没有响应。你的密码仍然可用。"
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "两次输入的 PIN 码不一致。"
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "这台电脑的磁盘没有加密，所以 PIN 码已关闭。请用密码登录。（加密是在安装 Oni Blue 时选择的。）"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "关闭 PIN 码"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "开启 PIN 码"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "你的密码，用于确认是你本人"
+  }
+}

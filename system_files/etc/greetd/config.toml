@@ -2,9 +2,14 @@
 # -C: the greeter's Hyprland file, with the keyboard layout picked in the installer
 # (oni-greeter-keyboard writes it at boot if it is missing, and puts -C back if
 # `dms-greeter sync` (DMS Settings -> Greeter) wrote its own command line without it).
-# docs/MAINTAINING.md -> Login screen.
+# service: logins go through /usr/lib/pam.d/oni-greetd, which adds the PIN login to
+# Fedora's greetd file (oni-greeter-keyboard puts it back if a sync drops [general];
+# set it to "greetd" to use Fedora's file alone). docs/MAINTAINING.md -> Login screen.
 [terminal]
 vt = 1
+
+[general]
+service = "oni-greetd"
 
 [default_session]
 user = "greeter"

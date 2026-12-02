@@ -1042,5 +1042,71 @@
   },
   "Your city couldn't be found (no internet, or the lookup failed). Type it instead.": {
     "Your city couldn't be found (no internet, or the lookup failed). Type it instead.": "Ваш город не найден (нет интернета или поиск не удался). Введите его вручную."
+  },
+  "Don't encrypt": {
+    "Don't encrypt": "Не шифровать"
+  },
+  "Anyone who has the disk can read your files.": {
+    "Anyone who has the disk can read your files.": "Любой, у кого есть диск, сможет прочитать ваши файлы."
+  },
+  "Password at start-up": {
+    "Password at start-up": "Пароль при запуске"
+  },
+  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
+    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "Рекомендуется. Вводите пароль при каждом запуске компьютера, так что на потерянном ноутбуке ваши файлы останутся в тайне."
+  },
+  "Password at start-up, then a PIN": {
+    "Password at start-up, then a PIN": "Пароль при запуске, затем PIN-код"
+  },
+  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
+    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "Как на телефоне: после пароля короткий PIN-код выполняет вход и разблокирует экран на 72 часа."
+  },
+  "PIN at start-up": {
+    "PIN at start-up": "PIN-код при запуске"
+  },
+  "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
+    "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "Чип безопасности этого компьютера (TPM) разблокирует диск, когда вы вводите короткий PIN-код. Пароль тоже работает."
+  },
+  "Your PIN": {
+    "Your PIN": "Ваш PIN-код"
+  },
+  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
+    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "От 4 до 12 цифр. Вы вводите его при каждом запуске, и он же выполняет вход."
+  },
+  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
+    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "От 4 до 12 цифр. После перезагрузки введите пароль один раз; потом PIN-код работает 72 часа."
+  },
+  "Digits only": {
+    "Digits only": "Только цифры"
+  },
+  "Your password always works too. A fingerprint can be added after the install.": {
+    "Your password always works too. A fingerprint can be added after the install.": "Ваш пароль тоже всегда работает. Отпечаток пальца можно добавить после установки."
+  },
+  "Same PIN": {
+    "Same PIN": "Тот же PIN-код"
+  },
+  "Your files will be encrypted. Your PIN unlocks them at start-up, with this computer's security chip. Your password, which you choose next, works too.": {
+    "Your files will be encrypted. Your PIN unlocks them at start-up, with this computer's security chip. Your password, which you choose next, works too.": "Ваши файлы будут зашифрованы. Ваш PIN-код разблокирует их при запуске с помощью чипа безопасности этого компьютера. Пароль, который вы выберете дальше, тоже работает."
+  },
+  "From the next start, your PIN does.": {
+    "From the next start, your PIN does.": "Со следующего запуска это делает ваш PIN-код."
+  },
+  "This computer has no TPM 2.0 chip. Pick another way to unlock the disk.": {
+    "This computer has no TPM 2.0 chip. Pick another way to unlock the disk.": "В этом компьютере нет чипа TPM 2.0. Выберите другой способ разблокировки диска."
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PIN-код должен состоять из 4–12 цифр."
+  },
+  "A PIN is needed.": {
+    "A PIN is needed.": "Нужен PIN-код."
+  },
+  "Couldn't save the PIN.": {
+    "Couldn't save the PIN.": "Не удалось сохранить PIN-код."
+  },
+  "Show the logo in the terminal": {
+    "Show the logo in the terminal": "Логотип в терминале"
+  },
+  "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
+    "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "Логотип Oni Blue и сведения о системе при открытии терминала. Отключить можно в любой момент: ujust fastfetch off"
   }
 }

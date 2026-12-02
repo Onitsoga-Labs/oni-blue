@@ -1561,7 +1561,9 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     `from` (windows, mac, gnome or default), `naturalscroll` and `tbleft` (left out: follow `from`),
     `cmdcopy`, `notch`, `lang` (a DMS language code, or `""`/`en` for none: the language button),
     `countme`, `brewanalytics`, `netcheck`, `serial`, `autologin` and `reboot` (these three
-    default to true).
+    default to true), `unlock` (`password`, the default; `pin` or `tpm`, both need
+    `encrypt`) and `pin` (4 to 12 digits, for `pin` and `tpm`). `fastfetch` (the terminal logo, default true; false
+    leaves `~/.config/oni-blue/fastfetch-off`).
     Everything privacy-related is off unless the file says so; weather defaults to
     off here (the wizard starts on "Find my city once"). Bad answers are refused whole,
     with the reason in `/run/oni-install/autoinstall.log` and the journal.
@@ -1828,8 +1830,9 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes 
   The greeter remembers the last session, so the notice also says to pick Oni Blue
   next time. OS problems: roll back in the boot menu (greenboot does it too).
 - **Keyring and automatic login.** `pam_oo7` is in Fedora's `/usr/lib/pam.d/greetd`
-  (`-auth` and `-session`); we add no PAM file, so `dms-greeter sync --auth` keeps
-  working. At login `pam_oo7` hands the typed password to `oo7-daemon-login`; the user
+  (`-auth` and `-session`). Logins go through our `/usr/lib/pam.d/oni-greetd` (the PIN
+  login, `[general] service` in `config.toml`), which ends with `substack greetd`, so
+  Fedora's file and `dms-greeter sync --auth`'s block in it keep working. See PIN and TPM. At login `pam_oo7` hands the typed password to `oo7-daemon-login`; the user
   service `oo7-daemon` takes it and opens the keyring. Fedora leaves that service off
   (GDM's session started it), so `build.sh` enables it for every account, and its
   drop-in skips the `greeter` user. Without it there's no Secret Service at all and
@@ -1838,10 +1841,9 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes 
   locked and asks for it on first use. That's a greetd 0.10 limit. The person can
   turn auto-login on themselves (the login screen's user menu, DMS Settings ->
   Greeter); test installs use it (the fw_cfg answers, `scripts/vm-test-layer`).
-- **TPM and PIN (ONI-117).** A TPM+PIN disk unlock changes nothing here: the keyring
-  still unlocks with the password typed at the login screen. Handing the disk password
-  on (`pam_systemd_loadkey`) can't help automatic login either, because
-  `[initial_session]` runs no auth step. Recheck if greetd adds one.
+- **PIN login and TPM (ONI-192, ONI-117).** See PIN and TPM below. Automatic login
+  still gets no password (`[initial_session]` runs no auth step), so neither the PIN
+  window nor the keyring opens there. Recheck if greetd adds one.
 - **Greenboot.** `10-oni-blue-desktop.sh` checks `greetd` and `dms-greeter` are there,
   greetd is enabled and `config.toml` runs `dms-greeter`. `dms-greeter uninstall`
   turns greetd off, so greenboot then rolls back. Don't run it; switch sessions in the
@@ -1851,6 +1853,103 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes 
   `.claude/rules/dms.md` → The login screen. Never patch the greeter.
 - **Gaps.** No screen reader at the login screen (GDM had Orca). Switching user means
   logging out.
+
+## PIN and TPM
+
+ONI-192 and ONI-117 (2026-12-01). The installer's Disk screen asks how the disk unlocks:
+**Don't encrypt**, **Password at start-up** (the default), **Password at start-up, then
+a PIN** and **PIN at start-up** (TPM chip and PIN; only when `/sys/class/tpm/tpm0`
+says TPM 2.0). The PIN is 4 to 12 digits, typed twice on the same screen. Nothing
+leaves the computer, so there's no PrivacyNote.
+
+**PIN login (like a phone).** After the full password, a PIN logs in at the login
+screen and unlocks the DMS lock screen for a window (72 hours; 8, 24 or 168 in the
+settings page, 1 to 720 with `ujust pin window`). The window opens at start-up from the
+disk password and at every login or unlock with the full password. It closes at a
+restart, when its time is up, and after 5 wrong PINs. The full password always works,
+and a broken PIN service only leaves the password. Only on an encrypted disk.
+
+- **`/usr/libexec/oni-blue/oni-pin`** (Python, `-I`) does everything; read its header.
+  State: `/var/lib/oni-blue/pin/<user>` (`{"hash","hours"}`, a yescrypt hash through
+  libxcrypt, file 0600, folder 0711) and `/run/oni-pin/<user>.json` (until, fails).
+  The real password waits in root's user keyring (`oni-pin:<user>`, timed out with the
+  window), so a PIN login can still open the keyring (`pam_oo7`).
+- **Root's side.** `oni-pin.socket` (`/run/greetd-oni-pin.sock`, 0666, `Accept=yes`)
+  starts one short `oni-pin@.service` per question. The name is for SELinux: Fedora's
+  policy labels `/run/greetd*.sock` `xdm_var_run_t`, which the login screen (greetd runs
+  as `xdm_t`) may write; at `/run/oni-pin.sock` (`var_run_t`) it was denied, and the PIN
+  quietly fell back to the password (seen in the VM). The build checks the label. systemd
+  ends the instance name in the asker's uid (`<n>-<pid>-<uid>`; systemd 262:
+  `<n>-<inode>-<pid>_<pidfd id>-<uid>`), so a person can only ask about their own account. The
+  service has `KeyringMode=shared` (root's user keyring) and `RuntimeMaxSec=30`.
+  `oni-pin-boot.service` (before the login screen, only when someone has a PIN) reads
+  systemd-cryptsetup's cached disk password (the `cryptsetup` key, 150 s) and opens the
+  window for each PIN account whose password it is.
+- **Login screen.** `/etc/greetd/config.toml` `[general] service = "oni-greetd"` (not in
+  greetd's man page; the binary reads `general.service`). `/usr/lib/pam.d/oni-greetd`:
+  no PIN for the account → straight to `substack greetd`. Else `pam_exec oni-pin pin`
+  asks the socket; a match puts the password in the login's session keyring for 15 s
+  (`oni-pin` key), `pam_systemd_loadkey keyname=oni-pin` makes it the authtok and
+  `pam_oo7` gets it. Else `pam_unix use_first_pass` checks the typed text as the
+  password, and `pam_exec oni-pin open` opens the window. Then `substack greetd`
+  (account, session and DMS's sync block stay Fedora's). `oni-greeter-keyboard` puts
+  `service` back if a sync wrote `config.toml` without any (a file naming another
+  service, say `"greetd"`, is kept: that turns the PIN login off at the login screen).
+- **Lock screen.** DMS uses `/etc/pam.d/dankshell` when it exists (`Modules/Lock/Pam.qml`)
+  and `dms auth sync` leaves a file without its "BEGIN DMS" block alone. Ours: the same
+  PIN and password steps, then `substack system-auth`. DMS's fingerprint and U2F run in
+  their own PAM contexts, untouched. oni-pin's messages (`stdout` of pam_exec, in the
+  system language through `oni_i18n`) don't show: DMS's lock and greeter show their own
+  "Incorrect password" (DMS 2.1.2, seen in the VM). This is a file DMS reads, not a
+  change to DMS (`.claude/rules/dms.md`); if DMS stops reading it, tell the owner.
+- **Changing it.** DMS Settings → Plugins → Login and PIN (`oniPin`, on for new accounts
+  through skel `plugin_settings.json`): on, change, how long, off. `ujust pin
+  status|set|change|window HOURS|off [NAME]`. Each person sets their own PIN with their
+  own password. An administrator turns off another account's PIN as root
+  (`ujust pin off NAME`, `sudo oni-pin off NAME`).
+- **Fingerprint.** Not at the login screen for PIN accounts yet. It works on the lock
+  screen as DMS sets it up (`fprintd-enroll`, then Settings → Security → Lock screen).
+- **Tests.** `oni-pin selftest` (build); `scripts/test-pin/run.sh` runs the real PAM
+  files with libpam in the image, with a stand-in for the socket (no VM, about 2 min,
+  must end "failed 0"; `scripts/build.sh` runs it after every build). It includes
+  starts with no password check (the greeter itself, automatic login): greetd stops on
+  anything but success from setcred. `scripts/test-autoinstall/run.sh` checks the `unlock` and `pin`
+  answers and `finish`'s choice.
+
+**TPM and PIN at start-up (ONI-117).** `systemd-cryptenroll --tpm2-device=auto
+--tpm2-with-pin=yes --tpm2-pcrs=7`. PCR 7 is the Secure Boot state and keys, so OS
+updates (`bootc upgrade`, rollback) don't change it; a firmware or Secure Boot change
+does, and then the disk password works (it keeps its own key slot).
+
+- **At install.** `oni-install start DISK --encrypt --tpm` adds `tpm2-device=auto` to
+  `rd.luks.options`, and `systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0`: without
+  it systemd-cryptsetup goes through libcryptsetup's token module, which asks
+  "LUKS2 token PIN" again after every wrong PIN and never offers the password (only
+  Ctrl+D on an empty PIN does). systemd's own TPM2 code asks "TPM2 PIN" once; a wrong
+  PIN goes straight to the disk password (both seen in the VM, systemd 262). `finish` keeps the temporary LUKS key instead of removing it and
+  leaves it, the PIN and the disk (`/dev/disk/by-uuid/<luks>`) in
+  `/var/lib/oni-blue/tpm-enroll/` (0700, on the encrypted disk). The same PIN is the
+  login PIN. crypttab gets `tpm2-device=auto` too.
+- **First start.** The password unlocks the disk this once (no TPM key yet: with
+  `tpm2-device=auto` and no token, systemd-cryptsetup asks for the password).
+  `oni-tpm-enroll.service` runs `/usr/libexec/oni-blue/tpm first-boot`: it enrols the
+  TPM with the one-time key (`NEWPIN=` for the PIN), then always removes that key slot
+  and shreds the folder. Enrolling here, not on the USB stick, measures PCR 7 on the
+  installed boot chain. If it fails, the password stays the way in.
+- **Later.** `ujust tpm status|on|off` (`/usr/libexec/oni-blue/tpm`, as root): `on`
+  enrols or changes the PIN (asks the disk password, then the PIN) and adds the kernel
+  arguments with `rpm-ostree kargs`; `off` wipes the TPM slot and removes them. The
+  TPM PIN is its own: changing the login PIN (Login and PIN page) doesn't change it;
+  `ujust tpm on` does.
+- **Wrong PINs.** The TPM itself counts them (dictionary-attack lockout; swtpm: 3 tries,
+  then one back every 1000 s; real chips differ, often 32). While locked out even the
+  right PIN fails, and the disk password works as always (seen in the VM).
+- **VM test.** `VM_TPM=1 scripts/run-vm.sh` adds a TPM 2.0 (swtpm, its state in
+  `output/tpm`). OVMF here boots without Secure Boot and without measured boot
+  (`ConditionSecurity=measured-os` unmet), so the PCR 7 binding isn't really put to the
+  test in the VM: a Secure Boot change breaking the TPM unlock is unproven there. Seen in
+  the VM: install, first-start enrolment, the PIN at start-up, a wrong PIN going to the
+  password, and the PIN still working on a new deployment (`rpm-ostree kargs`).
 
 ## Privacy defaults
 
@@ -1946,6 +2045,10 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
 - Going back: `ujust firewall use-firewalld` (disables ours, enables firewalld; the unit
   has `Conflicts=firewalld.service`). `ujust firewall use-oni` returns. The choice is a
   symlink in `/etc`, so updates keep it. `firewall-cmd` guides need `use-firewalld`.
+- bcvk VMs of the image (`scripts/make-iso.sh`'s builder, CI's boot test) get in over
+  ssh, so they boot with `--karg systemd.mask=oni-firewall.service`. Only those
+  throwaway VMs; never an installed system. make-iso.sh also makes `/var/roothome`
+  before tmpfiles there (systemd 262's `provision.conf` writes `/root/.ssh` first).
 - Fedora changes the zone: compare `FedoraWorkstation.xml` and the services it names
   with `oni-blue.nft` after a Fedora version bump.
 - VM test: `nft list ruleset` (ours plus libvirt's, no firewalld), a NAT VM gets DHCP and
@@ -2438,6 +2541,25 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   zoxide fixed it, and our copy step can go.
 - `build_files/build.sh` fails the build if `cd /usr` in an interactive fish doesn't end
   in `/usr`.
+
+## Terminal logo (fastfetch)
+
+- Layout: `system_files/etc/xdg/fastfetch/config.jsonc` (system default; the user's
+  `~/.config/fastfetch/config.jsonc` wins). Logo files come from
+  `build_files/render-icons.sh`: `logo.png` (the mark on dark, 512 px) and `logo.txt`
+  (256-color text art drawn by chafa at build time) in `/usr/share/oni-blue/fastfetch/`.
+- Why a pre-drawn text logo: fastfetch's own `chafa` and `kitty` modes need the
+  terminal's pixel size. A terminal that doesn't report it makes fastfetch fall back
+  to its built-in logo, which is Fedora's (`ID_LIKE=fedora`). `file-raw` never does.
+- On terminal open: `system_files/usr/share/fish/vendor_conf.d/oni-blue-fastfetch.fish`,
+  only in Ghostty (`TERM_PROGRAM=ghostty`), once per window (`ONI_FASTFETCH_SHOWN`), and
+  not when `~/.config/oni-blue/fastfetch-off` exists. There it draws `logo.png` with
+  the kitty graphics protocol. `ujust fastfetch on|off|status`; the installer's switch
+  writes the same file.
+- `build.sh` checks both logo files and that fastfetch prints "Oni Blue" with our layout.
+- After a fastfetch update: run `fastfetch` in Ghostty and in a console (Ctrl+Alt+F3).
+  Both must show our logo, never Fedora's. Check the module names still exist
+  (`fastfetch --list-modules`).
 
 ## Welcome guide
 
