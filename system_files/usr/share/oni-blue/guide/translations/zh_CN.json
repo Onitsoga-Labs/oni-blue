@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "用图形显示什么占满了你的磁盘。"
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "连接你自己设备的私人网络。`ujust install-tailscale` 会立即添加它和 Trayscale 应用，无需重启。`ujust install-tailscale --remove` 可将其移除。"
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "快速设置面板"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "那 <em>Quickshell</em> 呢？"
   },
-  "Android Settings": {
-    "Android Settings": "Android 设置"
-  },
-  "Android apps": {
-    "Android apps": "Android 应用"
-  },
   "Another Linux": {
     "Another Linux": "其他 Linux"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "为每个应用选择自动、显示或隐藏，以及你想要的按钮。请看标题栏那一页。"
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "自动：Oni Blue 为这个应用加上标题栏。"
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "自动：只在应用不自己绘制标题栏时才加上。"
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter 复制答案"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "输入密码解锁"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "输入 PIN 或密码解锁"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "你所有的应用，以及它们的大小和数据。清除残留、回到旧版本，或添加其他应用来源。"
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "打开照片和图片。"
   },
-  "Optional": {
-    "Optional": "可选"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "可选，通过 Waydroid。安装程序会询问：暂不、无 Google 的 Android（Aurora Store 和 F-Droid），或 Google Play。之后可在 **Android 应用** 应用中更改：它负责设置、检查和修复 Android。打开 .apk 文件即可安装。"
-  },
   "Other open windows": {
     "Other open windows": "其他打开的窗口"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "选中并复制"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "设置 Android 应用：Aurora Store、Google Play，或两者都要。还能检查和修复。"
-  },
   "Set up with %1": {
     "Set up with %1": "用 %1 设置"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "设置、检查和修复 Android"
   },
   "Settings": {
     "Settings": "设置"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "网页应用"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "网页应用和 Android 应用"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "网页应用会显示它们的浏览器和配置文件，比如“Gmail · 工作”。设置好 Android 应用后，它们会有自己的标签和一个小徽章。"
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "从浏览器安装的网页应用会显示用哪个浏览器和配置文件打开，比如“Gmail · 工作”。"

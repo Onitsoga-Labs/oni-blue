@@ -422,35 +422,17 @@
   "Dark": {
     "Dark": "Тёмный"
   },
-  "Easy on the eyes, day and night": {
-    "Easy on the eyes, day and night": "Бережёт глаза днём и ночью"
-  },
   "Light": {
     "Light": "Светлый"
   },
-  "Bright and clear, like paper": {
-    "Bright and clear, like paper": "Ярко и чётко, как бумага"
-  },
   "Where are you coming from?": {
     "Where are you coming from?": "Чем вы пользовались раньше?"
-  },
-  "Natural scrolling": {
-    "Natural scrolling": "Естественная прокрутка"
-  },
-  "On the touchpad, the page moves with your fingers, like on a phone.": {
-    "On the touchpad, the page moves with your fingers, like on a phone.": "На тачпаде страница движется вслед за пальцами, как на телефоне."
-  },
-  "The mouse wheel too, as on a Mac.": {
-    "The mouse wheel too, as on a Mac.": "Колесо мыши тоже, как на Mac."
   },
   "Use ⌘ in apps, like a Mac": {
     "Use ⌘ in apps, like a Mac": "⌘ в приложениях, как на Mac"
   },
   "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": {
     "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": "⌘C, ⌘V, ⌘Z и остальные передаются приложению. На клавиатуре ПК ⌘ — это клавиша с логотипом Windows."
-  },
-  "Nothing here is final. Change any of it later in the Presets app, in a click.": {
-    "Nothing here is final. Change any of it later in the Presets app, in a click.": "Здесь нет ничего окончательного. Всё можно изменить позже в приложении «Пресеты» одним щелчком."
   },
   "Pick extra wallpapers": {
     "Pick extra wallpapers": "Выберите дополнительные обои"
@@ -475,9 +457,6 @@
   },
   "Your privacy": {
     "Your privacy": "Ваша приватность"
-  },
-  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": {
-    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": "Выберите, как погода узнаёт, где вы. Всё, что передаёт данные, выключено, пока вы сами это не включите. Здесь перечислено всё в установке, что касается вашей приватности. Передумаете — в любой момент введите ujust privacy в терминале."
   },
   "Weather on the bar": {
     "Weather on the bar": "Погода на панели"
@@ -989,9 +968,6 @@
   "Find my city once": {
     "Find my city once": "Найти мой город один раз"
   },
-  "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
-    "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "Установщик один раз спрашивает у BeaconDB, где находится этот компьютер, по ближайшим сетям Wi-Fi или вашему интернет-адресу, а у OpenStreetMap — название города. После этого ничто за вами не следит: погода и ночной свет остаются на этом городе, а в Open-Meteo для прогноза уходят только его название и место. Чтобы следовать за вами в поездках: ujust location on."
-  },
   "Looking up your city…": {
     "Looking up your city…": "Ищем ваш город…"
   },
@@ -1010,29 +986,11 @@
   "Password at start-up": {
     "Password at start-up": "Пароль при запуске"
   },
-  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
-    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "Рекомендуется. Вводите пароль при каждом запуске компьютера, так что на потерянном ноутбуке ваши файлы останутся в тайне."
-  },
-  "Password at start-up, then a PIN": {
-    "Password at start-up, then a PIN": "Пароль при запуске, затем PIN-код"
-  },
-  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
-    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "Как на телефоне: после пароля короткий PIN-код выполняет вход и разблокирует экран на 72 часа."
-  },
   "PIN at start-up": {
     "PIN at start-up": "PIN-код при запуске"
   },
   "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
     "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "Чип безопасности этого компьютера (TPM) разблокирует диск, когда вы вводите короткий PIN-код. Пароль тоже работает."
-  },
-  "Your PIN": {
-    "Your PIN": "Ваш PIN-код"
-  },
-  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
-    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "От 4 до 12 цифр. Вы вводите его при каждом запуске, и он же выполняет вход."
-  },
-  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
-    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "От 4 до 12 цифр. После перезагрузки введите пароль один раз; потом PIN-код работает 72 часа."
   },
   "Digits only": {
     "Digits only": "Только цифры"
@@ -1066,5 +1024,347 @@
   },
   "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
     "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "Логотип Oni Blue и сведения о системе при открытии терминала. Отключить можно в любой момент: ujust fastfetch off"
+  },
+  "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": {
+    "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": "От 4 до 12 цифр. Он открывает вход и снимает блокировку экрана. Пароль при запуске задаётся на шаге «Аккаунт»."
+  },
+  "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": {
+    "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": "От 4 до 12 цифр. Разблокирует диск при запуске, а также экраны входа и блокировки."
+  },
+  "Add more wallpapers any time in the Wallpapers app.": {
+    "Add more wallpapers any time in the Wallpapers app.": "Добавить обои можно в любой момент в приложении «Обои»."
+  },
+  "Add or remove apps later in Bazaar, the app store.": {
+    "Add or remove apps later in Bazaar, the app store.": "Добавлять и удалять приложения можно позже в Bazaar, магазине приложений."
+  },
+  "Add or remove browsers later in Bazaar, the app store.": {
+    "Add or remove browsers later in Bazaar, the app store.": "Добавлять и удалять браузеры можно позже в Bazaar, магазине приложений."
+  },
+  "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
+    "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Всё это можно изменить позже: Настройки → Погода или команда ujust privacy в терминале."
+  },
+  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": {
+    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": "Выберите, как погода найдёт вас. Всё, что передаёт данные, выключено, пока вы это не включите. Здесь собрано всё в установке, что касается вашей приватности."
+  },
+  "Comes with your pick": {
+    "Comes with your pick": "Входит в ваш выбор"
+  },
+  "Don't want this? Choose Type a city or No weather.": {
+    "Don't want this? Choose Type a city or No weather.": "Не хотите? Выберите «Ввести город» или «Без погоды»."
+  },
+  "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": {
+    "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": "Шифрование нельзя включить или выключить после установки. Пароль и PIN-код можно сменить в любой момент."
+  },
+  "Find my city now": {
+    "Find my city now": "Найти мой город сейчас"
+  },
+  "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": {
+    "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": "«Найти мой город сейчас» отправляет ближайшие сети Wi-Fi и ваш интернет-адрес в BeaconDB, а примерное место — в OpenStreetMap, чтобы узнать название города. Один раз, и ничего не отправляется, пока вы не нажмёте."
+  },
+  "Join or change networks later in Settings, or from the bar.": {
+    "Join or change networks later in Settings, or from the bar.": "Подключаться к сетям и менять их можно позже в Настройках или с панели."
+  },
+  "Like on a phone. Windows, Mac and GNOME laptops do it too.": {
+    "Like on a phone. Windows, Mac and GNOME laptops do it too.": "Как на телефоне. Ноутбуки с Windows, Mac и GNOME тоже так делают."
+  },
+  "Mouse wheel: reversed, like a Mac": {
+    "Mouse wheel: reversed, like a Mac": "Колёсико мыши: обратное, как на Mac"
+  },
+  "Not looked up yet. If you install now, the weather starts off.": {
+    "Not looked up yet. If you install now, the weather starts off.": "Ещё не найдено. Если установить сейчас, погода будет выключена."
+  },
+  "Nothing here is final. Change it later in the Presets app or in Settings.": {
+    "Nothing here is final. Change it later in the Presets app or in Settings.": "Здесь нет ничего окончательного. Всё можно изменить позже в приложении «Пресеты» или в Настройках."
+  },
+  "Nothing to type: the disk isn't locked.": {
+    "Nothing to type: the disk isn't locked.": "Ничего вводить не нужно: диск не заблокирован."
+  },
+  "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
+    "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "После этого ничего за вами не следит: погода и ночной свет остаются на этом городе, а в Open-Meteo для прогноза уходят только его название и место. Чтобы следовать за вами в поездках: ujust location on."
+  },
+  "Only with the Mac keys: pick Mac above.": {
+    "Only with the Mac keys: pick Mac above.": "Только с клавишами Mac: выберите Mac выше."
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "Password at start-up, PIN at the login screen": {
+    "Password at start-up, PIN at the login screen": "Пароль при запуске, PIN-код на экране входа"
+  },
+  "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": {
+    "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": "Рекомендуется. Как на телефоне: пароль при запуске компьютера, затем вход по короткому PIN-коду."
+  },
+  "Start-up screen": {
+    "Start-up screen": "Экран запуска"
+  },
+  "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": {
+    "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": "PIN-код работает 72 часа после пароля, затем снова один раз просит пароль. Пароль тоже работает всегда."
+  },
+  "The computer starts": {
+    "The computer starts": "Компьютер запускается"
+  },
+  "The page moves the way the wheel turns. Windows and GNOME leave it off.": {
+    "The page moves the way the wheel turns. Windows and GNOME leave it off.": "Страница движется туда, куда крутится колёсико. В Windows и GNOME это выключено."
+  },
+  "This computer": {
+    "This computer": "Этот компьютер"
+  },
+  "Touchpad: the page moves with your fingers": {
+    "Touchpad: the page moves with your fingers": "Тачпад: страница движется за пальцами"
+  },
+  "When you turn it on": {
+    "When you turn it on": "Когда вы его включаете"
+  },
+  "You can change the language and keyboard later in Settings.": {
+    "You can change the language and keyboard later in Settings.": "Язык и клавиатуру можно сменить позже в Настройках."
+  },
+  "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
+    "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN-код и чип безопасности компьютера разблокируют диск. Самый первый запуск один раз попросит пароль."
+  },
+  "Your PIN for the login screen": {
+    "Your PIN for the login screen": "Ваш PIN-код для экрана входа"
+  },
+  "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": {
+    "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": "PIN-код выполняет вход и разблокирует экран. Пароль при запуске уже засчитан."
+  },
+  "Your PIN, for start-up and the login screen": {
+    "Your PIN, for start-up and the login screen": "Ваш PIN-код для запуска и экрана входа"
+  },
+  "Your desktop": {
+    "Your desktop": "Ваш рабочий стол"
+  },
+  "Your password at start-up and at the login screen. A lost laptop keeps your files private.": {
+    "Your password at start-up and at the login screen. A lost laptop keeps your files private.": "Пароль при запуске и на экране входа. Потерянный ноутбук сохранит ваши файлы в тайне."
+  },
+  "Your password logs you in.": {
+    "Your password logs you in.": "Пароль выполняет вход."
+  },
+  "Your password once after each start, then your PIN.": {
+    "Your password once after each start, then your PIN.": "Пароль один раз после каждого запуска, затем PIN-код."
+  },
+  "Your password unlocks the disk. You choose it on the Account step.": {
+    "Your password unlocks the disk. You choose it on the Account step.": "Пароль разблокирует диск. Вы выбираете его на шаге «Аккаунт»."
+  },
+  "Your username can't be changed after the install. The rest can, any time.": {
+    "Your username can't be changed after the install. The rest can, any time.": "Имя пользователя нельзя сменить после установки. Остальное — в любой момент."
+  },
+  "Your picture": {
+    "Your picture": "Ваше изображение"
+  },
+  "Grinning oni": {
+    "Grinning oni": "Ухмыляющийся они"
+  },
+  "Hooded hacker": {
+    "Hooded hacker": "Хакер в капюшоне"
+  },
+  "Happy wisp": {
+    "Happy wisp": "Весёлый Wisp"
+  },
+  "Cyber oni": {
+    "Cyber oni": "Кибер-они"
+  },
+  "Smiling axolotl": {
+    "Smiling axolotl": "Улыбчивый аксолотль"
+  },
+  "Synthwave sun": {
+    "Synthwave sun": "Синтвейв-солнце"
+  },
+  "Tiny astronaut": {
+    "Tiny astronaut": "Маленький космонавт"
+  },
+  "Onigiri smile": {
+    "Onigiri smile": "Улыбчивый онигири"
+  },
+  "Katana oni": {
+    "Katana oni": "Они с катаной"
+  },
+  "Two-tailed cat": {
+    "Two-tailed cat": "Двухвостая кошка"
+  },
+  "Shell prompt": {
+    "Shell prompt": "Приглашение оболочки"
+  },
+  "Happy fox": {
+    "Happy fox": "Весёлый лис"
+  },
+  "Glitch portrait": {
+    "Glitch portrait": "Глитч-портрет"
+  },
+  "Starry-eyed oni": {
+    "Starry-eyed oni": "Они со звёздами в глазах"
+  },
+  "Lone wolf": {
+    "Lone wolf": "Одинокий волк"
+  },
+  "Umbrella spirit": {
+    "Umbrella spirit": "Дух-зонтик"
+  },
+  "Boba buddy": {
+    "Boba buddy": "Друг-боба"
+  },
+  "Debug duck": {
+    "Debug duck": "Утка для отладки"
+  },
+  "Moon bunny": {
+    "Moon bunny": "Лунный кролик"
+  },
+  "Hoodie oni": {
+    "Hoodie oni": "Они в худи"
+  },
+  "Retro computer": {
+    "Retro computer": "Ретрокомпьютер"
+  },
+  "Pixel oni": {
+    "Pixel oni": "Пиксельный они"
+  },
+  "Jade wisp": {
+    "Jade wisp": "Нефритовый Wisp"
+  },
+  "Circuit fox": {
+    "Circuit fox": "Лис из схем"
+  },
+  "Grinning frog": {
+    "Grinning frog": "Ухмыляющаяся лягушка"
+  },
+  "Skater wisp": {
+    "Skater wisp": "Wisp-скейтер"
+  },
+  "Ringed planet": {
+    "Ringed planet": "Планета с кольцами"
+  },
+  "Visor astronaut": {
+    "Visor astronaut": "Космонавт в шлеме"
+  },
+  "One-eyed blob": {
+    "One-eyed blob": "Одноглазая капля"
+  },
+  "DJ oni": {
+    "DJ oni": "Они-диджей"
+  },
+  "Mixtape": {
+    "Mixtape": "Микстейп"
+  },
+  "Server golem": {
+    "Server golem": "Серверный голем"
+  },
+  "Cool oni": {
+    "Cool oni": "Крутой они"
+  },
+  "Vinyl spin": {
+    "Vinyl spin": "Крутящийся винил"
+  },
+  "Dango trio": {
+    "Dango trio": "Трио данго"
+  },
+  "Night moth": {
+    "Night moth": "Ночной мотылёк"
+  },
+  "Night owl": {
+    "Night owl": "Ночная сова"
+  },
+  "Punk oni": {
+    "Punk oni": "Панк-они"
+  },
+  "Star buddy": {
+    "Star buddy": "Звёздный друг"
+  },
+  "Cog daemon": {
+    "Cog daemon": "Демон-шестерёнка"
+  },
+  "Leaf tanuki": {
+    "Leaf tanuki": "Тануки с листком"
+  },
+  "Code-rain mask": {
+    "Code-rain mask": "Маска кодового дождя"
+  },
+  "Ghost-light lantern": {
+    "Ghost-light lantern": "Фонарь с призрачным огоньком"
+  },
+  "Keycap attitude": {
+    "Keycap attitude": "Клавиша с характером"
+  },
+  "Winking oni": {
+    "Winking oni": "Подмигивающий они"
+  },
+  "Night city": {
+    "Night city": "Ночной город"
+  },
+  "Toasty wisp": {
+    "Toasty wisp": "Тёплый Wisp"
+  },
+  "Coffee and code": {
+    "Coffee and code": "Кофе и код"
+  },
+  "Mushroom pal": {
+    "Mushroom pal": "Друг-грибочек"
+  },
+  "Pixel skull": {
+    "Pixel skull": "Пиксельный череп"
+  },
+  "Little rocket": {
+    "Little rocket": "Маленькая ракета"
+  },
+  "Steamed bun": {
+    "Steamed bun": "Паровая булочка"
+  },
+  "Boo ghost": {
+    "Boo ghost": "Призрак «бу»"
+  },
+  "Floppy friend": {
+    "Floppy friend": "Друг-дискета"
+  },
+  "Spouting whale": {
+    "Spouting whale": "Кит с фонтаном"
+  },
+  "Sleepy oni": {
+    "Sleepy oni": "Сонный они"
+  },
+  "Salmon sushi": {
+    "Salmon sushi": "Суши с лососем"
+  },
+  "Wisp twins": {
+    "Wisp twins": "Близнецы Wisp"
+  },
+  "Oni in a UFO": {
+    "Oni in a UFO": "Они в НЛО"
+  },
+  "Little kappa": {
+    "Little kappa": "Маленький каппа"
+  },
+  "Game pad": {
+    "Game pad": "Геймпад"
+  },
+  "Potted cactus": {
+    "Potted cactus": "Кактус в горшке"
+  },
+  "Sleepy moon": {
+    "Sleepy moon": "Сонная луна"
+  },
+  "Shy oni": {
+    "Shy oni": "Застенчивый они"
+  },
+  "Ramen bowl": {
+    "Ramen bowl": "Миска рамена"
+  },
+  "Happy teapot": {
+    "Happy teapot": "Весёлый чайник"
+  },
+  "Shy wisp": {
+    "Shy wisp": "Застенчивый Wisp"
+  },
+  "Grumpy oni": {
+    "Grumpy oni": "Ворчливый они"
+  },
+  "Blue waves": {
+    "Blue waves": "Синие волны"
+  },
+  "Bloom": {
+    "Bloom": "Цветение"
+  },
+  "Orbit rings": {
+    "Orbit rings": "Орбитальные кольца"
+  },
+  "Bauhaus shapes": {
+    "Bauhaus shapes": "Фигуры Баухауса"
   }
 }

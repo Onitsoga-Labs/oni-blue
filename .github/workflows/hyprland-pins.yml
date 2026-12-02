@@ -1,0 +1,104 @@
+# Oni Blue DX: weekly reminder to move the Hyprland and title bar pins.
+#
+# Hyprland and hyprland-plugins are pinned in build_files/hyprland-pins.sh (owner,
+# 2026-12-02: "Always pin Hyprland and the title bar stuff. But we should always be
+# reminded to update and check if the new stuff works."). Every Monday this looks for a
+# newer Hyprland in COPR nett00n/hyprland and a newer hyprland-plugins tag, and opens one
+# issue "Update Hyprland/title bars to …" with the checklist (or updates the open one: never
+# two). It also warns when the COPR dropped a pinned build (builds fail until the pins
+# move) or a pinned tag moved. It changes nothing in the repo.
+# Actions are pinned by commit; Renovate updates the pins (renovate.json).
+name: hyprland-pins
+on:
+  schedule: [{ cron: '0 7 * * 1' }]   # Mondays
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, sparse-checkout: build_files }
+
+      - name: Look for newer Hyprland and hyprland-plugins
+        id: check
+        run: |
+          source build_files/hyprland-pins.sh
+          FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
+          # Newest of each pinned package in the COPR, and the pins it no longer has
+          podman run --rm "registry.fedoraproject.org/fedora:$FV" bash -c '
+            dnf5 -y -q copr enable nett00n/hyprland >/dev/null 2>&1
+            for p in "$@"; do
+              n="${p%%-*}"
+              echo "LATEST $n $(dnf5 -q repoquery --latest-limit=1 --arch=x86_64 --qf "%{version}-%{release}\n" "$n" | tail -1)"
+              [ -n "$(dnf5 -q repoquery --arch=x86_64 "$p")" ] || echo "GONE $p"
+            done' _ "${HYPR_RPMS[@]}" > copr.txt
+          cat copr.txt
+
+          changes=""; gone=""
+          for p in "${HYPR_RPMS[@]}"; do
+            n="${p%%-*}"; pinned="${p#*-}"
+            new="$(awk -v n="$n" '$1 == "LATEST" && $2 == n { print $3 }' copr.txt)"
+            [ -n "$new" ] || { echo "::error::No $n in the COPR"; exit 1; }
+            [ "$new" = "$pinned" ] || changes+="| $n | $pinned | **$new** |"$'\n'
+          done
+          gone="$(awk '$1 == "GONE" { printf "%s`%s`", (g++ ? ", " : ""), $2 }' copr.txt)"
+          HYPR_NEW="$(awk '$1 == "LATEST" && $2 == "hyprland" { print $3 }' copr.txt)"
+
+          # hyprland-plugins: a tag per Hyprland minor (v<major>.<minor>.0)
+          refs="$(git ls-remote --tags https://github.com/hyprwm/hyprland-plugins)"
+          commit_of() { awk -v t="refs/tags/$1" '$2 == t "^{}" { p = $1 } $2 == t { l = $1 } END { print (p != "" ? p : l) }' <<<"$refs"; }
+          NEWEST_TAG="$(awk '{ sub("refs/tags/", "", $2) } $2 ~ /^v[0-9.]+$/ { print $2 }' <<<"$refs" | sort -V | tail -1)"
+          WANT_TAG="v$(cut -d. -f1,2 <<<"${HYPR_NEW%%-*}").0"
+          WANT_COMMIT="$(commit_of "$WANT_TAG")"
+          moved=""
+          [ "$(commit_of "$HYPR_PLUGINS_TAG")" = "$HYPR_PLUGINS_COMMIT" ] || moved="yes"
+          [ "$NEWEST_TAG" = "$HYPR_PLUGINS_TAG" ] || changes+="| hyprland-plugins | $HYPR_PLUGINS_TAG | **$NEWEST_TAG** |"$'\n'
+
+          if [ -z "$changes$gone$moved" ]; then echo "Pins are current."; exit 0; fi
+
+          TITLE="Update Hyprland/title bars to Hyprland $HYPR_NEW, hyprland-plugins $NEWEST_TAG"
+          {
+            echo "Newer Hyprland or title bar sources are out. They are pinned in \`build_files/hyprland-pins.sh\` (owner, 2026-12-02), so nothing changes until the pins move. Steps: docs/MAINTAINING.md → Title bars → Updating the pins."
+            echo
+            [ -z "$gone" ] || { echo "> [!WARNING]"; echo "> The COPR no longer has $gone. Builds fail until the pins move."; echo; }
+            [ -z "$moved" ] || { echo "> [!CAUTION]"; echo "> hyprland-plugins tag \`$HYPR_PLUGINS_TAG\` no longer points to the pinned commit \`$HYPR_PLUGINS_COMMIT\`. Builds still use the pinned commit. Find out why the tag moved before you trust it."; echo; }
+            if [ -n "$changes" ]; then echo "| Package | Pinned | Newest |"; echo "|---|---|---|"; printf '%s' "$changes"; echo; fi
+            echo "hyprland-plugins for Hyprland ${HYPR_NEW%%-*}: tag \`$WANT_TAG\`, commit \`${WANT_COMMIT:-not tagged yet: wait for it}\`."
+            echo
+            echo "- [ ] \`build_files/hyprland-pins.sh\`: every \`HYPR_RPMS\` line to the newest version-release (from one COPR build, x86 and ARM), \`HYPR_PLUGINS_TAG\` and \`HYPR_PLUGINS_COMMIT\` (the \`^{}\` line of \`git ls-remote --tags\`)."
+            echo "- [ ] Read the new upstream \`hyprbars/barDeco.cpp\` and \`barDeco.hpp\` next to the four patches in \`build_files/build-hyprbars.sh\`. If a guard fails, port the patch; never loosen a guard."
+            echo "- [ ] Compile test alone: \`podman run --rm -v ./build_files:/ctx:ro,z registry.fedoraproject.org/fedora:$FV bash /ctx/build-hyprbars.sh\` ends with \`Built target hyprbars\`."
+            echo "- [ ] \`scripts/test-titlebars/run.sh\` says \`failed 0\`."
+            echo "- [ ] Full build, then in a VM (\`output/vmshare/check-titlebars.sh\`): windows with and without bars, hover, press and hold, drag off to cancel, release to act, unfocused glyphs dim, glyphs centered, colors follow the wallpaper and light or dark, DMS → Title bars tab."
+            echo "- [ ] Hyprland's Lua rules still load (no config errors at login); docs/MAINTAINING.md → Title bars names the new version where it cites Hyprland's source."
+            echo "- [ ] docs/FEATURES.md (Title bars) if the look or behavior changed. Then close this issue."
+          } > body.md
+          echo "title=$TITLE" >> "$GITHUB_OUTPUT"
+          cat body.md
+
+      # One open issue at a time: a newer version updates it (and says so); a new warning
+      # (a pin dropped, a tag moved) is a comment, so ticked boxes stay
+      - name: Open or update the reminder issue
+        if: steps.check.outputs.title != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: ${{ steps.check.outputs.title }}
+        run: |
+          n="$(gh issue list --state open --limit 200 --json number,title \
+                --jq '[.[] | select(.title | startswith("Update Hyprland/title bars"))][0].number // empty')"
+          if [ -z "$n" ]; then
+            gh issue create --title "$TITLE" --body-file body.md
+          elif [ "$(gh issue view "$n" --json title --jq .title)" != "$TITLE" ]; then
+            gh issue edit "$n" --title "$TITLE" --body-file body.md
+            gh issue comment "$n" --body "Newer versions: $TITLE. The checklist above starts again."
+          # Each warning line on its own: one already in the issue doesn't hide a new one
+          elif warn="$(grep '^> [^[]' body.md | grep -vxF -f <(gh issue view "$n" --json body --jq .body | tr -d "\r"))"; then
+            gh issue comment "$n" --body "$warn"   # a pin was dropped or a tag moved since the issue opened
+          else
+            echo "Issue #$n is already current."
+          fi

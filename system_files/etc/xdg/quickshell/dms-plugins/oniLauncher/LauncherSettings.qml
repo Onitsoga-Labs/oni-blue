@@ -5,7 +5,7 @@ import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import "Model.js" as M
 
-// DMS Settings → Plugins → Launcher. Every value here is a plugin setting DMS saves
+// DMS Settings → Plugins → Oni Launcher. Every value here is a plugin setting DMS saves
 // (plugin_settings.json). The dock buttons ask the plugin through a global var; the
 // plugin then changes DMS's own dock settings, only on that click.
 PluginSettings {

@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "디스크를 무엇이 채우고 있는지 그림으로 보여 줍니다."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "내 기기끼리 연결하는 개인 네트워크입니다. `ujust install-tailscale`로 Trayscale 앱과 함께 바로 추가되며 다시 시작할 필요가 없습니다. `ujust install-tailscale --remove`로 제거합니다."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "빠른 설정 패널"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "그럼 <em>Quickshell</em>은?"
   },
-  "Android Settings": {
-    "Android Settings": "Android 설정"
-  },
-  "Android apps": {
-    "Android apps": "Android 앱"
-  },
   "Another Linux": {
     "Another Linux": "다른 Linux"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "앱마다 자동, 표시, 숨기기와 원하는 버튼을 고르세요. 제목 표시줄 슬라이드를 보세요."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "자동: Oni Blue가 이 앱에 제목 표시줄을 달아 줍니다."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "자동: 앱이 직접 그리지 않을 때만 제목 표시줄을 답니다."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter로 답 복사"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "잠금을 해제하려면 비밀번호를 입력하세요"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "잠금을 해제하려면 PIN 또는 비밀번호를 입력하세요"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "가진 모든 앱을 크기와 데이터와 함께 보여 줍니다. 남은 찌꺼기를 지우거나, 이전 버전으로 돌아가거나, 다른 앱 출처를 추가하세요."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "사진과 그림을 엽니다."
   },
-  "Optional": {
-    "Optional": "선택 사항"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "선택 사항이며, Waydroid를 씁니다. 설치 프로그램이 묻습니다: 지금은 안 함, Google 없는 Android(Aurora Store와 F-Droid), 또는 Google Play. 나중에 **Android 앱** 앱에서 바꿀 수 있습니다: Android를 설정하고, 점검하고, 고칩니다. .apk 파일을 열면 설치됩니다."
-  },
   "Other open windows": {
     "Other open windows": "다른 열린 창"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "선택해서 복사"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Android 앱 설정: Aurora Store, Google Play 또는 둘 다. 점검하고 고칠 수도 있습니다."
-  },
   "Set up with %1": {
     "Set up with %1": "%1(으)로 설정"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "Android 설정, 점검, 수리"
   },
   "Settings": {
     "Settings": "설정"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "웹 앱"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "웹 앱과 Android 앱"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "웹 앱은 “Gmail · 업무”처럼 브라우저와 프로필을 보여 줍니다. Android 앱을 설정하면 전용 칩과 작은 배지가 생깁니다."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "브라우저에서 설치한 웹 앱은 “Gmail · 업무”처럼 어떤 브라우저와 프로필로 여는지 보여 줍니다."

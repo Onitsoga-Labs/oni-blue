@@ -10,7 +10,7 @@ clipboard, settings, power and DMS plugins, and draws its own view on top. It ad
 - a Web apps chip and section, grouped by browser and profile (names from oniWebApps);
 - chips that fit in one row, then More ▾; the wheel steps through them; the settings
   page picks which show and their order;
-- a gear that opens DMS Settings → Plugins → Launcher;
+- a gear that opens DMS Settings → Plugins → Oni Launcher;
 - glass that follows DMS's Window opacity, with DMS's blur;
 - web search, **off by default**, with a choice of engine (DuckDuckGo, Startpage,
   Brave Search, Google or a custom `https://…%s` address). It sends only on Enter;
@@ -22,7 +22,7 @@ clipboard, settings, power and DMS plugins, and draws its own view on top. It ad
 |---|---|
 | `LauncherDaemon.qml` | Holds the window, the IPC (`dms ipc call oniLauncher …`) and the dock swap. |
 | `LauncherWidget.qml` | The dock button. |
-| `LauncherSettings.qml` | DMS Settings → Plugins → Launcher. |
+| `LauncherSettings.qml` | DMS Settings → Plugins → Oni Launcher. |
 | `DmsBridge.qml` | The only file that calls DMS. Recheck it after a DMS update. |
 | `LauncherModel.qml` | State: text, mode chip, sections, selection, actions. |
 | `LauncherWindow.qml`, `LauncherPanel.qml`, `PreviewPane.qml` and the small parts | The view. |

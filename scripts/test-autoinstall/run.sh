@@ -83,6 +83,18 @@ echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unloc
 check "PIN login can be asked for" j '.unlock == "pin" and .pin == "2468"' <<<"$(answers)"
 echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"tpm","pin":"2468"}' > "$tmp/fwcfg"
 check "TPM and PIN can be asked for" j '.unlock == "tpm" and .pin == "2468"' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"pin":"2468"}' > "$tmp/fwcfg"
+check "encrypted with a PIN, unlock not given: PIN at the login screen (the wizard's default)" j '.unlock == "pin" and .pin == "2468"' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true}' > "$tmp/fwcfg"
+check "encrypted without a PIN: the disk password alone" j '.unlock == "password"' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","mousenatural":true}' > "$tmp/fwcfg"
+check "a reversed mouse wheel can be asked for" j '.mousenatural == true' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni"}' > "$tmp/fwcfg"
+check "mouse wheel not given: follows from" j '.mousenatural == null' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","avatar":"fox"}' > "$tmp/fwcfg"
+check "an avatar can be asked for" j '.avatar == "fox"' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni"}' > "$tmp/fwcfg"
+check "avatar not given: none (a test install is the same each time)" j '.avatar == ""' <<<"$(answers)"
 cp "$repo/scripts/autoinstall.example.json" "$tmp/fwcfg"
 check "example: no language (English or the live system's)" j '.lang == ""' <<<"$(answers)"
 check "answers turn single things on" j '.encrypt and .weather == "city" and .weathercity == "Lisbon" and .browsers == ["firefox"] and .walls == [] and .countme' <<<"$out"
@@ -97,6 +109,8 @@ bad "a disk the installer doesn't offer" '{"disk":"/dev/sda","username":"oni","p
 bad "no disk" '{"username":"oni","password":"oni"}'
 bad "no password" '{"disk":"/dev/vda","username":"oni"}'
 bad "a tbleft that is not true or false" '{"disk":"/dev/vda","username":"oni","password":"oni","tbleft":"left"}'
+bad "a mousenatural that is not true or false" '{"disk":"/dev/vda","username":"oni","password":"oni","mousenatural":"on"}'
+bad "an avatar that is not an id" '{"disk":"/dev/vda","username":"oni","password":"oni","avatar":"../../etc/shadow"}'
 bad "a bad username" '{"disk":"/dev/vda","username":"Root Me","password":"x"}'
 bad "encrypt as text" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":"yes"}'
 bad "city weather without a city" '{"disk":"/dev/vda","username":"oni","password":"oni","weather":"city"}'
@@ -177,6 +191,41 @@ tbblock() { # tbblock SIDE: finish's lines on a fake home; prints Title bars' st
 }
 check "tbside left: Title bars' file says side=left" test "$(tbblock left)" = side=left
 check "tbside right or none: no file (right is Title bars' default)" test "$(tbblock right)" = none -a "$(tbblock '')" = none
+
+echo "== backend: finish gives the account its picture, where AccountsService reads it"
+avblock() { # avblock ID [USERFILE]: avatar_for on a fake root; prints the icon's size and the user file
+    local d="$tmp/av-$1" LOG="$tmp/av.log"
+    rm -rf "$d"; mkdir -p "$d/usr/share/oni-blue/avatars" "$d/var/lib"
+    cp "$repo/branding/avatars/avatars.json" "$d/usr/share/oni-blue/avatars/"
+    printf 'png' > "$d/usr/share/oni-blue/avatars/fox.png"
+    [ -z "${2:-}" ] || { mkdir -p "$d/var/lib/AccountsService/users"; printf '%b' "$2" > "$d/var/lib/AccountsService/users/oni"; }
+    eval "$(sed -n '/^avatar_for() (/,/^)$/p' "$BACKEND")"
+    avatar_for "$d" oni "$1"
+    stat -c '%s %a' "$d/var/lib/AccountsService/icons/oni" 2>/dev/null || echo "no icon"
+    cat "$d/var/lib/AccountsService/users/oni" 2>/dev/null; stat -c '%a' "$d/var/lib/AccountsService/users/oni" 2>/dev/null
+}
+check "avatar: the picture is the account's icon, and the user file points at it" test "$(avblock fox | tr '\n' '|')" = "3 644|[User]|Icon=/var/lib/AccountsService/icons/oni|600|"
+check "avatar: other keys in a user file are kept" test "$(avblock fox '[User]\nLanguage=de_DE.UTF-8\nIcon=/old.png\n' | tr '\n' '|')" = "3 644|[User]|Icon=/var/lib/AccountsService/icons/oni|Language=de_DE.UTF-8|600|"
+check "avatar: an id not in the image's list gives no picture, and no error" test "$(avblock no-such-face | tr '\n' '|')" = "no icon|"
+check "avatar: none asked for, nothing written" test "$(avblock '' | tr '\n' '|')" = "no icon|"
+
+echo "== backend: finish seeds DMS's touchpad and mouse scrolling apart"
+scrollblock() { # scrollblock SCROLL MOUSENATURAL [FROM]: finish's lines on a copy of /etc/skel's DMS settings; with FROM, the first-login marker
+    local h="$tmp/scroll-$1-$2-${3:-}" json scroll="$1" from="${3:-default}" cmdcopy=off
+    json="$(jq -n --arg m "$2" '{mousenatural: $m}')"
+    mkdir -p "$h/.config/dms"; cp "$repo/system_files/etc/skel/.config/dms/settings.json" "$h/.config/dms/"
+    get() { jq -r --arg k "$1" '.[$k] // ""' <<<"$json"; }
+    eval "$(sed -n '/^    setjson() {/,/^    }/p' "$BACKEND")"
+    eval "$(sed -n '/^    local tnat=false mnat=false$/,/^    fi$/p' "$BACKEND")"
+    if [ -n "${3:-}" ]; then cat "$h/.local/state/oni-blue/presets-pending" 2>/dev/null || echo "no marker"; return; fi
+    jq -c '[.touchpadNaturalScroll, .mouseNaturalScroll]' "$h/.config/dms/settings.json"; echo "$scroll"
+}
+check "scroll mac + mouse: both natural" test "$(scrollblock mac 1 | tr '\n' ' ')" = "[true,true] mac "
+check "scroll windows, no mouse: touchpad only" test "$(scrollblock windows '' | tr '\n' ' ')" = "[true,false] windows "
+check "scroll default + mouse: mouse only, no preset" test "$(scrollblock default 1 | tr '\n' ' ')" = "[false,true] default "
+check "scroll mac without the mouse: the marker says windows" test "$(scrollblock mac '' | tr '\n' ' ')" = "[true,false] windows "
+check "Mac keys, touchpad off, mouse on: the marker leaves scrolling to DMS's keys" test "$(scrollblock default 1 mac)" = "keys=mac gestures=mac  cmdcopy=off"
+check "Mac keys and scrolling: the marker says mac" test "$(scrollblock mac 1 mac)" = "keys=mac gestures=mac scroll=mac cmdcopy=off"
 
 echo "== backend: finish keeps the bar's middle free for a notch, only when asked"
 notchblock() { # notchblock 1|"": finish's lines on a copy of /etc/skel's DMS settings; prints the bar
@@ -292,9 +341,11 @@ EOF
     check "account.json: privacy choices off" j '.weather == "off" and .countme == "" and .brewanalytics == "" and .netcheck == "" and .artcraft == ""' "$acc"
     check "account.json: online, so the Browser screen's own pick (Helium)" j '.browserasked == "1" and .browsers == "helium"' "$acc"
     check "account.json: every wallpaper kept, as the screen starts" j '(.walls | split(" ") | length) >= 14' "$acc"
-    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","browserasked","browsers","artcraft","light","from","scroll","cmdcopy","tbside","notch","ramsaver","fastfetch","unlock","pin","lang"] | sort)' "$acc"
+    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","browserasked","browsers","artcraft","light","from","scroll","mousenatural","cmdcopy","tbside","notch","ramsaver","fastfetch","unlock","pin","lang","avatar"] | sort)' "$acc"
     check "account.json: window buttons on the right (not coming from a Mac)" j '.tbside == "right"' "$acc"
     check "account.json: no notch, as the screen starts" j '.notch == ""' "$acc"
+    check "account.json: from default, so no natural scrolling on touchpad or mouse" j '.scroll == "default" and .mousenatural == ""' "$acc"
+    check "account.json: the avatar from the answers (no random pick)" j '.avatar == "oni-grin"' "$acc"
     check "account.json: terminal logo on, no PIN (as the answers say)" j '.fastfetch == "1" and .unlock == "password" and .pin == ""' "$acc"
     check "account.json: the language picked (German), for the system language" j '.lang == "de"' "$acc"
     check "wizard: no QML errors" test -z "$(grep -E 'ERROR|TypeError|ReferenceError|is not defined|Cannot assign' "$w/out/qs.log")"

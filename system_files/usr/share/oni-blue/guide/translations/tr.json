@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "Diskinizi neyin doldurduğunun bir resmi."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "Kendi cihazlarınız arasında özel bir ağ. `ujust install-tailscale` onu Trayscale uygulamasıyla birlikte hemen, yeniden başlatmadan ekler. `ujust install-tailscale --remove` kaldırır."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "Bir hızlı ayarlar paneli"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "Peki <em>Quickshell</em>?"
   },
-  "Android Settings": {
-    "Android Settings": "Android Ayarları"
-  },
-  "Android apps": {
-    "Android apps": "Android uygulamaları"
-  },
   "Another Linux": {
     "Another Linux": "Başka bir Linux"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Her uygulama için Oto, Göster ya da Gizle, ve istediğiniz düğmeler. Başlık çubuğu slaytına bakın."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "Oto: Oni Blue bu uygulamaya bir başlık çubuğu verir."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "Oto: yalnızca uygulama kendininkini çizmiyorsa başlık çubuğu."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter sonucu kopyalar"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "Kilidi açmak için parolanızı girin"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "Kilidi açmak için PIN kodunuzu veya parolanızı girin"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Sahip olduğunuz her uygulama, boyutu ve verisiyle. Artıkları kaldırın, eski bir sürüme dönün ya da başka bir uygulama kaynağı ekleyin."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "Fotoğrafları ve resimleri açar."
   },
-  "Optional": {
-    "Optional": "İsteğe bağlı"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "İsteğe bağlı, Waydroid ile. Kurulum sorar: şimdi değil, Google'sız Android (Aurora Store ve F-Droid) ya da Google Play. Daha sonra **Android uygulamaları** uygulamasında değiştirin: Android'i kurar, kontrol eder ve onarır. Kurmak için bir .apk dosyası açın."
-  },
   "Other open windows": {
     "Other open windows": "Diğer açık pencereler"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "Seç ve kopyala"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Android uygulamalarını kurun: Aurora Store, Google Play ya da ikisi. Kontrol edin ve onarın."
-  },
   "Set up with %1": {
     "Set up with %1": "Kurulum: %1"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "Android'i kur, kontrol et ve onar"
   },
   "Settings": {
     "Settings": "Ayarlar"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "Web uygulamaları"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "Web uygulamaları ve Android uygulamaları"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Web uygulamaları tarayıcılarını ve profillerini gösterir, “Gmail · İş” gibi. Android uygulamaları kurulunca kendi çiplerini ve küçük bir rozet alırlar."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Tarayıcınızdan kurduğunuz web uygulamaları hangi tarayıcı ve profilde açıldıklarını söyler, “Gmail · İş” gibi."

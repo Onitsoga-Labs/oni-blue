@@ -422,35 +422,17 @@
   "Dark": {
     "Dark": "다크"
   },
-  "Easy on the eyes, day and night": {
-    "Easy on the eyes, day and night": "밤낮으로 눈이 편안함"
-  },
   "Light": {
     "Light": "라이트"
   },
-  "Bright and clear, like paper": {
-    "Bright and clear, like paper": "종이처럼 밝고 선명함"
-  },
   "Where are you coming from?": {
     "Where are you coming from?": "어떤 컴퓨터를 쓰셨나요?"
-  },
-  "Natural scrolling": {
-    "Natural scrolling": "자연스러운 스크롤"
-  },
-  "On the touchpad, the page moves with your fingers, like on a phone.": {
-    "On the touchpad, the page moves with your fingers, like on a phone.": "터치패드에서 휴대폰처럼 손가락을 따라 페이지가 움직입니다."
-  },
-  "The mouse wheel too, as on a Mac.": {
-    "The mouse wheel too, as on a Mac.": "마우스 휠도 Mac처럼."
   },
   "Use ⌘ in apps, like a Mac": {
     "Use ⌘ in apps, like a Mac": "앱에서 Mac처럼 ⌘ 사용"
   },
   "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": {
     "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": "⌘C, ⌘V, ⌘Z 등이 앱으로 전달됩니다. PC 키보드에서는 Windows 로고 키가 ⌘입니다."
-  },
-  "Nothing here is final. Change any of it later in the Presets app, in a click.": {
-    "Nothing here is final. Change any of it later in the Presets app, in a click.": "여기서 정한 것은 최종이 아닙니다. 나중에 프리셋 앱에서 클릭 한 번으로 바꿀 수 있습니다."
   },
   "Pick extra wallpapers": {
     "Pick extra wallpapers": "추가 배경화면 고르기"
@@ -475,9 +457,6 @@
   },
   "Your privacy": {
     "Your privacy": "내 개인정보"
-  },
-  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": {
-    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": "날씨가 위치를 찾는 방법을 고르세요. 데이터를 공유하는 것은 직접 켜지 않는 한 꺼져 있습니다. 설정 중 개인정보와 관련된 모든 것이 여기에 있습니다. 언제든 바꿀 수 있습니다: 터미널에 ujust privacy를 입력하세요."
   },
   "Weather on the bar": {
     "Weather on the bar": "바에 날씨 표시"
@@ -989,9 +968,6 @@
   "Find my city once": {
     "Find my city once": "도시를 한 번만 찾기"
   },
-  "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
-    "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "설치 과정에서 근처 Wi-Fi 네트워크나 인터넷 주소로 이 컴퓨터의 위치를 BeaconDB에 한 번 묻고, 도시 이름을 OpenStreetMap에 묻습니다. 그 뒤에는 아무것도 따라다니지 않습니다. 날씨와 야간 모드는 이 도시에 머물고, 예보를 위해 Open-Meteo에는 도시 이름과 위치만 보냅니다. 여행할 때 따라가게 하려면: ujust location on."
-  },
   "Looking up your city…": {
     "Looking up your city…": "도시를 찾는 중…"
   },
@@ -1010,29 +986,11 @@
   "Password at start-up": {
     "Password at start-up": "시작할 때 비밀번호"
   },
-  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
-    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "추천. 컴퓨터를 켤 때마다 비밀번호를 입력하기 때문에, 노트북을 잃어버려도 파일이 보호됩니다."
-  },
-  "Password at start-up, then a PIN": {
-    "Password at start-up, then a PIN": "시작할 때 비밀번호, 그다음 PIN"
-  },
-  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
-    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "휴대폰처럼, 비밀번호를 입력한 뒤에는 짧은 PIN으로 로그인하고 72시간 동안 화면 잠금을 풀 수 있습니다."
-  },
   "PIN at start-up": {
     "PIN at start-up": "시작할 때 PIN"
   },
   "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
     "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "짧은 PIN을 입력하면 이 컴퓨터의 보안 칩(TPM)이 디스크 잠금을 풉니다. 비밀번호도 사용할 수 있습니다."
-  },
-  "Your PIN": {
-    "Your PIN": "내 PIN"
-  },
-  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
-    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "4~12자리. 시작할 때마다 입력하며, 로그인에도 사용됩니다."
-  },
-  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
-    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "4~12자리. 다시 시작한 뒤에는 비밀번호를 한 번 입력하세요. 그다음 72시간 동안 PIN이 작동합니다."
   },
   "Digits only": {
     "Digits only": "숫자만"
@@ -1066,5 +1024,347 @@
   },
   "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
     "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "터미널을 열면 Oni Blue 로고와 시스템 정보를 보여 줍니다. 언제든 끌 수 있습니다: ujust fastfetch off"
+  },
+  "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": {
+    "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": "4~12자리 숫자. 로그인하고 화면 잠금을 풀 때 씁니다. 시작 비밀번호는 계정 단계에서 정합니다."
+  },
+  "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": {
+    "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": "4~12자리 숫자. 시작할 때 디스크를, 그리고 로그인 화면과 잠금 화면을 풉니다."
+  },
+  "Add more wallpapers any time in the Wallpapers app.": {
+    "Add more wallpapers any time in the Wallpapers app.": "배경화면 앱에서 언제든 배경화면을 더 추가할 수 있습니다."
+  },
+  "Add or remove apps later in Bazaar, the app store.": {
+    "Add or remove apps later in Bazaar, the app store.": "앱은 나중에 앱 스토어 Bazaar에서 추가하거나 지울 수 있습니다."
+  },
+  "Add or remove browsers later in Bazaar, the app store.": {
+    "Add or remove browsers later in Bazaar, the app store.": "브라우저는 나중에 앱 스토어 Bazaar에서 추가하거나 지울 수 있습니다."
+  },
+  "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
+    "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "나중에 바꿀 수 있습니다: 설정 → 날씨, 또는 터미널에 ujust privacy 를 입력하세요."
+  },
+  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": {
+    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": "날씨가 위치를 찾는 방법을 고르세요. 데이터를 공유하는 기능은 직접 켜기 전까지 꺼져 있습니다. 설치 중 개인정보와 관련된 모든 항목이 여기에 있습니다."
+  },
+  "Comes with your pick": {
+    "Comes with your pick": "선택에 따라 설정됨"
+  },
+  "Don't want this? Choose Type a city or No weather.": {
+    "Don't want this? Choose Type a city or No weather.": "원하지 않으면 '도시 입력' 또는 '날씨 없음'을 고르세요."
+  },
+  "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": {
+    "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": "암호화는 설치 후에 켜거나 끌 수 없습니다. 비밀번호와 PIN은 언제든 바꿀 수 있습니다."
+  },
+  "Find my city now": {
+    "Find my city now": "지금 도시 찾기"
+  },
+  "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": {
+    "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": "'지금 도시 찾기'는 주변 Wi-Fi 네트워크와 인터넷 주소를 BeaconDB에, 대략적인 위치를 도시 이름을 위해 OpenStreetMap에 보냅니다. 한 번만 보내며, 누르기 전에는 아무것도 보내지 않습니다."
+  },
+  "Join or change networks later in Settings, or from the bar.": {
+    "Join or change networks later in Settings, or from the bar.": "네트워크 연결이나 변경은 나중에 설정이나 바에서 할 수 있습니다."
+  },
+  "Like on a phone. Windows, Mac and GNOME laptops do it too.": {
+    "Like on a phone. Windows, Mac and GNOME laptops do it too.": "휴대폰처럼요. Windows, Mac, GNOME 노트북도 이렇게 합니다."
+  },
+  "Mouse wheel: reversed, like a Mac": {
+    "Mouse wheel: reversed, like a Mac": "마우스 휠: Mac처럼 반대로"
+  },
+  "Not looked up yet. If you install now, the weather starts off.": {
+    "Not looked up yet. If you install now, the weather starts off.": "아직 찾지 않았습니다. 지금 설치하면 날씨는 꺼진 상태로 시작합니다."
+  },
+  "Nothing here is final. Change it later in the Presets app or in Settings.": {
+    "Nothing here is final. Change it later in the Presets app or in Settings.": "여기서 정한 것은 최종이 아닙니다. 나중에 프리셋 앱이나 설정에서 바꿀 수 있습니다."
+  },
+  "Nothing to type: the disk isn't locked.": {
+    "Nothing to type: the disk isn't locked.": "입력할 것이 없습니다. 디스크가 잠겨 있지 않습니다."
+  },
+  "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
+    "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "한 번 찾으면 아무것도 따라다니지 않습니다. 날씨와 야간 조명은 이 도시에 머물고, 예보를 위해 Open-Meteo에는 도시 이름과 위치만 보냅니다. 여행할 때 따라오게 하려면: ujust location on."
+  },
+  "Only with the Mac keys: pick Mac above.": {
+    "Only with the Mac keys: pick Mac above.": "Mac 키에서만 가능: 위에서 Mac을 고르세요."
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "Password at start-up, PIN at the login screen": {
+    "Password at start-up, PIN at the login screen": "시작할 때 비밀번호, 로그인 화면에서 PIN"
+  },
+  "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": {
+    "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": "추천. 휴대폰처럼: 컴퓨터가 켜질 때 비밀번호, 그다음 짧은 PIN으로 로그인합니다."
+  },
+  "Start-up screen": {
+    "Start-up screen": "시작 화면"
+  },
+  "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": {
+    "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": "PIN은 비밀번호 입력 후 72시간 동안 작동하고, 그 뒤 비밀번호를 한 번 더 묻습니다. 비밀번호도 언제나 됩니다."
+  },
+  "The computer starts": {
+    "The computer starts": "컴퓨터가 켜집니다"
+  },
+  "The page moves the way the wheel turns. Windows and GNOME leave it off.": {
+    "The page moves the way the wheel turns. Windows and GNOME leave it off.": "휠을 돌리는 방향으로 페이지가 움직입니다. Windows와 GNOME은 꺼 둡니다."
+  },
+  "This computer": {
+    "This computer": "이 컴퓨터"
+  },
+  "Touchpad: the page moves with your fingers": {
+    "Touchpad: the page moves with your fingers": "터치패드: 페이지가 손가락을 따라 움직임"
+  },
+  "When you turn it on": {
+    "When you turn it on": "켤 때"
+  },
+  "You can change the language and keyboard later in Settings.": {
+    "You can change the language and keyboard later in Settings.": "언어와 키보드는 나중에 설정에서 바꿀 수 있습니다."
+  },
+  "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
+    "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN과 이 컴퓨터의 보안 칩이 디스크를 엽니다. 맨 처음 시작할 때만 비밀번호를 한 번 묻습니다."
+  },
+  "Your PIN for the login screen": {
+    "Your PIN for the login screen": "로그인 화면용 PIN"
+  },
+  "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": {
+    "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": "PIN으로 로그인하고 화면 잠금을 풉니다. 시작할 때 입력한 비밀번호가 이미 인정됩니다."
+  },
+  "Your PIN, for start-up and the login screen": {
+    "Your PIN, for start-up and the login screen": "시작 및 로그인 화면용 PIN"
+  },
+  "Your desktop": {
+    "Your desktop": "데스크톱"
+  },
+  "Your password at start-up and at the login screen. A lost laptop keeps your files private.": {
+    "Your password at start-up and at the login screen. A lost laptop keeps your files private.": "시작할 때와 로그인 화면에서 비밀번호. 노트북을 잃어버려도 파일은 안전합니다."
+  },
+  "Your password logs you in.": {
+    "Your password logs you in.": "비밀번호로 로그인합니다."
+  },
+  "Your password once after each start, then your PIN.": {
+    "Your password once after each start, then your PIN.": "시작할 때마다 비밀번호 한 번, 그다음 PIN."
+  },
+  "Your password unlocks the disk. You choose it on the Account step.": {
+    "Your password unlocks the disk. You choose it on the Account step.": "비밀번호로 디스크를 엽니다. 계정 단계에서 정합니다."
+  },
+  "Your username can't be changed after the install. The rest can, any time.": {
+    "Your username can't be changed after the install. The rest can, any time.": "사용자 이름은 설치 후 바꿀 수 없습니다. 나머지는 언제든 바꿀 수 있습니다."
+  },
+  "Your picture": {
+    "Your picture": "내 사진"
+  },
+  "Grinning oni": {
+    "Grinning oni": "씩 웃는 오니"
+  },
+  "Hooded hacker": {
+    "Hooded hacker": "후드 쓴 해커"
+  },
+  "Happy wisp": {
+    "Happy wisp": "행복한 Wisp"
+  },
+  "Cyber oni": {
+    "Cyber oni": "사이버 오니"
+  },
+  "Smiling axolotl": {
+    "Smiling axolotl": "웃는 우파루파"
+  },
+  "Synthwave sun": {
+    "Synthwave sun": "신스웨이브 태양"
+  },
+  "Tiny astronaut": {
+    "Tiny astronaut": "꼬마 우주비행사"
+  },
+  "Onigiri smile": {
+    "Onigiri smile": "웃는 주먹밥"
+  },
+  "Katana oni": {
+    "Katana oni": "카타나 오니"
+  },
+  "Two-tailed cat": {
+    "Two-tailed cat": "꼬리 둘 달린 고양이"
+  },
+  "Shell prompt": {
+    "Shell prompt": "셸 프롬프트"
+  },
+  "Happy fox": {
+    "Happy fox": "행복한 여우"
+  },
+  "Glitch portrait": {
+    "Glitch portrait": "글리치 초상화"
+  },
+  "Starry-eyed oni": {
+    "Starry-eyed oni": "별눈 오니"
+  },
+  "Lone wolf": {
+    "Lone wolf": "외로운 늑대"
+  },
+  "Umbrella spirit": {
+    "Umbrella spirit": "우산 요괴"
+  },
+  "Boba buddy": {
+    "Boba buddy": "버블티 친구"
+  },
+  "Debug duck": {
+    "Debug duck": "디버그 오리"
+  },
+  "Moon bunny": {
+    "Moon bunny": "달토끼"
+  },
+  "Hoodie oni": {
+    "Hoodie oni": "후드티 오니"
+  },
+  "Retro computer": {
+    "Retro computer": "레트로 컴퓨터"
+  },
+  "Pixel oni": {
+    "Pixel oni": "픽셀 오니"
+  },
+  "Jade wisp": {
+    "Jade wisp": "비취색 Wisp"
+  },
+  "Circuit fox": {
+    "Circuit fox": "회로 여우"
+  },
+  "Grinning frog": {
+    "Grinning frog": "씩 웃는 개구리"
+  },
+  "Skater wisp": {
+    "Skater wisp": "스케이터 Wisp"
+  },
+  "Ringed planet": {
+    "Ringed planet": "고리 행성"
+  },
+  "Visor astronaut": {
+    "Visor astronaut": "바이저 우주비행사"
+  },
+  "One-eyed blob": {
+    "One-eyed blob": "외눈 방울"
+  },
+  "DJ oni": {
+    "DJ oni": "DJ 오니"
+  },
+  "Mixtape": {
+    "Mixtape": "믹스테이프"
+  },
+  "Server golem": {
+    "Server golem": "서버 골렘"
+  },
+  "Cool oni": {
+    "Cool oni": "멋진 오니"
+  },
+  "Vinyl spin": {
+    "Vinyl spin": "돌아가는 레코드"
+  },
+  "Dango trio": {
+    "Dango trio": "당고 삼총사"
+  },
+  "Night moth": {
+    "Night moth": "밤나방"
+  },
+  "Night owl": {
+    "Night owl": "올빼미"
+  },
+  "Punk oni": {
+    "Punk oni": "펑크 오니"
+  },
+  "Star buddy": {
+    "Star buddy": "별 친구"
+  },
+  "Cog daemon": {
+    "Cog daemon": "톱니 데몬"
+  },
+  "Leaf tanuki": {
+    "Leaf tanuki": "나뭇잎 너구리"
+  },
+  "Code-rain mask": {
+    "Code-rain mask": "코드 비 가면"
+  },
+  "Ghost-light lantern": {
+    "Ghost-light lantern": "도깨비불 등불"
+  },
+  "Keycap attitude": {
+    "Keycap attitude": "개성 있는 키캡"
+  },
+  "Winking oni": {
+    "Winking oni": "윙크하는 오니"
+  },
+  "Night city": {
+    "Night city": "밤의 도시"
+  },
+  "Toasty wisp": {
+    "Toasty wisp": "따끈한 Wisp"
+  },
+  "Coffee and code": {
+    "Coffee and code": "커피와 코드"
+  },
+  "Mushroom pal": {
+    "Mushroom pal": "버섯 친구"
+  },
+  "Pixel skull": {
+    "Pixel skull": "픽셀 해골"
+  },
+  "Little rocket": {
+    "Little rocket": "작은 로켓"
+  },
+  "Steamed bun": {
+    "Steamed bun": "찐빵"
+  },
+  "Boo ghost": {
+    "Boo ghost": "까꿍 유령"
+  },
+  "Floppy friend": {
+    "Floppy friend": "플로피 친구"
+  },
+  "Spouting whale": {
+    "Spouting whale": "물 뿜는 고래"
+  },
+  "Sleepy oni": {
+    "Sleepy oni": "졸린 오니"
+  },
+  "Salmon sushi": {
+    "Salmon sushi": "연어 초밥"
+  },
+  "Wisp twins": {
+    "Wisp twins": "Wisp 쌍둥이"
+  },
+  "Oni in a UFO": {
+    "Oni in a UFO": "UFO 탄 오니"
+  },
+  "Little kappa": {
+    "Little kappa": "꼬마 갓파"
+  },
+  "Game pad": {
+    "Game pad": "게임패드"
+  },
+  "Potted cactus": {
+    "Potted cactus": "화분 선인장"
+  },
+  "Sleepy moon": {
+    "Sleepy moon": "졸린 달"
+  },
+  "Shy oni": {
+    "Shy oni": "수줍은 오니"
+  },
+  "Ramen bowl": {
+    "Ramen bowl": "라멘 한 그릇"
+  },
+  "Happy teapot": {
+    "Happy teapot": "행복한 찻주전자"
+  },
+  "Shy wisp": {
+    "Shy wisp": "수줍은 Wisp"
+  },
+  "Grumpy oni": {
+    "Grumpy oni": "심술난 오니"
+  },
+  "Blue waves": {
+    "Blue waves": "푸른 물결"
+  },
+  "Bloom": {
+    "Bloom": "꽃"
+  },
+  "Orbit rings": {
+    "Orbit rings": "궤도 고리"
+  },
+  "Bauhaus shapes": {
+    "Bauhaus shapes": "바우하우스 도형"
   }
 }

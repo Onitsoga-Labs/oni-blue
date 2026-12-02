@@ -468,7 +468,7 @@ Item {
                 "title": t("Launcher"),
                 "icon": "tune",
                 "view": "list",
-                "items": [{ "key": "oni:settings", "kind": "settings", "title": t("Launcher settings"), "subtitle": "DMS " + I18n.tr("Settings") + " → " + I18n.tr("Plugins") + " → " + t("Launcher"), "icon": "material:tune" }]
+                "items": [{ "key": "oni:settings", "kind": "settings", "title": t("Launcher settings"), "subtitle": "DMS " + I18n.tr("Settings") + " → " + I18n.tr("Plugins") + " → Oni Launcher", "icon": "material:tune" }]
             }];
     }
 
@@ -572,7 +572,7 @@ Item {
         }
         const u = M.searchUrl(cfg.webEngine, cfg.webCustomUrl, q);
         if (u.problem)
-            return [{ "id": "web", "title": only ? "" : t("Web"), "icon": "travel_explore", "view": "list", "items": [info("web-problem", "error", t("Your custom search address needs a fix"), t(u.problem) + " DMS " + I18n.tr("Settings") + " → " + I18n.tr("Plugins") + " → " + t("Launcher") + ".")] }];
+            return [{ "id": "web", "title": only ? "" : t("Web"), "icon": "travel_explore", "view": "list", "items": [info("web-problem", "error", t("Your custom search address needs a fix"), t(u.problem) + " DMS " + I18n.tr("Settings") + " → " + I18n.tr("Plugins") + " → Oni Launcher" + ".")] }];
         return [{
                 "id": "web",
                 "title": only ? "" : t("Web"),

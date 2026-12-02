@@ -6,7 +6,7 @@ set -euo pipefail
 curl() { command curl --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 20 "$@"; }
 
 COPRS=(
-  nett00n/hyprland   # Hyprland, uwsm, hyprland-plugins (not in official Fedora repos)
+  nett00n/hyprland   # Hyprland, uwsm (not in official Fedora repos)
   duxlabs/dms        # Dux Modular Shell (DMS)
   duxlabs/dux-repo   # Quickshell >= 0.3, Ghostty, Dux Files, matugen
 )
@@ -21,10 +21,15 @@ case "$(uname -m)" in
   x86_64)  PKGS+=(qemu-system-x86-core qemu-device-display-virtio-vga-gl edk2-ovmf) ;;
   aarch64) PKGS+=(qemu-system-aarch64-core qemu-device-display-virtio-gpu-gl edk2-aarch64) ;;
 esac
+# Hyprland at the exact versions the title bars are built for (pinned, owner 2026-12-02)
+source /ctx/hyprland-pins.sh
+hypr_pins_available "${HYPR_RPMS[@]}"
+PKGS+=("${HYPR_RPMS[@]}")
 # The login screen's users get fixed numbers (/etc/sysusers.d), made before their
 # packages would make them with whatever number is free
 systemd-sysusers /etc/sysusers.d/dms-greeter.conf /etc/sysusers.d/greetd.conf
 dnf5 -y install "${PKGS[@]}"
+rpm -q "${HYPR_RPMS[@]}"   # exactly the pins, nothing newer
 
 # --- Login screen: greetd with DMS's greeter; the GNOME desktop goes (owner, 2026-12-01) ---
 # GDM was GNOME Shell, so the login screen kept the whole GNOME desktop in the image. A
@@ -267,8 +272,9 @@ done
 # --- App launcher cleanup ----------------------------------------------------
 # Remove apps we replace: Rygel (TV media sharing, unused network service),
 # GNOME Software (Bazaar replaces it), GNOME Tour (not our tour), Firefox RPM (apps must update without
-# a restart). Helium is the browser; anyone can add Firefox from Bazaar.
-for p in rygel gnome-software firefox firefox-langpacks gnome-tour; do rpm -q "$p" >/dev/null && dnf5 -y remove "$p"; done
+# a restart). Helium is the browser; anyone can add Firefox from Bazaar. fedora-chromium-config-gnome
+# makes Chrome and Chromium install the GNOME Shell extension; there's no GNOME here.
+for p in rygel gnome-software firefox firefox-langpacks gnome-tour fedora-chromium-config-gnome; do rpm -q "$p" >/dev/null && dnf5 -y remove "$p"; done
 # Hide rofi's own launcher entries everywhere (rofi is only for the quit dialog)
 for f in /usr/share/applications/rofi.desktop /usr/share/applications/rofi-theme-selector.desktop; do
   sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$f"
@@ -454,12 +460,15 @@ dups="$(find /etc/skel -type f -exec sha256sum {} + | sort | uniq -w64 -D)"
 grep -q '^require("dms.outputs")$' /etc/skel/.config/hypr/hyprland.lua
 # Terminal logo (ujust fastfetch): our layout parses and shows our logo, never Fedora's
 test -s /usr/share/oni-blue/fastfetch/logo.png
+# Account pictures (installer avatar picker): one PNG per entry in avatars.json
+test "$(ls /usr/share/oni-blue/avatars/*.png | wc -l)" -eq "$(jq length /usr/share/oni-blue/avatars/avatars.json)"
 test -s /usr/share/oni-blue/fastfetch/logo.txt
 ff="$(fastfetch --config /etc/xdg/fastfetch/config.jsonc --pipe false -s os 2>&1)"
 grep -q "Oni Blue" <<<"$ff" || { echo "fastfetch doesn't show Oni Blue:"; echo "$ff"; exit 1; }
 # Login screen (docs/MAINTAINING.md -> Login screen): GNOME's desktop and GDM are gone;
 # greetd runs DMS's greeter on Hyprland; the keyring unlocks at login (pam_oo7)
 ( ! rpm -q gdm gnome-shell mutter gnome-session gnome-control-center nautilus ptyxis gnome-online-accounts >/dev/null )
+test ! -e /usr/share/google-chrome/extensions/gphhapmejobijbbhgpjhcjognlahblep.json   # no GNOME extension in Chrome
 rpm -q greetd dux-greeter pam_oo7 oo7-daemon oo7-portal xdg-desktop-portal-gtk
 test -L /etc/systemd/user/default.target.wants/oo7-daemon.service
 # What the removals must leave: Flatpak (malcontent-libs), DMS and Dux Files (libtinysparql),
@@ -471,6 +480,7 @@ systemctl -q is-enabled greetd.service
 test -L /etc/systemd/system/greetd.service.wants/oni-greeter-keyboard.service
 # Our config, with the greeter's keyboard file; no backups or .rpmnew next to it
 grep -qx 'command = "/usr/bin/dms-greeter --command hyprland --cache-dir /var/cache/dms-greeter -C /etc/greetd/dms-hypr.lua"' /etc/greetd/config.toml
+grep -q 'no_update_news = true' /usr/share/oni-blue/hypr/greeter.lua
 grep -qx 'user = "greeter"' /etc/greetd/config.toml
 ( ! grep -q initial_session /etc/greetd/config.toml )   # no automatic login in the image
 [ "$(ls /etc/greetd)" = config.toml ]
@@ -487,6 +497,7 @@ grep -q 'pam_oo7.so auto_start' /usr/lib/pam.d/greetd && test ! -e /etc/pam.d/gr
   echo 'KEYMAP=de' > "$t/e/vconsole.conf"
   ONI_GREETD_DIR="$t/g" ONI_ETC_DIR="$t/e" /usr/libexec/oni-blue/greeter-keyboard >/dev/null
   grep -q 'kb_layout = "de"' "$t/g/dms-hypr.lua"
+  grep -qx 'pcall(dofile, "/usr/share/oni-blue/hypr/greeter.lua")' "$t/g/dms-hypr.lua"   # no Hyprland update screen
   grep -qx "command = \"/usr/bin/dms-greeter --command hyprland --cache-dir /var/cache/dms-greeter -C $t/g/dms-hypr.lua\"" "$t/g/config.toml"
   grep -qx 'command = "x dms-greeter"' "$t/g/config.toml"
   cp "$t/g/config.toml" "$t/before"; echo 'KEYMAP=fr' > "$t/e/vconsole.conf"

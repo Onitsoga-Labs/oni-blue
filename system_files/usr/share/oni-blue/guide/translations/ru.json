@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "Наглядная картина того, чем занят диск."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "Частная сеть между вашими устройствами. `ujust install-tailscale` добавляет её вместе с приложением Trayscale, сразу и без перезагрузки. `ujust install-tailscale --remove` убирает её."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "Панель быстрых настроек"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "А <em>Quickshell</em>?"
   },
-  "Android Settings": {
-    "Android Settings": "Настройки Android"
-  },
-  "Android apps": {
-    "Android apps": "Приложения Android"
-  },
   "Another Linux": {
     "Another Linux": "Другой Linux"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "«Авто», «Показать» или «Скрыть» для каждого приложения и нужные вам кнопки. См. слайд о заголовках окон."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "Авто: Oni Blue добавляет этому приложению заголовок."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "Авто: заголовок, только если у приложения нет своего."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter копирует ответ"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "Введите пароль для разблокировки"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "Введите PIN-код или пароль для разблокировки"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Все ваши приложения с размером и данными. Удаляйте остатки, возвращайтесь к старой версии или добавляйте другой источник приложений."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "Открывает фото и картинки."
   },
-  "Optional": {
-    "Optional": "Необязательно"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Необязательно, через Waydroid. Установщик спрашивает: не сейчас, Android без Google (Aurora Store и F-Droid) или Google Play. Изменить это позже можно в приложении **Приложения Android**: оно настраивает, проверяет и чинит Android. Откройте файл .apk, чтобы установить его."
-  },
   "Other open windows": {
     "Other open windows": "Другие открытые окна"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "Выделить и скопировать"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Настройте приложения Android: Aurora Store, Google Play или оба. Проверка и исправление."
-  },
   "Set up with %1": {
     "Set up with %1": "Настроено с %1"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "Настроить, проверить и починить Android"
   },
   "Settings": {
     "Settings": "Настройки"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "Веб-приложения"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "Веб-приложения и приложения Android"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Веб-приложения показывают свой браузер и профиль, например «Gmail · Работа». Когда приложения Android настроены, у них появляется своя плашка и маленький значок."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Веб-приложения, установленные из браузера, показывают, в каком браузере и профиле они открываются, например «Gmail · Работа»."

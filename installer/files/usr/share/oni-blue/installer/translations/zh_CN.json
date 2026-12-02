@@ -422,35 +422,17 @@
   "Dark": {
     "Dark": "深色"
   },
-  "Easy on the eyes, day and night": {
-    "Easy on the eyes, day and night": "日夜都护眼"
-  },
   "Light": {
     "Light": "浅色"
   },
-  "Bright and clear, like paper": {
-    "Bright and clear, like paper": "明亮清晰，如同纸张"
-  },
   "Where are you coming from?": {
     "Where are you coming from?": "你之前用的是什么？"
-  },
-  "Natural scrolling": {
-    "Natural scrolling": "自然滚动"
-  },
-  "On the touchpad, the page moves with your fingers, like on a phone.": {
-    "On the touchpad, the page moves with your fingers, like on a phone.": "在触摸板上，页面跟着手指移动，就像在手机上一样。"
-  },
-  "The mouse wheel too, as on a Mac.": {
-    "The mouse wheel too, as on a Mac.": "鼠标滚轮也一样，和 Mac 相同。"
   },
   "Use ⌘ in apps, like a Mac": {
     "Use ⌘ in apps, like a Mac": "在应用中使用 ⌘，像 Mac 一样"
   },
   "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": {
     "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": "⌘C、⌘V、⌘Z 等快捷键交给应用处理。在 PC 键盘上，⌘ 就是带 Windows 徽标的键。"
-  },
-  "Nothing here is final. Change any of it later in the Presets app, in a click.": {
-    "Nothing here is final. Change any of it later in the Presets app, in a click.": "这里的一切都不是最终的。之后可在“预设”应用中一键更改。"
   },
   "Pick extra wallpapers": {
     "Pick extra wallpapers": "挑选更多壁纸"
@@ -475,9 +457,6 @@
   },
   "Your privacy": {
     "Your privacy": "你的隐私"
-  },
-  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": {
-    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": "选择天气如何获取你的位置。任何会分享数据的选项都保持关闭，除非你打开它。安装过程中所有涉及隐私的选项都列在这里。随时可以改主意：在终端中输入 ujust privacy。"
   },
   "Weather on the bar": {
     "Weather on the bar": "状态栏上的天气"
@@ -989,9 +968,6 @@
   "Find my city once": {
     "Find my city once": "查找我的城市一次"
   },
-  "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
-    "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "安装程序会根据附近的 Wi-Fi 网络或你的网络地址，向 BeaconDB 询问一次这台电脑的位置，并向 OpenStreetMap 询问城市名称。之后不会再跟踪你：天气和夜间模式都停留在这个城市，只有城市名称和位置会发送给 Open-Meteo 用于预报。若要在旅行时跟随你：ujust location on。"
-  },
   "Looking up your city…": {
     "Looking up your city…": "正在查找你的城市…"
   },
@@ -1010,29 +986,11 @@
   "Password at start-up": {
     "Password at start-up": "启动时输入密码"
   },
-  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
-    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "推荐。每次电脑启动时输入密码，这样即使笔记本丢了，你的文件也不会泄露。"
-  },
-  "Password at start-up, then a PIN": {
-    "Password at start-up, then a PIN": "启动时输入密码，之后用 PIN 码"
-  },
-  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
-    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "像手机一样：输入密码后，用简短的 PIN 码登录并解锁屏幕，72 小时内有效。"
-  },
   "PIN at start-up": {
     "PIN at start-up": "启动时输入 PIN 码"
   },
   "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
     "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "输入简短的 PIN 码，这台电脑的安全芯片（TPM）就会解锁磁盘。你的密码也可以用。"
-  },
-  "Your PIN": {
-    "Your PIN": "你的 PIN 码"
-  },
-  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
-    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "4 到 12 位数字。每次启动时输入，也用于登录。"
-  },
-  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
-    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "4 到 12 位数字。重启后输入一次密码，之后 PIN 码 72 小时内有效。"
   },
   "Digits only": {
     "Digits only": "仅限数字"
@@ -1066,5 +1024,347 @@
   },
   "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
     "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "打开终端时显示 Oni Blue 标志和系统信息。随时可以关闭：ujust fastfetch off"
+  },
+  "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": {
+    "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": "4 到 12 位数字。用于登录和解锁屏幕。开机密码在“账户”步骤中设置。"
+  },
+  "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": {
+    "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": "4 到 12 位数字。开机时解锁磁盘，也用于登录界面和锁屏。"
+  },
+  "Add more wallpapers any time in the Wallpapers app.": {
+    "Add more wallpapers any time in the Wallpapers app.": "随时可以在“壁纸”应用中添加更多壁纸。"
+  },
+  "Add or remove apps later in Bazaar, the app store.": {
+    "Add or remove apps later in Bazaar, the app store.": "之后可在应用商店 Bazaar 中添加或移除应用。"
+  },
+  "Add or remove browsers later in Bazaar, the app store.": {
+    "Add or remove browsers later in Bazaar, the app store.": "之后可在应用商店 Bazaar 中添加或移除浏览器。"
+  },
+  "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
+    "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "之后可以更改：设置 → 天气，或在终端中输入 ujust privacy。"
+  },
+  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": {
+    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": "选择天气如何找到你。凡是会共享数据的功能都保持关闭，除非你打开。设置中涉及隐私的所有内容都列在这里。"
+  },
+  "Comes with your pick": {
+    "Comes with your pick": "随你的选择而定"
+  },
+  "Don't want this? Choose Type a city or No weather.": {
+    "Don't want this? Choose Type a city or No weather.": "不想这样？请选择“输入城市”或“不显示天气”。"
+  },
+  "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": {
+    "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": "安装后无法开启或关闭加密。密码和 PIN 码随时可以更改。"
+  },
+  "Find my city now": {
+    "Find my city now": "立即查找我的城市"
+  },
+  "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": {
+    "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": "“立即查找我的城市”会把附近的 Wi-Fi 网络和你的网络地址发送给 BeaconDB，并把大致位置发送给 OpenStreetMap 以获取城市名称。只发送一次，在你点击之前不会发送任何内容。"
+  },
+  "Join or change networks later in Settings, or from the bar.": {
+    "Join or change networks later in Settings, or from the bar.": "之后可在设置或状态栏中连接或更换网络。"
+  },
+  "Like on a phone. Windows, Mac and GNOME laptops do it too.": {
+    "Like on a phone. Windows, Mac and GNOME laptops do it too.": "就像在手机上一样。Windows、Mac 和 GNOME 笔记本也是这样。"
+  },
+  "Mouse wheel: reversed, like a Mac": {
+    "Mouse wheel: reversed, like a Mac": "鼠标滚轮：反向，像 Mac 一样"
+  },
+  "Not looked up yet. If you install now, the weather starts off.": {
+    "Not looked up yet. If you install now, the weather starts off.": "尚未查找。如果现在安装，天气将先保持关闭。"
+  },
+  "Nothing here is final. Change it later in the Presets app or in Settings.": {
+    "Nothing here is final. Change it later in the Presets app or in Settings.": "这里的一切都不是最终的。之后可在“预设”应用或设置中更改。"
+  },
+  "Nothing to type: the disk isn't locked.": {
+    "Nothing to type: the disk isn't locked.": "无需输入：磁盘未锁定。"
+  },
+  "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
+    "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "找到后不再跟踪你：天气和夜间模式固定在这个城市，只有城市名称和位置会发送给 Open-Meteo 用于预报。若想在出行时跟随你：ujust location on。"
+  },
+  "Only with the Mac keys: pick Mac above.": {
+    "Only with the Mac keys: pick Mac above.": "仅限 Mac 按键：请在上方选择 Mac。"
+  },
+  "PIN": {
+    "PIN": "PIN 码"
+  },
+  "Password at start-up, PIN at the login screen": {
+    "Password at start-up, PIN at the login screen": "开机时用密码，登录界面用 PIN 码"
+  },
+  "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": {
+    "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": "推荐。像手机一样：电脑启动时输入密码，之后用简短的 PIN 码登录。"
+  },
+  "Start-up screen": {
+    "Start-up screen": "开机界面"
+  },
+  "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": {
+    "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": "输入密码后 PIN 码可用 72 小时，之后会再要一次密码。你的密码也一直可用。"
+  },
+  "The computer starts": {
+    "The computer starts": "电脑启动"
+  },
+  "The page moves the way the wheel turns. Windows and GNOME leave it off.": {
+    "The page moves the way the wheel turns. Windows and GNOME leave it off.": "页面随滚轮转动的方向移动。Windows 和 GNOME 默认关闭。"
+  },
+  "This computer": {
+    "This computer": "这台电脑"
+  },
+  "Touchpad: the page moves with your fingers": {
+    "Touchpad: the page moves with your fingers": "触控板：页面跟随手指移动"
+  },
+  "When you turn it on": {
+    "When you turn it on": "开机时"
+  },
+  "You can change the language and keyboard later in Settings.": {
+    "You can change the language and keyboard later in Settings.": "之后可在设置中更改语言和键盘。"
+  },
+  "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
+    "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN 码和这台电脑的安全芯片会解锁磁盘。第一次启动时会要求输入一次密码。"
+  },
+  "Your PIN for the login screen": {
+    "Your PIN for the login screen": "登录界面用的 PIN 码"
+  },
+  "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": {
+    "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": "PIN 码用于登录和解锁屏幕。开机时输入的密码已经算数。"
+  },
+  "Your PIN, for start-up and the login screen": {
+    "Your PIN, for start-up and the login screen": "开机和登录界面用的 PIN 码"
+  },
+  "Your desktop": {
+    "Your desktop": "你的桌面"
+  },
+  "Your password at start-up and at the login screen. A lost laptop keeps your files private.": {
+    "Your password at start-up and at the login screen. A lost laptop keeps your files private.": "开机时和登录界面都用密码。笔记本丢了，文件也不会泄露。"
+  },
+  "Your password logs you in.": {
+    "Your password logs you in.": "用密码登录。"
+  },
+  "Your password once after each start, then your PIN.": {
+    "Your password once after each start, then your PIN.": "每次开机后输入一次密码，之后用 PIN 码。"
+  },
+  "Your password unlocks the disk. You choose it on the Account step.": {
+    "Your password unlocks the disk. You choose it on the Account step.": "密码用于解锁磁盘。你会在“账户”步骤中设置它。"
+  },
+  "Your username can't be changed after the install. The rest can, any time.": {
+    "Your username can't be changed after the install. The rest can, any time.": "用户名安装后无法更改。其余内容随时可以更改。"
+  },
+  "Your picture": {
+    "Your picture": "你的头像"
+  },
+  "Grinning oni": {
+    "Grinning oni": "咧嘴笑的鬼"
+  },
+  "Hooded hacker": {
+    "Hooded hacker": "戴兜帽的黑客"
+  },
+  "Happy wisp": {
+    "Happy wisp": "快乐的 Wisp"
+  },
+  "Cyber oni": {
+    "Cyber oni": "赛博鬼"
+  },
+  "Smiling axolotl": {
+    "Smiling axolotl": "微笑的六角恐龙"
+  },
+  "Synthwave sun": {
+    "Synthwave sun": "合成波太阳"
+  },
+  "Tiny astronaut": {
+    "Tiny astronaut": "小小宇航员"
+  },
+  "Onigiri smile": {
+    "Onigiri smile": "微笑饭团"
+  },
+  "Katana oni": {
+    "Katana oni": "持刀的鬼"
+  },
+  "Two-tailed cat": {
+    "Two-tailed cat": "双尾猫"
+  },
+  "Shell prompt": {
+    "Shell prompt": "命令提示符"
+  },
+  "Happy fox": {
+    "Happy fox": "快乐的狐狸"
+  },
+  "Glitch portrait": {
+    "Glitch portrait": "故障风头像"
+  },
+  "Starry-eyed oni": {
+    "Starry-eyed oni": "星星眼的鬼"
+  },
+  "Lone wolf": {
+    "Lone wolf": "孤狼"
+  },
+  "Umbrella spirit": {
+    "Umbrella spirit": "伞妖"
+  },
+  "Boba buddy": {
+    "Boba buddy": "珍珠奶茶伙伴"
+  },
+  "Debug duck": {
+    "Debug duck": "调试小黄鸭"
+  },
+  "Moon bunny": {
+    "Moon bunny": "月兔"
+  },
+  "Hoodie oni": {
+    "Hoodie oni": "穿卫衣的鬼"
+  },
+  "Retro computer": {
+    "Retro computer": "复古电脑"
+  },
+  "Pixel oni": {
+    "Pixel oni": "像素鬼"
+  },
+  "Jade wisp": {
+    "Jade wisp": "翡翠 Wisp"
+  },
+  "Circuit fox": {
+    "Circuit fox": "电路狐狸"
+  },
+  "Grinning frog": {
+    "Grinning frog": "咧嘴笑的青蛙"
+  },
+  "Skater wisp": {
+    "Skater wisp": "滑板 Wisp"
+  },
+  "Ringed planet": {
+    "Ringed planet": "带环的行星"
+  },
+  "Visor astronaut": {
+    "Visor astronaut": "戴面罩的宇航员"
+  },
+  "One-eyed blob": {
+    "One-eyed blob": "独眼小怪"
+  },
+  "DJ oni": {
+    "DJ oni": "DJ 鬼"
+  },
+  "Mixtape": {
+    "Mixtape": "混音磁带"
+  },
+  "Server golem": {
+    "Server golem": "服务器魔像"
+  },
+  "Cool oni": {
+    "Cool oni": "酷鬼"
+  },
+  "Vinyl spin": {
+    "Vinyl spin": "旋转的黑胶"
+  },
+  "Dango trio": {
+    "Dango trio": "三色团子"
+  },
+  "Night moth": {
+    "Night moth": "夜蛾"
+  },
+  "Night owl": {
+    "Night owl": "夜猫子"
+  },
+  "Punk oni": {
+    "Punk oni": "朋克鬼"
+  },
+  "Star buddy": {
+    "Star buddy": "星星伙伴"
+  },
+  "Cog daemon": {
+    "Cog daemon": "齿轮守护进程"
+  },
+  "Leaf tanuki": {
+    "Leaf tanuki": "顶着叶子的狸猫"
+  },
+  "Code-rain mask": {
+    "Code-rain mask": "代码雨面具"
+  },
+  "Ghost-light lantern": {
+    "Ghost-light lantern": "鬼火灯笼"
+  },
+  "Keycap attitude": {
+    "Keycap attitude": "有态度的键帽"
+  },
+  "Winking oni": {
+    "Winking oni": "眨眼的鬼"
+  },
+  "Night city": {
+    "Night city": "夜之城"
+  },
+  "Toasty wisp": {
+    "Toasty wisp": "暖暖的 Wisp"
+  },
+  "Coffee and code": {
+    "Coffee and code": "咖啡与代码"
+  },
+  "Mushroom pal": {
+    "Mushroom pal": "蘑菇伙伴"
+  },
+  "Pixel skull": {
+    "Pixel skull": "像素骷髅"
+  },
+  "Little rocket": {
+    "Little rocket": "小火箭"
+  },
+  "Steamed bun": {
+    "Steamed bun": "包子"
+  },
+  "Boo ghost": {
+    "Boo ghost": "吓人小鬼"
+  },
+  "Floppy friend": {
+    "Floppy friend": "软盘伙伴"
+  },
+  "Spouting whale": {
+    "Spouting whale": "喷水的鲸鱼"
+  },
+  "Sleepy oni": {
+    "Sleepy oni": "困倦的鬼"
+  },
+  "Salmon sushi": {
+    "Salmon sushi": "三文鱼寿司"
+  },
+  "Wisp twins": {
+    "Wisp twins": "Wisp 双胞胎"
+  },
+  "Oni in a UFO": {
+    "Oni in a UFO": "坐飞碟的鬼"
+  },
+  "Little kappa": {
+    "Little kappa": "小河童"
+  },
+  "Game pad": {
+    "Game pad": "游戏手柄"
+  },
+  "Potted cactus": {
+    "Potted cactus": "盆栽仙人掌"
+  },
+  "Sleepy moon": {
+    "Sleepy moon": "困倦的月亮"
+  },
+  "Shy oni": {
+    "Shy oni": "害羞的鬼"
+  },
+  "Ramen bowl": {
+    "Ramen bowl": "拉面"
+  },
+  "Happy teapot": {
+    "Happy teapot": "快乐的茶壶"
+  },
+  "Shy wisp": {
+    "Shy wisp": "害羞的 Wisp"
+  },
+  "Grumpy oni": {
+    "Grumpy oni": "气鼓鼓的鬼"
+  },
+  "Blue waves": {
+    "Blue waves": "蓝色波浪"
+  },
+  "Bloom": {
+    "Bloom": "绽放"
+  },
+  "Orbit rings": {
+    "Orbit rings": "轨道环"
+  },
+  "Bauhaus shapes": {
+    "Bauhaus shapes": "包豪斯图形"
   }
 }

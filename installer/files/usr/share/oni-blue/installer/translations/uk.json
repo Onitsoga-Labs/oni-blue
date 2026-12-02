@@ -422,35 +422,17 @@
   "Dark": {
     "Dark": "Темний"
   },
-  "Easy on the eyes, day and night": {
-    "Easy on the eyes, day and night": "Береже очі вдень і вночі"
-  },
   "Light": {
     "Light": "Світлий"
   },
-  "Bright and clear, like paper": {
-    "Bright and clear, like paper": "Яскраво й чітко, як папір"
-  },
   "Where are you coming from?": {
     "Where are you coming from?": "Чим ви користувалися раніше?"
-  },
-  "Natural scrolling": {
-    "Natural scrolling": "Природне прокручування"
-  },
-  "On the touchpad, the page moves with your fingers, like on a phone.": {
-    "On the touchpad, the page moves with your fingers, like on a phone.": "На тачпаді сторінка рухається за пальцями, як на телефоні."
-  },
-  "The mouse wheel too, as on a Mac.": {
-    "The mouse wheel too, as on a Mac.": "Коліщатко миші теж, як на Mac."
   },
   "Use ⌘ in apps, like a Mac": {
     "Use ⌘ in apps, like a Mac": "⌘ у програмах, як на Mac"
   },
   "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": {
     "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": "⌘C, ⌘V, ⌘Z та інші передаються програмі. На клавіатурі ПК ⌘ — це клавіша з логотипом Windows."
-  },
-  "Nothing here is final. Change any of it later in the Presets app, in a click.": {
-    "Nothing here is final. Change any of it later in the Presets app, in a click.": "Тут немає нічого остаточного. Усе можна змінити пізніше в програмі «Пресети» одним клацанням."
   },
   "Pick extra wallpapers": {
     "Pick extra wallpapers": "Виберіть додаткові шпалери"
@@ -475,9 +457,6 @@
   },
   "Your privacy": {
     "Your privacy": "Ваша приватність"
-  },
-  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": {
-    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": "Виберіть, як погода дізнається, де ви. Усе, що передає дані, вимкнено, доки ви самі це не ввімкнете. Тут зібрано все у встановленні, що стосується вашої приватності. Передумаєте — будь-коли введіть ujust privacy у терміналі."
   },
   "Weather on the bar": {
     "Weather on the bar": "Погода на панелі"
@@ -989,9 +968,6 @@
   "Find my city once": {
     "Find my city once": "Знайти моє місто один раз"
   },
-  "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
-    "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "Встановлювач один раз питає BeaconDB, де цей комп’ютер, за найближчими мережами Wi-Fi або вашою інтернет-адресою, а OpenStreetMap — назву міста. Після цього ніщо за вами не стежить: погода й нічне світло лишаються на цьому місті, а до Open-Meteo для прогнозу йдуть лише його назва й місце. Щоб стежило за вами в подорожах: ujust location on."
-  },
   "Looking up your city…": {
     "Looking up your city…": "Шукаємо ваше місто…"
   },
@@ -1010,29 +986,11 @@
   "Password at start-up": {
     "Password at start-up": "Пароль під час запуску"
   },
-  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
-    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "Рекомендовано. Вводьте пароль під час кожного запуску комп'ютера, тож на загубленому ноутбуці ваші файли залишаться в таємниці."
-  },
-  "Password at start-up, then a PIN": {
-    "Password at start-up, then a PIN": "Пароль під час запуску, потім PIN-код"
-  },
-  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
-    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "Як на телефоні: після пароля короткий PIN-код виконує вхід і розблоковує екран на 72 години."
-  },
   "PIN at start-up": {
     "PIN at start-up": "PIN-код під час запуску"
   },
   "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
     "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "Чип безпеки цього комп'ютера (TPM) розблоковує диск, коли ви вводите короткий PIN-код. Пароль теж працює."
-  },
-  "Your PIN": {
-    "Your PIN": "Ваш PIN-код"
-  },
-  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
-    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "Від 4 до 12 цифр. Ви вводите його під час кожного запуску, і він також виконує вхід."
-  },
-  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
-    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "Від 4 до 12 цифр. Після перезавантаження введіть пароль один раз; потім PIN-код працює 72 години."
   },
   "Digits only": {
     "Digits only": "Лише цифри"
@@ -1066,5 +1024,347 @@
   },
   "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
     "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "Логотип Oni Blue та відомості про систему, коли ви відкриваєте термінал. Вимкнути можна будь-коли: ujust fastfetch off"
+  },
+  "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": {
+    "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": "Від 4 до 12 цифр. Він виконує вхід і знімає блокування екрана. Пароль запуску задається на кроці «Обліковий запис»."
+  },
+  "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": {
+    "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": "Від 4 до 12 цифр. Розблоковує диск під час запуску, а також екрани входу й блокування."
+  },
+  "Add more wallpapers any time in the Wallpapers app.": {
+    "Add more wallpapers any time in the Wallpapers app.": "Додати шпалери можна будь-коли в програмі «Шпалери»."
+  },
+  "Add or remove apps later in Bazaar, the app store.": {
+    "Add or remove apps later in Bazaar, the app store.": "Додавати й вилучати програми можна пізніше в Bazaar, магазині програм."
+  },
+  "Add or remove browsers later in Bazaar, the app store.": {
+    "Add or remove browsers later in Bazaar, the app store.": "Додавати й вилучати браузери можна пізніше в Bazaar, магазині програм."
+  },
+  "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
+    "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Усе це можна змінити пізніше: Налаштування → Погода або команда ujust privacy у терміналі."
+  },
+  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": {
+    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": "Оберіть, як погода знайде вас. Усе, що передає дані, вимкнено, доки ви це не ввімкнете. Тут зібрано все в налаштуванні, що стосується вашої приватності."
+  },
+  "Comes with your pick": {
+    "Comes with your pick": "Входить у ваш вибір"
+  },
+  "Don't want this? Choose Type a city or No weather.": {
+    "Don't want this? Choose Type a city or No weather.": "Не хочете? Оберіть «Ввести місто» або «Без погоди»."
+  },
+  "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": {
+    "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": "Шифрування не можна ввімкнути чи вимкнути після встановлення. Пароль і PIN-код можна змінити будь-коли."
+  },
+  "Find my city now": {
+    "Find my city now": "Знайти моє місто зараз"
+  },
+  "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": {
+    "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": "«Знайти моє місто зараз» надсилає найближчі мережі Wi-Fi та вашу інтернет-адресу до BeaconDB, а приблизне місце — до OpenStreetMap, щоб дізнатися назву міста. Один раз, і нічого не надсилається, доки ви не натиснете."
+  },
+  "Join or change networks later in Settings, or from the bar.": {
+    "Join or change networks later in Settings, or from the bar.": "Під'єднуватися до мереж і змінювати їх можна пізніше в Налаштуваннях або з панелі."
+  },
+  "Like on a phone. Windows, Mac and GNOME laptops do it too.": {
+    "Like on a phone. Windows, Mac and GNOME laptops do it too.": "Як на телефоні. Ноутбуки з Windows, Mac і GNOME теж так роблять."
+  },
+  "Mouse wheel: reversed, like a Mac": {
+    "Mouse wheel: reversed, like a Mac": "Коліщатко миші: зворотне, як на Mac"
+  },
+  "Not looked up yet. If you install now, the weather starts off.": {
+    "Not looked up yet. If you install now, the weather starts off.": "Ще не знайдено. Якщо встановити зараз, погода буде вимкнена."
+  },
+  "Nothing here is final. Change it later in the Presets app or in Settings.": {
+    "Nothing here is final. Change it later in the Presets app or in Settings.": "Тут немає нічого остаточного. Усе можна змінити пізніше в програмі «Пресети» або в Налаштуваннях."
+  },
+  "Nothing to type: the disk isn't locked.": {
+    "Nothing to type: the disk isn't locked.": "Нічого вводити не треба: диск не заблоковано."
+  },
+  "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
+    "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "Після цього ніщо за вами не стежить: погода й нічне світло лишаються на цьому місті, а до Open-Meteo для прогнозу йдуть лише його назва й місце. Щоб стежило за вами в поїздках: ujust location on."
+  },
+  "Only with the Mac keys: pick Mac above.": {
+    "Only with the Mac keys: pick Mac above.": "Лише з клавішами Mac: виберіть Mac вище."
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "Password at start-up, PIN at the login screen": {
+    "Password at start-up, PIN at the login screen": "Пароль під час запуску, PIN-код на екрані входу"
+  },
+  "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": {
+    "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": "Рекомендовано. Як на телефоні: пароль під час запуску комп'ютера, далі вхід за коротким PIN-кодом."
+  },
+  "Start-up screen": {
+    "Start-up screen": "Екран запуску"
+  },
+  "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": {
+    "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": "PIN-код працює 72 години після пароля, потім ще раз просить пароль. Пароль теж працює завжди."
+  },
+  "The computer starts": {
+    "The computer starts": "Комп'ютер запускається"
+  },
+  "The page moves the way the wheel turns. Windows and GNOME leave it off.": {
+    "The page moves the way the wheel turns. Windows and GNOME leave it off.": "Сторінка рухається туди, куди крутиться коліщатко. У Windows і GNOME це вимкнено."
+  },
+  "This computer": {
+    "This computer": "Цей комп'ютер"
+  },
+  "Touchpad: the page moves with your fingers": {
+    "Touchpad: the page moves with your fingers": "Тачпад: сторінка рухається за пальцями"
+  },
+  "When you turn it on": {
+    "When you turn it on": "Коли ви його вмикаєте"
+  },
+  "You can change the language and keyboard later in Settings.": {
+    "You can change the language and keyboard later in Settings.": "Мову й клавіатуру можна змінити пізніше в Налаштуваннях."
+  },
+  "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
+    "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN-код і чип безпеки комп'ютера розблоковують диск. Найперший запуск один раз попросить пароль."
+  },
+  "Your PIN for the login screen": {
+    "Your PIN for the login screen": "Ваш PIN-код для екрана входу"
+  },
+  "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": {
+    "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": "PIN-код виконує вхід і розблоковує екран. Пароль під час запуску вже зараховано."
+  },
+  "Your PIN, for start-up and the login screen": {
+    "Your PIN, for start-up and the login screen": "Ваш PIN-код для запуску та екрана входу"
+  },
+  "Your desktop": {
+    "Your desktop": "Ваша стільниця"
+  },
+  "Your password at start-up and at the login screen. A lost laptop keeps your files private.": {
+    "Your password at start-up and at the login screen. A lost laptop keeps your files private.": "Пароль під час запуску та на екрані входу. Загублений ноутбук збереже ваші файли в таємниці."
+  },
+  "Your password logs you in.": {
+    "Your password logs you in.": "Пароль виконує вхід."
+  },
+  "Your password once after each start, then your PIN.": {
+    "Your password once after each start, then your PIN.": "Пароль один раз після кожного запуску, далі PIN-код."
+  },
+  "Your password unlocks the disk. You choose it on the Account step.": {
+    "Your password unlocks the disk. You choose it on the Account step.": "Пароль розблоковує диск. Ви обираєте його на кроці «Обліковий запис»."
+  },
+  "Your username can't be changed after the install. The rest can, any time.": {
+    "Your username can't be changed after the install. The rest can, any time.": "Ім'я користувача не можна змінити після встановлення. Решту — будь-коли."
+  },
+  "Your picture": {
+    "Your picture": "Ваше зображення"
+  },
+  "Grinning oni": {
+    "Grinning oni": "Усміхнений оні"
+  },
+  "Hooded hacker": {
+    "Hooded hacker": "Хакер у капюшоні"
+  },
+  "Happy wisp": {
+    "Happy wisp": "Веселий Wisp"
+  },
+  "Cyber oni": {
+    "Cyber oni": "Кібер-оні"
+  },
+  "Smiling axolotl": {
+    "Smiling axolotl": "Усміхнений аксолотль"
+  },
+  "Synthwave sun": {
+    "Synthwave sun": "Синтвейв-сонце"
+  },
+  "Tiny astronaut": {
+    "Tiny astronaut": "Маленький астронавт"
+  },
+  "Onigiri smile": {
+    "Onigiri smile": "Усміхнений онігірі"
+  },
+  "Katana oni": {
+    "Katana oni": "Оні з катаною"
+  },
+  "Two-tailed cat": {
+    "Two-tailed cat": "Двохвоста кішка"
+  },
+  "Shell prompt": {
+    "Shell prompt": "Запрошення оболонки"
+  },
+  "Happy fox": {
+    "Happy fox": "Веселий лис"
+  },
+  "Glitch portrait": {
+    "Glitch portrait": "Глітч-портрет"
+  },
+  "Starry-eyed oni": {
+    "Starry-eyed oni": "Оні з зірками в очах"
+  },
+  "Lone wolf": {
+    "Lone wolf": "Самотній вовк"
+  },
+  "Umbrella spirit": {
+    "Umbrella spirit": "Дух-парасолька"
+  },
+  "Boba buddy": {
+    "Boba buddy": "Друг-боба"
+  },
+  "Debug duck": {
+    "Debug duck": "Качка для налагодження"
+  },
+  "Moon bunny": {
+    "Moon bunny": "Місячний кролик"
+  },
+  "Hoodie oni": {
+    "Hoodie oni": "Оні в худі"
+  },
+  "Retro computer": {
+    "Retro computer": "Ретрокомп'ютер"
+  },
+  "Pixel oni": {
+    "Pixel oni": "Піксельний оні"
+  },
+  "Jade wisp": {
+    "Jade wisp": "Нефритовий Wisp"
+  },
+  "Circuit fox": {
+    "Circuit fox": "Лис зі схем"
+  },
+  "Grinning frog": {
+    "Grinning frog": "Усміхнена жаба"
+  },
+  "Skater wisp": {
+    "Skater wisp": "Wisp-скейтер"
+  },
+  "Ringed planet": {
+    "Ringed planet": "Планета з кільцями"
+  },
+  "Visor astronaut": {
+    "Visor astronaut": "Астронавт у шоломі"
+  },
+  "One-eyed blob": {
+    "One-eyed blob": "Одноока крапля"
+  },
+  "DJ oni": {
+    "DJ oni": "Оні-діджей"
+  },
+  "Mixtape": {
+    "Mixtape": "Мікстейп"
+  },
+  "Server golem": {
+    "Server golem": "Серверний голем"
+  },
+  "Cool oni": {
+    "Cool oni": "Крутий оні"
+  },
+  "Vinyl spin": {
+    "Vinyl spin": "Платівка, що крутиться"
+  },
+  "Dango trio": {
+    "Dango trio": "Тріо данго"
+  },
+  "Night moth": {
+    "Night moth": "Нічний метелик"
+  },
+  "Night owl": {
+    "Night owl": "Нічна сова"
+  },
+  "Punk oni": {
+    "Punk oni": "Панк-оні"
+  },
+  "Star buddy": {
+    "Star buddy": "Зірковий друг"
+  },
+  "Cog daemon": {
+    "Cog daemon": "Демон-шестірня"
+  },
+  "Leaf tanuki": {
+    "Leaf tanuki": "Танукі з листком"
+  },
+  "Code-rain mask": {
+    "Code-rain mask": "Маска кодового дощу"
+  },
+  "Ghost-light lantern": {
+    "Ghost-light lantern": "Ліхтар із блукаючим вогником"
+  },
+  "Keycap attitude": {
+    "Keycap attitude": "Клавіша з характером"
+  },
+  "Winking oni": {
+    "Winking oni": "Оні, що підморгує"
+  },
+  "Night city": {
+    "Night city": "Нічне місто"
+  },
+  "Toasty wisp": {
+    "Toasty wisp": "Теплий Wisp"
+  },
+  "Coffee and code": {
+    "Coffee and code": "Кава і код"
+  },
+  "Mushroom pal": {
+    "Mushroom pal": "Друг-грибочок"
+  },
+  "Pixel skull": {
+    "Pixel skull": "Піксельний череп"
+  },
+  "Little rocket": {
+    "Little rocket": "Маленька ракета"
+  },
+  "Steamed bun": {
+    "Steamed bun": "Булочка на пару"
+  },
+  "Boo ghost": {
+    "Boo ghost": "Привид «бу»"
+  },
+  "Floppy friend": {
+    "Floppy friend": "Друг-дискета"
+  },
+  "Spouting whale": {
+    "Spouting whale": "Кит із фонтаном"
+  },
+  "Sleepy oni": {
+    "Sleepy oni": "Сонний оні"
+  },
+  "Salmon sushi": {
+    "Salmon sushi": "Суші з лососем"
+  },
+  "Wisp twins": {
+    "Wisp twins": "Близнюки Wisp"
+  },
+  "Oni in a UFO": {
+    "Oni in a UFO": "Оні в НЛО"
+  },
+  "Little kappa": {
+    "Little kappa": "Маленький каппа"
+  },
+  "Game pad": {
+    "Game pad": "Геймпад"
+  },
+  "Potted cactus": {
+    "Potted cactus": "Кактус у горщику"
+  },
+  "Sleepy moon": {
+    "Sleepy moon": "Сонний місяць"
+  },
+  "Shy oni": {
+    "Shy oni": "Сором'язливий оні"
+  },
+  "Ramen bowl": {
+    "Ramen bowl": "Миска рамену"
+  },
+  "Happy teapot": {
+    "Happy teapot": "Веселий чайник"
+  },
+  "Shy wisp": {
+    "Shy wisp": "Сором'язливий Wisp"
+  },
+  "Grumpy oni": {
+    "Grumpy oni": "Буркотливий оні"
+  },
+  "Blue waves": {
+    "Blue waves": "Сині хвилі"
+  },
+  "Bloom": {
+    "Bloom": "Цвітіння"
+  },
+  "Orbit rings": {
+    "Orbit rings": "Орбітальні кільця"
+  },
+  "Bauhaus shapes": {
+    "Bauhaus shapes": "Фігури Баугаузу"
   }
 }

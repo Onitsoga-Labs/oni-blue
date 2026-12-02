@@ -256,7 +256,7 @@ Item {
         Quickshell.execDetached(["xdg-open", url]);
     }
 
-    // DMS Settings → Plugins → Launcher (DMS's own page for this plugin)
+    // DMS Settings → Plugins → Oni Launcher (DMS's own page for this plugin)
     function openPluginSettings(pluginId) {
         PopoutService.openSettingsWithTab(SettingsTabs.pluginPrefix + pluginId);
     }

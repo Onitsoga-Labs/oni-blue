@@ -4,23 +4,35 @@
 # built for. Runs in a throwaway builder stage; only the .so reaches the image.
 set -euo pipefail
 
+source /ctx/hyprland-pins.sh   # exact Hyprland and hyprland-plugins (pinned, owner 2026-12-02)
+
 dnf5 -y install dnf5-plugins
 dnf5 -y copr enable nett00n/hyprland
-dnf5 -y install hyprland hyprland-devel git cmake gcc-c++ pkgconf-pkg-config python3 \
+DEVEL=()
+for p in "${HYPR_RPMS[@]}"; do DEVEL+=("${p%%-*}-devel-${p#*-}"); done   # hyprland-devel-0.57.2-4.fc45
+hypr_pins_available "${HYPR_RPMS[@]}" "${DEVEL[@]}"
+dnf5 -y install "${HYPR_RPMS[@]}" "${DEVEL[@]}" git cmake gcc-c++ pkgconf-pkg-config python3 \
   libdrm-devel libinput-devel systemd-devel pixman-devel wayland-devel libxkbcommon-devel \
   pango-devel cairo-devel
+rpm -q "${HYPR_RPMS[@]}" "${DEVEL[@]}"   # exactly the pins, nothing newer
 
 HYPR_VER="$(rpm -q --qf '%{VERSION}' hyprland)"        # e.g. 0.57.2
 TAG="v${HYPR_VER%.*}.0"                                 # plugins tag per minor: v0.57.0
-echo "Hyprland $HYPR_VER -> hyprland-plugins $TAG"
+[ "$TAG" = "$HYPR_PLUGINS_TAG" ] || {
+  echo "FAIL: Hyprland $HYPR_VER needs hyprland-plugins $TAG, but the pin is $HYPR_PLUGINS_TAG (build_files/hyprland-pins.sh)" >&2; exit 1; }
+echo "Hyprland $HYPR_VER -> hyprland-plugins $TAG at $HYPR_PLUGINS_COMMIT"
 
-# Tries again on a passing GitHub error (see build.sh)
+# The pinned commit, not the tag (a moved tag can't change what we build). Tries again
+# on a passing GitHub error (see build.sh).
 for i in 1 2 3 4; do
   rm -rf /tmp/hp
-  git clone --depth 1 --branch "$TAG" https://github.com/hyprwm/hyprland-plugins /tmp/hp && break
+  git init -q /tmp/hp && git -C /tmp/hp fetch -q --depth 1 https://github.com/hyprwm/hyprland-plugins "$HYPR_PLUGINS_COMMIT" \
+    && git -C /tmp/hp checkout -q FETCH_HEAD && break
   [ "$i" = 4 ] && exit 1
   sleep 5
 done
+[ "$(git -C /tmp/hp rev-parse HEAD)" = "$HYPR_PLUGINS_COMMIT" ] || {
+  echo "FAIL: hyprland-plugins is not at the pinned commit $HYPR_PLUGINS_COMMIT" >&2; exit 1; }
 
 # Oni Blue patch 1: bars only on windows that don't draw their own title bar.
 # Decided per window from what the app asks for, and kept up to date:

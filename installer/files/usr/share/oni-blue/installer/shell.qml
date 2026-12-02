@@ -70,6 +70,7 @@ ShellRoot {
         "footprints": ["\uea88", "\uea89"],
         "globe": ["\ue288", "\ue289"],
         "globe-hemisphere-west": ["\ue28c", "\ue28d"],
+        "hand-pointing": ["\ue29a", "\ue29b"],
         "hand-waving": ["\ue580", "\ue581"],
         "hard-drive": ["\ue29e", "\ue29f"],
         "hard-drives": ["\ue2a0", "\ue2a1"],
@@ -90,6 +91,7 @@ ShellRoot {
         "play-circle": ["\ue3d2", "\ue3d3"],
         "plugs-connected": ["\ueb5a", "\ueb5b"],
         "plus-circle": ["\ue3d6", "\ue3d7"],
+        "power": ["\ue3da", "\ue3db"],
         "share-network": ["\ue408", "\ue40b"],
         "shield-check": ["\ue40c", "\ue40f"],
         "sign-in": ["\ue428", "\ue429"],
@@ -193,9 +195,11 @@ ShellRoot {
     property var disk: null
     property bool encrypt: true
     // How the encrypted disk unlocks: "password" at start-up, "pin" (the password at
-    // start-up, then a PIN logs in for 72 hours) or "tpm" (the TPM chip and a PIN at
-    // start-up; the password stays as a backup). docs/MAINTAINING.md -> PIN and TPM.
-    property string unlock: "password"
+    // start-up, then a PIN logs in for 72 hours; the default, owner 2026-12-02) or "tpm"
+    // (the TPM chip and a PIN at start-up; the password stays as a backup). The Disk
+    // screen picks it, takes the PIN and draws what happens (UnlockFlow); the password is
+    // the Account screen's. docs/MAINTAINING.md -> PIN and TPM.
+    property string unlock: "pin"
     property string pin: ""
     property string pin2: ""
     property bool showPin: false
@@ -210,8 +214,8 @@ ShellRoot {
     }
     readonly property var unlockChoices: [
         { k: "none", icon: "hard-drive", t: i18n.tr("Don't encrypt"), d: i18n.tr("Anyone who has the disk can read your files.") },
-        { k: "password", icon: "lock-key", t: i18n.tr("Password at start-up"), d: i18n.tr("Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.") },
-        { k: "pin", icon: "sign-in", t: i18n.tr("Password at start-up, then a PIN"), d: i18n.tr("Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.") },
+        { k: "password", icon: "lock-key", t: i18n.tr("Password at start-up"), d: i18n.tr("Your password at start-up and at the login screen. A lost laptop keeps your files private.") },
+        { k: "pin", icon: "sign-in", t: i18n.tr("Password at start-up, PIN at the login screen"), d: i18n.tr("Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.") },
         { k: "tpm", icon: "shield-check", t: i18n.tr("PIN at start-up"), d: i18n.tr("This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.") }
     ].filter(c => c.k !== "tpm" || hasTpm)
     property string keymap: "us"
@@ -221,6 +225,17 @@ ShellRoot {
     property string password: ""
     property string password2: ""
     property bool showPassword: false
+    // Account picture (owner, 2026-12-02): the list comes from the image at run time
+    // (/usr/share/oni-blue/avatars/avatars.json, render-icons.sh), never a fixed list.
+    // A random one starts picked each time; finish writes it for AccountsService.
+    property var avatarList: []
+    property string avatar: ""
+    function avatarUrl(id) { return id ? "file:///usr/share/oni-blue/avatars/" + id + ".png" : "" }
+    function avatarName(id) { const a = avatarList.find(x => x.id === id); return a ? i18n.tr(a.name) : "" }
+    function shuffleAvatar() {
+        const pool = avatarList.filter(a => a.id !== avatar)
+        if (pool.length) avatar = pool[Math.floor(Math.random() * pool.length)].id
+    }
     // Done screen: the drive the installer started from (oni-install unplug-watch).
     // "" until known, "none" when there's nothing to take out (a DVD, a VM's disc).
     property string stickDisk: ""
@@ -237,8 +252,9 @@ ShellRoot {
     // Weather on the bar: the person picks ("location", "city" or "off"); no default
     property string weather: "location" // starts picked, so Install works at once (owner, 2026-11-29)
     property string weatherCity: ""
-    // "Find my city once": looked up when the person sees or picks it (the Privacy screen),
-    // never before. "" not yet, looking, found (weatherPlace {lat, lon, name}), failed
+    // "Find my city once": nothing is sent until the person presses "Find my city now"
+    // (owner, 2026-12-02). Install without pressing it: no lookup, the weather starts off.
+    // "" not yet, looking, found (weatherPlace {lat, lon, name}), failed
     property string placeState: ""
     property var weatherPlace: null
     function findPlace() {
@@ -248,9 +264,10 @@ ShellRoot {
     }
     function placeFailed() {
         placeState = "failed"; weatherPlace = null
-        if (auto === null) weather = "city"        // type it instead (the backend tries again in a test install)
+        // Type it instead (the backend tries again in a test install); a pick made while
+        // it looked (Type a city, No weather) stays
+        if (auto === null && weather === "location") weather = "city"
     }
-    onWeatherChanged: if (page === 8) findPlace()
     // Privacy screen: what this PC shares. All off; the person turns single things on.
     property bool shareCountme: false   // Fedora's weekly install count
     property bool shareBrew: false      // Homebrew analytics
@@ -285,8 +302,12 @@ ShellRoot {
     // applies the marker through DMS. The Presets app changes all of it later.
     property bool lightMode: false            // dark to start with (owner, ONI-179)
     property string comingFrom: "default"     // windows, mac, gnome, or default (not sure)
-    property var naturalPick: null            // null: scrolling follows comingFrom
-    property bool cmdCopy: false              // Mac only: ⌘C, ⌘V and the rest go to the app
+    // The switches that come with the pick: each follows comingFrom until the person flips
+    // it; then it keeps their choice, whatever they pick next (owner, 2026-12-02)
+    property var naturalPick: null            // touchpad; null: follows comingFrom (on for Windows, Mac, GNOME)
+    property var mousePick: null              // mouse wheel; null: follows comingFrom (on for Mac only)
+    property var cmdCopyPick: null            // null: on with Mac. ⌘C, ⌘V and the rest go to the app (Mac keys only)
+    readonly property bool cmdCopy: cmdCopyPick !== null ? cmdCopyPick : comingFrom === "mac"
     property var tbLeftPick: null             // null: window buttons follow comingFrom (Mac: left)
     readonly property bool tbLeft: tbLeftPick !== null ? tbLeftPick : comingFrom === "mac"
     property bool screenNotch: false          // a camera notch (newer MacBooks): the bar keeps its middle free
@@ -297,17 +318,25 @@ ShellRoot {
     property bool ramSaverRecommended: false
     readonly property bool ramSaver: ramSaverPick !== null ? ramSaverPick : ramSaverRecommended
     readonly property bool naturalScroll: naturalPick !== null ? naturalPick : comingFrom !== "default"
-    // The marker's scroll style: the pick's own, or the nearest one when flipped
-    // (presets.json: windows and gnome natural on the touchpad, mac on the mouse too)
-    readonly property string scrollStyle: naturalPick === null || naturalPick === (comingFrom !== "default") ? comingFrom
-        : naturalPick ? "windows" : "default"
+    readonly property bool mouseNatural: mousePick !== null ? mousePick : comingFrom === "mac"
+    // The marker's scroll style, the one whose touchpad and mouse match (presets.json:
+    // windows and gnome natural on the touchpad, mac on the mouse too). Touchpad off and
+    // mouse on matches none: "default", and finish seeds DMS's keys from mousenatural.
+    readonly property string scrollStyle: !naturalScroll ? "default" : mouseNatural ? "mac"
+        : comingFrom === "gnome" ? "gnome" : "windows"
     readonly property var fromChoices: [
         { id: "windows", t: "Windows", i: "windows-logo", d: i18n.tr("Win for Start, Alt+Tab, Win+D, Win+Shift+S") },
         { id: "mac", t: "Mac", i: "apple-logo", d: i18n.tr("⌘Space, ⌘Tab, ⌘⇧4 and natural scrolling") },
         { id: "gnome", t: "GNOME", i: "footprints", d: i18n.tr("Super for Activities, Super+A for apps") },
         { id: "default", t: i18n.tr("Something else"), i: "sparkle", d: i18n.tr("Or not sure. Oni Blue's own, close to Windows") }
     ]
-    function pickFrom(id) { comingFrom = id; naturalPick = null; tbLeftPick = null }
+    function pickFrom(id) { comingFrom = id }
+    // Natural scrolling works at once in this live session, so the installer scrolls the
+    // way it will: Hyprland's runtime config only, never a file (the user's config comes
+    // from the marker at first login). input:natural_scroll is the mouse wheel.
+    readonly property string liveScroll: "{ natural_scroll = " + mouseNatural
+        + ", touchpad = { natural_scroll = " + naturalScroll + " } }"
+    onLiveScrollChanged: Quickshell.execDetached(["hyprctl", "eval", "hl.config({ input = " + liveScroll + " })"])
     readonly property string artcraftNote: i18n.tr("The launcher and the apps you pick download from ArtCraft (getartcraft.com) and GitHub, and check there for updates. Font previews come from ArtCraft's preview server. These servers see your internet address, as any website does. ArtCraft and its apps have their own privacy settings, which you manage in each app.")
     // What the launcher offers, grouped so the choice is clear before picking it
     readonly property var artcraftSuites: [
@@ -627,6 +656,20 @@ ShellRoot {
         stdout: StdioCollector { onStreamFinished: { try { root.stickApps = JSON.parse(text) } catch (e) { root.stickApps = [] } } }
     }
     Process {
+        id: listAvatars
+        command: ["cat", "/usr/share/oni-blue/avatars/avatars.json"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let l = []
+                try { l = JSON.parse(text).filter(a => a && /^[a-z0-9-]+$/.test(a.id) && typeof a.name === "string") } catch (e) {}
+                root.avatarList = l
+                // Test answers pick their own (or none)
+                if (root.avatar === "" && root.auto === null) root.shuffleAvatar()
+            }
+        }
+    }
+    Process {
         id: listWalls
         command: ["cat", "/usr/share/oni-blue/wallpapers/index.json"]
         running: true
@@ -709,7 +752,7 @@ ShellRoot {
                     const o = best[w.ssid]
                     if (!o || w.on || (!o.on && w.signal > o.signal)) best[w.ssid] = w
                 }
-                root.wifiList = Object.values(best).sort((a, b) => (b.on - a.on) || (b.signal - a.signal)).slice(0, 12)
+                root.wifiList = Object.values(best).sort((a, b) => (b.on - a.on) || (b.signal - a.signal))
             }
         }
         onExited: rescan = false
@@ -836,19 +879,23 @@ ShellRoot {
             username: userName, fullname: fullName.trim(), password: password,
             unlock: encrypt ? unlock : "password", pin: usesPin ? pin : "",
             hostname: hostName, timezone: timezone, keymap: keymap,
-            weather: weather, weathercity: weather === "city" ? weatherCity.trim() : "",
+            // Find my city never pressed: nothing was looked up, so no weather (finish would
+            // look it up otherwise; only a test install may)
+            weather: weather === "location" && !weatherPlace && auto === null ? "off" : weather,
+            weathercity: weather === "city" ? weatherCity.trim() : "",
             weatherplace: weather === "location" && weatherPlace ? JSON.stringify(weatherPlace) : "",
             walls: wallsKept.map(w => w.id).join(" "),
             countme: shareCountme ? "1" : "", brewanalytics: shareBrew ? "1" : "", netcheck: netCheck ? "1" : "",
             browserasked: browserAsked ? "1" : "", browsers: browsers.join(" "),
             artcraft: artcraft ? "1" : "",
-            light: lightMode ? "1" : "", from: comingFrom, scroll: scrollStyle,
+            light: lightMode ? "1" : "", from: comingFrom, scroll: scrollStyle, mousenatural: mouseNatural ? "1" : "",
             cmdcopy: comingFrom === "mac" && cmdCopy ? "1" : "",
             tbside: tbLeft ? "left" : "right",
             notch: screenNotch ? "1" : "",
             ramsaver: ramSaver ? "1" : "",
             fastfetch: fastfetch ? "1" : "",
-            lang: uiLang !== "en" ? uiLang : ""
+            lang: uiLang !== "en" ? uiLang : "",
+            avatar: avatar
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
         page = 4
@@ -908,6 +955,7 @@ ShellRoot {
             setKeymap(a.keymap); kbPicked = true
             if (a.timezone !== "") { timezone = a.timezone; tzPicked = true }
             fullName = a.fullname; userName = a.username; userNameEdited = true
+            avatar = a.avatar
             if (a.hostname !== "") hostName = a.hostname
             root.password = a.password; password2 = a.password
             weather = a.weather; weatherCity = a.weathercity
@@ -922,7 +970,7 @@ ShellRoot {
             browserAsked = a.browsers !== null || (online && browserList.length > 0)
             if (a.browsers !== null) browsers = a.browsers.filter(id => browserList.some(b => b.id === id))
             artcraft = a.artcraft
-            lightMode = a.light; pickFrom(a.from); naturalPick = a.naturalscroll; cmdCopy = a.cmdcopy; tbLeftPick = a.tbleft; screenNotch = a.notch
+            lightMode = a.light; pickFrom(a.from); naturalPick = a.naturalscroll; mousePick = a.mousenatural; cmdCopyPick = a.cmdcopy; tbLeftPick = a.tbleft; screenNotch = a.notch
             if (a.ramsaver !== null) ramSaverPick = a.ramsaver
             fastfetch = a.fastfetch
             if (a.lang !== "") setLang(a.lang)
@@ -956,7 +1004,6 @@ ShellRoot {
         focusTimer.start()
         langOpen = false
         if (page === 10) browserAsked = true
-        if (page === 8) findPlace()
         if (page === 5 && stickDisk === "") unplugWatch.running = true
     }
     Timer {
@@ -967,7 +1014,11 @@ ShellRoot {
                 // Open the language list once, the detected language picked and focused: Enter keeps it
                 if (!root.langAsked && root.auto === null) { root.langAsked = true; root.langOpen = true }
             }
-            else if (root.page === 1) { if (!root.disk) { const own = root.disks.filter(d => !d.removable); if (own.length === 1) root.disk = own[0] } nextBtn.forceActiveFocus() }
+            else if (root.page === 1) {
+                if (!root.disk) { const own = root.disks.filter(d => !d.removable); if (own.length === 1) root.disk = own[0] }
+                // Next waits for the PIN (the default unlock): start there, not on a dead button
+                if (root.pinOk) nextBtn.forceActiveFocus(); else pinField.focusIt()
+            }
             else if (root.page === 2) backBtn.forceActiveFocus()
             else if (root.page === 3) nameField.focusIt()
             else if (root.page === 13) styleNext.forceActiveFocus()
@@ -1125,141 +1176,185 @@ ShellRoot {
                         Title { text: i18n.tr("Welcome to Oni Blue"); Layout.alignment: Qt.AlignHCenter }
                         Sub { text: i18n.tr("A calm, fast desktop that looks after itself. Installing takes a few minutes and needs no internet."); Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560 }
                         Item { height: 6 }
-                        Label { icon: "keyboard"; text: i18n.tr("Keyboard"); Layout.alignment: Qt.AlignHCenter }
-                        // One menu, like the language button; it follows the language until picked
+                        // One language button, in the middle (owner, 2026-12-02); its list
+                        // opens under it. The keyboard sits with its test field, so it never
+                        // reads as a second language button.
                         Btn {
-                            id: kbBtn
+                            id: langBtn
                             Layout.alignment: Qt.AlignHCenter
-                            text: root.keymapName(root.keymap)
-                            iconAfter: root.kbOpen ? "caret-up" : "caret-down"
+                            text: root.langName(root.langNow)
+                            icon: "globe"
+                            iconAfter: root.langOpen ? "caret-up" : "caret-down"
                             ghost: true
-                            onPicked: { root.langOpen = false; root.kbOpen = !root.kbOpen }
+                            onPicked: { root.kbOpen = false; root.langOpen = !root.langOpen }
                         }
-                        Field { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 360; placeholder: i18n.tr("Try your keyboard here") }
+                        Item { height: 4 }
+                        RowLayout {
+                            Layout.alignment: Qt.AlignHCenter
+                            spacing: 10
+                            // It follows the language until the person picks a layout
+                            Btn {
+                                id: kbBtn
+                                text: root.keymapName(root.keymap)
+                                icon: "keyboard"
+                                iconAfter: root.kbOpen ? "caret-up" : "caret-down"
+                                ghost: true
+                                Accessible.name: i18n.tr("Keyboard") + ": " + text
+                                onPicked: { root.langOpen = false; root.kbOpen = !root.kbOpen }
+                            }
+                            Field { Layout.preferredWidth: 300; placeholder: i18n.tr("Try your keyboard here") }
+                        }
+                        Item { height: 4 }
+                        Later { Layout.alignment: Qt.AlignHCenter; Layout.fillWidth: false; text: i18n.tr("You can change the language and keyboard later in Settings.") }
                         Item { Layout.fillHeight: true }
                     }
                 }
 
                 // 1 — Disk
+                // The disk, and how it unlocks. The picked way is drawn on the right
+                // (UnlockFlow): what you type at start-up, then at the login screen. The PIN
+                // is typed here; the password, on the Account screen.
                 Page {
                     pages: [1]
-                    ColumnLayout {
+                    wide: true
+                    RowLayout {
                         anchors.fill: parent
-                        spacing: 16
-                        Title { icon: "hard-drives"; text: i18n.tr("Where should Oni Blue go?") }
-                        Sub { text: i18n.tr("Pick the disk inside this computer. The drive you started from isn't listed.") }
-                        Repeater {
-                            model: root.disks
-                            delegate: Rectangle {
-                                id: dk
-                                required property var modelData
-                                readonly property bool picked: root.disk !== null && root.disk.path === modelData.path
-                                Layout.fillWidth: true
-                                height: 84; radius: 16
-                                color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (dka.containsMouse ? root.panel2 : root.panel)
-                                border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
-                                border.width: 2
-                                activeFocusOnTab: true
-                                Keys.onReturnPressed: root.disk = dk.modelData
-                                Keys.onSpacePressed: root.disk = dk.modelData
-                                Behavior on color { ColorAnimation { duration: 140 } }
-                                RowLayout {
-                                    anchors { fill: parent; leftMargin: 22; rightMargin: 22 }
-                                    spacing: 18
-                                    Badge { icon: dk.modelData.removable ? "usb" : "hard-drive"; size: 48; tint: dk.picked ? root.blue : root.muted }
-                                    ColumnLayout {
-                                        spacing: 2
-                                        Text { text: root.said(dk.modelData.model); color: root.cream; font.family: root.font; font.pixelSize: 18; font.weight: Font.DemiBold }
-                                        Text { text: root.human(dk.modelData.size) + "  ·  " + dk.modelData.path + (dk.modelData.removable ? "  ·  " + i18n.tr("external") : ""); color: root.muted; font.family: root.font; font.pixelSize: 14 }
-                                    }
-                                    Item { Layout.fillWidth: true }
-                                    Icon { visible: dk.picked; name: "check-circle"; size: 28; color: root.blue }
-                                }
-                                MouseArea { id: dka; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.disk = dk.modelData }
-                            }
-                        }
-                        Text {
-                            visible: root.disks.length === 0
-                            text: listDisks.running ? i18n.tr("Looking for disks…") : i18n.tr("No disk big enough was found. Oni Blue needs one of at least 30 GB.")
-                            color: root.muted; font.family: root.font; font.pixelSize: 16
-                        }
-                        Item { height: 4 }
-                        Label { icon: "lock-key"; text: i18n.tr("Encrypt the disk"); font.pixelSize: 16 }
-                        GridLayout {
+                        spacing: 32
+                        ColumnLayout {
                             Layout.fillWidth: true
-                            columns: 2; columnSpacing: 10; rowSpacing: 10
+                            Layout.fillHeight: true
+                            spacing: 16
+                            Title { icon: "hard-drives"; text: i18n.tr("Where should Oni Blue go?") }
+                            Sub { text: i18n.tr("Pick the disk inside this computer. The drive you started from isn't listed.") }
                             Repeater {
-                                model: root.unlockChoices
+                                model: root.disks
                                 delegate: Rectangle {
-                                    id: uc
+                                    id: dk
                                     required property var modelData
-                                    readonly property bool picked: root.unlockMode === modelData.k
-                                    Layout.fillWidth: true; Layout.preferredWidth: 1
-                                    implicitHeight: Math.max(64, ucl.implicitHeight + 20); radius: 12
-                                    color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (uca.containsMouse ? root.panel2 : root.panel)
+                                    readonly property bool picked: root.disk !== null && root.disk.path === modelData.path
+                                    Layout.fillWidth: true
+                                    height: 84; radius: 16
+                                    color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (dka.containsMouse ? root.panel2 : root.panel)
                                     border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
                                     border.width: 2
                                     activeFocusOnTab: true
-                                    Keys.onReturnPressed: root.pickUnlock(uc.modelData.k)
-                                    Keys.onSpacePressed: root.pickUnlock(uc.modelData.k)
+                                    Keys.onReturnPressed: root.disk = dk.modelData
+                                    Keys.onSpacePressed: root.disk = dk.modelData
                                     Behavior on color { ColorAnimation { duration: 140 } }
                                     RowLayout {
-                                        id: ucl
-                                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 14; rightMargin: 14 }
-                                        spacing: 12
-                                        Icon { name: uc.picked ? "check-circle" : uc.modelData.icon; size: 24; color: uc.picked ? root.blue : root.muted; Layout.alignment: Qt.AlignTop }
+                                        anchors { fill: parent; leftMargin: 22; rightMargin: 22 }
+                                        spacing: 18
+                                        Badge { icon: dk.modelData.removable ? "usb" : "hard-drive"; size: 48; tint: dk.picked ? root.blue : root.muted }
                                         ColumnLayout {
-                                            Layout.fillWidth: true
                                             spacing: 2
-                                            Text { text: uc.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.WordWrap }
-                                            Text { text: uc.modelData.d; color: root.muted; font.family: root.font; font.pixelSize: 13; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+                                            Text { text: root.said(dk.modelData.model); color: root.cream; font.family: root.font; font.pixelSize: 18; font.weight: Font.DemiBold }
+                                            Text { text: root.human(dk.modelData.size) + "  ·  " + dk.modelData.path + (dk.modelData.removable ? "  ·  " + i18n.tr("external") : ""); color: root.muted; font.family: root.font; font.pixelSize: 14 }
                                         }
+                                        Item { Layout.fillWidth: true }
+                                        Icon { visible: dk.picked; name: "check-circle"; size: 28; color: root.blue }
                                     }
-                                    MouseArea { id: uca; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.pickUnlock(uc.modelData.k) }
+                                    MouseArea { id: dka; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.disk = dk.modelData }
                                 }
                             }
+                            Text {
+                                visible: root.disks.length === 0
+                                text: listDisks.running ? i18n.tr("Looking for disks…") : i18n.tr("No disk big enough was found. Oni Blue needs one of at least 30 GB.")
+                                color: root.muted; font.family: root.font; font.pixelSize: 16
+                            }
+                            Item { height: 4 }
+                            Label { icon: "lock-key"; text: i18n.tr("Encrypt the disk"); font.pixelSize: 16 }
+                            GridLayout {
+                                Layout.fillWidth: true
+                                Layout.fillHeight: false          // cards of a row share its height, nothing more
+                                columns: 2; columnSpacing: 10; rowSpacing: 10
+                                Repeater {
+                                    model: root.unlockChoices
+                                    delegate: Rectangle {
+                                        id: uc
+                                        required property var modelData
+                                        readonly property bool picked: root.unlockMode === modelData.k
+                                        Layout.fillWidth: true; Layout.preferredWidth: 1
+                                        Layout.fillHeight: true
+                                        implicitHeight: Math.max(64, ucl.implicitHeight + 20); radius: 12
+                                        color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (uca.containsMouse ? root.panel2 : root.panel)
+                                        border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
+                                        border.width: 2
+                                        activeFocusOnTab: true
+                                        Keys.onReturnPressed: root.pickUnlock(uc.modelData.k)
+                                        Keys.onSpacePressed: root.pickUnlock(uc.modelData.k)
+                                        Behavior on color { ColorAnimation { duration: 140 } }
+                                        RowLayout {
+                                            id: ucl
+                                            anchors { left: parent.left; right: parent.right; top: parent.top; topMargin: 10; leftMargin: 14; rightMargin: 14 }
+                                            spacing: 12
+                                            Icon { name: uc.picked ? "check-circle" : uc.modelData.icon; size: 24; color: uc.picked ? root.blue : root.muted; Layout.alignment: Qt.AlignTop }
+                                            ColumnLayout {
+                                                Layout.fillWidth: true
+                                                spacing: 2
+                                                Text { text: uc.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+                                                Text { text: uc.modelData.d; color: root.muted; font.family: root.font; font.pixelSize: 13; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+                                            }
+                                        }
+                                        MouseArea { id: uca; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.pickUnlock(uc.modelData.k) }
+                                    }
+                                }
+                            }
+                            // Plainly, next to the choices: this one stays (owner, 2026-12-02)
+                            Later { final: true; text: i18n.tr("Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.") }
+                            // The login-screen PIN (owner, 2026-12-02: the password is the
+                            // start-up one, chosen on the Account screen; the PIN is for the
+                            // login and lock screens). With the TPM it is the start-up PIN too.
+                            RowLayout {
+                                visible: root.usesPin
+                                Layout.fillWidth: true
+                                spacing: 16
+                                Labeled {
+                                    Layout.fillWidth: true; Layout.preferredWidth: 1
+                                    Layout.alignment: Qt.AlignTop
+                                    label: root.unlock === "tpm" ? i18n.tr("Your PIN, for start-up and the login screen") : i18n.tr("Your PIN for the login screen")
+                                    icon: "lock-simple"
+                                    hint: root.unlock === "tpm" ? i18n.tr("4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.")
+                                        : i18n.tr("4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.")
+                                    Field {
+                                        id: pinField
+                                        Layout.fillWidth: true; secret: true; mono: true
+                                        text: root.pin
+                                        placeholder: i18n.tr("Digits only")
+                                        revealed: root.showPin; sharedReveal: true
+                                        onRevealClicked: root.showPin = !root.showPin
+                                        bad: root.pin !== "" && root.pin.length < 4
+                                        // A space, a letter or a 13th digit would show as a dot that
+                                        // isn't in the PIN: the field shows only what counts
+                                        onEdited: t => { root.pin = t.replace(/[^0-9]/g, "").slice(0, 12); if (text !== root.pin) text = root.pin }
+                                        onAccepted: focusNext()
+                                    }
+                                }
+                                Labeled {
+                                    Layout.fillWidth: true; Layout.preferredWidth: 1
+                                    Layout.alignment: Qt.AlignTop
+                                    label: i18n.tr("Type it again"); icon: "lock-simple"
+                                    hint: root.pin2 === "" ? i18n.tr("Your password always works too. A fingerprint can be added after the install.")
+                                        : (root.pin2 === root.pin ? "✓ " + i18n.tr("They match.") : i18n.tr("They don't match yet."))
+                                    hintWarn: root.pin2 !== "" && root.pin2 !== root.pin
+                                    Field {
+                                        Layout.fillWidth: true; secret: true; mono: true
+                                        text: root.pin2
+                                        placeholder: i18n.tr("Same PIN")
+                                        revealed: root.showPin; sharedReveal: true
+                                        onRevealClicked: root.showPin = !root.showPin
+                                        bad: root.pin2 !== "" && root.pin2 !== root.pin
+                                        onEdited: t => { root.pin2 = t.replace(/[^0-9]/g, "").slice(0, 12); if (text !== root.pin2) text = root.pin2 }
+                                        onAccepted: if (root.disk !== null && root.pinOk) root.page = 2
+                                    }
+                                }
+                            }
+                            Item { Layout.fillHeight: true }
                         }
-                        RowLayout {
-                            visible: root.usesPin
-                            Layout.fillWidth: true
-                            spacing: 16
-                            Labeled {
-                                Layout.fillWidth: true; Layout.preferredWidth: 1
-                                Layout.alignment: Qt.AlignTop
-                                label: i18n.tr("Your PIN"); icon: "lock-simple"
-                                hint: root.unlock === "tpm" ? i18n.tr("4 to 12 digits. You type it at each start-up, and it logs you in too.")
-                                    : i18n.tr("4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.")
-                                Field {
-                                    Layout.fillWidth: true; secret: true; mono: true
-                                    text: root.pin
-                                    placeholder: i18n.tr("Digits only")
-                                    revealed: root.showPin; sharedReveal: true
-                                    onRevealClicked: root.showPin = !root.showPin
-                                    bad: root.pin !== "" && root.pin.length < 4
-                                    onEdited: t => root.pin = t.replace(/[^0-9]/g, "").slice(0, 12)
-                                    onAccepted: focusNext()
-                                }
-                            }
-                            Labeled {
-                                Layout.fillWidth: true; Layout.preferredWidth: 1
-                                Layout.alignment: Qt.AlignTop
-                                label: i18n.tr("Type it again"); icon: "lock-simple"
-                                hint: root.pin2 === "" ? i18n.tr("Your password always works too. A fingerprint can be added after the install.")
-                                    : (root.pin2 === root.pin ? "✓ " + i18n.tr("They match.") : i18n.tr("They don't match yet."))
-                                hintWarn: root.pin2 !== "" && root.pin2 !== root.pin
-                                Field {
-                                    Layout.fillWidth: true; secret: true; mono: true
-                                    text: root.pin2
-                                    placeholder: i18n.tr("Same PIN")
-                                    revealed: root.showPin; sharedReveal: true
-                                    onRevealClicked: root.showPin = !root.showPin
-                                    bad: root.pin2 !== "" && root.pin2 !== root.pin
-                                    onEdited: t => root.pin2 = t.replace(/[^0-9]/g, "").slice(0, 12)
-                                    onAccepted: if (root.disk !== null && root.pinOk) root.page = 2
-                                }
-                            }
+                        UnlockFlow {
+                            Layout.preferredWidth: 320
+                            Layout.alignment: Qt.AlignTop
+                            Layout.topMargin: 4
                         }
-                        Item { Layout.fillHeight: true }
                     }
                 }
 
@@ -1303,6 +1398,7 @@ ShellRoot {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 16
+                                Face { size: 92; Layout.alignment: Qt.AlignTop; pic: root.avatar; who: root.fullName }
                                 Labeled {
                                     Layout.fillWidth: true
                                     label: i18n.tr("Your name"); icon: "user"
@@ -1332,6 +1428,86 @@ ShellRoot {
                                         onEdited: t => { root.userName = t; root.userNameEdited = true }
                                         onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                     }
+                                }
+                            }
+                            // Account picture: a grid two rows high that scrolls; arrows or a click pick
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                visible: root.avatarList.length > 0
+                                spacing: 6
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 10
+                                    Label { icon: "user-circle"; text: i18n.tr("Your picture") }
+                                    Text {
+                                        Layout.fillWidth: true; elide: Text.ElideRight
+                                        text: root.avatarName(root.avatar)
+                                        color: root.muted; font.family: root.font; font.pixelSize: 14
+                                    }
+                                    Chip { tabStop: false; icon: "dice-five"; text: i18n.tr("Shuffle"); onPicked: root.shuffleAvatar() }
+                                }
+                                Item {
+                                    Layout.fillWidth: true
+                                    Layout.preferredHeight: 2 * 64
+                                    GridView {
+                                        id: avGrid
+                                        anchors { fill: parent; rightMargin: avGrid.contentHeight > avGrid.height ? 14 : 0 }
+                                        clip: true
+                                        cellHeight: 64
+                                        cellWidth: width / Math.max(1, Math.floor(width / 64))
+                                        model: root.avatarList
+                                        boundsBehavior: Flickable.StopAtBounds
+                                        activeFocusOnTab: true
+                                        currentIndex: -1
+                                        highlightFollowsCurrentItem: false
+                                        Accessible.role: Accessible.List
+                                        Accessible.name: i18n.tr("Your picture")
+                                        function sync() {
+                                            const i = root.avatarList.findIndex(a => a.id === root.avatar)
+                                            if (currentIndex !== i) currentIndex = i
+                                            if (i >= 0) positionViewAtIndex(i, GridView.Contain)
+                                        }
+                                        // Arrow keys move the pick, like radio buttons
+                                        onCurrentIndexChanged: if (activeFocus && currentIndex >= 0) root.avatar = root.avatarList[currentIndex].id
+                                        onActiveFocusChanged: if (activeFocus) { sync(); if (currentIndex < 0) currentIndex = 0 }
+                                        onCountChanged: sync()
+                                        onCellWidthChanged: sync()     // the columns change once the page has its width
+                                        Connections { target: root; function onAvatarChanged() { avGrid.sync() } }
+                                        Keys.onReturnPressed: root.accountOk ? root.accountNext() : nextItemInFocusChain().forceActiveFocus()
+                                        delegate: Item {
+                                            id: av
+                                            required property var modelData
+                                            required property int index
+                                            readonly property bool picked: root.avatar === modelData.id
+                                            width: avGrid.cellWidth; height: avGrid.cellHeight
+                                            Accessible.role: Accessible.RadioButton
+                                            Accessible.name: i18n.tr(modelData.name)
+                                            Accessible.checked: picked
+                                            Rectangle {
+                                                anchors.centerIn: parent
+                                                width: 60; height: 60; radius: 30
+                                                color: "transparent"
+                                                border.width: av.picked ? 3 : 2
+                                                border.color: av.picked ? (avGrid.activeFocus ? root.cream : root.blue) : (ava.containsMouse ? root.line : "transparent")
+                                                Behavior on border.color { ColorAnimation { duration: 140 } }
+                                            }
+                                            Face { anchors.centerIn: parent; size: 48; pic: av.modelData.id }
+                                            Rectangle {
+                                                visible: av.picked
+                                                x: parent.width / 2 + 13; y: parent.height / 2 + 13
+                                                width: 18; height: 18; radius: 9
+                                                color: root.blue; border.color: root.night; border.width: 2
+                                                Tick { anchors.centerIn: parent; font.pixelSize: 10 }
+                                            }
+                                            MouseArea {
+                                                id: ava
+                                                anchors.fill: parent
+                                                hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                                                onClicked: root.avatar = av.modelData.id
+                                            }
+                                        }
+                                    }
+                                    ScrollTrack { flick: avGrid }
                                 }
                             }
                             RowLayout {
@@ -1451,6 +1627,7 @@ ShellRoot {
                             }
                             PrivacyNote { Layout.topMargin: 6; text: i18n.tr("Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.") }
                             Item { Layout.fillHeight: true }
+                            Later { final: true; text: i18n.tr("Your username can't be changed after the install. The rest can, any time.") }
                         }
 
                         // Preview: what the choices look like on the finished computer
@@ -1470,14 +1647,7 @@ ShellRoot {
                                 Cap { text: i18n.tr("Login screen") }
                                 RowLayout {
                                     spacing: 14
-                                    Rectangle {
-                                        width: 52; height: 52; radius: 26
-                                        gradient: Gradient {
-                                            GradientStop { position: 0; color: root.blue }
-                                            GradientStop { position: 1; color: "#2B5FD0" }
-                                        }
-                                        Text { anchors.centerIn: parent; text: root.initials(root.fullName); color: root.cream; font.family: root.font; font.pixelSize: 19; font.weight: Font.Bold }
-                                    }
+                                    Face { size: 52; pic: root.avatar; who: root.fullName }
                                     ColumnLayout {
                                         spacing: 4
                                         Text {
@@ -1486,12 +1656,23 @@ ShellRoot {
                                             color: root.fullName.trim() ? root.cream : root.dim
                                             font.family: root.font; font.pixelSize: 17; font.weight: Font.DemiBold
                                         }
+                                        // The field the login screen asks for, as the Disk step's
+                                        // unlock picked it (UnlockFlow): the PIN for "pin"; for
+                                        // "tpm" the password first after each start (the line below)
                                         Rectangle {
+                                            readonly property bool pinNow: root.unlockMode === "pin"
+                                            readonly property string typed: pinNow ? root.pin : root.password
                                             width: 150; height: 26; radius: 13
-                                            color: root.night; border.color: root.line
-                                            Text { anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: 12 } text: "•".repeat(Math.min(12, root.password.length)) || i18n.tr("Password"); color: root.password ? root.cream : root.dim; font.family: root.font; font.pixelSize: 12 }
+                                            color: root.night; border.color: pinNow ? Qt.rgba(0.31, 0.55, 0.96, 0.7) : root.line
+                                            Text { anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: 12 } text: "•".repeat(Math.min(12, parent.typed.length)) || (parent.pinNow ? i18n.tr("PIN") : i18n.tr("Password")); color: parent.typed ? root.cream : root.dim; font.family: root.font; font.pixelSize: 12 }
                                         }
                                     }
+                                }
+                                Text {
+                                    Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                    visible: root.unlockMode === "tpm"
+                                    text: i18n.tr("Your password once after each start, then your PIN.")
+                                    color: root.muted; font.family: root.font; font.pixelSize: 12
                                 }
                                 Item { height: 2 }
                                 Cap { text: i18n.tr("Text console") }
@@ -1528,9 +1709,10 @@ ShellRoot {
                     }
                 }
 
-                // 13 — Your style: light or dark, and the computer the person knows. Keys,
-                // gestures and scrolling come from the Presets engine (ONI-178); the first
-                // login applies them through DMS. Nothing here is privacy-related.
+                // 13 — Your style: the computer the person knows (and the switches that come
+                // with it), light or dark, and this computer's own extras, kept apart.
+                // Keys, gestures and scrolling come from the Presets engine (ONI-178); the
+                // first login applies them through DMS. Nothing here is privacy-related.
                 Page {
                     pages: [13]
                     wide: true
@@ -1539,222 +1721,254 @@ ShellRoot {
                         spacing: 12
                         Title { icon: "palette"; text: i18n.tr("Your style") }
                         Sub { text: i18n.tr("Pick a look, and the computer you know best. Shortcuts, touchpad gestures and scrolling will work the way your hands expect.") }
-                        Label { icon: "circle-half"; text: i18n.tr("Light or dark"); Layout.topMargin: 6 }
                         RowLayout {
                             Layout.fillWidth: true
                             Layout.fillHeight: false
-                            spacing: 14
-                            Repeater {
-                                model: [
-                                    { light: false, t: i18n.tr("Dark"), i: "moon", d: i18n.tr("Easy on the eyes, day and night") },
-                                    { light: true, t: i18n.tr("Light"), i: "sun", d: i18n.tr("Bright and clear, like paper") }
-                                ]
-                                delegate: Rectangle {
-                                    id: lk
-                                    required property var modelData
-                                    readonly property bool picked: root.lightMode === modelData.light
-                                    readonly property bool lt: modelData.light
+                            Layout.topMargin: 4
+                            spacing: 28
+                            // Where you're coming from, and what comes with that pick
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 3
+                                Layout.alignment: Qt.AlignTop
+                                spacing: 10
+                                Label { icon: "keyboard"; text: i18n.tr("Where are you coming from?") }
+                                GridLayout {
                                     Layout.fillWidth: true
-                                    Layout.preferredWidth: 1
-                                    implicitHeight: 186; radius: 18
-                                    color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (lka.containsMouse ? root.panel2 : root.panel)
-                                    border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
-                                    border.width: 2
-                                    activeFocusOnTab: true
-                                    Keys.onReturnPressed: root.lightMode = lk.lt
-                                    Keys.onSpacePressed: root.lightMode = lk.lt
-                                    Behavior on color { ColorAnimation { duration: 140 } }
-                                    // A tiny desktop: wallpaper, bar, two windows and the dock
-                                    Rectangle {
-                                        id: mini
-                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
-                                        height: 124; radius: 11
-                                        clip: true
-                                        readonly property color bar: lk.lt ? Qt.rgba(1, 1, 1, 0.88) : Qt.rgba(0.07, 0.10, 0.18, 0.9)
-                                        readonly property color win: lk.lt ? "#FFFFFF" : "#141C30"
-                                        readonly property color edge: lk.lt ? "#D5DCEA" : "#2A3654"
-                                        readonly property color strip: lk.lt ? "#EEF2F8" : "#1B2440"
-                                        readonly property color ink: lk.lt ? "#C9D2E3" : "#34405E"
-                                        gradient: Gradient {
-                                            GradientStop { position: 0; color: lk.lt ? "#DCE7FA" : "#0B1222" }
-                                            GradientStop { position: 1; color: lk.lt ? "#F3ECE0" : "#1A2F5C" }
-                                        }
-                                        Rectangle {
-                                            width: parent.width * 0.7; height: width; radius: width / 2
-                                            x: parent.width * 0.45; y: -height * 0.35
-                                            color: Qt.rgba(0.31, 0.55, 0.96, lk.lt ? 0.16 : 0.22)
-                                        }
-                                        Rectangle {                                     // the bar
-                                            x: 7; y: 6; width: parent.width - 14; height: 13; radius: 6.5
-                                            color: mini.bar
-                                            Row {
-                                                x: 6; anchors.verticalCenter: parent.verticalCenter; spacing: 3
-                                                Rectangle { width: 13; height: 5; radius: 2.5; color: root.blue }
-                                                Rectangle { width: 5; height: 5; radius: 2.5; color: mini.ink }
-                                                Rectangle { width: 5; height: 5; radius: 2.5; color: mini.ink }
-                                            }
-                                            Rectangle { anchors.centerIn: parent; width: 26; height: 4; radius: 2; color: mini.ink }
-                                            Row {
-                                                anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                                                spacing: 3
-                                                Repeater { model: 3; Rectangle { width: 5; height: 5; radius: 2.5; color: mini.ink } }
-                                            }
-                                        }
-                                        Rectangle {                                     // a window behind
-                                            x: parent.width * 0.5; y: 34; width: parent.width * 0.36; height: 62; radius: 7
-                                            color: mini.win; border.color: mini.edge
-                                            Rectangle { x: 1; y: 1; width: parent.width - 2; height: 11; radius: 6; color: mini.strip }
-                                            Grid {
-                                                x: 8; y: 18; columns: 3; spacing: 4
-                                                Repeater {
-                                                    model: ["#4F8DF5", "#F5B44F", "#5BC29A", "#B78CF5", "#F57A7A", "#4FC3D9"]
-                                                    Rectangle { required property string modelData; width: (mini.width * 0.36 - 24) / 3; height: 16; radius: 3; color: modelData; opacity: lk.lt ? 0.75 : 0.6 }
-                                                }
-                                            }
-                                        }
-                                        Rectangle {                                     // the window in front
-                                            x: parent.width * 0.1; y: 26; width: parent.width * 0.48; height: 70; radius: 7
-                                            color: mini.win; border.color: mini.edge
-                                            Rectangle {
-                                                x: 1; y: 1; width: parent.width - 2; height: 12; radius: 6; color: mini.strip
-                                                Row {
-                                                    LayoutMirroring.enabled: false      // the window's real side, as in Title bars
-                                                    anchors { right: root.tbLeft ? undefined : parent.right; left: root.tbLeft ? parent.left : undefined; margins: 6; verticalCenter: parent.verticalCenter }
-                                                    layoutDirection: root.tbLeft ? Qt.RightToLeft : Qt.LeftToRight   // close stays in the corner
-                                                    spacing: 3
-                                                    Rectangle { width: 5; height: 5; radius: 2.5; color: "#5BC29A" }
-                                                    Rectangle { width: 5; height: 5; radius: 2.5; color: "#F5B44F" }
-                                                    Rectangle { width: 5; height: 5; radius: 2.5; color: "#F57A7A" }
-                                                }
-                                            }
-                                            Column {
-                                                x: 9; y: 21; spacing: 5
-                                                Rectangle { width: mini.width * 0.3; height: 5; radius: 2.5; color: mini.ink }
-                                                Rectangle { width: mini.width * 0.38; height: 4; radius: 2; color: mini.ink; opacity: 0.7 }
-                                                Rectangle { width: mini.width * 0.33; height: 4; radius: 2; color: mini.ink; opacity: 0.7 }
-                                                Rectangle { width: 30; height: 9; radius: 4.5; color: root.blue }
-                                            }
-                                        }
-                                        Rectangle {                                     // the dock
-                                            anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 6 }
-                                            width: dockRow.width + 12; height: 17; radius: 8.5
-                                            color: mini.bar
-                                            Row {
-                                                id: dockRow
-                                                anchors.centerIn: parent
-                                                spacing: 4
-                                                Repeater {
-                                                    model: ["#4F8DF5", "#F5B44F", "#5BC29A", "#B78CF5", "#F57A7A"]
-                                                    Rectangle { required property string modelData; width: 10; height: 10; radius: 3; color: modelData }
-                                                }
-                                            }
-                                        }
-                                    }
-                                    RowLayout {
-                                        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 16; rightMargin: 14; bottomMargin: 12 }
-                                        spacing: 10
-                                        Icon { name: lk.modelData.i; size: 22; color: lk.picked ? root.blue : root.muted }
-                                        Text { text: lk.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold }
-                                        Text { Layout.fillWidth: true; elide: Text.ElideRight; text: lk.modelData.d; color: root.muted; font.family: root.font; font.pixelSize: 13 }
-                                        Icon { visible: lk.picked; name: "check-circle"; size: 24; color: root.blue }
-                                    }
-                                    MouseArea { id: lka; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.lightMode = lk.lt }
-                                }
-                            }
-                        }
-                        Label { icon: "keyboard"; text: i18n.tr("Where are you coming from?"); Layout.topMargin: 6 }
-                        RowLayout {
-                            Layout.fillWidth: true
-                            Layout.fillHeight: false
-                            spacing: 12
-                            Repeater {
-                                model: root.fromChoices
-                                delegate: Rectangle {
-                                    id: fc
-                                    required property var modelData
-                                    readonly property bool picked: root.comingFrom === modelData.id
-                                    Layout.fillWidth: true
-                                    Layout.preferredWidth: 1
-                                    Layout.fillHeight: true
-                                    implicitHeight: fcl.implicitHeight + 26; radius: 16
-                                    color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (fca.containsMouse ? root.panel2 : root.panel)
-                                    border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
-                                    border.width: 2
-                                    activeFocusOnTab: true
-                                    Keys.onReturnPressed: root.pickFrom(fc.modelData.id)
-                                    Keys.onSpacePressed: root.pickFrom(fc.modelData.id)
-                                    Behavior on color { ColorAnimation { duration: 140 } }
-                                    RowLayout {
-                                        id: fcl
-                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 13 }
-                                        spacing: 12
-                                        Badge { icon: fc.modelData.i; size: 40; tint: fc.picked ? root.blue : root.muted; Layout.alignment: Qt.AlignTop }
-                                        ColumnLayout {
+                                    columns: 2; rowSpacing: 10; columnSpacing: 10
+                                    Repeater {
+                                        model: root.fromChoices
+                                        delegate: Rectangle {
+                                            id: fc
+                                            required property var modelData
+                                            readonly property bool picked: root.comingFrom === modelData.id
                                             Layout.fillWidth: true
-                                            spacing: 3
-                                            Text { text: fc.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold }
-                                            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: fc.modelData.d; color: root.muted; font.family: root.font; font.pixelSize: 12 }
+                                            Layout.preferredWidth: 1
+                                            Layout.fillHeight: true
+                                            implicitHeight: fcl.implicitHeight + 24; radius: 16
+                                            color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (fca.containsMouse ? root.panel2 : root.panel)
+                                            border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
+                                            border.width: 2
+                                            activeFocusOnTab: true
+                                            Keys.onReturnPressed: root.pickFrom(fc.modelData.id)
+                                            Keys.onSpacePressed: root.pickFrom(fc.modelData.id)
+                                            Behavior on color { ColorAnimation { duration: 140 } }
+                                            RowLayout {
+                                                id: fcl
+                                                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12; rightMargin: 34 }
+                                                spacing: 12
+                                                Badge { icon: fc.modelData.i; size: 38; tint: fc.picked ? root.blue : root.muted; Layout.alignment: Qt.AlignTop }
+                                                ColumnLayout {
+                                                    Layout.fillWidth: true
+                                                    spacing: 2
+                                                    Text { text: fc.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold }
+                                                    Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: fc.modelData.d; color: root.muted; font.family: root.font; font.pixelSize: 12 }
+                                                }
+                                            }
+                                            Icon { visible: fc.picked; name: "check-circle"; size: 20; color: root.blue; anchors { right: parent.right; top: parent.top; margins: 10 } }
+                                            MouseArea { id: fca; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.pickFrom(fc.modelData.id) }
                                         }
                                     }
-                                    Icon { visible: fc.picked; name: "check-circle"; size: 20; color: root.blue; anchors { right: parent.right; top: parent.top; margins: 10 } }
-                                    MouseArea { id: fca; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.pickFrom(fc.modelData.id) }
+                                }
+                                // What comes with the pick: each switch starts the way the pick
+                                // says (the tags), and keeps the person's flip
+                                Rectangle {
+                                    Layout.fillWidth: true
+                                    implicitHeight: withPick.implicitHeight + 20
+                                    radius: 16
+                                    color: Qt.rgba(0.31, 0.55, 0.96, 0.06)
+                                    border.color: Qt.rgba(0.31, 0.55, 0.96, 0.45)
+                                    ColumnLayout {
+                                        id: withPick
+                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 10; leftMargin: 14; rightMargin: 14 }
+                                        spacing: 2
+                                        Cap { text: i18n.tr("Comes with your pick"); color: root.blue; Layout.topMargin: 2; Layout.bottomMargin: 2 }
+                                        // Touchpad and mouse wheel apart, as Windows and macOS keep them
+                                        // (owner, 2026-12-02); both work at once here (liveScroll)
+                                        OptRow {
+                                            title: i18n.tr("Touchpad: the page moves with your fingers"); icon: "hand-pointing"; tags: ["windows", "mac", "gnome"]
+                                            text: i18n.tr("Like on a phone. Windows, Mac and GNOME laptops do it too.")
+                                            on: root.naturalScroll; onPicked: root.naturalPick = !root.naturalScroll
+                                        }
+                                        OptRow {
+                                            title: i18n.tr("Mouse wheel: reversed, like a Mac"); icon: "mouse-scroll"; tags: ["mac"]
+                                            text: i18n.tr("The page moves the way the wheel turns. Windows and GNOME leave it off.")
+                                            on: root.mouseNatural; onPicked: root.mousePick = !root.mouseNatural
+                                        }
+                                        OptRow {
+                                            // Always shown (owner, 2026-12-02); it works with the Mac keys only
+                                            title: i18n.tr("Use ⌘ in apps, like a Mac"); icon: "command"; tags: ["mac"]
+                                            enabled: root.comingFrom === "mac"
+                                            text: root.comingFrom === "mac" ? i18n.tr("⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.")
+                                                : i18n.tr("Only with the Mac keys: pick Mac above.")
+                                            on: root.cmdCopy && root.comingFrom === "mac"; onPicked: root.cmdCopyPick = !root.cmdCopy
+                                        }
+                                        OptRow {
+                                            title: i18n.tr("Buttons on the left"); icon: "app-window"; tags: ["mac"]
+                                            text: i18n.tr("Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.")
+                                            on: root.tbLeft; onPicked: root.tbLeftPick = !root.tbLeft
+                                        }
+                                    }
                                 }
                             }
-                        }
-                        GridLayout {
-                            Layout.fillWidth: true
-                            Layout.fillHeight: false
-                            columns: 2; rowSpacing: 12; columnSpacing: 12      // two to a row, so no card gets too narrow
-                            ShareRow {
-                                Layout.preferredWidth: 1
-                                title: i18n.tr("Natural scrolling"); icon: "mouse-scroll"
-                                text: i18n.tr("On the touchpad, the page moves with your fingers, like on a phone.") + (root.naturalScroll && root.scrollStyle === "mac" ? " " + i18n.tr("The mouse wheel too, as on a Mac.") : "")
-                                on: root.naturalScroll; onPicked: root.naturalPick = !root.naturalScroll
-                            }
-                            ShareRow {
-                                Layout.preferredWidth: 1
-                                visible: root.comingFrom === "mac"
-                                title: i18n.tr("Use ⌘ in apps, like a Mac"); icon: "command"
-                                text: i18n.tr("⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.")
-                                on: root.cmdCopy; onPicked: root.cmdCopy = !root.cmdCopy
-                            }
-                            ShareRow {
-                                Layout.preferredWidth: 1
-                                title: i18n.tr("Buttons on the left"); icon: "app-window"
-                                text: i18n.tr("Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.")
-                                on: root.tbLeft; onPicked: root.tbLeftPick = !root.tbLeft
-                            }
-                            ShareRow {
-                                Layout.preferredWidth: 1
-                                title: i18n.tr("My screen has a notch"); icon: "laptop"
-                                text: i18n.tr("Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.")
-                                on: root.screenNotch; onPicked: root.screenNotch = !root.screenNotch
-                            }
-                            ShareRow {
-                                Layout.preferredWidth: 1
-                                title: i18n.tr("RAM saver"); icon: "memory"
-                                text: i18n.tr("Turns off blur and see-through windows, so the desktop uses less memory.") + (root.ramSaverRecommended ? " " + i18n.tr("Recommended for this computer.") : "")
-                                on: root.ramSaver; onPicked: root.ramSaverPick = !root.ramSaver
-                            }
-                            ShareRow {
-                                Layout.preferredWidth: 1
-                                title: i18n.tr("Show the logo in the terminal"); icon: "sparkle"
-                                text: i18n.tr("The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off")
-                                on: root.fastfetch; onPicked: root.fastfetch = !root.fastfetch
+                            // Light or dark, and this computer's own extras: not part of any pick
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 2
+                                Layout.alignment: Qt.AlignTop
+                                spacing: 10
+                                Label { icon: "circle-half"; text: i18n.tr("Light or dark") }
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 10
+                                    Repeater {
+                                        model: [
+                                            { light: false, t: i18n.tr("Dark"), i: "moon" },
+                                            { light: true, t: i18n.tr("Light"), i: "sun" }
+                                        ]
+                                        delegate: Rectangle {
+                                            id: lk
+                                            required property var modelData
+                                            readonly property bool picked: root.lightMode === modelData.light
+                                            readonly property bool lt: modelData.light
+                                            Layout.fillWidth: true
+                                            Layout.preferredWidth: 1
+                                            implicitHeight: 142; radius: 16
+                                            color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (lka.containsMouse ? root.panel2 : root.panel)
+                                            border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
+                                            border.width: 2
+                                            activeFocusOnTab: true
+                                            Keys.onReturnPressed: root.lightMode = lk.lt
+                                            Keys.onSpacePressed: root.lightMode = lk.lt
+                                            Behavior on color { ColorAnimation { duration: 140 } }
+                                            // A tiny desktop: wallpaper, bar, two windows and the dock
+                                            Rectangle {
+                                                id: mini
+                                                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 10 }
+                                                height: 92; radius: 9
+                                                clip: true
+                                                readonly property color bar: lk.lt ? Qt.rgba(1, 1, 1, 0.88) : Qt.rgba(0.07, 0.10, 0.18, 0.9)
+                                                readonly property color win: lk.lt ? "#FFFFFF" : "#141C30"
+                                                readonly property color edge: lk.lt ? "#D5DCEA" : "#2A3654"
+                                                readonly property color strip: lk.lt ? "#EEF2F8" : "#1B2440"
+                                                readonly property color ink: lk.lt ? "#C9D2E3" : "#34405E"
+                                                gradient: Gradient {
+                                                    GradientStop { position: 0; color: lk.lt ? "#DCE7FA" : "#0B1222" }
+                                                    GradientStop { position: 1; color: lk.lt ? "#F3ECE0" : "#1A2F5C" }
+                                                }
+                                                Rectangle {
+                                                    width: parent.width * 0.7; height: width; radius: width / 2
+                                                    x: parent.width * 0.45; y: -height * 0.35
+                                                    color: Qt.rgba(0.31, 0.55, 0.96, lk.lt ? 0.16 : 0.22)
+                                                }
+                                                Rectangle {                                     // the bar
+                                                    x: 6; y: 5; width: parent.width - 12; height: 11; radius: 5.5
+                                                    color: mini.bar
+                                                    Row {
+                                                        x: 5; anchors.verticalCenter: parent.verticalCenter; spacing: 3
+                                                        Rectangle { width: 11; height: 4; radius: 2; color: root.blue }
+                                                        Rectangle { width: 4; height: 4; radius: 2; color: mini.ink }
+                                                        Rectangle { width: 4; height: 4; radius: 2; color: mini.ink }
+                                                    }
+                                                    Rectangle { anchors.centerIn: parent; width: 22; height: 3; radius: 1.5; color: mini.ink }
+                                                    Row {
+                                                        anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter }
+                                                        spacing: 3
+                                                        Repeater { model: 3; Rectangle { width: 4; height: 4; radius: 2; color: mini.ink } }
+                                                    }
+                                                }
+                                                Rectangle {                                     // a window behind
+                                                    x: parent.width * 0.5; y: 26; width: parent.width * 0.4; height: 44; radius: 6
+                                                    color: mini.win; border.color: mini.edge
+                                                    Rectangle { x: 1; y: 1; width: parent.width - 2; height: 9; radius: 5; color: mini.strip }
+                                                    Grid {
+                                                        x: 6; y: 14; columns: 3; spacing: 3
+                                                        Repeater {
+                                                            model: ["#4F8DF5", "#F5B44F", "#5BC29A", "#B78CF5", "#F57A7A", "#4FC3D9"]
+                                                            Rectangle { required property string modelData; width: (mini.width * 0.4 - 18) / 3; height: 11; radius: 2; color: modelData; opacity: lk.lt ? 0.75 : 0.6 }
+                                                        }
+                                                    }
+                                                }
+                                                Rectangle {                                     // the window in front
+                                                    x: parent.width * 0.08; y: 21; width: parent.width * 0.52; height: 50; radius: 6
+                                                    color: mini.win; border.color: mini.edge
+                                                    Rectangle {
+                                                        x: 1; y: 1; width: parent.width - 2; height: 10; radius: 5; color: mini.strip
+                                                        Row {
+                                                            LayoutMirroring.enabled: false      // the window's real side, as in Title bars
+                                                            anchors { right: root.tbLeft ? undefined : parent.right; left: root.tbLeft ? parent.left : undefined; margins: 5; verticalCenter: parent.verticalCenter }
+                                                            layoutDirection: root.tbLeft ? Qt.RightToLeft : Qt.LeftToRight   // close stays in the corner
+                                                            spacing: 3
+                                                            Rectangle { width: 4; height: 4; radius: 2; color: "#5BC29A" }
+                                                            Rectangle { width: 4; height: 4; radius: 2; color: "#F5B44F" }
+                                                            Rectangle { width: 4; height: 4; radius: 2; color: "#F57A7A" }
+                                                        }
+                                                    }
+                                                    Column {
+                                                        x: 7; y: 16; spacing: 4
+                                                        Rectangle { width: mini.width * 0.3; height: 4; radius: 2; color: mini.ink }
+                                                        Rectangle { width: mini.width * 0.38; height: 3; radius: 1.5; color: mini.ink; opacity: 0.7 }
+                                                        Rectangle { width: 24; height: 8; radius: 4; color: root.blue }
+                                                    }
+                                                }
+                                                Rectangle {                                     // the dock
+                                                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 4 }
+                                                    width: dockRow.width + 10; height: 14; radius: 7
+                                                    color: mini.bar
+                                                    Row {
+                                                        id: dockRow
+                                                        anchors.centerIn: parent
+                                                        spacing: 3
+                                                        Repeater {
+                                                            model: ["#4F8DF5", "#F5B44F", "#5BC29A", "#B78CF5", "#F57A7A"]
+                                                            Rectangle { required property string modelData; width: 8; height: 8; radius: 2.5; color: modelData }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            RowLayout {
+                                                anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 14; rightMargin: 12; bottomMargin: 10 }
+                                                spacing: 8
+                                                Icon { name: lk.modelData.i; size: 20; color: lk.picked ? root.blue : root.muted }
+                                                Text { Layout.fillWidth: true; elide: Text.ElideRight; text: lk.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold }
+                                                Icon { visible: lk.picked; name: "check-circle"; size: 22; color: root.blue }
+                                            }
+                                            MouseArea { id: lka; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.lightMode = lk.lt }
+                                        }
+                                    }
+                                }
+                                Label { icon: "desktop"; text: i18n.tr("This computer"); Layout.topMargin: 4 }
+                                Rectangle {
+                                    Layout.fillWidth: true
+                                    implicitHeight: thisPc.implicitHeight + 16
+                                    radius: 16
+                                    color: root.panel
+                                    border.color: root.line
+                                    ColumnLayout {
+                                        id: thisPc
+                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8; leftMargin: 14; rightMargin: 14 }
+                                        spacing: 0
+                                        OptRow {
+                                            title: i18n.tr("My screen has a notch"); icon: "laptop"
+                                            text: i18n.tr("Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.")
+                                            on: root.screenNotch; onPicked: root.screenNotch = !root.screenNotch
+                                        }
+                                        OptRow {
+                                            title: i18n.tr("RAM saver"); icon: "memory"
+                                            text: i18n.tr("Turns off blur and see-through windows, so the desktop uses less memory.") + (root.ramSaverRecommended ? " " + i18n.tr("Recommended for this computer.") : "")
+                                            on: root.ramSaver; onPicked: root.ramSaverPick = !root.ramSaver
+                                        }
+                                        OptRow {
+                                            title: i18n.tr("Show the logo in the terminal"); icon: "sparkle"
+                                            text: i18n.tr("The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off")
+                                            on: root.fastfetch; onPicked: root.fastfetch = !root.fastfetch
+                                        }
+                                    }
+                                }
                             }
                         }
                         Item { Layout.fillHeight: true }
-                        RowLayout {
-                            Layout.fillWidth: true
-                            Layout.fillHeight: false
-                            spacing: 10
-                            Icon { name: "sliders-horizontal"; size: 20; color: root.blue }
-                            Text {
-                                Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                text: i18n.tr("Nothing here is final. Change any of it later in the Presets app, in a click.")
-                                color: root.muted; font.family: root.font; font.pixelSize: 14
-                            }
-                        }
+                        Later { text: i18n.tr("Nothing here is final. Change it later in the Presets app or in Settings.") }
                     }
                 }
 
@@ -1902,6 +2116,7 @@ ShellRoot {
                                 height: wallFlick.visibleArea.heightRatio * wallFlick.height
                             }
                         }
+                        Later { text: i18n.tr("Add more wallpapers any time in the Wallpapers app.") }
                     }
                 }
 
@@ -1913,7 +2128,7 @@ ShellRoot {
                         anchors.fill: parent
                         spacing: 14
                         Title { icon: "shield-check"; text: i18n.tr("Your privacy") }
-                        Sub { text: i18n.tr("Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.") }
+                        Sub { text: i18n.tr("Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.") }
                         RowLayout {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -1927,14 +2142,14 @@ ShellRoot {
                                     Layout.fillWidth: true
                                     Layout.topMargin: 4
                                     label: i18n.tr("Weather on the bar"); icon: "cloud-sun"
-                                    hint: root.weather === "location" ? i18n.tr("Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.")
+                                    hint: root.weather === "location" ? i18n.tr("Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.")
                                     : root.weather === "city" ? i18n.tr("Only your city's name is sent, to Open-Meteo, for its forecast and where it is. Night light uses that, on this computer, to follow your sunset.")
                                     : root.weather === "off" ? i18n.tr("No weather. Night light warms the screen from 6 p.m. to 6 a.m. You can turn weather on later in Settings → Weather.")
                                     : i18n.tr("Your choice. You can change it later in Settings → Weather.")
                                     RowLayout {
                                         Layout.fillWidth: true
                                         spacing: 8
-                                        Chip { id: wLoc; icon: "map-pin"; text: i18n.tr("Find my city once"); on: root.weather === "location"; onPicked: { root.placeState = root.placeState === "failed" ? "" : root.placeState; root.weather = "location"; root.findPlace() } }
+                                        Chip { id: wLoc; icon: "map-pin"; text: i18n.tr("Find my city once"); on: root.weather === "location"; onPicked: { root.placeState = root.placeState === "failed" ? "" : root.placeState; root.weather = "location" } }
                                         Chip { icon: "buildings"; text: i18n.tr("Type a city"); on: root.weather === "city"; onPicked: { root.weather = "city"; cityField.focusIt() } }
                                         Chip { icon: "cloud-slash"; text: i18n.tr("No weather"); on: root.weather === "off"; onPicked: root.weather = "off" }
                                         Field {
@@ -1948,23 +2163,73 @@ ShellRoot {
                                         }
                                         Item { visible: root.weather !== "city"; Layout.fillWidth: true; implicitHeight: 46 }
                                     }
+                                    // Find my city once: nothing leaves this computer until the person
+                                    // presses the button, with who gets what right next to it
+                                    // (owner, 2026-12-02). Not pressed: no lookup, weather starts off.
+                                    ColumnLayout {
+                                        Layout.fillWidth: true
+                                        Layout.topMargin: 14
+                                        spacing: 10
+                                        visible: root.weather === "location"
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 12
+                                            Item {
+                                                visible: root.placeState !== "found"
+                                                implicitWidth: findNow.implicitWidth; implicitHeight: findNow.implicitHeight
+                                                // A soft glow that breathes until it's pressed
+                                                Rectangle {
+                                                    anchors.centerIn: parent
+                                                    width: parent.width + 14; height: parent.height + 14; radius: height / 2
+                                                    color: "transparent"; border.color: root.blue; border.width: 3
+                                                    visible: root.placeState === ""
+                                                    SequentialAnimation on opacity {
+                                                        running: root.page === 8 && root.placeState === ""; loops: Animation.Infinite
+                                                        NumberAnimation { from: 0.15; to: 0.6; duration: 1100; easing.type: Easing.InOutSine }
+                                                        NumberAnimation { from: 0.6; to: 0.15; duration: 1100; easing.type: Easing.InOutSine }
+                                                    }
+                                                }
+                                                Btn {
+                                                    id: findNow
+                                                    anchors.fill: parent
+                                                    icon: "map-pin"
+                                                    text: root.placeState === "looking" ? i18n.tr("Looking up your city…") : i18n.tr("Find my city now")
+                                                    enabled: root.placeState !== "looking"
+                                                    onPicked: { root.placeState = ""; root.findPlace() }
+                                                }
+                                            }
+                                            Icon { visible: root.placeState === "found"; name: "map-pin"; size: 18; color: root.blue }
+                                            Text {
+                                                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                                visible: root.placeState !== "looking"
+                                                text: root.placeState === "found" ? i18n.tr("Found: %1").arg(root.weatherPlace.name || (root.weatherPlace.lat + ", " + root.weatherPlace.lon))
+                                                    : i18n.tr("Not looked up yet. If you install now, the weather starts off.")
+                                                color: root.placeState === "found" ? root.cream : root.muted; font.family: root.font; font.pixelSize: 14
+                                            }
+                                            Item { visible: root.placeState === "looking"; Layout.fillWidth: true }
+                                            Chip {
+                                                visible: root.placeState === "found"
+                                                icon: "pencil-simple"; text: i18n.tr("Change")
+                                                onPicked: { root.weatherCity = root.weatherPlace.name.split(",")[0]; root.weather = "city"; cityField.focusIt() }
+                                            }
+                                        }
+                                        PrivacyNote { text: i18n.tr("Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.") }
+                                        Text {
+                                            Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                            text: i18n.tr("Don't want this? Choose Type a city or No weather.")
+                                            color: root.dim; font.family: root.font; font.pixelSize: 13
+                                        }
+                                    }
                                     RowLayout {
                                         Layout.fillWidth: true
                                         Layout.topMargin: 8
                                         spacing: 10
-                                        visible: (root.weather === "location" && root.placeState !== "") || (root.weather === "city" && root.placeState === "failed")
-                                        Icon { name: root.placeState === "failed" ? "warning" : "map-pin"; size: 18; color: root.placeState === "failed" ? root.warn : root.blue }
+                                        visible: root.weather === "city" && root.placeState === "failed"
+                                        Icon { name: "warning"; size: 18; color: root.warn }
                                         Text {
                                             Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                            text: root.placeState === "looking" ? i18n.tr("Looking up your city…")
-                                                : root.placeState === "found" ? i18n.tr("Found: %1").arg(root.weatherPlace.name || (root.weatherPlace.lat + ", " + root.weatherPlace.lon))
-                                                : i18n.tr("Your city couldn't be found (no internet, or the lookup failed). Type it instead.")
+                                            text: i18n.tr("Your city couldn't be found (no internet, or the lookup failed). Type it instead.")
                                             color: root.cream; font.family: root.font; font.pixelSize: 14
-                                        }
-                                        Chip {
-                                            visible: root.weather === "location" && root.placeState === "found"
-                                            icon: "pencil-simple"; text: i18n.tr("Change")
-                                            onPicked: { root.weatherCity = root.weatherPlace.name.split(",")[0]; root.weather = "city"; cityField.focusIt() }
                                         }
                                     }
                                 }
@@ -2022,6 +2287,7 @@ ShellRoot {
                                 Item { Layout.fillHeight: true }
                             }
                         }
+                        Later { text: i18n.tr("Change any of this later: Settings → Weather, or type ujust privacy in a terminal.") }
                     }
                 }
 
@@ -2068,16 +2334,16 @@ ShellRoot {
                                 onPicked: if (!wifiScan.running) { wifiScan.rescan = true; wifiScan.running = true }
                             }
                         }
+                        // A fixed height that scrolls (owner, 2026-12-02): one network or a
+                        // thousand, nothing on the screen moves when the list changes
                         Item {
                             visible: root.hasWifi
                             Layout.fillWidth: true
-                            Layout.fillHeight: true
-                            Layout.preferredHeight: wifiCol.implicitHeight // the password goes right below it
-                            Layout.maximumHeight: wifiCol.implicitHeight
+                            Layout.preferredHeight: 5 * 56 - 6        // five rows, then it scrolls
                             clip: true
                             Flickable {
                                 id: wifiFlick
-                                anchors.fill: parent
+                                anchors { fill: parent; rightMargin: wifiFlick.contentHeight > wifiFlick.height ? 14 : 0 }
                                 contentHeight: wifiCol.implicitHeight
                                 boundsBehavior: Flickable.StopAtBounds
                                 Column {
@@ -2104,6 +2370,11 @@ ShellRoot {
                                             }
                                             width: wifiCol.width
                                             height: 50; radius: 12
+                                            // Keep the focused network in view while tabbing
+                                            onActiveFocusChanged: if (activeFocus) {
+                                                if (y < wifiFlick.contentY) wifiFlick.contentY = y
+                                                else if (y + height > wifiFlick.contentY + wifiFlick.height) wifiFlick.contentY = y + height - wifiFlick.height
+                                            }
                                             color: picked || modelData.on ? Qt.rgba(0.31, 0.55, 0.96, 0.14) : (wra.containsMouse ? root.panel2 : root.panel)
                                             border.color: activeFocus ? root.cream : (picked || modelData.on ? root.blue : root.line)
                                             border.width: activeFocus ? 2 : 1
@@ -2135,6 +2406,7 @@ ShellRoot {
                                     }
                                 }
                             }
+                            ScrollTrack { flick: wifiFlick }
                         }
                         // The password for the picked network
                         RowLayout {
@@ -2163,6 +2435,7 @@ ShellRoot {
                             color: root.warn; font.family: root.font; font.pixelSize: 14
                         }
                         Item { Layout.fillHeight: true }
+                        Later { text: i18n.tr("Join or change networks later in Settings, or from the bar.") }
                     }
                 }
 
@@ -2421,6 +2694,7 @@ ShellRoot {
                                 height: browserFlick.visibleArea.heightRatio * browserFlick.height
                             }
                         }
+                        Later { text: i18n.tr("Add or remove browsers later in Bazaar, the app store.") }
                     }
                 }
 
@@ -2486,6 +2760,7 @@ ShellRoot {
                             color: root.dim; font.family: root.font; font.pixelSize: 11
                         }
                         Item { Layout.fillHeight: true }
+                        Later { text: i18n.tr("Add or remove apps later in Bazaar, the app store.") }
                     }
                 }
 
@@ -2678,25 +2953,19 @@ ShellRoot {
             anchors { bottom: parent.bottom; left: parent.left; right: parent.right; margins: 36 }
             spacing: 12
             LayoutMirroring.enabled: i18n.rtl; LayoutMirroring.childrenInherit: true
-            // The language, in its own words; the list opens above it
-            Btn {
-                id: langBtn
-                visible: root.page === 0
-                text: root.langName(root.langNow)
-                icon: "globe"
-                iconAfter: root.langOpen ? "caret-down" : "caret-up"
-                ghost: true
-                onPicked: { root.kbOpen = false; root.langOpen = !root.langOpen }
-            }
             Btn {
                 visible: root.page === 0
                 text: i18n.tr("Try Oni Blue first")
                 icon: "play-circle"
                 ghost: true
                 // The live session starts without DMS (lighter). Start it and the
-                // start-up screen, then step aside once that screen is up.
+                // start-up screen, then step aside once that screen is up. The welcome
+                // guide opens once DMS answers (its own unit never runs live); `launch`
+                // gives it a unit of its own, so it outlives this installer.
                 onPicked: {
                     Quickshell.execDetached(["systemctl", "--user", "start", "oni-startup-screen.service", "dms.service"])
+                    Quickshell.execDetached(["/usr/libexec/oni-blue/launch", "sh", "-c",
+                        "for i in $(seq 40); do dms ipc call settings get touchpadNaturalScroll >/dev/null 2>&1 && break; sleep 1; done; exec /usr/libexec/oni-blue/welcome"])
                     tryQuit.start()
                 }
             }
@@ -2923,14 +3192,21 @@ ShellRoot {
             z: 20
             LayoutMirroring.enabled: i18n.rtl; LayoutMirroring.childrenInherit: true
             readonly property int cols: win.width < 700 ? 2 : 3
+            property real atX: 0
+            property real atY: 0
             function close() { root.langOpen = false; langBtn.forceActiveFocus() }
             width: langGrid.width + 24; height: langGrid.height + 24
-            // Above the button, which is the footer's first (mirrored: right) item
-            anchors { left: footer.left; bottom: footer.top; bottomMargin: 10 }
+            // Centered under the language button (above it when there's no room), like the keyboard list
+            x: Math.max(12, Math.min(parent.width - width - 12, atX - width / 2)); y: atY
             radius: 14
             color: root.panel
             border.color: root.blue; border.width: 2
-            onVisibleChanged: if (visible) Qt.callLater(() => { const i = root.langs.findIndex(x => x.c === root.langNow); if (langRep.itemAt(i)) langRep.itemAt(i).forceActiveFocus() })
+            onVisibleChanged: if (visible) {
+                const b = langBtn.mapToItem(parent, langBtn.width / 2, 0)
+                atX = b.x
+                atY = b.y + langBtn.height + 10 + height > parent.height - 12 ? Math.max(12, b.y - height - 10) : b.y + langBtn.height + 10
+                Qt.callLater(() => { const i = root.langs.findIndex(x => x.c === root.langNow); if (langRep.itemAt(i)) langRep.itemAt(i).forceActiveFocus() })
+            }
             MouseArea { anchors.fill: parent }   // clicks inside don't close it
             Grid {
                 id: langGrid
@@ -3221,6 +3497,282 @@ ShellRoot {
             spacing: 10
             PrivacyTag { Layout.alignment: Qt.AlignTop }
             Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: pn.text; color: root.cream; font.family: root.font; font.pixelSize: 12 }
+        }
+    }
+    // A round account picture (an avatar id), or the initials when there's none
+    component Face: Item {
+        id: face
+        property int size: 48
+        property string pic: ""
+        property string who: ""
+        implicitWidth: size; implicitHeight: size
+        width: size; height: size
+        Rectangle {
+            anchors.fill: parent; radius: width / 2
+            visible: face.pic === ""
+            gradient: Gradient {
+                GradientStop { position: 0; color: root.blue }
+                GradientStop { position: 1; color: "#2B5FD0" }
+            }
+            Text { anchors.centerIn: parent; text: root.initials(face.who); color: root.cream; font.family: root.font; font.pixelSize: Math.round(parent.width * 0.37); font.weight: Font.Bold }
+        }
+        // A Canvas, not a ClippingRectangle: that needs shaders, and a computer on software
+        // drawing (safe graphics) shows nothing then
+        Canvas {
+            id: cv
+            anchors.fill: parent
+            visible: face.pic !== ""
+            readonly property string src: root.avatarUrl(face.pic)
+            onSrcChanged: if (src) { if (isImageLoaded(src)) requestPaint(); else loadImage(src) }
+            onImageLoaded: requestPaint()
+            onPaint: {
+                const c = getContext("2d")
+                c.reset()
+                if (!src || !isImageLoaded(src)) return
+                c.beginPath(); c.arc(width / 2, height / 2, width / 2, 0, 2 * Math.PI); c.closePath(); c.clip()
+                c.drawImage(src, 0, 0, width, height)
+            }
+        }
+    }
+    // A scroll bar beside a Flickable (or a list or grid): a track, and a thumb to drag
+    component ScrollTrack: Rectangle {
+        id: st
+        required property Flickable flick
+        visible: flick.contentHeight > flick.height
+        anchors { right: parent.right; top: parent.top; bottom: parent.bottom }
+        width: 6; radius: 3
+        color: root.panel
+        Rectangle {
+            width: parent.width; radius: 3
+            color: thumb.pressed || thumb.containsMouse ? root.blue : root.line
+            y: st.flick.visibleArea.yPosition * parent.height
+            height: Math.max(24, st.flick.visibleArea.heightRatio * parent.height)
+            MouseArea {
+                id: thumb
+                anchors { fill: parent; margins: -4 }
+                hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                property real startY: 0
+                property real startC: 0
+                onPressed: m => { startY = mapToItem(null, 0, m.y).y; startC = st.flick.contentY }
+                onPositionChanged: m => {
+                    if (!pressed) return
+                    const d = mapToItem(null, 0, m.y).y - startY
+                    const max = st.flick.contentHeight - st.flick.height
+                    st.flick.contentY = Math.max(0, Math.min(max, startC + d * st.flick.contentHeight / st.flick.height))
+                }
+            }
+        }
+    }
+    // One short line under a page's choices, the same look on every page (owner,
+    // 2026-12-02): where they can be changed later, or (final) what stays after the install
+    component Later: RowLayout {
+        id: lt
+        property string text: ""
+        property bool final: false
+        Layout.fillWidth: true
+        spacing: 10
+        Icon { name: lt.final ? "lock-simple" : "sliders-horizontal"; size: 18; color: lt.final ? root.warn : root.blue; Layout.alignment: Qt.AlignTop }
+        Text {
+            Layout.fillWidth: true; wrapMode: Text.WordWrap
+            text: lt.text
+            color: lt.final ? root.cream : root.muted; font.family: root.font; font.pixelSize: 14
+        }
+    }
+    // A compact switch row inside a group: icon, title (with the picks that turn it on, as
+    // tags), one line and a switch. The whole row is clickable.
+    component OptRow: Item {
+        id: orow
+        property string title: ""
+        property string icon: ""
+        property string text: ""
+        property var tags: []             // fromChoices ids that start it on
+        property bool on: false
+        signal picked()
+        Layout.fillWidth: true
+        implicitHeight: orl.implicitHeight + 16
+        opacity: enabled ? 1 : 0.55
+        Behavior on opacity { NumberAnimation { duration: 160 } }
+        MouseArea { anchors.fill: parent; enabled: orow.enabled; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: orow.picked() }
+        RowLayout {
+            id: orl
+            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter }
+            spacing: 12
+            Icon { name: orow.icon; size: 22; color: orow.on ? root.blue : root.muted; Layout.alignment: Qt.AlignTop; Layout.topMargin: 1 }
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 2
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Label { text: orow.title; font.pixelSize: 14 }
+                    Repeater {
+                        model: orow.tags
+                        Rectangle {
+                            required property string modelData
+                            readonly property bool now: root.comingFrom === modelData
+                            width: tagT.implicitWidth + 12; height: 18; radius: 9
+                            y: 1
+                            color: now ? root.blue : "transparent"
+                            border.color: now ? root.blue : root.line
+                            Behavior on color { ColorAnimation { duration: 140 } }
+                            Text {
+                                id: tagT; anchors.centerIn: parent
+                                text: root.fromChoices.find(c => c.id === parent.modelData).t
+                                color: parent.now ? root.night : root.muted; font.family: root.font; font.pixelSize: 10; font.weight: Font.DemiBold
+                            }
+                        }
+                    }
+                }
+                Text { Layout.fillWidth: true; text: orow.text; wrapMode: Text.WordWrap; color: root.muted; font.family: root.font; font.pixelSize: 12 }
+            }
+            Toggle { on: orow.on; enabled: orow.enabled; activeFocusOnTab: orow.enabled; onPicked: if (orow.enabled) orow.picked() }
+        }
+    }
+    // What happens when the computer is turned on, for the picked unlock (root.unlockMode):
+    // the start-up screen, then the login screen, then the desktop. It must say what
+    // really happens (oni-pin, oni-install; docs/MAINTAINING.md -> PIN and TPM): the
+    // password at start-up opens the PIN for the login screen at once; with the TPM no
+    // password is typed at start-up, so the login screen asks for it once first.
+    component UnlockFlow: Rectangle {
+        id: uf
+        readonly property string m: root.unlockMode
+        implicitHeight: ufc.implicitHeight + 40
+        radius: 20
+        color: root.panel
+        border.color: root.line
+        ColumnLayout {
+            id: ufc
+            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 20 }
+            spacing: 0
+            Cap { text: i18n.tr("When you turn it on"); color: root.blue; Layout.bottomMargin: 14 }
+            FlowStep { icon: "power"; title: i18n.tr("The computer starts") }
+            FlowStep {
+                title: i18n.tr("Start-up screen")
+                skipped: uf.m === "none"
+                screen: uf.m === "none" ? "" : uf.m === "tpm" ? "pin" : "password"
+                text: uf.m === "none" ? i18n.tr("Nothing to type: the disk isn't locked.")
+                    : uf.m === "tpm" ? i18n.tr("Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.")
+                    : i18n.tr("Your password unlocks the disk. You choose it on the Account step.")
+            }
+            FlowStep {
+                title: i18n.tr("Login screen")
+                account: true
+                screen: uf.m === "pin" ? "pin" : "password"
+                text: uf.m === "pin" ? i18n.tr("Your PIN logs you in and unlocks the screen. The password at start-up already counts.")
+                    : uf.m === "tpm" ? i18n.tr("Your password once after each start, then your PIN.")
+                    : i18n.tr("Your password logs you in.")
+            }
+            FlowStep { icon: "desktop"; title: i18n.tr("Your desktop"); last: true }
+            Text {
+                Layout.fillWidth: true; Layout.topMargin: 12
+                visible: root.usesPin
+                wrapMode: Text.WordWrap
+                text: i18n.tr("The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.")
+                color: root.dim; font.family: root.font; font.pixelSize: 11
+            }
+        }
+    }
+    // One step of UnlockFlow: a dot on the rail, its name, a tiny screen with the field
+    // you type into (password: long, PIN: short), and a line on what it does
+    component FlowStep: RowLayout {
+        id: fs
+        property string icon: ""
+        property string title: ""
+        property string text: ""
+        property string screen: ""       // "", "password" or "pin"
+        property bool account: false     // the login screen: your picture above the field
+        property bool skipped: false
+        property bool last: false
+        Layout.fillWidth: true
+        spacing: 12
+        Item {
+            Layout.preferredWidth: 26
+            Layout.fillHeight: true
+            Rectangle {                  // the rail down to the next step
+                visible: !fs.last
+                x: 12; y: 28; width: 2; height: parent.height - 30; radius: 1
+                color: root.line
+            }
+            Rectangle {
+                width: 26; height: 26; radius: 13
+                color: fs.skipped ? "transparent" : Qt.rgba(0.31, 0.55, 0.96, 0.16)
+                border.color: fs.skipped ? root.line : Qt.rgba(0.31, 0.55, 0.96, 0.6)
+                Behavior on color { ColorAnimation { duration: 220 } }
+                Icon {
+                    anchors.centerIn: parent; size: 15
+                    name: fs.icon !== "" ? fs.icon : fs.account ? "user" : "lock-key"
+                    color: fs.skipped ? root.dim : root.blue
+                }
+            }
+        }
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.bottomMargin: fs.last ? 0 : 12
+            spacing: 6
+            Text {
+                text: fs.title; Layout.topMargin: 4
+                color: fs.skipped ? root.dim : root.cream; font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold
+                Behavior on color { ColorAnimation { duration: 220 } }
+            }
+            // The tiny screen: it folds away when there's nothing to type
+            Rectangle {
+                id: shot
+                readonly property bool pin: fs.screen === "pin"
+                Layout.fillWidth: true
+                Layout.preferredHeight: fs.screen !== "" ? 58 : 0
+                opacity: fs.screen !== "" ? 1 : 0
+                Behavior on Layout.preferredHeight { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
+                Behavior on opacity { NumberAnimation { duration: 220 } }
+                visible: Layout.preferredHeight > 0.5
+                clip: true
+                radius: 10
+                color: "#070B16"; border.color: root.line
+                RowLayout {
+                    anchors.centerIn: parent
+                    spacing: 10
+                    Rectangle {
+                        width: 26; height: 26; radius: 13
+                        color: fs.account ? root.blue : "transparent"
+                        border.color: fs.account ? root.blue : root.line
+                        Text { visible: fs.account && root.fullName.trim() !== ""; anchors.centerIn: parent; text: root.initials(root.fullName); color: root.cream; font.family: root.font; font.pixelSize: 10; font.weight: Font.Bold }
+                        Icon { visible: !fs.account || root.fullName.trim() === ""; anchors.centerIn: parent; name: fs.account ? "user" : "lock-key"; size: 15; color: fs.account ? root.cream : root.muted }
+                    }
+                    ColumnLayout {
+                        spacing: 3
+                        Text {
+                            text: shot.pin ? i18n.tr("PIN") : i18n.tr("Password")
+                            color: shot.pin ? root.blue : root.muted
+                            font.family: root.font; font.pixelSize: 9; font.weight: Font.Bold; font.letterSpacing: 1; font.capitalization: Font.AllUppercase
+                        }
+                        // The field: ten dots for a password, four for a PIN; they fade as it changes
+                        Rectangle {
+                            width: 132; height: 20; radius: 10
+                            color: root.night; border.color: shot.pin ? Qt.rgba(0.31, 0.55, 0.96, 0.7) : root.line
+                            Behavior on border.color { ColorAnimation { duration: 220 } }
+                            Row {
+                                anchors { left: parent.left; leftMargin: 9; verticalCenter: parent.verticalCenter }
+                                spacing: 4
+                                Repeater {
+                                    model: 10
+                                    Rectangle {
+                                        required property int index
+                                        width: 5; height: 5; radius: 2.5
+                                        color: root.cream
+                                        opacity: index < (shot.pin ? 4 : 10) ? 0.9 : 0
+                                        Behavior on opacity { NumberAnimation { duration: 200 + 30 * index } }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Text {
+                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                visible: fs.text !== ""
+                text: fs.text
+                color: root.muted; font.family: root.font; font.pixelSize: 12
+            }
         }
     }
     // One thing this PC could share: what it is, what it sends, and a switch (off at first).

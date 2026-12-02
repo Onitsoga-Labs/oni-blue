@@ -28,7 +28,7 @@ says how). Web-app icons are lettered tiles here; the real ones are the sites' i
 | ![Web apps](launcher/launcher-webapps.png) **Web apps:** grouped by browser profile, with profile chips. | ![Current theme](launcher/launcher-grid-current.png) **Same launcher, another DMS theme:** colors come from DMS, nothing is hard-coded. |
 
 ![Settings](launcher/launcher-settings.png)
-**Settings** (DMS Settings → Plugins → Launcher): one switch hands the keys back to DMS.
+**Settings** (DMS Settings → Plugins → Oni Launcher): one switch hands the keys back to DMS.
 Each part has its own switch, trigger and "In All". Web search is off by default and
 wears the PRIVACY tag.
 
@@ -189,7 +189,7 @@ New = DMS doesn't have it. Drop = stays DMS's.
 
 ## Settings
 
-DMS Settings → Plugins → Launcher. Where DMS already has a key, the page edits DMS's
+DMS Settings → Plugins → Oni Launcher. Where DMS already has a key, the page edits DMS's
 key (memory: settings through DMS), so both launchers agree.
 
 - **Top switch: "Open with Super, Super+Space and the dock".** Off = our IPC target
@@ -304,7 +304,7 @@ From the owner's VM test on 2026-11-30.
   **More ▾** chip with a short list. When the active chip is in that list, More shows
   its name. The mouse wheel over the row steps to the next or previous chip. Ctrl+Tab and
   Ctrl+1–9 keep working, in the shown order.
-- **Pick your chips.** DMS Settings → Plugins → Launcher lists every chip with a switch
+- **Pick your chips.** DMS Settings → Plugins → Oni Launcher lists every chip with a switch
   and up and down arrows. "All" always stays first. Saved by key, so a language change
   keeps the order.
 - **Icons.** Phosphor duotone icons in soft circles, like the installer, on the chips,

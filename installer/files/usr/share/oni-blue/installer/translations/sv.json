@@ -422,35 +422,17 @@
   "Dark": {
     "Dark": "Mörkt"
   },
-  "Easy on the eyes, day and night": {
-    "Easy on the eyes, day and night": "Skonsamt för ögonen, dag och natt"
-  },
   "Light": {
     "Light": "Ljust"
   },
-  "Bright and clear, like paper": {
-    "Bright and clear, like paper": "Ljust och klart, som papper"
-  },
   "Where are you coming from?": {
     "Where are you coming from?": "Var kommer du ifrån?"
-  },
-  "Natural scrolling": {
-    "Natural scrolling": "Naturlig rullning"
-  },
-  "On the touchpad, the page moves with your fingers, like on a phone.": {
-    "On the touchpad, the page moves with your fingers, like on a phone.": "På pekplattan följer sidan med fingrarna, som på en telefon."
-  },
-  "The mouse wheel too, as on a Mac.": {
-    "The mouse wheel too, as on a Mac.": "Mushjulet också, som på en Mac."
   },
   "Use ⌘ in apps, like a Mac": {
     "Use ⌘ in apps, like a Mac": "Använd ⌘ i appar, som på en Mac"
   },
   "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": {
     "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": "⌘C, ⌘V, ⌘Z och resten går till appen. På ett PC-tangentbord är ⌘ tangenten med Windows-logotypen."
-  },
-  "Nothing here is final. Change any of it later in the Presets app, in a click.": {
-    "Nothing here is final. Change any of it later in the Presets app, in a click.": "Inget här är slutgiltigt. Ändra vad som helst senare i appen Förinställningar, med ett klick."
   },
   "Pick extra wallpapers": {
     "Pick extra wallpapers": "Välj extra bakgrundsbilder"
@@ -475,9 +457,6 @@
   },
   "Your privacy": {
     "Your privacy": "Din integritet"
-  },
-  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": {
-    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": "Välj hur vädret hittar dig. Allt som delar data är avstängt tills du slår på det. Allt i installationen som rör din integritet finns här. Ändra dig när du vill: skriv ujust privacy i en terminal."
   },
   "Weather on the bar": {
     "Weather on the bar": "Väder i panelen"
@@ -989,9 +968,6 @@
   "Find my city once": {
     "Find my city once": "Hitta min stad en gång"
   },
-  "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
-    "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "Installationen frågar BeaconDB en gång var den här datorn är, utifrån wifi-nätverk i närheten eller din internetadress, och OpenStreetMap om stadens namn. Sedan följer inget dig: vädret och nattljuset stannar på den här staden, och bara dess namn och plats går till Open-Meteo för prognosen. För att följa dig när du reser: ujust location on."
-  },
   "Looking up your city…": {
     "Looking up your city…": "Söker efter din stad…"
   },
@@ -1010,29 +986,11 @@
   "Password at start-up": {
     "Password at start-up": "Lösenord vid start"
   },
-  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
-    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "Rekommenderas. Skriv ditt lösenord varje gång datorn startar, så en borttappad bärbar dator håller dina filer privata."
-  },
-  "Password at start-up, then a PIN": {
-    "Password at start-up, then a PIN": "Lösenord vid start, sedan en PIN-kod"
-  },
-  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
-    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "Som på en telefon: efter ditt lösenord loggar en kort PIN-kod in dig och låser upp skärmen i 72 timmar."
-  },
   "PIN at start-up": {
     "PIN at start-up": "PIN-kod vid start"
   },
   "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
     "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "Den här datorns säkerhetschip (TPM) låser upp disken när du skriver en kort PIN-kod. Ditt lösenord fungerar också."
-  },
-  "Your PIN": {
-    "Your PIN": "Din PIN-kod"
-  },
-  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
-    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "4 till 12 siffror. Du skriver den vid varje start, och den loggar också in dig."
-  },
-  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
-    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "4 till 12 siffror. Skriv ditt lösenord en gång efter en omstart; sedan fungerar PIN-koden i 72 timmar."
   },
   "Digits only": {
     "Digits only": "Endast siffror"
@@ -1066,5 +1024,347 @@
   },
   "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
     "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "Oni Blues logotyp och systeminfo när du öppnar en terminal. Stäng av när du vill: ujust fastfetch off"
+  },
+  "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": {
+    "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": "4 till 12 siffror. Den loggar in dig och låser upp skärmen. Startlösenordet väljer du i steget Konto."
+  },
+  "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": {
+    "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": "4 till 12 siffror. Den låser upp disken vid start, och inloggnings- och låsskärmen."
+  },
+  "Add more wallpapers any time in the Wallpapers app.": {
+    "Add more wallpapers any time in the Wallpapers app.": "Lägg till fler bakgrundsbilder när du vill i appen Bakgrundsbilder."
+  },
+  "Add or remove apps later in Bazaar, the app store.": {
+    "Add or remove apps later in Bazaar, the app store.": "Lägg till eller ta bort appar senare i Bazaar, appbutiken."
+  },
+  "Add or remove browsers later in Bazaar, the app store.": {
+    "Add or remove browsers later in Bazaar, the app store.": "Lägg till eller ta bort webbläsare senare i Bazaar, appbutiken."
+  },
+  "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
+    "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Ändra något av detta senare: Inställningar → Väder, eller skriv ujust privacy i en terminal."
+  },
+  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": {
+    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": "Välj hur vädret hittar dig. Allt som delar data förblir av tills du slår på det. Allt i installationen som rör din integritet listas här."
+  },
+  "Comes with your pick": {
+    "Comes with your pick": "Följer med ditt val"
+  },
+  "Don't want this? Choose Type a city or No weather.": {
+    "Don't want this? Choose Type a city or No weather.": "Vill du inte det? Välj ”Skriv en stad” eller ”Inget väder”."
+  },
+  "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": {
+    "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": "Kryptering kan inte slås på eller av efter installationen. Lösenord och PIN-kod kan du ändra när som helst."
+  },
+  "Find my city now": {
+    "Find my city now": "Hitta min stad nu"
+  },
+  "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": {
+    "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": "”Hitta min stad nu” skickar Wi-Fi-nätverk i närheten och din internetadress till BeaconDB, och den ungefärliga platsen till OpenStreetMap för stadens namn. En gång, och inget skickas innan du trycker."
+  },
+  "Join or change networks later in Settings, or from the bar.": {
+    "Join or change networks later in Settings, or from the bar.": "Anslut eller byt nätverk senare i Inställningar eller från panelen."
+  },
+  "Like on a phone. Windows, Mac and GNOME laptops do it too.": {
+    "Like on a phone. Windows, Mac and GNOME laptops do it too.": "Som på en telefon. Bärbara datorer med Windows, Mac och GNOME gör likadant."
+  },
+  "Mouse wheel: reversed, like a Mac": {
+    "Mouse wheel: reversed, like a Mac": "Mushjul: omvänt, som på en Mac"
+  },
+  "Not looked up yet. If you install now, the weather starts off.": {
+    "Not looked up yet. If you install now, the weather starts off.": "Inte sökt än. Om du installerar nu startar vädret avslaget."
+  },
+  "Nothing here is final. Change it later in the Presets app or in Settings.": {
+    "Nothing here is final. Change it later in the Presets app or in Settings.": "Inget här är slutgiltigt. Ändra det senare i appen Förinställningar eller i Inställningar."
+  },
+  "Nothing to type: the disk isn't locked.": {
+    "Nothing to type: the disk isn't locked.": "Inget att skriva: disken är inte låst."
+  },
+  "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
+    "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "När den väl är hittad följer inget dig: vädret och nattljuset stannar på den här staden, och bara dess namn och plats går till Open-Meteo för prognosen. För att följa dig på resor: ujust location on."
+  },
+  "Only with the Mac keys: pick Mac above.": {
+    "Only with the Mac keys: pick Mac above.": "Bara med Mac-tangenterna: välj Mac ovan."
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "Password at start-up, PIN at the login screen": {
+    "Password at start-up, PIN at the login screen": "Lösenord vid start, PIN-kod på inloggningsskärmen"
+  },
+  "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": {
+    "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": "Rekommenderas. Som en telefon: ditt lösenord när datorn startar, sedan loggar en kort PIN-kod in dig."
+  },
+  "Start-up screen": {
+    "Start-up screen": "Startskärm"
+  },
+  "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": {
+    "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": "PIN-koden fungerar i 72 timmar efter lösenordet och ber sedan om lösenordet en gång till. Ditt lösenord fungerar också alltid."
+  },
+  "The computer starts": {
+    "The computer starts": "Datorn startar"
+  },
+  "The page moves the way the wheel turns. Windows and GNOME leave it off.": {
+    "The page moves the way the wheel turns. Windows and GNOME leave it off.": "Sidan rör sig åt det håll hjulet snurrar. Windows och GNOME har det avslaget."
+  },
+  "This computer": {
+    "This computer": "Den här datorn"
+  },
+  "Touchpad: the page moves with your fingers": {
+    "Touchpad: the page moves with your fingers": "Styrplatta: sidan följer dina fingrar"
+  },
+  "When you turn it on": {
+    "When you turn it on": "När du slår på den"
+  },
+  "You can change the language and keyboard later in Settings.": {
+    "You can change the language and keyboard later in Settings.": "Du kan ändra språk och tangentbord senare i Inställningar."
+  },
+  "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
+    "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "Din PIN-kod och datorns säkerhetschip låser upp disken. Allra första starten ber om ditt lösenord en gång."
+  },
+  "Your PIN for the login screen": {
+    "Your PIN for the login screen": "Din PIN-kod för inloggningsskärmen"
+  },
+  "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": {
+    "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": "Din PIN-kod loggar in dig och låser upp skärmen. Lösenordet vid start räknas redan."
+  },
+  "Your PIN, for start-up and the login screen": {
+    "Your PIN, for start-up and the login screen": "Din PIN-kod, för start och inloggningsskärmen"
+  },
+  "Your desktop": {
+    "Your desktop": "Ditt skrivbord"
+  },
+  "Your password at start-up and at the login screen. A lost laptop keeps your files private.": {
+    "Your password at start-up and at the login screen. A lost laptop keeps your files private.": "Ditt lösenord vid start och på inloggningsskärmen. En borttappad dator håller dina filer privata."
+  },
+  "Your password logs you in.": {
+    "Your password logs you in.": "Ditt lösenord loggar in dig."
+  },
+  "Your password once after each start, then your PIN.": {
+    "Your password once after each start, then your PIN.": "Ditt lösenord en gång efter varje start, sedan PIN-koden."
+  },
+  "Your password unlocks the disk. You choose it on the Account step.": {
+    "Your password unlocks the disk. You choose it on the Account step.": "Ditt lösenord låser upp disken. Du väljer det i steget Konto."
+  },
+  "Your username can't be changed after the install. The rest can, any time.": {
+    "Your username can't be changed after the install. The rest can, any time.": "Ditt användarnamn kan inte ändras efter installationen. Resten kan, när som helst."
+  },
+  "Your picture": {
+    "Your picture": "Din bild"
+  },
+  "Grinning oni": {
+    "Grinning oni": "Flinande oni"
+  },
+  "Hooded hacker": {
+    "Hooded hacker": "Hackare med huva"
+  },
+  "Happy wisp": {
+    "Happy wisp": "Glad Wisp"
+  },
+  "Cyber oni": {
+    "Cyber oni": "Cyberoni"
+  },
+  "Smiling axolotl": {
+    "Smiling axolotl": "Leende axolotl"
+  },
+  "Synthwave sun": {
+    "Synthwave sun": "Synthwave-sol"
+  },
+  "Tiny astronaut": {
+    "Tiny astronaut": "Liten astronaut"
+  },
+  "Onigiri smile": {
+    "Onigiri smile": "Leende onigiri"
+  },
+  "Katana oni": {
+    "Katana oni": "Oni med katana"
+  },
+  "Two-tailed cat": {
+    "Two-tailed cat": "Katt med två svansar"
+  },
+  "Shell prompt": {
+    "Shell prompt": "Skalprompt"
+  },
+  "Happy fox": {
+    "Happy fox": "Glad räv"
+  },
+  "Glitch portrait": {
+    "Glitch portrait": "Glitchporträtt"
+  },
+  "Starry-eyed oni": {
+    "Starry-eyed oni": "Oni med stjärnögon"
+  },
+  "Lone wolf": {
+    "Lone wolf": "Ensam varg"
+  },
+  "Umbrella spirit": {
+    "Umbrella spirit": "Paraplyande"
+  },
+  "Boba buddy": {
+    "Boba buddy": "Bobakompis"
+  },
+  "Debug duck": {
+    "Debug duck": "Felsökningsanka"
+  },
+  "Moon bunny": {
+    "Moon bunny": "Månkanin"
+  },
+  "Hoodie oni": {
+    "Hoodie oni": "Oni i huvtröja"
+  },
+  "Retro computer": {
+    "Retro computer": "Retrodator"
+  },
+  "Pixel oni": {
+    "Pixel oni": "Pixeloni"
+  },
+  "Jade wisp": {
+    "Jade wisp": "Jade-Wisp"
+  },
+  "Circuit fox": {
+    "Circuit fox": "Kretsräv"
+  },
+  "Grinning frog": {
+    "Grinning frog": "Flinande groda"
+  },
+  "Skater wisp": {
+    "Skater wisp": "Skejtar-Wisp"
+  },
+  "Ringed planet": {
+    "Ringed planet": "Planet med ringar"
+  },
+  "Visor astronaut": {
+    "Visor astronaut": "Astronaut med visir"
+  },
+  "One-eyed blob": {
+    "One-eyed blob": "Enögd klump"
+  },
+  "DJ oni": {
+    "DJ oni": "DJ-oni"
+  },
+  "Mixtape": {
+    "Mixtape": "Blandband"
+  },
+  "Server golem": {
+    "Server golem": "Servergolem"
+  },
+  "Cool oni": {
+    "Cool oni": "Cool oni"
+  },
+  "Vinyl spin": {
+    "Vinyl spin": "Snurrande vinyl"
+  },
+  "Dango trio": {
+    "Dango trio": "Dangotrio"
+  },
+  "Night moth": {
+    "Night moth": "Nattfjäril"
+  },
+  "Night owl": {
+    "Night owl": "Nattuggla"
+  },
+  "Punk oni": {
+    "Punk oni": "Punkoni"
+  },
+  "Star buddy": {
+    "Star buddy": "Stjärnkompis"
+  },
+  "Cog daemon": {
+    "Cog daemon": "Kugghjulsdemon"
+  },
+  "Leaf tanuki": {
+    "Leaf tanuki": "Tanuki med löv"
+  },
+  "Code-rain mask": {
+    "Code-rain mask": "Kodregnsmask"
+  },
+  "Ghost-light lantern": {
+    "Ghost-light lantern": "Irrblosslykta"
+  },
+  "Keycap attitude": {
+    "Keycap attitude": "Tangent med attityd"
+  },
+  "Winking oni": {
+    "Winking oni": "Blinkande oni"
+  },
+  "Night city": {
+    "Night city": "Nattstad"
+  },
+  "Toasty wisp": {
+    "Toasty wisp": "Varm Wisp"
+  },
+  "Coffee and code": {
+    "Coffee and code": "Kaffe och kod"
+  },
+  "Mushroom pal": {
+    "Mushroom pal": "Svampkompis"
+  },
+  "Pixel skull": {
+    "Pixel skull": "Pixeldödskalle"
+  },
+  "Little rocket": {
+    "Little rocket": "Liten raket"
+  },
+  "Steamed bun": {
+    "Steamed bun": "Ångad bulle"
+  },
+  "Boo ghost": {
+    "Boo ghost": "Bu-spöke"
+  },
+  "Floppy friend": {
+    "Floppy friend": "Diskettkompis"
+  },
+  "Spouting whale": {
+    "Spouting whale": "Sprutande val"
+  },
+  "Sleepy oni": {
+    "Sleepy oni": "Sömnig oni"
+  },
+  "Salmon sushi": {
+    "Salmon sushi": "Laxsushi"
+  },
+  "Wisp twins": {
+    "Wisp twins": "Wisp-tvillingar"
+  },
+  "Oni in a UFO": {
+    "Oni in a UFO": "Oni i ett ufo"
+  },
+  "Little kappa": {
+    "Little kappa": "Liten kappa"
+  },
+  "Game pad": {
+    "Game pad": "Handkontroll"
+  },
+  "Potted cactus": {
+    "Potted cactus": "Kaktus i kruka"
+  },
+  "Sleepy moon": {
+    "Sleepy moon": "Sömnig måne"
+  },
+  "Shy oni": {
+    "Shy oni": "Blyg oni"
+  },
+  "Ramen bowl": {
+    "Ramen bowl": "Ramenskål"
+  },
+  "Happy teapot": {
+    "Happy teapot": "Glad tekanna"
+  },
+  "Shy wisp": {
+    "Shy wisp": "Blyg Wisp"
+  },
+  "Grumpy oni": {
+    "Grumpy oni": "Grinig oni"
+  },
+  "Blue waves": {
+    "Blue waves": "Blå vågor"
+  },
+  "Bloom": {
+    "Bloom": "Blomning"
+  },
+  "Orbit rings": {
+    "Orbit rings": "Omloppsringar"
+  },
+  "Bauhaus shapes": {
+    "Bauhaus shapes": "Bauhausformer"
   }
 }

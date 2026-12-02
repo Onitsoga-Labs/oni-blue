@@ -224,7 +224,7 @@ Item {
             }
         }
 
-        // The launcher's settings: DMS Settings → Plugins → Launcher (ONI-174)
+        // The launcher's settings: DMS Settings → Plugins → Oni Launcher (ONI-174)
         Rectangle {
             id: gear
             anchors.right: parent.right

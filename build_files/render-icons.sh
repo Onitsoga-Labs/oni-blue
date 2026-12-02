@@ -75,6 +75,11 @@ png oni-blue-mark-on-dark.svg 512 /usr/share/oni-blue/fastfetch/logo.png
 chafa --format symbols --symbols block+border+space -c 256 --size 28x14 --bg 000000 \
       "$O/usr/share/oni-blue/fastfetch/logo.png" > "$O/usr/share/oni-blue/fastfetch/logo.txt"
 
+# Account avatars (branding/avatars, copied to /avatars next to /logo): 512 px PNGs
+# for the installer and first login to offer, plus their ordered list
+for f in "$L"/../avatars/*.svg; do png "../avatars/$(basename "$f")" 512 "/usr/share/oni-blue/avatars/$(basename "$f" .svg).png"; done
+install -D -m 0644 "$L/../avatars/avatars.json" "$O/usr/share/oni-blue/avatars/avatars.json"
+
 # The logo files themselves, for anything else that wants them
 for f in "$L"/oni-blue-*.svg; do svg "$(basename "$f")" "/usr/share/oni-blue/branding/$(basename "$f")"; done
 find "$O" -type f | wc -l

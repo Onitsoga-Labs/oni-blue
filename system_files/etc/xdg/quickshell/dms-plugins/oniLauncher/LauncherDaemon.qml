@@ -18,7 +18,7 @@ PluginComponent {
     readonly property string pid: "oniLauncher"
     readonly property string picker: "/usr/libexec/oni-blue/browser-picker"
 
-    // ── Settings (DMS Settings → Plugins → Launcher) ──
+    // ── Settings (DMS Settings → Plugins → Oni Launcher) ──
     function str(v, d) {
         return typeof v === "string" ? v.trim() : d;
     }

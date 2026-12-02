@@ -14,6 +14,8 @@ It reads the repo, not the image: the image build's context holds only build_fil
    string is a call t("..."), tr("..."), i18n.tr("...") (our apps' OniI18n.qml) or
    trFor("<id>", "..."), where <id> is the plugin's id from plugin.json, or else the
    folder's name. Helpers' oni-tr and Python tr() calls aren't checked: keep their keys by hand.
+   Strings the code translates from a data file at run time (i18n.tr(a.name)) are
+   listed in DATA_TERMS: every value of that field must be a key too.
 3. Every .desktop file we ship has Name and Comment, and every Name, GenericName,
    Comment and Keywords it has is translated into every language: Name[xx]=...
 Exits 1 and lists every problem when something is missing.
@@ -35,6 +37,10 @@ LANGS = ["ar", "bg", "de", "eo", "es", "fa", "fr", "he", "hu", "it", "ja", "ko",
          "pl", "pt", "ru", "sv", "tr", "uk", "vi", "zh_CN", "zh_TW"]
 ROOTS = ["system_files", "installer/files"]
 DESKTOP_KEYS = ["Name", "GenericName", "Comment", "Keywords"]
+# Translated from data at run time: {code folder: [(JSON list in the repo, field)]}
+DATA_TERMS = {
+    "installer/files/usr/share/oni-blue/installer": [("branding/avatars/avatars.json", "name")],  # the account pictures
+}
 
 LIT = r'"((?:[^"\\\n]|\\.)*)"'
 T_CALL = re.compile(r'(?<![\w$])t\(\s*' + LIT + r'\s*\)')
@@ -123,7 +129,7 @@ def fill_from_dms(tdir, words):
             print(f"check-translations: {f}: added DMS's words for {len(add)} string(s)")
 
 
-def check_folder(tdir, problems):
+def check_folder(tdir, problems, repo):
     owner = tdir.parent
     found = {}
     for lang in LANGS:
@@ -151,6 +157,15 @@ def check_folder(tdir, problems):
     for term, src, line in code_terms(tdir, problems):
         if term not in terms:
             problems.append(f"{src}:{line}: {term!r} is not in {tdir}/*.json")
+    for data, field in DATA_TERMS.get(owner.relative_to(repo).as_posix(), []):
+        try:
+            items = json.loads((repo / data).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            problems.append(f"{data}: not readable JSON ({e})")
+            continue
+        for item in items:
+            if item.get(field) not in terms:
+                problems.append(f"{data}: {field} {item.get(field)!r} is not in {tdir}/*.json")
 
 
 def check_desktop(path, problems):
@@ -196,7 +211,7 @@ def main():
         for tdir in sorted(p for p in base.rglob("translations") if p.is_dir()):
             if words:
                 fill_from_dms(tdir, words)
-            check_folder(tdir, problems)
+            check_folder(tdir, problems, repo)
             folders += 1
         for d in sorted(base.rglob("*.desktop")):
             check_desktop(d, problems)

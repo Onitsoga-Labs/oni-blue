@@ -16,6 +16,8 @@ dir="${ONI_GREETD_DIR:-/etc/greetd}"
 etc="${ONI_ETC_DIR:-/etc}"
 cfg="$dir/config.toml" lua="$dir/dms-hypr.lua"
 
+# Oni Blue's login-screen defaults (no Hyprland update screen); they update with the OS
+inc='pcall(dofile, "/usr/share/oni-blue/hypr/greeter.lua")'
 if [ ! -e "$lua" ]; then
     layout="" variant=""
     x11="$etc/X11/xorg.conf.d/00-keyboard.conf"
@@ -37,6 +39,7 @@ if [ ! -e "$lua" ]; then
 -- Oni Blue: the login screen's Hyprland (DMS's greeter reads it through -C in
 -- config.toml). Written once by oni-greeter-keyboard; edit it as root, it is kept.
 hl.env("DMS_RUN_GREETER", "1")
+$inc
 hl.config({ input = { kb_layout = "$layout", kb_variant = "$variant" } })
 -- The look, in its own call: a problem here can't cost the keyboard line above
 pcall(hl.config, { misc = { disable_hyprland_logo = true, disable_splash_rendering = true, background_color = "rgb(10,16,32)" } })
@@ -45,6 +48,18 @@ EOF
     mv "$lua.new" "$lua"
     command -v restorecon >/dev/null 2>&1 && restorecon "$lua" 2>/dev/null || true
     echo "login screen keyboard: $layout${variant:+ ($variant)}"
+fi
+
+# A file written before that line existed gets it added once at the end (it only turns
+# off Hyprland's notices; the layout and look in the file stay as they are)
+# (also when it's commented out: that's someone's choice). A last line without its newline
+# gets one first. A file that can't be written stays as it is; the steps below still run.
+if [ -f "$lua" ] && ! grep -qF "$inc" "$lua"; then
+    if { [ -z "$(tail -c1 "$lua")" ] || echo; printf '%s\n' "$inc"; } 2>/dev/null >> "$lua"; then
+        echo "login screen: Hyprland update screen turned off in $lua"
+    else
+        echo "login screen: could not add $inc to $lua" >&2
+    fi
 fi
 
 # The [default_session] command line runs dms-greeter but has no -C: add ours at its end

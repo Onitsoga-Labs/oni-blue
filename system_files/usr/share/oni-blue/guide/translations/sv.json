@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "En bild av vad som fyller din disk."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "Ett privat nätverk mellan dina egna enheter. `ujust install-tailscale` lägger till det och appen Trayscale, direkt och utan omstart. `ujust install-tailscale --remove` tar bort det."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "En panel med snabbinställningar"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "Och <em>Quickshell</em>?"
   },
-  "Android Settings": {
-    "Android Settings": "Android-inställningar"
-  },
-  "Android apps": {
-    "Android apps": "Android-appar"
-  },
   "Another Linux": {
     "Another Linux": "Ett annat Linux"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Auto, Visa eller Dölj för varje app, och knapparna du vill ha. Se bilden om namnlister."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "Auto: Oni Blue ger den här appen en namnlist."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "Auto: en namnlist bara om appen inte ritar en egen."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter kopierar svaret"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "Ange ditt lösenord för att låsa upp"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "Ange din pinkod eller ditt lösenord för att låsa upp"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Varje app du har, med storlek och data. Ta bort rester, gå tillbaka till en äldre version eller lägg till en annan appkälla."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "Öppnar foton och bilder."
   },
-  "Optional": {
-    "Optional": "Valfritt"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Valfritt, med Waydroid. Installeraren frågar: inte nu, Android utan Google (Aurora Store och F-Droid), eller Google Play. Ändra det senare i appen **Android-appar**: den installerar, kontrollerar och reparerar Android. Öppna en .apk-fil för att installera den."
-  },
   "Other open windows": {
     "Other open windows": "Andra öppna fönster"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "Markera och kopiera"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Ställ in Android-appar: Aurora Store, Google Play, eller båda. Kontrollera och reparera."
-  },
   "Set up with %1": {
     "Set up with %1": "Inställt med %1"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "Ställ in, kontrollera och reparera Android"
   },
   "Settings": {
     "Settings": "Inställningar"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "Webbappar"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "Webbappar och Android-appar"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Webbappar visar sin webbläsare och profil, som “Gmail · Jobb”. När Android-appar är inställda får de ett eget chipp och ett litet märke."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Webbappar du installerar från webbläsaren säger vilken webbläsare och profil de öppnar, som “Gmail · Jobb”."

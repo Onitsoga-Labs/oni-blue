@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "Hình ảnh về những gì chiếm đầy ổ đĩa."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "Một mạng riêng giữa các thiết bị của bạn. `ujust install-tailscale` thêm nó cùng ứng dụng Trayscale, ngay lập tức, không cần khởi động lại. `ujust install-tailscale --remove` gỡ nó đi."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "Bảng cài đặt nhanh"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "Còn <em>Quickshell</em>?"
   },
-  "Android Settings": {
-    "Android Settings": "Cài đặt Android"
-  },
-  "Android apps": {
-    "Android apps": "Ứng dụng Android"
-  },
   "Another Linux": {
     "Another Linux": "Linux khác"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Tự động, Hiện hoặc Ẩn cho từng ứng dụng, và các nút bạn muốn. Xem trang về thanh tiêu đề."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "Tự động: Oni Blue thêm thanh tiêu đề cho ứng dụng này."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "Tự động: chỉ thêm thanh tiêu đề nếu ứng dụng không tự vẽ."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter sao chép kết quả"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "Nhập mật khẩu để mở khóa"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "Nhập mã PIN hoặc mật khẩu để mở khóa"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Mọi ứng dụng bạn có, kèm kích thước và dữ liệu. Xóa phần thừa, quay về phiên bản cũ, hoặc thêm nguồn ứng dụng khác."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "Mở ảnh và hình."
   },
-  "Optional": {
-    "Optional": "Tùy chọn"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Tùy chọn, với Waydroid. Trình cài đặt sẽ hỏi: để sau, Android không có Google (Aurora Store và F-Droid), hoặc Google Play. Đổi sau trong ứng dụng **Ứng dụng Android**: nó cài đặt, kiểm tra và sửa Android. Mở một tệp .apk để cài nó."
-  },
   "Other open windows": {
     "Other open windows": "Các cửa sổ đang mở khác"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "Chọn và sao chép"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Cài đặt ứng dụng Android: Aurora Store, Google Play, hoặc cả hai. Kiểm tra và sửa chữa."
-  },
   "Set up with %1": {
     "Set up with %1": "Đã cài với %1"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "Cài đặt, kiểm tra và sửa Android"
   },
   "Settings": {
     "Settings": "Cài đặt"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "Ứng dụng web"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "Ứng dụng web và ứng dụng Android"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Ứng dụng web hiện trình duyệt và hồ sơ của chúng, như “Gmail · Công việc”. Khi đã cài ứng dụng Android, chúng có thẻ riêng và một huy hiệu nhỏ."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Ứng dụng web bạn cài từ trình duyệt cho biết chúng mở trong trình duyệt và hồ sơ nào, như “Gmail · Công việc”."

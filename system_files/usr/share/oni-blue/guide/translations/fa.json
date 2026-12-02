@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "تصویری از آنچه دیسک شما را پر کرده است."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "یک شبکهٔ خصوصی میان دستگاه‌های خودتان. `ujust install-tailscale` آن را همراه با برنامهٔ Trayscale فوراً و بدون راه‌اندازی دوباره اضافه می‌کند. `ujust install-tailscale --remove` آن را برمی‌دارد."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "یک پنل تنظیمات سریع"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "و <em>Quickshell</em>؟"
   },
-  "Android Settings": {
-    "Android Settings": "تنظیمات Android"
-  },
-  "Android apps": {
-    "Android apps": "برنامه‌های Android"
-  },
   "Another Linux": {
     "Another Linux": "یک لینوکس دیگر"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "خودکار، نمایش یا پنهان برای هر برنامه، و دکمه‌هایی که می‌خواهید. اسلاید نوار عنوان را ببینید."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "خودکار: Oni Blue به این برنامه نوار عنوان می‌دهد."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "خودکار: نوار عنوان فقط اگر برنامه خودش نوار عنوان نکشد."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter پاسخ را کپی می‌کند"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "برای باز کردن قفل، رمز عبورتان را وارد کنید"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "برای باز کردن قفل، PIN یا رمز عبورتان را وارد کنید"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "همه برنامه‌هایتان، با اندازه و داده‌هایشان. باقی‌مانده‌ها را پاک کنید، به نسخه قدیمی‌تر برگردید، یا منبع برنامه دیگری اضافه کنید."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "عکس‌ها و تصاویر را باز می‌کند."
   },
-  "Optional": {
-    "Optional": "اختیاری"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "اختیاری، با Waydroid. نصب‌کننده می‌پرسد: فعلاً نه، Android بدون Google (Aurora Store و F-Droid)، یا Google Play. بعداً در برنامه **برنامه‌های Android** تغییرش دهید: Android را راه‌اندازی، بررسی و تعمیر می‌کند. برای نصب یک فایل ‎.apk آن را باز کنید."
-  },
   "Other open windows": {
     "Other open windows": "پنجره‌های باز دیگر"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "انتخاب و کپی"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "برنامه‌های Android را راه‌اندازی کنید: Aurora Store، Google Play، یا هر دو. بررسی و تعمیرش کنید."
-  },
   "Set up with %1": {
     "Set up with %1": "تنظیم‌شده با %1"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "راه‌اندازی، بررسی و تعمیر Android"
   },
   "Settings": {
     "Settings": "تنظیمات"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "برنامه‌های وب"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "برنامه‌های وب و برنامه‌های Android"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "برنامه‌های وب مرورگر و نمایه‌شان را نشان می‌دهند، مثل «Gmail · کار». وقتی برنامه‌های Android راه‌اندازی شوند، برچسب خودشان و یک نشان کوچک می‌گیرند."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "برنامه‌های وبی که از مرورگرتان نصب می‌کنید می‌گویند در کدام مرورگر و نمایه باز می‌شوند، مثل «Gmail · کار»."

@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "Kép arról, mi tölti meg a lemezedet."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "Saját hálózat a saját eszközeid között. A `ujust install-tailscale` hozzáadja a Trayscale alkalmazással együtt, azonnal, újraindítás nélkül. A `ujust install-tailscale --remove` eltávolítja."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "Gyorsbeállítások panel"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "És a <em>Quickshell</em>?"
   },
-  "Android Settings": {
-    "Android Settings": "Android-beállítások"
-  },
-  "Android apps": {
-    "Android apps": "Android-alkalmazások"
-  },
   "Another Linux": {
     "Another Linux": "Másik Linux"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Auto, Megjelenítés vagy Elrejtés alkalmazásonként, és a kívánt gombok. Lásd a címsoros diát."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "Auto: az Oni Blue címsort ad ennek az alkalmazásnak."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "Auto: csak akkor kap címsort, ha az alkalmazás nem rajzol sajátot."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Az Enter kimásolja az eredményt"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "Add meg a jelszavad a feloldáshoz"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "Add meg a PIN-kódod vagy a jelszavad a feloldáshoz"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Minden alkalmazásod a méretével és adataival. Töröld a maradékokat, térj vissza egy régebbi verzióra, vagy adj hozzá másik alkalmazásforrást."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "Fotókat és képeket nyit meg."
   },
-  "Optional": {
-    "Optional": "Opcionális"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Opcionális, Waydroiddal. A telepítő megkérdezi: most nem, Android Google nélkül (Aurora Store és F-Droid), vagy Google Play. Később módosíthatod az **Android-alkalmazások** alkalmazásban: beállítja, ellenőrzi és javítja az Androidot. Egy .apk fájl megnyitásával telepítheted."
-  },
   "Other open windows": {
     "Other open windows": "Többi nyitott ablak"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "Kijelölés és másolás"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Android-alkalmazások beállítása: Aurora Store, Google Play vagy mindkettő. Ellenőrzés és javítás."
-  },
   "Set up with %1": {
     "Set up with %1": "Beállítva ezzel: %1"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "Android beállítása, ellenőrzése és javítása"
   },
   "Settings": {
     "Settings": "Beállítások"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "Webalkalmazások"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "Webalkalmazások és Android-alkalmazások"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "A webalkalmazások mutatják a böngészőjüket és profiljukat, például „Gmail · Munka”. Ha az Android-alkalmazások be vannak állítva, saját címkét és kis jelvényt kapnak."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "A böngészőből telepített webalkalmazások jelzik, melyik böngészőben és profilban nyílnak meg, például „Gmail · Munka”."

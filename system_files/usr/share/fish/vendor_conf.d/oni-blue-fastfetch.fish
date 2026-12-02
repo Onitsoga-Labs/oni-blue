@@ -7,4 +7,6 @@ test "$TERM_PROGRAM" = ghostty; or exit
 test -e ~/.config/oni-blue/fastfetch-off; and exit
 type -q fastfetch; or exit
 set -gx ONI_FASTFETCH_SHOWN 1   # inherited: shells started inside this one stay quiet
-fastfetch --logo-type kitty --logo /usr/share/oni-blue/fastfetch/logo.png --logo-width 28 --logo-height 14
+# Text logo, not a kitty-protocol image: an image keeps its pixel size when you zoom and
+# doesn't move when the window is resized, so it overlapped the text (owner, 2026-12-02)
+fastfetch

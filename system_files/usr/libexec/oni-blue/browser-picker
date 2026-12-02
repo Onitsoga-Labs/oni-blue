@@ -33,8 +33,11 @@ import glob
 import hashlib
 import json
 import os
+import re
+import select
 import shlex
 import shutil
+import signal
 import sqlite3
 import subprocess
 import sys
@@ -198,6 +201,9 @@ def read_json(path):
 #    the browser's own chrome_200_percent.pak.
 # Ungoogled builds (Helium) download nothing, so the pak is the only copy. We read it
 # (never the profile), keep the avatars we need in AVATARS and nothing is downloaded.
+# The pak is found from the program the menu entry runs, for any browser: its own
+# folder, the programs a launcher script starts, and inside an AppImage (mounted with
+# its own --appimage-mount just to read it; Helium and Thorium are AppImages).
 AVATAR_URL = 'chrome://theme/IDR_PROFILE_AVATAR_'
 AVATAR_PLACEHOLDER = 26
 AVATARS = os.path.join(os.path.dirname(ICONS), 'browser-avatars')
@@ -211,7 +217,6 @@ AVATAR_FILES = {27 + i: f'avatar_{n}.png' for i, n in enumerate(
                                'onigiri', 'pizza', 'sandwich')])}
 # Where each browser keeps its paks (besides the folder of the program it runs)
 PAK_DIRS = {
-    'helium': ['/tmp/.mount_Helium*'],     # its AppImage, mounted while Helium runs
     'thorium': ['/opt/chromium.org/thorium'],
     'brave': ['/opt/brave.com/brave', '/opt/brave.com/brave-beta'],
     'chrome': ['/opt/google/chrome', '/opt/google/chrome-beta'],
@@ -287,35 +292,107 @@ def pak_avatars(path):
     return out
 
 
+def is_appimage(path):
+    """A type 2 AppImage (ELF with "AI\\x02" at byte 8), the kind --appimage-mount knows."""
+    try:
+        with open(path, 'rb') as f:
+            h = f.read(11)
+    except OSError:
+        return False
+    return h[:4] == b'\x7fELF' and h[8:11] == b'AI\x02'
+
+
+def launched(prog):
+    """prog, then the programs it starts when it's a launcher script (Thorium's runs
+    $HOME/Applications/Thorium.AppImage): every existing file path the script names."""
+    out = [prog]
+    try:
+        with open(prog, 'rb') as f:
+            head = f.read(65536)
+    except OSError:
+        return out
+    if head.startswith(b'#!'):
+        for m in re.findall(r'(?:\$\{?HOME\}?|~)?/[\w.+-][\w./+-]*', head.decode('utf-8', 'replace')):
+            m = re.sub(r'^(\$\{?HOME\}?|~)', lambda _: HOME, m)
+            if os.path.isfile(m) and m not in out:
+                out.append(m)
+    return out
+
+
 def pak_files(bid, cmd, desktop_id):
-    """The browser's own chrome_200_percent.pak (or 100) files that may hold its
-    avatars, best first."""
-    near, deep = [], []        # near: the program's own folder; deep: search below too
+    """The browser's own chrome_200_percent.pak (or 100) files, or AppImages that hold
+    them, that may have its avatars, best first."""
+    near, deep, apps = [], [], []   # near: a program's own folder; deep: search below too
     if cmd and os.path.basename(cmd[0]) == 'flatpak':
         app = desktop_id[:-len('.desktop')]
         for base in (os.path.join(DATA, 'flatpak/app'), '/var/lib/flatpak/app'):
             deep.append(os.path.join(base, app, 'current/active/files'))
     elif cmd:
         prog = cmd[0] if os.path.isabs(cmd[0]) else shutil.which(cmd[0])
-        if prog:
-            near.append(os.path.dirname(os.path.realpath(prog)))
+        for p in launched(os.path.realpath(prog)) if prog else []:
+            if is_appimage(p):
+                apps.append(p)
+            else:
+                near.append(os.path.dirname(os.path.realpath(p)))
     for pat in PAK_DIRS.get(bid, []):
         deep += sorted(glob.glob(pat))
     out = []
     for d in near:
         out += [os.path.join(d, n) for n in PAKS]
     for d in deep:
-        for depth in ('', '*', '*/*', '*/*/*'):
-            for n in PAKS:
-                out += sorted(glob.glob(os.path.join(glob.escape(d), depth, n)))
-    return [p for p in dict.fromkeys(out) if os.path.isfile(p)]
+        out += find_paks(d)
+    return [p for p in dict.fromkeys(out) if os.path.isfile(p)] + apps
+
+
+def find_paks(d):
+    out = []
+    for depth in ('', '*', '*/*', '*/*/*'):
+        for n in PAKS:
+            out += sorted(glob.glob(os.path.join(glob.escape(d), depth, n)))
+    return out
+
+
+def appimage_avatars(app):
+    """pak_avatars from the first pak inside an AppImage. It's mounted read-only by its
+    own runtime (--appimage-mount prints the folder and keeps it until stopped).
+    That runs the AppImage's runtime, the same program its menu entry runs, so only a
+    file that's yours or the system's and nobody else can change."""
+    st = os.stat(app)
+    if st.st_uid not in (0, os.getuid()) or st.st_mode & 0o002:
+        raise ValueError(f'{app}: not yours or writable by anyone; not run')
+    # These would make the runtime start the browser or open another file instead
+    env = {k: v for k, v in os.environ.items() if k not in ('APPIMAGE_EXTRACT_AND_RUN', 'TARGET_APPIMAGE')}
+    p = subprocess.Popen([app, '--appimage-mount'], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                         stderr=subprocess.DEVNULL, start_new_session=True, env=env)
+    try:
+        if not select.select([p.stdout], [], [], 10)[0]:
+            raise TimeoutError(f'{app} --appimage-mount')
+        # os.read, not readline: a runtime that never ends its line can't hang the picker
+        mnt = os.read(p.stdout.fileno(), 4096).decode('utf-8', 'replace').split('\n')[0].strip()
+        for pak in find_paks(mnt) if mnt and os.path.isdir(mnt) else []:
+            try:
+                return pak_avatars(pak)
+            except ValueError:
+                continue
+        raise ValueError(f'no avatars in {app}')
+    finally:
+        # The whole group (its own session): the runtime and its FUSE child, so the
+        # mount goes too
+        with contextlib.suppress(OSError):
+            os.killpg(p.pid, signal.SIGTERM)
+        try:
+            p.wait(5)
+        except subprocess.TimeoutExpired:
+            with contextlib.suppress(OSError):
+                os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
 
 
 class Avatars:
     """The pictures for one browser's avatars, read from its pak once per picker run and
     kept in AVATARS/<browser>-<n>.png (written atomically, so a half file never shows).
-    The copies stay when the pak can't be found (Helium's AppImage is mounted only while
-    it runs), and are made again when the pak changes (a browser update)."""
+    The copies stay when the pak can't be found, and are made again when the pak (or
+    the AppImage holding it) changes: a browser update."""
 
     def __init__(self, bid, cmd, desktop_id):
         self.bid, self.cmd, self.desktop_id = bid, cmd, desktop_id
@@ -344,9 +421,13 @@ class Avatars:
             if sig == old:
                 return                     # our copies came from this pak
             try:
-                found = pak_avatars(pak)
-            except Exception:
+                found = appimage_avatars(pak) if is_appimage(pak) else pak_avatars(pak)
+            except Exception as e:
                 warn(f'avatars in {pak}')
+                if isinstance(e, TimeoutError):   # don't wait 10 s at every open: next try after an update
+                    os.makedirs(AVATARS, mode=0o700, exist_ok=True)
+                    write_atomic(sigf, sig.encode())
+                    return
                 continue
             os.makedirs(AVATARS, mode=0o700, exist_ok=True)
             for n, data in found.items():

@@ -22,8 +22,9 @@
 # account.json: {"username","fullname","password","hostname","timezone","keymap",
 #   "weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck",
 #   "browserasked","browsers","artcraft",
-#   "light","from","scroll","cmdcopy","tbside","notch","ramsaver","fastfetch",   (those eight: the Your style screen)
-#   "unlock","pin"}   (unlock: password, pin or tpm; pin: 4-12 digits for pin and tpm)
+#   "light","from","scroll","mousenatural","cmdcopy","tbside","notch","ramsaver","fastfetch",   (those nine: the Your style screen)
+#   "unlock","pin","lang","avatar"}   (unlock: password, pin or tpm; pin: 4-12 digits for pin and tpm;
+#   avatar: an id from /usr/share/oni-blue/avatars/avatars.json, or "" for none)
 # Lines on stdout for the wizard:
 #   STEP <id> <text>          a new step
 #   DETAIL <text>             more about the current step
@@ -117,9 +118,13 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
            walls: list("walls"; "all"), browsers: list("browsers"; null),
            artcraft: flag("artcraft"; false),
            light: flag("light"; false), from: text("from"; "default"), cmdcopy: flag("cmdcopy"; false), notch: flag("notch"; false),
-           lang: text("lang"; ""), unlock: text("unlock"; "password"), pin: text("pin"; ""),
+           lang: text("lang"; ""), avatar: text("avatar"; ""),
+           # As the wizard starts: a PIN at the login screen on an encrypted disk, given a pin
+           unlock: text("unlock"; (if .encrypt == true and has("pin") then "pin" else "password" end)), pin: text("pin"; ""),
            naturalscroll: ((if has("naturalscroll") then .naturalscroll else null end)
                | if . == null or type == "boolean" then . else error("naturalscroll must be true or false") end),
+           mousenatural: ((if has("mousenatural") then .mousenatural else null end)
+               | if . == null or type == "boolean" then . else error("mousenatural must be true or false") end),
            tbleft: ((if has("tbleft") then .tbleft else null end)
                | if . == null or type == "boolean" then . else error("tbleft must be true or false") end),
            ramsaver: ((if has("ramsaver") then .ramsaver else null end)
@@ -138,6 +143,7 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
         | need(.unlock == "password" or .unlock == "pin" or .unlock == "tpm"; "unlock must be password, pin or tpm")
         | need(.unlock == "password" or .encrypt; "unlock pin or tpm needs encrypt true")
         | need(.unlock == "password" or (.pin | test("^[0-9]{4,12}$")); "pin must be 4 to 12 digits")
+        | need(.avatar | test("^[a-z0-9-]{0,64}$"); "avatar must be an id from avatars.json, or \"\" for none")
         | need(.lang as $l | $l == "" or $l == "en" or ($langs | split(" ") | index($l)); "lang must be \"\", en or one of: \($langs)")
         | .fullname = (if .fullname == "" then .username else .fullname end)' <<<"$raw"
 }
@@ -383,6 +389,31 @@ deployment() { # the installed system's root folder: ostree/deploy/<stateroot>/d
     return 1
 }
 
+# The account picture (an id from avatars.json), where DMS and the login screen read it:
+# AccountsService's icon and its user file (Icon=). An unknown id means no picture; this
+# never stops the install. A subshell with no ERR trap, like night_place.
+avatar_for() ( # avatar_for ROOT USER ID
+    trap - ERR; set +eE
+    local d="$1" user="$2" id="$3" as="$1/var/lib/AccountsService" f
+    [ -n "$id" ] || { echo "avatar: none" >> "$LOG"; exit 0; }
+    if ! [[ "$id" =~ ^[a-z0-9-]{1,64}$ ]] \
+        || ! jq -e --arg i "$id" 'any(.[]; .id == $i)' "$d/usr/share/oni-blue/avatars/avatars.json" >/dev/null 2>&1 \
+        || [ ! -s "$d/usr/share/oni-blue/avatars/$id.png" ]; then
+        echo "avatar: $id isn't in this image's list, so none" >> "$LOG"; exit 0
+    fi
+    install -d -m 0755 "$as" && install -d -m 0775 "$as/icons" && install -d -m 0700 "$as/users" || exit 0
+    install -m 0644 "$d/usr/share/oni-blue/avatars/$id.png" "$as/icons/$user" || exit 0
+    f="$as/users/$user"
+    # Keep a user file's other keys; only Icon= is ours
+    if [ -f "$f" ] && grep -q '^\[User\]' "$f"; then
+        sed -i '/^Icon=/d' "$f"; sed -i "/^\[User\]/a Icon=/var/lib/AccountsService/icons/$user" "$f"
+    else
+        printf '[User]\nIcon=/var/lib/AccountsService/icons/%s\n' "$user" >> "$f"
+    fi
+    chown root:root "$f" 2>/dev/null; chmod 0600 "$f"   # finish runs as root: both are root's
+    echo "avatar: $id" >> "$LOG"
+)
+
 cmd_finish() {
     need_root
     logto
@@ -507,6 +538,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
         echo "TPM unlock: set up at the first start" >> "$LOG"
     fi
     unset pin
+    avatar_for "$d" "$user" "$(get avatar)"
     # Weather on the bar, as the person chose in the wizard (seeded once; DMS Settings ->
     # Weather changes it later). location: the city found once (the wizard's, or looked up
     # now), never followed later; city: that place; off: no weather.
@@ -544,9 +576,23 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
     if [ "$light" = 1 ]; then
         setjson "$h/.local/state/dms/session.json" '.isLightMode = true'
     fi
+    # Touchpad and mouse wheel apart (owner, 2026-12-02), in DMS's own keys, seeded once:
+    # the touchpad from the scroll style, the mouse from mousenatural. The marker's style
+    # (when one matches) sets the same at first login; touchpad off with the mouse on
+    # matches none, so these keys alone carry it. DMS → Mouse & Touchpad changes both.
+    local tnat=false mnat=false
+    case "$scroll" in windows|mac|gnome) tnat=true ;; esac
+    [ "$(get mousenatural)" = 1 ] && mnat=true
+    setjson "$h/.config/dms/settings.json" --argjson t "$tnat" --argjson m "$mnat" \
+        '.touchpadNaturalScroll = $t | .mouseNaturalScroll = $m'
+    if [ "$scroll" = mac ] && [ "$mnat" = false ]; then scroll=windows; fi
+    # Touchpad off with the mouse on: no scroll= in the marker, or its "default" would
+    # turn the mouse off again at first login (presets: default is both off)
+    local mscroll="scroll=$scroll"
+    if [ "$scroll" = default ] && [ "$mnat" = true ]; then mscroll=""; fi
     if [ "$from" != default ] || [ "$scroll" != default ] || [ "$cmdcopy" = on ]; then
         mkdir -p "$h/.local/state/oni-blue"
-        printf 'keys=%s gestures=%s scroll=%s cmdcopy=%s\n' "$from" "$from" "$scroll" "$cmdcopy" \
+        printf 'keys=%s gestures=%s %s cmdcopy=%s\n' "$from" "$from" "$mscroll" "$cmdcopy" \
             > "$h/.local/state/oni-blue/presets-pending"
         chown -R --reference="$h" "$h/.local/state/oni-blue"
     fi
@@ -586,7 +632,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
         : > "$h/.config/oni-blue/fastfetch-off"
         chown -R --reference="$h" "$h/.config/oni-blue"
     fi
-    echo "style: $([ "$light" = 1 ] && echo light || echo dark), from $from, scroll $scroll, cmd keys $cmdcopy, window buttons $tbside, notch $notch, RAM saver $ramsaver, terminal logo $fastfetch" >> "$LOG"
+    echo "style: $([ "$light" = 1 ] && echo light || echo dark), from $from, scroll $scroll, touchpad natural $tnat, mouse natural $mnat, cmd keys $cmdcopy, window buttons $tbside, notch $notch, RAM saver $ramsaver, terminal logo $fastfetch" >> "$LOG"
     case "$weather" in
         location)
             # DMS's own place keys, as for a typed city; with the name too, DMS asks no
@@ -754,7 +800,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
     local fc="$d/etc/selinux/targeted/contexts/files/file_contexts" rd
     rd="$(realpath "$d")"
     if [ -f "$fc" ]; then
-        if setfiles -F -r "$rd" "$fc" "$rd/etc" "$rd/var/home" $([ -d "$rd/var/lib/oni-blue" ] && echo "$rd/var/lib/oni-blue") 2>&1 | tail -5 >> "$LOG"; [ "${PIPESTATUS[0]}" = 0 ]; then
+        if setfiles -F -r "$rd" "$fc" "$rd/etc" "$rd/var/home" $([ -d "$rd/var/lib/oni-blue" ] && echo "$rd/var/lib/oni-blue") $([ -d "$rd/var/lib/AccountsService" ] && echo "$rd/var/lib/AccountsService") 2>&1 | tail -5 >> "$LOG"; [ "${PIPESTATUS[0]}" = 0 ]; then
             echo "selinux: labeled /etc and /var/home" >> "$LOG"
         else
             echo "selinux: setfiles failed (see above)" >> "$LOG"

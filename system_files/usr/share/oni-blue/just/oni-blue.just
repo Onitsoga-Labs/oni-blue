@@ -217,9 +217,9 @@ privacy:
     # (asked of the running plugin; off when the launcher plugin is off)
     lw=$(oni-launcher status 2>/dev/null | jq -r 'if .webSearch == true then .webEngine else "" end' 2>/dev/null || true)
     if [ -n "$lw" ]; then
-        echo "  on   Launcher web search ($lw)    DMS Settings -> Plugins -> Launcher"
+        echo "  on   Launcher web search ($lw)    DMS Settings -> Plugins -> Oni Launcher"
     else
-        echo "  off  Launcher web search             DMS Settings -> Plugins -> Launcher"
+        echo "  off  Launcher web search             DMS Settings -> Plugins -> Oni Launcher"
     fi
     # Mail and map links: a site gets the link only once one is picked (else a click asks)
     for t in mailto geo; do
@@ -237,11 +237,11 @@ privacy:
     se="$HOME/.local/state/dms/session.json"
     nl() { jq -r "$1" "$se" 2>/dev/null; }
     if [ "$(jq -r '.weatherEnabled // true' "$HOME/.config/dms/settings.json" 2>/dev/null)" = false ]; then
-        echo "Weather: off."
+        echo "Weather: off. (Setup leaves it off unless you pressed Find my city now or typed a city.)"
     elif [ "$(jq -r '.useAutoLocation // false' "$HOME/.config/dms/settings.json" 2>/dev/null)" = true ]; then
         echo "Weather: Auto location is on: DMS asks GeoClue or ip-api.com where you are, and Open-Meteo for the forecast."
     else
-        echo "Weather: for $(nl '.weatherLocation // "?"') (set in setup or by you). Only that place goes to Open-Meteo for the forecast."
+        echo "Weather: for $(nl '.weatherLocation // "?"') (set in setup or by you). Setup looked it up once, only if you pressed Find my city now. Only that place goes to Open-Meteo for the forecast."
     fi
     echo "  Change it: DMS Settings -> Weather."
     if [ "$(nl '.nightModeEnabled // false')" != true ]; then
@@ -431,20 +431,38 @@ test-image image="localhost/oni-blue-check":
 install-tailscale *args:
     #!/usr/bin/bash
     set -euo pipefail
-    if [ "{{args}}" = "--remove" ]; then
+    case "{{args}}" in
+      --remove)
         flatpak uninstall -y --noninteractive dev.deedles.Trayscale 2>/dev/null || true
-        pkexec sh -c 'systemctl disable --now tailscaled.service 2>/dev/null; rpm-ostree uninstall tailscale; rm -f /etc/yum.repos.d/tailscale.repo'
+        # The repo file goes only once the package is gone: without it, a layered tailscale stops updates
+        pkexec sh -c 'rpm-ostree uninstall tailscale && { systemctl disable --now tailscaled.service 2>/dev/null; rm -f /etc/yum.repos.d/tailscale.repo; }' \
+            || { echo "Tailscale wasn't removed (not added with this command, or another update is running: try again later)."; exit 1; }
         echo "Tailscale is removed after you restart. Your login stays in /var/lib/tailscale."
-        exit 0
-    fi
+        exit 0 ;;
+      "") ;;
+      *) echo "Use: ujust install-tailscale [--remove]"; exit 1 ;;
+    esac
     echo "Adding Tailscale (you'll be asked for your password once)…"
-    # Same steps as Tailscale's guide for Fedora Silverblue; packages are GPG-checked (repo_gpgcheck=1, gpgcheck=1)
-    pkexec sh -c 'curl -fsSL https://pkgs.tailscale.com/stable/fedora/tailscale.repo -o /etc/yum.repos.d/tailscale.repo \
-        && rpm-ostree install --idempotent --apply-live -y tailscale && systemctl enable --now tailscaled.service \
-        && for _ in $(seq 30); do tailscale status >/dev/null 2>&1 && break; [ -S /run/tailscale/tailscaled.sock ] && break; sleep 1; done; \
-        tailscale set --operator="$1"' sh "$USER"
+    # Same steps as Tailscale's guide for Fedora Silverblue; packages are GPG-checked (repo_gpgcheck=1, gpgcheck=1).
+    # Already there (this command before, or added another way): only the service and operator.
+    # Exit 3: added, but it couldn't go live (say an update is waiting): it works after a restart.
+    rc=0
+    pkexec sh -c 'if ! command -v tailscale >/dev/null; then
+            curl -fsSL https://pkgs.tailscale.com/stable/fedora/tailscale.repo -o /etc/yum.repos.d/tailscale.repo || exit 1
+            rpm-ostree install --idempotent --apply-live -y tailscale || rpm-ostree install --idempotent -y tailscale || exit 1
+            command -v tailscale >/dev/null || exit 3
+        fi
+        systemctl enable --now tailscaled.service || exit 1
+        for _ in $(seq 30); do tailscale status >/dev/null 2>&1 && break; [ -S /run/tailscale/tailscaled.sock ] && break; sleep 1; done
+        tailscale set --operator="$1"' sh "$(id -un)" || rc=$?
+    case $rc in
+      0) ;;
+      3) echo "Tailscale is added. Restart, then run ujust install-tailscale again to start it." ;;
+      126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+      *) echo "Tailscale wasn't added. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
+    esac
     flatpak install -y --noninteractive flathub dev.deedles.Trayscale || echo "Trayscale didn't install; get it from Bazaar later."
-    echo "Done. Open Trayscale, or run: tailscale up"
+    [ "$rc" = 3 ] || echo "Done. Open Trayscale, or run: tailscale up"
 
 # Claude Desktop from Anthropic's signed repository, updated daily (no restart). Add --remove to undo
 install-claude-desktop *args:

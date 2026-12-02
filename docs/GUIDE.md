@@ -207,6 +207,7 @@ and ready. If you remove one, it stays removed.
 | **Akizip** | A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz | Flathub |
 | **PDF Viewer** | Reads PDFs: search, zoom, print and fill in forms. Oni Blue's own | Built in |
 | **ArtCraft launcher** | Office, photo, video, design and 3D apps to pick from (WordCraft, PhotoCraft, FilmCraft, CADCraft and more). Only if you added it in the installer, or with `ujust artcraft on` | ArtCraft (getartcraft.com) |
+| **Tailscale** | Your own private network between your devices. Only if you added it: `ujust install-tailscale` (no restart; brings the Trayscale app; `--remove` takes it away) | Tailscale's own repository |
 | **KeePassXC** | A password manager. Your passwords stay in one locked file on this computer | Built in |
 | **Ghostty** | The terminal, for typed commands | Built in |
 | **Disk Usage Analyzer** | A picture of what fills your disk | Flathub |

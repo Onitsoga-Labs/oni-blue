@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "ディスクを何が埋めているかを図で表示します。"
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "自分のデバイス同士をつなぐプライベートネットワーク。`ujust install-tailscale` で Trayscale アプリと一緒にすぐ追加でき、再起動は不要です。`ujust install-tailscale --remove` で削除します。"
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "クイック設定パネル"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "では <em>Quickshell</em> は？"
   },
-  "Android Settings": {
-    "Android Settings": "Android 設定"
-  },
-  "Android apps": {
-    "Android apps": "Android アプリ"
-  },
   "Another Linux": {
     "Another Linux": "別の Linux"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "アプリごとに自動・表示・非表示と、ほしいボタンを選べます。タイトルバーのスライドを見てください。"
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "自動: Oni Blue がこのアプリにタイトルバーを付けます。"
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "自動: アプリが自分で描かない場合だけタイトルバーを付けます。"
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter で答えをコピー"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "パスワードを入力してロックを解除"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "PIN またはパスワードを入力してロックを解除"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "持っているすべてのアプリを、サイズやデータと一緒に表示します。残りかすを消したり、古いバージョンに戻したり、アプリの入手元を追加したりできます。"
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "写真や画像を開きます。"
   },
-  "Optional": {
-    "Optional": "オプション"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "オプションで、Waydroid を使います。インストーラーが聞きます: 今はしない、Google なしの Android (Aurora Store と F-Droid)、Google Play。あとで **Android アプリ** アプリで変更できます。Android のセットアップ、確認、修復ができます。.apk ファイルを開くとインストールされます。"
-  },
   "Other open windows": {
     "Other open windows": "ほかの開いているウィンドウ"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "選択してコピー"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Android アプリをセットアップ: Aurora Store、Google Play、または両方。確認と修復もできます。"
-  },
   "Set up with %1": {
     "Set up with %1": "%1 でセットアップ"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "Android のセットアップ、確認、修復"
   },
   "Settings": {
     "Settings": "設定"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "ウェブアプリ"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "ウェブアプリと Android アプリ"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "ウェブアプリには、「Gmail · 仕事」のようにブラウザーとプロファイルが表示されます。Android アプリをセットアップすると、専用のチップと小さなバッジが付きます。"
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "ブラウザーからインストールしたウェブアプリは、「Gmail · 仕事」のように、どのブラウザーとプロファイルで開くかを表示します。"

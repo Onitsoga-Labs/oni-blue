@@ -18,6 +18,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 # system_files/usr/share/oni-blue/guide/; docs/GUIDE.md is its text version.)
 FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS icons
 COPY branding/logo /logo
+COPY branding/avatars /avatars
 COPY branding/wordmark/oni-blue-wordmark-dx-text-on-dark.svg /wordmark.svg
 COPY branding/wordmark/oni-blue-wordmark-dx-text-centered-on-dark.svg /wordmark-centered.svg
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \

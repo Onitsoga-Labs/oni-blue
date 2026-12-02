@@ -1656,12 +1656,11 @@
 
   /* ---------------------------------------------------------------- apps */
   function initApps() {
-    var IC = { store: 'storefront', box: 'package', phone: 'android-logo', term: 'terminal-window' };
+    var IC = { store: 'storefront', box: 'package', term: 'terminal-window' };
     function ic(k) { return ph(IC[k]); }
     var A = [
       { k: 'desktop', icon: 'store', q: N('Desktop apps'), sub: N('Browsers, chat, office, games, creative apps'), a: 'Bazaar', t: N('The app store. Apps come from Flathub and update daily on their own.') },
       { k: 'appimage', icon: 'box', q: N('An AppImage'), sub: N('An app that\'s only offered as an AppImage'), a: 'Gear Lever', t: N('It installs and updates AppImages.') },
-      { k: 'android', icon: 'phone', q: N('Android apps'), sub: N('Optional'), a: N('Android apps'), t: N('Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.') },
       { k: 'cli', icon: 'term', q: N('Command-line and developer tools'), sub: N('brew, containers'), a: N('Homebrew or a toolbox'), t: N('Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.') }
     ];
     var box = $('#want'), ans = $('#wantans');
@@ -1688,7 +1687,6 @@
       { n: N('Title bars'), t: N('Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.') },
       { n: N('Wallpapers'), t: N('Add your own wallpapers and sort them into Dark, Light or Both.') },
       { n: N('Browser Profiles'), t: N('Every link asks which browser and profile it opens in. {Super+B} opens it any time.') },
-      { n: N('Android apps'), t: N('Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.') },
       { n: N('PDF Viewer'), t: N('Reads PDFs: search, zoom, print and fill in forms.') }
     ] },
     { g: N('Get and manage apps'), apps: [
@@ -1719,7 +1717,8 @@
     { g: N('In the terminal'), apps: [
       { n: N('Archive tools'), t: N('`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.') },
       { n: 'Homebrew', t: N('Command-line tools: `brew install <name>`.') },
-      { n: 'Toolbox', t: N('A container with its own package manager: `toolbox create`, then `toolbox enter`.') }
+      { n: 'Toolbox', t: N('A container with its own package manager: `toolbox create`, then `toolbox enter`.') },
+      { n: 'Tailscale', src: N('If you added it'), t: N('A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.') }
     ] }
   ];
   function initHave() {
@@ -2679,7 +2678,7 @@
     'presets': 'sliders-horizontal', 'gestures': 'hand-swipe-right', 'web apps': 'browsers',
     'see title bars': 'app-window', 'see presets': 'sliders-horizontal', 'from the launcher': 'magnifying-glass',
     'oni blue\'s own': 'planet', 'welcome to oni blue': 'hand-waving', 'wallpapers': 'image',
-    'browser profiles': 'browsers', 'android apps': 'android-logo', 'save': 'check', 'cancel': 'x',
+    'browser profiles': 'browsers', 'save': 'check', 'cancel': 'x',
     'windows': 'windows-logo', 'mac': 'apple-logo', 'gnome': 'linux-logo', 'default': 'planet',
     'back to oni blue\'s defaults': 'arrow-counter-clockwise', 'use ⌘ in apps, like a mac': 'command',
     // Apps that come with it
@@ -3541,16 +3540,13 @@
   function initLauncher() {
     var q = $('#lxq'), chipsBox = $('#lxchips'), more = $('#lxmore'), list = $('#lxlist'), live = $('#lxlive'), gear = $('#lxgear');
     if (!q) return;
-    var CH = [['all', N('All'), 'squares-four'], ['webapps', N('Web apps'), 'globe'], ['android', 'Android', 'android-logo'], ['Internet', N('Internet'), 'globe-simple'],
+    var CH = [['all', N('All'), 'squares-four'], ['webapps', N('Web apps'), 'globe'], ['Internet', N('Internet'), 'globe-simple'],
       ['Media', N('Media'), 'music-notes'], ['Utilities', N('Utilities'), 'wrench'], ['Settings', N('Settings'), 'gear-six'], ['System', N('System'), 'desktop-tower']];
     var FIT = 5;   // the chips that fit in the row; the rest wait under More
     var IT = [
       { n: 'Helium', c: 'Internet', i: 'globe-simple', s: N('Web browser') },
       { n: 'Gmail · ' + 'Work', tn: N('Work'), c: 'webapps', i: 'globe', s: N('Web app · Helium, Work') },
       { n: 'Calendar · ' + 'Personal', tn: N('Personal'), c: 'webapps', i: 'globe', s: N('Web app · Helium, Personal') },
-      { n: N('Android apps'), c: 'android', i: 'android-logo', s: N('Set up, check and repair Android') },
-      { n: N('Android Settings'), c: 'android', i: 'gear-six', s: 'Android', droid: 1 },
-      { n: 'Aurora Store', c: 'android', i: 'storefront', s: 'Android', droid: 1 },
       { n: 'Celluloid', c: 'Media', i: 'film-slate', s: N('Plays videos and music') },
       { n: N('Camera'), c: 'Media', i: 'camera', s: N('Takes photos and videos') },
       { n: N('Calculator'), c: 'Utilities', i: 'calculator', s: N('Sums and unit conversion') },
@@ -3595,7 +3591,7 @@
       });
       sel = Math.min(sel, Math.max(0, shown.length - 1));
       list.innerHTML = shown.map(function (x, k) {
-        return '<li class="' + (k === sel ? 'on' : '') + '">' + ph(x.i) + (x.droid ? '<i class="lx-badge" title="Android">' + ph('android-logo') + '</i>' : '') +
+        return '<li class="' + (k === sel ? 'on' : '') + '">' + ph(x.i) +
           '<span><b>' + esc(nameOf(x)) + '</b><small>' + esc(T(x.s)) + '</small></span></li>';
       }).join('') || '<li class="empty">' + T('Nothing found. Try another word.') + '</li>';
     }

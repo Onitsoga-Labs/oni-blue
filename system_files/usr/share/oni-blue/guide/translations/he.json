@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "תמונה של מה שממלא את הכונן."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "רשת פרטית בין המכשירים שלך. `ujust install-tailscale` מוסיף אותה ואת היישום Trayscale מיד, בלי הפעלה מחדש. `ujust install-tailscale --remove` מסיר אותה."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "לוח הגדרות מהירות"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "ו<em>Quickshell</em>?"
   },
-  "Android Settings": {
-    "Android Settings": "הגדרות Android"
-  },
-  "Android apps": {
-    "Android apps": "אפליקציות Android"
-  },
   "Another Linux": {
     "Another Linux": "לינוקס אחר"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "אוטומטי, הצגה או הסתרה לכל אפליקציה, והכפתורים הרצויים. ראו את שקופית שורת הכותרת."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "אוטומטי: Oni Blue נותן לאפליקציה הזו שורת כותרת."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "אוטומטי: שורת כותרת רק אם האפליקציה לא מציירת אחת משלה."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter מעתיק את התשובה"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "יש להזין סיסמה כדי לבטל את הנעילה"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "יש להזין PIN או סיסמה כדי לבטל את הנעילה"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "כל האפליקציות שלך, עם הגודל והנתונים שלהן. אפשר להסיר שאריות, לחזור לגרסה ישנה, או להוסיף מקור אפליקציות נוסף."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "פותח תמונות וצילומים."
   },
-  "Optional": {
-    "Optional": "רשות"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "רשות, עם Waydroid. המתקין שואל: לא עכשיו, Android בלי Google ‏(Aurora Store ו-F-Droid), או Google Play. אפשר לשנות אחר כך באפליקציה **אפליקציות Android**: היא מגדירה, בודקת ומתקנת את Android. פותחים קובץ ‎.apk כדי להתקין אותו."
-  },
   "Other open windows": {
     "Other open windows": "חלונות פתוחים אחרים"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "סימון והעתקה"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "הגדרת אפליקציות Android:‏ Aurora Store,‏ Google Play, או שניהם. בדיקה ותיקון."
-  },
   "Set up with %1": {
     "Set up with %1": "מוגדר עם %1"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "הגדרה, בדיקה ותיקון של Android"
   },
   "Settings": {
     "Settings": "הגדרות"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "אפליקציות רשת"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "אפליקציות רשת ואפליקציות Android"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "אפליקציות רשת מציגות את הדפדפן והפרופיל שלהן, כמו “Gmail · עבודה”. אחרי שמגדירים אפליקציות Android, הן מקבלות תג משלהן וסמל קטן."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "אפליקציות רשת שמתקינים מהדפדפן אומרות באיזה דפדפן ופרופיל הן נפתחות, כמו “Gmail · עבודה”."

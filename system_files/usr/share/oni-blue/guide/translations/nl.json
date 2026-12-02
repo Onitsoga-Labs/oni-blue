@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "Een beeld van wat je schijf vult."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "Een privénetwerk tussen je eigen apparaten. `ujust install-tailscale` voegt het toe met de app Trayscale, meteen en zonder herstart. `ujust install-tailscale --remove` haalt het weer weg."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "Een paneel met snelle instellingen"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "En <em>Quickshell</em>?"
   },
-  "Android Settings": {
-    "Android Settings": "Android-instellingen"
-  },
-  "Android apps": {
-    "Android apps": "Android-apps"
-  },
   "Another Linux": {
     "Another Linux": "Een andere Linux"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Auto, Tonen of Verbergen per app, en de knoppen die je wilt. Zie de dia over titelbalken."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "Auto: Oni Blue geeft deze app een titelbalk."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "Auto: alleen een titelbalk als de app zelf geen titelbalk tekent."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter kopieert het antwoord"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "Voer je wachtwoord in om te ontgrendelen"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "Voer je pincode of wachtwoord in om te ontgrendelen"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Elke app die je hebt, met grootte en gegevens. Verwijder restjes, ga terug naar een oudere versie, of voeg een andere appbron toe."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "Opent foto's en afbeeldingen."
   },
-  "Optional": {
-    "Optional": "Optioneel"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Optioneel, met Waydroid. De installer vraagt: nu niet, Android zonder Google (Aurora Store en F-Droid), of Google Play. Wijzig het later in de app **Android-apps**: die zet Android op, controleert en repareert het. Open een .apk-bestand om het te installeren."
-  },
   "Other open windows": {
     "Other open windows": "Andere open vensters"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "Selecteren en kopiëren"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Stel Android-apps in: Aurora Store, Google Play, of beide. Controleer en repareer het."
-  },
   "Set up with %1": {
     "Set up with %1": "Ingesteld met %1"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "Android instellen, controleren en repareren"
   },
   "Settings": {
     "Settings": "Instellingen"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "Web-apps"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "Web-apps en Android-apps"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Web-apps tonen hun browser en profiel, zoals “Gmail · Werk”. Zodra Android-apps zijn ingesteld, krijgen ze een eigen chip en een klein badge."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Web-apps die je vanuit je browser installeert zeggen welke browser en welk profiel ze openen, zoals “Gmail · Werk”."

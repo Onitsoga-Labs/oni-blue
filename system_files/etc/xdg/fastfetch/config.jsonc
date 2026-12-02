@@ -1,8 +1,8 @@
 // Oni Blue's fastfetch layout. Ships with the OS and updates with it.
 // Your own ~/.config/fastfetch/config.jsonc wins over this file
 // (`fastfetch --gen-config` writes a starting copy).
-// Ghostty shows the real logo (the terminal-open hook passes --logo-type kitty);
-// other terminals get text art (logo.txt, drawn by chafa when the image is built).
+// Every terminal gets text art (logo.txt, drawn by chafa when the image is built): it
+// scales with the font and moves with the text, unlike an image.
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {

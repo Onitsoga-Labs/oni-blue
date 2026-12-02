@@ -422,35 +422,17 @@
   "Dark": {
     "Dark": "ダーク"
   },
-  "Easy on the eyes, day and night": {
-    "Easy on the eyes, day and night": "昼も夜も目にやさしい"
-  },
   "Light": {
     "Light": "ライト"
   },
-  "Bright and clear, like paper": {
-    "Bright and clear, like paper": "紙のように明るくくっきり"
-  },
   "Where are you coming from?": {
     "Where are you coming from?": "どこから来ましたか?"
-  },
-  "Natural scrolling": {
-    "Natural scrolling": "ナチュラルスクロール"
-  },
-  "On the touchpad, the page moves with your fingers, like on a phone.": {
-    "On the touchpad, the page moves with your fingers, like on a phone.": "タッチパッドで、スマートフォンのように指に合わせてページが動きます。"
-  },
-  "The mouse wheel too, as on a Mac.": {
-    "The mouse wheel too, as on a Mac.": "マウスホイールも、Mac と同じように。"
   },
   "Use ⌘ in apps, like a Mac": {
     "Use ⌘ in apps, like a Mac": "アプリで ⌘ を使う (Mac 風)"
   },
   "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": {
     "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": "⌘C、⌘V、⌘Z などはアプリに届きます。PC のキーボードでは、Windows ロゴのキーが ⌘ です。"
-  },
-  "Nothing here is final. Change any of it later in the Presets app, in a click.": {
-    "Nothing here is final. Change any of it later in the Presets app, in a click.": "ここで決めたことは後から変えられます。プリセットアプリでワンクリックで変更できます。"
   },
   "Pick extra wallpapers": {
     "Pick extra wallpapers": "追加の壁紙を選ぶ"
@@ -475,9 +457,6 @@
   },
   "Your privacy": {
     "Your privacy": "あなたのプライバシー"
-  },
-  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": {
-    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": "天気の場所の決め方を選んでください。データを共有するものは、自分でオンにしない限りオフのままです。セットアップでプライバシーに関わるものは、すべてここに並んでいます。いつでも変更できます: ターミナルで ujust privacy と入力してください。"
   },
   "Weather on the bar": {
     "Weather on the bar": "バーに天気を表示"
@@ -989,9 +968,6 @@
   "Find my city once": {
     "Find my city once": "都市を一度だけ探す"
   },
-  "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
-    "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "セットアップは一度だけ、近くの Wi-Fi ネットワークまたはインターネットアドレスからこのコンピューターの場所を BeaconDB に尋ね、都市名を OpenStreetMap に尋ねます。その後は何も追跡しません。天気と夜間モードはこの都市のままで、予報のために Open-Meteo へ送られるのは都市の名前と位置だけです。旅行中も追従させるには: ujust location on。"
-  },
   "Looking up your city…": {
     "Looking up your city…": "都市を探しています…"
   },
@@ -1010,29 +986,11 @@
   "Password at start-up": {
     "Password at start-up": "起動時にパスワード"
   },
-  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
-    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "おすすめ。コンピューターを起動するたびにパスワードを入力するので、ノートパソコンをなくしてもファイルは守られます。"
-  },
-  "Password at start-up, then a PIN": {
-    "Password at start-up, then a PIN": "起動時にパスワード、そのあとPIN"
-  },
-  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
-    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "スマートフォンと同じです。パスワードのあとは、短いPINでログインと画面のロック解除ができます(72時間)。"
-  },
   "PIN at start-up": {
     "PIN at start-up": "起動時にPIN"
   },
   "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
     "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "短いPINを入力すると、このコンピューターのセキュリティチップ(TPM)がディスクのロックを解除します。パスワードも使えます。"
-  },
-  "Your PIN": {
-    "Your PIN": "あなたのPIN"
-  },
-  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
-    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "4〜12桁。起動のたびに入力します。ログインにも使えます。"
-  },
-  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
-    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "4〜12桁。再起動後はパスワードを一度入力します。そのあと72時間、PINが使えます。"
   },
   "Digits only": {
     "Digits only": "数字のみ"
@@ -1066,5 +1024,347 @@
   },
   "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
     "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "ターミナルを開くと Oni Blue のロゴとシステム情報を表示します。いつでもオフにできます: ujust fastfetch off"
+  },
+  "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": {
+    "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": "4〜12 桁の数字。ログインと画面のロック解除に使います。起動時のパスワードは「アカウント」の手順で決めます。"
+  },
+  "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": {
+    "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": "4〜12 桁の数字。起動時のディスク、ログイン画面、ロック画面の解除に使います。"
+  },
+  "Add more wallpapers any time in the Wallpapers app.": {
+    "Add more wallpapers any time in the Wallpapers app.": "壁紙はいつでも「壁紙」アプリで追加できます。"
+  },
+  "Add or remove apps later in Bazaar, the app store.": {
+    "Add or remove apps later in Bazaar, the app store.": "アプリの追加や削除は、後からアプリストアの Bazaar でできます。"
+  },
+  "Add or remove browsers later in Bazaar, the app store.": {
+    "Add or remove browsers later in Bazaar, the app store.": "ブラウザーの追加や削除は、後からアプリストアの Bazaar でできます。"
+  },
+  "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
+    "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "後から変更できます: 設定 → 天気、またはターミナルで ujust privacy と入力します。"
+  },
+  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": {
+    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": "天気がどうやって場所を知るかを選びます。データを共有するものは、オンにしない限りオフのままです。セットアップでプライバシーに関わるものはすべてここにあります。"
+  },
+  "Comes with your pick": {
+    "Comes with your pick": "選択に合わせて設定"
+  },
+  "Don't want this? Choose Type a city or No weather.": {
+    "Don't want this? Choose Type a city or No weather.": "不要な場合は「都市を入力」か「天気なし」を選んでください。"
+  },
+  "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": {
+    "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": "暗号化はインストール後にオン・オフできません。パスワードと PIN はいつでも変更できます。"
+  },
+  "Find my city now": {
+    "Find my city now": "今すぐ都市を探す"
+  },
+  "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": {
+    "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": "「今すぐ都市を探す」は、近くの Wi-Fi ネットワークとインターネットアドレスを BeaconDB に、おおよその場所を都市名のために OpenStreetMap に送ります。一度だけで、押すまでは何も送られません。"
+  },
+  "Join or change networks later in Settings, or from the bar.": {
+    "Join or change networks later in Settings, or from the bar.": "ネットワークへの接続や変更は、後から設定またはバーでできます。"
+  },
+  "Like on a phone. Windows, Mac and GNOME laptops do it too.": {
+    "Like on a phone. Windows, Mac and GNOME laptops do it too.": "スマートフォンと同じです。Windows、Mac、GNOME のノート PC もこうなっています。"
+  },
+  "Mouse wheel: reversed, like a Mac": {
+    "Mouse wheel: reversed, like a Mac": "マウスホイール: Mac のように逆方向"
+  },
+  "Not looked up yet. If you install now, the weather starts off.": {
+    "Not looked up yet. If you install now, the weather starts off.": "まだ探していません。今インストールすると、天気はオフで始まります。"
+  },
+  "Nothing here is final. Change it later in the Presets app or in Settings.": {
+    "Nothing here is final. Change it later in the Presets app or in Settings.": "ここで決めたことは最終ではありません。後からプリセットアプリか設定で変更できます。"
+  },
+  "Nothing to type: the disk isn't locked.": {
+    "Nothing to type: the disk isn't locked.": "入力は不要です。ディスクはロックされていません。"
+  },
+  "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
+    "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "一度見つかれば何も追跡しません。天気と夜間モードはこの都市のままで、予報のために Open-Meteo へ送られるのは都市名と場所だけです。旅行先でも追従させるには: ujust location on。"
+  },
+  "Only with the Mac keys: pick Mac above.": {
+    "Only with the Mac keys: pick Mac above.": "Mac のキー配置のときだけ: 上で Mac を選んでください。"
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "Password at start-up, PIN at the login screen": {
+    "Password at start-up, PIN at the login screen": "起動時はパスワード、ログイン画面では PIN"
+  },
+  "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": {
+    "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": "おすすめ。スマートフォンと同じ: 起動時にパスワード、その後は短い PIN でログイン。"
+  },
+  "Start-up screen": {
+    "Start-up screen": "起動画面"
+  },
+  "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": {
+    "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": "PIN はパスワード入力後 72 時間使え、その後もう一度パスワードを求めます。パスワードはいつでも使えます。"
+  },
+  "The computer starts": {
+    "The computer starts": "コンピューターが起動"
+  },
+  "The page moves the way the wheel turns. Windows and GNOME leave it off.": {
+    "The page moves the way the wheel turns. Windows and GNOME leave it off.": "ホイールを回した方向にページが動きます。Windows と GNOME ではオフです。"
+  },
+  "This computer": {
+    "This computer": "このコンピューター"
+  },
+  "Touchpad: the page moves with your fingers": {
+    "Touchpad: the page moves with your fingers": "タッチパッド: ページが指と一緒に動く"
+  },
+  "When you turn it on": {
+    "When you turn it on": "電源を入れたとき"
+  },
+  "You can change the language and keyboard later in Settings.": {
+    "You can change the language and keyboard later in Settings.": "言語とキーボードは後から設定で変更できます。"
+  },
+  "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
+    "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN とこのコンピューターのセキュリティチップでディスクを解除します。最初の起動時だけ、パスワードを一度求めます。"
+  },
+  "Your PIN for the login screen": {
+    "Your PIN for the login screen": "ログイン画面用の PIN"
+  },
+  "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": {
+    "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": "PIN でログインし、画面のロックを解除します。起動時のパスワードがすでに有効です。"
+  },
+  "Your PIN, for start-up and the login screen": {
+    "Your PIN, for start-up and the login screen": "起動とログイン画面用の PIN"
+  },
+  "Your desktop": {
+    "Your desktop": "デスクトップ"
+  },
+  "Your password at start-up and at the login screen. A lost laptop keeps your files private.": {
+    "Your password at start-up and at the login screen. A lost laptop keeps your files private.": "起動時とログイン画面でパスワード。ノート PC をなくしてもファイルは守られます。"
+  },
+  "Your password logs you in.": {
+    "Your password logs you in.": "パスワードでログインします。"
+  },
+  "Your password once after each start, then your PIN.": {
+    "Your password once after each start, then your PIN.": "起動のたびに一度パスワード、その後は PIN。"
+  },
+  "Your password unlocks the disk. You choose it on the Account step.": {
+    "Your password unlocks the disk. You choose it on the Account step.": "パスワードでディスクを解除します。アカウントの手順で決めます。"
+  },
+  "Your username can't be changed after the install. The rest can, any time.": {
+    "Your username can't be changed after the install. The rest can, any time.": "ユーザー名はインストール後に変更できません。それ以外はいつでも変更できます。"
+  },
+  "Your picture": {
+    "Your picture": "あなたの画像"
+  },
+  "Grinning oni": {
+    "Grinning oni": "にやり顔の鬼"
+  },
+  "Hooded hacker": {
+    "Hooded hacker": "フードのハッカー"
+  },
+  "Happy wisp": {
+    "Happy wisp": "うれしい Wisp"
+  },
+  "Cyber oni": {
+    "Cyber oni": "サイバー鬼"
+  },
+  "Smiling axolotl": {
+    "Smiling axolotl": "笑顔のウーパールーパー"
+  },
+  "Synthwave sun": {
+    "Synthwave sun": "シンセウェーブの太陽"
+  },
+  "Tiny astronaut": {
+    "Tiny astronaut": "ちびっこ宇宙飛行士"
+  },
+  "Onigiri smile": {
+    "Onigiri smile": "にっこりおにぎり"
+  },
+  "Katana oni": {
+    "Katana oni": "刀の鬼"
+  },
+  "Two-tailed cat": {
+    "Two-tailed cat": "二股の猫"
+  },
+  "Shell prompt": {
+    "Shell prompt": "シェルのプロンプト"
+  },
+  "Happy fox": {
+    "Happy fox": "うれしいキツネ"
+  },
+  "Glitch portrait": {
+    "Glitch portrait": "グリッチの肖像"
+  },
+  "Starry-eyed oni": {
+    "Starry-eyed oni": "星の目の鬼"
+  },
+  "Lone wolf": {
+    "Lone wolf": "一匹狼"
+  },
+  "Umbrella spirit": {
+    "Umbrella spirit": "からかさお化け"
+  },
+  "Boba buddy": {
+    "Boba buddy": "タピオカの友だち"
+  },
+  "Debug duck": {
+    "Debug duck": "デバッグのアヒル"
+  },
+  "Moon bunny": {
+    "Moon bunny": "月のうさぎ"
+  },
+  "Hoodie oni": {
+    "Hoodie oni": "パーカーの鬼"
+  },
+  "Retro computer": {
+    "Retro computer": "レトロなパソコン"
+  },
+  "Pixel oni": {
+    "Pixel oni": "ドット絵の鬼"
+  },
+  "Jade wisp": {
+    "Jade wisp": "翡翠の Wisp"
+  },
+  "Circuit fox": {
+    "Circuit fox": "回路のキツネ"
+  },
+  "Grinning frog": {
+    "Grinning frog": "にやり顔のカエル"
+  },
+  "Skater wisp": {
+    "Skater wisp": "スケーターの Wisp"
+  },
+  "Ringed planet": {
+    "Ringed planet": "環のある惑星"
+  },
+  "Visor astronaut": {
+    "Visor astronaut": "バイザーの宇宙飛行士"
+  },
+  "One-eyed blob": {
+    "One-eyed blob": "一つ目のおばけ"
+  },
+  "DJ oni": {
+    "DJ oni": "DJ の鬼"
+  },
+  "Mixtape": {
+    "Mixtape": "ミックステープ"
+  },
+  "Server golem": {
+    "Server golem": "サーバーのゴーレム"
+  },
+  "Cool oni": {
+    "Cool oni": "クールな鬼"
+  },
+  "Vinyl spin": {
+    "Vinyl spin": "回るレコード"
+  },
+  "Dango trio": {
+    "Dango trio": "三色だんご"
+  },
+  "Night moth": {
+    "Night moth": "夜の蛾"
+  },
+  "Night owl": {
+    "Night owl": "夜ふかしのフクロウ"
+  },
+  "Punk oni": {
+    "Punk oni": "パンクな鬼"
+  },
+  "Star buddy": {
+    "Star buddy": "星のなかま"
+  },
+  "Cog daemon": {
+    "Cog daemon": "歯車のデーモン"
+  },
+  "Leaf tanuki": {
+    "Leaf tanuki": "葉っぱのたぬき"
+  },
+  "Code-rain mask": {
+    "Code-rain mask": "コードの雨のマスク"
+  },
+  "Ghost-light lantern": {
+    "Ghost-light lantern": "鬼火のちょうちん"
+  },
+  "Keycap attitude": {
+    "Keycap attitude": "クセのあるキーキャップ"
+  },
+  "Winking oni": {
+    "Winking oni": "ウインクする鬼"
+  },
+  "Night city": {
+    "Night city": "夜の街"
+  },
+  "Toasty wisp": {
+    "Toasty wisp": "ぽかぽか Wisp"
+  },
+  "Coffee and code": {
+    "Coffee and code": "コーヒーとコード"
+  },
+  "Mushroom pal": {
+    "Mushroom pal": "キノコのなかま"
+  },
+  "Pixel skull": {
+    "Pixel skull": "ドット絵のドクロ"
+  },
+  "Little rocket": {
+    "Little rocket": "小さなロケット"
+  },
+  "Steamed bun": {
+    "Steamed bun": "肉まん"
+  },
+  "Boo ghost": {
+    "Boo ghost": "ばあっとおばけ"
+  },
+  "Floppy friend": {
+    "Floppy friend": "フロッピーのなかま"
+  },
+  "Spouting whale": {
+    "Spouting whale": "潮を吹くクジラ"
+  },
+  "Sleepy oni": {
+    "Sleepy oni": "ねむい鬼"
+  },
+  "Salmon sushi": {
+    "Salmon sushi": "サーモンのお寿司"
+  },
+  "Wisp twins": {
+    "Wisp twins": "Wisp のふたご"
+  },
+  "Oni in a UFO": {
+    "Oni in a UFO": "UFO に乗った鬼"
+  },
+  "Little kappa": {
+    "Little kappa": "ちびかっぱ"
+  },
+  "Game pad": {
+    "Game pad": "ゲームパッド"
+  },
+  "Potted cactus": {
+    "Potted cactus": "鉢植えのサボテン"
+  },
+  "Sleepy moon": {
+    "Sleepy moon": "ねむいお月さま"
+  },
+  "Shy oni": {
+    "Shy oni": "はずかしがりの鬼"
+  },
+  "Ramen bowl": {
+    "Ramen bowl": "ラーメン"
+  },
+  "Happy teapot": {
+    "Happy teapot": "うれしい急須"
+  },
+  "Shy wisp": {
+    "Shy wisp": "はずかしがりの Wisp"
+  },
+  "Grumpy oni": {
+    "Grumpy oni": "ふきげんな鬼"
+  },
+  "Blue waves": {
+    "Blue waves": "青い波"
+  },
+  "Bloom": {
+    "Bloom": "花ひらく"
+  },
+  "Orbit rings": {
+    "Orbit rings": "軌道のリング"
+  },
+  "Bauhaus shapes": {
+    "Bauhaus shapes": "バウハウスの図形"
   }
 }

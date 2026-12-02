@@ -659,8 +659,9 @@ The wizard (`installer/files/usr/share/oni-blue/installer/shell.qml`) uses the s
 helper: `OniI18n.qml -> ../i18n/OniI18n.qml` (the OS image has the target; the link
 dangles in the repo, so the check skips it) and `installer/translations/<lang>.json`.
 
-- It starts on the live system's language (`LC_ALL`, `LANG`), else English. The language
-  button on the welcome screen (globe, the language's own name) opens a list of all 23,
+- It starts on the live system's language (`LC_ALL`, `LANG`), else English. The one language
+  button, centered on the welcome screen (globe, the language's own name; owner,
+  2026-12-02: one button, not two), opens a list of all 23,
   each in its own words, English first (`root.langs`). A pick switches the whole wizard
   at once (`setLang`: it sets the helper's `dmsLocale`).
 - The list opens by itself once, on the welcome screen, with the detected language picked
@@ -675,7 +676,8 @@ dangles in the repo, so the check skips it) and `installer/translations/<lang>.j
   locale the target lacks falls back to `en_US`. DMS's own Language setting stays empty,
   so DMS follows the system. When DMS adds a language, add it to `root.langs`, `LANGS`
   and the locale map in `oni-install` too (`scripts/test-autoinstall/run.sh` tests it).
-- The keyboard is a menu on the welcome screen, like the language. Until the person picks
+- The keyboard is a menu on the welcome screen, under the language, next to a field to
+  try it. Until the person picks
   a layout, a language change also picks its layout (`langKeymap`: `de` → `de`, `sv` →
   `se`, `pt` → `br`, `ja` → `jp`…); after a pick (`kbPicked`), the language leaves it.
 - Right to left (ar, fa, he): `LayoutMirroring` on the header, pages, footer and the two
@@ -737,6 +739,10 @@ because that build only sees `build_files/`. It fails when:
   languages have different keys;
 - a `t("...")` or `trFor("<id>", "...")` string in the `.qml` and `.js` files next to that
   folder is not a key (`<id>` is plugin.json's `id`, or the folder's name);
+- a string the code translates from a data file at run time isn't a key: `DATA_TERMS`
+  lists them (today the installer's account pictures, every `name` in
+  `branding/avatars/avatars.json`). New pictures need their names in all languages;
+  add any other such data file to `DATA_TERMS`;
 - a `.desktop` file we ship lacks `Name` or `Comment`, or any of its `Name`,
   `GenericName`, `Comment` or `Keywords` lacks a language.
 
@@ -752,6 +758,33 @@ because that build only sees `build_files/`. It fails when:
 - Built from `hyprland-plugins` for the exact Hyprland version in the image, in a
   throwaway stage: `build_files/build-hyprbars.sh`. A plugin loads only in the Hyprland
   version it was built for; the build checks `hyprbars.built-for`.
+- **Pinned** (owner, 2026-12-02: "Always pin Hyprland and the title bar stuff. But we
+  should always be reminded to update and check if the new stuff works."). One file,
+  `build_files/hyprland-pins.sh`, sourced by `build.sh` and `build-hyprbars.sh`:
+  - `HYPR_RPMS`: exact name-version-release of `hyprland` and the libraries it's built
+    with (`aquamarine`, `hyprutils`, `hyprlang`, `hyprgraphics`, `hyprcursor`,
+    `hyprwire`). The image installs these; the builder installs them plus each `-devel`
+    at the same version, so the plugin compiles against exactly what ships. Both check
+    `rpm -q` afterwards. `hyprland` is no longer in `packages.txt`.
+  - `HYPR_PLUGINS_TAG` and `HYPR_PLUGINS_COMMIT`: the builder fetches that commit (not
+    the tag) and fails unless `git rev-parse HEAD` equals it, and fails if the tag isn't
+    `v<major>.<minor>.0` of the pinned Hyprland.
+  - **The COPR prunes old builds** (nett00n/hyprland has `auto_prune` on; on 2026-12-02
+    it still held 0.56.2 to 0.57.2-4). When a pin is gone, the build stops with
+    `FAIL: COPR nett00n/hyprland no longer offers …`: move the pins (below). There is no
+    other source for Hyprland on Fedora, so it can't fall back.
+  - Other COPR packages (`xdg-desktop-portal-hyprland`, `hyprland-guiutils`,
+    `hyprpicker`, `uwsm`) are not pinned; they follow the pinned libraries. The COPR's
+    `hyprland-plugins` package isn't installed (2026-12-02): it held only hyprfocus,
+    which nothing loads, and it's built for its own Hyprland, so it could break the pins.
+  - **The reminder:** `.github/workflows/hyprland-pins.yml` runs every Monday (and by
+    hand). It asks the COPR for the newest of each pinned package and `git ls-remote`
+    for the newest `hyprland-plugins` tag. If anything is newer, it opens one issue
+    "Update Hyprland/title bars to …" with the table and the checklist below, or retitles
+    the open one (never a second issue). It also warns when the COPR dropped a pin or a
+    pinned tag moved. Rights: `contents: read`, `issues: write`. Renovate doesn't track
+    these pins: the seven packages and the plugins commit must move together, and every
+    move needs the compile test and a VM check, not an automatic PR.
 - Four Oni Blue patches, each guarded by `grep -q` lines, so a changed upstream file stops
   the build instead of building something wrong:
   1. **Auto bars:** no bar on windows that draw their own: xdg-decoration's request,
@@ -829,14 +862,23 @@ because that build only sees `build_files/`. It fails when:
   - **When DMS updates:** the tab uses `DashTabComponent`, `DButtonGroup`, `DButton`,
     `DActionButton`, `Paths.getAppIcon` / `getAppName`-style lookups and
     `dms ipc call dash open plugin_titleBars` (the launcher entry). Check they still exist.
-- **When Hyprland updates:** the plugins tag is `v<major>.<minor>.0`. Compile-test the
-  patch before a full build:
+- **Updating the pins** (when the reminder issue opens, or a build says a pin is gone):
+  1. Newest versions: the issue's table, or in `fedora:45` with the COPR enabled,
+     `dnf5 repoquery --latest-limit=1 hyprland aquamarine hyprutils hyprlang hyprgraphics hyprcursor hyprwire`.
+     Take all of them from the same moment (one COPR rebuild moves several).
+  2. Plugins: `git ls-remote --tags https://github.com/hyprwm/hyprland-plugins`. The tag
+     is `v<major>.<minor>.0` of the new Hyprland; the commit is its `^{}` line. No tag
+     yet for a new minor: wait, or stay on the old Hyprland.
+  3. Change `build_files/hyprland-pins.sh`, then compile-test the patches alone:
 
-  ```bash
-  podman run --rm -v ./build_files:/ctx:ro,z registry.fedoraproject.org/fedora:45 bash /ctx/build-hyprbars.sh
-  ```
+     ```bash
+     podman run --rm -v ./build_files:/ctx:ro,z registry.fedoraproject.org/fedora:45 bash /ctx/build-hyprbars.sh
+     ```
 
-  If a guard fails, read the new `barDeco.cpp` and move the patch to the matching code.
+     Look for `Built target hyprbars`. If a guard fails, read the new `barDeco.cpp` and
+     move the patch to the matching code (skill `oni-update-hyprbars`).
+  4. `scripts/test-titlebars/run.sh` (`failed 0`), a full build, then the VM checks in
+     the skill. Close the issue.
 
 ## Window glass: DMS's (handed over 2026-11-29)
 
@@ -1050,13 +1092,17 @@ time the picker opens. Nothing is downloaded and no profile is written.
   More than one run, or none: the journal says `browser-picker: skipped avatars in …`
   and profiles show the placeholder.
 - Where the pak is (`pak_files()`, `PAK_DIRS`): the program's own folder, the Flatpak's
-  `files/`, `/opt/...`. Helium is an AppImage, so its pak is there only while it runs
-  (`/tmp/.mount_Helium*`). Copies go to `~/.cache/oni-blue/browser-avatars/<browser>-<n>.png`
-  with `<browser>.sig` (the pak's size and time), so they stay when Helium is closed
-  and are made again after a browser update.
-- Test without a desktop: load the helper with `importlib` (HOME and XDG_* pointed at a
-  temp folder), write a fake `Local State`, put a real `chrome_200_percent.pak` in a fake
-  `.mount_Helium*` folder (`PAK_DIRS`), and check what `chromium_profiles()` returns.
+  `files/`, `/opt/...`, and the programs a launcher script names (Thorium's wrapper).
+  Helium and Thorium are AppImages (type 2): `appimage_avatars()` runs the AppImage's own
+  `--appimage-mount`, reads the pak in the folder it prints, then stops its whole process
+  group, so the mount goes too. Only an AppImage owned by you or root and not writable by
+  others is run, without `APPIMAGE_EXTRACT_AND_RUN` or `TARGET_APPIMAGE` (they'd start the
+  browser or open another file). No answer in 10 s: given up until the AppImage changes.
+  Copies go to `~/.cache/oni-blue/browser-avatars/<browser>-<n>.png` with `<browser>.sig`
+  (the pak's or AppImage's size and time), so they're read once and made again after a
+  browser update.
+- Test without a desktop: `python3 scripts/test-browser-picker/run.py` (a fake home in
+  `output/`, a fake pak, a launcher script, and a fake AppImage runtime).
 
 ### Site and web-app icons
 
@@ -1338,13 +1384,17 @@ change can't slip into the OS unseen:
   download both `.tar.gz` files of the new release, `sha256sum` them, change all three.
 - DMS fonts: a google/fonts commit and a sha256 per file. Same steps.
 - Bibata, Phosphor, bcvk: pinned with sha256 (unchanged).
-- hyprbars: built from the tag matching Hyprland (`build-hyprbars.sh`), not a commit.
-  Known gap: a moved upstream tag would change the plugin.
+- Hyprland and hyprbars (2026-12-02): `build_files/hyprland-pins.sh` pins Hyprland and
+  its libraries to exact COPR builds, and `hyprland-plugins` to a commit (checked with
+  `git rev-parse HEAD`). A moved tag can't change the plugin; a pruned COPR build stops
+  the build. `.github/workflows/hyprland-pins.yml` opens the update issue weekly.
+  Steps: Title bars → Updating the pins.
 
 CI: `.github/workflows/build.yml` calls `image.yml` twice. Pull requests (Renovate's
 branches too) get `packages: read`, so no action they run can push an image; main gets
 `packages: write`. Checkout keeps no token (`persist-credentials: false`). Only the Sign
-step sees the signing key. Renovate waits 14 days before taking a new action release.
+step sees the signing key. Renovate waits 14 days before taking a new action release. `hyprland-pins.yml` (weekly)
+only reads the repo and writes issues (`contents: read`, `issues: write`).
 Signing and the update policy: docs/RELEASES.md → Signing.
 
 nethogs keeps its capabilities, but only `wheel` may run it (0750).
@@ -1424,26 +1474,54 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   Internet screen needs the internet (wallpaper previews and time zones are on the
   stick). Account → Style → Wallpapers → Internet → Apps → Browser → Privacy use Next; Install is on
   the Privacy screen.
-- **Your style** (page 13, ONI-179, owner 2026-11-30), right after Account. Light or
-  dark: two tiny desktops drawn in QML, Dark starts picked. Where are you coming from:
-  Windows, Mac, GNOME, or Something else (starts picked; changes nothing). Natural
-  scrolling follows the pick and can be flipped; with Mac, "Use ⌘ in apps, like a Mac"
-  (off to start with). "Buttons on the left" (title bars, hyprbars): on when Mac is picked,
-  off otherwise, and either can be flipped (`tbLeftPick`; a new pick resets it). "My
-  screen has a notch" (`screenNotch`, off to start with; owner 2026-12-01: "a handle for
-  the notch", not full notch support). Nothing here is privacy-related, so no PrivacyNote.
+- **Account picture** (page 3, owner 2026-12-02). A grid two rows high that scrolls
+  (`GridView`, arrows move the pick like radio buttons; a click; Shuffle), with a 92 px
+  preview next to the name fields and the same picture in "How it will look". The list
+  is read at run time from `/usr/share/oni-blue/avatars/avatars.json` (`{id, family,
+  name}`, in order; `build_files/render-icons.sh` renders `branding/avatars/*.svg` to
+  512 px PNGs there), never written into the wizard, and each picture's accessible name
+  is its `name` through `i18n.tr`. A random one starts picked each run (not with test
+  answers). Pictures are drawn round with a `Canvas`, not `ClippingRectangle`: that needs
+  shaders, and software drawing (safe graphics, the offscreen test) shows nothing.
+  `account.json` gets `avatar` (an id, or empty). `finish` (`avatar_for`) checks the id
+  against the installed image's `avatars.json` and its PNG, copies it to
+  `/var/lib/AccountsService/icons/<user>` (0644) and sets `Icon=` in
+  `/var/lib/AccountsService/users/<user>` (0600, other keys kept), which DMS
+  (`freedesktop.accounts.getUserIconFile`) and the login screen read; setfiles labels the
+  folder (`accountsd_var_lib_t`). An unknown id gives no picture and never stops the
+  install. Not privacy-related: nothing leaves the computer.
+- **Your style** (page 13, ONI-179, owner 2026-11-30; reworked 2026-12-02), right after
+  Account. Two columns. Left: "Where are you coming from?" (Windows, Mac, GNOME, or
+  Something else, which starts picked and changes nothing), then a blue group "Comes with
+  your pick" with the switches a preset sets (`OptRow`). Each row shows pills for the
+  presets that turn it on; the pill of the current pick lights up.
+  - Touchpad natural scrolling (`naturalPick`): on with Windows, Mac and GNOME.
+  - Mouse wheel natural scrolling (`mousePick`): on with Mac only.
+  - "Use ⌘ in apps, like a Mac" (`cmdCopyPick`): always shown, on with Mac, greyed out
+    with the other picks (it needs the Mac keys).
+  - "Buttons on the left" (title bars, hyprbars, `tbLeftPick`): on with Mac.
+  Each switch follows the pick until the person flips it; a flip is kept across later
+  picks. Both scroll switches apply live in the installer session (`hyprctl eval`,
+  `input.natural_scroll` and `input.touchpad.natural_scroll`). Right: Light or dark (two
+  tiny desktops drawn in QML, Dark starts picked), then "This computer": "My screen has
+  a notch" (`screenNotch`, off to start with; owner 2026-12-01: "a handle for the notch",
+  not full notch support), RAM saver and the terminal logo. Nothing here is
+  privacy-related, so no PrivacyNote.
   The wizard's header always sits 80 px from the top (`topMargin: 80`), room for the
   tallest MacBook notch (about 74 px at 1x), so the wizard needs no question of its own.
-  `account.json` gets `light`, `from`, `scroll` (a Presets scroll style: the pick's own,
-  `windows` when natural is switched on for Something else, `default` when it's switched
-  off), `cmdcopy`, `tbside` (`left` or `right`) and `notch` (`1` or empty). For `left`, `finish` writes `side=left`
+  `account.json` gets `light`, `from`, `scroll` (a Presets scroll style from the touchpad
+  switch: off gives `default`; on gives `mac` with the mouse switch on, else `gnome` for
+  GNOME and `windows` for the rest), `mousenatural` (`1` or empty), `cmdcopy`, `tbside` (`left` or `right`) and `notch` (`1` or empty). For `left`, `finish` writes `side=left`
   to Title bars' own `~/.config/hypr/hyprbars-style.txt` once (no file means right). For
   `notch`, it changes `barConfigs[0]` in DMS's `settings.json` once: `centerWidgets`
   becomes DMS's own `spacer` widget (`size` 400; its width is a stepper in DMS → Bar →
   Widgets), `cpuUsage`, `memUsage` and `music` go to the end of `leftWidgets`, and the
   other center widgets to the start of `rightWidgets`. If DMS renames the spacer or its
   `size` key (`BarWidgetDefaults.js`), fix the jq in `finish` and its test. It seeds DMS's own `isLightMode` in
-  `~/.local/state/dms/session.json` (DMS's light/dark switch changes it later) and,
+  `~/.local/state/dms/session.json` (DMS's light/dark switch changes it later), DMS's
+  `touchpadNaturalScroll` and `mouseNaturalScroll` in `settings.json` (once, so a mix no
+  preset has, like mouse on and touchpad off, still lands; the marker then says
+  `scroll=default`, or `windows` for touchpad on and mouse off with Mac) and,
   unless all of it is Oni Blue's default, writes the Presets marker
   `~/.local/state/oni-blue/presets-pending` (`keys=… gestures=… scroll=… cmdcopy=on|off`),
   which the first login applies through DMS and deletes (see Presets). When a style's
@@ -1474,10 +1552,16 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   changes, update `artcraftSuites` and `ujust artcraft`'s comment.
 - Words on every screen are for someone who has never installed a system: short, plain,
   say what happens and what they can change later. Keep that when you add text.
+- Every screen ends with one short "change later" line (`Later`: a sliders icon, muted
+  text) that names where to change it: Settings, the Presets app, the Wallpapers app,
+  Bazaar, the bar or `ujust privacy`. A choice that can't be undone gets `Later { final:
+  true }` (a lock icon, cream text) instead: the disk's encryption, and the username.
+  When a place named there moves, fix the line in all languages.
 - The Internet screen (page 9, owner 2026-11-29) is optional: Skip, or Next once
   online. It shows whether a cable is connected (`nmcli -t device`, checked every few
   seconds until the install starts) and lists Wi-Fi networks (`nmcli device wifi
-  list`, strongest first, one row per name). Joining sends `{"ssid","password"}` to
+  list`, strongest first, one row per name, all of them) in a box five rows high that
+  scrolls (wheel, drag or the scroll bar; a row reached by Tab scrolls into view). Joining sends `{"ssid","password"}` to
   `oni-install wifi` in a file in `$XDG_RUNTIME_DIR` (removed at once), so the password
   is never on sudo's command line or in the journal; the backend runs `nmcli device
   wifi connect` and turns its errors into plain words. `finish` copies every Wi-Fi
@@ -1502,10 +1586,14 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   extras from the live system into the new home folder (see Wallpapers).
 - The Privacy screen (page 8) asks about the weather (find my city once / type a city /
   no weather). "Find my city once" starts picked, so Install works at once (owner's call,
-  2026-11-29; the sharing switches stay off). Reaching page 8 (or picking it) runs
+  2026-11-29; the sharing switches stay off). Nothing is sent until the person presses
+  the glowing "Find my city now" button (owner, 2026-12-02); its PrivacyNote and "Don't
+  want this? Choose Type a city or No weather." sit right under it. The press runs
   `oni-install place <lang>` once: BeaconDB, then Nominatim for the name, rounded to about
   100 m. The screen shows "Found: …" with Change (to a typed city); offline or no answer,
-  it switches to typing a city. Install waits while it looks. `finish` writes the answer
+  it switches to typing a city. Install waits while it looks. Install without the press
+  sends `weather: off` (the screen says so: "If you install now, the weather starts
+  off"); only a test install (`root.auto`) keeps `location` for `finish` to look up. `finish` writes the answer
   into the new account's DMS files with jq: `weatherEnabled` in `settings.json`, the place
   (`weatherLocation`, `weatherCoordinates`) in `session.json`. No GeoClue agent; a test
   install without a found place looks it up in `finish`, and turns weather off if that
@@ -1574,11 +1662,15 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     wizard), `fullname`, `hostname`, `timezone`, `keymap`, `weather` and
     `weathercity`, `walls` (`"all"` or a list of ids), `browsers` (a list; left out:
     the Browser screen's own pick when online), `artcraft`, `light`,
-    `from` (windows, mac, gnome or default), `naturalscroll` and `tbleft` (left out: follow `from`),
+    `from` (windows, mac, gnome or default), `naturalscroll` (touchpad), `mousenatural`
+    (mouse wheel) and `tbleft` (left out: follow `from`),
     `cmdcopy`, `notch`, `lang` (a DMS language code, or `""`/`en` for none: the language button),
+    `avatar` (an id from `avatars.json`; left out: no picture, so a test install is the
+    same every time),
     `countme`, `brewanalytics`, `netcheck`, `serial`, `autologin` and `reboot` (these three
-    default to true), `unlock` (`password`, the default; `pin` or `tpm`, both need
-    `encrypt`) and `pin` (4 to 12 digits, for `pin` and `tpm`). `fastfetch` (the terminal logo, default true; false
+    default to true), `unlock` (`password`, `pin` or `tpm`; `pin` and `tpm` need
+    `encrypt`. Left out: `pin` when `encrypt` is true and a `pin` is given, as the
+    wizard starts; else `password`) and `pin` (4 to 12 digits, for `pin` and `tpm`). `fastfetch` (the terminal logo, default true; false
     leaves `~/.config/oni-blue/fastfetch-off`).
     Everything privacy-related is off unless the file says so; weather defaults to
     off here (the wizard starts on "Find my city once"). Bad answers are refused whole,
@@ -1647,8 +1739,12 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     `/dev/pts` (sudo then fails with "unable to allocate pty").
   - The live session doesn't start DMS or the start-up screen (owner, 2026-11-29: keep
     it light; the installer covers the whole screen anyway). "Try Oni Blue first"
-    starts both with `systemctl --user start`, then closes the installer; the "Install
-    Oni Blue" app opens it again.
+    starts both with `systemctl --user start`, opens the welcome guide
+    (`/usr/libexec/oni-blue/welcome`) once DMS answers `dms ipc` (up to 40 s), then
+    closes the installer; the "Install Oni Blue" app opens it again.
+    `oni-welcome-guide.service` stays as it is. `installer/build.sh` checks that the
+    app's icon (`oni-blue-install.svg` in hicolor) and its `Icon=oni-blue-install` line
+    are there, and refreshes the hicolor icon cache.
   - The live session has no login screen: `installer/build.sh` turns greetd off (it
     would take tty1). tty1 logs `liveuser` in (a `getty@tty1` drop-in;
     `kmsconvt@tty1` is masked, because Fedora's kmscon owns tty1 otherwise) and
@@ -1820,6 +1916,10 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes 
   root. Every boot it adds `-C` back if `dms-greeter sync` wrote the command line
   without it. With `-C`, the greeter's own base settings aren't loaded, so the file sets
   `DMS_RUN_GREETER` itself. The build tests the helper on a fake folder.
+- **No Hyprland notices.** The file loads `/usr/share/oni-blue/hypr/greeter.lua` (ours,
+  updates with the OS): `ecosystem.no_update_news` and `no_donation_nag`, so Hyprland's
+  "updated" screen never shows before login (owner, 2026-12-02). A file written before
+  that line existed gets it appended once; nothing else in it changes.
 - **The look.** Out of the box the login screen looks like a new account's desktop:
   `/usr/lib/tmpfiles.d/oni-blue-greeter.conf` links `/var/cache/dms-greeter/settings.json`
   and `session.json` to `/etc/skel`'s DMS files, and `colors.json` to
@@ -1873,10 +1973,19 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes 
 ## PIN and TPM
 
 ONI-192 and ONI-117 (2026-12-01). The installer's Disk screen asks how the disk unlocks:
-**Don't encrypt**, **Password at start-up** (the default), **Password at start-up, then
-a PIN** and **PIN at start-up** (TPM chip and PIN; only when `/sys/class/tpm/tpm0`
-says TPM 2.0). The PIN is 4 to 12 digits, typed twice on the same screen. Nothing
-leaves the computer, so there's no PrivacyNote.
+**Don't encrypt**, **Password at start-up**, **Password at start-up, PIN at the login
+screen** (`pin`, the default since 2026-12-02, owner) and **PIN at start-up** (TPM chip
+and PIN; only when `/sys/class/tpm/tpm0` says TPM 2.0). The password is the account's,
+chosen on the Account step. The PIN is 4 to 12 digits, typed twice on the Disk screen
+under the choices, labelled for the login screen (for `tpm`: start-up and login); Next
+waits for it. Next to the choices, `UnlockFlow` draws what happens when the computer is
+turned on: start-up screen (password, PIN or nothing), login screen (PIN, or password),
+desktop, animated when the pick changes. For `tpm` the login step says "Your password
+once after each start, then your PIN": no password was typed at start-up, so
+`oni-pin-boot` can't open the PIN window. The 72-hour rule is one small line under it.
+A `final` line says encryption can't be turned on or off after the install, while the
+password and PIN can (`ujust tpm on|off` too). Nothing leaves the computer, so there's
+no PrivacyNote. When the PIN behaviour changes, fix `UnlockFlow`'s words with it.
 
 **Security rules (audit, 2026-12-02).** The PIN stops working the moment the account's
 password changes or the account is locked: every PIN login checks the password it holds
@@ -1982,17 +2091,18 @@ tracking, sharing) is on or pre-selected by default. Ask in the installer, or le
 off with an obvious way to turn it on. When unsure, ask the owner. One exception, the
 owner's call (2026-11-29): the installer's weather question starts on its location choice
 (shown on the same screen, one tap to change). Since 2026-12-01 that choice is "Find my
-city once" (RAM plan item D): BeaconDB and OpenStreetMap are asked once, when the person
-reaches the Privacy screen, and nothing follows them afterwards.
+city once" (RAM plan item D). Since 2026-12-02 nothing is sent until the person presses
+"Find my city now" on the Privacy screen: then BeaconDB and OpenStreetMap are asked once,
+and nothing follows them afterwards. Install without the press leaves the weather off.
 
 | What | Default | Where it's set | Turn on |
 |---|---|---|---|
-| Location (GeoClue's agent) | Off. The installer's "Find my city once" (starts picked) asks BeaconDB for the place and OpenStreetMap's Nominatim for its name once, on the Privacy screen, shows "Found: …" with Change, and writes DMS's `weatherLocation` and `weatherCoordinates` once. Offline, it switches to typing a city | `build.sh` (`Hidden=true`); `oni-install place` and `finish` | `ujust location on` (weather follows you: DMS Settings → Weather → Auto location) |
+| Location (GeoClue's agent) | Off. The installer's "Find my city once" (starts picked) sends nothing until "Find my city now" is pressed; then it asks BeaconDB for the place and OpenStreetMap's Nominatim for its name once, on the Privacy screen, shows "Found: …" with Change, and writes DMS's `weatherLocation` and `weatherCoordinates` once. Offline, it switches to typing a city | `build.sh` (`Hidden=true`); `oni-install place` and `finish` | `ujust location on` (weather follows you: DMS Settings → Weather → Auto location) |
 | Fedora's install count (countme) | Off, unless switched on in the installer | `build.sh`: `systemctl disable rpm-ostree-countme.timer` | `ujust countme on` |
 | Homebrew analytics | Off, unless switched on in the installer; set once | `brew-setup.service.d/10-oni-blue.conf`: `homebrew.analyticsdisabled` in Homebrew's own git config, skipped when `/etc/oni-blue/homebrew-analytics-on` exists | `brew analytics on` |
 | NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
 | DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
-| Launcher web search (what you typed goes to the engine you pick, on Enter only; no suggestions) | Off | `oniLauncher` plugin default (`webOn`), also `false` in `/etc/skel` plugin settings | DMS Settings → Plugins → Launcher (PRIVACY tag on the row); `ujust privacy` shows it |
+| Launcher web search (what you typed goes to the engine you pick, on Enter only; no suggestions) | Off | `oniLauncher` plugin default (`webOn`), also `false` in `/etc/skel` plugin settings | DMS Settings → Plugins → Oni Launcher (PRIVACY tag on the row); `ujust privacy` shows it |
 | ArtCraft launcher (downloads from getartcraft.com and GitHub, font previews from ArtCraft's server) | Not added, unless switched on on the installer's Apps screen; then first boot downloads it | `oni-install` (finish) writes `/etc/oni-blue/artcraft`; `flatpak-install` | `ujust artcraft on` (`off` removes it, its apps and the source) |
 | Chrome, Edge, Vivaldi from their makers (download from dl.google.com, packages.microsoft.com, repo.vivaldi.com, then a daily update check there; Vivaldi fetches its video codecs from GitHub or the Snap Store at its first start) | Not installed, unless picked on the installer's Browser screen (only Helium starts picked); its card's PrivacyNote names the server | `oni-install` writes `/etc/oni-blue/browsers`; `oni-vendor-browsers-setup.service`, then `oni-vendor-browsers.timer` only while one is installed | `ujust install-chrome` (`remove-chrome` stops it; also `-edge`, `-vivaldi`) |
 | Night light's place (sunset times) | Time mode, 18:00 to 06:00, unless the weather answer gives a place: then setup asks the weather's own service once (Open-Meteo for a city; for "Find my city once", the same place the wizard found) and DMS works out sunset on the computer. DMS's "Use IP Location" (ip-api.com) stays off | `oni-install` (finish, `night_place`) writes `session.json` | DMS Settings → Displays → Gamma control → Location |
@@ -2501,8 +2611,9 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   to its built-in logo, which is Fedora's (`ID_LIKE=fedora`). `file-raw` never does.
 - On terminal open: `system_files/usr/share/fish/vendor_conf.d/oni-blue-fastfetch.fish`,
   only in Ghostty (`TERM_PROGRAM=ghostty`), once per window (`ONI_FASTFETCH_SHOWN`), and
-  not when `~/.config/oni-blue/fastfetch-off` exists. There it draws `logo.png` with
-  the kitty graphics protocol. `ujust fastfetch on|off|status`; the installer's switch
+  not when `~/.config/oni-blue/fastfetch-off` exists. It draws the text logo too: a
+  kitty-protocol image keeps its pixel size on zoom and doesn't move on resize, so it
+  overlapped the text (owner, 2026-12-02). `ujust fastfetch on|off|status`; the installer's switch
   writes the same file.
 - `build.sh` checks both logo files and that fastfetch prints "Oni Blue" with our layout.
 - After a fastfetch update: run `fastfetch` in Ghostty and in a console (Ctrl+Alt+F3).

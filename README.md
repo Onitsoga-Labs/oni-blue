@@ -358,14 +358,16 @@ within hours, without ever restarting your computer.
 
 - **Offline ISO.** The whole OS is inside the ISO, so installing is mostly copying
   to disk. No waiting on downloads.
-- **Few questions.** Disk, user, password, encryption (and how to unlock it: the
-  disk password, or a TPM chip plus a PIN), a PIN to log in after the disk password,
-  which of 53 extra wallpapers in
+- **Few questions.** Disk, encryption (and how it unlocks: by default your password at
+  start-up and a short PIN at the login screen, or a TPM chip plus a PIN), your account
+  and its picture (one of 72, a random one to start), your style (Windows, Mac or GNOME
+  keys, and natural scrolling for the touchpad and the mouse apart), which of 53 extra wallpapers in
   seven styles to add (Oni Blue's own always come), Wi-Fi (optional), your browser
   (only when the installer is online: Helium, Firefox, Chrome, Brave, Zen, LibreWolf,
   Vivaldi, Edge, Thorium, Tor Browser, or none, each described), and your
-  privacy: whether the bar shows the weather (your location, a city you type, or none)
-  and what, if anything, this PC shares. Every sharing switch starts off. That's it.
+  privacy: whether the bar shows the weather (find your city once, only when you press
+  "Find my city now"; a city you type; or none) and what, if anything, this PC shares.
+  Every sharing switch starts off. That's it.
 - **No setup wizard.** You land straight in Hyprland + DMS.
 - **First-boot downloads in the background.** Your browser and a few Flatpak apps
   (Bazaar, Gear Lever...). The Wi-Fi you joined in the installer comes along; with no
@@ -588,7 +590,7 @@ read-only copy of the board we work from, with every card and question.
 - [x] A short PIN to log in and unlock the screen after the disk password; the password always works
 - [ ] Image signing
 - [ ] Offline installer ISO, with install time measured
-- [ ] Unlock the disk with the TPM chip plus a short PIN, offered in the installer
+- [x] Unlock the disk with the TPM chip plus a short PIN, offered in the installer
 - [ ] Convert to BlueBuild
 - [ ] Second edition: Oni Blue (no developer tools)
 - [ ] Apple M1/M2 Macs via Asahi Linux, both editions (`oni-blue-dx-asahi`, `oni-blue-asahi`)

@@ -422,35 +422,17 @@
   "Dark": {
     "Dark": "Oscuro"
   },
-  "Easy on the eyes, day and night": {
-    "Easy on the eyes, day and night": "Descansa la vista, de día y de noche"
-  },
   "Light": {
     "Light": "Claro"
   },
-  "Bright and clear, like paper": {
-    "Bright and clear, like paper": "Luminoso y nítido, como el papel"
-  },
   "Where are you coming from?": {
     "Where are you coming from?": "¿De dónde vienes?"
-  },
-  "Natural scrolling": {
-    "Natural scrolling": "Desplazamiento natural"
-  },
-  "On the touchpad, the page moves with your fingers, like on a phone.": {
-    "On the touchpad, the page moves with your fingers, like on a phone.": "En el panel táctil, la página se mueve con tus dedos, como en un teléfono."
-  },
-  "The mouse wheel too, as on a Mac.": {
-    "The mouse wheel too, as on a Mac.": "La rueda del ratón también, como en un Mac."
   },
   "Use ⌘ in apps, like a Mac": {
     "Use ⌘ in apps, like a Mac": "Usar ⌘ en las aplicaciones, como en un Mac"
   },
   "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": {
     "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": "⌘C, ⌘V, ⌘Z y los demás van a la aplicación. En un teclado de PC, ⌘ es la tecla con el logo de Windows."
-  },
-  "Nothing here is final. Change any of it later in the Presets app, in a click.": {
-    "Nothing here is final. Change any of it later in the Presets app, in a click.": "Nada de esto es definitivo. Cambia lo que quieras más tarde en la aplicación Ajustes preestablecidos, con un clic."
   },
   "Pick extra wallpapers": {
     "Pick extra wallpapers": "Elige fondos de pantalla extra"
@@ -475,9 +457,6 @@
   },
   "Your privacy": {
     "Your privacy": "Tu privacidad"
-  },
-  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": {
-    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": "Elige cómo te encuentra el clima. Todo lo que comparte datos queda desactivado salvo que lo actives. Aquí aparece todo lo de la instalación que afecta a tu privacidad. Cambia de opinión cuando quieras: escribe ujust privacy en una terminal."
   },
   "Weather on the bar": {
     "Weather on the bar": "Clima en la barra"
@@ -989,9 +968,6 @@
   "Find my city once": {
     "Find my city once": "Buscar mi ciudad una vez"
   },
-  "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
-    "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "La instalación pregunta una vez a BeaconDB dónde está este equipo, por las redes Wi-Fi cercanas o tu dirección de internet, y a OpenStreetMap el nombre de la ciudad. Después nada te sigue: el tiempo y la luz nocturna se quedan en esta ciudad, y solo su nombre y lugar van a Open-Meteo para el pronóstico. Para que te siga cuando viajas: ujust location on."
-  },
   "Looking up your city…": {
     "Looking up your city…": "Buscando tu ciudad…"
   },
@@ -1010,29 +986,11 @@
   "Password at start-up": {
     "Password at start-up": "Contraseña al arrancar"
   },
-  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
-    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "Recomendado. Escribe tu contraseña cada vez que arranque el ordenador, así un portátil perdido mantiene tus archivos privados."
-  },
-  "Password at start-up, then a PIN": {
-    "Password at start-up, then a PIN": "Contraseña al arrancar, luego un PIN"
-  },
-  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
-    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "Como en un teléfono: tras tu contraseña, un PIN corto inicia tu sesión y desbloquea la pantalla durante 72 horas."
-  },
   "PIN at start-up": {
     "PIN at start-up": "PIN al arrancar"
   },
   "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
     "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "El chip de seguridad de este ordenador (TPM) desbloquea el disco cuando escribes un PIN corto. Tu contraseña también funciona."
-  },
-  "Your PIN": {
-    "Your PIN": "Tu PIN"
-  },
-  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
-    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "De 4 a 12 dígitos. Lo escribes en cada arranque y también inicia tu sesión."
-  },
-  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
-    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "De 4 a 12 dígitos. Tras reiniciar, escribe tu contraseña una vez; después el PIN funciona durante 72 horas."
   },
   "Digits only": {
     "Digits only": "Solo dígitos"
@@ -1066,5 +1024,347 @@
   },
   "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
     "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "El logo de Oni Blue y la información del sistema al abrir una terminal. Desactívalo cuando quieras: ujust fastfetch off"
+  },
+  "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": {
+    "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": "De 4 a 12 dígitos. Inicia tu sesión y desbloquea la pantalla. La contraseña de arranque se elige en el paso Cuenta."
+  },
+  "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": {
+    "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": "De 4 a 12 dígitos. Desbloquea el disco al arrancar, y las pantallas de inicio de sesión y de bloqueo."
+  },
+  "Add more wallpapers any time in the Wallpapers app.": {
+    "Add more wallpapers any time in the Wallpapers app.": "Añade más fondos cuando quieras en la aplicación Fondos de pantalla."
+  },
+  "Add or remove apps later in Bazaar, the app store.": {
+    "Add or remove apps later in Bazaar, the app store.": "Añade o quita aplicaciones más tarde en Bazaar, la tienda de aplicaciones."
+  },
+  "Add or remove browsers later in Bazaar, the app store.": {
+    "Add or remove browsers later in Bazaar, the app store.": "Añade o quita navegadores más tarde en Bazaar, la tienda de aplicaciones."
+  },
+  "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
+    "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Cambia cualquier cosa más tarde: Ajustes → Clima, o escribe ujust privacy en una terminal."
+  },
+  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": {
+    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": "Elige cómo te encuentra el clima. Todo lo que comparte datos queda desactivado salvo que lo actives. Aquí aparece todo lo de la instalación que afecta a tu privacidad."
+  },
+  "Comes with your pick": {
+    "Comes with your pick": "Viene con tu elección"
+  },
+  "Don't want this? Choose Type a city or No weather.": {
+    "Don't want this? Choose Type a city or No weather.": "¿No quieres esto? Elige «Escribir una ciudad» o «Sin clima»."
+  },
+  "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": {
+    "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": "El cifrado no se puede activar ni desactivar después de instalar. Tu contraseña y tu PIN se pueden cambiar cuando quieras."
+  },
+  "Find my city now": {
+    "Find my city now": "Buscar mi ciudad ahora"
+  },
+  "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": {
+    "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": "«Buscar mi ciudad ahora» envía las redes Wi-Fi cercanas y tu dirección de internet a BeaconDB, y el lugar aproximado a OpenStreetMap para el nombre de la ciudad. Una vez, y no se envía nada antes de que lo pulses."
+  },
+  "Join or change networks later in Settings, or from the bar.": {
+    "Join or change networks later in Settings, or from the bar.": "Conéctate o cambia de red más tarde en Ajustes o desde la barra."
+  },
+  "Like on a phone. Windows, Mac and GNOME laptops do it too.": {
+    "Like on a phone. Windows, Mac and GNOME laptops do it too.": "Como en un móvil. Los portátiles con Windows, Mac y GNOME también lo hacen."
+  },
+  "Mouse wheel: reversed, like a Mac": {
+    "Mouse wheel: reversed, like a Mac": "Rueda del ratón: invertida, como en Mac"
+  },
+  "Not looked up yet. If you install now, the weather starts off.": {
+    "Not looked up yet. If you install now, the weather starts off.": "Aún no se ha buscado. Si instalas ahora, el clima empieza desactivado."
+  },
+  "Nothing here is final. Change it later in the Presets app or in Settings.": {
+    "Nothing here is final. Change it later in the Presets app or in Settings.": "Nada de esto es definitivo. Cámbialo más tarde en la aplicación Ajustes preestablecidos o en Ajustes."
+  },
+  "Nothing to type: the disk isn't locked.": {
+    "Nothing to type: the disk isn't locked.": "Nada que escribir: el disco no está bloqueado."
+  },
+  "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
+    "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "Una vez encontrada, nada te sigue: el clima y la luz nocturna se quedan en esta ciudad, y solo su nombre y lugar van a Open-Meteo para el pronóstico. Para que te siga cuando viajas: ujust location on."
+  },
+  "Only with the Mac keys: pick Mac above.": {
+    "Only with the Mac keys: pick Mac above.": "Solo con las teclas de Mac: elige Mac arriba."
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "Password at start-up, PIN at the login screen": {
+    "Password at start-up, PIN at the login screen": "Contraseña al arrancar, PIN en la pantalla de inicio de sesión"
+  },
+  "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": {
+    "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": "Recomendado. Como un móvil: tu contraseña cuando arranca el equipo y luego un PIN corto para entrar."
+  },
+  "Start-up screen": {
+    "Start-up screen": "Pantalla de arranque"
+  },
+  "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": {
+    "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": "El PIN funciona 72 horas después de tu contraseña y luego la pide una vez más. Tu contraseña también funciona siempre."
+  },
+  "The computer starts": {
+    "The computer starts": "El equipo arranca"
+  },
+  "The page moves the way the wheel turns. Windows and GNOME leave it off.": {
+    "The page moves the way the wheel turns. Windows and GNOME leave it off.": "La página se mueve hacia donde gira la rueda. Windows y GNOME lo dejan desactivado."
+  },
+  "This computer": {
+    "This computer": "Este equipo"
+  },
+  "Touchpad: the page moves with your fingers": {
+    "Touchpad: the page moves with your fingers": "Panel táctil: la página se mueve con tus dedos"
+  },
+  "When you turn it on": {
+    "When you turn it on": "Cuando lo enciendes"
+  },
+  "You can change the language and keyboard later in Settings.": {
+    "You can change the language and keyboard later in Settings.": "Puedes cambiar el idioma y el teclado más tarde en Ajustes."
+  },
+  "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
+    "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "Tu PIN y el chip de seguridad del equipo desbloquean el disco. El primer arranque pide tu contraseña una vez."
+  },
+  "Your PIN for the login screen": {
+    "Your PIN for the login screen": "Tu PIN para la pantalla de inicio de sesión"
+  },
+  "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": {
+    "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": "Tu PIN te deja entrar y desbloquea la pantalla. La contraseña del arranque ya cuenta."
+  },
+  "Your PIN, for start-up and the login screen": {
+    "Your PIN, for start-up and the login screen": "Tu PIN, para el arranque y la pantalla de inicio de sesión"
+  },
+  "Your desktop": {
+    "Your desktop": "Tu escritorio"
+  },
+  "Your password at start-up and at the login screen. A lost laptop keeps your files private.": {
+    "Your password at start-up and at the login screen. A lost laptop keeps your files private.": "Tu contraseña al arrancar y en la pantalla de inicio de sesión. Un portátil perdido mantiene tus archivos privados."
+  },
+  "Your password logs you in.": {
+    "Your password logs you in.": "Tu contraseña te deja entrar."
+  },
+  "Your password once after each start, then your PIN.": {
+    "Your password once after each start, then your PIN.": "Tu contraseña una vez tras cada arranque, luego tu PIN."
+  },
+  "Your password unlocks the disk. You choose it on the Account step.": {
+    "Your password unlocks the disk. You choose it on the Account step.": "Tu contraseña desbloquea el disco. La eliges en el paso Cuenta."
+  },
+  "Your username can't be changed after the install. The rest can, any time.": {
+    "Your username can't be changed after the install. The rest can, any time.": "Tu nombre de usuario no se puede cambiar después de instalar. Lo demás, cuando quieras."
+  },
+  "Your picture": {
+    "Your picture": "Tu imagen"
+  },
+  "Grinning oni": {
+    "Grinning oni": "Oni sonriente"
+  },
+  "Hooded hacker": {
+    "Hooded hacker": "Hacker encapuchado"
+  },
+  "Happy wisp": {
+    "Happy wisp": "Wisp feliz"
+  },
+  "Cyber oni": {
+    "Cyber oni": "Oni cibernético"
+  },
+  "Smiling axolotl": {
+    "Smiling axolotl": "Ajolote sonriente"
+  },
+  "Synthwave sun": {
+    "Synthwave sun": "Sol synthwave"
+  },
+  "Tiny astronaut": {
+    "Tiny astronaut": "Astronauta diminuto"
+  },
+  "Onigiri smile": {
+    "Onigiri smile": "Onigiri sonriente"
+  },
+  "Katana oni": {
+    "Katana oni": "Oni con katana"
+  },
+  "Two-tailed cat": {
+    "Two-tailed cat": "Gato de dos colas"
+  },
+  "Shell prompt": {
+    "Shell prompt": "Línea de comandos"
+  },
+  "Happy fox": {
+    "Happy fox": "Zorro feliz"
+  },
+  "Glitch portrait": {
+    "Glitch portrait": "Retrato glitch"
+  },
+  "Starry-eyed oni": {
+    "Starry-eyed oni": "Oni con ojos de estrella"
+  },
+  "Lone wolf": {
+    "Lone wolf": "Lobo solitario"
+  },
+  "Umbrella spirit": {
+    "Umbrella spirit": "Espíritu paraguas"
+  },
+  "Boba buddy": {
+    "Boba buddy": "Amigo boba"
+  },
+  "Debug duck": {
+    "Debug duck": "Pato depurador"
+  },
+  "Moon bunny": {
+    "Moon bunny": "Conejo lunar"
+  },
+  "Hoodie oni": {
+    "Hoodie oni": "Oni con sudadera"
+  },
+  "Retro computer": {
+    "Retro computer": "Ordenador retro"
+  },
+  "Pixel oni": {
+    "Pixel oni": "Oni pixelado"
+  },
+  "Jade wisp": {
+    "Jade wisp": "Wisp de jade"
+  },
+  "Circuit fox": {
+    "Circuit fox": "Zorro de circuitos"
+  },
+  "Grinning frog": {
+    "Grinning frog": "Rana sonriente"
+  },
+  "Skater wisp": {
+    "Skater wisp": "Wisp patinador"
+  },
+  "Ringed planet": {
+    "Ringed planet": "Planeta con anillos"
+  },
+  "Visor astronaut": {
+    "Visor astronaut": "Astronauta con visor"
+  },
+  "One-eyed blob": {
+    "One-eyed blob": "Mancha de un ojo"
+  },
+  "DJ oni": {
+    "DJ oni": "Oni DJ"
+  },
+  "Mixtape": {
+    "Mixtape": "Mixtape"
+  },
+  "Server golem": {
+    "Server golem": "Gólem servidor"
+  },
+  "Cool oni": {
+    "Cool oni": "Oni genial"
+  },
+  "Vinyl spin": {
+    "Vinyl spin": "Vinilo girando"
+  },
+  "Dango trio": {
+    "Dango trio": "Trío de dango"
+  },
+  "Night moth": {
+    "Night moth": "Polilla nocturna"
+  },
+  "Night owl": {
+    "Night owl": "Búho nocturno"
+  },
+  "Punk oni": {
+    "Punk oni": "Oni punk"
+  },
+  "Star buddy": {
+    "Star buddy": "Amigo estrella"
+  },
+  "Cog daemon": {
+    "Cog daemon": "Demonio engranaje"
+  },
+  "Leaf tanuki": {
+    "Leaf tanuki": "Tanuki con hoja"
+  },
+  "Code-rain mask": {
+    "Code-rain mask": "Máscara de lluvia de código"
+  },
+  "Ghost-light lantern": {
+    "Ghost-light lantern": "Farol de luz fantasma"
+  },
+  "Keycap attitude": {
+    "Keycap attitude": "Tecla con actitud"
+  },
+  "Winking oni": {
+    "Winking oni": "Oni guiñando el ojo"
+  },
+  "Night city": {
+    "Night city": "Ciudad nocturna"
+  },
+  "Toasty wisp": {
+    "Toasty wisp": "Wisp calentito"
+  },
+  "Coffee and code": {
+    "Coffee and code": "Café y código"
+  },
+  "Mushroom pal": {
+    "Mushroom pal": "Amigo champiñón"
+  },
+  "Pixel skull": {
+    "Pixel skull": "Calavera pixelada"
+  },
+  "Little rocket": {
+    "Little rocket": "Cohete pequeño"
+  },
+  "Steamed bun": {
+    "Steamed bun": "Bollo al vapor"
+  },
+  "Boo ghost": {
+    "Boo ghost": "Fantasma bu"
+  },
+  "Floppy friend": {
+    "Floppy friend": "Amigo disquete"
+  },
+  "Spouting whale": {
+    "Spouting whale": "Ballena soplando"
+  },
+  "Sleepy oni": {
+    "Sleepy oni": "Oni dormilón"
+  },
+  "Salmon sushi": {
+    "Salmon sushi": "Sushi de salmón"
+  },
+  "Wisp twins": {
+    "Wisp twins": "Gemelos Wisp"
+  },
+  "Oni in a UFO": {
+    "Oni in a UFO": "Oni en un ovni"
+  },
+  "Little kappa": {
+    "Little kappa": "Pequeño kappa"
+  },
+  "Game pad": {
+    "Game pad": "Mando de juego"
+  },
+  "Potted cactus": {
+    "Potted cactus": "Cactus en maceta"
+  },
+  "Sleepy moon": {
+    "Sleepy moon": "Luna dormilona"
+  },
+  "Shy oni": {
+    "Shy oni": "Oni tímido"
+  },
+  "Ramen bowl": {
+    "Ramen bowl": "Tazón de ramen"
+  },
+  "Happy teapot": {
+    "Happy teapot": "Tetera feliz"
+  },
+  "Shy wisp": {
+    "Shy wisp": "Wisp tímido"
+  },
+  "Grumpy oni": {
+    "Grumpy oni": "Oni gruñón"
+  },
+  "Blue waves": {
+    "Blue waves": "Olas azules"
+  },
+  "Bloom": {
+    "Bloom": "Flor"
+  },
+  "Orbit rings": {
+    "Orbit rings": "Anillos orbitales"
+  },
+  "Bauhaus shapes": {
+    "Bauhaus shapes": "Formas Bauhaus"
   }
 }

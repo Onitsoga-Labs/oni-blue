@@ -1400,8 +1400,6 @@ html.instant *, html.instant *::before, html.instant *::after { transition: none
 .lx-list li small { display: block; color: var(--d-muted); font-size: 1.15cqi; }
 .lx-list li.on { background: color-mix(in srgb, #4F8DF5 22%, transparent); }
 .lx-list li.empty { color: var(--d-muted); }
-.lx-badge { position: absolute; left: 2.6cqi; top: 2.6cqi; width: 1.5cqi; height: 1.5cqi; border-radius: 50%; background: #3DDC84; display: grid; place-items: center; }
-.lx-badge svg.ph { width: 1.1cqi; height: 1.1cqi; color: #0A1020; }
 
 /* ---------------------------------------------------------------- presets */
 .prpanel { display: grid; gap: 12px; }

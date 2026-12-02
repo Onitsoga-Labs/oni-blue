@@ -422,35 +422,17 @@
   "Dark": {
     "Dark": "Donker"
   },
-  "Easy on the eyes, day and night": {
-    "Easy on the eyes, day and night": "Rustig voor de ogen, dag en nacht"
-  },
   "Light": {
     "Light": "Licht"
   },
-  "Bright and clear, like paper": {
-    "Bright and clear, like paper": "Helder en duidelijk, als papier"
-  },
   "Where are you coming from?": {
     "Where are you coming from?": "Waar kom je vandaan?"
-  },
-  "Natural scrolling": {
-    "Natural scrolling": "Natuurlijk scrollen"
-  },
-  "On the touchpad, the page moves with your fingers, like on a phone.": {
-    "On the touchpad, the page moves with your fingers, like on a phone.": "Op het touchpad beweegt de pagina mee met je vingers, zoals op een telefoon."
-  },
-  "The mouse wheel too, as on a Mac.": {
-    "The mouse wheel too, as on a Mac.": "Het muiswiel ook, zoals op een Mac."
   },
   "Use ⌘ in apps, like a Mac": {
     "Use ⌘ in apps, like a Mac": "Gebruik ⌘ in apps, zoals op een Mac"
   },
   "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": {
     "⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.": "⌘C, ⌘V, ⌘Z en de rest gaan naar de app. Op een pc-toetsenbord is ⌘ de toets met het Windows-logo."
-  },
-  "Nothing here is final. Change any of it later in the Presets app, in a click.": {
-    "Nothing here is final. Change any of it later in the Presets app, in a click.": "Niets hier is definitief. Wijzig alles later met één klik in de app Voorinstellingen."
   },
   "Pick extra wallpapers": {
     "Pick extra wallpapers": "Kies extra achtergronden"
@@ -475,9 +457,6 @@
   },
   "Your privacy": {
     "Your privacy": "Je privacy"
-  },
-  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": {
-    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.": "Kies hoe het weer je vindt. Alles wat gegevens deelt blijft uit, tenzij je het aanzet. Alles in de installatie dat je privacy raakt, staat hier. Bedenk je je? Typ altijd ujust privacy in een terminal."
   },
   "Weather on the bar": {
     "Weather on the bar": "Weer op de balk"
@@ -989,9 +968,6 @@
   "Find my city once": {
     "Find my city once": "Mijn stad één keer zoeken"
   },
-  "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
-    "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "De installatie vraagt BeaconDB één keer waar deze computer is, via wifi-netwerken in de buurt of je internetadres, en OpenStreetMap naar de naam van de stad. Daarna volgt niets je: het weer en het nachtlicht blijven bij deze stad, en alleen de naam en plek gaan naar Open-Meteo voor de verwachting. Om je op reis te volgen: ujust location on."
-  },
   "Looking up your city…": {
     "Looking up your city…": "Je stad zoeken…"
   },
@@ -1010,29 +986,11 @@
   "Password at start-up": {
     "Password at start-up": "Wachtwoord bij het opstarten"
   },
-  "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": {
-    "Recommended. Type your password each time the computer starts, so a lost laptop keeps your files private.": "Aanbevolen. Typ je wachtwoord elke keer dat de computer start, zodat je bestanden privé blijven als je laptop kwijtraakt."
-  },
-  "Password at start-up, then a PIN": {
-    "Password at start-up, then a PIN": "Wachtwoord bij het opstarten, daarna een PIN"
-  },
-  "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": {
-    "Like a phone: after your password, a short PIN logs you in and unlocks the screen for 72 hours.": "Zoals op een telefoon: na je wachtwoord logt een korte PIN je in en ontgrendelt het scherm gedurende 72 uur."
-  },
   "PIN at start-up": {
     "PIN at start-up": "PIN bij het opstarten"
   },
   "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": {
     "This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.": "De beveiligingschip van deze computer (TPM) ontgrendelt de schijf als je een korte PIN typt. Je wachtwoord werkt ook."
-  },
-  "Your PIN": {
-    "Your PIN": "Je PIN"
-  },
-  "4 to 12 digits. You type it at each start-up, and it logs you in too.": {
-    "4 to 12 digits. You type it at each start-up, and it logs you in too.": "4 tot 12 cijfers. Je typt hem bij elke start en hij logt je ook in."
-  },
-  "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": {
-    "4 to 12 digits. After a restart, type your password once; then the PIN works for 72 hours.": "4 tot 12 cijfers. Typ na een herstart één keer je wachtwoord; daarna werkt de PIN 72 uur."
   },
   "Digits only": {
     "Digits only": "Alleen cijfers"
@@ -1066,5 +1024,347 @@
   },
   "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": {
     "The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off": "Het Oni Blue-logo en systeeminfo als je een terminal opent. Zet het uit wanneer je wilt: ujust fastfetch off"
+  },
+  "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": {
+    "4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.": "4 tot 12 cijfers. Hiermee meld je je aan en ontgrendel je het scherm. Het opstartwachtwoord kies je bij de stap Account."
+  },
+  "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": {
+    "4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.": "4 tot 12 cijfers. Ontgrendelt de schijf bij het opstarten, en het aanmeld- en vergrendelscherm."
+  },
+  "Add more wallpapers any time in the Wallpapers app.": {
+    "Add more wallpapers any time in the Wallpapers app.": "Voeg altijd meer achtergronden toe in de app Achtergronden."
+  },
+  "Add or remove apps later in Bazaar, the app store.": {
+    "Add or remove apps later in Bazaar, the app store.": "Voeg later apps toe of verwijder ze in Bazaar, de appwinkel."
+  },
+  "Add or remove browsers later in Bazaar, the app store.": {
+    "Add or remove browsers later in Bazaar, the app store.": "Voeg later browsers toe of verwijder ze in Bazaar, de appwinkel."
+  },
+  "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
+    "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Wijzig dit later: Instellingen → Weer, of typ ujust privacy in een terminal."
+  },
+  "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": {
+    "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here.": "Kies hoe het weer je vindt. Alles wat gegevens deelt, blijft uit tenzij je het aanzet. Alles in de installatie dat je privacy raakt, staat hier."
+  },
+  "Comes with your pick": {
+    "Comes with your pick": "Hoort bij je keuze"
+  },
+  "Don't want this? Choose Type a city or No weather.": {
+    "Don't want this? Choose Type a city or No weather.": "Wil je dit niet? Kies 'Typ een stad' of 'Geen weer'."
+  },
+  "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": {
+    "Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.": "Versleuteling kan na de installatie niet aan- of uitgezet worden. Je wachtwoord en PIN kun je altijd wijzigen."
+  },
+  "Find my city now": {
+    "Find my city now": "Mijn stad nu zoeken"
+  },
+  "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": {
+    "Find my city now sends nearby Wi-Fi networks and your internet address to BeaconDB, and the rough place to OpenStreetMap for the city's name. Once, and nothing is sent before you press it.": "'Mijn stad nu zoeken' stuurt wifi-netwerken in de buurt en je internetadres naar BeaconDB, en de ruwe plek naar OpenStreetMap voor de naam van de stad. Eén keer, en er gaat niets weg voordat je erop drukt."
+  },
+  "Join or change networks later in Settings, or from the bar.": {
+    "Join or change networks later in Settings, or from the bar.": "Maak later verbinding of wissel van netwerk in Instellingen of via de balk."
+  },
+  "Like on a phone. Windows, Mac and GNOME laptops do it too.": {
+    "Like on a phone. Windows, Mac and GNOME laptops do it too.": "Zoals op een telefoon. Laptops met Windows, Mac en GNOME doen het ook."
+  },
+  "Mouse wheel: reversed, like a Mac": {
+    "Mouse wheel: reversed, like a Mac": "Muiswiel: omgekeerd, zoals op een Mac"
+  },
+  "Not looked up yet. If you install now, the weather starts off.": {
+    "Not looked up yet. If you install now, the weather starts off.": "Nog niet opgezocht. Als je nu installeert, staat het weer eerst uit."
+  },
+  "Nothing here is final. Change it later in the Presets app or in Settings.": {
+    "Nothing here is final. Change it later in the Presets app or in Settings.": "Niets hier is definitief. Wijzig het later in de app Voorinstellingen of in Instellingen."
+  },
+  "Nothing to type: the disk isn't locked.": {
+    "Nothing to type: the disk isn't locked.": "Niets te typen: de schijf is niet vergrendeld."
+  },
+  "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
+    "Once found, nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "Eenmaal gevonden volgt niets je: het weer en nachtlicht blijven bij deze stad, en alleen de naam en plek gaan naar Open-Meteo voor de voorspelling. Om je te volgen op reis: ujust location on."
+  },
+  "Only with the Mac keys: pick Mac above.": {
+    "Only with the Mac keys: pick Mac above.": "Alleen met de Mac-toetsen: kies hierboven Mac."
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "Password at start-up, PIN at the login screen": {
+    "Password at start-up, PIN at the login screen": "Wachtwoord bij het opstarten, PIN op het inlogscherm"
+  },
+  "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": {
+    "Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.": "Aanbevolen. Zoals een telefoon: je wachtwoord bij het opstarten, daarna logt een korte PIN je in."
+  },
+  "Start-up screen": {
+    "Start-up screen": "Opstartscherm"
+  },
+  "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": {
+    "The PIN works for 72 hours after your password, then asks for the password once more. Your password always works too.": "De PIN werkt 72 uur na je wachtwoord en vraagt dan nog één keer om het wachtwoord. Je wachtwoord werkt ook altijd."
+  },
+  "The computer starts": {
+    "The computer starts": "De computer start op"
+  },
+  "The page moves the way the wheel turns. Windows and GNOME leave it off.": {
+    "The page moves the way the wheel turns. Windows and GNOME leave it off.": "De pagina beweegt in de richting waarin het wiel draait. Windows en GNOME laten het uit."
+  },
+  "This computer": {
+    "This computer": "Deze computer"
+  },
+  "Touchpad: the page moves with your fingers": {
+    "Touchpad: the page moves with your fingers": "Touchpad: de pagina beweegt met je vingers mee"
+  },
+  "When you turn it on": {
+    "When you turn it on": "Als je hem aanzet"
+  },
+  "You can change the language and keyboard later in Settings.": {
+    "You can change the language and keyboard later in Settings.": "Je kunt de taal en het toetsenbord later wijzigen in Instellingen."
+  },
+  "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
+    "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "Je PIN en de beveiligingschip van deze computer ontgrendelen de schijf. De allereerste start vraagt één keer om je wachtwoord."
+  },
+  "Your PIN for the login screen": {
+    "Your PIN for the login screen": "Je PIN voor het inlogscherm"
+  },
+  "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": {
+    "Your PIN logs you in and unlocks the screen. The password at start-up already counts.": "Je PIN logt je in en ontgrendelt het scherm. Het wachtwoord bij het opstarten telt al."
+  },
+  "Your PIN, for start-up and the login screen": {
+    "Your PIN, for start-up and the login screen": "Je PIN, voor het opstarten en het inlogscherm"
+  },
+  "Your desktop": {
+    "Your desktop": "Je bureaublad"
+  },
+  "Your password at start-up and at the login screen. A lost laptop keeps your files private.": {
+    "Your password at start-up and at the login screen. A lost laptop keeps your files private.": "Je wachtwoord bij het opstarten en op het inlogscherm. Een verloren laptop houdt je bestanden privé."
+  },
+  "Your password logs you in.": {
+    "Your password logs you in.": "Je wachtwoord logt je in."
+  },
+  "Your password once after each start, then your PIN.": {
+    "Your password once after each start, then your PIN.": "Je wachtwoord één keer na elke start, daarna je PIN."
+  },
+  "Your password unlocks the disk. You choose it on the Account step.": {
+    "Your password unlocks the disk. You choose it on the Account step.": "Je wachtwoord ontgrendelt de schijf. Je kiest het bij de stap Account."
+  },
+  "Your username can't be changed after the install. The rest can, any time.": {
+    "Your username can't be changed after the install. The rest can, any time.": "Je gebruikersnaam kan na de installatie niet meer veranderen. De rest altijd."
+  },
+  "Your picture": {
+    "Your picture": "Je afbeelding"
+  },
+  "Grinning oni": {
+    "Grinning oni": "Grijnzende oni"
+  },
+  "Hooded hacker": {
+    "Hooded hacker": "Hacker met capuchon"
+  },
+  "Happy wisp": {
+    "Happy wisp": "Vrolijke Wisp"
+  },
+  "Cyber oni": {
+    "Cyber oni": "Cyber-oni"
+  },
+  "Smiling axolotl": {
+    "Smiling axolotl": "Lachende axolotl"
+  },
+  "Synthwave sun": {
+    "Synthwave sun": "Synthwave-zon"
+  },
+  "Tiny astronaut": {
+    "Tiny astronaut": "Kleine astronaut"
+  },
+  "Onigiri smile": {
+    "Onigiri smile": "Lachende onigiri"
+  },
+  "Katana oni": {
+    "Katana oni": "Oni met katana"
+  },
+  "Two-tailed cat": {
+    "Two-tailed cat": "Kat met twee staarten"
+  },
+  "Shell prompt": {
+    "Shell prompt": "Shell-prompt"
+  },
+  "Happy fox": {
+    "Happy fox": "Vrolijke vos"
+  },
+  "Glitch portrait": {
+    "Glitch portrait": "Glitch-portret"
+  },
+  "Starry-eyed oni": {
+    "Starry-eyed oni": "Oni met sterrenogen"
+  },
+  "Lone wolf": {
+    "Lone wolf": "Eenzame wolf"
+  },
+  "Umbrella spirit": {
+    "Umbrella spirit": "Paraplugeest"
+  },
+  "Boba buddy": {
+    "Boba buddy": "Boba-maatje"
+  },
+  "Debug duck": {
+    "Debug duck": "Debug-eend"
+  },
+  "Moon bunny": {
+    "Moon bunny": "Maankonijn"
+  },
+  "Hoodie oni": {
+    "Hoodie oni": "Oni in hoodie"
+  },
+  "Retro computer": {
+    "Retro computer": "Retrocomputer"
+  },
+  "Pixel oni": {
+    "Pixel oni": "Pixel-oni"
+  },
+  "Jade wisp": {
+    "Jade wisp": "Jade-Wisp"
+  },
+  "Circuit fox": {
+    "Circuit fox": "Circuitvos"
+  },
+  "Grinning frog": {
+    "Grinning frog": "Grijnzende kikker"
+  },
+  "Skater wisp": {
+    "Skater wisp": "Skater-Wisp"
+  },
+  "Ringed planet": {
+    "Ringed planet": "Planeet met ringen"
+  },
+  "Visor astronaut": {
+    "Visor astronaut": "Astronaut met vizier"
+  },
+  "One-eyed blob": {
+    "One-eyed blob": "Eenogige klodder"
+  },
+  "DJ oni": {
+    "DJ oni": "DJ-oni"
+  },
+  "Mixtape": {
+    "Mixtape": "Mixtape"
+  },
+  "Server golem": {
+    "Server golem": "Servergolem"
+  },
+  "Cool oni": {
+    "Cool oni": "Coole oni"
+  },
+  "Vinyl spin": {
+    "Vinyl spin": "Draaiende plaat"
+  },
+  "Dango trio": {
+    "Dango trio": "Dango-trio"
+  },
+  "Night moth": {
+    "Night moth": "Nachtvlinder"
+  },
+  "Night owl": {
+    "Night owl": "Nachtuil"
+  },
+  "Punk oni": {
+    "Punk oni": "Punk-oni"
+  },
+  "Star buddy": {
+    "Star buddy": "Sterrenmaatje"
+  },
+  "Cog daemon": {
+    "Cog daemon": "Tandwieldaemon"
+  },
+  "Leaf tanuki": {
+    "Leaf tanuki": "Tanuki met blad"
+  },
+  "Code-rain mask": {
+    "Code-rain mask": "Coderegenmasker"
+  },
+  "Ghost-light lantern": {
+    "Ghost-light lantern": "Dwaallichtlantaarn"
+  },
+  "Keycap attitude": {
+    "Keycap attitude": "Keycap met attitude"
+  },
+  "Winking oni": {
+    "Winking oni": "Knipogende oni"
+  },
+  "Night city": {
+    "Night city": "Stad bij nacht"
+  },
+  "Toasty wisp": {
+    "Toasty wisp": "Warme Wisp"
+  },
+  "Coffee and code": {
+    "Coffee and code": "Koffie en code"
+  },
+  "Mushroom pal": {
+    "Mushroom pal": "Paddenstoelmaatje"
+  },
+  "Pixel skull": {
+    "Pixel skull": "Pixelschedel"
+  },
+  "Little rocket": {
+    "Little rocket": "Kleine raket"
+  },
+  "Steamed bun": {
+    "Steamed bun": "Gestoomd broodje"
+  },
+  "Boo ghost": {
+    "Boo ghost": "Boe-spookje"
+  },
+  "Floppy friend": {
+    "Floppy friend": "Diskettemaatje"
+  },
+  "Spouting whale": {
+    "Spouting whale": "Spuitende walvis"
+  },
+  "Sleepy oni": {
+    "Sleepy oni": "Slaperige oni"
+  },
+  "Salmon sushi": {
+    "Salmon sushi": "Zalmsushi"
+  },
+  "Wisp twins": {
+    "Wisp twins": "Wisp-tweeling"
+  },
+  "Oni in a UFO": {
+    "Oni in a UFO": "Oni in een ufo"
+  },
+  "Little kappa": {
+    "Little kappa": "Kleine kappa"
+  },
+  "Game pad": {
+    "Game pad": "Gamepad"
+  },
+  "Potted cactus": {
+    "Potted cactus": "Cactus in een pot"
+  },
+  "Sleepy moon": {
+    "Sleepy moon": "Slaperige maan"
+  },
+  "Shy oni": {
+    "Shy oni": "Verlegen oni"
+  },
+  "Ramen bowl": {
+    "Ramen bowl": "Kom ramen"
+  },
+  "Happy teapot": {
+    "Happy teapot": "Vrolijke theepot"
+  },
+  "Shy wisp": {
+    "Shy wisp": "Verlegen Wisp"
+  },
+  "Grumpy oni": {
+    "Grumpy oni": "Chagrijnige oni"
+  },
+  "Blue waves": {
+    "Blue waves": "Blauwe golven"
+  },
+  "Bloom": {
+    "Bloom": "Bloei"
+  },
+  "Orbit rings": {
+    "Orbit rings": "Baanringen"
+  },
+  "Bauhaus shapes": {
+    "Bauhaus shapes": "Bauhausvormen"
   }
 }

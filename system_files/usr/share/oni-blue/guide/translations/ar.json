@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "صورة لما يملأ قرصك."
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "شبكة خاصة بين أجهزتك. يضيفها `ujust install-tailscale` مع تطبيق Trayscale فورًا، دون إعادة تشغيل. ويزيلها `ujust install-tailscale --remove`."
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "لوحة إعدادات سريعة"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "وماذا عن <em>Quickshell</em>؟"
   },
-  "Android Settings": {
-    "Android Settings": "إعدادات Android"
-  },
-  "Android apps": {
-    "Android apps": "تطبيقات Android"
-  },
   "Another Linux": {
     "Another Linux": "Linux آخر"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "تلقائي أو إظهار أو إخفاء لكل تطبيق، والأزرار التي تريدها. راجع شريحة شريط العنوان."
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "تلقائي: يعطي Oni Blue هذا التطبيق شريط عنوان."
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "تلقائي: شريط عنوان فقط إذا لم يرسم التطبيق شريطه الخاص."
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter ينسخ الجواب"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "أدخل كلمة المرور لفتح القفل"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "أدخل رمز PIN أو كلمة المرور لفتح القفل"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "كل تطبيق لديك، بحجمه وبياناته. أزل البقايا، أو ارجع إلى إصدار أقدم، أو أضف مصدرًا آخر للتطبيقات."
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "يفتح الصور."
   },
-  "Optional": {
-    "Optional": "اختياري"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "اختياري، مع Waydroid. يسألك المثبّت: ليس الآن، أو Android بدون Google (Aurora Store وF-Droid)، أو Google Play. غيّره لاحقًا في تطبيق **تطبيقات Android**: يُعدّ Android ويفحصه ويصلحه. افتح ملف .apk لتثبيته."
-  },
   "Other open windows": {
     "Other open windows": "نوافذ مفتوحة أخرى"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "حدّد وانسخ"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "أعدّ تطبيقات Android: Aurora Store أو Google Play أو كليهما. افحصها وأصلحها."
-  },
   "Set up with %1": {
     "Set up with %1": "الإعداد باستخدام %1"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "إعداد Android وفحصه وإصلاحه"
   },
   "Settings": {
     "Settings": "الإعدادات"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "تطبيقات الويب"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "تطبيقات الويب وتطبيقات Android"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "تُظهر تطبيقات الويب متصفحها وملفها الشخصي، مثل «Gmail · العمل». وبعد إعداد تطبيقات Android، يصبح لها زر تصفية خاص وشارة صغيرة."
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "تذكر تطبيقات الويب التي تثبّتها من متصفحك المتصفح والملف الشخصي اللذين تُفتح فيهما، مثل «Gmail · العمل»."

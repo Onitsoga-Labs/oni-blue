@@ -85,6 +85,12 @@ for u in oni-browser-setup.service oni-thorium-update.timer oni-claude-desktop-u
   systemctl --global mask "$u" 2>/dev/null || true
 done
 
+# The "Install Oni Blue" app's own icon (files/, copied before this script runs): the
+# desktop file must name it, and the hicolor cache must know it, or the launcher shows none
+test -s /usr/share/icons/hicolor/scalable/apps/oni-blue-install.svg
+grep -qx 'Icon=oni-blue-install' /usr/share/applications/oni-install.desktop
+if command -v gtk-update-icon-cache >/dev/null; then gtk-update-icon-cache -f -t /usr/share/icons/hicolor; fi
+
 # Privacy in setup (owner, 2026-11-29): every screen with a PrivacyNote is listed on the
 # Privacy screen (privacyElsewhere), so the person sees all of them in one place
 python3 - <<'EOF'

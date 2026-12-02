@@ -350,6 +350,9 @@
   "A picture of what fills your disk.": {
     "A picture of what fills your disk.": "用圖形顯示什麼佔滿了你的磁碟。"
   },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "連接你自己裝置的私人網路。`ujust install-tailscale` 會立即加入它和 Trayscale 應用程式，不必重新啟動。`ujust install-tailscale --remove` 可將其移除。"
+  },
   "A quick-settings panel": {
     "A quick-settings panel": "快速設定面板"
   },
@@ -431,12 +434,6 @@
   "And <em>Quickshell</em>?": {
     "And <em>Quickshell</em>?": "那 <em>Quickshell</em> 呢？"
   },
-  "Android Settings": {
-    "Android Settings": "Android 設定"
-  },
-  "Android apps": {
-    "Android apps": "Android 應用程式"
-  },
   "Another Linux": {
     "Another Linux": "其他 Linux"
   },
@@ -484,9 +481,6 @@
   },
   "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
     "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "為每個應用程式選擇自動、顯示或隱藏，以及你想要的按鈕。請看標題列那一頁。"
-  },
-  "Auto: Oni Blue gives this app a title bar.": {
-    "Auto: Oni Blue gives this app a title bar.": "自動：Oni Blue 為這個應用程式加上標題列。"
   },
   "Auto: a title bar only if the app doesn't draw its own.": {
     "Auto: a title bar only if the app doesn't draw its own.": "自動：只在應用程式不自己繪製標題列時才加上。"
@@ -971,8 +965,8 @@
   "Enter copies the answer": {
     "Enter copies the answer": "Enter 複製答案"
   },
-  "Enter your password to unlock": {
-    "Enter your password to unlock": "輸入密碼解鎖"
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "輸入 PIN 或密碼解鎖"
   },
   "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
     "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "你所有的應用程式，以及它們的大小和資料。清除殘留、回到舊版本，或新增其他應用程式來源。"
@@ -1919,12 +1913,6 @@
   "Opens photos and pictures.": {
     "Opens photos and pictures.": "開啟照片和圖片。"
   },
-  "Optional": {
-    "Optional": "選用"
-  },
-  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
-    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "選用，透過 Waydroid。安裝程式會詢問：暫不、沒有 Google 的 Android（Aurora Store 和 F-Droid），或 Google Play。之後可在 **Android 應用程式** 應用程式中更改：它負責設定、檢查和修復 Android。開啟 .apk 檔案即可安裝。"
-  },
   "Other open windows": {
     "Other open windows": "其他開啟的視窗"
   },
@@ -2321,14 +2309,8 @@
   "Select and copy": {
     "Select and copy": "選取並複製"
   },
-  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
-    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "設定 Android 應用程式：Aurora Store、Google Play，或兩者都要。還能檢查和修復。"
-  },
   "Set up with %1": {
     "Set up with %1": "用 %1 設定"
-  },
-  "Set up, check and repair Android": {
-    "Set up, check and repair Android": "設定、檢查和修復 Android"
   },
   "Settings": {
     "Settings": "設定"
@@ -3070,12 +3052,6 @@
   },
   "Web apps": {
     "Web apps": "網頁應用程式"
-  },
-  "Web apps and Android apps": {
-    "Web apps and Android apps": "網頁應用程式和 Android 應用程式"
-  },
-  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
-    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "網頁應用程式會顯示它們的瀏覽器和設定檔，例如「Gmail · 工作」。設定好 Android 應用程式後，它們會有自己的標籤和一個小徽章。"
   },
   "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
     "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "從瀏覽器安裝的網頁應用程式會顯示用哪個瀏覽器和設定檔開啟，例如「Gmail · 工作」。"
