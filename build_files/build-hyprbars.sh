@@ -4,6 +4,11 @@
 # built for. Runs in a throwaway builder stage; only the .so reaches the image.
 set -euo pipefail
 
+# Slow mirrors (COPR's pulp server): wait and retry instead of failing the build
+# (2026-12-02: CI and a local build failed on "All mirrors were tried"). Build only.
+mkdir -p /etc/dnf/libdnf5.conf.d
+printf '[main]\nretries=10\ntimeout=120\nminrate=100\n' > /etc/dnf/libdnf5.conf.d/90-oni-build.conf
+
 source /ctx/hyprland-pins.sh   # exact Hyprland and hyprland-plugins (pinned, owner 2026-12-02)
 
 dnf5 -y install dnf5-plugins

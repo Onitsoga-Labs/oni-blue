@@ -5,6 +5,11 @@ set -euo pipefail
 # stopped a build that worked a minute later). Checksums below still check each file.
 curl() { command curl --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 20 "$@"; }
 
+# Slow mirrors (COPR's pulp server): wait and retry instead of failing the build
+# (2026-12-02: CI and a local build failed on "All mirrors were tried"). Build only.
+mkdir -p /etc/dnf/libdnf5.conf.d
+printf '[main]\nretries=10\ntimeout=120\nminrate=100\n' > /etc/dnf/libdnf5.conf.d/90-oni-build.conf
+
 COPRS=(
   nett00n/hyprland   # Hyprland, uwsm (not in official Fedora repos)
   duxlabs/dms        # Dux Modular Shell (DMS)
@@ -1020,6 +1025,7 @@ test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%
 # --- Cleanup: keep COPRs disabled in the shipped image -----------------
 for c in "${COPRS[@]}"; do dnf5 -y copr disable "$c" || true; done
 dnf5 clean all
+rm -f /etc/dnf/libdnf5.conf.d/90-oni-build.conf   # build-only download retries
 # Build logs stay out of the shipped image (they hold nothing personal,
 # but a clean /var keeps every install identical)
 rm -f /var/log/dnf5.log* /var/lib/dnf/system-repo.lock
