@@ -77,6 +77,7 @@ ShellRoot {
         "identification-card": ["\ue2c8", "\ue2c9"],
         "images": ["\ue836", "\ue837"],
         "laptop": ["\ue586", "\ue587"],
+        "memory": ["\ue9c4", "\ue9c5"],
         "keyboard": ["\ue2d8", "\ue2d9"],
         "link": ["\ue2e2", "\ue2e3"],
         "list-checks": ["\ueadc", "\ueadd"],
@@ -215,6 +216,20 @@ ShellRoot {
     // Weather on the bar: the person picks ("location", "city" or "off"); no default
     property string weather: "location" // starts picked, so Install works at once (owner, 2026-11-29)
     property string weatherCity: ""
+    // "Find my city once": looked up when the person sees or picks it (the Privacy screen),
+    // never before. "" not yet, looking, found (weatherPlace {lat, lon, name}), failed
+    property string placeState: ""
+    property var weatherPlace: null
+    function findPlace() {
+        if (weather !== "location" || placeState === "looking" || placeState === "found") return
+        if (!online) { placeFailed(); return }
+        placeState = "looking"; findPlaceProc.running = true
+    }
+    function placeFailed() {
+        placeState = "failed"; weatherPlace = null
+        if (auto === null) weather = "city"        // type it instead (the backend tries again in a test install)
+    }
+    onWeatherChanged: if (page === 8) findPlace()
     // Privacy screen: what this PC shares. All off; the person turns single things on.
     property bool shareCountme: false   // Fedora's weekly install count
     property bool shareBrew: false      // Homebrew analytics
@@ -272,6 +287,11 @@ ShellRoot {
     property var tbLeftPick: null             // null: window buttons follow comingFrom (Mac: left)
     readonly property bool tbLeft: tbLeftPick !== null ? tbLeftPick : comingFrom === "mac"
     property bool screenNotch: false          // a camera notch (newer MacBooks): the bar keeps its middle free
+    // RAM saver (not privacy-related): starts picked when this computer is small or draws in
+    // software (ram-saver recommend); finish seeds the new account's DMS files once
+    property var ramSaverPick: null
+    property bool ramSaverRecommended: false
+    readonly property bool ramSaver: ramSaverPick !== null ? ramSaverPick : ramSaverRecommended
     readonly property bool naturalScroll: naturalPick !== null ? naturalPick : comingFrom !== "default"
     // The marker's scroll style: the pick's own, or the nearest one when flipped
     // (presets.json: windows and gnome natural on the touchpad, mac on the mouse too)
@@ -407,7 +427,7 @@ ShellRoot {
     readonly property bool userOk: /^[a-z_][a-z0-9_-]{0,31}$/.test(userName)
     readonly property bool hostOk: /^[A-Za-z0-9][A-Za-z0-9-]{0,62}$/.test(hostName)
     readonly property bool passOk: password.length >= 1 && password === password2
-    readonly property bool weatherOk: weather === "location" || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
+    readonly property bool weatherOk: (weather === "location" && placeState !== "looking") || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
     readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk
     // Oni Blue's own wallpapers ("always" in the list) always come along and aren't
     // shown; the Wallpapers screen offers only the extras.
@@ -617,6 +637,24 @@ ShellRoot {
         stdout: StdioCollector { onStreamFinished: { try { root.wallList = JSON.parse(text) } catch (e) { root.wallList = [] } } }
     }
     Process {
+        id: findPlaceProc
+        command: ["sudo", "-n", root.backend, "place", root.langNow.replace("_", "-")]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let p = null
+                try { p = JSON.parse(text) } catch (e) {}
+                if (p && typeof p.lat === "number" && typeof p.lon === "number") { root.weatherPlace = p; root.placeState = "found" }
+                else root.placeFailed()
+            }
+        }
+    }
+    Process {
+        id: ramSaverCheck
+        command: ["/usr/libexec/oni-blue/ram-saver", "recommend"]
+        running: true
+        stdout: StdioCollector { onStreamFinished: root.ramSaverRecommended = text.trim() === "yes" }
+    }
+    Process {
         id: listBrowsers
         // First line: this processor (uname -m); then the list. A browser with "arches"
         // shows only on those (Microsoft Edge: x86_64 only).
@@ -796,6 +834,7 @@ ShellRoot {
             username: userName, fullname: fullName.trim(), password: password,
             hostname: hostName, timezone: timezone, keymap: keymap,
             weather: weather, weathercity: weather === "city" ? weatherCity.trim() : "",
+            weatherplace: weather === "location" && weatherPlace ? JSON.stringify(weatherPlace) : "",
             walls: wallsKept.map(w => w.id).join(" "),
             countme: shareCountme ? "1" : "", brewanalytics: shareBrew ? "1" : "", netcheck: netCheck ? "1" : "",
             browserasked: browserAsked ? "1" : "", browsers: browsers.join(" "),
@@ -805,6 +844,7 @@ ShellRoot {
             cmdcopy: comingFrom === "mac" && cmdCopy ? "1" : "",
             tbside: tbLeft ? "left" : "right",
             notch: screenNotch ? "1" : "",
+            ramsaver: ramSaver ? "1" : "",
             lang: uiLang !== "en" ? uiLang : ""
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
@@ -882,6 +922,7 @@ ShellRoot {
             android = a.android
             artcraft = a.artcraft
             lightMode = a.light; pickFrom(a.from); naturalPick = a.naturalscroll; cmdCopy = a.cmdcopy; tbLeftPick = a.tbleft; screenNotch = a.notch
+            if (a.ramsaver !== null) ramSaverPick = a.ramsaver
             if (a.lang !== "") setLang(a.lang)
             encrypt = a.encrypt
             disk = d[0]
@@ -913,6 +954,7 @@ ShellRoot {
         langOpen = false
         if (page === 10) browserAsked = true
         if (page === 11) androidAsked = true
+        if (page === 8) findPlace()
         if (page === 5 && stickDisk === "") unplugWatch.running = true
     }
     Timer {
@@ -1620,6 +1662,12 @@ ShellRoot {
                                 text: i18n.tr("Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.")
                                 on: root.screenNotch; onPicked: root.screenNotch = !root.screenNotch
                             }
+                            ShareRow {
+                                Layout.preferredWidth: 1
+                                title: i18n.tr("RAM saver"); icon: "memory"
+                                text: i18n.tr("Turns off blur and see-through windows, so the desktop uses less memory.") + (root.ramSaverRecommended ? " " + i18n.tr("Recommended for this computer.") : "")
+                                on: root.ramSaver; onPicked: root.ramSaverPick = !root.ramSaver
+                            }
                         }
                         Item { Layout.fillHeight: true }
                         RowLayout {
@@ -1805,14 +1853,14 @@ ShellRoot {
                                     Layout.fillWidth: true
                                     Layout.topMargin: 4
                                     label: i18n.tr("Weather on the bar"); icon: "cloud-sun"
-                                    hint: root.weather === "location" ? i18n.tr("The forecast follows you when you travel. Your location comes from nearby Wi-Fi networks or your internet address, looked up at BeaconDB. Open-Meteo sends the forecast and OpenStreetMap the place name. Setup looks it up once now, so night light follows your sunset. That stays on this computer.")
+                                    hint: root.weather === "location" ? i18n.tr("Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.")
                                     : root.weather === "city" ? i18n.tr("Only your city's name is sent, to Open-Meteo, for its forecast and where it is. Night light uses that, on this computer, to follow your sunset.")
                                     : root.weather === "off" ? i18n.tr("No weather. Night light warms the screen from 6 p.m. to 6 a.m. You can turn weather on later in Settings → Weather.")
                                     : i18n.tr("Your choice. You can change it later in Settings → Weather.")
                                     RowLayout {
                                         Layout.fillWidth: true
                                         spacing: 8
-                                        Chip { id: wLoc; icon: "map-pin"; text: i18n.tr("Use my location"); on: root.weather === "location"; onPicked: root.weather = "location" }
+                                        Chip { id: wLoc; icon: "map-pin"; text: i18n.tr("Find my city once"); on: root.weather === "location"; onPicked: { root.placeState = root.placeState === "failed" ? "" : root.placeState; root.weather = "location"; root.findPlace() } }
                                         Chip { icon: "buildings"; text: i18n.tr("Type a city"); on: root.weather === "city"; onPicked: { root.weather = "city"; cityField.focusIt() } }
                                         Chip { icon: "cloud-slash"; text: i18n.tr("No weather"); on: root.weather === "off"; onPicked: root.weather = "off" }
                                         Field {
@@ -1825,6 +1873,25 @@ ShellRoot {
                                             onAccepted: focusNext()
                                         }
                                         Item { visible: root.weather !== "city"; Layout.fillWidth: true; implicitHeight: 46 }
+                                    }
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        Layout.topMargin: 8
+                                        spacing: 10
+                                        visible: (root.weather === "location" && root.placeState !== "") || (root.weather === "city" && root.placeState === "failed")
+                                        Icon { name: root.placeState === "failed" ? "warning" : "map-pin"; size: 18; color: root.placeState === "failed" ? root.warn : root.blue }
+                                        Text {
+                                            Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                            text: root.placeState === "looking" ? i18n.tr("Looking up your city…")
+                                                : root.placeState === "found" ? i18n.tr("Found: %1").arg(root.weatherPlace.name || (root.weatherPlace.lat + ", " + root.weatherPlace.lon))
+                                                : i18n.tr("Your city couldn't be found (no internet, or the lookup failed). Type it instead.")
+                                            color: root.cream; font.family: root.font; font.pixelSize: 14
+                                        }
+                                        Chip {
+                                            visible: root.weather === "location" && root.placeState === "found"
+                                            icon: "pencil-simple"; text: i18n.tr("Change")
+                                            onPicked: { root.weatherCity = root.weatherPlace.name.split(",")[0]; root.weather = "city"; cityField.focusIt() }
+                                        }
                                     }
                                 }
                                 Label { icon: "share-network"; text: i18n.tr("Sharing"); Layout.topMargin: 6 }

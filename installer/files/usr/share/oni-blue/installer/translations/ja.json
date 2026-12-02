@@ -527,9 +527,6 @@
   "Your choice. You can change it later in Settings → Weather.": {
     "Your choice. You can change it later in Settings → Weather.": "お好みで。後から 設定 → 天気 で変更できます。"
   },
-  "Use my location": {
-    "Use my location": "現在地を使う"
-  },
   "Type a city": {
     "Type a city": "都市を入力"
   },
@@ -1021,5 +1018,29 @@
   },
   "Password:": {
     "Password:": "パスワード:"
+  },
+  "RAM saver": {
+    "RAM saver": "RAM 節約"
+  },
+  "Turns off blur and see-through windows, so the desktop uses less memory.": {
+    "Turns off blur and see-through windows, so the desktop uses less memory.": "ぼかしと半透明のウィンドウをオフにして、デスクトップのメモリ使用量を減らします。"
+  },
+  "Recommended for this computer.": {
+    "Recommended for this computer.": "このコンピューターにおすすめです。"
+  },
+  "Find my city once": {
+    "Find my city once": "都市を一度だけ探す"
+  },
+  "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": {
+    "Setup asks BeaconDB once where this computer is, from nearby Wi-Fi networks or your internet address, and OpenStreetMap for the city's name. After that nothing follows you: the weather and night light stay on this city, and only its name and place go to Open-Meteo for the forecast. To follow you when you travel: ujust location on.": "セットアップは一度だけ、近くの Wi-Fi ネットワークまたはインターネットアドレスからこのコンピューターの場所を BeaconDB に尋ね、都市名を OpenStreetMap に尋ねます。その後は何も追跡しません。天気と夜間モードはこの都市のままで、予報のために Open-Meteo へ送られるのは都市の名前と位置だけです。旅行中も追従させるには: ujust location on。"
+  },
+  "Looking up your city…": {
+    "Looking up your city…": "都市を探しています…"
+  },
+  "Found: %1": {
+    "Found: %1": "見つかりました: %1"
+  },
+  "Your city couldn't be found (no internet, or the lookup failed). Type it instead.": {
+    "Your city couldn't be found (no internet, or the lookup failed). Type it instead.": "都市が見つかりませんでした (インターネットがないか、検索に失敗しました)。代わりに入力してください。"
   }
 }

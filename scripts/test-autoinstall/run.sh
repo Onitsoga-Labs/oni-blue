@@ -68,6 +68,10 @@ echo '{"disk":"/dev/vda","username":"oni","password":"oni","tbleft":true}' > "$t
 check "window buttons on the left can be asked for" j '.tbleft == true' <<<"$(answers)"
 echo '{"disk":"/dev/vda","username":"oni","password":"oni","notch":true}' > "$tmp/fwcfg"
 check "a notch can be asked for" j '.notch == true' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","ramsaver":false}' > "$tmp/fwcfg"
+check "RAM saver can be turned off" j '.ramsaver == false' <<<"$(answers)"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni"}' > "$tmp/fwcfg"
+check "RAM saver not given: the wizard's recommendation decides" j '.ramsaver == null' <<<"$(answers)"
 cp "$repo/scripts/autoinstall.example.json" "$tmp/fwcfg"
 check "example: no language (English or the live system's)" j '.lang == ""' <<<"$(answers)"
 check "answers turn single things on" j '.encrypt and .weather == "city" and .weathercity == "Lisbon" and .browsers == ["firefox"] and .walls == [] and .countme' <<<"$out"
@@ -157,6 +161,26 @@ check "notch: monitors and music end the left side, the clock starts the right" 
 check "notch: every widget kept, on the left or the right" test "$(jq '(.l | length) + (.r | length)' <<<"$nb")" = "$skelbar"
 check "no notch: the bar stays as /etc/skel has it" test "$(notchblock '' | jq -c .c)" = "$(jq -c '.barConfigs[0].centerWidgets' "$repo/system_files/etc/skel/.config/dms/settings.json")"
 
+echo "== backend: finish seeds RAM saver only when asked"
+ramblock() { # ramblock 1|"": finish's lines on a copy of /etc/skel's DMS files; prints the settings it set
+    local h="$tmp/ram-$1" LOG="$tmp/ram.log" json d="$repo/system_files"
+    json="$(jq -n --arg n "$1" '{ramsaver: $n}')"
+    mkdir -p "$h/.config/dms" "$h/.local/state"
+    cp "$repo/system_files/etc/skel/.config/dms/"{settings,plugin_settings}.json "$h/.config/dms/"
+    get() { jq -r --arg k "$1" '.[$k] // ""' <<<"$json"; }
+    eval "$(sed -n '/^    local ramsaver=off$/,/^    fi$/p' "$BACKEND")"
+    jq -c --slurpfile p "$h/.config/dms/plugin_settings.json" '{blur: .blurEnabled, frame: .frameEnabled, opacity: .hyprlandWindowOpacity, plugin: $p[0].windowTransparency.enabled}' "$h/.config/dms/settings.json"
+    [ -f "$h/.local/state/oni-blue/ram-saver.json" ] && echo saved
+}
+if ! command -v python3 >/dev/null; then
+    echo "  skipped: no python3 here (the live system and CI have it)"
+else
+    rb="$(ramblock 1)"
+    check "RAM saver: no blur, no frame, solid windows, see-through button off" j '.blur == false and .frame == false and .opacity == 100 and .plugin == false' <<<"$(head -1 <<<"$rb")"
+    check "RAM saver: what it changed is saved, so off can put it back" test "$(tail -1 <<<"$rb")" = saved
+    check "no RAM saver: the look stays as /etc/skel has it" j '.blur == true and .opacity == 87' <<<"$(ramblock '')"
+fi
+
 if [ "${1:-}" = --no-wizard ]; then
     echo "== wizard: skipped (--no-wizard)"
 elif ! command -v podman >/dev/null || ! podman image exists "$IMAGE" 2>/dev/null; then
@@ -222,7 +246,7 @@ EOF
     check "account.json: privacy choices off" j '.weather == "off" and .countme == "" and .brewanalytics == "" and .netcheck == "" and .android == "" and .artcraft == ""' "$acc"
     check "account.json: online, so the Browser screen's own pick (Helium)" j '.browserasked == "1" and .browsers == "helium" and .androidasked == "1"' "$acc"
     check "account.json: every wallpaper kept, as the screen starts" j '(.walls | split(" ") | length) >= 14' "$acc"
-    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","walls","countme","brewanalytics","netcheck","browserasked","browsers","androidasked","android","artcraft","light","from","scroll","cmdcopy","tbside","notch","lang"] | sort)' "$acc"
+    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","browserasked","browsers","androidasked","android","artcraft","light","from","scroll","cmdcopy","tbside","notch","ramsaver","lang"] | sort)' "$acc"
     check "account.json: window buttons on the right (not coming from a Mac)" j '.tbside == "right"' "$acc"
     check "account.json: no notch, as the screen starts" j '.notch == ""' "$acc"
     check "account.json: the language picked (German), for the system language" j '.lang == "de"' "$acc"

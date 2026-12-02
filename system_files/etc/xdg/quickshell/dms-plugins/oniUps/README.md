@@ -3,7 +3,8 @@
 Oni Blue's own DMS plugin for a UPS (battery backup). It shows the UPS in the bar
 and sends calm notes when the power goes out and comes back.
 
-- **Hidden until a UPS is set up.** Plug one in and run `oni-setup-ups`. Oni Blue
+- **Off until a UPS is set up.** Plug one in and run `oni-setup-ups`, which turns the plugin on
+  (or turn it on in Settings → Plugins). Oni Blue
   also offers this at login when it sees a USB UPS (`oni-ups-check.service`).
 - **Bar:** a small plug icon on wall power. On battery it shows the charge and the
   time left, in the theme's warning color, and red when the battery is low.

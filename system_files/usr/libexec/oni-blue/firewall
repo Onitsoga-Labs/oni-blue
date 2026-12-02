@@ -1,0 +1,118 @@
+#!/bin/bash
+# Oni Blue's firewall: oni-firewall.service and `ujust firewall`. Runs as root.
+#   load | unload | status | open PORT/PROTO | close PORT/PROTO | use-firewalld | use-oni
+# Our rules: /usr/share/oni-blue/firewall/oni-blue.nft (updates with the OS).
+# Yours: /etc/oni-blue/firewall.d/*.nft. The image never ships a file there, so updates
+# keep them. open/close write local.nft. Only our table is ever touched (never
+# `flush ruleset`: libvirt, Podman, Waydroid and Tailscale keep their own rules).
+set -euo pipefail
+RULES=${ONI_FW_RULES:-/usr/share/oni-blue/firewall/oni-blue.nft}
+DIR=${ONI_FW_DIR:-/etc/oni-blue/firewall.d}
+SHARED=${ONI_FW_SHARED:-/run/oni-blue/nm-shared}   # hotspot interfaces (NetworkManager dispatcher)
+LOCAL=$DIR/local.nft
+
+# Our table, the hotspot interfaces, then (if $1) your files: one nft call, all or nothing
+batch() {
+    printf 'include "%s"\n' "$RULES"
+    for f in "$SHARED"/*; do
+        [ -e "$f" ] && printf 'add element inet oni_blue nm_shared { "%s" }\n' "${f##*/}"
+    done
+    [ -n "${1:-}" ] && printf 'include "%s/*.nft"\n' "$DIR"
+    return 0
+}
+
+load() {
+    batch yours | nft -f - && return 0
+    # One of your files has an error: ours alone, so the firewall is never down
+    batch | nft -f -
+    echo "oni-firewall: a file in $DIR has an error (above). Oni Blue's rules are on, yours are not." >&2
+    return 1
+}
+
+# "22/tcp" or "6000-6010/udp" → $port, $set
+spec() {
+    if [[ ${1:-} =~ ^([0-9]{1,5})(-([0-9]{1,5}))?/(tcp|udp)$ ]] &&
+       (( BASH_REMATCH[1] >= 1 && ${BASH_REMATCH[3]:-${BASH_REMATCH[1]}} <= 65535 &&
+          BASH_REMATCH[1] <= ${BASH_REMATCH[3]:-${BASH_REMATCH[1]}} )); then
+        port=${1%/*}; set=open_${1#*/}
+    else
+        echo "Use a port and tcp or udp, for example: ujust firewall open 8080/tcp" >&2; exit 2
+    fi
+}
+
+ours_active() {
+    systemctl -q is-active oni-firewall.service && return 0
+    echo "Oni Blue's firewall is off, firewalld is in charge. Use firewall-cmd, or go back: ujust firewall use-oni" >&2
+    exit 1
+}
+
+# Drop the line for this port from local.nft, then reload: the port is back to the default
+forget() {
+    mkdir -p "$DIR"
+    [ -f "$LOCAL" ] || cat > "$LOCAL" <<'EOF'
+# Your firewall rules, read after Oni Blue's (/usr/share/oni-blue/firewall/oni-blue.nft).
+# `ujust firewall open|close PORT/tcp` writes the element lines. Your own nft rules may
+# go here or in another .nft file in this folder, for example:
+#   add rule inet oni_blue local_input ip saddr 192.168.1.0/24 tcp dport 22 accept
+EOF
+    sed -i "/^[a-z]* element inet oni_blue $set { $port }\$/d" "$LOCAL"
+    load
+}
+
+ports() {
+    nft -j list set inet oni_blue "$1" | jq -r '[.nftables[] | .set? | select(.) | .elem // [] | .[]
+        | if type == "object" then "\(.range[0])-\(.range[1])" else tostring end] | join(", ")
+        | if . == "" then "none" else . end'
+}
+
+case "${1:-}" in
+  load)   load ;;
+  unload) nft delete table inet oni_blue 2>/dev/null || true ;;
+  open)
+    spec "${2:-}"; ours_active; forget
+    if nft get element inet oni_blue "$set" "{ $port }" >/dev/null 2>&1; then
+        echo "$2 is open (Oni Blue's default)."
+    else
+        echo "add element inet oni_blue $set { $port }" >> "$LOCAL"; load
+        echo "$2 is open to your network. It stays open after updates."
+    fi
+    [ "$2" = 22/tcp ] && ! systemctl -q is-active sshd.service &&
+        echo "The SSH server is off. To turn it on: sudo systemctl enable --now sshd"
+    exit 0 ;;
+  close)
+    spec "${2:-}"; ours_active; forget
+    if nft -c delete element inet oni_blue "$set" "{ $port }" >/dev/null 2>&1; then
+        echo "delete element inet oni_blue $set { $port }" >> "$LOCAL"; load
+        echo "$2 is closed. It stays closed after updates."
+    else
+        echo "$2 is closed (Oni Blue's default)."
+    fi ;;
+  status)
+    if systemctl -q is-active oni-firewall.service && nft list table inet oni_blue >/dev/null 2>&1; then
+        echo "Firewall: on, Oni Blue's rules (oni-firewall.service)"
+        echo "  Open to your network, TCP: $(ports open_tcp)"
+        echo "  Open to your network, UDP: $(ports open_udp)"
+        echo "  Always allowed: replies to your own connections, ping, network discovery (mDNS),"
+        echo "  and DHCP and DNS for your VMs, containers, Android apps and Wi-Fi hotspot."
+    elif systemctl -q is-active firewalld.service; then
+        echo "Firewall: on, firewalld (zone $(firewall-cmd --get-default-zone 2>/dev/null)). Back to Oni Blue's: ujust firewall use-oni"
+    else
+        echo "Firewall: OFF. Turn it on: ujust firewall use-oni"
+    fi
+    echo
+    ls "$DIR"/*.nft >/dev/null 2>&1 || { echo "Your rules: none ($DIR)"; exit 0; }
+    echo "Your rules ($DIR):"
+    grep -hv '^\s*\(#\|$\)' "$DIR"/*.nft | sed 's/^/  /' || echo "  none"
+    if batch yours | nft -c -f - >/dev/null; then echo "  They load fine."
+    else echo "  They have an error (above): Oni Blue's rules are on, yours are not."; fi ;;
+  use-firewalld)
+    systemctl disable --now oni-firewall.service
+    systemctl enable --now firewalld.service
+    echo "firewalld is in charge now (zone $(firewall-cmd --get-default-zone)). It stays after updates."
+    echo "Back to Oni Blue's firewall: ujust firewall use-oni" ;;
+  use-oni)
+    systemctl disable --now firewalld.service
+    systemctl enable --now oni-firewall.service
+    echo "Oni Blue's firewall is in charge now. It stays after updates." ;;
+  *) echo "Use: $0 load|unload|status|open PORT/PROTO|close PORT/PROTO|use-firewalld|use-oni" >&2; exit 2 ;;
+esac

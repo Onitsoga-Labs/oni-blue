@@ -1,0 +1,94 @@
+#!/usr/sbin/nft -f
+# Oni Blue's firewall: the same protection as Fedora Workstation's firewalld zone
+# (FedoraWorkstation), with one change: port 22 (ssh) is closed (owner, 2026-12-01).
+# Loaded by oni-firewall.service. Your own rules go in /etc/oni-blue/firewall.d/*.nft
+# (`ujust firewall open 8080/tcp` writes local.nft there). See docs/MAINTAINING.md → Firewall.
+#
+# This file only ever replaces its own table. Never `flush ruleset`: that would wipe
+# libvirt's, Podman's, Waydroid's and Tailscale's rules too.
+
+# Create, then delete: a reload replaces only our table, in one step
+table inet oni_blue
+delete table inet oni_blue
+
+table inet oni_blue {
+	# Incoming ports anyone on the network may reach (firewalld's zone: 1025-65535)
+	set open_tcp {
+		type inet_service
+		flags interval
+		auto-merge
+		elements = { 1025-65535 }
+	}
+	set open_udp {
+		type inet_service
+		flags interval
+		auto-merge
+		elements = { 1025-65535 }
+	}
+	# Interfaces of NetworkManager "shared" connections (Wi-Fi hotspot), kept by
+	# /usr/lib/NetworkManager/dispatcher.d/50-oni-blue-firewall
+	set nm_shared {
+		type ifname
+	}
+	# Bridges of VMs and containers on this PC: libvirt, Waydroid, Podman, Docker.
+	# A drop here is final for every table, so their own "accept" rules can't help them.
+	set bridges {
+		type ifname
+		flags interval
+		elements = { "virbr*", "waydroid*", "podman*", "cni-*", "docker*", "br-*" }
+	}
+
+	# Your own rules (`add rule inet oni_blue local_input ...` in /etc/oni-blue/firewall.d/).
+	# They run before the open ports and bridges, so they can accept or drop.
+	chain local_input {
+	}
+	chain local_forward {
+	}
+
+	# IPv6 reverse-path check, loose (as firewalld's IPv6_rpfilter=loose)
+	chain rpfilter {
+		type filter hook prerouting priority filter + 10; policy accept;
+		icmpv6 type { nd-router-advert, nd-neighbor-solicit } accept
+		meta nfproto ipv6 fib saddr . mark oif missing drop
+	}
+
+	chain input {
+		type filter hook input priority filter; policy accept;
+		ct state established,related accept
+		ct status dnat accept
+		iif lo accept
+		ct state invalid drop
+		# IPv6 breaks without ICMPv6
+		meta l4proto { icmp, ipv6-icmp } accept
+		# dhcpv6-client, mdns, samba-client (as in the zone)
+		ip6 daddr fe80::/64 udp dport 546 accept
+		udp dport 5353 accept
+		udp dport 138 accept
+		# DHCP and DNS for VMs, containers and hotspot clients
+		iifname @bridges udp dport { 53, 67 } accept
+		iifname @bridges tcp dport 53 accept
+		iifname @nm_shared udp dport { 53, 67 } accept
+		iifname @nm_shared tcp dport 53 accept
+		jump local_input
+		tcp dport @open_tcp accept
+		udp dport @open_udp accept
+		reject with icmpx admin-prohibited
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		ct state established,related accept
+		# Published container ports (Podman, Docker)
+		ct status dnat accept
+		ct state invalid drop
+		jump local_forward
+		iifname @bridges accept
+		oifname @bridges accept
+		iifname @nm_shared accept
+		oifname @nm_shared accept
+		# Tailscale exit node or subnet router: Tailscale decides who may use it
+		iifname "tailscale0" accept
+		oifname "tailscale0" accept
+		reject with icmpx admin-prohibited
+	}
+}

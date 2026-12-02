@@ -14,11 +14,14 @@
 #                                      (prints STICK <disk> usb|other, or STICK none)
 #   oni-install autoinstall            test installs only: the answers a VM passed in
 #                                      (QEMU fw_cfg), checked, as JSON; nothing otherwise
+#   oni-install place [LANG]           "Find my city once": where this computer is, asked
+#                                      once (BeaconDB, then OpenStreetMap for the name), as
+#                                      {"lat","lon","name"}; nothing when offline
 #
 # account.json: {"username","fullname","password","hostname","timezone","keymap",
-#   "weather","weathercity","walls","countme","brewanalytics","netcheck",
+#   "weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck",
 #   "browserasked","browsers","androidasked","android","artcraft",
-#   "light","from","scroll","cmdcopy","tbside","notch"}   (the last six: the Your style screen)
+#   "light","from","scroll","cmdcopy","tbside","notch","ramsaver"}   (the last seven: the Your style screen)
 # Lines on stdout for the wizard:
 #   STEP <id> <text>          a new step
 #   DETAIL <text>             more about the current step
@@ -116,6 +119,8 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
                | if . == null or type == "boolean" then . else error("naturalscroll must be true or false") end),
            tbleft: ((if has("tbleft") then .tbleft else null end)
                | if . == null or type == "boolean" then . else error("tbleft must be true or false") end),
+           ramsaver: ((if has("ramsaver") then .ramsaver else null end)
+               | if . == null or type == "boolean" then . else error("ramsaver must be true or false") end),
            countme: flag("countme"; false), brewanalytics: flag("brewanalytics"; false),
            netcheck: flag("netcheck"; false), serial: flag("serial"; true),
            autologin: flag("autologin"; true), reboot: flag("reboot"; true)}
@@ -314,7 +319,8 @@ apps_copy() {
 # or nothing, and never fails the install. Asks only the service that weather choice
 # already uses, once: city -> Open-Meteo's geocoder, with the query DMS's weather makes
 # (first match, so the forecast and night light agree); location -> BeaconDB, as GeoClue
-# asks it (nearby Wi-Fi and the internet address). Offline, it answers nothing at once.
+# asks it (nearby Wi-Fi and the internet address), then OpenStreetMap's Nominatim for the
+# place's name, the service DMS's weather itself asks. Offline, it answers nothing at once.
 night_place() (
     trap - ERR; set +eE
     local res body aps
@@ -340,8 +346,15 @@ night_place() (
             body="$(jq -nc --argjson a "${aps:-[]}" '{considerIp: true} + (if ($a | length) >= 2 then {wifiAccessPoints: $a} else {} end)')" || exit 0
             res="$(curl -fsS --connect-timeout 4 --max-time 8 -A oni-blue-installer \
                 -H 'Content-Type: application/json' -d "$body" https://api.beacondb.net/v1/geolocate)" || exit 0
-            jq -ce '.location | select((.lat | type) == "number" and (.lng | type) == "number")
-                | {lat: .lat, lon: .lng, name: ""}' <<<"$res" 2>/dev/null || exit 0
+            res="$(jq -ce '.location | select((.lat | type) == "number" and (.lng | type) == "number")
+                | {lat: (.lat * 1000 | round / 1000), lon: (.lng * 1000 | round / 1000)}' <<<"$res" 2>/dev/null)" || exit 0
+            # Rounded to about 100 m first: a town's name needs no more
+            body="$(curl -fsS --connect-timeout 4 --max-time 8 -A oni-blue-installer -G \
+                -d "lat=$(jq -r .lat <<<"$res")" -d "lon=$(jq -r .lon <<<"$res")" -d format=json -d zoom=10 \
+                --data-urlencode "accept-language=${3:-en}" https://nominatim.openstreetmap.org/reverse)" || body='{}'
+            jq -c --argjson p "$res" '.address // {} | [.city // .town // .village // .municipality // .county, .country]
+                | map(select(type == "string" and . != "")) | join(", ") | $p + {name: .}' <<<"$body" 2>/dev/null \
+                || jq -c '. + {name: ""}' <<<"$res"
             ;;
     esac
 )
@@ -433,10 +446,17 @@ cmd_finish() {
         echo "luks-$luks UUID=$luks none discard" >> "$d/etc/crypttab"
     fi
     # Weather on the bar, as the person chose in the wizard (seeded once; DMS Settings ->
-    # Weather changes it later). location: follow GeoClue; city: that place; off: no weather.
-    local weather city h="$d/var/home/$user"
+    # Weather changes it later). location: the city found once (the wizard's, or looked up
+    # now), never followed later; city: that place; off: no weather.
+    local weather city place="" h="$d/var/home/$user"
     weather="$(get weather)"; city="$(get weathercity)"
     [ "$weather" != city ] || [ -n "$city" ] || weather=off
+    if [ "$weather" = location ]; then
+        place="$(jq -ce 'fromjson | select((.lat | type) == "number" and (.lon | type) == "number")
+            | {lat, lon, name: (.name // "" | tostring)}' <<<"$(get weatherplace | jq -R .)" 2>/dev/null)" \
+            || place="$(night_place location "" "$(get lang)")"
+        [ -n "$place" ] || weather=off       # not found (offline): no weather, said in the log
+    fi
     setjson() { # file, then jq arguments; keeps the file's owner and mode
         local f="$1"; shift
         [ -f "$f" ] || return 0
@@ -489,18 +509,20 @@ cmd_finish() {
             | .rightWidgets = [.centerWidgets[] | select(wid as $i | $left | index($i) | not)] + .rightWidgets
             | .centerWidgets = [{"id": "spacer", "enabled": true, "size": 400}])'
     fi
-    echo "style: $([ "$light" = 1 ] && echo light || echo dark), from $from, scroll $scroll, cmd keys $cmdcopy, window buttons $tbside, notch $notch" >> "$LOG"
+    # RAM saver: no blur, solid windows, no screen frame, in DMS's own files, seeded once
+    # (the OS's own ram-saver writes them, so `ujust ram-saver off` knows what it changed)
+    local ramsaver=off
+    if [ "$(get ramsaver)" = 1 ]; then
+        python3 -I "$d/usr/libexec/oni-blue/ram-saver" seed "$h" && ramsaver=on
+    fi
+    echo "style: $([ "$light" = 1 ] && echo light || echo dark), from $from, scroll $scroll, cmd keys $cmdcopy, window buttons $tbside, notch $notch, RAM saver $ramsaver" >> "$LOG"
     case "$weather" in
         location)
-            setjson "$h/.config/dms/settings.json" '.useAutoLocation = true'
-            # GeoClue's agent is off in the image; start it at login for this account only
-            local auto="$h/.config/autostart" agent="$d/etc/xdg/autostart/geoclue-demo-agent.desktop"
-            if [ -f "$agent" ]; then
-                mkdir -p "$auto" && chown --reference="$h" "$auto"
-                grep -v '^Hidden=' "$agent" > "$auto/geoclue-demo-agent.desktop"
-                chown --reference="$h" "$auto/geoclue-demo-agent.desktop"
-            fi
-            ;;
+            # DMS's own place keys, as for a typed city; with the name too, DMS asks no
+            # service for it. GeoClue stays off (`ujust location on` follows you instead).
+            setjson "$h/.local/state/dms/session.json" --argjson p "$place" \
+                '.weatherLocation = (if $p.name != "" then $p.name else "\($p.lat), \($p.lon)" end)
+                 | .weatherCoordinates = "\($p.lat),\($p.lon)"' ;;
         city) setjson "$h/.local/state/dms/session.json" --arg c "$city" '.weatherLocation = $c | .weatherCoordinates = ""' ;;
         off) setjson "$h/.config/dms/settings.json" '.weatherEnabled = false' ;;
     esac
@@ -510,8 +532,7 @@ cmd_finish() {
     # instead: DMS's location mode, with its own latitude and longitude, worked out on this
     # computer. Offline, weather off, or no answer: time mode stays. Seeded once; DMS
     # Settings -> Displays -> Gamma control changes it. The log says which, never where.
-    local place
-    place="$(night_place "$weather" "$city")"
+    [ "$weather" = location ] || place="$(night_place "$weather" "$city")"
     if [ -n "$place" ]; then
         setjson "$h/.local/state/dms/session.json" --argjson p "$place" \
             '.nightModeAutoMode = "location" | .nightModeUseIPLocation = false
@@ -798,5 +819,6 @@ case "${1:-}" in
     status) cat "$RUN/state" 2>/dev/null || echo idle ;;
     wifi) cmd_wifi ;;
     autoinstall) cmd_autoinstall ;;
-    *) echo "Usage: oni-install disks | start DISK [--encrypt] | finish < account.json | status | wifi < wifi.json | unplug-watch | autoinstall" >&2; exit 2 ;;
+    place) night_place location "" "${2:-en}" ;;
+    *) echo "Usage: oni-install disks | start DISK [--encrypt] | finish < account.json | status | wifi < wifi.json | unplug-watch | autoinstall | place [LANG]" >&2; exit 2 ;;
 esac

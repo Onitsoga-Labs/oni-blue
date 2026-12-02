@@ -1,0 +1,200 @@
+#!/usr/bin/python3
+"""RAM saver: turn off blur and see-through windows to use less memory.
+
+Only DMS's own settings and plugin switch, through DMS's IPC while it runs. What RAM
+saver changed is kept in ~/.local/state/oni-blue/ram-saver.json, so `off` puts back
+only what still holds RAM saver's value: a change made in DMS Settings meanwhile stays.
+
+    ram-saver on | off | status
+    ram-saver recommend        yes or no: under 5.5 GiB of RAM, or no GPU drawing
+    ram-saver seed HOME        installer: write the new account's files (DMS not running)
+"""
+import json
+import os
+import subprocess
+import sys
+
+# DMS keys (Common/settings/SettingsSpec.js) and RAM saver's values: the screen frame and
+# its blur, background blur (bar, panels, pop-ups, windows), solid windows
+KEYS = {"frameEnabled": False, "frameBlurEnabled": False, "blurEnabled": False,
+        "hyprlandWindowOpacity": 100}
+PLUGIN = "windowTransparency"     # the bar's see-through button
+SKEL = "/etc/skel/.config/dms/settings.json"
+STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"),
+                     "oni-blue", "ram-saver.json")
+
+
+def ipc(*args):
+    r = subprocess.run(["dms", "ipc", "call", *args], capture_output=True, text=True, timeout=10)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or r.stdout).strip() or "dms ipc failed")
+    return r.stdout.strip()
+
+
+def dms_running():
+    try:
+        json.loads(ipc("settings", "get", "blurEnabled"))
+        return True
+    except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def get(key):
+    return json.loads(ipc("settings", "get", key))
+
+
+def put(key, value):
+    out = ipc("settings", "set", key, json.dumps(value))
+    if out != "SETTINGS_SET_SUCCESS":
+        raise RuntimeError(f"{key}: {out}")
+
+
+def load_state():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def save_state(state, path=STATE):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".new", "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=1)
+    os.replace(path + ".new", path)
+
+
+def recommended():
+    """Small memory (4 GB machines show under 5.5 GiB once graphics takes its share), or
+    drawing in software: no GPU render node (virtio without 3D, no driver)."""
+    try:
+        with open("/proc/meminfo", encoding="ascii") as f:
+            kb = next(int(l.split()[1]) for l in f if l.startswith("MemTotal:"))
+    except (OSError, StopIteration, ValueError):
+        kb = 0
+    small = 0 < kb < 5.5 * 1024 * 1024
+    soft = not any(n.startswith("renderD") for n in os.listdir("/dev/dri")) if os.path.isdir("/dev/dri") else True
+    return small or soft
+
+
+def cmd_on():
+    state = load_state()
+    if state and state.get("on"):
+        print("RAM saver is already on.")
+        return 0
+    if not dms_running():
+        print("DMS isn't running, so nothing was changed. Run this in your Oni Blue desktop.")
+        return 1
+    saved, done = {}, []
+    try:
+        for k, v in KEYS.items():
+            saved[k] = get(k)
+            if saved[k] != v:
+                put(k, v)
+                done.append(k)
+        plugin = ipc("plugins", "status", PLUGIN) == "loaded"
+        if plugin:
+            ipc("plugins", "disable", PLUGIN)
+    except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
+        for k in reversed(done):         # leave nothing half done
+            try:
+                put(k, saved[k])
+            except Exception:            # noqa: BLE001 - report the first error below
+                pass
+        print(f"RAM saver couldn't change a DMS setting, so it changed nothing: {e}", file=sys.stderr)
+        return 1
+    save_state({"on": True, "saved": saved, "plugin": plugin})
+    print("RAM saver is on: no blur, no see-through windows, no screen frame.")
+    print("`ujust ram-saver off` brings them back.")
+    return 0
+
+
+def cmd_off():
+    state = load_state() or {}
+    if state.get("on") is False:
+        print("RAM saver is already off.")
+        return 0
+    if not dms_running():
+        print("DMS isn't running, so nothing was changed. Run this in your Oni Blue desktop.")
+        return 1
+    saved = state.get("saved")
+    if saved is None:
+        try:
+            with open(SKEL, encoding="utf-8") as f:
+                skel = json.load(f)
+        except (OSError, ValueError):
+            skel = {}
+        saved = {k: skel[k] for k in KEYS if k in skel}
+        print("No record of what RAM saver changed: using Oni Blue's starting look.")
+    kept = []
+    try:
+        for k, v in KEYS.items():
+            if k not in saved or saved[k] == v:
+                continue
+            if get(k) == v:
+                put(k, saved[k])
+            else:
+                kept.append(k)           # changed in DMS Settings since: the person's choice
+        if state.get("plugin", True):
+            ipc("plugins", "enable", PLUGIN)
+    except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
+        print(f"RAM saver couldn't change a DMS setting: {e}", file=sys.stderr)
+        return 1
+    save_state({"on": False})
+    print("RAM saver is off: blur and see-through windows are back.")
+    if kept:
+        print("Kept as you set them in DMS Settings: " + ", ".join(kept))
+    return 0
+
+
+def cmd_status():
+    state = load_state() or {}
+    print("RAM saver: " + ("on" if state.get("on") else "off"))
+    print("Recommended for this computer: " + ("yes" if recommended() else "no"))
+    return 0
+
+
+def cmd_seed(home):
+    """Installer: the new account's DMS files, before DMS ever runs. Seeded once."""
+    sfile = os.path.join(home, ".config/dms/settings.json")
+    pfile = os.path.join(home, ".config/dms/plugin_settings.json")
+    with open(sfile, encoding="utf-8") as f:
+        s = json.load(f)
+    saved = {k: s[k] for k in KEYS if k in s}
+    s.update(KEYS)
+    try:
+        with open(pfile, encoding="utf-8") as f:
+            p = json.load(f)
+    except (OSError, ValueError):
+        p = {}
+    plugin = p.get(PLUGIN, {}).get("enabled", False)
+    p.setdefault(PLUGIN, {})["enabled"] = False
+    st = os.stat(home)
+    state = os.path.join(home, ".local/state/oni-blue/ram-saver.json")
+    for path, data in ((sfile, s), (pfile, p)):
+        save_state(data, path)
+    save_state({"on": True, "saved": saved, "plugin": plugin}, state)
+    for path in (sfile, pfile, state, os.path.dirname(state)):
+        os.chown(path, st.st_uid, st.st_gid)
+    return 0
+
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else "status"
+    if cmd == "on":
+        return cmd_on()
+    if cmd == "off":
+        return cmd_off()
+    if cmd == "status":
+        return cmd_status()
+    if cmd == "recommend":
+        print("yes" if recommended() else "no")
+        return 0
+    if cmd == "seed" and len(argv) == 3:
+        return cmd_seed(argv[2])
+    print(__doc__.strip(), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

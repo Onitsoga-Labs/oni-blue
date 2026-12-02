@@ -36,7 +36,7 @@ PluginComponent {
     readonly property var rgb: CM.fromHex(current)
 
     // ── The result card ──
-    property bool cardShown: false       // layer surface mapped
+    property bool cardShown: false       // the card window exists (loaded only while it shows)
     property bool cardOpen: false        // card showing (drives the animations)
     property string cardFormat: "hex"    // format the big line shows
     property bool cardCopied: false      // that text is on the clipboard
@@ -223,7 +223,7 @@ PluginComponent {
     Timer {
         id: hideTimer
         interval: root.cardSeconds * 1000
-        running: root.cardOpen && !card.hovered
+        running: root.cardOpen && !cardLoader.item?.hovered
         onTriggered: root.hideCard(false)
     }
 
@@ -233,9 +233,14 @@ PluginComponent {
         onTriggered: root.cardShown = false
     }
 
-    ColorCard {
-        id: card
-        api: root
+    // The card's window exists only while a card shows
+    LazyLoader {
+        id: cardLoader
+        active: root.cardShown && root.targetScreen !== null
+
+        ColorCard {
+            api: root
+        }
     }
 
     // ── IPC: dms ipc call oni-color-picker <function> ──

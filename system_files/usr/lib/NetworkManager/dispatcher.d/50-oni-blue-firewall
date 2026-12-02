@@ -1,0 +1,23 @@
+#!/bin/bash
+# Oni Blue's firewall: a NetworkManager "shared" connection (Wi-Fi hotspot, shared
+# Ethernet) gets DHCP, DNS and forwarding through its interface while it's up
+# (the set nm_shared in /usr/share/oni-blue/firewall/oni-blue.nft). firewalld used its
+# nm-shared zone for this. The firewall helper adds these again when it reloads.
+iface=$1 action=$2
+dir=/run/oni-blue/nm-shared
+[[ $iface =~ ^[A-Za-z0-9_.:@-]{1,15}$ ]] || exit 0
+case "$action" in
+  up)
+    for m in ipv4.method ipv6.method; do
+        [ "$(nmcli -g "$m" connection show "$CONNECTION_UUID" 2>/dev/null)" = shared ] || continue
+        mkdir -p "$dir" && touch "$dir/$iface"
+        nft add element inet oni_blue nm_shared "{ \"$iface\" }" 2>/dev/null
+        exit 0
+    done ;;
+  down)
+    if [ -e "$dir/$iface" ]; then
+        rm -f "$dir/$iface"
+        nft delete element inet oni_blue nm_shared "{ \"$iface\" }" 2>/dev/null
+    fi ;;
+esac
+exit 0

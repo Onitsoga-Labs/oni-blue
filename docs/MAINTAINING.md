@@ -126,7 +126,7 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
 | Oni Emoji (`oniEmoji`) | Launcher plugin, trigger `:` (`Super+.`) | Data: `unicode-emoji` + `cldr-emoji-annotation`. Recents in `~/.local/state/dms/plugins/` |
-| Oni UPS (`oniUps`) | Bar widget + daemon reading NUT (`upsc ups@localhost`) | `oni-setup-ups` sets NUT up and shows the widget |
+| Oni UPS (`oniUps`) | Bar widget + daemon reading NUT (`upsc ups@localhost`) | Starts off (no `upsc` polling without a UPS); the bar entry is on, so a plugin that is off shows nothing. `oni-setup-ups` sets NUT up and turns the plugin on: through `dms ipc call plugins enable\|disable oniUps` while DMS runs (DMS owns both files and could overwrite a `jq` edit; its IPC can't set the bar list, so it only checks the entry and says how to turn it on), with `jq` on the files only when DMS isn't running |
 | Gestures (`oniGestures`) | Settings page for touchpad swipes and pinches | See below. Writes nothing; DMS saves its choices |
 | Web apps (`oniWebApps`) | Daemon: labels web apps in the launcher by browser and profile, or hides them | See below. Changes DMS only through `SessionData`'s own per-app functions |
 | Launcher (`oniLauncher`) | Oni Blue's launcher: the keys, the gesture and its dock button open it through `oni-launcher` | See Launcher below. Runs DMS's own launcher engine; `ujust launcher oni\|dms` |
@@ -289,6 +289,12 @@ wallpaper paths with a user name, recent items).
 - Calm on purpose (owner, 2026-11-29): it says "Opening <app>" and nothing else, no
   "Still starting…" and no check. The surface is a full-width strip, so it never
   resizes; a second shortcut fades the words over and eases the pill's width.
+- The window is a `LazyLoader` (`active: shown`): built on a press, destroyed 380 ms after
+  the fade-out, so nothing stays in memory at idle. Its look flips on in
+  `Component.onCompleted` (`win.on`), so the first note still animates in. The words' fade
+  is `root.wordsOpacity` (the window may not exist). A press during the fade-out keeps the
+  window (`unmapTimer.stop()`); a press on another screen, or a screen change, moves it.
+  The color picker card (`oniColorPicker/ColorCard.qml`) works the same way.
 - "Apps only" means the command contains `uwsm app`, `app2unit`, `gtk-launch` or `flatpak run`.
 - **When Hyprland's Lua API changes** (`/usr/share/hypr/stubs/hl.meta.lua`): check
   `hl.bind`, `hl.dispatch` and `hl.dsp.exec_cmd` still look the same. If the wrapper
@@ -1477,13 +1483,16 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   switches for all, the dark ones, the light ones and each style, and a tile per
   picture. Leaving out every extra is fine. `finish` copies the own set and the kept
   extras from the live system into the new home folder (see Wallpapers).
-- The Privacy screen (page 8) asks about the weather (use my location / type a city / no
-  weather). "Use my location" starts picked, so Install works at once (owner's call,
-  2026-11-29; the sharing switches stay off). `finish` writes the
-  answer into the new account's DMS files with jq: `useAutoLocation` or
-  `weatherEnabled` in `settings.json`, the city in `session.json`. "Use my location"
-  also writes `~/.config/autostart/geoclue-demo-agent.desktop` (the system entry without
-  `Hidden=true`), so GeoClue's agent starts at login for that account only.
+- The Privacy screen (page 8) asks about the weather (find my city once / type a city /
+  no weather). "Find my city once" starts picked, so Install works at once (owner's call,
+  2026-11-29; the sharing switches stay off). Reaching page 8 (or picking it) runs
+  `oni-install place <lang>` once: BeaconDB, then Nominatim for the name, rounded to about
+  100 m. The screen shows "Found: …" with Change (to a typed city); offline or no answer,
+  it switches to typing a city. Install waits while it looks. `finish` writes the answer
+  into the new account's DMS files with jq: `weatherEnabled` in `settings.json`, the place
+  (`weatherLocation`, `weatherCoordinates`) in `session.json`. No GeoClue agent; a test
+  install without a found place looks it up in `finish`, and turns weather off if that
+  fails too.
 - Night light follows the same answer (owner, 2026-11-30; no new question). `finish`
   calls `night_place`: for a city it asks Open-Meteo's geocoder with DMS's own weather
   query (`count=1`, so night light and the forecast pick the same place); for "Use my
@@ -1553,7 +1562,7 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     `countme`, `brewanalytics`, `netcheck`, `serial`, `autologin` and `reboot` (these three
     default to true).
     Everything privacy-related is off unless the file says so; weather defaults to
-    off here (the wizard starts on "Use my location"). Bad answers are refused whole,
+    off here (the wizard starts on "Find my city once"). Bad answers are refused whole,
     with the reason in `/run/oni-install/autoinstall.log` and the journal.
   - The wizard (`shell.qml`, "Unattended test install" block) asks `autoinstall` at
     start. With answers it waits about 8 s for the disk, wallpaper and browser lists
@@ -1767,12 +1776,14 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
 Owner's rule (2026-11-29): nothing privacy-related (location, data sent to a service,
 tracking, sharing) is on or pre-selected by default. Ask in the installer, or leave it
 off with an obvious way to turn it on. When unsure, ask the owner. One exception, the
-owner's call (2026-11-29): the installer's weather question starts on "Use my location"
-(shown on the same screen, one tap to change).
+owner's call (2026-11-29): the installer's weather question starts on its location choice
+(shown on the same screen, one tap to change). Since 2026-12-01 that choice is "Find my
+city once" (RAM plan item D): BeaconDB and OpenStreetMap are asked once, when the person
+reaches the Privacy screen, and nothing follows them afterwards.
 
 | What | Default | Where it's set | Turn on |
 |---|---|---|---|
-| Location (GeoClue's agent) | Off, unless "Use my location" in the installer (it starts picked there) | `build.sh` (`Hidden=true`), `oni-install` writes the user's autostart file | `ujust location on` |
+| Location (GeoClue's agent) | Off. The installer's "Find my city once" (starts picked) asks BeaconDB for the place and OpenStreetMap's Nominatim for its name once, on the Privacy screen, shows "Found: …" with Change, and writes DMS's `weatherLocation` and `weatherCoordinates` once. Offline, it switches to typing a city | `build.sh` (`Hidden=true`); `oni-install place` and `finish` | `ujust location on` (weather follows you: DMS Settings → Weather → Auto location) |
 | Fedora's install count (countme) | Off, unless switched on in the installer | `build.sh`: `systemctl disable rpm-ostree-countme.timer` | `ujust countme on` |
 | Homebrew analytics | Off, unless switched on in the installer; set once | `brew-setup.service.d/10-oni-blue.conf`: `homebrew.analyticsdisabled` in Homebrew's own git config, skipped when `/etc/oni-blue/homebrew-analytics-on` exists | `brew analytics on` |
 | NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
@@ -1781,7 +1792,7 @@ owner's call (2026-11-29): the installer's weather question starts on "Use my lo
 | ArtCraft launcher (downloads from getartcraft.com and GitHub, font previews from ArtCraft's server) | Not added, unless switched on on the installer's Apps screen; then first boot downloads it | `oni-install` (finish) writes `/etc/oni-blue/artcraft`; `flatpak-install` | `ujust artcraft on` (`off` removes it, its apps and the source) |
 | Android apps (Aurora Store, Google Play) | Not set up, unless picked on the installer's Android screen ("Not now" starts picked) | `oni-install` writes `/etc/oni-blue/android`; `oni-android-setup.service` downloads it once | `ujust setup-android` |
 | Chrome, Edge, Vivaldi from their makers (download from dl.google.com, packages.microsoft.com, repo.vivaldi.com, then a daily update check there; Vivaldi fetches its video codecs from GitHub or the Snap Store at its first start) | Not installed, unless picked on the installer's Browser screen (only Helium starts picked); its card's PrivacyNote names the server | `oni-install` writes `/etc/oni-blue/browsers`; `oni-vendor-browsers-setup.service`, then `oni-vendor-browsers.timer` only while one is installed | `ujust install-chrome` (`remove-chrome` stops it; also `-edge`, `-vivaldi`) |
-| Night light's place (sunset times) | Time mode, 18:00 to 06:00, unless the weather answer gives a place: then setup asks the weather's own service once (Open-Meteo for a city, BeaconDB for "Use my location") and DMS works out sunset on the computer. DMS's "Use IP Location" (ip-api.com) stays off | `oni-install` (finish, `night_place`) writes `session.json` | DMS Settings → Displays → Gamma control → Location |
+| Night light's place (sunset times) | Time mode, 18:00 to 06:00, unless the weather answer gives a place: then setup asks the weather's own service once (Open-Meteo for a city; for "Find my city once", the same place the wizard found) and DMS works out sunset on the computer. DMS's "Use IP Location" (ip-api.com) stays off | `oni-install` (finish, `night_place`) writes `session.json` | DMS Settings → Displays → Gamma control → Location |
 | Mail and map links (the link's address, subject and text, or the place, go to the site) | None picked: a click asks which site (Gmail, Outlook / OpenStreetMap), and nothing opens on Cancel | `hyprland-mimeapps.list` → `oni-web-ask.desktop` | DMS Settings → Default apps → Mail, Maps |
 | Computer name | `oni-blue-<random word>`, never the person's name | installer `newHostName()` | Settings, or the installer's Account screen |
 | Newer presets (Presets app: one file from raw.githubusercontent.com; GitHub sees your internet address) | Nothing downloaded; the shipped presets are used | `presets update` runs only from the app's **Check for newer presets** button (PRIVACY tag next to it) | Press the button; `ujust privacy` says whether a file was downloaded |
@@ -1817,6 +1828,50 @@ After updates, check:
 - dnf's own countme isn't used: `dnf-makecache` never runs on an image system
   (`ConditionPathExists=!/run/ostree-booted`).
 
+## Firewall
+
+Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same protection,
+32-42 MB less, nothing running. firewalld stays installed, off.
+
+- Rules: `/usr/share/oni-blue/firewall/oni-blue.nft`, one table, `inet oni_blue`. It
+  matches Fedora's `FedoraWorkstation` zone (`/usr/lib/firewalld/zones/`): incoming TCP and
+  UDP 1025-65535 (sets `open_tcp`, `open_udp`), dhcpv6-client, mdns, samba-client (udp
+  138), ICMP, forwarding refused, the rest rejected with `admin-prohibited`, loose IPv6
+  reverse-path check. **One change: port 22 (ssh) is closed** (owner, 2026-12-01).
+- Loaded by `oni-firewall.service` (oneshot, before `network-pre.target`) through
+  `/usr/libexec/oni-blue/firewall load`. Never `flush ruleset` (Fedora's
+  `nftables.service` does, on reload and stop): it would wipe libvirt's, Podman's,
+  Waydroid's and Tailscale's rules. The file creates and deletes our table first, so a
+  reload replaces only ours. The build fails if any of our files runs `flush ruleset`, and
+  loads the rules in a throwaway network namespace (`unshare -rn`).
+- Bridges: in nftables a drop in any table is final, so their own "accept" rules can't
+  help them. Our table allows DHCP and DNS into, and forwarding through, `virbr*`
+  (libvirt), `waydroid*`, `podman*`, `cni-*`, `docker*`, `br-*` (set `bridges`),
+  `tailscale0` (forward only) and `ct status dnat` (published container ports). Add a new
+  bridge name there when a new tool appears.
+- Hotspot (NetworkManager "shared" connections; firewalld had its `nm-shared` zone):
+  `/usr/lib/NetworkManager/dispatcher.d/50-oni-blue-firewall` puts the interface in the
+  set `nm_shared` on up and takes it out on down. It notes it in `/run/oni-blue/nm-shared/`,
+  so a reload keeps it.
+- The person's rules: `/etc/oni-blue/firewall.d/*.nft`, never shipped by the image, so
+  updates keep them. They load in the same nft call as ours. If one has an error, ours load
+  alone (the firewall is never down), the service shows as failed, and
+  `ujust firewall status` shows the error. Their own nft rules go in the chains
+  `local_input` and `local_forward` (they run before the open ports and the bridges).
+- Open a port: `ujust firewall open 8080/tcp`; close one: `ujust firewall close 8080/tcp`
+  (also ranges, `6000-6010/udp`). They write `add element` or `delete element` lines in
+  `local.nft`, only where it differs from our default. ssh: `ujust firewall open 22/tcp`,
+  then `sudo systemctl enable --now sshd`.
+- Going back: `ujust firewall use-firewalld` (disables ours, enables firewalld; the unit
+  has `Conflicts=firewalld.service`). `ujust firewall use-oni` returns. The choice is a
+  symlink in `/etc`, so updates keep it. `firewall-cmd` guides need `use-firewalld`.
+- Fedora changes the zone: compare `FedoraWorkstation.xml` and the services it names
+  with `oni-blue.nft` after a Fedora version bump.
+- VM test: `nft list ruleset` (ours plus libvirt's, no firewalld), a NAT VM gets DHCP and
+  reaches the internet, an Android app is online, Podman with `-p`, 8080 reachable and 22
+  and 445 refused from the host, `open 22/tcp` kept after a reboot and an update, a
+  broken personal file, `systemctl --failed` empty. Hotspot needs real hardware.
+
 ## Idle memory (RAM)
 
 Goal (README principle 4): little RAM in use right after login with nothing open.
@@ -1846,7 +1901,8 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
   reserves count as used. The kernel set `min_free_kbytes` to 66 MB (for large pages);
   Oni Blue sets 16 MB (`/usr/lib/sysctl.d/60-oni-blue-memory.conf`, ONI-133), which
   still keeps room for network and disk drivers. A file in `/etc/sysctl.d/` wins.
-  firewalld (32 MB) stays: it guards the network.
+  firewalld (32 MB) is gone since 2026-12-01: our own nftables rules guard the network
+  the same way, with no program running (see Firewall).
 - Screen size barely matters: 2560x1600 used 12 MB more than 1280x800 (`VM_RES`).
 - DMS is the biggest part. Its windows load on demand already (LazyLoader). DMS sets
   its own allocator options (`MALLOC_CONF`), so changing them saved nothing.
@@ -1876,8 +1932,8 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
   about 48 MB in `qs` and 15 MB in Hyprland. New accounts start with both on: the frosted
   bar and panels (owner, 2026-11-29) and the connected frame (owner, 2026-11-30). Window
   opacity and blur are DMS's settings (see Window glass).
-- Other always-on parts: firewalld 32 MB, GeoClue 21 MB (only for accounts that chose
-  "Use my location"; otherwise it stops 60 s after login, checked 2026-11-29), Xwayland 17 MB (Hyprland
+- Other always-on parts: GeoClue 21 MB (only after `ujust location on`; otherwise it
+  stops 60 s after login, checked 2026-11-29), Xwayland 17 MB (Hyprland
   can't start it on demand yet: "TODO: lazy mode" in its `xwayland/Server.cpp`),
   portals, PipeWire and system services under 10 MB each.
 - `systemd-homed` is off (about 2 MB; nothing uses it, and PAM doesn't ask it).
@@ -1888,8 +1944,8 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
   whatever the settings (upstream `core/internal/geolocation`). No DMS setting stops it.
   GeoClue answers only when its agent runs, and the agent is off in the image
   (`Hidden=true` in `/etc/xdg/autostart/geoclue-demo-agent.desktop`, set in
-  `build_files/build.sh`). It starts only for accounts that chose "Use my location" in
-  the installer, or after `ujust location on`. The owner's rule: nothing
+  `build_files/build.sh`). Setup never starts it (it finds the city once,
+  then stops); `ujust location on` does. The owner's rule: nothing
   privacy-related (location, data sent to a service) is on or pre-selected by default.
   GeoClue looks the place up at BeaconDB (nearby Wi-Fi, or the internet address).
 - Without a fix from GeoClue, the daemon's `GetLocation()` asks ip-api.com once. It runs
@@ -1909,14 +1965,15 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
 - Two programs for one job (checked 2026-11-29, every process and service after
   login): only clipboard history was doubled. cliphist kept a second copy next to
   DMS's own (Super+V), and nothing read it; it's gone. The rest each have one job:
-  chronyd (systemd-timesyncd off), NetworkManager, PipeWire, firewalld, one password
+  chronyd (systemd-timesyncd off), NetworkManager, PipeWire, one password
   agent (DMS), one notification daemon (DMS), screenshots and color picking through
   DMS (grim, slurp and hyprpicker stay as tools, not running). GNOME parts that run
   do jobs DMS doesn't: the GTK portal (file pickers), gvfs (trash, phones, network
   shares), accessibility, dconf, and colord (started by the login screen, about 2 MB).
 - The login screen (GDM) exits after login. Its daemon stays, at about 2 MB.
 
-**Cut so far:** tuned (power-profiles-daemon instead), ModemManager, the second
+**Cut so far:** tuned (power-profiles-daemon instead), ModemManager, firewalld (our
+nftables rules instead, 2026-12-01; not measured yet), the second
 password agent (hyprpolkitagent: about 40 MB, and it blocked DMS's own prompt), DMS's
 Digital wellbeing for new accounts (`wellbeingEnabled: false`: it logged app use to
 disk every minute), DMS's frame for new accounts (2026-11-29; frame and background blur together, software
@@ -1929,6 +1986,28 @@ way. Differences under about 20 MB are within the noise between two boots.
 runs `cava` only while music plays; the CPU and RAM bar widgets poll the daemon every
 3 s but hold almost nothing; wallpapers are decoded at screen size, so a 4K file costs
 no more than a small one.
+
+### RAM saver
+
+`/usr/libexec/oni-blue/ram-saver` (`ujust ram-saver on|off|status`, and `seed` from the
+installer) turns off DMS's `frameEnabled`, `frameBlurEnabled` and `blurEnabled`, sets
+`hyprlandWindowOpacity` to 100 and disables the `windowTransparency` plugin. Owner,
+2026-12-01: blur and transparency only; shadows, the dock and animations stay.
+
+- While DMS runs it changes things only through DMS's IPC (`settings get|set`,
+  `plugins status|enable|disable`). The installer writes the new account's files
+  directly, since DMS isn't running yet. Nothing in DMS is changed.
+- What it changed is saved in `~/.local/state/oni-blue/ram-saver.json`. `off` puts a key
+  back only if it still holds RAM saver's value, so a later change in DMS Settings stays.
+  No record (an account made before this): `off` uses `/etc/skel`'s values.
+- A key DMS refuses (renamed in an update, or locked by policy): `on` undoes the keys it
+  already set and names the key. After a DMS update, check the four keys still exist in
+  `Common/settings/SettingsSpec.js` (`oni-update-dms`).
+- Recommended (picked in the installer, said by `status`) when MemTotal is under 5.5 GiB
+  or there is no GPU render node (`/dev/dri/renderD*`), the same test the installer runs
+  (`ram-saver recommend`). It never switches by itself.
+- Tests: `scripts/test-autoinstall/run.sh` (the installer's seed); in the VM, `on`, then
+  change a key in DMS Settings, then `off`: that key stays yours.
 
 ## Boot splash (Plymouth)
 

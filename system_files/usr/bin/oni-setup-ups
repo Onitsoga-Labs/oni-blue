@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Set up a USB UPS (battery backup) and show it in the DMS bar.
-#   oni-setup-ups          find the UPS, turn on its service, show the bar widget
-#   oni-setup-ups --off    turn the UPS service off and hide the widget
+#   oni-setup-ups          find the UPS, turn on its service, turn on the bar widget
+#   oni-setup-ups --off    turn the UPS service off and the bar widget off
 set -euo pipefail
 
 SETTINGS="$HOME/.config/dms/settings.json"
@@ -20,16 +20,28 @@ jq_edit() {   # jq_edit FILE ARGS...
   fi
 }
 
-widget() {   # widget true|false: show or hide the UPS widget (Oni UPS) in the bar
-  # You asked for this, so it may change your settings: an older bar entry for the
-  # previous UPS plugin becomes Oni UPS, and one is added if the bar has none.
-  jq_edit "$SETTINGS" --argjson on "$1" '
+dms_running() { timeout 5 dms ipc call plugins status oniUps 2>/dev/null | grep -qx 'loaded\|disabled'; }
+
+widget() {   # widget true|false: turn the UPS widget (Oni UPS) on or off
+  # While DMS runs it owns both files and can overwrite them from memory, so go through
+  # its IPC. IPC can't set the bar list, so the bar entry only gets checked then.
+  # Without DMS, edit the files: an older bar entry for the previous UPS plugin becomes
+  # Oni UPS, and one is added if the bar has none.
+  if dms_running; then
+    dms ipc call plugins "$([ "$1" = true ] && echo enable || echo disable)" oniUps >/dev/null
+    if [ "$1" = true ] && ! dms ipc call settings get barConfigs 2>/dev/null \
+        | jq -e '[.[0].rightWidgets[]? | objects | select(.id=="oniUps" and .enabled)] | length > 0' >/dev/null; then
+      echo "Turn on Oni UPS in DMS Settings, Bar, Widgets to see it in the bar." >&2
+    fi
+    return 0
+  fi
+  [ "$1" = true ] && jq_edit "$SETTINGS" '
     (.barConfigs[]?.rightWidgets[]? | objects | select(.id=="dankUpsMonitor") | .id) = "oniUps"
     | if (.barConfigs[0].rightWidgets? | type) == "array"
          and ([.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")] | length) == 0
-      then .barConfigs[0].rightWidgets += [{"id": "oniUps", "enabled": $on}] else . end
-    | (.barConfigs[]?.rightWidgets[]? | objects | select(.id=="oniUps") | .enabled) = $on'
-  [ "$1" = true ] && jq_edit "$PLUGINS" '.oniUps.enabled = true'
+      then .barConfigs[0].rightWidgets += [{"id": "oniUps", "enabled": true}] else . end
+    | (.barConfigs[]?.rightWidgets[]? | objects | select(.id=="oniUps") | .enabled) = true'
+  jq_edit "$PLUGINS" --argjson on "$1" '.oniUps.enabled = $on'
   return 0
 }
 

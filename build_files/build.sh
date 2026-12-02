@@ -133,6 +133,32 @@ systemctl disable ModemManager.service
 # ones and PAM doesn't ask it). Off saves a root service (~2 MB). `systemctl enable
 # --now systemd-homed` turns it back on.
 systemctl disable systemd-homed.service systemd-homed-activate.service
+# Firewall: our own nftables table instead of firewalld (32-42 MB less), the same
+# protection as the FedoraWorkstation zone, port 22 closed (docs/MAINTAINING.md → Firewall).
+# firewalld stays installed: `ujust firewall use-firewalld` brings it back.
+systemctl disable firewalld.service
+systemctl enable oni-firewall.service
+chmod 0755 /usr/libexec/oni-blue/firewall /usr/lib/NetworkManager/dispatcher.d/50-oni-blue-firewall
+# Never `flush ruleset`: it would wipe libvirt's, Podman's, Waydroid's and Tailscale's rules
+( ! grep -n '^[^#]*flush ruleset' /usr/share/oni-blue/firewall/oni-blue.nft /usr/libexec/oni-blue/firewall \
+    /usr/lib/systemd/system/oni-firewall.service /usr/lib/NetworkManager/dispatcher.d/50-oni-blue-firewall )
+# Load the rules in a throwaway network namespace (nft needs one). A broken personal
+# file must leave ours in place; a good one is applied (22 opened).
+if unshare -rn true 2>/dev/null; then
+  mkdir -p /tmp/fw/bad /tmp/fw/good
+  echo garbage > /tmp/fw/bad/x.nft
+  echo 'add element inet oni_blue open_tcp { 22 }' > /tmp/fw/good/local.nft
+  unshare -rn bash -euc '
+    nft -c -f /usr/share/oni-blue/firewall/oni-blue.nft
+    ( ! ONI_FW_DIR=/tmp/fw/bad /usr/libexec/oni-blue/firewall load 2>/dev/null )
+    nft get element inet oni_blue open_tcp "{ 8080 }" >/dev/null
+    ONI_FW_DIR=/tmp/fw/good /usr/libexec/oni-blue/firewall load
+    nft get element inet oni_blue open_tcp "{ 22 }" >/dev/null'
+  rm -rf /tmp/fw
+else
+  # shortcut: no user namespaces in this builder, so nft can't check; local builds do
+  echo "WARN: firewall rules not checked with nft (no network namespace here)" >&2
+fi
 # Evolution's calendar alarms are GNOME-only; don't autostart them in Hyprland.
 f=/etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop
 sed -i 's/^NotShowIn=GNOME;$/NotShowIn=GNOME;Hyprland;/' "$f"
@@ -444,8 +470,10 @@ jq -e '.nightModeEnabled and .nightModeAutoEnabled and (has("nightModeTemperatur
 # One password prompt: DMS's own (a second agent would take the session first)
 ( ! rpm -q hyprpolkitagent >/dev/null )
 test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
-# UPS widget stays hidden until a UPS is set up
-jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")][0].enabled == false' \
+# UPS plugin starts off (no upsc polling without a UPS); its bar entry stays on, so
+# oni-setup-ups only has to enable the plugin through DMS's IPC
+jq -e '.oniUps.enabled == false' /etc/skel/.config/dms/plugin_settings.json
+jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")][0].enabled == true' \
   /etc/skel/.config/dms/settings.json
 test -f /etc/xdg/quickshell/dms-plugins/oniUps/plugin.json
 test -x /usr/libexec/oni-blue/flatpak-install
@@ -593,13 +621,15 @@ jq -e '.hyprlandResizeOnBorder == true' /etc/skel/.config/dms/settings.json >/de
 # only these may name DMS's settings files: oni-setup-ups (writes, only when the user
 # runs it), self-test (reads), oni-wallpaper-next.path (watches session.json for a
 # mode switch; never writes), hyprbars-toggle (reads floatingWindowTitleBars) and
-# oni-blue.just (`ujust privacy` reads the night light keys). A new one must be added
+# oni-blue.just (`ujust privacy` reads the night light keys), ram-saver (reads /etc/skel's
+# values; writes a new account's files only from the installer, before DMS ever runs;
+# otherwise only DMS's IPC). A new one must be added
 # here on purpose. Only our
 # own files count: one a package owns (DMS's own /usr/bin/dms) is skipped.
 dms_touch=$(grep -rlE 'dms/(settings|plugin_settings|session)\.json' /usr/bin /usr/libexec/oni-blue \
     /usr/lib/systemd /etc/profile.d /etc/xdg/autostart /usr/share/oni-blue/just 2>/dev/null \
     | while read -r f; do rpm -qf "$f" >/dev/null 2>&1 || echo "$f"; done | sort | tr '\n' ' ')
-[ "$dms_touch" = "/usr/bin/hyprbars-toggle /usr/bin/oni-setup-ups /usr/lib/systemd/user/oni-wallpaper-next.path /usr/libexec/oni-blue/self-test /usr/share/oni-blue/just/oni-blue.just " ] \
+[ "$dms_touch" = "/usr/bin/hyprbars-toggle /usr/bin/oni-setup-ups /usr/lib/systemd/user/oni-wallpaper-next.path /usr/libexec/oni-blue/ram-saver /usr/libexec/oni-blue/self-test /usr/share/oni-blue/just/oni-blue.just " ] \
     || { echo "FAIL: unexpected file names DMS's settings files: $dms_touch" >&2; exit 1; }
 jq -e '.disable_user_plugins == true and .disable_registries == true' /usr/share/dms/cli-policy.json >/dev/null
 test ! -e /etc/dms/cli-policy.json   # the user's override; never shipped
@@ -854,6 +884,11 @@ test -x /usr/libexec/oni-blue/launch
 ( ! grep -rn 'setsid -f' /usr/libexec/oni-blue /usr/bin/oni-android )
 # DMS stays exactly as packaged: we change what it reads (os-release, icons), not DMS
 test -z "$(rpm -V dms | grep -v ' /etc/')"
+# RAM saver uses these DMS keys: a DMS update that renames one must fail here, not later
+for k in frameEnabled frameBlurEnabled blurEnabled hyprlandWindowOpacity; do
+    grep -q "^    $k: {" /usr/share/quickshell/dms/Common/settings/SettingsSpec.js
+done
+/usr/libexec/oni-blue/ram-saver recommend >/dev/null
 # DMS reads its shell from the dms package's own folder on disk (48 MB less RAM per user
 # than unpacking it into /run/user, see dms.service.d/10-oni-blue.conf). Only that one
 # folder, owned by the package, unchanged (rpm -V above), same version as the program,

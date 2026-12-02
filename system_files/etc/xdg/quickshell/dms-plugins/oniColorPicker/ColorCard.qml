@@ -9,7 +9,8 @@ import "ColorMath.js" as CM
 
 // The card that shows up after a pick: the color, its name, the copied text,
 // one chip per format (click to copy that one) and the recent colors.
-// It goes away on its own; hovering keeps it open.
+// It goes away on its own; hovering keeps it open. A LazyLoader in ColorDaemon.qml
+// builds it when a card shows and destroys it after the fade-out.
 PanelWindow {
     id: win
 
@@ -26,8 +27,12 @@ PanelWindow {
     readonly property string shownFormat: hoverFormat !== "" ? hoverFormat : api.cardFormat
     readonly property bool calm: SettingsData.reduceMotion
 
-    visible: api.cardShown && api.targetScreen !== null
     screen: api.targetScreen
+
+    // Loaded by the daemon only while a card shows. The look starts "closed" and
+    // flips once the window is built, so the first card animates in like the later ones.
+    property bool on: false
+    Component.onCompleted: on = Qt.binding(() => api.cardOpen)
     color: "transparent"
 
     WlrLayershell.namespace: "oni-color-picker"
@@ -67,12 +72,12 @@ PanelWindow {
         LayoutMirroring.enabled: I18n.isRtl
         LayoutMirroring.childrenInherit: true
         focus: true
-        opacity: win.api.cardOpen ? 1 : 0
-        scale: win.api.cardOpen ? 1 : 0.94
+        opacity: win.on ? 1 : 0
+        scale: win.on ? 1 : 0.94
         transformOrigin: win.api.cardPosition === "bottom" ? Item.Bottom : win.api.cardPosition === "top" ? Item.Top : Item.Center
 
         Behavior on opacity {
-            NumberAnimation { duration: win.calm ? 0 : (win.api.cardOpen ? 200 : 260); easing.type: Easing.OutCubic }
+            NumberAnimation { duration: win.calm ? 0 : (win.on ? 200 : 260); easing.type: Easing.OutCubic }
         }
         Behavior on scale {
             NumberAnimation { duration: win.calm ? 0 : 380; easing.type: Easing.OutBack; easing.overshoot: 1.3 }
@@ -93,7 +98,7 @@ PanelWindow {
         Rectangle {
             id: card
             anchors.centerIn: parent
-            anchors.verticalCenterOffset: win.api.cardOpen || win.calm ? 0 : (win.api.cardPosition === "bottom" ? 10 : -10)
+            anchors.verticalCenterOffset: win.on || win.calm ? 0 : (win.api.cardPosition === "bottom" ? 10 : -10)
             Behavior on anchors.verticalCenterOffset {
                 NumberAnimation { duration: 340; easing.type: Easing.OutCubic }
             }

@@ -240,9 +240,16 @@ privacy:
     else
         echo "Presets: nothing downloaded. Check for newer presets in the Presets app asks GitHub, only when you press it."
     fi
-    echo "Weather: DMS Settings -> Weather. Its Auto location asks ip-api.com, by your internet address."
     se="$HOME/.local/state/dms/session.json"
     nl() { jq -r "$1" "$se" 2>/dev/null; }
+    if [ "$(jq -r '.weatherEnabled // true' "$HOME/.config/dms/settings.json" 2>/dev/null)" = false ]; then
+        echo "Weather: off."
+    elif [ "$(jq -r '.useAutoLocation // false' "$HOME/.config/dms/settings.json" 2>/dev/null)" = true ]; then
+        echo "Weather: Auto location is on: DMS asks GeoClue or ip-api.com where you are, and Open-Meteo for the forecast."
+    else
+        echo "Weather: for $(nl '.weatherLocation // "?"') (set in setup or by you). Only that place goes to Open-Meteo for the forecast."
+    fi
+    echo "  Change it: DMS Settings -> Weather."
     if [ "$(nl '.nightModeEnabled // false')" != true ]; then
         echo "Night light: off."
     elif [ "$(nl '.nightModeAutoEnabled // false')" != true ]; then
@@ -298,7 +305,7 @@ file-dialogs state="dux":
     systemctl --user restart xdg-desktop-portal.service 2>/dev/null || true
     echo "$msg"
 
-# GeoClue's agent, at login. Off unless you chose "Use my location" in the installer.
+# GeoClue's agent, at login. Off on Oni Blue (setup finds your city once, then stops).
 # "on" lets apps such as DMS's weather and night mode ask where you are.
 # Location for apps: on or off (your choice is kept)
 location state="on":
@@ -333,6 +340,27 @@ countme state="on":
            echo "Off: Fedora doesn't count this PC." ;;
       *)   echo "Use: ujust countme on|off"; exit 1 ;;
     esac
+
+# Oni Blue's firewall: the same protection as Fedora Workstation's, but port 22 (ssh)
+# is closed. "open 8080/tcp" or "close 8080/tcp" lets your network reach a port or not;
+# it's kept in /etc/oni-blue/firewall.d/local.nft, so updates keep it. "use-firewalld"
+# goes back to Fedora's firewalld (for firewall-cmd guides); "use-oni" comes back.
+# Firewall: status, open|close PORT/tcp, use-firewalld|use-oni (your choice is kept)
+firewall action="status" port="":
+    #!/usr/bin/env bash
+    set -eu
+    case "{{action}}" in
+      status|open|close|use-firewalld|use-oni) exec sudo /usr/libexec/oni-blue/firewall "{{action}}" "{{port}}" ;;
+      *) echo "Use: ujust firewall status|open PORT/tcp|close PORT/tcp|use-firewalld|use-oni"; exit 1 ;;
+    esac
+
+# Blur and see-through windows cost memory (more on big screens and built-in graphics).
+# RAM saver turns off DMS's blur, its screen frame and the see-through button, and makes
+# windows solid. "off" brings back what it changed; a setting you changed in DMS
+# Settings meanwhile stays yours. "status" also says whether it's recommended here.
+# RAM saver: on, off or status (your choice is kept)
+ram-saver state="status":
+    @/usr/libexec/oni-blue/ram-saver {{state}}
 
 # ArtCraft's launcher: pick office, photo, video, design and 3D apps in it (WordCraft,
 # PhotoCraft, FilmCraft, CADCraft and more). From ArtCraft's own signed source
