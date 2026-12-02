@@ -10,10 +10,14 @@
     wallpapers add-builtin      copy Oni Blue's own set into the folders
     wallpapers look LOOK ID...  dark, light or any ("Both"): show the pictures in that mode
     wallpapers pause ID... | resume ID...    out of rotation and back (nothing deleted)
-    wallpapers group-set NAME ID...          put pictures in a group ("" for none)
+    wallpapers group-set NAME ID...          only this group for the pictures ("" for none)
+    wallpapers group-add NAME ID...          add pictures to a group (they keep their others)
+    wallpapers group-remove NAME ID...       take pictures out of one group
     wallpapers group-new NAME | group-rename OLD NEW | group-delete NAME
     wallpapers group-pause NAME on|off       a whole group out of rotation and back
     wallpapers use now|dark|light ID [--make-fit]   use it as the wallpaper
+    wallpapers mode dark|light  switch the desktop's mode (DMS's IPC), then use what
+                                was picked for that mode
     wallpapers trash ID...      move to the Trash; prints an undo list
     wallpapers restore [FILE]   undo a trash: the undo list as JSON (FILE or stdin)
     wallpapers cleanup          remove broken links in the folders
@@ -23,6 +27,8 @@
     wallpapers show [ID]        show a picture (or the folder) in Files
     wallpapers apply-pending    run by oni-wallpaper-next.path: use a picture chosen for
                                 the other mode once DMS switches to it
+    wallpapers clean-bridges [--wait]   remove the links kept for DMS once it let go of
+                                them (run in the background after a change)
 
 How it fits DMS (docs/MAINTAINING.md -> Wallpapers app). DMS shows, and rotates through,
 the files of one folder per mode: Pictures/Wallpapers/Dark and Light. A picture for both
@@ -30,7 +36,9 @@ lives in Any, with a link to it in Dark and in Light (`Dark/x.webp -> ../Any/x.w
 the same links /usr/libexec/oni-blue/wallpaper-any makes. Both take the same lock and
 share its list of linked names, so a link you delete stays deleted. Pictures out of
 rotation live in Wallpapers/Paused/<look>, a folder DMS never reads. Groups are kept in
-Wallpapers/.groups.json, next to the pictures, so they move with the folder.
+Wallpapers/.groups.json, next to the pictures, so they move with the folder. A picture
+can be in several groups; it is out of rotation when the person paused it, or when any
+of its groups is paused.
 
 Everything here runs only when you act in the window: nothing at login or on updates.
 Pictures you add are copied (the originals stay where they were); removing one moves it
@@ -52,6 +60,14 @@ import time
 import urllib.parse
 import warnings
 
+# What the window shows (message, reason, problem text) in the person's language
+try:
+    sys.path.insert(0, '/usr/share/oni-blue/i18n')
+    from oni_i18n import load_tr
+    tr = load_tr('/usr/share/oni-blue/wallpapers-app/translations')
+except ImportError:          # offline tests on a host without the image
+    def tr(t, *a): return re.sub(r'%(\d+)', lambda m: str(a[int(m.group(1)) - 1]), t)
+
 HOME = os.path.expanduser('~')
 CONFIG = os.environ.get('XDG_CONFIG_HOME') or os.path.join(HOME, '.config')
 STATE_HOME = os.environ.get('XDG_STATE_HOME') or os.path.join(HOME, '.local/state')
@@ -64,6 +80,9 @@ STATE = os.path.join(STATE_HOME, 'oni-blue')
 SEEN = os.path.join(STATE, 'wallpaper-any.seen')          # shared with wallpaper-any
 LOCK = SEEN + '.lock'                                     # the same lock wallpaper-any takes
 NEXT = os.path.join(STATE, 'wallpaper-next.json')         # picked for the other mode
+BRIDGES = os.path.join(STATE, 'wallpaper-bridges.json')   # old paths DMS still uses (see make_bridges)
+BRIDGE_GRACE = float(os.environ.get('ONI_WALLPAPERS_BRIDGE_GRACE') or 10)   # seconds a bridge stays after
+                              # DMS lets go (a theme run may be reading it); tests shorten it
 SESSION = os.path.join(STATE_HOME, 'dms', 'session.json')  # DMS's: read here, never written
 CACHE = os.path.join(CACHE_HOME, 'oni-blue', 'wallpapers')
 THUMBS = os.path.join(CACHE, 'thumbs')
@@ -72,7 +91,7 @@ BUILTIN = '/usr/share/backgrounds/oni-blue'
 
 LOOKS = ('dark', 'light', 'any')
 FOLDER = {'dark': 'Dark', 'light': 'Light', 'any': 'Any'}
-WORD = {'dark': 'Dark', 'light': 'Light', 'any': 'Both'}  # what the window calls them
+WORD = {'dark': tr('Dark'), 'light': tr('Light'), 'any': tr('Both')}  # what the window calls them
 PAUSED = 'Paused'
 GROUPS_FILE = '.groups.json'
 # DMS's own list (Common/WallpaperFormats.js): it shows only these, by extension
@@ -218,7 +237,7 @@ def free_name(dirs, name, ignore=None):
         clash = False
         for d in dirs:
             p = os.path.join(d, cand)
-            if os.path.lexists(p) and (ignore is None or os.path.abspath(p) != os.path.abspath(ignore)):
+            if os.path.lexists(p) and not bridge_at(p) and (ignore is None or os.path.abspath(p) != os.path.abspath(ignore)):
                 clash = True
                 break
         if not clash:
@@ -268,6 +287,8 @@ def scan(base):
     lib = {'base': base, 'exists': os.path.isdir(base), 'pics': [], 'byid': {},
            'anylinks': {'dark': {}, 'light': {}}, 'broken': [], 'others': [], 'subdirs': [],
            'missing': [], 'unreadable': [], 'realnames': {'dark': set(), 'light': set()}}
+    b = read_bridges()
+    lib['bridges'] = {q for q in b if is_bridge(q, b)}   # never shown: links kept for DMS
     for paused in (False, True):
         for look in LOOKS:
             scan_folder(lib, look, paused)
@@ -311,6 +332,8 @@ def scan_folder(lib, look, paused):
         if n.startswith('.') or '\n' in n:
             continue
         path = os.path.join(d, n)
+        if path in lib['bridges']:
+            continue
         try:
             islink = e.is_symlink()
             if islink:
@@ -322,6 +345,8 @@ def scan_folder(lib, look, paused):
                     lib['broken'].append({'id': rel + '/' + n, 'path': path, 'ours': False})
                     continue
             if e.is_dir():
+                if islink:
+                    continue   # a linked folder lives elsewhere: never offer to move its photos out
                 cnt = count_pictures(path)
                 if cnt:
                     lib['subdirs'].append({'id': rel + '/' + n, 'path': path, 'count': cnt, 'look': look, 'paused': paused})
@@ -398,9 +423,29 @@ def load_groups(base):
         if isinstance(g, dict) and isinstance(g.get('name'), str) and g['name'].strip():
             data['groups'].append({'name': g['name'], 'paused': bool(g.get('paused'))})
     for k, v in raw.get('pictures', {}).items():
-        if isinstance(v, dict) and isinstance(v.get('group'), str):
-            data['pictures'][k] = {'group': v['group'], 'qh': str(v.get('qh', ''))}
+        if not isinstance(v, dict):
+            continue
+        # "groups": [...] since ONI-164; "group": "..." before (and still written, see below)
+        gs = v.get('groups')
+        gs = [g for g in gs if isinstance(g, str)] if isinstance(gs, list) else \
+            [v['group']] if isinstance(v.get('group'), str) else []
+        gs = unique_groups(gs)
+        if gs:
+            e = {'groups': gs, 'qh': str(v.get('qh', ''))}
+            if v.get('hand') is True:
+                e['hand'] = True
+            data['pictures'][k] = e
     return data, True
+
+
+def unique_groups(names):
+    seen, outl = set(), []
+    for g in names:
+        g = (g or '').strip()
+        if g and g.casefold() not in seen:
+            seen.add(g.casefold())
+            outl.append(g)
+    return outl
 
 
 def save_groups(base, data, ok=True):
@@ -408,7 +453,18 @@ def save_groups(base, data, ok=True):
     if not ok and os.path.exists(path):
         # Unreadable (edited by hand?): kept aside, never thrown away
         os.replace(path, path + '.bad')
-    write_atomic(path, json.dumps(data, indent=1, ensure_ascii=False) + '\n')
+    pics = {}
+    for k, v in data['pictures'].items():
+        gs = unique_groups(v.get('groups') or [])
+        if not gs:
+            continue
+        # "group" (the first one) too: an older Oni Blue, after a rollback, reads only that
+        e = {'groups': gs, 'group': gs[0], 'qh': v.get('qh', '')}
+        if v.get('hand'):
+            e['hand'] = True
+        pics[k] = e
+    write_atomic(path, json.dumps({'version': 1, 'groups': data['groups'], 'pictures': pics},
+                                  indent=1, ensure_ascii=False) + '\n')
 
 
 def group_names(data):
@@ -423,7 +479,7 @@ def find_group(data, name):
 
 
 def attach_groups(lib, data):
-    """Each picture's group, found by name, or by content after a rename in Files."""
+    """Each picture's groups, found by name, or by content after a rename in Files."""
     names = {p['name'] for p in lib['pics']}
     orphans = {k: v for k, v in data['pictures'].items() if k not in names and v.get('qh')}
     byqh = {}
@@ -432,33 +488,62 @@ def attach_groups(lib, data):
     hashed = 0
     for p in lib['pics']:
         e = data['pictures'].get(p['name'])
-        p['group'] = e['group'] if e else ''
         if not e and byqh and hashed < 1000:
             hashed += 1
             old = byqh.get(quick_hash(p['real']))
             if old:
-                p['group'] = data['pictures'][old]['group']
+                e = data['pictures'][old]
                 p['regroup'] = old
+        p['groups'] = list(e['groups']) if e else []
+        p['group'] = p['groups'][0] if p['groups'] else ''
+        p['hand'] = bool(e and e.get('hand'))
     known = {g.casefold() for g in group_names(data)}
     for p in lib['pics']:   # a group named only in pictures{} (edited by hand) still shows
-        if p['group'] and p['group'].casefold() not in known:
-            data['groups'].append({'name': p['group'], 'paused': False})
-            known.add(p['group'].casefold())
+        for g in p['groups']:
+            if g.casefold() not in known:
+                data['groups'].append({'name': g, 'paused': False})
+                known.add(g.casefold())
 
 
 def reconcile(lib, data):
-    """Before a write: pictures renamed in Files keep their group under the new name."""
+    """Before a write: pictures renamed in Files keep their groups under the new name."""
     for p in lib['pics']:
         old = p.get('regroup')
         if old and old in data['pictures'] and p['name'] not in data['pictures']:
             data['pictures'][p['name']] = data['pictures'].pop(old)
 
 
-def set_group(data, name, group, path=None):
-    if group:
-        data['pictures'][name] = {'group': group, 'qh': quick_hash(path) if path else ''}
+def set_groups(data, name, groups, path=None, hand=False):
+    """A picture's groups (replaced). hand: the person paused it themselves, so resuming
+    a group leaves it paused."""
+    groups = unique_groups(groups)
+    if groups:
+        old = data['pictures'].get(name) or {}
+        e = {'groups': groups, 'qh': (quick_hash(path) if path else '') or old.get('qh', '')}
+        if hand:
+            e['hand'] = True
+        data['pictures'][name] = e
     else:
         data['pictures'].pop(name, None)
+
+
+def in_group(p, g):
+    return any(x.casefold() == g['name'].casefold() for x in p['groups'])
+
+
+def paused_groups(data, names, but=None):
+    """The paused ones among these group names (but: leave this group out)."""
+    outl = []
+    for n in names:
+        g = find_group(data, n)
+        if g and g['paused'] and (but is None or g['name'].casefold() != but.casefold()):
+            outl.append(g['name'])
+    return outl
+
+
+def paused_by_hand(data, p):
+    """Paused by the person, not (only) by a group: kept paused when groups resume."""
+    return p['paused'] and (p.get('hand') or not paused_groups(data, p['groups']))
 
 
 # ---------------------------------------------------------------- DMS
@@ -487,7 +572,8 @@ def dms_state():
           'time': s.get('wallpaperCyclingTime') or '06:00',
           'random': bool(s.get('wallpaperCyclingRandom', False)),
           'recursive': bool(s.get('wallpaperCyclingRecursive', False)),
-          'cyclingFolder': (s.get('wallpaperCyclingFolderPath') or '').rstrip('/')}
+          'cyclingFolder': (s.get('wallpaperCyclingFolderPath') or '').rstrip('/'),
+          'autoMode': bool(s.get('themeModeAutoEnabled', False))}
     if running and not st['perMonitor']:
         ok, p = dms_ipc('wallpaper', 'get')
         if ok and p.startswith('/'):
@@ -534,7 +620,7 @@ def next_wallpaper(dms, mode, fallback):
         save_wish(mode, NEXT_PICK, dms[mode])
         return 'now' if 'GNOME' in os.environ.get('XDG_CURRENT_DESKTOP', '').upper() else 'later'
     if dms['perMonitor']:
-        raise Fail("Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there.")
+        raise Fail(tr("Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there."))
     if dms['perMode'] and mode != dms['mode']:
         save_wish(mode, NEXT_PICK, dms[mode])
         return 'later'
@@ -574,11 +660,11 @@ def set_wallpaper(dms, mode, path):
         save_wish(mode, path, dms[mode])
         return 'now' if 'GNOME' in os.environ.get('XDG_CURRENT_DESKTOP', '').upper() else 'later'
     if dms['perMonitor']:
-        raise Fail("Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there.")
+        raise Fail(tr("Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there."))
     if not dms['perMode'] or mode == dms['mode']:
         ok, txt = dms_ipc('wallpaper', 'set', path)
         if not ok:
-            raise Fail("DMS didn't take the wallpaper" + (': ' + txt if txt else '.'))
+            raise Fail(tr("DMS didn't take the wallpaper: %1", txt) if txt else tr("DMS didn't take the wallpaper."))
         return 'now'
     save_wish(mode, path, dms[mode])
     return 'later'
@@ -597,7 +683,7 @@ def fix_wallpapers(before, after, dms, moved, touched):
         if not p or not p.startswith(base + '/'):
             continue        # not one of ours (Oni Blue's set in /usr, or elsewhere): left alone
         old = find_pic(before, p)
-        gone = not os.path.exists(p)
+        gone = not os.path.exists(p) or p in after['bridges']
         if not gone and not (old and old['id'] in touched):
             continue
         cand = ''
@@ -624,14 +710,149 @@ def fix_wallpapers(before, after, dms, moved, touched):
     return notes
 
 
+# ---------------------------------------------------------------- bridges
+# DMS keeps each mode's wallpaper as a path, and runs its theme worker (matugen) on it
+# without checking the file is there: a run it had queued, or the next switch to the other
+# mode (DMS can only be told the current mode's wallpaper). A picture moved here while
+# DMS used it ended in "Theme worker failed" (ONI-166). So the old path keeps a bridge, a
+# link to where the picture went, until DMS uses another wallpaper there and a moment has
+# passed. Bridges are ours (wallpaper-bridges.json), never listed as pictures.
+def read_bridges():
+    b = read_json(BRIDGES, {}) or {}
+    return {k: v for k, v in b.items() if isinstance(v, dict)} if isinstance(b, dict) else {}
+
+
+def write_bridges(b):
+    if b:
+        write_atomic(BRIDGES, json.dumps(b, indent=1, sort_keys=True) + '\n')
+    else:
+        try:
+            os.unlink(BRIDGES)
+        except OSError:
+            pass
+
+
+def is_bridge(path, b):
+    e = b.get(path)
+    try:
+        return bool(e) and os.path.islink(path) and os.readlink(path) == e.get('to')
+    except OSError:
+        return False
+
+
+def bridge_at(p):
+    return os.path.islink(p) and is_bridge(p, read_bridges())
+
+
+def put_link(text, p):
+    """os.symlink, also where a bridge is: replaced in one step, so the path is never missing."""
+    if bridge_at(p):
+        tmp = p + '.oni-new'
+        if os.path.lexists(tmp):
+            os.unlink(tmp)
+        os.symlink(text, tmp)
+        os.replace(tmp, p)
+    else:
+        os.symlink(text, p)
+
+
+def missing(path):
+    """DMS's wallpaper isn't really there: deleted, or only a bridge left for it."""
+    return bool(path) and (not os.path.exists(path) or is_bridge(path, read_bridges()))
+
+
+def make_bridges(before, dms, moved):
+    """Right after a change, before anything else: each path DMS still uses whose file
+    just moved gets a link to the picture's new place (Oni Blue's own if it was trashed)."""
+    b = read_bridges()
+    made = []
+    base = before['base']
+    for m in ('dark', 'light'):
+        p = dms.get(m) or ''
+        if not p.startswith(base + '/') or os.path.lexists(p) or p in made:
+            continue
+        old = find_pic(before, p)
+        new = moved.get(old['id']) if old else None
+        to = os.path.realpath(os.path.join(base, new)) if new else ''
+        if not os.path.isfile(to) and old:
+            t = find_in_trash(old['path'])       # trashed: its copy there, until DMS moves on
+            to = t[1] if t and os.path.isfile(t[1]) else ''
+        if not os.path.isfile(to):
+            to = builtin_default(m)
+        if not to or not os.path.isfile(to):
+            continue
+        try:
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            os.symlink(to, p)
+        except OSError:
+            continue
+        b[p] = {'to': to, 'mode': m, 'at': int(time.time())}
+        made.append(p)
+    if made:
+        write_bridges(b)
+    return made
+
+
+def clean_bridges(dms):
+    """Remove the bridges DMS let go of BRIDGE_GRACE seconds ago. Returns how many are left."""
+    b = read_bridges()
+    if not b:
+        return 0
+    used = {dms.get('dark'), dms.get('light'), dms.get('now')} if dms else set()
+    now = time.time()
+    left = {}
+    for p, e in b.items():
+        e = dict(e)
+        if not is_bridge(p, b):
+            continue                     # gone, or a real file there now: forget it
+        if p in used or not (dms and dms['running']):
+            e.pop('free', None)          # still DMS's (or DMS is off): keep it
+            left[p] = e
+        elif not e.get('free'):
+            e['free'] = int(now)         # let go just now: a theme run may still read it
+            left[p] = e
+        elif now - e['free'] < BRIDGE_GRACE:
+            left[p] = e
+        else:
+            try:
+                os.unlink(p)
+            except OSError:
+                left[p] = e
+    if left != b:
+        write_bridges(left)
+    return len(left)
+
+
+def clean_bridges_later():
+    """In the background, so the window isn't kept waiting."""
+    try:
+        subprocess.Popen([sys.executable, os.path.realpath(__file__), 'clean-bridges', '--wait'],
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+    except OSError:
+        pass
+
+
+def cmd_clean_bridges(wait=False):
+    left = 0
+    for _ in range(4 if wait else 1):
+        if wait:
+            time.sleep(BRIDGE_GRACE + 1)
+        with Lock():
+            left = clean_bridges(dms_state())
+        if not left:
+            break
+    return {'ok': True, 'left': left}
+
+
 # ---------------------------------------------------------------- moving pictures
 def link_any(base, name, seen):
     for m in ('dark', 'light'):
         d = os.path.join(base, FOLDER[m])
         os.makedirs(d, exist_ok=True)
         p = os.path.join(d, name)
-        if not os.path.lexists(p):
-            os.symlink('../Any/' + name, p)
+        if not os.path.lexists(p) or bridge_at(p):
+            put_link('../Any/' + name, p)
     seen.add(name)
 
 
@@ -658,7 +879,7 @@ def place(base, src_path, is_link, name, look, paused, seen, move=True):
     if os.path.abspath(target) != os.path.abspath(src_path):
         if is_link:
             real = os.path.realpath(src_path)
-            os.symlink(real, target)
+            put_link(real, target)
             if move:
                 os.unlink(src_path)
         elif move:
@@ -719,11 +940,15 @@ class Change:
         self.groups0 = json.dumps(self.data, sort_keys=True)
         self.moved, self.touched = {}, set()
         self.dms = dms_state() if self.need_dms else None
+        if self.dms and os.path.exists(BRIDGES):
+            clean_bridges(self.dms)
         self.notes = []
         return self
 
     def __exit__(self, et, ev, tb):
         try:
+            if self.dms and self.touched:
+                make_bridges(self.lib, self.dms, self.moved)   # first: DMS may be reading them
             if self.seen != self.seen0:
                 write_seen(self.seen)
             if json.dumps(self.data, sort_keys=True) != self.groups0 or not self.groups_ok:
@@ -732,6 +957,8 @@ class Change:
             if self.dms and self.touched:
                 after = scan(self.base)
                 self.notes = fix_wallpapers(self.lib, after, self.dms, self.moved, self.touched)
+            if os.path.exists(BRIDGES) and clean_bridges(dms_state() if self.dms else None):
+                clean_bridges_later()
         finally:
             self.lock.__exit__(None, None, None)
         return False
@@ -739,7 +966,7 @@ class Change:
     def pics(self, ids):
         found = [self.lib['byid'][i] for i in ids if i in self.lib['byid']]
         if not found:
-            raise Fail("Those pictures aren't there any more. The list is up to date now.")
+            raise Fail(tr("Those pictures aren't there any more. The list is up to date now."))
         return found
 
 
@@ -755,7 +982,17 @@ def cmd_look(look, ids):
             c.moved[p['id']] = new
             c.touched.add(p['id'])
     return {'ok': True, 'ids': list(c.moved.values()), 'wallpaper': c.notes,
-            'message': f"{plural(n, 'picture')} set to {WORD[look]}." if n else 'Nothing to change.'}
+            'message': (tr('%1 picture set to %2.', n, WORD[look]) if n == 1 else tr('%1 pictures set to %2.', n, WORD[look])) if n else tr('Nothing to change.')}
+
+
+def mark_hand(data, p, hand):
+    """Remember (or forget) that the person paused this picture themselves."""
+    e = data['pictures'].get(p['name'])
+    if e is not None:
+        if hand:
+            e['hand'] = True
+        else:
+            e.pop('hand', None)
 
 
 def cmd_pause(ids, paused):
@@ -764,44 +1001,85 @@ def cmd_pause(ids, paused):
         for p in c.pics(ids):
             if p['paused'] == paused:
                 continue
+            mark_hand(c.data, p, paused)
             c.moved[p['id']] = move_pic(c.lib, c.data, p, p['look'], paused, c.seen)
             c.touched.add(p['id'])
             n += 1
     if not n:
-        return {'ok': True, 'message': 'Nothing to change.'}
+        return {'ok': True, 'message': tr('Nothing to change.')}
     return {'ok': True, 'ids': list(c.moved.values()), 'wallpaper': c.notes,
-            'message': (f"{plural(n, 'picture')} paused. They stay here, out of rotation." if paused
-                        else f"{plural(n, 'picture')} back in rotation.")}
+            'message': ((tr('%1 picture paused. They stay here, out of rotation.', n) if n == 1 else tr('%1 pictures paused. They stay here, out of rotation.', n)) if paused
+                        else (tr('%1 picture back in rotation.', n) if n == 1 else tr('%1 pictures back in rotation.', n)))}
+
+
+def regroup(c, ids, change):
+    """Give each picture new groups (change: its groups -> the new list), then pause or
+    resume it: out of rotation when the person paused it, or any of its groups is paused."""
+    pics = c.pics(ids)
+    for p in pics:
+        hand = paused_by_hand(c.data, p)
+        new = unique_groups(change(p['groups']))
+        set_groups(c.data, p['name'], new, p['real'], hand=hand)
+        want = hand or bool(paused_groups(c.data, new))
+        if want != p['paused']:
+            c.moved[p['id']] = move_pic(c.lib, c.data, p, p['look'], want, c.seen)
+            c.touched.add(p['id'])
+    return [c.moved.get(p['id'], p['id']) for p in pics]
+
+
+def get_or_make_group(c, name):
+    g = find_group(c.data, name)
+    if not g:
+        g = {'name': clean_group(name, c.data), 'paused': False}
+        c.data['groups'].append(g)
+    return g
 
 
 def cmd_group_set(name, ids):
+    """Replace the pictures' groups with this one ("" for none)."""
     name = (name or '').strip()
     with Change() as c:
-        g = find_group(c.data, name) if name else None
-        if name and not g:
-            g = {'name': clean_group(name, c.data), 'paused': False}
-            c.data['groups'].append(g)
-        for p in c.pics(ids):
-            old = find_group(c.data, p['group']) if p['group'] else None
-            set_group(c.data, p['name'], g['name'] if g else '', p['real'])
-            want_paused = bool(g and g['paused']) or (p['paused'] and not (old and old['paused']))
-            if want_paused != p['paused']:
-                c.moved[p['id']] = move_pic(c.lib, c.data, p, p['look'], want_paused, c.seen)
-                c.touched.add(p['id'])
-    n = len(ids)
-    return {'ok': True, 'wallpaper': c.notes,
-            'message': f"{plural(n, 'picture')} moved to {g['name']}." if g else f"{plural(n, 'picture')} taken out of their group."}
+        g = get_or_make_group(c, name) if name else None
+        new_ids = regroup(c, ids, lambda gs: [g['name']] if g else [])
+    n = len(new_ids)
+    return {'ok': True, 'ids': new_ids, 'wallpaper': c.notes,
+            'message': (tr('%1 picture now only in %2.', n, g['name']) if n == 1 else tr('%1 pictures now only in %2.', n, g['name'])) if g
+            else (tr('%1 pictures taken out of their groups.', n) if n != 1 else tr('Taken out of its groups.'))}
+
+
+def cmd_group_add(name, ids):
+    """Add the pictures to one more group (made if it's new); their other groups stay."""
+    with Change() as c:
+        g = get_or_make_group(c, name)
+        new_ids = regroup(c, ids, lambda gs: gs + [g['name']])
+    n = len(new_ids)
+    msg = tr('%1 pictures added to %2.', n, g['name']) if n != 1 else tr('Added to %1.', g['name'])
+    if g['paused']:
+        msg += ' ' + (tr('The group is paused, so they stay out of rotation.') if n != 1 else tr('The group is paused, so it stays out of rotation.'))
+    return {'ok': True, 'ids': new_ids, 'group': g['name'], 'wallpaper': c.notes, 'message': msg}
+
+
+def cmd_group_remove(name, ids):
+    """Take the pictures out of one group; their other groups stay."""
+    with Change() as c:
+        g = find_group(c.data, name)
+        if not g:
+            raise Fail(tr('There is no group called %1.', name))
+        new_ids = regroup(c, ids, lambda gs: [x for x in gs if x.casefold() != g['name'].casefold()])
+    n = len(new_ids)
+    return {'ok': True, 'ids': new_ids, 'wallpaper': c.notes,
+            'message': tr('%1 pictures taken out of %2.', n, g['name']) if n != 1 else tr('Taken out of %1.', g['name'])}
 
 
 def clean_group(name, data, old=None):
     name = re.sub(r'\s+', ' ', (name or '')).strip()
     if not name:
-        raise Fail('Give the group a name.')
+        raise Fail(tr('Give the group a name.'))
     if len(name) > 40:
-        raise Fail('Group names can be 40 letters at most.')
+        raise Fail(tr('Group names can be 40 letters at most.'))
     g = find_group(data, name)
     if g and (old is None or g['name'].casefold() != old.casefold()):
-        raise Fail(f'There is a group called {g["name"]} already.')
+        raise Fail(tr('There is a group called %1 already.', g['name']))
     return name
 
 
@@ -809,50 +1087,82 @@ def cmd_group_new(name):
     with Change(need_dms=False) as c:
         name = clean_group(name, c.data)
         c.data['groups'].append({'name': name, 'paused': False})
-    return {'ok': True, 'group': name, 'message': f'Group {name} made. Select pictures and press G to add them.'}
+    return {'ok': True, 'group': name, 'message': tr('Group %1 made. Select pictures and press G to add them.', name)}
 
 
 def cmd_group_rename(old, new):
     with Change(need_dms=False) as c:
         g = find_group(c.data, old)
         if not g:
-            raise Fail(f'There is no group called {old}.')
+            raise Fail(tr('There is no group called %1.', old))
         new = clean_group(new, c.data, old=g['name'])
         for v in c.data['pictures'].values():
-            if v['group'].casefold() == g['name'].casefold():
-                v['group'] = new
+            v['groups'] = unique_groups([new if x.casefold() == g['name'].casefold() else x for x in v['groups']])
         g['name'] = new
-    return {'ok': True, 'group': new, 'message': f'Renamed to {new}.'}
+    return {'ok': True, 'group': new, 'message': tr('Renamed to %1.', new)}
 
 
 def cmd_group_delete(name):
+    """The group goes; its pictures stay, in their other groups, paused or not as they are."""
     with Change(need_dms=False) as c:
         g = find_group(c.data, name)
         if not g:
-            raise Fail(f'There is no group called {name}.')
-        c.data['groups'].remove(g)
+            raise Fail(tr('There is no group called %1.', name))
         n = 0
-        for k in [k for k, v in c.data['pictures'].items() if v['group'].casefold() == g['name'].casefold()]:
-            del c.data['pictures'][k]
-            n += 1
-    return {'ok': True, 'message': f"Group {g['name']} removed. Its {plural(n, 'picture')} stay in your wallpapers."}
+        for p in c.lib['pics']:
+            if in_group(p, g):
+                n += 1
+                # Paused only by this group: it stays paused (the dialog says so), now as
+                # the person's own pause, so another group's Resume leaves it alone
+                if p['paused'] and g['paused'] and not paused_groups(c.data, p['groups'], but=g['name']):
+                    mark_hand(c.data, p, True)
+        c.data['groups'].remove(g)
+        for k in list(c.data['pictures']):
+            v = c.data['pictures'][k]
+            v['groups'] = [x for x in v['groups'] if x.casefold() != g['name'].casefold()]
+            if not v['groups']:
+                del c.data['pictures'][k]
+    return {'ok': True, 'message': (tr('Group %1 removed. Its %2 picture stay in your wallpapers.', g['name'], n) if n == 1
+                                   else tr('Group %1 removed. Its %2 pictures stay in your wallpapers.', g['name'], n))}
 
 
 def cmd_group_pause(name, on):
+    """Pause: every picture in the group goes out of rotation. Resume: back come only the
+    ones with no other paused group, that the person didn't pause themselves."""
     with Change() as c:
         g = find_group(c.data, name)
         if not g:
-            raise Fail(f'There is no group called {name}.')
-        g['paused'] = on
-        n = 0
+            raise Fail(tr('There is no group called %1.', name))
+        n = kept = 0
         for p in c.lib['pics']:
-            if p['group'].casefold() == g['name'].casefold() and p['paused'] != on:
-                c.moved[p['id']] = move_pic(c.lib, c.data, p, p['look'], on, c.seen)
+            if not in_group(p, g):
+                continue
+            if on:
+                if p['paused']:
+                    # paused already, and not by a paused group: the person did it, keep that
+                    if paused_by_hand(c.data, p):
+                        mark_hand(c.data, p, True)
+                    continue
+                c.moved[p['id']] = move_pic(c.lib, c.data, p, p['look'], True, c.seen)
                 c.touched.add(p['id'])
                 n += 1
-    return {'ok': True, 'wallpaper': c.notes,
-            'message': (f"{g['name']} paused: its {plural(n, 'picture')} stay here, out of rotation." if on
-                        else f"{g['name']} is back in rotation.")}
+            elif p['paused']:
+                if p['hand'] or paused_groups(c.data, p['groups'], but=g['name']):
+                    kept += 1
+                    continue
+                c.moved[p['id']] = move_pic(c.lib, c.data, p, p['look'], False, c.seen)
+                c.touched.add(p['id'])
+                n += 1
+        g['paused'] = on
+    if on:
+        msg = (tr('%1 paused: its %2 picture stay here, out of rotation.', g['name'], n) if n == 1
+               else tr('%1 paused: its %2 pictures stay here, out of rotation.', g['name'], n))
+    else:
+        msg = tr('%1 is back in rotation.', g['name'])
+        if kept:
+            msg += ' ' + (tr('%1 pictures stay paused: you paused them yourself, or another of their groups is paused.', kept)
+                          if kept != 1 else tr('%1 picture stays paused: you paused it yourself, or another of its groups is paused.', kept))
+    return {'ok': True, 'wallpaper': c.notes, 'message': msg}
 
 
 def cmd_use(mode, pid, make_fit=False):
@@ -861,28 +1171,28 @@ def cmd_use(mode, pid, make_fit=False):
         m = c.dms['mode'] if mode == 'now' else mode
         if m not in ('dark', 'light'):
             raise Fail('Mode must be now, dark or light.')
-        if c.dms['perMode'] and not dms_path(c.lib, pic, m):
-            need = 'resume' if pic['paused'] else 'both'
+        fits = pic['look'] in (m, 'any') or not c.dms['perMode']
+        if (c.dms['perMode'] and not dms_path(c.lib, pic, m)) or pic['paused']:
+            # needs "both": this mode doesn't show its look (the window offers to add it
+            # to this mode, or to switch to its own mode); "resume": only paused; "link":
+            # a Both picture whose link in this mode was deleted (or clashes)
             if not make_fit:
-                return {'ok': False, 'needs': need, 'mode': m}
-            look = pic['look'] if pic['look'] in (m, 'any') else 'any'
+                need = 'both' if not fits else 'resume' if pic['paused'] else 'link'
+                return {'ok': False, 'needs': need, 'paused': pic['paused'], 'look': pic['look'], 'mode': m}
+            look = pic['look'] if fits else 'any'
+            mark_hand(c.data, pic, False)
             new = move_pic(c.lib, c.data, pic, look, False, c.seen)
-            c.lib = scan(c.base)
-            pic = c.lib['byid'][new]
-        elif pic['paused']:
-            if not make_fit:
-                return {'ok': False, 'needs': 'resume', 'mode': m}
-            new = move_pic(c.lib, c.data, pic, pic['look'], False, c.seen)
             c.lib = scan(c.base)
             pic = c.lib['byid'][new]
         path = dms_path(c.lib, pic, m) or pic['path']
         when = set_wallpaper(c.dms, m, path)
-    word = 'dark' if m == 'dark' else 'light'
+    dark = m == 'dark'
     if when == 'later':
         return {'ok': True, 'when': 'later', 'mode': m,
-                'message': f'It shows next time you switch to {word} mode.'}
+                'message': tr('It shows next time you switch to dark mode.') if dark else tr('It shows next time you switch to light mode.')}
     return {'ok': True, 'when': 'now', 'mode': m,
-            'message': 'Wallpaper changed.' if mode == 'now' or not c.dms['perMode'] else f'Wallpaper for {word} mode changed.'}
+            'message': tr('Wallpaper changed.') if mode == 'now' or not c.dms['perMode']
+            else tr('Wallpaper for dark mode changed.') if dark else tr('Wallpaper for light mode changed.')}
 
 
 def cmd_trash(ids):
@@ -894,22 +1204,34 @@ def cmd_trash(ids):
             if r.returncode != 0:
                 if links:
                     link_any(c.base, p['name'], c.seen)
-                raise Fail(f"Couldn't move {p['name']} to the Trash" +
-                           (f": {r.stderr.strip()}" if r.stderr.strip() else '.'))
+                msg = (tr("Couldn't move %1 to the Trash: %2", p['name'], r.stderr.strip()) if r.stderr.strip()
+                       else tr("Couldn't move %1 to the Trash.", p['name']))
+                if not undo:
+                    raise Fail(msg)
+                # Some are in the Trash already: keep their Undo
+                return {'ok': False, 'undo': undo, 'wallpaper': c.notes, 'message': msg}
             undo.append({'id': p['id'], 'path': p['path'], 'name': p['name'], 'look': p['look'],
-                         'paused': p['paused'], 'group': p['group'], 'links': links, 'time': int(time.time())})
+                         'paused': p['paused'], 'group': p['group'], 'groups': p['groups'], 'hand': p['hand'],
+                         'links': links, 'time': int(time.time())})
             c.touched.add(p['id'])
+            # Undo carries its groups; a new picture of this name starts in none (groups go by name)
+            if not any(q['name'] == p['name'] and q['id'] not in c.touched for q in c.lib['pics']):
+                c.data['pictures'].pop(p['name'], None)
     return {'ok': True, 'undo': undo, 'wallpaper': c.notes,
-            'message': f"{plural(len(undo), 'picture')} moved to the Trash."}
+            'message': tr('%1 picture moved to the Trash.', 1) if len(undo) == 1 else tr('%1 pictures moved to the Trash.', len(undo))}
 
 
-def trash_dirs():
-    return [os.path.join(DATA_HOME, 'Trash')]
-
-
-def find_in_trash(path, since):
+def find_in_trash(path):
+    """The newest copy of path in a Trash: the home one, or the one on the picture's own
+    drive (gio uses that when Wallpapers is on another drive; its Path= is then relative)."""
+    real = os.path.join(os.path.realpath(os.path.dirname(path)), os.path.basename(path))
+    top = os.path.dirname(real)
+    while top != '/' and not os.path.ismount(top):
+        top = os.path.dirname(top)
+    uid = os.getuid()
     best = None
-    for t in trash_dirs():
+    for t, root in ((os.path.join(DATA_HOME, 'Trash'), '/'), (os.path.join(top, '.Trash', str(uid)), top),
+                    (os.path.join(top, '.Trash-%d' % uid), top)):
         info = os.path.join(t, 'info')
         try:
             names = os.listdir(info)
@@ -925,7 +1247,7 @@ def find_in_trash(path, since):
                 continue
             m = re.search(r'^Path=(.*)$', txt, re.M)
             d = re.search(r'^DeletionDate=(.*)$', txt, re.M)
-            if not m or urllib.parse.unquote(m.group(1)) != path:
+            if not m or os.path.join(root, urllib.parse.unquote(m.group(1))) not in (path, real):
                 continue
             when = d.group(1) if d else ''
             if best is None or when > best[0]:
@@ -937,7 +1259,7 @@ def cmd_restore(items):
     back, lost = [], []
     with Change(need_dms=False) as c:
         for e in items:
-            found = find_in_trash(e['path'], e.get('time', 0))
+            found = find_in_trash(e['path'])
             if not found or not os.path.lexists(found[1]):
                 lost.append(e['name'])
                 continue
@@ -956,15 +1278,20 @@ def cmd_restore(items):
             if live_any:
                 for m in e.get('links') or ['dark', 'light']:
                     p = os.path.join(c.base, FOLDER[m], name)
-                    if not os.path.lexists(p):
-                        os.symlink('../Any/' + name, p)
+                    if not os.path.lexists(p) or bridge_at(p):
+                        put_link('../Any/' + name, p)
                 c.seen.add(name)
             if name != e['name']:
                 rename_group(c.data, e['name'], name)
+            gs = e.get('groups') if isinstance(e.get('groups'), list) else [e['group']] if e.get('group') else []
+            if gs and name not in c.data['pictures']:
+                # its groups come back with it (also when the entry went in the meantime)
+                set_groups(c.data, name, gs, os.path.join(d, name), hand=bool(e.get('hand')))
             back.append(name)
-    msg = f"{plural(len(back), 'picture')} back." if back else ''
+    msg = (tr('%1 picture back.', 1) if len(back) == 1 else tr('%1 pictures back.', len(back))) if back else ''
     if lost:
-        msg += (' ' if msg else '') + f"Not in the Trash any more: {', '.join(lost[:3])}" + ('...' if len(lost) > 3 else '.')
+        msg += (' ' if msg else '') + (tr('Not in the Trash any more: %1...', ', '.join(lost[:3])) if len(lost) > 3
+                                       else tr('Not in the Trash any more: %1.', ', '.join(lost[:3])))
     return {'ok': not lost, 'message': msg}
 
 
@@ -975,14 +1302,14 @@ def cmd_cleanup():
             if os.path.islink(b['path']) and not os.path.exists(b['path']):
                 os.unlink(b['path'])
                 n += 1
-    return {'ok': True, 'message': f"{plural(n, 'broken link')} removed." if n else 'Nothing to clean up.'}
+    return {'ok': True, 'message': (tr('%1 broken link removed.', n) if n == 1 else tr('%1 broken links removed.', n)) if n else tr('Nothing to clean up.')}
 
 
 def cmd_flatten(sid):
     with Change(need_dms=False) as c:
         sub = next((s for s in c.lib['subdirs'] if s['id'] == sid), None)
         if not sub:
-            raise Fail("That folder isn't there any more.")
+            raise Fail(tr("That folder isn't there any more."))
         n = 0
         for root, dirs, files in os.walk(sub['path']):
             dirs[:] = [x for x in dirs if not x.startswith('.')]
@@ -997,7 +1324,7 @@ def cmd_flatten(sid):
                 os.rmdir(root)     # only empty folders; anything else stays
             except OSError:
                 pass
-    return {'ok': True, 'message': f"{plural(n, 'picture')} moved up, so they show now."}
+    return {'ok': True, 'message': tr('%1 picture moved up, so they show now.', n) if n == 1 else tr('%1 pictures moved up, so they show now.', n)}
 
 
 def cmd_fix_current():
@@ -1009,15 +1336,15 @@ def cmd_fix_current():
                 c.touched.add('?missing')
     fixed = [n for n in c.notes if 'path' in n]
     if not fixed:
-        return {'ok': False, 'message': (c.notes[0]['error'] if c.notes else 'There are no wallpapers to switch to. Add some first.')}
-    return {'ok': True, 'wallpaper': c.notes, 'message': 'Wallpaper fixed.'}
+        return {'ok': False, 'message': (c.notes[0]['error'] if c.notes else tr('There are no wallpapers to switch to. Add some first.'))}
+    return {'ok': True, 'wallpaper': c.notes, 'message': tr('Wallpaper fixed.')}
 
 
 def cmd_fix_folders():
     base = base_dir()
     for look in LOOKS:
         os.makedirs(folder(base, look), exist_ok=True)
-    return {'ok': True, 'message': 'Folders made.'}
+    return {'ok': True, 'message': tr('Folders made.')}
 
 
 # ---------------------------------------------------------------- previews (thumbnails, looks)
@@ -1211,12 +1538,10 @@ def incoming_kind(name):
     return '', ''
 
 
-NOT_PICTURE = {'pdf': 'PDF files can’t be wallpapers.', 'zip': 'Unzip it first, then add the pictures.',
-               'psd': 'Photoshop files can’t be wallpapers. Export a PNG or JPEG first.',
-               'raw': 'Camera RAW files can’t be wallpapers. Export a JPEG first.',
-               'cr2': 'Camera RAW files can’t be wallpapers. Export a JPEG first.',
-               'nef': 'Camera RAW files can’t be wallpapers. Export a JPEG first.',
-               'dng': 'Camera RAW files can’t be wallpapers. Export a JPEG first.'}
+RAW = tr('Camera RAW files can’t be wallpapers. Export a JPEG first.')
+NOT_PICTURE = {'pdf': tr('PDF files can’t be wallpapers.'), 'zip': tr('Unzip it first, then add the pictures.'),
+               'psd': tr('Photoshop files can’t be wallpapers. Export a PNG or JPEG first.'),
+               'raw': RAW, 'cr2': RAW, 'nef': RAW, 'dng': RAW}
 
 
 def expand(paths):
@@ -1272,19 +1597,19 @@ def cmd_analyze(paths):
         try:
             st = os.stat(src)
         except OSError:
-            item['reason'] = 'It isn’t there any more.'
+            item['reason'] = tr('It isn’t there any more.')
             out(item)
             continue
         if not kind:
-            item['reason'] = NOT_PICTURE.get(ext_of(name), 'Not a picture.')
+            item['reason'] = NOT_PICTURE.get(ext_of(name)) or tr('Not a picture.')
             out(item)
             continue
         if not os.access(src, os.R_OK):
-            item['reason'] = 'You don’t have permission to read it.'
+            item['reason'] = tr('You don’t have permission to read it.')
             out(item)
             continue
         if st.st_size == 0:
-            item['reason'] = 'The file is empty.'
+            item['reason'] = tr('The file is empty.')
             out(item)
             continue
         item.update(kind=kind, size=st.st_size, name=target_name(src, 'jpg' if conv == 'convert' else conv))
@@ -1293,7 +1618,7 @@ def cmd_analyze(paths):
         real = os.path.realpath(src)
         if real.startswith(breal) and os.path.dirname(real) + os.sep != breal:
             here = find_pic(lib, src) or find_pic(lib, real)
-            item['reason'] = 'Already in your wallpapers.'
+            item['reason'] = tr('Already in your wallpapers.')
             item['dup'] = here['id'] if here else ''
             out(item)
             continue
@@ -1303,14 +1628,14 @@ def cmd_analyze(paths):
                 dup = p
                 break
         if dup:
-            item['reason'] = f"Already in your wallpapers as {dup['name']}."
+            item['reason'] = tr('Already in your wallpapers as %1.', dup['name'])
             item['dup'] = dup['id']
             out(item)
             continue
         key = (st.st_size, quick_hash(real))
         twin = next((o for o in seen_batch.get(key, []) if full_hash(o) == full_hash(real)), None)
         if twin:
-            item['reason'] = f"The same picture as {os.path.basename(twin)}, above."
+            item['reason'] = tr('The same picture as %1, above.', os.path.basename(twin))
             out(item)
             continue
         seen_batch.setdefault(key, []).append(real)
@@ -1330,7 +1655,7 @@ def cmd_analyze(paths):
                     if 'w' in r:
                         it.update(w=r['w'], h=r['h'], big=r['w'] * r['h'] > BIG_PIXELS)
                 elif r['error'] == 'too-big':
-                    it['reason'] = f"Too big ({r['w']} × {r['h']}). Shrink it below 16K first."
+                    it['reason'] = tr('Too big (%1 × %2). Shrink it below 16K first.', r['w'], r['h'])
                 elif it['kind'] == 'image' and ext_of(it['src']) in IMAGE_EXT:
                     # Pillow and GdkPixbuf can't read it, but Qt (what DMS uses) may: add it,
                     # with no thumbnail and no guess; the window shows the file itself
@@ -1338,8 +1663,8 @@ def cmd_analyze(paths):
                 elif it['kind'] == 'video':
                     it.update(ok=True, thumb='', guess='')
                 else:
-                    it['reason'] = ('This iPhone photo (HEIC) can’t be read here. Save it as JPEG first.'
-                                    if ext_of(it['src']) in ('heic', 'hif') else 'It can’t be read. Is it damaged?')
+                    it['reason'] = (tr('This iPhone photo (HEIC) can’t be read here. Save it as JPEG first.')
+                                    if ext_of(it['src']) in ('heic', 'hif') else tr('It can’t be read. Is it damaged?'))
                 out(it)
     out({'done': True})
 
@@ -1388,10 +1713,10 @@ def cmd_add(req, builtin=False):
         for it in items:
             src, look = it.get('src', ''), it.get('look', '')
             if look not in LOOKS:
-                failed.append({'src': src, 'reason': 'Pick Dark, Light or Both first.'})
+                failed.append({'src': src, 'reason': tr('Pick Dark, Light or Both first.')})
                 continue
             if not os.path.isfile(src):
-                failed.append({'src': src, 'reason': 'It isn’t there any more.'})
+                failed.append({'src': src, 'reason': tr('It isn’t there any more.')})
                 continue
             grp = group(it['group'].strip()) if (it.get('group') or '').strip() else g
             paused = bool(grp and grp['paused'])
@@ -1416,30 +1741,34 @@ def cmd_add(req, builtin=False):
                 os.rename(part, os.path.join(dest, name))
             except OSError as e:
                 try:
-                    os.unlink(part)
+                    if loose and conv != 'convert' and os.path.exists(part):
+                        os.rename(part, src)   # it was moved here: put the only copy back
+                    else:
+                        os.unlink(part)
                 except OSError:
                     pass
                 if e.errno == errno.ENOSPC:
-                    failed.append({'src': src, 'reason': 'The disk is full.'})
+                    failed.append({'src': src, 'reason': tr('The disk is full.')})
                     break
-                failed.append({'src': src, 'reason': e.strerror or 'It couldn’t be copied.'})
+                failed.append({'src': src, 'reason': e.strerror or tr('It couldn’t be copied.')})
                 continue
             except Exception:   # noqa: BLE001 - a decoder failed on convert
                 try:
                     os.unlink(part)
                 except OSError:
                     pass
-                failed.append({'src': src, 'reason': 'It can’t be read. Is it damaged?'})
+                failed.append({'src': src, 'reason': tr('It can’t be read. Is it damaged?')})
                 continue
             if look == 'any' and not paused:
                 link_any(c.base, name, c.seen)
             if grp:
-                set_group(c.data, name, grp['name'], os.path.join(dest, name))
+                set_groups(c.data, name, [grp['name']], os.path.join(dest, name))
             added.append({'src': src, 'id': rel_id(look, paused, name), 'name': name,
                           'renamed': name != os.path.basename(src)})
-    msg = f"{plural(len(added), 'picture')} added." if added else 'Nothing was added.'
+    msg = (tr('%1 picture added.', 1) if len(added) == 1 else tr('%1 pictures added.', len(added))) if added else tr('Nothing was added.')
     if failed:
-        msg += f" {plural(len(failed), 'picture')} couldn’t be added: {failed[0]['reason']}"
+        msg += ' ' + (tr('%1 picture couldn’t be added: %2', 1, failed[0]['reason']) if len(failed) == 1
+                      else tr('%1 pictures couldn’t be added: %2', len(failed), failed[0]['reason']))
     return {'ok': not failed, 'added': added, 'failed': failed, 'message': msg}
 
 
@@ -1454,21 +1783,20 @@ def cmd_add_builtin():
         except OSError:
             pass
     if not items:
-        raise Fail("Oni Blue's own wallpapers aren't on this computer.")
+        raise Fail(tr("Oni Blue's own wallpapers aren't on this computer."))
     # Skip the ones already here (same content)
-    lib = scan(base_dir())
-    have = {(p['size'], full_hash(p['real'])) for p in lib['pics']}
-    items = [i for i in items if (os.path.getsize(i['src']), full_hash(i['src'])) not in have]
+    for i in items:
+        i['size'] = os.path.getsize(i['src'])
+    sizes = {i['size'] for i in items}
+    # Hash only pictures of the same size: a big library is read in full otherwise
+    have = {(p['size'], full_hash(p['real'])) for p in scan(base_dir())['pics'] if p['size'] in sizes}
+    items = [i for i in items if (i['size'], full_hash(i['src'])) not in have]
     if not items:
-        return {'ok': True, 'message': "Oni Blue's own wallpapers are all here already."}
+        return {'ok': True, 'message': tr("Oni Blue's own wallpapers are all here already.")}
     return cmd_add({'items': items, 'group': 'Oni Blue'})
 
 
 # ---------------------------------------------------------------- reading
-def plural(n, word):
-    return f'{n} {word}' + ('' if n == 1 else 's')
-
-
 def cmd_list():
     base = base_dir()
     lib = scan(base)
@@ -1487,54 +1815,57 @@ def cmd_list():
         i = info.get(k, {})
         pics.append({'id': p['id'], 'name': p['name'], 'look': p['look'], 'paused': p['paused'],
                      'kind': p['kind'], 'size': p['size'], 'mtime': p['mtime'] // 1_000_000_000,
-                     'path': p['path'], 'link': p['link'], 'group': p['group'],
+                     'path': p['path'], 'link': p['link'], 'group': p['group'], 'groups': p['groups'],
+                     'hand': p['hand'],
                      'shows': p['shows'], 'clash': p['clash'], 'missing': p['missing'],
                      'thumb': t if os.path.exists(t) else '', 'w': i.get('w', 0), 'h': i.get('h', 0),
                      'thumbError': i.get('error', ''),
                      'current': {m: cur[m] == p['id'] for m in ('dark', 'light')}})
     groups = []
     for g in data['groups']:
-        cnt = sum(1 for p in lib['pics'] if p['group'].casefold() == g['name'].casefold())
+        cnt = sum(1 for p in lib['pics'] if in_group(p, g))
         groups.append({'name': g['name'], 'paused': g['paused'], 'count': cnt})
     problems = []
     if lib['exists'] and not os.access(base, os.W_OK):
-        problems.append({'kind': 'readonly', 'text': "The Wallpapers folder is read-only, so nothing here can change."})
+        problems.append({'kind': 'readonly', 'text': tr("The Wallpapers folder is read-only, so nothing here can change.")})
     for f in lib['unreadable']:
-        problems.append({'kind': 'unreadable', 'text': f"The {f} folder can't be read."})
+        problems.append({'kind': 'unreadable', 'text': tr("The %1 folder can't be read.", f)})
     if lib['broken']:
         problems.append({'kind': 'broken', 'count': len(lib['broken']),
-                         'text': (f"{plural(len(lib['broken']), 'link')} in the folders point to pictures that are gone." if len(lib['broken']) > 1
-                                  else "A link in the folders points to a picture that's gone.")})
+                         'text': (tr('%1 links in the folders point to pictures that are gone.', len(lib['broken'])) if len(lib['broken']) > 1
+                                  else tr("A link in the folders points to a picture that's gone."))})
     if lib['subdirs'] and not dms['recursive']:
         for s in [s for s in lib['subdirs'] if not s['paused']]:
             problems.append({'kind': 'subdir', 'id': s['id'], 'count': s['count'],
-                             'text': f"{plural(s['count'], 'picture')} in the folder {s['id']} never " + ('shows' if s['count'] == 1 else 'show')
-                                     + ": DMS reads only the top of each folder."})
+                             'text': (tr('%1 picture in the folder %2 never shows: DMS reads only the top of each folder.', s['count'], s['id']) if s['count'] == 1
+                                      else tr('%1 pictures in the folder %2 never show: DMS reads only the top of each folder.', s['count'], s['id']))})
     for p in lib['pics']:
         if p['clash']:
             problems.append({'kind': 'clash', 'id': p['id'],
-                             'text': f"{p['name']} (Both) doesn't show in {p['clash']} mode: another picture there has the same name."})
+                             'text': (tr("%1 (Both) doesn't show in dark mode: another picture there has the same name.", p['name']) if p['clash'] == 'dark'
+                                      else tr("%1 (Both) doesn't show in light mode: another picture there has the same name.", p['name']))})
     if lib['loose']:
         problems.append({'kind': 'loose', 'count': len(lib['loose']), 'paths': lib['loose'][:MAX_FOLDER_FILES],
-                         'text': (f"{plural(len(lib['loose']), 'picture')} sit loose in the Wallpapers folder, so they never show. Sort them into a look."
-                                  if len(lib['loose']) > 1 else "A picture sits loose in the Wallpapers folder, so it never shows. Sort it into a look.")})
+                         'text': (tr('%1 pictures sit loose in the Wallpapers folder, so they never show. Sort them into a look.', len(lib['loose']))
+                                  if len(lib['loose']) > 1 else tr('A picture sits loose in the Wallpapers folder, so it never shows. Sort it into a look.'))})
     if lib['others']:
         problems.append({'kind': 'others', 'count': len(lib['others']),
-                         'text': (f"{plural(len(lib['others']), 'file')} in the folders aren't pictures. They're never used."
-                                  if len(lib['others']) > 1 else "A file in the folders isn't a picture. It's never used.")})
+                         'text': (tr("%1 files in the folders aren't pictures. They're never used.", len(lib['others']))
+                                  if len(lib['others']) > 1 else tr("A file in the folders isn't a picture. It's never used."))})
     for m in ('dark', 'light'):
         if dms[m] and dms[m].startswith(base + '/') and not os.path.exists(dms[m]):
             problems.append({'kind': 'current-missing', 'mode': m,
-                             'text': f"The {m} mode wallpaper was moved or deleted outside this app."})
+                             'text': tr('The dark mode wallpaper was moved or deleted outside this app.') if m == 'dark'
+                             else tr('The light mode wallpaper was moved or deleted outside this app.')})
     cyc, now = dms.get('cyclingFolder', ''), dms['now']
     if (cyc and now.startswith(cyc + '/') and dms['cycling']
             and cyc != os.path.join(base, FOLDER[dms['mode']])
             and (cyc == base or cyc.startswith(base + '/') or base.startswith(cyc + '/'))):
         rel = 'Wallpapers' + cyc[len(base):] if cyc.startswith(base) else cyc.replace(HOME + '/', '~/', 1)
         problems.append({'kind': 'dms-folder', 'folder': cyc,
-                         'text': f"DMS takes turns through {rel} (its cycling folder), not the {FOLDER[dms['mode']]} folder, so the looks here don't decide what shows. Change it in DMS Settings → Wallpaper."})
+                         'text': tr("DMS takes turns through %1 (its cycling folder), not the %2 folder, so the looks here don't decide what shows. Change it in DMS Settings → Wallpaper.", rel, FOLDER[dms['mode']])})
     if not gok:
-        problems.append({'kind': 'groups', 'text': "The groups file can't be read. Your next change starts a new one and keeps the old one as .groups.json.bad."})
+        problems.append({'kind': 'groups', 'text': tr("The groups file can't be read. Your next change starts a new one and keeps the old one as .groups.json.bad.")})
     wish = read_json(NEXT, {}) or {}
     pending = {}
     if isinstance(wish, dict):
@@ -1573,7 +1904,7 @@ def cmd_apply_pending():
         if isinstance(before, str) and before and dms['now'] != before:
             pass   # another one was picked in DMS since: DMS's choice wins, never fight it
         elif path == NEXT_PICK:
-            if dms['now'] and not os.path.exists(dms['now']):
+            if missing(dms['now']):
                 ask = ('wallpaper', 'next')     # DMS picks from that mode's folder
         elif isinstance(path, str) and os.path.exists(path) and dms['now'] != path:
             ask = ('wallpaper', 'set', path)
@@ -1590,7 +1921,50 @@ def cmd_apply_pending():
             except OSError:
                 pass
         applied = bool(ask) and dms_ipc(*ask)[0]
+    if os.path.exists(BRIDGES):
+        clean_bridges_later()   # the bridge DMS just left (it switches a moment later)
     return {'ok': True, 'applied': applied}
+
+
+def cmd_mode(mode):
+    """Switch the desktop to dark or light mode: DMS's own IPC (`dms ipc call theme light`,
+    what its Control Center tile does), never its files. Then a picture chosen for that
+    mode (wallpaper-next.json) is used, as oni-wallpaper-next.path would."""
+    if mode not in ('dark', 'light'):
+        raise Fail('Mode must be dark or light.')
+    ok, cur = dms_ipc('theme', 'getMode')
+    if not ok or cur not in ('dark', 'light'):
+        raise Fail(tr("DMS isn't running, so the mode can't be switched from here."))
+    was = cur
+    if cur != mode:
+        ok, ans = dms_ipc('theme', mode)
+        if not ok or ans != mode:
+            raise Fail(tr("DMS didn't switch the mode: %1", ans) if ans and not ok else tr("DMS didn't switch the mode."))
+        # DMS switches after its screen transition (about 0.1 s): wait for it
+        for _ in range(50):
+            time.sleep(0.1)
+            ok, cur = dms_ipc('theme', 'getMode')
+            if ok and cur == mode:
+                break
+        else:
+            raise Fail(tr('DMS took the switch, but dark mode is still on. Try again in a moment.') if cur == 'dark'
+                       else tr('DMS took the switch, but light mode is still on. Try again in a moment.') if cur == 'light'
+                       else tr('DMS took the switch, but %1 mode is still on. Try again in a moment.', cur) if cur
+                       else tr('DMS took the switch, but the old mode is still on. Try again in a moment.'))
+    applied = cmd_apply_pending().get('applied')
+    MSG = {('dark', True, True): tr('Dark mode is on already, with the picture you picked.'),
+           ('dark', True, False): tr('Dark mode is on already.'),
+           ('dark', False, True): tr('Dark mode is on, with the picture you picked.'),
+           ('dark', False, False): tr('Dark mode is on.'),
+           ('light', True, True): tr('Light mode is on already, with the picture you picked.'),
+           ('light', True, False): tr('Light mode is on already.'),
+           ('light', False, True): tr('Light mode is on, with the picture you picked.'),
+           ('light', False, False): tr('Light mode is on.')}
+    msg = MSG[(mode, was == mode, bool(applied))]
+    s = read_json(SESSION, {}) or {}
+    if was != mode and s.get('themeModeAutoEnabled'):
+        msg += ' ' + tr('DMS still switches by itself at the times in DMS Settings.')
+    return {'ok': True, 'mode': mode, 'changed': was != mode, 'applied': bool(applied), 'message': msg}
 
 
 def cmd_pick(want_folder):
@@ -1612,7 +1986,7 @@ def cmd_pick(want_folder):
         loop.quit()
     bus.signal_subscribe('org.freedesktop.portal.Desktop', 'org.freedesktop.portal.Request', 'Response',
                          handle, None, Gio.DBusSignalFlags.NONE, done)
-    filters = [('Pictures', [(1, 'image/*')]), ('Pictures and videos', [(1, 'image/*'), (1, 'video/*')])]
+    filters = [(tr('Pictures'), [(1, 'image/*')]), (tr('Pictures and videos'), [(1, 'image/*'), (1, 'video/*')])]
     opts = {'handle_token': GLib.Variant('s', token),
             'modal': GLib.Variant('b', True),
             'multiple': GLib.Variant('b', not want_folder),
@@ -1620,14 +1994,14 @@ def cmd_pick(want_folder):
             'current_folder': GLib.Variant('ay', (pictures_dir() + '\0').encode())}
     if not want_folder:
         opts['filters'] = GLib.Variant('a(sa(us))', filters)
-    title = 'Choose a folder of wallpapers' if want_folder else 'Choose wallpapers to add'
+    title = tr('Choose a folder of wallpapers') if want_folder else tr('Choose wallpapers to add')
     try:
         bus.call_sync('org.freedesktop.portal.Desktop', '/org/freedesktop/portal/desktop',
                       'org.freedesktop.portal.FileChooser', 'OpenFile',
                       GLib.Variant('(ssa{sv})', ('', title, opts)), GLib.VariantType('(o)'),
                       Gio.DBusCallFlags.NONE, -1, None)
     except GLib.Error as e:
-        raise Fail("The file dialog didn't open. Drag pictures from Files onto this window instead.") from e
+        raise Fail(tr("The file dialog didn't open. Drag pictures from Files onto this window instead.")) from e
     loop.run()
     paths = [urllib.parse.unquote(u[7:]) for u in res['uris'] if u.startswith('file://')]
     return {'ok': True, 'paths': paths, 'cancelled': res['code'] != 0}
@@ -1706,10 +2080,11 @@ def main(argv):
     except Fail as e:
         r = {'ok': False, 'message': str(e)}
     except PermissionError as e:
-        r = {'ok': False, 'message': f"No permission to change {e.filename or 'a file'}."}
+        r = {'ok': False, 'message': tr('No permission to change %1.', e.filename) if e.filename else tr('No permission to change a file.')}
     except OSError as e:
-        r = {'ok': False, 'message': ('The disk is full.' if e.errno == errno.ENOSPC
-                                      else f"Something went wrong: {e.strerror or e}" + (f' ({e.filename})' if e.filename else ''))}
+        r = {'ok': False, 'message': (tr('The disk is full.') if e.errno == errno.ENOSPC
+                                      else tr('Something went wrong: %1 (%2)', e.strerror or e, e.filename) if e.filename
+                                      else tr('Something went wrong: %1', e.strerror or e))}
     if r is not None:
         out(r)
 
@@ -1742,6 +2117,8 @@ COMMANDS = {
     'pause': lambda a: cmd_pause(need(a, 1, 'pause ID...'), True),
     'resume': lambda a: cmd_pause(need(a, 1, 'resume ID...'), False),
     'group-set': lambda a: cmd_group_set(need(a, 2, 'group-set NAME ID...')[0], a[1:]),
+    'group-add': lambda a: cmd_group_add(need(a, 2, 'group-add NAME ID...')[0], a[1:]),
+    'group-remove': lambda a: cmd_group_remove(need(a, 2, 'group-remove NAME ID...')[0], a[1:]),
     'group-new': lambda a: cmd_group_new(need(a, 1, 'group-new NAME')[0]),
     'group-rename': lambda a: cmd_group_rename(*need(a, 2, 'group-rename OLD NEW')[:2]),
     'group-delete': lambda a: cmd_group_delete(need(a, 1, 'group-delete NAME')[0]),
@@ -1755,6 +2132,8 @@ COMMANDS = {
     'fix-current': lambda a: cmd_fix_current(),
     'show': lambda a: cmd_show(a[0] if a else ''),
     'apply-pending': lambda a: cmd_apply_pending(),
+    'clean-bridges': lambda a: cmd_clean_bridges('--wait' in a),
+    'mode': lambda a: cmd_mode(need(a, 1, 'mode dark|light')[0]),
 }
 
 if __name__ == '__main__':

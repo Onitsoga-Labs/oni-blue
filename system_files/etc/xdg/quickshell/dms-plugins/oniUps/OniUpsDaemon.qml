@@ -14,6 +14,10 @@ import qs.Modules.Plugins
 PluginComponent {
     id: root
 
+    function t(s) {
+        return I18n.trFor("oniUps", s);
+    }
+
     // ── Settings (DMS Settings → Plugins → Battery backup) ──
     readonly property string device: {
         const d = String(pluginData.device || "").trim();
@@ -87,17 +91,17 @@ PluginComponent {
     function handle(out, code) {
         const map = code === 0 ? parse(out) : {};
         if (code !== 0 || !map["ups.status"]) {
-            const t = out.replace(/\s+/g, " ").trim();
+            const msg = out.replace(/\s+/g, " ").trim();
             // Not set up (yet): NUT isn't running or has no UPS by that name.
-            const notSetUp = code === 127 || /Connection (refused|failure)|Unknown UPS|No such host/i.test(t);
+            const notSetUp = code === 127 || /Connection (refused|failure)|Unknown UPS|No such host/i.test(msg);
             if (notSetUp && !root.seen) {
                 root.status = "none";
                 root.message = "";
             } else {
                 root.status = "lost";
-                root.message = code === 127 ? "upsc is missing. Install nut-client." : "No signal from the battery backup. Check its USB cable.";
-                if (t)
-                    console.info("oniUps: upsc", root.device, "exit", code, ":", t);
+                root.message = code === 127 ? t("upsc is missing. Install nut-client.") : t("No signal from the battery backup. Check its USB cable.");
+                if (msg)
+                    console.info("oniUps: upsc", root.device, "exit", code, ":", msg);
             }
             root.publish();
             return;
@@ -143,13 +147,13 @@ PluginComponent {
                 outageNotified = true;
                 stateSet("outageNotified", true);
                 if (notifyPowerOut && !isLow)
-                    notify("Power is out", "Your battery backup is running this computer" + (runtime > 0 ? ", with about " + formatDuration(runtime) + " left." : ".") + " Save your work when you can.", "normal", "battery-level-50-symbolic");
+                    notify(t("Power is out"), runtime > 0 ? t("Your battery backup is running this computer, with about %1 left. Save your work when you can.").arg(formatDuration(runtime)) : t("Your battery backup is running this computer. Save your work when you can."), "normal", "battery-level-50-symbolic");
             }
             if (isLow && !lowNotified) {
                 lowNotified = true;
                 stateSet("lowNotified", true);
                 if (notifyLow)
-                    notify("Battery backup is low", (charge >= 0 ? charge + "% left" : "Almost empty") + (runtime > 0 ? ", about " + formatDuration(runtime) + "." : ".") + " Save your work now.", "critical", "battery-level-10-symbolic");
+                    notify(t("Battery backup is low"), (charge >= 0 ? t("%1% left.").arg(charge) : t("Almost empty.")) + (runtime > 0 ? " " + t("About %1 to go.").arg(formatDuration(runtime)) : "") + " " + t("Save your work now."), "critical", "battery-level-10-symbolic");
             }
             return;
         }
@@ -162,7 +166,7 @@ PluginComponent {
             };
             stateSet("lastOutage", lastOutage);
             if (seenThisOutage && notifyPowerBack && outageNotifyId > 0)   // only if we said the power went out
-                notify("Power is back", "The power was out for " + formatDuration(Math.round((now - outageStart) / 1000)) + ". Your battery backup is charging again.", "low", "ac-adapter-symbolic", true);
+                notify(t("Power is back"), t("The power was out for %1. Your battery backup is charging again.").arg(formatDuration(Math.round((now - outageStart) / 1000))), "low", "ac-adapter-symbolic", true);
         }
         outageStart = 0;
         outageNotified = false;
@@ -184,7 +188,7 @@ PluginComponent {
     // One notification per power cut: "low" and "power is back" replace
     // "power is out" in place, so the list doesn't fill up.
     function notify(title, body, urgency, icon, last) {
-        const cmd = ["notify-send", "--print-id", "--app-name=Battery backup", "--icon=" + icon, "--urgency=" + urgency];
+        const cmd = ["notify-send", "--print-id", "--app-name=" + t("Battery backup"), "--icon=" + icon, "--urgency=" + urgency];
         if (outageNotifyId > 0)
             cmd.push("--replace-id=" + outageNotifyId);
         cmd.push(title, body);
@@ -222,14 +226,9 @@ PluginComponent {
         stateSet("history", h);
     }
 
+    // DMS's own words for hours and minutes
     function formatDuration(sec) {
-        if (sec < 60)
-            return "less than a minute";
-        const h = Math.floor(sec / 3600);
-        const m = Math.round((sec % 3600) / 60);
-        if (h > 0)
-            return h + " h" + (m > 0 ? " " + m + " min" : "");
-        return m + " min";
+        return sec < 60 ? t("less than a minute") : I18n.duration(Math.round(sec / 60) * 60);
     }
 
     // ── Share with the bar widget ──

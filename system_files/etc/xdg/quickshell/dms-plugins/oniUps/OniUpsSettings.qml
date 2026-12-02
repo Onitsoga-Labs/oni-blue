@@ -7,9 +7,16 @@ PluginSettings {
     id: root
     pluginId: "oniUps"
 
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
+
+    function t(s) {
+        return I18n.trFor("oniUps", s);
+    }
+
     StyledText {
         width: parent.width
-        text: "Shows your battery backup (UPS) in the bar and tells you when the power goes out. It stays hidden until one is set up. To set one up, plug it in and run oni-setup-ups in a terminal."
+        text: root.t("Shows your battery backup (UPS) in the bar and tells you when the power goes out. It stays hidden until one is set up. To set one up, plug it in and run oni-setup-ups in a terminal.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap
@@ -17,26 +24,26 @@ PluginSettings {
 
     ToggleSetting {
         settingKey: "notifyPowerOut"
-        label: "Tell me when the power goes out"
+        label: root.t("Tell me when the power goes out")
         defaultValue: true
     }
 
     ToggleSetting {
         settingKey: "notifyPowerBack"
-        label: "Tell me when the power comes back"
+        label: root.t("Tell me when the power comes back")
         defaultValue: true
     }
 
     ToggleSetting {
         settingKey: "notifyLow"
-        label: "Warn me when its battery runs low"
+        label: root.t("Warn me when its battery runs low")
         defaultValue: true
     }
 
     SliderSetting {
         settingKey: "lowCharge"
-        label: "Low battery at"
-        description: "The warning comes at this charge, or sooner if the battery backup says it's low."
+        label: root.t("Low battery at")
+        description: root.t("The warning comes at this charge, or sooner if the battery backup says it's low.")
         defaultValue: 30
         minimum: 5
         maximum: 90
@@ -45,15 +52,15 @@ PluginSettings {
 
     ToggleSetting {
         settingKey: "showChargeOnMains"
-        label: "Show the charge on wall power"
-        description: "Off: just a small plug icon until the power goes out."
+        label: root.t("Show the charge on wall power")
+        description: root.t("Off: just a small plug icon until the power goes out.")
         defaultValue: false
     }
 
     StringSetting {
         settingKey: "device"
-        label: "Battery backup name"
-        description: "Leave as it is unless your UPS is on another computer. Example: myups@192.168.1.10"
+        label: root.t("Battery backup name")
+        description: root.t("Leave as it is unless your UPS is on another computer. Example: myups@192.168.1.10")
         placeholder: "ups@localhost"
         defaultValue: "ups@localhost"
     }

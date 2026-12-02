@@ -9,6 +9,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.Common
 import qs.Services
 import "emoji.js" as Emoji
 
@@ -113,12 +114,12 @@ Item {
         const parsed = Emoji.parseTest(readFile(emojiFile));
         // Keywords are optional (cldr-emoji-annotation). English always, plus the
         // user's language when there is a file for it.
-        Emoji.addAnnotations(parsed, readFile(annotationDir + "en.xml"));
-        const locale = Qt.locale().name || "";
-        const lang = locale.split("_")[0];
-        if (lang && lang !== "en" && lang !== "C") {
-            if (!Emoji.addAnnotations(parsed, readFile(annotationDir + locale + ".xml")))
-                Emoji.addAnnotations(parsed, readFile(annotationDir + lang + ".xml"));
+        Emoji.addAnnotations(parsed, readFile(annotationDir + "en.xml"), false);
+        // DMS's language first, then the system's (I18n leaves out English)
+        const cands = I18n.localeCandidates().filter(c => c.indexOf("-") < 0 && c !== "C");
+        for (let i = 0; i < cands.length; i++) {
+            if (Emoji.addAnnotations(parsed, readFile(annotationDir + cands[i] + ".xml"), true))
+                break;
         }
         db = parsed;
         if (parsed.list.length === 0)
@@ -127,8 +128,13 @@ Item {
 
     // Launcher API
 
+    function t(s) {
+        return I18n.trFor("oniEmoji", s);
+    }
+
+    // Names come from emoji.js; their translations are keys in translations/*.json
     function getCategories() {
-        return Emoji.CATEGORIES;
+        return Emoji.CATEGORIES.map(c => Object.assign({}, c, { name: t(c.name) }));
     }
 
     function setCategory(categoryId) {
@@ -144,7 +150,7 @@ Item {
         });
         const typing = enterAction === "type";
         const primary = {
-            name: typing ? "Type" : "Copy",
+            name: typing ? t("Type") : t("Copy"),
             icon: typing ? "keyboard" : "content_copy",
             action: "execute"
         };
@@ -156,7 +162,7 @@ Item {
                 id: e.k,
                 name: e.n,
                 icon: "unicode:" + c,
-                comment: hits[i].mine ? "Recent" : Emoji.GROUP_LABEL[e.g],
+                comment: hits[i].mine ? t("Recent") : t(Emoji.GROUP_LABEL[e.g] || ""),
                 action: c,
                 emojiKey: e.k,
                 categories: ["Emoji"],
@@ -178,7 +184,7 @@ Item {
         category = ""; // DMS resets it on the next ":", but not for plain launcher searches
         Quickshell.execDetached(["dms", "cl", "copy", c]);
         if (mode === "copy") {
-            ToastService.showInfo("Copied " + c);
+            ToastService.showInfo(t("Copied %1").arg(c));
             return;
         }
         // Type it into the app that had focus, once the launcher has closed
@@ -191,16 +197,16 @@ Item {
             return [];
         const actions = [];
         if (enterAction === "type")
-            actions.push({ icon: "content_copy", text: "Copy only", closeLauncher: true, action: () => deliver(item, item.action, "copy") });
+            actions.push({ icon: "content_copy", text: t("Copy only"), closeLauncher: true, action: () => deliver(item, item.action, "copy") });
         else
-            actions.push({ icon: "keyboard", text: "Type it", closeLauncher: true, action: () => deliver(item, item.action, "type") });
+            actions.push({ icon: "keyboard", text: t("Type it"), closeLauncher: true, action: () => deliver(item, item.action, "type") });
         const e = db ? db.byKey[item.emojiKey] : null;
         if (e && e.t) {
-            for (let t = 0; t <= 5; t++) {
-                const c = Emoji.withTone(e, t);
+            for (let tone = 0; tone <= 5; tone++) {
+                const c = Emoji.withTone(e, tone);
                 if (c === item.action)
                     continue;
-                actions.push({ icon: "back_hand", text: c + "  " + Emoji.TONE_LABELS[t], closeLauncher: true, action: () => deliver(item, c, enterAction) });
+                actions.push({ icon: "back_hand", text: c + "  " + t(Emoji.TONE_LABELS[tone]), closeLauncher: true, action: () => deliver(item, c, enterAction) });
             }
         }
         return actions;

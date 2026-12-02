@@ -32,20 +32,22 @@ fi
 [ -x "$APP" ] || { echo "Helium wasn't installed where expected ($APP)" >&2; exit 1; }
 
 # Menu entry and icon from inside the AppImage
-tmp="$(mktemp -d)"
-( cd "$tmp" && "$APP" --appimage-extract '*.desktop' >/dev/null 2>&1; "$APP" --appimage-extract '*.png' >/dev/null 2>&1; "$APP" --appimage-extract '.DirIcon' >/dev/null 2>&1 )
-icon="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.png' | head -1)"
-[ -z "$icon" ] && [ -f "$tmp/squashfs-root/.DirIcon" ] && icon="$tmp/squashfs-root/.DirIcon"
-if [ -n "$icon" ]; then
-    mkdir -p "$ICONS/256x256/apps"
-    cp -f "$icon" "$ICONS/256x256/apps/helium.png"
-fi
-src="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.desktop' | head -1)"
-if [ -n "$src" ]; then
-    # Point every Exec line at the AppImage, keep its arguments (%U, --incognito …)
-    sed -E "s|^Exec=[^ ]+|Exec=$APP|; s|^TryExec=.*|TryExec=$APP|; s|^Icon=.*|Icon=helium|" "$src" > "$APPS/helium.desktop"
-else
-    cat > "$APPS/helium.desktop" <<DESKTOP
+# Written once: a release never rewrites it, so your own changes to the entry stay
+if [ ! -e "$APPS/helium.desktop" ]; then
+    tmp="$(mktemp -d)"
+    ( cd "$tmp" && "$APP" --appimage-extract '*.desktop' >/dev/null 2>&1; "$APP" --appimage-extract '*.png' >/dev/null 2>&1; "$APP" --appimage-extract '.DirIcon' >/dev/null 2>&1 )
+    icon="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.png' | head -1)"
+    [ -z "$icon" ] && [ -f "$tmp/squashfs-root/.DirIcon" ] && icon="$tmp/squashfs-root/.DirIcon"
+    if [ -n "$icon" ]; then
+        mkdir -p "$ICONS/256x256/apps"
+        cp -f "$icon" "$ICONS/256x256/apps/helium.png"
+    fi
+    src="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.desktop' | head -1)"
+    if [ -n "$src" ]; then
+        # Point every Exec line at the AppImage, keep its arguments (%U, --incognito …)
+        sed -E "s|^Exec=[^ ]+|Exec=$APP|; s|^TryExec=.*|TryExec=$APP|; s|^Icon=.*|Icon=helium|" "$src" > "$APPS/helium.desktop"
+    else
+        cat > "$APPS/helium.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Helium
@@ -56,8 +58,9 @@ Categories=Network;WebBrowser;
 MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
 StartupWMClass=helium
 DESKTOP
+    fi
+    rm -rf "$tmp"
 fi
-rm -rf "$tmp"
 update-desktop-database "$APPS" 2>/dev/null || true
 
 # Starting look for a new profile only: Compact layout (tabs and address bar in one

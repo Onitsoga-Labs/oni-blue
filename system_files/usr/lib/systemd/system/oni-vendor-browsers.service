@@ -1,0 +1,46 @@
+# Updates the browsers installed from their makers' signed RPMs (Chrome, Edge, Vivaldi:
+# /usr/libexec/oni-blue/vendor-browser). Started by oni-vendor-browsers.timer; a oneshot,
+# nothing stays running. Skipped while none is installed.
+[Unit]
+Description=Update browsers from their makers
+Wants=network-online.target
+After=network-online.target
+ConditionDirectoryNotEmpty=/var/lib/oni-blue/vendor-browsers/installed
+
+[Service]
+Type=oneshot
+# No internet now: skip (the next run tries again)
+ExecCondition=/bin/sh -c 'nm-online -q -t 30'
+ExecStart=/usr/libexec/oni-blue/vendor-browser update
+Environment=ONI_VENDOR_BROWSER_SANDBOX=1
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=4h
+# The same sandbox as `vendor-browser` uses for ujust runs (SANDBOX in that file)
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+# Writes only these: /opt (whole: the swap is one rename there, and /opt/vivaldi is
+# directly in it), /usr/local/bin and /usr/local/share, its state and its downloads.
+# The two /usr/local folders come from tmpfiles.d/oni-vendor-browsers.conf.
+ReadWritePaths=/var/opt /var/usrlocal/bin /var/usrlocal/share
+StateDirectory=oni-blue/vendor-browsers
+CacheDirectory=oni-blue/vendor-browsers
+# Root keeps only what the in-use check needs (reading every process's /proc entries)
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_SYS_PTRACE
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+RestrictSUIDSGID=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK

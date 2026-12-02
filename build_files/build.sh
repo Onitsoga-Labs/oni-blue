@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Every download tries again on a passing server error (2026-11-30: a GitHub HTTP 618
+# stopped a build that worked a minute later). Checksums below still check each file.
+curl() { command curl --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 20 "$@"; }
+
 COPRS=(
   nett00n/hyprland   # Hyprland, uwsm, hyprland-plugins (not in official Fedora repos)
   duxlabs/dms        # Dux Modular Shell (DMS)
@@ -23,8 +27,11 @@ dnf5 -y install "${PKGS[@]}"
 # (No Nerd Font download: Ghostty has JetBrains Mono and Nerd Font icons built in,
 #  and Fedora's jetbrains-mono-fonts covers other apps. Saves 233 MB.)
 mkdir -p /usr/share/icons
-curl -fsSL https://github.com/ful1e5/Bibata_Cursor/releases/latest/download/Bibata-Modern-Classic.tar.xz \
-  | tar -xJ -C /usr/share/icons
+# Pinned to a release and checked, like the fonts below (Renovate doesn't watch this one)
+BIBATA_VER=v2.0.7
+curl -fsSL -o /tmp/bibata.tar.xz "https://github.com/ful1e5/Bibata_Cursor/releases/download/$BIBATA_VER/Bibata-Modern-Classic.tar.xz"
+echo "7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8  /tmp/bibata.tar.xz" | sha256sum -c -
+tar -xJf /tmp/bibata.tar.xz -C /usr/share/icons && rm -f /tmp/bibata.tar.xz
 
 # --- DMS default fonts not packaged in Fedora (Google Fonts, SIL OFL 1.1) ---
 GF=https://raw.githubusercontent.com/google/fonts/main/ofl
@@ -36,9 +43,13 @@ curl -fsSL -o "$FD/DMSerifDisplay-Italic.ttf" "$GF/dmserifdisplay/DMSerifDisplay
 curl -fsSL -o /usr/share/licenses/oni-blue-fonts/GoogleSansFlex-OFL.txt "$GF/googlesansflex/OFL.txt"
 curl -fsSL -o /usr/share/licenses/oni-blue-fonts/DMSerifDisplay-OFL.txt "$GF/dmserifdisplay/OFL.txt"
 fc-cache -f "$FD"
+# Brand fonts (Outfit, Plus Jakarta Sans; OFL), vendored in system_files: the wordmark's
+# faces, for any app that wants them by name.
+fc-cache -f /usr/share/fonts/oni-blue-brand
 
-# --- Phosphor icons (MIT, phosphor-icons/web). Bold: the title bar buttons' glyphs
-# (hyprbars, build-hyprbars.sh patch 3). Duotone: the browser picker's New window and
+# --- Phosphor icons (MIT, phosphor-icons/web). Thin: the title bar buttons' glyphs
+# (hyprbars, build-hyprbars.sh patch 3). Bold: the installer's small ticks. Duotone: the
+# installer's icons (it runs on this image) and the browser picker's New window and
 # private buttons. Pinned to a tag and checked, so a glyph never moves under us. The
 # fonts' license sits next to them.
 PH_VER=2.1.2
@@ -46,6 +57,8 @@ PH=https://raw.githubusercontent.com/phosphor-icons/web/v$PH_VER
 mkdir -p /usr/share/fonts/phosphor
 curl -fsSL -o /usr/share/fonts/phosphor/Phosphor-Bold.ttf "$PH/src/bold/Phosphor-Bold.ttf"
 echo "10a0a1cb4f8156a420f9f84cf34c4e9871e58ed2ddea1f6a8079ad07243a7fb2  /usr/share/fonts/phosphor/Phosphor-Bold.ttf" | sha256sum -c -
+curl -fsSL -o /usr/share/fonts/phosphor/Phosphor-Thin.ttf "$PH/src/thin/Phosphor-Thin.ttf"
+echo "f40473506b4ab4fcfd2b5c32fb235f9e22def891e58e01da866e1e18974e79f2  /usr/share/fonts/phosphor/Phosphor-Thin.ttf" | sha256sum -c -
 curl -fsSL -o /usr/share/fonts/phosphor/Phosphor-Duotone.ttf "$PH/src/duotone/Phosphor-Duotone.ttf"
 echo "80e6f0d6fa8ce96a9933f48aaabddc592c5d2b52caf8f010a7e54a17c74084bf  /usr/share/fonts/phosphor/Phosphor-Duotone.ttf" | sha256sum -c -
 curl -fsSL -o /usr/share/fonts/phosphor/LICENSE "$PH/LICENSE"
@@ -182,12 +195,15 @@ done
 # --- Services --------------------------------------------------------------
 systemctl enable oni-flatpak-tray.service   # tray icons for Flatpak apps
 systemctl enable oni-flatpak-install.service  # desktop apps from Flathub (first boot, then new ones)
+systemctl enable oni-vendor-browsers-setup.service oni-vendor-browsers.timer  # Chrome, Edge, Vivaldi from their makers: first boot, then daily
+systemctl --global enable oni-vendor-browsers-notice.timer  # a notification when one of them stops getting updates
 systemctl --global enable oni-apps-status.service oni-apps-status.path  # a notice while they download
 chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status /usr/libexec/oni-blue/pdf-viewer
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
 chmod 0755 /usr/bin/oni-android /usr/libexec/oni-blue/android-app
+chmod 0755 /usr/bin/oni-launcher
 chmod 0755 /usr/libexec/oni-blue/wallpaper-any
 systemctl --global enable oni-wallpaper-any.path  # a picture put in Wallpapers/Any shows in dark and light mode
 chmod 0755 /usr/libexec/oni-blue/wallpapers
@@ -216,6 +232,8 @@ systemctl --global enable oni-browser-default.path # links always go through the
 systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
 systemctl --global enable oni-browser-setup.service  # first login: the browsers picked in the installer (else Helium), links via the picker
 systemctl --global enable oni-welcome-guide.service  # a new account's first login: the welcome guide opens, once
+systemctl --global enable oni-gtk-first-apply.service  # a new account's first login: DMS's GTK colors on, once (GTK 3 follows light/dark)
+systemctl --global enable oni-presets-first-apply.service  # a new account's first login: the installer's Windows/Mac/GNOME pick, once (only with its marker)
 systemctl --global enable oni-thorium-update.timer   # daily Thorium update, only once installed (it can't update itself)
 systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
 
@@ -283,7 +301,7 @@ for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gno
 test ! -e /etc/skel/.config/kitty
 # By family name: a pattern like "Phosphor-Bold" would read "-Bold" as a size, and
 # fc-list prints the name escaped (Phosphor\-Bold), so the backslashes go first
-for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code' 'Phosphor-Bold' 'Phosphor-Duotone'; do
+for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code' 'Phosphor-Bold' 'Phosphor-Thin' 'Phosphor-Duotone'; do
   fc-list : family | tr ',' '\n' | tr -d '\\' | grep -qxF "$f" || { echo "FAIL: font $f missing" >&2; exit 1; }
 done
 command -v nut-scanner upsc starship micro
@@ -349,6 +367,8 @@ sh -n /etc/xdg/uwsm/env-hyprland
 # GTK 4 apps frosted: GTK must not ask Hyprland for an empty blur area (see the file)
 grep -q '^export GDK_WAYLAND_DISABLE=.*ext_background_effect_manager_v1' /etc/xdg/uwsm/env-hyprland
 rpm -q waydroid
+# Where waydroid init downloads Android from (Fedora's package leaves both empty)
+grep -q '^system_channel = https://' /usr/share/waydroid-extra/channels.cfg && grep -q '^vendor_channel = https://' /usr/share/waydroid-extra/channels.cfg
 test -x /usr/bin/oni-android || { echo "FAIL: oni-android not executable"; exit 1; }
 bash -n /usr/bin/oni-android
 test -f /usr/lib/systemd/system/oni-android-setup.service && test -f /usr/lib/systemd/user/oni-android-apps.path && test -f /usr/lib/systemd/user/oni-android-apps.service
@@ -362,6 +382,7 @@ grep -q '^setup-android' /usr/share/oni-blue/just/oni-blue.just   # the docs nam
 test -x /usr/libexec/oni-blue/wallpapers && test -s /usr/share/oni-blue/wallpapers-app/shell.qml
 python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/wallpapers').read())"
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Wallpapers.desktop
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.TitleBars.desktop
 test -f /usr/lib/systemd/user/oni-wallpaper-next.path && test -f /usr/lib/systemd/user/oni-wallpaper-next.service
 grep -q 'ConditionPathExists=%S/oni-blue/wallpaper-next.json' /usr/lib/systemd/user/oni-wallpaper-next.service   # never runs without a pending choice
 grep -q 'oni-wallpapers-app' /usr/share/oni-blue/hypr/rules.lua
@@ -373,7 +394,8 @@ grep -q "dms_ipc('wallpaper', 'set'" /usr/libexec/oni-blue/wallpapers
 ( ! grep -n 'write_atomic(SESSION' /usr/libexec/oni-blue/wallpapers )
 # DMS's formats: the app accepts what DMS lists
 for e in jpg jpeg png webp gif bmp avif jxl heif exr svg; do
-    grep -q "\"$e\"" /usr/share/quickshell/dms/Common/WallpaperFormats.js || { echo "FAIL: DMS dropped .$e: update IMAGE_EXT in the wallpapers helper"; exit 1; }
+    grep -q "\"$e\"" /usr/share/quickshell/dms/Common/WallpaperFormats.js || { echo "FAIL: DMS dropped .$e: update IMAGE_EXT in the wallpapers helper and wallpaper-any"; exit 1; }
+    grep -q "\*\.$e[|)]" /usr/libexec/oni-blue/wallpaper-any || { echo "FAIL: wallpaper-any doesn't link .$e pictures"; exit 1; }
 done
 grep -q 'IpcHandler' /usr/share/oni-blue/wallpapers-app/shell.qml
 # Look numbers match the installer's
@@ -411,6 +433,14 @@ jq -e '.blurEnabled == true and .floatingWindowTransparency < 1' /etc/skel/.conf
 # No stray git data in what new users get
 ( ! find /etc/skel -name .git | grep -q . )
 test -f /usr/lib/udev/rules.d/90-oni-blue-powercap.rules
+# Brightness: DMS reaches desktop monitors over DDC/CI (/dev/i2c-N, for the active session)
+test -f /usr/lib/modules-load.d/oni-blue-i2c-dev.conf
+udevadm verify --resolve-names=never /usr/lib/udev/rules.d/60-oni-blue-ddc.rules >/dev/null
+# New accounts: the brightness slider right after the volume slider; night light on
+jq -e '[.controlCenterWidgets[].id] | index("brightnessSlider") == index("volumeSlider") + 1' \
+  /etc/skel/.config/dms/settings.json
+jq -e '.nightModeEnabled and .nightModeAutoEnabled and (has("nightModeTemperature") | not)' \
+  /etc/skel/.local/state/dms/session.json
 # One password prompt: DMS's own (a second agent would take the session first)
 ( ! rpm -q hyprpolkitagent >/dev/null )
 test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
@@ -434,7 +464,7 @@ test -L /etc/systemd/user/timers.target.wants/oni-thorium-update.timer
 # The installer's Browser screen and first login read one list: every entry complete,
 # Flathub ones by app id, ids the browser picker knows
 jq -e 'length >= 2 and all(.[]; (.id | test("^[a-z0-9_-]+$")) and .name and .text and .source
-       and (.how | IN("homebrew", "flathub", "github")) and .app) and any(.[]; .pick)' /usr/share/oni-blue/browsers.json >/dev/null
+       and (.how | IN("homebrew", "flathub", "github", "vendor")) and .app) and any(.[]; .pick)' /usr/share/oni-blue/browsers.json >/dev/null
 # Bazaar adds and removes the Flathub ones. Every other browser's card names the ujust
 # command that removes it, and that command exists (owner, 2026-11-29)
 jq -e 'all(.[]; .how == "flathub" or (.remove // "" | test("^ujust [a-z0-9-]+$")))' /usr/share/oni-blue/browsers.json >/dev/null
@@ -449,6 +479,74 @@ for x in browser-setup thorium-setup wait-online helium-setup flatpak-install; d
 test -x /usr/libexec/oni-blue/thorium; sh -n /usr/libexec/oni-blue/thorium
 grep -q 'CHROME_WRAPPER=/usr/libexec/oni-blue/thorium' /usr/libexec/oni-blue/thorium
 grep -q 'Exec=$LAUNCHER' /usr/libexec/oni-blue/thorium-setup
+# Browsers from their makers' signed RPMs (docs/MAINTAINING.md -> Browsers from their
+# makers): never in the image, downloaded on the PC. The tool, its list, the pinned keys
+# (each file holds exactly the keys the list pins), the units and their sandbox.
+VBC=/usr/share/oni-blue/vendor-browsers.json
+test -x /usr/libexec/oni-blue/vendor-browser
+python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/vendor-browser').read())"
+test -x /usr/libexec/oni-blue/vendor-browser-user
+bash -n /usr/libexec/oni-blue/vendor-browser-user
+command -v gpg gpgv rpmkeys rpm2archive curl setfiles restorecon selinuxenabled update-desktop-database gtk-update-icon-cache systemd-run pkexec >/dev/null
+mv --help | grep -q -- '--exchange'   # the in-place swap (renameat2), coreutils 9.5+
+jq -e '.browsers | length > 0 and all(to_entries[]; (.key | test("^[a-z0-9_-]+$")) and (.value
+       | .name and .maker and .package and .key and .icon and (.desktop | length > 0)
+       and (.bin | length > 0 and all(.[]; test("^[A-Za-z0-9._-]+$"))) and (.desktopAlso | type == "array")
+       and (. as $v | (.commands // {}) | all(to_entries[]; (.key | IN($v.bin[])) and (.value | IN($v.bin[]))))
+       and (.dir | test("^/opt/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"))
+       and (.fingerprints | length > 0 and all(.[]; test("^[0-9A-F]{40}$")))
+       and (.repos | length > 0 and all(to_entries[]; (.key | IN("x86_64", "aarch64")) and (.value | test("^https://[A-Za-z0-9./_-]+$"))))))' "$VBC" >/dev/null
+vb_gnupg=$(mktemp -d)
+for id in $(jq -r '.browsers | keys[]' "$VBC"); do
+  key="/usr/share/oni-blue/browser-keys/$(jq -r --arg i "$id" '.browsers[$i].key' "$VBC")"
+  want=$(jq -r --arg i "$id" '.browsers[$i].fingerprints | sort | join(" ")' "$VBC")
+  got=$(GNUPGHOME=$vb_gnupg gpg --batch --with-colons --show-keys "$key" \
+        | awk -F: '$1 == "pub" {p = 1; next} $1 == "fpr" && p {print $10; p = 0} $1 == "sub" {p = 0}' | sort | paste -sd' ')
+  [ "$got" = "$want" ] || { echo "FAIL: $key holds [$got], $VBC pins [$want]" >&2; exit 1; }
+done
+rm -rf "$vb_gnupg"
+/usr/libexec/oni-blue/vendor-browser status --json | jq -e 'has("chrome") and has("edge") and has("vivaldi")' >/dev/null
+# The installer's makers' browsers: in the list, for the processors it has repos for,
+# with the maker's terms line and a privacy note (ONI-145), and their ujust recipes
+jq -e --slurpfile c "$VBC" '[.[] | select(.how == "vendor")] | length > 0 and all(.[]; . as $b
+       | $c[0].browsers[$b.app] as $e | $e != null and $b.id == $b.app and ($b.arches | length > 0)
+       and all($b.arches[]; . as $a | $e.repos | has($a)) and ($b.terms | length > 0)
+       and ($b.termsLinks | length > 0) and ($b.privacy | length > 0))' /usr/share/oni-blue/browsers.json >/dev/null
+( ! jq -e 'any(.[]; .id == "chromium")' /usr/share/oni-blue/browsers.json >/dev/null )   # owner: unverified, no maker package
+for r in $(jq -r '.[] | select(.how == "vendor") | "install-" + .id' /usr/share/oni-blue/browsers.json) browsers; do
+  grep -q "^$r:" /usr/share/oni-blue/just/oni-blue.just
+done
+for u in oni-vendor-browsers.service oni-vendor-browsers-setup.service; do
+  f=/usr/lib/systemd/system/$u
+  for l in ProtectSystem=strict ProtectHome=yes PrivateTmp=yes NoNewPrivileges=yes RestrictSUIDSGID=yes \
+           'ReadWritePaths=/var/opt /var/usrlocal/bin /var/usrlocal/share' StateDirectory=oni-blue/vendor-browsers \
+           CacheDirectory=oni-blue/vendor-browsers 'CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_SYS_PTRACE' \
+           SystemCallFilter=@system-service SystemCallErrorNumber=EPERM Environment=ONI_VENDOR_BROWSER_SANDBOX=1; do
+    grep -qx "$l" "$f" || { echo "FAIL: $u lost $l" >&2; exit 1; }
+    # ujust runs get the same sandbox (SANDBOX in the tool)
+    case "$l" in Environment=*) ;; *) grep -qF "'$l'" /usr/libexec/oni-blue/vendor-browser || { echo "FAIL: vendor-browser's SANDBOX lacks $l" >&2; exit 1; } ;; esac
+  done
+done
+grep -q '^Type=exec$' /usr/lib/systemd/system/oni-vendor-browsers-setup.service   # never holds boot
+grep -q '^Type=oneshot$' /usr/lib/systemd/system/oni-vendor-browsers.service       # nothing stays running
+test -L /etc/systemd/system/timers.target.wants/oni-vendor-browsers.timer
+test -L /etc/systemd/system/multi-user.target.wants/oni-vendor-browsers-setup.service
+# Its two /usr/local folders exist before it runs; first boot backs off and stops
+grep -qx 'd /var/usrlocal/bin 0755 root root -' /usr/lib/tmpfiles.d/oni-vendor-browsers.conf
+grep -qx 'd /var/usrlocal/share 0755 root root -' /usr/lib/tmpfiles.d/oni-vendor-browsers.conf
+for l in RestartSteps=6 RestartMaxDelaySec=6h StartLimitBurst=8 RuntimeMaxSec=4h; do
+  grep -qx "$l" /usr/lib/systemd/system/oni-vendor-browsers-setup.service
+done
+grep -qx 'TimeoutStartSec=4h' /usr/lib/systemd/system/oni-vendor-browsers.service
+grep -qF "'RuntimeMaxSec=4h'" /usr/libexec/oni-blue/vendor-browser
+test -L /etc/systemd/user/timers.target.wants/oni-vendor-browsers-notice.timer
+test -f /usr/lib/systemd/user/oni-vendor-browsers-notice.service
+for p in google-chrome-stable microsoft-edge-stable vivaldi-stable brave-browser; do ( ! rpm -q "$p" >/dev/null ); done
+for d in google microsoft vivaldi; do test ! -e "/var/opt/$d"; done
+# Chrome and Edge expect Arial and Times New Roman: Liberation fonts stand in (their RPMs ask
+# for liberation-fonts; we don't install the RPM, so check the fonts are there)
+[ "$(fc-match -f '%{family[0]}' Arial)" = "Liberation Sans" ]
+[ "$(fc-match -f '%{family[0]}' 'Times New Roman')" = "Liberation Serif" ]
 # Tailscale is an add-on: its unit ships unused, never enabled in the image
 test -f /usr/share/oni-blue/tailscale/tailscaled.container && ! test -e /etc/containers/systemd/tailscaled.container
 ( ! rpm -q tailscale )
@@ -493,20 +591,22 @@ jq -e '.hyprlandResizeOnBorder == true' /etc/skel/.config/dms/settings.json >/de
 # Updates never rewrite DMS settings (owner, 2026-11-29). DMS's files are seeded once
 # from /etc/skel; the installer sets the new account's choices once. On the system,
 # only these may name DMS's settings files: oni-setup-ups (writes, only when the user
-# runs it), self-test (reads) and oni-wallpaper-next.path (watches session.json for a
-# mode switch; never writes). A new one must be added here on purpose. Only our
+# runs it), self-test (reads), oni-wallpaper-next.path (watches session.json for a
+# mode switch; never writes), hyprbars-toggle (reads floatingWindowTitleBars) and
+# oni-blue.just (`ujust privacy` reads the night light keys). A new one must be added
+# here on purpose. Only our
 # own files count: one a package owns (DMS's own /usr/bin/dms) is skipped.
 dms_touch=$(grep -rlE 'dms/(settings|plugin_settings|session)\.json' /usr/bin /usr/libexec/oni-blue \
     /usr/lib/systemd /etc/profile.d /etc/xdg/autostart /usr/share/oni-blue/just 2>/dev/null \
     | while read -r f; do rpm -qf "$f" >/dev/null 2>&1 || echo "$f"; done | sort | tr '\n' ' ')
-[ "$dms_touch" = "/usr/bin/oni-setup-ups /usr/lib/systemd/user/oni-wallpaper-next.path /usr/libexec/oni-blue/self-test " ] \
+[ "$dms_touch" = "/usr/bin/hyprbars-toggle /usr/bin/oni-setup-ups /usr/lib/systemd/user/oni-wallpaper-next.path /usr/libexec/oni-blue/self-test /usr/share/oni-blue/just/oni-blue.just " ] \
     || { echo "FAIL: unexpected file names DMS's settings files: $dms_touch" >&2; exit 1; }
 jq -e '.disable_user_plugins == true and .disable_registries == true' /usr/share/dms/cli-policy.json >/dev/null
 test ! -e /etc/dms/cli-policy.json   # the user's override; never shipped
 # Emoji picker: plugin, its data, typing, and the Super+. bind
 test -f /etc/xdg/quickshell/dms-plugins/oniEmoji/plugin.json
 test -s /usr/share/unicode/emoji/emoji-test.txt && command -v wtype
-grep -q 'spotlight toggleQuery' /etc/skel/.config/hypr/dms/binds.lua
+grep -q '"SUPER + period", hl.dsp.exec_cmd("oni-launcher emoji")' /etc/skel/.config/hypr/dms/binds.lua
 # Touchpad gestures: the Gestures plugin (on for new accounts) and gestures.lua, which
 # reads its choices; three fingers up opens the overview by default. None are left in
 # the seeded binds file, where they'd be skipped anyway.
@@ -516,6 +616,49 @@ jq -e '.oniGestures.enabled == true' /etc/skel/.config/dms/plugin_settings.json 
 grep -q 'swipe3up = "overview"' /usr/share/oni-blue/hypr/gestures.lua
 grep -q 'oni-blue/hypr/gestures.lua' /usr/share/oni-blue/hypr/general.lua
 ( ! grep -q '^hl.gesture' /etc/skel/.config/hypr/dms/binds.lua )
+# Presets app (oniPresets, card ONI-178): a dash tab and launcher entry. The helper does
+# the work through DMS only (dms keybinds, DMS's settings IPC, the Gestures plugin's IPC).
+# The shipped presets pass its allowlist. "Use ⌘ in apps" is ordinary DMS keybinds
+# that run cmd-key (no Lua of ours binds keys behind DMS's back). Windows-style gestures
+# can switch apps. Every DMS language, with the same strings.
+P=/etc/xdg/quickshell/dms-plugins/oniPresets
+test -f $P/plugin.json && test -f $P/PresetsTab.qml
+jq -e '.oniPresets.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
+test -x /usr/libexec/oni-blue/presets
+/usr/libexec/oni-blue/presets validate /usr/share/oni-blue/presets/presets.json >/dev/null
+test -x /usr/libexec/oni-blue/cmd-key
+( ! grep -rq 'cmd-keys' /usr/share/oni-blue/hypr/ )
+test ! -e /usr/share/oni-blue/hypr/cmd-keys.lua
+sh -n /usr/libexec/oni-blue/cmd-key
+test -x /usr/libexec/oni-blue/keys
+sh -n /usr/libexec/oni-blue/keys
+grep -q 'switchApps' /usr/share/oni-blue/hypr/gestures.lua
+# The gesture choices live in three places (plugin, its page, the presets helper): one list
+python3 - <<'PY'
+import re, runpy
+D = '/etc/xdg/quickshell/dms-plugins/oniGestures/'
+plugin = {k: set(re.findall(r'"(\w+)"', v)) for k, v in
+          re.findall(r'"(\w+)": \[([^\]]*)\]', open(D + 'Gestures.qml').read().split('allowed:')[1].split('})')[0])}
+page = {k: set(re.findall(r'value: "(\w+)"', v)) for k, v in
+        re.findall(r'settingKey: "(\w+)"(.*?)(?=settingKey:|$)', open(D + 'GesturesSettings.qml').read(), re.S)}
+helper = {k: set(v) for k, v in runpy.run_path('/usr/libexec/oni-blue/presets', run_name='probe')['GESTURES'].items()}
+for k in plugin:
+    assert plugin[k] == page.get(k) == helper.get(k), 'gesture %s: plugin %s, page %s, presets %s' % (k, plugin[k], page.get(k), helper.get(k))
+assert set(plugin) == set(helper), 'gesture keys differ'
+PY
+grep -q 'target: "oniGestures"' /etc/xdg/quickshell/dms-plugins/oniGestures/Gestures.qml
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Presets.desktop
+ref=$(jq -c keys $P/translations/de.json)
+for l in ar bg de eo es fa fr he hu it ja ko nl pl pt ru sv tr uk vi zh_CN zh_TW; do
+    [ "$(jq -c keys $P/translations/$l.json)" = "$ref" ] || { echo "FAIL: oniPresets/translations/$l.json" >&2; exit 1; }
+    jq -e 'has("Switch apps")' /etc/xdg/quickshell/dms-plugins/oniGestures/translations/$l.json >/dev/null
+done
+unset P ref
+# Its first-login step runs only with the installer's marker, never from /etc/skel
+test -L /etc/systemd/user/graphical-session.target.wants/oni-presets-first-apply.service
+grep -q '^ConditionPathExists=%h/.local/state/oni-blue/presets-pending$' /usr/lib/systemd/user/oni-presets-first-apply.service
+grep -q '^ConditionPathExists=!/usr/libexec/oni-blue/oni-install$' /usr/lib/systemd/user/oni-presets-first-apply.service
+test ! -e /etc/skel/.local/state/oni-blue/presets-pending
 jq -e '.touchpadNaturalScroll == false and .touchpadClickMethod == "clickfinger"' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.launcherStyle == "full"' /etc/skel/.config/dms/settings.json >/dev/null
 # Frosted glass on the bar and DMS panels (owner, 2026-11-29). The owner's DMS look
@@ -540,6 +683,17 @@ test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/plugin.json
 test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/OniWebApps.qml
 test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/OniWebAppsSettings.qml
 jq -e .oniWebApps.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
+# It waits for DMS's session file through two of DMS's inner names: a rename would stop it quietly
+grep -q 'property bool _hasLoaded' /usr/share/quickshell/dms/Common/SessionData.qml && grep -q 'property bool _parseError' /usr/share/quickshell/dms/Common/SessionData.qml
+# It writes only through these DMS setters, so DMS stays the only writer of session.json
+for f in hideApp showApp setAppOverride clearAppOverride; do grep -q "function $f" /usr/share/quickshell/dms/Common/SessionData.qml; done
+# Kernel free-memory reserve (ONI-133): our value, overridable from /etc/sysctl.d
+grep -qx 'vm.min_free_kbytes = 16384' /usr/lib/sysctl.d/60-oni-blue-memory.conf
+# Oni Blue's fonts (DMS settings, GTK and fontconfig defaults name them)
+fc-cache -f >/dev/null
+for f in "Atkinson Hyperlegible Next" "Atkinson Hyperlegible Mono" "IBM Plex Sans Light"; do [ -n "$(fc-list "$f" family)" ]; done
+[ "$(fc-match -f '%{family[0]}' sans-serif)" = "Atkinson Hyperlegible Next" ]
+[ "$(fc-match -f '%{family[0]}' monospace)" = "Atkinson Hyperlegible Mono" ]
 grep -q -- '--web-apps-json' /usr/libexec/oni-blue/browser-picker
 # Default apps under Hyprland: images open in Loupe, not the browser
 grep -q "^image/png=org.gnome.Loupe.desktop" /usr/share/applications/hyprland-mimeapps.list
@@ -563,6 +717,15 @@ test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (e
 grep -q '^Exec=uwsm start -g -1 ' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 test -L /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.service
 test -s /usr/share/oni-blue/startup/shell.qml && test -s /usr/share/oni-blue/mark/OniMark.qml
+# Our apps and helper text speak the person's language (docs/MAINTAINING.md → Translations → Our apps)
+chmod 0755 /usr/share/oni-blue/i18n/oni_i18n.py
+test -s /usr/share/oni-blue/i18n/OniI18n.qml
+test -x /usr/share/oni-blue/i18n/oni-tr
+for a in startup wallpapers-app android browser-picker; do
+    test -f "/usr/share/oni-blue/$a/OniI18n.qml"
+    test -s "/usr/share/oni-blue/$a/translations/de.json"
+done
+[ "$(HOME=/nonexistent LANG=de_DE.UTF-8 /usr/share/oni-blue/i18n/oni-tr 'Not now')" = "Nicht jetzt" ]
 for u in oni-boot-backdrop oni-splash-finish oni-preload; do systemctl -q is-enabled "$u.service"; done
 test "$(wc -l < /usr/share/oni-blue/preload.list)" -gt 500
 python3 -c 'import gi; gi.require_version("GdkPixbuf", "2.0"); from gi.repository import GdkPixbuf'   # boot-backdrop
@@ -589,9 +752,33 @@ test -s /etc/skel/.local/state/oni-blue/welcome-guide-pending
 test -L /etc/systemd/user/graphical-session.target.wants/oni-welcome-guide.service
 grep -q '^ConditionPathExists=%h/.local/state/oni-blue/welcome-guide-pending$' /usr/lib/systemd/user/oni-welcome-guide.service
 grep -q '^ConditionPathExists=!/usr/libexec/oni-blue/oni-install$' /usr/lib/systemd/user/oni-welcome-guide.service
+# GTK 3 apps follow light and dark (ONI-167): a new account's first login runs DMS's
+# own GTK apply script, unchanged, once. The script must still be where DMS keeps it,
+# with the same apply/patch steps (if DMS moves it, the step does nothing: fix it)
+test -s /etc/skel/.local/state/oni-blue/gtk-apply-pending
+test -L /etc/systemd/user/graphical-session.target.wants/oni-gtk-first-apply.service
+grep -q '^ConditionPathExists=%h/.local/state/oni-blue/gtk-apply-pending$' /usr/lib/systemd/user/oni-gtk-first-apply.service
+grep -q '^ConditionPathExists=!/usr/libexec/oni-blue/oni-install$' /usr/lib/systemd/user/oni-gtk-first-apply.service
+test -x /usr/libexec/oni-blue/gtk-first-apply && bash -n /usr/libexec/oni-blue/gtk-first-apply
+test -f /usr/share/quickshell/dms/scripts/gtk.sh
+grep -q 'apply)' /usr/share/quickshell/dms/scripts/gtk.sh && grep -q 'patch)' /usr/share/quickshell/dms/scripts/gtk.sh
+test -d /usr/share/themes/adw-gtk3 && test -d /usr/share/themes/adw-gtk3-dark
 # The dock's launcher (left end of the dock) shows the full mark; its file must exist
 test -s "$(jq -r '.dockConfigs[0].launcherLogoCustomPath' /etc/skel/.config/dms/settings.json)"
-jq -e '.dockConfigs[0].launcherEnabled == true' /etc/skel/.config/dms/settings.json >/dev/null
+# Oni Blue's launcher (oniLauncher, card ONI-128): its dock button replaces DMS's for new
+# accounts (DMS's own launcherEnabled switch), the keys and the gesture open it through
+# oni-launcher, and web search starts off (privacy)
+for f in plugin.json LauncherDaemon.qml LauncherWidget.qml LauncherSettings.qml DmsBridge.qml LauncherModel.qml LauncherPanel.qml LauncherWindow.qml Model.js Calc.js; do
+    test -f "/etc/xdg/quickshell/dms-plugins/oniLauncher/$f"
+done
+jq -e '.dockConfigs[0].launcherEnabled == false and any(.dockConfigs[0].widgets[]; .widgetId == "oniLauncher" and .enabled == true)' /etc/skel/.config/dms/settings.json >/dev/null
+jq -e '.oniLauncher.enabled == true and .oniLauncher.webOn == false' /etc/skel/.config/dms/plugin_settings.json >/dev/null
+test -x /usr/bin/oni-launcher && bash -n /usr/bin/oni-launcher
+for k in '"SUPER + Super_L", hl.dsp.exec_cmd("oni-launcher toggle")' '"SUPER + SPACE", hl.dsp.exec_cmd("oni-launcher toggle")' '"SUPER + R", hl.dsp.exec_cmd("oni-launcher run")'; do
+    grep -qF "$k" /etc/skel/.config/hypr/dms/binds.lua || { echo "FAIL: launcher key not seeded: $k" >&2; exit 1; }
+done
+( ! grep -q 'spotlight' /etc/skel/.config/hypr/dms/binds.lua )
+grep -q 'launcher *= run("oni-launcher open")' /usr/share/oni-blue/hypr/gestures.lua
 # Dock look (owner, 2026-11-29): primary-colored 2 px border, no magnification
 jq -e '.dockConfigs[0] | .borderEnabled == true and .borderColor == "primary" and .borderThickness == 2 and .magnification == false' /etc/skel/.config/dms/settings.json >/dev/null
 # Weather: nothing automatic and no default city. The installer asks (location, a city
@@ -615,6 +802,9 @@ test -d /usr/share/icons/Bibata-Modern-Classic
 glib-compile-schemas /usr/share/glib-2.0/schemas 2>&1 | grep -v "are deprecated" || true
 [ "$(gsettings get org.gnome.desktop.interface cursor-theme 2>/dev/null)" = "'Bibata-Modern-Classic'" ] \
   || { echo "FAIL: cursor-theme default is not Bibata" >&2; exit 1; }
+[ "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null)" = "'adw-gtk3-dark'" ] \
+  || { echo "FAIL: gtk-theme default is not adw-gtk3-dark" >&2; exit 1; }
+test -d /usr/share/themes/adw-gtk3-dark/gtk-3.0
 test -s /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl
 test -s /usr/share/oni-blue/starship.toml
 test -x /usr/libexec/oni-blue/browser-picker; test -s /usr/share/oni-blue/browser-picker/shell.qml
@@ -635,6 +825,13 @@ grep -q '^default=hyprland;gtk' /usr/share/xdg-desktop-portal/hyprland-portals.c
     || { echo "FAIL: Hyprland's own portals.conf changed; check /etc/xdg/xdg-desktop-portal/hyprland-portals.conf still matches it" >&2; exit 1; }
 desktop-file-validate /usr/share/applications/oni-browser-picker.desktop
 test -s /usr/share/icons/hicolor/scalable/apps/oni-browser-picker.svg
+# Mail and Maps in DMS Default apps (ONI-155): web mail and OpenStreetMap entries
+chmod 0755 /usr/libexec/oni-blue/web-handler
+desktop-file-validate /usr/share/applications/oni-webmail-gmail.desktop /usr/share/applications/oni-webmail-outlook.desktop /usr/share/applications/oni-webmaps-osm.desktop /usr/share/applications/oni-web-ask.desktop
+# No site picked for you (privacy rule): until DMS Default apps sets one, a click asks
+grep -qx 'x-scheme-handler/mailto=oni-web-ask.desktop' /usr/share/applications/hyprland-mimeapps.list
+grep -qx 'x-scheme-handler/geo=oni-web-ask.desktop' /usr/share/applications/hyprland-mimeapps.list
+test "$(/usr/libexec/oni-blue/web-handler --print osm geo:1,2)" = 'https://www.openstreetmap.org/?mlat=1&mlon=2#map=15/1/2'
 # KeePassXC: the browser extension reaches it through this helper (Helium link in /etc/skel)
 test -x /usr/bin/keepassxc-proxy
 test -s /etc/skel/.config/net.imput.helium/NativeMessagingHosts/org.keepassxc.keepassxc_browser.json
@@ -657,9 +854,24 @@ test -x /usr/libexec/oni-blue/launch
 ( ! grep -rn 'setsid -f' /usr/libexec/oni-blue /usr/bin/oni-android )
 # DMS stays exactly as packaged: we change what it reads (os-release, icons), not DMS
 test -z "$(rpm -V dms | grep -v ' /etc/')"
-( ! grep -rq DMS_SHELL_DIR /usr/lib/systemd/user/dms.service.d )
-# Title bars: Auto by default, Ghostty ships as On
-grep -qP '^com\.mitchellh\.ghostty\tbar$' /etc/skel/.config/hypr/hyprbars-user.txt
+# DMS reads its shell from the dms package's own folder on disk (48 MB less RAM per user
+# than unpacking it into /run/user, see dms.service.d/10-oni-blue.conf). Only that one
+# folder, owned by the package, unchanged (rpm -V above), same version as the program,
+# and nothing else points DMS elsewhere (no other DMS_SHELL_DIR, no ExecStart with -c).
+[ "$(grep -rh DMS_SHELL_DIR /usr/lib/systemd/user/dms.service.d)" = 'Environment=DMS_SHELL_DIR=/usr/share/quickshell/dms' ]
+( ! grep -rq '^ExecStart' /usr/lib/systemd/user/dms.service.d )
+[ "$(rpm -qf --qf '%{NAME}' /usr/share/quickshell/dms/shell.qml)" = dms ]
+[ "$(sed 's/^v//' /usr/share/quickshell/dms/VERSION)" = "$(rpm -q --qf '%{VERSION}' dms)" ]
+# Title bars: Auto by default; our picks (Ghostty and our Quickshell windows a bar) are a
+# system default the user's hyprbars-user.txt overrides (ONI-163)
+grep -qP '^com\\\.mitchellh\\\.ghostty\tbar$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt
+grep -qP '^org\\\.quickshell\tbar\tWallpapers$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt
+grep -qP '^\[Ww\]aydroid\(\\\.\.\*\)\?\tbar$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt   # Android apps get a bar
+grep -q 'hyprbars-defaults.txt' /usr/share/oni-blue/hypr/general.lua
+( ! grep -qvP '^#' /etc/skel/.config/hypr/hyprbars-user.txt )
+test -x /usr/bin/hyprbars-toggle && bash -n /usr/bin/hyprbars-toggle
+( ! grep -qi zenity /usr/bin/hyprbars-toggle )   # title bars are set in DMS → Title bars only (owner, 2026-11-30)
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.TitleBars.desktop
 # Emoji picker reads its list on the first search (DMS doesn't refresh on late loads)
 grep -q 'ensureLoaded()' /etc/xdg/quickshell/dms-plugins/oniEmoji/OniEmoji.qml
 test -s /usr/share/unicode/cldr/common/annotations/en.xml   # emoji keywords (cldr-emoji-annotation)

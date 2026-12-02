@@ -15,6 +15,10 @@ import "ColorMath.js" as CM
 PluginComponent {
     id: root
 
+    function t(s) {
+        return I18n.trFor("oniColorPicker", s);
+    }
+
     // ── Settings (DMS Settings → Plugins → Color picker) ──
     readonly property string defaultFormat: CM.validFormat(pluginData.format || "hex")
     readonly property bool lowercaseHex: pluginData.lowercaseHex === true
@@ -112,7 +116,7 @@ PluginComponent {
         if (cardOpen)
             hideTimer.restart();
         else
-            ToastService.showInfo("Copied " + text);
+            ToastService.showInfo(t("Copied %1").arg(text));
         return text;
     }
 
@@ -134,7 +138,7 @@ PluginComponent {
         if (!fromPick || autoCopy)
             copy(fmtId);
         else if (fromPick && !showCard)
-            ToastService.showInfo("Picked " + textOf(defaultFormat));
+            ToastService.showInfo(t("Picked %1").arg(textOf(defaultFormat)));
         return true;
     }
 
@@ -177,7 +181,7 @@ PluginComponent {
         }
         if (code === 127) {
             const tool = out.indexOf("hyprpicker") >= 0 ? "hyprpicker" : "dms";
-            ToastService.showError("Can't pick a color", tool + " isn't installed. Choose another picker in the plugin settings.");
+            ToastService.showError(t("Can't pick a color"), t("%1 isn't installed. Choose another picker in the plugin settings.").arg(tool));
         }
         // Anything else: the pick was cancelled (Esc). Say nothing.
     }

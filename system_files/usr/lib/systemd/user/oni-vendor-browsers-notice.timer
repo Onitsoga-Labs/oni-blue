@@ -1,0 +1,12 @@
+# Looks every few hours whether the makers' browsers still get their updates
+[Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
+Description=Look whether the makers' browsers still update
+
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=6h
+
+[Install]
+WantedBy=timers.target

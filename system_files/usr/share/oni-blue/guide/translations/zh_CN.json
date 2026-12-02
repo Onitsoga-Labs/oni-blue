@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# 另一种把命令行工具放进容器、与系统隔开的方法。"
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# 检查更新、磁盘、空间和服务。"
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# 桌面应用：Bazaar (Flathub)。命令行工具：brew，或者"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# 安全地释放空间。"
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew：命令行工具的去处。无需重启。"
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# 只检查 ID=fedora 的脚本可能会提示“unsupported”：请用它的 Fedora 步骤或 toolbox。"
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# 注销。"
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# 创建一个与此版本匹配的 Fedora 容器。"
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# 未安装。终端是 Ghostty：按 Super+T 打开。"
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# 不能装在基础系统上：它是只读镜像。"
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# 除非你选择，否则什么都不会共享。"
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Oni Blue 的辅助命令。试试 ujust check-health。"
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# 支持 Fedora 的脚本会读取 ID_LIKE。但"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# 显示你正在运行的系统版本、启动菜单里保留的上一个版本，"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# 显示这台电脑共享了什么，以及如何逐项更改。"
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# 以 systemd 单元启动应用。在快捷键绑定里请用这种写法。"
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# 在你的 toolbox 容器里的步骤。"
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# 它还在。终端启动 fish，登录 shell 仍是 bash。"
+  },
+  "# The default editor.": {
+    "# The default editor.": "# 默认编辑器。"
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# 主终端。按 Super+T 打开。"
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# 系统文件是只读的，所以大多数 sudo 习惯在这里不适用。"
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# 这个演示认识几个命令。输入 help 查看。"
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# 试试：rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# 输入你在其他发行版上用的命令。输入 help 获取提示。"
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# 输入 help 查看这个演示认识的命令。"
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# 在这里 cat 运行的是 bat。"
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# 以及等待下次重启的更新。"
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# 在这里 ls、ll 和 lt 运行的是 eza。"
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install 会把 RPM 叠加到镜像上。它能用，但"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# 会拖慢更新，所以是最后的办法。更新会自动到来。"
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# 先 toolbox create，再 toolbox enter。"
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# 在里面 dnf 照常可用的 toolbox。"
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide：cd 可以直接跳到你常用的文件夹。"
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 和 %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 现在有标题栏了。立刻生效。"
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 现在没有标题栏了。用 Super+Q 关闭它，或按住 Super 拖动它。"
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "现在有 %1 个键可用"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 现在有两个标题栏：它自己的和我们的。所以“自动”不去管它。"
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 / %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 打开方式"
+  },
+  "%1 results": {
+    "%1 results": "%1 个结果"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "%1 壁纸"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 / %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · 快速检查"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1，稍后再看"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1，已熟悉"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1：已恢复为自动"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1：已隐藏标题栏"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1：已显示标题栏"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**文件**，{Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**系统监视器**（DMS 内置），{Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": ".exe 程序不能直接运行"
+  },
+  "0 of 0": {
+    "0 of 0": "0 / 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "现在有 1 个键可用"
+  },
+  "1 result": {
+    "1 result": "1 个结果"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 打开 · Shift+数字 隐私 · R 记住 · C 复制 · S 设置 · Esc 取消"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 个窗口：</b>最新的窗口拆分了你所在的窗口。没有东西被挡住。"
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "<b>%1</b> 标签。"
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>所有窗口</b>一次设置所有窗口：自动、<b>全部开启</b>或<b>关闭</b>。单独设置过的应用保留你的选择。先试试一个应用吧。"
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>正在充电</b>至 %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "在 <b>DMS 设置 → 电池</b>的<b>保护</b>卡片里。应用时会询问一次密码，然后显示“已应用充电上限”。"
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>浮动。</b>拖动标题栏来移动它。再按 {Super+Shift+F} 让它回到平铺。"
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>免费，属于你。</b>无需注册账户，没有广告，除非你选择，否则不会发送任何东西。"
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>充满 100%。</b>这台笔记本没有上限。"
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>全屏：</b>连状态栏都让开了。再按 {Super+F} 返回。"
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>保持在 %1%。</b>已接通电源，但没有充电。电池在休息。"
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>它是</b> rpm-ostree：只读镜像，整体更新。主机上没有 <code>dnf install</code>；应用来自 Flathub，命令行工具来自 Homebrew 或 toolbox。"
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>就像</b> Windows 更新和系统还原，内置且自动。它从不替你重启电脑。"
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>就像</b>手机更新：整个系统一次换新，旧的也留着以防万一。"
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>就像</b> macOS 的密封系统卷：应用改不了它。而且上一个版本永远只差一次重启。"
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>已最大化。</b>状态栏还在。按 {Super+Down} 还原。"
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>未充电。</b>电量高于 %1% 的上限，所以保持在 %2%。只有用电池时才会下降。"
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>已记住：</b>%1 直接在 %2 中打开，没有询问。"
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>回滚只涉及系统，从不碰你的文件。</b>更新和回滚都不会动你的主文件夹。和任何电脑一样，请备份你的文件。"
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>作用与</b> KWin 或 Mutter 相同，但它是平铺式的，像 i3 或 sway，并带有流畅的动画。它也管理你的桌面（工作区）。"
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>作用与</b> Windows 中移动、贴靠和层叠窗口的部分相同。想象一下贴靠布局，每次都自动替你完成。"
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>作用与</b> macOS 中移动窗口的部分相同，再加上空间和调度中心。想象一下分屏浏览，每次都自动替你完成。"
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>已留待以后。</b>它在状态栏上有标记，随时可以回来。"
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>想象一下</b>平板上的分屏，每次打开应用都自动替你完成。"
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>已勾选。</b>它显示在顶部的状态栏上。"
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>两个窗口：</b>屏幕一分为二。"
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>更新已就绪。</b>下次重启时安装。当前版本会留在启动菜单里。"
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>已按住"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>与按住的键一起生效"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>简单"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>轻巧"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>安全"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>稳定"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> 已复制 %1。没有打开任何东西。"
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>：这个网站会记住你选择的配置文件。"
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> 或顶部的进度条来切换"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> 移动 <kbd>Enter</kbd> 打开"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>底层</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>夜间下载</small>下一个"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>保留以防万一</small>之前"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>中间</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>密封，只读</small>现在"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>顶层</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue。</span>欢迎来到你的<em>新桌面</em>"
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "电池寿命延长<em>好几年</em>"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "自带软件包管理器的容器：先 `toolbox create`，再 `toolbox enter`。"
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "桌面快捷键。在 DMS 设置 → 快捷键绑定中更改。"
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "一个发行版：带有 Hyprland 和 DMS 的 Fedora Silverblue，已为你设置好"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "好的开始。需要时按 Super+/ 就能看到列表。"
+  },
+  "A fresh start": {
+    "A fresh start": "全新开始"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "一体化的 shell：状态栏、启动器、通知和设置，为 Quickshell 编写"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "会<em>自我解释</em>的键盘"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "轻量的桌面，把电脑的性能留给你的应用。"
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "最大化的窗口会保持不动。再次点击它的 <b>+</b>，或按 {Super+Down}，让它回到平铺位置。"
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "7-Zip 的现代外观：创建和打开 7z、zip、tar，并能打开 rar、gz、bz2 和 xz。"
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "每 15 分钟换一张新壁纸"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "密码管理器。你的密码保存在这台电脑上一个加密的文件里。"
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "用图形显示什么占满了你的磁盘。"
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "快速设置面板"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "第二个窗口把屏幕一分为二。第三个再把其中一半分开。"
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "一次一屏的简短导览。这里的每张图都是玩具：点它、拖它、按键。你在这里做的任何事都不会改变你的电脑。"
+  },
+  "A slow app": {
+    "A slow app": "运行缓慢的应用"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "在启动器里直接算数。"
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "平铺式 Wayland 合成器，类似 sway，带动画"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "用来构建窗口周围元素的工具包：状态栏、菜单、弹出窗口。DMS 就是用它做的。在你的桌面上它只是在后台运行，你永远不需要打开它。"
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "操作中心 / 快速设置"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "活动监视器"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "添加或去掉一个键。"
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "在<b>壁纸</b>应用里添加你自己的：深色、浅色或两者。"
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "添加你自己的壁纸，并分到深色、浅色或两者。"
+  },
+  "Again": {
+    "Again": "再来"
+  },
+  "All": {
+    "All": "全部"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "全部完成。享受 Oni Blue 吧。"
+  },
+  "All shortcuts": {
+    "All shortcuts": "所有快捷键"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "十个桌面上都有东西了。"
+  },
+  "All windows": {
+    "All windows": "所有窗口"
+  },
+  "Already here": {
+    "Already here": "已经有了"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "已经在你的<em>电脑</em>上"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab、Alt+F4、Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "应用出问题了"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "应用快捷键：在应用内生效。"
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "只以 AppImage 形式提供的应用"
+  },
+  "An update arrives": {
+    "An update arrives": "有更新到来"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "那 <em>Quickshell</em> 呢？"
+  },
+  "Android Settings": {
+    "Android Settings": "Android 设置"
+  },
+  "Android apps": {
+    "Android apps": "Android 应用"
+  },
+  "Another Linux": {
+    "Another Linux": "其他 Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "逐个回答"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "应用"
+  },
+  "Apps": {
+    "Apps": "应用"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "应用在使用你的文件、摄像头或麦克风之前会先询问。"
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "应用以 systemd 单元启动。在快捷键绑定中用 `uwsm app -- <app>` 启动应用。用 `uwsm stop` 注销。"
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "应用在你使用时更新。它们从不需要整机重启，只需重启那个应用。"
+  },
+  "Archive tools": {
+    "Archive tools": "压缩工具"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "压缩包用 %1 打开。"
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft 启动器"
+  },
+  "Ask for help": {
+    "Ask for help": "寻求帮助"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "每次都先询问"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "极光山峰"
+  },
+  "Auto": {
+    "Auto": "自动"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "为每个应用选择自动、显示或隐藏，以及你想要的按钮。请看标题栏那一页。"
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "自动：Oni Blue 为这个应用加上标题栏。"
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "自动：只在应用不自己绘制标题栏时才加上。"
+  },
+  "Automatic": {
+    "Automatic": "自动"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "自动平铺，外加 {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "自动。从不替你重启电脑"
+  },
+  "Back": {
+    "Back": "返回"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "回到平铺了。"
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "已回到<b>版本 %1</b>，和之前一模一样。你的文件从未被动过。"
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "回到支持该功能的笔记本"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "已回到桌面 %1。"
+  },
+  "Back to the start": {
+    "Back to the start": "回到开头"
+  },
+  "Bar": {
+    "Bar": "状态栏"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "不管有没有状态栏，这些总是有效"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "电池在 100% 时损耗最快。<b>充电上限</b>会提前停止充电，比如在 80%。拖动上限，点击应用，然后接通电源。"
+  },
+  "Battery": {
+    "Battery": "电池"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "电池电量 %1%"
+  },
+  "Battery backup": {
+    "Battery backup": "备用电源"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar 是应用商店。从这里装的应用会自动更新。"
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Bazaar 阁楼"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "之前<small id=\"vbefore\">版本 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "最佳：%1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "已拦截。系统文件是只读的，应用无法破坏它们。"
+  },
+  "Boot menu": {
+    "Boot menu": "启动菜单"
+  },
+  "Browser": {
+    "Browser": "浏览器"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "浏览器配置文件"
+  },
+  "Browser picker": {
+    "Browser picker": "浏览器选择器"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "浏览器配置文件选择器"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "浏览器、聊天、办公、游戏、创意应用"
+  },
+  "Built in": {
+    "Built in": "内置"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "燃得清凉，永不熄灭。"
+  },
+  "Calculator": {
+    "Calculator": "计算器"
+  },
+  "Camera": {
+    "Camera": "相机"
+  },
+  "Cancel": {
+    "Cancel": "取消"
+  },
+  "Cancelled.": {
+    "Cancelled.": "已取消。"
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "已取消。没有打开任何东西。"
+  },
+  "Carry a window": {
+    "Carry a window": "带着窗口走"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "“带着走”已关闭。下面的数字只会跳转。"
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "“带着走”已开启：在下面选一个桌面编号，你所在的窗口会和你一起过去。"
+  },
+  "Carry the window": {
+    "Carry the window": "带着窗口走"
+  },
+  "Categories": {
+    "Categories": "分类"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "随时可以用顶部的按钮更改。安装程序的<b>你的风格</b>页面也问过这个；之后可以在 <b>Presets</b> 应用里更改按键、手势和滚动。"
+  },
+  "Change the gestures": {
+    "Change the gestures": "更改手势"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "更换壁纸"
+  },
+  "Changed": {
+    "Changed": "已更改"
+  },
+  "Chapters": {
+    "Chapters": "章节"
+  },
+  "Charge limit": {
+    "Charge limit": "充电上限"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "已应用充电上限"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "此硬件不支持充电上限。"
+  },
+  "Chat": {
+    "Chat": "聊天"
+  },
+  "Check": {
+    "Check": "检查"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "用标签缩小范围"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "搜索框下方的标签给你的应用分类；其余的在<b>更多 ▾</b>里。在标签上滚动或按 {Ctrl+Tab}；{Ctrl+1} 到 {Ctrl+9} 直接跳到某一个。"
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "选择浏览器配置文件"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "选择要启动的版本"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "在启动菜单中选择上一个版本"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "选择触摸板滑动和捏合的作用。一开始和 Mac 触控板一样。"
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "选择哪些应用有标题栏"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "选择浏览器配置文件"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "选择壁纸"
+  },
+  "Class group": {
+    "Class group": "班级群"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "清除勾选"
+  },
+  "Click Super": {
+    "Click Super": "点击 Super"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "再次点击 Super 即可松开：单独轻按 Super 会打开启动器。"
+  },
+  "Click a file": {
+    "Click a file": "点击一个文件"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "点击一个文件，看看用哪个应用打开它。"
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "再次点击按住的键即可松开。"
+  },
+  "Click a link": {
+    "Click a link": "点击一个链接"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "点击聊天里的链接。"
+  },
+  "Click a window": {
+    "Click a window": "点击一个窗口"
+  },
+  "Click a window first.": {
+    "Click a window first.": "请先点击一个窗口。"
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "点击桌面上的任意窗口。在你的桌面上，按 Esc 取消。"
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "点击它，或任意键。亮起的键有功能。"
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "点击按键：先点要按住的键，再点那个键。轻按 Super 就是点两次 Super。"
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "点击标志，或在按钮中轻按 <b>Super</b> 打开启动器。也可以在选中桌面时按 <kbd>T</kbd>。"
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "点击标志打开应用"
+  },
+  "Clipboard": {
+    "Clipboard": "剪贴板"
+  },
+  "Clipboard history": {
+    "Clipboard history": "剪贴板历史记录"
+  },
+  "Close": {
+    "Close": "关闭"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "关闭 (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "关闭窗口"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "关掉再重新打开"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "用 {Super+Q} 关闭它，然后从启动器重新打开。应用和系统分开更新，所以通常这样就够了。"
+  },
+  "Close search": {
+    "Close search": "关闭搜索"
+  },
+  "Close the guide": {
+    "Close the guide": "关闭指南"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "关闭窗口（终端会先询问）"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "已关闭。其他窗口会变大填满空间。"
+  },
+  "Coastal tram": {
+    "Coastal tram": "海滨电车"
+  },
+  "Color picker": {
+    "Color picker": "取色器"
+  },
+  "Colors": {
+    "Colors": "颜色"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "颜色来自你的壁纸。像 Wisp 这样的插件会添加一些小东西。"
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "颜色跟随你的<em>壁纸</em>"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "从这张壁纸中取的颜色："
+  },
+  "Come back to this": {
+    "Come back to this": "稍后再看"
+  },
+  "Comfortable": {
+    "Comfortable": "已熟悉"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "已经熟悉 <em>%1</em> 了吗？"
+  },
+  "Coming from": {
+    "Coming from": "来自"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "来自 Windows。点击更改"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "来自 Mac。点击更改"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "从 Mac 过来？"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "来自其他 Linux。点击更改"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "Command 键"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "命令行和开发者工具"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "命令行工具：`brew install <name>`。"
+  },
+  "Control Center": {
+    "Control Center": "控制中心"
+  },
+  "Control center": {
+    "Control center": "控制中心"
+  },
+  "Copied": {
+    "Copied": "已复制"
+  },
+  "Copy": {
+    "Copy": "复制"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "复制（在应用内，和 Windows 一样）"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "复制和粘贴都一样"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "复制和粘贴用 Ctrl，不是 ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "在终端中复制"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "绯红山峰"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) 是<b>桌面外壳</b>：状态栏、启动器、Dock、通知、快速设置、锁屏和设置。选一个部分。"
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS 设置"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS 设置 → 电池"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS 设置 → 插件"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS 是用 Quickshell 构建的，那是一个制作桌面的工具包。你永远不需要碰它。如果 DMS 是你住的房子，Quickshell 就是砌房子的砖。"
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS 是你窗口<em>周围</em>的一切"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS 是状态栏、启动器、Dock、快速设置和设置：你窗口周围的一切。"
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS 从你的壁纸中挑选状态栏、菜单、按钮和许多应用的颜色。用 {Super+W} 换壁纸，一切随之改变。选一张吧。"
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS 支持插件：住在状态栏里或在需要时弹出的小附加组件。这些随 Oni Blue 一起提供。"
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS，在顶层"
+  },
+  "Dark": {
+    "Dark": "深色"
+  },
+  "Dark mode": {
+    "Dark mode": "深色模式"
+  },
+  "Default": {
+    "Default": "默认"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "取决于笔记本"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "桌面 %1，%2 个窗口"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "桌面 %1，1 个窗口"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "桌面 %1，空"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "桌面 <b>%1</b>，空的，已就绪。"
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "桌面 <b>%1</b>：%2。"
+  },
+  "Desktop apps": {
+    "Desktop apps": "桌面应用"
+  },
+  "Desktops": {
+    "Desktops": "桌面"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "桌面 1 到 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "桌面演示。按 1 到 0 跳转，Shift 加数字把窗口移过去，左右方向键切换上一个和下一个桌面，D 新建桌面，O 打开概览。"
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "桌面：{Super+1} … {Super+0}，或三指横向滑动"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "对话框本来就是浮动的。"
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "对话框和小弹窗会<b>自动浮动</b>。点击“确定”关闭它。"
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "磁盘使用分析器"
+  },
+  "Disks": {
+    "Disks": "磁盘"
+  },
+  "Disks and storage": {
+    "Disks and storage": "磁盘和存储"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "显示模式（下一个配置）"
+  },
+  "Dock": {
+    "Dock": "Dock"
+  },
+  "Docs": {
+    "Docs": "文档"
+  },
+  "Documents": {
+    "Documents": "文档"
+  },
+  "Done": {
+    "Done": "完成"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "正在后台下载<b>版本 %1</b>。你工作时什么都不会变。"
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "把标题栏拖到另一个窗口上即可交换位置。拖动窗口之间的缝隙可调整大小。"
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "拖动标题栏移动窗口。{Super+Shift+F} 让窗口浮动。"
+  },
+  "Drag to resize": {
+    "Drag to resize": "拖动调整大小"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "没有放到任何窗口上，所以回到了原处。放到另一个窗口上即可移到那里。"
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell：状态栏、Dock、通知、快速设置、锁屏和设置。用 Quickshell 构建。插件可以添加更多功能，比如 Oni Blue 的启动器。"
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "每个应用的菜单都在它自己的窗口里"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "每个新窗口占用一半空间。没有东西被挡住。"
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "其他地方"
+  },
+  "Emoji": {
+    "Emoji": "表情符号"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "表情与符号 (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "表情面板"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "空桌面。用 {Super+T} 或启动器打开点什么。"
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter 复制答案"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "输入密码解锁"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "你所有的应用，以及它们的大小和数据。清除残留、回到旧版本，或添加其他应用来源。"
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "每个浏览器，每个配置文件"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "每台电脑都需要操作系统：启动电脑、显示应用、让一切运转的程序。手机有 iOS 或 Android。这台电脑有 Oni Blue。"
+  },
+  "Every feature": {
+    "Every feature": "所有功能"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "每个链接都会询问它<em>该去哪里</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "每个链接都会询问用哪个浏览器和配置文件打开。"
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "每个链接都会询问用哪个浏览器和配置文件打开。随时按 {Super+B} 打开它。"
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "每个链接都会询问用哪个浏览器和配置文件打开。还没有浏览器？去应用商店 Bazaar 装一个。"
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "每个链接都会询问用哪个浏览器和配置文件打开：%1。在那里按 R，这个网站就会一直用你选的配置文件打开。"
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "全都会。你已经很熟了。"
+  },
+  "Every shortcut": {
+    "Every shortcut": "所有快捷键"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "每次更新都可以撤销"
+  },
+  "Everyday": {
+    "Everyday": "日常"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "你窗口周围的一切"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "一切都能用鼠标、触摸板或触摸屏操作。想更快时可以用快捷键：{Super+/} 列出全部。"
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "一切都能用鼠标操作。快捷键是额外的，绝不是考试。"
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "你以前用的东西在这里都有位置，大多只需一个键。Presets 应用能让按键像你熟悉的电脑一样工作。"
+  },
+  "Explore": {
+    "Explore": "探索"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "常用应用在底部"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue：一个<em>不会弄坏</em>自己的系统"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora，基于 rpm-ostree 镜像。应用用 Flatpak，其余用 toolbox 或 brew"
+  },
+  "File Explorer": {
+    "File Explorer": "文件资源管理器"
+  },
+  "Files": {
+    "Files": "文件"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "筛选快捷键"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "筛选：截图、桌面、锁定…"
+  },
+  "Finder": {
+    "Finder": "访达"
+  },
+  "First ten minutes": {
+    "First ten minutes": "最初十分钟"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "首先：你<em>从哪里来？</em>"
+  },
+  "Five things": {
+    "Five things": "五件事"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak 和 Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "把左右分屏翻转为上下分屏"
+  },
+  "Flip and snap": {
+    "Flip and snap": "翻转和贴靠"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "翻转需要两个左右或上下排列的窗口。再打开一个。"
+  },
+  "Flip split": {
+    "Flip split": "翻转分屏"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "用 {Super+J} 翻转分屏"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "翻转分屏方向"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "已翻转：<b>左右</b>变成了<b>上下</b>。"
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "已翻转：<b>上下</b>变成了<b>左右</b>。"
+  },
+  "Float": {
+    "Float": "浮动"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "浮动窗口（再按一次回到平铺）"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "文件夹用 %1 打开。"
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "适用于以 AppImage 形式提供的应用。它把它们加入启动器并保持更新。"
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "给好奇的人：它是一个 QtQuick (QML) 外壳工具包，DMS 是为它编写的完整桌面外壳。"
+  },
+  "Forget everything": {
+    "Forget everything": "全部忘记"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "已忘记。每个链接都会重新询问。"
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "格式化磁盘，检查健康状况"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "格式化磁盘、检查健康状况，或制作磁盘镜像。"
+  },
+  "From Windows": {
+    "From Windows": "从 Windows 来"
+  },
+  "From a Mac": {
+    "From a Mac": "从 Mac 来"
+  },
+  "From another Linux": {
+    "From another Linux": "从其他 Linux 来"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "从现在开始，每个快捷键都这样显示，比如终端是 {Super+T}。"
+  },
+  "From the launcher": {
+    "From the launcher": "从启动器"
+  },
+  "Full screen": {
+    "Full screen": "全屏"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "全屏 (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "全屏"
+  },
+  "Gestures": {
+    "Gestures": "手势"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "从 **Bazaar** 装一个你喜欢的应用"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "获取和管理应用"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "从 Bazaar 获取应用"
+  },
+  "Getting apps": {
+    "Getting apps": "获取应用"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "发光的洞穴"
+  },
+  "Go back one version": {
+    "Go back one version": "回退一个版本"
+  },
+  "Go over it again now": {
+    "Go over it again now": "现在再看一遍"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "转到桌面 %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "转到桌面 1 到 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "转到桌面 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "转到下一个桌面"
+  },
+  "Groups": {
+    "Groups": "群组"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "你以前见过<em>这些</em>吗？"
+  },
+  "Heard of it": {
+    "Heard of it": "听说过"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium、Chrome、Firefox、Brave、Edge 等，会自动找到。每个配置文件都有一张卡片，带名称、颜色和照片。"
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "这是你对每个部分的感受。点击一个即可回到那里。随时可以再次打开本指南：启动器中的<b>欢迎使用 Oni Blue</b>。"
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "这是周一的计划："
+  },
+  "Hide": {
+    "Hide": "隐藏"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "电脑启动时按住 Shift，选择上一个版本。如果无法启动，它会自己回退。你的文件不受影响。"
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "按住 Super 拖动来移动窗口。用三指滑动。如果你喜欢列表，还有完整列表。"
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew 或 toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew：`brew install <name>`。或 toolbox 容器：先 `toolbox create`，再 `toolbox enter`。"
+  },
+  "Homework is up:": {
+    "Homework is up:": "作业布置了："
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "你想怎样观看导览？"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>排列</em>你的窗口"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland 是<b>窗口管理器</b>：它绘制每个窗口，决定它放在哪里，并加上动画。你会注意到的最大区别：窗口不会堆叠。"
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland 摆放你的窗口：它们分割屏幕，而不是堆在一起。"
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland 使用 Lua 配置"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland，在底层"
+  },
+  "I know it": {
+    "I know it": "我知道"
+  },
+  "I use both": {
+    "I use both": "两个都用"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "我不确定哪里出了问题"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "还是没解决"
+  },
+  "If you added it": {
+    "If you added it": "如果是你添加的"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "如果你只记住<em>五件</em>事"
+  },
+  "Image Viewer": {
+    "Image Viewer": "图像查看器"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "图片用 %1 打开。"
+  },
+  "In a window": {
+    "In a window": "在窗口中"
+  },
+  "In the terminal": {
+    "In the terminal": "在终端中"
+  },
+  "Internet": {
+    "Internet": "互联网"
+  },
+  "It changes at once": {
+    "It changes at once": "立刻生效"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "它检查更新、磁盘、空间和服务。要安全地释放空间："
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "它没能正常启动，所以<b>你的电脑自己回到了版本 %1</b>。你的文件从未被动过。"
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "它做的是 Windows 以前做的事：启动电脑、显示应用、让一切运转。它免费，不监视你的行为，由任何人都能检查的开放组件构成。"
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "它做的是 macOS 以前做的事：启动电脑、显示应用、让一切运转。它免费，不监视你的行为，由任何人都能检查的开放组件构成。"
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "它在夜里后台下载。你工作时什么都不会变。"
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "它绘制窗口本身并移动它们。你刚刚见过它。"
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "它绘制你的窗口，在你打开时平铺它们并加上动画。它也管理你的桌面：最多十个，一键可达。"
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "它安装和更新 AppImage。"
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "下次重启时安装。"
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "它自称 Oni Blue，基于 Fedora 构建"
+  },
+  "It splits as you open": {
+    "It splits as you open": "打开时自动分屏"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "一开始是<b>此窗口</b>，也就是你最后使用的那个。<b>点击一个窗口</b>可以选别的。"
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "一开始是此窗口：%1，你最后使用的那个。选择自动、显示或隐藏。"
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "现在它会一直在那里打开。"
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "保存后立即生效。无需注销。"
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "笔记本固件支持充电阈值时才有效。不支持时，DMS 会提示此硬件不支持。"
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "这是一个为你设置好的 Linux 系统：底层是 Fedora Silverblue，上层是 Hyprland 和 DMS，应用、驱动和更新已经协同工作。"
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "已经在最左边了。"
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "已经在最右边了。"
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "它是空闲的。在 DMS 设置 → 快捷键绑定中给它分配功能。"
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "它由几部分组成：窗口由 Hyprland 管理，周围是 DMS，底层是 Fedora Silverblue。"
+  },
+  "It's:": {
+    "It's:": "它是："
+  },
+  "Jump": {
+    "Jump": "跳转"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "跳到某个部分，或输入你要找的内容。"
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "用 {Super+2} 跳到桌面 2，用 {Super+1} 回来"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "只显示导览，屏幕上没有别的。第一次看时最合适。"
+  },
+  "Keep going.": {
+    "Keep going.": "继续。"
+  },
+  "Keep my progress": {
+    "Keep my progress": "保留我的进度"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "保留周围的桌面，边看边试。"
+  },
+  "Keyboard": {
+    "Keyboard": "键盘"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "键盘快捷键"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "键盘。点击按键，或选中后按真实的键。"
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "按键、触摸板和滚动像 Windows 一样"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "按键、触摸板和滚动像 Mac 一样"
+  },
+  "Language": {
+    "Language": "语言"
+  },
+  "Language: %1": {
+    "Language: %1": "语言：%1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A 显示概览，Launch B 打开启动器"
+  },
+  "Launcher": {
+    "Launcher": "启动器"
+  },
+  "Launcher settings": {
+    "Launcher settings": "启动器设置"
+  },
+  "Launchpad": {
+    "Launchpad": "启动台"
+  },
+  "Leave full screen": {
+    "Leave full screen": "退出全屏"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "退出全屏 (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "让应用修改系统文件"
+  },
+  "Let's begin": {
+    "Let's begin": "开始吧"
+  },
+  "Light": {
+    "Light": "浅色"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "浅色和深色，各有自己的壁纸"
+  },
+  "Light mode": {
+    "Light mode": "浅色模式"
+  },
+  "Light or dark": {
+    "Light or dark": "浅色或深色"
+  },
+  "Like…": {
+    "Like…": "就像…"
+  },
+  "Lock": {
+    "Lock": "锁定"
+  },
+  "Lock screen": {
+    "Lock screen": "锁屏"
+  },
+  "Lock the screen": {
+    "Lock the screen": "锁定屏幕"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "锁定、注销或电源"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "查找你常用的东西。"
+  },
+  "Looking for something?": {
+    "Looking for something?": "在找什么吗？"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "很多东西已经在了：文件、PDF 阅读器、密码管理器等。"
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "由<em>四个</em>部分组成"
+  },
+  "Make a window float": {
+    "Make a window float": "让窗口浮动"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "让窗口全屏"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "让它像你<em>熟悉</em>的电脑一样工作"
+  },
+  "Make it yours": {
+    "Make it yours": "打造你自己的风格"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "让快捷键、触摸板手势和滚动像 Windows、Mac 或 GNOME 一样工作。每项都可以单独选择。"
+  },
+  "Maximize": {
+    "Maximize": "最大化"
+  },
+  "Maximize a window": {
+    "Maximize a window": "最大化窗口"
+  },
+  "Media": {
+    "Media": "媒体"
+  },
+  "Meet %1": {
+    "Meet %1": "认识 %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "认识 DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "认识 Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "认识 Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "认识你的 <em>Super 键</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "调度中心"
+  },
+  "Mode": {
+    "Mode": "模式"
+  },
+  "More": {
+    "More": "更多"
+  },
+  "More help": {
+    "More help": "更多帮助"
+  },
+  "More than apps": {
+    "More than apps": "不只是应用"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "大多数 Windows 按键在这里也有效。搜索你常用的东西。"
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "大多数热门应用在 Bazaar 里都有 Linux 版。很多其他应用可以作为网页应用使用。Steam 可以直接运行大多数 Windows 游戏。"
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "大多数快捷键都以一个叫 <b>Super</b> 的键开头。在你的键盘上，它是空格键旁边的 <b>⌘ Command</b>。"
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "大多数快捷键都以一个叫 <b>Super</b> 的键开头。在你的键盘上，PC 上是 <b>Windows 键</b>，Mac 上是 <b>⌘ Command</b>。"
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "大多数快捷键都以一个叫 <b>Super</b> 的键开头。在你的键盘上，它是带 <b>Windows 标志</b>的那个键。"
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "大多数快捷键都以一个叫 <b>Super</b> 的键开头。在你的键盘上是哪个？"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "鼠标滚轮"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "鼠标、触摸板和<em>所有</em>快捷键"
+  },
+  "Move": {
+    "Move": "移动"
+  },
+  "Move a window": {
+    "Move a window": "移动窗口"
+  },
+  "Move search to the left": {
+    "Move search to the left": "把搜索移到左边"
+  },
+  "Move search to the right": {
+    "Move search to the right": "把搜索移到右边"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "把窗口移到桌面 %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "把窗口移到桌面 1 到 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "移到左边"
+  },
+  "Move to the right": {
+    "Move to the right": "移到右边"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "把窗口移到左边的显示器"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "把窗口移到右边的显示器"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "已移动：它占据了 %1 的<b>下</b>侧。放到靠近其他边缘的位置可以选另一侧。"
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "已移动：它占据了 %1 的<b>左</b>侧。放到靠近其他边缘的位置可以选另一侧。"
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "已移动：它占据了 %1 的<b>右</b>侧。放到靠近其他边缘的位置可以选另一侧。"
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "已移动：它占据了 %1 的<b>上</b>侧。放到靠近其他边缘的位置可以选另一侧。"
+  },
+  "Mum": {
+    "Mum": "妈妈"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "音乐用 %1 播放。"
+  },
+  "Natural": {
+    "Natural": "自然"
+  },
+  "New desktop": {
+    "New desktop": "新建桌面"
+  },
+  "New tab": {
+    "New tab": "新建标签页"
+  },
+  "New to all of it": {
+    "New to all of it": "全都没接触过"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "全都没接触过。点击更改"
+  },
+  "New to me": {
+    "New to me": "没接触过"
+  },
+  "New window": {
+    "New window": "新建窗口"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "新窗口落在最上面。你得翻找想要的那个。"
+  },
+  "Next": {
+    "Next": "下一步"
+  },
+  "Next chip": {
+    "Next chip": "下一个标签"
+  },
+  "Next desktop": {
+    "Next desktop": "下一个桌面"
+  },
+  "Next one now": {
+    "Next one now": "现在看下一个"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "下一个或上一个桌面"
+  },
+  "Next to the weather": {
+    "Next to the weather": "在天气旁边"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "下一张壁纸（随机）"
+  },
+  "Next window": {
+    "Next window": "下一个窗口"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "下一个<small id=\"vnext\">暂无</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "做得好。其余的用着用着就会了。"
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "系统上没有 `sudo dnf install`"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "那个方向没有更多正在使用的桌面了。"
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "无需重新打开应用。<b>撤销</b>可以恢复原样。"
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "没有错误答案，你也永远不必设置这些。选<b>我知道</b>，那一章就会打勾并被跳过。顶部的进度条仍然可以带你去那里。"
+  },
+  "Not answered yet": {
+    "Not answered yet": "尚未回答"
+  },
+  "Not checked yet": {
+    "Not checked yet": "尚未检查"
+  },
+  "Not remembering.": {
+    "Not remembering.": "不记住。"
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "尚未保存。按“保存”之前什么都不会变。"
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "不是这个：再试一次，或点<b>演示给我看</b>。"
+  },
+  "Not yet": {
+    "Not yet": "还没有"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "还没有，我稍后再来"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "笔记和纯文本文件"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "笔记和纯文本文件。"
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "没有找到。换个词试试。"
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "没有找到。换个词试试：“wifi”、“install”、“screenshot”。"
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "默认这里什么都没有"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "除非你选择，否则什么都不会共享。要查看你选了什么以及如何逐项更改，请运行："
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "没有匹配项。"
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "没有匹配项。试试“settings”、“files”或“screenshot”。或在桌面上按 {Super+/} 查看所有快捷键。"
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "这个组合里还没有内容"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "没有可关闭的。先打开点什么。"
+  },
+  "Notification Center": {
+    "Notification Center": "通知中心"
+  },
+  "Notifications": {
+    "Notifications": "通知"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "现在<small id=\"vnow\">版本 2</small>"
+  },
+  "Off": {
+    "Off": "关闭"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "关闭：状态栏显示真实电量。"
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "可选择的办公、照片、视频、设计和 3D 应用：WordCraft、PhotoCraft、FilmCraft、CADCraft 等。添加或移除：`ujust artcraft on` 或 `ujust artcraft off`。"
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "在<b>自动</b>模式下，Oni Blue 只给不自己绘制标题栏的窗口加一条细栏。如果它判断错了，请自己设置那个应用："
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "在 Oni Blue 上"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "在 Oni Blue 上：窗口共享屏幕"
+  },
+  "On Windows": {
+    "On Windows": "在 Windows 上"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "在 Windows 上：窗口会堆叠"
+  },
+  "On a Mac": {
+    "On a Mac": "在 Mac 上"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "在 Mac 键盘上，⌘ 就是你的 Super 键。搜索你常用的东西。"
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "在 Mac 上：窗口会堆叠"
+  },
+  "On a phone": {
+    "On a phone": "在手机上"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "在触摸板上，用三指横向滑动。用鼠标时，按住 {Super} 并转动滚轮。"
+  },
+  "On battery.": {
+    "On battery.": "正在使用电池。"
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "正在使用电池。电量不足：请接通电源。"
+  },
+  "On for all": {
+    "On for all": "全部开启"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "单独按一个键只会输入字符。请先按住 Super、Ctrl 或 Alt。"
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "在大多数电脑上：窗口会堆叠"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "在大多数桌面上：窗口会堆叠"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "在你的桌面上它会立即生效。{Super+/} 显示你当前的快捷键。"
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "在你的桌面上，<kbd>S</kbd>（或齿轮）打开选择器的设置：链接何时询问、默认配置文件、网页应用等。"
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "在你的桌面上，Enter 复制答案。"
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "在你的桌面上，Enter 打开 <b>%1</b>。"
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "开启：停在上限的电池显示为 100%。"
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "一个框，<em>找到</em>一切"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "在 DMS 设置 → 插件 → 手势中逐项设置，或在 **Presets** 应用中整套选择风格"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "一个设置应用管理一切"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "一个窗口占满屏幕。"
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "一个窗口占满屏幕。再打开一个，然后拖动其中一个的标题栏。"
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue（版本 2，上一个）"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue（版本 3）"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue 自带这些，离线也能用。标有 <span class=\"src fh\">Flathub</span> 的会在联网后自动更新。删掉的就一直删掉。"
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue 是操作系统：它运行你的电脑，就像以前的 Windows。"
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue 是操作系统：它运行你的电脑，就像手机上的 iOS 或 Android。"
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue 是操作系统：它运行你的电脑，就像以前的 macOS。"
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue 是操作系统：它运行你的电脑，就像你上一个发行版那样。"
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue 是<em>运行</em>你电脑的东西"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Oni Blue 自有"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Oni Blue 自己的快捷键：Windows 的那些，再加几个额外的。Super+/ 显示全部。"
+  },
+  "Open %1": {
+    "Open %1": "打开 %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "从启动器打开 **Presets**，选择你熟悉的风格：Windows、Mac 或 GNOME"
+  },
+  "Open Files": {
+    "Open Files": "打开文件"
+  },
+  "Open Settings": {
+    "Open Settings": "打开设置"
+  },
+  "Open Title bars": {
+    "Open Title bars": "打开标题栏"
+  },
+  "Open a dialog": {
+    "Open a dialog": "打开一个对话框"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "打开一个新的空桌面"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "打开配置文件，不带链接"
+  },
+  "Open a terminal": {
+    "Open a terminal": "打开终端"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "用 {Super+T} 打开终端并运行："
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "用 {Super+T} 打开一个终端，再开一个看分屏效果"
+  },
+  "Open an app": {
+    "Open an app": "打开一个应用"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "提交一个 issue，说明你看到了什么。写上你尝试过的方法。"
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "从启动器（底部的标志）打开应用，拖动标题栏移动窗口，使用按钮。按键是可选的。"
+  },
+  "Open it": {
+    "Open it": "打开它"
+  },
+  "Open link": {
+    "Open link": "打开链接"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "打开或关闭桌面和窗口概览"
+  },
+  "Open quick settings": {
+    "Open quick settings": "打开快速设置"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "用 {Super+A} 打开快速设置"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "打开剪贴板历史记录"
+  },
+  "Open the launcher": {
+    "Open the launcher": "打开启动器"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "打开启动器（轻按后松开）"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "打开启动器，就像开始菜单"
+  },
+  "Open the power menu": {
+    "Open the power menu": "打开电源菜单"
+  },
+  "Open the task manager": {
+    "Open the task manager": "打开任务管理器"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "已在 <b>%2</b> 的隐私窗口中打开 %1。"
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "已在 <b>%2</b> 中打开 %1。"
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "已在 <b>%1</b> 中打开一个新的隐私窗口。"
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "已在 <b>%1</b> 中打开一个新窗口。"
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "从启动器打开。"
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "用 {Super+Shift+T} 打开。"
+  },
+  "Opening %1": {
+    "Opening %1": "正在打开 %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "打开和创建压缩包：zip、7z、tar，也能打开 rar。"
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "打开照片和图片。"
+  },
+  "Optional": {
+    "Optional": "可选"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "可选，通过 Waydroid。安装程序会询问：暂不、无 Google 的 Android（Aurora Store 和 F-Droid），或 Google Play。之后可在 **Android 应用** 应用中更改：它负责设置、检查和修复 Android。打开 .apk 文件即可安装。"
+  },
+  "Other open windows": {
+    "Other open windows": "其他打开的窗口"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "已退出全屏。"
+  },
+  "Overview": {
+    "Overview": "概览"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "桌面和窗口概览"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "窗口和桌面概览"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "PDF 阅读器"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF 用 %1 打开。在 DMS 设置 → 默认应用 → PDF 阅读器中选择其他的。"
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "DMS 的组成部分"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "粘贴（在应用内，和 Windows 一样）"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "在终端中粘贴"
+  },
+  "Path": {
+    "Path": "路径"
+  },
+  "Perfect": {
+    "Perfect": "完美"
+  },
+  "Personal": {
+    "Personal": "个人"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "个性化 → 背景"
+  },
+  "Pick %1": {
+    "Pick %1": "选择 %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "选择自动、显示或隐藏"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "在 DMS 设置 → 默认应用中选择一个浏览器，链接仍会询问，但那个浏览器排在最前。它的设置（齿轮或 <kbd>S</kbd>）可以把链接直接发到那里，或选择<b>从不询问</b>。"
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "从屏幕上取色"
+  },
+  "Pick a part": {
+    "Pick a part": "选一个部分"
+  },
+  "Pick a piece": {
+    "Pick a piece": "选一个组件"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "在上面选一种风格。"
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "选择壁纸"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "用 {Super+W} 选择壁纸"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "用 {Super+Shift+C} 取屏幕上任意颜色，就像 PowerToys。"
+  },
+  "Pick one": {
+    "Pick one": "选一个"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "从“%1”继续"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "从上次离开的地方继续"
+  },
+  "Pick what happened": {
+    "Pick what happened": "选择发生了什么"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "选择正在发生的情况。每一项都有下一步。"
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "已选择 %1。现在为它选择自动、显示或隐藏。"
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "捏合或张开"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "用拇指和三根手指捏合"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "固定在任务栏的应用"
+  },
+  "Places your windows": {
+    "Places your windows": "摆放你的窗口"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "播放视频和音乐"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "播放视频和音乐。几乎能打开任何格式。"
+  },
+  "Plug in": {
+    "Plug in": "接通电源"
+  },
+  "Plug it in": {
+    "Plug it in": "接通电源"
+  },
+  "Plugins": {
+    "Plugins": "插件"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "插件添加那些<em>小</em>东西"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "插件<br><small>启动器、Presets、Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "指向一层"
+  },
+  "Point at a piece": {
+    "Point at a piece": "指向一个组件"
+  },
+  "Power menu": {
+    "Power menu": "电源菜单"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys 取色器"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "按 <kbd>R</kbd>，那个网站就会一直用那个配置文件打开。<kbd>Shift</kbd> 加数字打开隐私窗口。<kbd>C</kbd> 复制链接。"
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "在选中桌面时按 <kbd>Shift</kbd>+<kbd>T</kbd>，或使用按钮。在你的桌面上是 {Super+Shift+T}。"
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "再按一次 Super+Q 退出"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "按下打开应用的快捷键时，一个发光的胶囊会告诉你正在打开什么，窗口出现后它就淡出。慢的应用也不会让你以为按键没按上。"
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "按下并松开 {Super}，或点击 Dock 左端的 Oni Blue 标志"
+  },
+  "Press it": {
+    "Press it": "按下它"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "按 {Super+.}，按名称搜索，按 Enter 即可输入并复制。"
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "按 {Super+/} 浏览快捷键"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "随时按 {Super+/} 查看完整列表。它读取你当前的设置，所以也会显示你改过的快捷键。在 <b>DMS 设置 → 快捷键绑定</b>中更改任何一个。"
+  },
+  "Previous": {
+    "Previous": "上一个"
+  },
+  "Previous desktop": {
+    "Previous desktop": "上一个桌面"
+  },
+  "Previous window": {
+    "Previous window": "上一个窗口"
+  },
+  "Private": {
+    "Private": "隐私"
+  },
+  "Procession": {
+    "Procession": "游行"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "投影到第二块屏幕"
+  },
+  "Protection": {
+    "Protection": "保护"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "下拉的快速设置"
+  },
+  "Put it back together": {
+    "Put it back together": "重新组装"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "第 %1 题，共 %2 题"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "快速设置 / 操作中心"
+  },
+  "Quick settings": {
+    "Quick settings": "快速设置"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell，在中间"
+  },
+  "Quit?": {
+    "Quit?": "退出？"
+  },
+  "Quiz me": {
+    "Quiz me": "考考我"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "始终只读。你自己的文件在你的主文件夹里，那里可以随意更改。"
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "阅读 PDF：搜索、缩放、打印和填写表单。"
+  },
+  "Ready": {
+    "Ready": "就绪"
+  },
+  "Remember this site": {
+    "Remember this site": "记住这个网站"
+  },
+  "Report a problem": {
+    "Report a problem": "报告问题"
+  },
+  "Resize": {
+    "Resize": "调整大小"
+  },
+  "Resize a window": {
+    "Resize a window": "调整窗口大小"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "已调整大小。在你的桌面上，同样拖动窗口之间的任意边缘即可。"
+  },
+  "Restart": {
+    "Restart": "重启"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "重启并在启动菜单中选择较旧的条目（电脑启动时按住 Shift 即可看到）。"
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "重启并在启动菜单中选择上一个版本（电脑启动时按住 Shift 即可看到）。你的文件从不会被动。"
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "重启并按住 Shift：启动菜单列出两个版本。选择上一个。"
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "正在重启到版本 %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "正在重启…"
+  },
+  "Restore": {
+    "Restore": "还原"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "已还原到平铺位置。"
+  },
+  "Results": {
+    "Results": "结果"
+  },
+  "Right-click": {
+    "Right-click": "右键单击"
+  },
+  "Right:": {
+    "Right:": "右："
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "回滚只涉及系统。文件请用备份应用"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "运行命令（启动器）"
+  },
+  "Run a health check": {
+    "Run a health check": "运行健康检查"
+  },
+  "Run dialog": {
+    "Run dialog": "运行对话框"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "樱花茶船"
+  },
+  "Save": {
+    "Save": "保存"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "保存（在应用内）"
+  },
+  "Save changes?": {
+    "Save changes?": "保存更改？"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "已保存。现在就生效了。"
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "按下快捷键时告诉你正在打开什么。Oni Blue 自有。"
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "按充电上限换算电池电量"
+  },
+  "School": {
+    "School": "学校"
+  },
+  "Score": {
+    "Score": "得分"
+  },
+  "Screenshot": {
+    "Screenshot": "截图"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "截图 (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "窗口截图"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "区域截图"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "全屏截图"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "截图已保存"
+  },
+  "Screenshots": {
+    "Screenshots": "截图"
+  },
+  "Scrolling": {
+    "Scrolling": "滚动"
+  },
+  "Search": {
+    "Search": "搜索"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "搜索 (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "搜索应用、文件和设置"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "按名称搜索表情符号"
+  },
+  "Search the guide": {
+    "Search the guide": "搜索指南"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "搜索指南 (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "搜索指南：快捷键、应用、更新、壁纸…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "搜索：设置、截图、商店…"
+  },
+  "Search…": {
+    "Search…": "搜索…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "查看并更改每个应用能用什么：你的文件、摄像头、麦克风、网络。"
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "查看所有隐私选项"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "一次看到所有窗口和桌面"
+  },
+  "See everything": {
+    "See everything": "查看全部"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "用 {Super+Tab} 一次看到全部"
+  },
+  "See how it works": {
+    "See how it works": "看看它怎么工作"
+  },
+  "See more": {
+    "See more": "查看更多"
+  },
+  "See title bars": {
+    "See title bars": "查看标题栏"
+  },
+  "See-through": {
+    "See-through": "半透明"
+  },
+  "Select and copy": {
+    "Select and copy": "选中并复制"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "设置 Android 应用：Aurora Store、Google Play，或两者都要。还能检查和修复。"
+  },
+  "Set up with %1": {
+    "Set up with %1": "用 %1 设置"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "设置、检查和修复 Android"
+  },
+  "Settings": {
+    "Settings": "设置"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "设置：<b>DMS 设置 → 插件 → Wisp</b>。仅应用或所有快捷键，顶部、居中或底部，大小，按键，以及等待多久。"
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "快捷键是可选的"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "你自己设置的快捷键会保留。<b>恢复 Oni Blue 默认值</b>只撤销 Presets 改过的内容。"
+  },
+  "Show": {
+    "Show": "显示"
+  },
+  "Show desktop": {
+    "Show desktop": "显示桌面"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "显示所有键盘快捷键"
+  },
+  "Show me": {
+    "Show me": "演示给我看"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "显示或隐藏窗口的标题栏，并选择它的按钮"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "显示或隐藏窗口的标题栏，并选择它的按钮。{Super+Shift+T}。"
+  },
+  "Show the desktop": {
+    "Show the desktop": "显示桌面"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "显示桌面（再按：返回）"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "显示桌面（再按一次返回）"
+  },
+  "Show your notifications": {
+    "Show your notifications": "显示你的通知"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "在状态栏中显示备用电源 (UPS)。设置之前一直隐藏。"
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "这么小的屏幕放六个窗口足够了。用 {Super+Q} 关掉一个。"
+  },
+  "Skip": {
+    "Skip": "跳过"
+  },
+  "Skip to %1": {
+    "Skip to %1": "跳到 %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "跳过 %1 的其余部分"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "DMS 的小附加组件。Oni Blue 带了好几个，比如它的启动器、Presets、标题栏、Wisp 和取色器。在 DMS 设置 → 插件中开启或关闭。"
+  },
+  "Snap": {
+    "Snap": "贴靠"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "贴靠布局"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "把窗口贴靠到左边"
+  },
+  "Snap left": {
+    "Snap left": "贴靠到左边"
+  },
+  "Snap right": {
+    "Snap right": "贴靠到右边"
+  },
+  "Snap window left": {
+    "Snap window left": "窗口贴靠到左边"
+  },
+  "Snap window right": {
+    "Snap window right": "窗口贴靠到右边"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "已贴靠到左边：它和旁边的窗口交换了位置。"
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "已贴靠到右边：它和旁边的窗口交换了位置。"
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "贴靠只对平铺的窗口有效。先点击一个。"
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "截图工具"
+  },
+  "Solid": {
+    "Solid": "不透明"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "不透明或半透明"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "通过状态栏中的按钮，让窗口不透明，或按 DMS 的窗口不透明度变为半透明。"
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "更新后出了问题"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "出问题了？回退"
+  },
+  "Spaces": {
+    "Spaces": "空间"
+  },
+  "Special keys": {
+    "Special keys": "特殊按键"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "这里加快了：每 5 秒换一张。"
+  },
+  "Spin the comets": {
+    "Spin the comets": "转动彗星"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "平板上的分屏，自动完成"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "聚焦 (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "聚焦和启动台"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "聚焦、Dock、访达"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "从头开始"
+  },
+  "Start here": {
+    "Start here": "从这里开始"
+  },
+  "Start menu": {
+    "Start menu": "开始菜单"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "开始菜单、任务栏、文件资源管理器"
+  },
+  "Start over": {
+    "Start over": "重新开始"
+  },
+  "Start the tour over": {
+    "Start the tour over": "重新开始导览"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "重新开始导览？"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "开始使用 Oni Blue"
+  },
+  "Start with Super": {
+    "Start with Super": "从 Super 开始"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "你查看时保持打开。选另一个，或用 %1 关闭"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "仍然被拦截。更新也无法破坏它们：每次更新都是一份完整的新副本。"
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "仍在<b>版本 %1</b>。什么都没变。"
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "卡住了？{Super+T} 打开终端：`ujust check-health` 检查一切。"
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "算数和单位换算"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "算数，还有科学模式和单位换算。"
+  },
+  "Super + drag": {
+    "Super + drag": "Super + 拖动"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + 右键拖动"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + 滚轮"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super，%1。轻按它"
+  },
+  "Super: %1": {
+    "Super: %1": "Super：%1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "滑动或滚动"
+  },
+  "Swiped.": {
+    "Swiped.": "已滑动。"
+  },
+  "Switch apps": {
+    "Switch apps": "切换应用"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "在深色和浅色之间切换"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "在磨砂和不透明之间切换"
+  },
+  "Switch desktops": {
+    "Switch desktops": "切换桌面"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "在触摸板上切换桌面"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "换一张壁纸"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "切换到下一个窗口"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "通过状态栏中的按钮，在 DMS 的浅色和深色模式之间切换。"
+  },
+  "System": {
+    "System": "系统"
+  },
+  "System Restore": {
+    "System Restore": "系统还原"
+  },
+  "System Settings": {
+    "System Settings": "系统设置"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "系统托盘（时钟、Wi-Fi、音量）"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "截取区域截图"
+  },
+  "Take it apart": {
+    "Take it apart": "拆开看看"
+  },
+  "Take your time.": {
+    "Take your time.": "慢慢来。"
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "拍照和录像"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "用你的摄像头拍照和录像。"
+  },
+  "Tap it": {
+    "Tap it": "轻按它"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "单独轻按打开启动器。和另一个键一起按住是快捷键。"
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "轻按 {Super}，从启动器打开一个应用"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "轻按 {Super} 然后输入。启动器能找到应用、文件、设置等"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "轻按 {Super} 或点击 Dock 中的标志打开启动器。{Super+I} 打开设置。"
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "轻按 {Super} 或按 {Super+Space}。输入以查找应用、网页应用、文件和设置。输入 = 进行计算。{Super+R} 运行命令，{Super+.} 查找表情符号。"
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "轻按 {Super}、按 {Super+Space} 或点击 Dock 中的标志。输入以查找应用、网页应用、文件和设置。"
+  },
+  "Task Manager": {
+    "Task Manager": "任务管理器"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "任务视图 / 虚拟桌面"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "任务管理器（系统监视器）"
+  },
+  "Taskbar": {
+    "Taskbar": "任务栏"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "任务栏和系统托盘"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "十个桌面，<em>一键</em>可达"
+  },
+  "Terminal": {
+    "Terminal": "终端"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "终端 (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "终端会先询问，所以你不会意外丢失工作。再按一次 {Super+Q} 退出。"
+  },
+  "Text Editor": {
+    "Text Editor": "文本编辑器"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "文本文件用 %1 打开。"
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "这个键默认没有功能。"
+  },
+  "That one: %1.": {
+    "That one: %1.": "这个键：%1。"
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "那个窗口已经在桌面 %1 上了。"
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "这就是轻按。单独轻按会打开启动器。按住它再按另一个键就是快捷键：{Super+T} 打开终端。"
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "**Presets** 应用有 GNOME 按键：轻按 Super 打开概览，Super+A 打开应用，Super+V 打开通知。在 DMS 设置 → 快捷键绑定中可更改任何一个。"
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "**Presets** 应用：选 Mac。它还能让 ⌘C 和 ⌘V 在应用里生效，并把 ⌘ 放到空格键旁边"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "**Presets** 应用：选 Windows。自带 Win+S 搜索、Win+; 表情符号和三指切换应用"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "<b>Presets</b> 应用把快捷键、触摸板手势和滚动设置成你的手习惯的样子：像 Windows、Mac 或 GNOME。每项都可以单独选择。按<b>保存</b>之前什么都不会变。"
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "计算器键打开启动器里的计算器"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Copilot 键打开启动器"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "显示键切换显示模式"
+  },
+  "The Dock": {
+    "The Dock": "Dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "资源管理器或“我的电脑”键打开文件"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "底层的 Linux 系统：驱动和核心程序。它整体更新，并保留上一个版本。"
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "Dock 中的 Oni Blue 标志打开你所有的应用。或者轻按 {Super}，也就是你的 Super 键。"
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "搜索键打开启动器"
+  },
+  "The Settings app": {
+    "The Settings app": "设置应用"
+  },
+  "The Super key": {
+    "The Super key": "Super 键"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "你键盘上的 Super 键"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "工具键打开设置"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "应用商店。应用来自 Flathub，每天自动更新。"
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "应用商店。搜索应用并安装，它会自己更新。"
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "横跨顶部的状态栏：左边是桌面，中间是时钟，右边是 Wi-Fi、声音等。"
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "屏幕顶部的状态栏"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "你窗口周围的状态栏、启动器和设置"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "基础系统是只读镜像。应用从 Flathub 获取。命令行工具放在 Homebrew (`brew`) 或 toolbox、distrobox 容器里。用 `rpm-ostree install` 叠加 RPM 也行，但会拖慢更新，是最后的办法。"
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "你在安装程序中选的浏览器。**Helium** 是 Oni Blue 的推荐：注重隐私的 Chromium 浏览器，支持 Chrome 扩展"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "放不下的标签在<b>更多</b>里。"
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "屏幕底部的 Dock。左端的 Oni Blue 标志打开启动器。用 {Alt+Tab} 或 {Super+Tab} 切换应用"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "底部的 Dock。左端的 Oni Blue 标志也能打开启动器。"
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "引擎盖下的引擎"
+  },
+  "The essentials": {
+    "The essentials": "基本要点"
+  },
+  "The foundation": {
+    "The foundation": "基础"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "齿轮打开它的设置：显示哪些标签，以及它们的顺序。网页搜索默认关闭，直到你在那里开启。它使用你桌面的语言。"
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "齿轮打开启动器的设置：显示哪些标签，以及它们的顺序。输入 <b>launcher settings</b> 也能到达。"
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "手机上的主屏幕、状态栏和下拉设置"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "键盘背光键调亮或调暗"
+  },
+  "The launcher": {
+    "The launcher": "启动器"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "启动器自己的设置，按名称就能找到。"
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "启动器。在你的桌面上轻按 {Super} 打开真正的启动器。选一个应用。"
+  },
+  "The list of all apps": {
+    "The list of all apps": "所有应用列表"
+  },
+  "The menu bar": {
+    "The menu bar": "菜单栏"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "菜单栏里的应用菜单"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "菜单栏、Dock、聚焦和控制中心合在一起"
+  },
+  "The mouse works too": {
+    "The mouse works too": "鼠标也可以用"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "系统的新副本接手。上一个副本留在磁盘上。"
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "你打开的下一个网站会一直使用你选的配置文件。点击一个链接。"
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Windows 中移动和贴靠窗口的部分"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Windows 中你看不见的部分，内置系统还原"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "macOS 中移动窗口的部分，加上空间"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "macOS 中你看不见的部分，经过密封，应用无法更改"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "排列你窗口的部分"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "与传统发行版工作方式不同的部分。试几个命令。"
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "选择器询问用哪个配置文件。点击一张卡片，或按 <kbd>1</kbd> 到 <kbd>3</kbd>。<kbd>C</kbd> 则复制链接。"
+  },
+  "The pieces": {
+    "The pieces": "组成部分"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "我跟你说过的那个食谱："
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "同样的内容更详细：找出最大的文件和文件夹。"
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "同一个标签页可以把按钮移到左边或右边，并一次设置<b>所有窗口</b>。"
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "一样：{Alt+Tab}、{Alt+F4}、{Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "会话在 uwsm 下运行"
+  },
+  "The shell is fish": {
+    "The shell is fish": "shell 是 fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "你实际使用的桌面外壳：状态栏、Dock、通知、快速设置和设置应用。在 DMS 设置中可以更改任何东西。"
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "手机上的状态栏"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "窗口顶部带有名称和关闭按钮的那一条。更改立即生效。"
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "底层的系统，整体更新"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "系统在后台自我更新，并在你下次重启时切换过去。"
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "系统在夜间自我更新，并在你重启时切换过去。"
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "任务栏、开始菜单、操作中心和锁屏合在一起"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "终端是 Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "终端，用来输入命令。"
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "标志里的三颗彗星讲述了这个故事：你<b>现在</b>运行的版本，等待中的<b>下一个</b>，以及<b>之前</b>的那个。"
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "顶部状态栏：中间是时钟，右边是 Wi-Fi 和音量"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "上一个版本始终保留。在启动菜单中选择它（电脑启动时按住 Shift）。"
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "滚轮在标签之间切换。"
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "整个操作系统：下面的一切，设置好协同工作。"
+  },
+  "The whole thing": {
+    "The whole thing": "整体"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "这些快捷键会改变。其他的保持原样。"
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "它们每晚构建，在后台到来。重启时生效，上一个版本留在启动菜单里。`rpm-ostree status` 显示你正在运行的版本。"
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "它们亮了。点击一个。"
+  },
+  "Think of…": {
+    "Think of…": "想象一下…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "这个应用始终有标题栏。"
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "这个应用从不加标题栏。"
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "这会清除你来自哪里、你的答案、状态栏上的勾选和你的最初十分钟清单。"
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "这个桌面没有可以带走的窗口。选一个有窗口的。"
+  },
+  "This guide as text": {
+    "This guide as text": "本指南的文字版"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "本指南。随时可以从启动器再次打开。"
+  },
+  "This window": {
+    "This window": "此窗口"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "三指向左或向右"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "三指横向"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "三指向上或向下"
+  },
+  "Tick it when done": {
+    "Tick it when done": "完成后勾选"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "平铺演示。按 T 打开终端，E 打开文件，Q 关闭，J 翻转分屏，F 全屏，Shift+F 浮动，方向键贴靠和最大化。"
+  },
+  "Tiling windows": {
+    "Tiling windows": "平铺窗口"
+  },
+  "Time Machine": {
+    "Time Machine": "时间机器"
+  },
+  "Title bars": {
+    "Title bars": "标题栏"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "标题栏演示。按 Shift+T 打开标题栏标签页，按 Escape 关闭。"
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "只在<em>需要</em>的地方显示标题栏"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "标题栏：每个应用自动、显示或隐藏"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "要退出全屏，点这里或按 F11"
+  },
+  "Touchpad": {
+    "Touchpad": "触摸板"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "触摸板手势"
+  },
+  "Traditional": {
+    "Traditional": "传统"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "试试不支持的笔记本"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "试试看：窗口<em>分割</em>屏幕"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "在你真正的桌面上试试这些。边做边勾选。本指南会记住。"
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "试试：火、月亮、爱心"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "开启<b>在应用中像 Mac 一样使用 ⌘</b>，⌘C 和 ⌘V 就能复制和粘贴。在 PC 键盘上，<b>把 ⌘ 放到空格键旁边</b>会交换按键。"
+  },
+  "Two title bars": {
+    "Two title bars": "两个标题栏"
+  },
+  "Two-finger click": {
+    "Two-finger click": "双指点击"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "输入 <b>=</b> 进行计算和单位换算。{Super+R} 运行命令，{Super+.} 查找表情符号。"
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "在启动器中输入 <b>presets</b>。安装程序的<b>你的风格</b>页面设置过一次；随时可以在这里更改。"
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "在启动器中输入 =，或按计算器键"
+  },
+  "Type an emoji": {
+    "Type an emoji": "输入表情符号"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "在框里输入，或点击一个标签。"
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "这一切的底层是 Fedora Silverblue。它是<b>基于镜像的</b>（也叫原子化或不可变）：系统是一个密封的整体，应用无法更改，每次更新都是一份完整的新副本。"
+  },
+  "Undo": {
+    "Undo": "撤销"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "撤销（在应用内）"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "已撤销：%1 恢复原样。"
+  },
+  "Unplug": {
+    "Unplug": "拔掉电源"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "未保存的更改"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "最多 10 个桌面（工作区）：一个放浏览器，一个放聊天，第三个放游戏。在桌面上横向拖动，就像三指滑动。"
+  },
+  "Update ready": {
+    "Update ready": "更新已就绪"
+  },
+  "Updates and undo": {
+    "Updates and undo": "更新和撤销"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "更新是完整的镜像"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "更新整体到来，上一个版本始终保留。"
+  },
+  "Updates come at night": {
+    "Updates come at night": "更新在夜里到来"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "习惯了 GNOME？"
+  },
+  "Utilities": {
+    "Utilities": "实用工具"
+  },
+  "Version %1": {
+    "Version %1": "版本 %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "版本 %1 没能正常启动…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "版本 %1，正在下载"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "版本 %1，上一个"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "版本 %1，已就绪"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "视频用 %1 播放。"
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "走一遍<em>更新</em>流程"
+  },
+  "Wallpaper": {
+    "Wallpaper": "壁纸"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "壁纸选择器"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "壁纸设置"
+  },
+  "Wallpapers": {
+    "Wallpapers": "壁纸"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "想用别的应用？在 <b>DMS 设置 → 默认应用</b>中选择，或右键点击文件 → <b>打开方式</b> → <b>始终使用</b>。你的选择优先于我们的。"
+  },
+  "Want it floating?": {
+    "Want it floating?": "想让它浮动？"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "我们会把一切和你已经知道的东西做比较。"
+  },
+  "Weather": {
+    "Weather": "天气"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "网页应用 · Helium，个人"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "网页应用 · Helium，工作"
+  },
+  "Web apps": {
+    "Web apps": "网页应用"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "网页应用和 Android 应用"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "网页应用会显示它们的浏览器和配置文件，比如“Gmail · 工作”。设置好 Android 应用后，它们会有自己的标签和一个小徽章。"
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "从浏览器安装的网页应用会显示用哪个浏览器和配置文件打开，比如“Gmail · 工作”。"
+  },
+  "Web browser": {
+    "Web browser": "网页浏览器"
+  },
+  "Welcome": {
+    "Welcome": "欢迎"
+  },
+  "Welcome back.": {
+    "Welcome back.": "欢迎回来。"
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "欢迎使用 Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "DMS 用什么构建（你永远不必碰它）"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Oni Blue 是什么"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "你想<em>安装</em>什么？"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "这台电脑共享了什么？"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "如果无法启动怎么办？"
+  },
+  "What it is": {
+    "What it is": "它是什么"
+  },
+  "What opens files": {
+    "What opens files": "用什么打开文件"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "用什么打开你的<em>文件</em>"
+  },
+  "What you know": {
+    "What you know": "你熟悉的"
+  },
+  "What you want": {
+    "What you want": "你想要的"
+  },
+  "What's happening": {
+    "What's happening": "发生了什么"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "当出现<em>问题</em>时"
+  },
+  "When something's wrong": {
+    "When something's wrong": "当出现问题时"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "东西都<em>去哪了？</em>"
+  },
+  "Where it is": {
+    "Where it is": "在哪里"
+  },
+  "Where it lives": {
+    "Where it lives": "住在哪里"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "大多数应用的来源"
+  },
+  "Where things are": {
+    "Where things are": "东西在哪"
+  },
+  "Where you come from": {
+    "Where you come from": "你来自哪里"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "显示哪些标签，以及它们的顺序"
+  },
+  "Which keys?": {
+    "Which keys?": "哪些键？"
+  },
+  "Which side": {
+    "Which side": "哪一侧"
+  },
+  "Window transparency": {
+    "Window transparency": "窗口透明度"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows 更新"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows 整体"
+  },
+  "Windows key": {
+    "Windows key": "Windows 键"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "窗口一开始有点半透明。顶部状态栏的<b>窗口透明度</b>按钮让它们变得不透明；旁边的太阳和月亮切换浅色和深色。"
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp：一盏说“收到”的小灯"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "只有一个窗口时没有地方可去。再打开一个，然后再拖一次。"
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "带有 starship、zoxide（`cd` 直接跳到你常用的文件夹）、eza 和 bat。`micro` 是默认编辑器。bash 仍然在。"
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "用拇指和三根手指：所有应用，或一个空桌面"
+  },
+  "Work": {
+    "Work": "工作"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "工作、个人、学校。我们大多数人都有好几个浏览器配置文件，链接总落在最后打开的那个里。Oni Blue 会先问。点击聊天里的链接。"
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "把安装程序（.iso 文件）写入 U 盘。"
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "是的，我明白了"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "随时可以用顶部的 %1 按钮或 <kbd>F11</kbd> 切换。"
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "使用它不需要知道这些名字。在搜索帮助时它们有用。"
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "使用 Oni Blue 不需要知道这些名字。在搜索帮助时，或有人说“那是 Hyprland 的事”时，它们有用。指向一个组件。"
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "你有十个桌面：{Super+1} 到 {Super+0}，或用三指滑动。"
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "你会用 dnf 和终端"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "你永远不需要这些：一切也都能用鼠标操作。点击 {Super}，所有能和它配合的键都会亮起来。点击一个亮起的键。"
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "你已经<em>准备好</em>了"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "你在<b>版本 %1</b> 上。版本 %2 留在启动菜单里，以防万一。你的文件没有移动。"
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "你在桌面 <b>%1</b> 上。"
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "你在桌面 <b>1</b> 上。"
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "你正在运行<b>版本 %1</b>。你的文件在开放的中心，与系统分开。按第 1 步。"
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "你正在运行<b>版本 2</b>。你的文件在中间，与系统分开。按第 1 步。"
+  },
+  "Your call": {
+    "Your call": "你决定"
+  },
+  "Your files": {
+    "Your files": "你的文件"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "你的文件和文件夹。磁盘和 U 盘也会显示在这里。"
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "你的文件是分开的：更新和回退都不会碰它们。"
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "你的文件<small>分开存放。从不被动。</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "你的最初<em>十分钟</em>"
+  },
+  "Your map": {
+    "Your map": "你的地图"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "你自己的按键会保留"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` 写着 `ID=oni-blue` 和 `ID_LIKE=\"fedora\"`，和 Bluefin 一样。支持 Fedora 的安装脚本会读取 `ID_LIKE`。只检查 `ID=fedora` 的脚本可能会提示“unsupported”，所以请用它的 Fedora 说明或 toolbox。"
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip)、`zip`、`unzip`、`unar`（rar 等）、`xz` 和 `zstd`。"
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "是 `~/.config/hypr/hyprland.lua`，不是旧的 `.conf` 格式。`~/.config/hypr/dms/` 里的文件归 DMS 管：快捷键、颜色、显示器和窗口规则。在 DMS 设置中编辑它们，不要手改，否则 DMS 会覆盖。把你自己的调整放在 `binds-user.lua` 和你自己的文件里。"
+  },
+  "a web link": {
+    "a web link": "一个网页链接"
+  },
+  "blue heart": {
+    "blue heart": "蓝色爱心"
+  },
+  "brew, containers": {
+    "brew, containers": "brew、容器"
+  },
+  "comet": {
+    "comet": "彗星"
+  },
+  "current": {
+    "current": "当前"
+  },
+  "desktops demo": {
+    "desktops demo": "桌面演示"
+  },
+  "everyday things": {
+    "everyday things": "日常事务"
+  },
+  "fire": {
+    "fire": "火"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · 一个只解释、不执行的演示终端"
+  },
+  "getting apps": {
+    "getting apps": "获取应用"
+  },
+  "heart": {
+    "heart": "爱心"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock 或 swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "手机上的 iOS 或 Android"
+  },
+  "launcher settings": {
+    "launcher settings": "启动器设置"
+  },
+  "limit": {
+    "limit": "上限"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS 整体"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako 或 swaync"
+  },
+  "moon": {
+    "moon": "月亮"
+  },
+  "nothing waiting": {
+    "nothing waiting": "没有等待的"
+  },
+  "nothing yet": {
+    "nothing yet": "暂无"
+  },
+  "overnight": {
+    "overnight": "夜间"
+  },
+  "private": {
+    "private": "隐私"
+  },
+  "rocket": {
+    "rocket": "火箭"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi 或 fuzzel"
+  },
+  "slide": {
+    "slide": "页"
+  },
+  "sparkles": {
+    "sparkles": "闪光"
+  },
+  "star": {
+    "star": "星星"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww 或 hyprpaper，配合 matugen 配色"
+  },
+  "the Windows key": {
+    "the Windows key": "Windows 键"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "Windows 键或 ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "⌘ Command 键"
+  },
+  "thumbs up": {
+    "thumbs up": "点赞"
+  },
+  "tiling demo": {
+    "tiling demo": "平铺演示"
+  },
+  "title bars": {
+    "title bars": "标题栏"
+  },
+  "title bars demo": {
+    "title bars demo": "标题栏演示"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "更新和 Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "挥手"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} 把 <b>%2</b> 从桌面 %3 带到了桌面 %4，你也跟着过去了。"
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} 已移到 <b>%2</b>。"
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}。使用 Presets 应用的 Mac 按键时：⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}、{Ctrl+V}、{Ctrl+Z}、{Ctrl+S}。{Super} 留给系统：打开应用、移动窗口和切换桌面。想要 ⌘C 和 ⌘V？在 Presets 应用中开启 **在应用中像 Mac 一样使用 ⌘**。"
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}、{Ctrl+V}。在终端中，用 {Ctrl+Shift+C} 和 {Ctrl+Shift+V}。"
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}，就像 Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} 随时列出所有快捷键。"
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} 到 {Super+0} 转到桌面 1 到 10。{Super+Ctrl+Left} 和 {Super+Ctrl+Right} 依次切换正在使用的桌面。"
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} 打开快速设置：Wi-Fi、蓝牙、声音、亮度。"
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} 不带链接打开一个配置文件。"
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}。你点击的每个链接都会询问用哪个浏览器和配置文件。齿轮（或 S）打开它的设置"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}。再按一次让窗口回来"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} 打开 DMS 设置，这里的几乎所有东西都能在那里更改。"
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}。快速设置：{Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} 翻转分屏。{Super+Left} {Super+Right} 把窗口贴靠到一侧。"
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">或</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} 锁定屏幕。"
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} 显示你的通知。"
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} 切换到下一个显示配置"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q}（终端会先询问）"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} 到 {Super+Shift+0} 把你所在的窗口移到那个桌面，你也跟着过去。"
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} 让窗口浮动，再按一次放回原位。"
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} 或 {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}。使用 Presets 应用的 Mac 按键时：⌘⇧3、⌘⇧4 和 ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}，或在启动器中输入 <b>title bars</b>"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}，或轻按 {Super}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>概览。</b>点击一个桌面即可前往。"
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} 一次显示所有窗口和桌面。{Super+Ctrl+D} 打开一个新的空桌面。"
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}，以及 {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}，或三指向上滑动"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} 打开它。"
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} 打开壁纸选择器。要添加你自己的图片，打开**壁纸**应用。"
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + 拖动"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + 右键拖动"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

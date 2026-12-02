@@ -1,0 +1,809 @@
+#!/usr/bin/python3 -I
+"""Oni Blue presets: keys, touchpad gestures and scrolling like Windows, Mac or GNOME.
+
+One helper for the Presets app (the oniPresets DMS plugin), the first-login step and
+the tests. Every change goes through DMS's own ways in, never its files:
+
+  keys       `dms keybinds set|remove|reset hyprland ...` (DMS writes binds-user.lua)
+  gestures   `dms ipc call oniGestures set <key> <value>` (our Gestures plugin saves it)
+  scrolling  `dms ipc call settings set touchpadNaturalScroll|mouseNaturalScroll ...`
+
+It remembers which shortcuts it set (~/.local/state/oni-blue/presets.json), so a new
+style or "back to defaults" undoes exactly those. A shortcut the person changed after
+that, or set before, is never touched. DMS's binds-user.lua stays the only truth for
+keys: every key we set shows in DMS Settings → Keybinds, where the person can change it.
+Nothing here runs at login or reload; only on a click (or once, at the first login).
+
+  presets status [--json]
+  presets apply [--keys S] [--gestures S] [--scroll S] [--cmd-copy on|off]
+                [--swap-alt-win on|off]
+                S = windows | mac | gnome | default
+                --cmd-copy: "Use ⌘ in apps, like a Mac" (Mac keys only)
+                --swap-alt-win: DMS's keyboardOptions gets altwin:swap_alt_win
+  presets reset                    everything back to Oni Blue's defaults
+  presets update                   download newer presets from GitHub (only when asked)
+  presets validate FILE            check a presets file against the allowlist
+  presets first-login              apply the installer's pick once (oni-presets-first-apply)
+
+Output is JSON on stdout; the app shows it in the person's language.
+"""
+
+import fcntl
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+STYLES = ("windows", "mac", "gnome")
+CHOICES = STYLES + ("default",)
+
+SHIPPED = os.environ.get("ONI_PRESETS_SHIPPED", "/usr/share/oni-blue/presets/presets.json")
+UPDATE_URL = ("https://raw.githubusercontent.com/Onitsoga-Labs/oni-blue/main/"
+              "system_files/usr/share/oni-blue/presets/presets.json")
+MAX_DOWNLOAD = 65536
+
+
+def _home_dir(var, fallback):
+    v = os.environ.get(var, "")
+    return v if v.startswith("/") else os.path.join(os.path.expanduser("~"), fallback)
+
+
+STATE_DIR = os.path.join(_home_dir("XDG_STATE_HOME", ".local/state"), "oni-blue")
+STATE = os.path.join(STATE_DIR, "presets.json")
+MARKER = os.path.join(STATE_DIR, "presets-pending")
+DOWNLOADED = os.path.join(_home_dir("XDG_DATA_HOME", ".local/share"), "oni-blue", "presets", "presets.json")
+BINDS_USER = os.path.join(_home_dir("XDG_CONFIG_HOME", ".config"), "hypr", "dms", "binds-user.lua")
+
+# ── The allowlist. A presets file may only name these. Never a command. ──
+# id: (DMS keybind action, description DMS shows in Settings → Keybinds)
+ACTIONS = {
+    "launcher": ("exec oni-launcher toggle", "Launcher"),
+    "overview": ("exec dms ipc call hypr toggleOverview", "Overview of windows and desktops"),
+    "switchNext": ("cyclenext", "Next window"),
+    "switchPrev": ("cyclenext prev", "Previous window"),
+    "closeWindow": ("exec oni-close-confirm", "Close window (terminals ask first)"),
+    "lock": ("exec dms ipc call lock lock", "Lock"),
+    "taskManager": ("exec dms ipc call processlist focusOrToggle", "Task manager (DMS system monitor)"),
+    "emoji": ("exec oni-launcher emoji", "Emoji"),
+    "screenshotArea": ("exec dms screenshot", "Screenshot (area)"),
+    "screenshotFull": ("exec dms screenshot full", "Screenshot (whole screen)"),
+    "screenshotWindow": ("exec dms screenshot window", "Screenshot (window)"),
+    "notifications": ("exec dms ipc call notifications toggle", "Notifications"),
+    "quickSettings": ("exec dms ipc call control-center toggle", "Quick settings"),
+    "clipboard": ("exec dms ipc call clipboard toggle", "Clipboard history"),
+    "settings": ("exec dms ipc call settings focusOrToggle", "Settings"),
+    "files": ("exec uwsm app -- dev.duxlabs.files.desktop", "Files"),
+    "terminal": ("exec uwsm app -- ghostty", "Terminal"),
+    "run": ("exec oni-launcher run", "Run (launcher)"),
+    "powerMenu": ("exec dms ipc call powermenu toggle", "Power menu"),
+    "showDesktop": ("exec /usr/libexec/oni-blue/keys desktop", "Show desktop (again: back)"),
+    "desktopPrev": ("workspace e-1", "Previous desktop"),
+    "desktopNext": ("workspace e+1", "Next desktop"),
+    "fullscreen": ("fullscreen 0 toggle", "Fullscreen"),
+    "maximize": ("fullscreen 1 toggle", "Maximize"),
+    "wallpaper": ("exec dms ipc call dash toggle wallpaper", "Wallpaper picker"),
+    # DMS has no IPC for this; its own bar widget runs the same hyprctl command
+    "nextLayout": ("exec hyprctl switchxkblayout all next", "Next keyboard layout"),
+    "moveDesktopPrev": ("movetoworkspace r-1", "Move window to the previous desktop"),
+    "moveDesktopNext": ("movetoworkspace r+1", "Move window to the next desktop"),
+    # The magnifier: /usr/libexec/oni-blue/keys sets cursor:zoom_factor at runtime only
+    "zoomIn": ("exec /usr/libexec/oni-blue/keys zoom in", "Zoom in"),
+    "zoomOut": ("exec /usr/libexec/oni-blue/keys zoom out", "Zoom out"),
+    "zoomReset": ("exec /usr/libexec/oni-blue/keys zoom reset", "Zoom back to normal"),
+    "zoomToggle": ("exec /usr/libexec/oni-blue/keys zoom toggle", "Zoom on or off"),
+    "shortcuts": ("exec dms ipc call keybinds toggle hyprland", "Show keyboard shortcuts"),
+    "displayMode": ("exec dms ipc outputs cycleProfile", "Display mode (next profile)"),
+    "browserPicker": ("exec uwsm app -- /usr/libexec/oni-blue/browser-picker --show", "Browser profile picker"),
+    "colorPicker": ("exec dms ipc call oni-color-picker pick", "Color picker"),
+    "float": ("togglefloating", "Float window"),
+    "toggleSplit": ("layoutmsg togglesplit", "Toggle split direction"),
+    "snapLeft": ("movewindow l", "Snap window left"),
+    "snapRight": ("movewindow r", "Snap window right"),
+    "restore": ("fullscreen 1 unset", "Restore window"),
+    "monitorLeft": ("movewindow mon:l", "Move window to left monitor"),
+    "monitorRight": ("movewindow mon:r", "Move window to right monitor"),
+    "calculator": ("exec oni-launcher toggle =", "Calculator (launcher)"),
+    "mediaStop": ("exec dms ipc call mpris stop", "Stop playing"),
+    "kbdLightUp": ("exec /usr/libexec/oni-blue/keys kbd-light up", "Keyboard light brighter"),
+    "kbdLightDown": ("exec /usr/libexec/oni-blue/keys kbd-light down", "Keyboard light dimmer"),
+}
+for _n in range(1, 10):
+    ACTIONS["desktop%d" % _n] = ("workspace %d" % _n, "Desktop %d" % _n)
+    ACTIONS["moveToDesktop%d" % _n] = ("movetoworkspace %d" % _n, "Move window to desktop %d" % _n)
+NONE = "none"  # the key does nothing (dms keybinds remove)
+
+MODS = {"super": "SUPER", "mod4": "SUPER", "win": "SUPER", "ctrl": "CTRL", "control": "CTRL",
+        "alt": "ALT", "mod1": "ALT", "shift": "SHIFT"}
+MOD_ORDER = ("SUPER", "CTRL", "ALT", "SHIFT")
+KEY_RE = re.compile(r"^(?:(?:SUPER|CTRL|ALT|SHIFT) \+ ){0,4}[A-Za-z0-9_]{1,24}$")
+
+# Gestures: the Gestures plugin's keys and the values its page offers
+GESTURES = {
+    "swipe3h": ("desktops", "switchApps", "off"),
+    "swipe3up": ("overview", "launcher", "desktop", "fullscreen", "off"),
+    "swipe3down": ("closeOverview", "desktop", "off"),
+    "swipe4h": ("off", "desktops", "switchApps"),
+    "swipe4up": ("off", "overview", "launcher", "desktop", "fullscreen"),
+    "swipe4down": ("off", "closeOverview", "desktop"),
+    "pinchIn": ("launcher", "overview", "off"),
+    "pinchOut": ("desktop", "overview", "off"),
+}
+# Oni Blue's defaults: the same as gestures.lua and GesturesSettings.qml, and the
+# scrolling seeded in /etc/skel (touchpad traditional; mouse is DMS's default, off)
+DEFAULT_GESTURES = {
+    "swipe3h": "desktops", "swipe3up": "overview", "swipe3down": "closeOverview",
+    "swipe4h": "off", "swipe4up": "off", "swipe4down": "off",
+    "pinchIn": "launcher", "pinchOut": "desktop",
+}
+DEFAULT_SCROLL = {"touchpad": False, "mouse": False}
+
+# "Use ⌘ in apps, like a Mac" (Mac keys only; --cmd-copy). Every key below is an
+# ordinary DMS keybind (`dms keybinds set`), so it shows in DMS Settings → Keybinds
+# with its description and the person can change or remove it there. Each one runs
+# /usr/libexec/oni-blue/cmd-key, which sends a key to whatever has the keyboard (a
+# window, or a DMS panel's text box) with Hyprland's send_shortcut:
+#   * `cmd-key send MODS key`: always the same key.
+#   * `cmd-key <key>`: the answer depends on the window: terminals get Ctrl+Shift,
+#     browsers get back/forward and history. Keep CMD_OPS's keys the same as cmd-key's list.
+# Why not DMS's own `sendshortcut` action: inside a bind Hyprland sends the press, then
+# clears the modifiers while the key is still down, so a held ⌘- would type "-----".
+# From cmd-key the press and release go together, and the "e" flag repeats it.
+# send_shortcut never fires our own binds (Actions::pass goes straight to the seat), so
+# ⌃← can switch desktops while ⌥← sends Ctrl+← to the app.
+# Oni Blue's own Super keys that clash move to Ctrl+Super (⌃⌘), as macOS does.
+# Internal only: a presets file can't name these (validate() allows only ACTIONS).
+CMD_KEY = "/usr/libexec/oni-blue/cmd-key"
+CMD_LETTERS = "ABCDEFGIJKLNOPQRSTUVWXYZ"   # not H (show desktop) or M (Oni's show desktop)
+CMD_PUNCT_SEND = (("comma", ","), ("period", "."), ("slash", "/"), ("semicolon", ";"),
+                  ("minus", "-"), ("equal", "="), ("Return", "↩"))
+SYM = {"SUPER": "⌘", "CTRL": "⌃", "ALT": "⌥", "SHIFT": "⇧", "left": "←", "right": "→", "up": "↑",
+       "down": "↓", "BackSpace": "⌫", "bracketleft": "[", "bracketright": "]", "grave": "`",
+       "Home": "Home", "End": "End", "Page_Up": "Page Up", "Page_Down": "Page Down"}
+
+
+def _mac(key):
+    """'SUPER + SHIFT + left' -> '⌘⇧←' (for DMS's description)."""
+    parts = [p.strip() for p in key.split("+")]
+    return "".join(SYM.get(p, dict(CMD_PUNCT_SEND).get(p, p)) for p in parts)
+
+
+def _pc(mods, key):
+    m = [x for x in mods.split("_") if x and x != "NONE"]
+    names = {"CTRL": "Ctrl", "SHIFT": "Shift", "ALT": "Alt"}
+    k = SYM.get(key, dict(CMD_PUNCT_SEND).get(key, key.upper() if len(key) == 1 else key))
+    return "+".join([names[x] for x in m] + [k])
+
+
+CMD_ACTIONS = {}   # op -> (DMS action, description, repeat)
+CMD_OPS = []       # (key, op)
+
+
+def _repeats(key):
+    k = key.split("+")[-1].strip()
+    return k in ("left", "right", "up", "down", "BackSpace", "minus", "equal", "Z")
+
+
+def _send(key, mods, sym, desc=None):
+    op = "send:%s:%s" % (mods, sym)
+    CMD_ACTIONS[op] = ("exec %s send %s %s" % (CMD_KEY, mods, sym),
+                       desc or "%s → %s" % (_mac(key), _pc(mods, sym)), _repeats(key))
+    CMD_OPS.append((key, op))
+
+
+def _cmd(key, arg, desc):
+    op = "cmd:" + arg
+    CMD_ACTIONS[op] = ("exec %s %s" % (CMD_KEY, arg), desc, _repeats(key))
+    CMD_OPS.append((key, op))
+
+
+def _build_cmd():
+    for c in CMD_LETTERS:
+        extra = {"K": " (terminal: clear)", "Y": " (browser: history)"}.get(c, "")
+        _cmd("SUPER + " + c, c.lower(), "⌘%s → app (Ctrl+%s)%s" % (c, c, extra))
+    for c in "ABCDEFGHIJKLMNOPRSTUVWXYZ":   # not Q: ⌘⇧Q is the power menu
+        _send("SUPER + SHIFT + " + c, "CTRL_SHIFT", c.lower(), "⌘⇧%s → app (Ctrl+Shift+%s)" % (c, c))
+    for d in range(10):
+        _cmd("SUPER + %d" % d, str(d), "⌘%d → app (Ctrl+%d; terminal: Alt+%d)" % (d, d, d))
+    for name, sym in CMD_PUNCT_SEND:
+        _send("SUPER + " + name, "CTRL", name, "⌘%s → app (Ctrl+%s)" % (sym, "Enter" if name == "Return" else sym))
+    _cmd("SUPER + bracketleft", "bracketleft", "⌘[ → app (browser: back)")
+    _cmd("SUPER + bracketright", "bracketright", "⌘] → app (browser: forward)")
+    # Text keys, as on a Mac (with ⇧ they select)
+    _send("SUPER + left", "NONE", "Home")
+    _send("SUPER + right", "NONE", "End")
+    _send("SUPER + SHIFT + left", "SHIFT", "Home")
+    _send("SUPER + SHIFT + right", "SHIFT", "End")
+    _send("SUPER + up", "CTRL", "Home")
+    _send("SUPER + down", "CTRL", "End")
+    _send("SUPER + SHIFT + up", "CTRL_SHIFT", "Home")
+    _send("SUPER + SHIFT + down", "CTRL_SHIFT", "End")
+    _send("ALT + left", "CTRL", "left")
+    _send("ALT + right", "CTRL", "right")
+    _send("ALT + SHIFT + left", "CTRL_SHIFT", "left")
+    _send("ALT + SHIFT + right", "CTRL_SHIFT", "right")
+    _send("ALT + BackSpace", "CTRL", "BackSpace")
+    _cmd("SUPER + BackSpace", "BackSpace", "⌘⌫ → delete to the start of the line")
+    _send("SUPER + SHIFT + bracketleft", "CTRL", "Page_Up", "⌘⇧[ → previous tab (Ctrl+Page Up)")
+    _send("SUPER + SHIFT + bracketright", "CTRL", "Page_Down", "⌘⇧] → next tab (Ctrl+Page Down)")
+    _send("SUPER + ALT + I", "CTRL_SHIFT", "i", "⌥⌘I → developer tools (Ctrl+Shift+I)")
+    _send("SUPER + ALT + J", "CTRL_SHIFT", "j", "⌥⌘J → console (Ctrl+Shift+J)")
+    # Oni Blue's own keys move to ⌃⌘, and desktops to ⌃ (Mission Control's keys)
+    for key, act in (("SUPER + CTRL + V", "clipboard"), ("SUPER + CTRL + A", "quickSettings"),
+                     ("SUPER + CTRL + N", "notifications"), ("SUPER + CTRL + comma", "settings"),
+                     ("SUPER + CTRL + P", "displayMode"), ("SUPER + CTRL + B", "browserPicker"),
+                     ("SUPER + CTRL + W", "wallpaper"), ("SUPER + CTRL + C", "colorPicker"),
+                     ("SUPER + CTRL + J", "toggleSplit"), ("SUPER + CTRL + SHIFT + F", "float"),
+                     ("SUPER + grave", "switchNext"),
+                     ("CTRL + left", "desktopPrev"), ("CTRL + right", "desktopNext")):
+        CMD_OPS.append((key, act))
+    for n in range(1, 10):
+        CMD_OPS.append(("CTRL + %d" % n, "desktop%d" % n))
+        CMD_OPS.append(("CTRL + SHIFT + %d" % n, "moveToDesktop%d" % n))
+
+
+_build_cmd()
+
+
+class Invalid(Exception):
+    pass
+
+
+def log(*a):
+    print("presets:", *a, file=sys.stderr)
+
+
+# ── Keys ──
+
+def canon_key(key):
+    """'super+shift + s' -> 'SUPER + SHIFT + S' (our order; DMS writes it as given)."""
+    parts = [p.strip() for p in str(key).split("+") if p.strip()]
+    if not parts:
+        raise Invalid("empty key")
+    mods, rest = set(), []
+    for p in parts:
+        m = MODS.get(p.lower())
+        if m:
+            mods.add(m)
+        else:
+            rest.append(p)
+    if len(rest) != 1:
+        raise Invalid("key needs exactly one non-modifier: %r" % key)
+    k = rest[0]
+    if len(k) == 1:
+        k = k.upper()
+    return " + ".join([m for m in MOD_ORDER if m in mods] + [k])
+
+
+def norm_key(key):
+    """Order- and case-free identity of a key combination, for comparing."""
+    parts = [p.strip() for p in str(key).split("+") if p.strip()]
+    mods = sorted({MODS[p.lower()] for p in parts if p.lower() in MODS})
+    rest = [p.lower() for p in parts if p.lower() not in MODS]
+    return "+".join(mods + rest)
+
+
+UNBIND_RE = re.compile(r'^hl\.unbind\(\s*"([^"]*)"\s*\)\s*$')
+BIND_RE = re.compile(r'^hl\.bind\(\s*"([^"]*)"\s*,')
+
+
+def read_overrides():
+    """The person's DMS overrides (binds-user.lua, written by DMS): norm -> {key, line}.
+    Read only, the same way DMS reads it: a bind line wins over an unbind of that key."""
+    binds, unbinds, custom = {}, {}, False
+    try:
+        with open(BINDS_USER, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except FileNotFoundError:
+        return {}, False
+    for raw in lines:
+        line = " ".join(raw.split())
+        if not line or line.startswith("--"):
+            continue
+        m = UNBIND_RE.match(line)
+        if m:
+            unbinds[norm_key(m.group(1))] = m.group(1)
+            continue
+        m = BIND_RE.match(line)
+        if m:
+            binds[norm_key(m.group(1))] = {"key": m.group(1), "line": line}
+            continue
+        custom = True  # Lua of the person's own: DMS would drop it when it rewrites the file
+    out = dict(binds)
+    for n, k in unbinds.items():
+        if n not in out:
+            out[n] = {"key": k, "line": "unbind"}
+    return out, custom
+
+
+def dms(*args, timeout=20):
+    try:
+        r = subprocess.run(["dms", *args], capture_output=True, text=True, timeout=timeout)
+        return r.returncode, (r.stdout or "").strip()
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 1, str(e)
+
+
+def run_op(key, op, release=False, repeat=False):
+    if op == NONE:
+        rc, out = dms("keybinds", "remove", "hyprland", key)
+    else:
+        if op in ACTIONS:
+            action, desc = ACTIONS[op]
+        else:
+            action, desc, _ = CMD_ACTIONS[op]
+        args = ["keybinds", "set", "hyprland", key, action, "--desc", desc]
+        flags = ("r" if release else "") + ("e" if repeat else "")
+        if flags:
+            args += ["--flags", flags]
+        rc, out = dms(*args)
+    if rc != 0:
+        log("dms keybinds failed for", key, out)
+    return rc == 0
+
+
+def autoreload(on):
+    """Hyprland reloads its config after every write to a file it loaded, so ~150 DMS
+    writes would mean ~150 reloads. Pause that while we save (a runtime value only,
+    never a file); the reload at the end brings the config's own value back."""
+    try:
+        subprocess.run(["hyprctl", "eval", "hl.config({ misc = { disable_autoreload = %s } })"
+                        % ("false" if on else "true")], capture_output=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+def _sig(op, release, repeat):
+    return (op, bool(release), bool(repeat))
+
+
+def apply_keys(state, desired):
+    """desired: norm -> {key, op, release, repeat, by}. Returns (ok, kept keys, blocked)."""
+    owned = state.get("owned", [])
+    cur, custom = read_overrides()
+    wanted = {n: d for n, d in desired.items()}
+    same = (sorted((e["norm"],) + _sig(e["op"], e.get("release"), e.get("repeat")) for e in owned)
+            == sorted((n,) + _sig(d["op"], d["release"], d.get("repeat")) for n, d in wanted.items()))
+    if same:
+        return True, [], False
+    if custom:
+        return False, [], True
+    autoreload(False)
+    try:
+        return _apply_keys(state, owned, cur, wanted)
+    finally:
+        autoreload(True)
+
+
+def _apply_keys(state, owned, cur, wanted):
+    ok, kept, new_owned = True, [], []
+    # 1. Give back what we set, unless the person changed it since (then it's theirs)
+    for e in owned:
+        c = cur.get(e["norm"])
+        if c is None or c["line"] != e["line"]:
+            continue  # reset or changed by the person: no longer ours (step 2 keeps theirs)
+        d = wanted.get(e["norm"])
+        if d and _sig(d["op"], d["release"], d.get("repeat")) == _sig(e["op"], e.get("release"), e.get("repeat")):
+            e["by"] = d["by"]
+            new_owned.append(e)
+            wanted.pop(e["norm"])
+            continue
+        r, _ = dms("keybinds", "reset", "hyprland", c["key"])
+        ok = ok and r == 0
+    # 2. Set the new ones, skipping any key the person set themselves
+    cur, _ = read_overrides()
+    done = []
+    for n, d in wanted.items():
+        if n in cur:
+            kept.append(cur[n]["key"])
+            continue
+        if run_op(d["key"], d["op"], d["release"], d.get("repeat", False)):
+            done.append((n, d))
+        else:
+            ok = False
+    # 3. Remember exactly what DMS wrote, to know later whether it's still ours
+    cur, _ = read_overrides()
+    for n, d in done:
+        if n in cur:
+            new_owned.append({"key": d["key"], "norm": n, "op": d["op"], "release": d["release"],
+                              "repeat": bool(d.get("repeat")), "by": d["by"], "line": cur[n]["line"]})
+    state["owned"] = new_owned
+    return ok, sorted(set(kept)), False
+
+
+def desired_keys(presets, keys_style, cmd_copy):
+    out = {}
+    if keys_style in STYLES:
+        for item in presets["styles"][keys_style].get("keys", []):
+            k = canon_key(item["key"])
+            out[norm_key(k)] = {"key": k, "op": item["action"],
+                                "release": bool(item.get("release", False)),
+                                "repeat": bool(item.get("repeat", False)), "by": "keys"}
+    if cmd_copy:
+        for key, op in CMD_OPS:
+            rep = CMD_ACTIONS[op][2] if op in CMD_ACTIONS else False
+            out[norm_key(key)] = {"key": key, "op": op, "release": False, "repeat": rep, "by": "cmd"}
+    return out
+
+
+# ── Gestures and scrolling (through DMS IPC) ──
+
+def gestures_for(presets, style):
+    if style in STYLES:
+        g = dict(DEFAULT_GESTURES)
+        g.update(presets["styles"][style].get("gestures", {}))
+        return g
+    return dict(DEFAULT_GESTURES)
+
+
+def scroll_for(presets, style):
+    if style in STYLES:
+        s = dict(DEFAULT_SCROLL)
+        s.update(presets["styles"][style].get("scroll", {}))
+        return s
+    return dict(DEFAULT_SCROLL)
+
+
+def apply_gestures(values):
+    rc, out = dms("ipc", "call", "oniGestures", "ping", timeout=8)
+    if rc != 0 or not out.startswith("ONI_GESTURES_OK"):
+        return "plugin_off"
+    for k in GESTURES:
+        rc, out = dms("ipc", "call", "oniGestures", "set", k, values[k], timeout=8)
+        if rc != 0 or not out.startswith("ONI_GESTURES_OK"):
+            log("gesture", k, out)
+            return "failed"
+    return "ok"
+
+
+def apply_scroll(values):
+    for k, name in (("touchpad", "touchpadNaturalScroll"), ("mouse", "mouseNaturalScroll")):
+        rc, out = dms("ipc", "call", "settings", "set", name, "true" if values[k] else "false", timeout=8)
+        if rc != 0 or "SUCCESS" not in out:
+            log("scroll", name, out)
+            return "failed"
+    return "ok"
+
+
+SWAP = "altwin:swap_alt_win"
+
+
+def keyboard_options():
+    """DMS's keyboardOptions (XKB options, comma-separated), or None if DMS doesn't answer."""
+    rc, out = dms("ipc", "call", "settings", "get", "keyboardOptions", timeout=8)
+    if rc != 0:
+        return None
+    try:
+        v = json.loads(out)
+    except ValueError:
+        return None
+    return v if isinstance(v, str) else ("" if v is None else None)
+
+
+def apply_swap(on):
+    """"Put ⌘ next to the space bar" (PC keyboards): DMS's own keyboardOptions setting,
+    adding or removing only altwin:swap_alt_win; the person's other options stay."""
+    opts = keyboard_options()
+    if opts is None:
+        return "failed"
+    items = [o for o in (x.strip() for x in opts.split(",")) if o and o != SWAP]
+    if on:
+        items.append(SWAP)
+    new = ",".join(items)
+    if new == opts:
+        return "ok"
+    rc, out = dms("ipc", "call", "settings", "set", "keyboardOptions", new, timeout=8)
+    return "ok" if rc == 0 and "SUCCESS" in out else "failed"
+
+
+def hypr_reload():
+    try:
+        subprocess.run(["hyprctl", "reload"], capture_output=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+# ── Presets files ──
+
+def validate(doc):
+    """Raise Invalid unless doc is a presets file naming only known things."""
+    if not isinstance(doc, dict) or set(doc) - {"format", "version", "styles"}:
+        raise Invalid("unknown top-level fields")
+    if doc.get("format") != 1:
+        raise Invalid("format must be 1")
+    v = doc.get("version")
+    if type(v) is not int or not 1 <= v <= 1000000:
+        raise Invalid("version must be a whole number")
+    styles = doc.get("styles")
+    if not isinstance(styles, dict) or set(styles) != set(STYLES):
+        raise Invalid("styles must be exactly windows, mac and gnome")
+    for name, st in styles.items():
+        if not isinstance(st, dict) or set(st) - {"keys", "gestures", "scroll"}:
+            raise Invalid("%s: unknown fields" % name)
+        keys = st.get("keys", [])
+        if not isinstance(keys, list) or len(keys) > 40:
+            raise Invalid("%s: keys must be a list of at most 40" % name)
+        seen = set()
+        for item in keys:
+            if not isinstance(item, dict) or set(item) - {"key", "action", "release", "repeat"}:
+                raise Invalid("%s: a key has unknown fields" % name)
+            key, action = item.get("key"), item.get("action")
+            if not isinstance(key, str) or not KEY_RE.match(key):
+                raise Invalid("%s: bad key %r" % (name, key))
+            if action != NONE and action not in ACTIONS:
+                raise Invalid("%s: unknown action %r" % (name, action))
+            for flag in ("release", "repeat"):
+                if flag in item and type(item[flag]) is not bool:
+                    raise Invalid("%s: %s must be true or false" % (name, flag))
+            n = norm_key(canon_key(key))
+            if n in seen:
+                raise Invalid("%s: %s twice" % (name, key))
+            seen.add(n)
+        g = st.get("gestures", {})
+        if not isinstance(g, dict):
+            raise Invalid("%s: gestures must be an object" % name)
+        for k, val in g.items():
+            if k not in GESTURES or val not in GESTURES[k]:
+                raise Invalid("%s: gesture %s=%r not allowed" % (name, k, val))
+        s = st.get("scroll", {})
+        if not isinstance(s, dict) or set(s) - {"touchpad", "mouse"}:
+            raise Invalid("%s: scroll may set only touchpad and mouse" % name)
+        if any(type(x) is not bool for x in s.values()):
+            raise Invalid("%s: scroll values must be true or false" % name)
+    return doc
+
+
+def load_file(path):
+    with open(path, encoding="utf-8") as f:
+        if os.fstat(f.fileno()).st_size > MAX_DOWNLOAD:
+            raise Invalid("file too big")
+        return validate(json.load(f))
+
+
+def load_presets():
+    """The shipped file, or a downloaded one when it's valid and newer."""
+    shipped = load_file(SHIPPED)
+    try:
+        dl = load_file(DOWNLOADED)
+        if dl["version"] > shipped["version"]:
+            return dl, "downloaded"
+    except FileNotFoundError:
+        pass
+    except (Invalid, ValueError, OSError) as e:
+        log("downloaded presets not used:", e)
+    return shipped, "shipped"
+
+
+# ── State (our own file; written only on a click or the first-login step) ──
+
+def load_state():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            s = json.load(f)
+        if isinstance(s, dict):
+            s.setdefault("owned", [])
+            return s
+    except (OSError, ValueError):
+        pass
+    return {"keys": "default", "gestures": "default", "scroll": "default",
+            "cmdCopy": False, "owned": []}
+
+
+def save_state(s):
+    os.makedirs(STATE_DIR, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=STATE_DIR, prefix=".presets-")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(s, f, indent=1)
+        f.write("\n")
+    os.replace(tmp, STATE)
+
+
+def lock():
+    os.makedirs(STATE_DIR, exist_ok=True)
+    fd = os.open(os.path.join(STATE_DIR, ".presets.lock"), os.O_CREAT | os.O_RDWR, 0o600)
+    fcntl.flock(fd, fcntl.LOCK_EX)
+    return fd
+
+
+# ── Commands ──
+
+def cmd_apply(keys=None, gestures=None, scroll=None, cmd_copy=None, swap=None):
+    presets, _ = load_presets()
+    state = load_state()
+    result = {"ok": True, "kept": [], "keys": None, "gestures": None, "scroll": None, "swap": None}
+    k = keys or state.get("keys", "default")
+    c = state.get("cmdCopy", False) if cmd_copy is None else cmd_copy
+    if k != "mac":
+        c = False  # ⌘ for copy and paste comes only with Mac keys
+    if keys is not None or cmd_copy is not None or c != state.get("cmdCopy", False):
+        ok, kept, blocked = apply_keys(state, desired_keys(presets, k, c))
+        result["kept"] = kept
+        if blocked:
+            result["keys"] = "custom_lines"
+            result["ok"] = False
+        else:
+            result["keys"] = "ok" if ok else "failed"
+            result["ok"] = result["ok"] and ok
+            state["keys"], state["cmdCopy"] = k, c
+    if gestures is not None:
+        r = apply_gestures(gestures_for(presets, gestures))
+        result["gestures"] = r
+        if r == "ok":
+            state["gestures"] = gestures
+        result["ok"] = result["ok"] and r == "ok"
+    if scroll is not None:
+        r = apply_scroll(scroll_for(presets, scroll))
+        result["scroll"] = r
+        if r == "ok":
+            state["scroll"] = scroll
+        result["ok"] = result["ok"] and r == "ok"
+    if swap is not None:
+        r = apply_swap(swap)
+        result["swap"] = r
+        result["ok"] = result["ok"] and r == "ok"
+    save_state(state)
+    if result["keys"] or result["gestures"]:
+        time.sleep(0.5)  # DMS saves the gesture choices a moment after the call
+        hypr_reload()
+    result["state"] = public_state(state)
+    result["state"]["swapAltWin"] = swap_on()
+    return result
+
+
+def swap_on():
+    opts = keyboard_options()
+    return bool(opts) and SWAP in [o.strip() for o in opts.split(",")]
+
+
+def public_state(state):
+    return {"keys": state.get("keys", "default"), "gestures": state.get("gestures", "default"),
+            "scroll": state.get("scroll", "default"), "cmdCopy": bool(state.get("cmdCopy")),
+            "owned": len(state.get("owned", []))}
+
+
+def cmd_status():
+    presets, source = load_presets()
+    state = load_state()
+    _, custom = read_overrides()
+    pub = public_state(state)
+    # Read from DMS each time: DMS's setting is the truth, not a copy of ours
+    pub["swapAltWin"] = swap_on()
+    return {
+        "state": pub,
+        "source": source,
+        "version": presets["version"],
+        "styles": presets["styles"],
+        "defaults": {"gestures": DEFAULT_GESTURES, "scroll": DEFAULT_SCROLL},
+        "keysBlocked": custom,
+    }
+
+
+def cmd_update():
+    """Only when the person presses "Check for newer presets". Sends nothing about them:
+    a plain GET of one public file. The file may only name things in the allowlist."""
+    presets, _ = load_presets()
+    os.makedirs(os.path.dirname(DOWNLOADED), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(DOWNLOADED), prefix=".download-")
+    os.close(fd)
+    try:
+        r = subprocess.run(["curl", "-fsSL", "--proto", "=https", "--max-time", "20",
+                            "--max-filesize", str(MAX_DOWNLOAD), "-o", tmp, UPDATE_URL],
+                           capture_output=True, timeout=30)
+        if r.returncode != 0:
+            return {"result": "failed", "version": presets["version"]}
+        try:
+            new = load_file(tmp)
+        except (Invalid, ValueError, OSError, UnicodeDecodeError) as e:
+            log("download rejected:", e)
+            return {"result": "invalid", "version": presets["version"]}
+        if new["version"] <= presets["version"]:
+            return {"result": "current", "version": presets["version"]}
+        os.replace(tmp, DOWNLOADED)
+        return {"result": "updated", "version": new["version"]}
+    except (OSError, subprocess.TimeoutExpired):
+        return {"result": "failed", "version": presets["version"]}
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def parse_marker(text):
+    """'keys=mac gestures=windows scroll=mac cmdcopy=on' -> apply arguments."""
+    out = {}
+    for tok in text.split():
+        name, _, val = tok.partition("=")
+        name, val = name.strip().lower(), val.strip().lower()
+        if name in ("keys", "gestures", "scroll") and val in CHOICES:
+            out[name] = val
+        elif name == "cmdcopy" and val in ("on", "off"):
+            out["cmd_copy"] = val == "on"
+    return out
+
+
+def wait_for_dms(seconds=90):
+    end = time.time() + seconds
+    while time.time() < end:
+        rc, out = dms("ipc", "call", "settings", "get", "touchpadNaturalScroll", timeout=5)
+        if rc == 0 and out in ("true", "false"):
+            return True
+        time.sleep(2)
+    return False
+
+
+def cmd_first_login():
+    """The installer's pick, applied once. The marker goes first, so it never repeats."""
+    try:
+        with open(MARKER, encoding="utf-8") as f:
+            text = f.read(4096)
+    except OSError:
+        return {"ok": True, "result": "no_marker"}
+    os.unlink(MARKER)
+    args = {k: v for k, v in parse_marker(text).items() if v != "default"}
+    if not args or args == {"cmd_copy": False}:
+        return {"ok": True, "result": "nothing"}
+    if not wait_for_dms():
+        return {"ok": False, "result": "dms_not_ready"}
+    if "gestures" in args:
+        # The Gestures plugin's daemon loads a moment after DMS answers
+        end = time.time() + 30
+        while time.time() < end:
+            rc, out = dms("ipc", "call", "oniGestures", "ping", timeout=5)
+            if rc == 0 and out.startswith("ONI_GESTURES_OK"):
+                break
+            time.sleep(1)
+    return cmd_apply(**args)
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        print(__doc__.strip())
+        return 0
+    cmd, rest = argv[0], argv[1:]
+    if cmd == "validate":
+        try:
+            load_file(rest[0])
+            print(json.dumps({"ok": True}))
+            return 0
+        except (Invalid, ValueError, OSError, IndexError) as e:
+            print(json.dumps({"ok": False, "error": str(e)}))
+            return 1
+    if cmd == "status":
+        print(json.dumps(cmd_status()))
+        return 0
+    fd = lock()
+    try:
+        if cmd == "apply":
+            opts = {}
+            it = iter(rest)
+            for a in it:
+                name = {"--keys": "keys", "--gestures": "gestures", "--scroll": "scroll",
+                        "--cmd-copy": "cmd_copy", "--swap-alt-win": "swap"}.get(a)
+                val = next(it, "")
+                if name in ("cmd_copy", "swap") and val in ("on", "off"):
+                    opts[name] = val == "on"
+                elif name and val in CHOICES:
+                    opts[name] = val
+                else:
+                    print("presets: bad argument %s %s" % (a, val), file=sys.stderr)
+                    return 2
+            res = cmd_apply(**opts)
+        elif cmd == "reset":
+            res = cmd_apply(keys="default", gestures="default", scroll="default", cmd_copy=False)
+        elif cmd == "update":
+            res = cmd_update()
+        elif cmd == "first-login":
+            res = cmd_first_login()
+        else:
+            print("presets: unknown command %s (try --help)" % cmd, file=sys.stderr)
+            return 2
+    finally:
+        os.close(fd)
+    print(json.dumps(res))
+    return 0 if res.get("ok", True) or res.get("result") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

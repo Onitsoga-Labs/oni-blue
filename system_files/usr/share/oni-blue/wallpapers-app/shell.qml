@@ -6,12 +6,13 @@
 // is DMS's Window opacity, like any app window. Nothing here writes DMS's files.
 //
 // Keys: arrows move, Shift+arrows select more, Space selects, Ctrl+A all; D dark,
-// L light, A (or B) both; P pause or resume; G group; Enter use now; Delete to the
+// L light, A (or B) both; P pause or resume; G groups; Enter use now; Delete to the
 // Trash; Ctrl+Z undo; Ctrl+O add pictures; Ctrl+F search; Esc closes what's open.
 //
 // Testing (docs/MAINTAINING.md → Wallpapers app): ONI_WALLPAPERS_CMD swaps the helper,
 // ONI_WALLPAPERS_SHOT=<png> saves a picture of the window and quits, and
-// ONI_WALLPAPERS_DEMO='{"view": "dark", "select": [...], "menu": true, ...}' sets the scene.
+// ONI_WALLPAPERS_DEMO='{"view": "dark", "select": [...], "menu": true, ...}' sets the scene
+// (also "groups": the G menu, "use": an id for Use now, "mode": a switch, "switching").
 import QtQuick
 import QtQuick.Layouts
 import Qt.labs.folderlistmodel
@@ -20,6 +21,7 @@ import Quickshell.Io
 
 ShellRoot {
     id: root
+    OniI18n { id: i18n }
 
     readonly property string helper: Quickshell.env("ONI_WALLPAPERS_CMD") || "/usr/libexec/oni-blue/wallpapers"
     readonly property var demo: { try { return JSON.parse(Quickshell.env("ONI_WALLPAPERS_DEMO") || "{}") } catch (e) { return {} } }
@@ -161,35 +163,38 @@ ShellRoot {
             case "any": return p.look === "any" && !p.paused
             case "paused": return p.paused
         }
-        if (v.startsWith("g:")) return (p.group || "").toLowerCase() === v.slice(2).toLowerCase()
+        if (v === "g:") return groupsOf(p).length === 0
+        if (v.startsWith("g:")) { const n = v.slice(2).toLowerCase(); return groupsOf(p).some(g => g.toLowerCase() === n) }
         return true
     }
+    // A picture's groups: "groups" (ONI-164), else the older single "group"
+    function groupsOf(p) { return p ? (p.groups || (p.group ? [p.group] : [])) : [] }
     function countIn(v) { let n = 0; for (const p of pics) if (inView(p, v)) n++; return n }
     readonly property var shown: {
         const q = search.trim().toLowerCase()
-        return pics.filter(p => inView(p, view) && (!q || p.name.toLowerCase().includes(q) || (p.group || "").toLowerCase().includes(q)))
+        return pics.filter(p => inView(p, view) && (!q || p.name.toLowerCase().includes(q) || groupsOf(p).some(g => g.toLowerCase().includes(q))))
     }
     readonly property string viewTitle: {
         switch (view) {
-            case "all": return "All wallpapers"
-            case "dark": return "In dark mode"
-            case "light": return "In light mode"
-            case "any": return "Both modes"
-            case "paused": return "Paused"
+            case "all": return i18n.tr("All wallpapers")
+            case "dark": return i18n.tr("In dark mode")
+            case "light": return i18n.tr("In light mode")
+            case "any": return i18n.tr("Both modes")
+            case "paused": return i18n.tr("Paused")
         }
-        return view === "g:" ? "Not in a group" : view.slice(2)
+        return view === "g:" ? i18n.tr("Not in a group") : view.slice(2)
     }
     readonly property string viewHint: {
         switch (view) {
-            case "all": return "Every wallpaper you have. Dimmed ones are paused."
-            case "dark": return "These take turns while your desktop is dark: the Dark ones and the Both ones."
-            case "light": return "These take turns while your desktop is light: the Light ones and the Both ones."
-            case "any": return "Colorful pictures that suit dark and light mode alike."
-            case "paused": return "Kept, but never shown as wallpaper. Resume them any time."
+            case "all": return i18n.tr("Every wallpaper you have. Dimmed ones are paused.")
+            case "dark": return i18n.tr("These take turns while your desktop is dark: the Dark ones and the Both ones.")
+            case "light": return i18n.tr("These take turns while your desktop is light: the Light ones and the Both ones.")
+            case "any": return i18n.tr("Colorful pictures that suit dark and light mode alike.")
+            case "paused": return i18n.tr("Kept, but never shown as wallpaper. Resume them any time.")
         }
-        if (view === "g:") return "Wallpapers you haven't put in a group."
+        if (view === "g:") return i18n.tr("Wallpapers you haven't put in a group.")
         const g = groups.find(x => "g:" + x.name === view)
-        return g && g.paused ? "This group is paused: its pictures stay here, out of rotation." : "Your own group. Pause it to take all of it out of rotation at once."
+        return g && g.paused ? i18n.tr("This group is paused: its pictures stay here, out of rotation.") : i18n.tr("Your own group. Pause it to take all of it out of rotation at once.")
     }
     readonly property var currentGroup: view.startsWith("g:") && view !== "g:" ? groups.find(x => "g:" + x.name === view) || null : null
 
@@ -226,24 +231,36 @@ ShellRoot {
     readonly property var one: selPics.length === 1 ? selPics[0] : null
 
     // ---- doing things ------------------------------------------------------------------
-    property bool busy: actProc.running
+    property bool busy: actProc.running || actQueue.length > 0
     property var lastUndo: null
+    // One helper run at a time, in order: a quick second key press is never lost
+    property var actQueue: []
     function act(args, after) {
-        if (actProc.running) return
-        actProc.after = after || null
-        actProc.command = [helper].concat(args)
+        actQueue = actQueue.concat([{ args: args, after: after || null }])
+        actNext()
+    }
+    function actNext() {
+        // The next job waits for the process to end and its output to be read
+        if (actProc.running || actProc.job || !actQueue.length) return
+        actProc.job = actQueue[0]
+        actQueue = actQueue.slice(1)
+        actProc.command = [helper].concat(actProc.job.args)
         actProc.running = true
     }
     Process {
         id: actProc
-        property var after: null
+        property var job: null
+        onRunningChanged: if (!running) Qt.callLater(root.actNext)
         stdout: StdioCollector {
             onStreamFinished: {
                 let r = {}
-                try { const l = text.trim().split("\n"); r = JSON.parse(l[l.length - 1]) } catch (e) { r = { ok: false, message: "Something went wrong. Nothing was lost." } }
-                if (actProc.after) actProc.after(r)
+                try { const l = text.trim().split("\n"); r = JSON.parse(l[l.length - 1]) } catch (e) { r = { ok: false, message: i18n.tr("Something went wrong. Nothing was lost.") } }
+                const after = actProc.job ? actProc.job.after : null
+                actProc.job = null
+                if (after) after(r)
                 else root.done(r)
                 root.reload()
+                Qt.callLater(root.actNext)
             }
         }
     }
@@ -252,9 +269,9 @@ ShellRoot {
         let msg = r.message || ""
         for (const w of r.wallpaper || []) {
             if (w.error) msg += " " + w.error
-            else if (w.when === "later") msg += " The " + w.mode + " mode wallpaper changes next time you switch."
+            else if (w.when === "later") msg += " " + (w.mode === "light" ? i18n.tr("The light mode wallpaper changes next time you switch.") : i18n.tr("The dark mode wallpaper changes next time you switch."))
         }
-        toast.show(msg, r.ok === false, r.undo && r.undo.length ? "Undo" : "", r.undo && r.undo.length ? () => root.undo() : null)
+        toast.show(msg, r.ok === false, r.undo && r.undo.length ? i18n.tr("Undo") : "", r.undo && r.undo.length ? () => root.undo() : null)
     }
     function setLook(look) {
         const ids = targets()
@@ -279,43 +296,93 @@ ShellRoot {
         act(["restore", undoFile.path])
     }
     FileView { id: undoFile; preload: false; path: root.runDir + "/oni-wallpapers-undo.json"; blockWrites: true; atomicWrites: true }
-    function setGroup(name) {
-        const ids = targets()
+    // Groups: a picture can be in several. how: "set" (only this one, "" for none), "add", "remove"
+    function groupAct(how, name, ids) {
+        ids = ids || targets()
         if (!ids.length) return
-        act(["group-set", name].concat(ids))
+        act(["group-" + how, name].concat(ids), r => {
+            if (menu.kind === "groups" && r.ids && r.ids.length) menu.groupIds = r.ids
+            root.done(r)
+            // pausing or resuming moves pictures (new ids): keep them selected
+            if (r.ids && r.ids.length && (root.selCount > 0 || ids.length > 1)) { const s = {}; for (const i of r.ids) s[i] = true; root.setSel(s) }
+        })
     }
+    function setGroup(name) { groupAct("set", name) }
     function use(m, id, fit) {
         const args = ["use", m, id]
         if (fit) args.push("--make-fit")
         act(args, r => {
-            if (r.needs) { confirm.ask(r.needs === "resume" ? "This picture is paused."
-                                                              : "This picture is set to " + lookWord(byId[id] ? byId[id].look : "") + ", so " + r.mode + " mode doesn't show it.",
-                                       r.needs === "resume" ? "Put it back in rotation and use it?" : "Show it in both modes (Both), and use it now?",
-                                       r.needs === "resume" ? "Resume and use" : "Make it Both and use",
-                                       () => root.use(m, id, true)); return }
-            if (r.when === "later") toast.show(r.message, false, "Switch to " + r.mode + " mode", () => root.switchMode(r.mode))
+            if (r.needs) { root.askFit(m, id, r); return }
+            if (r.when === "later") toast.show(r.message, false, r.mode === "light" ? i18n.tr("Switch to light mode") : i18n.tr("Switch to dark mode"), () => root.switchMode(r.mode))
             else root.done(r)
         })
     }
-    function switchMode(m) {
-        Quickshell.execDetached(["dms", "ipc", "call", "theme", m])
-        applyLater.restart()
+    // "Use now" on a picture the mode on now doesn't show: clear choices (owner, ONI-164)
+    function askFit(m, id, r) {
+        const p = byId[id], name = p ? p.name : i18n.tr("This picture")
+        if (r.needs === "resume") {
+            confirm.ask(i18n.tr("This picture is paused."), i18n.tr("Put it back in rotation and use it?"), i18n.tr("Resume and use"), () => root.use(m, id, true))
+            return
+        }
+        const light = r.mode === "light"
+        if (r.needs === "link" || m !== "now" && m !== mode) {
+            // the menu's "Use in light mode", or a Both picture whose link was deleted: one step
+            confirm.ask(r.needs === "link" ? (light ? i18n.tr("This picture's link in light mode was removed.") : i18n.tr("This picture's link in dark mode was removed."))
+                                           : (light ? i18n.tr("This picture is set to %1, so light mode doesn't show it.") : i18n.tr("This picture is set to %1, so dark mode doesn't show it.")).arg(lookWord(r.look || (p ? p.look : ""))),
+                        r.needs === "link" ? (light ? i18n.tr("Show it in light mode again, and use it?") : i18n.tr("Show it in dark mode again, and use it?")) : i18n.tr("Show it in both modes (Both), and use it?"),
+                        r.needs === "link" ? i18n.tr("Show and use") : i18n.tr("Make it Both and use"),
+                        () => root.use(m, id, true))
+            return
+        }
+        const own = r.look === "light" ? "light" : "dark", here = r.mode
+        const toLight = own === "light"
+        choice.ask(toLight ? i18n.tr("This picture is for light mode") : i18n.tr("This picture is for dark mode"),
+                   (toLight ? i18n.tr("%1 is set to Light. Dark mode is on now, and it shows only Dark and Both pictures.")
+                            : i18n.tr("%1 is set to Dark. Light mode is on now, and it shows only Light and Both pictures.")).arg(name)
+                   + (r.paused ? " " + i18n.tr("The picture is paused too: either choice puts it back in rotation.") : ""),
+                   [{ icon: toLight ? "light_mode" : "dark_mode", text: toLight ? i18n.tr("Switch to light mode and use it") : i18n.tr("Switch to dark mode and use it"),
+                      sub: toLight ? i18n.tr("Your desktop turns light now, with this picture.") : i18n.tr("Your desktop turns dark now, with this picture."),
+                      run: () => root.act(["use", own, id, "--make-fit"], r2 => { if (r2.ok === false) root.done(r2); else root.switchMode(own) }) },
+                    { icon: "contrast", text: here === "light" ? i18n.tr("Add it to light mode too") : i18n.tr("Add it to dark mode too"),
+                      sub: toLight ? i18n.tr("It becomes Both and shows now. Light mode keeps it too.") : i18n.tr("It becomes Both and shows now. Dark mode keeps it too."),
+                      run: () => root.use(here, id, true) }])
     }
-    Timer { id: applyLater; interval: 1500; onTriggered: { Quickshell.execDetached([root.helper, "apply-pending"]); reloadSoon.restart() } }
+    // Light or dark for the whole desktop: the helper asks DMS (dms ipc call theme light),
+    // waits for it, then uses a picture picked for that mode. Nothing here writes DMS's files.
+    property string switching: demo.switching || ""
+    function switchMode(m) {
+        if (modeProc.running || switching) return
+        if (m === mode && loaded && dmsSt.running) { toast.show(m === "light" ? i18n.tr("Light mode is on already.") : i18n.tr("Dark mode is on already."), false); return }
+        switching = m
+        modeProc.command = [helper, "mode", m]
+        modeProc.running = true
+    }
+    Process {
+        id: modeProc
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let r = {}
+                try { const l = text.trim().split("\n"); r = JSON.parse(l[l.length - 1]) } catch (e) { r = { ok: false, message: i18n.tr("The mode didn't change. Nothing was lost.") } }
+                root.switching = ""
+                root.done(r)
+                root.reload()
+            }
+        }
+    }
     function showInFiles(id) { Quickshell.execDetached([helper, "show", id || ""]) }
     function openRotation() { Quickshell.execDetached(["dms", "ipc", "call", "settings", "openWith", "wallpaper_cycling"]) }
-    function lookWord(l) { return l === "dark" ? "Dark" : l === "light" ? "Light" : l === "any" ? "Both" : "" }
+    function lookWord(l) { return l === "dark" ? i18n.tr("Dark") : l === "light" ? i18n.tr("Light") : l === "any" ? i18n.tr("Both") : "" }
     function lookIcon(l) { return l === "dark" ? "dark_mode" : l === "light" ? "light_mode" : "contrast" }
-    function fmtInterval(s) {
-        if (s % 3600 === 0) return s === 3600 ? "every hour" : "every " + (s / 3600) + " hours"
-        if (s % 60 === 0) return s === 60 ? "every minute" : "every " + (s / 60) + " minutes"
-        return "every " + s + " seconds"
-    }
     readonly property string rotationText: {
         if (!loaded) return ""
-        if (!dmsSt.cycling) return "Your wallpaper doesn't change by itself."
-        const how = dmsSt.cyclingMode === "time" ? "Changes every day at " + dmsSt.time : "Changes " + fmtInterval(dmsSt.interval || 300)
-        return how + (dmsSt.random ? ", in random order." : ", in order.")
+        if (!dmsSt.cycling) return i18n.tr("Your wallpaper doesn't change by itself.")
+        const r = dmsSt.random, s = dmsSt.interval || 300
+        if (dmsSt.cyclingMode === "time") return (r ? i18n.tr("Changes every day at %1, in random order.") : i18n.tr("Changes every day at %1, in order.")).arg(dmsSt.time)
+        if (s % 3600 === 0) return s === 3600 ? (r ? i18n.tr("Changes every hour, in random order.") : i18n.tr("Changes every hour, in order."))
+                                              : (r ? i18n.tr("Changes every %1 hours, in random order.") : i18n.tr("Changes every %1 hours, in order.")).arg(s / 3600)
+        if (s % 60 === 0) return s === 60 ? (r ? i18n.tr("Changes every minute, in random order.") : i18n.tr("Changes every minute, in order."))
+                                          : (r ? i18n.tr("Changes every %1 minutes, in random order.") : i18n.tr("Changes every %1 minutes, in order.")).arg(s / 60)
+        return (r ? i18n.tr("Changes every %1 seconds, in random order.") : i18n.tr("Changes every %1 seconds, in order.")).arg(s)
     }
 
     // ---- adding: pick or drop, look at them, then add ------------------------------
@@ -469,6 +536,8 @@ ShellRoot {
             id: bg
             anchors.fill: parent
             color: root.surface
+            LayoutMirroring.enabled: i18n.rtl
+            LayoutMirroring.childrenInherit: true
 
             DropArea {
                 id: drop
@@ -493,6 +562,7 @@ ShellRoot {
                         anchors { fill: parent; margins: 16; topMargin: 22 }
                         spacing: 2
                         RowLayout {
+                            Layout.fillWidth: true
                             spacing: 12
                             Layout.bottomMargin: 18
                             Layout.leftMargin: 6
@@ -501,20 +571,20 @@ ShellRoot {
                                 color: root.primaryContainer
                                 Text { anchors.centerIn: parent; text: root.hasIcons ? "wallpaper" : "W"; font.family: root.hasIcons ? root.icons : root.font; font.pixelSize: 24; color: root.inkOnPrimaryContainer }
                             }
-                            Text { text: "Wallpapers"; font.family: root.font; font.pixelSize: 21; font.weight: Font.DemiBold; color: root.ink }
+                            Text { Layout.fillWidth: true; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 15; text: i18n.tr("Wallpapers"); font.family: root.font; font.pixelSize: 21; font.weight: Font.DemiBold; color: root.ink }
                         }
-                        SideItem { key: "all"; icon: "photo_library"; label: "All wallpapers" }
-                        SideItem { key: "dark"; icon: "dark_mode"; label: "In dark mode"; warnEmpty: root.perMode && root.pics.length > 0 }
-                        SideItem { key: "light"; icon: "light_mode"; label: "In light mode"; warnEmpty: root.perMode && root.pics.length > 0 }
-                        SideItem { key: "any"; icon: "contrast"; label: "Both modes" }
-                        SideItem { key: "paused"; icon: "pause_circle"; label: "Paused"; visible: root.countIn("paused") > 0 || root.view === "paused" }
+                        SideItem { key: "all"; icon: "photo_library"; label: i18n.tr("All wallpapers") }
+                        SideItem { key: "dark"; icon: "dark_mode"; label: i18n.tr("In dark mode"); warnEmpty: root.perMode && root.pics.length > 0 }
+                        SideItem { key: "light"; icon: "light_mode"; label: i18n.tr("In light mode"); warnEmpty: root.perMode && root.pics.length > 0 }
+                        SideItem { key: "any"; icon: "contrast"; label: i18n.tr("Both modes") }
+                        SideItem { key: "paused"; icon: "pause_circle"; label: i18n.tr("Paused"); visible: root.countIn("paused") > 0 || root.view === "paused" }
 
                         RowLayout {
                             Layout.fillWidth: true
                             Layout.topMargin: 18
                             Layout.leftMargin: 10
-                            Text { Layout.fillWidth: true; text: "GROUPS"; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold; font.letterSpacing: 0.8; color: root.dim }
-                            IconBtn { icon: "add"; size: 30; tip: "New group"; onClicked: textDlg.ask("New group", "", "Make group", n => root.act(["group-new", n], r => { root.done(r); if (r.ok) root.view = "g:" + r.group })) }
+                            Text { Layout.fillWidth: true; text: i18n.tr("Groups").toUpperCase(); font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold; font.letterSpacing: 0.8; color: root.dim }
+                            IconBtn { icon: "add"; size: 30; tip: i18n.tr("New group"); onClicked: textDlg.ask(i18n.tr("New group"), "", i18n.tr("Make group"), n => root.act(["group-new", n], r => { root.done(r); if (r.ok) root.view = "g:" + r.group })) }
                         }
                         Flickable {
                             Layout.fillWidth: true
@@ -538,13 +608,13 @@ ShellRoot {
                                         count: modelData.count
                                     }
                                 }
-                                SideItem { key: "g:"; icon: "label_off"; label: "Not in a group"; visible: root.groups.length > 0 }
+                                SideItem { key: "g:"; icon: "label_off"; label: i18n.tr("Not in a group"); visible: root.groups.length > 0 }
                                 Text {
                                     Layout.fillWidth: true
                                     Layout.leftMargin: 10
                                     Layout.topMargin: 4
                                     visible: root.groups.length === 0 && root.loaded
-                                    text: "Make groups like Anime or Nature, then pause a whole group when you're tired of it."
+                                    text: i18n.tr("Make groups like Anime or Nature, then pause a whole group when you're tired of it.")
                                     font.family: root.font; font.pixelSize: 12; color: root.dim
                                     wrapMode: Text.WordWrap
                                 }
@@ -563,10 +633,10 @@ ShellRoot {
                                 RowLayout {
                                     spacing: 8
                                     Text { visible: root.hasIcons; text: root.dmsSt.random ? "shuffle" : "schedule"; font.family: root.icons; font.pixelSize: 18; color: root.primary }
-                                    Text { text: "Rotation"; font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: root.ink }
+                                    Text { text: i18n.tr("Rotation"); font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: root.ink }
                                 }
                                 Text { Layout.fillWidth: true; text: root.rotationText; font.family: root.font; font.pixelSize: 12; color: root.dim; wrapMode: Text.WordWrap }
-                                LinkText { text: "Change in DMS Settings"; onClicked: root.openRotation() }
+                                LinkText { text: i18n.tr("Change in DMS Settings"); onClicked: root.openRotation() }
                             }
                         }
                     }
@@ -586,16 +656,16 @@ ShellRoot {
                             Layout.fillWidth: true
                             spacing: 14
                             NowCard { mode: "dark" }
-                            NowCard { mode: "light"; visible: root.perMode }
+                            NowCard { mode: "light" }
                             ColumnLayout {
                                 spacing: 8
                                 Layout.fillWidth: false
                                 Layout.alignment: Qt.AlignTop
-                                Btn { kind: "primary"; icon: "add_photo_alternate"; text: "Add pictures"; Layout.fillWidth: true; onClicked: root.pick(false) }
+                                Btn { kind: "primary"; icon: "add_photo_alternate"; text: i18n.tr("Add pictures"); Layout.fillWidth: true; onClicked: root.pick(false) }
                                 RowLayout {
                                     spacing: 8
-                                    Btn { small: true; icon: "create_new_folder"; text: "Add a folder"; onClicked: root.pick(true) }
-                                    Btn { small: true; icon: "folder_open"; text: "Open in Files"; onClicked: root.showInFiles("") }
+                                    Btn { small: true; icon: "create_new_folder"; text: i18n.tr("Add a folder"); onClicked: root.pick(true) }
+                                    Btn { small: true; icon: "folder_open"; text: i18n.tr("Open in Files"); onClicked: root.showInFiles("") }
                                 }
                             }
                         }
@@ -608,7 +678,7 @@ ShellRoot {
                         LinkText {
                             visible: root.banners.length > 2
                             Layout.topMargin: -6
-                            text: root.showAllBanners ? "Show fewer" : "Show " + (root.banners.length - 2) + " more"
+                            text: root.showAllBanners ? i18n.tr("Show fewer") : i18n.tr("Show %1 more").arg(root.banners.length - 2)
                             onClicked: root.showAllBanners = !root.showAllBanners
                         }
 
@@ -622,15 +692,15 @@ ShellRoot {
                                 RowLayout {
                                     spacing: 10
                                     Text { text: root.viewTitle; font.family: root.font; font.pixelSize: 20; font.weight: Font.DemiBold; color: root.ink }
-                                    Text { text: root.shown.length + (root.search ? " found" : ""); font.family: root.font; font.pixelSize: 14; color: root.dim; Layout.alignment: Qt.AlignBaseline }
-                                    Pill { visible: !!root.currentGroup && root.currentGroup.paused; text: "Paused" }
+                                    Text { text: root.search ? i18n.tr("%1 found").arg(root.shown.length) : root.shown.length; font.family: root.font; font.pixelSize: 14; color: root.dim; Layout.alignment: Qt.AlignBaseline }
+                                    Pill { visible: !!root.currentGroup && root.currentGroup.paused; text: i18n.tr("Paused") }
                                 }
                                 Text { Layout.fillWidth: true; text: root.viewHint; font.family: root.font; font.pixelSize: 13; color: root.dim; elide: Text.ElideRight }
                             }
                             Btn { visible: !!root.currentGroup; small: true; icon: root.currentGroup && root.currentGroup.paused ? "play_circle" : "pause_circle"
-                                  text: root.currentGroup && root.currentGroup.paused ? "Resume group" : "Pause group"
+                                  text: root.currentGroup && root.currentGroup.paused ? i18n.tr("Resume group") : i18n.tr("Pause group")
                                   onClicked: root.act(["group-pause", root.currentGroup.name, root.currentGroup.paused ? "off" : "on"]) }
-                            IconBtn { id: groupMore; visible: !!root.currentGroup; icon: "more_horiz"; tip: "Group"; onClicked: menu.openGroup(groupMore) }
+                            IconBtn { id: groupMore; visible: !!root.currentGroup; icon: "more_horiz"; tip: i18n.tr("Group"); onClicked: menu.openGroup(groupMore) }
                             SearchBox { id: searchBox }
                         }
 
@@ -690,13 +760,13 @@ ShellRoot {
                                     Layout.topMargin: 6
                                     visible: root.pics.length === 0
                                     spacing: 10
-                                    Btn { kind: "primary"; icon: "add_photo_alternate"; text: "Add pictures"; onClicked: root.pick(false) }
-                                    Btn { icon: "create_new_folder"; text: "Add a folder"; onClicked: root.pick(true) }
+                                    Btn { kind: "primary"; icon: "add_photo_alternate"; text: i18n.tr("Add pictures"); onClicked: root.pick(false) }
+                                    Btn { icon: "create_new_folder"; text: i18n.tr("Add a folder"); onClicked: root.pick(true) }
                                 }
                                 Btn {
                                     Layout.alignment: Qt.AlignHCenter
                                     visible: root.pics.length === 0 && root.st.builtin === true
-                                    icon: "auto_awesome"; text: "Add Oni Blue's own wallpapers"
+                                    icon: "auto_awesome"; text: i18n.tr("Add Oni Blue's own wallpapers")
                                     onClicked: root.act(["add-builtin"])
                                 }
                             }
@@ -715,9 +785,9 @@ ShellRoot {
                                     id: selRow
                                     anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: 12 }
                                     spacing: 6
-                                    IconBtn { icon: "close"; tip: "Clear selection (Esc)"; onClicked: root.clearSel() }
+                                    IconBtn { icon: "close"; tip: i18n.tr("Clear selection (Esc)"); onClicked: root.clearSel() }
                                     Text {
-                                        text: root.one ? root.one.name : root.selCount + " selected"
+                                        text: root.one ? root.one.name : i18n.tr("%1 selected").arg(root.selCount)
                                         Layout.maximumWidth: 180
                                         elide: Text.ElideMiddle
                                         font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: root.ink
@@ -729,15 +799,15 @@ ShellRoot {
                                         onPicked: l => root.setLook(l)
                                     }
                                     Sep {}
-                                    Btn { id: groupBtn; small: true; kind: "plain"; icon: "label"; text: "Group"; onClicked: menu.openGroups(groupBtn) }
+                                    Btn { id: groupBtn; small: true; kind: "plain"; icon: "label"; text: i18n.tr("Groups"); onClicked: menu.openGroups(groupBtn) }
                                     Btn {
                                         small: true; icon: root.selPics.length && root.selPics.every(p => p.paused) ? "play_circle" : "pause_circle"
-                                        text: root.selPics.length && root.selPics.every(p => p.paused) ? "Resume" : "Pause"
+                                        text: root.selPics.length && root.selPics.every(p => p.paused) ? i18n.tr("Resume") : i18n.tr("Pause")
                                         onClicked: root.togglePause()
                                     }
-                                    Btn { small: true; visible: !!root.one; kind: "primary"; icon: "wallpaper"; text: "Use now"; onClicked: root.use("now", root.one.id) }
-                                    IconBtn { id: moreBtn; visible: !!root.one; icon: "more_horiz"; tip: "More"; onClicked: menu.openFor(root.one, moreBtn) }
-                                    IconBtn { icon: "delete"; tip: "Move to the Trash (Delete)"; tint: root.err; onClicked: root.trash() }
+                                    Btn { small: true; visible: !!root.one; kind: "primary"; icon: "wallpaper"; text: i18n.tr("Use now"); onClicked: root.use("now", root.one.id) }
+                                    IconBtn { id: moreBtn; visible: !!root.one; icon: "more_horiz"; tip: i18n.tr("More"); onClicked: menu.openFor(root.one, moreBtn) }
+                                    IconBtn { icon: "delete"; tip: i18n.tr("Move to the Trash (Delete)"); tint: root.err; onClicked: root.trash() }
                                 }
                             }
                         }
@@ -754,8 +824,8 @@ ShellRoot {
                         ColumnLayout {
                             anchors.centerIn: parent
                             Text { Layout.alignment: Qt.AlignHCenter; visible: root.hasIcons; text: "download"; font.family: root.icons; font.pixelSize: 56; color: root.primary }
-                            Text { Layout.alignment: Qt.AlignHCenter; text: "Drop to add"; font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold; color: root.primary }
-                            Text { Layout.alignment: Qt.AlignHCenter; text: "They're copied. The originals stay where they are."; font.family: root.font; font.pixelSize: 14; color: root.ink }
+                            Text { Layout.alignment: Qt.AlignHCenter; text: i18n.tr("Drop to add"); font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold; color: root.primary }
+                            Text { Layout.alignment: Qt.AlignHCenter; text: i18n.tr("They're copied. The originals stay where they are."); font.family: root.font; font.pixelSize: 14; color: root.ink }
                         }
                     }
                 }
@@ -764,6 +834,7 @@ ShellRoot {
             AddSheet { id: sheet; anchors.fill: parent; visible: root.sheetOpen }
             Menu { id: menu; anchors.fill: parent }
             Confirm { id: confirm; anchors.fill: parent }
+            Choice { id: choice; anchors.fill: parent }
             TextDialog { id: textDlg; anchors.fill: parent }
             Toast { id: toast; anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: root.selCount > 0 ? 100 : 24 } }
         }
@@ -771,26 +842,26 @@ ShellRoot {
 
     readonly property string emptyTitle: {
         if (!loaded) return ""
-        if (pics.length === 0) return st.exists === false ? "No wallpapers yet" : "Your Wallpapers folder is empty"
-        if (search) return "Nothing called “" + search + "”"
+        if (pics.length === 0) return st.exists === false ? i18n.tr("No wallpapers yet") : i18n.tr("Your Wallpapers folder is empty")
+        if (search) return i18n.tr("Nothing called “%1”").arg(search)
         switch (view) {
-            case "dark": return "Dark mode has no wallpapers"
-            case "light": return "Light mode has no wallpapers"
-            case "any": return "No wallpapers for both modes yet"
-            case "paused": return "Nothing is paused"
+            case "dark": return i18n.tr("Dark mode has no wallpapers")
+            case "light": return i18n.tr("Light mode has no wallpapers")
+            case "any": return i18n.tr("No wallpapers for both modes yet")
+            case "paused": return i18n.tr("Nothing is paused")
         }
-        return view === "g:" ? "Every wallpaper is in a group" : "This group is empty"
+        return view === "g:" ? i18n.tr("Every wallpaper is in a group") : i18n.tr("This group is empty")
     }
     readonly property string emptyText: {
-        if (pics.length === 0) return "Add pictures from your computer, or drag them here from Files. Each one is copied into Pictures/Wallpapers."
-        if (search) return "Search looks at file and group names."
+        if (pics.length === 0) return i18n.tr("Add pictures from your computer, or drag them here from Files. Each one is copied into Pictures/Wallpapers.")
+        if (search) return i18n.tr("Search looks at file and group names.")
         switch (view) {
-            case "dark": return "Select a picture and press D (dark) or A (both), or add new ones."
-            case "light": return "Select a picture and press L (light) or A (both), or add new ones."
-            case "any": return "Select a colorful picture and press A, so it shows in dark and light mode."
-            case "paused": return "Pause a picture (P) to keep it without seeing it as a wallpaper."
+            case "dark": return i18n.tr("Select a picture and press D (dark) or A (both), or add new ones.")
+            case "light": return i18n.tr("Select a picture and press L (light) or A (both), or add new ones.")
+            case "any": return i18n.tr("Select a colorful picture and press A, so it shows in dark and light mode.")
+            case "paused": return i18n.tr("Pause a picture (P) to keep it without seeing it as a wallpaper.")
         }
-        return view === "g:" ? "" : "Select pictures anywhere, press G and pick this group."
+        return view === "g:" ? "" : i18n.tr("Select pictures anywhere, press G and pick this group.")
     }
 
     // Problems from the helper, and warnings worked out here
@@ -800,21 +871,21 @@ ShellRoot {
         if (!loaded) return b
         if (perMode && pics.length > 0) {
             const d = countIn("dark"), l = countIn("light")
-            if (l === 0) b.push({ kind: "warn", text: "Light mode has no wallpapers yet. Select pictures and press L or A to show them there.", act: "", label: "" })
-            if (d === 0) b.push({ kind: "warn", text: "Dark mode has no wallpapers yet. Select pictures and press D or A to show them there.", act: "", label: "" })
+            if (l === 0) b.push({ kind: "warn", text: i18n.tr("Light mode has no wallpapers yet. Select pictures and press L or A to show them there."), act: "", label: "" })
+            if (d === 0) b.push({ kind: "warn", text: i18n.tr("Dark mode has no wallpapers yet. Select pictures and press D or A to show them there."), act: "", label: "" })
         }
-        if (dmsSt.perMonitor) b.push({ kind: "info", text: "Each screen has its own wallpaper in DMS Settings. Rotation here works; set each screen's picture there.", act: "rotation", label: "DMS Settings" })
-        if (!perMode && pics.length > 0) b.push({ kind: "info", text: "Dark and light mode share one wallpaper now (DMS Settings → Wallpaper). The looks here still sort them.", act: "rotation", label: "DMS Settings" })
+        if (dmsSt.perMonitor) b.push({ kind: "info", text: i18n.tr("Each screen has its own wallpaper in DMS Settings. Rotation here works; set each screen's picture there."), act: "rotation", label: i18n.tr("DMS Settings") })
+        if (!perMode && pics.length > 0) b.push({ kind: "info", text: i18n.tr("Dark and light mode share one wallpaper now (DMS Settings → Wallpaper). The looks here still sort them."), act: "rotation", label: i18n.tr("DMS Settings") })
         for (const p of st.problems || []) {
             const x = { kind: p.kind === "readonly" || p.kind === "unreadable" || p.kind === "current-missing" ? "error" : "warn", text: p.text, act: "", label: "" }
             switch (p.kind) {
-                case "broken": x.act = "cleanup"; x.label = "Clean up"; break
-                case "subdir": x.act = "flatten:" + p.id; x.label = "Move them up"; break
-                case "clash": x.act = "clash:" + p.id; x.label = "Fix"; break
-                case "others": x.act = "files"; x.label = "Show in Files"; x.kind = "info"; break
-                case "loose": x.act = "loose"; x.label = "Sort them"; x.paths = p.paths; break
-                case "current-missing": x.act = "fix-current"; x.label = "Pick another"; break
-                case "dms-folder": x.act = "rotation"; x.label = "DMS Settings"; x.kind = "info"; break
+                case "broken": x.act = "cleanup"; x.label = i18n.tr("Clean up"); break
+                case "subdir": x.act = "flatten:" + p.id; x.label = i18n.tr("Move them up"); break
+                case "clash": x.act = "clash:" + p.id; x.label = i18n.tr("Fix"); break
+                case "others": x.act = "files"; x.label = i18n.tr("Show in Files"); x.kind = "info"; break
+                case "loose": x.act = "loose"; x.label = i18n.tr("Sort them"); x.paths = p.paths; break
+                case "current-missing": x.act = "fix-current"; x.label = i18n.tr("Pick another"); break
+                case "dms-folder": x.act = "rotation"; x.label = i18n.tr("DMS Settings"); x.kind = "info"; break
             }
             b.push(x)
         }
@@ -822,7 +893,7 @@ ShellRoot {
     }
     function bannerAct(b) {
         if (b.act === "rotation") openRotation()
-        else if (b.act === "cleanup") confirm.ask("Remove the broken links?", "Only the links go. They point to pictures that aren't there any more.", "Remove links", () => root.act(["cleanup"]))
+        else if (b.act === "cleanup") confirm.ask(i18n.tr("Remove the broken links?"), i18n.tr("Only the links go. They point to pictures that aren't there any more."), i18n.tr("Remove links"), () => root.act(["cleanup"]))
         else if (b.act.startsWith("flatten:")) act(["flatten", b.act.slice(8)])
         else if (b.act.startsWith("clash:")) act(["look", "any", b.act.slice(6)])
         else if (b.act === "files") showInFiles("")
@@ -887,7 +958,9 @@ ShellRoot {
             if (d.groups) menu.openGroups(selBar)
             if (d.toast) toast.show(d.toast, false, d.toastAction || "", null)
             if (d.confirm) confirm.ask(d.confirm[0], d.confirm[1], d.confirm[2], null)
-            if (d.newGroup) textDlg.ask("New group", "", "Make group", null)
+            if (d.newGroup) textDlg.ask(i18n.tr("New group"), "", i18n.tr("Make group"), null)
+            if (d.use) root.use("now", d.use)              // the real helper answers (choice dialog)
+            if (d.mode) root.switchMode(d.mode)            // through the helper, like a click on a card
         }
     }
 
@@ -925,27 +998,46 @@ ShellRoot {
         }
     }
 
+    // Dark mode | Light mode, on top. Each card is one button: it switches the desktop to
+    // its mode (DMS's IPC, through the helper). The card that's on says "On now".
     component NowCard: Rectangle {
         id: nc
         property string mode: "dark"
         readonly property var pic: root.byId[root.st.current ? root.st.current[mode] : ""] || null
         readonly property string path: root.st.currentPaths ? root.st.currentPaths[mode] || "" : ""
         readonly property var pending: root.byId[root.st.pending ? root.st.pending[mode] || "" : ""] || null
-        readonly property bool isNow: root.mode === mode || !root.perMode
+        readonly property bool isNow: root.loaded && root.mode === mode
+        readonly property bool busy: root.switching !== ""
+        readonly property bool goingHere: root.switching === mode
+        readonly property bool canSwitch: root.loaded && !isNow && !busy
         readonly property bool missing: (root.st.problems || []).some(p => p.kind === "current-missing" && p.mode === mode)
-        implicitWidth: 300; implicitHeight: 92
+        readonly property string word: mode === "dark" ? "dark" : "light"
+        implicitWidth: 300
+        implicitHeight: Math.max(96, ncCol.implicitHeight + 20)
         Layout.fillWidth: true
         Layout.minimumWidth: 200
-        Layout.maximumWidth: 320
+        Layout.maximumWidth: 330
+        Layout.alignment: Qt.AlignTop
         radius: 16
-        color: root.card
-        border.color: isNow ? root.alpha(root.primary, 0.7) : "transparent"
-        border.width: isNow ? 2 : 0
+        color: ncm.containsMouse && nc.canSwitch ? Qt.lighter(root.card, 1.12) : root.card
+        border.color: isNow || goingHere ? root.alpha(root.primary, 0.75) : ncm.containsMouse && canSwitch ? root.alpha(root.primary, 0.45) : "transparent"
+        border.width: isNow || goingHere || (ncm.containsMouse && canSwitch) ? 2 : 0
+        scale: ncm.pressed && canSwitch ? 0.985 : 1
+        Behavior on scale { NumberAnimation { duration: 90 } }
+        MouseArea {
+            id: ncm
+            anchors.fill: parent
+            hoverEnabled: true
+            enabled: nc.canSwitch
+            cursorShape: nc.canSwitch ? Qt.PointingHandCursor : Qt.ArrowCursor
+            onClicked: root.switchMode(nc.mode)
+        }
         RowLayout {
             anchors { fill: parent; margins: 10 }
             spacing: 12
             Rectangle {
                 Layout.preferredWidth: 116; Layout.preferredHeight: 72
+                Layout.alignment: Qt.AlignVCenter
                 radius: 10; color: root.cardHi; clip: true
                 Image {
                     anchors.fill: parent
@@ -953,36 +1045,68 @@ ShellRoot {
                     sourceSize: Qt.size(232, 144)
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
+                    opacity: nc.isNow || nc.goingHere ? 1 : 0.8
                 }
-                MouseArea { anchors.fill: parent; enabled: !!nc.pic; cursorShape: Qt.PointingHandCursor
-                            onClicked: { const i = root.shown.findIndex(p => p.id === nc.pic.id); if (i < 0) { root.view = "all"; Qt.callLater(() => { const j = root.shown.findIndex(p => p.id === nc.pic.id); grid.positionViewAtIndex(j, GridView.Contain); grid.currentIndex = j }) } else { grid.positionViewAtIndex(i, GridView.Contain); grid.currentIndex = i } root.selectOnly(nc.pic.id) } }
             }
             ColumnLayout {
+                id: ncCol
                 Layout.fillWidth: true
+                Layout.alignment: Qt.AlignVCenter
                 spacing: 3
                 RowLayout {
+                    Layout.fillWidth: true
                     spacing: 6
-                    Text { visible: root.hasIcons; text: !root.perMode ? "wallpaper" : nc.mode === "dark" ? "dark_mode" : "light_mode"; font.family: root.icons; font.pixelSize: 16; color: root.dim }
-                    Text { text: !root.perMode ? "Wallpaper" : nc.mode === "dark" ? "Dark mode" : "Light mode"; font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: root.ink }
-                    Pill { visible: nc.isNow && root.perMode; text: "On now"; strong: true }
+                    Text { visible: root.hasIcons; text: nc.mode === "dark" ? "dark_mode" : "light_mode"; font.family: root.icons; font.pixelSize: 16; color: nc.isNow ? root.primary : root.dim }
+                    Text { Layout.fillWidth: true; elide: Text.ElideRight; text: nc.mode === "dark" ? i18n.tr("Dark mode") : i18n.tr("Light mode"); font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: root.ink }
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: nc.pic ? nc.pic.name : nc.path ? nc.path.split("/").pop() : "None"
+                    text: nc.pic ? nc.pic.name : nc.path ? nc.path.split("/").pop() : i18n.tr("None")
                     elide: Text.ElideMiddle
                     font.family: root.font; font.pixelSize: 12; color: root.dim
                 }
                 Text {
                     Layout.fillWidth: true
                     visible: !!nc.pending
-                    text: "Next: " + (nc.pending ? nc.pending.name : "")
+                    text: i18n.tr("Next: %1").arg(nc.pending ? nc.pending.name : "")
                     elide: Text.ElideMiddle
                     font.family: root.font; font.pixelSize: 12; color: root.primary
                 }
                 Text {
                     Layout.fillWidth: true
                     visible: !nc.pic && nc.path !== "" && !nc.pending
-                    text: nc.missing ? "The file is gone" : nc.path.startsWith("/usr/") ? "Oni Blue's own (not in your folder)" : "Not in your Wallpapers folder"
+                    text: nc.missing ? i18n.tr("The file is gone") : nc.path.startsWith("/usr/") ? i18n.tr("Oni Blue's own (not in your folder)") : i18n.tr("Not in your Wallpapers folder")
+                    elide: Text.ElideRight
+                    font.family: root.font; font.pixelSize: 11; color: root.dim
+                }
+                // on now (where the other card says what a click does: room for long words)
+                Pill { visible: nc.isNow; text: i18n.tr("On now"); strong: true; Layout.topMargin: 2 }
+                // what a click does
+                RowLayout {
+                    Layout.fillWidth: true
+                    visible: root.loaded && (nc.goingHere || !nc.isNow && !nc.busy)
+                    spacing: 4
+                    Layout.topMargin: 2
+                    Text {
+                        visible: root.hasIcons
+                        text: nc.goingHere ? "progress_activity" : "swap_horiz"
+                        font.family: root.icons; font.pixelSize: 16
+                        color: root.primary
+                        RotationAnimation on rotation { running: nc.goingHere; from: 0; to: 360; duration: 900; loops: Animation.Infinite }
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        elide: Text.ElideRight
+                        text: nc.goingHere ? i18n.tr("Switching…") : nc.word === "light" ? i18n.tr("Switch to light mode") : i18n.tr("Switch to dark mode")
+                        font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
+                        color: root.primary
+                        font.underline: ncm.containsMouse
+                    }
+                }
+                Text {
+                    Layout.fillWidth: true
+                    visible: nc.isNow && !root.perMode && !nc.busy
+                    text: i18n.tr("Shared by both modes.")
                     elide: Text.ElideRight
                     font.family: root.font; font.pixelSize: 11; color: root.dim
                 }
@@ -1062,7 +1186,7 @@ ShellRoot {
             Text {
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 10; bottomMargin: 8 }
                 visible: tm.containsMouse || t.sel || t.cur
-                text: t.pic.name + (t.pic.group ? "  ·  " + t.pic.group : "")
+                text: t.pic.name + (root.groupsOf(t.pic).length ? "  ·  " + root.groupsOf(t.pic).join(", ") : "")
                 elide: Text.ElideMiddle
                 font.family: root.font; font.pixelSize: 12; font.weight: Font.Medium
                 color: "white"
@@ -1077,7 +1201,7 @@ ShellRoot {
                     anchors.centerIn: parent
                     spacing: 4
                     Text { visible: root.hasIcons; text: t.pic.paused ? "pause" : root.lookIcon(t.pic.look); font.family: root.icons; font.pixelSize: 15; color: "white"; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: t.pic.paused ? "Paused" : root.lookWord(t.pic.look); font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold; color: "white"; anchors.verticalCenter: parent.verticalCenter
+                    Text { text: t.pic.paused ? i18n.tr("Paused") : root.lookWord(t.pic.look); font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold; color: "white"; anchors.verticalCenter: parent.verticalCenter
                            visible: tm.containsMouse || t.sel || t.cur || t.pic.paused }
                     Text { visible: root.hasIcons && (t.pic.clash !== "" || t.pic.missing.length > 0) && !t.pic.paused; text: "warning"; font.family: root.icons; font.pixelSize: 14; color: "#FFD27A"; anchors.verticalCenter: parent.verticalCenter }
                 }
@@ -1086,9 +1210,9 @@ ShellRoot {
             Row {
                 anchors { right: parent.right; bottom: parent.bottom; margins: 8; bottomMargin: (tm.containsMouse || t.sel || t.cur) ? 32 : 8 }
                 spacing: 4
-                NowBadge { visible: t.nowDark; icon: "dark_mode"; text: "Dark now" }
-                NowBadge { visible: t.nowLight; icon: "light_mode"; text: "Light now" }
-                NowBadge { visible: t.nowShared; icon: "wallpaper"; text: "In use" }
+                NowBadge { visible: t.nowDark; icon: "dark_mode"; text: i18n.tr("Dark now") }
+                NowBadge { visible: t.nowLight; icon: "light_mode"; text: i18n.tr("Light now") }
+                NowBadge { visible: t.nowShared; icon: "wallpaper"; text: i18n.tr("In use") }
             }
             // select box
             Rectangle {
@@ -1187,7 +1311,7 @@ ShellRoot {
                     Keys.onDownPressed: grid.forceActiveFocus()
                     Keys.onReturnPressed: grid.forceActiveFocus()
                 }
-                Text { anchors.verticalCenter: parent.verticalCenter; visible: !sbi.text && !sbi.activeFocus; text: "Search"; font.family: root.font; font.pixelSize: 14; color: root.dim }
+                Text { anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter } visible: !sbi.text && !sbi.activeFocus; text: i18n.tr("Search"); font.family: root.font; font.pixelSize: 14; color: root.dim }
             }
             IconBtn { visible: sbi.text !== ""; icon: "close"; size: 28; onClicked: sb.clear() }
         }
@@ -1224,14 +1348,14 @@ ShellRoot {
                         Layout.fillWidth: true
                         spacing: 4
                         Text {
-                            text: root.analyzing ? "Looking at " + (root.incoming.length) + " of " + root.analyzeTotal + "..."
-                                                 : root.addable.length ? "Add " + root.addable.length + (root.addable.length === 1 ? " picture" : " pictures")
-                                                                       : "Nothing to add"
+                            text: root.analyzing ? i18n.tr("Looking at %1 of %2...").arg(root.incoming.length).arg(root.analyzeTotal)
+                                                 : root.addable.length ? (root.addable.length === 1 ? i18n.tr("Add %1 picture") : i18n.tr("Add %1 pictures")).arg(root.addable.length)
+                                                                       : i18n.tr("Nothing to add")
                             font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold; color: root.ink
                         }
                         Text {
                             Layout.fillWidth: true
-                            text: "They're copied into your Wallpapers folder. The originals stay where they are. Each picture has a suggested look: check it, or change it."
+                            text: i18n.tr("They're copied into your Wallpapers folder. The originals stay where they are. Each picture has a suggested look: check it, or change it.")
                             font.family: root.font; font.pixelSize: 13; color: root.dim; wrapMode: Text.WordWrap
                         }
                     }
@@ -1241,19 +1365,19 @@ ShellRoot {
                     Layout.fillWidth: true
                     visible: root.addable.length > 1
                     spacing: 10
-                    Text { text: "All of them:"; font.family: root.font; font.pixelSize: 13; color: root.dim }
-                    Btn { small: true; icon: "auto_awesome"; text: "Suggested"; onClicked: root.setAll("suggested") }
+                    Text { text: i18n.tr("All of them:"); font.family: root.font; font.pixelSize: 13; color: root.dim }
+                    Btn { small: true; icon: "auto_awesome"; text: i18n.tr("Suggested"); onClicked: root.setAll("suggested") }
                     Seg { compact: true; value: ""; onPicked: l => root.setAll(l) }
                 }
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 10
-                    Text { text: "Group:"; font.family: root.font; font.pixelSize: 13; color: root.dim }
-                    Btn { id: grpBtn; small: true; icon: "label"; text: root.addGroup || "None"; onClicked: menu.openAddGroups(grpBtn) }
+                    Text { text: i18n.tr("Group:"); font.family: root.font; font.pixelSize: 13; color: root.dim }
+                    Btn { id: grpBtn; small: true; icon: "label"; text: root.addGroup || i18n.tr("None"); onClicked: menu.openAddGroups(grpBtn) }
                     Text {
                         Layout.fillWidth: true
                         visible: root.addGroup !== "" && !!root.groups.find(g => g.name === root.addGroup && g.paused)
-                        text: "This group is paused, so these won't show yet."
+                        text: i18n.tr("This group is paused, so these won't show yet.")
                         font.family: root.font; font.pixelSize: 12; color: root.warn
                     }
                 }
@@ -1328,7 +1452,7 @@ ShellRoot {
                     Text {
                         anchors.centerIn: parent
                         visible: root.analyzing && root.incoming.length === 0
-                        text: "Looking at your pictures..."
+                        text: i18n.tr("Looking at your pictures...")
                         font.family: root.font; font.pixelSize: 14; color: root.dim
                     }
                 }
@@ -1337,15 +1461,15 @@ ShellRoot {
                     spacing: 10
                     Text {
                         Layout.fillWidth: true
-                        text: "A sparkle marks the suggested look. Keys: D, L or A sets all of them, Enter adds." +
-                              (root.analyzeSkipped ? "  " + root.analyzeSkipped + " other files in the folder aren't pictures." : "")
+                        text: i18n.tr("A sparkle marks the suggested look. Keys: D, L or A sets all of them, Enter adds.") +
+                              (root.analyzeSkipped ? "  " + (root.analyzeSkipped === 1 ? i18n.tr("%1 other file in the folder isn't a picture.") : i18n.tr("%1 other files in the folder aren't pictures.")).arg(root.analyzeSkipped) : "")
                         font.family: root.font; font.pixelSize: 12; color: root.dim; wrapMode: Text.WordWrap
                     }
-                    Btn { text: "Cancel"; onClicked: root.sheetOpen = false }
+                    Btn { text: i18n.tr("Cancel"); onClicked: root.sheetOpen = false }
                     Btn {
                         kind: "primary"; icon: "add_photo_alternate"
                         enabled: !root.analyzing && root.addable.length > 0 && !root.busy
-                        text: root.addable.length ? "Add " + root.addable.length : "Add"
+                        text: root.addable.length ? i18n.tr("Add %1").arg(root.addable.length) : i18n.tr("Add")
                         onClicked: root.confirmAdd()
                     }
                 }
@@ -1355,11 +1479,11 @@ ShellRoot {
     function addNote(r) {
         const n = []
         if (r.w && r.h) n.push(r.w + " × " + r.h)
-        if (r.saveAs) n.push("another picture has this name: saved as " + r.saveAs)
-        if (r.convert === "convert") n.push("saved as JPEG, so it can be a wallpaper")
-        if (r.big) n.push("very big: it uses a lot of memory as a wallpaper")
-        if (r.unsure) n.push("no preview here, so no suggestion: pick a look")
-        if (r.kind === "video") n.push("video wallpaper")
+        if (r.saveAs) n.push(i18n.tr("another picture has this name: saved as %1").arg(r.saveAs))
+        if (r.convert === "convert") n.push(i18n.tr("saved as JPEG, so it can be a wallpaper"))
+        if (r.big) n.push(i18n.tr("very big: it uses a lot of memory as a wallpaper"))
+        if (r.unsure) n.push(i18n.tr("no preview here, so no suggestion: pick a look"))
+        if (r.kind === "video") n.push(i18n.tr("video wallpaper"))
         return n.join(" · ")
     }
 
@@ -1376,54 +1500,85 @@ ShellRoot {
             visible = true
             box.forceActiveFocus()
         }
-        function close() { visible = false; grid.forceActiveFocus() }
+        function close() { visible = false; kind = ""; grid.forceActiveFocus() }
         function openFor(pic, anchor, x, y) {
             if (!pic) return
+            kind = ""
             const it = []
             const m = root.mode, o = root.otherMode
-            it.push({ icon: "wallpaper", text: "Use now", run: () => root.use("now", pic.id) })
-            if (root.perMode) it.push({ icon: o === "dark" ? "dark_mode" : "light_mode", text: "Use in " + o + " mode", run: () => root.use(o, pic.id) })
+            it.push({ icon: "wallpaper", text: i18n.tr("Use now"), run: () => root.use("now", pic.id) })
+            if (root.perMode) it.push({ icon: o === "dark" ? "dark_mode" : "light_mode", text: o === "light" ? i18n.tr("Use in light mode") : i18n.tr("Use in dark mode"), run: () => root.use(o, pic.id) })
             it.push({ sep: true })
             for (const l of ["dark", "light", "any"]) it.push({ icon: root.lookIcon(l), text: root.lookWord(l), key: l === "any" ? "A" : l[0].toUpperCase(), on: pic.look === l, run: () => root.setLook(l) })
             it.push({ sep: true })
-            it.push({ icon: "label", text: "Group...", key: "G", run: () => Qt.callLater(() => mn.openGroups(anchor)) })
-            it.push({ icon: pic.paused ? "play_circle" : "pause_circle", text: pic.paused ? "Resume" : "Pause", key: "P", run: () => root.togglePause() })
-            it.push({ icon: "folder_open", text: "Show in Files", run: () => root.showInFiles(pic.id) })
+            it.push({ icon: "label", text: i18n.tr("Group..."), key: "G", run: () => Qt.callLater(() => mn.openGroups(anchor)) })
+            it.push({ icon: pic.paused ? "play_circle" : "pause_circle", text: pic.paused ? i18n.tr("Resume") : i18n.tr("Pause"), key: "P", run: () => root.togglePause() })
+            it.push({ icon: "folder_open", text: i18n.tr("Show in Files"), run: () => root.showInFiles(pic.id) })
             it.push({ sep: true })
-            it.push({ icon: "delete", text: "Move to the Trash", key: "Del", danger: true, run: () => root.trash() })
+            it.push({ icon: "delete", text: i18n.tr("Move to the Trash"), key: "Del", danger: true, run: () => root.trash() })
             items = it
             place(anchor, x, y)
         }
+        // G: a check per group for the selected pictures (all, some or none of them in it).
+        // A click adds or removes; the menu stays open, so several groups take a few clicks.
+        property string kind: ""
+        property var groupIds: []
         function openGroups(anchor) {
-            const ids = root.targets()
-            const cur = ids.length && ids.every(i => root.byId[i] && root.byId[i].group === root.byId[ids[0]].group) ? root.byId[ids[0]].group : null
-            const it = [{ header: "Put " + (ids.length === 1 ? "it" : "them") + " in a group" }]
-            for (const g of root.groups) it.push({ icon: g.paused ? "pause_circle" : "label", text: g.name, on: cur === g.name, run: () => root.setGroup(g.name) })
-            if (root.groups.length) it.push({ sep: true })
-            it.push({ icon: "new_label", text: "New group...", run: () => Qt.callLater(() => textDlg.ask("New group", "", "Make group", n => root.setGroup(n))) })
-            if (cur) it.push({ icon: "label_off", text: "No group", run: () => root.setGroup("") })
-            items = it
+            groupIds = root.targets()
+            if (!groupIds.length) return
+            kind = "groups"
+            buildGroups()
             place(anchor)
         }
+        function buildGroups() {
+            const ids = groupIds.filter(i => root.byId[i])
+            const ps = ids.map(i => root.byId[i])
+            if (!ps.length) { close(); return }
+            const it = [{ header: ps.length === 1 ? i18n.tr("Groups for this picture") : i18n.tr("Groups for %1 pictures").arg(ps.length) }]
+            for (const g of root.groups) {
+                const n = ps.filter(p => root.groupsOf(p).some(x => x.toLowerCase() === g.name.toLowerCase())).length
+                const state = n === 0 ? "off" : n === ps.length ? "on" : "some"
+                it.push({ icon: state === "on" ? "check_box" : state === "some" ? "indeterminate_check_box" : "check_box_outline_blank",
+                          iconOn: state !== "off", text: g.name, bold: state === "on", key: g.paused ? i18n.tr("Paused") : "", keep: true,
+                          run: () => root.groupAct(state === "on" ? "remove" : "add", g.name, ids) })
+            }
+            if (root.groups.length) it.push({ sep: true })
+            it.push({ icon: "new_label", text: i18n.tr("New group..."), run: () => Qt.callLater(() => textDlg.ask(i18n.tr("New group"), "", i18n.tr("Make group"), n => root.groupAct("add", n, ids))) })
+            if (ps.some(p => root.groupsOf(p).length)) it.push({ icon: "label_off", text: i18n.tr("No group"), run: () => root.groupAct("set", "", ids) })
+            items = it
+        }
+        // after a click the list reloads (and paused pictures get new ids): follow them
+        Connections {
+            target: root
+            function onStChanged() {
+                if (!mn.visible || mn.kind !== "groups") return
+                const sel = Object.keys(root.selected).filter(k => root.byId[k])
+                if (sel.length) mn.groupIds = sel
+                mn.buildGroups()
+            }
+        }
         function openAddGroups(anchor) {
-            const it = [{ header: "Add them to" }]
-            it.push({ icon: "label_off", text: "No group", on: root.addGroup === "", run: () => root.addGroup = "" })
+            kind = ""
+            const it = [{ header: i18n.tr("Add them to") }]
+            it.push({ icon: "label_off", text: i18n.tr("No group"), on: root.addGroup === "", run: () => root.addGroup = "" })
             for (const g of root.groups) it.push({ icon: g.paused ? "pause_circle" : "label", text: g.name, on: root.addGroup === g.name, run: () => root.addGroup = g.name })
-            it.push({ icon: "new_label", text: "New group...", run: () => Qt.callLater(() => textDlg.ask("New group", "", "Use this name", n => { root.addGroup = n })) })
+            it.push({ icon: "new_label", text: i18n.tr("New group..."), run: () => Qt.callLater(() => textDlg.ask(i18n.tr("New group"), "", i18n.tr("Use this name"), n => { root.addGroup = n })) })
             items = it
             place(anchor)
         }
         function openGroup(anchor) {
             const g = root.currentGroup
             if (!g) return
+            kind = ""
             items = [
-                { icon: "drive_file_rename_outline", text: "Rename...", run: () => Qt.callLater(() => textDlg.ask("Rename group", g.name, "Rename", n => root.act(["group-rename", g.name, n], r => { root.done(r); if (r.ok) root.view = "g:" + r.group }))) },
-                { icon: g.paused ? "play_circle" : "pause_circle", text: g.paused ? "Resume group" : "Pause group", run: () => root.act(["group-pause", g.name, g.paused ? "off" : "on"]) },
-                { icon: "add_photo_alternate", text: "Add pictures to it...", run: () => root.pick(false) },
+                { icon: "drive_file_rename_outline", text: i18n.tr("Rename..."), run: () => Qt.callLater(() => textDlg.ask(i18n.tr("Rename group"), g.name, i18n.tr("Rename"), n => root.act(["group-rename", g.name, n], r => { root.done(r); if (r.ok) root.view = "g:" + r.group }))) },
+                { icon: g.paused ? "play_circle" : "pause_circle", text: g.paused ? i18n.tr("Resume group") : i18n.tr("Pause group"), run: () => root.act(["group-pause", g.name, g.paused ? "off" : "on"]) },
+                { icon: "add_photo_alternate", text: i18n.tr("Add pictures to it..."), run: () => root.pick(false) },
                 { sep: true },
-                { icon: "delete", text: "Remove group...", danger: true, run: () => Qt.callLater(() => confirm.ask("Remove the group " + g.name + "?",
-                        "Its " + g.count + (g.count === 1 ? " picture stays" : " pictures stay") + " in your wallpapers" + (g.paused ? ", paused." : ".") + " Only the group goes.",
-                        "Remove group", () => root.act(["group-delete", g.name], r => { root.done(r); root.view = "all" }))) }
+                { icon: "delete", text: i18n.tr("Remove group..."), danger: true, run: () => Qt.callLater(() => confirm.ask(i18n.tr("Remove the group %1?").arg(g.name),
+                        (g.paused ? (g.count === 1 ? i18n.tr("Its %1 picture stays in your wallpapers, paused. Only the group goes.") : i18n.tr("Its %1 pictures stay in your wallpapers, paused. Only the group goes."))
+                                  : (g.count === 1 ? i18n.tr("Its %1 picture stays in your wallpapers. Only the group goes.") : i18n.tr("Its %1 pictures stay in your wallpapers. Only the group goes."))).arg(g.count),
+                        i18n.tr("Remove group"), () => root.act(["group-delete", g.name], r => { root.done(r); root.view = "all" }))) }
             ]
             place(anchor)
         }
@@ -1460,13 +1615,13 @@ ShellRoot {
                             RowLayout {
                                 anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
                                 spacing: 12
-                                Text { visible: root.hasIcons; text: mi.modelData.icon || ""; font.family: root.icons; font.pixelSize: 19; color: mi.modelData.danger ? root.err : mi.modelData.on ? root.primary : root.dim }
-                                Text { Layout.fillWidth: true; text: mi.modelData.text || ""; elide: Text.ElideRight; font.family: root.font; font.pixelSize: 14; font.weight: mi.modelData.on ? Font.DemiBold : Font.Normal; color: mi.modelData.danger ? root.err : mi.modelData.on ? root.primary : root.ink }
+                                Text { visible: root.hasIcons; text: mi.modelData.icon || ""; font.family: root.icons; font.pixelSize: 19; color: mi.modelData.danger ? root.err : mi.modelData.on || mi.modelData.iconOn ? root.primary : root.dim }
+                                Text { Layout.fillWidth: true; text: mi.modelData.text || ""; elide: Text.ElideRight; font.family: root.font; font.pixelSize: 14; font.weight: mi.modelData.on || mi.modelData.bold ? Font.DemiBold : Font.Normal; color: mi.modelData.danger ? root.err : mi.modelData.on ? root.primary : root.ink }
                                 Text { visible: !!mi.modelData.on && root.hasIcons; text: "check"; font.family: root.icons; font.pixelSize: 18; color: root.primary }
                                 Text { visible: !!mi.modelData.key; text: mi.modelData.key || ""; font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold; color: root.dim }
                             }
                             MouseArea { id: mim; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                        onClicked: { const f = mi.modelData.run; mn.close(); if (f) f() } }
+                                        onClicked: { const f = mi.modelData.run; if (!mi.modelData.keep) mn.close(); if (f && !(mi.modelData.keep && root.busy)) f() } }
                         }
                     }
                 }
@@ -1505,8 +1660,84 @@ ShellRoot {
                     Layout.alignment: Qt.AlignRight
                     Layout.topMargin: 8
                     spacing: 10
-                    Btn { text: "Cancel"; onClicked: cf.close() }
+                    Btn { text: i18n.tr("Cancel"); onClicked: cf.close() }
                     Btn { kind: "primary"; text: cf.okText; onClicked: { const f = cf.onOk; cf.close(); if (f) f() } }
+                }
+            }
+        }
+    }
+    // A question with two or more ways to go on. The first is the suggested one: drawn
+    // like a primary button, and Enter picks it. Esc or Cancel does nothing.
+    component Choice: Rectangle {
+        id: ch
+        visible: false
+        color: Qt.rgba(0, 0, 0, 0.45)
+        property string title: ""
+        property string body: ""
+        property var options: []
+        function ask(t, b, opts) { title = t; body = b; options = opts || []; visible = true; chBox.forceActiveFocus() }
+        function close() { visible = false; grid.forceActiveFocus() }
+        function pick(i) { const o = options[i]; close(); if (o && o.run) o.run() }
+        MouseArea { anchors.fill: parent; onClicked: ch.close() }
+        Rectangle {
+            id: chBox
+            anchors.centerIn: parent
+            width: 500; height: chc.implicitHeight + 48
+            radius: 22; color: root.surface; border.color: root.alpha(root.outline, 0.8)
+            focus: ch.visible
+            Keys.onEscapePressed: ch.close()
+            Keys.onReturnPressed: ch.pick(0)
+            Keys.onEnterPressed: ch.pick(0)
+            Keys.onPressed: e => { const n = parseInt(e.text); if (n >= 1 && n <= ch.options.length) { ch.pick(n - 1); e.accepted = true } }
+            MouseArea { anchors.fill: parent }
+            ColumnLayout {
+                id: chc
+                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 24 }
+                spacing: 10
+                Text { Layout.fillWidth: true; text: ch.title; font.family: root.font; font.pixelSize: 18; font.weight: Font.DemiBold; color: root.ink; wrapMode: Text.WordWrap }
+                Text { Layout.fillWidth: true; text: ch.body; font.family: root.font; font.pixelSize: 14; color: root.dim; wrapMode: Text.WordWrap }
+                Repeater {
+                    model: ch.options
+                    delegate: Rectangle {
+                        id: opt
+                        required property var modelData
+                        required property int index
+                        readonly property bool first: index === 0
+                        Layout.fillWidth: true
+                        Layout.topMargin: index === 0 ? 6 : 0
+                        implicitHeight: optRow.implicitHeight + 24
+                        radius: 16
+                        color: {
+                            const base = first ? root.primary : root.card
+                            return optm.pressed ? Qt.darker(base, 1.12) : optm.containsMouse ? Qt.lighter(base, 1.08) : base
+                        }
+                        border.color: first ? "transparent" : optm.containsMouse ? root.alpha(root.primary, 0.6) : root.alpha(root.outline, 0.9)
+                        border.width: first ? 0 : 1
+                        RowLayout {
+                            id: optRow
+                            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 16; rightMargin: 14 }
+                            spacing: 14
+                            Text { visible: root.hasIcons; text: opt.modelData.icon || ""; font.family: root.icons; font.pixelSize: 24; color: opt.first ? root.inkOnPrimary : root.primary }
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 2
+                                Text { Layout.fillWidth: true; text: opt.modelData.text || ""; wrapMode: Text.WordWrap; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold; color: opt.first ? root.inkOnPrimary : root.ink }
+                                Text { Layout.fillWidth: true; visible: !!opt.modelData.sub; text: opt.modelData.sub || ""; wrapMode: Text.WordWrap; font.family: root.font; font.pixelSize: 12; color: opt.first ? root.alpha(root.inkOnPrimary, 0.8) : root.dim }
+                            }
+                            Rectangle {
+                                visible: opt.first
+                                implicitWidth: entT.implicitWidth + 14; implicitHeight: 22; radius: 6
+                                color: root.alpha(root.inkOnPrimary, 0.16)
+                                Text { id: entT; anchors.centerIn: parent; text: "Enter"; font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold; color: root.inkOnPrimary }
+                            }
+                        }
+                        MouseArea { id: optm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ch.pick(opt.index) }
+                    }
+                }
+                RowLayout {
+                    Layout.alignment: Qt.AlignRight
+                    Layout.topMargin: 4
+                    Btn { text: i18n.tr("Cancel"); onClicked: ch.close() }
                 }
             }
         }
@@ -1546,12 +1777,12 @@ ShellRoot {
                         Keys.onEnterPressed: td.submit()
                         Keys.onEscapePressed: td.close()
                     }
-                    Text { anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter } visible: !tdi.text; text: "For example: Anime, Nature, Space"; font.family: root.font; font.pixelSize: 15; color: root.dim }
+                    Text { anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter } visible: !tdi.text; text: i18n.tr("For example: Anime, Nature, Space"); font.family: root.font; font.pixelSize: 15; color: root.dim }
                 }
                 RowLayout {
                     Layout.alignment: Qt.AlignRight
                     spacing: 10
-                    Btn { text: "Cancel"; onClicked: td.close() }
+                    Btn { text: i18n.tr("Cancel"); onClicked: td.close() }
                     Btn { kind: "primary"; text: td.okText; enabled: tdi.text.trim() !== ""; onClicked: td.submit() }
                 }
             }

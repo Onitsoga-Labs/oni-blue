@@ -1,0 +1,116 @@
+#!/usr/bin/python3
+"""Fake `dms` for scripts/test-presets: keybinds set/remove/reset hyprland (written the
+way DMS 2.1.2 writes binds-user.lua: core/internal/keybinds/providers/hyprland.go),
+and the IPC targets the presets helper uses. With REAL_DMS set, keybinds go to that
+real dms binary instead (run inside the image to check against DMS itself)."""
+import json, os, re, sys
+
+home = os.environ["HOME"]
+fake = os.path.join(home, "fake-dms")
+os.makedirs(fake, exist_ok=True)
+with open(os.path.join(fake, "calls.log"), "a") as f:
+    f.write(" ".join(sys.argv[1:]) + "\n")
+a = sys.argv[1:]
+
+if a[:1] == ["keybinds"] and os.environ.get("REAL_DMS"):
+    os.execv(os.environ["REAL_DMS"], [os.environ["REAL_DMS"]] + a)
+
+def jload(name, d):
+    try:
+        return json.load(open(os.path.join(fake, name)))
+    except Exception:
+        return d
+
+def jsave(name, v):
+    json.dump(v, open(os.path.join(fake, name), "w"))
+
+BU = os.path.join(home, ".config/hypr/dms/binds-user.lua")
+HEADER = "-- DMS user keybind overrides (fake)\n"
+
+def fmt_key(k):
+    out = []
+    for p in [x.strip() for x in k.replace("+", " + ").split("+") if x.strip()]:
+        l = p.lower()
+        out.append({"super": "SUPER", "mod4": "SUPER", "ctrl": "CTRL", "control": "CTRL",
+                    "shift": "SHIFT", "alt": "ALT", "mod1": "ALT"}.get(l, p.upper() if len(p) == 1 else p))
+    return " + ".join(out)
+
+def mapkey(k):
+    return fmt_key(k).replace(" ", "").lower()
+
+def read():
+    binds, pending = {}, {}
+    try:
+        lines = open(BU).read().splitlines()
+    except FileNotFoundError:
+        return {}
+    for line in lines:
+        s = line.strip()
+        m = re.match(r'^hl\.unbind\("([^"]*)"\)$', s)
+        if m:
+            pending[mapkey(m.group(1))] = m.group(1)
+            continue
+        m = re.match(r'^hl\.bind\("([^"]*)",', s)
+        if m:
+            binds[mapkey(m.group(1))] = {"key": m.group(1), "line": s}
+            pending.pop(mapkey(m.group(1)), None)
+    for k, orig in pending.items():
+        binds[k] = {"key": orig, "unbind": True}
+    return binds
+
+def write(binds):
+    out = HEADER + "\n"
+    for k in sorted(binds):
+        b = binds[k]
+        out += 'hl.unbind("%s")\n' % fmt_key(b["key"])
+        if not b.get("unbind"):
+            out += b["line"] + "\n"
+    open(BU, "w").write(out)
+
+if a[:1] == ["keybinds"] and len(a) >= 4 and a[2] == "hyprland":
+    op, key = a[1], a[3]
+    binds = read()
+    if op == "set":
+        action = a[4]
+        opts = []
+        if "--flags" in a and "r" in a[a.index("--flags") + 1]:
+            opts.append("release = true")
+        if "--flags" in a and "e" in a[a.index("--flags") + 1]:
+            opts.append("repeating = true")
+        if "--desc" in a:
+            opts.append('description = "%s"' % a[a.index("--desc") + 1])
+        line = 'hl.bind("%s", hl.dsp.fake(%s)%s)' % (fmt_key(key), json.dumps(action), (", { " + ", ".join(opts) + " }") if opts else "")
+        binds[mapkey(key)] = {"key": key, "line": line}
+    elif op == "remove":
+        binds[mapkey(key)] = {"key": key, "unbind": True}
+    elif op == "reset":
+        binds.pop(mapkey(key), None)
+    write(binds)
+    print(json.dumps({"success": True, "key": key}))
+    sys.exit(0)
+
+if a[:2] == ["ipc", "call"]:
+    target, fn, args = a[2], a[3], a[4:]
+    if target == "oniGestures":
+        if os.environ.get("FAKE_GESTURES_OFF"):
+            print("Target not found"); sys.exit(1)
+        g = jload("gestures.json", {})
+        if fn == "ping":
+            print("ONI_GESTURES_OK")
+        elif fn == "set":
+            g[args[0]] = args[1]; jsave("gestures.json", g); print("ONI_GESTURES_OK")
+        elif fn == "get":
+            print("ONI_GESTURES_OK " + g.get(args[0], ""))
+        sys.exit(0)
+    if target == "settings":
+        st = jload("settings.json", {"touchpadNaturalScroll": False, "mouseNaturalScroll": False,
+                                     "keyboardOptions": ""})
+        if fn == "get":
+            print(json.dumps(st.get(args[0])))
+        elif fn == "set":
+            v = args[1]
+            st[args[0]] = (v == "true") if v in ("true", "false") else v
+            jsave("settings.json", st); print("SETTINGS_SET_SUCCESS")
+        sys.exit(0)
+print("fake dms: unhandled", a, file=sys.stderr)
+sys.exit(1)

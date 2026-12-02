@@ -1,0 +1,12 @@
+# Tells this person when a browser from its maker (Chrome, Edge, Vivaldi) hasn't had a
+# good update check for a week: /usr/libexec/oni-blue/vendor-browser-user notice.
+# At most once a day. Skipped while none is installed.
+[Unit]
+Description=Warn when a browser from its maker stops updating
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+ConditionDirectoryNotEmpty=/var/lib/oni-blue/vendor-browsers/installed
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/vendor-browser-user notice

@@ -8,6 +8,9 @@
 #                                F-Droid comes with each.
 #   oni-android repair           check every step and fix what's missing
 #   oni-android start | stop     start Android, or stop it to free its memory
+#   oni-android graphics gpu|software  how Android draws its screen. gpu (the default)
+#                                uses the graphics chip; software works on any computer,
+#                                a bit slower. Picked by itself when the screen keeps crashing.
 #   oni-android register         Google Play: copy this computer's ID, open Google's page
 #   oni-android reset-play       clear the Play Store's data (fixes most Play Store errors)
 #   oni-android remove           remove Android and everything in it
@@ -20,6 +23,9 @@
 # Google Play isn't shipped in Oni Blue: Google licenses it only to certified devices.
 # Waydroid's servers provide it, and you register this "device" with Google yourself.
 set -euo pipefail
+# First boot runs this as a system service, which has no HOME: use the account's own
+: "${HOME:=$(getent passwd "$(id -u)" | cut -d: -f6)}"
+export HOME
 
 SELF="$(readlink -f "$0")"   # pkexec and systemd-run need the full path
 MODE_FILE=/var/lib/oni-blue/android-mode             # the Android downloaded: nogoogle or google
@@ -39,32 +45,42 @@ AURORA=com.aurora.store
 FDROID=org.fdroid.fdroid
 JOB=oni-android-job
 REGISTER_URL=https://www.google.com/android/uncertified
-title="Android apps"
 APP_MODE="${ONI_ANDROID_UI:-}"   # "app": plain lines for the app (# step, OK:, ERROR:, ID:)
 
 # --- messages ----------------------------------------------------------------
+# t TEXT [ARG...]: TEXT in the person's language, %1 %2 filled. A terminal gets English.
+[ -t 1 ] && TTY=1 || TTY=""
+t() {
+    if [ -z "$TTY" ] && [ -x /usr/share/oni-blue/i18n/oni-tr ]; then
+        /usr/share/oni-blue/i18n/oni-tr --dir /usr/share/oni-blue/android/translations "$@" && return
+    fi
+    local s="$1" i=1 a; shift
+    for a in "$@"; do s="${s//%$i/"$a"}"; i=$((i + 1)); done
+    printf '%s\n' "$s"
+}
+app_title() { t "Android apps"; }
 step() { echo "# $1"; }   # progress (the app and zenity --progress show "# " lines)
 note() {                  # the result
     echo "OK: $1"
-    [ -t 1 ] || [ -n "${NO_NOTIFY:-}" ] || notify-send --app-name="Oni Blue" -i waydroid "$title" "$1" 2>/dev/null || true
+    [ -t 1 ] || [ -n "${NO_NOTIFY:-}" ] || notify-send --app-name="Oni Blue" -i waydroid "$(app_title)" "$1" 2>/dev/null || true
 }
 FAILED=""
 fail() {
     FAILED=1
     if [ -n "$APP_MODE" ]; then
         echo "ERROR: $1"
-        [ -n "${NO_NOTIFY:-}" ] || notify-send --app-name="Oni Blue" -i waydroid -u critical "$title" "$1" 2>/dev/null || true
+        [ -n "${NO_NOTIFY:-}" ] || notify-send --app-name="Oni Blue" -i waydroid -u critical "$(app_title)" "$1" 2>/dev/null || true
     elif [ -t 1 ]; then
         echo "$1" >&2
     else
-        zenity --error --title="$title" --width=520 --text="$1" 2>/dev/null || echo "$1" >&2
+        zenity --error --title="$(app_title)" --width=520 --text="$1" 2>/dev/null || echo "$1" >&2
     fi
     exit 1
 }
 on_exit() {
     local rc=$?
     if [ "$rc" -ne 0 ] && [ -z "$FAILED" ] && [ -n "$APP_MODE" ]; then
-        echo "ERROR: Something went wrong (code $rc). Copy the report to see where."
+        echo "ERROR: $(t "Something went wrong (code %1). Copy the report to see where." "$rc")"
     fi
 }
 # pkexec: 126 = the password prompt was closed, 127 = no permission
@@ -73,7 +89,7 @@ as_root() {
     pkexec "$SELF" "$@" || rc=$?
     case "$rc" in
         0) return 0 ;;
-        126|127) fail "That needs your password. Nothing was changed." ;;
+        126|127) fail "$(t "That needs your password. Nothing was changed.")" ;;
         *) return "$rc" ;;
     esac
 }
@@ -116,6 +132,10 @@ container_on() { systemctl -q is-active waydroid-container.service; }
 running() { container_on && waydroid status 2>/dev/null | grep -q 'Session:.*RUNNING'; }
 booted() { [ "$(timeout 15 waydroid prop get sys.boot_completed 2>/dev/null | tr -dc '0-9')" = 1 ]; }
 binder_ok() { grep -qw binder /proc/filesystems 2>/dev/null || [ -e /dev/binder ]; }
+graphics() {   # how Android draws: software (our line in Waydroid's [properties]) or gpu
+    sed -n '/^\[properties\]/,/^\[/{s/^ro\.hardware\.egl *= *//p}' "$WAYDROID_CFG" 2>/dev/null \
+        | grep -qx swiftshader && echo software || echo gpu
+}
 firstboot_state() {   # the installer's download: none, done, running, retrying, failed, waiting
     [ -e "$CHOICE_FILE" ] || { echo none; return; }
     [ -e "$FIRSTBOOT_DONE" ] && { echo done; return; }
@@ -157,7 +177,7 @@ status_json() {
         --arg firstboot "$(firstboot_state)" --arg busy "$(busy)" \
         --arg job "$(cat "$JOB_FILE" 2>/dev/null || true)" --arg last "$last" \
         --arg registered "$(cat "$REGISTERED_FILE" 2>/dev/null || true)" \
-        --arg log "$LOG" \
+        --arg log "$LOG" --arg graphics "$(graphics)" \
         --argjson container "$cont" --argjson running "$run" --argjson booted "$boot" \
         --argjson binder "$(binder_ok && echo true || echo false)" \
         --argjson play "$(listed "$PLAY" && echo true || echo false)" \
@@ -165,6 +185,7 @@ status_json() {
         --argjson fdroid "$(listed "$FDROID" && echo true || echo false)" \
         '{status: $status, wanted: $wanted, image: $image, installer: $installer,
           firstboot: $firstboot, busy: $busy, job: $job, last: $last, log: $log,
+          graphics: $graphics,
           registered: $registered, binder: $binder, container: $container,
           running: $running, booted: $booted,
           apps: {play: $play, aurora: $aurora, fdroid: $fdroid}}'
@@ -179,8 +200,32 @@ root_init() {   # root_init nogoogle|google [firstboot]: download that Android
     if [ "${2:-}" != firstboot ] && [ -e "$CHOICE_FILE" ]; then
         systemctl stop oni-android-setup.service 2>/dev/null || true
     fi
-    # Unbuffered, so the download's progress reaches the app as it happens
+    # Unbuffered, so the download's progress reaches the app as it happens.
+    # Where it downloads from: /usr/share/waydroid-extra/channels.cfg (Waydroid's servers;
+    # Fedora's waydroid leaves them empty).
     PYTHONUNBUFFERED=1 waydroid init -f "${args[@]}"
+    # waydroid init can log an error and still exit 0: check Android is really there,
+    # so a failed download is never marked done (first boot tries again in 5 minutes)
+    if ! images_ok; then
+        echo "Android wasn't downloaded: waydroid init stopped (see above)." >&2
+        return 1
+    fi
+    # Each Android app in its own window (Waydroid's default is one window for all of
+    # Android). Seeded once, at setup; `waydroid prop set persist.waydroid.multi_windows
+    # false` (saved inside Android) still wins.
+    python3 -I - "$WAYDROID_CFG" <<'PY'
+import configparser, sys
+path = sys.argv[1]
+c = configparser.ConfigParser()
+c.read(path)
+if not c.has_section('properties'):
+    c.add_section('properties')
+if not c.has_option('properties', 'persist.waydroid.multi_windows'):
+    c.set('properties', 'persist.waydroid.multi_windows', 'true')
+    with open(path, 'w') as f:
+        c.write(f)
+PY
+    waydroid upgrade -o
     systemctl enable --now waydroid-container.service
     mkdir -p "${MODE_FILE%/*}"
     echo "$1" > "$MODE_FILE"
@@ -198,6 +243,31 @@ root_firstboot() {   # the installer's choice, once (oni-android-setup.service)
     touch "$FIRSTBOOT_DONE"
 }
 root_start() { systemctl enable --now waydroid-container.service; }
+root_graphics() {   # root_graphics gpu|software: how Android draws its screen
+    case "${1:-}" in gpu|software) ;; *) echo "Use gpu or software." >&2; return 1 ;; esac
+    [ -f "$WAYDROID_CFG" ] || { echo "Android isn't set up." >&2; return 1; }
+    # Waydroid's own way: [properties] in waydroid.cfg override what it picked for the
+    # graphics chip, and `waydroid upgrade -o` writes them into Android's settings again
+    python3 -I - "$WAYDROID_CFG" "$1" <<'PY'
+import configparser, os, sys
+path, want = sys.argv[1], sys.argv[2]
+c = configparser.ConfigParser()
+c.read(path)
+if not c.has_section('properties'):
+    c.add_section('properties')
+for k in ('ro.hardware.gralloc', 'ro.hardware.egl'):
+    c.remove_option('properties', k)
+if want == 'software':
+    c.set('properties', 'ro.hardware.gralloc', 'default')
+    c.set('properties', 'ro.hardware.egl', 'swiftshader')
+tmp = path + '.oni-new'
+with open(tmp, 'w') as f:
+    c.write(f)
+os.chmod(tmp, os.stat(path).st_mode & 0o777)
+os.replace(tmp, path)
+PY
+    waydroid upgrade -o
+}
 root_remove() {
     systemctl disable --now waydroid-container.service || true
     rm -rf /var/lib/waydroid "$MODE_FILE"
@@ -221,36 +291,54 @@ root_clear() {   # root_clear <package>: clear one app's data (only the Play Sto
 lock() {   # one change at a time (the app, ujust and first login share this)
     mkdir -p "$STATE"
     exec 9>"$STATE/android.lock"
-    flock "${1:--n}" 9 || fail "Another Android task is running. Try again when it's done."
+    flock "${1:--n}" 9 || fail "$(t "Another Android task is running. Try again when it's done.")"
 }
 
 start_android() {
     [ "$(image)" != none ] || return 1
     if ! container_on; then
-        step "Turning on Android's service..."
+        step "$(t "Turning on Android's service...")"
         as_root --root-start || return 1
     fi
     if ! running; then
-        step "Starting Android..."
+        step "$(t "Starting Android...")"
         # Its own unit, so Android keeps running after this ends
         /usr/libexec/oni-blue/launch waydroid session start >/dev/null 2>&1 || true
         for _ in $(seq 1 60); do running && break; sleep 2; done
         running || return 1
     fi
     booted && return 0
-    step "Waiting for Android to finish starting (the first time takes a few minutes)..."
-    for _ in $(seq 1 100); do booted && return 0; sleep 3; done
+    step "$(t "Waiting for Android to finish starting (the first time takes a few minutes)...")"
+    local crashes=0
+    for _ in $(seq 1 100); do
+        booted && return 0
+        # Android's screen (surfaceflinger) crashing again and again: Android can't draw
+        # with this graphics chip (a virtual machine without 3D, say). Software drawing
+        # works on any computer, a bit slower. Once only; `graphics gpu` switches back.
+        if [ "$(timeout 10 waydroid prop get init.svc.surfaceflinger 2>/dev/null | tr -dc 'a-z')" = restarting ]; then
+            crashes=$((crashes + 1))
+            if [ "$crashes" -ge 3 ] && [ -z "$SOFT_TRIED" ] && [ "$(graphics)" = gpu ]; then
+                SOFT_TRIED=1
+                step "$(t "Android's screen keeps crashing with this graphics chip. Switching Android to software drawing (works on any computer, a bit slower)...")"
+                stop_android
+                as_root --root-graphics software || return 1
+                start_android
+                return $?
+            fi
+        fi
+        sleep 3
+    done
     return 1
 }
+SOFT_TRIED=""   # set once the software fallback ran (never twice in one run)
 stop_android() {
     running || return 0
-    step "Stopping Android..."
+    step "$(t "Stopping Android...")"
     waydroid session stop >/dev/null 2>&1 || true
 }
 start_failed() {
-    local why="Android didn't start."
-    binder_ok || why="Android didn't start: this kernel has no binder (Android's messaging), so Waydroid can't run."
-    fail "$why Press Repair to try again, or Copy report and send it to us."
+    binder_ok || fail "$(t "Android didn't start: this kernel has no binder (Android's messaging), so Waydroid can't run. Press Repair to try again, or Copy report and send it to us.")"
+    fail "$(t "Android didn't start. Press Repair to try again, or Copy report and send it to us.")"
 }
 
 has_app() { timeout 30 waydroid app list 2>/dev/null | grep -q "^packageName: $1\$"; }
@@ -262,33 +350,39 @@ fdroid_apk() {   # fdroid_apk <package> <out-file>: latest suggested build from 
 }
 install_app() {   # install_app <package> <name> <apk>: download (already done) and add it
     has_app "$1" && return 0
-    waydroid app install "$3" >/dev/null 2>&1 || true
-    for _ in $(seq 1 20); do has_app "$1" && return 0; sleep 2; done
+    # `waydroid app install` returns at once and now and then drops the request (seen in
+    # the VM, 2026-12-01): ask again if the app isn't listed after 20 s, three tries in all
+    local i
+    for i in $(seq 0 29); do
+        [ $((i % 10)) -eq 0 ] && { waydroid app install "$3" >/dev/null 2>&1 || true; }
+        sleep 2
+        has_app "$1" && return 0
+    done
     return 1
 }
 add_stores() {   # add_stores nogoogle|google|both
     local mode="$1" missing=()
     mkdir -p "$APKS"
     if ! has_app "$FDROID"; then
-        step "Adding F-Droid..."
+        step "$(t "Adding F-Droid...")"
         { curl -fsSL -o "$APKS/F-Droid.apk" https://f-droid.org/F-Droid.apk &&
           install_app "$FDROID" F-Droid "$APKS/F-Droid.apk"; } || missing+=(F-Droid)
     fi
     case "$mode" in
         nogoogle|both)
             if ! has_app "$AURORA"; then
-                step "Adding Aurora Store..."
+                step "$(t "Adding Aurora Store...")"
                 { fdroid_apk "$AURORA" "$APKS/AuroraStore.apk" &&
                   install_app "$AURORA" "Aurora Store" "$APKS/AuroraStore.apk"; } || missing+=("Aurora Store")
             fi ;;
         google)
             if has_app "$AURORA"; then
-                step "Removing Aurora Store (you picked Google Play only)..."
+                step "$(t "Removing Aurora Store (you picked Google Play only)...")"
                 waydroid app remove "$AURORA" >/dev/null 2>&1 || true
             fi ;;
     esac
     if [ "$mode" != nogoogle ] && ! has_app "$PLAY"; then missing+=("Play Store"); fi
-    [ ${#missing[@]} -eq 0 ] || fail "$(IFS=,; echo "${missing[*]}" | sed 's/,/, /g') didn't install. Check your internet, then press Repair."
+    [ ${#missing[@]} -eq 0 ] || fail "$(t "%1 didn't install. Check your internet, then press Repair." "$(IFS=,; echo "${missing[*]}" | sed 's/,/, /g')")"
 }
 # Waydroid writes the launcher entries when Android starts. If an app is there but its
 # launcher entry isn't, start Android again so Waydroid writes them again.
@@ -298,7 +392,7 @@ check_launchers() {
     case "$mode" in nogoogle) pkgs+=("$AURORA") ;; google) pkgs+=("$PLAY") ;; both) pkgs+=("$PLAY" "$AURORA") ;; esac
     for pkg in "${pkgs[@]}"; do listed "$pkg" || gone=1; done
     [ "$gone" = 1 ] || return 0
-    step "Adding the launcher entries again..."
+    step "$(t "Adding the launcher entries again...")"
     stop_android
     sleep 2
     start_android || start_failed
@@ -308,29 +402,29 @@ check_launchers() {
         [ "$gone" = 0 ] && return 0
         sleep 2
     done
-    fail "The apps are installed, but Waydroid didn't add them to the launcher. Copy the report and send it to us."
+    fail "$(t "The apps are installed, but Waydroid didn't add them to the launcher. Copy the report and send it to us.")"
 }
 
 repair() {
     local mode img
     mode="$(wanted)"
-    valid_mode "$mode" || fail "Android isn't set up yet. Pick an app store first."
+    valid_mode "$mode" || fail "$(t "Android isn't set up yet. Pick an app store first.")"
     mkdir -p "$STATE"
     touch "$READY_FILE"   # this does the first-login step, so it never runs as well
     img="$(image_for "$mode")"
     if [ "$(image)" != "$img" ]; then
         stop_android
-        if [ "$img" = google ]; then step "Downloading Android with Google Play (about 1 GB, a few minutes)..."
-        else step "Downloading Android (about 1 GB, a few minutes)..."; fi
-        as_root --root-init "$img" || fail "Android couldn't be downloaded. Check your internet, then press Repair."
+        if [ "$img" = google ]; then step "$(t "Downloading Android with Google Play (about 1 GB, a few minutes)...")"
+        else step "$(t "Downloading Android (about 1 GB, a few minutes)...")"; fi
+        as_root --root-init "$img" || fail "$(t "Android couldn't be downloaded. Check your internet, then press Repair.")"
     fi
     start_android || start_failed
     add_stores "$mode"
     check_launchers "$mode"
     case "$mode" in
-        nogoogle) note "Ready. Open Aurora Store or F-Droid from the launcher." ;;
-        *) if [ -s "$REGISTERED_FILE" ]; then note "Ready. Open Play Store from the launcher."
-           else note "Ready. One step left for Google Play: register this computer."; fi ;;
+        nogoogle) note "$(t "Ready. Open Aurora Store or F-Droid from the launcher.")" ;;
+        *) if [ -s "$REGISTERED_FILE" ]; then note "$(t "Ready. Open Play Store from the launcher.")"
+           else note "$(t "Ready. One step left for Google Play: register this computer.")"; fi ;;
     esac
 }
 setup() {   # setup nogoogle|google|both
@@ -340,18 +434,18 @@ setup() {   # setup nogoogle|google|both
 }
 
 google_register() {
-    [ "$(image)" = google ] || fail "Google Play isn't set up."
+    [ "$(image)" = google ] || fail "$(t "Google Play isn't set up.")"
     start_android || start_failed
-    step "Getting this computer's ID from Google Play Services..."
+    step "$(t "Getting this computer's ID from Google Play Services...")"
     local id
     id="$(as_root --root-android-id 2>/dev/null || true)"
-    [ -n "$id" ] || fail "Google Play Services aren't ready yet. Wait a minute, then press Register again."
+    [ -n "$id" ] || fail "$(t "Google Play Services aren't ready yet. Wait a minute, then press Register again.")"
     mkdir -p "$STATE"
     date +%F > "$REGISTERED_FILE"
     if [ -n "$APP_MODE" ]; then
         # The app copies it and opens Google's page (a background job can't hold the clipboard)
         echo "ID: $id"
-        note "Paste the ID on Google's page and press Register. Wait a few minutes, then open Play Store."
+        note "$(t "Paste the ID on Google's page and press Register. Wait a few minutes, then open Play Store.")"
         return 0
     fi
     printf '%s' "$id" | wl-copy
@@ -360,16 +454,16 @@ google_register() {
         echo "Your device ID $id is copied. Paste it on Google's page and press Register."
         echo "Wait a few minutes, then open Play Store and sign in."
     else
-        zenity --info --title="$title" --width=560 --text="Google Play needs one last step, on Google's own page:\n\n1. Your device ID <b>$id</b> is copied.\n2. Paste it on the page that opens and press Register.\n3. Wait a few minutes, then open Play Store and sign in." 2>/dev/null || true
+        zenity --info --title="$(app_title)" --width=560 --text="$(t "Google Play needs one last step, on Google's own page:\n\n1. Your device ID <b>%1</b> is copied.\n2. Paste it on the page that opens and press Register.\n3. Wait a few minutes, then open Play Store and sign in." "$id")" 2>/dev/null || true
     fi
 }
 
 reset_play() {
-    [ "$(image)" = google ] || fail "Google Play isn't set up."
+    [ "$(image)" = google ] || fail "$(t "Google Play isn't set up.")"
     start_android || start_failed
-    step "Clearing the Play Store's data..."
-    as_root --root-clear "$PLAY" >/dev/null || fail "The Play Store couldn't be reset."
-    note "Play Store is reset. Open it again: the first start takes a minute."
+    step "$(t "Clearing the Play Store's data...")"
+    as_root --root-clear "$PLAY" >/dev/null || fail "$(t "The Play Store couldn't be reset.")"
+    note "$(t "Play Store is reset. Open it again: the first start takes a minute.")"
 }
 
 finish() {   # first login after the installer's choice: Android downloaded at first boot
@@ -379,14 +473,14 @@ finish() {   # first login after the installer's choice: Android downloaded at f
     mode="$(wanted)"
     [ "$(image)" != none ] || return 0
     valid_mode "$mode" || return 0
-    notify-send --app-name="Oni Blue" -i waydroid "$title" "Android is downloaded. Starting it for the first time..." 2>/dev/null || true
+    notify-send --app-name="Oni Blue" -i waydroid "$(app_title)" "$(t "Android is downloaded. Starting it for the first time...")" 2>/dev/null || true
     if ! (APP_MODE=app; NO_NOTIFY=1; start_android && add_stores "$mode" && check_launchers "$mode") > "$LOG" 2>&1; then
-        notify-send --app-name="Oni Blue" -i waydroid -u critical "$title" \
-            "Android needs a hand. Open Android apps from the launcher and press Repair." 2>/dev/null || true
+        notify-send --app-name="Oni Blue" -i waydroid -u critical "$(app_title)" \
+            "$(t "Android needs a hand. Open Android apps from the launcher and press Repair.")" 2>/dev/null || true
         return 1
     fi
     if [ "$mode" = nogoogle ]; then
-        notify-send --app-name="Oni Blue" -i waydroid "$title" "Ready. Open Aurora Store or F-Droid from the launcher." 2>/dev/null || true
+        notify-send --app-name="Oni Blue" -i waydroid "$(app_title)" "$(t "Ready. Open Aurora Store or F-Droid from the launcher.")" 2>/dev/null || true
     else
         # One step left: the app shows it (register this computer with Google)
         /usr/libexec/oni-blue/launch /usr/libexec/oni-blue/android-app || true
@@ -400,7 +494,7 @@ remove() {
     rm -f "$STORES_FILE" "$REGISTERED_FILE"
     # Drop the per-app launchers Waydroid made
     rm -f "$LAUNCHERS"/waydroid.*.desktop
-    note "Android is removed."
+    note "$(t "Android is removed.")"
 }
 
 job() {   # job CMD...: run it as its own background unit, its output in $LOG
@@ -419,7 +513,7 @@ report() {   # for a bug report: no names, IDs or addresses
     echo "Oni Blue Android report, $(date '+%F %R')"
     grep -E '^(VERSION|IMAGE_VERSION|OSTREE_VERSION)=' /etc/os-release 2>/dev/null || true
     echo "Kernel: $(uname -r)   Waydroid: $(rpm -q waydroid 2>/dev/null || echo '?')"
-    echo "Graphics: $(for d in /sys/class/drm/renderD*/device/driver; do basename "$(readlink -f "$d")"; done 2>/dev/null | sort -u | tr '\n' ' ')"
+    echo "Graphics: $(for d in /sys/class/drm/renderD*/device/driver; do basename "$(readlink -f "$d")"; done 2>/dev/null | sort -u | tr '\n' ' ')  Android draws with: $(graphics)"
     echo
     status_json
     echo
@@ -452,6 +546,7 @@ case "${1:-}" in
     --root-init)       root_init "$2" ;;
     --root-firstboot)  root_firstboot ;;
     --root-start)      root_start ;;
+    --root-graphics)   root_graphics "${2:-}" ;;
     --root-remove)     root_remove ;;
     --root-android-id) root_android_id ;;
     --root-clear)      root_clear "$2" ;;
@@ -459,7 +554,7 @@ case "${1:-}" in
     report)   report ;;
     job)      shift; job "$@" ;;
     finish)   finish ;;
-    setup|repair|start|stop|register|reset-play|remove)
+    setup|repair|start|stop|graphics|register|reset-play|remove)
         trap on_exit EXIT
         cmd="$1"
         case "$cmd" in
@@ -467,8 +562,19 @@ case "${1:-}" in
                 valid_mode "${2:-}" || { echo "Usage: oni-android setup nogoogle|google|both" >&2; exit 1; }
                 lock; setup "$2" ;;
             repair)     lock; repair ;;
-            start)      lock; start_android || start_failed; note "Android is running." ;;
-            stop)       stop_android; note "Android is stopped. It uses no memory now." ;;
+            start)      lock; start_android || start_failed; note "$(t "Android is running.")" ;;
+            stop)       stop_android; note "$(t "Android is stopped. It uses no memory now.")" ;;
+            graphics)
+                case "${2:-}" in gpu|software) ;; *) echo "Usage: oni-android graphics gpu|software" >&2; exit 1 ;; esac
+                lock
+                [ "$(image)" != none ] || fail "$(t "Android isn't set up yet.")"
+                stop_android
+                step "$(t "Switching how Android draws its screen...")"
+                as_root --root-graphics "$2" || fail "$(t "Android's graphics setting couldn't be changed.")"
+                SOFT_TRIED=1   # the person chose: never switch by itself now
+                start_android || start_failed
+                if [ "$2" = software ]; then note "$(t "Android draws in software now. It works on any computer, a bit slower.")"
+                else note "$(t "Android uses the graphics chip now.")"; fi ;;
             register)   lock; google_register ;;
             reset-play) lock; reset_play ;;
             remove)     lock; remove ;;

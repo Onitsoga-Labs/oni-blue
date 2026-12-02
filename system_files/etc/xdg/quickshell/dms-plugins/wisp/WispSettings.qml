@@ -7,9 +7,16 @@ PluginSettings {
     id: root
     pluginId: "wisp"
 
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
+
+    function t(s) {
+        return I18n.trFor("wisp", s);
+    }
+
     StyledText {
         width: parent.width
-        text: "A small glowing note that says what's opening when you press a shortcut, so a slow app never looks like a missed key. It fades away when the window shows up."
+        text: root.t("A small glowing note that says what's opening when you press a shortcut, so a slow app never looks like a missed key. It fades away when the window shows up.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap
@@ -17,48 +24,48 @@ PluginSettings {
 
     SelectionSetting {
         settingKey: "scope"
-        label: "Which shortcuts"
-        description: "Apps only: shortcuts that start an app, like Super+B or Super+T. Every shortcut also flashes for the launcher, screenshots and the rest."
+        label: root.t("Which shortcuts")
+        description: root.t("Apps only: shortcuts that start an app, like Super+B or Super+T. Every shortcut also flashes for the launcher, screenshots and the rest.")
         options: [
-            { label: "Apps only", value: "apps" },
-            { label: "Every shortcut", value: "all" }
+            { label: root.t("Apps only"), value: "apps" },
+            { label: root.t("Every shortcut"), value: "all" }
         ]
         defaultValue: "apps"
     }
 
     SelectionSetting {
         settingKey: "position"
-        label: "Where it shows"
+        label: root.t("Where it shows")
         options: [
-            { label: "Top", value: "top" },
-            { label: "Center", value: "center" },
-            { label: "Bottom", value: "bottom" }
+            { label: root.t("Top"), value: "top" },
+            { label: root.t("Center"), value: "center" },
+            { label: root.t("Bottom"), value: "bottom" }
         ]
         defaultValue: "top"
     }
 
     SelectionSetting {
         settingKey: "size"
-        label: "Size"
+        label: root.t("Size")
         options: [
-            { label: "Small", value: "small" },
-            { label: "Normal", value: "normal" },
-            { label: "Large", value: "large" }
+            { label: root.t("Small"), value: "small" },
+            { label: root.t("Normal"), value: "normal" },
+            { label: root.t("Large"), value: "large" }
         ]
         defaultValue: "normal"
     }
 
     ToggleSetting {
         settingKey: "showKeys"
-        label: "Show the keys you pressed"
-        description: "Little keycaps, like Super + B. A handy way to learn shortcuts."
+        label: root.t("Show the keys you pressed")
+        description: root.t("Little keycaps, like Super + B. A handy way to learn shortcuts.")
         defaultValue: true
     }
 
     SliderSetting {
         settingKey: "timeout"
-        label: "Give up after"
-        description: "If no window shows up by then, the note goes away."
+        label: root.t("Give up after")
+        description: root.t("If no window shows up by then, the note goes away.")
         defaultValue: 12
         minimum: 3
         maximum: 30
@@ -67,7 +74,7 @@ PluginSettings {
 
     StyledText {
         width: parent.width
-        text: "To turn Wisp off, switch it off in the plugin list."
+        text: root.t("To turn Wisp off, switch it off in the plugin list.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap

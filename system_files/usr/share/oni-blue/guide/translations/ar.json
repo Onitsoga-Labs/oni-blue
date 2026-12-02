@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# طريقة أخرى لحفظ أدوات سطر الأوامر في حاوية بعيدًا عن النظام."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# يفحص التحديثات والأقراص والمساحة والخدمات."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# تطبيقات سطح المكتب: Bazaar (Flathub). أدوات سطر الأوامر: brew، أو toolbox،"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# يحرّر المساحة بأمان."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: مكان أدوات سطر الأوامر. لا حاجة لإعادة التشغيل."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# قد يقول ID=fedora «غير مدعوم»: استخدم خطوات Fedora الخاصة به أو toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# يُسجّل خروجك."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# ينشئ حاوية Fedora تطابق هذا الإصدار."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# غير مثبّت. Ghostty هي المحطة الطرفية: يفتحها Super+T."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# ليس في النظام الأساسي: فهو صورة للقراءة فقط."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# لا يُشارك أي شيء إلا إذا اخترته."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# أوامر المساعدة في Oni Blue. جرّب ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# السكربتات التي تدعم Fedora تقرأ ID_LIKE. والسكربت الذي يفحص فقط"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# يعرض إصدار النظام الذي تستخدمه، والإصدار السابق المحفوظ"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# يعرض ما يشاركه هذا الحاسوب، وكيف تغيّر كل واحد."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# يشغّل التطبيق كوحدة systemd. استخدم هذه الصيغة في اختصاراتك."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# خطوات داخل حاوية toolbox."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# ما زال موجودًا. تبدأ المحطات الطرفية بـ fish، ويبقى bash غلاف تسجيل الدخول."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# المحرّر الافتراضي."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# المحطة الطرفية الرئيسية. يفتحها Super+T."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# ملفات النظام للقراءة فقط، لذا لا تنطبق معظم عادات sudo."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# يعرف هذا العرض بضعة أوامر. اكتب help لرؤيتها."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# جرّب: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# اكتب أمرًا كنت ستستخدمه في توزيعة أخرى. اكتب help للأفكار."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# اكتب help لعرض الأوامر التي يعرفها هذا العرض."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# يشغّل cat الأداة bat هنا."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# في قائمة الإقلاع، وتحديث ينتظر إعادة التشغيل القادمة."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# تشغّل ls وll وlt الأداة eza هنا."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# يضيف rpm-ostree install حزمة RPM فوق الصورة. وهو يعمل، لكنه"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# يبطّئ التحديثات، فهو الحل الأخير. التحديثات تأتي من تلقاء نفسها."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create، ثم toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# حيث يعمل dnf كالمعتاد."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: يقفز cd إلى المجلدات التي تستخدمها كثيرًا."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 و%2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "صار لـ %1 شريط عنوان الآن. تغيّر فورًا."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "لم يعد لـ %1 شريط عنوان. أغلقه بـ Super+Q، أو اسحبه مع الضغط على Super."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "%1 مفاتيح تفعل شيئًا الآن"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "صار لـ %1 شريطا عنوان الآن: شريطه وشريطنا. لهذا يتركه تلقائي وشأنه."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 من %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "يُفتح %1 في"
+  },
+  "%1 results": {
+    "%1 results": "النتائج: %1"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "خلفية %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 من %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · فحص سريع"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1، سأعود إلى هذا"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1، مرتاح"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: عاد إلى تلقائي"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: شريط العنوان مخفي"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: شريط العنوان ظاهر"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**الملفات**، {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**مراقب النظام** (مدمج في DMS)، {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": "برامج .exe لا تعمل مباشرة"
+  },
+  "0 of 0": {
+    "0 of 0": "0 من 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "مفتاح واحد يفعل شيئًا الآن"
+  },
+  "1 result": {
+    "1 result": "نتيجة واحدة"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 فتح · Shift+رقم خاصة · R تذكّر · C نسخ · S الإعدادات · Esc إلغاء"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 نوافذ:</b> الأحدث قسّمت النافذة التي كنت فيها. لا شيء يختبئ خلف شيء."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "زر <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>كل النوافذ</b> يضبط كل نافذة دفعة واحدة: تلقائي أو <b>مفعل للكل</b> أو <b>إيقاف</b>. التطبيقات التي ضبطتها واحدًا واحدًا تحتفظ باختيارك. جرّب تطبيقًا واحدًا بدلًا من ذلك."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>جارٍ الشحن</b> حتى %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>إعدادات DMS ← البطارية</b>، في بطاقة <b>الحماية</b>. يطلب كلمة مرورك مرة واحدة للتطبيق، ثم يعرض «تم تطبيق حد الشحن»."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>عائمة.</b> حرّكها بسحب شريط عنوانها. اضغط {Super+Shift+F} مرة أخرى لتعود إلى التبليط."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>مجاني، وملك لك.</b> لا حساب لتنشئه، ولا إعلانات، ولا يُرسل شيء إلى أي مكان إلا إذا اخترت."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>ممتلئة عند 100%.</b> لا حد على هذا الحاسوب المحمول."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>ملء الشاشة:</b> حتى الشريط يتنحّى. اضغط {Super+F} مرة أخرى للعودة."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>ثابتة عند %1%.</b> موصولة بالكهرباء دون شحن. البطارية ترتاح."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>إنه</b> rpm-ostree: صورة للقراءة فقط، تُحدَّث كاملة. لا <code>dnf install</code> على النظام المضيف؛ التطبيقات من Flathub، وأدوات سطر الأوامر من Homebrew أو toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>مثل</b> Windows Update واستعادة النظام، مدمج وتلقائي. لا يعيد تشغيل حاسوبك نيابةً عنك أبدًا."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>مثل</b> تحديث الهاتف: يُستبدل النظام كله دفعة واحدة، ويُحتفظ بالقديم احتياطًا."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>مثل</b> قرص النظام المختوم في macOS: لا تستطيع التطبيقات تغييره. والإصدار السابق دائمًا على بُعد إعادة تشغيل واحدة."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>مكبّرة.</b> يبقى الشريط ظاهرًا. {Super+Down} يعيدها."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>لا شحن.</b> هي فوق حد %1%، فتبقى عند %2%. تنخفض فقط عندما تستخدمها على البطارية."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>تم التذكّر:</b> فُتح %1 مباشرة في %2 دون سؤال."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>الرجوع يشمل النظام، لا ملفاتك أبدًا.</b> التحديثات والرجوع لا يمسّان مجلدك الشخصي. احتفظ بنسخ احتياطية لملفاتك، كما في أي حاسوب."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>نفس عمل</b> KWin أو Mutter، لكن بالتبليط، مثل i3 أو sway، مع حركات سلسة. ويدير أسطح مكتبك (مساحات العمل) أيضًا."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>نفس عمل</b> الجزء في Windows الذي يحرّك النوافذ ويلصقها ويكدّسها. فكّر في Snap Layouts، تُنجز لك في كل مرة."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>نفس عمل</b> الجزء في macOS الذي يحرّك النوافذ، مع Spaces وMission Control. فكّر في Split View، تُنجز لك في كل مرة."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>محفوظ لوقت لاحق.</b> وُضعت علامة عليه في الشريط لتعود إليه في أي وقت."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>فكّر في</b> تقسيم الشاشة على الجهاز اللوحي، يتم لك في كل مرة تفتح فيها تطبيقًا."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>تم التأشير.</b> يظهر في الشريط العلوي."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>نافذتان:</b> تنقسم الشاشة إلى نصفين."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>التحديث جاهز.</b> يُثبَّت عند إعادة التشغيل القادمة. يبقى إصدارك الحالي في قائمة الإقلاع."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>مضغوط"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>يفعل شيئًا مع ما تضغط عليه"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>سهل"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>خفيف"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>آمن"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>مستقر"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> نسخ %1. لم يُفتح شيء."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: سيتذكر هذا الموقع الملف الشخصي الذي تختاره."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> أو الشريط العلوي للتنقل"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> تنقّل <kbd>Enter</kbd> فتح"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>أسفل</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>يُنزَّل ليلًا</small>التالي"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>محفوظ احتياطًا</small>السابق"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>الوسط</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>مختوم، للقراءة فقط</small>الآن"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>أعلى</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>مرحبًا بك في <em>سطح مكتبك الجديد</em>"
+  },
+  "A Mac": {
+    "A Mac": "جهاز Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "بطارية تدوم <em>سنوات</em> أطول"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "حاوية بمدير حزم خاص بها: `toolbox create`، ثم `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "اختصار لسطح المكتب. غيّره في إعدادات DMS ← اختصارات لوحة المفاتيح."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "توزيعة: Fedora Silverblue مع Hyprland وDMS، مُعدّة لك"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "بداية جيدة. يعرض Super+/ القائمة متى احتجت إليها."
+  },
+  "A fresh start": {
+    "A fresh start": "بداية جديدة"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "واجهة كاملة في واحدة: شريط ومشغل تطبيقات وإشعارات وإعدادات، مكتوبة لـ Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "لوحة مفاتيح <em>تشرح</em> نفسها"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "سطح مكتب خفيف يترك قدرة حاسوبك لتطبيقاتك."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "تبقى النافذة المكبّرة في مكانها. انقر على <b>+</b> فيها مرة أخرى، أو اضغط {Super+Down}، لإعادتها إلى بلاطتها."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "مظهر عصري لـ 7-Zip: ينشئ ويفتح 7z وzip وtar، ويفتح rar وgz وbz2 وxz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "خلفية جديدة كل 15 دقيقة"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "مدير كلمات مرور. تبقى كلمات مرورك في ملف واحد مقفل على هذا الحاسوب."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "صورة لما يملأ قرصك."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "لوحة إعدادات سريعة"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "تقسّم النافذة الثانية الشاشة إلى نصفين. وتقسّم الثالثة أحد النصفين مرة أخرى."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "جولة قصيرة، شاشة بعد شاشة. كل صورة هنا للتجربة: انقر عليها، واسحبها، واضغط المفاتيح. لا شيء تفعله هنا يغيّر حاسوبك."
+  },
+  "A slow app": {
+    "A slow app": "تطبيق بطيء"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "عملية حسابية، مباشرة في مشغل التطبيقات."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "مُركِّب Wayland بالتبليط، مثل sway، مع حركات"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "عدّة لبناء ما حول النوافذ: الأشرطة والقوائم والنوافذ المنبثقة. بُني DMS بها. على سطح مكتبك تعمل وحدها؛ لا تفتحها أبدًا."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "مركز الإجراءات / الإعدادات السريعة"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Activity Monitor"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "أضف مفتاحًا أو احذفه."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "أضف خلفياتك في تطبيق <b>خلفيات الشاشة</b>: داكن أو فاتح أو كلاهما."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "أضف خلفياتك الخاصة ورتّبها في داكن أو فاتح أو كلاهما."
+  },
+  "Again": {
+    "Again": "مرة أخرى"
+  },
+  "All": {
+    "All": "الكل"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "اكتمل كل شيء. استمتع بـ Oni Blue."
+  },
+  "All shortcuts": {
+    "All shortcuts": "كل الاختصارات"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "على أسطح المكتب العشرة كلها شيء ما."
+  },
+  "All windows": {
+    "All windows": "كل النوافذ"
+  },
+  "Already here": {
+    "Already here": "موجود هنا أصلًا"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "موجود أصلًا على <em>حاسوبك</em>"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "ملف AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "تطبيق لا يعمل كما ينبغي"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "اختصار تطبيق: يعمل داخل التطبيقات."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "تطبيق لا يتوفر إلا بصيغة AppImage"
+  },
+  "An update arrives": {
+    "An update arrives": "يصل تحديث"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "وماذا عن <em>Quickshell</em>؟"
+  },
+  "Android Settings": {
+    "Android Settings": "إعدادات Android"
+  },
+  "Android apps": {
+    "Android apps": "تطبيقات Android"
+  },
+  "Another Linux": {
+    "Another Linux": "Linux آخر"
+  },
+  "Answer each one": {
+    "Answer each one": "أجب عن كل واحد"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "تطبيق"
+  },
+  "Apps": {
+    "Apps": "التطبيقات"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "تسأل التطبيقات قبل أن تستخدم ملفاتك أو الكاميرا أو الميكروفون."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "تبدأ التطبيقات كوحدات systemd. شغّل التطبيقات بـ `uwsm app -- <app>` في اختصاراتك. سجّل الخروج بـ `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "تتحدّث التطبيقات أثناء استخدامك لها. لا تحتاج أبدًا إلى إعادة تشغيل كاملة، فقط إعادة تشغيل ذلك التطبيق."
+  },
+  "Archive tools": {
+    "Archive tools": "أدوات الأرشيف"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "تُفتح الأرشيفات في %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "مشغل ArtCraft"
+  },
+  "Ask for help": {
+    "Ask for help": "اطلب المساعدة"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "يسأل أولًا، في كل مرة"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "قمم الشفق"
+  },
+  "Auto": {
+    "Auto": "تلقائي"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "تلقائي أو إظهار أو إخفاء لكل تطبيق، والأزرار التي تريدها. راجع شريحة شريط العنوان."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "تلقائي: يعطي Oni Blue هذا التطبيق شريط عنوان."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "تلقائي: شريط عنوان فقط إذا لم يرسم التطبيق شريطه الخاص."
+  },
+  "Automatic": {
+    "Automatic": "تلقائي"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "تبليط تلقائي، إضافة إلى {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "تلقائي. لا يعيد تشغيل حاسوبك نيابةً عنك أبدًا"
+  },
+  "Back": {
+    "Back": "رجوع"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "عادت إلى البلاطات."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "عدت إلى <b>الإصدار %1</b>، تمامًا كما كان. لم تُمسّ ملفاتك أبدًا."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "العودة إلى حاسوب محمول مدعوم"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "عدت إلى سطح المكتب %1."
+  },
+  "Back to the start": {
+    "Back to the start": "العودة إلى البداية"
+  },
+  "Bar": {
+    "Bar": "الشريط"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "مع الشريط أو بدونه، هذه تعمل دائمًا"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "تتآكل البطاريات أسرع ما يكون عند 100%. <b>حد الشحن</b> يوقف الشحن مبكرًا، عند 80% مثلًا. اسحب الحد، واضغط تطبيق، ثم صِل الشاحن."
+  },
+  "Battery": {
+    "Battery": "البطارية"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "البطارية عند %1 بالمئة"
+  },
+  "Battery backup": {
+    "Battery backup": "البطارية الاحتياطية"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar هو متجر التطبيقات. التطبيقات منه تتحدّث من تلقاء نفسها."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "علّية Bazaar"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "السابق<small id=\"vbefore\">الإصدار 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "الأفضل: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "تم المنع. ملفات النظام للقراءة فقط، فلا تستطيع التطبيقات إتلافها."
+  },
+  "Boot menu": {
+    "Boot menu": "قائمة الإقلاع"
+  },
+  "Browser": {
+    "Browser": "المتصفح"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Browser Profiles"
+  },
+  "Browser picker": {
+    "Browser picker": "منتقي المتصفح"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "اختيار ملف تعريف المتصفح"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "متصفحات ومحادثة ومكتب وألعاب وتطبيقات إبداعية"
+  },
+  "Built in": {
+    "Built in": "مدمج"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "تشتعل هادئة. لا تنطفئ أبدًا."
+  },
+  "Calculator": {
+    "Calculator": "الآلة الحاسبة"
+  },
+  "Camera": {
+    "Camera": "الكاميرا"
+  },
+  "Cancel": {
+    "Cancel": "إلغاء"
+  },
+  "Cancelled.": {
+    "Cancelled.": "تم الإلغاء."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "تم الإلغاء. لم يُفتح شيء."
+  },
+  "Carry a window": {
+    "Carry a window": "احمل نافذة معك"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "الحمل متوقف. الأرقام أدناه تنتقل فقط."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "الحمل مفعّل: اختر رقم سطح مكتب أدناه وتذهب النافذة التي أنت فيها معك إلى هناك."
+  },
+  "Carry the window": {
+    "Carry the window": "احمل النافذة"
+  },
+  "Categories": {
+    "Categories": "الفئات"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "غيّره في أي وقت بالزر في الأعلى. سألتك شاشة <b>أسلوبك</b> في المثبّت عن هذا أيضًا؛ ويغيّر تطبيق <b>الإعدادات المسبقة</b> مفاتيحك وإيماءاتك والتمرير لاحقًا."
+  },
+  "Change the gestures": {
+    "Change the gestures": "غيّر الإيماءات"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "غيّر الخلفية"
+  },
+  "Changed": {
+    "Changed": "مُغيَّر"
+  },
+  "Chapters": {
+    "Chapters": "الفصول"
+  },
+  "Charge limit": {
+    "Charge limit": "حد الشحن"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "تم تطبيق حد الشحن"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "حد الشحن غير مدعوم على هذا العتاد."
+  },
+  "Chat": {
+    "Chat": "محادثة"
+  },
+  "Check": {
+    "Check": "فحص"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "تضيّق أزرار التصفية النتائج"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "تفرز أزرار التصفية أسفل مربع البحث تطبيقاتك، والباقي ينتظر تحت <b>المزيد ▾</b>. مرّر فوقها أو اضغط {Ctrl+Tab}؛ ويقفز {Ctrl+1} إلى {Ctrl+9} إلى واحدة منها."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "اختر ملفًا شخصيًا للمتصفح"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "اختر إصدارًا لتشغيله"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "اختر الإصدار السابق في قائمة الإقلاع"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "اختر ما تفعله سحبات لوحة اللمس وقرصاتها. تبدأ مثل لوحة تتبع Mac."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "اختر التطبيقات التي يكون لها شريط عنوان"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "اختيار ملف شخصي للمتصفح"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "اختيار خلفية"
+  },
+  "Class group": {
+    "Class group": "مجموعة الصف"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "امسح علامات التأشير"
+  },
+  "Click Super": {
+    "Click Super": "انقر على Super"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "انقر على Super مرة أخرى لتحريره: نقرة واحدة على Super وحده تفتح مشغل التطبيقات."
+  },
+  "Click a file": {
+    "Click a file": "انقر على ملف"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "انقر على ملف لترى أي تطبيق يفتحه."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "انقر على مفتاح مضغوط مرة أخرى لتحريره."
+  },
+  "Click a link": {
+    "Click a link": "انقر على رابط"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "انقر على رابط في المحادثة."
+  },
+  "Click a window": {
+    "Click a window": "انقر على نافذة"
+  },
+  "Click a window first.": {
+    "Click a window first.": "انقر على نافذة أولًا."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "انقر على أي نافذة على سطح المكتب. على سطح مكتبك، Esc يلغي."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "انقر عليه، أو على أي مفتاح. المفاتيح المضيئة تفعل شيئًا."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "انقر على المفاتيح: مفاتيح الضغط أولًا، ثم المفتاح. نقرة Super هي Super مرتين."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "انقر على الشعار أو المس <b>Super</b> في الأزرار لفتح مشغل التطبيقات. أو اضغط <kbd>T</kbd> مع تحديد سطح المكتب."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "انقر على الشعار لفتح التطبيقات"
+  },
+  "Clipboard": {
+    "Clipboard": "الحافظة"
+  },
+  "Clipboard history": {
+    "Clipboard history": "سجل الحافظة"
+  },
+  "Close": {
+    "Close": "إغلاق"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "إغلاق (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "إغلاق نافذة"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "أغلقه ثم افتحه مرة أخرى"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "أغلقه بـ {Super+Q}، ثم افتحه من مشغل التطبيقات. تتحدّث التطبيقات بمعزل عن النظام، وهذا يكفي عادةً."
+  },
+  "Close search": {
+    "Close search": "إغلاق البحث"
+  },
+  "Close the guide": {
+    "Close the guide": "إغلاق الدليل"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "إغلاق النافذة (المحطات الطرفية تسأل أولًا)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "تم الإغلاق. تكبر النوافذ الأخرى لتملأ المساحة."
+  },
+  "Coastal tram": {
+    "Coastal tram": "ترام ساحلي"
+  },
+  "Color picker": {
+    "Color picker": "منتقي الألوان"
+  },
+  "Colors": {
+    "Colors": "الألوان"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "تأتي الألوان من خلفيتك. وتضيف الملحقات مثل Wisp التفاصيل الصغيرة."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "الألوان تتبع <em>خلفيتك</em>"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "الألوان المأخوذة من هذه الخلفية:"
+  },
+  "Come back to this": {
+    "Come back to this": "سأعود إلى هذا"
+  },
+  "Comfortable": {
+    "Comfortable": "مرتاح"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "هل صرت مرتاحًا مع <em>%1</em>؟"
+  },
+  "Coming from": {
+    "Coming from": "قادم من"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "قادم من Windows. انقر للتغيير"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "قادم من Mac. انقر للتغيير"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "قادم من Mac؟"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "قادم من Linux آخر. انقر للتغيير"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "مفتاح Command"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "أدوات سطر الأوامر والمطورين"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "أدوات سطر الأوامر: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Control Center"
+  },
+  "Control center": {
+    "Control center": "Control center"
+  },
+  "Copied": {
+    "Copied": "تم النسخ"
+  },
+  "Copy": {
+    "Copy": "نسخ"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "نسخ (داخل التطبيقات، كما في Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "النسخ واللصق كما هما"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "النسخ واللصق يستخدمان Ctrl، لا ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "نسخ، في محطة طرفية"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "قمم قرمزية"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) هو <b>الواجهة</b>: الشريط ومشغل التطبيقات وشريط التطبيقات والإشعارات والإعدادات السريعة وشاشة القفل والإعدادات. اختر جزءًا."
+  },
+  "DMS Settings": {
+    "DMS Settings": "إعدادات DMS"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "إعدادات DMS ← البطارية"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "إعدادات DMS ← الملحقات"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "بُني DMS بـ Quickshell، وهي عدّة لصنع أسطح المكتب. لا تحتاج إلى لمسها أبدًا. إذا كان DMS هو البيت الذي تسكنه، فـ Quickshell هي اللبنات التي بُني منها."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS هو كل ما <em>حول</em> نوافذك"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS هو الشريط ومشغل التطبيقات وشريط التطبيقات والإعدادات السريعة والإعدادات: كل ما حول نوافذك."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "يأخذ DMS ألوان الشريط والقوائم والأزرار وكثير من التطبيقات من خلفيتك. غيّرها بـ {Super+W} ويتبعها كل شيء. اختر واحدة."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "يقبل DMS الملحقات: إضافات صغيرة تعيش في الشريط أو تظهر عند الحاجة. هذه تأتي مع Oni Blue."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS، في الأعلى"
+  },
+  "Dark": {
+    "Dark": "داكن"
+  },
+  "Dark mode": {
+    "Dark mode": "الوضع الداكن"
+  },
+  "Default": {
+    "Default": "الخيار الافتراضي"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "يعتمد على الحاسوب المحمول"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "سطح المكتب %1، %2 نوافذ"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "سطح المكتب %1، نافذة واحدة"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "سطح المكتب %1، فارغ"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "سطح المكتب <b>%1</b>، فارغ وجاهز."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "سطح المكتب <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "تطبيقات سطح المكتب"
+  },
+  "Desktops": {
+    "Desktops": "أسطح المكتب"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "أسطح المكتب من 1 إلى 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "عرض أسطح المكتب. اضغط من 1 إلى 0 للانتقال، وShift مع رقم لنقل النافذة إلى هناك، والسهمين الأيسر والأيمن لسطح المكتب السابق والتالي، وD لسطح مكتب جديد، وO للنظرة العامة."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "أسطح المكتب: {Super+1} … {Super+0}، أو اسحب جانبيًا بثلاثة أصابع"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "مربعات الحوار عائمة أصلًا."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "مربعات الحوار والنوافذ المنبثقة الصغيرة <b>تطفو من تلقاء نفسها</b>. انقر OK للإغلاق."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "محلل استخدام القرص"
+  },
+  "Disks": {
+    "Disks": "الأقراص"
+  },
+  "Disks and storage": {
+    "Disks and storage": "الأقراص والتخزين"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "وضع العرض (الملف التالي)"
+  },
+  "Dock": {
+    "Dock": "شريط التطبيقات"
+  },
+  "Docs": {
+    "Docs": "الوثائق"
+  },
+  "Documents": {
+    "Documents": "المستندات"
+  },
+  "Done": {
+    "Done": "تم"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "جارٍ تنزيل <b>الإصدار %1</b> في الخلفية. لا يتغير شيء أثناء عملك."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "اسحب شريط عنوان إلى نافذة أخرى لتبديل الجانبين. اسحب الفاصل بين النوافذ لتغيير الحجم."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "اسحب شريط العنوان لتحريك نافذة. {Super+Shift+F} تجعلها عائمة."
+  },
+  "Drag to resize": {
+    "Drag to resize": "اسحب لتغيير الحجم"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "أُفلتت خارج أي نافذة، فعادت. أفلتها على نافذة أخرى لنقلها إلى هناك."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: الشريط وشريط التطبيقات والإشعارات والإعدادات السريعة وشاشة القفل والإعدادات. مبني بـ Quickshell. وتضيف الملحقات المزيد، مثل مشغل التطبيقات في Oni Blue."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "كل تطبيق يحتفظ بقوائمه داخل نافذته"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "كل نافذة جديدة تأخذ نصف المساحة. لا شيء يختبئ."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "في أنظمة أخرى"
+  },
+  "Emoji": {
+    "Emoji": "إيموجي"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "إيموجي ورموز (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "لوحة الإيموجي"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "سطح مكتب فارغ. افتح شيئًا بـ {Super+T} أو من مشغل التطبيقات."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter ينسخ الجواب"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "أدخل كلمة المرور لفتح القفل"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "كل تطبيق لديك، بحجمه وبياناته. أزل البقايا، أو ارجع إلى إصدار أقدم، أو أضف مصدرًا آخر للتطبيقات."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "كل متصفح، وكل ملف شخصي"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "يحتاج كل حاسوب إلى نظام تشغيل: البرنامج الذي يشغّله ويعرض تطبيقاتك ويُبقي كل شيء يعمل. للهواتف iOS أو Android. وهذا الحاسوب فيه Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "كل الميزات"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "كل رابط يسأل أين <em>ينتمي</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "كل رابط يسأل في أي متصفح وملف شخصي يُفتح."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "كل رابط يسأل في أي متصفح وملف شخصي يُفتح. {Super+B} يفتحه في أي وقت."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "كل رابط يسأل في أي متصفح وملف شخصي تريد فتحه. لا متصفح بعد؟ احصل على واحد من Bazaar، متجر التطبيقات."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "كل رابط يسأل في أي متصفح وملف شخصي تريد فتحه: %1. اضغط R هناك ويُفتح ذلك الموقع دائمًا في الملف الشخصي الذي تختاره."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "كلها. أنت تعرف طريقك."
+  },
+  "Every shortcut": {
+    "Every shortcut": "كل اختصار"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "كل تحديث يمكن التراجع عنه"
+  },
+  "Everyday": {
+    "Everyday": "اليومية"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "كل ما حول نوافذك"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "كل شيء يعمل بالماوس أو لوحة اللمس أو الشاشة اللمسية. الاختصارات موجودة حين تريد أن تسرع: {Super+/} يعرضها كلها."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "كل شيء يعمل بالماوس. الاختصارات إضافة، وليست اختبارًا أبدًا."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "كل ما كنت تستخدمه من قبل له مكان هنا، وغالبًا على بُعد مفتاح. يجعل تطبيق الإعدادات المسبقة المفاتيح تعمل مثل الحاسوب الذي تعرفه."
+  },
+  "Explore": {
+    "Explore": "استكشاف"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "التطبيقات المفضلة في الأسفل"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: نظام <em>لا يستطيع إفساد</em> نفسه"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora، مبني على صورة نظام مع rpm-ostree. Flatpak للتطبيقات، وtoolbox أو brew لبقية الأشياء"
+  },
+  "File Explorer": {
+    "File Explorer": "مستكشف الملفات"
+  },
+  "Files": {
+    "Files": "الملفات"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "تصفية الاختصارات"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "تصفية: لقطة شاشة، سطح المكتب، قفل…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "أول عشر دقائق"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "أولًا: من أين <em>أنت قادم؟</em>"
+  },
+  "Five things": {
+    "Five things": "خمسة أشياء"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak and Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "اقلب التقسيم من جنبًا إلى جنب إلى أعلى وأسفل"
+  },
+  "Flip and snap": {
+    "Flip and snap": "القلب والمحاذاة"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "القلب يحتاج إلى نافذتين جنبًا إلى جنب أو فوق بعضهما. افتح نافذة أخرى."
+  },
+  "Flip split": {
+    "Flip split": "اقلب التقسيم"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "اقلب ذلك التقسيم بـ {Super+J}"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "اقلب اتجاه التقسيم"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "تم القلب: صار <b>جنبًا إلى جنب</b> <b>أعلى وأسفل</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "تم القلب: صار <b>أعلى وأسفل</b> <b>جنبًا إلى جنب</b>."
+  },
+  "Float": {
+    "Float": "عائمة"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "جعل النافذة عائمة (اضغط مرة أخرى لتبليطها)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "تُفتح المجلدات في %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "للتطبيقات التي تأتي بصيغة AppImage. يضيفها إلى مشغل التطبيقات ويُبقيها محدّثة."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "للفضوليين: هي عدّة واجهات QtQuick (QML)، وDMS واجهة كاملة كُتبت لها."
+  },
+  "Forget everything": {
+    "Forget everything": "انسَ كل شيء"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "تم النسيان. كل رابط يسأل مجددًا."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "تهيئة قرص، وفحص سلامته"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "تهيئة قرص، وفحص سلامته، أو إنشاء صورة قرص."
+  },
+  "From Windows": {
+    "From Windows": "من Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "من Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "من Linux آخر"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "من هنا فصاعدًا، يعرضه كل اختصار بهذه الطريقة، مثل {Super+T} لفتح محطة طرفية."
+  },
+  "From the launcher": {
+    "From the launcher": "من مشغل التطبيقات"
+  },
+  "Full screen": {
+    "Full screen": "ملء الشاشة"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "ملء الشاشة (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "ملء الشاشة"
+  },
+  "Gestures": {
+    "Gestures": "الإيماءات"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "احصل على تطبيق يعجبك من **Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "احصل على التطبيقات وأدرها"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "احصل على التطبيقات من Bazaar"
+  },
+  "Getting apps": {
+    "Getting apps": "الحصول على التطبيقات"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "كهف متوهّج"
+  },
+  "Go back one version": {
+    "Go back one version": "ارجع إصدارًا واحدًا"
+  },
+  "Go over it again now": {
+    "Go over it again now": "راجعه مرة أخرى الآن"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "انتقل إلى سطح المكتب %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "انتقل إلى سطح المكتب 1 إلى 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "انتقل إلى سطح المكتب 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "انتقل إلى سطح المكتب التالي"
+  },
+  "Groups": {
+    "Groups": "المجموعات"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "هل قابلت <em>هذه</em> من قبل؟"
+  },
+  "Heard of it": {
+    "Heard of it": "سمعت به"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium وChrome وFirefox وBrave وEdge وغيرها، تُكتشف من تلقاء نفسها. يحصل كل ملف شخصي على بطاقة باسمه ولونه وصورته."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "هذا شعورك تجاه كل جزء. انقر على واحد للعودة إليه. افتح هذا الدليل مجددًا في أي وقت: <b>مرحبًا بك في Oni Blue</b> في مشغل التطبيقات."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "هذه خطة يوم الاثنين:"
+  },
+  "Hide": {
+    "Hide": "إخفاء"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "اضغط Shift مع تشغيل الحاسوب واختر الإصدار السابق. وإن تعذّر الإقلاع، يرجع من تلقاء نفسه. تبقى ملفاتك."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "اضغط Super واسحب لتحريك نافذة. اسحب بثلاثة أصابع. والقائمة الكاملة، إن كنت تحب القوائم."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew أو toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. أو حاوية toolbox: `toolbox create`، ثم `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "الواجب المنزلي جاهز:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "كيف تريد مشاهدة الجولة؟"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>يرتّب</em> نوافذك"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland هو <b>مدير النوافذ</b>: يرسم كل نافذة ويقرر مكانها ويحرّكها. الفرق الكبير الذي ستلاحظه: النوافذ لا تتكدّس."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland يضع نوافذك: تقسم الشاشة بدل أن تتكدّس."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "يستخدم Hyprland إعدادات Lua الخاصة به"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland، في الأسفل"
+  },
+  "I know it": {
+    "I know it": "أعرفه"
+  },
+  "I use both": {
+    "I use both": "أستخدم الاثنين"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "لست متأكدًا مما حدث"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "ما زلت عالقًا"
+  },
+  "If you added it": {
+    "If you added it": "إذا أضفته"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "إن تذكّرت <em>خمسة</em> أشياء"
+  },
+  "Image Viewer": {
+    "Image Viewer": "عارض الصور"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "تُفتح الصور في %1."
+  },
+  "In a window": {
+    "In a window": "في نافذة"
+  },
+  "In the terminal": {
+    "In the terminal": "في المحطة الطرفية"
+  },
+  "Internet": {
+    "Internet": "الإنترنت"
+  },
+  "It changes at once": {
+    "It changes at once": "يتغير فورًا"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "يفحص التحديثات والأقراص والمساحة والخدمات. لتحرير المساحة بأمان:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "تعذّر إقلاعه كما ينبغي، لذلك <b>رجع حاسوبك إلى الإصدار %1 من تلقاء نفسه</b>. لم تُمسّ ملفاتك أبدًا."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "يقوم بعمل Windows: يشغّل حاسوبك ويعرض تطبيقاتك ويُبقي كل شيء يعمل. هو مجاني، ولا يراقب ما تفعله، ومصنوع من قطع مفتوحة يستطيع أي شخص فحصها."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "يقوم بعمل macOS: يشغّل حاسوبك ويعرض تطبيقاتك ويُبقي كل شيء يعمل. هو مجاني، ولا يراقب ما تفعله، ومصنوع من قطع مفتوحة يستطيع أي شخص فحصها."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "يُنزَّل في الخلفية، خلال الليل. لا يتغير شيء أثناء عملك."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "يرسم النوافذ نفسها ويحرّكها. لقد قابلته قبل قليل."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "يرسم نوافذك، ويبلّطها أثناء فتحها، ويحرّكها. ويدير أيضًا أسطح مكتبك: حتى عشرة، على بُعد مفتاح واحد."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "يثبّت ملفات AppImage ويحدّثها."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "يُثبَّت عند إعادة التشغيل القادمة."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "يعرّف نفسه بأنه Oni Blue، مبني على Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "يتقسّم أثناء الفتح"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "يبدأ على <b>هذه النافذة</b>، آخر نافذة استخدمتها. و<b>انقر على نافذة</b> يختار أخرى."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "يبدأ على هذه النافذة: %1، آخر نافذة استخدمتها. اختر تلقائي أو إظهار أو إخفاء."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "سيُفتح هناك دائمًا من الآن."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "يعمل لحظة تحفظ. لا حاجة لتسجيل الخروج."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "يعمل حيث يملك البرنامج الثابت للحاسوب المحمول حدًّا للشحن. وحيث لا يملك، يقول DMS إنه غير مدعوم على هذا العتاد."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "هو نظام Linux مُعدّ لك: Fedora Silverblue في الأسفل، وHyprland وDMS في الأعلى، مع تطبيقات وتعريفات وتحديثات تعمل معًا منذ البداية."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "إنه في أقصى اليسار أصلًا."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "إنه في أقصى اليمين أصلًا."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "إنه غير مستخدم. أعطه مهمة في إعدادات DMS ← اختصارات لوحة المفاتيح."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "هو مصنوع من قطع: Hyprland للنوافذ، وDMS حولها، وFedora Silverblue في الأسفل."
+  },
+  "It's:": {
+    "It's:": "هو:"
+  },
+  "Jump": {
+    "Jump": "انتقال"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "انتقل إلى جزء، أو اكتب ما تبحث عنه."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "انتقل إلى سطح المكتب 2 بـ {Super+2}، وارجع بـ {Super+1}"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "الجولة فقط، دون أي شيء آخر على الشاشة. الأفضل لنظرة أولى."
+  },
+  "Keep going.": {
+    "Keep going.": "تابع."
+  },
+  "Keep my progress": {
+    "Keep my progress": "احتفظ بتقدّمي"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "أبقِ سطح مكتبك حولها لتجرّب الأشياء أثناء التقدّم."
+  },
+  "Keyboard": {
+    "Keyboard": "لوحة المفاتيح"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "اختصارات لوحة المفاتيح"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "لوحة المفاتيح. انقر على المفاتيح، أو حدّدها واضغط مفاتيح حقيقية."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "مفاتيح ولوحة لمس وتمرير مثل Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "مفاتيح ولوحة لمس وتمرير مثل Mac"
+  },
+  "Language": {
+    "Language": "اللغة"
+  },
+  "Language: %1": {
+    "Language: %1": "اللغة: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A يعرض النظرة العامة، وLaunch B يعرض مشغل التطبيقات"
+  },
+  "Launcher": {
+    "Launcher": "مشغل التطبيقات"
+  },
+  "Launcher settings": {
+    "Launcher settings": "إعدادات مشغل التطبيقات"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "الخروج من ملء الشاشة"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "الخروج من ملء الشاشة (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "السماح لتطبيق بتغيير ملف نظام"
+  },
+  "Let's begin": {
+    "Let's begin": "لنبدأ"
+  },
+  "Light": {
+    "Light": "فاتح"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "فاتح وداكن، لكل منهما خلفياته"
+  },
+  "Light mode": {
+    "Light mode": "الوضع الفاتح"
+  },
+  "Light or dark": {
+    "Light or dark": "فاتح أو داكن"
+  },
+  "Like…": {
+    "Like…": "يشبه…"
+  },
+  "Lock": {
+    "Lock": "قفل"
+  },
+  "Lock screen": {
+    "Lock screen": "شاشة القفل"
+  },
+  "Lock the screen": {
+    "Lock the screen": "قفل الشاشة"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "القفل أو تسجيل الخروج أو الطاقة"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "ابحث عمّا اعتدت أن تلجأ إليه."
+  },
+  "Looking for something?": {
+    "Looking for something?": "تبحث عن شيء؟"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "الكثير موجود أصلًا: الملفات وعارض PDF ومدير كلمات مرور وغيرها."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "مصنوع من <em>أربع</em> قطع"
+  },
+  "Make a window float": {
+    "Make a window float": "اجعل نافذة عائمة"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "اجعل نافذة بملء الشاشة"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "اجعله يعمل مثل الحاسوب الذي <em>تعرفه</em>"
+  },
+  "Make it yours": {
+    "Make it yours": "اجعله لك"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "اجعل الاختصارات وإيماءات لوحة اللمس والتمرير تعمل مثل Windows أو Mac أو GNOME. اختر كل واحد على حدة."
+  },
+  "Maximize": {
+    "Maximize": "تكبير"
+  },
+  "Maximize a window": {
+    "Maximize a window": "تكبير نافذة"
+  },
+  "Media": {
+    "Media": "الوسائط"
+  },
+  "Meet %1": {
+    "Meet %1": "تعرّف على %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "تعرّف على DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "تعرّف على Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "تعرّف على Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "تعرّف على <em>مفتاح Super</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "الوضع"
+  },
+  "More": {
+    "More": "المزيد"
+  },
+  "More help": {
+    "More help": "مزيد من المساعدة"
+  },
+  "More than apps": {
+    "More than apps": "أكثر من تطبيقات"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "معظم مفاتيح Windows تعمل هنا أيضًا. ابحث عمّا اعتدت أن تلجأ إليه."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "لمعظم التطبيقات الشهيرة نسخة Linux في Bazaar. والكثير غيرها يعمل كتطبيقات ويب. ويشغّل Steam معظم ألعاب Windows وحده."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "تبدأ معظم الاختصارات بمفتاح واحد اسمه <b>Super</b>. على لوحة مفاتيحك هو <b>⌘ Command</b>، بجانب مفتاح المسافة."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "تبدأ معظم الاختصارات بمفتاح واحد اسمه <b>Super</b>. على لوحة مفاتيحك هو <b>مفتاح Windows</b> في الحاسوب الشخصي، و<b>⌘ Command</b> في Mac."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "تبدأ معظم الاختصارات بمفتاح واحد اسمه <b>Super</b>. على لوحة مفاتيحك هو المفتاح الذي عليه <b>شعار Windows</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "تبدأ معظم الاختصارات بمفتاح واحد اسمه <b>Super</b>. أيّ مفتاح هو على لوحة مفاتيحك؟"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "عجلة الماوس"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "الماوس ولوحة اللمس و<em>كل</em> اختصار"
+  },
+  "Move": {
+    "Move": "تحريك"
+  },
+  "Move a window": {
+    "Move a window": "تحريك نافذة"
+  },
+  "Move search to the left": {
+    "Move search to the left": "انقل البحث إلى اليسار"
+  },
+  "Move search to the right": {
+    "Move search to the right": "انقل البحث إلى اليمين"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "انقل النافذة إلى سطح المكتب %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "انقل النافذة إلى سطح المكتب 1 إلى 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "انقل إلى اليسار"
+  },
+  "Move to the right": {
+    "Move to the right": "انقل إلى اليمين"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "نقل النافذة إلى الشاشة اليسرى"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "نقل النافذة إلى الشاشة اليمنى"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "تم النقل: أخذت <b>الجانب السفلي</b> من %1. أفلتها قرب حافة أخرى لاختيار جانب مختلف."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "تم النقل: أخذت <b>الجانب الأيسر</b> من %1. أفلتها قرب حافة أخرى لاختيار جانب مختلف."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "تم النقل: أخذت <b>الجانب الأيمن</b> من %1. أفلتها قرب حافة أخرى لاختيار جانب مختلف."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "تم النقل: أخذت <b>الجانب العلوي</b> من %1. أفلتها قرب حافة أخرى لاختيار جانب مختلف."
+  },
+  "Mum": {
+    "Mum": "أمي"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "تُشغَّل الموسيقى في %1."
+  },
+  "Natural": {
+    "Natural": "طبيعي"
+  },
+  "New desktop": {
+    "New desktop": "سطح مكتب جديد"
+  },
+  "New tab": {
+    "New tab": "تبويب جديد"
+  },
+  "New to all of it": {
+    "New to all of it": "جديد عليّ كل هذا"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "جديد عليّ كل هذا. انقر للتغيير"
+  },
+  "New to me": {
+    "New to me": "جديد عليّ"
+  },
+  "New window": {
+    "New window": "نافذة جديدة"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "تظهر النوافذ الجديدة في الأعلى. وعليك أن تبحث عن التي تريدها."
+  },
+  "Next": {
+    "Next": "التالي"
+  },
+  "Next chip": {
+    "Next chip": "الزر التالي"
+  },
+  "Next desktop": {
+    "Next desktop": "سطح المكتب التالي"
+  },
+  "Next one now": {
+    "Next one now": "التالي الآن"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "سطح المكتب التالي أو السابق"
+  },
+  "Next to the weather": {
+    "Next to the weather": "بجانب الطقس"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "الخلفية التالية (عشوائية)"
+  },
+  "Next window": {
+    "Next window": "النافذة التالية"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "التالي<small id=\"vnext\">لا شيء بعد</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "أحسنت. والباقي يأتي مع الاستخدام."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "لا `sudo dnf install` على النظام"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "لا أسطح مكتب أخرى قيد الاستخدام في ذلك الاتجاه."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "لا حاجة لفتح التطبيق مرة أخرى. <b>تراجع</b> يعيده."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "لا إجابات خاطئة، ولا حاجة لإعداد هذه الأشياء. قل <b>أعرفه</b> فيأخذ ذلك الفصل علامة ويُتخطى. ولا يزال الشريط العلوي يوصلك إليه."
+  },
+  "Not answered yet": {
+    "Not answered yet": "لم تتم الإجابة بعد"
+  },
+  "Not checked yet": {
+    "Not checked yet": "لم يُفحص بعد"
+  },
+  "Not remembering.": {
+    "Not remembering.": "لا تذكّر."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "لم يُحفظ بعد. لا يتغير شيء حتى تضغط حفظ."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "ليس هذا: حاول مرة أخرى، أو <b>أرني</b>."
+  },
+  "Not yet": {
+    "Not yet": "ليس بعد"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "ليس بعد، سأعود"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "الملاحظات وملفات النص العادي"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "الملاحظات وملفات النص العادي."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "لم يُعثر على شيء. جرّب كلمة أخرى."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "لم يُعثر على شيء. جرّب كلمات أخرى: «واي فاي»، «تثبيت»، «لقطة شاشة»."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "لا شيء هنا افتراضيًا"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "لا يُشارك أي شيء إلا إذا اخترته. لترى ما اخترته وكيف تغيّر كل واحد، شغّل:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "لا شيء يطابق."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "لا شيء يطابق. جرّب «الإعدادات» أو «الملفات» أو «لقطة شاشة». أو اضغط {Super+/} على سطح مكتبك لرؤية كل اختصار."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "لا شيء في هذا الخليط بعد"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "لا شيء لإغلاقه. افتح شيئًا أولًا."
+  },
+  "Notification Center": {
+    "Notification Center": "مركز الإشعارات"
+  },
+  "Notifications": {
+    "Notifications": "الإشعارات"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "الآن<small id=\"vnow\">الإصدار 2</small>"
+  },
+  "Off": {
+    "Off": "إيقاف"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "إيقاف: يعرض الشريط المستوى الحقيقي."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "تطبيقات مكتب وصور وفيديو وتصميم وثلاثية الأبعاد لتختار منها: WordCraft وPhotoCraft وFilmCraft وCADCraft وغيرها. أضفها أو أزلها: `ujust artcraft on` أو `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "في وضع <b>تلقائي</b>، يضيف Oni Blue شريطًا رفيعًا فقط للنوافذ التي لا ترسم شريطها. وإذا أخطأ في التخمين، اضبط ذلك التطبيق بنفسك:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "على Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "على Oni Blue: النوافذ تتقاسم الشاشة"
+  },
+  "On Windows": {
+    "On Windows": "على Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "على Windows: النوافذ تتكدّس"
+  },
+  "On a Mac": {
+    "On a Mac": "على Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "على لوحة مفاتيح Mac، مفتاح ⌘ هو مفتاح Super لديك. ابحث عمّا اعتدت أن تلجأ إليه."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "على Mac: النوافذ تتكدّس"
+  },
+  "On a phone": {
+    "On a phone": "على الهاتف"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "على لوحة اللمس، اسحب جانبيًا بثلاثة أصابع. وبالماوس، اضغط {Super} وأدِر عجلة التمرير."
+  },
+  "On battery.": {
+    "On battery.": "على البطارية."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "على البطارية. توشك على النفاد: صِل الشاحن."
+  },
+  "On for all": {
+    "On for all": "مفعل للكل"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "المفتاح وحده يكتب فقط. اضغط Super أو Ctrl أو Alt أولًا."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "على معظم الحواسيب: النوافذ تتكدّس"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "على معظم أسطح المكتب: النوافذ تتكدّس"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "على سطح مكتبك يعمل فورًا. {Super+/} يعرض اختصاراتك كما هي الآن."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "على سطح مكتبك، <kbd>S</kbd> (أو الترس) يفتح إعدادات المنتقي: متى تسأل الروابط، وملفًا شخصيًا افتراضيًا، وتطبيقات الويب وغيرها."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "على سطح مكتبك، Enter ينسخ الجواب."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "على سطح مكتبك، Enter يفتح <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "مفعل: البطارية الثابتة عند الحد تظهر 100%."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "مربع واحد <em>للعثور</em> على أي شيء"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "واحدة واحدة في إعدادات DMS ← الملحقات ← الإيماءات، أو أسلوب كامل في تطبيق **الإعدادات المسبقة**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "تطبيق إعدادات واحد لكل ذلك"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "نافذة واحدة تملأ الشاشة."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "نافذة واحدة تملأ الشاشة. افتح ثانية، ثم اسحب إحداهما من شريط عنوانها."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (الإصدار 2، السابق)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (الإصدار 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "يأتي Oni Blue بهذه التطبيقات، جاهزة حتى دون إنترنت. تلك المعلَّمة بـ <span class=\"src fh\">Flathub</span> تتحدّث من تلقاء نفسها حين تتصل بالإنترنت. أزل واحدًا فيبقى محذوفًا."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue هو نظام التشغيل: يدير حاسوبك، كما كان Windows يفعل."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue هو نظام التشغيل: يدير حاسوبك، كما يفعل iOS أو Android على الهاتف."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue هو نظام التشغيل: يدير حاسوبك، كما كان macOS يفعل."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue هو نظام التشغيل: يدير حاسوبك، كما كانت توزيعتك السابقة تفعل."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue هو ما <em>يدير</em> حاسوبك"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "من Oni Blue نفسه"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "اختصارات Oni Blue الخاصة: اختصارات Windows، مع بعض الإضافات. يعرضها Super+/ كلها."
+  },
+  "Open %1": {
+    "Open %1": "افتح %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "افتح **الإعدادات المسبقة** من مشغل التطبيقات واختر الأسلوب الذي تعرفه: Windows أو Mac أو GNOME"
+  },
+  "Open Files": {
+    "Open Files": "افتح الملفات"
+  },
+  "Open Settings": {
+    "Open Settings": "افتح الإعدادات"
+  },
+  "Open Title bars": {
+    "Open Title bars": "افتح أشرطة العنوان"
+  },
+  "Open a dialog": {
+    "Open a dialog": "افتح مربع حوار"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "افتح سطح مكتب جديدًا فارغًا"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "افتح ملفًا شخصيًا، بلا رابط"
+  },
+  "Open a terminal": {
+    "Open a terminal": "افتح محطة طرفية"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "افتح محطة طرفية بـ {Super+T} وشغّل:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "افتح محطة طرفية بـ {Super+T}، ثم ثانية لترى التقسيم"
+  },
+  "Open an app": {
+    "Open an app": "افتح تطبيقًا"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "افتح issue واذكر ما تراه. أضف ما جرّبته."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "افتح التطبيقات من مشغل التطبيقات (الشعار في الأسفل)، واسحب النوافذ من شرائط عناوينها، واستخدم الأزرار. المفاتيح اختيارية."
+  },
+  "Open it": {
+    "Open it": "افتحه"
+  },
+  "Open link": {
+    "Open link": "افتح الرابط"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "افتح النظرة العامة على أسطح المكتب والنوافذ أو أغلقها"
+  },
+  "Open quick settings": {
+    "Open quick settings": "افتح الإعدادات السريعة"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "افتح الإعدادات السريعة بـ {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "افتح سجل الحافظة"
+  },
+  "Open the launcher": {
+    "Open the launcher": "افتح مشغل التطبيقات"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "افتح مشغل التطبيقات (المس ثم أفلت)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "افتح مشغل التطبيقات، مثل قائمة ابدأ"
+  },
+  "Open the power menu": {
+    "Open the power menu": "افتح قائمة الطاقة"
+  },
+  "Open the task manager": {
+    "Open the task manager": "افتح مدير المهام"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "فُتح %1 في <b>%2</b>، في نافذة خاصة."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "فُتح %1 في <b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "فُتحت نافذة خاصة جديدة في <b>%1</b>."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "فُتحت نافذة جديدة في <b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "فُتح من مشغل التطبيقات."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "فُتح بـ {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "جارٍ فتح %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "يفتح الأرشيفات وينشئها: zip و7z وtar، ويفتح rar أيضًا."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "يفتح الصور."
+  },
+  "Optional": {
+    "Optional": "اختياري"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "اختياري، مع Waydroid. يسألك المثبّت: ليس الآن، أو Android بدون Google (Aurora Store وF-Droid)، أو Google Play. غيّره لاحقًا في تطبيق **تطبيقات Android**: يُعدّ Android ويفحصه ويصلحه. افتح ملف .apk لتثبيته."
+  },
+  "Other open windows": {
+    "Other open windows": "نوافذ مفتوحة أخرى"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "خرجت من ملء الشاشة."
+  },
+  "Overview": {
+    "Overview": "نظرة عامة"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "نظرة عامة على أسطح المكتب والنوافذ"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "نظرة عامة على النوافذ وأسطح المكتب"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "عارض PDF"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "تُفتح ملفات PDF في %1. اختر غيره في إعدادات DMS ← التطبيقات الافتراضية ← قارئ PDF."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "أجزاء DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "لصق (داخل التطبيقات، كما في Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "لصق، في محطة طرفية"
+  },
+  "Path": {
+    "Path": "المسار"
+  },
+  "Perfect": {
+    "Perfect": "ممتاز"
+  },
+  "Personal": {
+    "Personal": "شخصي"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "التخصيص ← الخلفية"
+  },
+  "Pick %1": {
+    "Pick %1": "اختر %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "اختر تلقائي أو إظهار أو إخفاء"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "اختر متصفحًا في إعدادات DMS ← التطبيقات الافتراضية، وتظل الروابط تسأل، مع ذلك المتصفح أولًا. ويمكن لإعداداته (الترس، أو <kbd>S</kbd>) إرسال الروابط إليه مباشرة، أو <b>لا تسأل أبدًا</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "انتقِ لونًا من الشاشة"
+  },
+  "Pick a part": {
+    "Pick a part": "اختر جزءًا"
+  },
+  "Pick a piece": {
+    "Pick a piece": "اختر قطعة"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "اختر أسلوبًا في الأعلى."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "اختر خلفية"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "اختر خلفية بـ {Super+W}"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "انتقِ أي لون على الشاشة بـ {Super+Shift+C}، مثل PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "اختر واحدًا"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "تابع من «%1»"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "تابع من حيث توقفت"
+  },
+  "Pick what happened": {
+    "Pick what happened": "اختر ما حدث"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "اختر ما يحدث. لكل واحد خطوة تالية."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "تم اختيار %1. اختر الآن له تلقائي أو إظهار أو إخفاء."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "قرّب أو باعد الأصابع"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "قرّب الإبهام وثلاثة أصابع"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "التطبيقات المثبّتة في شريط المهام"
+  },
+  "Places your windows": {
+    "Places your windows": "يضع نوافذك"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "يشغّل الفيديو والموسيقى"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "يشغّل الفيديو والموسيقى. يفتح أي صيغة تقريبًا."
+  },
+  "Plug in": {
+    "Plug in": "صِل الشاحن"
+  },
+  "Plug it in": {
+    "Plug it in": "صِل الشاحن"
+  },
+  "Plugins": {
+    "Plugins": "الملحقات"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "الملحقات تضيف الأشياء <em>الصغيرة</em>"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "الملحقات<br><small>مشغل التطبيقات والإعدادات المسبقة وWisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "أشر إلى طبقة"
+  },
+  "Point at a piece": {
+    "Point at a piece": "أشر إلى قطعة"
+  },
+  "Power menu": {
+    "Power menu": "قائمة الطاقة"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "الإعدادات المسبقة"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "اضغط <kbd>R</kbd> ويُفتح ذلك الموقع دائمًا في ذلك الملف الشخصي. <kbd>Shift</kbd> مع رقم يفتح نافذة خاصة. <kbd>C</kbd> ينسخ الرابط."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "اضغط <kbd>Shift</kbd>+<kbd>T</kbd> مع تحديد سطح المكتب، أو استخدم الأزرار. على سطح مكتبك هو {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "اضغط Super+Q مرة أخرى للإنهاء"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "اضغط اختصارًا يفتح تطبيقًا فتقول حبّة متوهّجة ما الذي يُفتح، ثم تتلاشى عند ظهور النافذة. لا يبدو التطبيق البطيء أبدًا كأنه ضغطة ضائعة."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "اضغط {Super} ثم أفلته، أو انقر على شعار Oni Blue في بداية شريط التطبيقات"
+  },
+  "Press it": {
+    "Press it": "اضغط عليه"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "اضغط {Super+.}، وابحث بالاسم، ويكتبه Enter وينسخه."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "اضغط {Super+/} وتصفّح الاختصارات"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "اضغط {Super+/} في أي وقت لرؤية القائمة الكاملة. يقرأ إعدادك الحالي، فيعرض أيضًا الاختصارات التي غيّرتها. غيّر أيًّا منها في <b>إعدادات DMS ← اختصارات لوحة المفاتيح</b>."
+  },
+  "Previous": {
+    "Previous": "السابق"
+  },
+  "Previous desktop": {
+    "Previous desktop": "سطح المكتب السابق"
+  },
+  "Previous window": {
+    "Previous window": "النافذة السابقة"
+  },
+  "Private": {
+    "Private": "خاصة"
+  },
+  "Procession": {
+    "Procession": "موكب"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "العرض على شاشة ثانية"
+  },
+  "Protection": {
+    "Protection": "الحماية"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "الإعدادات السريعة المنسدلة"
+  },
+  "Put it back together": {
+    "Put it back together": "أعد تركيبه"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "السؤال %1 من %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "الإعدادات السريعة / مركز الإجراءات"
+  },
+  "Quick settings": {
+    "Quick settings": "الإعدادات السريعة"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell، في الوسط"
+  },
+  "Quit?": {
+    "Quit?": "إنهاء؟"
+  },
+  "Quiz me": {
+    "Quiz me": "اختبرني"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "للقراءة فقط، في كل مرة. ملفاتك الخاصة في مجلدك الشخصي، وهو يمكنك تغييره بحرية."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "يقرأ ملفات PDF: بحث وتكبير وطباعة وتعبئة نماذج."
+  },
+  "Ready": {
+    "Ready": "جاهز"
+  },
+  "Remember this site": {
+    "Remember this site": "تذكّر هذا الموقع"
+  },
+  "Report a problem": {
+    "Report a problem": "أبلغ عن مشكلة"
+  },
+  "Resize": {
+    "Resize": "تغيير الحجم"
+  },
+  "Resize a window": {
+    "Resize a window": "تغيير حجم نافذة"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "تم تغيير الحجم. على سطح مكتبك، اسحب أي حافة بين النوافذ بالطريقة نفسها."
+  },
+  "Restart": {
+    "Restart": "إعادة التشغيل"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "أعد التشغيل واختر الإدخال الأقدم في قائمة الإقلاع (اضغط Shift أثناء تشغيل الحاسوب لتراها)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "أعد التشغيل واختر الإصدار السابق في قائمة الإقلاع (اضغط Shift أثناء تشغيل الحاسوب لتراها). لا تُمسّ ملفاتك أبدًا."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "أعد التشغيل واضغط Shift: تعرض قائمة الإقلاع الإصدارين. اختر السابق."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "جارٍ إعادة التشغيل إلى الإصدار %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "جارٍ إعادة التشغيل…"
+  },
+  "Restore": {
+    "Restore": "استعادة"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "أُعيدت إلى بلاطتها."
+  },
+  "Results": {
+    "Results": "النتائج"
+  },
+  "Right-click": {
+    "Right-click": "نقرة يمنى"
+  },
+  "Right:": {
+    "Right:": "صحيح:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "الرجوع يشمل النظام فقط. استخدم تطبيق نسخ احتياطي لملفاتك"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "تشغيل أمر (مشغل التطبيقات)"
+  },
+  "Run a health check": {
+    "Run a health check": "شغّل فحص السلامة"
+  },
+  "Run dialog": {
+    "Run dialog": "مربع حوار التشغيل"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "قارب شاي الساكورا"
+  },
+  "Save": {
+    "Save": "حفظ"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "حفظ (داخل التطبيقات)"
+  },
+  "Save changes?": {
+    "Save changes?": "حفظ التغييرات؟"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "تم الحفظ. وهو يعمل الآن."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "يقول ما الذي يُفتح عند ضغط اختصار. من Oni Blue نفسه."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "اجعل مستوى البطارية نسبةً إلى حد الشحن"
+  },
+  "School": {
+    "School": "المدرسة"
+  },
+  "Score": {
+    "Score": "النتيجة"
+  },
+  "Screenshot": {
+    "Screenshot": "لقطة شاشة"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "لقطة شاشة (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "لقطة شاشة لنافذة"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "لقطة شاشة لمنطقة"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "لقطة شاشة للشاشة كاملة"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "تم حفظ لقطة الشاشة"
+  },
+  "Screenshots": {
+    "Screenshots": "لقطات الشاشة"
+  },
+  "Scrolling": {
+    "Scrolling": "التمرير"
+  },
+  "Search": {
+    "Search": "بحث"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "بحث (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "ابحث في التطبيقات والملفات والإعدادات"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "ابحث عن إيموجي بالاسم"
+  },
+  "Search the guide": {
+    "Search the guide": "ابحث في الدليل"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "ابحث في الدليل (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "ابحث في الدليل: اختصارات، تطبيقات، تحديثات، خلفيات…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "بحث: الإعدادات، لقطة شاشة، المتجر…"
+  },
+  "Search…": {
+    "Search…": "بحث…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "اطّلع على ما يحق لكل تطبيق استخدامه وغيّره: ملفاتك والكاميرا والميكروفون والإنترنت."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "اطّلع على كل خيار للخصوصية"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "شاهد كل نافذة وسطح مكتب دفعة واحدة"
+  },
+  "See everything": {
+    "See everything": "شاهد كل شيء"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "شاهد كل شيء دفعة واحدة بـ {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "شاهد كيف يعمل"
+  },
+  "See more": {
+    "See more": "عرض المزيد"
+  },
+  "See title bars": {
+    "See title bars": "شاهد أشرطة العنوان"
+  },
+  "See-through": {
+    "See-through": "شفافة"
+  },
+  "Select and copy": {
+    "Select and copy": "حدّد وانسخ"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "أعدّ تطبيقات Android: Aurora Store أو Google Play أو كليهما. افحصها وأصلحها."
+  },
+  "Set up with %1": {
+    "Set up with %1": "الإعداد باستخدام %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "إعداد Android وفحصه وإصلاحه"
+  },
+  "Settings": {
+    "Settings": "الإعدادات"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "الإعدادات: <b>إعدادات DMS ← الملحقات ← Wisp</b>. التطبيقات فقط أو كل اختصار، أعلى أو الوسط أو أسفل، والحجم، والمفاتيح، ومدة الانتظار."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "الاختصارات اختيارية"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "الاختصارات التي ضبطتها بنفسك تبقى. <b>العودة إلى إعدادات Oni Blue الافتراضية</b> يتراجع فقط عمّا غيّرته الإعدادات المسبقة."
+  },
+  "Show": {
+    "Show": "إظهار"
+  },
+  "Show desktop": {
+    "Show desktop": "إظهار سطح المكتب"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "إظهار كل اختصار للوحة المفاتيح"
+  },
+  "Show me": {
+    "Show me": "أرني"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "أظهر شريط العنوان على نافذة أو أخفِه، واختر أزراره"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "أظهر شريط العنوان على نافذة أو أخفِه، واختر أزراره. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "إظهار سطح المكتب"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "إظهار سطح المكتب (مرة أخرى: رجوع)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "إظهار سطح المكتب (اضغط مرة أخرى للرجوع)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "إظهار إشعاراتك"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "يعرض بطارية احتياطية (UPS) في الشريط. مخفي حتى يتم إعداد واحدة."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "ست نوافذ كافية لشاشة بهذا الصغر. أغلق واحدة بـ {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "تخطَّ"
+  },
+  "Skip to %1": {
+    "Skip to %1": "انتقل إلى %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "يتخطى بقية %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "إضافات صغيرة لـ DMS. يأتي Oni Blue بعدة منها، مثل مشغل التطبيقات والإعدادات المسبقة وأشرطة العنوان وWisp ومنتقي الألوان. شغّلها وأوقفها في إعدادات DMS ← الملحقات."
+  },
+  "Snap": {
+    "Snap": "محاذاة"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "حاذِ نافذة إلى اليسار"
+  },
+  "Snap left": {
+    "Snap left": "محاذاة لليسار"
+  },
+  "Snap right": {
+    "Snap right": "محاذاة لليمين"
+  },
+  "Snap window left": {
+    "Snap window left": "محاذاة النافذة لليسار"
+  },
+  "Snap window right": {
+    "Snap window right": "محاذاة النافذة لليمين"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "حوذيت لليسار: بدّلت مكانها مع جارتها."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "حوذيت لليمين: بدّلت مكانها مع جارتها."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "تعمل المحاذاة على النوافذ المبلّطة. انقر على واحدة أولًا."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Snipping Tool"
+  },
+  "Solid": {
+    "Solid": "مُصمتة"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "مُصمتة أو شفافة"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "نوافذ مُصمتة، أو شفافة بحسب «عتامة النافذة» في DMS، من زر في الشريط."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "تعطّل شيء بعد تحديث"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "هناك خطأ؟ ارجع"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "مفاتيح خاصة"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "مسرّعة هنا: واحدة جديدة كل 5 ثوانٍ."
+  },
+  "Spin the comets": {
+    "Spin the comets": "أدِر المذنّبات"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "تقسيم الشاشة على الجهاز اللوحي، يتم لك"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight وLaunchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight وDock وFinder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "ابدأ من البداية تمامًا"
+  },
+  "Start here": {
+    "Start here": "ابدأ من هنا"
+  },
+  "Start menu": {
+    "Start menu": "قائمة ابدأ"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "قائمة ابدأ وشريط المهام ومستكشف الملفات"
+  },
+  "Start over": {
+    "Start over": "ابدأ من جديد"
+  },
+  "Start the tour over": {
+    "Start the tour over": "أعد الجولة من البداية"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "إعادة الجولة من البداية؟"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "ابدأ استخدام Oni Blue"
+  },
+  "Start with Super": {
+    "Start with Super": "ابدأ بـ Super"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "يبقى مفتوحًا أثناء نظرك. اختر آخر، أو أغلقه بـ %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "ما زال ممنوعًا. والتحديثات لا تستطيع إتلافها أيضًا: كل تحديث نسخة جديدة كاملة."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "ما زلت على <b>الإصدار %1</b>. لم يتغير شيء."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "عالق؟ {Super+T} يفتح محطة طرفية: `ujust check-health` يفحص كل شيء."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "العمليات الحسابية وتحويل الوحدات"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "العمليات الحسابية، مع وضع علمي وتحويل الوحدات."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + سحب"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + سحب بالزر الأيمن"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + عجلة التمرير"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super، %1. اضغط عليه سريعًا"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "اسحب أو مرّر"
+  },
+  "Swiped.": {
+    "Swiped.": "تم السحب."
+  },
+  "Switch apps": {
+    "Switch apps": "تبديل التطبيقات"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "التبديل بين الداكن والفاتح"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "التبديل بين الزجاجي والمُصمت"
+  },
+  "Switch desktops": {
+    "Switch desktops": "تبديل أسطح المكتب"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "تبديل أسطح المكتب على لوحة اللمس"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "التبديل إلى خلفية أخرى"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "التبديل إلى النافذة التالية"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "يبدّل DMS بين الوضعين الفاتح والداكن، من زر في الشريط."
+  },
+  "System": {
+    "System": "النظام"
+  },
+  "System Restore": {
+    "System Restore": "استعادة النظام"
+  },
+  "System Settings": {
+    "System Settings": "إعدادات النظام"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "علبة النظام (الساعة وWi-Fi والصوت)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "التقط لقطة شاشة لمنطقة"
+  },
+  "Take it apart": {
+    "Take it apart": "فكّكه"
+  },
+  "Take your time.": {
+    "Take your time.": "خذ وقتك."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "يلتقط الصور ومقاطع الفيديو"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "يلتقط الصور ومقاطع الفيديو بكاميرا الويب."
+  },
+  "Tap it": {
+    "Tap it": "اضغط عليه سريعًا"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "اضغطه وحده سريعًا لفتح مشغل التطبيقات. اضغطه مع مفتاح آخر للحصول على اختصار."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "اضغط {Super} سريعًا وافتح تطبيقًا من مشغل التطبيقات"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "اضغط {Super} سريعًا واكتب. يجد مشغل التطبيقات التطبيقات والملفات والإعدادات وغيرها"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "اضغط {Super} سريعًا أو انقر على الشعار في شريط التطبيقات لفتح مشغل التطبيقات. {Super+I} للإعدادات."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "اضغط {Super} سريعًا أو اضغط {Super+Space}. اكتب للعثور على التطبيقات وتطبيقات الويب والملفات والإعدادات. اكتب = لإجراء عمليات حسابية. {Super+R} يشغّل أمرًا، و{Super+.} يجد إيموجي."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "انقر {Super} أو اضغط {Super+Space} أو انقر الشعار في شريط التطبيقات. اكتب لتجد التطبيقات وتطبيقات الويب والملفات والإعدادات."
+  },
+  "Task Manager": {
+    "Task Manager": "مدير المهام"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "عرض المهام / أسطح المكتب الافتراضية"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "مدير المهام (مراقب النظام)"
+  },
+  "Taskbar": {
+    "Taskbar": "شريط المهام"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "شريط المهام وعلبة النظام"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "عشرة أسطح مكتب، على بُعد <em>مفتاح واحد</em>"
+  },
+  "Terminal": {
+    "Terminal": "محطة طرفية"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "محطة طرفية (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "تسأل المحطات الطرفية أولًا، فلا تخسر عملك بالخطأ أبدًا. اضغط {Super+Q} مرة أخرى للإنهاء."
+  },
+  "Text Editor": {
+    "Text Editor": "محرر النصوص"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "تُفتح الملفات النصية في %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "هذا لا يفعل شيئًا افتراضيًا."
+  },
+  "That one: %1.": {
+    "That one: %1.": "هذا: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "تلك النافذة على سطح المكتب %1 أصلًا."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "هذه ضغطة سريعة. وحدها تفتح مشغل التطبيقات. اضغطه مع مفتاح آخر للحصول على اختصار: {Super+T} يفتح محطة طرفية."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "يحتوي تطبيق **الإعدادات المسبقة** على مفاتيح GNOME: اضغط Super سريعًا للنظرة العامة، وSuper+A للتطبيقات، وSuper+V للإشعارات. غيّر أيًّا منها في إعدادات DMS ← اختصارات لوحة المفاتيح."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "تطبيق **الإعدادات المسبقة**: اختر Mac. ويمكنه أيضًا جعل ⌘C و⌘V تعملان في التطبيقات، ووضع ⌘ بجانب مفتاح المسافة"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "تطبيق **الإعدادات المسبقة**: اختر Windows. يأتي معه بحث Win+S وإيموجي Win+; وتبديل التطبيقات بثلاثة أصابع"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "يضبط تطبيق <b>الإعدادات المسبقة</b> الاختصارات وإيماءات لوحة اللمس والتمرير بالطريقة التي تتوقعها يداك: مثل Windows أو Mac أو GNOME. اختر كل واحد على حدة. لا يتغير شيء حتى تضغط <b>حفظ</b>."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "مفتاح الآلة الحاسبة يفتح الآلة الحاسبة في مشغل التطبيقات"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "مفتاح Copilot يفتح مشغل التطبيقات"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "مفتاح العرض يبدّل وضع العرض"
+  },
+  "The Dock": {
+    "The Dock": "Dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "مفتاح Explorer أو My Computer يفتح الملفات"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "نظام Linux في الأسفل: التعريفات والبرامج الأساسية. يتحدّث كقطعة واحدة ويحتفظ بالإصدار السابق."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "شعار Oni Blue في شريط التطبيقات يفتح كل تطبيقاتك. أو اضغط {Super} سريعًا، مفتاح Super لديك."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "مفتاح البحث يفتح مشغل التطبيقات"
+  },
+  "The Settings app": {
+    "The Settings app": "تطبيق الإعدادات"
+  },
+  "The Super key": {
+    "The Super key": "مفتاح Super"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "مفتاح Super على لوحة مفاتيحك"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "مفتاح الأدوات يفتح الإعدادات"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "متجر التطبيقات. تأتي التطبيقات من Flathub وتتحدّث يوميًا من تلقاء نفسها."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "متجر التطبيقات. ابحث عن تطبيق وثبّته، وسيتحدّث بنفسه."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "الشريط في أعلى الشاشة: أسطح المكتب في البداية، والساعة في الوسط، وWi-Fi والصوت وغيرهما في النهاية."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "الشريط في أعلى الشاشة"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "الشريط ومشغل التطبيقات والإعدادات حول نوافذك"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "الأساس صورة للقراءة فقط. احصل على التطبيقات من Flathub. ضع أدوات سطر الأوامر في Homebrew (`brew`) أو في حاوية toolbox أو distrobox. تركيب حزم RPM فوق الصورة بـ `rpm-ostree install` يعمل، لكنه يبطّئ التحديثات وهو الحل الأخير."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "المتصفحات التي اخترتها في المثبّت. **Helium** هو اختيار Oni Blue: متصفح Chromium خاص، وتعمل إضافات Chrome"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "أزرار التصفية التي لا تتسع تنتظر تحت <b>المزيد</b>."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "شريط التطبيقات في أسفل الشاشة. شعار Oni Blue في بدايته يفتح مشغل التطبيقات. بدّل التطبيقات بـ {Alt+Tab} أو {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "شريط التطبيقات في الأسفل. شعار Oni Blue في بدايته يفتح مشغل التطبيقات أيضًا."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "المحرّك تحت الغطاء"
+  },
+  "The essentials": {
+    "The essentials": "الأساسيات"
+  },
+  "The foundation": {
+    "The foundation": "الأساس"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "يفتح الترس إعداداته: أي الأزرار تظهر وبأي ترتيب. يبقى البحث في الويب متوقفًا حتى تشغّله من هناك. ويتحدث بلغة سطح المكتب."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "الترس يفتح إعدادات مشغل التطبيقات: أي الأزرار تظهر، وترتيبها. وكتابة <b>إعدادات مشغل التطبيقات</b> توصلك إليها أيضًا."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "الشاشة الرئيسية وشريط الحالة والإعدادات المنسدلة على الهاتف"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "مفاتيح إضاءة لوحة المفاتيح تجعلها أقوى أو أخفت"
+  },
+  "The launcher": {
+    "The launcher": "مشغل التطبيقات"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "إعدادات مشغل التطبيقات نفسه، تجدها بالاسم."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "مشغل التطبيقات. اضغط {Super} سريعًا على سطح مكتبك لتحصل على الحقيقي. اختر تطبيقًا."
+  },
+  "The list of all apps": {
+    "The list of all apps": "قائمة كل التطبيقات"
+  },
+  "The menu bar": {
+    "The menu bar": "شريط القوائم"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "قوائم التطبيق في شريط القوائم"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "شريط القوائم وDock وSpotlight وControl Center معًا"
+  },
+  "The mouse works too": {
+    "The mouse works too": "الماوس يعمل أيضًا"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "تتولى النسخة الجديدة من النظام العمل. وتبقى السابقة على القرص."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "سيذهب الموقع التالي الذي تفتحه دائمًا إلى الملف الشخصي الذي تختاره. انقر على رابط."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "الجزء في Windows الذي يحرّك النوافذ ويلصقها"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "الجزء في Windows الذي لا تراه أبدًا، وفيه استعادة النظام"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "الجزء في macOS الذي يحرّك النوافذ، مع Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "الجزء في macOS الذي لا تراه أبدًا، مختوم كي لا تغيّره التطبيقات"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "الجزء الذي يرتّب نوافذك"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "الأجزاء التي تعمل بطريقة تختلف عن التوزيعة التقليدية. جرّب بضعة أوامر."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "يسأل المنتقي أي ملف شخصي. انقر على بطاقة، أو اضغط <kbd>1</kbd> إلى <kbd>3</kbd>. <kbd>C</kbd> ينسخ الرابط بدلًا من ذلك."
+  },
+  "The pieces": {
+    "The pieces": "القطع"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "الوصفة التي حدّثتك عنها:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "الشيء نفسه بالتفصيل: اعثر على أكبر الملفات والمجلدات."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "يحرّك التبويب نفسه الأزرار إلى اليسار أو اليمين، ويضبط <b>كل النوافذ</b> دفعة واحدة."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "الشيء نفسه: {Alt+Tab}، {Alt+F4}، {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "تعمل الجلسة تحت uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "غلاف الأوامر هو fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "الواجهة التي تستخدمها فعلًا: الشريط وشريط التطبيقات والإشعارات والإعدادات السريعة وتطبيق الإعدادات. غيّر أي شيء في إعدادات DMS."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "شريط الحالة على الهاتف"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "الشريط أعلى النافذة وعليه اسمها وزر الإغلاق. تعمل التغييرات فورًا."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "النظام في الأسفل، ويتحدّث كقطعة واحدة"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "يتحدّث النظام من تلقاء نفسه في الخلفية ويتحوّل عند إعادة التشغيل القادمة."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "يتحدّث النظام من تلقاء نفسه خلال الليل ويتحوّل عند إعادة التشغيل."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "شريط المهام وقائمة ابدأ ومركز الإجراءات وشاشة القفل معًا"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "المحطة الطرفية هي Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "المحطة الطرفية، للأوامر المكتوبة."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "تحكي المذنّبات الثلاثة في الشعار القصة: الإصدار الذي تشغّله <b>الآن</b>، و<b>التالي</b> الذي ينتظر، والذي من <b>السابق</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "الشريط العلوي: الساعة في الوسط، وWi-Fi والصوت في النهاية"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "يُحتفظ دائمًا بالإصدار السابق. اختره في قائمة الإقلاع (اضغط Shift عند تشغيل الحاسوب)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "تنتقل العجلة من زر إلى زر."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "نظام التشغيل كله: كل ما في الأسفل، مُعدّ ليعمل معًا."
+  },
+  "The whole thing": {
+    "The whole thing": "كل شيء"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "هذه الاختصارات تتغير. وكل الباقي يبقى كما هو."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "تُبنى ليليًا وتصل في الخلفية. تُطبَّق عند إعادة التشغيل، ويبقى الإصدار الأخير في قائمة الإقلاع. `rpm-ostree status` يعرض ما تشغّله."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "هي مضيئة. انقر على واحد."
+  },
+  "Think of…": {
+    "Think of…": "فكّر في…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "هذا التطبيق له شريط عنوان دائمًا."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "هذا التطبيق بلا شريط عنوان أبدًا."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "هذا يمسح من أين أتيت، وإجاباتك، وعلامات الشريط، وقائمة أول عشر دقائق."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "ليس في سطح المكتب هذا نافذة لحملها. اختر سطح مكتب فيه نافذة."
+  },
+  "This guide as text": {
+    "This guide as text": "هذا الدليل كنص"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "هذا الدليل. افتحه مجددًا من مشغل التطبيقات في أي وقت."
+  },
+  "This window": {
+    "This window": "هذه النافذة"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "ثلاثة أصابع لليسار أو لليمين"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "ثلاثة أصابع جانبيًا"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "ثلاثة أصابع للأعلى أو للأسفل"
+  },
+  "Tick it when done": {
+    "Tick it when done": "ضع علامة عند الانتهاء"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "عرض التبليط. اضغط T لمحطة طرفية، وE للملفات، وQ للإغلاق، وJ لقلب التقسيم، وF لملء الشاشة، وShift+F لجعلها عائمة، ومفاتيح الأسهم للمحاذاة والتكبير."
+  },
+  "Tiling windows": {
+    "Tiling windows": "تبليط النوافذ"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "أشرطة العنوان"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "عرض أشرطة العنوان. اضغط Shift+T لفتح تبويب أشرطة العنوان، وEscape لإغلاقه."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "أشرطة العنوان حيث <em>تلزم</em> فقط"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "أشرطة العنوان: تلقائي أو إظهار أو إخفاء لكل تطبيق"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "للخروج من ملء الشاشة، انقر هنا أو اضغط F11"
+  },
+  "Touchpad": {
+    "Touchpad": "لوحة اللمس"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "إيماءات لوحة اللمس"
+  },
+  "Traditional": {
+    "Traditional": "تقليدي"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "جرّب حاسوبًا محمولًا غير مدعوم"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "جرّبه: النوافذ <em>تقسم</em> الشاشة"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "جرّب هذه على سطح مكتبك الحقيقي. ضع علامة عليها أثناء التقدّم. هذا الدليل يتذكّر."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "جرّب: نار، قمر، قلب"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "شغّل <b>استخدام ⌘ في التطبيقات، مثل Mac</b>، فيعمل ⌘C و⌘V للنسخ واللصق. وعلى لوحة مفاتيح الحاسوب الشخصي، <b>وضع ⌘ بجانب مفتاح المسافة</b> يبدّل المفاتيح."
+  },
+  "Two title bars": {
+    "Two title bars": "شريطا عنوان"
+  },
+  "Two-finger click": {
+    "Two-finger click": "نقرة بإصبعين"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "اكتب <b>=</b> للحسابات وتحويل الوحدات. يشغّل {Super+R} أمرًا، ويجد {Super+.} رمزًا تعبيريًا."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "اكتب <b>الإعدادات المسبقة</b> في مشغل التطبيقات. أعدّته شاشة <b>أسلوبك</b> في المثبّت مرة واحدة؛ غيّره هنا في أي وقت."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "اكتب = في مشغل التطبيقات، أو اضغط مفتاح الآلة الحاسبة"
+  },
+  "Type an emoji": {
+    "Type an emoji": "اكتب إيموجي"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "اكتب في المربع، أو انقر على زر تصفية."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "في الأسفل كله Fedora Silverblue. وهو <b>مبني على صورة نظام</b> (ويسمّى أيضًا ذريًّا أو غير قابل للتغيير): النظام قطعة واحدة مختومة لا تستطيع التطبيقات تغييرها، وكل تحديث نسخة جديدة كاملة."
+  },
+  "Undo": {
+    "Undo": "تراجع"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "تراجع (داخل التطبيقات)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "تم التراجع: عاد %1 كما كان."
+  },
+  "Unplug": {
+    "Unplug": "افصل الشاحن"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "تغييرات غير محفوظة"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "حتى 10 أسطح مكتب (مساحات عمل): متصفحك على واحد، والمحادثة على آخر، ولعبة على ثالث. اسحب جانبيًا على سطح المكتب، مثل سحبة بثلاثة أصابع."
+  },
+  "Update ready": {
+    "Update ready": "التحديث جاهز"
+  },
+  "Updates and undo": {
+    "Updates and undo": "التحديثات والتراجع"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "التحديثات صور كاملة"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "تصل التحديثات كاملة، ويُحتفظ دائمًا بالإصدار السابق."
+  },
+  "Updates come at night": {
+    "Updates come at night": "تأتي التحديثات ليلًا"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "معتاد على GNOME؟"
+  },
+  "Utilities": {
+    "Utilities": "الأدوات"
+  },
+  "Version %1": {
+    "Version %1": "الإصدار %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "لم يُقلع الإصدار %1 كما ينبغي…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "الإصدار %1، قيد التنزيل"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "الإصدار %1، السابق"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "الإصدار %1، جاهز"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "تُشغَّل مقاطع الفيديو في %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "جولة في <em>تحديث</em>"
+  },
+  "Wallpaper": {
+    "Wallpaper": "الخلفية"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "منتقي الخلفيات"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "إعدادات الخلفية"
+  },
+  "Wallpapers": {
+    "Wallpapers": "خلفيات الشاشة"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "تريد تطبيقًا آخر؟ اختره في <b>إعدادات DMS ← التطبيقات الافتراضية</b>، أو انقر بزر الماوس الأيمن على الملف ← <b>فتح باستخدام</b> ← <b>استخدم دائمًا</b>. اختيارك يتغلّب على اختيارنا."
+  },
+  "Want it floating?": {
+    "Want it floating?": "تريدها عائمة؟"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "سنقارن كل شيء بما تعرفه أصلًا."
+  },
+  "Weather": {
+    "Weather": "الطقس"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "تطبيق ويب · Helium، شخصي"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "تطبيق ويب · Helium، العمل"
+  },
+  "Web apps": {
+    "Web apps": "تطبيقات الويب"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "تطبيقات الويب وتطبيقات Android"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "تُظهر تطبيقات الويب متصفحها وملفها الشخصي، مثل «Gmail · العمل». وبعد إعداد تطبيقات Android، يصبح لها زر تصفية خاص وشارة صغيرة."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "تذكر تطبيقات الويب التي تثبّتها من متصفحك المتصفح والملف الشخصي اللذين تُفتح فيهما، مثل «Gmail · العمل»."
+  },
+  "Web browser": {
+    "Web browser": "متصفح الويب"
+  },
+  "Welcome": {
+    "Welcome": "مرحبًا"
+  },
+  "Welcome back.": {
+    "Welcome back.": "أهلًا بعودتك."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "مرحبًا بك في Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "ما بُني به DMS (لا تحتاج إلى لمسه أبدًا)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "ما هو Oni Blue"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "ماذا تريد أن <em>تثبّت؟</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "ماذا يشارك هذا الحاسوب؟"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "وماذا لو تعذّر الإقلاع؟"
+  },
+  "What it is": {
+    "What it is": "ما هو"
+  },
+  "What opens files": {
+    "What opens files": "ما الذي يفتح الملفات"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "ما الذي يفتح <em>ملفاتك</em>"
+  },
+  "What you know": {
+    "What you know": "ما تعرفه"
+  },
+  "What you want": {
+    "What you want": "ما تريده"
+  },
+  "What's happening": {
+    "What's happening": "ما الذي يحدث"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "حين يحدث <em>خطأ</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "حين يحدث خطأ"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "أين <em>ذهب</em> كل شيء؟"
+  },
+  "Where it is": {
+    "Where it is": "أين هو"
+  },
+  "Where it lives": {
+    "Where it lives": "أين يعيش"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "من أين تأتي معظم التطبيقات"
+  },
+  "Where things are": {
+    "Where things are": "أين الأشياء"
+  },
+  "Where you come from": {
+    "Where you come from": "من أين أتيت"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "أي الأزرار تظهر، وترتيبها"
+  },
+  "Which keys?": {
+    "Which keys?": "أي مفاتيح؟"
+  },
+  "Which side": {
+    "Which side": "أي جانب"
+  },
+  "Window transparency": {
+    "Window transparency": "شفافية النوافذ"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows ككل"
+  },
+  "Windows key": {
+    "Windows key": "مفتاح Windows"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "تبدأ النوافذ شفافة قليلًا. زر <b>شفافية النوافذ</b> في الشريط العلوي يجعلها مُصمتة؛ والشمس والقمر بجانبه يبدّلان بين الفاتح والداكن."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: ضوء صغير يقول «جارٍ العمل على ذلك»"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "مع نافذة واحدة لا مكان آخر تذهب إليه. افتح أخرى، ثم اسحب مرة أخرى."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "مع starship وzoxide (يقفز `cd` إلى المجلدات التي تستخدمها كثيرًا) وeza وbat. و`micro` هو المحرّر الافتراضي. وbash ما زال موجودًا."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "بالإبهام وثلاثة أصابع: كل التطبيقات، أو سطح مكتب فارغ"
+  },
+  "Work": {
+    "Work": "العمل"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "العمل والشخصي والمدرسة. لدى معظمنا عدة ملفات شخصية للمتصفح، وتصل الروابط إلى آخر ما كان مفتوحًا. أما Oni Blue فيسأل أولًا. انقر على رابط في المحادثة."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "يكتب مثبّتًا (ملف .iso) على قرص USB."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "نعم، فهمت"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "يمكنك التبديل في أي وقت بزر %1 في الأعلى، أو <kbd>F11</kbd>."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "لا تحتاج إلى الأسماء لتستخدمه. تفيدك حين تبحث عن مساعدة."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "لا تحتاج إلى هذه الأسماء لتستخدم Oni Blue. تفيدك حين تبحث عن مساعدة، أو حين يقول أحدهم «هذا شيء يخص Hyprland». أشر إلى قطعة."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "لديك عشرة أسطح مكتب: من {Super+1} إلى {Super+0}، أو اسحب بثلاثة أصابع."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "تعرف dnf والمحطة الطرفية"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "لا تحتاج إلى هذه أبدًا: كل شيء يعمل أيضًا بالماوس. انقر على {Super} فيضيء كل مفتاح يفعل شيئًا معه. انقر على مفتاح مضيء."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "أنت <em>جاهز</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "أنت على <b>الإصدار %1</b>. يبقى الإصدار %2 في قائمة الإقلاع احتياطًا. لم تتحرك ملفاتك."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "أنت على سطح المكتب <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "أنت على سطح المكتب <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "أنت تشغّل <b>الإصدار %1</b>. ملفاتك في المنتصف المكشوف، بمعزل عن النظام. اضغط الخطوة 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "أنت تشغّل <b>الإصدار 2</b>. ملفاتك في الوسط، بمعزل عن النظام. اضغط الخطوة 1."
+  },
+  "Your call": {
+    "Your call": "قرارك"
+  },
+  "Your files": {
+    "Your files": "ملفاتك"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "ملفاتك ومجلداتك. وتظهر هنا أيضًا الأقراص وأقراص USB."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "ملفاتك بمعزل: التحديثات والرجوع لا يمسّانها أبدًا."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "ملفاتك<small>منفصلة. لا تُمسّ أبدًا.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "أول <em>عشر دقائق</em> لك"
+  },
+  "Your map": {
+    "Your map": "خريطتك"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "مفاتيحك الخاصة تبقى"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "يقول `/etc/os-release` إن `ID=oni-blue` و`ID_LIKE=\"fedora\"`، مثل Bluefin. تقرأ سكربتات التثبيت التي تدعم Fedora قيمة `ID_LIKE`. والسكربت الذي يفحص `ID=fedora` فقط قد يقول «غير مدعوم»، فاستخدم تعليمات Fedora الخاصة به أو toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip) و`zip` و`unzip` و`unar` (rar وغيره) و`xz` و`zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`، لا صيغة `.conf` القديمة. يملك DMS الملفات في `~/.config/hypr/dms/`: الاختصارات والألوان والشاشات وقواعد النوافذ. حرّرها في إعدادات DMS، لا يدويًا، وإلا سيستبدلها DMS. ضع تعديلاتك الخاصة في `binds-user.lua` وفي ملفاتك أنت."
+  },
+  "a web link": {
+    "a web link": "رابط ويب"
+  },
+  "blue heart": {
+    "blue heart": "قلب أزرق"
+  },
+  "brew, containers": {
+    "brew, containers": "brew، حاويات"
+  },
+  "comet": {
+    "comet": "مذنّب"
+  },
+  "current": {
+    "current": "الحالي"
+  },
+  "desktops demo": {
+    "desktops demo": "عرض أسطح المكتب"
+  },
+  "everyday things": {
+    "everyday things": "الأشياء اليومية"
+  },
+  "fire": {
+    "fire": "نار"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · محطة طرفية تجريبية تشرح ولا تنفّذ أبدًا"
+  },
+  "getting apps": {
+    "getting apps": "الحصول على التطبيقات"
+  },
+  "heart": {
+    "heart": "قلب"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock or swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS أو Android على الهاتف"
+  },
+  "launcher settings": {
+    "launcher settings": "إعدادات مشغل التطبيقات"
+  },
+  "limit": {
+    "limit": "الحد"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS ككل"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako or swaync"
+  },
+  "moon": {
+    "moon": "قمر"
+  },
+  "nothing waiting": {
+    "nothing waiting": "لا شيء ينتظر"
+  },
+  "nothing yet": {
+    "nothing yet": "لا شيء بعد"
+  },
+  "overnight": {
+    "overnight": "خلال الليل"
+  },
+  "private": {
+    "private": "خاصة"
+  },
+  "rocket": {
+    "rocket": "صاروخ"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi or fuzzel"
+  },
+  "slide": {
+    "slide": "شريحة"
+  },
+  "sparkles": {
+    "sparkles": "بريق"
+  },
+  "star": {
+    "star": "نجمة"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww أو hyprpaper، بألوان matugen"
+  },
+  "the Windows key": {
+    "the Windows key": "مفتاح Windows"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "مفتاح Windows أو ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "مفتاح ⌘ Command"
+  },
+  "thumbs up": {
+    "thumbs up": "إبهام للأعلى"
+  },
+  "tiling demo": {
+    "tiling demo": "عرض التبليط"
+  },
+  "title bars": {
+    "title bars": "أشرطة العنوان"
+  },
+  "title bars demo": {
+    "title bars demo": "عرض أشرطة العنوان"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "التحديثات وFedora Silverblue"
+  },
+  "wave": {
+    "wave": "تلويح"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1}: انتقلت <b>%2</b> من سطح المكتب %3 إلى سطح المكتب %4، وانتقلت معها."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1}: انتقلت إلى <b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. مع مفاتيح Mac من تطبيق الإعدادات المسبقة: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}، {Ctrl+V}، {Ctrl+Z}، {Ctrl+S}. {Super} للنظام: فتح التطبيقات وتحريك النوافذ وتبديل أسطح المكتب. تريد ⌘C و⌘V؟ شغّل **استخدام ⌘ في التطبيقات، مثل Mac** في تطبيق الإعدادات المسبقة."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}، {Ctrl+V}. في المحطة الطرفية، استخدم {Ctrl+Shift+C} و{Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}، مثل Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} يعرض كل اختصار في أي وقت."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} إلى {Super+0} تنتقل إلى أسطح المكتب من 1 إلى 10. و{Super+Ctrl+Left} و{Super+Ctrl+Right} تتنقل بين المستخدمة منها."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} يفتح الإعدادات السريعة: Wi-Fi وBluetooth والصوت والسطوع."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} يفتح ملفًا شخصيًا دون رابط."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. كل رابط تنقر عليه يسأل أي متصفح وملف شخصي تستخدم. الترس (أو S) يفتح إعداداته"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. اضغطه مرة أخرى لإعادة نوافذك"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} يفتح إعدادات DMS، حيث يمكن تغيير كل ما هنا تقريبًا."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. الإعدادات السريعة: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} يقلب التقسيم. {Super+Left} {Super+Right} تحاذيان النافذة إلى جانب."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">أو</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} يقفل الشاشة."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} يعرض إشعاراتك."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} يبدّل إلى ملف العرض التالي"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (المحطات الطرفية تسأل أولًا)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} إلى {Super+Shift+0} تنقل النافذة التي أنت فيها إلى سطح المكتب ذاك، وتذهب معها."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} يجعل النافذة عائمة، ويعيدها."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} أو {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. مع مفاتيح Mac من تطبيق الإعدادات المسبقة: ⌘⇧3 و⌘⇧4 و⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}، أو <b>أشرطة العنوان</b> في مشغل التطبيقات"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}، أو اضغط {Super} سريعًا"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>نظرة عامة.</b> انقر على سطح مكتب للذهاب إليه."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} يعرض كل نافذة وسطح مكتب دفعة واحدة. و{Super+Ctrl+D} يفتح سطح مكتب جديدًا فارغًا."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}، و{Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}، أو اسحب للأعلى بثلاثة أصابع"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} يفتحها."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} يفتح منتقي الخلفيات. لإضافة صورك الخاصة، افتح تطبيق **خلفيات الشاشة**."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + سحب"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + سحب بالزر الأيمن"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

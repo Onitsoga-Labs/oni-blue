@@ -1,0 +1,134 @@
+#!/bin/bash
+# The ujust side of the makers' browsers (Chrome, Edge, Vivaldi): runs as you, asks for
+# your password once (pkexec) for the part that installs for the whole computer
+# (/usr/libexec/oni-blue/vendor-browser), and does the parts that touch your home folder.
+#
+#   vendor-browser-user install ID   ujust install-chrome, install-edge, install-vivaldi
+#   vendor-browser-user remove ID    ujust remove-chrome, remove-edge, remove-vivaldi
+#   vendor-browser-user status       ujust browsers
+#   vendor-browser-user notice       oni-vendor-browsers-notice.timer: a notification
+#                                    when one hasn't had a good update check in a week
+#
+# A Flathub copy of the same browser is never touched: it stays, with its own profile.
+# Install offers to copy that profile once, only when the new browser has none yet:
+# files and folders only (no links), and never NativeMessagingHosts (programs the
+# Flatpak's extensions may start; outside the sandbox they would run as you, unconfined).
+set -u
+CAT=/usr/share/oni-blue/vendor-browsers.json
+UI=/usr/share/oni-blue/browsers.json
+VB=/usr/libexec/oni-blue/vendor-browser
+cmd="${1:-}" id="${2:-}"
+
+# Notification text in the person's language; English where oni-tr isn't there
+tr() {
+    if [ -x /usr/share/oni-blue/i18n/oni-tr ]; then
+        /usr/share/oni-blue/i18n/oni-tr --dir /usr/share/oni-blue/browser-picker/translations "$@"
+    else
+        local s="$1" i=1 a; shift
+        for a in "$@"; do s="${s//%$i/"$a"}"; i=$((i + 1)); done
+        printf '%s\n' "$s"
+    fi
+}
+field() { jq -r --arg i "$id" ".browsers[\$i].$1 // empty" "$CAT"; }
+
+if [ "$cmd" = status ]; then
+    echo "Browsers from their makers (installed for everyone on this computer):"
+    echo
+    "$VB" status
+    echo
+    next="$(systemctl show -p NextElapseUSecRealtime --value oni-vendor-browsers.timer 2>/dev/null)"
+    [ -n "$next" ] && [ "$next" != n/a ] && echo "Next check: $next (every day)."
+    echo "Others: Helium updates through Homebrew, Thorium by itself, Flathub browsers through Bazaar."
+    exit 0
+fi
+
+if [ "$cmd" = notice ]; then
+    # Once a day at most, and only while one is behind
+    state="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
+    mkdir -p "$state"
+    today="$(date +%F)"
+    [ "$(cat "$state/vendor-browsers-notice" 2>/dev/null)" = "$today" ] && exit 0
+    # One line per browser that's behind: [name, days or ""]. The error itself (English, may
+    # hold markup) stays in ujust browsers.
+    msg=""
+    while IFS= read -r e; do
+        name="$(jq -r '.[0]' <<<"$e")" days="$(jq -r '.[1]' <<<"$e")"
+        if [ -n "$days" ]; then line="$(tr "%1 could not be checked for updates for %2 days." "$name" "$days")"
+        else line="$(tr "%1 could not be checked for updates for a while." "$name")"; fi
+        msg="${msg:+$msg$'\n'}$line"
+    done < <("$VB" status --json 2>/dev/null | jq -c 'to_entries[] | .value
+        | select(.installed and .stale)
+        | [.name, (if .daysSinceOk >= 0 then "\(.daysSinceOk)" else "" end)]')
+    [ -z "$msg" ] && exit 0
+    notify-send -a "Oni Blue" -i dialog-warning "$(tr "A browser isn't getting its updates")" \
+        "$(tr "%1 Type ujust browsers in a terminal to see more." "$msg")" 2>/dev/null || true
+    echo "$today" > "$state/vendor-browsers-notice"
+    exit 0
+fi
+
+[[ "$id" =~ ^[a-z0-9_-]+$ ]] && name="$(field name)" && [ -n "$name" ] \
+    || { echo "Use: vendor-browser-user install|remove ID, or status"; exit 1; }
+profile="$HOME/$(field profile)"
+flatpak_id="$(field flatpak)"
+
+case "$cmd" in
+install)
+    arch="$(uname -m)"
+    if [ -z "$(jq -r --arg i "$id" --arg a "$arch" '.browsers[$i].repos[$a] // empty' "$CAT")" ]; then
+        echo "$name isn't made for this processor ($arch)."
+        exit 1
+    fi
+    # The maker's terms, and who this contacts (ONI-145)
+    terms="$(jq -r --arg i "$id" '.[] | select(.id == $i) | .terms // empty' "$UI")"
+    if [ -n "$terms" ]; then
+        echo "$terms"
+        jq -r --arg i "$id" '.[] | select(.id == $i) | .termsLinks[]? | "  " + .' "$UI"
+    fi
+    privacy="$(jq -r --arg i "$id" '.[] | select(.id == $i) | .privacy // empty' "$UI")"
+    [ -n "$privacy" ] && echo "Privacy: $privacy"
+    echo
+    if [ -n "$flatpak_id" ] && flatpak info "$flatpak_id" >/dev/null 2>&1; then
+        echo "You also have $name from Flathub ($flatpak_id). It stays as it is, with its own"
+        echo "profile, and both show in your apps. Remove it in Bazaar when you're ready."
+        echo
+    fi
+    pkexec "$VB" install "$id" || exit 1
+    # Once: the Flathub copy's profile, only when the new browser has none yet
+    flatpak_profile="$HOME/$(field flatpakProfile)"
+    if [ ! -e "$profile" ] && [ -d "$flatpak_profile" ] && [ -t 0 ]; then
+        echo
+        read -rp "Copy your Flathub $name profile (bookmarks, history, extensions, settings) to the new one? Close $name first. [y/N] " a
+        case "$a" in
+            y|Y|yes)
+                mkdir -p "$profile"
+                # Files and folders only: no links (they could point anywhere), and no
+                # NativeMessagingHosts (programs the extensions start, unsandboxed here)
+                if (cd "$flatpak_profile" && find . -name NativeMessagingHosts -prune \
+                        -o \( -type d -o -type f \) -print0 \
+                        | tar --null --no-recursion -T - -cf -) | tar -xf - -C "$profile"; then
+                    echo "Copied. Some saved passwords may not come along: sign in to sync to bring them."
+                    echo "Extensions that talk to a program on your computer need it set up again."
+                else
+                    echo "The copy stopped part-way. The new $name may miss some of it."
+                fi ;;
+            *) echo "Not copied. The new $name starts with a fresh profile." ;;
+        esac
+    fi
+    echo
+    echo "$name is in your apps. Oni Blue looks for a new version every day; see: ujust browsers"
+    ;;
+remove)
+    pkexec "$VB" remove "$id" || exit 1
+    # Links set to open straight in it would go nowhere: send them to the picker
+    desktop="$(jq -r --arg i "$id" '.browsers[$i].desktop[0] // empty' "$CAT")"
+    if [ -n "$desktop" ] && [ "$(xdg-settings get default-web-browser 2>/dev/null)" = "$desktop" ]; then
+        xdg-settings set default-web-browser oni-browser-picker.desktop
+        xdg-mime default oni-browser-picker.desktop x-scheme-handler/http x-scheme-handler/https text/html
+    fi
+    echo "Its daily update check stops, and nothing puts it back."
+    [ -e "$profile" ] && echo "Your $name profiles are still in ${profile/#$HOME/\~}: delete that folder to remove them too."
+    echo "Want it back? ujust install-$id"
+    ;;
+*)
+    echo "Use: vendor-browser-user install|remove ID, or status"; exit 1 ;;
+esac

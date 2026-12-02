@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Open Oni Blue's launcher (the oniLauncher DMS plugin). The keys, the touchpad gesture
+# and scripts call this. When the plugin is off, or "Open this launcher" is off in its
+# settings, it opens DMS's own launcher instead, so a key never does nothing.
+#
+#   oni-launcher [toggle|open|close]   toggle is the default
+#   oni-launcher toggle 'text'         open with text already typed (":" for emoji)
+#   oni-launcher run                   Run a command (Super+R)
+#   oni-launcher emoji                 Emoji (Super+.)
+#   oni-launcher status                what the plugin reports, as JSON
+set -u
+
+ours() {
+    local out
+    out=$(dms ipc call oniLauncher "$@" 2>/dev/null) || return 1
+    [[ $out == ONI_LAUNCHER_OK* ]]
+}
+
+dms_launcher() {
+    exec dms ipc call spotlight "$@"
+}
+
+cmd=${1:-toggle}
+shift || true
+
+case $cmd in
+    toggle | open)
+        if [[ $# -gt 0 && -n $1 ]]; then
+            ours "${cmd}Query" "$1" || dms_launcher "${cmd}Query" "$1"
+        else
+            ours "$cmd" || dms_launcher "$cmd"
+        fi
+        ;;
+    close)
+        ours close
+        dms ipc call spotlight close >/dev/null 2>&1
+        ;;
+    run)
+        ours toggleMode run || dms_launcher toggle
+        ;;
+    emoji)
+        ours toggleQuery ":" || dms_launcher toggleQuery ":"
+        ;;
+    status)
+        dms ipc call oniLauncher status 2>/dev/null || echo '{"running": false}'
+        ;;
+    -h | --help | help)
+        sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+        ;;
+    *)
+        echo "oni-launcher: unknown command '$cmd' (try --help)" >&2
+        exit 2
+        ;;
+esac
+exit 0

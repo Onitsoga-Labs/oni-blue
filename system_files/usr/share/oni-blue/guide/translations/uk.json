@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# Ще один спосіб тримати CLI-інструменти в контейнері, окремо від системи."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Перевіряє оновлення, диски, місце і служби."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Застосунки: Bazaar (Flathub). CLI-інструменти: brew або toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Безпечно звільняє місце."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: місце для інструментів командного рядка. Перезавантаження не потрібне."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# Скрипт, що перевіряє ID=fedora, може сказати \"unsupported\": беріть кроки для Fedora або toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Вихід із сеансу."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Створює контейнер Fedora тієї ж версії, що й система."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Не встановлено. Термінал тут Ghostty: Super+T відкриває його."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# Не в базовій системі: це образ лише для читання."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Нічого не передається, якщо ви самі цього не обрали."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Допоміжні команди Oni Blue. Спробуйте ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Скрипти з підтримкою Fedora читають ID_LIKE. Скрипт, що перевіряє лише"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Показує поточну версію системи, попередню, збережену"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Показує, чим ділиться цей комп'ютер і як це змінити."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# Запускає застосунок як юніт systemd. Використовуйте цю форму у своїх комбінаціях."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Кроки всередині вашого контейнера toolbox."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Нікуди не подівся. Термінали запускають fish, а bash лишається оболонкою входу."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# Типовий редактор."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# Основний термінал. Super+T відкриває його."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# Системні файли лише для читання, тож більшість звичок із sudo не працюють."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Ця демонстрація знає кілька команд. Введіть help, щоб їх побачити."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Спробуйте: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Введіть команду, яку ви б використали в іншому дистрибутиві. Введіть help для ідей."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Введіть help, щоб побачити команди цієї демонстрації."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# cat тут запускає bat."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# у меню завантаження, і оновлення, яке чекає наступного перезавантаження."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# ls, ll і lt тут запускають eza."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install нашаровує RPM поверх образу. Це працює, але"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# сповільнює оновлення, тож це крайній засіб. Оновлення приходять самі."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, потім toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# де dnf працює як зазвичай."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd переходить у теки, які ви часто відкриваєте."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 і %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 тепер має заголовок. Зміна застосувалася одразу."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 тепер не має заголовка. Закрийте вікно через Super+Q або перетягніть, утримуючи Super."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "Клавіш, що тепер щось роблять: %1"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 тепер має два заголовки: свій і наш. Тому «Авто» його не чіпає."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 з %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 відкривається в"
+  },
+  "%1 results": {
+    "%1 results": "Результатів: %1"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "Шпалери: %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 з %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Швидка перевірка"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, повернутися пізніше"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, впевнено"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: знову «Авто»"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: заголовок приховано"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: заголовок показано"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**Файли**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Системний монітор** (вбудований у DMS), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": "Програми .exe не запускаються напряму"
+  },
+  "0 of 0": {
+    "0 of 0": "0 з 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 клавіша тепер щось робить"
+  },
+  "1 result": {
+    "1 result": "1 результат"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 відкрити · Shift+цифра приватно · R запам'ятати · C копіювати · S налаштування · Esc скасувати"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>Вікон: %1.</b> Нове розділило вікно, в якому ви були. Ніщо ні за чим не ховається."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "Плашка <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>Усі вікна</b> налаштовує всі вікна одразу: «Авто», <b>Увімк. для всіх</b> або <b>Вимк.</b>. Застосунки, налаштовані окремо, зберігають ваш вибір. Краще спробуйте один застосунок."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Заряджається</b> до %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>Налаштування DMS → Батарея</b>, картка <b>Захист</b>. Щоб застосувати, один раз попросить пароль, потім покаже «Ліміт заряду застосовано»."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Плаваюче.</b> Перетягуйте його за заголовок. Натисніть {Super+Shift+F} ще раз, щоб повернути його в плитку."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Безкоштовно і ваше.</b> Не потрібен обліковий запис, немає реклами, нічого нікуди не надсилається без вашого вибору."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Повний заряд — 100%.</b> На цьому ноутбуці ліміту немає."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Повний екран:</b> навіть панель відходить убік. Натисніть {Super+F} ще раз, щоб повернутися."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Тримається на %1%.</b> Підключено, але не заряджається. Батарея відпочиває."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Це</b> rpm-ostree: образ лише для читання, що оновлюється цілком. Жодного <code>dnf install</code> на хості; застосунки беруться з Flathub, CLI-інструменти з Homebrew або toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Як</b> Windows Update і відновлення системи, вбудовані й автоматичні. Комп'ютер ніколи не перезавантажується без вас."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>Як</b> оновлення телефона: уся система змінюється одразу, а стара зберігається про всяк випадок."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>Як</b> запечатаний системний том macOS: застосунки не можуть його змінити. А попередня версія завжди за одне перезавантаження від вас."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Розгорнуто.</b> Панель лишається. {Super+Down} повертає розмір."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Не заряджається.</b> Заряд вище ліміту %1%, тому лишається на %2%. Він знижується, лише коли ви працюєте від батареї."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Запам'ятовано:</b> %1 одразу відкрилося в %2, без питання."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>Відкат стосується системи, але ніколи не ваших файлів.</b> Оновлення й відкати не чіпають домашню теку. Робіть резервні копії файлів, як на будь-якому комп'ютері."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>Та сама робота, що й у</b> KWin чи Mutter, але з плитковим розташуванням, як в i3 чи sway, і плавною анімацією. Він же керує вашими робочими столами."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>Та сама робота, що й у</b> частини Windows, яка рухає, прикріплює і складає вікна. Як Snap Layouts, тільки щоразу само."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>Та сама робота, що й у</b> частини macOS, яка рухає вікна, плюс Spaces і Mission Control. Як Split View, тільки щоразу само."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Відкладено на потім.</b> Позначено на панелі, повернутися можна будь-коли."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>Уявіть</b> розділений екран на планшеті, який вмикається сам щоразу, коли ви відкриваєте застосунок."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>Позначено.</b> Це видно на панелі вгорі."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>Два вікна:</b> екран ділиться навпіл."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>Оновлення готове.</b> Воно встановиться під час наступного перезавантаження. Поточна версія лишається в меню завантаження."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>утримується"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>працює з утримуваною клавішею"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Просто"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Легко"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>Надійно"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Стабільно"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> скопіювала %1. Нічого не відкрилося."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: цей сайт запам'ятає профіль, який ви оберете."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> або панель угорі для переходу"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> вибір <kbd>Enter</kbd> відкрити"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Низ</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Завантажується вночі</small>Наступна"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Збережена про всяк випадок</small>Попередня"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Середина</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Запечатана, лише читання</small>Зараз"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Верх</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>Ласкаво просимо на ваш <em>новий робочий стіл</em>"
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "Батарея, що живе на <em>роки</em> довше"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Контейнер із власним менеджером пакунків: `toolbox create`, потім `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Комбінація клавіш робочого столу. Змініть її в Налаштуваннях DMS → Гарячі клавіші."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "Дистрибутив: Fedora Silverblue з Hyprland і DMS, уже налаштований для вас"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "Добрий початок. Super+/ покаже список, коли знадобиться."
+  },
+  "A fresh start": {
+    "A fresh start": "Чистий аркуш"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Ціла оболонка: панель, запускач, сповіщення і налаштування, написані для Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Клавіатура, яка <em>пояснює</em> себе"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Легкий робочий стіл, що залишає потужність комп'ютера вашим застосункам."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "Розгорнуте вікно лишається на місці. Натисніть його <b>+</b> ще раз або {Super+Down}, щоб повернути його в плитку."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "Сучасний вигляд для 7-Zip: створює і відкриває 7z, zip і tar, а також відкриває rar, gz, bz2 і xz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "Нові шпалери кожні 15 хвилин"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "Менеджер паролів. Ваші паролі зберігаються в одному зашифрованому файлі на цьому комп'ютері."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "Наочна картина того, чим зайнятий диск."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "Панель швидких налаштувань"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "Друге вікно ділить екран навпіл. Третє знову ділить одну з половин."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "Короткий тур, по одному екрану. Кожна картинка тут — іграшка: клацайте, тягніть, натискайте клавіші. Ніщо з цього не змінює ваш комп'ютер."
+  },
+  "A slow app": {
+    "A slow app": "Повільний застосунок"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "Обчислення просто в запускачі."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "Плитковий композитор Wayland, як sway, з анімацією"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Набір інструментів для всього навколо вікон: панелей, меню, спливних вікон. На ньому побудовано DMS. На вашому робочому столі він просто працює; відкривати його не потрібно."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Центр сповіщень / швидкі налаштування"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Моніторинг системи"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Додати або прибрати клавішу."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "Додавайте свої в застосунку <b>Шпалери</b>: Темні, Світлі або Обидва."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Додавайте свої шпалери і сортуйте їх: Темні, Світлі або Обидва."
+  },
+  "Again": {
+    "Again": "Ще раз"
+  },
+  "All": {
+    "All": "Усі"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "Готово. Приємної роботи з Oni Blue."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Усі комбінації"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "На всіх десяти робочих столах щось є."
+  },
+  "All windows": {
+    "All windows": "Усі вікна"
+  },
+  "Already here": {
+    "Already here": "Уже тут"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Уже на вашому <em>комп'ютері</em>"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "Застосунок поводиться дивно"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Комбінація застосунку: працює всередині застосунків."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "Застосунок, який є лише як AppImage"
+  },
+  "An update arrives": {
+    "An update arrives": "Надходить оновлення"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "А <em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "Налаштування Android"
+  },
+  "Android apps": {
+    "Android apps": "Застосунки Android"
+  },
+  "Another Linux": {
+    "Another Linux": "Інший Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "Дайте відповідь на кожне"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Застосувати"
+  },
+  "Apps": {
+    "Apps": "Застосунки"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Застосунки питають, перш ніж використати ваші файли, камеру чи мікрофон."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Застосунки запускаються як юніти systemd. Запускайте застосунки у своїх комбінаціях через `uwsm app -- <app>`. Вихід із сеансу: `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Застосунки оновлюються, поки ви ними користуєтеся. Їм не потрібне повне перезавантаження, лише перезапуск самого застосунку."
+  },
+  "Archive tools": {
+    "Archive tools": "Архіватори"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Архіви відкриваються в %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft launcher"
+  },
+  "Ask for help": {
+    "Ask for help": "Попросити допомоги"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Щоразу питає"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Полярні вершини"
+  },
+  "Auto": {
+    "Auto": "Авто"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "«Авто», «Показати» або «Приховати» для кожного застосунку і потрібні вам кнопки. Див. слайд про заголовки вікон."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "Авто: Oni Blue додає цій програмі заголовок."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Авто: заголовок, лише якщо програма не має власного."
+  },
+  "Automatic": {
+    "Automatic": "Автоматично"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Автоматичне плиткове розташування, плюс {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Автоматично. Комп'ютер ніколи не перезавантажується без вас"
+  },
+  "Back": {
+    "Back": "Назад"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Знову в плитках."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Знову <b>версія %1</b>, точно як було. Ваших файлів ніхто не чіпав."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Повернутися до ноутбука з підтримкою"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Знову робочий стіл %1."
+  },
+  "Back to the start": {
+    "Back to the start": "На початок"
+  },
+  "Bar": {
+    "Bar": "Панель"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "З панеллю чи без, це працює завжди"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Батареї зношуються найшвидше на 100%. <b>Ліміт заряду</b> зупиняє заряджання раніше, наприклад на 80%. Пересуньте ліміт, натисніть «Застосувати» і підключіть зарядку."
+  },
+  "Battery": {
+    "Battery": "Батарея"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Батарея: %1 відсотків"
+  },
+  "Battery backup": {
+    "Battery backup": "Резервне живлення"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar — це крамниця застосунків. Застосунки з неї оновлюються самі."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Мансарда Bazaar"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Попередня<small id=\"vbefore\">Версія 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "Найкращий: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Заблоковано. Системні файли лише для читання, тому застосунки не можуть їх пошкодити."
+  },
+  "Boot menu": {
+    "Boot menu": "Меню завантаження"
+  },
+  "Browser": {
+    "Browser": "Браузер"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Browser Profiles"
+  },
+  "Browser picker": {
+    "Browser picker": "Вибір браузера"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Вибір профілю браузера"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Браузери, чати, офіс, ігри, творчі застосунки"
+  },
+  "Built in": {
+    "Built in": "Вбудовано"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Горить холодно. Ніколи не гасне."
+  },
+  "Calculator": {
+    "Calculator": "Калькулятор"
+  },
+  "Camera": {
+    "Camera": "Камера"
+  },
+  "Cancel": {
+    "Cancel": "Скасувати"
+  },
+  "Cancelled.": {
+    "Cancelled.": "Скасовано."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "Скасовано. Нічого не відкрилося."
+  },
+  "Carry a window": {
+    "Carry a window": "Взяти вікно з собою"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "Перенесення вимкнено. Цифри нижче просто перемикають."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "Перенесення ввімкнено: оберіть номер робочого столу нижче, і поточне вікно переїде туди разом із вами."
+  },
+  "Carry the window": {
+    "Carry the window": "Взяти вікно з собою"
+  },
+  "Categories": {
+    "Categories": "Категорії"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "Змінюйте будь-коли кнопкою вгорі. Екран інсталятора <b>Ваш стиль</b> теж про це питав; застосунок <b>Пресети</b> згодом змінює клавіші, жести і прокручування."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Змінити жести"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Змінити шпалери"
+  },
+  "Changed": {
+    "Changed": "Змінено"
+  },
+  "Chapters": {
+    "Chapters": "Розділи"
+  },
+  "Charge limit": {
+    "Charge limit": "Ліміт заряду"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Ліміт заряду застосовано"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "Ліміт заряду не підтримується цим обладнанням."
+  },
+  "Chat": {
+    "Chat": "Чат"
+  },
+  "Check": {
+    "Check": "Перевірити"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "Плашки звужують пошук"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "Плашки під полем пошуку сортують застосунки; решта чекає в <b>Більше ▾</b>. Прокрутіть над ними або натисніть {Ctrl+Tab}; {Ctrl+1}–{Ctrl+9} переходять до потрібної."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Оберіть профіль браузера"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Оберіть версію для запуску"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Оберіть попередню версію в меню завантаження"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Оберіть, що роблять свайпи і щипки на сенсорній панелі. Спочатку все як на трекпаді Mac."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Оберіть, яким застосункам потрібен заголовок"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Вибір профілю браузера"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Вибір шпалер"
+  },
+  "Class group": {
+    "Class group": "Група класу"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "Зняти позначки"
+  },
+  "Click Super": {
+    "Click Super": "Натисніть Super"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Натисніть Super ще раз, щоб відпустити: одне коротке натискання Super відкриває запускач."
+  },
+  "Click a file": {
+    "Click a file": "Натисніть на файл"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Натисніть на файл, щоб побачити, який застосунок його відкриє."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Натисніть утримувану клавішу ще раз, щоб відпустити її."
+  },
+  "Click a link": {
+    "Click a link": "Натисніть на посилання"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Натисніть на посилання в чаті."
+  },
+  "Click a window": {
+    "Click a window": "Клацніть вікно"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Спершу клацніть вікно."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Клацніть будь-яке вікно на робочому столі. На вашому робочому столі Esc скасовує."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Натисніть на неї або будь-яку клавішу. Підсвічені клавіші щось роблять."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "Натискайте клавіші: спершу утримувані, потім саму клавішу. Коротке натискання Super — це Super двічі."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Натисніть на логотип або на <b>Super</b> серед кнопок, щоб відкрити запускач. Або натисніть <kbd>T</kbd>, коли вибрано робочий стіл."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Натисніть на логотип, щоб відкрити застосунки"
+  },
+  "Clipboard": {
+    "Clipboard": "Буфер обміну"
+  },
+  "Clipboard history": {
+    "Clipboard history": "Історія буфера обміну"
+  },
+  "Close": {
+    "Close": "Закрити"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Закрити (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Закрити вікно"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Закрити і відкрити знову"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "Закрийте його через {Super+Q}, потім відкрийте із запускача. Застосунки оновлюються окремо від системи, тож зазвичай цього досить."
+  },
+  "Close search": {
+    "Close search": "Закрити пошук"
+  },
+  "Close the guide": {
+    "Close the guide": "Закрити тур"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Закрити вікно (термінали спершу питають)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Закрито. Решта розтягуються і займають місце."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Прибережний трамвай"
+  },
+  "Color picker": {
+    "Color picker": "Піпетка"
+  },
+  "Colors": {
+    "Colors": "Кольори"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "Кольори беруться з ваших шпалер. Розширення на кшталт Wisp додають приємні дрібниці."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "Кольори слідують за <em>шпалерами</em>"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Кольори, взяті з цих шпалер:"
+  },
+  "Come back to this": {
+    "Come back to this": "Повернутися до цього пізніше"
+  },
+  "Comfortable": {
+    "Comfortable": "Впевнено"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "Уже впевнено володієте: <em>%1</em>?"
+  },
+  "Coming from": {
+    "Coming from": "Звідки ви"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Ви перейшли з Windows. Натисніть, щоб змінити"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Ви перейшли з Mac. Натисніть, щоб змінити"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Перейшли з Mac?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Ви перейшли з іншого Linux. Натисніть, щоб змінити"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "Клавіша Command"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Інструменти командного рядка і розробника"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "Інструменти командного рядка: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Центр керування"
+  },
+  "Control center": {
+    "Control center": "Центр керування"
+  },
+  "Copied": {
+    "Copied": "Скопійовано"
+  },
+  "Copy": {
+    "Copy": "Копіювати"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Копіювати (у застосунках, як у Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "Копіювання і вставлення ті самі"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "Копіювання і вставлення через Ctrl, а не ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Копіювати в терміналі"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Багряні вершини"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) — це <b>оболонка</b>: панель, запускач, док, сповіщення, швидкі налаштування, екран блокування і налаштування. Оберіть частину."
+  },
+  "DMS Settings": {
+    "DMS Settings": "Налаштування DMS"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "Налаштування DMS → Батарея"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "Налаштування DMS → Розширення"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS побудовано на Quickshell, наборі інструментів для створення робочих столів. Вам ніколи не треба його чіпати. Якщо DMS — дім, у якому ви живете, то Quickshell — цеглини, з яких він складений."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS — це все <em>навколо</em> ваших вікон"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS — це панель, запускач, док, швидкі налаштування і налаштування: все навколо ваших вікон."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS бере кольори панелі, меню, кнопок і багатьох застосунків із ваших шпалер. Змініть їх через {Super+W}, і все підлаштується. Оберіть одні."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS підтримує розширення: маленькі модулі, що живуть на панелі або з'являються, коли потрібні. Ці йдуть разом з Oni Blue."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, зверху"
+  },
+  "Dark": {
+    "Dark": "Темні"
+  },
+  "Dark mode": {
+    "Dark mode": "Темний режим"
+  },
+  "Default": {
+    "Default": "Типово"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "Залежить від ноутбука"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "Робочий стіл %1, вікон: %2"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "Робочий стіл %1, 1 вікно"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "Робочий стіл %1, порожньо"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "Робочий стіл <b>%1</b>, порожній і готовий."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "Робочий стіл <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Застосунки для робочого столу"
+  },
+  "Desktops": {
+    "Desktops": "Робочі столи"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "Робочі столи 1–10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Демонстрація робочих столів. Натисніть 1–0 для переходу, Shift і цифру, щоб перенести туди вікно, стрілки ліворуч і праворуч для попереднього і наступного столу, D для нового столу, O для огляду."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Робочі столи: {Super+1} … {Super+0} або свайп убік трьома пальцями"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "Діалоги й так плаваючі."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Діалоги і маленькі спливні вікна <b>плавають самі</b>. Натисніть OK, щоб закрити."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Аналізатор дисків"
+  },
+  "Disks": {
+    "Disks": "Диски"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Диски і сховище"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Режим екрана (наступний профіль)"
+  },
+  "Dock": {
+    "Dock": "Док"
+  },
+  "Docs": {
+    "Docs": "Docs"
+  },
+  "Documents": {
+    "Documents": "Документи"
+  },
+  "Done": {
+    "Done": "Готово"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "<b>Версія %1</b> завантажується у фоні. Поки ви працюєте, нічого не змінюється."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Перетягніть заголовок на інше вікно, щоб поміняти їх місцями. Тягніть проміжок між вікнами, щоб змінити розмір."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Тягніть за заголовок, щоб перемістити вікно. {Super+Shift+F} робить вікно плаваючим."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Тягніть, щоб змінити розмір"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Відпущено не на вікно, тому повернулося на місце. Відпустіть його на іншому вікні, щоб перемістити туди."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: панель, док, сповіщення, швидкі налаштування, екран блокування і налаштування. Побудовано на Quickshell. Розширення додають більше, наприклад запускач Oni Blue."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Кожен застосунок має меню у своєму вікні"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Кожне нове вікно займає половину місця. Ніщо не ховається."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "Інше"
+  },
+  "Emoji": {
+    "Emoji": "Емодзі"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Емодзі та символи (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Панель емодзі"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Порожній робочий стіл. Відкрийте щось через {Super+T} або запускач."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter копіює відповідь"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "Введіть пароль для розблокування"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Усі ваші застосунки з розміром і даними. Видаляйте залишки, повертайтеся до старої версії або додавайте інше джерело застосунків."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Будь-який браузер, будь-який профіль"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "Кожному комп'ютеру потрібна операційна система: програма, яка його запускає, показує застосунки і підтримує роботу всього іншого. Телефони мають iOS або Android. Цей комп'ютер має Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "Усі можливості"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Кожне посилання питає, де його <em>місце</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Кожне посилання питає, в якому браузері і профілі відкритися."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Кожне посилання питає, в якому браузері і профілі відкритися. {Super+B} відкриває вибір будь-коли."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Кожне посилання питає, в якому браузері і профілі його відкрити. Браузера ще немає? Візьміть його в Bazaar, крамниці застосунків."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Кожне посилання питає, в якому браузері і профілі його відкрити: %1. Натисніть там R, і цей сайт завжди відкриватиметься в обраному профілі."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Усі. Ви тут як удома."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Усі комбінації"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Будь-яке оновлення можна скасувати"
+  },
+  "Everyday": {
+    "Everyday": "Повсякденне"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Усе навколо ваших вікон"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Усе працює з мишею, сенсорною панеллю або сенсорним екраном. Комбінації клавіш потрібні, коли хочеться швидше: {Super+/} покаже їх усі."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Усе працює з мишею. Комбінації клавіш — доповнення, а не іспит."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "Усьому, чим ви користувалися раніше, тут є місце, зазвичай за одну клавішу від вас. Застосунок «Пресети» налаштовує клавіші як на знайомому вам комп'ютері."
+  },
+  "Explore": {
+    "Explore": "Огляд"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Улюблені застосунки внизу"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: система, яка <em>не може зламати</em> сама себе"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora на основі образу з rpm-ostree. Flatpak для застосунків, toolbox або brew для решти"
+  },
+  "File Explorer": {
+    "File Explorer": "Провідник"
+  },
+  "Files": {
+    "Files": "Файли"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Фільтр комбінацій"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Фільтр: знімок екрана, робочий стіл, блокування…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "Перші десять хвилин"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Спершу: звідки ви <em>прийшли?</em>"
+  },
+  "Five things": {
+    "Five things": "П'ять речей"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak і Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Перемкнути поділ: поруч або одне над одним"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Перевертання і прикріплення"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "Для перевертання потрібні два вікна поруч або одне над одним. Відкрийте ще одне."
+  },
+  "Flip split": {
+    "Flip split": "Перевернути поділ"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "Переверніть поділ через {Super+J}"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "Перевернути напрямок поділу"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Перевернуто: <b>поруч</b> стало <b>одне над одним</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Перевернуто: <b>одне над одним</b> стало <b>поруч</b>."
+  },
+  "Float": {
+    "Float": "Плаваюче"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Плаваюче вікно (натисніть знову, щоб повернути в плитку)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "Теки відкриваються в %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "Для застосунків у форматі AppImage. Додає їх у запускач і оновлює."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "Для допитливих: це набір інструментів для оболонок на QtQuick (QML), а DMS — повноцінна оболонка, написана для нього."
+  },
+  "Forget everything": {
+    "Forget everything": "Забути все"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Забуто. Кожне посилання знову питає."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Форматувати диск, перевірити його стан"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Форматувати диск, перевірити його стан або створити образ диска."
+  },
+  "From Windows": {
+    "From Windows": "З Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "З Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "З іншого Linux"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "Далі кожна комбінація показана так, наприклад {Super+T} для термінала."
+  },
+  "From the launcher": {
+    "From the launcher": "Із запускача"
+  },
+  "Full screen": {
+    "Full screen": "Повний екран"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Повний екран (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Повний екран"
+  },
+  "Gestures": {
+    "Gestures": "Жести"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "Візьміть застосунок до смаку в **Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Отримувати застосунки і керувати ними"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Застосунки з Bazaar"
+  },
+  "Getting apps": {
+    "Getting apps": "Де взяти застосунки"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Сяйний грот"
+  },
+  "Go back one version": {
+    "Go back one version": "Повернутися на версію назад"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Пройти це ще раз зараз"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Перейти на робочий стіл %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Перейти на робочий стіл 1–10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Перейти на робочий стіл 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Перейти на наступний робочий стіл"
+  },
+  "Groups": {
+    "Groups": "Групи"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "Ви вже знайомі з <em>цим</em>?"
+  },
+  "Heard of it": {
+    "Heard of it": "Чув(ла)"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge та інші знаходяться самі. Кожен профіль має свою картку з іменем, кольором і фото."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "Ось як ви оцінюєте кожну частину. Натисніть на будь-яку, щоб повернутися до неї. Відкрийте цей тур знову будь-коли: <b>Ласкаво просимо до Oni Blue</b> у запускачі."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "План на понеділок:"
+  },
+  "Hide": {
+    "Hide": "Приховати"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Утримуйте Shift під час запуску ПК і оберіть попередню версію. Якщо система не може запуститися, вона відкотиться сама. Ваші файли залишаться."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Утримуйте Super і тягніть, щоб перемістити вікно. Свайп трьома пальцями. І повний список, якщо любите списки."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew або toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. Або контейнер toolbox: `toolbox create`, потім `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Домашнє завдання викладено:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Як ви хочете дивитися тур?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>розставляє</em> ваші вікна"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland — це <b>віконний менеджер</b>: він малює кожне вікно, вирішує, де йому бути, і анімує його. Головна відмінність, яку ви помітите: вікна не громадяться одне на одне."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland розставляє вікна: вони ділять екран, а не громадяться одне на одне."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland використовує конфігурацію на Lua"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, у самому низу"
+  },
+  "I know it": {
+    "I know it": "Знаю"
+  },
+  "I use both": {
+    "I use both": "Користуюся обома"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Не розумію, що не так"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Досі не виходить"
+  },
+  "If you added it": {
+    "If you added it": "Якщо ви його додали"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "Якщо запам'ятати <em>п'ять</em> речей"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Переглядач зображень"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "Зображення відкриваються в %1."
+  },
+  "In a window": {
+    "In a window": "У вікні"
+  },
+  "In the terminal": {
+    "In the terminal": "У терміналі"
+  },
+  "Internet": {
+    "Internet": "Інтернет"
+  },
+  "It changes at once": {
+    "It changes at once": "Застосовується одразу"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Вона перевіряє оновлення, диски, місце і служби. Щоб безпечно звільнити місце:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Система не змогла нормально запуститися, тому <b>ваш ПК сам повернувся на версію %1</b>. Ваших файлів ніхто не чіпав."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Вона робить те саме, що робила Windows: запускає комп'ютер, показує застосунки і підтримує роботу всього іншого. Вона безкоштовна, не стежить за вами і зібрана з відкритих частин, які може перевірити будь-хто."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Вона робить те саме, що робила macOS: запускає комп'ютер, показує застосунки і підтримує роботу всього іншого. Вона безкоштовна, не стежить за вами і зібрана з відкритих частин, які може перевірити будь-хто."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "Завантажується у фоні, вночі. Поки ви працюєте, нічого не змінюється."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Він сам малює вікна і рухає їх. Ви щойно з ним познайомилися."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Він малює вікна, розкладає їх плиткою під час відкриття і анімує. Ще він керує робочими столами: до десяти, за одну клавішу від вас."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "Встановлює та оновлює AppImage."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "Встановиться під час наступного перезавантаження."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Система називає себе Oni Blue на основі Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Ділиться під час відкриття"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "Спочатку вибрано <b>Це вікно</b> — те, яким ви користувалися останнім. <b>Клацніть вікно</b>, щоб обрати інше."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Спочатку вибрано «Це вікно»: %1, те, яким ви користувалися останнім. Оберіть «Авто», «Показати» або «Приховати»."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "Тепер завжди відкриватиметься там."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Працює одразу після збереження. Виходити з сеансу не потрібно."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Працює, якщо прошивка ноутбука підтримує поріг заряджання. Якщо ні, DMS повідомить, що це обладнання не підтримується."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Це система Linux, налаштована для вас: унизу Fedora Silverblue, згори Hyprland і DMS, а застосунки, драйвери й оновлення вже працюють разом."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Воно вже біля лівого краю."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Воно вже біля правого краю."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Вона вільна. Призначте їй дію в Налаштуваннях DMS → Гарячі клавіші."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Вона зібрана з частин: Hyprland для вікон, DMS навколо них, Fedora Silverblue внизу."
+  },
+  "It's:": {
+    "It's:": "Це:"
+  },
+  "Jump": {
+    "Jump": "Перехід"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Перейдіть до частини або введіть, що шукаєте."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "Перейдіть на робочий стіл 2 через {Super+2} і назад через {Super+1}"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Лише тур, більше нічого на екрані. Найкраще для першого знайомства."
+  },
+  "Keep going.": {
+    "Keep going.": "Продовжуйте."
+  },
+  "Keep my progress": {
+    "Keep my progress": "Зберегти мій прогрес"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Залишити робочий стіл навколо, щоб пробувати все по ходу."
+  },
+  "Keyboard": {
+    "Keyboard": "Клавіатура"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Гарячі клавіші"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Клавіатура. Натискайте клавіші мишею або виберіть її і тисніть справжні клавіші."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Клавіші, сенсорна панель і прокручування як у Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Клавіші, сенсорна панель і прокручування як на Mac"
+  },
+  "Language": {
+    "Language": "Мова"
+  },
+  "Language: %1": {
+    "Language: %1": "Мова: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A показує огляд, Launch B — запускач"
+  },
+  "Launcher": {
+    "Launcher": "Запускач"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Налаштування запускача"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Вийти з повноекранного режиму"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Вийти з повноекранного режиму (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Дозволити застосунку змінити системний файл"
+  },
+  "Let's begin": {
+    "Let's begin": "Почнімо"
+  },
+  "Light": {
+    "Light": "Світлі"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Світла і темна теми, у кожної свої шпалери"
+  },
+  "Light mode": {
+    "Light mode": "Світлий режим"
+  },
+  "Light or dark": {
+    "Light or dark": "Світла або темна"
+  },
+  "Like…": {
+    "Like…": "Як…"
+  },
+  "Lock": {
+    "Lock": "Заблокувати"
+  },
+  "Lock screen": {
+    "Lock screen": "Екран блокування"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Заблокувати екран"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Блокування, вихід або живлення"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Знайдіть те, до чого звикли тягнутися."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Щось шукаєте?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "Багато чого вже є: Файли, переглядач PDF, менеджер паролів та інше."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "З <em>чотирьох</em> частин"
+  },
+  "Make a window float": {
+    "Make a window float": "Зробити вікно плаваючим"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Розгорнути вікно на весь екран"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "Нехай працює як <em>знайомий</em> вам комп'ютер"
+  },
+  "Make it yours": {
+    "Make it yours": "Зробіть його своїм"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "Комбінації клавіш, жести сенсорної панелі і прокручування як у Windows, на Mac або в GNOME. Кожне обирається окремо."
+  },
+  "Maximize": {
+    "Maximize": "Розгорнути"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Розгорнути вікно"
+  },
+  "Media": {
+    "Media": "Медіа"
+  },
+  "Meet %1": {
+    "Meet %1": "Знайомтеся: %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "Знайомтеся: DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Знайомтеся: Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Знайомтеся: Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "Знайомтеся: ваша <em>клавіша Super</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Режим"
+  },
+  "More": {
+    "More": "Більше"
+  },
+  "More help": {
+    "More help": "Більше допомоги"
+  },
+  "More than apps": {
+    "More than apps": "Більше, ніж застосунки"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "Більшість клавіш Windows працюють і тут. Шукайте те, до чого звикли тягнутися."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "Більшість популярних застосунків мають версію для Linux у Bazaar. Багато інших працюють як вебпрограми. Steam сам запускає більшість ігор для Windows."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "Більшість комбінацій починаються з однієї клавіші — <b>Super</b>. На вашій клавіатурі це <b>⌘ Command</b>, поруч із пробілом."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "Більшість комбінацій починаються з однієї клавіші — <b>Super</b>. На вашій клавіатурі це <b>клавіша Windows</b> на ПК і <b>⌘ Command</b> на Mac."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "Більшість комбінацій починаються з однієї клавіші — <b>Super</b>. На вашій клавіатурі це клавіша з <b>логотипом Windows</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "Більшість комбінацій починаються з однієї клавіші — <b>Super</b>. Яка це клавіша на вашій клавіатурі?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Колесо миші"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Миша, сенсорна панель і <em>усі</em> комбінації"
+  },
+  "Move": {
+    "Move": "Перемістити"
+  },
+  "Move a window": {
+    "Move a window": "Перемістити вікно"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Посунути пошук ліворуч"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Посунути пошук праворуч"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Перенести вікно на робочий стіл %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Перенести вікно на робочий стіл 1–10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Ліворуч"
+  },
+  "Move to the right": {
+    "Move to the right": "Праворуч"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Перемістити вікно на лівий монітор"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Перемістити вікно на правий монітор"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Переміщено: воно зайняло <b>нижню</b> частину %1. Відпустіть його біля іншого краю, щоб обрати інший бік."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Переміщено: воно зайняло <b>ліву</b> частину %1. Відпустіть його біля іншого краю, щоб обрати інший бік."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Переміщено: воно зайняло <b>праву</b> частину %1. Відпустіть його біля іншого краю, щоб обрати інший бік."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Переміщено: воно зайняло <b>верхню</b> частину %1. Відпустіть його біля іншого краю, щоб обрати інший бік."
+  },
+  "Mum": {
+    "Mum": "Мама"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "Музика грає в %1."
+  },
+  "Natural": {
+    "Natural": "Природне"
+  },
+  "New desktop": {
+    "New desktop": "Новий робочий стіл"
+  },
+  "New tab": {
+    "New tab": "Нова вкладка"
+  },
+  "New to all of it": {
+    "New to all of it": "Усе вперше"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Усе вперше. Натисніть, щоб змінити"
+  },
+  "New to me": {
+    "New to me": "Уперше чую"
+  },
+  "New window": {
+    "New window": "Нове вікно"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Нові вікна з'являються згори. Потрібне доводиться відкопувати."
+  },
+  "Next": {
+    "Next": "Далі"
+  },
+  "Next chip": {
+    "Next chip": "Наступна плашка"
+  },
+  "Next desktop": {
+    "Next desktop": "Наступний робочий стіл"
+  },
+  "Next one now": {
+    "Next one now": "Тепер наступне"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Наступний або попередній робочий стіл"
+  },
+  "Next to the weather": {
+    "Next to the weather": "Поруч із погодою"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Наступні шпалери (випадкові)"
+  },
+  "Next window": {
+    "Next window": "Наступне вікно"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Наступна<small id=\"vnext\">поки нічого</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Чудово. Решта прийде з практикою."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "Жодного `sudo dnf install` у системі"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "У цьому напрямку більше немає зайнятих робочих столів."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Відкривати застосунок заново не потрібно. <b>Скасувати</b> поверне все назад."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Неправильних відповідей немає, і налаштовувати нічого не доведеться. Скажіть <b>Знаю</b>, і розділ отримає позначку та буде пропущений. Панель угорі все одно приведе вас туди."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Ще немає відповіді"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Ще не перевірено"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Не запам'ятовується."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Ще не збережено. Нічого не зміниться, доки ви не натиснете «Зберегти»."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Не те: спробуйте ще раз або <b>Покажіть мені</b>."
+  },
+  "Not yet": {
+    "Not yet": "Ще ні"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Поки ні, повернуся пізніше"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Нотатки і прості текстові файли"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Нотатки і прості текстові файли."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Нічого не знайдено. Спробуйте інше слово."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Нічого не знайдено. Спробуйте інші слова: «wifi», «встановити», «знімок екрана»."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "Типово тут нічого немає"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Нічого не передається, якщо ви самі цього не обрали. Щоб побачити свій вибір і як змінити кожен пункт, виконайте:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Збігів немає."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Збігів немає. Спробуйте «налаштування», «файли» або «знімок екрана». Або натисніть {Super+/} на робочому столі, щоб побачити всі комбінації."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "У цій добірці поки нічого"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Нічого закривати. Спершу відкрийте щось."
+  },
+  "Notification Center": {
+    "Notification Center": "Центр сповіщень"
+  },
+  "Notifications": {
+    "Notifications": "Сповіщення"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Зараз<small id=\"vnow\">Версія 2</small>"
+  },
+  "Off": {
+    "Off": "Вимк."
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Вимк.: панель показує справжній рівень."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Офісні, фото-, відео-, дизайнерські та 3D-застосунки на вибір: WordCraft, PhotoCraft, FilmCraft, CADCraft та інші. Додати або прибрати: `ujust artcraft on` або `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "У режимі <b>Авто</b> Oni Blue додає тонку смугу лише вікнам без власного заголовка. Якщо вгадує неправильно, налаштуйте застосунок самі:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "В Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "В Oni Blue: вікна ділять екран"
+  },
+  "On Windows": {
+    "On Windows": "У Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "У Windows: вікна громадяться"
+  },
+  "On a Mac": {
+    "On a Mac": "На Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "На клавіатурі Mac клавіша Super — це ⌘. Шукайте те, до чого звикли тягнутися."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "На Mac: вікна громадяться"
+  },
+  "On a phone": {
+    "On a phone": "На телефоні"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "На сенсорній панелі проведіть трьома пальцями вбік. З мишею утримуйте {Super} і крутіть колесо."
+  },
+  "On battery.": {
+    "On battery.": "Від батареї."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "Від батареї. Заряд закінчується: підключіть зарядку."
+  },
+  "On for all": {
+    "On for all": "Увімк. для всіх"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Сама по собі клавіша просто друкує. Спершу утримуйте Super, Ctrl або Alt."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "На більшості комп'ютерів: вікна громадяться"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "У більшості робочих середовищ: вікна громадяться"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "На вашому робочому столі це працює одразу. {Super+/} покаже ваші поточні комбінації."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "На вашому робочому столі <kbd>S</kbd> (або шестірня) відкриває налаштування вибору: коли посилання питають, типовий профіль, вебпрограми та інше."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "На вашому робочому столі Enter копіює відповідь."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "На вашому робочому столі Enter відкриває <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "Увімк.: батарея, утримувана на ліміті, показує 100%."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "Одне поле, щоб <em>знайти</em> що завгодно"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "По одному в Налаштуваннях DMS → Розширення → Жести або цілим стилем у застосунку **Пресети**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "Один застосунок налаштувань для всього"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Одне вікно займає весь екран."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Одне вікно займає весь екран. Відкрийте друге, потім перетягніть одне з них за заголовок."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (версія 2, попередня)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (версія 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Усе це є в Oni Blue і готове навіть без мережі. Позначені <span class=\"src fh\">Flathub</span> оновлюються самі, коли ви в мережі. Видалений застосунок не повернеться."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue — це операційна система: вона керує комп'ютером, як раніше Windows."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue — це операційна система: вона керує комп'ютером, як iOS або Android на телефоні."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue — це операційна система: вона керує комп'ютером, як раніше macOS."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue — це операційна система: вона керує комп'ютером, як ваш минулий дистрибутив."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue — це те, що <em>керує</em> вашим комп'ютером"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Своє від Oni Blue"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Власні комбінації клавіш Oni Blue: як у Windows, плюс кілька додаткових. Super+/ показує їх усі."
+  },
+  "Open %1": {
+    "Open %1": "Відкрити %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "Відкрийте **Пресети** із запускача і оберіть знайомий стиль: Windows, Mac або GNOME"
+  },
+  "Open Files": {
+    "Open Files": "Відкрити Файли"
+  },
+  "Open Settings": {
+    "Open Settings": "Відкрити налаштування"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Відкрити «Заголовки вікон»"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Відкрити діалог"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Відкрити новий порожній робочий стіл"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Відкрити профіль без посилання"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Відкрити термінал"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "Відкрийте термінал через {Super+T} і виконайте:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "Відкрийте термінал через {Super+T}, потім другий, щоб побачити поділ"
+  },
+  "Open an app": {
+    "Open an app": "Відкрити застосунок"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Створіть issue і опишіть, що бачите. Вкажіть, що вже пробували."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Відкривайте застосунки із запускача (логотип унизу), тягніть вікна за заголовки, користуйтеся кнопками. Клавіші не обов'язкові."
+  },
+  "Open it": {
+    "Open it": "Відкрити"
+  },
+  "Open link": {
+    "Open link": "Відкрити посилання"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Відкрити або закрити огляд робочих столів і вікон"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Відкрити швидкі налаштування"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Відкрийте швидкі налаштування через {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Відкрити історію буфера обміну"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Відкрити запускач"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "Відкрити запускач (натиснути і відпустити)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Відкрити запускач, як меню «Пуск»"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Відкрити меню живлення"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Відкрити диспетчер завдань"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1 відкрито в <b>%2</b>, у приватному вікні."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1 відкрито в <b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "Відкрито нове вікно в <b>%1</b>, у приватному режимі."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "Відкрито нове вікно в <b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Відкрито із запускача."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "Відкрито через {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "Відкривається %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Відкриває і створює архіви: zip, 7z, tar, а також відкриває rar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Відкриває фото і зображення."
+  },
+  "Optional": {
+    "Optional": "Необов'язково"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Необов'язково, через Waydroid. Інсталятор питає: не зараз, Android без Google (Aurora Store і F-Droid) або Google Play. Змінити це згодом можна в застосунку **Застосунки Android**: він налаштовує, перевіряє і лагодить Android. Відкрийте файл .apk, щоб установити його."
+  },
+  "Other open windows": {
+    "Other open windows": "Інші відкриті вікна"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "Повноекранний режим вимкнено."
+  },
+  "Overview": {
+    "Overview": "Огляд"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Огляд робочих столів і вікон"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Огляд вікон і робочих столів"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "Переглядач PDF"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF відкриваються в %1. Оберіть інший застосунок у Налаштуваннях DMS → Типові програми → Переглядач PDF."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "Частини DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Вставити (у застосунках, як у Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Вставити в терміналі"
+  },
+  "Path": {
+    "Path": "Шлях"
+  },
+  "Perfect": {
+    "Perfect": "Чудово"
+  },
+  "Personal": {
+    "Personal": "Особисте"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Персоналізація → Тло"
+  },
+  "Pick %1": {
+    "Pick %1": "Обрати %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Оберіть «Авто», «Показати» або «Приховати»"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "Оберіть браузер у Налаштуваннях DMS → Типові програми, і посилання все одно питатимуть, але цей браузер буде першим. Його налаштування (шестірня або <kbd>S</kbd>) можуть надсилати посилання одразу туди або <b>Ніколи не питати</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Взяти колір з екрана"
+  },
+  "Pick a part": {
+    "Pick a part": "Оберіть частину"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Оберіть деталь"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Оберіть стиль вище."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Оберіть шпалери"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "Оберіть шпалери через {Super+W}"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "Візьміть будь-який колір з екрана через {Super+Shift+C}, як у PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "Оберіть одне"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "Продовжити з «%1»"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Продовжити з того місця, де я зупинився"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Оберіть, що сталося"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Оберіть, що відбувається. Для кожного випадку є наступний крок."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "Обрано: %1. Тепер оберіть для нього «Авто», «Показати» або «Приховати»."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Зведіть або розведіть пальці"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Зведіть великий і три пальці"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Закріплені застосунки на панелі завдань"
+  },
+  "Places your windows": {
+    "Places your windows": "Розставляє ваші вікна"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Відтворює відео і музику"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Відтворює відео і музику. Відкриває майже будь-який формат."
+  },
+  "Plug in": {
+    "Plug in": "Підключити зарядку"
+  },
+  "Plug it in": {
+    "Plug it in": "Підключіть зарядку"
+  },
+  "Plugins": {
+    "Plugins": "Розширення"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "Розширення додають <em>дрібниці</em>"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "Розширення<br><small>Запускач, Пресети, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Наведіть на шар"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Наведіть на деталь"
+  },
+  "Power menu": {
+    "Power menu": "Меню живлення"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Пресети"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "Натисніть <kbd>R</kbd>, і цей сайт завжди відкриватиметься в цьому профілі. <kbd>Shift</kbd> з цифрою відкриває приватне вікно. <kbd>C</kbd> копіює посилання."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Натисніть <kbd>Shift</kbd>+<kbd>T</kbd>, коли вибрано робочий стіл, або скористайтеся кнопками. На вашому робочому столі це {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Натисніть Super+Q ще раз, щоб вийти"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Натисніть комбінацію, що відкриває застосунок, і сяйна плашка скаже, що відкривається, а потім зникне, коли з'явиться вікно. Повільний застосунок ніколи не здасться пропущеним натисканням."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "Натисніть і відпустіть {Super} або натисніть на логотип Oni Blue ліворуч у доку"
+  },
+  "Press it": {
+    "Press it": "Натисніть її"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "Натисніть {Super+.}, знайдіть за назвою, і Enter вставить і скопіює його."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "Натисніть {Super+/} і перегляньте комбінації"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Натисніть {Super+/} будь-коли, щоб побачити повний список. Він читає поточні налаштування, тож показує і змінені вами комбінації. Будь-яку з них можна змінити в <b>Налаштуваннях DMS → Гарячі клавіші</b>."
+  },
+  "Previous": {
+    "Previous": "Назад"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Попередній робочий стіл"
+  },
+  "Previous window": {
+    "Previous window": "Попереднє вікно"
+  },
+  "Private": {
+    "Private": "Приватно"
+  },
+  "Procession": {
+    "Procession": "Процесія"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "Виведення на другий екран"
+  },
+  "Protection": {
+    "Protection": "Захист"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Висувні швидкі налаштування"
+  },
+  "Put it back together": {
+    "Put it back together": "Зібрати назад"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "Питання %1 з %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Швидкі налаштування / Центр сповіщень"
+  },
+  "Quick settings": {
+    "Quick settings": "Швидкі налаштування"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, посередині"
+  },
+  "Quit?": {
+    "Quit?": "Вийти?"
+  },
+  "Quiz me": {
+    "Quiz me": "Перевірте мене"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Завжди лише для читання. Ваші файли зберігаються в домашній теці, яку можна змінювати як завгодно."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "Читає PDF: пошук, масштаб, друк і заповнення форм."
+  },
+  "Ready": {
+    "Ready": "Готово"
+  },
+  "Remember this site": {
+    "Remember this site": "Запам'ятати цей сайт"
+  },
+  "Report a problem": {
+    "Report a problem": "Повідомити про проблему"
+  },
+  "Resize": {
+    "Resize": "Змінити розмір"
+  },
+  "Resize a window": {
+    "Resize a window": "Змінити розмір вікна"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Розмір змінено. На вашому робочому столі так само тягніть будь-яку межу між вікнами."
+  },
+  "Restart": {
+    "Restart": "Перезавантажити"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Перезавантажтеся і оберіть старіший запис у меню завантаження (утримуйте Shift під час запуску ПК, щоб його побачити)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Перезавантажтеся і оберіть попередню версію в меню завантаження (утримуйте Shift під час запуску ПК, щоб його побачити). Ваші файли ніколи не зачіпаються."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Перезавантажтеся, утримуючи Shift: у меню завантаження є обидві версії. Оберіть попередню."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Перезавантаження у версію %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "Перезавантаження…"
+  },
+  "Restore": {
+    "Restore": "Відновити"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "Повернуто в плитку."
+  },
+  "Results": {
+    "Results": "Результати"
+  },
+  "Right-click": {
+    "Right-click": "Правий клік"
+  },
+  "Right:": {
+    "Right:": "Праворуч:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "Відкат стосується лише системи. Для файлів використовуйте застосунок резервного копіювання"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Виконати команду (запускач)"
+  },
+  "Run a health check": {
+    "Run a health check": "Запустити перевірку стану"
+  },
+  "Run dialog": {
+    "Run dialog": "Діалог «Виконати»"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Чайний човен сакури"
+  },
+  "Save": {
+    "Save": "Зберегти"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Зберегти (у застосунках)"
+  },
+  "Save changes?": {
+    "Save changes?": "Зберегти зміни?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Збережено. Тепер це працює."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "Каже, що відкривається, коли ви натискаєте комбінацію. Своє від Oni Blue."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Масштабувати рівень заряду до ліміту"
+  },
+  "School": {
+    "School": "Навчання"
+  },
+  "Score": {
+    "Score": "Рахунок"
+  },
+  "Screenshot": {
+    "Screenshot": "Знімок екрана"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Знімок екрана (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Знімок вікна"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Знімок області"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Знімок усього екрана"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Знімок екрана збережено"
+  },
+  "Screenshots": {
+    "Screenshots": "Знімки екрана"
+  },
+  "Scrolling": {
+    "Scrolling": "Прокручування"
+  },
+  "Search": {
+    "Search": "Пошук"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Пошук (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Пошук застосунків, файлів і налаштувань"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Пошук емодзі за назвою"
+  },
+  "Search the guide": {
+    "Search the guide": "Пошук у турі"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Пошук у турі (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Пошук у турі: комбінації, застосунки, оновлення, шпалери…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Пошук: налаштування, знімок екрана, крамниця…"
+  },
+  "Search…": {
+    "Search…": "Пошук…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Переглядайте і змінюйте, що може використовувати кожен застосунок: ваші файли, камеру, мікрофон, інтернет."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Усі налаштування приватності"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Побачити всі вікна і робочі столи одразу"
+  },
+  "See everything": {
+    "See everything": "Побачити все"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "Побачте все одразу через {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "Як це працює"
+  },
+  "See more": {
+    "See more": "Докладніше"
+  },
+  "See title bars": {
+    "See title bars": "Подивитися заголовки вікон"
+  },
+  "See-through": {
+    "See-through": "Прозорі"
+  },
+  "Select and copy": {
+    "Select and copy": "Виділити і скопіювати"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Налаштуйте застосунки Android: Aurora Store, Google Play або обидва. Перевірка і виправлення."
+  },
+  "Set up with %1": {
+    "Set up with %1": "Налаштовано з %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Налаштувати, перевірити і полагодити Android"
+  },
+  "Settings": {
+    "Settings": "Налаштування"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Налаштування: <b>Налаштування DMS → Розширення → Wisp</b>. Лише застосунки або всі комбінації, згори, по центру чи знизу, розмір, клавіші і час очікування."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "Комбінації клавіш не обов'язкові"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "Комбінації, задані вами, зберігаються. <b>Повернутися до типових налаштувань Oni Blue</b> скасовує лише те, що змінили Пресети."
+  },
+  "Show": {
+    "Show": "Показати"
+  },
+  "Show desktop": {
+    "Show desktop": "Показати робочий стіл"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Показати всі комбінації клавіш"
+  },
+  "Show me": {
+    "Show me": "Покажіть мені"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Показати або приховати заголовок вікна і обрати його кнопки"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Показати або приховати заголовок вікна і обрати його кнопки. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Показати робочий стіл"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Показати робочий стіл (ще раз: назад)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Показати робочий стіл (натисніть ще раз, щоб повернутися)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Показати сповіщення"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Показує на панелі резервне живлення (ДБЖ). Приховано, доки ДБЖ не налаштовано."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Шість вікон — це багато для такого маленького екрана. Закрийте одне через {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "Пропустити"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Перейти до %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Пропускає решту розділу %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Маленькі розширення для DMS. В Oni Blue їх кілька, наприклад запускач, Пресети, Заголовки вікон, Wisp і піпетка. Вмикайте і вимикайте їх у Налаштуваннях DMS → Розширення."
+  },
+  "Snap": {
+    "Snap": "Прикріпити"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Прикріпити вікно ліворуч"
+  },
+  "Snap left": {
+    "Snap left": "Ліворуч"
+  },
+  "Snap right": {
+    "Snap right": "Праворуч"
+  },
+  "Snap window left": {
+    "Snap window left": "Прикріпити вікно ліворуч"
+  },
+  "Snap window right": {
+    "Snap window right": "Прикріпити вікно праворуч"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Прикріплено ліворуч: вікно помінялося місцями із сусідом."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Прикріплено праворуч: вікно помінялося місцями із сусідом."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Прикріплення працює для вікон у плитці. Спершу клацніть одне."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Ножиці"
+  },
+  "Solid": {
+    "Solid": "Непрозорі"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Непрозорі або прозорі"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Непрозорі вікна або прозорі з вашою непрозорістю вікон із DMS, кнопкою на панелі."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Щось зламалося після оновлення"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Щось не так? Поверніться назад"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Спеціальні клавіші"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Тут прискорено: нові кожні 5 секунд."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Розкрутіть комети"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Розділений екран як на планшеті, тільки само"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight і Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "Почати з самого початку"
+  },
+  "Start here": {
+    "Start here": "Почніть тут"
+  },
+  "Start menu": {
+    "Start menu": "Меню «Пуск»"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Меню «Пуск», панель завдань, Провідник"
+  },
+  "Start over": {
+    "Start over": "Почати заново"
+  },
+  "Start the tour over": {
+    "Start the tour over": "Почати тур заново"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "Почати тур заново?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Почати користуватися Oni Blue"
+  },
+  "Start with Super": {
+    "Start with Super": "Почніть із Super"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Лишається відкритим, поки ви дивитеся. Оберіть інші або закрийте через %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Досі заблоковано. Оновлення теж не можуть їх пошкодити: кожне оновлення — повністю нова копія."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Досі <b>версія %1</b>. Нічого не змінилося."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Застрягли? {Super+T} відкриває термінал: `ujust check-health` перевіряє все."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Обчислення і перетворення одиниць"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Обчислення, а також інженерний режим і перетворення одиниць."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + перетягування"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + перетягування правою кнопкою"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + колесо миші"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Натисніть її"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Свайп або прокручування"
+  },
+  "Swiped.": {
+    "Swiped.": "Свайп виконано."
+  },
+  "Switch apps": {
+    "Switch apps": "Перемикання застосунків"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Перемкнути темну і світлу тему"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Перемкнути матові і непрозорі вікна"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Перемикання робочих столів"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Перемикання робочих столів на сенсорній панелі"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Змінити шпалери"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Перейти до наступного вікна"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "Перемикає DMS між світлою і темною темою, кнопкою на панелі."
+  },
+  "System": {
+    "System": "Система"
+  },
+  "System Restore": {
+    "System Restore": "Відновлення системи"
+  },
+  "System Settings": {
+    "System Settings": "Системні параметри"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Область сповіщень (годинник, Wi-Fi, гучність)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Зробити знімок області"
+  },
+  "Take it apart": {
+    "Take it apart": "Розберіть на частини"
+  },
+  "Take your time.": {
+    "Take your time.": "Не поспішайте."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Робить фото і відео"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Робить фото і відео з вашої вебкамери."
+  },
+  "Tap it": {
+    "Tap it": "Натисніть її"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "Натисніть одну для запускача. Утримуйте разом з іншою клавішею для комбінації."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "Натисніть {Super} і відкрийте застосунок із запускача"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "Натисніть {Super} і почніть друкувати. Запускач знаходить застосунки, файли, налаштування та інше"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "Натисніть {Super} або логотип у доку для запускача. {Super+I} для налаштувань."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Натисніть {Super} або {Super+Space}. Друкуйте, щоб знайти застосунки, вебпрограми, файли і налаштування. Введіть =, щоб порахувати. {Super+R} виконує команду, {Super+.} знаходить емодзі."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Натисніть {Super}, {Super+Space} або логотип у доку. Друкуйте, щоб знайти застосунки, вебпрограми, файли і налаштування."
+  },
+  "Task Manager": {
+    "Task Manager": "Диспетчер завдань"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Подання завдань / віртуальні робочі столи"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Диспетчер завдань (системний монітор)"
+  },
+  "Taskbar": {
+    "Taskbar": "Панель завдань"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Панель завдань і область сповіщень"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "Десять робочих столів, за <em>одну клавішу</em> від вас"
+  },
+  "Terminal": {
+    "Terminal": "Термінал"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Термінал (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "Термінали спершу питають, щоб ви випадково не втратили роботу. Натисніть {Super+Q} ще раз, щоб вийти."
+  },
+  "Text Editor": {
+    "Text Editor": "Текстовий редактор"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "Текстові файли відкриваються в %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "Типово ця клавіша нічого не робить."
+  },
+  "That one: %1.": {
+    "That one: %1.": "Ця: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "Це вікно вже на робочому столі %1."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "Це коротке натискання. Саме по собі воно відкриває запускач. Утримуйте і натисніть іншу клавішу для комбінації: {Super+T} відкриває термінал."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "У застосунку **Пресети** є клавіші GNOME: коротке натискання Super для огляду, Super+A для застосунків, Super+V для сповіщень. Будь-які з них можна змінити в Налаштуваннях DMS → Гарячі клавіші."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "Застосунок **Пресети**: оберіть Mac. Він також може ввімкнути ⌘C і ⌘V у застосунках і поставити ⌘ поруч із пробілом"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "Застосунок **Пресети**: оберіть Windows. Пошук Win+S, емодзі Win+; і перемикання застосунків трьома пальцями йдуть у комплекті"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "Застосунок <b>Пресети</b> налаштовує комбінації клавіш, жести сенсорної панелі і прокручування так, як звикли ваші руки: як у Windows, на Mac або в GNOME. Кожне обирається окремо. Нічого не змінюється, доки ви не натиснете <b>Зберегти</b>."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "Клавіша калькулятора відкриває калькулятор запускача"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Клавіша Copilot відкриває запускач"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "Клавіша дисплея перемикає режим екрана"
+  },
+  "The Dock": {
+    "The Dock": "Док"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "Клавіша «Провідник» або «Мій комп'ютер» відкриває Файли"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "Система Linux унизу: драйвери й основні програми. Вона оновлюється цілком і зберігає попередню версію."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "Логотип Oni Blue у доку відкриває всі застосунки. Або натисніть {Super}, вашу клавішу Super."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "Клавіша пошуку відкриває запускач"
+  },
+  "The Settings app": {
+    "The Settings app": "Застосунок налаштувань"
+  },
+  "The Super key": {
+    "The Super key": "Клавіша Super"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "Клавіша Super на вашій клавіатурі"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "Клавіша Tools відкриває Налаштування"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "Крамниця застосунків. Застосунки беруться з Flathub і оновлюються самі щодня."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "Крамниця застосунків. Знайдіть застосунок, установіть його, і він оновлюватиметься сам."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "Панель уздовж верху: робочі столи ліворуч, годинник посередині, Wi-Fi, звук і решта праворуч."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "Панель угорі екрана"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "Панель, запускач і налаштування навколо ваших вікон"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Основа — образ лише для читання. Застосунки беріть із Flathub. CLI-інструменти ставте через Homebrew (`brew`) або в контейнер toolbox чи distrobox. Нашарування RPM через `rpm-ostree install` працює, але сповільнює оновлення і лишається крайнім засобом."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "Браузери, обрані вами в інсталяторі. **Helium** — вибір Oni Blue: приватний браузер на Chromium, і розширення Chrome працюють"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "Плашки, що не вміщаються, чекають у <b>Більше</b>."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "Док унизу екрана. Логотип Oni Blue ліворуч у ньому відкриває запускач. Перемикайте застосунки через {Alt+Tab} або {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "Док унизу. Логотип Oni Blue ліворуч у ньому теж відкриває запускач."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "Двигун під капотом"
+  },
+  "The essentials": {
+    "The essentials": "Найголовніше"
+  },
+  "The foundation": {
+    "The foundation": "Фундамент"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "Шестірня відкриває його налаштування: які плашки видно і в якому порядку. Вебпошук вимкнено, доки ви не ввімкнете його там. Він говорить мовою вашого робочого столу."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "Шестірня відкриває налаштування запускача: які плашки видно і в якому порядку. Туди ж веде введення <b>налаштування запускача</b>."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "Головний екран, рядок стану і висувні налаштування на телефоні"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "Клавіші підсвічування клавіатури роблять його яскравішим або тьмянішим"
+  },
+  "The launcher": {
+    "The launcher": "Запускач"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "Власні налаштування запускача, що знаходяться за назвою."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "Запускач. Натисніть {Super} на своєму робочому столі, щоб відкрити справжній. Оберіть застосунок."
+  },
+  "The list of all apps": {
+    "The list of all apps": "Список усіх застосунків"
+  },
+  "The menu bar": {
+    "The menu bar": "Рядок меню"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "Меню застосунків у рядку меню"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "Рядок меню, Dock, Spotlight і Пункт керування разом"
+  },
+  "The mouse works too": {
+    "The mouse works too": "Миша теж працює"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "Нова копія системи береться до роботи. Попередня лишається на диску."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "Наступний сайт, який ви відкриєте, завжди потраплятиме в обраний профіль. Натисніть на посилання."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Частина Windows, яка рухає і прикріплює вікна"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Частина Windows, якої ви не бачите, з вбудованим відновленням системи"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "Частина macOS, яка рухає вікна, плюс Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "Частина macOS, якої ви не бачите, запечатана, щоб застосунки не могли її змінити"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "Частина, яка розставляє ваші вікна"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "Частини, що працюють інакше, ніж у класичному дистрибутиві. Спробуйте кілька команд."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "Вікно вибору питає, який профіль. Натисніть на картку або <kbd>1</kbd>–<kbd>3</kbd>. <kbd>C</kbd> натомість копіює посилання."
+  },
+  "The pieces": {
+    "The pieces": "Частини"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "Рецепт, про який я розповідав:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "Те саме докладно: знайдіть найбільші файли і теки."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "На тій самій вкладці кнопки посуваються ліворуч або праворуч, а <b>Усі вікна</b> налаштовуються разом."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Те саме: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "Сеанс працює під uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "Оболонка — fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "Оболонка, якою ви справді користуєтеся: панель, док, сповіщення, швидкі налаштування і застосунок налаштувань. Змінюйте що завгодно в Налаштуваннях DMS."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "Рядок стану на телефоні"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "Смуга вгорі вікна з його назвою і кнопкою закриття. Зміни застосовуються одразу."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "Система внизу, що оновлюється цілком"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "Система оновлюється у фоні і перемикається під час наступного перезавантаження."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "Система оновлюється вночі і перемикається, коли ви перезавантажуєтеся."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "Панель завдань, меню «Пуск», Центр сповіщень і екран блокування разом"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "Термінал — Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "Термінал для введених команд."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "Три комети в логотипі розповідають історію: версія, що працює <b>зараз</b>, <b>наступна</b>, що чекає, і та, що була <b>до</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "Верхня панель: годинник посередині, Wi-Fi і гучність праворуч"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "Попередня версія завжди зберігається. Оберіть її в меню завантаження (утримуйте Shift під час запуску ПК)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "Колесо переходить від плашки до плашки."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "Уся операційна система: все, що нижче, налаштоване для спільної роботи."
+  },
+  "The whole thing": {
+    "The whole thing": "Усе разом"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Ці гарячі клавіші змінюються. Усі інші залишаються як є."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "Вони збираються щоночі і приходять у фоні. Застосовуються під час перезавантаження, а остання версія лишається в меню завантаження. `rpm-ostree status` показує, що у вас запущено."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "Вони підсвічені. Натисніть одну."
+  },
+  "Think of…": {
+    "Think of…": "Уявіть…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Ця програма завжди має заголовок."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Ця програма ніколи не має заголовка."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Це скине, звідки ви прийшли, ваші відповіді, позначки на панелі і список перших десяти хвилин."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "На цьому робочому столі немає вікна для перенесення. Оберіть стіл, де воно є."
+  },
+  "This guide as text": {
+    "This guide as text": "Цей тур у вигляді тексту"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Цей тур. Його можна знову відкрити із запускача будь-коли."
+  },
+  "This window": {
+    "This window": "Це вікно"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Три пальці вліво або вправо"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Три пальці вбік"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Три пальці вгору або вниз"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Позначте, коли зробите"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Демонстрація плиток. Натисніть T для термінала, E для Файлів, Q щоб закрити, J щоб перевернути поділ, F для повного екрана, Shift+F для плаваючого вікна, стрілки для прикріплення і розгортання."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Плиткові вікна"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Заголовки вікон"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Демонстрація заголовків вікон. Натисніть Shift+T, щоб відкрити вкладку «Заголовки вікон», Escape, щоб закрити її."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Заголовки вікон лише там, де вони <em>потрібні</em>"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Заголовки вікон: «Авто», «Показати» або «Приховати» для кожного застосунку"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "Щоб вийти з повноекранного режиму, натисніть тут або F11"
+  },
+  "Touchpad": {
+    "Touchpad": "Сенсорна панель"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Жести сенсорної панелі"
+  },
+  "Traditional": {
+    "Traditional": "Традиційне"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Спробувати ноутбук без підтримки"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Спробуйте: вікна <em>ділять</em> екран"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Спробуйте це на справжньому робочому столі. Позначайте по ходу. Тур це запам'ятає."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Спробуйте: вогонь, місяць, серце"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "Увімкніть <b>Використовувати ⌘ у застосунках, як на Mac</b>, і ⌘C та ⌘V копіюватимуть і вставлятимуть. На клавіатурі ПК <b>Поставити ⌘ поруч із пробілом</b> міняє клавіші місцями."
+  },
+  "Two title bars": {
+    "Two title bars": "Два заголовки"
+  },
+  "Two-finger click": {
+    "Two-finger click": "Клік двома пальцями"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Введіть <b>=</b> для обчислень і перетворення одиниць. {Super+R} виконує команду, {Super+.} знаходить емодзі."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Введіть <b>пресети</b> в запускачі. Екран інсталятора <b>Ваш стиль</b> уже налаштував це один раз; змінюйте тут будь-коли."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Введіть = у запускачі або натисніть клавішу калькулятора"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Вставити емодзі"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Друкуйте в полі або натисніть на плашку."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "В основі всього — Fedora Silverblue. Вона <b>базується на образі</b> (її ще називають атомарною або незмінною): система — один запечатаний блок, який застосунки не можуть змінити, а кожне оновлення — цілком нова копія."
+  },
+  "Undo": {
+    "Undo": "Скасувати"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Скасувати (у застосунках)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Скасовано: %1 знову як було."
+  },
+  "Unplug": {
+    "Unplug": "Відключити зарядку"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Незбережені зміни"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "До 10 робочих столів: браузер на одному, чат на іншому, гра на третьому. Тягніть по робочому столу вбік, як під час свайпу трьома пальцями."
+  },
+  "Update ready": {
+    "Update ready": "Оновлення готове"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Оновлення і відкат"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "Оновлення — це цілі образи"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "Оновлення приходять цілком, а попередня версія завжди зберігається."
+  },
+  "Updates come at night": {
+    "Updates come at night": "Оновлення приходять уночі"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "Звикли до GNOME?"
+  },
+  "Utilities": {
+    "Utilities": "Утиліти"
+  },
+  "Version %1": {
+    "Version %1": "Версія %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "Версія %1 не запустилася нормально…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "Версія %1, завантажується"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "Версія %1, попередня"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "Версія %1, готова"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "Відео відтворюється в %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Пройдіть через <em>оновлення</em>"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Шпалери"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Вибір шпалер"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Налаштування шпалер"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Шпалери"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Хочете інший застосунок? Оберіть його в <b>Налаштуваннях DMS → Типові програми</b> або клацніть файл правою кнопкою → <b>Відкрити за допомогою</b> → <b>Завжди використовувати</b>. Ваш вибір важливіший за наш."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Зробити вікно плаваючим?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "Ми порівнюватимемо все з тим, що ви вже знаєте."
+  },
+  "Weather": {
+    "Weather": "Погода"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "Вебпрограма · Helium, Особисте"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "Вебпрограма · Helium, Робота"
+  },
+  "Web apps": {
+    "Web apps": "Вебпрограми"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "Вебпрограми і застосунки Android"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Вебпрограми показують свій браузер і профіль, наприклад «Gmail · Робота». Коли застосунки Android налаштовано, вони отримують свою плашку і маленький значок."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Вебпрограми, встановлені з браузера, показують, у якому браузері і профілі вони відкриваються, наприклад «Gmail · Робота»."
+  },
+  "Web browser": {
+    "Web browser": "Вебпереглядач"
+  },
+  "Welcome": {
+    "Welcome": "Ласкаво просимо"
+  },
+  "Welcome back.": {
+    "Welcome back.": "З поверненням."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Ласкаво просимо до Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "На чому побудовано DMS (чіпати його не потрібно)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Що таке Oni Blue"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Що ви хочете <em>встановити?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Чим ділиться цей комп'ютер?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "А якщо вона не запуститься?"
+  },
+  "What it is": {
+    "What it is": "Що це"
+  },
+  "What opens files": {
+    "What opens files": "Чим відкриваються файли"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "Чим відкриваються ваші <em>файли</em>"
+  },
+  "What you know": {
+    "What you know": "Що ви знаєте"
+  },
+  "What you want": {
+    "What you want": "Що ви хочете"
+  },
+  "What's happening": {
+    "What's happening": "Що відбувається"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "Коли щось <em>не так</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "Коли щось не так"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Куди все <em>поділося?</em>"
+  },
+  "Where it is": {
+    "Where it is": "Де це"
+  },
+  "Where it lives": {
+    "Where it lives": "Де живе"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "Звідки береться більшість застосунків"
+  },
+  "Where things are": {
+    "Where things are": "Де що знаходиться"
+  },
+  "Where you come from": {
+    "Where you come from": "Звідки ви"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Які плашки видно і в якому порядку"
+  },
+  "Which keys?": {
+    "Which keys?": "Які клавіші?"
+  },
+  "Which side": {
+    "Which side": "Який бік"
+  },
+  "Window transparency": {
+    "Window transparency": "Прозорість вікон"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows загалом"
+  },
+  "Windows key": {
+    "Windows key": "Клавіша Windows"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Вікна спочатку трохи прозорі. Кнопка <b>Прозорість вікон</b> на верхній панелі робить їх непрозорими; сонце і місяць поруч перемикають світлу і темну тему."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: маленький вогник, що каже «вже роблю»"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "З одним вікном нікуди рухатися. Відкрийте ще одне, потім тягніть знову."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "Зі starship, zoxide (`cd` переходить у теки, які ви часто відкриваєте), eza і bat. `micro` — типовий редактор. bash нікуди не подівся."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "Великим і трьома пальцями: усі застосунки або порожній робочий стіл"
+  },
+  "Work": {
+    "Work": "Робота"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "Робота, особисте, навчання. Більшість із нас має кілька профілів браузера, і посилання потрапляють у той, що був відкритий останнім. Oni Blue спершу питає. Натисніть на посилання в чаті."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Записує інсталятор (файл .iso) на USB-флешку."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Так, зрозуміло"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Перемкнутися можна будь-коли кнопкою %1 угорі або <kbd>F11</kbd>."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "Назви не потрібні, щоб користуватися системою. Вони допомагають, коли ви шукаєте допомогу."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Ці назви не потрібні, щоб користуватися Oni Blue. Вони допомагають, коли ви шукаєте допомогу або хтось каже: «це з Hyprland». Наведіть на деталь."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "У вас десять робочих столів: {Super+1}–{Super+0} або свайп трьома пальцями."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "Ви знаєте dnf і термінал"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Це ніколи не обов'язково: усе працює і мишею. Натисніть {Super}, і підсвітяться всі клавіші, що з нею щось роблять. Натисніть підсвічену клавішу."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "Ви <em>готові</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "У вас <b>версія %1</b>. Версія %2 лишається в меню завантаження про всяк випадок. Ваші файли нікуди не поділися."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "Ви на робочому столі <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Ви на робочому столі <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "У вас запущена <b>версія %1</b>. Ваші файли лежать у відкритому центрі, окремо від системи. Натисніть крок 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "У вас запущена <b>версія 2</b>. Ваші файли лежать посередині, окремо від системи. Натисніть крок 1."
+  },
+  "Your call": {
+    "Your call": "Вирішувати вам"
+  },
+  "Your files": {
+    "Your files": "Ваші файли"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "Ваші файли і теки. Диски і USB-флешки теж з'являються тут."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "Ваші файли лежать окремо: оновлення і відкати їх ніколи не чіпають."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "Ваші файли<small>Окремо. Ніколи не зачіпаються.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "Ваші перші <em>десять хвилин</em>"
+  },
+  "Your map": {
+    "Your map": "Ваша карта"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "Ваші клавіші лишаються"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` містить `ID=oni-blue` і `ID_LIKE=\"fedora\"`, як у Bluefin. Скрипти встановлення з підтримкою Fedora читають `ID_LIKE`. Скрипт, що перевіряє лише `ID=fedora`, може сказати \"unsupported\", тоді беріть його інструкції для Fedora або toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar та інші), `xz` і `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, а не старий формат `.conf`. Файлами в `~/.config/hypr/dms/` володіє DMS: комбінації клавіш, кольори, монітори і правила вікон. Змінюйте їх у Налаштуваннях DMS, а не вручну, інакше DMS їх перезапише. Свої правки кладіть у `binds-user.lua` і власні файли."
+  },
+  "a web link": {
+    "a web link": "вебпосилання"
+  },
+  "blue heart": {
+    "blue heart": "синє серце"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, контейнери"
+  },
+  "comet": {
+    "comet": "комета"
+  },
+  "current": {
+    "current": "поточна"
+  },
+  "desktops demo": {
+    "desktops demo": "демонстрація робочих столів"
+  },
+  "everyday things": {
+    "everyday things": "повсякденне"
+  },
+  "fire": {
+    "fire": "вогонь"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · демо-термінал, який пояснює, але нічого не виконує"
+  },
+  "getting apps": {
+    "getting apps": "де взяти застосунки"
+  },
+  "heart": {
+    "heart": "серце"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock або swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS або Android на телефоні"
+  },
+  "launcher settings": {
+    "launcher settings": "налаштування запускача"
+  },
+  "limit": {
+    "limit": "ліміт"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS загалом"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako або swaync"
+  },
+  "moon": {
+    "moon": "місяць"
+  },
+  "nothing waiting": {
+    "nothing waiting": "нічого не чекає"
+  },
+  "nothing yet": {
+    "nothing yet": "поки нічого"
+  },
+  "overnight": {
+    "overnight": "вночі"
+  },
+  "private": {
+    "private": "приватно"
+  },
+  "rocket": {
+    "rocket": "ракета"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi або fuzzel"
+  },
+  "slide": {
+    "slide": "слайд"
+  },
+  "sparkles": {
+    "sparkles": "блискітки"
+  },
+  "star": {
+    "star": "зірка"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww або hyprpaper, з кольорами matugen"
+  },
+  "the Windows key": {
+    "the Windows key": "клавіша Windows"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "клавіша Windows або ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "клавіша ⌘ Command"
+  },
+  "thumbs up": {
+    "thumbs up": "палець угору"
+  },
+  "tiling demo": {
+    "tiling demo": "демонстрація плиток"
+  },
+  "title bars": {
+    "title bars": "заголовки вікон"
+  },
+  "title bars demo": {
+    "title bars demo": "демонстрація заголовків вікон"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "оновлення і Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "махає рукою"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} перенесло <b>%2</b> з робочого столу %3 на робочий стіл %4, і ви перейшли разом із ним."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} переїхало на <b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. З клавішами Mac із застосунку «Пресети»: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} — для системи: відкривати застосунки, рухати вікна і перемикати робочі столи. Хочете ⌘C і ⌘V? Увімкніть **Використовувати ⌘ у застосунках, як на Mac** у застосунку «Пресети»."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. У терміналі використовуйте {Ctrl+Shift+C} і {Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, як Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} будь-коли показує всі комбінації."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1}–{Super+0} переходять на робочі столи 1–10. {Super+Ctrl+Left} і {Super+Ctrl+Right} гортають зайняті."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} відкриває швидкі налаштування: Wi-Fi, Bluetooth, звук, яскравість."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} відкриває профіль без посилання."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Кожне посилання, яке ви клацаєте, питає, який браузер і профіль використати. Шестірня (або S) відкриває налаштування"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Натисніть ще раз, щоб повернути вікна"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} відкриває Налаштування DMS, де можна змінити майже все, що тут є."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Швидкі налаштування: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} перевертає поділ. {Super+Left} {Super+Right} прикріплюють вікно до краю."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">або</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} блокує екран."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} показує сповіщення."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} перемикає на наступний профіль дисплея"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (термінали спершу питають)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1}–{Super+Shift+0} переносять поточне вікно на цей робочий стіл, і ви переходите разом із ним."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} робить вікно плаваючим і повертає його назад."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} або {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. З клавішами Mac із застосунку «Пресети»: ⌘⇧3, ⌘⇧4 і ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T} або <b>заголовки вікон</b> у запускачі"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space} або коротке натискання {Super}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Огляд.</b> Натисніть на робочий стіл, щоб перейти туди."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} показує всі вікна і робочі столи одразу. {Super+Ctrl+D} відкриває новий порожній робочий стіл."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}, а також {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab} або свайп угору трьома пальцями"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} відкриває його."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} відкриває вибір шпалер. Щоб додати свої зображення, відкрийте застосунок **Шпалери**."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + перетягування"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + перетягування правою кнопкою"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

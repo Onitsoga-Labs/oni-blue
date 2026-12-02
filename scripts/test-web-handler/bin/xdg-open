@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fake xdg-open: records the address instead of opening it
+echo "$1" > "$FAKE_LOG.open"

@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# CLI 도구를 시스템과 떨어진 컨테이너에 두는 또 다른 방법입니다."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# 업데이트, 디스크, 공간, 서비스를 점검합니다."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# 데스크톱 앱: Bazaar (Flathub). CLI 도구: brew, 또는"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# 공간을 안전하게 확보합니다."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: 명령줄 도구를 위한 곳입니다. 재시작이 필요 없습니다."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# ID=fedora만 확인하는 스크립트는 \"unsupported\"라고 할 수 있습니다. Fedora용 안내나 toolbox를 사용하세요."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# 로그아웃합니다."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# 이 릴리스에 맞는 Fedora 컨테이너를 만듭니다."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# 설치되어 있지 않습니다. 터미널은 Ghostty입니다. Super+T로 엽니다."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# 기본 시스템에는 없습니다. 읽기 전용 이미지이기 때문입니다."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# 직접 고른 것 말고는 아무것도 공유되지 않습니다."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Oni Blue의 도우미 명령입니다. ujust check-health를 실행해 보세요."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Fedora를 지원하는 스크립트는 ID_LIKE를 읽습니다. 하지만"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# 실행 중인 시스템 버전, 부팅 메뉴에 남겨 둔 이전 버전,"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# 이 컴퓨터가 공유하는 것과 각각을 바꾸는 방법을 보여 줍니다."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# 앱을 systemd 유닛으로 시작합니다. 단축키에는 이 형식을 사용하세요."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# toolbox 컨테이너 안에서 하는 단계입니다."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# 여전히 있습니다. 터미널은 fish로 시작하고, 로그인 셸은 bash 그대로입니다."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# 기본 편집기입니다."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# 기본 터미널입니다. Super+T로 엽니다."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# 시스템 파일은 읽기 전용이라 sudo 습관은 대부분 해당되지 않습니다."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# 이 데모는 몇 가지 명령을 압니다. help를 입력하면 목록이 나옵니다."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# 해 보세요: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# 다른 배포판에서 쓰던 명령을 입력해 보세요. help를 입력하면 아이디어가 나옵니다."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# 이 데모가 아는 명령은 help로 볼 수 있습니다."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# 여기서는 cat을 실행하면 bat이 실행됩니다."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# 그리고 다음 재시작을 기다리는 업데이트를 보여 줍니다."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# 여기서는 ls, ll, lt를 실행하면 eza가 실행됩니다."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install은 이미지 위에 RPM을 얹습니다. 작동은 하지만"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# 업데이트가 느려지므로 최후의 수단입니다. 업데이트는 알아서 옵니다."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create 후 toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# dnf를 평소처럼 쓸 수 있는 toolbox."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd로 자주 쓰는 폴더로 바로 이동합니다."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 및 %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "이제 %1에 제목 표시줄이 있습니다. 바로 바뀌었습니다."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "이제 %1에 제목 표시줄이 없습니다. Super+Q로 닫거나, Super를 누른 채 끌어서 옮기세요."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "이제 키 %1개가 동작합니다"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "이제 %1에는 제목 표시줄이 두 개 있습니다. 앱 자체의 것과 우리 것입니다. 그래서 자동은 이 앱을 건드리지 않습니다."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 / %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1에서 열기"
+  },
+  "%1 results": {
+    "%1 results": "결과 %1개"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "%1 배경화면"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 / %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · 빠른 확인"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, 나중에 다시 보기"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, 익숙함"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: 자동으로 되돌림"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: 제목 표시줄 숨김"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: 제목 표시줄 표시"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**파일**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**시스템 모니터** (DMS 내장), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": ".exe 프로그램은 바로 실행되지 않습니다"
+  },
+  "0 of 0": {
+    "0 of 0": "0 / 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "이제 키 1개가 동작합니다"
+  },
+  "1 result": {
+    "1 result": "결과 1개"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 열기 · Shift+숫자 비공개 · R 기억 · C 복사 · S 설정 · Esc 취소"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>창 %1개:</b> 새 창이 보고 있던 창을 나눴습니다. 아무것도 뒤에 숨지 않습니다."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "<b>%1</b> 칩."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>모든 창</b>은 모든 창을 한 번에 설정합니다: 자동, <b>모두 켜기</b>, <b>끄기</b>. 하나씩 설정한 앱은 그 선택을 유지합니다. 먼저 앱 하나로 해 보세요."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "%1%까지 <b>충전 중</b>…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>DMS 설정 → 배터리</b>의 <b>배터리 보호</b> 카드에 있습니다. 적용할 때 비밀번호를 한 번 묻고, 그다음 “충전 한도 적용됨”이 표시됩니다."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>플로팅.</b> 제목 표시줄을 끌어서 옮기세요. {Super+Shift+F}를 다시 누르면 타일로 돌아갑니다."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>무료이고, 당신의 것입니다.</b> 만들 계정도, 광고도 없습니다. 직접 고르지 않으면 아무 데도 아무것도 보내지 않습니다."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>100%에서 완충.</b> 이 노트북에는 한도가 없습니다."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>전체 화면:</b> 표시줄도 비켜섭니다. {Super+F}를 다시 누르면 돌아옵니다."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>%1%에서 유지 중.</b> 전원이 연결되어 있지만 충전하지 않습니다. 배터리가 쉬고 있습니다."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>정체는</b> rpm-ostree: 읽기 전용 이미지를 통째로 업데이트합니다. 호스트에서는 <code>dnf install</code>을 쓰지 않습니다. 앱은 Flathub에서, CLI 도구는 Homebrew나 toolbox에서 받습니다."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>비유하자면</b> Windows 업데이트와 시스템 복원이 처음부터 자동으로 들어 있는 셈입니다. 컴퓨터를 마음대로 다시 시작하지 않습니다."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>비유하자면</b> 휴대폰 업데이트: 시스템 전체가 한 번에 바뀌고, 혹시 모르니 이전 것도 보관됩니다."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>비유하자면</b> macOS의 봉인된 시스템 볼륨: 앱이 바꿀 수 없습니다. 그리고 이전 버전은 언제나 재시작 한 번이면 돌아갈 수 있습니다."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>최대화.</b> 표시줄은 그대로입니다. {Super+Down}으로 원래대로 돌립니다."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>충전하지 않음.</b> %1% 한도보다 높아서 %2%로 유지됩니다. 배터리로 쓸 때만 줄어듭니다."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>기억함:</b> %1이(가) 묻지 않고 바로 %2에서 열렸습니다."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>되돌리기는 시스템만 해당되고, 파일은 절대 건드리지 않습니다.</b> 업데이트와 되돌리기는 홈 폴더를 건드리지 않습니다. 어느 컴퓨터에서나 그렇듯 파일은 백업해 두세요."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>하는 일은</b> KWin이나 Mutter와 같지만, i3나 sway처럼 타일 방식이고 부드러운 애니메이션이 있습니다. 데스크톱(작업 공간)도 관리합니다."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>하는 일은</b> Windows에서 창을 옮기고, 맞추고, 쌓는 부분과 같습니다. 스냅 레이아웃을 매번 알아서 해 주는 셈입니다."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>하는 일은</b> macOS에서 창을 옮기는 부분에 Spaces와 Mission Control을 더한 것입니다. Split View를 매번 알아서 해 주는 셈입니다."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>나중을 위해 저장했습니다.</b> 표시줄에 표시되어 언제든 돌아올 수 있습니다."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>비유하자면</b> 태블릿의 화면 분할을 앱을 열 때마다 알아서 해 주는 셈입니다."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>체크했습니다.</b> 위쪽 표시줄에 나타납니다."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>창 두 개:</b> 화면이 둘로 나뉩니다."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>업데이트 준비 완료.</b> 다음에 다시 시작할 때 설치됩니다. 현재 버전은 부팅 메뉴에 남습니다."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>누르고 있음"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>누르고 있는 키와 함께 동작함"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>쉬움"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>가벼움"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>안전함"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>안정적"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd>로 %1을(를) 복사했습니다. 아무것도 열지 않았습니다."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: 이 사이트는 고른 프로필을 기억합니다."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> 또는 위쪽 표시줄로 이동"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> 이동 <kbd>Enter</kbd> 열기"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>아래</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>밤에 다운로드</small>다음"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>혹시 몰라 보관</small>이전"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>가운데</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>봉인됨, 읽기 전용</small>현재"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>위</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>새 <em>데스크톱</em>에 오신 것을 환영합니다"
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "<em>몇 년</em> 더 오래가는 배터리"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "자체 패키지 관리자가 있는 컨테이너: `toolbox create` 후 `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "데스크톱 단축키입니다. DMS 설정 → 단축키에서 바꿀 수 있습니다."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "배포판입니다: Hyprland와 DMS를 얹은 Fedora Silverblue를 미리 설정해 두었습니다"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "좋은 시작입니다. 필요할 때마다 Super+/로 목록을 볼 수 있습니다."
+  },
+  "A fresh start": {
+    "A fresh start": "새 출발"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "하나로 된 셸: 표시줄, 런처, 알림, 설정. Quickshell용으로 만들어졌습니다"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "스스로 <em>설명하는</em> 키보드"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "가벼운 데스크톱이라 컴퓨터의 힘을 앱에 남겨 둡니다."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "최대화한 창은 그대로 있습니다. <b>+</b>를 다시 클릭하거나 {Super+Down}을 누르면 타일로 돌아갑니다."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "7-Zip의 현대적인 모습: 7z, zip, tar를 만들고 열며, rar, gz, bz2, xz를 엽니다."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "15분마다 새 배경화면"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "비밀번호 관리자입니다. 비밀번호는 이 컴퓨터의 잠긴 파일 하나에 보관됩니다."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "디스크를 무엇이 채우고 있는지 그림으로 보여 줍니다."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "빠른 설정 패널"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "두 번째 창은 화면을 둘로 나눕니다. 세 번째 창은 한쪽을 다시 나눕니다."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "한 화면씩 보는 짧은 둘러보기입니다. 여기 있는 그림은 모두 장난감입니다: 클릭하고, 끌고, 키를 눌러 보세요. 여기서 무엇을 해도 컴퓨터는 바뀌지 않습니다."
+  },
+  "A slow app": {
+    "A slow app": "느린 앱"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "런처에서 바로 계산."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "sway 같은, 애니메이션이 있는 타일 방식 Wayland 컴포지터"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "창 주변의 것(표시줄, 메뉴, 팝업)을 만드는 툴킷입니다. DMS가 이것으로 만들어졌습니다. 데스크톱에서는 그냥 돌아갈 뿐, 직접 열 일은 없습니다."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "알림 센터 / 빠른 설정"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "활성 상태 보기"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "키를 추가하거나 빼세요."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "<b>배경화면</b> 앱에서 직접 추가하세요: 다크, 라이트 또는 둘 다."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "나만의 배경화면을 추가하고 다크, 라이트, 둘 다로 나눌 수 있습니다."
+  },
+  "Again": {
+    "Again": "다시"
+  },
+  "All": {
+    "All": "모두"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "모두 끝났습니다. Oni Blue를 즐기세요."
+  },
+  "All shortcuts": {
+    "All shortcuts": "모든 단축키"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "데스크톱 열 개 모두에 무언가가 있습니다."
+  },
+  "All windows": {
+    "All windows": "모든 창"
+  },
+  "Already here": {
+    "Already here": "이미 있음"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "이미 <em>컴퓨터</em>에 있습니다"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "앱이 이상하게 동작함"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "앱 단축키입니다: 앱 안에서 동작합니다."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "AppImage로만 제공되는 앱"
+  },
+  "An update arrives": {
+    "An update arrives": "업데이트가 도착함"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "그럼 <em>Quickshell</em>은?"
+  },
+  "Android Settings": {
+    "Android Settings": "Android 설정"
+  },
+  "Android apps": {
+    "Android apps": "Android 앱"
+  },
+  "Another Linux": {
+    "Another Linux": "다른 Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "하나씩 답하기"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "적용"
+  },
+  "Apps": {
+    "Apps": "앱"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "앱은 파일, 카메라, 마이크를 쓰기 전에 먼저 묻습니다."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "앱은 systemd 유닛으로 시작합니다. 단축키에서는 `uwsm app -- <app>`으로 앱을 시작하세요. 로그아웃은 `uwsm stop`입니다."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "앱은 쓰는 동안 업데이트됩니다. 전체 재시작은 필요 없고, 그 앱만 다시 시작하면 됩니다."
+  },
+  "Archive tools": {
+    "Archive tools": "압축 도구"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "압축 파일은 %1에서 열립니다."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft 런처"
+  },
+  "Ask for help": {
+    "Ask for help": "도움 요청"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "매번 먼저 묻습니다"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "오로라 봉우리"
+  },
+  "Auto": {
+    "Auto": "자동"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "앱마다 자동, 표시, 숨기기와 원하는 버튼을 고르세요. 제목 표시줄 슬라이드를 보세요."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "자동: Oni Blue가 이 앱에 제목 표시줄을 달아 줍니다."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "자동: 앱이 직접 그리지 않을 때만 제목 표시줄을 답니다."
+  },
+  "Automatic": {
+    "Automatic": "자동"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "자동 타일 배치, 그리고 {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "자동. 컴퓨터를 마음대로 다시 시작하지 않습니다"
+  },
+  "Back": {
+    "Back": "뒤로"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "타일로 돌아왔습니다."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "<b>버전 %1</b>(으)로 그대로 돌아왔습니다. 파일은 전혀 건드리지 않았습니다."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "지원되는 노트북으로 돌아가기"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "데스크톱 %1(으)로 돌아왔습니다."
+  },
+  "Back to the start": {
+    "Back to the start": "처음으로"
+  },
+  "Bar": {
+    "Bar": "표시줄"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "표시줄이 있든 없든 이것은 항상 동작합니다"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "배터리는 100%일 때 가장 빨리 닳습니다. <b>충전 한도</b>는 예를 들어 80%에서 충전을 일찍 멈춥니다. 한도를 끌어 놓고 적용을 누른 뒤 전원을 연결하세요."
+  },
+  "Battery": {
+    "Battery": "배터리"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "배터리 %1퍼센트"
+  },
+  "Battery backup": {
+    "Battery backup": "배터리 백업"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar는 앱 스토어입니다. 여기서 받은 앱은 알아서 업데이트됩니다."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Bazaar 다락방"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "이전<small id=\"vbefore\">버전 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "최고: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "차단했습니다. 시스템 파일은 읽기 전용이라 앱이 망가뜨릴 수 없습니다."
+  },
+  "Boot menu": {
+    "Boot menu": "부팅 메뉴"
+  },
+  "Browser": {
+    "Browser": "브라우저"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "브라우저 프로필"
+  },
+  "Browser picker": {
+    "Browser picker": "브라우저 선택기"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "브라우저 프로필 선택기"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "브라우저, 채팅, 오피스, 게임, 창작 앱"
+  },
+  "Built in": {
+    "Built in": "내장"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "시원하게 타오르고, 절대 꺼지지 않습니다."
+  },
+  "Calculator": {
+    "Calculator": "계산기"
+  },
+  "Camera": {
+    "Camera": "카메라"
+  },
+  "Cancel": {
+    "Cancel": "취소"
+  },
+  "Cancelled.": {
+    "Cancelled.": "취소했습니다."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "취소했습니다. 아무것도 열지 않았습니다."
+  },
+  "Carry a window": {
+    "Carry a window": "창 데려가기"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "데려가기가 꺼져 있습니다. 아래 숫자는 이동만 합니다."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "데려가기가 켜져 있습니다: 아래에서 데스크톱 번호를 고르면 지금 창도 함께 그곳으로 갑니다."
+  },
+  "Carry the window": {
+    "Carry the window": "창 데려가기"
+  },
+  "Categories": {
+    "Categories": "카테고리"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "위쪽 버튼으로 언제든 바꿀 수 있습니다. 설치 프로그램의 <b>나의 스타일</b> 화면에서도 물어봤습니다. 키, 제스처, 스크롤은 나중에 <b>Presets</b> 앱에서 바꿀 수 있습니다."
+  },
+  "Change the gestures": {
+    "Change the gestures": "제스처 바꾸기"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "배경화면 바꾸기"
+  },
+  "Changed": {
+    "Changed": "바뀜"
+  },
+  "Chapters": {
+    "Chapters": "챕터"
+  },
+  "Charge limit": {
+    "Charge limit": "충전 한도"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "충전 한도 적용됨"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "이 하드웨어는 충전 한도를 지원하지 않습니다."
+  },
+  "Chat": {
+    "Chat": "채팅"
+  },
+  "Check": {
+    "Check": "확인"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "칩으로 좁히기"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "검색 상자 아래의 칩이 앱을 분류합니다. 나머지는 <b>더 보기 ▾</b> 안에 있습니다. 칩 위에서 스크롤하거나 {Ctrl+Tab}을 누르세요. {Ctrl+1}~{Ctrl+9}로 바로 갈 수 있습니다."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "브라우저 프로필 고르기"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "시작할 버전 고르기"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "부팅 메뉴에서 이전 버전 고르기"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "터치패드 스와이프와 핀치가 할 일을 고르세요. 처음에는 Mac 트랙패드와 같습니다."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "제목 표시줄을 달 앱 고르기"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "브라우저 프로필 고르기"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "배경화면 고르기"
+  },
+  "Class group": {
+    "Class group": "반 단체방"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "체크 지우기"
+  },
+  "Click Super": {
+    "Click Super": "Super 클릭"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Super를 다시 클릭하면 놓습니다. Super만 톡 누르면 런처가 열립니다."
+  },
+  "Click a file": {
+    "Click a file": "파일 클릭"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "파일을 클릭하면 어떤 앱이 여는지 볼 수 있습니다."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "누르고 있는 키를 다시 클릭하면 놓습니다."
+  },
+  "Click a link": {
+    "Click a link": "링크 클릭"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "채팅에서 링크를 클릭하세요."
+  },
+  "Click a window": {
+    "Click a window": "창 클릭"
+  },
+  "Click a window first.": {
+    "Click a window first.": "먼저 창을 클릭하세요."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "데스크톱의 아무 창이나 클릭하세요. 실제 데스크톱에서는 Esc로 취소합니다."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "이것이나 아무 키나 클릭하세요. 불이 들어온 키는 무언가를 합니다."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "키를 클릭하세요: 누르고 있을 키 먼저, 그다음 그 키. Super를 톡 누르는 것은 Super 두 번입니다."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "로고를 클릭하거나 버튼의 <b>Super</b>를 톡 눌러 런처를 여세요. 또는 데스크톱을 선택한 상태에서 <kbd>T</kbd>를 누르세요."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "로고를 클릭해 앱 열기"
+  },
+  "Clipboard": {
+    "Clipboard": "클립보드"
+  },
+  "Clipboard history": {
+    "Clipboard history": "클립보드 기록"
+  },
+  "Close": {
+    "Close": "닫기"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "닫기 (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "창 닫기"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "닫았다가 다시 열기"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "{Super+Q}로 닫은 다음 런처에서 다시 여세요. 앱은 시스템과 따로 업데이트되므로 보통 이것으로 충분합니다."
+  },
+  "Close search": {
+    "Close search": "검색 닫기"
+  },
+  "Close the guide": {
+    "Close the guide": "안내서 닫기"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "창 닫기 (터미널은 먼저 묻습니다)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "닫았습니다. 다른 창들이 늘어나 빈 공간을 채웁니다."
+  },
+  "Coastal tram": {
+    "Coastal tram": "해안 전차"
+  },
+  "Color picker": {
+    "Color picker": "색상 선택기"
+  },
+  "Colors": {
+    "Colors": "색상"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "색상은 배경화면에서 옵니다. Wisp 같은 플러그인이 소소한 것을 더합니다."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "색상이 <em>배경화면</em>을 따라갑니다"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "이 배경화면에서 고른 색상:"
+  },
+  "Come back to this": {
+    "Come back to this": "나중에 다시 보기"
+  },
+  "Comfortable": {
+    "Comfortable": "익숙함"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "이제 <em>%1</em>에 익숙해졌나요?"
+  },
+  "Coming from": {
+    "Coming from": "이전 환경"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Windows에서 옴. 클릭해서 바꾸기"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Mac에서 옴. 클릭해서 바꾸기"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Mac에서 오셨나요?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "다른 Linux에서 옴. 클릭해서 바꾸기"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "Command 키"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "명령줄 및 개발자 도구"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "명령줄 도구: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "제어 센터"
+  },
+  "Control center": {
+    "Control center": "제어 센터"
+  },
+  "Copied": {
+    "Copied": "복사됨"
+  },
+  "Copy": {
+    "Copy": "복사"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "복사 (앱 안에서, Windows와 같음)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "복사와 붙여넣기는 똑같습니다"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "복사와 붙여넣기는 ⌘가 아니라 Ctrl을 씁니다"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "터미널에서 복사"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "진홍 봉우리"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS(Dux Modular Shell)는 <b>셸</b>입니다: 표시줄, 런처, 독, 알림, 빠른 설정, 잠금 화면, 설정. 하나를 고르세요."
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS 설정"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS 설정 → 배터리"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS 설정 → 플러그인"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS는 데스크톱을 만드는 툴킷인 Quickshell로 만들어졌습니다. 직접 건드릴 일은 없습니다. DMS가 당신이 사는 집이라면, Quickshell은 그 집을 이루는 벽돌입니다."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS는 창 <em>주변</em>의 모든 것입니다"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS는 표시줄, 런처, 독, 빠른 설정, 설정입니다: 창 주변의 모든 것입니다."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS는 표시줄, 메뉴, 버튼, 많은 앱의 색상을 배경화면에서 고릅니다. {Super+W}로 배경화면을 바꾸면 모두 따라 바뀝니다. 하나를 고르세요."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS는 플러그인을 받습니다: 표시줄에 살거나 필요할 때 나타나는 작은 추가 기능입니다. 이것들은 Oni Blue에 함께 들어 있습니다."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, 맨 위"
+  },
+  "Dark": {
+    "Dark": "다크"
+  },
+  "Dark mode": {
+    "Dark mode": "다크 모드"
+  },
+  "Default": {
+    "Default": "기본값"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "노트북에 따라 다름"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "데스크톱 %1, 창 %2개"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "데스크톱 %1, 창 1개"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "데스크톱 %1, 비어 있음"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "데스크톱 <b>%1</b>, 비어 있고 준비됨."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "데스크톱 <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "데스크톱 앱"
+  },
+  "Desktops": {
+    "Desktops": "데스크톱"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "데스크톱 1~10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "데스크톱 데모입니다. 1~0으로 이동, Shift와 숫자로 창을 그곳으로 옮기기, 왼쪽·오른쪽 화살표로 이전·다음 데스크톱, D로 새 데스크톱, O로 개요를 엽니다."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "데스크톱: {Super+1} … {Super+0}, 또는 세 손가락으로 옆으로 스와이프"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "대화 상자는 이미 떠 있습니다."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "대화 상자와 작은 팝업은 <b>알아서 떠 있습니다</b>. 확인을 클릭해 닫으세요."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "디스크 사용량 분석기"
+  },
+  "Disks": {
+    "Disks": "디스크"
+  },
+  "Disks and storage": {
+    "Disks and storage": "디스크 및 저장소"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "디스플레이 모드 (다음 프로필)"
+  },
+  "Dock": {
+    "Dock": "독"
+  },
+  "Docs": {
+    "Docs": "문서"
+  },
+  "Documents": {
+    "Documents": "문서"
+  },
+  "Done": {
+    "Done": "완료"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "<b>버전 %1</b>을(를) 백그라운드에서 다운로드하는 중입니다. 작업하는 동안 아무것도 바뀌지 않습니다."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "제목 표시줄을 다른 창 위로 끌면 자리가 바뀝니다. 창 사이의 틈을 끌면 크기가 바뀝니다."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "제목 표시줄을 끌어 창을 옮기세요. {Super+Shift+F}를 누르면 창이 떠 있게 됩니다."
+  },
+  "Drag to resize": {
+    "Drag to resize": "끌어서 크기 조절"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "어느 창 위에도 놓지 않아서 제자리로 돌아갔습니다. 다른 창 위에 놓으면 그곳으로 옮겨집니다."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: 표시줄, 독, 알림, 빠른 설정, 잠금 화면, 설정. Quickshell로 만들어졌습니다. Oni Blue의 런처처럼 플러그인으로 더 많은 기능을 더합니다."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "각 앱은 메뉴를 자기 창 안에 둡니다"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "새 창은 공간의 절반을 차지합니다. 아무것도 숨지 않습니다."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "다른 곳"
+  },
+  "Emoji": {
+    "Emoji": "이모지"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "이모티콘 및 기호 (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "이모지 패널"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "빈 데스크톱입니다. {Super+T}나 런처로 무언가를 여세요."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter로 답 복사"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "잠금을 해제하려면 비밀번호를 입력하세요"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "가진 모든 앱을 크기와 데이터와 함께 보여 줍니다. 남은 찌꺼기를 지우거나, 이전 버전으로 돌아가거나, 다른 앱 출처를 추가하세요."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "모든 브라우저, 모든 프로필"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "모든 컴퓨터에는 운영체제가 필요합니다: 컴퓨터를 시작하고, 앱을 보여 주고, 모든 것이 돌아가게 하는 프로그램입니다. 휴대폰에는 iOS나 Android가 있습니다. 이 컴퓨터에는 Oni Blue가 있습니다."
+  },
+  "Every feature": {
+    "Every feature": "모든 기능"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "모든 링크가 어디에 <em>어울리는지</em> 묻습니다"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "모든 링크가 어떤 브라우저와 프로필에서 열지 묻습니다."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "모든 링크가 어떤 브라우저와 프로필에서 열지 묻습니다. {Super+B}로 언제든 엽니다."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "모든 링크가 어떤 브라우저와 프로필에서 열지 묻습니다. 아직 브라우저가 없나요? 앱 스토어인 Bazaar에서 받으세요."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "모든 링크가 어떤 브라우저와 프로필에서 열지 묻습니다: %1. 거기서 R을 누르면 그 사이트는 항상 고른 프로필에서 열립니다."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "전부요. 이미 잘 알고 계시네요."
+  },
+  "Every shortcut": {
+    "Every shortcut": "모든 단축키"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "모든 업데이트는 되돌릴 수 있습니다"
+  },
+  "Everyday": {
+    "Everyday": "일상"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "창 주변의 모든 것"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "모든 것이 마우스, 터치패드, 터치스크린으로 동작합니다. 더 빨리 하고 싶을 때 단축키가 있습니다: {Super+/}로 전부 볼 수 있습니다."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "모든 것이 마우스로 동작합니다. 단축키는 덤이지, 시험이 아닙니다."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "전에 쓰던 것은 모두 여기에 자리가 있고, 대부분 키 하나면 됩니다. Presets 앱으로 키를 익숙한 컴퓨터처럼 동작하게 할 수 있습니다."
+  },
+  "Explore": {
+    "Explore": "둘러보기"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "아래쪽의 즐겨찾는 앱"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: 스스로 <em>망가지지 않는</em> 시스템"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "rpm-ostree 기반의 이미지형 Fedora. 앱은 Flatpak, 나머지는 toolbox나 brew"
+  },
+  "File Explorer": {
+    "File Explorer": "파일 탐색기"
+  },
+  "Files": {
+    "Files": "파일"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "단축키 필터"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "필터: 스크린샷, 데스크톱, 잠금…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "처음 10분"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "먼저: 어디에서 <em>오셨나요?</em>"
+  },
+  "Five things": {
+    "Five things": "다섯 가지"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak과 Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "좌우 분할을 상하 분할로 뒤집기"
+  },
+  "Flip and snap": {
+    "Flip and snap": "뒤집기와 맞추기"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "뒤집으려면 좌우나 상하로 놓인 창 두 개가 필요합니다. 하나 더 여세요."
+  },
+  "Flip split": {
+    "Flip split": "분할 뒤집기"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "{Super+J}로 분할 뒤집기"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "분할 방향 뒤집기"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "뒤집었습니다: <b>좌우</b>가 <b>상하</b>가 되었습니다."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "뒤집었습니다: <b>상하</b>가 <b>좌우</b>가 되었습니다."
+  },
+  "Float": {
+    "Float": "띄우기"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "창 띄우기 (다시 누르면 타일로)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "폴더는 %1에서 열립니다."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "AppImage로 제공되는 앱용입니다. 런처에 추가하고 최신 상태로 유지합니다."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "궁금한 분께: QtQuick(QML) 셸 툴킷이고, DMS는 이것으로 작성된 완전한 셸입니다."
+  },
+  "Forget everything": {
+    "Forget everything": "모두 잊기"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "잊었습니다. 모든 링크가 다시 묻습니다."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "드라이브 포맷, 상태 확인"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "드라이브를 포맷하고, 상태를 확인하고, 디스크 이미지를 만듭니다."
+  },
+  "From Windows": {
+    "From Windows": "Windows에서"
+  },
+  "From a Mac": {
+    "From a Mac": "Mac에서"
+  },
+  "From another Linux": {
+    "From another Linux": "다른 Linux에서"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "이제부터 모든 단축키를 이렇게 표시합니다. 예를 들어 터미널은 {Super+T}입니다."
+  },
+  "From the launcher": {
+    "From the launcher": "런처에서"
+  },
+  "Full screen": {
+    "Full screen": "전체 화면"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "전체 화면 (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "전체 화면"
+  },
+  "Gestures": {
+    "Gestures": "제스처"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "**Bazaar**에서 마음에 드는 앱 받기"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "앱 받기 및 관리"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Bazaar에서 앱 받기"
+  },
+  "Getting apps": {
+    "Getting apps": "앱 받기"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "빛나는 동굴"
+  },
+  "Go back one version": {
+    "Go back one version": "한 버전 되돌리기"
+  },
+  "Go over it again now": {
+    "Go over it again now": "지금 다시 보기"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "데스크톱 %1(으)로 이동"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "데스크톱 1~10으로 이동 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "데스크톱 2로 이동"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "다음 데스크톱으로 이동"
+  },
+  "Groups": {
+    "Groups": "그룹"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "<em>이것들</em>을 본 적이 있나요?"
+  },
+  "Heard of it": {
+    "Heard of it": "들어 봤음"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge 등을 알아서 찾습니다. 프로필마다 이름, 색상, 사진이 담긴 카드가 생깁니다."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "각 부분에 대한 당신의 답입니다. 하나를 클릭하면 그곳으로 돌아갑니다. 이 안내서는 런처의 <b>Oni Blue에 오신 것을 환영합니다</b>에서 언제든 다시 열 수 있습니다."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "월요일 계획이야:"
+  },
+  "Hide": {
+    "Hide": "숨기기"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "PC가 켜질 때 Shift를 누르고 있다가 이전 버전을 고르세요. 시작하지 못하면 알아서 되돌아갑니다. 파일은 그대로입니다."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Super를 누른 채 끌면 창이 움직입니다. 세 손가락으로 스와이프하세요. 목록을 좋아하신다면 전체 목록도 있습니다."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew 또는 toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. 또는 toolbox 컨테이너: `toolbox create` 후 `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "숙제 나왔어:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "둘러보기를 어떻게 보고 싶으세요?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland가 창을 <em>배치합니다</em>"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland는 <b>창 관리자</b>입니다: 모든 창을 그리고, 위치를 정하고, 애니메이션을 줍니다. 가장 큰 차이점: 창이 쌓이지 않습니다."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland가 창을 배치합니다: 쌓이는 대신 화면을 나눕니다."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland는 Lua 설정을 씁니다"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, 맨 아래"
+  },
+  "I know it": {
+    "I know it": "알고 있음"
+  },
+  "I use both": {
+    "I use both": "둘 다 씀"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "뭐가 문제인지 모르겠음"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "아직 해결되지 않음"
+  },
+  "If you added it": {
+    "If you added it": "직접 추가했다면"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "<em>다섯 가지</em>만 기억한다면"
+  },
+  "Image Viewer": {
+    "Image Viewer": "이미지 뷰어"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "이미지는 %1에서 열립니다."
+  },
+  "In a window": {
+    "In a window": "창에서"
+  },
+  "In the terminal": {
+    "In the terminal": "터미널에서"
+  },
+  "Internet": {
+    "Internet": "인터넷"
+  },
+  "It changes at once": {
+    "It changes at once": "바로 바뀝니다"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "업데이트, 디스크, 공간, 서비스를 점검합니다. 공간을 안전하게 확보하려면:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "제대로 시작하지 못해서 <b>PC가 알아서 버전 %1(으)로 돌아갔습니다</b>. 파일은 전혀 건드리지 않았습니다."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Windows가 하던 일을 합니다: 컴퓨터를 시작하고, 앱을 보여 주고, 모든 것이 돌아가게 합니다. 무료이고, 당신이 하는 일을 지켜보지 않으며, 누구나 확인할 수 있는 열린 부품으로 만들어졌습니다."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "macOS가 하던 일을 합니다: 컴퓨터를 시작하고, 앱을 보여 주고, 모든 것이 돌아가게 합니다. 무료이고, 당신이 하는 일을 지켜보지 않으며, 누구나 확인할 수 있는 열린 부품으로 만들어졌습니다."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "밤사이 백그라운드에서 다운로드합니다. 작업하는 동안 아무것도 바뀌지 않습니다."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "창 자체를 그리고 움직입니다. 조금 전에 만나 봤습니다."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "창을 그리고, 여는 대로 타일로 배치하고, 애니메이션을 줍니다. 데스크톱도 관리합니다: 최대 열 개, 키 하나면 됩니다."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "AppImage를 설치하고 업데이트합니다."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "다음에 다시 시작할 때 설치됩니다."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Fedora 기반의 Oni Blue라고 스스로를 알립니다"
+  },
+  "It splits as you open": {
+    "It splits as you open": "열 때마다 나뉩니다"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "처음에는 마지막으로 쓴 <b>이 창</b>이 선택되어 있습니다. <b>창 클릭</b>으로 다른 창을 고릅니다."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "처음에는 이 창(%1, 마지막으로 쓴 창)이 선택되어 있습니다. 자동, 표시, 숨기기 중에서 고르세요."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "이제 항상 그곳에서 열립니다."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "저장하는 순간 적용됩니다. 로그아웃할 필요가 없습니다."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "노트북 펌웨어에 충전 임계값이 있으면 동작합니다. 없으면 DMS가 이 하드웨어에서 지원되지 않는다고 알려 줍니다."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "미리 설정된 Linux 시스템입니다: 아래에는 Fedora Silverblue, 위에는 Hyprland와 DMS가 있고, 앱, 드라이버, 업데이트가 이미 함께 동작합니다."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "이미 가장 왼쪽입니다."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "이미 가장 오른쪽입니다."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "비어 있습니다. DMS 설정 → 단축키에서 할 일을 정해 주세요."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "부품으로 이루어져 있습니다: 창은 Hyprland, 그 주변은 DMS, 그 아래는 Fedora Silverblue."
+  },
+  "It's:": {
+    "It's:": "정체는:"
+  },
+  "Jump": {
+    "Jump": "이동"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "부분으로 이동하거나 찾는 것을 입력하세요."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "{Super+2}로 데스크톱 2로 이동하고, {Super+1}로 돌아오기"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "둘러보기만 화면에 띄웁니다. 처음 볼 때 가장 좋습니다."
+  },
+  "Keep going.": {
+    "Keep going.": "계속하세요."
+  },
+  "Keep my progress": {
+    "Keep my progress": "진행 상황 유지"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "주변에 데스크톱을 둔 채로, 해 보면서 따라갑니다."
+  },
+  "Keyboard": {
+    "Keyboard": "키보드"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "키보드 단축키"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "키보드입니다. 키를 클릭하거나, 선택한 뒤 실제 키를 누르세요."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "키, 터치패드, 스크롤을 Windows처럼"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "키, 터치패드, 스크롤을 Mac처럼"
+  },
+  "Language": {
+    "Language": "언어"
+  },
+  "Language: %1": {
+    "Language: %1": "언어: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A는 개요, Launch B는 런처를 엽니다"
+  },
+  "Launcher": {
+    "Launcher": "런처"
+  },
+  "Launcher settings": {
+    "Launcher settings": "런처 설정"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "전체 화면 나가기"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "전체 화면 나가기 (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "앱이 시스템 파일을 바꾸게 하기"
+  },
+  "Let's begin": {
+    "Let's begin": "시작해 봅시다"
+  },
+  "Light": {
+    "Light": "라이트"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "라이트와 다크, 각각 고유한 배경화면"
+  },
+  "Light mode": {
+    "Light mode": "라이트 모드"
+  },
+  "Light or dark": {
+    "Light or dark": "라이트 또는 다크"
+  },
+  "Like…": {
+    "Like…": "예를 들면…"
+  },
+  "Lock": {
+    "Lock": "잠금"
+  },
+  "Lock screen": {
+    "Lock screen": "잠금 화면"
+  },
+  "Lock the screen": {
+    "Lock the screen": "화면 잠그기"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "잠금, 로그아웃, 전원"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "자주 찾는 것을 검색하세요."
+  },
+  "Looking for something?": {
+    "Looking for something?": "무언가를 찾고 있나요?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "이미 많은 것이 있습니다: 파일, PDF 뷰어, 비밀번호 관리자 등."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "<em>네 개</em>의 부품으로 이루어져 있습니다"
+  },
+  "Make a window float": {
+    "Make a window float": "창 띄우기"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "창을 전체 화면으로"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "<em>익숙한</em> 컴퓨터처럼 동작하게 하기"
+  },
+  "Make it yours": {
+    "Make it yours": "나만의 것으로 만들기"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "단축키, 터치패드 제스처, 스크롤을 Windows, Mac, GNOME처럼 동작하게 하세요. 각각 따로 고를 수 있습니다."
+  },
+  "Maximize": {
+    "Maximize": "최대화"
+  },
+  "Maximize a window": {
+    "Maximize a window": "창 최대화"
+  },
+  "Media": {
+    "Media": "미디어"
+  },
+  "Meet %1": {
+    "Meet %1": "%1 소개"
+  },
+  "Meet DMS": {
+    "Meet DMS": "DMS 소개"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Hyprland 소개"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Silverblue 소개"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "<em>Super 키</em> 소개"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "모드"
+  },
+  "More": {
+    "More": "더 보기"
+  },
+  "More help": {
+    "More help": "도움말 더 보기"
+  },
+  "More than apps": {
+    "More than apps": "앱 그 이상"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "Windows 키도 대부분 여기서 동작합니다. 자주 찾는 것을 검색하세요."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "인기 있는 앱은 대부분 Bazaar에 Linux 버전이 있습니다. 다른 많은 앱은 웹 앱으로 동작합니다. Steam은 대부분의 Windows 게임을 알아서 실행합니다."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "대부분의 단축키는 <b>Super</b>라는 키 하나로 시작합니다. 당신의 키보드에서는 스페이스 바 옆의 <b>⌘ Command</b>입니다."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "대부분의 단축키는 <b>Super</b>라는 키 하나로 시작합니다. 당신의 키보드에서는 PC라면 <b>Windows 키</b>, Mac이라면 <b>⌘ Command</b>입니다."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "대부분의 단축키는 <b>Super</b>라는 키 하나로 시작합니다. 당신의 키보드에서는 <b>Windows 로고</b>가 있는 키입니다."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "대부분의 단축키는 <b>Super</b>라는 키 하나로 시작합니다. 당신의 키보드에서는 어느 키일까요?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "마우스 휠"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "마우스, 터치패드, <em>모든</em> 단축키"
+  },
+  "Move": {
+    "Move": "이동"
+  },
+  "Move a window": {
+    "Move a window": "창 이동"
+  },
+  "Move search to the left": {
+    "Move search to the left": "검색을 왼쪽으로 이동"
+  },
+  "Move search to the right": {
+    "Move search to the right": "검색을 오른쪽으로 이동"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "창을 데스크톱 %1(으)로 이동"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "창을 데스크톱 1~10으로 이동 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "왼쪽으로 이동"
+  },
+  "Move to the right": {
+    "Move to the right": "오른쪽으로 이동"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "창을 왼쪽 모니터로 이동"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "창을 오른쪽 모니터로 이동"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "옮겼습니다: %1의 <b>아래</b>쪽을 차지했습니다. 다른 가장자리 근처에 놓으면 다른 쪽을 고를 수 있습니다."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "옮겼습니다: %1의 <b>왼</b>쪽을 차지했습니다. 다른 가장자리 근처에 놓으면 다른 쪽을 고를 수 있습니다."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "옮겼습니다: %1의 <b>오른</b>쪽을 차지했습니다. 다른 가장자리 근처에 놓으면 다른 쪽을 고를 수 있습니다."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "옮겼습니다: %1의 <b>위</b>쪽을 차지했습니다. 다른 가장자리 근처에 놓으면 다른 쪽을 고를 수 있습니다."
+  },
+  "Mum": {
+    "Mum": "엄마"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "음악은 %1에서 재생됩니다."
+  },
+  "Natural": {
+    "Natural": "자연스럽게"
+  },
+  "New desktop": {
+    "New desktop": "새 데스크톱"
+  },
+  "New tab": {
+    "New tab": "새 탭"
+  },
+  "New to all of it": {
+    "New to all of it": "모두 처음"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "모두 처음. 클릭해서 바꾸기"
+  },
+  "New to me": {
+    "New to me": "처음 봄"
+  },
+  "New window": {
+    "New window": "새 창"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "새 창은 맨 위에 쌓입니다. 원하는 창을 찾아 뒤져야 합니다."
+  },
+  "Next": {
+    "Next": "다음"
+  },
+  "Next chip": {
+    "Next chip": "다음 칩"
+  },
+  "Next desktop": {
+    "Next desktop": "다음 데스크톱"
+  },
+  "Next one now": {
+    "Next one now": "지금 다음으로"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "다음 또는 이전 데스크톱"
+  },
+  "Next to the weather": {
+    "Next to the weather": "날씨 옆"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "다음 배경화면 (무작위)"
+  },
+  "Next window": {
+    "Next window": "다음 창"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "다음<small id=\"vnext\">아직 없음</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "잘하셨습니다. 나머지는 쓰다 보면 익숙해집니다."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "시스템에서는 `sudo dnf install`을 쓰지 않습니다"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "그 방향에는 사용 중인 데스크톱이 더 없습니다."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "앱을 다시 열 필요가 없습니다. <b>실행 취소</b>로 되돌릴 수 있습니다."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "틀린 답은 없고, 이것들을 설정할 필요도 없습니다. <b>알고 있음</b>이라고 하면 그 챕터에 체크가 되고 건너뜁니다. 위쪽 표시줄로 여전히 갈 수 있습니다."
+  },
+  "Not answered yet": {
+    "Not answered yet": "아직 답하지 않음"
+  },
+  "Not checked yet": {
+    "Not checked yet": "아직 확인하지 않음"
+  },
+  "Not remembering.": {
+    "Not remembering.": "기억하지 않습니다."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "아직 저장되지 않았습니다. 저장을 누르기 전까지는 아무것도 바뀌지 않습니다."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "이게 아닙니다: 다시 해 보거나 <b>보여 주기</b>를 누르세요."
+  },
+  "Not yet": {
+    "Not yet": "아직"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "아직요, 나중에 다시 올게요"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "메모와 일반 텍스트 파일"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "메모와 일반 텍스트 파일."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "찾지 못했습니다. 다른 단어로 해 보세요."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "찾지 못했습니다. 다른 단어로 해 보세요: “wifi”, “install”, “screenshot”."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "기본으로는 아무것도 없음"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "직접 고른 것 말고는 아무것도 공유되지 않습니다. 무엇을 골랐는지와 각각을 바꾸는 방법을 보려면 다음을 실행하세요:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "일치하는 것이 없습니다."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "일치하는 것이 없습니다. “settings”, “files”, “screenshot”을 해 보세요. 또는 데스크톱에서 {Super+/}를 누르면 모든 단축키가 나옵니다."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "이 조합에는 아직 아무것도 없습니다"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "닫을 것이 없습니다. 먼저 무언가를 여세요."
+  },
+  "Notification Center": {
+    "Notification Center": "알림 센터"
+  },
+  "Notifications": {
+    "Notifications": "알림"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "현재<small id=\"vnow\">버전 2</small>"
+  },
+  "Off": {
+    "Off": "끄기"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "끄기: 표시줄에 실제 잔량이 표시됩니다."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "오피스, 사진, 동영상, 디자인, 3D 앱 중에서 고르세요: WordCraft, PhotoCraft, FilmCraft, CADCraft 등. 추가하거나 제거하기: `ujust artcraft on` 또는 `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "<b>자동</b>에서는 Oni Blue가 스스로 제목 표시줄을 그리지 않는 창에만 얇은 표시줄을 답니다. 잘못 판단하면 그 앱을 직접 설정하세요:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "Oni Blue에서는"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "Oni Blue에서는: 창이 화면을 나눠 씁니다"
+  },
+  "On Windows": {
+    "On Windows": "Windows에서는"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "Windows에서는: 창이 쌓입니다"
+  },
+  "On a Mac": {
+    "On a Mac": "Mac에서는"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "Mac 키보드에서는 ⌘가 Super 키입니다. 자주 찾는 것을 검색하세요."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "Mac에서는: 창이 쌓입니다"
+  },
+  "On a phone": {
+    "On a phone": "휴대폰에서는"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "터치패드에서는 세 손가락으로 옆으로 스와이프하세요. 마우스로는 {Super}를 누른 채 스크롤 휠을 돌리세요."
+  },
+  "On battery.": {
+    "On battery.": "배터리 사용 중."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "배터리 사용 중. 얼마 남지 않았습니다: 전원을 연결하세요."
+  },
+  "On for all": {
+    "On for all": "모두 켜기"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "키만 누르면 그냥 글자가 입력됩니다. 먼저 Super, Ctrl, Alt를 누르고 있으세요."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "대부분의 컴퓨터에서는: 창이 쌓입니다"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "대부분의 데스크톱에서는: 창이 쌓입니다"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "데스크톱에서는 바로 동작합니다. {Super+/}로 지금 단축키를 볼 수 있습니다."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "데스크톱에서 <kbd>S</kbd>(또는 톱니바퀴)를 누르면 선택기 설정이 열립니다: 링크가 언제 물을지, 기본 프로필, 웹 앱 등."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "데스크톱에서는 Enter로 답을 복사합니다."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "데스크톱에서는 Enter로 <b>%1</b>을(를) 엽니다."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "켜기: 한도에서 멈춘 배터리를 100%로 표시합니다."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "무엇이든 <em>찾는</em> 상자 하나"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "DMS 설정 → 플러그인 → 제스처에서 하나씩, 또는 **Presets** 앱에서 스타일 통째로"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "모든 것을 위한 설정 앱 하나"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "창 하나가 화면을 채웁니다."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "창 하나가 화면을 채웁니다. 두 번째 창을 연 다음, 하나를 제목 표시줄로 끌어 보세요."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (버전 2, 이전)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (버전 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue에는 이것들이 함께 들어 있어 오프라인에서도 바로 쓸 수 있습니다. <span class=\"src fh\">Flathub</span> 표시가 있는 것은 온라인이 되면 알아서 업데이트됩니다. 제거한 것은 제거된 채로 남습니다."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue는 운영체제입니다: Windows처럼 컴퓨터를 돌립니다."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue는 운영체제입니다: 휴대폰의 iOS나 Android처럼 컴퓨터를 돌립니다."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue는 운영체제입니다: macOS처럼 컴퓨터를 돌립니다."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue는 운영체제입니다: 이전에 쓰던 배포판처럼 컴퓨터를 돌립니다."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue는 컴퓨터를 <em>돌리는</em> 것입니다"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Oni Blue 고유"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Oni Blue 고유의 단축키: Windows 단축키에 몇 가지를 더했습니다. Super+/로 전부 볼 수 있습니다."
+  },
+  "Open %1": {
+    "Open %1": "%1 열기"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "런처에서 **Presets**를 열고 익숙한 스타일을 고르세요: Windows, Mac 또는 GNOME"
+  },
+  "Open Files": {
+    "Open Files": "파일 열기"
+  },
+  "Open Settings": {
+    "Open Settings": "설정 열기"
+  },
+  "Open Title bars": {
+    "Open Title bars": "제목 표시줄 열기"
+  },
+  "Open a dialog": {
+    "Open a dialog": "대화 상자 열기"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "새 빈 데스크톱 열기"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "링크 없이 프로필 열기"
+  },
+  "Open a terminal": {
+    "Open a terminal": "터미널 열기"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "{Super+T}로 터미널을 열고 다음을 실행하세요:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "{Super+T}로 터미널을 열고, 하나 더 열어 분할을 보기"
+  },
+  "Open an app": {
+    "Open an app": "앱 열기"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "이슈를 열고 보이는 것을 적어 주세요. 해 본 것도 함께 적어 주세요."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "런처(아래쪽의 로고)에서 앱을 열고, 제목 표시줄로 창을 끌고, 버튼을 쓰세요. 키는 선택 사항입니다."
+  },
+  "Open it": {
+    "Open it": "열기"
+  },
+  "Open link": {
+    "Open link": "링크 열기"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "데스크톱과 창 개요 열기/닫기"
+  },
+  "Open quick settings": {
+    "Open quick settings": "빠른 설정 열기"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "{Super+A}로 빠른 설정 열기"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "클립보드 기록 열기"
+  },
+  "Open the launcher": {
+    "Open the launcher": "런처 열기"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "런처 열기 (톡 눌렀다 떼기)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "시작 메뉴처럼 런처 열기"
+  },
+  "Open the power menu": {
+    "Open the power menu": "전원 메뉴 열기"
+  },
+  "Open the task manager": {
+    "Open the task manager": "작업 관리자 열기"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1을(를) <b>%2</b>의 비공개 창에서 열었습니다."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1을(를) <b>%2</b>에서 열었습니다."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "<b>%1</b>에서 새 비공개 창을 열었습니다."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "<b>%1</b>에서 새 창을 열었습니다."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "런처에서 열었습니다."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "{Super+Shift+T}로 열었습니다."
+  },
+  "Opening %1": {
+    "Opening %1": "%1 여는 중"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "압축 파일을 열고 만듭니다: zip, 7z, tar. rar도 엽니다."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "사진과 그림을 엽니다."
+  },
+  "Optional": {
+    "Optional": "선택 사항"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "선택 사항이며, Waydroid를 씁니다. 설치 프로그램이 묻습니다: 지금은 안 함, Google 없는 Android(Aurora Store와 F-Droid), 또는 Google Play. 나중에 **Android 앱** 앱에서 바꿀 수 있습니다: Android를 설정하고, 점검하고, 고칩니다. .apk 파일을 열면 설치됩니다."
+  },
+  "Other open windows": {
+    "Other open windows": "다른 열린 창"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "전체 화면에서 나왔습니다."
+  },
+  "Overview": {
+    "Overview": "개요"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "데스크톱과 창 개요"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "창과 데스크톱 개요"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "PDF 뷰어"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF는 %1에서 열립니다. 다른 것은 DMS 설정 → 기본 앱 → PDF 리더에서 고르세요."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "DMS의 부분"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "붙여넣기 (앱 안에서, Windows와 같음)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "터미널에서 붙여넣기"
+  },
+  "Path": {
+    "Path": "경로"
+  },
+  "Perfect": {
+    "Perfect": "완벽해요"
+  },
+  "Personal": {
+    "Personal": "개인"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "개인 설정 → 배경"
+  },
+  "Pick %1": {
+    "Pick %1": "%1 고르기"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "자동, 표시, 숨기기 중에서 고르기"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "DMS 설정 → 기본 앱에서 브라우저를 고르면, 링크는 그 브라우저를 맨 앞에 두고 여전히 묻습니다. 그 설정(톱니바퀴 또는 <kbd>S</kbd>)에서 링크를 바로 그곳으로 보내거나 <b>묻지 않기</b>로 할 수 있습니다."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "화면에서 색 고르기"
+  },
+  "Pick a part": {
+    "Pick a part": "부분 고르기"
+  },
+  "Pick a piece": {
+    "Pick a piece": "부품 고르기"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "위에서 스타일을 고르세요."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "배경화면 고르기"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "{Super+W}로 배경화면 고르기"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "PowerToys처럼 {Super+Shift+C}로 화면의 아무 색이나 고르세요."
+  },
+  "Pick one": {
+    "Pick one": "하나를 고르세요"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "“%1”에서 이어서"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "멈춘 곳에서 이어서"
+  },
+  "Pick what happened": {
+    "Pick what happened": "무슨 일이 있었는지 고르기"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "지금 무슨 일인지 고르세요. 각각 다음 단계가 있습니다."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "%1을(를) 골랐습니다. 이제 자동, 표시, 숨기기 중에서 고르세요."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "오므리거나 벌리기"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "엄지와 세 손가락으로 오므리기"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "작업 표시줄에 고정한 앱"
+  },
+  "Places your windows": {
+    "Places your windows": "창을 배치합니다"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "동영상과 음악을 재생합니다"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "동영상과 음악을 재생합니다. 거의 모든 형식을 엽니다."
+  },
+  "Plug in": {
+    "Plug in": "전원 연결"
+  },
+  "Plug it in": {
+    "Plug it in": "전원을 연결하세요"
+  },
+  "Plugins": {
+    "Plugins": "플러그인"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "플러그인이 <em>소소한</em> 것을 더합니다"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "플러그인<br><small>런처, Presets, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "층을 가리키기"
+  },
+  "Point at a piece": {
+    "Point at a piece": "부품을 가리키기"
+  },
+  "Power menu": {
+    "Power menu": "전원 메뉴"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys 색 선택기"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "<kbd>R</kbd>을 누르면 그 사이트는 항상 그 프로필에서 열립니다. <kbd>Shift</kbd>와 숫자를 누르면 비공개 창이 열립니다. <kbd>C</kbd>는 링크를 복사합니다."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "데스크톱을 선택한 상태에서 <kbd>Shift</kbd>+<kbd>T</kbd>를 누르거나 버튼을 쓰세요. 실제 데스크톱에서는 {Super+Shift+T}입니다."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "종료하려면 Super+Q를 다시 누르세요"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "앱을 여는 단축키를 누르면 빛나는 알약이 무엇을 여는지 알려 주고, 창이 나타나면 사라집니다. 느린 앱도 키를 잘못 누른 것처럼 느껴지지 않습니다."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "{Super}를 눌렀다 떼거나, 독 왼쪽 끝의 Oni Blue 로고를 클릭"
+  },
+  "Press it": {
+    "Press it": "누르기"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "{Super+.}를 누르고 이름으로 검색하면, Enter가 입력하고 복사합니다."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "{Super+/}를 누르고 단축키를 훑어보기"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "{Super+/}로 언제든 전체 목록을 봅니다. 현재 설정을 읽으므로 바꾼 단축키도 보여 줍니다. 무엇이든 <b>DMS 설정 → 단축키</b>에서 바꾸세요."
+  },
+  "Previous": {
+    "Previous": "이전"
+  },
+  "Previous desktop": {
+    "Previous desktop": "이전 데스크톱"
+  },
+  "Previous window": {
+    "Previous window": "이전 창"
+  },
+  "Private": {
+    "Private": "비공개"
+  },
+  "Procession": {
+    "Procession": "행렬"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "두 번째 화면에 띄우기"
+  },
+  "Protection": {
+    "Protection": "배터리 보호"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "끌어내리는 빠른 설정"
+  },
+  "Put it back together": {
+    "Put it back together": "다시 조립하기"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "질문 %1 / %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "빠른 설정 / 알림 센터"
+  },
+  "Quick settings": {
+    "Quick settings": "빠른 설정"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, 가운데"
+  },
+  "Quit?": {
+    "Quit?": "종료할까요?"
+  },
+  "Quiz me": {
+    "Quiz me": "퀴즈 내 줘"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "언제나 읽기 전용입니다. 내 파일은 홈 폴더에 있고, 그곳은 자유롭게 바꿀 수 있습니다."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "PDF를 읽습니다: 검색, 확대, 인쇄, 양식 작성."
+  },
+  "Ready": {
+    "Ready": "준비됨"
+  },
+  "Remember this site": {
+    "Remember this site": "이 사이트 기억하기"
+  },
+  "Report a problem": {
+    "Report a problem": "문제 신고"
+  },
+  "Resize": {
+    "Resize": "크기 조절"
+  },
+  "Resize a window": {
+    "Resize a window": "창 크기 조절"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "크기를 바꿨습니다. 실제 데스크톱에서도 창 사이 가장자리를 똑같이 끌면 됩니다."
+  },
+  "Restart": {
+    "Restart": "다시 시작"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "다시 시작하고 부팅 메뉴에서 더 오래된 항목을 고르세요(PC가 켜질 때 Shift를 누르고 있으면 보입니다)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "다시 시작하고 부팅 메뉴에서 이전 버전을 고르세요(PC가 켜질 때 Shift를 누르고 있으면 보입니다). 파일은 절대 건드리지 않습니다."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "다시 시작하면서 Shift를 누르고 있으세요: 부팅 메뉴에 두 버전이 모두 나옵니다. 이전 것을 고르세요."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "버전 %1(으)로 다시 시작하는 중…"
+  },
+  "Restarting…": {
+    "Restarting…": "다시 시작하는 중…"
+  },
+  "Restore": {
+    "Restore": "복원"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "타일로 복원했습니다."
+  },
+  "Results": {
+    "Results": "결과"
+  },
+  "Right-click": {
+    "Right-click": "오른쪽 클릭"
+  },
+  "Right:": {
+    "Right:": "오른쪽:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "되돌리기는 시스템만 해당됩니다. 파일에는 백업 앱을 쓰세요"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "명령 실행 (런처)"
+  },
+  "Run a health check": {
+    "Run a health check": "상태 점검 실행"
+  },
+  "Run dialog": {
+    "Run dialog": "실행 대화 상자"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "벚꽃 찻배"
+  },
+  "Save": {
+    "Save": "저장"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "저장 (앱 안에서)"
+  },
+  "Save changes?": {
+    "Save changes?": "변경 사항을 저장할까요?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "저장했습니다. 이제 동작합니다."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "단축키를 누르면 무엇이 열리는지 알려 줍니다. Oni Blue 고유입니다."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "배터리 잔량을 충전 한도에 맞춰 표시"
+  },
+  "School": {
+    "School": "학교"
+  },
+  "Score": {
+    "Score": "점수"
+  },
+  "Screenshot": {
+    "Screenshot": "스크린샷"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "스크린샷 (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "창 스크린샷"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "영역 스크린샷"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "전체 화면 스크린샷"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "스크린샷 저장됨"
+  },
+  "Screenshots": {
+    "Screenshots": "스크린샷"
+  },
+  "Scrolling": {
+    "Scrolling": "스크롤"
+  },
+  "Search": {
+    "Search": "검색"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "검색 (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "앱, 파일, 설정 검색"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "이름으로 이모지 검색"
+  },
+  "Search the guide": {
+    "Search the guide": "안내서 검색"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "안내서 검색 (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "안내서 검색: 단축키, 앱, 업데이트, 배경화면…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "검색: 설정, 스크린샷, 스토어…"
+  },
+  "Search…": {
+    "Search…": "검색…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "각 앱이 쓸 수 있는 것(파일, 카메라, 마이크, 인터넷)을 보고 바꿉니다."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "모든 개인정보 선택 보기"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "모든 창과 데스크톱을 한 번에 보기"
+  },
+  "See everything": {
+    "See everything": "모두 보기"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "{Super+Tab}으로 모두 한 번에 보기"
+  },
+  "See how it works": {
+    "See how it works": "어떻게 동작하는지 보기"
+  },
+  "See more": {
+    "See more": "더 보기"
+  },
+  "See title bars": {
+    "See title bars": "제목 표시줄 보기"
+  },
+  "See-through": {
+    "See-through": "반투명"
+  },
+  "Select and copy": {
+    "Select and copy": "선택해서 복사"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Android 앱 설정: Aurora Store, Google Play 또는 둘 다. 점검하고 고칠 수도 있습니다."
+  },
+  "Set up with %1": {
+    "Set up with %1": "%1(으)로 설정"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Android 설정, 점검, 수리"
+  },
+  "Settings": {
+    "Settings": "설정"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "설정: <b>DMS 설정 → 플러그인 → Wisp</b>. 앱만 또는 모든 단축키, 위·가운데·아래, 크기, 키, 기다릴 시간."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "단축키는 선택 사항입니다"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "직접 설정한 단축키는 유지됩니다. <b>Oni Blue 기본값으로 되돌리기</b>는 Presets가 바꾼 것만 되돌립니다."
+  },
+  "Show": {
+    "Show": "표시"
+  },
+  "Show desktop": {
+    "Show desktop": "바탕 화면 보기"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "모든 키보드 단축키 보기"
+  },
+  "Show me": {
+    "Show me": "보여 주기"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "창의 제목 표시줄을 보이거나 숨기고, 버튼 고르기"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "창의 제목 표시줄을 보이거나 숨기고, 버튼 고르기. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "바탕 화면 보기"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "바탕 화면 보기 (다시 누르면 돌아옴)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "바탕 화면 보기 (다시 누르면 돌아옵니다)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "알림 보기"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "배터리 백업(UPS)을 표시줄에 보여 줍니다. 설정하기 전까지는 숨겨져 있습니다."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "이렇게 작은 화면에는 창 여섯 개면 충분합니다. {Super+Q}로 하나를 닫으세요."
+  },
+  "Skip": {
+    "Skip": "건너뛰기"
+  },
+  "Skip to %1": {
+    "Skip to %1": "%1(으)로 건너뛰기"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "%1의 나머지를 건너뜁니다"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "DMS용 작은 추가 기능입니다. Oni Blue는 런처, Presets, 제목 표시줄, Wisp, 색상 선택기 등 여러 가지를 함께 제공합니다. DMS 설정 → 플러그인에서 켜고 끄세요."
+  },
+  "Snap": {
+    "Snap": "맞추기"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "스냅 레이아웃"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "창을 왼쪽에 맞추기"
+  },
+  "Snap left": {
+    "Snap left": "왼쪽에 맞추기"
+  },
+  "Snap right": {
+    "Snap right": "오른쪽에 맞추기"
+  },
+  "Snap window left": {
+    "Snap window left": "창을 왼쪽에 맞추기"
+  },
+  "Snap window right": {
+    "Snap window right": "창을 오른쪽에 맞추기"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "왼쪽에 맞췄습니다: 옆 창과 자리를 바꿨습니다."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "오른쪽에 맞췄습니다: 옆 창과 자리를 바꿨습니다."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "맞추기는 타일로 배치된 창에서 동작합니다. 먼저 하나를 클릭하세요."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "캡처 도구"
+  },
+  "Solid": {
+    "Solid": "불투명"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "불투명 또는 반투명"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "표시줄의 버튼으로 창을 불투명하게, 또는 DMS 창 불투명도에 맞춰 반투명하게 합니다."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "업데이트 후 무언가 고장 남"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "뭔가 이상한가요? 되돌리세요"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "특수 키"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "여기서는 빠르게: 5초마다 새로 바뀝니다."
+  },
+  "Spin the comets": {
+    "Spin the comets": "혜성 돌리기"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "태블릿의 화면 분할을 알아서"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight와 Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "맨 처음부터 시작"
+  },
+  "Start here": {
+    "Start here": "여기서 시작"
+  },
+  "Start menu": {
+    "Start menu": "시작 메뉴"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "시작 메뉴, 작업 표시줄, 파일 탐색기"
+  },
+  "Start over": {
+    "Start over": "다시 시작하기"
+  },
+  "Start the tour over": {
+    "Start the tour over": "둘러보기 처음부터 다시 하기"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "둘러보기를 처음부터 다시 할까요?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Oni Blue 쓰기 시작"
+  },
+  "Start with Super": {
+    "Start with Super": "Super로 시작"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "보는 동안 열려 있습니다. 다른 것을 고르거나 %1(으)로 닫으세요"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "여전히 차단됩니다. 업데이트도 망가뜨릴 수 없습니다: 업데이트마다 완전히 새로운 사본이기 때문입니다."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "여전히 <b>버전 %1</b>입니다. 아무것도 바뀌지 않았습니다."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "막혔나요? {Super+T}로 터미널을 열고 `ujust check-health`로 모든 것을 점검하세요."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "계산과 단위 변환"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "계산, 그리고 공학용 모드와 단위 변환."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + 끌기"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + 오른쪽 끌기"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + 스크롤 휠"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. 톡 누르세요"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "스와이프 또는 스크롤"
+  },
+  "Swiped.": {
+    "Swiped.": "스와이프했습니다."
+  },
+  "Switch apps": {
+    "Switch apps": "앱 전환"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "다크와 라이트 전환"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "반투명과 불투명 전환"
+  },
+  "Switch desktops": {
+    "Switch desktops": "데스크톱 전환"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "터치패드로 데스크톱 전환"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "다른 배경화면으로 바꾸기"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "다음 창으로 전환"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "표시줄의 버튼으로 DMS를 라이트 모드와 다크 모드 사이에서 전환합니다."
+  },
+  "System": {
+    "System": "시스템"
+  },
+  "System Restore": {
+    "System Restore": "시스템 복원"
+  },
+  "System Settings": {
+    "System Settings": "시스템 설정"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "시스템 트레이 (시계, Wi-Fi, 볼륨)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "영역 스크린샷 찍기"
+  },
+  "Take it apart": {
+    "Take it apart": "분해하기"
+  },
+  "Take your time.": {
+    "Take your time.": "천천히 하세요."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "사진과 동영상을 찍습니다"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "웹캠으로 사진과 동영상을 찍습니다."
+  },
+  "Tap it": {
+    "Tap it": "톡 누르기"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "혼자 톡 누르면 런처. 다른 키와 함께 누르고 있으면 단축키입니다."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "{Super}를 톡 누르고 런처에서 앱 열기"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "{Super}를 톡 누르고 입력하세요. 런처가 앱, 파일, 설정 등을 찾습니다"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "{Super}를 톡 누르거나 독의 로고를 클릭하면 런처. {Super+I}는 설정."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "{Super}를 톡 누르거나 {Super+Space}를 누르세요. 입력해서 앱, 웹 앱, 파일, 설정을 찾습니다. =를 입력하면 계산합니다. {Super+R}은 명령 실행, {Super+.}는 이모지 찾기입니다."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "{Super}를 톡 누르거나, {Super+Space}를 누르거나, 독의 로고를 클릭하세요. 입력해서 앱, 웹 앱, 파일, 설정을 찾습니다."
+  },
+  "Task Manager": {
+    "Task Manager": "작업 관리자"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "작업 보기 / 가상 데스크톱"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "작업 관리자 (시스템 모니터)"
+  },
+  "Taskbar": {
+    "Taskbar": "작업 표시줄"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "작업 표시줄과 시스템 트레이"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "데스크톱 열 개, <em>키 하나</em>면 됩니다"
+  },
+  "Terminal": {
+    "Terminal": "터미널"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "터미널 (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "터미널은 먼저 물어보므로 실수로 작업을 잃지 않습니다. 종료하려면 {Super+Q}를 다시 누르세요."
+  },
+  "Text Editor": {
+    "Text Editor": "텍스트 편집기"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "텍스트 파일은 %1에서 열립니다."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "그 키는 기본으로 아무것도 하지 않습니다."
+  },
+  "That one: %1.": {
+    "That one: %1.": "그 키: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "그 창은 이미 데스크톱 %1에 있습니다."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "그게 톡 누르기입니다. 혼자 누르면 런처가 열립니다. 누른 채 다른 키를 누르면 단축키: {Super+T}는 터미널을 엽니다."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "**Presets** 앱에는 GNOME 키가 있습니다: Super를 톡 누르면 개요, Super+A는 앱, Super+V는 알림. 무엇이든 DMS 설정 → 단축키에서 바꾸세요."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "**Presets** 앱: Mac을 고르세요. 앱에서 ⌘C와 ⌘V가 동작하게 하고, ⌘를 스페이스 바 옆에 둘 수도 있습니다"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "**Presets** 앱: Windows를 고르세요. Win+S 검색, Win+; 이모지, 세 손가락 앱 전환이 함께 옵니다"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "<b>Presets</b> 앱은 단축키, 터치패드 제스처, 스크롤을 손에 익은 대로 맞춥니다: Windows, Mac, GNOME처럼. 각각 따로 고를 수 있습니다. <b>저장</b>을 누르기 전까지는 아무것도 바뀌지 않습니다."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "계산기 키는 런처의 계산기를 엽니다"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Copilot 키는 런처를 엽니다"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "디스플레이 키는 디스플레이 모드를 바꿉니다"
+  },
+  "The Dock": {
+    "The Dock": "독"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "탐색기 또는 내 컴퓨터 키는 파일을 엽니다"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "아래에 있는 Linux 시스템: 드라이버와 핵심 프로그램입니다. 한 덩어리로 업데이트되고 이전 버전을 보관합니다."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "독의 Oni Blue 로고가 모든 앱을 엽니다. 또는 Super 키인 {Super}를 톡 누르세요."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "검색 키는 런처를 엽니다"
+  },
+  "The Settings app": {
+    "The Settings app": "설정 앱"
+  },
+  "The Super key": {
+    "The Super key": "Super 키"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "키보드의 Super 키"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "도구 키는 설정을 엽니다"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "앱 스토어입니다. 앱은 Flathub에서 오고 매일 알아서 업데이트됩니다."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "앱 스토어입니다. 앱을 검색해서 설치하면 알아서 업데이트됩니다."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "위쪽을 가로지르는 표시줄: 왼쪽에 데스크톱, 가운데에 시계, 오른쪽에 Wi-Fi, 소리 등."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "화면 위쪽의 표시줄"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "창 주변의 표시줄, 런처, 설정"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "기본은 읽기 전용 이미지입니다. 앱은 Flathub에서 받으세요. CLI 도구는 Homebrew(`brew`)나 toolbox, distrobox 컨테이너에 두세요. `rpm-ostree install`로 RPM을 얹을 수도 있지만, 업데이트가 느려지므로 최후의 수단입니다."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "설치 프로그램에서 고른 브라우저입니다. **Helium**은 Oni Blue의 추천: 개인정보를 지키는 Chromium 브라우저이며 Chrome 확장 프로그램이 동작합니다"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "들어가지 않는 칩은 <b>더 보기</b> 안에 있습니다."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "화면 아래쪽의 독입니다. 왼쪽 끝의 Oni Blue 로고가 런처를 엽니다. 앱 전환은 {Alt+Tab} 또는 {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "아래쪽의 독입니다. 왼쪽 끝의 Oni Blue 로고도 런처를 엽니다."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "속에 있는 엔진"
+  },
+  "The essentials": {
+    "The essentials": "필수 요소"
+  },
+  "The foundation": {
+    "The foundation": "기반"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "톱니바퀴가 설정을 엽니다: 어떤 칩을 보일지와 그 순서. 웹 검색은 거기서 켜기 전까지 꺼져 있습니다. 데스크톱과 같은 언어를 씁니다."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "톱니바퀴가 런처 설정을 엽니다: 어떤 칩을 보일지와 그 순서. <b>launcher settings</b>를 입력해도 갈 수 있습니다."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "휴대폰의 홈 화면, 상태 표시줄, 끌어내리는 설정"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "키보드 조명 키로 밝게 하거나 어둡게 합니다"
+  },
+  "The launcher": {
+    "The launcher": "런처"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "런처 자체 설정도 이름으로 찾을 수 있습니다."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "런처입니다. 데스크톱에서 {Super}를 톡 누르면 진짜 런처가 열립니다. 앱을 고르세요."
+  },
+  "The list of all apps": {
+    "The list of all apps": "모든 앱 목록"
+  },
+  "The menu bar": {
+    "The menu bar": "메뉴 막대"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "메뉴 막대의 앱 메뉴"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "메뉴 막대, Dock, Spotlight, 제어 센터를 합친 것"
+  },
+  "The mouse works too": {
+    "The mouse works too": "마우스도 동작합니다"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "시스템의 새 사본이 이어받습니다. 이전 것은 디스크에 남습니다."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "다음에 여는 사이트는 항상 고른 프로필로 갑니다. 링크를 클릭하세요."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Windows에서 창을 옮기고 맞추는 부분"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Windows에서 눈에 보이지 않는 부분에 시스템 복원이 들어 있는 것"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "macOS에서 창을 옮기는 부분에 Spaces를 더한 것"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "macOS에서 눈에 보이지 않는 부분으로, 앱이 바꿀 수 없도록 봉인된 것"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "창을 배치하는 부분"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "기존 배포판과 다르게 동작하는 부분입니다. 명령을 몇 개 실행해 보세요."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "선택기가 어떤 프로필인지 묻습니다. 카드를 클릭하거나 <kbd>1</kbd>~<kbd>3</kbd>을 누르세요. <kbd>C</kbd>는 대신 링크를 복사합니다."
+  },
+  "The pieces": {
+    "The pieces": "부품"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "말했던 레시피야:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "같은 것을 자세히: 가장 큰 파일과 폴더를 찾습니다."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "같은 탭에서 버튼을 왼쪽이나 오른쪽으로 옮기고, <b>모든 창</b>을 한 번에 설정합니다."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "똑같습니다: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "세션은 uwsm 아래에서 돌아갑니다"
+  },
+  "The shell is fish": {
+    "The shell is fish": "셸은 fish입니다"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "실제로 쓰는 셸입니다: 표시줄, 독, 알림, 빠른 설정, 설정 앱. 무엇이든 DMS 설정에서 바꾸세요."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "휴대폰의 상태 표시줄"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "창 위쪽에 이름과 닫기 버튼이 있는 띠입니다. 바꾸면 바로 적용됩니다."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "한 덩어리로 업데이트되는 아래쪽 시스템"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "시스템은 백그라운드에서 스스로 업데이트하고 다음에 다시 시작할 때 전환됩니다."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "시스템은 밤사이 스스로 업데이트하고 다시 시작할 때 전환됩니다."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "작업 표시줄, 시작 메뉴, 알림 센터, 잠금 화면을 합친 것"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "터미널은 Ghostty입니다"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "터미널: 명령을 입력하는 곳입니다."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "로고의 혜성 세 개가 이야기를 들려줍니다: 지금 쓰는 <b>현재</b> 버전, 기다리는 <b>다음</b> 버전, 그리고 <b>이전</b> 버전."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "위쪽 표시줄: 가운데에 시계, 오른쪽에 Wi-Fi와 볼륨"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "이전 버전은 항상 보관됩니다. 부팅 메뉴에서 고르세요(PC가 켜질 때 Shift를 누르고 있으세요)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "휠로 칩에서 칩으로 이동합니다."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "운영체제 전체: 아래의 모든 것이 함께 동작하도록 설정되어 있습니다."
+  },
+  "The whole thing": {
+    "The whole thing": "전체"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "이 단축키들이 바뀝니다. 나머지는 그대로입니다."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "매일 밤 빌드되어 백그라운드에서 옵니다. 다시 시작하면 적용되고, 마지막 버전은 부팅 메뉴에 남습니다. `rpm-ostree status`로 지금 무엇을 실행 중인지 볼 수 있습니다."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "불이 들어와 있습니다. 하나를 클릭하세요."
+  },
+  "Think of…": {
+    "Think of…": "비유하자면…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "이 앱은 항상 제목 표시줄이 있습니다."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "이 앱은 제목 표시줄을 달지 않습니다."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "이전 환경, 답, 표시줄의 체크, 처음 10분 목록을 지웁니다."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "이 데스크톱에는 데려갈 창이 없습니다. 창이 있는 데스크톱을 고르세요."
+  },
+  "This guide as text": {
+    "This guide as text": "이 안내서를 텍스트로"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "이 안내서입니다. 런처에서 언제든 다시 여세요."
+  },
+  "This window": {
+    "This window": "이 창"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "세 손가락으로 왼쪽 또는 오른쪽"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "세 손가락으로 옆으로"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "세 손가락으로 위 또는 아래"
+  },
+  "Tick it when done": {
+    "Tick it when done": "끝나면 체크하기"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "타일 데모입니다. T는 터미널, E는 파일, Q는 닫기, J는 분할 뒤집기, F는 전체 화면, Shift+F는 띄우기, 화살표 키는 맞추기와 최대화입니다."
+  },
+  "Tiling windows": {
+    "Tiling windows": "타일 방식 창"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "제목 표시줄"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "제목 표시줄 데모입니다. Shift+T로 제목 표시줄 탭을 열고, Escape로 닫습니다."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "제목 표시줄은 <em>필요한</em> 곳에만"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "제목 표시줄: 앱마다 자동, 표시, 숨기기"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "전체 화면에서 나가려면 여기를 클릭하거나 F11을 누르세요"
+  },
+  "Touchpad": {
+    "Touchpad": "터치패드"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "터치패드 제스처"
+  },
+  "Traditional": {
+    "Traditional": "전통적"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "지원되지 않는 노트북 시험하기"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "해 보세요: 창이 화면을 <em>나눕니다</em>"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "실제 데스크톱에서 해 보세요. 하면서 체크하세요. 이 안내서가 기억합니다."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "해 보세요: 불, 달, 하트"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "<b>Mac처럼 앱에서 ⌘ 쓰기</b>를 켜면 ⌘C와 ⌘V로 복사하고 붙여넣습니다. PC 키보드에서는 <b>⌘를 스페이스 바 옆에 두기</b>가 키를 바꿉니다."
+  },
+  "Two title bars": {
+    "Two title bars": "제목 표시줄 두 개"
+  },
+  "Two-finger click": {
+    "Two-finger click": "두 손가락 클릭"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "<b>=</b>를 입력하면 계산과 단위 변환. {Super+R}은 명령 실행, {Super+.}는 이모지 찾기입니다."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "런처에 <b>presets</b>를 입력하세요. 설치 프로그램의 <b>나의 스타일</b> 화면에서 한 번 설정했습니다. 여기서 언제든 바꾸세요."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "런처에 =를 입력하거나 계산기 키를 누르기"
+  },
+  "Type an emoji": {
+    "Type an emoji": "이모지 입력"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "상자에 입력하거나 칩을 클릭하세요."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "모든 것의 아래에는 Fedora Silverblue가 있습니다. <b>이미지 기반</b>(아토믹 또는 불변이라고도 함)입니다: 시스템은 앱이 바꿀 수 없는 봉인된 한 덩어리이고, 모든 업데이트는 통째로 새로운 사본입니다."
+  },
+  "Undo": {
+    "Undo": "실행 취소"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "실행 취소 (앱 안에서)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "되돌렸습니다: %1이(가) 원래대로 돌아왔습니다."
+  },
+  "Unplug": {
+    "Unplug": "전원 분리"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "저장하지 않은 변경 사항"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "데스크톱(작업 공간) 최대 열 개: 하나에는 브라우저, 다른 하나에는 채팅, 세 번째에는 게임. 데스크톱을 옆으로 끌면 세 손가락 스와이프와 같습니다."
+  },
+  "Update ready": {
+    "Update ready": "업데이트 준비됨"
+  },
+  "Updates and undo": {
+    "Updates and undo": "업데이트와 되돌리기"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "업데이트는 통째로 된 이미지입니다"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "업데이트는 통째로 오고, 이전 버전은 항상 보관됩니다."
+  },
+  "Updates come at night": {
+    "Updates come at night": "업데이트는 밤에 옵니다"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "GNOME에 익숙하신가요?"
+  },
+  "Utilities": {
+    "Utilities": "유틸리티"
+  },
+  "Version %1": {
+    "Version %1": "버전 %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "버전 %1이(가) 제대로 시작하지 못했습니다…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "버전 %1, 다운로드 중"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "버전 %1, 이전"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "버전 %1, 준비됨"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "동영상은 %1에서 재생됩니다."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "<em>업데이트</em> 과정 따라가 보기"
+  },
+  "Wallpaper": {
+    "Wallpaper": "배경화면"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "배경화면 선택기"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "배경화면 설정"
+  },
+  "Wallpapers": {
+    "Wallpapers": "배경화면"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "다른 앱을 원하나요? <b>DMS 설정 → 기본 앱</b>에서 고르거나, 파일을 오른쪽 클릭 → <b>다음으로 열기</b> → <b>항상 사용</b>. 당신의 선택이 우리 설정보다 우선합니다."
+  },
+  "Want it floating?": {
+    "Want it floating?": "띄우고 싶나요?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "모든 것을 이미 알고 있는 것과 비교해서 설명하겠습니다."
+  },
+  "Weather": {
+    "Weather": "날씨"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "웹 앱 · Helium, 개인"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "웹 앱 · Helium, 업무"
+  },
+  "Web apps": {
+    "Web apps": "웹 앱"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "웹 앱과 Android 앱"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "웹 앱은 “Gmail · 업무”처럼 브라우저와 프로필을 보여 줍니다. Android 앱을 설정하면 전용 칩과 작은 배지가 생깁니다."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "브라우저에서 설치한 웹 앱은 “Gmail · 업무”처럼 어떤 브라우저와 프로필로 여는지 보여 줍니다."
+  },
+  "Web browser": {
+    "Web browser": "웹 브라우저"
+  },
+  "Welcome": {
+    "Welcome": "환영합니다"
+  },
+  "Welcome back.": {
+    "Welcome back.": "다시 오신 것을 환영합니다."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Oni Blue에 오신 것을 환영합니다"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "DMS를 만드는 재료 (건드릴 필요가 없습니다)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Oni Blue란"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "무엇을 <em>설치</em>하고 싶나요?"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "이 컴퓨터는 무엇을 공유하나요?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "시작하지 못하면?"
+  },
+  "What it is": {
+    "What it is": "정체"
+  },
+  "What opens files": {
+    "What opens files": "파일을 여는 앱"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "<em>파일</em>을 여는 앱"
+  },
+  "What you know": {
+    "What you know": "아는 것"
+  },
+  "What you want": {
+    "What you want": "원하는 것"
+  },
+  "What's happening": {
+    "What's happening": "지금 일어나는 일"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "무언가 <em>이상할</em> 때"
+  },
+  "When something's wrong": {
+    "When something's wrong": "무언가 이상할 때"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "다 <em>어디로 갔을까요?</em>"
+  },
+  "Where it is": {
+    "Where it is": "위치"
+  },
+  "Where it lives": {
+    "Where it lives": "사는 곳"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "대부분의 앱이 오는 곳"
+  },
+  "Where things are": {
+    "Where things are": "물건의 위치"
+  },
+  "Where you come from": {
+    "Where you come from": "이전 환경"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "어떤 칩을 보일지와 그 순서"
+  },
+  "Which keys?": {
+    "Which keys?": "어떤 키?"
+  },
+  "Which side": {
+    "Which side": "어느 쪽"
+  },
+  "Window transparency": {
+    "Window transparency": "창 투명도"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows 업데이트"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows 전체"
+  },
+  "Windows key": {
+    "Windows key": "Windows 키"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "창은 처음에 조금 반투명합니다. 위쪽 표시줄의 <b>창 투명도</b> 버튼으로 불투명하게 합니다. 그 옆의 해와 달은 라이트와 다크를 전환합니다."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: “처리 중”이라고 알려 주는 작은 빛"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "창이 하나뿐이면 갈 곳이 없습니다. 하나 더 연 다음 다시 끌어 보세요."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "starship, zoxide(`cd`로 자주 쓰는 폴더로 바로 이동), eza, bat이 함께 있습니다. 기본 편집기는 `micro`입니다. bash도 여전히 있습니다."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "엄지와 세 손가락으로: 모든 앱 또는 빈 데스크톱"
+  },
+  "Work": {
+    "Work": "업무"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "업무, 개인, 학교. 대부분 브라우저 프로필이 여러 개 있고, 링크는 마지막에 열려 있던 곳으로 갑니다. Oni Blue는 먼저 묻습니다. 채팅에서 링크를 클릭하세요."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "설치 프로그램(.iso 파일)을 USB 메모리에 씁니다."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "네, 알겠어요"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "위쪽의 %1 버튼이나 <kbd>F11</kbd>로 언제든 전환할 수 있습니다."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "쓰는 데 이름을 알 필요는 없습니다. 도움을 찾을 때 유용합니다."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Oni Blue를 쓰는 데 이 이름들을 알 필요는 없습니다. 도움을 찾을 때나 누가 “그건 Hyprland 문제야”라고 할 때 유용합니다. 부품을 가리켜 보세요."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "데스크톱이 열 개 있습니다: {Super+1}~{Super+0}, 또는 세 손가락으로 스와이프."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "dnf와 터미널을 알고 계시네요"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "이것은 몰라도 됩니다: 모든 것이 마우스로도 동작합니다. {Super}를 클릭하면 함께 쓰는 키에 모두 불이 들어옵니다. 불이 들어온 키를 클릭하세요."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "<em>준비</em>되었습니다"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "지금은 <b>버전 %1</b>입니다. 버전 %2은(는) 혹시 몰라 부팅 메뉴에 남습니다. 파일은 그대로입니다."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "지금 데스크톱 <b>%1</b>에 있습니다."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "지금 데스크톱 <b>1</b>에 있습니다."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "<b>버전 %1</b>을(를) 실행 중입니다. 파일은 시스템과 떨어진 열린 가운데에 있습니다. 1단계를 누르세요."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "<b>버전 2</b>를 실행 중입니다. 파일은 시스템과 떨어진 가운데에 있습니다. 1단계를 누르세요."
+  },
+  "Your call": {
+    "Your call": "마음대로"
+  },
+  "Your files": {
+    "Your files": "내 파일"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "파일과 폴더입니다. 드라이브와 USB 메모리도 여기에 나타납니다."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "파일은 따로 있습니다: 업데이트와 되돌리기는 절대 건드리지 않습니다."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "내 파일<small>따로 있음. 절대 건드리지 않음.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "처음 <em>10분</em>"
+  },
+  "Your map": {
+    "Your map": "나의 지도"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "내 키는 그대로"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release`에는 Bluefin처럼 `ID=oni-blue`와 `ID_LIKE=\"fedora\"`가 적혀 있습니다. Fedora를 지원하는 설치 스크립트는 `ID_LIKE`를 읽습니다. `ID=fedora`만 확인하는 스크립트는 \"unsupported\"라고 할 수 있으니, 그 스크립트의 Fedora용 안내나 toolbox를 쓰세요."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z`(7-Zip), `zip`, `unzip`, `unar`(rar 등), `xz`, `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "옛 `.conf` 형식이 아니라 `~/.config/hypr/hyprland.lua`입니다. `~/.config/hypr/dms/`의 파일은 DMS 것입니다: 단축키, 색상, 모니터, 창 규칙. 손으로 고치지 말고 DMS 설정에서 바꾸세요. 아니면 DMS가 덮어씁니다. 내 설정은 `binds-user.lua`와 내 파일에 넣으세요."
+  },
+  "a web link": {
+    "a web link": "웹 링크"
+  },
+  "blue heart": {
+    "blue heart": "파란 하트"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, 컨테이너"
+  },
+  "comet": {
+    "comet": "혜성"
+  },
+  "current": {
+    "current": "현재"
+  },
+  "desktops demo": {
+    "desktops demo": "데스크톱 데모"
+  },
+  "everyday things": {
+    "everyday things": "일상적인 것"
+  },
+  "fire": {
+    "fire": "불"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · 설명만 하고 실행은 하지 않는 데모 터미널"
+  },
+  "getting apps": {
+    "getting apps": "앱 받기"
+  },
+  "heart": {
+    "heart": "하트"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock 또는 swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "휴대폰의 iOS나 Android"
+  },
+  "launcher settings": {
+    "launcher settings": "런처 설정"
+  },
+  "limit": {
+    "limit": "한도"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS 전체"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako 또는 swaync"
+  },
+  "moon": {
+    "moon": "달"
+  },
+  "nothing waiting": {
+    "nothing waiting": "기다리는 것 없음"
+  },
+  "nothing yet": {
+    "nothing yet": "아직 없음"
+  },
+  "overnight": {
+    "overnight": "밤사이"
+  },
+  "private": {
+    "private": "비공개"
+  },
+  "rocket": {
+    "rocket": "로켓"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi 또는 fuzzel"
+  },
+  "slide": {
+    "slide": "슬라이드"
+  },
+  "sparkles": {
+    "sparkles": "반짝임"
+  },
+  "star": {
+    "star": "별"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww 또는 hyprpaper, matugen 색상과 함께"
+  },
+  "the Windows key": {
+    "the Windows key": "Windows 키"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "Windows 키 또는 ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "⌘ Command 키"
+  },
+  "thumbs up": {
+    "thumbs up": "최고"
+  },
+  "tiling demo": {
+    "tiling demo": "타일 데모"
+  },
+  "title bars": {
+    "title bars": "제목 표시줄"
+  },
+  "title bars demo": {
+    "title bars demo": "제목 표시줄 데모"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "업데이트와 Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "손 흔들기"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1}(으)로 <b>%2</b>을(를) 데스크톱 %3에서 데스크톱 %4(으)로 데려갔고, 당신도 함께 갔습니다."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1}: <b>%2</b>(으)로 옮겼습니다."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. Presets 앱에서 Mac 키를 쓰면: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super}는 시스템용입니다: 앱 열기, 창 옮기기, 데스크톱 전환. ⌘C와 ⌘V를 원하나요? Presets 앱에서 **Mac처럼 앱에서 ⌘ 쓰기**를 켜세요."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. 터미널에서는 {Ctrl+Shift+C}와 {Ctrl+Shift+V}를 쓰세요."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, Win+.와 같음"
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/}로 언제든 모든 단축키를 볼 수 있습니다."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1}~{Super+0}은 데스크톱 1~10으로 갑니다. {Super+Ctrl+Left}와 {Super+Ctrl+Right}는 사용 중인 데스크톱을 차례로 넘깁니다."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A}로 빠른 설정을 엽니다: Wi-Fi, Bluetooth, 소리, 밝기."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B}로 링크 없이 프로필을 엽니다."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. 클릭하는 모든 링크가 어떤 브라우저와 프로필을 쓸지 묻습니다. 톱니바퀴(또는 S)가 설정을 엽니다"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. 다시 누르면 창이 돌아옵니다"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I}로 DMS 설정을 엽니다. 여기 있는 거의 모든 것을 그곳에서 바꿀 수 있습니다."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. 빠른 설정: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J}로 분할을 뒤집습니다. {Super+Left} {Super+Right}로 창을 한쪽에 맞춥니다."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">또는</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L}로 화면을 잠급니다."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N}으로 알림을 봅니다."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P}로 다음 디스플레이 프로필로 바꿉니다"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (터미널은 먼저 묻습니다)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1}~{Super+Shift+0}은 지금 창을 그 데스크톱으로 옮기고, 당신도 함께 갑니다."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F}로 창을 띄우고, 다시 되돌립니다."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} 또는 {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. Presets 앱에서 Mac 키를 쓰면: ⌘⇧3, ⌘⇧4, ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}, 또는 런처에서 <b>title bars</b>"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}, 또는 {Super}를 톡 누르기"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>개요.</b> 데스크톱을 클릭하면 그곳으로 갑니다."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab}은 모든 창과 데스크톱을 한 번에 보여 줍니다. {Super+Ctrl+D}는 새 빈 데스크톱을 엽니다."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}, 그리고 {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}, 또는 세 손가락으로 위로 스와이프"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T}로 엽니다."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W}로 배경화면 선택기를 엽니다. 내 사진을 추가하려면 **배경화면** 앱을 여세요."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + 끌기"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + 오른쪽 끌기"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

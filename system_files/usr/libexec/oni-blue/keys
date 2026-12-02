@@ -1,0 +1,54 @@
+#!/bin/sh
+# Small actions for keyboard shortcuts (Oni Blue's defaults and the Presets app). They
+# change only the running session, never a file: DMS and the person's settings stay
+# the truth.
+#
+#   keys desktop            show the desktop; again goes back (Win+D, ⌘H)
+#   keys zoom in|out|reset|toggle
+#                           the magnifier: Hyprland's cursor:zoom_factor, set at runtime
+#                           only (a config reload puts it back to normal)
+#   keys kbd-light up|down  keyboard backlight, through DMS's brightness IPC
+set -u
+case "${1:-}" in
+    desktop)
+        # An empty desktop we came to: go back. Anywhere else: an empty desktop.
+        exec hyprctl eval '
+local ws = hl.get_active_workspace()
+if ws and not ws.special and ws.windows == 0 then
+    hl.dispatch(hl.dsp.focus({ workspace = "previous" }))
+else
+    hl.dispatch(hl.dsp.focus({ workspace = "empty" }))
+end' >/dev/null
+        ;;
+    zoom)
+        case "${2:-}" in
+            in | out | reset | toggle) how=$2 ;;
+            *) echo "use: keys zoom in|out|reset|toggle" >&2; exit 2 ;;
+        esac
+        exec hyprctl eval "
+local how = '$how'
+local z = tonumber((hl.get_config('cursor.zoom_factor'))) or 1
+if how == 'in' then z = z * 1.25
+elseif how == 'out' then z = z / 1.25
+elseif how == 'toggle' then z = (z > 1.01) and 1 or 2
+else z = 1 end
+if z < 1.05 then z = 1 end
+if z > 10 then z = 10 end
+hl.config({ cursor = { zoom_factor = z } })" >/dev/null
+        ;;
+    kbd-light)
+        case "${2:-}" in
+            up) fn=increment ;;
+            down) fn=decrement ;;
+            *) echo "use: keys kbd-light up|down" >&2; exit 2 ;;
+        esac
+        # DMS lists the keyboard light as a "leds" device named …kbd_backlight
+        dev=$(dms ipc call brightness list 2>/dev/null | awk '/kbd_backlight/ { print $1; exit }')
+        [ -n "$dev" ] || exit 0
+        exec dms ipc call brightness "$fn" 25 "$dev" >/dev/null
+        ;;
+    *)
+        echo "use: keys desktop | zoom in|out|reset|toggle | kbd-light up|down" >&2
+        exit 2
+        ;;
+esac

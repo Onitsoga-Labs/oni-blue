@@ -78,6 +78,8 @@ PluginComponent {
         const keyStr = f[1], desc = f[2], cmd = f[3];
         if (/XF86/i.test(keyStr))
             return;   // volume, brightness, media: DMS shows its own OSD
+        if (/\/oni-blue\/cmd-key(\s|$)/.test(cmd))
+            return;   // ⌘C, ⌘V and friends (Presets app): keys for the app, nothing to show
         const isApp = /(^|\s)(uwsm\s+app|uwsm-app|app2unit|gtk-launch|flatpak\s+run)(\s|$)/.test(cmd);
         if (!isApp && scope !== "all")
             return;
@@ -87,7 +89,7 @@ PluginComponent {
     function show(keyStr, desc, cmd, isApp) {
         unmapTimer.stop();
         const next = {
-            caption: isApp ? "Opening" : "Shortcut",
+            caption: isApp ? I18n.trFor("wisp", "Opening") : I18n.trFor("wisp", "Shortcut"),
             title: desc || nameFrom(cmd),
             keys: splitKeys(keyStr)
         };
@@ -238,6 +240,8 @@ PluginComponent {
 
         Item {
             id: stage
+            LayoutMirroring.enabled: I18n.isRtl
+            LayoutMirroring.childrenInherit: true
             anchors.fill: parent
             opacity: root.open ? 1 : 0
             scale: root.open ? 1 : 0.92

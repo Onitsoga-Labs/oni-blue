@@ -12,6 +12,10 @@ import "ColorMath.js" as CM
 PluginComponent {
     id: root
 
+    function t(s) {
+        return I18n.trFor("oniColorPicker", s);
+    }
+
     // ── Shared state, published by the daemon ──
     readonly property var shared: PluginService.globalVars[pluginId] || ({})
     readonly property string current: shared.current || ""
@@ -114,7 +118,7 @@ PluginComponent {
 
     popoutContent: Component {
         PopoutComponent {
-            headerText: "Color picker"
+            headerText: root.t("Color picker")
             showCloseButton: true
 
             ColorPanel {
@@ -125,8 +129,8 @@ PluginComponent {
 
     // ── Control Center ──
     ccWidgetIcon: "colorize"
-    ccWidgetPrimaryText: "Color picker"
-    ccWidgetSecondaryText: root.current !== "" ? root.textOf(root.defaultFormat) : "Pick from the screen"
+    ccWidgetPrimaryText: t("Color picker")
+    ccWidgetSecondaryText: root.current !== "" ? root.textOf(root.defaultFormat) : t("Pick from the screen")
     ccWidgetIsActive: root.picking
     ccWidgetIsToggle: false
     onCcWidgetToggled: root.pick()

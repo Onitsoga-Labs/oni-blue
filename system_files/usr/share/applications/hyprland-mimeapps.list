@@ -86,3 +86,7 @@ application/vnd.openxmlformats-officedocument.presentationml.presentation=org.gn
 application/vnd.oasis.opendocument.presentation=org.gnome.FileRoller.desktop
 # PDFs: Oni Blue's own PDF Viewer (/usr/libexec/oni-blue/pdf-viewer)
 application/pdf=com.onitsoga.OniBlue.PdfViewer.desktop
+# Mail and map links: no site is picked for you (privacy rule). Until you choose one in
+# DMS Settings -> Default apps, a click asks which site gets the link (oni-web-ask).
+x-scheme-handler/mailto=oni-web-ask.desktop
+x-scheme-handler/geo=oni-web-ask.desktop

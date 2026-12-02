@@ -3,6 +3,7 @@ import Quickshell
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 // A shortcut for DMS's own Window opacity (Settings → Hyprland → Window opacity).
@@ -21,13 +22,17 @@ PluginComponent {
         const v = Number(pluginData.seeThroughOpacity)
         return v >= 10 && v < 100 ? Math.round(v) : 85
     }
-    readonly property string modeText: seeThrough ? "See-through, " + winOpacity + "%" : "Solid"
+    readonly property string modeText: seeThrough ? t("See-through, %1%").arg(winOpacity) : t("Solid")
     readonly property string modeIcon: seeThrough ? "blur_on" : "blur_off"
 
     ccWidgetIcon: modeIcon
-    ccWidgetPrimaryText: "Window Transparency"
+    ccWidgetPrimaryText: t("Window Transparency")
     ccWidgetSecondaryText: modeText
     ccWidgetIsActive: seeThrough
+
+    function t(s) {
+        return I18n.trFor("windowTransparency", s)
+    }
 
     function runToggle() {
         if (seeThrough) {
@@ -47,7 +52,7 @@ PluginComponent {
     pillClickAction: runToggle
 
     horizontalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: root.modeIcon
             size: Theme.iconSize - 2
             color: root.seeThrough ? Theme.primary : Theme.surfaceVariantText
@@ -56,7 +61,7 @@ PluginComponent {
     }
 
     verticalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: root.modeIcon
             size: Theme.iconSize - 2
             color: root.seeThrough ? Theme.primary : Theme.surfaceVariantText

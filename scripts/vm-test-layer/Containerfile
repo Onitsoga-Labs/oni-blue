@@ -5,3 +5,6 @@ FROM ${BASE}
 RUN useradd -u 1000 -G wheel -M -d /var/home/oni -s /bin/bash -c Oni oni \
  && echo 'oni:oni' | chpasswd
 COPY oni-test-user.conf /usr/lib/tmpfiles.d/oni-test-user.conf
+# Test VM only: oni goes straight to the desktop at boot (no typing), so
+# scripts/vm-checks/run.sh can run unattended. Log out to see the login screen.
+RUN mkdir -p /etc/gdm && printf '[daemon]\nAutomaticLoginEnable=True\nAutomaticLogin=oni\n' > /etc/gdm/custom.conf

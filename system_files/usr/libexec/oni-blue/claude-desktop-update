@@ -80,5 +80,6 @@ update-desktop-database "$DATA/applications" 2>/dev/null || true
 ls -1 "$ROOT" | grep -v -e '^current$' -e '\.new$' | sort -V | head -n -2 | while read -r old; do rm -rf "${ROOT:?}/$old"; done
 echo "Claude Desktop $ver is installed."
 if pgrep -u "$(id -u)" -f "$ROOT/" >/dev/null && command -v notify-send >/dev/null; then
-    notify-send --app-name="Oni Blue" -i claude-desktop "Claude Desktop updated" "Restart Claude to use version $ver." || true
+    T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }   # the person's language
+    notify-send --app-name="Oni Blue" -i claude-desktop "$(T "Claude Desktop updated")" "$(T "Restart Claude to use version %1." "$ver")" || true
 fi

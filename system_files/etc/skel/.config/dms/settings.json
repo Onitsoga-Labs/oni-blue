@@ -39,6 +39,12 @@
       "h": 1
     },
     {
+      "id": "brightnessSlider",
+      "enabled": true,
+      "w": 4,
+      "h": 1
+    },
+    {
       "id": "wifi",
       "enabled": true,
       "w": 4,
@@ -107,6 +113,7 @@
   },
   "launcherUseOverlayLayer": true,
   "launcherStyle": "full",
+  "sortAppsAlphabetically": true,
   "touchpadNaturalScroll": false,
   "touchpadClickMethod": "clickfinger",
   "cursorSettings": {
@@ -276,7 +283,7 @@
       "innerPadding": 5,
       "barInsetPadding": -1,
       "bottomGap": 0,
-      "transparency": 0.4,
+      "transparency": 0.65,
       "widgetTransparency": 1,
       "squareCorners": false,
       "noBackground": true,
@@ -382,7 +389,7 @@
       "borderColor": "primary",
       "borderOpacity": 1,
       "borderThickness": 2,
-      "launcherEnabled": true,
+      "launcherEnabled": false,
       "launcherLogoMode": "custom",
       "launcherLogoCustomPath": "/usr/share/oni-blue/logo/oni-blue-mark-white.svg",
       "launcherLogoColorOverride": "primary",
@@ -401,6 +408,11 @@
       "magnificationExpand": true,
       "order": [],
       "widgets": [
+        {
+          "id": "dock_oni_launcher",
+          "widgetId": "oniLauncher",
+          "enabled": true
+        },
         {
           "id": "dock_launcher",
           "widgetId": "dockLauncher",
@@ -441,5 +453,8 @@
   "hyprlandWobbleMass": 40,
   "hyprlandWobbleMesh": 3,
   "hyprlandWobbleDamping": 10,
-  "hyprlandWobbleStiffness": 646
+  "hyprlandWobbleStiffness": 646,
+  "fontFamily": "Atkinson Hyperlegible Next",
+  "monoFontFamily": "Atkinson Hyperlegible Mono",
+  "displayFontFamily": "IBM Plex Sans Light"
 }

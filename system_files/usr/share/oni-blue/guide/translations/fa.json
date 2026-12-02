@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# راه دیگری برای نگه داشتن ابزارهای CLI در یک کانتینر، دور از سیستم."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# به‌روزرسانی‌ها، دیسک‌ها، فضا و سرویس‌ها را بررسی می‌کند."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# برنامه‌های دسکتاپ: Bazaar (Flathub). ابزارهای CLI: brew، یا یک toolbox،"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# فضا را با خیال راحت آزاد می‌کند."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: جای ابزارهای خط فرمان. نیازی به راه‌اندازی دوباره نیست."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# اسکریپتی که فقط ID=fedora را بررسی می‌کند ممکن است بگوید \"unsupported\": از مراحل Fedora آن یا یک toolbox استفاده کنید."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# شما را از نشست خارج می‌کند."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# یک کانتینر Fedora هم‌نسخه با این نسخه می‌سازد."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# نصب نیست. ترمینال اینجا Ghostty است: Super+T آن را باز می‌کند."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# روی سیستم پایه نه: آن یک ایمیج فقط‌خواندنی است."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# هیچ چیزی به اشتراک گذاشته نمی‌شود، مگر آنچه خودتان انتخاب کرده باشید."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# فرمان‌های کمکی Oni Blue. ujust check-health را امتحان کنید."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# اسکریپت‌هایی که از Fedora پشتیبانی می‌کنند ID_LIKE را می‌خوانند. اسکریپتی که فقط"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# نسخه‌ای از سیستم را که اجرا می‌کنید نشان می‌دهد، نسخه قبلی که"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# نشان می‌دهد این رایانه چه چیزهایی را به اشتراک می‌گذارد و چطور هر کدام را تغییر دهید."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# برنامه را به شکل یک واحد systemd اجرا می‌کند. در میانبرهایتان از همین شکل استفاده کنید."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# مراحل داخل کانتینر toolbox شما."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# هنوز هست. ترمینال‌ها fish را اجرا می‌کنند و bash پوسته ورود می‌ماند."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# ویرایشگر پیش‌فرض."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# ترمینال اصلی. Super+T آن را باز می‌کند."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# فایل‌های سیستم فقط‌خواندنی هستند، پس بیشتر عادت‌های sudo اینجا کار نمی‌کنند."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# این نمایش چند فرمان را می‌شناسد. برای دیدنشان help را تایپ کنید."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# امتحان کنید: rpm-ostree status، cat /etc/os-release، sudo dnf install htop،"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# فرمانی را که در توزیع دیگری می‌زدید تایپ کنید. برای ایده help را تایپ کنید."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# برای فرمان‌هایی که این نمایش می‌شناسد help را تایپ کنید."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop، toolbox create، toolbox enter، ujust check-health،"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# اینجا cat در واقع bat را اجرا می‌کند."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# در منوی بوت نگه داشته شده، و به‌روزرسانی‌ای که منتظر راه‌اندازی دوباره بعدی است."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# اینجا ls، ll و lt در واقع eza را اجرا می‌کنند."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install یک RPM را روی ایمیج لایه می‌کند. کار می‌کند، اما"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# به‌روزرسانی‌ها را کند می‌کند، پس آخرین راه است. به‌روزرسانی‌ها خودشان می‌آیند."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create، سپس toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system، ujust privacy، uwsm app -- ghostty، uwsm stop، ls، cd، micro، clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# که در آن dnf مثل همیشه کار می‌کند."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: فرمان cd به پوشه‌هایی که زیاد استفاده می‌کنید می‌پرد."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 و %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 اکنون نوار عنوان دارد. فوراً تغییر کرد."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 اکنون نوار عنوان ندارد. با Super+Q آن را ببندید، یا با نگه داشتن Super آن را بکشید."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "اکنون %1 کلید کاری انجام می‌دهند"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 اکنون دو نوار عنوان دارد، مال خودش و مال ما. به همین دلیل حالت خودکار به آن کاری ندارد."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 از %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 باز می‌شود در"
+  },
+  "%1 results": {
+    "%1 results": "%1 نتیجه"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "تصویر پس‌زمینه %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 از %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · بررسی سریع"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1، بعداً برمی‌گردم"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1، راحتم"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: برگشت به خودکار"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: نوار عنوان پنهان شد"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: نوار عنوان نمایش داده شد"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**فایل‌ها**، {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**ناظر سیستم** (درون DMS)، {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": "برنامه‌های ‎.exe مستقیم اجرا نمی‌شوند"
+  },
+  "0 of 0": {
+    "0 of 0": "0 از 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "اکنون 1 کلید کاری انجام می‌دهد"
+  },
+  "1 result": {
+    "1 result": "1 نتیجه"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 باز کردن · Shift+عدد خصوصی · R به خاطر سپردن · C کپی · S تنظیمات · Esc لغو"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 پنجره:</b> جدیدترین پنجره، پنجره‌ای را که در آن بودید دو نیم کرد. هیچ چیز پشت چیز دیگری پنهان نمی‌شود."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "برچسب <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>همه پنجره‌ها</b> همه پنجره‌ها را یک‌جا تنظیم می‌کند: خودکار، <b>روشن برای همه</b> یا <b>خاموش</b>. برنامه‌هایی که یکی‌یکی تنظیم کرده‌اید انتخاب شما را نگه می‌دارند. به جای آن یک برنامه را امتحان کنید."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>در حال شارژ</b> تا %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>تنظیمات DMS ← باتری</b>، در کارت <b>محافظت</b>. یک بار برای اعمال، رمز عبورتان را می‌پرسد، سپس نشان می‌دهد «محدودیت شارژ اعمال شد»."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>شناور.</b> آن را با نوار عنوانش جابه‌جا کنید. برای چیدن دوباره، باز {Super+Shift+F} را بزنید."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>رایگان، و مال شما.</b> بدون ساختن حساب، بدون تبلیغ، و هیچ چیز به جایی فرستاده نمی‌شود مگر خودتان بخواهید."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>پر در 100%.</b> این لپ‌تاپ محدودیتی ندارد."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>تمام‌صفحه:</b> حتی نوار هم کنار می‌رود. برای برگشتن، باز {Super+F} را بزنید."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>ثابت روی %1%.</b> به برق وصل است، اما شارژ نمی‌شود. باتری استراحت می‌کند."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>این</b> rpm-ostree است: یک ایمیج فقط‌خواندنی که یکجا به‌روز می‌شود. روی میزبان <code>dnf install</code> ندارید؛ برنامه‌ها از Flathub می‌آیند و ابزارهای CLI از Homebrew یا یک toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>مانند</b> Windows Update و System Restore، داخلی و خودکار. هرگز خودش رایانه‌تان را دوباره راه‌اندازی نمی‌کند."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>مانند</b> به‌روزرسانی گوشی: کل سیستم یکجا عوض می‌شود و نسخه قبلی برای احتیاط نگه داشته می‌شود."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>مانند</b> درایو سیستمی مهروموم‌شده macOS: برنامه‌ها نمی‌توانند آن را تغییر دهند. و نسخه قبلی همیشه یک راه‌اندازی دوباره فاصله دارد."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>بزرگ‌شده.</b> نوار سر جایش می‌ماند. {Super+Down} آن را برمی‌گرداند."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>شارژ نمی‌شود.</b> بالای محدودیت %1% است، پس روی %2% می‌ماند. فقط وقتی با باتری کار کنید پایین می‌آید."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>به خاطر سپرده شد:</b> %1 بی‌سؤال مستقیم در %2 باز شد."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>برگشت فقط سیستم را شامل می‌شود، هرگز فایل‌های شما را.</b> به‌روزرسانی‌ها و برگشت‌ها به پوشه خانگی شما دست نمی‌زنند. مثل هر رایانه دیگری، از فایل‌هایتان پشتیبان بگیرید."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>همان کار</b> KWin یا Mutter، اما کاشی‌کاری، مثل i3 یا sway، با پویانمایی‌های نرم. دسکتاپ‌های شما (فضاهای کاری) را هم اداره می‌کند."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>همان کار</b> بخشی از Windows که پنجره‌ها را جابه‌جا، چسبان و روی هم می‌کند. مثل Snap Layouts، که هر بار برایتان انجام می‌شود."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>همان کار</b> بخشی از macOS که پنجره‌ها را جابه‌جا می‌کند، به‌علاوه Spaces و Mission Control. مثل Split View، که هر بار برایتان انجام می‌شود."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>برای بعد نگه داشته شد.</b> در نوار علامت خورده تا هر وقت خواستید برگردید."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>مثل</b> تقسیم صفحه در تبلت، که هر بار برنامه‌ای باز می‌کنید برایتان انجام می‌شود."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>تیک خورد.</b> در نوار بالا نشان داده می‌شود."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>دو پنجره:</b> صفحه دو نیم می‌شود."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>به‌روزرسانی آماده است.</b> دفعه بعد که دوباره راه‌اندازی کنید نصب می‌شود. نسخه فعلی شما در منوی بوت می‌ماند."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>نگه داشته شده"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>با کلیدی که نگه داشته‌اید کاری می‌کند"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>آسان"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>سبک"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>امن"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>پایدار"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> %1 را کپی کرد. چیزی باز نشد."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: این سایت نمایه‌ای را که انتخاب می‌کنید به خاطر می‌سپارد."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> یا نوار بالا برای جابه‌جا شدن"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> حرکت <kbd>Enter</kbd> باز کردن"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>پایین</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>شب‌ها دانلود می‌شود</small>بعدی"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>برای احتیاط نگه داشته شده</small>قبلی"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>وسط</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>مهروموم‌شده، فقط‌خواندنی</small>اکنون"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>بالا</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>به <em>دسکتاپ تازه</em> خود خوش آمدید"
+  },
+  "A Mac": {
+    "A Mac": "یک Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "باتری‌ای که <em>سال‌ها</em> بیشتر دوام می‌آورد"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "یک کانتینر با مدیر بسته خودش: `toolbox create`، سپس `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "یک میانبر دسکتاپ. آن را در تنظیمات DMS ← نگاشت‌کلیدها تغییر دهید."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "یک توزیع: Fedora Silverblue با Hyprland و DMS، آماده برای شما"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "شروع خوبی است. هر وقت لازم داشتید Super+/ فهرست را نشان می‌دهد."
+  },
+  "A fresh start": {
+    "A fresh start": "یک شروع تازه"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "یک پوسته کامل در یکجا: نوار، لانچر، اعلان‌ها و تنظیمات، نوشته‌شده برای Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "صفحه‌کلیدی که خودش را <em>توضیح می‌دهد</em>"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "دسکتاپی سبک که توان رایانه را برای برنامه‌هایتان باقی می‌گذارد."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "پنجره بزرگ‌شده سر جایش می‌ماند. برای برگرداندنش به کاشی خودش، دوباره روی <b>+</b> آن کلیک کنید یا {Super+Down} را بزنید."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "ظاهری امروزی برای 7-Zip: فایل‌های 7z، zip و tar را می‌سازد و باز می‌کند، و rar، gz، bz2 و xz را باز می‌کند."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "هر 15 دقیقه یک تصویر پس‌زمینه تازه"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "یک مدیر رمز عبور. رمزهایتان در یک فایل قفل‌شده روی همین رایانه می‌مانند."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "تصویری از آنچه دیسک شما را پر کرده است."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "یک پنل تنظیمات سریع"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "پنجره دوم صفحه را دو نیم می‌کند. پنجره سوم یکی از نیمه‌ها را دوباره نصف می‌کند."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "یک گشت کوتاه، هر بار یک صفحه. هر تصویر اینجا یک اسباب‌بازی است: کلیکش کنید، بکشیدش، کلید بزنید. هیچ کاری که اینجا می‌کنید رایانه‌تان را تغییر نمی‌دهد."
+  },
+  "A slow app": {
+    "A slow app": "یک برنامه کُند"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "یک حساب، درست در لانچر."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "یک کامپوزیتور کاشی‌کاری Wayland، مثل sway، با پویانمایی"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "ابزاری برای ساختن چیزهای دور پنجره‌ها: نوارها، منوها، پنجره‌های بازشو. DMS با آن ساخته شده. روی دسکتاپ شما فقط اجرا می‌شود؛ هرگز آن را باز نمی‌کنید."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Action Center / تنظیمات سریع"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Activity Monitor"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "یک کلید اضافه یا حذف کنید."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "تصاویر خودتان را در برنامه <b>تصاویر پس‌زمینه</b> اضافه کنید: تیره، روشن یا هر دو."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "تصاویر پس‌زمینه خودتان را اضافه کنید و آن‌ها را در تیره، روشن یا هر دو بچینید."
+  },
+  "Again": {
+    "Again": "دوباره"
+  },
+  "All": {
+    "All": "همه"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "همه‌چیز تمام شد. از Oni Blue لذت ببرید."
+  },
+  "All shortcuts": {
+    "All shortcuts": "همه میانبرها"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "روی هر ده دسکتاپ چیزی هست."
+  },
+  "All windows": {
+    "All windows": "همه پنجره‌ها"
+  },
+  "Already here": {
+    "Already here": "از قبل اینجاست"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "از قبل روی <em>رایانه</em> شما"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab، Alt+F4، Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "یک AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "یک برنامه درست کار نمی‌کند"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "میانبر برنامه: درون برنامه‌ها کار می‌کند."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "برنامه‌ای که فقط به شکل AppImage عرضه می‌شود"
+  },
+  "An update arrives": {
+    "An update arrives": "یک به‌روزرسانی می‌رسد"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "و <em>Quickshell</em>؟"
+  },
+  "Android Settings": {
+    "Android Settings": "تنظیمات Android"
+  },
+  "Android apps": {
+    "Android apps": "برنامه‌های Android"
+  },
+  "Another Linux": {
+    "Another Linux": "یک لینوکس دیگر"
+  },
+  "Answer each one": {
+    "Answer each one": "به هر کدام پاسخ دهید"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "اعمال"
+  },
+  "Apps": {
+    "Apps": "برنامه‌ها"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "برنامه‌ها پیش از استفاده از فایل‌ها، دوربین یا میکروفون شما اجازه می‌گیرند."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "برنامه‌ها به شکل واحدهای systemd اجرا می‌شوند. در میانبرهایتان برنامه‌ها را با `uwsm app -- <app>` اجرا کنید. با `uwsm stop` از نشست خارج شوید."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "برنامه‌ها در حین استفاده به‌روز می‌شوند. هرگز به راه‌اندازی دوباره کامل نیاز ندارند، فقط باز و بسته کردن همان برنامه."
+  },
+  "Archive tools": {
+    "Archive tools": "ابزارهای فشرده‌سازی"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "فایل‌های فشرده در %1 باز می‌شوند."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "لانچر ArtCraft"
+  },
+  "Ask for help": {
+    "Ask for help": "کمک بخواهید"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "هر بار اول می‌پرسد"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "قله‌های شفق"
+  },
+  "Auto": {
+    "Auto": "خودکار"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "خودکار، نمایش یا پنهان برای هر برنامه، و دکمه‌هایی که می‌خواهید. اسلاید نوار عنوان را ببینید."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "خودکار: Oni Blue به این برنامه نوار عنوان می‌دهد."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "خودکار: نوار عنوان فقط اگر برنامه خودش نوار عنوان نکشد."
+  },
+  "Automatic": {
+    "Automatic": "خودکار"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "چیدمان خودکار کاشی‌ها، به‌علاوه {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "خودکار. هرگز خودش رایانه‌تان را دوباره راه‌اندازی نمی‌کند"
+  },
+  "Back": {
+    "Back": "بازگشت"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "دوباره در کاشی‌ها."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "دوباره روی <b>نسخه %1</b>، درست همان‌طور که بود. به فایل‌های شما هیچ دستی نخورد."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "برگشت به لپ‌تاپی که پشتیبانی می‌کند"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "برگشت به دسکتاپ %1."
+  },
+  "Back to the start": {
+    "Back to the start": "برگشت به آغاز"
+  },
+  "Bar": {
+    "Bar": "نوار"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "با نوار یا بی‌نوار، این‌ها همیشه کار می‌کنند"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "باتری‌ها در 100% زودتر از همه فرسوده می‌شوند. <b>محدودیت شارژ</b> شارژ را زودتر متوقف می‌کند، مثلاً در 80%. محدودیت را بکشید، اعمال را بزنید و به برق وصل کنید."
+  },
+  "Battery": {
+    "Battery": "باتری"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "باتری روی %1 درصد"
+  },
+  "Battery backup": {
+    "Battery backup": "باتری پشتیبان"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar فروشگاه برنامه است. برنامه‌های آن خودشان به‌روز می‌شوند."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "اتاق زیرشیروانی Bazaar"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "قبلی<small id=\"vbefore\">نسخه 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "بهترین: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "مسدود شد. فایل‌های سیستم فقط‌خواندنی هستند، پس برنامه‌ها نمی‌توانند به آن‌ها آسیب بزنند."
+  },
+  "Boot menu": {
+    "Boot menu": "منوی بوت"
+  },
+  "Browser": {
+    "Browser": "مرورگر"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "نمایه‌های مرورگر"
+  },
+  "Browser picker": {
+    "Browser picker": "انتخابگر مرورگر"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "انتخابگر نمایه مرورگر"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "مرورگرها، گفتگو، اداری، بازی، برنامه‌های خلاقانه"
+  },
+  "Built in": {
+    "Built in": "داخلی"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "خنک می‌سوزد. هرگز خاموش نمی‌شود."
+  },
+  "Calculator": {
+    "Calculator": "ماشین‌حساب"
+  },
+  "Camera": {
+    "Camera": "دوربین"
+  },
+  "Cancel": {
+    "Cancel": "لغو"
+  },
+  "Cancelled.": {
+    "Cancelled.": "لغو شد."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "لغو شد. چیزی باز نشد."
+  },
+  "Carry a window": {
+    "Carry a window": "بردن یک پنجره"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "بردن خاموش است. عددهای زیر فقط جابه‌جا می‌کنند."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "بردن روشن است: یک شماره دسکتاپ را از پایین انتخاب کنید و پنجره‌ای که در آن هستید همراه شما به آنجا می‌رود."
+  },
+  "Carry the window": {
+    "Carry the window": "پنجره را ببر"
+  },
+  "Categories": {
+    "Categories": "دسته‌ها"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "هر وقت خواستید با دکمه بالا تغییرش دهید. صفحه <b>سبک شما</b> در نصب‌کننده هم این را پرسید؛ برنامه <b>Presets</b> بعداً کلیدها، حرکت‌ها و پیمایش شما را تغییر می‌دهد."
+  },
+  "Change the gestures": {
+    "Change the gestures": "تغییر حرکت‌ها"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "تغییر تصویر پس‌زمینه"
+  },
+  "Changed": {
+    "Changed": "تغییر کرد"
+  },
+  "Chapters": {
+    "Chapters": "فصل‌ها"
+  },
+  "Charge limit": {
+    "Charge limit": "محدودیت شارژ"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "محدودیت شارژ اعمال شد"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "محدودیت شارژ روی این سخت‌افزار پشتیبانی نمی‌شود."
+  },
+  "Chat": {
+    "Chat": "گفتگو"
+  },
+  "Check": {
+    "Check": "بررسی"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "برچسب‌ها نتیجه را محدود می‌کنند"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "برچسب‌های زیر کادر جستجو برنامه‌هایتان را دسته‌بندی می‌کنند؛ بقیه زیر <b>بیشتر ▾</b> منتظرند. روی آن‌ها پیمایش کنید یا {Ctrl+Tab} را بزنید؛ {Ctrl+1} تا {Ctrl+9} مستقیم به یکی می‌پرند."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "یک نمایه مرورگر انتخاب کنید"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "یک نسخه برای راه‌اندازی انتخاب کنید"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "نسخه قبلی را در منوی بوت انتخاب کنید"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "انتخاب کنید کشیدن و نیشگون روی تاچ‌پد چه کاری انجام دهد. در آغاز مثل ترک‌پد Mac است."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "انتخاب کنید کدام برنامه‌ها نوار عنوان بگیرند"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "انتخاب نمایه مرورگر"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "انتخاب تصویر پس‌زمینه"
+  },
+  "Class group": {
+    "Class group": "گروه کلاس"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "پاک کردن تیک‌ها"
+  },
+  "Click Super": {
+    "Click Super": "روی Super کلیک کنید"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "برای رها کردن دوباره روی Super کلیک کنید: یک ضربه تنها روی Super لانچر را باز می‌کند."
+  },
+  "Click a file": {
+    "Click a file": "روی یک فایل کلیک کنید"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "روی یک فایل کلیک کنید تا ببینید کدام برنامه بازش می‌کند."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "برای رها کردن، دوباره روی کلید نگه‌داشته کلیک کنید."
+  },
+  "Click a link": {
+    "Click a link": "روی یک پیوند کلیک کنید"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "روی یک پیوند در گفتگو کلیک کنید."
+  },
+  "Click a window": {
+    "Click a window": "روی یک پنجره کلیک کنید"
+  },
+  "Click a window first.": {
+    "Click a window first.": "اول روی یک پنجره کلیک کنید."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "روی هر پنجره‌ای در دسکتاپ کلیک کنید. روی دسکتاپ شما، Esc لغو می‌کند."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "روی آن یا هر کلیدی کلیک کنید. کلیدهای روشن کاری انجام می‌دهند."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "روی کلیدها کلیک کنید: اول کلیدهای نگه‌داشتنی، بعد خود کلید. یک ضربه Super یعنی دو بار Super."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "برای باز کردن لانچر روی لوگو کلیک کنید یا در دکمه‌ها روی <b>Super</b> بزنید. یا وقتی دسکتاپ انتخاب شده <kbd>T</kbd> را بزنید."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "برای باز کردن برنامه‌ها روی لوگو کلیک کنید"
+  },
+  "Clipboard": {
+    "Clipboard": "کلیپ‌بورد"
+  },
+  "Clipboard history": {
+    "Clipboard history": "تاریخچه کلیپ‌بورد"
+  },
+  "Close": {
+    "Close": "بستن"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "بستن (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "بستن یک پنجره"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "ببندید و دوباره باز کنید"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "با {Super+Q} ببندیدش، سپس از لانچر بازش کنید. برنامه‌ها جدا از سیستم به‌روز می‌شوند، پس معمولاً همین کافی است."
+  },
+  "Close search": {
+    "Close search": "بستن جستجو"
+  },
+  "Close the guide": {
+    "Close the guide": "بستن راهنما"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "بستن پنجره (ترمینال‌ها اول می‌پرسند)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "بسته شد. بقیه بزرگ می‌شوند تا فضا را پر کنند."
+  },
+  "Coastal tram": {
+    "Coastal tram": "تراموای ساحلی"
+  },
+  "Color picker": {
+    "Color picker": "انتخابگر رنگ"
+  },
+  "Colors": {
+    "Colors": "رنگ‌ها"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "رنگ‌ها از تصویر پس‌زمینه شما می‌آیند. افزونه‌هایی مثل Wisp چیزهای کوچک را اضافه می‌کنند."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "رنگ‌ها از <em>تصویر پس‌زمینه</em> شما پیروی می‌کنند"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "رنگ‌های برداشته‌شده از این تصویر پس‌زمینه:"
+  },
+  "Come back to this": {
+    "Come back to this": "بعداً برمی‌گردم"
+  },
+  "Comfortable": {
+    "Comfortable": "راحتم"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "با <em>%1</em> راحت شده‌اید؟"
+  },
+  "Coming from": {
+    "Coming from": "آمده از"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "آمده از Windows. برای تغییر کلیک کنید"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "آمده از Mac. برای تغییر کلیک کنید"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "از Mac آمده‌اید؟"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "آمده از یک لینوکس دیگر. برای تغییر کلیک کنید"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "کلید Command"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "ابزارهای خط فرمان و برنامه‌نویسی"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "ابزارهای خط فرمان: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "مرکز کنترل"
+  },
+  "Control center": {
+    "Control center": "مرکز کنترل"
+  },
+  "Copied": {
+    "Copied": "کپی شد"
+  },
+  "Copy": {
+    "Copy": "کپی"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "کپی (درون برنامه‌ها، مثل Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "کپی و چسباندن همان است"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "کپی و چسباندن با Ctrl است، نه ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "کپی، در ترمینال"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "قله‌های ارغوانی"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) <b>پوسته</b> است: نوار، لانچر، داک، اعلان‌ها، تنظیمات سریع، صفحه قفل و تنظیمات. یک بخش را انتخاب کنید."
+  },
+  "DMS Settings": {
+    "DMS Settings": "تنظیمات DMS"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "تنظیمات DMS ← باتری"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "تنظیمات DMS ← افزونه‌ها"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS با Quickshell ساخته شده، ابزاری برای ساختن دسکتاپ. هرگز لازم نیست به آن دست بزنید. اگر DMS خانه‌ای است که در آن زندگی می‌کنید، Quickshell آجرهایی است که خانه از آن‌ها ساخته شده."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS همه چیزِ <em>دور</em> پنجره‌های شماست"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS نوار، لانچر، داک، تنظیمات سریع و تنظیمات است: همه چیزِ دور پنجره‌های شما."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS رنگ نوار، منوها، دکمه‌ها و بسیاری از برنامه‌ها را از تصویر پس‌زمینه شما برمی‌دارد. با {Super+W} عوضش کنید و همه چیز همراهش عوض می‌شود. یکی را انتخاب کنید."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS افزونه می‌پذیرد: افزودنی‌های کوچکی که در نوار می‌مانند یا هر وقت لازم باشند ظاهر می‌شوند. این‌ها همراه Oni Blue می‌آیند."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS، در بالا"
+  },
+  "Dark": {
+    "Dark": "تیره"
+  },
+  "Dark mode": {
+    "Dark mode": "حالت تیره"
+  },
+  "Default": {
+    "Default": "پیش‌فرض"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "به لپ‌تاپ بستگی دارد"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "دسکتاپ %1، %2 پنجره"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "دسکتاپ %1، 1 پنجره"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "دسکتاپ %1، خالی"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "دسکتاپ <b>%1</b>، خالی و آماده."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "دسکتاپ <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "برنامه‌های دسکتاپ"
+  },
+  "Desktops": {
+    "Desktops": "دسکتاپ‌ها"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "دسکتاپ‌های 1 تا 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "نمایش دسکتاپ‌ها. 1 تا 0 را برای پریدن بزنید، Shift و یک عدد برای بردن پنجره به آنجا، پیکان‌های چپ و راست برای دسکتاپ قبلی و بعدی، D برای دسکتاپ تازه، O برای نمای کلی."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "دسکتاپ‌ها: {Super+1} … {Super+0}، یا با سه انگشت به پهلو بکشید"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "پنجره‌های گفتگو از قبل شناورند."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "پنجره‌های گفتگو و بازشوهای کوچک <b>خودشان شناورند</b>. برای بستن روی OK کلیک کنید."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "تحلیلگر مصرف دیسک"
+  },
+  "Disks": {
+    "Disks": "دیسک‌ها"
+  },
+  "Disks and storage": {
+    "Disks and storage": "دیسک‌ها و فضای ذخیره‌سازی"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "حالت نمایشگر (نمایه بعدی)"
+  },
+  "Dock": {
+    "Dock": "داک"
+  },
+  "Docs": {
+    "Docs": "اسناد"
+  },
+  "Documents": {
+    "Documents": "اسناد"
+  },
+  "Done": {
+    "Done": "انجام شد"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "در حال دانلود <b>نسخه %1</b> در پس‌زمینه. تا وقتی کار می‌کنید چیزی تغییر نمی‌کند."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "نوار عنوان را روی پنجره دیگری بکشید تا جایشان عوض شود. برای تغییر اندازه، فاصله بین پنجره‌ها را بکشید."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "برای جابه‌جا کردن پنجره، نوار عنوانش را بکشید. {Super+Shift+F} پنجره را شناور می‌کند."
+  },
+  "Drag to resize": {
+    "Drag to resize": "برای تغییر اندازه بکشید"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "روی هیچ پنجره‌ای رها نشد، پس برگشت. روی پنجره دیگری رهایش کنید تا به آنجا برود."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: نوار، داک، اعلان‌ها، تنظیمات سریع، صفحه قفل و تنظیمات. ساخته‌شده با Quickshell. افزونه‌ها چیزهای بیشتری اضافه می‌کنند، مثل لانچر Oni Blue."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "هر برنامه منوهایش را در پنجره خودش نگه می‌دارد"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "هر پنجره تازه نیمی از فضا را می‌گیرد. هیچ چیز پنهان نمی‌شود."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "جاهای دیگر"
+  },
+  "Emoji": {
+    "Emoji": "ایموجی"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emoji & Symbols (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "پنل ایموجی"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "دسکتاپ خالی. با {Super+T} یا لانچر چیزی باز کنید."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter پاسخ را کپی می‌کند"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "برای باز کردن قفل، رمز عبورتان را وارد کنید"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "همه برنامه‌هایتان، با اندازه و داده‌هایشان. باقی‌مانده‌ها را پاک کنید، به نسخه قدیمی‌تر برگردید، یا منبع برنامه دیگری اضافه کنید."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "هر مرورگر، هر نمایه"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "هر رایانه به یک سیستم‌عامل نیاز دارد: برنامه‌ای که آن را روشن می‌کند، برنامه‌هایتان را نشان می‌دهد و همه چیز را در حال کار نگه می‌دارد. گوشی‌ها iOS یا Android دارند. این رایانه Oni Blue دارد."
+  },
+  "Every feature": {
+    "Every feature": "همه قابلیت‌ها"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "هر پیوند می‌پرسد <em>جایش</em> کجاست"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "هر پیوند می‌پرسد در کدام مرورگر و نمایه باز شود."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "هر پیوند می‌پرسد در کدام مرورگر و نمایه باز شود. {Super+B} هر وقت بخواهید بازش می‌کند."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "هر پیوند می‌پرسد در کدام مرورگر و نمایه باز شود. هنوز مرورگر ندارید؟ یکی از Bazaar، فروشگاه برنامه، بگیرید."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "هر پیوند می‌پرسد در کدام مرورگر و نمایه باز شود: %1. آنجا R را بزنید تا آن سایت همیشه در نمایه‌ای که انتخاب می‌کنید باز شود."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "همه‌شان. راهتان را بلدید."
+  },
+  "Every shortcut": {
+    "Every shortcut": "همه میانبرها"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "هر به‌روزرسانی را می‌شود برگرداند"
+  },
+  "Everyday": {
+    "Everyday": "روزمره"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "همه چیزِ دور پنجره‌های شما"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "همه چیز با موس، تاچ‌پد یا صفحه لمسی کار می‌کند. میانبرها برای وقتی است که بخواهید سریع‌تر باشید: {Super+/} همه را فهرست می‌کند."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "همه چیز با موس کار می‌کند. میانبرها اضافه‌اند، هرگز امتحان نیستند."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "هر چیزی که قبلاً استفاده می‌کردید اینجا جایی دارد، بیشترشان با یک کلید. برنامه Presets کلیدها را مثل رایانه‌ای که می‌شناسید می‌کند."
+  },
+  "Explore": {
+    "Explore": "کاوش"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "برنامه‌های محبوب در پایین"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: سیستمی که خودش را <em>خراب نمی‌کند</em>"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora، ایمیج‌محور با rpm-ostree. Flatpak برای برنامه‌ها، toolbox یا brew برای بقیه"
+  },
+  "File Explorer": {
+    "File Explorer": "File Explorer"
+  },
+  "Files": {
+    "Files": "فایل‌ها"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "پالایش میانبرها"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "پالایش: اسکرین‌شات، دسکتاپ، قفل…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "ده دقیقه اول"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "اول: <em>از کجا آمده‌اید؟</em>"
+  },
+  "Five things": {
+    "Five things": "پنج چیز"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak و Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "چرخاندن تقسیم از کنار‌هم به بالا‌و‌پایین"
+  },
+  "Flip and snap": {
+    "Flip and snap": "چرخاندن و چسباندن"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "چرخاندن به دو پنجره کنار هم یا روی هم نیاز دارد. یکی دیگر باز کنید."
+  },
+  "Flip split": {
+    "Flip split": "چرخاندن تقسیم"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "آن تقسیم را با {Super+J} بچرخانید"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "چرخاندن جهت تقسیم"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "چرخید: <b>کنار هم</b> شد <b>بالا و پایین</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "چرخید: <b>بالا و پایین</b> شد <b>کنار هم</b>."
+  },
+  "Float": {
+    "Float": "شناور"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "شناور کردن پنجره (برای کاشی کردن دوباره بزنید)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "پوشه‌ها در %1 باز می‌شوند."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "برای برنامه‌هایی که به شکل AppImage می‌آیند. آن‌ها را به لانچر اضافه می‌کند و به‌روز نگه می‌دارد."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "برای کنجکاوها: یک ابزار ساخت پوسته QtQuick (QML) است، و DMS پوسته کاملی است که برای آن نوشته شده."
+  },
+  "Forget everything": {
+    "Forget everything": "همه چیز را فراموش کن"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "فراموش شد. هر پیوند دوباره می‌پرسد."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "یک درایو را فرمت کنید، سلامتش را بررسی کنید"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "یک درایو را فرمت کنید، سلامتش را بررسی کنید، یا از دیسک ایمیج بسازید."
+  },
+  "From Windows": {
+    "From Windows": "از Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "از Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "از یک لینوکس دیگر"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "از اینجا به بعد، هر میانبر آن را همین‌طور نشان می‌دهد، مثل {Super+T} برای ترمینال."
+  },
+  "From the launcher": {
+    "From the launcher": "از لانچر"
+  },
+  "Full screen": {
+    "Full screen": "تمام‌صفحه"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "تمام‌صفحه (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "تمام‌صفحه"
+  },
+  "Gestures": {
+    "Gestures": "حرکت‌ها"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "یک برنامه دلخواه از **Bazaar** بگیرید"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "گرفتن و مدیریت برنامه‌ها"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "برنامه‌ها را از Bazaar بگیرید"
+  },
+  "Getting apps": {
+    "Getting apps": "گرفتن برنامه‌ها"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "غار درخشان"
+  },
+  "Go back one version": {
+    "Go back one version": "یک نسخه به عقب برگردید"
+  },
+  "Go over it again now": {
+    "Go over it again now": "همین حالا دوباره مرور کن"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "رفتن به دسکتاپ %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "رفتن به دسکتاپ 1 تا 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "رفتن به دسکتاپ 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "رفتن به دسکتاپ بعدی"
+  },
+  "Groups": {
+    "Groups": "گروه‌ها"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "<em>این‌ها</em> را قبلاً دیده‌اید؟"
+  },
+  "Heard of it": {
+    "Heard of it": "اسمش را شنیده‌ام"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium، Chrome، Firefox، Brave، Edge و بیشتر، خودکار پیدا می‌شوند. هر نمایه کارتی با نام، رنگ و عکس خودش می‌گیرد."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "این حس شما درباره هر بخش است. روی یکی کلیک کنید تا به آن برگردید. هر وقت خواستید این راهنما را دوباره باز کنید: <b>به Oni Blue خوش آمدید</b> در لانچر."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "برنامه دوشنبه این است:"
+  },
+  "Hide": {
+    "Hide": "پنهان"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "هنگام روشن شدن رایانه Shift را نگه دارید و نسخه قبلی را انتخاب کنید. اگر نتواند راه بیفتد، خودش برمی‌گردد. فایل‌هایتان می‌مانند."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Super را نگه دارید و بکشید تا پنجره جابه‌جا شود. با سه انگشت بکشید. و فهرست کامل، اگر فهرست دوست دارید."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew یا یک toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. یا یک کانتینر toolbox: `toolbox create`، سپس `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "تکلیف‌ها آمده:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "دوست دارید گشت را چطور ببینید؟"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland پنجره‌های شما را <em>می‌چیند</em>"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland <b>مدیر پنجره</b> است: هر پنجره را می‌کشد، تصمیم می‌گیرد کجا برود و آن را پویانمایی می‌کند. تفاوت بزرگی که می‌بینید: پنجره‌ها روی هم تلنبار نمی‌شوند."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland پنجره‌هایتان را جا می‌دهد: به جای تلنبار شدن، صفحه را تقسیم می‌کنند."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland از پیکربندی Lua خودش استفاده می‌کند"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland، در پایین"
+  },
+  "I know it": {
+    "I know it": "بلدم"
+  },
+  "I use both": {
+    "I use both": "از هر دو استفاده می‌کنم"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "مطمئن نیستم مشکل چیست"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "هنوز گیر کرده‌ام"
+  },
+  "If you added it": {
+    "If you added it": "اگر اضافه‌اش کرده باشید"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "اگر <em>پنج</em> چیز یادتان بماند"
+  },
+  "Image Viewer": {
+    "Image Viewer": "نمایشگر تصویر"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "تصاویر در %1 باز می‌شوند."
+  },
+  "In a window": {
+    "In a window": "در یک پنجره"
+  },
+  "In the terminal": {
+    "In the terminal": "در ترمینال"
+  },
+  "Internet": {
+    "Internet": "اینترنت"
+  },
+  "It changes at once": {
+    "It changes at once": "فوراً تغییر می‌کند"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "به‌روزرسانی‌ها، دیسک‌ها، فضا و سرویس‌ها را بررسی می‌کند. برای آزاد کردن امن فضا:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "نتوانست درست راه بیفتد، پس <b>رایانه شما خودش به نسخه %1 برگشت</b>. به فایل‌هایتان هیچ دستی نخورد."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "همان کاری را می‌کند که Windows می‌کرد: رایانه را راه می‌اندازد، برنامه‌هایتان را نشان می‌دهد و همه چیز را در حال کار نگه می‌دارد. رایگان است، کارهای شما را زیر نظر ندارد، و از قطعات بازی ساخته شده که هر کسی می‌تواند بررسی کند."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "همان کاری را می‌کند که macOS می‌کرد: رایانه را راه می‌اندازد، برنامه‌هایتان را نشان می‌دهد و همه چیز را در حال کار نگه می‌دارد. رایگان است، کارهای شما را زیر نظر ندارد، و از قطعات بازی ساخته شده که هر کسی می‌تواند بررسی کند."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "شبانه در پس‌زمینه دانلود می‌شود. تا وقتی کار می‌کنید چیزی تغییر نمی‌کند."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "خود پنجره‌ها را می‌کشد و جابه‌جا می‌کند. همین چند لحظه پیش با آن آشنا شدید."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "پنجره‌هایتان را می‌کشد، هنگام باز کردن کاشی‌وار می‌چیند و پویانمایی می‌کند. دسکتاپ‌هایتان را هم اداره می‌کند: تا ده تا، با یک کلید."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "AppImageها را نصب و به‌روز می‌کند."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "دفعه بعد که دوباره راه‌اندازی کنید نصب می‌شود."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "خودش را Oni Blue معرفی می‌کند، ساخته‌شده بر پایه Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "با باز کردن، تقسیم می‌شود"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "روی <b>این پنجره</b> شروع می‌شود، آخرین پنجره‌ای که استفاده کردید. <b>کلیک روی یک پنجره</b> پنجره دیگری را انتخاب می‌کند."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "روی این پنجره شروع می‌شود: %1، آخرین پنجره‌ای که استفاده کردید. خودکار، نمایش یا پنهان را انتخاب کنید."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "از این به بعد همیشه آنجا باز می‌شود."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "همان لحظه که ذخیره کنید کار می‌کند. نیازی به خروج از نشست نیست."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "جایی کار می‌کند که فریمور لپ‌تاپ آستانه شارژ داشته باشد. جایی که ندارد، DMS می‌گوید روی این سخت‌افزار پشتیبانی نمی‌شود."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "یک سیستم لینوکس است که برایتان آماده شده: Fedora Silverblue در زیر، Hyprland و DMS در بالا، با برنامه‌ها، درایورها و به‌روزرسانی‌هایی که از قبل با هم کار می‌کنند."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "همین حالا تا جای ممکن چپ است."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "همین حالا تا جای ممکن راست است."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "آزاد است. در تنظیمات DMS ← نگاشت‌کلیدها کاری به آن بدهید."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "از چند قطعه ساخته شده: Hyprland برای پنجره‌ها، DMS دور آن‌ها، Fedora Silverblue در زیر."
+  },
+  "It's:": {
+    "It's:": "این است:"
+  },
+  "Jump": {
+    "Jump": "پرش"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "به یک بخش بپرید، یا آنچه دنبالش هستید را تایپ کنید."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "با {Super+2} به دسکتاپ 2 بپرید، و با {Super+1} برگردید"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "فقط گشت، بدون چیز دیگری روی صفحه. برای نگاه اول بهترین است."
+  },
+  "Keep going.": {
+    "Keep going.": "ادامه دهید."
+  },
+  "Keep my progress": {
+    "Keep my progress": "پیشرفتم را نگه دار"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "دسکتاپتان را دورش نگه دارید تا در همان حین چیزها را امتحان کنید."
+  },
+  "Keyboard": {
+    "Keyboard": "صفحه‌کلید"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "میانبرهای صفحه‌کلید"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "صفحه‌کلید. روی کلیدها کلیک کنید، یا انتخابش کنید و کلیدهای واقعی را بزنید."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "کلیدها، تاچ‌پد و پیمایش مثل Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "کلیدها، تاچ‌پد و پیمایش مثل Mac"
+  },
+  "Language": {
+    "Language": "زبان"
+  },
+  "Language: %1": {
+    "Language: %1": "زبان: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A نمای کلی را نشان می‌دهد، Launch B لانچر را"
+  },
+  "Launcher": {
+    "Launcher": "لانچر"
+  },
+  "Launcher settings": {
+    "Launcher settings": "تنظیمات لانچر"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "خروج از تمام‌صفحه"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "خروج از تمام‌صفحه (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "بگذارید یک برنامه فایلی از سیستم را تغییر دهد"
+  },
+  "Let's begin": {
+    "Let's begin": "شروع کنیم"
+  },
+  "Light": {
+    "Light": "روشن"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "روشن و تیره، هر کدام با تصاویر پس‌زمینه خودش"
+  },
+  "Light mode": {
+    "Light mode": "حالت روشن"
+  },
+  "Light or dark": {
+    "Light or dark": "روشن یا تیره"
+  },
+  "Like…": {
+    "Like…": "مثل…"
+  },
+  "Lock": {
+    "Lock": "قفل"
+  },
+  "Lock screen": {
+    "Lock screen": "صفحه قفل"
+  },
+  "Lock the screen": {
+    "Lock the screen": "قفل کردن صفحه"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "قفل، خروج از نشست یا خاموش کردن"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "چیزی را که دنبالش می‌روید جستجو کنید."
+  },
+  "Looking for something?": {
+    "Looking for something?": "دنبال چیزی هستید؟"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "خیلی چیزها از قبل اینجاست: فایل‌ها، نمایشگر PDF، مدیر رمز عبور و بیشتر."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "ساخته‌شده از <em>چهار</em> قطعه"
+  },
+  "Make a window float": {
+    "Make a window float": "شناور کردن یک پنجره"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "تمام‌صفحه کردن یک پنجره"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "آن را مثل رایانه‌ای که <em>می‌شناسید</em> کنید"
+  },
+  "Make it yours": {
+    "Make it yours": "مال خودتان کنید"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "میانبرها، حرکت‌های تاچ‌پد و پیمایش را مثل Windows، Mac یا GNOME کنید. هر کدام را جداگانه انتخاب کنید."
+  },
+  "Maximize": {
+    "Maximize": "بزرگ کردن"
+  },
+  "Maximize a window": {
+    "Maximize a window": "بزرگ کردن یک پنجره"
+  },
+  "Media": {
+    "Media": "رسانه"
+  },
+  "Meet %1": {
+    "Meet %1": "آشنایی با %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "آشنایی با DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "آشنایی با Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "آشنایی با Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "با <em>کلید Super</em> خود آشنا شوید"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "حالت"
+  },
+  "More": {
+    "More": "بیشتر"
+  },
+  "More help": {
+    "More help": "کمک بیشتر"
+  },
+  "More than apps": {
+    "More than apps": "بیش از برنامه‌ها"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "بیشتر کلیدهای Windows اینجا هم کار می‌کنند. چیزی را که دنبالش می‌روید جستجو کنید."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "بیشتر برنامه‌های محبوب نسخه لینوکسی در Bazaar دارند. خیلی‌های دیگر به شکل برنامه وب کار می‌کنند. Steam بیشتر بازی‌های Windows را خودش اجرا می‌کند."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "بیشتر میانبرها با یک کلید به نام <b>Super</b> شروع می‌شوند. روی صفحه‌کلید شما همان <b>⌘ Command</b> است، کنار کلید فاصله."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "بیشتر میانبرها با یک کلید به نام <b>Super</b> شروع می‌شوند. روی صفحه‌کلید شما، در PC همان <b>کلید Windows</b> و در Mac همان <b>⌘ Command</b> است."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "بیشتر میانبرها با یک کلید به نام <b>Super</b> شروع می‌شوند. روی صفحه‌کلید شما همان کلیدی است که <b>لوگوی Windows</b> دارد."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "بیشتر میانبرها با یک کلید به نام <b>Super</b> شروع می‌شوند. روی صفحه‌کلید شما کدام است؟"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "چرخ موس"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "موس، تاچ‌پد و <em>همه</em> میانبرها"
+  },
+  "Move": {
+    "Move": "جابه‌جا کردن"
+  },
+  "Move a window": {
+    "Move a window": "جابه‌جا کردن یک پنجره"
+  },
+  "Move search to the left": {
+    "Move search to the left": "بردن جستجو به چپ"
+  },
+  "Move search to the right": {
+    "Move search to the right": "بردن جستجو به راست"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "بردن پنجره به دسکتاپ %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "بردن پنجره به دسکتاپ 1 تا 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "بردن به چپ"
+  },
+  "Move to the right": {
+    "Move to the right": "بردن به راست"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "بردن پنجره به نمایشگر چپ"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "بردن پنجره به نمایشگر راست"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "جابه‌جا شد: سمت <b>پایین</b> %1 را گرفت. برای انتخاب سمت دیگر، نزدیک لبه دیگری رهایش کنید."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "جابه‌جا شد: سمت <b>چپ</b> %1 را گرفت. برای انتخاب سمت دیگر، نزدیک لبه دیگری رهایش کنید."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "جابه‌جا شد: سمت <b>راست</b> %1 را گرفت. برای انتخاب سمت دیگر، نزدیک لبه دیگری رهایش کنید."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "جابه‌جا شد: سمت <b>بالای</b> %1 را گرفت. برای انتخاب سمت دیگر، نزدیک لبه دیگری رهایش کنید."
+  },
+  "Mum": {
+    "Mum": "مامان"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "موسیقی در %1 پخش می‌شود."
+  },
+  "Natural": {
+    "Natural": "طبیعی"
+  },
+  "New desktop": {
+    "New desktop": "دسکتاپ تازه"
+  },
+  "New tab": {
+    "New tab": "زبانه تازه"
+  },
+  "New to all of it": {
+    "New to all of it": "همه‌اش برایم تازه است"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "همه‌اش برایم تازه است. برای تغییر کلیک کنید"
+  },
+  "New to me": {
+    "New to me": "برایم تازه است"
+  },
+  "New window": {
+    "New window": "پنجره تازه"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "پنجره‌های تازه روی بقیه می‌نشینند. باید دنبال پنجره‌ای که می‌خواهید بگردید."
+  },
+  "Next": {
+    "Next": "بعدی"
+  },
+  "Next chip": {
+    "Next chip": "برچسب بعدی"
+  },
+  "Next desktop": {
+    "Next desktop": "دسکتاپ بعدی"
+  },
+  "Next one now": {
+    "Next one now": "همین حالا بعدی"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "دسکتاپ بعدی یا قبلی"
+  },
+  "Next to the weather": {
+    "Next to the weather": "کنار آب‌وهوا"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "تصویر پس‌زمینه بعدی (تصادفی)"
+  },
+  "Next window": {
+    "Next window": "پنجره بعدی"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "بعدی<small id=\"vnext\">هنوز چیزی نیست</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "آفرین. بقیه با استفاده می‌آید."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "روی سیستم `sudo dnf install` نداریم"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "در آن جهت دسکتاپ دیگری در حال استفاده نیست."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "نیازی به باز کردن دوباره برنامه نیست. <b>واگرد</b> آن را برمی‌گرداند."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "پاسخ غلطی وجود ندارد، و هرگز لازم نیست این‌ها را تنظیم کنید. بگویید <b>بلدم</b> تا آن فصل تیک بخورد و رد شود. نوار بالا همچنان شما را به آنجا می‌برد."
+  },
+  "Not answered yet": {
+    "Not answered yet": "هنوز پاسخ داده نشده"
+  },
+  "Not checked yet": {
+    "Not checked yet": "هنوز بررسی نشده"
+  },
+  "Not remembering.": {
+    "Not remembering.": "به خاطر سپرده نمی‌شود."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "هنوز ذخیره نشده. تا ذخیره را نزنید چیزی تغییر نمی‌کند."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "این نیست: دوباره امتحان کنید، یا <b>نشانم بده</b>."
+  },
+  "Not yet": {
+    "Not yet": "هنوز نه"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "هنوز نه، برمی‌گردم"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "یادداشت‌ها و فایل‌های متنی ساده"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "یادداشت‌ها و فایل‌های متنی ساده."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "چیزی پیدا نشد. کلمه دیگری امتحان کنید."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "چیزی پیدا نشد. کلمه‌های دیگری امتحان کنید: «wifi»، «نصب»، «اسکرین‌شات»."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "به‌طور پیش‌فرض چیزی اینجا نیست"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "هیچ چیزی به اشتراک گذاشته نمی‌شود، مگر آنچه خودتان انتخاب کرده باشید. برای دیدن انتخاب‌هایتان و طرز تغییر هر کدام، اجرا کنید:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "چیزی جور نیست."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "چیزی جور نیست. «تنظیمات»، «فایل‌ها» یا «اسکرین‌شات» را امتحان کنید. یا برای همه میانبرها روی دسکتاپتان {Super+/} را بزنید."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "هنوز چیزی برای این ترکیب نیست"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "چیزی برای بستن نیست. اول چیزی باز کنید."
+  },
+  "Notification Center": {
+    "Notification Center": "Notification Center"
+  },
+  "Notifications": {
+    "Notifications": "اعلان‌ها"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "اکنون<small id=\"vnow\">نسخه 2</small>"
+  },
+  "Off": {
+    "Off": "خاموش"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "خاموش: نوار سطح واقعی را نشان می‌دهد."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "برنامه‌های اداری، عکس، ویدیو، طراحی و سه‌بعدی برای انتخاب: WordCraft، PhotoCraft، FilmCraft، CADCraft و بیشتر. اضافه یا حذفش کنید: `ujust artcraft on` یا `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "در حالت <b>خودکار</b>، Oni Blue فقط به پنجره‌هایی نوار باریک می‌دهد که خودشان نوار نمی‌کشند. وقتی اشتباه حدس بزند، آن برنامه را خودتان تنظیم کنید:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "در Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "در Oni Blue: پنجره‌ها صفحه را با هم تقسیم می‌کنند"
+  },
+  "On Windows": {
+    "On Windows": "در Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "در Windows: پنجره‌ها روی هم تلنبار می‌شوند"
+  },
+  "On a Mac": {
+    "On a Mac": "در Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "روی صفحه‌کلید Mac، ⌘ همان کلید Super شماست. چیزی را که دنبالش می‌روید جستجو کنید."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "در Mac: پنجره‌ها روی هم تلنبار می‌شوند"
+  },
+  "On a phone": {
+    "On a phone": "در گوشی"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "روی تاچ‌پد با سه انگشت به پهلو بکشید. با موس، {Super} را نگه دارید و چرخ موس را بچرخانید."
+  },
+  "On battery.": {
+    "On battery.": "روی باتری."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "روی باتری. شارژ کم است: به برق وصل کنید."
+  },
+  "On for all": {
+    "On for all": "روشن برای همه"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "یک کلید به‌تنهایی فقط تایپ می‌کند. اول Super، Ctrl یا Alt را نگه دارید."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "در بیشتر رایانه‌ها: پنجره‌ها روی هم تلنبار می‌شوند"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "در بیشتر دسکتاپ‌ها: پنجره‌ها روی هم تلنبار می‌شوند"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "روی دسکتاپتان فوراً کار می‌کند. {Super+/} میانبرهایتان را همان‌طور که اکنون هستند نشان می‌دهد."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "روی دسکتاپتان، <kbd>S</kbd> (یا چرخ‌دنده) تنظیمات انتخابگر را باز می‌کند: کِی پیوندها بپرسند، نمایه پیش‌فرض، برنامه‌های وب و بیشتر."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "روی دسکتاپتان، Enter پاسخ را کپی می‌کند."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "روی دسکتاپتان، Enter برنامه <b>%1</b> را باز می‌کند."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "روشن: باتری‌ای که روی محدودیت نگه داشته شده 100% نشان داده می‌شود."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "یک کادر برای <em>یافتن</em> همه چیز"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "یکی‌یکی در تنظیمات DMS ← افزونه‌ها ← حرکت‌ها، یا یک سبک کامل در برنامه **Presets**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "یک برنامه تنظیمات برای همه‌اش"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "یک پنجره صفحه را پر می‌کند."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "یک پنجره صفحه را پر می‌کند. دومی را باز کنید، سپس یکی را با نوار عنوانش بکشید."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (نسخه 2، قبلی)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (نسخه 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue این‌ها را همراه دارد، حتی بدون اینترنت آماده. آن‌هایی که علامت <span class=\"src fh\">Flathub</span> دارند وقتی آنلاین شوید خودشان به‌روز می‌شوند. یکی را حذف کنید و حذف‌شده می‌ماند."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue سیستم‌عامل است: رایانه شما را اداره می‌کند، همان‌طور که Windows می‌کرد."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue سیستم‌عامل است: رایانه شما را اداره می‌کند، همان‌طور که iOS یا Android گوشی را."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue سیستم‌عامل است: رایانه شما را اداره می‌کند، همان‌طور که macOS می‌کرد."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue سیستم‌عامل است: رایانه شما را اداره می‌کند، همان‌طور که توزیع قبلی‌تان می‌کرد."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue همان چیزی است که رایانه شما را <em>اداره می‌کند</em>"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "مال خود Oni Blue"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "میانبرهای خود Oni Blue: میانبرهای Windows، به‌علاوه چند تا بیشتر. Super+/ همه را نشان می‌دهد."
+  },
+  "Open %1": {
+    "Open %1": "باز کردن %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "**Presets** را از لانچر باز کنید و سبکی را که می‌شناسید انتخاب کنید: Windows، Mac یا GNOME"
+  },
+  "Open Files": {
+    "Open Files": "باز کردن فایل‌ها"
+  },
+  "Open Settings": {
+    "Open Settings": "باز کردن تنظیمات"
+  },
+  "Open Title bars": {
+    "Open Title bars": "باز کردن نوارهای عنوان"
+  },
+  "Open a dialog": {
+    "Open a dialog": "باز کردن یک پنجره گفتگو"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "باز کردن یک دسکتاپ تازه و خالی"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "باز کردن یک نمایه، بدون پیوند"
+  },
+  "Open a terminal": {
+    "Open a terminal": "باز کردن ترمینال"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "با {Super+T} یک ترمینال باز کنید و اجرا کنید:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "با {Super+T} یک ترمینال باز کنید، سپس دومی را تا تقسیم را ببینید"
+  },
+  "Open an app": {
+    "Open an app": "باز کردن یک برنامه"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "یک issue باز کنید و بگویید چه می‌بینید. آنچه امتحان کردید را هم بنویسید."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "برنامه‌ها را از لانچر (لوگوی پایین) باز کنید، پنجره‌ها را با نوار عنوانشان بکشید، از دکمه‌ها استفاده کنید. کلیدها اختیاری‌اند."
+  },
+  "Open it": {
+    "Open it": "بازش کنید"
+  },
+  "Open link": {
+    "Open link": "باز کردن پیوند"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "باز یا بسته کردن نمای کلی دسکتاپ‌ها و پنجره‌ها"
+  },
+  "Open quick settings": {
+    "Open quick settings": "باز کردن تنظیمات سریع"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "تنظیمات سریع را با {Super+A} باز کنید"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "باز کردن تاریخچه کلیپ‌بورد"
+  },
+  "Open the launcher": {
+    "Open the launcher": "باز کردن لانچر"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "باز کردن لانچر (بزنید و رها کنید)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "باز کردن لانچر، مثل منوی Start"
+  },
+  "Open the power menu": {
+    "Open the power menu": "باز کردن منوی خاموشی"
+  },
+  "Open the task manager": {
+    "Open the task manager": "باز کردن مدیر وظایف"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1 در <b>%2</b> باز شد، در یک پنجره خصوصی."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1 در <b>%2</b> باز شد."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "یک پنجره تازه در <b>%1</b> باز شد، به‌صورت خصوصی."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "یک پنجره تازه در <b>%1</b> باز شد."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "از لانچر باز شد."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "با {Super+Shift+T} باز شد."
+  },
+  "Opening %1": {
+    "Opening %1": "در حال باز کردن %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "فایل‌های فشرده را باز می‌کند و می‌سازد: zip، 7z، tar، و rar را هم باز می‌کند."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "عکس‌ها و تصاویر را باز می‌کند."
+  },
+  "Optional": {
+    "Optional": "اختیاری"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "اختیاری، با Waydroid. نصب‌کننده می‌پرسد: فعلاً نه، Android بدون Google (Aurora Store و F-Droid)، یا Google Play. بعداً در برنامه **برنامه‌های Android** تغییرش دهید: Android را راه‌اندازی، بررسی و تعمیر می‌کند. برای نصب یک فایل ‎.apk آن را باز کنید."
+  },
+  "Other open windows": {
+    "Other open windows": "پنجره‌های باز دیگر"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "از تمام‌صفحه خارج شد."
+  },
+  "Overview": {
+    "Overview": "نمای کلی"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "نمای کلی دسکتاپ‌ها و پنجره‌ها"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "نمای کلی پنجره‌ها و دسکتاپ‌ها"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "نمایشگر PDF"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "فایل‌های PDF در %1 باز می‌شوند. در تنظیمات DMS ← برنامه‌های پیش‌فرض ← خواننده PDF برنامه دیگری انتخاب کنید."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "بخش‌های DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "چسباندن (درون برنامه‌ها، مثل Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "چسباندن، در ترمینال"
+  },
+  "Path": {
+    "Path": "مسیر"
+  },
+  "Perfect": {
+    "Perfect": "عالی"
+  },
+  "Personal": {
+    "Personal": "شخصی"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Personalize ← Background"
+  },
+  "Pick %1": {
+    "Pick %1": "انتخاب %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "خودکار، نمایش یا پنهان را انتخاب کنید"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "در تنظیمات DMS ← برنامه‌های پیش‌فرض یک مرورگر انتخاب کنید؛ پیوندها همچنان می‌پرسند، اما آن مرورگر اول می‌آید. تنظیماتش (چرخ‌دنده، یا <kbd>S</kbd>) می‌تواند پیوندها را مستقیم به آنجا بفرستد، یا <b>هرگز نپرس</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "برداشتن رنگ از صفحه"
+  },
+  "Pick a part": {
+    "Pick a part": "یک بخش را انتخاب کنید"
+  },
+  "Pick a piece": {
+    "Pick a piece": "یک قطعه را انتخاب کنید"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "یک سبک را در بالا انتخاب کنید."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "یک تصویر پس‌زمینه انتخاب کنید"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "با {Super+W} یک تصویر پس‌زمینه انتخاب کنید"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "با {Super+Shift+C} هر رنگی روی صفحه را بردارید، مثل PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "یکی را انتخاب کنید"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "ادامه از «%1»"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "از جایی که ماندم ادامه بده"
+  },
+  "Pick what happened": {
+    "Pick what happened": "انتخاب کنید چه اتفاقی افتاد"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "انتخاب کنید چه اتفاقی می‌افتد. هر کدام قدم بعدی دارد."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "%1 انتخاب شد. حالا برایش خودکار، نمایش یا پنهان را انتخاب کنید."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "جمع کردن یا باز کردن انگشتان"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "با شست و سه انگشت جمع کنید"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "برنامه‌های سنجاق‌شده نوار وظیفه"
+  },
+  "Places your windows": {
+    "Places your windows": "پنجره‌هایتان را جا می‌دهد"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "ویدیو و موسیقی پخش می‌کند"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "ویدیو و موسیقی پخش می‌کند. تقریباً هر قالبی را باز می‌کند."
+  },
+  "Plug in": {
+    "Plug in": "وصل به برق"
+  },
+  "Plug it in": {
+    "Plug it in": "به برق وصلش کنید"
+  },
+  "Plugins": {
+    "Plugins": "افزونه‌ها"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "افزونه‌ها چیزهای <em>کوچک</em> را اضافه می‌کنند"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "افزونه‌ها<br><small>لانچر، Presets، Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "به یک لایه اشاره کنید"
+  },
+  "Point at a piece": {
+    "Point at a piece": "به یک قطعه اشاره کنید"
+  },
+  "Power menu": {
+    "Power menu": "منوی خاموشی"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "<kbd>R</kbd> را بزنید تا آن سایت همیشه در آن نمایه باز شود. <kbd>Shift</kbd> با یک عدد پنجره خصوصی باز می‌کند. <kbd>C</kbd> پیوند را کپی می‌کند."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "وقتی دسکتاپ انتخاب شده <kbd>Shift</kbd>+<kbd>T</kbd> را بزنید، یا از دکمه‌ها استفاده کنید. روی دسکتاپ شما {Super+Shift+T} است."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "برای بستن دوباره Super+Q را بزنید"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "میانبری را بزنید که برنامه‌ای باز می‌کند؛ یک قرص درخشان می‌گوید چه چیزی در حال باز شدن است و وقتی پنجره ظاهر شد محو می‌شود. یک برنامه کُند هرگز مثل کلیدی که نگرفته به نظر نمی‌رسد."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "{Super} را بزنید و رها کنید، یا روی لوگوی Oni Blue در انتهای چپ داک کلیک کنید"
+  },
+  "Press it": {
+    "Press it": "بزنیدش"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "{Super+.} را بزنید، با نام جستجو کنید، و Enter آن را تایپ و کپی می‌کند."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "{Super+/} را بزنید و میانبرها را مرور کنید"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "هر وقت خواستید برای فهرست کامل {Super+/} را بزنید. تنظیمات فعلی شما را می‌خواند، پس میانبرهایی را که تغییر داده‌اید هم نشان می‌دهد. هر کدام را در <b>تنظیمات DMS ← نگاشت‌کلیدها</b> تغییر دهید."
+  },
+  "Previous": {
+    "Previous": "قبلی"
+  },
+  "Previous desktop": {
+    "Previous desktop": "دسکتاپ قبلی"
+  },
+  "Previous window": {
+    "Previous window": "پنجره قبلی"
+  },
+  "Private": {
+    "Private": "خصوصی"
+  },
+  "Procession": {
+    "Procession": "کاروان"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "نمایش روی صفحه دوم"
+  },
+  "Protection": {
+    "Protection": "محافظت"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "تنظیمات سریعِ کشیدنی"
+  },
+  "Put it back together": {
+    "Put it back together": "دوباره سرهمش کن"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "پرسش %1 از %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Quick Settings / Action Center"
+  },
+  "Quick settings": {
+    "Quick settings": "تنظیمات سریع"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell، در وسط"
+  },
+  "Quit?": {
+    "Quit?": "بسته شود؟"
+  },
+  "Quiz me": {
+    "Quiz me": "از من بپرس"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "هر بار فقط‌خواندنی. فایل‌های خودتان در پوشه خانگی‌تان هستند، که آزادانه می‌توانید تغییرش دهید."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "فایل‌های PDF را می‌خواند: جستجو، بزرگ‌نمایی، چاپ و پر کردن فرم‌ها."
+  },
+  "Ready": {
+    "Ready": "آماده"
+  },
+  "Remember this site": {
+    "Remember this site": "این سایت را به خاطر بسپار"
+  },
+  "Report a problem": {
+    "Report a problem": "گزارش یک مشکل"
+  },
+  "Resize": {
+    "Resize": "تغییر اندازه"
+  },
+  "Resize a window": {
+    "Resize a window": "تغییر اندازه یک پنجره"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "اندازه تغییر کرد. روی دسکتاپتان هر لبه بین پنجره‌ها را همین‌طور بکشید."
+  },
+  "Restart": {
+    "Restart": "راه‌اندازی دوباره"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "دوباره راه‌اندازی کنید و گزینه قدیمی‌تر را در منوی بوت انتخاب کنید (برای دیدنش هنگام روشن شدن رایانه Shift را نگه دارید)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "دوباره راه‌اندازی کنید و نسخه قبلی را در منوی بوت انتخاب کنید (برای دیدنش هنگام روشن شدن رایانه Shift را نگه دارید). به فایل‌هایتان هرگز دستی نمی‌خورد."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "دوباره راه‌اندازی کنید و Shift را نگه دارید: منوی بوت هر دو نسخه را نشان می‌دهد. قبلی را انتخاب کنید."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "در حال راه‌اندازی دوباره با نسخه %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "در حال راه‌اندازی دوباره…"
+  },
+  "Restore": {
+    "Restore": "برگرداندن"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "به کاشی خودش برگشت."
+  },
+  "Results": {
+    "Results": "نتایج"
+  },
+  "Right-click": {
+    "Right-click": "کلیک راست"
+  },
+  "Right:": {
+    "Right:": "درست:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "برگشت فقط سیستم را شامل می‌شود. برای فایل‌هایتان از یک برنامه پشتیبان‌گیری استفاده کنید"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "اجرای یک فرمان (لانچر)"
+  },
+  "Run a health check": {
+    "Run a health check": "اجرای بررسی سلامت"
+  },
+  "Run dialog": {
+    "Run dialog": "پنجره Run"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "قایق چای ساکورا"
+  },
+  "Save": {
+    "Save": "ذخیره"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "ذخیره (درون برنامه‌ها)"
+  },
+  "Save changes?": {
+    "Save changes?": "تغییرات ذخیره شود؟"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "ذخیره شد. اکنون کار می‌کند."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "وقتی میانبری می‌زنید می‌گوید چه چیزی در حال باز شدن است. مال خود Oni Blue."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "مقیاس سطح باتری نسبت به محدودیت شارژ"
+  },
+  "School": {
+    "School": "مدرسه"
+  },
+  "Score": {
+    "Score": "امتیاز"
+  },
+  "Screenshot": {
+    "Screenshot": "اسکرین‌شات"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "اسکرین‌شات (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "اسکرین‌شات از یک پنجره"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "اسکرین‌شات از یک ناحیه"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "اسکرین‌شات از کل صفحه"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "اسکرین‌شات ذخیره شد"
+  },
+  "Screenshots": {
+    "Screenshots": "اسکرین‌شات‌ها"
+  },
+  "Scrolling": {
+    "Scrolling": "پیمایش"
+  },
+  "Search": {
+    "Search": "جستجو"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "جستجو (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "جستجوی برنامه‌ها، فایل‌ها و تنظیمات"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "جستجوی ایموجی با نام"
+  },
+  "Search the guide": {
+    "Search the guide": "جستجو در راهنما"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "جستجو در راهنما (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "جستجو در راهنما: میانبرها، برنامه‌ها، به‌روزرسانی‌ها، تصاویر پس‌زمینه…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "جستجو: تنظیمات، اسکرین‌شات، فروشگاه…"
+  },
+  "Search…": {
+    "Search…": "جستجو…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "ببینید و تغییر دهید هر برنامه از چه چیزهایی می‌تواند استفاده کند: فایل‌ها، دوربین، میکروفون، اینترنت."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "دیدن همه انتخاب‌های حریم خصوصی"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "دیدن همه پنجره‌ها و دسکتاپ‌ها یکجا"
+  },
+  "See everything": {
+    "See everything": "همه چیز را ببینید"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "با {Super+Tab} همه چیز را یکجا ببینید"
+  },
+  "See how it works": {
+    "See how it works": "ببینید چطور کار می‌کند"
+  },
+  "See more": {
+    "See more": "بیشتر ببینید"
+  },
+  "See title bars": {
+    "See title bars": "دیدن نوارهای عنوان"
+  },
+  "See-through": {
+    "See-through": "شفاف"
+  },
+  "Select and copy": {
+    "Select and copy": "انتخاب و کپی"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "برنامه‌های Android را راه‌اندازی کنید: Aurora Store، Google Play، یا هر دو. بررسی و تعمیرش کنید."
+  },
+  "Set up with %1": {
+    "Set up with %1": "تنظیم‌شده با %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "راه‌اندازی، بررسی و تعمیر Android"
+  },
+  "Settings": {
+    "Settings": "تنظیمات"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "تنظیمات: <b>تنظیمات DMS ← افزونه‌ها ← Wisp</b>. فقط برنامه‌ها یا همه میانبرها، بالا، وسط یا پایین، اندازه، کلیدها، و چقدر صبر کند."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "میانبرها اختیاری‌اند"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "میانبرهایی که خودتان تنظیم کرده‌اید نگه داشته می‌شوند. <b>برگشت به پیش‌فرض‌های Oni Blue</b> فقط آنچه Presets تغییر داده را برمی‌گرداند."
+  },
+  "Show": {
+    "Show": "نمایش"
+  },
+  "Show desktop": {
+    "Show desktop": "نمایش دسکتاپ"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "نمایش همه میانبرهای صفحه‌کلید"
+  },
+  "Show me": {
+    "Show me": "نشانم بده"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "نمایش یا پنهان کردن نوار عنوان یک پنجره، و انتخاب دکمه‌هایش"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "نمایش یا پنهان کردن نوار عنوان یک پنجره، و انتخاب دکمه‌هایش. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "نمایش دسکتاپ"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "نمایش دسکتاپ (دوباره: برگشت)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "نمایش دسکتاپ (برای برگشت دوباره بزنید)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "نمایش اعلان‌هایتان"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "باتری پشتیبان (UPS) را در نوار نشان می‌دهد. تا یکی راه‌اندازی نشود پنهان است."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "شش پنجره برای صفحه‌ای به این کوچکی زیاد است. یکی را با {Super+Q} ببندید."
+  },
+  "Skip": {
+    "Skip": "رد شدن"
+  },
+  "Skip to %1": {
+    "Skip to %1": "پرش به %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "بقیه %1 را رد می‌کند"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "افزودنی‌های کوچک برای DMS. Oni Blue چندتایی همراه دارد، مثل لانچرش، Presets، نوارهای عنوان، Wisp و انتخابگر رنگ. در تنظیمات DMS ← افزونه‌ها روشن و خاموششان کنید."
+  },
+  "Snap": {
+    "Snap": "چسباندن"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "چسباندن یک پنجره به چپ"
+  },
+  "Snap left": {
+    "Snap left": "چسباندن به چپ"
+  },
+  "Snap right": {
+    "Snap right": "چسباندن به راست"
+  },
+  "Snap window left": {
+    "Snap window left": "چسباندن پنجره به چپ"
+  },
+  "Snap window right": {
+    "Snap window right": "چسباندن پنجره به راست"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "به چپ چسبید: جایش را با همسایه‌اش عوض کرد."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "به راست چسبید: جایش را با همسایه‌اش عوض کرد."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "چسباندن روی پنجره‌های کاشی‌شده کار می‌کند. اول روی یکی کلیک کنید."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Snipping Tool"
+  },
+  "Solid": {
+    "Solid": "مات"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "مات یا شفاف"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "پنجره‌های مات، یا شفاف به اندازه کدری پنجره در DMS، با یک دکمه در نوار."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "بعد از یک به‌روزرسانی چیزی خراب شد"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "مشکلی هست؟ برگردید"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "کلیدهای ویژه"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "اینجا تندتر شده: هر 5 ثانیه یکی تازه."
+  },
+  "Spin the comets": {
+    "Spin the comets": "دنباله‌دارها را بچرخان"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "تقسیم صفحه در تبلت، که برایتان انجام می‌شود"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight و Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight، Dock، Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "از همان اول شروع کن"
+  },
+  "Start here": {
+    "Start here": "از اینجا شروع کنید"
+  },
+  "Start menu": {
+    "Start menu": "منوی Start"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "منوی Start، نوار وظیفه، File Explorer"
+  },
+  "Start over": {
+    "Start over": "از نو"
+  },
+  "Start the tour over": {
+    "Start the tour over": "گشت را از نو شروع کن"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "گشت از نو شروع شود؟"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "استفاده از Oni Blue را شروع کنید"
+  },
+  "Start with Super": {
+    "Start with Super": "با Super شروع کنید"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "تا وقتی نگاه می‌کنید باز می‌ماند. دیگری را انتخاب کنید، یا با %1 ببندید"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "همچنان مسدود است. به‌روزرسانی‌ها هم نمی‌توانند آسیبی بزنند: هر به‌روزرسانی یک نسخه کامل تازه است."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "همچنان روی <b>نسخه %1</b>. چیزی تغییر نکرد."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "گیر کرده‌اید؟ {Super+T} یک ترمینال باز می‌کند: `ujust check-health` همه چیز را بررسی می‌کند."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "حساب و تبدیل واحد"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "حساب، به‌علاوه حالت علمی و تبدیل واحد."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + کشیدن"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + کشیدن با کلیک راست"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + چرخ موس"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super، %1. بزنیدش"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "بکشید یا پیمایش کنید"
+  },
+  "Swiped.": {
+    "Swiped.": "کشیده شد."
+  },
+  "Switch apps": {
+    "Switch apps": "جابه‌جایی بین برنامه‌ها"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "جابه‌جایی بین تیره و روشن"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "جابه‌جایی بین مات‌شیشه‌ای و مات"
+  },
+  "Switch desktops": {
+    "Switch desktops": "جابه‌جایی بین دسکتاپ‌ها"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "جابه‌جایی بین دسکتاپ‌ها با تاچ‌پد"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "رفتن به تصویر پس‌زمینه دیگر"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "رفتن به پنجره بعدی"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "DMS را با یک دکمه در نوار بین حالت روشن و تیره جابه‌جا می‌کند."
+  },
+  "System": {
+    "System": "سیستم"
+  },
+  "System Restore": {
+    "System Restore": "System Restore"
+  },
+  "System Settings": {
+    "System Settings": "System Settings"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "سینی سیستم (ساعت، Wi-Fi، صدا)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "گرفتن اسکرین‌شات از یک ناحیه"
+  },
+  "Take it apart": {
+    "Take it apart": "بازش کن"
+  },
+  "Take your time.": {
+    "Take your time.": "عجله نکنید."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "عکس و ویدیو می‌گیرد"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "با وب‌کم شما عکس و ویدیو می‌گیرد."
+  },
+  "Tap it": {
+    "Tap it": "بزنیدش"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "برای لانچر آن را تنها بزنید. برای میانبر آن را با کلید دیگری نگه دارید."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "{Super} را بزنید و برنامه‌ای را از لانچر باز کنید"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "{Super} را بزنید و تایپ کنید. لانچر برنامه‌ها، فایل‌ها، تنظیمات و بیشتر را پیدا می‌کند"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "برای لانچر {Super} را بزنید یا روی لوگوی داک کلیک کنید. {Super+I} برای تنظیمات."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "{Super} یا {Super+Space} را بزنید. تایپ کنید تا برنامه‌ها، برنامه‌های وب، فایل‌ها و تنظیمات را پیدا کنید. برای حساب = را تایپ کنید. {Super+R} یک فرمان اجرا می‌کند، {Super+.} ایموجی پیدا می‌کند."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "{Super} یا {Super+Space} را بزنید یا روی لوگوی داک کلیک کنید. تایپ کنید تا برنامه‌ها، برنامه‌های وب، فایل‌ها و تنظیمات را پیدا کنید."
+  },
+  "Task Manager": {
+    "Task Manager": "Task Manager"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Task View / دسکتاپ‌های مجازی"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "مدیر وظایف (ناظر سیستم)"
+  },
+  "Taskbar": {
+    "Taskbar": "نوار وظیفه"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "نوار وظیفه و سینی سیستم"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "ده دسکتاپ، با <em>یک کلید</em>"
+  },
+  "Terminal": {
+    "Terminal": "ترمینال"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "ترمینال (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "ترمینال‌ها اول می‌پرسند، تا هرگز کارتان را تصادفی از دست ندهید. برای بستن دوباره {Super+Q} را بزنید."
+  },
+  "Text Editor": {
+    "Text Editor": "ویرایشگر متن"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "فایل‌های متنی در %1 باز می‌شوند."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "آن یکی به‌طور پیش‌فرض کاری نمی‌کند."
+  },
+  "That one: %1.": {
+    "That one: %1.": "آن یکی: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "آن پنجره همین حالا روی دسکتاپ %1 است."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "این یک ضربه است. به‌تنهایی لانچر را باز می‌کند. برای میانبر نگهش دارید و کلید دیگری بزنید: {Super+T} یک ترمینال باز می‌کند."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "برنامه **Presets** کلیدهای GNOME دارد: Super را برای نمای کلی بزنید، Super+A برای برنامه‌ها، Super+V برای اعلان‌ها. هر کدام را در تنظیمات DMS ← نگاشت‌کلیدها تغییر دهید."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "برنامه **Presets**: Mac را انتخاب کنید. همچنین می‌تواند ⌘C و ⌘V را در برنامه‌ها فعال کند و ⌘ را کنار کلید فاصله بگذارد"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "برنامه **Presets**: Windows را انتخاب کنید. جستجو با Win+S، ایموجی با Win+; و جابه‌جایی برنامه با سه انگشت همراهش می‌آیند"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "برنامه <b>Presets</b> میانبرها، حرکت‌های تاچ‌پد و پیمایش را همان‌طور تنظیم می‌کند که دست‌هایتان انتظار دارند: مثل Windows، Mac یا GNOME. هر کدام را جداگانه انتخاب کنید. تا <b>ذخیره</b> را نزنید چیزی تغییر نمی‌کند."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "کلید ماشین‌حساب، ماشین‌حساب لانچر را باز می‌کند"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "کلید Copilot لانچر را باز می‌کند"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "کلید نمایشگر حالت نمایش را عوض می‌کند"
+  },
+  "The Dock": {
+    "The Dock": "داک"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "کلید Explorer یا My Computer برنامه فایل‌ها را باز می‌کند"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "سیستم لینوکسِ زیرین: درایورها و برنامه‌های اصلی. یکجا به‌روز می‌شود و نسخه قبلی را نگه می‌دارد."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "لوگوی Oni Blue در داک همه برنامه‌هایتان را باز می‌کند. یا {Super}، کلید Super خود را بزنید."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "کلید جستجو لانچر را باز می‌کند"
+  },
+  "The Settings app": {
+    "The Settings app": "برنامه تنظیمات"
+  },
+  "The Super key": {
+    "The Super key": "کلید Super"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "کلید Super روی صفحه‌کلید شما"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "کلید Tools تنظیمات را باز می‌کند"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "فروشگاه برنامه. برنامه‌ها از Flathub می‌آیند و هر روز خودشان به‌روز می‌شوند."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "فروشگاه برنامه. برنامه‌ای را جستجو و نصب کنید؛ خودش به‌روز می‌شود."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "نوار سرتاسری بالا: دسکتاپ‌ها در چپ، ساعت در وسط، Wi-Fi، صدا و بقیه در راست."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "نوار بالای صفحه"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "نوار، لانچر و تنظیمات دور پنجره‌هایتان"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "پایه یک ایمیج فقط‌خواندنی است. برنامه‌ها را از Flathub بگیرید. ابزارهای CLI را در Homebrew (`brew`) یا یک کانتینر toolbox یا distrobox بگذارید. لایه کردن RPM با `rpm-ostree install` کار می‌کند، اما به‌روزرسانی‌ها را کند می‌کند و آخرین راه است."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "مرورگرهایی که در نصب‌کننده انتخاب کردید. **Helium** انتخاب Oni Blue است: یک مرورگر خصوصی بر پایه Chromium، و افزونه‌های Chrome در آن کار می‌کنند"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "برچسب‌هایی که جا نمی‌شوند زیر <b>بیشتر</b> منتظرند."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "داک در پایین صفحه. لوگوی Oni Blue در انتهای چپ آن لانچر را باز می‌کند. با {Alt+Tab} یا {Super+Tab} بین برنامه‌ها جابه‌جا شوید"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "داک در پایین. لوگوی Oni Blue در انتهای چپ آن هم لانچر را باز می‌کند."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "موتورِ زیر کاپوت"
+  },
+  "The essentials": {
+    "The essentials": "ضروری‌ها"
+  },
+  "The foundation": {
+    "The foundation": "پایه"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "چرخ‌دنده تنظیماتش را باز می‌کند: کدام برچسب‌ها نشان داده شوند، و ترتیبشان. جستجوی وب تا وقتی آنجا روشنش نکنید خاموش می‌ماند. به زبان دسکتاپ شما حرف می‌زند."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "چرخ‌دنده تنظیمات لانچر را باز می‌کند: کدام برچسب‌ها نشان داده شوند، و ترتیبشان. تایپ کردن <b>تنظیمات لانچر</b> هم به آنجا می‌رسد."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "صفحه اصلی، نوار وضعیت و تنظیمات کشیدنی گوشی"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "کلیدهای نور صفحه‌کلید آن را روشن‌تر یا کم‌نورتر می‌کنند"
+  },
+  "The launcher": {
+    "The launcher": "لانچر"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "تنظیمات خود لانچر، با نام پیدا شد."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "لانچر. برای لانچر واقعی روی دسکتاپتان {Super} را بزنید. یک برنامه انتخاب کنید."
+  },
+  "The list of all apps": {
+    "The list of all apps": "فهرست همه برنامه‌ها"
+  },
+  "The menu bar": {
+    "The menu bar": "نوار منو"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "منوهای برنامه در نوار منو"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "نوار منو، Dock، Spotlight و Control Center با هم"
+  },
+  "The mouse works too": {
+    "The mouse works too": "موس هم کار می‌کند"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "نسخه تازه سیستم جای قبلی را می‌گیرد. نسخه قبلی روی دیسک می‌ماند."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "سایت بعدی که باز می‌کنید همیشه به نمایه‌ای که انتخاب می‌کنید می‌رود. روی یک پیوند کلیک کنید."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "بخشی از Windows که پنجره‌ها را جابه‌جا می‌کند و می‌چسباند"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "بخشی از Windows که هرگز نمی‌بینید، با System Restore داخلی"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "بخشی از macOS که پنجره‌ها را جابه‌جا می‌کند، به‌علاوه Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "بخشی از macOS که هرگز نمی‌بینید، مهروموم‌شده تا برنامه‌ها نتوانند تغییرش دهند"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "بخشی که پنجره‌هایتان را می‌چیند"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "بخش‌هایی که با یک توزیع کلاسیک فرق دارند. چند فرمان امتحان کنید."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "انتخابگر می‌پرسد کدام نمایه. روی یک کارت کلیک کنید، یا <kbd>1</kbd> تا <kbd>3</kbd> را بزنید. <kbd>C</kbd> به جایش پیوند را کپی می‌کند."
+  },
+  "The pieces": {
+    "The pieces": "قطعه‌ها"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "دستور پختی که برایت گفتم:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "همان، با جزئیات: بزرگ‌ترین فایل‌ها و پوشه‌ها را پیدا کنید."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "همان زبانه دکمه‌ها را به چپ یا راست می‌برد و <b>همه پنجره‌ها</b> را یکجا تنظیم می‌کند."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "همان: {Alt+Tab}، {Alt+F4}، {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "نشست زیر uwsm اجرا می‌شود"
+  },
+  "The shell is fish": {
+    "The shell is fish": "پوسته fish است"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "پوسته‌ای که واقعاً با آن کار می‌کنید: نوار، داک، اعلان‌ها، تنظیمات سریع و برنامه تنظیمات. هر چیزی را در تنظیمات DMS تغییر دهید."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "نوار وضعیت گوشی"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "نوار باریک بالای پنجره با نام آن و دکمه بستن. تغییرات فوراً اعمال می‌شوند."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "سیستم زیرین، که یکجا به‌روز می‌شود"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "سیستم در پس‌زمینه خودش را به‌روز می‌کند و در راه‌اندازی دوباره بعدی جابه‌جا می‌شود."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "سیستم شبانه خودش را به‌روز می‌کند و وقتی دوباره راه‌اندازی کنید جابه‌جا می‌شود."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "نوار وظیفه، منوی Start، Action Center و صفحه قفل با هم"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "ترمینال Ghostty است"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "ترمینال، برای فرمان‌های تایپی."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "سه دنباله‌دار لوگو داستان را می‌گویند: نسخه‌ای که <b>اکنون</b> اجرا می‌کنید، نسخه <b>بعدی</b> که منتظر است، و نسخه <b>قبلی</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "نوار بالا: ساعت در وسط، Wi-Fi و صدا در راست"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "نسخه قبلی همیشه نگه داشته می‌شود. آن را در منوی بوت انتخاب کنید (هنگام روشن شدن رایانه Shift را نگه دارید)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "چرخ موس از برچسبی به برچسب دیگر می‌رود."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "کل سیستم‌عامل: همه چیزِ زیر، تنظیم‌شده برای کار با هم."
+  },
+  "The whole thing": {
+    "The whole thing": "همه‌اش"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "این میانبرها تغییر می‌کنند. بقیه همان‌طور که هستند می‌مانند."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "هر شب ساخته می‌شوند و در پس‌زمینه می‌آیند. با راه‌اندازی دوباره اعمال می‌شوند و نسخه قبلی در منوی بوت می‌ماند. `rpm-ostree status` نشان می‌دهد چه چیزی اجرا می‌کنید."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "روشن هستند. روی یکی کلیک کنید."
+  },
+  "Think of…": {
+    "Think of…": "مثل…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "این برنامه همیشه نوار عنوان دارد."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "این برنامه هرگز نوار عنوان ندارد."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "این کار پاک می‌کند از کجا آمده‌اید، پاسخ‌هایتان، تیک‌های نوار و فهرست ده دقیقه اول را."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "این دسکتاپ پنجره‌ای برای بردن ندارد. یکی را انتخاب کنید که دارد."
+  },
+  "This guide as text": {
+    "This guide as text": "این راهنما به‌صورت متن"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "همین راهنما. هر وقت خواستید دوباره از لانچر بازش کنید."
+  },
+  "This window": {
+    "This window": "این پنجره"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "سه انگشت به چپ یا راست"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "سه انگشت به پهلو"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "سه انگشت به بالا یا پایین"
+  },
+  "Tick it when done": {
+    "Tick it when done": "وقتی انجام شد تیک بزنید"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "نمایش کاشی‌کاری. T را برای ترمینال بزنید، E برای فایل‌ها، Q برای بستن، J برای چرخاندن تقسیم، F برای تمام‌صفحه، Shift+F برای شناور، کلیدهای پیکان برای چسباندن و بزرگ کردن."
+  },
+  "Tiling windows": {
+    "Tiling windows": "پنجره‌های کاشی‌شده"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "نوارهای عنوان"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "نمایش نوارهای عنوان. Shift+T را برای باز کردن زبانه نوارهای عنوان بزنید، Escape برای بستنش."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "نوار عنوان فقط جایی که <em>لازم</em> است"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "نوارهای عنوان: خودکار، نمایش یا پنهان برای هر برنامه"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "برای خروج از تمام‌صفحه اینجا کلیک کنید یا F11 را بزنید"
+  },
+  "Touchpad": {
+    "Touchpad": "تاچ‌پد"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "حرکت‌های تاچ‌پد"
+  },
+  "Traditional": {
+    "Traditional": "سنتی"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "یک لپ‌تاپ بدون پشتیبانی را امتحان کنید"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "امتحان کنید: پنجره‌ها صفحه را <em>تقسیم</em> می‌کنند"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "این‌ها را روی دسکتاپ واقعی‌تان امتحان کنید. همین‌طور که پیش می‌روید تیکشان بزنید. این راهنما به خاطر می‌سپارد."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "امتحان کنید: آتش، ماه، قلب"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "<b>استفاده از ⌘ در برنامه‌ها، مثل Mac</b> را روشن کنید تا ⌘C و ⌘V کپی و چسباندن کنند. روی صفحه‌کلید PC، <b>گذاشتن ⌘ کنار کلید فاصله</b> جای کلیدها را عوض می‌کند."
+  },
+  "Two title bars": {
+    "Two title bars": "دو نوار عنوان"
+  },
+  "Two-finger click": {
+    "Two-finger click": "کلیک دو انگشتی"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "برای حساب و تبدیل واحد <b>=</b> را تایپ کنید. {Super+R} یک فرمان اجرا می‌کند، {Super+.} ایموجی پیدا می‌کند."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "در لانچر <b>presets</b> را تایپ کنید. صفحه <b>سبک شما</b> در نصب‌کننده یک بار آن را تنظیم کرد؛ هر وقت خواستید اینجا تغییرش دهید."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "در لانچر = را تایپ کنید، یا کلید ماشین‌حساب را بزنید"
+  },
+  "Type an emoji": {
+    "Type an emoji": "تایپ یک ایموجی"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "در کادر تایپ کنید، یا روی یک برچسب کلیک کنید."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "زیر همه این‌ها Fedora Silverblue است. <b>ایمیج‌محور</b> است (اتمی یا تغییرناپذیر هم گفته می‌شود): سیستم یک قطعه مهروموم‌شده است که برنامه‌ها نمی‌توانند تغییرش دهند، و هر به‌روزرسانی یک نسخه کامل تازه است."
+  },
+  "Undo": {
+    "Undo": "واگرد"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "واگرد (درون برنامه‌ها)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "برگردانده شد: %1 همان‌طور که بود برگشت."
+  },
+  "Unplug": {
+    "Unplug": "جدا کردن از برق"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "تغییرات ذخیره‌نشده"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "تا 10 دسکتاپ (فضای کاری): مرورگر روی یکی، گفتگو روی دیگری، بازی روی سومی. روی دسکتاپ به پهلو بکشید، مثل کشیدن سه انگشتی."
+  },
+  "Update ready": {
+    "Update ready": "به‌روزرسانی آماده است"
+  },
+  "Updates and undo": {
+    "Updates and undo": "به‌روزرسانی و برگشت"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "به‌روزرسانی‌ها ایمیج‌های کامل‌اند"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "به‌روزرسانی‌ها کامل می‌رسند، و نسخه قبلی همیشه نگه داشته می‌شود."
+  },
+  "Updates come at night": {
+    "Updates come at night": "به‌روزرسانی‌ها شب می‌آیند"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "به GNOME عادت دارید؟"
+  },
+  "Utilities": {
+    "Utilities": "ابزارها"
+  },
+  "Version %1": {
+    "Version %1": "نسخه %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "نسخه %1 درست راه نیفتاد…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "نسخه %1، در حال دانلود"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "نسخه %1، قبلی"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "نسخه %1، آماده"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "ویدیوها در %1 پخش می‌شوند."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "گام‌به‌گام با یک <em>به‌روزرسانی</em>"
+  },
+  "Wallpaper": {
+    "Wallpaper": "تصویر پس‌زمینه"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "انتخابگر تصویر پس‌زمینه"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "تنظیمات تصویر پس‌زمینه"
+  },
+  "Wallpapers": {
+    "Wallpapers": "تصاویر پس‌زمینه"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "برنامه دیگری می‌خواهید؟ آن را در <b>تنظیمات DMS ← برنامه‌های پیش‌فرض</b> انتخاب کنید، یا روی فایل کلیک راست کنید ← <b>باز کردن با</b> ← <b>همیشه استفاده کن</b>. انتخاب شما بر انتخاب ما مقدم است."
+  },
+  "Want it floating?": {
+    "Want it floating?": "شناور می‌خواهیدش؟"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "همه چیز را با آنچه از قبل می‌دانید مقایسه می‌کنیم."
+  },
+  "Weather": {
+    "Weather": "آب‌وهوا"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "برنامه وب · Helium، شخصی"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "برنامه وب · Helium، کار"
+  },
+  "Web apps": {
+    "Web apps": "برنامه‌های وب"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "برنامه‌های وب و برنامه‌های Android"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "برنامه‌های وب مرورگر و نمایه‌شان را نشان می‌دهند، مثل «Gmail · کار». وقتی برنامه‌های Android راه‌اندازی شوند، برچسب خودشان و یک نشان کوچک می‌گیرند."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "برنامه‌های وبی که از مرورگرتان نصب می‌کنید می‌گویند در کدام مرورگر و نمایه باز می‌شوند، مثل «Gmail · کار»."
+  },
+  "Web browser": {
+    "Web browser": "مرورگر وب"
+  },
+  "Welcome": {
+    "Welcome": "خوش آمدید"
+  },
+  "Welcome back.": {
+    "Welcome back.": "خوش برگشتید."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "به Oni Blue خوش آمدید"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "آنچه DMS با آن ساخته شده (هرگز لازم نیست به آن دست بزنید)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Oni Blue چیست"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "چه چیزی می‌خواهید <em>نصب کنید؟</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "این رایانه چه چیزهایی را به اشتراک می‌گذارد؟"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "اگر راه نیفتد چه؟"
+  },
+  "What it is": {
+    "What it is": "چیست"
+  },
+  "What opens files": {
+    "What opens files": "چه چیزی فایل‌ها را باز می‌کند"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "چه چیزی <em>فایل‌های</em> شما را باز می‌کند"
+  },
+  "What you know": {
+    "What you know": "آنچه می‌شناسید"
+  },
+  "What you want": {
+    "What you want": "آنچه می‌خواهید"
+  },
+  "What's happening": {
+    "What's happening": "چه اتفاقی می‌افتد"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "وقتی چیزی <em>درست نیست</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "وقتی چیزی درست نیست"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "همه چیز <em>کجا رفت؟</em>"
+  },
+  "Where it is": {
+    "Where it is": "کجاست"
+  },
+  "Where it lives": {
+    "Where it lives": "کجا قرار دارد"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "بیشتر برنامه‌ها از کجا می‌آیند"
+  },
+  "Where things are": {
+    "Where things are": "چیزها کجا هستند"
+  },
+  "Where you come from": {
+    "Where you come from": "از کجا آمده‌اید"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "کدام برچسب‌ها نشان داده شوند، و ترتیبشان"
+  },
+  "Which keys?": {
+    "Which keys?": "کدام کلیدها؟"
+  },
+  "Which side": {
+    "Which side": "کدام سمت"
+  },
+  "Window transparency": {
+    "Window transparency": "شفافیت پنجره"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "کل Windows"
+  },
+  "Windows key": {
+    "Windows key": "کلید Windows"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "پنجره‌ها کمی شفاف شروع می‌کنند. دکمه <b>شفافیت پنجره</b> در نوار بالا آن‌ها را مات می‌کند؛ خورشید و ماه کنارش بین روشن و تیره جابه‌جا می‌کنند."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: نوری کوچک که می‌گوید «دارم انجامش می‌دهم»"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "با یک پنجره جای دیگری برای رفتن نیست. یکی دیگر باز کنید، سپس دوباره بکشید."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "با starship، zoxide (`cd` به پوشه‌هایی که زیاد استفاده می‌کنید می‌پرد)، eza و bat. `micro` ویرایشگر پیش‌فرض است. bash هنوز هست."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "با شست و سه انگشت: همه برنامه‌ها، یا یک دسکتاپ خالی"
+  },
+  "Work": {
+    "Work": "کار"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "کار، شخصی، مدرسه. بیشتر ما چند نمایه مرورگر داریم، و پیوندها در هر کدام که آخر باز بوده باز می‌شوند. Oni Blue اول می‌پرسد. روی یک پیوند در گفتگو کلیک کنید."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "یک نصب‌کننده (فایل ‎.iso) را روی فلش USB می‌نویسد."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "بله، فهمیدم"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "هر وقت خواستید با دکمه %1 در بالا، یا <kbd>F11</kbd>، جابه‌جا شوید."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "برای استفاده لازم نیست نام‌ها را بدانید. وقتی دنبال کمک می‌گردید به درد می‌خورند."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "برای استفاده از Oni Blue لازم نیست این نام‌ها را بدانید. وقتی دنبال کمک می‌گردید، یا کسی می‌گوید «این کار Hyprland است» به درد می‌خورند. به یک قطعه اشاره کنید."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "ده دسکتاپ دارید: {Super+1} تا {Super+0}، یا با سه انگشت بکشید."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "dnf و ترمینال را می‌شناسید"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "هرگز به این‌ها نیاز ندارید: همه چیز با موس هم کار می‌کند. روی {Super} کلیک کنید تا هر کلیدی که با آن کاری می‌کند روشن شود. روی یک کلید روشن کلیک کنید."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "<em>آماده‌اید</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "روی <b>نسخه %1</b> هستید. نسخه %2 برای احتیاط در منوی بوت می‌ماند. فایل‌هایتان جابه‌جا نشدند."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "روی دسکتاپ <b>%1</b> هستید."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "روی دسکتاپ <b>1</b> هستید."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "<b>نسخه %1</b> را اجرا می‌کنید. فایل‌هایتان در مرکز باز، جدا از سیستم هستند. گام 1 را بزنید."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "<b>نسخه 2</b> را اجرا می‌کنید. فایل‌هایتان در وسط، جدا از سیستم هستند. گام 1 را بزنید."
+  },
+  "Your call": {
+    "Your call": "تصمیم با شماست"
+  },
+  "Your files": {
+    "Your files": "فایل‌های شما"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "فایل‌ها و پوشه‌های شما. درایوها و فلش‌های USB هم اینجا نشان داده می‌شوند."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "فایل‌هایتان جدا هستند: به‌روزرسانی و برگشت هرگز به آن‌ها دست نمی‌زنند."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "فایل‌های شما<small>جدا. دست‌نخورده.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "<em>ده دقیقه</em> اول شما"
+  },
+  "Your map": {
+    "Your map": "نقشه شما"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "کلیدهای خودتان می‌مانند"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` می‌گوید `ID=oni-blue` و `ID_LIKE=\"fedora\"`، مثل Bluefin. اسکریپت‌های نصبی که از Fedora پشتیبانی می‌کنند `ID_LIKE` را می‌خوانند. اسکریپتی که فقط `ID=fedora` را بررسی کند ممکن است بگوید \"unsupported\"، پس از دستورهای Fedora آن یا یک toolbox استفاده کنید."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip)، `zip`، `unzip`، `unar` (rar و بیشتر)، `xz` و `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`، نه قالب قدیمی `.conf`. فایل‌های `~/.config/hypr/dms/` مال DMS هستند: میانبرها، رنگ‌ها، نمایشگرها و قواعد پنجره. آن‌ها را در تنظیمات DMS ویرایش کنید، نه دستی، وگرنه DMS رویشان می‌نویسد. تغییرات خودتان را در `binds-user.lua` و فایل‌های خودتان بگذارید."
+  },
+  "a web link": {
+    "a web link": "یک پیوند وب"
+  },
+  "blue heart": {
+    "blue heart": "قلب آبی"
+  },
+  "brew, containers": {
+    "brew, containers": "brew، کانتینرها"
+  },
+  "comet": {
+    "comet": "دنباله‌دار"
+  },
+  "current": {
+    "current": "فعلی"
+  },
+  "desktops demo": {
+    "desktops demo": "نمایش دسکتاپ‌ها"
+  },
+  "everyday things": {
+    "everyday things": "کارهای روزمره"
+  },
+  "fire": {
+    "fire": "آتش"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · ترمینال نمایشی که توضیح می‌دهد، هرگز اجرا نمی‌کند"
+  },
+  "getting apps": {
+    "getting apps": "گرفتن برنامه‌ها"
+  },
+  "heart": {
+    "heart": "قلب"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock یا swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS یا Android در گوشی"
+  },
+  "launcher settings": {
+    "launcher settings": "تنظیمات لانچر"
+  },
+  "limit": {
+    "limit": "محدودیت"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "کل macOS"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako یا swaync"
+  },
+  "moon": {
+    "moon": "ماه"
+  },
+  "nothing waiting": {
+    "nothing waiting": "چیزی در انتظار نیست"
+  },
+  "nothing yet": {
+    "nothing yet": "هنوز چیزی نیست"
+  },
+  "overnight": {
+    "overnight": "شبانه"
+  },
+  "private": {
+    "private": "خصوصی"
+  },
+  "rocket": {
+    "rocket": "موشک"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi یا fuzzel"
+  },
+  "slide": {
+    "slide": "اسلاید"
+  },
+  "sparkles": {
+    "sparkles": "درخشش"
+  },
+  "star": {
+    "star": "ستاره"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww یا hyprpaper، با رنگ‌های matugen"
+  },
+  "the Windows key": {
+    "the Windows key": "کلید Windows"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "کلید Windows یا ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "کلید ⌘ Command"
+  },
+  "thumbs up": {
+    "thumbs up": "لایک"
+  },
+  "tiling demo": {
+    "tiling demo": "نمایش کاشی‌کاری"
+  },
+  "title bars": {
+    "title bars": "نوارهای عنوان"
+  },
+  "title bars demo": {
+    "title bars demo": "نمایش نوارهای عنوان"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "به‌روزرسانی‌ها و Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "دست تکان دادن"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} پنجره <b>%2</b> را از دسکتاپ %3 به دسکتاپ %4 برد، و شما هم همراهش رفتید."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} به <b>%2</b> رفت."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. با کلیدهای Mac از برنامه Presets: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}، {Ctrl+V}، {Ctrl+Z}، {Ctrl+S}. {Super} برای سیستم است: باز کردن برنامه‌ها، جابه‌جا کردن پنجره‌ها و رفتن بین دسکتاپ‌ها. ⌘C و ⌘V می‌خواهید؟ در برنامه Presets گزینه **استفاده از ⌘ در برنامه‌ها، مثل Mac** را روشن کنید."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}، {Ctrl+V}. در ترمینال از {Ctrl+Shift+C} و {Ctrl+Shift+V} استفاده کنید."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}، مثل Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} هر وقت بخواهید همه میانبرها را فهرست می‌کند."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} تا {Super+0} به دسکتاپ‌های 1 تا 10 می‌روند. {Super+Ctrl+Left} و {Super+Ctrl+Right} بین دسکتاپ‌های در حال استفاده قدم می‌زنند."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} تنظیمات سریع را باز می‌کند: Wi-Fi، Bluetooth، صدا، روشنایی."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} یک نمایه را بدون پیوند باز می‌کند."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. هر پیوندی که کلیک کنید می‌پرسد از کدام مرورگر و نمایه استفاده شود. چرخ‌دنده (یا S) تنظیماتش را باز می‌کند"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. برای برگرداندن پنجره‌ها دوباره بزنید"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} تنظیمات DMS را باز می‌کند، جایی که تقریباً همه چیز اینجا قابل تغییر است."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. تنظیمات سریع: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} یک تقسیم را می‌چرخاند. {Super+Left} {Super+Right} پنجره را به یک سمت می‌چسبانند."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">یا</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} صفحه را قفل می‌کند."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} اعلان‌هایتان را نشان می‌دهد."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} به نمایه نمایشگر بعدی می‌رود"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (ترمینال‌ها اول می‌پرسند)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} تا {Super+Shift+0} پنجره‌ای را که در آن هستید به آن دسکتاپ می‌برند، و شما هم همراهش می‌روید."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} پنجره را شناور می‌کند، و برمی‌گرداند."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} یا {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. با کلیدهای Mac از برنامه Presets: ⌘⇧3، ⌘⇧4 و ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}، یا <b>نوارهای عنوان</b> در لانچر"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}، یا {Super} را بزنید"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>نمای کلی.</b> روی یک دسکتاپ کلیک کنید تا به آنجا بروید."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} همه پنجره‌ها و دسکتاپ‌ها را یکجا نشان می‌دهد. {Super+Ctrl+D} یک دسکتاپ تازه و خالی باز می‌کند."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}، و {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}، یا با سه انگشت به بالا بکشید"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} آن را باز می‌کند."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} انتخابگر تصویر پس‌زمینه را باز می‌کند. برای افزودن عکس‌های خودتان، برنامه **تصاویر پس‌زمینه** را باز کنید."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + کشیدن"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + کشیدن با کلیک راست"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

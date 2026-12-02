@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# Nog een manier om CLI-tools in een container te houden, los van het systeem."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Controleert updates, schijven, ruimte en services."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Desktop-apps: Bazaar (Flathub). CLI-tools: brew, of een toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Maakt veilig ruimte vrij."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: de plek voor command-line-tools. Geen herstart nodig."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# ID=fedora kan \"unsupported\" melden: gebruik de Fedora-stappen of een toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Meldt je af."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Maakt een Fedora-container die bij deze release past."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Niet geïnstalleerd. Ghostty is de terminal: Super+T opent hem."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# Niet op het basissysteem: dat is een alleen-lezen image."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Er wordt niets gedeeld, tenzij je dat zelf koos."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# De hulpcommando's van Oni Blue. Probeer ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Scripts die Fedora ondersteunen lezen ID_LIKE. Een script dat alleen"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Toont de systeemversie die je nu draait, de vorige die bewaard blijft"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Toont wat deze computer deelt, en hoe je elk ervan wijzigt."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# Start de app als systemd-unit. Gebruik deze vorm in je sneltoetsen."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Stappen binnen je toolbox-container."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Nog steeds aanwezig. Terminals starten fish, en bash blijft de login-shell."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# De standaardeditor."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# De hoofdterminal. Super+T opent hem."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# De systeembestanden zijn alleen-lezen, dus de meeste sudo-gewoontes gelden niet."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Deze demo kent een paar commando's. Typ help om ze te zien."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Probeer: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Typ een commando dat je op een andere distro zou gebruiken. Typ help voor ideeën."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Typ help voor de commando's die deze demo kent."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# cat start hier bat."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# in het opstartmenu, en een update die wacht op je volgende herstart."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# ls, ll en lt starten hier eza."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install legt een RPM over de image. Het werkt, maar het"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# vertraagt updates, dus het is het laatste redmiddel. Updates komen vanzelf."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, daarna toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# waar dnf gewoon werkt."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd springt naar mappen die je vaak gebruikt."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 en %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 heeft nu een titelbalk. Het veranderde meteen."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 heeft nu geen titelbalk. Sluit het met Super+Q, of sleep het met Super ingedrukt."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "%1 toetsen doen nu iets"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 heeft nu twee titelbalken, die van zichzelf en die van ons. Daarom laat Auto het met rust."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 van %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 opent in"
+  },
+  "%1 results": {
+    "%1 results": "%1 resultaten"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "Achtergrond %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 van %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Snelle check"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, hier later op terugkomen"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, vertrouwd"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: terug naar Auto"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: titelbalk verborgen"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: titelbalk getoond"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**Bestanden**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Systeemmonitor** (ingebouwd in DMS), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": ".exe-programma's draaien niet direct"
+  },
+  "0 of 0": {
+    "0 of 0": "0 van 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 toets doet nu iets"
+  },
+  "1 result": {
+    "1 result": "1 resultaat"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 openen · Shift+cijfer privé · R onthouden · C kopiëren · S instellingen · Esc annuleren"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 vensters:</b> het nieuwste splitste het venster waar je in zat. Niets verstopt zich achter iets anders."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "Chip <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>Alle vensters</b> stelt elk venster tegelijk in: Auto, <b>Aan voor alle</b> of <b>Uit</b>. Apps die je los instelde houden je keuze. Probeer liever één app."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Opladen</b> tot %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>DMS-instellingen → Batterij</b>, in de kaart <b>Bescherming</b>. Het vraagt één keer je wachtwoord om het toe te passen en toont dan “Laadlimiet toegepast”."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Zwevend.</b> Sleep het rond aan de titelbalk. Druk nog eens op {Super+Shift+F} om het weer te tegelen."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Gratis, en van jou.</b> Geen account nodig, geen reclame, niets wordt ergens heen gestuurd tenzij jij dat kiest."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Vol bij 100%.</b> Geen limiet op deze laptop."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Volledig scherm:</b> zelfs de balk gaat opzij. Druk nog eens op {Super+F} om terug te gaan."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Blijft op %1%.</b> Aangesloten, laadt niet. De batterij rust."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Het is</b> rpm-ostree: een alleen-lezen image, in zijn geheel bijgewerkt. Geen <code>dnf install</code> op de host; apps komen van Flathub, CLI-tools van Homebrew of een toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Zoals</b> Windows Update en Systeemherstel, ingebouwd en automatisch. Het herstart je computer nooit zelf."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>Zoals</b> een telefoonupdate: het hele systeem wordt in één keer vervangen, en het oude blijft bewaard voor het geval dat."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>Zoals</b> het verzegelde systeemvolume van macOS: apps kunnen het niet wijzigen. En de vorige versie is altijd één herstart weg."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Gemaximaliseerd.</b> De balk blijft. {Super+Down} zet het terug."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Laadt niet.</b> Hij zit boven de limiet van %1%, dus hij blijft op %2%. Hij zakt alleen als je op de batterij werkt."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Onthouden:</b> %1 opende meteen in %2, zonder vraag."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>Terugdraaien geldt voor het systeem, nooit voor je bestanden.</b> Updates en terugdraaien raken je persoonlijke map niet aan. Maak back-ups van je bestanden, zoals op elke computer."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>Zelfde taak als</b> KWin of Mutter, maar tegelend, zoals i3 of sway, met vloeiende animaties. Het regelt ook je bureaubladen (werkruimtes)."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>Zelfde taak als</b> het deel van Windows dat vensters verplaatst, vastklikt en stapelt. Denk aan Snap Layouts, elke keer voor je gedaan."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>Zelfde taak als</b> het deel van macOS dat vensters verplaatst, plus Spaces en Mission Control. Denk aan Split View, elke keer voor je gedaan."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Bewaard voor later.</b> Het staat gemarkeerd in de balk, zodat je altijd kunt terugkomen."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>Denk aan</b> een gesplitst scherm op een tablet, elke keer voor je gedaan als je een app opent."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>Afgevinkt.</b> Het staat in de balk bovenaan."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>Twee vensters:</b> het scherm splitst in tweeën."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>Update klaar.</b> Hij wordt geïnstalleerd bij je volgende herstart. Je huidige versie blijft in het opstartmenu."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>ingedrukt"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>doet iets met wat je ingedrukt houdt"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Makkelijk"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Licht"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>Veilig"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Stabiel"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> kopieerde %1. Er ging niets open."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: deze site onthoudt het profiel dat je kiest."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> of de balk bovenaan om rond te gaan"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> verplaatsen <kbd>Enter</kbd> openen"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Onder</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Downloadt 's nachts</small>Volgende"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Bewaard, voor het geval dat</small>Vorige"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Midden</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Verzegeld, alleen-lezen</small>Nu"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Boven</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>Welkom op je <em>nieuwe bureaublad</em>"
+  },
+  "A Mac": {
+    "A Mac": "Een Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "Een batterij die <em>jaren</em> langer meegaat"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Een container met een eigen pakketbeheerder: `toolbox create`, daarna `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Een sneltoets van het bureaublad. Wijzig hem in DMS-instellingen → Sneltoetsen."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "Een distro: Fedora Silverblue met Hyprland en DMS, voor je ingericht"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "Een mooi begin. Super+/ toont de lijst wanneer je hem nodig hebt."
+  },
+  "A fresh start": {
+    "A fresh start": "Een frisse start"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Een complete shell in één: balk, starter, meldingen en instellingen, geschreven voor Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Een toetsenbord dat zichzelf <em>uitlegt</em>"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Een lichte desktop die de kracht van je computer overlaat aan je apps."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "Een gemaximaliseerd venster blijft staan. Klik nog eens op zijn <b>+</b>, of druk op {Super+Down}, om het terug in zijn tegel te zetten."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "Een modern uiterlijk voor 7-Zip: maakt en opent 7z, zip en tar, en opent rar, gz, bz2 en xz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "Elke 15 minuten een nieuwe achtergrond"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "Een wachtwoordbeheerder. Je wachtwoorden blijven in één vergrendeld bestand op deze computer."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "Een beeld van wat je schijf vult."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "Een paneel met snelle instellingen"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "Een tweede venster splitst het scherm in tweeën. Een derde splitst één helft opnieuw."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "Een korte rondleiding, scherm voor scherm. Elke afbeelding hier is speelgoed: klik erop, sleep ermee, druk op toetsen. Niets wat je hier doet verandert je computer."
+  },
+  "A slow app": {
+    "A slow app": "Een trage app"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "Een som, gewoon in de starter."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "Een tegelende Wayland-compositor, zoals sway, met animaties"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Een toolkit om de dingen rond vensters te bouwen: balken, menu's, pop-ups. DMS is ermee gebouwd. Op je bureaublad draait het gewoon; je opent het nooit."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Actiecentrum / snelle instellingen"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Activiteitenweergave"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Voeg een toets toe of laat er een weg."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "Voeg je eigen toe in de app <b>Achtergronden</b>: Donker, Licht of Beide."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Voeg je eigen achtergronden toe en sorteer ze in Donker, Licht of Beide."
+  },
+  "Again": {
+    "Again": "Opnieuw"
+  },
+  "All": {
+    "All": "Alles"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "Helemaal klaar. Veel plezier met Oni Blue."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Alle sneltoetsen"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "Op alle tien bureaubladen staat iets."
+  },
+  "All windows": {
+    "All windows": "Alle vensters"
+  },
+  "Already here": {
+    "Already here": "Al aanwezig"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Al op je <em>computer</em>"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "Een AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "Een app doet raar"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Een app-sneltoets: hij werkt binnen apps."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "Een app die alleen als AppImage wordt aangeboden"
+  },
+  "An update arrives": {
+    "An update arrives": "Er komt een update"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "En <em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "Android-instellingen"
+  },
+  "Android apps": {
+    "Android apps": "Android-apps"
+  },
+  "Another Linux": {
+    "Another Linux": "Een andere Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "Beantwoord ze allemaal"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Toepassen"
+  },
+  "Apps": {
+    "Apps": "Apps"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Apps vragen het eerst voordat ze je bestanden, camera of microfoon gebruiken."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Apps starten als systemd-units. Start apps met `uwsm app -- <app>` in je sneltoetsen. Meld je af met `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Apps worden bijgewerkt terwijl je ze gebruikt. Ze hebben nooit een volledige herstart nodig, alleen een herstart van die app."
+  },
+  "Archive tools": {
+    "Archive tools": "Archieftools"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Archieven openen in %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft-starter"
+  },
+  "Ask for help": {
+    "Ask for help": "Vraag om hulp"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Vraagt het eerst, elke keer"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Aurora-toppen"
+  },
+  "Auto": {
+    "Auto": "Auto"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Auto, Tonen of Verbergen per app, en de knoppen die je wilt. Zie de dia over titelbalken."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "Auto: Oni Blue geeft deze app een titelbalk."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Auto: alleen een titelbalk als de app zelf geen titelbalk tekent."
+  },
+  "Automatic": {
+    "Automatic": "Automatisch"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Automatisch tegelen, plus {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Automatisch. Het herstart je computer nooit zelf"
+  },
+  "Back": {
+    "Back": "Terug"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Terug in de tegels."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Terug op <b>Versie %1</b>, precies zoals het was. Je bestanden zijn nooit aangeraakt."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Terug naar een laptop met ondersteuning"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Terug naar bureaublad %1."
+  },
+  "Back to the start": {
+    "Back to the start": "Terug naar het begin"
+  },
+  "Bar": {
+    "Bar": "Balk"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "Met of zonder balk, deze werken altijd"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Batterijen slijten het snelst bij 100%. Een <b>laadlimiet</b> stopt het laden eerder, bijvoorbeeld bij 80%. Sleep de limiet, druk op Toepassen en sluit de lader aan."
+  },
+  "Battery": {
+    "Battery": "Batterij"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Batterij op %1 procent"
+  },
+  "Battery backup": {
+    "Battery backup": "Noodstroom"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar is de appwinkel. Apps daaruit worden vanzelf bijgewerkt."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Bazaar-zolder"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Vorige<small id=\"vbefore\">Versie 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "Beste: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Geblokkeerd. De systeembestanden zijn alleen-lezen, dus apps kunnen ze niet beschadigen."
+  },
+  "Boot menu": {
+    "Boot menu": "Opstartmenu"
+  },
+  "Browser": {
+    "Browser": "Browser"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Browserprofielen"
+  },
+  "Browser picker": {
+    "Browser picker": "Browserkiezer"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Browserprofielkiezer"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Browsers, chat, kantoor, games, creatieve apps"
+  },
+  "Built in": {
+    "Built in": "Ingebouwd"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Brandt koel. Gaat nooit uit."
+  },
+  "Calculator": {
+    "Calculator": "Rekenmachine"
+  },
+  "Camera": {
+    "Camera": "Camera"
+  },
+  "Cancel": {
+    "Cancel": "Annuleren"
+  },
+  "Cancelled.": {
+    "Cancelled.": "Geannuleerd."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "Geannuleerd. Er ging niets open."
+  },
+  "Carry a window": {
+    "Carry a window": "Een venster meenemen"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "Meenemen staat uit. De cijfers hieronder springen alleen."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "Meenemen staat aan: kies hieronder een bureaubladnummer en het venster waar je in zit gaat met je mee."
+  },
+  "Carry the window": {
+    "Carry the window": "Neem het venster mee"
+  },
+  "Categories": {
+    "Categories": "Categorieën"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "Wijzig het altijd met de knop bovenaan. Het scherm <b>Jouw stijl</b> van de installer vroeg dit ook; de app <b>Presets</b> wijzigt later je toetsen, gebaren en scrollen."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Wijzig de gebaren"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Wijzig de achtergrond"
+  },
+  "Changed": {
+    "Changed": "Gewijzigd"
+  },
+  "Chapters": {
+    "Chapters": "Hoofdstukken"
+  },
+  "Charge limit": {
+    "Charge limit": "Laadlimiet"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Laadlimiet toegepast"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "Een laadlimiet wordt op deze hardware niet ondersteund."
+  },
+  "Chat": {
+    "Chat": "Chat"
+  },
+  "Check": {
+    "Check": "Controleren"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "Chips beperken de keuze"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "Chips onder het zoekvak sorteren je apps; de rest wacht onder <b>Meer ▾</b>. Scroll eroverheen of druk op {Ctrl+Tab}; {Ctrl+1} tot {Ctrl+9} springen naar een chip."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Kies een browserprofiel"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Kies een versie om te starten"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Kies de vorige versie in het opstartmenu"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Kies wat vegen en knijpen op het touchpad doen. Begint zoals een Mac-trackpad."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Kies welke apps een titelbalk krijgen"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Een browserprofiel kiezen"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Een achtergrond kiezen"
+  },
+  "Class group": {
+    "Class group": "Klassengroep"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "Wis de vinkjes"
+  },
+  "Click Super": {
+    "Click Super": "Klik op Super"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Klik nog eens op Super om los te laten: alleen op Super tikken opent de starter."
+  },
+  "Click a file": {
+    "Click a file": "Klik op een bestand"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Klik op een bestand om te zien welke app het opent."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Klik nog eens op een ingedrukte toets om los te laten."
+  },
+  "Click a link": {
+    "Click a link": "Klik op een link"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Klik op een link in de chat."
+  },
+  "Click a window": {
+    "Click a window": "Klik op een venster"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Klik eerst op een venster."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Klik op een venster op het bureaublad. Op je bureaublad annuleert Esc."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Klik erop, of op een toets. Verlichte toetsen doen iets."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "Klik op de toetsen: eerst de vasthoudtoetsen, dan de toets. Een tik op Super is twee keer Super."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Klik op het logo of tik op <b>Super</b> bij de knoppen om de starter te openen. Of druk op <kbd>T</kbd> met het bureaublad geselecteerd."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Klik op het logo om apps te openen"
+  },
+  "Clipboard": {
+    "Clipboard": "Klembord"
+  },
+  "Clipboard history": {
+    "Clipboard history": "Klembordgeschiedenis"
+  },
+  "Close": {
+    "Close": "Sluiten"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Sluiten (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Een venster sluiten"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Sluit het en open het opnieuw"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "Sluit het met {Super+Q} en open het dan vanuit de starter. Apps worden los van het systeem bijgewerkt, dus meestal is dit genoeg."
+  },
+  "Close search": {
+    "Close search": "Zoeken sluiten"
+  },
+  "Close the guide": {
+    "Close the guide": "Sluit de gids"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Venster sluiten (terminals vragen het eerst)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Gesloten. De andere groeien om de ruimte te vullen."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Kusttram"
+  },
+  "Color picker": {
+    "Color picker": "Kleurkiezer"
+  },
+  "Colors": {
+    "Colors": "Kleuren"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "Kleuren komen van je achtergrond. Plug-ins zoals Wisp voegen de kleine dingen toe."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "Kleuren volgen je <em>achtergrond</em>"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Kleuren gekozen uit deze achtergrond:"
+  },
+  "Come back to this": {
+    "Come back to this": "Hier later op terugkomen"
+  },
+  "Comfortable": {
+    "Comfortable": "Vertrouwd"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "Al vertrouwd met <em>%1</em>?"
+  },
+  "Coming from": {
+    "Coming from": "Je komt van"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Je komt van Windows. Klik om te wijzigen"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Je komt van een Mac. Klik om te wijzigen"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Kom je van een Mac?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Je komt van een andere Linux. Klik om te wijzigen"
+  },
+  "Command": {
+    "Command": "Commando"
+  },
+  "Command key": {
+    "Command key": "Command-toets"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Command-line- en ontwikkeltools"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "Command-line-tools: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Bedieningspaneel"
+  },
+  "Control center": {
+    "Control center": "Bedieningspaneel"
+  },
+  "Copied": {
+    "Copied": "Gekopieerd"
+  },
+  "Copy": {
+    "Copy": "Kopiëren"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Kopiëren (binnen apps, zoals op Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "Kopiëren en plakken zijn hetzelfde"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "Kopiëren en plakken gebruiken Ctrl, niet ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Kopiëren, in een terminal"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Karmijnrode toppen"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) is de <b>shell</b>: de balk, starter, dock, meldingen, snelle instellingen, vergrendelscherm en instellingen. Kies een onderdeel."
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS-instellingen"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS-instellingen → Batterij"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS-instellingen → Plug-ins"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS is gebouwd met Quickshell, een toolkit om desktops te maken. Je hoeft er nooit aan te komen. Als DMS het huis is waarin je woont, is Quickshell de bakstenen waarvan het gemaakt is."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS is alles <em>rond</em> je vensters"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS is de balk, starter, dock, snelle instellingen en instellingen: alles rond je vensters."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS haalt de kleuren van de balk, menu's, knoppen en veel apps uit je achtergrond. Wijzig hem met {Super+W} en alles volgt. Kies er een."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS kan plug-ins aan: kleine toevoegingen die in de balk wonen of opduiken als je ze nodig hebt. Deze komen mee met Oni Blue."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, bovenop"
+  },
+  "Dark": {
+    "Dark": "Donker"
+  },
+  "Dark mode": {
+    "Dark mode": "Donkere modus"
+  },
+  "Default": {
+    "Default": "Standaard"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "Hangt af van de laptop"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "Bureaublad %1, %2 vensters"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "Bureaublad %1, 1 venster"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "Bureaublad %1, leeg"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "Bureaublad <b>%1</b>, leeg en klaar."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "Bureaublad <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Desktop-apps"
+  },
+  "Desktops": {
+    "Desktops": "Bureaubladen"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "Bureaubladen 1 tot 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Demo bureaubladen. Druk op 1 tot 0 om te springen, Shift en een cijfer om het venster daarheen te verplaatsen, pijl links en rechts voor het vorige en volgende bureaublad, D voor een nieuw bureaublad, O voor het overzicht."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Bureaubladen: {Super+1} … {Super+0}, of veeg opzij met drie vingers"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "Dialoogvensters zweven al."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Dialoogvensters en kleine pop-ups <b>zweven vanzelf</b>. Klik op OK om het te sluiten."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Schijfgebruik-analyse"
+  },
+  "Disks": {
+    "Disks": "Schijven"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Schijven en opslag"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Weergavemodus (volgend profiel)"
+  },
+  "Dock": {
+    "Dock": "Dock"
+  },
+  "Docs": {
+    "Docs": "Documenten"
+  },
+  "Documents": {
+    "Documents": "Documenten"
+  },
+  "Done": {
+    "Done": "Klaar"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "<b>Versie %1</b> wordt op de achtergrond gedownload. Er verandert niets terwijl je werkt."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Sleep een titelbalk op een ander venster om van kant te wisselen. Sleep de ruimte tussen vensters om de grootte te wijzigen."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Sleep een titelbalk om een venster te verplaatsen. {Super+Shift+F} laat er een zweven."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Sleep om de grootte te wijzigen"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Niet op een venster losgelaten, dus het ging terug. Laat het op een ander venster los om het daarheen te verplaatsen."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: de balk, dock, meldingen, snelle instellingen, vergrendelscherm en instellingen. Gebouwd met Quickshell. Plug-ins voegen meer toe, zoals de starter van Oni Blue."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Elke app houdt zijn menu's in zijn eigen venster"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Elk nieuw venster neemt de helft van de ruimte. Niets verstopt zich."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "Elders"
+  },
+  "Emoji": {
+    "Emoji": "Emoji"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emoji en symbolen (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Emojipaneel"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Leeg bureaublad. Open iets met {Super+T} of de starter."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter kopieert het antwoord"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "Voer je wachtwoord in om te ontgrendelen"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Elke app die je hebt, met grootte en gegevens. Verwijder restjes, ga terug naar een oudere versie, of voeg een andere appbron toe."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Elke browser, elk profiel"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "Elke computer heeft een besturingssysteem nodig: het programma dat hem start, je apps toont en alles draaiende houdt. Telefoons hebben iOS of Android. Deze computer heeft Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "Elke functie"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Elke link vraagt waar hij <em>hoort</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Elke link vraagt in welke browser en welk profiel hij opent."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Elke link vraagt in welke browser en welk profiel hij opent. {Super+B} opent de kiezer altijd."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Elke link vraagt in welke browser en welk profiel hij moet openen. Nog geen browser? Haal er een uit Bazaar, de appwinkel."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Elke link vraagt in welke browser en welk profiel hij moet openen: %1. Druk daar op R en die site opent altijd in het profiel dat je kiest."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Allemaal. Je weet de weg."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Elke sneltoets"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Elke update kan ongedaan worden gemaakt"
+  },
+  "Everyday": {
+    "Everyday": "Dagelijks"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Alles rond je vensters"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Alles werkt met een muis, touchpad of touchscreen. Sneltoetsen zijn er als je sneller wilt: {Super+/} toont ze allemaal."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Alles werkt met de muis. Sneltoetsen zijn extra's, nooit een test."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "Alles wat je vroeger gebruikte heeft hier een plek, meestal één toets verderop. De app Presets laat toetsen werken zoals op de computer die je kent."
+  },
+  "Explore": {
+    "Explore": "Ontdekken"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Favoriete apps onderaan"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: een systeem dat zichzelf <em>niet kan breken</em>"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, image-gebaseerd met rpm-ostree. Flatpaks voor apps, toolbox of brew voor de rest"
+  },
+  "File Explorer": {
+    "File Explorer": "Verkenner"
+  },
+  "Files": {
+    "Files": "Bestanden"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Sneltoetsen filteren"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Filter: schermafbeelding, bureaublad, vergrendelen…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "Eerste tien minuten"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Eerst: waar <em>kom je vandaan?</em>"
+  },
+  "Five things": {
+    "Five things": "Vijf dingen"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak en Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Draai een splitsing van naast elkaar naar boven elkaar"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Draaien en vastklikken"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "Draaien heeft twee vensters naast of boven elkaar nodig. Open er nog een."
+  },
+  "Flip split": {
+    "Flip split": "Splitsing draaien"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "Draai die splitsing met {Super+J}"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "Draai de richting van de splitsing"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Gedraaid: <b>naast elkaar</b> werd <b>boven elkaar</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Gedraaid: <b>boven elkaar</b> werd <b>naast elkaar</b>."
+  },
+  "Float": {
+    "Float": "Zwevend"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Venster laten zweven (nog eens drukken om te tegelen)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "Mappen openen in %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "Voor apps die als AppImage komen. Het zet ze in de starter en houdt ze bijgewerkt."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "Voor wie nieuwsgierig is: het is een QtQuick (QML) shell-toolkit, en DMS is een complete shell die ervoor geschreven is."
+  },
+  "Forget everything": {
+    "Forget everything": "Alles vergeten"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Vergeten. Elke link vraagt het weer."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Formatteer een schijf, controleer de gezondheid"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Formatteer een schijf, controleer de gezondheid of maak een schijfkopie."
+  },
+  "From Windows": {
+    "From Windows": "Van Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "Van een Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "Van een andere Linux"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "Vanaf nu toont elke sneltoets hem zo, zoals {Super+T} voor een terminal."
+  },
+  "From the launcher": {
+    "From the launcher": "Vanuit de starter"
+  },
+  "Full screen": {
+    "Full screen": "Volledig scherm"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Volledig scherm (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Volledig scherm"
+  },
+  "Gestures": {
+    "Gestures": "Gebaren"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "Haal een app die je leuk vindt uit **Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Apps ophalen en beheren"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Haal apps uit Bazaar"
+  },
+  "Getting apps": {
+    "Getting apps": "Apps ophalen"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Gloeiende grot"
+  },
+  "Go back one version": {
+    "Go back one version": "Ga één versie terug"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Nu nog eens doornemen"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Ga naar bureaublad %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Ga naar bureaublad 1 tot 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Ga naar bureaublad 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Ga naar het volgende bureaublad"
+  },
+  "Groups": {
+    "Groups": "Groepen"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "Ken je <em>deze</em> al?"
+  },
+  "Heard of it": {
+    "Heard of it": "Van gehoord"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge en meer, vanzelf gevonden. Elk profiel krijgt een kaart met naam, kleur en foto."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "Zo denk je over elk onderdeel. Klik er een aan om erheen terug te gaan. Open deze gids altijd opnieuw: <b>Welkom bij Oni Blue</b> in de starter."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "Dit is het plan voor maandag:"
+  },
+  "Hide": {
+    "Hide": "Verbergen"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Houd Shift ingedrukt terwijl de pc start en kies de vorige versie. Als hij niet kan starten, gaat hij vanzelf terug. Je bestanden blijven."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Houd Super ingedrukt en sleep om een venster te verplaatsen. Veeg met drie vingers. En de volledige lijst, als je van lijsten houdt."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew of een toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. Of een toolbox-container: `toolbox create`, daarna `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Het huiswerk staat online:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Hoe wil je de rondleiding zien?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>ordent</em> je vensters"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland is de <b>vensterbeheerder</b>: hij tekent elk venster, beslist waar het komt en animeert het. Het grote verschil dat je merkt: vensters stapelen zich niet op."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland plaatst je vensters: ze verdelen het scherm in plaats van zich op te stapelen."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland gebruikt zijn Lua-configuratie"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, onderaan"
+  },
+  "I know it": {
+    "I know it": "Ken ik al"
+  },
+  "I use both": {
+    "I use both": "Ik gebruik beide"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Ik weet niet zeker wat er mis is"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Ik kom nog steeds niet verder"
+  },
+  "If you added it": {
+    "If you added it": "Als je het toevoegde"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "Als je <em>vijf</em> dingen onthoudt"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Afbeeldingenviewer"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "Afbeeldingen openen in %1."
+  },
+  "In a window": {
+    "In a window": "In een venster"
+  },
+  "In the terminal": {
+    "In the terminal": "In de terminal"
+  },
+  "Internet": {
+    "Internet": "Internet"
+  },
+  "It changes at once": {
+    "It changes at once": "Het verandert meteen"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Het controleert updates, schijven, ruimte en services. Om veilig ruimte vrij te maken:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Hij kon niet goed starten, dus <b>ging je pc vanzelf terug naar Versie %1</b>. Je bestanden zijn nooit aangeraakt."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Het doet wat Windows deed: het start je computer, toont je apps en houdt alles draaiende. Het is gratis, het kijkt niet mee met wat je doet, en het bestaat uit open onderdelen die iedereen kan controleren."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Het doet wat macOS deed: het start je computer, toont je apps en houdt alles draaiende. Het is gratis, het kijkt niet mee met wat je doet, en het bestaat uit open onderdelen die iedereen kan controleren."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "Hij downloadt op de achtergrond, 's nachts. Er verandert niets terwijl je werkt."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Hij tekent de vensters zelf en verplaatst ze. Je hebt hem net leren kennen."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Hij tekent je vensters, tegelt ze als je ze opent en animeert ze. Hij regelt ook je bureaubladen: tot tien, één toets verderop."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "Het installeert en werkt AppImages bij."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "Hij wordt geïnstalleerd bij je volgende herstart."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Het meldt zich als Oni Blue, gebouwd op Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Het splitst als je opent"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "Het begint op <b>Dit venster</b>, het venster dat je het laatst gebruikte. <b>Klik op een venster</b> kiest een ander."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Het begint op Dit venster: %1, het venster dat je het laatst gebruikte. Kies Auto, Tonen of Verbergen."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "Hij opent daar nu altijd."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Het werkt zodra je opslaat. Afmelden is niet nodig."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Het werkt waar de firmware van de laptop een laaddrempel heeft. Waar dat niet zo is, meldt DMS dat het op deze hardware niet wordt ondersteund."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Het is een Linux-systeem, voor je ingericht: Fedora Silverblue eronder, Hyprland en DMS erbovenop, met apps, drivers en updates die al samenwerken."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Het staat al helemaal links."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Het staat al helemaal rechts."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Hij is vrij. Geef hem een taak in DMS-instellingen → Sneltoetsen."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Het bestaat uit onderdelen: Hyprland voor vensters, DMS eromheen, Fedora Silverblue eronder."
+  },
+  "It's:": {
+    "It's:": "Het is:"
+  },
+  "Jump": {
+    "Jump": "Springen"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Spring naar een onderdeel, of typ wat je zoekt."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "Spring naar bureaublad 2 met {Super+2}, en terug met {Super+1}"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Alleen de rondleiding, niets anders op het scherm. Het beste voor een eerste blik."
+  },
+  "Keep going.": {
+    "Keep going.": "Ga door."
+  },
+  "Keep my progress": {
+    "Keep my progress": "Mijn voortgang bewaren"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Houd je bureaublad eromheen, om dingen meteen te proberen."
+  },
+  "Keyboard": {
+    "Keyboard": "Toetsenbord"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Sneltoetsen"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Toetsenbord. Klik op toetsen, of selecteer het en druk op echte toetsen."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Toetsen, touchpad en scrollen zoals Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Toetsen, touchpad en scrollen zoals een Mac"
+  },
+  "Language": {
+    "Language": "Taal"
+  },
+  "Language: %1": {
+    "Language: %1": "Taal: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A toont het overzicht, Launch B de starter"
+  },
+  "Launcher": {
+    "Launcher": "Starter"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Instellingen starter"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Volledig scherm verlaten"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Volledig scherm verlaten (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Laat een app een systeembestand wijzigen"
+  },
+  "Let's begin": {
+    "Let's begin": "Laten we beginnen"
+  },
+  "Light": {
+    "Light": "Licht"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Licht en donker, elk met eigen achtergronden"
+  },
+  "Light mode": {
+    "Light mode": "Lichte modus"
+  },
+  "Light or dark": {
+    "Light or dark": "Licht of donker"
+  },
+  "Like…": {
+    "Like…": "Zoals…"
+  },
+  "Lock": {
+    "Lock": "Vergrendelen"
+  },
+  "Lock screen": {
+    "Lock screen": "Vergrendelscherm"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Vergrendel het scherm"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Vergrendelen, afmelden of energie"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Zoek op waar je naar grijpt."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Zoek je iets?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "Er is al veel: Bestanden, een pdf-viewer, een wachtwoordbeheerder en meer."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "Gemaakt van <em>vier</em> onderdelen"
+  },
+  "Make a window float": {
+    "Make a window float": "Laat een venster zweven"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Zet een venster op volledig scherm"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "Laat het werken zoals de computer die je <em>kent</em>"
+  },
+  "Make it yours": {
+    "Make it yours": "Maak het van jou"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "Laat sneltoetsen, touchpadgebaren en scrollen werken zoals Windows, Mac of GNOME. Kies ze elk apart."
+  },
+  "Maximize": {
+    "Maximize": "Maximaliseren"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Een venster maximaliseren"
+  },
+  "Media": {
+    "Media": "Media"
+  },
+  "Meet %1": {
+    "Meet %1": "Maak kennis met %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "Maak kennis met DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Maak kennis met Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Maak kennis met Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "Maak kennis met je <em>Super-toets</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Modus"
+  },
+  "More": {
+    "More": "Meer"
+  },
+  "More help": {
+    "More help": "Meer hulp"
+  },
+  "More than apps": {
+    "More than apps": "Meer dan apps"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "De meeste Windows-toetsen werken hier ook. Zoek op waar je naar grijpt."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "De meeste populaire apps hebben een Linux-versie in Bazaar. Veel andere werken als web-app. Steam draait de meeste Windows-games vanzelf."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "De meeste sneltoetsen beginnen met één toets, <b>Super</b> genoemd. Op je toetsenbord is dat <b>⌘ Command</b>, naast de spatiebalk."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "De meeste sneltoetsen beginnen met één toets, <b>Super</b> genoemd. Op je toetsenbord is dat de <b>Windows-toets</b> op een pc, <b>⌘ Command</b> op een Mac."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "De meeste sneltoetsen beginnen met één toets, <b>Super</b> genoemd. Op je toetsenbord is dat de toets met het <b>Windows-logo</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "De meeste sneltoetsen beginnen met één toets, <b>Super</b> genoemd. Welke is dat op jouw toetsenbord?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Muiswiel"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Muis, touchpad en <em>elke</em> sneltoets"
+  },
+  "Move": {
+    "Move": "Verplaatsen"
+  },
+  "Move a window": {
+    "Move a window": "Een venster verplaatsen"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Zoeken naar links verplaatsen"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Zoeken naar rechts verplaatsen"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Verplaats het venster naar bureaublad %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Verplaats het venster naar bureaublad 1 tot 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Naar links verplaatsen"
+  },
+  "Move to the right": {
+    "Move to the right": "Naar rechts verplaatsen"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Venster naar de linkermonitor verplaatsen"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Venster naar de rechtermonitor verplaatsen"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Verplaatst: het nam de <b>onderkant</b> van %1. Laat het bij een andere rand los om een andere kant te kiezen."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Verplaatst: het nam de <b>linkerkant</b> van %1. Laat het bij een andere rand los om een andere kant te kiezen."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Verplaatst: het nam de <b>rechterkant</b> van %1. Laat het bij een andere rand los om een andere kant te kiezen."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Verplaatst: het nam de <b>bovenkant</b> van %1. Laat het bij een andere rand los om een andere kant te kiezen."
+  },
+  "Mum": {
+    "Mum": "Mama"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "Muziek speelt af in %1."
+  },
+  "Natural": {
+    "Natural": "Natuurlijk"
+  },
+  "New desktop": {
+    "New desktop": "Nieuw bureaublad"
+  },
+  "New tab": {
+    "New tab": "Nieuw tabblad"
+  },
+  "New to all of it": {
+    "New to all of it": "Alles is nieuw voor me"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Alles is nieuw voor je. Klik om te wijzigen"
+  },
+  "New to me": {
+    "New to me": "Nieuw voor me"
+  },
+  "New window": {
+    "New window": "Nieuw venster"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Nieuwe vensters komen bovenop. Je moet zoeken naar het venster dat je wilt."
+  },
+  "Next": {
+    "Next": "Volgende"
+  },
+  "Next chip": {
+    "Next chip": "Volgende chip"
+  },
+  "Next desktop": {
+    "Next desktop": "Volgend bureaublad"
+  },
+  "Next one now": {
+    "Next one now": "Nu de volgende"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Volgend of vorig bureaublad"
+  },
+  "Next to the weather": {
+    "Next to the weather": "Naast het weer"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Volgende achtergrond (willekeurig)"
+  },
+  "Next window": {
+    "Next window": "Volgend venster"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Volgende<small id=\"vnext\">nog niets</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Goed gedaan. De rest komt met het gebruik."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "Geen `sudo dnf install` op het systeem"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "Geen bureaubladen meer in gebruik in die richting."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Je hoeft de app niet opnieuw te openen. <b>Ongedaan maken</b> zet het terug."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Er zijn geen foute antwoorden, en je hoeft dit nooit in te stellen. Zeg <b>Ken ik al</b> en dat hoofdstuk krijgt een vinkje en wordt overgeslagen. De balk bovenaan brengt je er nog steeds heen."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Nog niet beantwoord"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Nog niet gecontroleerd"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Wordt niet onthouden."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Nog niet opgeslagen. Er verandert niets tot je op Opslaan drukt."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Deze niet: probeer opnieuw, of <b>Laat zien</b>."
+  },
+  "Not yet": {
+    "Not yet": "Nog niet"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Nog niet, ik kom terug"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Notities en platte tekstbestanden"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Notities en platte tekstbestanden."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Niets gevonden. Probeer een ander woord."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Niets gevonden. Probeer andere woorden: “wifi”, “installeren”, “schermafbeelding”."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "Standaard staat hier niets"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Er wordt niets gedeeld, tenzij je dat zelf koos. Om te zien wat je koos, en hoe je elk ervan wijzigt, voer je uit:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Niets komt overeen."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Niets komt overeen. Probeer “instellingen”, “bestanden” of “schermafbeelding”. Of druk op {Super+/} op je bureaublad voor elke sneltoets."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "Nog niets op deze mix"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Niets om te sluiten. Open eerst iets."
+  },
+  "Notification Center": {
+    "Notification Center": "Berichtencentrum"
+  },
+  "Notifications": {
+    "Notifications": "Meldingen"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Nu<small id=\"vnow\">Versie 2</small>"
+  },
+  "Off": {
+    "Off": "Uit"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Uit: de balk toont het echte niveau."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Kantoor-, foto-, video-, ontwerp- en 3D-apps om uit te kiezen: WordCraft, PhotoCraft, FilmCraft, CADCraft en meer. Voeg het toe of verwijder het: `ujust artcraft on` of `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "Op <b>Auto</b> geeft Oni Blue alleen een smalle balk aan vensters die er zelf geen tekenen. Gokt het verkeerd, stel die app dan zelf in:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "Op Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "Op Oni Blue: vensters delen het scherm"
+  },
+  "On Windows": {
+    "On Windows": "Op Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "Op Windows: vensters stapelen zich op"
+  },
+  "On a Mac": {
+    "On a Mac": "Op een Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "Op een Mac-toetsenbord is ⌘ je Super-toets. Zoek op waar je naar grijpt."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "Op een Mac: vensters stapelen zich op"
+  },
+  "On a phone": {
+    "On a phone": "Op een telefoon"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "Veeg op een touchpad opzij met drie vingers. Met een muis houd je {Super} ingedrukt en draai je aan het scrollwiel."
+  },
+  "On battery.": {
+    "On battery.": "Op batterij."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "Op batterij. Bijna leeg: sluit de lader aan."
+  },
+  "On for all": {
+    "On for all": "Aan voor alle"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Op zich typt een toets alleen. Houd eerst Super, Ctrl of Alt ingedrukt."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "Op de meeste computers: vensters stapelen zich op"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "Op de meeste desktops: vensters stapelen zich op"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "Op je bureaublad werkt het meteen. {Super+/} toont je sneltoetsen zoals ze nu zijn."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "Op je bureaublad opent <kbd>S</kbd> (of het tandwiel) de instellingen van de kiezer: wanneer links het vragen, een standaardprofiel, web-apps en meer."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "Op je bureaublad kopieert Enter het antwoord."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "Op je bureaublad opent Enter <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "Aan: een batterij die op de limiet blijft, toont 100%."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "Eén vak om alles te <em>vinden</em>"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "Een voor een in DMS-instellingen → Plug-ins → Gebaren, of een hele stijl in de app **Presets**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "Eén instellingen-app voor alles"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Eén venster vult het scherm."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Eén venster vult het scherm. Open een tweede en sleep er dan een aan de titelbalk."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (Versie 2, vorige)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (Versie 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue komt met deze apps, zelfs offline klaar voor gebruik. Die met <span class=\"src fh\">Flathub</span> worden vanzelf bijgewerkt zodra je online bent. Verwijder er een en hij blijft weg."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue is het besturingssysteem: het laat je computer draaien, zoals Windows deed."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue is het besturingssysteem: het laat je computer draaien, zoals iOS of Android dat op een telefoon doet."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue is het besturingssysteem: het laat je computer draaien, zoals macOS deed."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue is het besturingssysteem: het laat je computer draaien, zoals je vorige distro deed."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue is wat je computer <em>laat draaien</em>"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Van Oni Blue zelf"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "De eigen sneltoetsen van Oni Blue: die van Windows, plus een paar extra's. Super+/ toont ze allemaal."
+  },
+  "Open %1": {
+    "Open %1": "Open %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "Open **Presets** vanuit de starter en kies de stijl die je kent: Windows, Mac of GNOME"
+  },
+  "Open Files": {
+    "Open Files": "Open Bestanden"
+  },
+  "Open Settings": {
+    "Open Settings": "Open Instellingen"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Open Titelbalken"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Open een dialoogvenster"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Open een nieuw, leeg bureaublad"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Open een profiel, zonder link"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Open een terminal"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "Open een terminal met {Super+T} en voer uit:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "Open een terminal met {Super+T}, en dan een tweede om de splitsing te zien"
+  },
+  "Open an app": {
+    "Open an app": "Open een app"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Open een issue en zeg wat je ziet. Vermeld wat je hebt geprobeerd."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Open apps vanuit de starter (het logo onderaan), sleep vensters aan hun titelbalk, gebruik de knoppen. Toetsen zijn optioneel."
+  },
+  "Open it": {
+    "Open it": "Open het"
+  },
+  "Open link": {
+    "Open link": "Link openen"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Open of sluit het overzicht van bureaubladen en vensters"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Open snelle instellingen"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Open snelle instellingen met {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Open de klembordgeschiedenis"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Open de starter"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "Open de starter (tikken en loslaten)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Open de starter, zoals het Startmenu"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Open het energiemenu"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Open taakbeheer"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1 geopend in <b>%2</b>, in een privévenster."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1 geopend in <b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "Een nieuw venster geopend in <b>%1</b>, als privévenster."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "Een nieuw venster geopend in <b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Geopend vanuit de starter."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "Geopend met {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "%1 wordt geopend"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Opent en maakt archieven: zip, 7z, tar, en opent ook rar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Opent foto's en afbeeldingen."
+  },
+  "Optional": {
+    "Optional": "Optioneel"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Optioneel, met Waydroid. De installer vraagt: nu niet, Android zonder Google (Aurora Store en F-Droid), of Google Play. Wijzig het later in de app **Android-apps**: die zet Android op, controleert en repareert het. Open een .apk-bestand om het te installeren."
+  },
+  "Other open windows": {
+    "Other open windows": "Andere open vensters"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "Uit volledig scherm."
+  },
+  "Overview": {
+    "Overview": "Overzicht"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Overzicht van bureaubladen en vensters"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Overzicht van vensters en bureaubladen"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "Pdf-viewer"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "Pdf's openen in %1. Kies een andere in DMS-instellingen → Standaardapps → Pdf-lezer."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "Onderdelen van DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Plakken (binnen apps, zoals op Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Plakken, in een terminal"
+  },
+  "Path": {
+    "Path": "Pad"
+  },
+  "Perfect": {
+    "Perfect": "Perfect"
+  },
+  "Personal": {
+    "Personal": "Persoonlijk"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Persoonlijke instellingen → Achtergrond"
+  },
+  "Pick %1": {
+    "Pick %1": "Kies %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Kies Auto, Tonen of Verbergen"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "Kies een browser in DMS-instellingen → Standaardapps, en links vragen het nog steeds, met die browser bovenaan. De instellingen (het tandwiel, of <kbd>S</kbd>) kunnen links er direct heen sturen, of <b>Nooit vragen</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Kies een kleur van het scherm"
+  },
+  "Pick a part": {
+    "Pick a part": "Kies een onderdeel"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Kies een onderdeel"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Kies hierboven een stijl."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Kies een achtergrond"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "Kies een achtergrond met {Super+W}"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "Kies elke kleur op het scherm met {Super+Shift+C}, zoals PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "Kies er een"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "Verdergaan bij “%1”"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Verdergaan waar ik was"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Kies wat er gebeurde"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Kies wat er gebeurt. Elke keuze heeft een volgende stap."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "%1 gekozen. Kies nu Auto, Tonen of Verbergen."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Afbeeldingen/Schermafbeeldingen"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Knijp samen of spreid uit"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Knijp samen met je duim en drie vingers"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Vastgemaakte taakbalk-apps"
+  },
+  "Places your windows": {
+    "Places your windows": "Plaatst je vensters"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Speelt video's en muziek af"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Speelt video's en muziek af. Hij opent bijna elk formaat."
+  },
+  "Plug in": {
+    "Plug in": "Aansluiten"
+  },
+  "Plug it in": {
+    "Plug it in": "Sluit de lader aan"
+  },
+  "Plugins": {
+    "Plugins": "Plug-ins"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "Plug-ins voegen de <em>kleine</em> dingen toe"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "Plug-ins<br><small>De starter, Presets, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Wijs een laag aan"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Wijs een onderdeel aan"
+  },
+  "Power menu": {
+    "Power menu": "Energiemenu"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "Druk op <kbd>R</kbd> en die site opent altijd in dat profiel. <kbd>Shift</kbd> met een cijfer opent een privévenster. <kbd>C</kbd> kopieert de link."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Druk op <kbd>Shift</kbd>+<kbd>T</kbd> met het bureaublad geselecteerd, of gebruik de knoppen. Op je bureaublad is het {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Druk nog eens op Super+Q om af te sluiten"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Druk op een sneltoets die een app opent en een gloeiend pilletje zegt wat er opent, en vervaagt als het venster verschijnt. Een trage app voelt nooit als een gemiste toets."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "Druk op {Super} en laat los, of klik op het Oni Blue-logo links in het dock"
+  },
+  "Press it": {
+    "Press it": "Druk erop"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "Druk op {Super+.}, zoek op naam, en Enter typt hem en kopieert hem."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "Druk op {Super+/} en bekijk de sneltoetsen"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Druk altijd op {Super+/} voor de volledige lijst. Die leest je huidige instellingen, dus toont ook sneltoetsen die je wijzigde. Wijzig ze in <b>DMS-instellingen → Sneltoetsen</b>."
+  },
+  "Previous": {
+    "Previous": "Vorige"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Vorig bureaublad"
+  },
+  "Previous window": {
+    "Previous window": "Vorig venster"
+  },
+  "Private": {
+    "Private": "Privé"
+  },
+  "Procession": {
+    "Procession": "Optocht"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "Projecteren op een tweede scherm"
+  },
+  "Protection": {
+    "Protection": "Bescherming"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Snelle instellingen om omlaag te trekken"
+  },
+  "Put it back together": {
+    "Put it back together": "Zet het weer in elkaar"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "Vraag %1 van %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Snelle instellingen / Actiecentrum"
+  },
+  "Quick settings": {
+    "Quick settings": "Snelle instellingen"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, in het midden"
+  },
+  "Quit?": {
+    "Quit?": "Afsluiten?"
+  },
+  "Quiz me": {
+    "Quiz me": "Overhoor me"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Alleen-lezen, elke keer. Je eigen bestanden staan in je persoonlijke map, die je vrij kunt wijzigen."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "Leest pdf's: zoeken, zoomen, afdrukken en formulieren invullen."
+  },
+  "Ready": {
+    "Ready": "Klaar"
+  },
+  "Remember this site": {
+    "Remember this site": "Deze site onthouden"
+  },
+  "Report a problem": {
+    "Report a problem": "Een probleem melden"
+  },
+  "Resize": {
+    "Resize": "Grootte wijzigen"
+  },
+  "Resize a window": {
+    "Resize a window": "De grootte van een venster wijzigen"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Grootte gewijzigd. Sleep op je bureaublad elke rand tussen vensters op dezelfde manier."
+  },
+  "Restart": {
+    "Restart": "Opnieuw opstarten"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Start opnieuw op en kies de oudere regel in het opstartmenu (houd Shift ingedrukt terwijl de pc start om het te zien)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Start opnieuw op en kies de vorige versie in het opstartmenu (houd Shift ingedrukt terwijl de pc start om het te zien). Je bestanden worden nooit aangeraakt."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Start opnieuw op en houd Shift ingedrukt: het opstartmenu toont beide versies. Kies de vorige."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Opnieuw opstarten naar Versie %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "Opnieuw opstarten…"
+  },
+  "Restore": {
+    "Restore": "Herstellen"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "Teruggezet in zijn tegel."
+  },
+  "Results": {
+    "Results": "Resultaten"
+  },
+  "Right-click": {
+    "Right-click": "Rechtsklik"
+  },
+  "Right:": {
+    "Right:": "Rechts:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "Terugdraaien geldt alleen voor het systeem. Gebruik een back-up-app voor je bestanden"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Een commando uitvoeren (starter)"
+  },
+  "Run a health check": {
+    "Run a health check": "Een gezondheidscheck uitvoeren"
+  },
+  "Run dialog": {
+    "Run dialog": "Uitvoeren-venster"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Sakura-theeboot"
+  },
+  "Save": {
+    "Save": "Opslaan"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Opslaan (binnen apps)"
+  },
+  "Save changes?": {
+    "Save changes?": "Wijzigingen opslaan?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Opgeslagen. Het werkt nu."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "Zegt wat er opent als je op een sneltoets drukt. Van Oni Blue zelf."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Batterijniveau schalen naar laadlimiet"
+  },
+  "School": {
+    "School": "School"
+  },
+  "Score": {
+    "Score": "Score"
+  },
+  "Screenshot": {
+    "Screenshot": "Schermafbeelding"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Schermafbeelding (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Schermafbeelding van een venster"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Schermafbeelding van een gebied"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Schermafbeelding van het hele scherm"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Schermafbeelding opgeslagen"
+  },
+  "Screenshots": {
+    "Screenshots": "Schermafbeeldingen"
+  },
+  "Scrolling": {
+    "Scrolling": "Scrollen"
+  },
+  "Search": {
+    "Search": "Zoeken"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Zoeken (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Zoek apps, bestanden en instellingen"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Zoek emoji op naam"
+  },
+  "Search the guide": {
+    "Search the guide": "Zoek in de gids"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Zoek in de gids (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Zoek in de gids: sneltoetsen, apps, updates, achtergronden…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Zoek: instellingen, schermafbeelding, winkel…"
+  },
+  "Search…": {
+    "Search…": "Zoeken…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Bekijk en wijzig wat elke app mag gebruiken: je bestanden, camera, microfoon, het internet."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Bekijk elke privacykeuze"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Zie elk venster en bureaublad tegelijk"
+  },
+  "See everything": {
+    "See everything": "Alles zien"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "Zie alles tegelijk met {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "Zie hoe het werkt"
+  },
+  "See more": {
+    "See more": "Meer zien"
+  },
+  "See title bars": {
+    "See title bars": "Titelbalken bekijken"
+  },
+  "See-through": {
+    "See-through": "Doorzichtig"
+  },
+  "Select and copy": {
+    "Select and copy": "Selecteren en kopiëren"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Stel Android-apps in: Aurora Store, Google Play, of beide. Controleer en repareer het."
+  },
+  "Set up with %1": {
+    "Set up with %1": "Ingesteld met %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Android instellen, controleren en repareren"
+  },
+  "Settings": {
+    "Settings": "Instellingen"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Instellingen: <b>DMS-instellingen → Plug-ins → Wisp</b>. Alleen apps of elke sneltoets, boven, midden of onder, grootte, de toetsen, en hoe lang te wachten."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "Sneltoetsen zijn optioneel"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "Sneltoetsen die je zelf instelde blijven bewaard. <b>Terug naar de standaard van Oni Blue</b> maakt alleen ongedaan wat Presets wijzigde."
+  },
+  "Show": {
+    "Show": "Tonen"
+  },
+  "Show desktop": {
+    "Show desktop": "Bureaublad tonen"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Toon elke sneltoets"
+  },
+  "Show me": {
+    "Show me": "Laat zien"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Toon of verberg de titelbalk van een venster, en kies de knoppen"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Toon of verberg de titelbalk van een venster, en kies de knoppen. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Toon het bureaublad"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Toon het bureaublad (nog eens: terug)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Toon het bureaublad (nog eens drukken om terug te gaan)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Toon je meldingen"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Toont noodstroom (UPS) in de balk. Verborgen tot er een is ingesteld."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Zes vensters is genoeg voor zo'n klein scherm. Sluit er een met {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "Overslaan"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Ga naar %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Slaat de rest van %1 over"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Kleine toevoegingen voor DMS. Oni Blue brengt er een aantal mee, zoals de starter, Presets, Titelbalken, Wisp en de kleurkiezer. Zet ze aan en uit in DMS-instellingen → Plug-ins."
+  },
+  "Snap": {
+    "Snap": "Vastklikken"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Klik een venster links vast"
+  },
+  "Snap left": {
+    "Snap left": "Links vastklikken"
+  },
+  "Snap right": {
+    "Snap right": "Rechts vastklikken"
+  },
+  "Snap window left": {
+    "Snap window left": "Venster links vastklikken"
+  },
+  "Snap window right": {
+    "Snap window right": "Venster rechts vastklikken"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Links vastgeklikt: het ruilde van plek met zijn buur."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Rechts vastgeklikt: het ruilde van plek met zijn buur."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Vastklikken werkt op getegelde vensters. Klik er eerst een aan."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Knipprogramma"
+  },
+  "Solid": {
+    "Solid": "Massief"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Massief of doorzichtig"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Massieve vensters, of doorzichtig met je DMS-vensterdekking, via een knop in de balk."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Er ging iets stuk na een update"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Gaat er iets mis? Ga terug"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Speciale toetsen"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Hier versneld: elke 5 seconden een nieuwe."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Laat de kometen draaien"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Gesplitst scherm op een tablet, voor je gedaan"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight en Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, het Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "Begin helemaal opnieuw"
+  },
+  "Start here": {
+    "Start here": "Begin hier"
+  },
+  "Start menu": {
+    "Start menu": "Startmenu"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Startmenu, taakbalk, Verkenner"
+  },
+  "Start over": {
+    "Start over": "Opnieuw beginnen"
+  },
+  "Start the tour over": {
+    "Start the tour over": "Begin de rondleiding opnieuw"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "De rondleiding opnieuw beginnen?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Begin Oni Blue te gebruiken"
+  },
+  "Start with Super": {
+    "Start with Super": "Begin met Super"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Blijft open terwijl je kijkt. Kies een andere, of sluit met %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Nog steeds geblokkeerd. Updates kunnen ze ook niet beschadigen: elke update is een volledig nieuwe kopie."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Nog steeds op <b>Versie %1</b>. Er is niets veranderd."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Vast? {Super+T} opent een terminal: `ujust check-health` controleert alles."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Sommen en eenheden omrekenen"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Sommen, plus een wetenschappelijke modus en eenheden omrekenen."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + slepen"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + rechts slepen"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + scrollwiel"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Tik erop"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Veeg of scroll"
+  },
+  "Swiped.": {
+    "Swiped.": "Geveegd."
+  },
+  "Switch apps": {
+    "Switch apps": "Wissel van app"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Wissel tussen donker en licht"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Wissel tussen mat glas en massief"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Wissel van bureaublad"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Wissel van bureaublad op een touchpad"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Wissel naar een andere achtergrond"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Wissel naar het volgende venster"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "Wisselt DMS tussen lichte en donkere modus, via een knop in de balk."
+  },
+  "System": {
+    "System": "Systeem"
+  },
+  "System Restore": {
+    "System Restore": "Systeemherstel"
+  },
+  "System Settings": {
+    "System Settings": "Systeeminstellingen"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Systeemvak (klok, wifi, volume)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Maak een schermafbeelding van een gebied"
+  },
+  "Take it apart": {
+    "Take it apart": "Haal het uit elkaar"
+  },
+  "Take your time.": {
+    "Take your time.": "Neem je tijd."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Maakt foto's en video's"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Maakt foto's en video's met je webcam."
+  },
+  "Tap it": {
+    "Tap it": "Tik erop"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "Tik er alleen op voor de starter. Houd hem met een andere toets ingedrukt voor een sneltoets."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "Tik op {Super} en open een app vanuit de starter"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "Tik op {Super} en typ. De starter vindt apps, bestanden, instellingen en meer"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "Tik op {Super} of klik op het logo in het dock voor de starter. {Super+I} voor instellingen."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Tik op {Super} of druk op {Super+Space}. Typ om apps, web-apps, bestanden en instellingen te vinden. Typ = om te rekenen. {Super+R} voert een commando uit, {Super+.} vindt een emoji."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Tik op {Super}, druk op {Super+Space} of klik op het logo in het dock. Typ om apps, web-apps, bestanden en instellingen te vinden."
+  },
+  "Task Manager": {
+    "Task Manager": "Taakbeheer"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Taakweergave / virtuele bureaubladen"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Taakbeheer (systeemmonitor)"
+  },
+  "Taskbar": {
+    "Taskbar": "Taakbalk"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Taakbalk en systeemvak"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "Tien bureaubladen, <em>één toets</em> verderop"
+  },
+  "Terminal": {
+    "Terminal": "Terminal"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Terminal (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "Terminals vragen het eerst, zodat je nooit per ongeluk werk verliest. Druk nog eens op {Super+Q} om af te sluiten."
+  },
+  "Text Editor": {
+    "Text Editor": "Teksteditor"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "Tekstbestanden openen in %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "Die doet standaard niets."
+  },
+  "That one: %1.": {
+    "That one: %1.": "Die: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "Dat venster staat al op bureaublad %1."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "Dat is een tik. Op zich opent hij de starter. Houd hem ingedrukt en druk op een andere toets voor een sneltoets: {Super+T} opent een terminal."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "De app **Presets** heeft GNOME-toetsen: tik op Super voor het overzicht, Super+A voor apps, Super+V voor meldingen. Wijzig ze in DMS-instellingen → Sneltoetsen."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "De app **Presets**: kies Mac. Die kan ook ⌘C en ⌘V in apps laten werken, en ⌘ naast de spatiebalk zetten"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "De app **Presets**: kies Windows. Win+S zoeken, Win+; emoji en met drie vingers van app wisselen komen erbij"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "De app <b>Presets</b> stelt sneltoetsen, touchpadgebaren en scrollen in zoals je handen verwachten: zoals Windows, een Mac of GNOME. Kies ze elk apart. Er verandert niets tot je op <b>Opslaan</b> drukt."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "De rekenmachinetoets opent de rekenmachine van de starter"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "De Copilot-toets opent de starter"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "De beeldschermtoets wisselt de weergavemodus"
+  },
+  "The Dock": {
+    "The Dock": "Het Dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "De Verkenner- of Deze computer-toets opent Bestanden"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "Het Linux-systeem eronder: de drivers en de kernprogramma's. Het wordt in één stuk bijgewerkt en bewaart de vorige versie."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "Het Oni Blue-logo in het dock opent al je apps. Of tik op {Super}, je Super-toets."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "De zoektoets opent de starter"
+  },
+  "The Settings app": {
+    "The Settings app": "De app Instellingen"
+  },
+  "The Super key": {
+    "The Super key": "De Super-toets"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "De Super-toets op je toetsenbord"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "De Tools-toets opent Instellingen"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "De appwinkel. Apps komen van Flathub en worden elke dag vanzelf bijgewerkt."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "De appwinkel. Zoek een app, installeer hem, en hij werkt zichzelf bij."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "De balk bovenaan: bureaubladen links, de klok in het midden, wifi, geluid en de rest rechts."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "De balk bovenaan het scherm"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "De balk, starter en instellingen rond je vensters"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "De basis is een alleen-lezen image. Haal apps van Flathub. Zet CLI-tools in Homebrew (`brew`) of een toolbox- of distrobox-container. RPM's eroverheen leggen met `rpm-ostree install` werkt, maar het vertraagt updates en is het laatste redmiddel."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "De browsers die je in de installer koos. **Helium** is de keuze van Oni Blue: een privé Chromium-browser, en Chrome-extensies werken"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "De chips die niet passen wachten onder <b>Meer</b>."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "Het dock onderaan het scherm. Het Oni Blue-logo links erin opent de starter. Wissel van app met {Alt+Tab} of {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "Het dock onderaan. Het Oni Blue-logo links erin opent ook de starter."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "De motor onder de motorkap"
+  },
+  "The essentials": {
+    "The essentials": "De basis"
+  },
+  "The foundation": {
+    "The foundation": "Het fundament"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "Het tandwiel opent de instellingen: welke chips je ziet, en hun volgorde. Zoeken op het web blijft uit tot je het daar aanzet. Hij spreekt de taal van je bureaublad."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "Het tandwiel opent de instellingen van de starter: welke chips je ziet, en hun volgorde. Typ <b>instellingen starter</b> om er ook te komen."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "Het beginscherm, de statusbalk en de uittrekbare instellingen op een telefoon"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "De toetsen voor toetsenbordverlichting maken het lichter of donkerder"
+  },
+  "The launcher": {
+    "The launcher": "De starter"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "De eigen instellingen van de starter, gevonden op naam."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "De starter. Tik op {Super} op je bureaublad voor de echte. Kies een app."
+  },
+  "The list of all apps": {
+    "The list of all apps": "De lijst met alle apps"
+  },
+  "The menu bar": {
+    "The menu bar": "De menubalk"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "De appmenu's in de menubalk"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "De menubalk, het Dock, Spotlight en Bedieningspaneel samen"
+  },
+  "The mouse works too": {
+    "The mouse works too": "De muis werkt ook"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "De nieuwe kopie van het systeem neemt het over. De vorige blijft op de schijf."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "De volgende site die je opent gaat altijd naar het profiel dat je kiest. Klik op een link."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Het deel van Windows dat vensters verplaatst en vastklikt"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Het deel van Windows dat je nooit ziet, met Systeemherstel ingebouwd"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "Het deel van macOS dat vensters verplaatst, plus Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "Het deel van macOS dat je nooit ziet, verzegeld zodat apps het niet kunnen wijzigen"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "Het deel dat je vensters ordent"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "De onderdelen die anders werken dan bij een klassieke distro. Probeer een paar commando's."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "De kiezer vraagt welk profiel. Klik op een kaart, of druk op <kbd>1</kbd> tot <kbd>3</kbd>. <kbd>C</kbd> kopieert in plaats daarvan de link."
+  },
+  "The pieces": {
+    "The pieces": "De onderdelen"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "Het recept waar ik je over vertelde:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "Hetzelfde in detail: vind de grootste bestanden en mappen."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "Hetzelfde tabblad zet de knoppen links of rechts, en stelt <b>Alle vensters</b> tegelijk in."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Hetzelfde: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "De sessie draait onder uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "De shell is fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "De shell die je echt gebruikt: de balk, dock, meldingen, snelle instellingen en de instellingen-app. Wijzig alles in DMS-instellingen."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "De statusbalk op een telefoon"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "De strook boven een venster met de naam en de sluitknop. Wijzigingen werken meteen."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "Het systeem eronder, dat in één stuk wordt bijgewerkt"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "Het systeem werkt zichzelf op de achtergrond bij en schakelt over bij je volgende herstart."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "Het systeem werkt zichzelf 's nachts bij en schakelt over als je herstart."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "De taakbalk, het Startmenu, Actiecentrum en vergrendelscherm samen"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "De terminal is Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "De terminal, voor getypte commando's."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "De drie kometen in het logo vertellen het verhaal: de versie die je <b>nu</b> draait, de <b>volgende</b> die wacht, en die van <b>eerder</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "De bovenbalk: de klok in het midden, wifi en volume rechts"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "De vorige versie blijft altijd bewaard. Kies hem in het opstartmenu (houd Shift ingedrukt terwijl de pc start)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "Het wiel gaat van chip naar chip."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "Het hele besturingssysteem: alles hieronder, ingericht om samen te werken."
+  },
+  "The whole thing": {
+    "The whole thing": "Het geheel"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Deze sneltoetsen veranderen. Alle andere blijven zoals ze zijn."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "Ze worden elke nacht gebouwd en komen op de achtergrond. Ze gelden na een herstart, en de laatste versie blijft in het opstartmenu. `rpm-ostree status` toont wat je draait."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "Ze zijn verlicht. Klik er een aan."
+  },
+  "Think of…": {
+    "Think of…": "Denk aan…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Deze app heeft altijd een titelbalk."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Deze app heeft nooit een titelbalk."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Dit wist waar je vandaan komt, je antwoorden, de vinkjes in de balk en je lijst voor de eerste tien minuten."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "Dit bureaublad heeft geen venster om mee te nemen. Kies er een dat wel een venster heeft."
+  },
+  "This guide as text": {
+    "This guide as text": "Deze gids als tekst"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Deze gids. Open hem altijd opnieuw vanuit de starter."
+  },
+  "This window": {
+    "This window": "Dit venster"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Drie vingers naar links of rechts"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Drie vingers opzij"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Drie vingers omhoog of omlaag"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Vink het af als het klaar is"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Demo tegelen. Druk op T voor een terminal, E voor Bestanden, Q om te sluiten, J om de splitsing te draaien, F voor volledig scherm, Shift+F om te laten zweven, pijltoetsen om vast te klikken en te maximaliseren."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Tegelende vensters"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Titelbalken"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Demo titelbalken. Druk op Shift+T om het tabblad Titelbalken te openen, Escape om het te sluiten."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Titelbalken alleen waar ze <em>nodig</em> zijn"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Titelbalken: Auto, Tonen of Verbergen per app"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "Klik hier of druk op F11 om volledig scherm te verlaten"
+  },
+  "Touchpad": {
+    "Touchpad": "Touchpad"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Touchpadgebaren"
+  },
+  "Traditional": {
+    "Traditional": "Traditioneel"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Probeer een laptop zonder ondersteuning"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Probeer het: vensters <em>verdelen</em> het scherm"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Probeer deze op je echte bureaublad. Vink ze onderweg af. Deze gids onthoudt het."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Probeer: vuur, maan, hart"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "Zet <b>⌘ in apps gebruiken, zoals een Mac</b> aan, en ⌘C en ⌘V kopiëren en plakken. Op een pc-toetsenbord wisselt <b>⌘ naast de spatiebalk zetten</b> de toetsen om."
+  },
+  "Two title bars": {
+    "Two title bars": "Twee titelbalken"
+  },
+  "Two-finger click": {
+    "Two-finger click": "Klik met twee vingers"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Typ <b>=</b> voor sommen en eenheden omrekenen. {Super+R} voert een commando uit, {Super+.} vindt een emoji."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Typ <b>presets</b> in de starter. Het scherm <b>Jouw stijl</b> van de installer stelde het één keer in; wijzig het hier wanneer je wilt."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Typ = in de starter, of druk op de rekenmachinetoets"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Typ een emoji"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Typ in het vak, of klik op een chip."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "Onder dit alles zit Fedora Silverblue. Het is <b>image-gebaseerd</b> (ook atomisch of onveranderlijk genoemd): het systeem is één verzegeld stuk dat apps niet kunnen wijzigen, en elke update is een hele nieuwe kopie."
+  },
+  "Undo": {
+    "Undo": "Ongedaan maken"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Ongedaan maken (binnen apps)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Ongedaan: %1 is terug zoals het was."
+  },
+  "Unplug": {
+    "Unplug": "Loskoppelen"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Niet-opgeslagen wijzigingen"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "Tot 10 bureaubladen (werkruimtes): je browser op het ene, chat op een ander, een game op een derde. Sleep opzij op het bureaublad, zoals een veeg met drie vingers."
+  },
+  "Update ready": {
+    "Update ready": "Update klaar"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Updates en ongedaan maken"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "Updates zijn hele images"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "Updates komen in hun geheel, en de vorige versie blijft altijd bewaard."
+  },
+  "Updates come at night": {
+    "Updates come at night": "Updates komen 's nachts"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "Gewend aan GNOME?"
+  },
+  "Utilities": {
+    "Utilities": "Hulpprogramma's"
+  },
+  "Version %1": {
+    "Version %1": "Versie %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "Versie %1 startte niet goed…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "Versie %1, wordt gedownload"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "Versie %1, vorige"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "Versie %1, klaar"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "Video's spelen af in %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Loop een <em>update</em> door"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Achtergrond"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Achtergrondkiezer"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Instellingen achtergrond"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Achtergronden"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Wil je een andere app? Kies hem in <b>DMS-instellingen → Standaardapps</b>, of rechtsklik op het bestand → <b>Openen met</b> → <b>Altijd gebruiken</b>. Jouw keuze wint van de onze."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Wil je het laten zweven?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "We vergelijken alles met wat je al kent."
+  },
+  "Weather": {
+    "Weather": "Weer"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "Web-app · Helium, Persoonlijk"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "Web-app · Helium, Werk"
+  },
+  "Web apps": {
+    "Web apps": "Web-apps"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "Web-apps en Android-apps"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Web-apps tonen hun browser en profiel, zoals “Gmail · Werk”. Zodra Android-apps zijn ingesteld, krijgen ze een eigen chip en een klein badge."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Web-apps die je vanuit je browser installeert zeggen welke browser en welk profiel ze openen, zoals “Gmail · Werk”."
+  },
+  "Web browser": {
+    "Web browser": "Webbrowser"
+  },
+  "Welcome": {
+    "Welcome": "Welkom"
+  },
+  "Welcome back.": {
+    "Welcome back.": "Welkom terug."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Welkom bij Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "Waarmee DMS gebouwd is (je hoeft er nooit aan te komen)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Wat Oni Blue is"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Wat wil je <em>installeren?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Wat deelt deze computer?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "En als hij niet kan starten?"
+  },
+  "What it is": {
+    "What it is": "Wat het is"
+  },
+  "What opens files": {
+    "What opens files": "Wat bestanden opent"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "Wat je <em>bestanden</em> opent"
+  },
+  "What you know": {
+    "What you know": "Wat je kent"
+  },
+  "What you want": {
+    "What you want": "Wat je wilt"
+  },
+  "What's happening": {
+    "What's happening": "Wat er gebeurt"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "Als er iets <em>mis</em> is"
+  },
+  "When something's wrong": {
+    "When something's wrong": "Als er iets mis is"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Waar is alles <em>gebleven?</em>"
+  },
+  "Where it is": {
+    "Where it is": "Waar het is"
+  },
+  "Where it lives": {
+    "Where it lives": "Waar het woont"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "Waar de meeste apps vandaan komen"
+  },
+  "Where things are": {
+    "Where things are": "Waar dingen staan"
+  },
+  "Where you come from": {
+    "Where you come from": "Waar je vandaan komt"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Welke chips je ziet, en hun volgorde"
+  },
+  "Which keys?": {
+    "Which keys?": "Welke toetsen?"
+  },
+  "Which side": {
+    "Which side": "Welke kant"
+  },
+  "Window transparency": {
+    "Window transparency": "Venstertransparantie"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows als geheel"
+  },
+  "Windows key": {
+    "Windows key": "Windows-toets"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Vensters beginnen een beetje doorzichtig. De knop <b>Venstertransparantie</b> in de bovenbalk maakt ze massief; de zon en maan ernaast wisselen tussen licht en donker."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: een lichtje dat zegt “komt eraan”"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "Met één venster kan het nergens anders heen. Open er nog een en sleep dan opnieuw."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "Met starship, zoxide (`cd` springt naar mappen die je vaak gebruikt), eza en bat. `micro` is de standaardeditor. bash is er nog."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "Met je duim en drie vingers: alle apps, of een leeg bureaublad"
+  },
+  "Work": {
+    "Work": "Werk"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "Werk, persoonlijk, school. De meesten van ons hebben meerdere browserprofielen, en links komen terecht in het profiel dat het laatst open was. Oni Blue vraagt het eerst. Klik op een link in de chat."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Schrijft een installer (.iso-bestand) naar een USB-stick."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Ja, ik snap het"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Je kunt altijd wisselen met de knop %1 bovenaan, of <kbd>F11</kbd>."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "Je hebt de namen niet nodig om het te gebruiken. Ze helpen als je hulp zoekt."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Je hebt deze namen niet nodig om Oni Blue te gebruiken. Ze helpen als je hulp zoekt, of als iemand zegt “dat is iets van Hyprland”. Wijs een onderdeel aan."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "Je hebt tien bureaubladen: {Super+1} tot {Super+0}, of veeg met drie vingers."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "Je kent dnf en een terminal"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Je hebt deze nooit nodig: alles werkt ook met de muis. Klik op {Super} en elke toets die er iets mee doet licht op. Klik op een verlichte toets."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "Je bent <em>klaar</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "Je zit op <b>Versie %1</b>. Versie %2 blijft in het opstartmenu, voor het geval dat. Je bestanden zijn niet verplaatst."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "Je bent op bureaublad <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Je bent op bureaublad <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "Je draait <b>Versie %1</b>. Je bestanden staan in het open midden, los van het systeem. Druk op stap 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "Je draait <b>Versie 2</b>. Je bestanden staan in het midden, los van het systeem. Druk op stap 1."
+  },
+  "Your call": {
+    "Your call": "Jouw keuze"
+  },
+  "Your files": {
+    "Your files": "Je bestanden"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "Je bestanden en mappen. Schijven en USB-sticks verschijnen hier ook."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "Je bestanden staan apart: updates en teruggaan raken ze nooit aan."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "Je bestanden<small>Apart. Nooit aangeraakt.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "Je eerste <em>tien minuten</em>"
+  },
+  "Your map": {
+    "Your map": "Je kaart"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "Je eigen toetsen blijven"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` zegt `ID=oni-blue` en `ID_LIKE=\"fedora\"`, zoals Bluefin. Installatiescripts die Fedora ondersteunen lezen `ID_LIKE`. Een script dat alleen `ID=fedora` controleert kan \"unsupported\" melden, dus gebruik de Fedora-instructies of een toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar en meer), `xz` en `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, niet het oude `.conf`-formaat. DMS beheert de bestanden in `~/.config/hypr/dms/`: sneltoetsen, kleuren, monitoren en vensterregels. Bewerk die in DMS-instellingen, niet met de hand, anders overschrijft DMS ze. Zet je eigen aanpassingen in `binds-user.lua` en je eigen bestanden."
+  },
+  "a web link": {
+    "a web link": "een weblink"
+  },
+  "blue heart": {
+    "blue heart": "blauw hart"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, containers"
+  },
+  "comet": {
+    "comet": "komeet"
+  },
+  "current": {
+    "current": "huidig"
+  },
+  "desktops demo": {
+    "desktops demo": "demo bureaubladen"
+  },
+  "everyday things": {
+    "everyday things": "alledaagse dingen"
+  },
+  "fire": {
+    "fire": "vuur"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · een demoterminal die uitlegt, nooit uitvoert"
+  },
+  "getting apps": {
+    "getting apps": "apps ophalen"
+  },
+  "heart": {
+    "heart": "hart"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock of swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS of Android op een telefoon"
+  },
+  "launcher settings": {
+    "launcher settings": "instellingen starter"
+  },
+  "limit": {
+    "limit": "limiet"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS als geheel"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako of swaync"
+  },
+  "moon": {
+    "moon": "maan"
+  },
+  "nothing waiting": {
+    "nothing waiting": "niets in de wacht"
+  },
+  "nothing yet": {
+    "nothing yet": "nog niets"
+  },
+  "overnight": {
+    "overnight": "'s nachts"
+  },
+  "private": {
+    "private": "privé"
+  },
+  "rocket": {
+    "rocket": "raket"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi of fuzzel"
+  },
+  "slide": {
+    "slide": "dia"
+  },
+  "sparkles": {
+    "sparkles": "sterretjes"
+  },
+  "star": {
+    "star": "ster"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww of hyprpaper, met matugen-kleuren"
+  },
+  "the Windows key": {
+    "the Windows key": "de Windows-toets"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "de Windows-toets of ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "de ⌘ Command-toets"
+  },
+  "thumbs up": {
+    "thumbs up": "duim omhoog"
+  },
+  "tiling demo": {
+    "tiling demo": "demo tegelen"
+  },
+  "title bars": {
+    "title bars": "titelbalken"
+  },
+  "title bars demo": {
+    "title bars demo": "demo titelbalken"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "updates en Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "zwaaien"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} nam <b>%2</b> mee van bureaublad %3 naar bureaublad %4, en jij ging mee."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} verplaatst naar <b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. Met Mac-toetsen uit de app Presets: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is voor het systeem: apps openen, vensters verplaatsen en van bureaublad wisselen. Wil je ⌘C en ⌘V? Zet **⌘ in apps gebruiken, zoals een Mac** aan in de app Presets."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. Gebruik in een terminal {Ctrl+Shift+C} en {Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, zoals Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} toont altijd elke sneltoets."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} tot {Super+0} gaan naar bureaublad 1 tot 10. {Super+Ctrl+Left} en {Super+Ctrl+Right} lopen door de bureaubladen in gebruik."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} opent snelle instellingen: wifi, Bluetooth, geluid, helderheid."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} opent een profiel zonder link."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Elke link waarop je klikt vraagt welke browser en welk profiel te gebruiken. Het tandwiel (of S) opent de instellingen"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Druk nog eens om je vensters terug te halen"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} opent DMS-instellingen, waar bijna alles hier gewijzigd kan worden."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Snelle instellingen: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} draait een splitsing. {Super+Left} {Super+Right} klikken een venster aan een kant vast."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">of</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} vergrendelt het scherm."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} toont je meldingen."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} wisselt naar het volgende weergaveprofiel"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (terminals vragen het eerst)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} tot {Super+Shift+0} verplaatsen het venster waar je in zit naar dat bureaublad, en jij gaat mee."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} laat een venster zweven, en zet het terug."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} of {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. Met Mac-toetsen uit de app Presets: ⌘⇧3, ⌘⇧4 en ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}, of <b>titelbalken</b> in de starter"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}, of tik op {Super}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Overzicht.</b> Klik op een bureaublad om erheen te gaan."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} toont elk venster en bureaublad tegelijk. {Super+Ctrl+D} opent een nieuw, leeg bureaublad."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}, en {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}, of veeg omhoog met drie vingers"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} opent hem."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} opent de achtergrondkiezer. Open de app **Achtergronden** om je eigen afbeeldingen toe te voegen."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + slepen"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + rechts slepen"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

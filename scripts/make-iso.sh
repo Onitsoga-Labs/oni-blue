@@ -83,13 +83,15 @@ mkdir -p /var/lib/containers/storage
 mount /dev/disk/by-id/virtio-scratch /var/lib/containers/storage
 mkdir -p /var/lib/containers/storage/tmp
 mount --bind /var/lib/containers/storage/tmp /var/tmp   # the VM's own /var/tmp is small
-# Your storage is read-only here, so read it as an extra image store (no locks)
-# and copy each image through a plain folder into root's own storage.
-printf '[storage]\ndriver = "overlay"\ngraphroot = "/var/lib/containers/storage/ro-view"\nrunroot = "/run/ro-view"\n[storage.options]\nadditionalimagestores = ["/run/virtiofs-mnt-hoststorage"]\n' > /run/ro-view.conf
+# Your storage is read-only here, so read it as an extra image store (no locks) of an
+# empty store, and copy each image straight into root's own storage: one copy, no
+# compressing. (Until ONI-173 each image went through an OCI folder, gzipped there and
+# unpacked again: two copies. 779 MB took 7-9 s that way and 3 s in one copy.)
+RO="containers-storage:[overlay@/var/lib/containers/storage/ro-view+/run/ro-view:overlay.imagestore=/run/virtiofs-mnt-hoststorage]"
 for img in $IMAGES; do
-  CONTAINERS_STORAGE_CONF=/run/ro-view.conf skopeo copy -q "containers-storage:\$img" oci:/var/lib/containers/storage/oci:img
-  skopeo copy -q oci:/var/lib/containers/storage/oci:img "containers-storage:\$img"
-  rm -rf /var/lib/containers/storage/oci
+  t=\$SECONDS
+  skopeo copy -q "\$RO\$img" "containers-storage:\$img"
+  echo "copied \$img in \$((SECONDS - t)) s"
 done
 podman tag $IMAGE $TARGET
 mkdir -p /var/lib/containers/storage/out /var/lib/containers/storage/osbuild

@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# דרך נוספת להחזיק כלי CLI בקונטיינר, הרחק מהמערכת."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# בודק עדכונים, כוננים, מקום פנוי ושירותים."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# אפליקציות שולחן עבודה: Bazaar (Flathub). כלי CLI: brew, או toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# מפנה מקום בבטחה."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: המקום לכלי שורת פקודה. אין צורך בהפעלה מחדש."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# סקריפט שבודק רק ID=fedora עלול לומר \"unsupported\": יש להשתמש בהוראות ה-Fedora שלו או ב-toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# מתנתק מההפעלה."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# יוצר קונטיינר Fedora שתואם לגרסה הזו."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# לא מותקן. המסוף כאן הוא Ghostty: ‏Super+T פותח אותו."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# לא במערכת הבסיס: זו תמונה לקריאה בלבד."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# שום דבר לא משותף אלא אם בחרת בכך."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# פקודות העזר של Oni Blue. כדאי לנסות ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# סקריפטים שתומכים ב-Fedora קוראים את ID_LIKE. סקריפט שבודק רק"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# מציג את גרסת המערכת שפועלת, את הקודמת שנשמרה"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# מציג מה המחשב הזה משתף, ואיך לשנות כל דבר."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# מפעיל את האפליקציה כיחידת systemd. כדאי להשתמש בצורה הזו בקיצורים שלך."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# שלבים בתוך קונטיינר ה-toolbox שלך."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# עדיין קיים. המסופים מפעילים fish, ו-bash נשאר מעטפת הכניסה."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# עורך ברירת המחדל."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# המסוף הראשי. Super+T פותח אותו."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# קובצי המערכת הם לקריאה בלבד, אז רוב הרגלי ה-sudo לא רלוונטיים."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# ההדגמה הזו מכירה כמה פקודות. אפשר להקליד help כדי לראות אותן."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# כדאי לנסות: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# אפשר להקליד פקודה שהיית משתמש בה בהפצה אחרת. help לרעיונות."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# אפשר להקליד help לפקודות שההדגמה מכירה."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# כאן cat מריץ את bat."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# בתפריט האתחול, ועדכון שמחכה להפעלה מחדש הבאה."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# כאן ls,‏ ll ו-lt מריצים את eza."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install מוסיף RPM כשכבה על התמונה. זה עובד, אבל זה"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# מאט עדכונים, אז זו הברירה האחרונה. העדכונים מגיעים מעצמם."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, ואז toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# שבו dnf עובד כרגיל."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: הפקודה cd קופצת לתיקיות שבהן משתמשים לעיתים קרובות."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 ו-%2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "ל-%1 יש עכשיו שורת כותרת. זה השתנה מיד."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "ל-%1 אין עכשיו שורת כותרת. אפשר לסגור עם Super+Q, או לגרור תוך החזקת Super."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "%1 מקשים עושים משהו עכשיו"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "ל-%1 יש עכשיו שתי שורות כותרת, שלו ושלנו. לכן מצב אוטומטי לא נוגע בו."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 מתוך %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 נפתח ב"
+  },
+  "%1 results": {
+    "%1 results": "%1 תוצאות"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "תמונת רקע %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 מתוך %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · בדיקה מהירה"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, אחזור לזה"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, מרגיש בנוח"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: חזרה לאוטומטי"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: שורת הכותרת מוסתרת"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: שורת הכותרת מוצגת"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**קבצים**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**מנטר המערכת** (מובנה ב-DMS), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": "תוכנות ‎.exe לא רצות ישירות"
+  },
+  "0 of 0": {
+    "0 of 0": "0 מתוך 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "מקש 1 עושה משהו עכשיו"
+  },
+  "1 result": {
+    "1 result": "תוצאה אחת"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 פתיחה · Shift+מספר פרטי · R לזכור · C העתקה · S הגדרות · Esc ביטול"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 חלונות:</b> החדש ביותר פיצל את החלון שהיית בו. שום דבר לא מסתתר מאחורי שום דבר."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "התג <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>כל החלונות</b> מגדיר את כל החלונות בבת אחת: אוטומטי, <b>פעיל לכולם</b> או <b>כבוי</b>. אפליקציות שהגדרת אחת-אחת שומרות על הבחירה שלך. כדאי לנסות אפליקציה אחת במקום."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>בטעינה</b> עד %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>הגדרות DMS ← סוללה</b>, בכרטיס <b>הגנה</b>. הסיסמה נדרשת פעם אחת כדי להחיל, ואז מוצג “מגבלת הטעינה הוחלה”."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>צף.</b> אפשר לגרור אותו בשורת הכותרת. {Super+Shift+F} שוב מחזיר אותו לפריסה."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>חינמי, ושלך.</b> בלי חשבון, בלי פרסומות, ושום דבר לא נשלח לשום מקום אלא אם בחרת בכך."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>מלאה ב-100%.</b> אין מגבלה במחשב הנייד הזה."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>מסך מלא:</b> אפילו הסרגל זז הצידה. {Super+F} שוב כדי לחזור."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>נשמרת על %1%.</b> מחוברת לחשמל, לא נטענת. הסוללה נחה."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>זה</b> rpm-ostree: תמונה לקריאה בלבד, שמתעדכנת בשלמותה. אין <code>dnf install</code> במארח; אפליקציות מגיעות מ-Flathub, כלי CLI מ-Homebrew או מ-toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>כמו</b> Windows Update ו-System Restore, מובנה ואוטומטי. הוא אף פעם לא מפעיל מחדש את המחשב בשבילך."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>כמו</b> עדכון בטלפון: כל המערכת מוחלפת בבת אחת, והישנה נשמרת ליתר ביטחון."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>כמו</b> כרך המערכת החתום של macOS: אפליקציות לא יכולות לשנות אותו. והגרסה הקודמת תמיד במרחק הפעלה מחדש אחת."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>מוגדל.</b> הסרגל נשאר. {Super+Down} משחזר אותו."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>לא נטענת.</b> היא מעל מגבלת ה-%1%, אז היא נשארת על %2%. היא יורדת רק כשעובדים על סוללה."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>נזכר:</b> %1 נפתח ישר ב-%2, בלי שאלה."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>חזרה לאחור חלה על המערכת, אף פעם לא על הקבצים שלך.</b> עדכונים וחזרות לאחור לא נוגעים בתיקיית הבית. כדאי לגבות את הקבצים, כמו בכל מחשב."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>אותו תפקיד כמו</b> KWin או Mutter, אבל בפריסת אריחים, כמו i3 או sway, עם הנפשות חלקות. הוא מנהל גם את שולחנות העבודה (סביבות העבודה)."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>אותו תפקיד כמו</b> החלק ב-Windows שמזיז, מצמיד ועורם חלונות. כמו Snap Layouts, שנעשה בשבילך בכל פעם."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>אותו תפקיד כמו</b> החלק ב-macOS שמזיז חלונות, ועוד Spaces ו-Mission Control. כמו Split View, שנעשה בשבילך בכל פעם."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>נשמר להמשך.</b> זה מסומן בסרגל כדי שאפשר יהיה לחזור בכל עת."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>כמו</b> מסך מפוצל בטאבלט, שנעשה בשבילך בכל פעם שפותחים אפליקציה."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>סומן.</b> זה מופיע בסרגל למעלה."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>שני חלונות:</b> המסך מתפצל לשניים."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>העדכון מוכן.</b> הוא יותקן בהפעלה מחדש הבאה. הגרסה הנוכחית נשארת בתפריט האתחול."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>מוחזק"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>עושה משהו עם מה שמוחזק"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>קל"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>קליל"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>בטוח"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>יציב"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> העתיק את %1. שום דבר לא נפתח."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: האתר הזה יזכור את הפרופיל שנבחר."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> או הסרגל למעלה כדי לנווט"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> מעבר <kbd>Enter</kbd> פתיחה"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>למטה</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>יורד בלילה</small>הבאה"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>נשמרת ליתר ביטחון</small>הקודמת"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>באמצע</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>חתומה, לקריאה בלבד</small>עכשיו"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>למעלה</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>ברוכים הבאים ל<em>שולחן העבודה החדש</em> שלך"
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "סוללה שמחזיקה <em>שנים</em> יותר"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "קונטיינר עם מנהל חבילות משלו: `toolbox create`, ואז `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "קיצור של שולחן העבודה. אפשר לשנות אותו בהגדרות DMS ← קיצורי מקלדת."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "הפצה: Fedora Silverblue עם Hyprland ו-DMS, מוגדרת בשבילך"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "התחלה טובה. Super+/ מציג את הרשימה בכל פעם שצריך."
+  },
+  "A fresh start": {
+    "A fresh start": "התחלה חדשה"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "מעטפת שלמה אחת: סרגל, משגר, התראות והגדרות, כתובה עבור Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "מקלדת ש<em>מסבירה</em> את עצמה"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "שולחן עבודה רזה שמשאיר את כוח המחשב לאפליקציות שלך."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "חלון מוגדל נשאר במקומו. לחיצה נוספת על ה-<b>+</b> שלו, או {Super+Down}, מחזירה אותו לאריח שלו."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "מראה מודרני ל-7-Zip: יוצר ופותח 7z,‏ zip ו-tar, ופותח rar,‏ gz,‏ bz2 ו-xz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "תמונת רקע חדשה כל 15 דקות"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "מנהל סיסמאות. הסיסמאות שלך נשמרות בקובץ נעול אחד במחשב הזה."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "תמונה של מה שממלא את הכונן."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "לוח הגדרות מהירות"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "חלון שני מפצל את המסך לשניים. שלישי מפצל שוב חצי אחד."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "סיור קצר, מסך אחד בכל פעם. כל תמונה כאן היא צעצוע: אפשר ללחוץ, לגרור, להקיש על מקשים. שום דבר שעושים כאן לא משנה את המחשב."
+  },
+  "A slow app": {
+    "A slow app": "אפליקציה איטית"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "חישוב, ישר במשגר."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "מרכיב Wayland בפריסת אריחים, כמו sway, עם הנפשות"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "ערכת כלים לבניית מה שמסביב לחלונות: סרגלים, תפריטים, חלונות קופצים. DMS בנוי איתה. בשולחן העבודה היא פשוט רצה; אף פעם לא פותחים אותה."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Action Center / הגדרות מהירות"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Activity Monitor"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "להוסיף או להסיר מקש."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "אפשר להוסיף משלך באפליקציה <b>תמונות רקע</b>: כהה, בהיר או שניהם."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "אפשר להוסיף תמונות רקע משלך ולמיין אותן לכהה, בהיר או שניהם."
+  },
+  "Again": {
+    "Again": "שוב"
+  },
+  "All": {
+    "All": "הכל"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "הכל מוכן. תיהנו מ-Oni Blue."
+  },
+  "All shortcuts": {
+    "All shortcuts": "כל הקיצורים"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "בכל עשרת שולחנות העבודה יש משהו."
+  },
+  "All windows": {
+    "All windows": "כל החלונות"
+  },
+  "Already here": {
+    "Already here": "כבר כאן"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "כבר ב<em>מחשב</em> שלך"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab,‏ Alt+F4,‏ Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "אפליקציה מתנהגת לא כראוי"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "קיצור של אפליקציה: עובד בתוך אפליקציות."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "אפליקציה שמוצעת רק כ-AppImage"
+  },
+  "An update arrives": {
+    "An update arrives": "מגיע עדכון"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "ו<em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "הגדרות Android"
+  },
+  "Android apps": {
+    "Android apps": "אפליקציות Android"
+  },
+  "Another Linux": {
+    "Another Linux": "לינוקס אחר"
+  },
+  "Answer each one": {
+    "Answer each one": "לענות על כל אחת"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "החלה"
+  },
+  "Apps": {
+    "Apps": "אפליקציות"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "אפליקציות מבקשות רשות לפני שהן משתמשות בקבצים, במצלמה או במיקרופון."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "אפליקציות מופעלות כיחידות systemd. בקיצורים שלך מפעילים אפליקציות עם `uwsm app -- <app>`. מתנתקים עם `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "אפליקציות מתעדכנות תוך כדי שימוש. הן אף פעם לא צריכות הפעלה מחדש מלאה, רק הפעלה מחדש של אותה אפליקציה."
+  },
+  "Archive tools": {
+    "Archive tools": "כלי ארכיון"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "ארכיונים נפתחים ב-%1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "משגר ArtCraft"
+  },
+  "Ask for help": {
+    "Ask for help": "לבקש עזרה"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "שואל קודם, בכל פעם"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "פסגות הזוהר"
+  },
+  "Auto": {
+    "Auto": "אוטומטי"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "אוטומטי, הצגה או הסתרה לכל אפליקציה, והכפתורים הרצויים. ראו את שקופית שורת הכותרת."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "אוטומטי: Oni Blue נותן לאפליקציה הזו שורת כותרת."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "אוטומטי: שורת כותרת רק אם האפליקציה לא מציירת אחת משלה."
+  },
+  "Automatic": {
+    "Automatic": "אוטומטי"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "פריסת אריחים אוטומטית, ועוד {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "אוטומטי. אף פעם לא מפעיל מחדש את המחשב בשבילך"
+  },
+  "Back": {
+    "Back": "חזרה"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "חזרה לאריחים."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "שוב ב<b>גרסה %1</b>, בדיוק כמו שהייתה. אף אחד לא נגע בקבצים שלך."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "חזרה למחשב נייד עם תמיכה"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "חזרה לשולחן העבודה %1."
+  },
+  "Back to the start": {
+    "Back to the start": "חזרה להתחלה"
+  },
+  "Bar": {
+    "Bar": "סרגל"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "עם סרגל או בלי, אלה תמיד עובדים"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "סוללות נשחקות הכי מהר ב-100%. <b>מגבלת טעינה</b> עוצרת את הטעינה מוקדם, למשל ב-80%. גוררים את המגבלה, לוחצים על החלה ומחברים לחשמל."
+  },
+  "Battery": {
+    "Battery": "סוללה"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "סוללה ב-%1 אחוז"
+  },
+  "Battery backup": {
+    "Battery backup": "סוללת גיבוי"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar היא חנות האפליקציות. האפליקציות ממנה מתעדכנות מעצמן."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "עליית הגג של Bazaar"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "הקודמת<small id=\"vbefore\">גרסה 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "הכי טוב: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "נחסם. קובצי המערכת לקריאה בלבד, אז אפליקציות לא יכולות להזיק להם."
+  },
+  "Boot menu": {
+    "Boot menu": "תפריט האתחול"
+  },
+  "Browser": {
+    "Browser": "דפדפן"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "פרופילי דפדפן"
+  },
+  "Browser picker": {
+    "Browser picker": "בוחר הדפדפן"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "בוחר פרופיל הדפדפן"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "דפדפנים, צ'אט, משרד, משחקים, אפליקציות יצירה"
+  },
+  "Built in": {
+    "Built in": "מובנה"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "בוער קריר. אף פעם לא כבה."
+  },
+  "Calculator": {
+    "Calculator": "מחשבון"
+  },
+  "Camera": {
+    "Camera": "מצלמה"
+  },
+  "Cancel": {
+    "Cancel": "ביטול"
+  },
+  "Cancelled.": {
+    "Cancelled.": "בוטל."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "בוטל. שום דבר לא נפתח."
+  },
+  "Carry a window": {
+    "Carry a window": "לקחת חלון"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "הלקיחה כבויה. המספרים למטה רק קופצים."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "הלקיחה פעילה: בוחרים מספר שולחן עבודה למטה, והחלון שבו נמצאים עובר לשם יחד איתך."
+  },
+  "Carry the window": {
+    "Carry the window": "לקחת את החלון"
+  },
+  "Categories": {
+    "Categories": "קטגוריות"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "אפשר לשנות בכל עת עם הכפתור למעלה. גם מסך <b>הסגנון שלך</b> במתקין שאל את זה; האפליקציה <b>Presets</b> משנה מקשים, מחוות וגלילה בהמשך."
+  },
+  "Change the gestures": {
+    "Change the gestures": "שינוי המחוות"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "שינוי תמונת הרקע"
+  },
+  "Changed": {
+    "Changed": "שונה"
+  },
+  "Chapters": {
+    "Chapters": "פרקים"
+  },
+  "Charge limit": {
+    "Charge limit": "מגבלת טעינה"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "מגבלת הטעינה הוחלה"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "מגבלת טעינה לא נתמכת בחומרה הזו."
+  },
+  "Chat": {
+    "Chat": "צ'אט"
+  },
+  "Check": {
+    "Check": "בדיקה"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "תגים מצמצמים את התוצאות"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "תגים מתחת לתיבת החיפוש ממיינים את האפליקציות; השאר מחכים תחת <b>עוד ▾</b>. אפשר לגלול מעליהם או ללחוץ {Ctrl+Tab}; ‏{Ctrl+1} עד {Ctrl+9} קופצים לאחד מהם."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "בחירת פרופיל דפדפן"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "בחירת גרסה להפעלה"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "לבחור את הגרסה הקודמת בתפריט האתחול"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "בוחרים מה עושות החלקות וצביטות במשטח המגע. בהתחלה כמו משטח מגע של Mac."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "בוחרים לאילו אפליקציות תהיה שורת כותרת"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "בחירת פרופיל דפדפן"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "בחירת תמונת רקע"
+  },
+  "Class group": {
+    "Class group": "קבוצת הכיתה"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "ניקוי הסימונים"
+  },
+  "Click Super": {
+    "Click Super": "ללחוץ על Super"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "לחיצה נוספת על Super משחררת אותו: הקשה על Super לבד פותחת את המשגר."
+  },
+  "Click a file": {
+    "Click a file": "ללחוץ על קובץ"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "לוחצים על קובץ כדי לראות איזו אפליקציה פותחת אותו."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "לחיצה נוספת על מקש מוחזק משחררת אותו."
+  },
+  "Click a link": {
+    "Click a link": "ללחוץ על קישור"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "לוחצים על קישור בצ'אט."
+  },
+  "Click a window": {
+    "Click a window": "ללחוץ על חלון"
+  },
+  "Click a window first.": {
+    "Click a window first.": "קודם לוחצים על חלון."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "לוחצים על חלון כלשהו בשולחן העבודה. בשולחן העבודה שלך, Esc מבטל."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "לוחצים עליו, או על כל מקש. מקשים מוארים עושים משהו."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "לוחצים על המקשים: קודם מקשי ההחזקה, ואז המקש. הקשה על Super היא Super פעמיים."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "לוחצים על הלוגו או על <b>Super</b> בכפתורים כדי לפתוח את המשגר. או לוחצים <kbd>T</kbd> כששולחן העבודה נבחר."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "לוחצים על הלוגו כדי לפתוח אפליקציות"
+  },
+  "Clipboard": {
+    "Clipboard": "לוח ההעתקה"
+  },
+  "Clipboard history": {
+    "Clipboard history": "היסטוריית לוח ההעתקה"
+  },
+  "Close": {
+    "Close": "סגירה"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "סגירה (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "סגירת חלון"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "לסגור ולפתוח שוב"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "סוגרים עם {Super+Q}, ואז פותחים מהמשגר. אפליקציות מתעדכנות בנפרד מהמערכת, אז בדרך כלל זה כל מה שצריך."
+  },
+  "Close search": {
+    "Close search": "סגירת החיפוש"
+  },
+  "Close the guide": {
+    "Close the guide": "סגירת המדריך"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "סגירת חלון (מסופים שואלים קודם)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "נסגר. האחרים גדלים וממלאים את המקום."
+  },
+  "Coastal tram": {
+    "Coastal tram": "חשמלית החוף"
+  },
+  "Color picker": {
+    "Color picker": "בוחר הצבעים"
+  },
+  "Colors": {
+    "Colors": "צבעים"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "הצבעים מגיעים מתמונת הרקע. תוספים כמו Wisp מוסיפים את הדברים הקטנים."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "הצבעים הולכים אחרי <em>תמונת הרקע</em>"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "צבעים שנלקחו מתמונת הרקע הזו:"
+  },
+  "Come back to this": {
+    "Come back to this": "אחזור לזה"
+  },
+  "Comfortable": {
+    "Comfortable": "מרגיש בנוח"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "כבר בנוח עם <em>%1</em>?"
+  },
+  "Coming from": {
+    "Coming from": "מגיעים מ"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "מגיעים מ-Windows. לחיצה לשינוי"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "מגיעים מ-Mac. לחיצה לשינוי"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "מגיעים מ-Mac?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "מגיעים מלינוקס אחר. לחיצה לשינוי"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "מקש Command"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "כלי שורת פקודה ופיתוח"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "כלי שורת פקודה: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "מרכז הבקרה"
+  },
+  "Control center": {
+    "Control center": "מרכז הבקרה"
+  },
+  "Copied": {
+    "Copied": "הועתק"
+  },
+  "Copy": {
+    "Copy": "העתקה"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "העתקה (בתוך אפליקציות, כמו ב-Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "העתקה והדבקה אותו דבר"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "העתקה והדבקה עם Ctrl, לא ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "העתקה, במסוף"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "פסגות ארגמן"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) היא ה<b>מעטפת</b>: הסרגל, המשגר, ה-Dock, ההתראות, ההגדרות המהירות, מסך הנעילה וההגדרות. בוחרים חלק."
+  },
+  "DMS Settings": {
+    "DMS Settings": "הגדרות DMS"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "הגדרות DMS ← סוללה"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "הגדרות DMS ← תוספים"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS בנויה עם Quickshell, ערכת כלים לבניית שולחנות עבודה. אף פעם לא צריך לגעת בה. אם DMS היא הבית שבו גרים, Quickshell היא הלבנים שממנו הוא בנוי."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS היא כל מה ש<em>מסביב</em> לחלונות שלך"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS היא הסרגל, המשגר, ה-Dock, ההגדרות המהירות וההגדרות: כל מה שמסביב לחלונות שלך."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS לוקחת את צבעי הסרגל, התפריטים, הכפתורים ואפליקציות רבות מתמונת הרקע. משנים אותה עם {Super+W} והכל מתעדכן בהתאם. בוחרים אחת."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS מקבלת תוספים: הרחבות קטנות שיושבות בסרגל או קופצות כשצריך. אלה מגיעים עם Oni Blue."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, למעלה"
+  },
+  "Dark": {
+    "Dark": "כהה"
+  },
+  "Dark mode": {
+    "Dark mode": "מצב כהה"
+  },
+  "Default": {
+    "Default": "ברירת מחדל"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "תלוי במחשב הנייד"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "שולחן עבודה %1, %2 חלונות"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "שולחן עבודה %1, חלון אחד"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "שולחן עבודה %1, ריק"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "שולחן עבודה <b>%1</b>, ריק ומוכן."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "שולחן עבודה <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "אפליקציות שולחן עבודה"
+  },
+  "Desktops": {
+    "Desktops": "שולחנות עבודה"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "שולחנות עבודה 1 עד 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "הדגמת שולחנות עבודה. 1 עד 0 לקפיצה, Shift ומספר להעברת החלון לשם, חצים ימינה ושמאלה לשולחן העבודה הקודם והבא, D לשולחן עבודה חדש, O לסקירה."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "שולחנות עבודה: {Super+1} … {Super+0}, או החלקה הצידה בשלוש אצבעות"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "תיבות דו-שיח כבר צפות."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "תיבות דו-שיח וחלונות קופצים קטנים <b>צפים מעצמם</b>. לוחצים OK כדי לסגור."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "מנתח השימוש בכונן"
+  },
+  "Disks": {
+    "Disks": "כוננים"
+  },
+  "Disks and storage": {
+    "Disks and storage": "כוננים ואחסון"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "מצב תצוגה (הפרופיל הבא)"
+  },
+  "Dock": {
+    "Dock": "Dock"
+  },
+  "Docs": {
+    "Docs": "מסמכים"
+  },
+  "Documents": {
+    "Documents": "מסמכים"
+  },
+  "Done": {
+    "Done": "סיום"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "<b>גרסה %1</b> יורדת ברקע. שום דבר לא משתנה בזמן העבודה."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "גוררים שורת כותרת אל חלון אחר כדי להחליף צדדים. גוררים את הרווח בין החלונות כדי לשנות גודל."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "גוררים שורת כותרת כדי להזיז חלון. {Super+Shift+F} הופך חלון לצף."
+  },
+  "Drag to resize": {
+    "Drag to resize": "גרירה לשינוי גודל"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "לא שוחרר על חלון, אז הוא חזר. משחררים אותו על חלון אחר כדי להעביר אותו לשם."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: הסרגל, ה-Dock, ההתראות, ההגדרות המהירות, מסך הנעילה וההגדרות. בנויה עם Quickshell. תוספים מוסיפים עוד, כמו המשגר של Oni Blue."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "כל אפליקציה שומרת את התפריטים שלה בחלון שלה"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "כל חלון חדש לוקח חצי מהמקום. שום דבר לא מסתתר."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "במקומות אחרים"
+  },
+  "Emoji": {
+    "Emoji": "אימוג'י"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emoji & Symbols (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "לוח האימוג'י"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "שולחן עבודה ריק. אפשר לפתוח משהו עם {Super+T} או מהמשגר."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter מעתיק את התשובה"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "יש להזין סיסמה כדי לבטל את הנעילה"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "כל האפליקציות שלך, עם הגודל והנתונים שלהן. אפשר להסיר שאריות, לחזור לגרסה ישנה, או להוסיף מקור אפליקציות נוסף."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "כל דפדפן, כל פרופיל"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "כל מחשב צריך מערכת הפעלה: התוכנה שמפעילה אותו, מציגה את האפליקציות ושומרת שהכל ירוץ. בטלפונים יש iOS או Android. במחשב הזה יש Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "כל התכונות"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "כל קישור שואל לאן הוא <em>שייך</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "כל קישור שואל באיזה דפדפן ופרופיל להיפתח."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "כל קישור שואל באיזה דפדפן ופרופיל להיפתח. {Super+B} פותח אותו בכל עת."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "כל קישור שואל באיזה דפדפן ופרופיל לפתוח אותו. עדיין אין דפדפן? אפשר להשיג אחד מ-Bazaar, חנות האפליקציות."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "כל קישור שואל באיזה דפדפן ופרופיל לפתוח אותו: %1. לוחצים שם R, והאתר הזה ייפתח תמיד בפרופיל שנבחר."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "כולם. מכירים את הדרך."
+  },
+  "Every shortcut": {
+    "Every shortcut": "כל הקיצורים"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "אפשר לבטל כל עדכון"
+  },
+  "Everyday": {
+    "Everyday": "יומיומי"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "כל מה שמסביב לחלונות שלך"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "הכל עובד עם עכבר, משטח מגע או מסך מגע. הקיצורים שם כשרוצים להיות מהירים יותר: {Super+/} מציג את כולם."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "הכל עובד עם העכבר. קיצורים הם תוספת, אף פעם לא מבחן."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "לכל מה שהשתמשת בו קודם יש כאן מקום, לרוב במרחק מקש. האפליקציה Presets גורמת למקשים לעבוד כמו במחשב שמוכר לך."
+  },
+  "Explore": {
+    "Explore": "לגלות"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "אפליקציות מועדפות למטה"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: מערכת ש<em>לא יכולה לשבור</em> את עצמה"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, מבוססת תמונה עם rpm-ostree. Flatpak לאפליקציות, toolbox או brew לשאר"
+  },
+  "File Explorer": {
+    "File Explorer": "File Explorer"
+  },
+  "Files": {
+    "Files": "קבצים"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "סינון קיצורים"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "סינון: צילום מסך, שולחן עבודה, נעילה…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "עשר הדקות הראשונות"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "קודם כל: <em>מאיפה מגיעים?</em>"
+  },
+  "Five things": {
+    "Five things": "חמישה דברים"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak ו-Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "היפוך פיצול מזה לצד זה ללמעלה ולמטה"
+  },
+  "Flip and snap": {
+    "Flip and snap": "היפוך והצמדה"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "היפוך צריך שני חלונות זה לצד זה או זה מעל זה. פותחים עוד אחד."
+  },
+  "Flip split": {
+    "Flip split": "היפוך פיצול"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "להפוך את הפיצול עם {Super+J}"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "היפוך כיוון הפיצול"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "התהפך: <b>זה לצד זה</b> הפך ל<b>למעלה ולמטה</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "התהפך: <b>למעלה ולמטה</b> הפך ל<b>זה לצד זה</b>."
+  },
+  "Float": {
+    "Float": "צף"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "חלון צף (לחיצה נוספת מחזירה לאריח)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "תיקיות נפתחות ב-%1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "לאפליקציות שמגיעות כ-AppImage. מוסיף אותן למשגר ושומר אותן מעודכנות."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "לסקרנים: זו ערכת כלים למעטפות ב-QtQuick (QML), ו-DMS היא מעטפת שלמה שנכתבה עבורה."
+  },
+  "Forget everything": {
+    "Forget everything": "לשכוח הכל"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "נשכח. כל קישור שואל שוב."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "לאתחל כונן, לבדוק את תקינותו"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "לאתחל כונן, לבדוק את תקינותו, או ליצור תמונת כונן."
+  },
+  "From Windows": {
+    "From Windows": "מ-Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "מ-Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "מלינוקס אחר"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "מכאן והלאה, כל קיצור מוצג כך, כמו {Super+T} למסוף."
+  },
+  "From the launcher": {
+    "From the launcher": "מהמשגר"
+  },
+  "Full screen": {
+    "Full screen": "מסך מלא"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "מסך מלא (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "מסך מלא"
+  },
+  "Gestures": {
+    "Gestures": "מחוות"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "להשיג אפליקציה שאהובה עליך מ-**Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "השגה וניהול של אפליקציות"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "אפליקציות מ-Bazaar"
+  },
+  "Getting apps": {
+    "Getting apps": "השגת אפליקציות"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "מערה זוהרת"
+  },
+  "Go back one version": {
+    "Go back one version": "לחזור גרסה אחת אחורה"
+  },
+  "Go over it again now": {
+    "Go over it again now": "לעבור על זה שוב עכשיו"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "מעבר לשולחן העבודה %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "מעבר לשולחן עבודה 1 עד 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "מעבר לשולחן העבודה 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "מעבר לשולחן העבודה הבא"
+  },
+  "Groups": {
+    "Groups": "קבוצות"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "כבר פגשת את <em>אלה</em>?"
+  },
+  "Heard of it": {
+    "Heard of it": "שמעתי על זה"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium,‏ Chrome,‏ Firefox,‏ Brave,‏ Edge ועוד, נמצאים מעצמם. כל פרופיל מקבל כרטיס עם השם, הצבע והתמונה שלו."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "כך את/ה מרגיש/ה לגבי כל חלק. לוחצים על אחד כדי לחזור אליו. אפשר לפתוח את המדריך שוב בכל עת: <b>ברוכים הבאים ל-Oni Blue</b> במשגר."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "הנה התוכנית ליום שני:"
+  },
+  "Hide": {
+    "Hide": "הסתרה"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "מחזיקים Shift כשהמחשב עולה ובוחרים את הגרסה הקודמת. אם הוא לא מצליח לעלות, הוא חוזר מעצמו. הקבצים נשארים."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "מחזיקים Super וגוררים כדי להזיז חלון. מחליקים בשלוש אצבעות. והרשימה המלאה, למי שאוהב רשימות."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew או toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. או קונטיינר toolbox: `toolbox create`, ואז `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "שיעורי הבית עלו:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "איך לראות את הסיור?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>מסדר</em> את החלונות שלך"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland הוא <b>מנהל החלונות</b>: הוא מצייר כל חלון, מחליט לאן הוא הולך ומנפיש אותו. ההבדל הגדול שתשימו לב אליו: חלונות לא נערמים."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland ממקם את החלונות: הם מפצלים את המסך במקום להיערם."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland משתמש בתצורת ה-Lua שלו"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, למטה"
+  },
+  "I know it": {
+    "I know it": "מכיר/ה"
+  },
+  "I use both": {
+    "I use both": "משתמש/ת בשניהם"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "לא בטוח/ה מה הבעיה"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "עדיין תקוע/ה"
+  },
+  "If you added it": {
+    "If you added it": "אם הוספת אותו"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "אם זוכרים <em>חמישה</em> דברים"
+  },
+  "Image Viewer": {
+    "Image Viewer": "מציג התמונות"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "תמונות נפתחות ב-%1."
+  },
+  "In a window": {
+    "In a window": "בחלון"
+  },
+  "In the terminal": {
+    "In the terminal": "במסוף"
+  },
+  "Internet": {
+    "Internet": "אינטרנט"
+  },
+  "It changes at once": {
+    "It changes at once": "זה משתנה מיד"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "בודק עדכונים, כוננים, מקום פנוי ושירותים. כדי לפנות מקום בבטחה:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "היא לא עלתה כראוי, אז <b>המחשב חזר לגרסה %1 מעצמו</b>. אף אחד לא נגע בקבצים שלך."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "היא עושה את מה ש-Windows עשתה: מפעילה את המחשב, מציגה את האפליקציות ושומרת שהכל ירוץ. היא חינמית, לא עוקבת אחרי מה שעושים, ובנויה מחלקים פתוחים שכל אחד יכול לבדוק."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "היא עושה את מה ש-macOS עשתה: מפעילה את המחשב, מציגה את האפליקציות ושומרת שהכל ירוץ. היא חינמית, לא עוקבת אחרי מה שעושים, ובנויה מחלקים פתוחים שכל אחד יכול לבדוק."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "היא יורדת ברקע, במשך הלילה. שום דבר לא משתנה בזמן העבודה."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "הוא מצייר את החלונות עצמם ומזיז אותם. פגשת אותו לפני רגע."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "הוא מצייר את החלונות, מסדר אותם כאריחים כשפותחים אותם ומנפיש אותם. הוא גם מנהל את שולחנות העבודה: עד עשרה, במרחק מקש."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "מתקין ומעדכן קובצי AppImage."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "זה יותקן בהפעלה מחדש הבאה."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "היא מציגה את עצמה כ-Oni Blue, מבוססת Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "זה מתפצל כשפותחים"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "זה מתחיל ב<b>חלון הזה</b>, האחרון שהשתמשת בו. <b>לחיצה על חלון</b> בוחרת אחר."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "זה מתחיל בחלון הזה: %1, האחרון שהשתמשת בו. בוחרים אוטומטי, הצגה או הסתרה."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "מעכשיו זה תמיד ייפתח שם."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "זה עובד ברגע ששומרים. אין צורך להתנתק."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "זה עובד כשלקושחה של המחשב הנייד יש סף טעינה. כשאין, DMS אומרת שזה לא נתמך בחומרה הזו."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "זו מערכת לינוקס שמוגדרת בשבילך: Fedora Silverblue מתחת, Hyprland ו-DMS מעל, עם אפליקציות, מנהלי התקנים ועדכונים שכבר עובדים יחד."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "הוא כבר הכי שמאלה שאפשר."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "הוא כבר הכי ימינה שאפשר."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "הוא פנוי. אפשר לתת לו תפקיד בהגדרות DMS ← קיצורי מקלדת."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "היא בנויה מחלקים: Hyprland לחלונות, DMS מסביבם, Fedora Silverblue מתחת."
+  },
+  "It's:": {
+    "It's:": "זה:"
+  },
+  "Jump": {
+    "Jump": "קפיצה"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "קופצים לחלק, או מקלידים את מה שמחפשים."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "לקפוץ לשולחן העבודה 2 עם {Super+2}, ולחזור עם {Super+1}"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "רק הסיור, שום דבר אחר על המסך. הכי טוב למבט ראשון."
+  },
+  "Keep going.": {
+    "Keep going.": "ממשיכים."
+  },
+  "Keep my progress": {
+    "Keep my progress": "לשמור את ההתקדמות שלי"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "שולחן העבודה נשאר מסביב, כדי לנסות דברים תוך כדי."
+  },
+  "Keyboard": {
+    "Keyboard": "מקלדת"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "קיצורי מקלדת"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "מקלדת. לוחצים על מקשים, או בוחרים אותה ולוחצים על מקשים אמיתיים."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "מקשים, משטח מגע וגלילה כמו ב-Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "מקשים, משטח מגע וגלילה כמו ב-Mac"
+  },
+  "Language": {
+    "Language": "שפה"
+  },
+  "Language: %1": {
+    "Language: %1": "שפה: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A מציג את הסקירה, Launch B את המשגר"
+  },
+  "Launcher": {
+    "Launcher": "משגר"
+  },
+  "Launcher settings": {
+    "Launcher settings": "הגדרות המשגר"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "יציאה ממסך מלא"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "יציאה ממסך מלא (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "לתת לאפליקציה לשנות קובץ מערכת"
+  },
+  "Let's begin": {
+    "Let's begin": "מתחילים"
+  },
+  "Light": {
+    "Light": "בהיר"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "בהיר וכהה, כל אחד עם תמונות הרקע שלו"
+  },
+  "Light mode": {
+    "Light mode": "מצב בהיר"
+  },
+  "Light or dark": {
+    "Light or dark": "בהיר או כהה"
+  },
+  "Like…": {
+    "Like…": "כמו…"
+  },
+  "Lock": {
+    "Lock": "נעילה"
+  },
+  "Lock screen": {
+    "Lock screen": "מסך נעילה"
+  },
+  "Lock the screen": {
+    "Lock the screen": "נעילת המסך"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "נעילה, התנתקות או כיבוי"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "מחפשים את מה שהיד הולכת אליו."
+  },
+  "Looking for something?": {
+    "Looking for something?": "מחפשים משהו?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "הרבה כבר כאן: קבצים, מציג PDF, מנהל סיסמאות ועוד."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "בנויה מ<em>ארבעה</em> חלקים"
+  },
+  "Make a window float": {
+    "Make a window float": "להפוך חלון לצף"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "להציג חלון במסך מלא"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "שיעבוד כמו המחשב ש<em>מוכר</em> לך"
+  },
+  "Make it yours": {
+    "Make it yours": "להפוך אותו לשלך"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "קיצורים, מחוות משטח מגע וגלילה שיעבדו כמו Windows,‏ Mac או GNOME. בוחרים כל אחד בנפרד."
+  },
+  "Maximize": {
+    "Maximize": "הגדלה"
+  },
+  "Maximize a window": {
+    "Maximize a window": "הגדלת חלון"
+  },
+  "Media": {
+    "Media": "מדיה"
+  },
+  "Meet %1": {
+    "Meet %1": "הכירו את %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "הכירו את DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "הכירו את Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "הכירו את Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "הכירו את <em>מקש ה-Super</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "מצב"
+  },
+  "More": {
+    "More": "עוד"
+  },
+  "More help": {
+    "More help": "עוד עזרה"
+  },
+  "More than apps": {
+    "More than apps": "יותר מאפליקציות"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "רוב מקשי Windows עובדים גם כאן. מחפשים את מה שהיד הולכת אליו."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "לרוב האפליקציות הפופולריות יש גרסת לינוקס ב-Bazaar. רבות אחרות עובדות כאפליקציות רשת. Steam מריץ את רוב משחקי Windows בעצמו."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "רוב הקיצורים מתחילים במקש אחד, שנקרא <b>Super</b>. במקלדת שלך זה <b>⌘ Command</b>, ליד מקש הרווח."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "רוב הקיצורים מתחילים במקש אחד, שנקרא <b>Super</b>. במקלדת שלך זה <b>מקש Windows</b> ב-PC, ‏<b>⌘ Command</b> ב-Mac."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "רוב הקיצורים מתחילים במקש אחד, שנקרא <b>Super</b>. במקלדת שלך זה המקש עם <b>לוגו Windows</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "רוב הקיצורים מתחילים במקש אחד, שנקרא <b>Super</b>. איזה מקש זה במקלדת שלך?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "גלגלת העכבר"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "עכבר, משטח מגע ו<em>כל</em> קיצור"
+  },
+  "Move": {
+    "Move": "הזזה"
+  },
+  "Move a window": {
+    "Move a window": "הזזת חלון"
+  },
+  "Move search to the left": {
+    "Move search to the left": "הזזת החיפוש שמאלה"
+  },
+  "Move search to the right": {
+    "Move search to the right": "הזזת החיפוש ימינה"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "העברת החלון לשולחן העבודה %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "העברת החלון לשולחן עבודה 1 עד 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "הזזה שמאלה"
+  },
+  "Move to the right": {
+    "Move to the right": "הזזה ימינה"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "העברת החלון לצג השמאלי"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "העברת החלון לצג הימני"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "הוזז: הוא תפס את הצד <b>התחתון</b> של %1. משחררים ליד קצה אחר כדי לבחור צד אחר."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "הוזז: הוא תפס את הצד <b>השמאלי</b> של %1. משחררים ליד קצה אחר כדי לבחור צד אחר."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "הוזז: הוא תפס את הצד <b>הימני</b> של %1. משחררים ליד קצה אחר כדי לבחור צד אחר."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "הוזז: הוא תפס את הצד <b>העליון</b> של %1. משחררים ליד קצה אחר כדי לבחור צד אחר."
+  },
+  "Mum": {
+    "Mum": "אמא"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "מוזיקה מתנגנת ב-%1."
+  },
+  "Natural": {
+    "Natural": "טבעי"
+  },
+  "New desktop": {
+    "New desktop": "שולחן עבודה חדש"
+  },
+  "New tab": {
+    "New tab": "כרטיסייה חדשה"
+  },
+  "New to all of it": {
+    "New to all of it": "הכל חדש לי"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "הכל חדש לי. לחיצה לשינוי"
+  },
+  "New to me": {
+    "New to me": "חדש לי"
+  },
+  "New window": {
+    "New window": "חלון חדש"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "חלונות חדשים נוחתים למעלה. צריך לחפור כדי למצוא את הרצוי."
+  },
+  "Next": {
+    "Next": "הבא"
+  },
+  "Next chip": {
+    "Next chip": "התג הבא"
+  },
+  "Next desktop": {
+    "Next desktop": "שולחן העבודה הבא"
+  },
+  "Next one now": {
+    "Next one now": "הבא עכשיו"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "שולחן העבודה הבא או הקודם"
+  },
+  "Next to the weather": {
+    "Next to the weather": "ליד מזג האוויר"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "תמונת הרקע הבאה (אקראית)"
+  },
+  "Next window": {
+    "Next window": "החלון הבא"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "הבאה<small id=\"vnext\">עדיין כלום</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "יפה מאוד. השאר יגיע עם השימוש."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "אין `sudo dnf install` במערכת"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "אין עוד שולחנות עבודה בשימוש בכיוון הזה."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "אין צורך לפתוח את האפליקציה שוב. <b>ביטול</b> מחזיר את זה."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "אין תשובות שגויות, ואף פעם לא צריך להגדיר את אלה. עונים <b>מכיר/ה</b> והפרק מסומן ומדולג. הסרגל למעלה עדיין מוביל אליו."
+  },
+  "Not answered yet": {
+    "Not answered yet": "עוד לא נענה"
+  },
+  "Not checked yet": {
+    "Not checked yet": "עוד לא סומן"
+  },
+  "Not remembering.": {
+    "Not remembering.": "לא נזכר."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "עוד לא נשמר. שום דבר לא משתנה עד שלוחצים על שמירה."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "לא זה: אפשר לנסות שוב, או <b>להראות לי</b>."
+  },
+  "Not yet": {
+    "Not yet": "עוד לא"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "עוד לא, אחזור"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "פתקים וקובצי טקסט פשוט"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "פתקים וקובצי טקסט פשוט."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "לא נמצא כלום. כדאי לנסות מילה אחרת."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "לא נמצא כלום. כדאי לנסות מילים אחרות: “wifi”, “התקנה”, “צילום מסך”."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "כברירת מחדל אין כאן כלום"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "שום דבר לא משותף אלא אם בחרת בכך. כדי לראות מה נבחר, ואיך לשנות כל דבר, מריצים:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "אין התאמות."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "אין התאמות. כדאי לנסות “הגדרות”, “קבצים” או “צילום מסך”. או ללחוץ {Super+/} בשולחן העבודה לכל הקיצורים."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "עדיין אין כלום בשילוב הזה"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "אין מה לסגור. קודם פותחים משהו."
+  },
+  "Notification Center": {
+    "Notification Center": "Notification Center"
+  },
+  "Notifications": {
+    "Notifications": "התראות"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "עכשיו<small id=\"vnow\">גרסה 2</small>"
+  },
+  "Off": {
+    "Off": "כבוי"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "כבוי: הסרגל מציג את הרמה האמיתית."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "אפליקציות משרד, צילום, וידאו, עיצוב ותלת-ממד לבחירה: WordCraft,‏ PhotoCraft,‏ FilmCraft,‏ CADCraft ועוד. להוספה או הסרה: `ujust artcraft on` או `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "במצב <b>אוטומטי</b>, Oni Blue מוסיף סרגל דק רק לחלונות שלא מציירים אחד משלהם. כשהוא טועה, מגדירים את האפליקציה הזו בעצמך:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "ב-Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "ב-Oni Blue: חלונות חולקים את המסך"
+  },
+  "On Windows": {
+    "On Windows": "ב-Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "ב-Windows: חלונות נערמים"
+  },
+  "On a Mac": {
+    "On a Mac": "ב-Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "במקלדת Mac, ⌘ הוא מקש ה-Super שלך. מחפשים את מה שהיד הולכת אליו."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "ב-Mac: חלונות נערמים"
+  },
+  "On a phone": {
+    "On a phone": "בטלפון"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "במשטח מגע, מחליקים הצידה בשלוש אצבעות. עם עכבר, מחזיקים {Super} ומסובבים את הגלגלת."
+  },
+  "On battery.": {
+    "On battery.": "על סוללה."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "על סוללה. הסוללה נחלשת: כדאי לחבר לחשמל."
+  },
+  "On for all": {
+    "On for all": "פעיל לכולם"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "מקש לבד רק מקליד. קודם מחזיקים Super,‏ Ctrl או Alt."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "ברוב המחשבים: חלונות נערמים"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "ברוב שולחנות העבודה: חלונות נערמים"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "בשולחן העבודה שלך זה עובד מיד. {Super+/} מציג את הקיצורים כפי שהם עכשיו."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "בשולחן העבודה שלך, <kbd>S</kbd> (או גלגל השיניים) פותח את הגדרות הבוחר: מתי קישורים שואלים, פרופיל ברירת מחדל, אפליקציות רשת ועוד."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "בשולחן העבודה שלך, Enter מעתיק את התשובה."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "בשולחן העבודה שלך, Enter פותח את <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "פעיל: סוללה שנשמרת על המגבלה מוצגת כ-100%."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "תיבה אחת ל<em>מצוא</em> הכל"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "אחת-אחת בהגדרות DMS ← תוספים ← מחוות, או סגנון שלם באפליקציה **Presets**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "אפליקציית הגדרות אחת לכל זה"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "חלון אחד ממלא את המסך."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "חלון אחד ממלא את המסך. פותחים חלון שני, ואז גוררים אחד בשורת הכותרת שלו."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (גרסה 2, קודמת)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (גרסה 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue מגיעה עם אלה, מוכנים גם בלי אינטרנט. אלה שמסומנים <span class=\"src fh\">Flathub</span> מתעדכנים מעצמם כשמתחברים. מסירים אחד והוא נשאר מוסר."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue היא מערכת ההפעלה: היא מפעילה את המחשב, כמו ש-Windows עשתה."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue היא מערכת ההפעלה: היא מפעילה את המחשב, כמו ש-iOS או Android עושות בטלפון."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue היא מערכת ההפעלה: היא מפעילה את המחשב, כמו ש-macOS עשתה."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue היא מערכת ההפעלה: היא מפעילה את המחשב, כמו שההפצה הקודמת שלך עשתה."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue היא מה ש<em>מפעיל</em> את המחשב שלך"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "של Oni Blue עצמה"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "הקיצורים של Oni Blue: אלה של Windows, ועוד כמה. Super+/ מציג את כולם."
+  },
+  "Open %1": {
+    "Open %1": "פתיחת %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "לפתוח את **Presets** מהמשגר ולבחור את הסגנון המוכר: Windows,‏ Mac או GNOME"
+  },
+  "Open Files": {
+    "Open Files": "פתיחת קבצים"
+  },
+  "Open Settings": {
+    "Open Settings": "פתיחת ההגדרות"
+  },
+  "Open Title bars": {
+    "Open Title bars": "פתיחת שורות כותרת"
+  },
+  "Open a dialog": {
+    "Open a dialog": "פתיחת תיבת דו-שיח"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "פתיחת שולחן עבודה חדש וריק"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "פתיחת פרופיל, בלי קישור"
+  },
+  "Open a terminal": {
+    "Open a terminal": "פתיחת מסוף"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "פותחים מסוף עם {Super+T} ומריצים:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "לפתוח מסוף עם {Super+T}, ואז מסוף שני כדי לראות את הפיצול"
+  },
+  "Open an app": {
+    "Open an app": "פתיחת אפליקציה"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "פותחים issue ומתארים מה רואים. כדאי לציין מה ניסית."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "פותחים אפליקציות מהמשגר (הלוגו למטה), גוררים חלונות בשורת הכותרת, משתמשים בכפתורים. מקשים הם רשות."
+  },
+  "Open it": {
+    "Open it": "לפתוח אותו"
+  },
+  "Open link": {
+    "Open link": "פתיחת קישור"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "פתיחה או סגירה של סקירת שולחנות העבודה והחלונות"
+  },
+  "Open quick settings": {
+    "Open quick settings": "פתיחת ההגדרות המהירות"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "לפתוח את ההגדרות המהירות עם {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "פתיחת היסטוריית לוח ההעתקה"
+  },
+  "Open the launcher": {
+    "Open the launcher": "פתיחת המשגר"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "פתיחת המשגר (הקשה ושחרור)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "פתיחת המשגר, כמו תפריט Start"
+  },
+  "Open the power menu": {
+    "Open the power menu": "פתיחת תפריט הכיבוי"
+  },
+  "Open the task manager": {
+    "Open the task manager": "פתיחת מנהל המשימות"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1 נפתח ב-<b>%2</b>, בחלון פרטי."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1 נפתח ב-<b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "נפתח חלון חדש ב-<b>%1</b>, כחלון פרטי."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "נפתח חלון חדש ב-<b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "נפתח מהמשגר."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "נפתח עם {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "פותח את %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "פותח ויוצר ארכיונים: zip,‏ 7z,‏ tar, ופותח גם rar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "פותח תמונות וצילומים."
+  },
+  "Optional": {
+    "Optional": "רשות"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "רשות, עם Waydroid. המתקין שואל: לא עכשיו, Android בלי Google ‏(Aurora Store ו-F-Droid), או Google Play. אפשר לשנות אחר כך באפליקציה **אפליקציות Android**: היא מגדירה, בודקת ומתקנת את Android. פותחים קובץ ‎.apk כדי להתקין אותו."
+  },
+  "Other open windows": {
+    "Other open windows": "חלונות פתוחים אחרים"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "יצא ממסך מלא."
+  },
+  "Overview": {
+    "Overview": "סקירה"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "סקירת שולחנות העבודה והחלונות"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "סקירת החלונות ושולחנות העבודה"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "מציג PDF"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "קובצי PDF נפתחים ב-%1. אפשר לבחור אחר בהגדרות DMS ← אפליקציות ברירת מחדל ← קורא PDF."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "חלקי DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "הדבקה (בתוך אפליקציות, כמו ב-Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "הדבקה, במסוף"
+  },
+  "Path": {
+    "Path": "נתיב"
+  },
+  "Perfect": {
+    "Perfect": "מושלם"
+  },
+  "Personal": {
+    "Personal": "אישי"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Personalize ← Background"
+  },
+  "Pick %1": {
+    "Pick %1": "בחירת %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "בוחרים אוטומטי, הצגה או הסתרה"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "בוחרים דפדפן בהגדרות DMS ← אפליקציות ברירת מחדל, וקישורים עדיין שואלים, עם הדפדפן הזה ראשון. ההגדרות שלו (גלגל השיניים, או <kbd>S</kbd>) יכולות לשלוח קישורים ישר לשם, או <b>לא לשאול אף פעם</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "בחירת צבע מהמסך"
+  },
+  "Pick a part": {
+    "Pick a part": "בוחרים חלק"
+  },
+  "Pick a piece": {
+    "Pick a piece": "בוחרים רכיב"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "בוחרים סגנון למעלה."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "בחירת תמונת רקע"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "לבחור תמונת רקע עם {Super+W}"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "בוחרים כל צבע על המסך עם {Super+Shift+C}, כמו PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "בוחרים אחד"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "להמשיך מ“%1”"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "להמשיך מאיפה שעצרתי"
+  },
+  "Pick what happened": {
+    "Pick what happened": "בוחרים מה קרה"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "בוחרים מה קורה. לכל אחד יש צעד הבא."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "נבחר %1. עכשיו בוחרים לו אוטומטי, הצגה או הסתרה."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "צביטה פנימה או פריסה החוצה"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "צביטה פנימה עם האגודל ושלוש אצבעות"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "אפליקציות מוצמדות בשורת המשימות"
+  },
+  "Places your windows": {
+    "Places your windows": "ממקם את החלונות"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "מנגן סרטונים ומוזיקה"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "מנגן סרטונים ומוזיקה. פותח כמעט כל פורמט."
+  },
+  "Plug in": {
+    "Plug in": "חיבור לחשמל"
+  },
+  "Plug it in": {
+    "Plug it in": "לחבר לחשמל"
+  },
+  "Plugins": {
+    "Plugins": "תוספים"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "תוספים מוסיפים את הדברים ה<em>קטנים</em>"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "תוספים<br><small>המשגר, Presets,‏ Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "מצביעים על שכבה"
+  },
+  "Point at a piece": {
+    "Point at a piece": "מצביעים על רכיב"
+  },
+  "Power menu": {
+    "Power menu": "תפריט הכיבוי"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "לוחצים <kbd>R</kbd> והאתר הזה תמיד ייפתח בפרופיל הזה. <kbd>Shift</kbd> עם מספר פותח חלון פרטי. <kbd>C</kbd> מעתיק את הקישור."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "לוחצים <kbd>Shift</kbd>+<kbd>T</kbd> כששולחן העבודה נבחר, או משתמשים בכפתורים. בשולחן העבודה שלך זה {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "לחיצה נוספת על Super+Q כדי לצאת"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "לוחצים על קיצור שפותח אפליקציה, וגלולה זוהרת אומרת מה נפתח, ואז נמוגה כשהחלון מופיע. אפליקציה איטית אף פעם לא מרגישה כמו מקש שלא נקלט."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "ללחוץ ולשחרר {Super}, או ללחוץ על לוגו Oni Blue בקצה השמאלי של ה-Dock"
+  },
+  "Press it": {
+    "Press it": "ללחוץ עליו"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "לוחצים {Super+.}, מחפשים לפי שם, ו-Enter מקליד ומעתיק."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "ללחוץ {Super+/} ולעבור על הקיצורים"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "לוחצים {Super+/} בכל עת לרשימה המלאה. היא קוראת את ההגדרות הנוכחיות, אז היא מציגה גם קיצורים ששינית. אפשר לשנות כל אחד מהם ב<b>הגדרות DMS ← קיצורי מקלדת</b>."
+  },
+  "Previous": {
+    "Previous": "הקודם"
+  },
+  "Previous desktop": {
+    "Previous desktop": "שולחן העבודה הקודם"
+  },
+  "Previous window": {
+    "Previous window": "החלון הקודם"
+  },
+  "Private": {
+    "Private": "פרטי"
+  },
+  "Procession": {
+    "Procession": "תהלוכה"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "הקרנה למסך שני"
+  },
+  "Protection": {
+    "Protection": "הגנה"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "הגדרות מהירות נשלפות"
+  },
+  "Put it back together": {
+    "Put it back together": "להרכיב בחזרה"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "שאלה %1 מתוך %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Quick Settings / Action Center"
+  },
+  "Quick settings": {
+    "Quick settings": "הגדרות מהירות"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, באמצע"
+  },
+  "Quit?": {
+    "Quit?": "לצאת?"
+  },
+  "Quiz me": {
+    "Quiz me": "לבחון אותי"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "לקריאה בלבד, בכל פעם. הקבצים שלך נמצאים בתיקיית הבית, שאפשר לשנות בחופשיות."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "קורא קובצי PDF: חיפוש, זום, הדפסה ומילוי טפסים."
+  },
+  "Ready": {
+    "Ready": "מוכן"
+  },
+  "Remember this site": {
+    "Remember this site": "לזכור את האתר הזה"
+  },
+  "Report a problem": {
+    "Report a problem": "דיווח על בעיה"
+  },
+  "Resize": {
+    "Resize": "שינוי גודל"
+  },
+  "Resize a window": {
+    "Resize a window": "שינוי גודל חלון"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "הגודל שונה. בשולחן העבודה שלך גוררים כל קצה בין חלונות באותה דרך."
+  },
+  "Restart": {
+    "Restart": "הפעלה מחדש"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "מפעילים מחדש ובוחרים את הרשומה הישנה בתפריט האתחול (כדי לראות אותו מחזיקים Shift כשהמחשב עולה)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "מפעילים מחדש ובוחרים את הגרסה הקודמת בתפריט האתחול (כדי לראות אותו מחזיקים Shift כשהמחשב עולה). אף אחד לא נוגע בקבצים שלך."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "מפעילים מחדש ומחזיקים Shift: תפריט האתחול מציג את שתי הגרסאות. בוחרים את הקודמת."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "מפעיל מחדש לגרסה %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "מפעיל מחדש…"
+  },
+  "Restore": {
+    "Restore": "שחזור"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "שוחזר לאריח שלו."
+  },
+  "Results": {
+    "Results": "תוצאות"
+  },
+  "Right-click": {
+    "Right-click": "לחיצה ימנית"
+  },
+  "Right:": {
+    "Right:": "נכון:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "חזרה לאחור חלה רק על המערכת. לקבצים משתמשים באפליקציית גיבוי"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "הרצת פקודה (משגר)"
+  },
+  "Run a health check": {
+    "Run a health check": "להריץ בדיקת תקינות"
+  },
+  "Run dialog": {
+    "Run dialog": "חלון Run"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "סירת התה של סאקורה"
+  },
+  "Save": {
+    "Save": "שמירה"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "שמירה (בתוך אפליקציות)"
+  },
+  "Save changes?": {
+    "Save changes?": "לשמור את השינויים?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "נשמר. זה עובד עכשיו."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "אומר מה נפתח כשלוחצים על קיצור. של Oni Blue עצמה."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "התאמת רמת הסוללה למגבלת הטעינה"
+  },
+  "School": {
+    "School": "בית ספר"
+  },
+  "Score": {
+    "Score": "ניקוד"
+  },
+  "Screenshot": {
+    "Screenshot": "צילום מסך"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "צילום מסך (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "צילום מסך של חלון"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "צילום מסך של אזור"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "צילום של כל המסך"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "צילום המסך נשמר"
+  },
+  "Screenshots": {
+    "Screenshots": "צילומי מסך"
+  },
+  "Scrolling": {
+    "Scrolling": "גלילה"
+  },
+  "Search": {
+    "Search": "חיפוש"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "חיפוש (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "חיפוש אפליקציות, קבצים והגדרות"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "חיפוש אימוג'י לפי שם"
+  },
+  "Search the guide": {
+    "Search the guide": "חיפוש במדריך"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "חיפוש במדריך (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "חיפוש במדריך: קיצורים, אפליקציות, עדכונים, תמונות רקע…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "חיפוש: הגדרות, צילום מסך, חנות…"
+  },
+  "Search…": {
+    "Search…": "חיפוש…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "לראות ולשנות במה כל אפליקציה רשאית להשתמש: קבצים, מצלמה, מיקרופון, אינטרנט."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "כל בחירות הפרטיות"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "לראות את כל החלונות ושולחנות העבודה בבת אחת"
+  },
+  "See everything": {
+    "See everything": "לראות הכל"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "לראות הכל בבת אחת עם {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "לראות איך זה עובד"
+  },
+  "See more": {
+    "See more": "עוד"
+  },
+  "See title bars": {
+    "See title bars": "לראות שורות כותרת"
+  },
+  "See-through": {
+    "See-through": "שקוף"
+  },
+  "Select and copy": {
+    "Select and copy": "סימון והעתקה"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "הגדרת אפליקציות Android:‏ Aurora Store,‏ Google Play, או שניהם. בדיקה ותיקון."
+  },
+  "Set up with %1": {
+    "Set up with %1": "מוגדר עם %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "הגדרה, בדיקה ותיקון של Android"
+  },
+  "Settings": {
+    "Settings": "הגדרות"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "הגדרות: <b>הגדרות DMS ← תוספים ← Wisp</b>. רק אפליקציות או כל קיצור, למעלה, במרכז או למטה, גודל, המקשים, וכמה זמן לחכות."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "קיצורים הם רשות"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "קיצורים שהגדרת בעצמך נשמרים. <b>חזרה לברירות המחדל של Oni Blue</b> מבטל רק את מה ש-Presets שינה."
+  },
+  "Show": {
+    "Show": "הצגה"
+  },
+  "Show desktop": {
+    "Show desktop": "הצגת שולחן העבודה"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "הצגת כל קיצורי המקלדת"
+  },
+  "Show me": {
+    "Show me": "להראות לי"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "הצגה או הסתרה של שורת הכותרת בחלון, ובחירת הכפתורים שלה"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "הצגה או הסתרה של שורת הכותרת בחלון, ובחירת הכפתורים שלה. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "הצגת שולחן העבודה"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "הצגת שולחן העבודה (שוב: חזרה)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "הצגת שולחן העבודה (לחיצה נוספת לחזרה)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "הצגת ההתראות"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "מציג סוללת גיבוי (UPS) בסרגל. מוסתר עד שמגדירים אחת."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "שישה חלונות זה הרבה למסך קטן כזה. סוגרים אחד עם {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "דילוג"
+  },
+  "Skip to %1": {
+    "Skip to %1": "דילוג אל %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "מדלג על שאר %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "הרחבות קטנות ל-DMS. Oni Blue מביאה כמה, כמו המשגר שלה, Presets, שורות כותרת, Wisp ובוחר הצבעים. מפעילים ומכבים אותם בהגדרות DMS ← תוספים."
+  },
+  "Snap": {
+    "Snap": "הצמדה"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "הצמדת חלון שמאלה"
+  },
+  "Snap left": {
+    "Snap left": "הצמדה שמאלה"
+  },
+  "Snap right": {
+    "Snap right": "הצמדה ימינה"
+  },
+  "Snap window left": {
+    "Snap window left": "הצמדת החלון שמאלה"
+  },
+  "Snap window right": {
+    "Snap window right": "הצמדת החלון ימינה"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "הוצמד שמאלה: הוא התחלף במקום עם השכן שלו."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "הוצמד ימינה: הוא התחלף במקום עם השכן שלו."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "הצמדה עובדת על חלונות באריחים. קודם לוחצים על אחד."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Snipping Tool"
+  },
+  "Solid": {
+    "Solid": "אטום"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "אטום או שקוף"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "חלונות אטומים, או שקופים לפי אטימות החלון ב-DMS, מכפתור בסרגל."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "משהו נשבר אחרי עדכון"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "משהו לא בסדר? חוזרים אחורה"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "מקשים מיוחדים"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "מואץ כאן: חדשה כל 5 שניות."
+  },
+  "Spin the comets": {
+    "Spin the comets": "לסובב את השביטים"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "מסך מפוצל בטאבלט, שנעשה בשבילך"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight ו-Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, ה-Dock,‏ Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "להתחיל מההתחלה ממש"
+  },
+  "Start here": {
+    "Start here": "מתחילים כאן"
+  },
+  "Start menu": {
+    "Start menu": "תפריט Start"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "תפריט Start, שורת המשימות, File Explorer"
+  },
+  "Start over": {
+    "Start over": "להתחיל מחדש"
+  },
+  "Start the tour over": {
+    "Start the tour over": "להתחיל את הסיור מחדש"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "להתחיל את הסיור מחדש?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "להתחיל להשתמש ב-Oni Blue"
+  },
+  "Start with Super": {
+    "Start with Super": "מתחילים ב-Super"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "נשאר פתוח בזמן שמסתכלים. בוחרים אחר, או סוגרים עם %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "עדיין חסום. גם עדכונים לא יכולים להזיק להם: כל עדכון הוא עותק חדש ושלם."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "עדיין ב<b>גרסה %1</b>. שום דבר לא השתנה."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "תקועים? {Super+T} פותח מסוף: `ujust check-health` בודק הכל."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "חישובים והמרת יחידות"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "חישובים, ועוד מצב מדעי והמרת יחידות."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + גרירה"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + גרירה ימנית"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + גלגלת"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super,‏ %1. הקישו עליו"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "החלקה או גלילה"
+  },
+  "Swiped.": {
+    "Swiped.": "הוחלק."
+  },
+  "Switch apps": {
+    "Switch apps": "מעבר בין אפליקציות"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "מעבר בין כהה לבהיר"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "מעבר בין מעומעם לאטום"
+  },
+  "Switch desktops": {
+    "Switch desktops": "מעבר בין שולחנות עבודה"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "מעבר בין שולחנות עבודה במשטח מגע"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "מעבר לתמונת רקע אחרת"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "מעבר לחלון הבא"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "מעביר את DMS בין מצב בהיר לכהה, מכפתור בסרגל."
+  },
+  "System": {
+    "System": "מערכת"
+  },
+  "System Restore": {
+    "System Restore": "System Restore"
+  },
+  "System Settings": {
+    "System Settings": "System Settings"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "מגש המערכת (שעון, Wi-Fi, עוצמת קול)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "צילום מסך של אזור"
+  },
+  "Take it apart": {
+    "Take it apart": "לפרק"
+  },
+  "Take your time.": {
+    "Take your time.": "אין לחץ."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "מצלם תמונות וסרטונים"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "מצלם תמונות וסרטונים עם מצלמת הרשת."
+  },
+  "Tap it": {
+    "Tap it": "הקישו עליו"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "הקשה עליו לבד פותחת את המשגר. החזקה עם מקש אחר היא קיצור."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "להקיש {Super} ולפתוח אפליקציה מהמשגר"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "להקיש {Super} ולהקליד. המשגר מוצא אפליקציות, קבצים, הגדרות ועוד"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "מקישים {Super} או לוחצים על הלוגו ב-Dock למשגר. {Super+I} להגדרות."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "מקישים {Super} או לוחצים {Super+Space}. מקלידים כדי למצוא אפליקציות, אפליקציות רשת, קבצים והגדרות. מקלידים = לחישובים. {Super+R} מריץ פקודה, {Super+.} מוצא אימוג'י."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "מקישים {Super}, לוחצים {Super+Space} או לוחצים על הלוגו ב-Dock. מקלידים כדי למצוא אפליקציות, אפליקציות רשת, קבצים והגדרות."
+  },
+  "Task Manager": {
+    "Task Manager": "Task Manager"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Task View / שולחנות עבודה וירטואליים"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "מנהל משימות (מנטר המערכת)"
+  },
+  "Taskbar": {
+    "Taskbar": "שורת המשימות"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "שורת המשימות ומגש המערכת"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "עשרה שולחנות עבודה, במרחק <em>מקש אחד</em>"
+  },
+  "Terminal": {
+    "Terminal": "מסוף"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "מסוף (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "מסופים שואלים קודם, כדי שאף פעם לא תאבד עבודה בטעות. {Super+Q} שוב כדי לצאת."
+  },
+  "Text Editor": {
+    "Text Editor": "עורך טקסט"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "קובצי טקסט נפתחים ב-%1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "המקש הזה לא עושה כלום כברירת מחדל."
+  },
+  "That one: %1.": {
+    "That one: %1.": "המקש הזה: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "החלון הזה כבר בשולחן העבודה %1."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "זו הקשה. לבד היא פותחת את המשגר. מחזיקים ולוחצים מקש נוסף לקיצור: {Super+T} פותח מסוף."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "באפליקציה **Presets** יש מקשי GNOME: הקשה על Super לסקירה, Super+A לאפליקציות, Super+V להתראות. אפשר לשנות כל אחד מהם בהגדרות DMS ← קיצורי מקלדת."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "האפליקציה **Presets**: בוחרים Mac. היא יכולה גם להפעיל ⌘C ו-⌘V באפליקציות, ולשים את ⌘ ליד מקש הרווח"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "האפליקציה **Presets**: בוחרים Windows. חיפוש ב-Win+S, אימוג'י ב-Win+; ומעבר בין אפליקציות בשלוש אצבעות מגיעים איתו"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "האפליקציה <b>Presets</b> מגדירה קיצורים, מחוות משטח מגע וגלילה כמו שהידיים מצפות: כמו Windows,‏ Mac או GNOME. בוחרים כל אחד בנפרד. שום דבר לא משתנה עד שלוחצים <b>שמירה</b>."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "מקש המחשבון פותח את המחשבון של המשגר"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "מקש Copilot פותח את המשגר"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "מקש התצוגה מחליף את מצב התצוגה"
+  },
+  "The Dock": {
+    "The Dock": "ה-Dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "מקש Explorer או My Computer פותח את קבצים"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "מערכת הלינוקס שמתחת: מנהלי ההתקנים והתוכנות הבסיסיות. היא מתעדכנת כיחידה אחת ושומרת את הגרסה הקודמת."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "לוגו Oni Blue ב-Dock פותח את כל האפליקציות. או מקישים {Super}, מקש ה-Super שלך."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "מקש החיפוש פותח את המשגר"
+  },
+  "The Settings app": {
+    "The Settings app": "אפליקציית ההגדרות"
+  },
+  "The Super key": {
+    "The Super key": "מקש ה-Super"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "מקש ה-Super במקלדת שלך"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "מקש Tools פותח את ההגדרות"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "חנות האפליקציות. האפליקציות מגיעות מ-Flathub ומתעדכנות כל יום מעצמן."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "חנות האפליקציות. מחפשים אפליקציה, מתקינים, והיא מתעדכנת מעצמה."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "הסרגל לאורך החלק העליון: שולחנות עבודה משמאל, השעון באמצע, Wi-Fi, צליל והשאר מימין."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "הסרגל בראש המסך"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "הסרגל, המשגר וההגדרות סביב החלונות"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "הבסיס הוא תמונה לקריאה בלבד. אפליקציות מקבלים מ-Flathub. כלי CLI שמים ב-Homebrew ‏(`brew`) או בקונטיינר toolbox או distrobox. הוספת RPM כשכבה עם `rpm-ostree install` עובדת, אבל מאטה עדכונים והיא הברירה האחרונה."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "הדפדפנים שבחרת במתקין. **Helium** הוא הבחירה של Oni Blue: דפדפן Chromium פרטי, ותוספי Chrome עובדים בו"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "התגים שלא נכנסים מחכים תחת <b>עוד</b>."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "ה-Dock בתחתית המסך. לוגו Oni Blue בקצה השמאלי שלו פותח את המשגר. עוברים בין אפליקציות עם {Alt+Tab} או {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "ה-Dock למטה. גם לוגו Oni Blue בקצה השמאלי שלו פותח את המשגר."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "המנוע מתחת למכסה"
+  },
+  "The essentials": {
+    "The essentials": "הבסיס"
+  },
+  "The foundation": {
+    "The foundation": "היסוד"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "גלגל השיניים פותח את ההגדרות שלו: אילו תגים מוצגים, ובאיזה סדר. חיפוש ברשת נשאר כבוי עד שמפעילים אותו שם. הוא מדבר בשפה של שולחן העבודה שלך."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "גלגל השיניים פותח את הגדרות המשגר: אילו תגים מוצגים, ובאיזה סדר. גם הקלדת <b>הגדרות המשגר</b> מגיעה לשם."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "מסך הבית, שורת המצב וההגדרות הנשלפות בטלפון"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "מקשי תאורת המקלדת מבהירים או מעמעמים אותה"
+  },
+  "The launcher": {
+    "The launcher": "המשגר"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "ההגדרות של המשגר עצמו, נמצאו לפי שם."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "המשגר. מקישים {Super} בשולחן העבודה כדי לקבל את האמיתי. בוחרים אפליקציה."
+  },
+  "The list of all apps": {
+    "The list of all apps": "רשימת כל האפליקציות"
+  },
+  "The menu bar": {
+    "The menu bar": "שורת התפריטים"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "תפריטי האפליקציה בשורת התפריטים"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "שורת התפריטים, Dock,‏ Spotlight ו-Control Center ביחד"
+  },
+  "The mouse works too": {
+    "The mouse works too": "גם העכבר עובד"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "העותק החדש של המערכת נכנס לפעולה. הקודם נשאר בכונן."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "האתר הבא שתפתחו תמיד ילך לפרופיל שנבחר. לוחצים על קישור."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "החלק ב-Windows שמזיז ומצמיד חלונות"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "החלק ב-Windows שאף פעם לא רואים, עם System Restore מובנה"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "החלק ב-macOS שמזיז חלונות, ועוד Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "החלק ב-macOS שאף פעם לא רואים, חתום כך שאפליקציות לא יכולות לשנות אותו"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "החלק שמסדר את החלונות"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "החלקים שעובדים אחרת מהפצה קלאסית. כדאי לנסות כמה פקודות."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "הבוחר שואל איזה פרופיל. לוחצים על כרטיס, או על <kbd>1</kbd> עד <kbd>3</kbd>. <kbd>C</kbd> מעתיק את הקישור במקום."
+  },
+  "The pieces": {
+    "The pieces": "החלקים"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "המתכון שסיפרתי לך עליו:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "אותו דבר בפירוט: מוצאים את הקבצים והתיקיות הגדולים ביותר."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "אותה כרטיסייה מזיזה את הכפתורים שמאלה או ימינה, ומגדירה את <b>כל החלונות</b> בבת אחת."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "אותו דבר: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "ההפעלה רצה תחת uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "המעטפת היא fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "המעטפת שבה באמת משתמשים: הסרגל, ה-Dock, ההתראות, ההגדרות המהירות ואפליקציית ההגדרות. משנים הכל בהגדרות DMS."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "שורת המצב בטלפון"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "הפס בראש החלון עם השם שלו וכפתור הסגירה. שינויים חלים מיד."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "המערכת שמתחת, שמתעדכנת כיחידה אחת"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "המערכת מתעדכנת ברקע ועוברת לגרסה החדשה בהפעלה מחדש הבאה."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "המערכת מתעדכנת במשך הלילה ועוברת לגרסה החדשה כשמפעילים מחדש."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "שורת המשימות, תפריט Start,‏ Action Center ומסך הנעילה ביחד"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "המסוף הוא Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "המסוף, לפקודות מוקלדות."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "שלושת השביטים בלוגו מספרים את הסיפור: הגרסה שרצה <b>עכשיו</b>, ה<b>באה</b> שמחכה, וזו מ<b>קודם</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "הסרגל העליון: השעון באמצע, Wi-Fi ועוצמת קול מימין"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "הגרסה הקודמת תמיד נשמרת. בוחרים אותה בתפריט האתחול (מחזיקים Shift כשהמחשב עולה)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "הגלגלת עוברת מתג לתג."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "מערכת ההפעלה כולה: כל מה שלמטה, מוגדר לעבוד ביחד."
+  },
+  "The whole thing": {
+    "The whole thing": "הכל ביחד"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "הקיצורים האלה משתנים. כל השאר נשארים כמו שהם."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "הם נבנים כל לילה ומגיעים ברקע. הם חלים בהפעלה מחדש, והגרסה האחרונה נשארת בתפריט האתחול. `rpm-ostree status` מראה מה רץ אצלך."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "הם מוארים. לוחצים על אחד."
+  },
+  "Think of…": {
+    "Think of…": "כמו…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "לאפליקציה הזו תמיד יש שורת כותרת."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "לאפליקציה הזו אף פעם אין שורת כותרת."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "זה מוחק מאיפה הגעת, את התשובות שלך, את הסימונים בסרגל ואת רשימת עשר הדקות הראשונות."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "בשולחן העבודה הזה אין חלון לקחת. בוחרים אחד שיש בו."
+  },
+  "This guide as text": {
+    "This guide as text": "המדריך הזה כטקסט"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "המדריך הזה. אפשר לפתוח אותו שוב מהמשגר בכל עת."
+  },
+  "This window": {
+    "This window": "החלון הזה"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "שלוש אצבעות שמאלה או ימינה"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "שלוש אצבעות הצידה"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "שלוש אצבעות למעלה או למטה"
+  },
+  "Tick it when done": {
+    "Tick it when done": "לסמן כשסיימת"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "הדגמת אריחים. T למסוף, E לקבצים, Q לסגירה, J להיפוך הפיצול, F למסך מלא, Shift+F לחלון צף, חצים להצמדה ולהגדלה."
+  },
+  "Tiling windows": {
+    "Tiling windows": "חלונות באריחים"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "שורות כותרת"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "הדגמת שורות כותרת. Shift+T פותח את כרטיסיית שורות הכותרת, Escape סוגר אותה."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "שורות כותרת רק איפה ש<em>צריך</em>"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "שורות כותרת: אוטומטי, הצגה או הסתרה לכל אפליקציה"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "כדי לצאת ממסך מלא, לוחצים כאן או F11"
+  },
+  "Touchpad": {
+    "Touchpad": "משטח מגע"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "מחוות משטח מגע"
+  },
+  "Traditional": {
+    "Traditional": "מסורתי"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "לנסות מחשב נייד בלי תמיכה"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "נסו: חלונות <em>מפצלים</em> את המסך"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "כדאי לנסות את אלה בשולחן העבודה האמיתי. מסמנים תוך כדי. המדריך זוכר."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "נסו: אש, ירח, לב"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "מפעילים <b>שימוש ב-⌘ באפליקציות, כמו ב-Mac</b>, ו-⌘C ו-⌘V מעתיקים ומדביקים. במקלדת PC, ‏<b>לשים את ⌘ ליד מקש הרווח</b> מחליף בין המקשים."
+  },
+  "Two title bars": {
+    "Two title bars": "שתי שורות כותרת"
+  },
+  "Two-finger click": {
+    "Two-finger click": "לחיצה בשתי אצבעות"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "מקלידים <b>=</b> לחישובים והמרת יחידות. {Super+R} מריץ פקודה, {Super+.} מוצא אימוג'י."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "מקלידים <b>presets</b> במשגר. מסך <b>הסגנון שלך</b> במתקין הגדיר את זה פעם אחת; אפשר לשנות כאן בכל עת."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "להקליד = במשגר, או ללחוץ על מקש המחשבון"
+  },
+  "Type an emoji": {
+    "Type an emoji": "הקלדת אימוג'י"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "מקלידים בתיבה, או לוחצים על תג."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "מתחת לכל זה נמצאת Fedora Silverblue. היא <b>מבוססת תמונה</b> (נקראת גם אטומית או בלתי ניתנת לשינוי): המערכת היא יחידה חתומה אחת שאפליקציות לא יכולות לשנות, וכל עדכון הוא עותק חדש ושלם."
+  },
+  "Undo": {
+    "Undo": "ביטול"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "ביטול (בתוך אפליקציות)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "בוטל: %1 חזר להיות כמו שהיה."
+  },
+  "Unplug": {
+    "Unplug": "ניתוק מהחשמל"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "שינויים שלא נשמרו"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "עד 10 שולחנות עבודה (סביבות עבודה): הדפדפן באחד, צ'אט בשני, משחק בשלישי. גוררים הצידה על שולחן העבודה, כמו החלקה בשלוש אצבעות."
+  },
+  "Update ready": {
+    "Update ready": "העדכון מוכן"
+  },
+  "Updates and undo": {
+    "Updates and undo": "עדכונים וביטול"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "עדכונים הם תמונות שלמות"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "עדכונים מגיעים שלמים, והגרסה הקודמת תמיד נשמרת."
+  },
+  "Updates come at night": {
+    "Updates come at night": "עדכונים מגיעים בלילה"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "רגילים ל-GNOME?"
+  },
+  "Utilities": {
+    "Utilities": "כלים"
+  },
+  "Version %1": {
+    "Version %1": "גרסה %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "גרסה %1 לא עלתה כראוי…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "גרסה %1, בהורדה"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "גרסה %1, קודמת"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "גרסה %1, מוכנה"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "סרטונים מתנגנים ב-%1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "מעבר שלב-שלב על <em>עדכון</em>"
+  },
+  "Wallpaper": {
+    "Wallpaper": "תמונת רקע"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "בוחר תמונות הרקע"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "הגדרות תמונת הרקע"
+  },
+  "Wallpapers": {
+    "Wallpapers": "תמונות רקע"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "רוצים אפליקציה אחרת? בוחרים אותה ב<b>הגדרות DMS ← אפליקציות ברירת מחדל</b>, או לחיצה ימנית על הקובץ ← <b>פתיחה באמצעות</b> ← <b>להשתמש תמיד</b>. הבחירה שלך גוברת על שלנו."
+  },
+  "Want it floating?": {
+    "Want it floating?": "רוצים שיצוף?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "נשווה הכל למה שכבר מוכר לך."
+  },
+  "Weather": {
+    "Weather": "מזג אוויר"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "אפליקציית רשת · Helium, אישי"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "אפליקציית רשת · Helium, עבודה"
+  },
+  "Web apps": {
+    "Web apps": "אפליקציות רשת"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "אפליקציות רשת ואפליקציות Android"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "אפליקציות רשת מציגות את הדפדפן והפרופיל שלהן, כמו “Gmail · עבודה”. אחרי שמגדירים אפליקציות Android, הן מקבלות תג משלהן וסמל קטן."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "אפליקציות רשת שמתקינים מהדפדפן אומרות באיזה דפדפן ופרופיל הן נפתחות, כמו “Gmail · עבודה”."
+  },
+  "Web browser": {
+    "Web browser": "דפדפן אינטרנט"
+  },
+  "Welcome": {
+    "Welcome": "ברוכים הבאים"
+  },
+  "Welcome back.": {
+    "Welcome back.": "ברוכים השבים."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "ברוכים הבאים ל-Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "ממה DMS בנויה (אף פעם לא צריך לגעת בזה)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "מה זה Oni Blue"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "מה רוצים <em>להתקין?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "מה המחשב הזה משתף?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "ומה אם היא לא עולה?"
+  },
+  "What it is": {
+    "What it is": "מה זה"
+  },
+  "What opens files": {
+    "What opens files": "מה פותח קבצים"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "מה פותח את ה<em>קבצים</em> שלך"
+  },
+  "What you know": {
+    "What you know": "מה שמוכר לך"
+  },
+  "What you want": {
+    "What you want": "מה שרוצים"
+  },
+  "What's happening": {
+    "What's happening": "מה קורה"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "כשמשהו <em>לא בסדר</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "כשמשהו לא בסדר"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "לאן הכל <em>נעלם?</em>"
+  },
+  "Where it is": {
+    "Where it is": "איפה זה"
+  },
+  "Where it lives": {
+    "Where it lives": "איפה זה גר"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "מאיפה מגיעות רוב האפליקציות"
+  },
+  "Where things are": {
+    "Where things are": "איפה הדברים נמצאים"
+  },
+  "Where you come from": {
+    "Where you come from": "מאיפה הגעת"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "אילו תגים מוצגים, ובאיזה סדר"
+  },
+  "Which keys?": {
+    "Which keys?": "אילו מקשים?"
+  },
+  "Which side": {
+    "Which side": "איזה צד"
+  },
+  "Window transparency": {
+    "Window transparency": "שקיפות חלונות"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows כולה"
+  },
+  "Windows key": {
+    "Windows key": "מקש Windows"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "חלונות מתחילים מעט שקופים. הכפתור <b>שקיפות חלונות</b> בסרגל העליון הופך אותם לאטומים; השמש והירח לידו מחליפים בין בהיר לכהה."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: אור קטן שאומר “על זה”"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "עם חלון אחד אין לאן ללכת. פותחים עוד אחד, ואז גוררים שוב."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "עם starship,‏ zoxide ‏(`cd` קופץ לתיקיות שבהן משתמשים הרבה), eza ו-bat. `micro` הוא עורך ברירת המחדל. bash עדיין שם."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "עם האגודל ושלוש אצבעות: כל האפליקציות, או שולחן עבודה ריק"
+  },
+  "Work": {
+    "Work": "עבודה"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "עבודה, אישי, בית ספר. לרובנו יש כמה פרופילי דפדפן, וקישורים נוחתים במה שהיה פתוח אחרון. Oni Blue שואלת קודם. לוחצים על קישור בצ'אט."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "כותב מתקין (קובץ ‎.iso) לכונן USB."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "כן, הבנתי"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "אפשר להחליף בכל עת עם הכפתור %1 למעלה, או <kbd>F11</kbd>."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "לא צריך לדעת את השמות כדי להשתמש. הם עוזרים כשמחפשים עזרה."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "לא צריך את השמות האלה כדי להשתמש ב-Oni Blue. הם עוזרים כשמחפשים עזרה, או כשמישהו אומר “זה עניין של Hyprland”. מצביעים על רכיב."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "יש לך עשרה שולחנות עבודה: {Super+1} עד {Super+0}, או החלקה בשלוש אצבעות."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "dnf ומסוף מוכרים לך"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "אף פעם לא צריך את אלה: הכל עובד גם עם העכבר. לוחצים על {Super} וכל מקש שעושה איתו משהו נדלק. לוחצים על מקש מואר."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "<em>מוכנים</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "את/ה ב<b>גרסה %1</b>. גרסה %2 נשארת בתפריט האתחול, ליתר ביטחון. הקבצים שלך לא זזו."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "את/ה בשולחן העבודה <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "את/ה בשולחן העבודה <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "רצה אצלך <b>גרסה %1</b>. הקבצים שלך יושבים במרכז הפתוח, בנפרד מהמערכת. לוחצים על שלב 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "רצה אצלך <b>גרסה 2</b>. הקבצים שלך יושבים באמצע, בנפרד מהמערכת. לוחצים על שלב 1."
+  },
+  "Your call": {
+    "Your call": "ההחלטה שלך"
+  },
+  "Your files": {
+    "Your files": "הקבצים שלך"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "הקבצים והתיקיות שלך. גם כוננים וכונני USB מופיעים כאן."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "הקבצים שלך נפרדים: עדכונים וחזרה לאחור אף פעם לא נוגעים בהם."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "הקבצים שלך<small>נפרדים. אף אחד לא נוגע.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "<em>עשר הדקות</em> הראשונות שלך"
+  },
+  "Your map": {
+    "Your map": "המפה שלך"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "המקשים שלך נשארים"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` אומר `ID=oni-blue` ו-`ID_LIKE=\"fedora\"`, כמו Bluefin. סקריפטי התקנה שתומכים ב-Fedora קוראים את `ID_LIKE`. סקריפט שבודק רק `ID=fedora` עלול לומר \"unsupported\", אז משתמשים בהוראות ה-Fedora שלו או ב-toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` ‏(7-Zip), `zip`, `unzip`, `unar` ‏(rar ועוד), `xz` ו-`zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, לא פורמט ה-`.conf` הישן. הקבצים ב-`~/.config/hypr/dms/` שייכים ל-DMS: קיצורים, צבעים, צגים וכללי חלונות. עורכים אותם בהגדרות DMS, לא ידנית, אחרת DMS תדרוס אותם. את השינויים שלך שמים ב-`binds-user.lua` ובקבצים משלך."
+  },
+  "a web link": {
+    "a web link": "קישור לאינטרנט"
+  },
+  "blue heart": {
+    "blue heart": "לב כחול"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, קונטיינרים"
+  },
+  "comet": {
+    "comet": "שביט"
+  },
+  "current": {
+    "current": "נוכחית"
+  },
+  "desktops demo": {
+    "desktops demo": "הדגמת שולחנות עבודה"
+  },
+  "everyday things": {
+    "everyday things": "דברים יומיומיים"
+  },
+  "fire": {
+    "fire": "אש"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · מסוף הדגמה שמסביר, אף פעם לא מריץ"
+  },
+  "getting apps": {
+    "getting apps": "השגת אפליקציות"
+  },
+  "heart": {
+    "heart": "לב"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock או swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS או Android בטלפון"
+  },
+  "launcher settings": {
+    "launcher settings": "הגדרות המשגר"
+  },
+  "limit": {
+    "limit": "מגבלה"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS כולה"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako או swaync"
+  },
+  "moon": {
+    "moon": "ירח"
+  },
+  "nothing waiting": {
+    "nothing waiting": "שום דבר לא מחכה"
+  },
+  "nothing yet": {
+    "nothing yet": "עדיין כלום"
+  },
+  "overnight": {
+    "overnight": "במשך הלילה"
+  },
+  "private": {
+    "private": "פרטי"
+  },
+  "rocket": {
+    "rocket": "טיל"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi או fuzzel"
+  },
+  "slide": {
+    "slide": "שקופית"
+  },
+  "sparkles": {
+    "sparkles": "ניצוצות"
+  },
+  "star": {
+    "star": "כוכב"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww או hyprpaper, עם צבעי matugen"
+  },
+  "the Windows key": {
+    "the Windows key": "מקש Windows"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "מקש Windows או ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "מקש ⌘ Command"
+  },
+  "thumbs up": {
+    "thumbs up": "אגודל למעלה"
+  },
+  "tiling demo": {
+    "tiling demo": "הדגמת אריחים"
+  },
+  "title bars": {
+    "title bars": "שורות כותרת"
+  },
+  "title bars demo": {
+    "title bars demo": "הדגמת שורות כותרת"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "עדכונים ו-Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "נפנוף"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} לקח את <b>%2</b> משולחן העבודה %3 לשולחן העבודה %4, ואת/ה עברת איתו."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} עבר ל-<b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. עם מקשי Mac מאפליקציית Presets:‏ ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} שייך למערכת: פתיחת אפליקציות, הזזת חלונות ומעבר בין שולחנות עבודה. רוצים ⌘C ו-⌘V? מפעילים את **שימוש ב-⌘ באפליקציות, כמו ב-Mac** באפליקציה Presets."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. במסוף משתמשים ב-{Ctrl+Shift+C} וב-{Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, כמו Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} מציג את כל הקיצורים בכל עת."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} עד {Super+0} עוברים לשולחנות העבודה 1 עד 10. {Super+Ctrl+Left} ו-{Super+Ctrl+Right} עוברים בין אלה שבשימוש."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} פותח את ההגדרות המהירות: Wi-Fi,‏ Bluetooth, צליל, בהירות."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} פותח פרופיל בלי קישור."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. כל קישור שלוחצים עליו שואל באיזה דפדפן ופרופיל להשתמש. גלגל השיניים (או S) פותח את ההגדרות שלו"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. לחיצה נוספת מחזירה את החלונות"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} פותח את הגדרות DMS, שם אפשר לשנות כמעט הכל."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. הגדרות מהירות: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} הופך פיצול. {Super+Left} {Super+Right} מצמידים חלון לצד."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">או</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} נועל את המסך."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} מציג את ההתראות."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} עובר לפרופיל התצוגה הבא"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (מסופים שואלים קודם)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} עד {Super+Shift+0} מעבירים את החלון הנוכחי לשולחן העבודה הזה, ואת/ה עובר/ת איתו."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} הופך חלון לצף, ומחזיר אותו."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} או {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. עם מקשי Mac מאפליקציית Presets:‏ ⌘⇧3,‏ ⌘⇧4 ו-⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}, או <b>שורות כותרת</b> במשגר"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}, או הקשה על {Super}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>סקירה.</b> לוחצים על שולחן עבודה כדי לעבור אליו."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} מציג את כל החלונות ושולחנות העבודה בבת אחת. {Super+Ctrl+D} פותח שולחן עבודה חדש וריק."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}, ו-{Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}, או החלקה למעלה בשלוש אצבעות"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} פותח אותו."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} פותח את בוחר תמונות הרקע. כדי להוסיף תמונות משלך, פותחים את האפליקציה **תמונות רקע**."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + גרירה"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + גרירה ימנית"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

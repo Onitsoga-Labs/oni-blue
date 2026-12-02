@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "browsers": {
+    "chrome": {
+      "name": "Google Chrome",
+      "maker": "Google",
+      "package": "google-chrome-stable",
+      "repos": {
+        "x86_64": "https://dl.google.com/linux/chrome/rpm/stable/x86_64",
+        "aarch64": "https://dl.google.com/linux/chrome/rpm/stable/aarch64"
+      },
+      "key": "google.asc",
+      "keyUrl": "https://dl.google.com/linux/linux_signing_key.pub",
+      "fingerprints": [
+        "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
+      ],
+      "dir": "/opt/google/chrome",
+      "desktop": [
+        "google-chrome.desktop"
+      ],
+      "icon": "google-chrome",
+      "commands": {
+        "google-chrome": "google-chrome-stable"
+      },
+      "profile": ".config/google-chrome",
+      "flatpak": "com.google.Chrome",
+      "flatpakProfile": ".var/app/com.google.Chrome/config/google-chrome",
+      "bin": [
+        "google-chrome-stable",
+        "google-chrome"
+      ],
+      "desktopAlso": [
+        "com.google.Chrome.desktop"
+      ]
+    },
+    "edge": {
+      "name": "Microsoft Edge",
+      "maker": "Microsoft",
+      "package": "microsoft-edge-stable",
+      "repos": {
+        "x86_64": "https://packages.microsoft.com/yumrepos/edge"
+      },
+      "key": "microsoft.asc",
+      "keyUrl": "https://packages.microsoft.com/keys/microsoft.asc",
+      "fingerprints": [
+        "BC528686B50D79E339D3721CEB3E94ADBE1229CF"
+      ],
+      "dir": "/opt/microsoft/msedge",
+      "desktop": [
+        "microsoft-edge.desktop"
+      ],
+      "icon": "microsoft-edge",
+      "commands": {
+        "microsoft-edge": "microsoft-edge-stable"
+      },
+      "profile": ".config/microsoft-edge",
+      "flatpak": "com.microsoft.Edge",
+      "flatpakProfile": ".var/app/com.microsoft.Edge/config/microsoft-edge",
+      "bin": [
+        "microsoft-edge-stable",
+        "microsoft-edge"
+      ],
+      "desktopAlso": [
+        "com.microsoft.Edge.desktop"
+      ]
+    },
+    "vivaldi": {
+      "name": "Vivaldi",
+      "maker": "Vivaldi",
+      "package": "vivaldi-stable",
+      "repos": {
+        "x86_64": "https://repo.vivaldi.com/stable/rpm/x86_64",
+        "aarch64": "https://repo.vivaldi.com/stable/rpm/aarch64"
+      },
+      "key": "vivaldi.asc",
+      "keyUrl": "https://repo.vivaldi.com/stable/linux_signing_key.pub",
+      "fingerprints": [
+        "8D1FA52AEF58A09D889DD4221256C34716BD9233"
+      ],
+      "dir": "/opt/vivaldi",
+      "desktop": [
+        "vivaldi-stable.desktop"
+      ],
+      "icon": "vivaldi",
+      "commands": {
+        "vivaldi": "vivaldi-stable"
+      },
+      "profile": ".config/vivaldi",
+      "flatpak": "com.vivaldi.Vivaldi",
+      "flatpakProfile": ".var/app/com.vivaldi.Vivaldi/config/vivaldi",
+      "bin": [
+        "vivaldi-stable",
+        "vivaldi"
+      ],
+      "desktopAlso": []
+    },
+    "brave": {
+      "name": "Brave",
+      "maker": "Brave Software",
+      "package": "brave-browser",
+      "repos": {
+        "x86_64": "https://brave-browser-rpm-release.s3.brave.com/x86_64",
+        "aarch64": "https://brave-browser-rpm-release.s3.brave.com/aarch64"
+      },
+      "key": "brave.asc",
+      "keyUrl": "https://brave-browser-rpm-release.s3.brave.com/brave-core.asc",
+      "fingerprints": [
+        "DBF1A116C220B8C7164F98230686B78420038257",
+        "47D32A74E9A9E013A4B4926C68D513D36A73CD96",
+        "B2A3DCA350E67256740DF904DE4EC67BE4B0DCA0"
+      ],
+      "dir": "/opt/brave.com/brave",
+      "desktop": [
+        "brave-browser.desktop"
+      ],
+      "icon": "brave-browser",
+      "commands": {
+        "brave-browser": "brave-browser-stable"
+      },
+      "profile": ".config/BraveSoftware/Brave-Browser",
+      "flatpak": "com.brave.Browser",
+      "flatpakProfile": ".var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser",
+      "bin": [
+        "brave-browser-stable",
+        "brave-browser"
+      ],
+      "desktopAlso": [
+        "com.brave.Browser.desktop"
+      ]
+    }
+  }
+}

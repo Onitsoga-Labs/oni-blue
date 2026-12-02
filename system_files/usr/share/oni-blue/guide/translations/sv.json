@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# Ett annat sätt att hålla CLI-verktyg i en container, borta från systemet."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Kontrollerar uppdateringar, diskar, utrymme och tjänster."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Skrivbordsappar: Bazaar (Flathub). CLI-verktyg: brew, eller en toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Frigör utrymme på ett säkert sätt."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: platsen för kommandoradsverktyg. Ingen omstart behövs."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# ID=fedora kan säga \"unsupported\": använd dess Fedora-steg eller en toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Loggar ut dig."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Skapar en Fedora-container som passar den här versionen."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Inte installerat. Ghostty är terminalen: Super+T öppnar den."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# Inte på bassystemet: det är en skrivskyddad avbild."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Inget delas om du inte själv valt det."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Oni Blues hjälpkommandon. Prova ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Skript som stöder Fedora läser ID_LIKE. Ett som bara kontrollerar"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Visar systemversionen du kör, den föregående som sparats"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Visar vad datorn delar, och hur du ändrar varje del."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# Startar appen som en systemd-enhet. Använd den här formen i dina kortkommandon."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Steg inuti din toolbox-container."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Finns kvar. Terminaler startar fish, och bash förblir inloggningsskalet."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# Standardredigeraren."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# Huvudterminalen. Super+T öppnar den."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# Systemfilerna är skrivskyddade, så de flesta sudo-vanor gäller inte."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Den här demon kan några kommandon. Skriv help för att se dem."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Prova: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Skriv ett kommando du skulle använda på en annan distro. Skriv help för idéer."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Skriv help för kommandona som demon kan."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# cat kör bat här."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# i startmenyn, och en uppdatering som väntar på nästa omstart."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# ls, ll och lt kör eza här."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install lägger ett RPM ovanpå avbilden. Det fungerar, men det"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# gör uppdateringar långsammare, så det är sista utvägen. Uppdateringar kommer av sig själva."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, sedan toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# där dnf fungerar som vanligt."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd hoppar till mappar du ofta använder."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 och %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 har en namnlist nu. Det ändrades direkt."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 har ingen namnlist nu. Stäng det med Super+Q, eller dra det med Super nedhållen."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "%1 tangenter gör något nu"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 har nu två namnlister, sin egen och vår. Därför låter Auto den vara."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 av %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 öppnas i"
+  },
+  "%1 results": {
+    "%1 results": "%1 resultat"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "Bakgrundsbild %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 av %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Snabbkoll"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, återkom till detta"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, bekväm"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: tillbaka till Auto"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: namnlist dold"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: namnlist visas"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**Filer**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Systemövervakning** (inbyggd i DMS), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": ".exe-program körs inte direkt"
+  },
+  "0 of 0": {
+    "0 of 0": "0 av 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 tangent gör något nu"
+  },
+  "1 result": {
+    "1 result": "1 resultat"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 öppna · Shift+siffra privat · R kom ihåg · C kopiera · S inställningar · Esc avbryt"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 fönster:</b> det nyaste delade fönstret du var i. Inget gömmer sig bakom något."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "Chippet <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>Alla fönster</b> ställer in varje fönster på en gång: Auto, <b>På för alla</b> eller <b>Av</b>. Appar du ställt in en och en behåller ditt val. Prova en app i stället."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Laddar</b> till %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>DMS-inställningar → Batteri</b>, i kortet <b>Skydd</b>. Det frågar efter ditt lösenord en gång för att tillämpa och visar sedan “Laddningsgräns tillämpad”."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Flytande.</b> Dra runt det i namnlisten. Tryck {Super+Shift+F} igen för att lägga det sida vid sida."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Gratis, och ditt.</b> Inget konto att skapa, ingen reklam, inget skickas någonstans om du inte väljer det."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Full vid 100%.</b> Ingen gräns på den här bärbara datorn."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Helskärm:</b> även panelen kliver åt sidan. Tryck {Super+F} igen för att komma tillbaka."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Håller %1%.</b> Inkopplad, laddar inte. Batteriet vilar."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Det är</b> rpm-ostree: en skrivskyddad avbild, uppdaterad i sin helhet. Ingen <code>dnf install</code> på värden; appar kommer från Flathub, CLI-verktyg från Homebrew eller en toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Som</b> Windows Update och Systemåterställning, inbyggt och automatiskt. Det startar aldrig om datorn åt dig."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>Som</b> en telefonuppdatering: hela systemet byts på en gång, och det gamla sparas för säkerhets skull."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>Som</b> macOS förseglade systemvolym: appar kan inte ändra den. Och versionen innan är alltid en omstart bort."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Maximerat.</b> Panelen stannar. {Super+Down} återställer det."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Laddar inte.</b> Det ligger över gränsen på %1%, så det stannar på %2%. Det sjunker bara när du kör på batteri."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Ihågkommet:</b> %1 öppnades direkt i %2, utan fråga."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>Att rulla tillbaka gäller systemet, aldrig dina filer.</b> Uppdateringar och återställningar rör inte din hemmapp. Säkerhetskopiera dina filer, som på vilken dator som helst."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>Samma jobb som</b> KWin eller Mutter, men med sida vid sida-fönster, som i3 eller sway, med mjuka animationer. Den sköter även dina skrivbord (arbetsytor)."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>Samma jobb som</b> den del av Windows som flyttar, fäster och staplar fönster. Tänk Snap Layouts, gjort åt dig varje gång."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>Samma jobb som</b> den del av macOS som flyttar fönster, plus Spaces och Mission Control. Tänk Split View, gjort åt dig varje gång."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Sparat till senare.</b> Det är markerat i listen så att du kan komma tillbaka när som helst."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>Tänk på</b> delad skärm på en surfplatta, gjort åt dig varje gång du öppnar en app."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>Bockat.</b> Det syns i listen överst."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>Två fönster:</b> skärmen delas i två."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>Uppdatering klar.</b> Den installeras nästa gång du startar om. Din nuvarande version finns kvar i startmenyn."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>nedhållen"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>gör något med det du håller ned"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Enkelt"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Lätt"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>Säkert"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Stabilt"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> kopierade %1. Inget öppnades."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: den här webbplatsen kommer ihåg profilen du väljer."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> eller listen överst för att röra dig runt"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> flytta <kbd>Enter</kbd> öppna"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Botten</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Laddas ned på natten</small>Nästa"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Sparad, för säkerhets skull</small>Före"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Mitten</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Förseglad, skrivskyddad</small>Nu"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Toppen</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>Välkommen till ditt <em>nya skrivbord</em>"
+  },
+  "A Mac": {
+    "A Mac": "En Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "Ett batteri som håller <em>flera år</em> längre"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "En container med en egen pakethanterare: `toolbox create`, sedan `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Ett kortkommando för skrivbordet. Ändra det i DMS-inställningar → Kortkommandon."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "En distro: Fedora Silverblue med Hyprland och DMS, färdigställd åt dig"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "En fin start. Super+/ visar listan när du behöver den."
+  },
+  "A fresh start": {
+    "A fresh start": "En nystart"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Ett komplett skal i ett: panel, appstartare, notiser och inställningar, skrivet för Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Ett tangentbord som <em>förklarar</em> sig självt"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Ett lätt skrivbord som lämnar datorns kraft åt dina appar."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "Ett maximerat fönster stannar kvar. Klicka på dess <b>+</b> igen, eller tryck {Super+Down}, för att lägga tillbaka det i sin ruta."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "Ett modernt utseende för 7-Zip: skapar och öppnar 7z, zip och tar, och öppnar rar, gz, bz2 och xz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "En ny bakgrundsbild var 15:e minut"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "En lösenordshanterare. Dina lösenord stannar i en låst fil på den här datorn."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "En bild av vad som fyller din disk."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "En panel med snabbinställningar"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "Ett andra fönster delar skärmen i två. Ett tredje delar ena halvan igen."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "En kort rundtur, en skärm i taget. Varje bild här är en leksak: klicka på den, dra den, tryck på tangenter. Inget du gör här ändrar din dator."
+  },
+  "A slow app": {
+    "A slow app": "En långsam app"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "En uträkning, direkt i appstartaren."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "En Wayland-compositor med sida vid sida-fönster, som sway, med animationer"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "En verktygslåda för att bygga det som finns runt fönster: paneler, menyer, popup-rutor. DMS är byggt med den. På ditt skrivbord körs den bara; du öppnar den aldrig."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Åtgärdscenter / snabbinställningar"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Aktivitetskontroll"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Lägg till eller ta bort en tangent."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "Lägg till egna i appen <b>Bakgrundsbilder</b>: Mörk, Ljus eller Båda."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Lägg till egna bakgrundsbilder och sortera dem i Mörk, Ljus eller Båda."
+  },
+  "Again": {
+    "Again": "Igen"
+  },
+  "All": {
+    "All": "Alla"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "Klart. Njut av Oni Blue."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Alla kortkommandon"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "Alla tio skrivbord har något på sig."
+  },
+  "All windows": {
+    "All windows": "Alla fönster"
+  },
+  "Already here": {
+    "Already here": "Redan här"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Redan på din <em>dator</em>"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "En AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "En app krånglar"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Ett appkortkommando: det fungerar inuti appar."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "En app som bara finns som AppImage"
+  },
+  "An update arrives": {
+    "An update arrives": "En uppdatering kommer"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "Och <em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "Android-inställningar"
+  },
+  "Android apps": {
+    "Android apps": "Android-appar"
+  },
+  "Another Linux": {
+    "Another Linux": "Ett annat Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "Svara på var och en"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Tillämpa"
+  },
+  "Apps": {
+    "Apps": "Appar"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Appar frågar innan de använder dina filer, kamera eller mikrofon."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Appar startar som systemd-enheter. Starta appar med `uwsm app -- <app>` i dina kortkommandon. Logga ut med `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Appar uppdateras medan du använder dem. De behöver aldrig en full omstart, bara en omstart av den appen."
+  },
+  "Archive tools": {
+    "Archive tools": "Arkivverktyg"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Arkiv öppnas i %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft-startare"
+  },
+  "Ask for help": {
+    "Ask for help": "Be om hjälp"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Frågar först, varje gång"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Norrskenstoppar"
+  },
+  "Auto": {
+    "Auto": "Auto"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Auto, Visa eller Dölj för varje app, och knapparna du vill ha. Se bilden om namnlister."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "Auto: Oni Blue ger den här appen en namnlist."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Auto: en namnlist bara om appen inte ritar en egen."
+  },
+  "Automatic": {
+    "Automatic": "Automatisk"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Automatisk sida vid sida, plus {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Automatiskt. Det startar aldrig om datorn åt dig"
+  },
+  "Back": {
+    "Back": "Tillbaka"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Tillbaka i rutorna."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Tillbaka på <b>Version %1</b>, precis som den var. Dina filer rördes aldrig."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Tillbaka till en bärbar dator med stöd"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Tillbaka till skrivbord %1."
+  },
+  "Back to the start": {
+    "Back to the start": "Tillbaka till början"
+  },
+  "Bar": {
+    "Bar": "Panel"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "Med eller utan panel fungerar dessa alltid"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Batterier slits snabbast vid 100%. En <b>laddningsgräns</b> stoppar laddningen tidigare, till exempel vid 80%. Dra gränsen, tryck Tillämpa och koppla in laddaren."
+  },
+  "Battery": {
+    "Battery": "Batteri"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Batteri på %1 procent"
+  },
+  "Battery backup": {
+    "Battery backup": "Reservkraft"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar är appbutiken. Appar därifrån uppdateras av sig själva."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Bazaar-loftet"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Före<small id=\"vbefore\">Version 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "Bäst: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Blockerat. Systemfilerna är skrivskyddade, så appar kan inte skada dem."
+  },
+  "Boot menu": {
+    "Boot menu": "Startmeny"
+  },
+  "Browser": {
+    "Browser": "Webbläsare"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Webbläsarprofiler"
+  },
+  "Browser picker": {
+    "Browser picker": "Webbläsarväljare"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Webbläsarprofilväljare"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Webbläsare, chatt, kontor, spel, kreativa appar"
+  },
+  "Built in": {
+    "Built in": "Inbyggt"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Brinner svalt. Slocknar aldrig."
+  },
+  "Calculator": {
+    "Calculator": "Kalkylator"
+  },
+  "Camera": {
+    "Camera": "Kamera"
+  },
+  "Cancel": {
+    "Cancel": "Avbryt"
+  },
+  "Cancelled.": {
+    "Cancelled.": "Avbrutet."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "Avbrutet. Inget öppnades."
+  },
+  "Carry a window": {
+    "Carry a window": "Bär med ett fönster"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "Bära med är av. Siffrorna nedan hoppar bara."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "Bära med är på: välj ett skrivbordsnummer nedan så följer fönstret du är i med dig dit."
+  },
+  "Carry the window": {
+    "Carry the window": "Bär med fönstret"
+  },
+  "Categories": {
+    "Categories": "Kategorier"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "Ändra det när som helst med knappen överst. Installerarens skärm <b>Din stil</b> frågade också detta; appen <b>Presets</b> ändrar dina tangenter, gester och rullning senare."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Ändra gesterna"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Byt bakgrundsbild"
+  },
+  "Changed": {
+    "Changed": "Ändrat"
+  },
+  "Chapters": {
+    "Chapters": "Kapitel"
+  },
+  "Charge limit": {
+    "Charge limit": "Laddningsgräns"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Laddningsgräns tillämpad"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "Laddningsgräns stöds inte på den här hårdvaran."
+  },
+  "Chat": {
+    "Chat": "Chatt"
+  },
+  "Check": {
+    "Check": "Kontrollera"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "Chipp smalnar av"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "Chipp under sökrutan sorterar dina appar; resten väntar under <b>Mer ▾</b>. Rulla över dem eller tryck {Ctrl+Tab}; {Ctrl+1} till {Ctrl+9} hoppar till ett."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Välj en webbläsarprofil"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Välj en version att starta"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Välj föregående version i startmenyn"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Välj vad svep och nyp på pekplattan gör. Börjar som en Mac-styrplatta."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Välj vilka appar som får en namnlist"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Välja en webbläsarprofil"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Välja en bakgrundsbild"
+  },
+  "Class group": {
+    "Class group": "Klassgrupp"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "Rensa bockarna"
+  },
+  "Click Super": {
+    "Click Super": "Klicka på Super"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Klicka på Super igen för att släppa: ett tryck på bara Super öppnar appstartaren."
+  },
+  "Click a file": {
+    "Click a file": "Klicka på en fil"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Klicka på en fil för att se vilken app som öppnar den."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Klicka på en nedhållen tangent igen för att släppa."
+  },
+  "Click a link": {
+    "Click a link": "Klicka på en länk"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Klicka på en länk i chatten."
+  },
+  "Click a window": {
+    "Click a window": "Klicka på ett fönster"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Klicka på ett fönster först."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Klicka på valfritt fönster på skrivbordet. På ditt skrivbord avbryter Esc."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Klicka på den, eller på valfri tangent. Tända tangenter gör något."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "Klicka på tangenterna: håll-tangenterna först, sedan tangenten. Ett tryck på Super är Super två gånger."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Klicka på logon eller tryck på <b>Super</b> bland knapparna för att öppna appstartaren. Eller tryck <kbd>T</kbd> med skrivbordet markerat."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Klicka på logon för att öppna appar"
+  },
+  "Clipboard": {
+    "Clipboard": "Urklipp"
+  },
+  "Clipboard history": {
+    "Clipboard history": "Urklippshistorik"
+  },
+  "Close": {
+    "Close": "Stäng"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Stäng (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Stäng ett fönster"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Stäng den och öppna den igen"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "Stäng den med {Super+Q} och öppna den sedan från appstartaren. Appar uppdateras separat från systemet, så det räcker oftast."
+  },
+  "Close search": {
+    "Close search": "Stäng sökningen"
+  },
+  "Close the guide": {
+    "Close the guide": "Stäng guiden"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Stäng fönster (terminaler frågar först)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Stängt. De andra växer och fyller utrymmet."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Kustspårvagn"
+  },
+  "Color picker": {
+    "Color picker": "Färgverktyg"
+  },
+  "Colors": {
+    "Colors": "Färger"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "Färgerna kommer från din bakgrundsbild. Tillägg som Wisp lägger till de små sakerna."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "Färgerna följer din <em>bakgrundsbild</em>"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Färger hämtade från den här bakgrundsbilden:"
+  },
+  "Come back to this": {
+    "Come back to this": "Återkom till detta"
+  },
+  "Comfortable": {
+    "Comfortable": "Bekväm"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "Bekväm med <em>%1</em> än?"
+  },
+  "Coming from": {
+    "Coming from": "Kommer från"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Kommer från Windows. Klicka för att ändra"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Kommer från en Mac. Klicka för att ändra"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Kommer du från en Mac?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Kommer från ett annat Linux. Klicka för att ändra"
+  },
+  "Command": {
+    "Command": "Kommando"
+  },
+  "Command key": {
+    "Command key": "Command-tangent"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Kommandorads- och utvecklarverktyg"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "Kommandoradsverktyg: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Kontrollcenter"
+  },
+  "Control center": {
+    "Control center": "Kontrollcenter"
+  },
+  "Copied": {
+    "Copied": "Kopierat"
+  },
+  "Copy": {
+    "Copy": "Kopiera"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Kopiera (inuti appar, som på Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "Kopiera och klistra in är samma"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "Kopiera och klistra in använder Ctrl, inte ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Kopiera, i en terminal"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Karmosinröda toppar"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) är <b>skalet</b>: panelen, appstartaren, dockan, notiserna, snabbinställningarna, låsskärmen och inställningarna. Välj en del."
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS-inställningar"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS-inställningar → Batteri"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS-inställningar → Tillägg"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS är byggt med Quickshell, en verktygslåda för att göra skrivbord. Du behöver aldrig röra den. Om DMS är huset du bor i, är Quickshell tegelstenarna det är byggt av."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS är allt <em>runt</em> dina fönster"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS är panelen, appstartaren, dockan, snabbinställningarna och inställningarna: allt runt dina fönster."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS hämtar färgerna för panelen, menyer, knappar och många appar från din bakgrundsbild. Byt den med {Super+W} så följer allt med. Välj en."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS tar emot tillägg: små tillägg som bor i panelen eller dyker upp när du behöver dem. Dessa följer med Oni Blue."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, överst"
+  },
+  "Dark": {
+    "Dark": "Mörk"
+  },
+  "Dark mode": {
+    "Dark mode": "Mörkt läge"
+  },
+  "Default": {
+    "Default": "Standard"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "Beror på den bärbara datorn"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "Skrivbord %1, %2 fönster"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "Skrivbord %1, 1 fönster"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "Skrivbord %1, tomt"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "Skrivbord <b>%1</b>, tomt och redo."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "Skrivbord <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Skrivbordsappar"
+  },
+  "Desktops": {
+    "Desktops": "Skrivbord"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "Skrivbord 1 till 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Skrivbordsdemo. Tryck 1 till 0 för att hoppa, Shift och en siffra för att flytta fönstret dit, vänster- och högerpil för föregående och nästa skrivbord, D för ett nytt skrivbord, O för översikten."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Skrivbord: {Super+1} … {Super+0}, eller svep i sidled med tre fingrar"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "Dialogrutor flyter redan."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Dialogrutor och små popup-rutor <b>flyter av sig själva</b>. Klicka på OK för att stänga den."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Diskanvändningsanalys"
+  },
+  "Disks": {
+    "Disks": "Diskar"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Diskar och lagring"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Visningsläge (nästa profil)"
+  },
+  "Dock": {
+    "Dock": "Docka"
+  },
+  "Docs": {
+    "Docs": "Dokument"
+  },
+  "Documents": {
+    "Documents": "Dokument"
+  },
+  "Done": {
+    "Done": "Klar"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "Laddar ned <b>Version %1</b> i bakgrunden. Inget ändras medan du arbetar."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Dra en namnlist till ett annat fönster för att byta sida. Dra glappet mellan fönster för att ändra storlek."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Dra en namnlist för att flytta ett fönster. {Super+Shift+F} får det att flyta."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Dra för att ändra storlek"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Släpptes inte på något fönster, så det gick tillbaka. Släpp det på ett annat fönster för att flytta det dit."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: panelen, dockan, notiserna, snabbinställningarna, låsskärmen och inställningarna. Byggt med Quickshell. Tillägg ger mer, som Oni Blues appstartare."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Varje app har sina menyer i sitt eget fönster"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Varje nytt fönster tar halva utrymmet. Inget gömmer sig."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "På annat håll"
+  },
+  "Emoji": {
+    "Emoji": "Emoji"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emoji och symboler (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Emojipanel"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Tomt skrivbord. Öppna något med {Super+T} eller appstartaren."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter kopierar svaret"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "Ange ditt lösenord för att låsa upp"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Varje app du har, med storlek och data. Ta bort rester, gå tillbaka till en äldre version eller lägg till en annan appkälla."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Varje webbläsare, varje profil"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "Varje dator behöver ett operativsystem: programmet som startar den, visar dina appar och håller allt igång. Telefoner har iOS eller Android. Den här datorn har Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "Varje funktion"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Varje länk frågar var den <em>hör hemma</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Varje länk frågar vilken webbläsare och profil den ska öppnas i."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Varje länk frågar vilken webbläsare och profil den ska öppnas i. {Super+B} öppnar väljaren när som helst."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Varje länk frågar vilken webbläsare och profil den ska öppnas i. Ingen webbläsare än? Hämta en från Bazaar, appbutiken."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Varje länk frågar vilken webbläsare och profil den ska öppnas i: %1. Tryck R där så öppnas den webbplatsen alltid i profilen du väljer."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Alla. Du hittar redan."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Varje kortkommando"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Varje uppdatering kan ångras"
+  },
+  "Everyday": {
+    "Everyday": "Vardag"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Allt runt dina fönster"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Allt fungerar med mus, pekplatta eller pekskärm. Kortkommandon finns när du vill gå snabbare: {Super+/} listar alla."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Allt fungerar med musen. Kortkommandon är extra, aldrig ett prov."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "Allt du använde förut har en plats här, oftast en tangent bort. Appen Presets får tangenterna att fungera som på datorn du känner."
+  },
+  "Explore": {
+    "Explore": "Utforska"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Favoritappar längst ned"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: ett system som <em>inte kan förstöra</em> sig självt"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, avbildsbaserat med rpm-ostree. Flatpaks för appar, toolbox eller brew för resten"
+  },
+  "File Explorer": {
+    "File Explorer": "Utforskaren"
+  },
+  "Files": {
+    "Files": "Filer"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Filtrera kortkommandon"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Filter: skärmbild, skrivbord, lås…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "Första tio minuterna"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Först: var <em>kommer du från?</em>"
+  },
+  "Five things": {
+    "Five things": "Fem saker"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak och Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Vänd en delning från bredvid varandra till över och under"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Vänd och fäst"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "Vända kräver två fönster bredvid varandra eller staplade. Öppna ett till."
+  },
+  "Flip split": {
+    "Flip split": "Vänd delning"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "Vänd den delningen med {Super+J}"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "Vänd delningens riktning"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Vänt: <b>bredvid varandra</b> blev <b>över och under</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Vänt: <b>över och under</b> blev <b>bredvid varandra</b>."
+  },
+  "Float": {
+    "Float": "Flytande"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Låt fönstret flyta (tryck igen för sida vid sida)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "Mappar öppnas i %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "För appar som kommer som AppImage. Den lägger till dem i appstartaren och håller dem uppdaterade."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "För den nyfikne: det är en QtQuick (QML)-verktygslåda för skal, och DMS är ett komplett skal skrivet för den."
+  },
+  "Forget everything": {
+    "Forget everything": "Glöm allt"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Glömt. Varje länk frågar igen."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Formatera en enhet, kontrollera dess hälsa"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Formatera en enhet, kontrollera dess hälsa eller skapa en diskavbild."
+  },
+  "From Windows": {
+    "From Windows": "Från Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "Från en Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "Från ett annat Linux"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "Från och med nu visar varje kortkommando den så, som {Super+T} för en terminal."
+  },
+  "From the launcher": {
+    "From the launcher": "Från appstartaren"
+  },
+  "Full screen": {
+    "Full screen": "Helskärm"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Helskärm (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Helskärm"
+  },
+  "Gestures": {
+    "Gestures": "Gester"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "Hämta en app du gillar från **Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Hämta och hantera appar"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Hämta appar från Bazaar"
+  },
+  "Getting apps": {
+    "Getting apps": "Hämta appar"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Glödande grotta"
+  },
+  "Go back one version": {
+    "Go back one version": "Gå tillbaka en version"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Gå igenom det igen nu"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Gå till skrivbord %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Gå till skrivbord 1 till 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Gå till skrivbord 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Gå till nästa skrivbord"
+  },
+  "Groups": {
+    "Groups": "Grupper"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "Har du träffat <em>dessa</em> förut?"
+  },
+  "Heard of it": {
+    "Heard of it": "Hört talas om det"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge med flera, hittas av sig själva. Varje profil får ett kort med namn, färg och foto."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "Så här känner du för varje del. Klicka på en för att gå tillbaka till den. Öppna guiden igen när som helst: <b>Välkommen till Oni Blue</b> i appstartaren."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "Här är planen för måndag:"
+  },
+  "Hide": {
+    "Hide": "Dölj"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Håll ned Shift när datorn startar och välj föregående version. Om den inte kan starta går den tillbaka av sig själv. Dina filer finns kvar."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Håll ned Super och dra för att flytta ett fönster. Svep med tre fingrar. Och hela listan, om du gillar listor."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew eller en toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. Eller en toolbox-container: `toolbox create`, sedan `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Läxan är ute:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Hur vill du se rundturen?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>ordnar</em> dina fönster"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland är <b>fönsterhanteraren</b>: den ritar varje fönster, bestämmer var det hamnar och animerar det. Den stora skillnaden du märker: fönster hamnar inte i högar."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland placerar dina fönster: de delar skärmen i stället för att läggas i högar."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland använder sin Lua-konfiguration"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, i botten"
+  },
+  "I know it": {
+    "I know it": "Jag kan det"
+  },
+  "I use both": {
+    "I use both": "Jag använder båda"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Jag vet inte vad som är fel"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Jag sitter fortfarande fast"
+  },
+  "If you added it": {
+    "If you added it": "Om du lade till den"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "Om du minns <em>fem</em> saker"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Bildvisare"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "Bilder öppnas i %1."
+  },
+  "In a window": {
+    "In a window": "I ett fönster"
+  },
+  "In the terminal": {
+    "In the terminal": "I terminalen"
+  },
+  "Internet": {
+    "Internet": "Internet"
+  },
+  "It changes at once": {
+    "It changes at once": "Det ändras direkt"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Det kontrollerar uppdateringar, diskar, utrymme och tjänster. För att frigöra utrymme säkert:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Den kunde inte starta ordentligt, så <b>datorn gick tillbaka till Version %1 av sig själv</b>. Dina filer rördes aldrig."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Det gör jobbet Windows gjorde: det startar datorn, visar dina appar och håller allt igång. Det är gratis, det övervakar inte vad du gör, och det består av öppna delar som vem som helst kan granska."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Det gör jobbet macOS gjorde: det startar datorn, visar dina appar och håller allt igång. Det är gratis, det övervakar inte vad du gör, och det består av öppna delar som vem som helst kan granska."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "Den laddas ned i bakgrunden, över natten. Inget ändras medan du arbetar."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Den ritar själva fönstren och flyttar runt dem. Du träffade den nyss."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Den ritar dina fönster, lägger dem sida vid sida när du öppnar dem och animerar dem. Den sköter också dina skrivbord: upp till tio, en tangent bort."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "Den installerar och uppdaterar AppImages."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "Den installeras nästa gång du startar om."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Det presenterar sig som Oni Blue, byggt på Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Det delas när du öppnar"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "Det börjar på <b>Det här fönstret</b>, det du använde senast. <b>Klicka på ett fönster</b> väljer ett annat."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Det börjar på Det här fönstret: %1, det du använde senast. Välj Auto, Visa eller Dölj."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "Den öppnas alltid där nu."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Det fungerar så fort du sparar. Ingen utloggning behövs."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Det fungerar där den bärbara datorns firmware har en laddningströskel. Där den saknas säger DMS att det inte stöds på den här hårdvaran."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Det är ett Linux-system, färdigställt åt dig: Fedora Silverblue under, Hyprland och DMS ovanpå, med appar, drivrutiner och uppdateringar som redan fungerar ihop."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Det är redan så långt till vänster det går."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Det är redan så långt till höger det går."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Den är ledig. Ge den ett jobb i DMS-inställningar → Kortkommandon."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Det består av delar: Hyprland för fönster, DMS runt dem, Fedora Silverblue under."
+  },
+  "It's:": {
+    "It's:": "Det är:"
+  },
+  "Jump": {
+    "Jump": "Hoppa"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Hoppa till en del, eller skriv vad du letar efter."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "Hoppa till skrivbord 2 med {Super+2}, och tillbaka med {Super+1}"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Bara rundturen, inget annat på skärmen. Bäst för en första titt."
+  },
+  "Keep going.": {
+    "Keep going.": "Fortsätt."
+  },
+  "Keep my progress": {
+    "Keep my progress": "Behåll mina framsteg"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Behåll skrivbordet runt den, för att prova saker under tiden."
+  },
+  "Keyboard": {
+    "Keyboard": "Tangentbord"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Kortkommandon"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Tangentbord. Klicka på tangenter, eller markera det och tryck på riktiga tangenter."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Tangenter, pekplatta och rullning som Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Tangenter, pekplatta och rullning som en Mac"
+  },
+  "Language": {
+    "Language": "Språk"
+  },
+  "Language: %1": {
+    "Language: %1": "Språk: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A visar översikten, Launch B appstartaren"
+  },
+  "Launcher": {
+    "Launcher": "Appstartare"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Inställningar för appstartaren"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Lämna helskärm"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Lämna helskärm (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Låt en app ändra en systemfil"
+  },
+  "Let's begin": {
+    "Let's begin": "Nu börjar vi"
+  },
+  "Light": {
+    "Light": "Ljus"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Ljust och mörkt, var och en med egna bakgrundsbilder"
+  },
+  "Light mode": {
+    "Light mode": "Ljust läge"
+  },
+  "Light or dark": {
+    "Light or dark": "Ljust eller mörkt"
+  },
+  "Like…": {
+    "Like…": "Som…"
+  },
+  "Lock": {
+    "Lock": "Lås"
+  },
+  "Lock screen": {
+    "Lock screen": "Låsskärm"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Lås skärmen"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Lås, logga ut eller ström"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Slå upp det du sträcker dig efter."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Letar du efter något?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "Mycket finns redan här: Filer, en PDF-visare, en lösenordshanterare med mera."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "Gjort av <em>fyra</em> delar"
+  },
+  "Make a window float": {
+    "Make a window float": "Låt ett fönster flyta"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Gör ett fönster helskärm"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "Få det att fungera som datorn du <em>känner</em>"
+  },
+  "Make it yours": {
+    "Make it yours": "Gör det till ditt"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "Få kortkommandon, pekplattegester och rullning att fungera som Windows, Mac eller GNOME. Välj var och en för sig."
+  },
+  "Maximize": {
+    "Maximize": "Maximera"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Maximera ett fönster"
+  },
+  "Media": {
+    "Media": "Media"
+  },
+  "Meet %1": {
+    "Meet %1": "Möt %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "Möt DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Möt Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Möt Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "Möt din <em>Super-tangent</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Läge"
+  },
+  "More": {
+    "More": "Mer"
+  },
+  "More help": {
+    "More help": "Mer hjälp"
+  },
+  "More than apps": {
+    "More than apps": "Mer än appar"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "De flesta Windows-tangenter fungerar här också. Sök efter det du sträcker dig efter."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "De flesta populära appar har en Linux-version i Bazaar. Många andra fungerar som webbappar. Steam kör de flesta Windows-spel av sig självt."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "De flesta kortkommandon börjar med en tangent som heter <b>Super</b>. På ditt tangentbord är det <b>⌘ Command</b>, bredvid mellanslagstangenten."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "De flesta kortkommandon börjar med en tangent som heter <b>Super</b>. På ditt tangentbord är det <b>Windows-tangenten</b> på en PC, <b>⌘ Command</b> på en Mac."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "De flesta kortkommandon börjar med en tangent som heter <b>Super</b>. På ditt tangentbord är det den med <b>Windows-logon</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "De flesta kortkommandon börjar med en tangent som heter <b>Super</b>. Vilken är det på ditt tangentbord?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Mushjul"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Mus, pekplatta och <em>varje</em> kortkommando"
+  },
+  "Move": {
+    "Move": "Flytta"
+  },
+  "Move a window": {
+    "Move a window": "Flytta ett fönster"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Flytta sökningen åt vänster"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Flytta sökningen åt höger"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Flytta fönstret till skrivbord %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Flytta fönstret till skrivbord 1 till 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Flytta åt vänster"
+  },
+  "Move to the right": {
+    "Move to the right": "Flytta åt höger"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Flytta fönstret till vänster skärm"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Flytta fönstret till höger skärm"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Flyttat: det tog <b>nedre</b> sidan av %1. Släpp det nära en annan kant för att välja en annan sida."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Flyttat: det tog <b>vänstra</b> sidan av %1. Släpp det nära en annan kant för att välja en annan sida."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Flyttat: det tog <b>högra</b> sidan av %1. Släpp det nära en annan kant för att välja en annan sida."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Flyttat: det tog <b>övre</b> sidan av %1. Släpp det nära en annan kant för att välja en annan sida."
+  },
+  "Mum": {
+    "Mum": "Mamma"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "Musik spelas i %1."
+  },
+  "Natural": {
+    "Natural": "Naturlig"
+  },
+  "New desktop": {
+    "New desktop": "Nytt skrivbord"
+  },
+  "New tab": {
+    "New tab": "Ny flik"
+  },
+  "New to all of it": {
+    "New to all of it": "Ny för allt"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Ny för allt. Klicka för att ändra"
+  },
+  "New to me": {
+    "New to me": "Nytt för mig"
+  },
+  "New window": {
+    "New window": "Nytt fönster"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Nya fönster hamnar överst. Du får leta efter det du vill ha."
+  },
+  "Next": {
+    "Next": "Nästa"
+  },
+  "Next chip": {
+    "Next chip": "Nästa chipp"
+  },
+  "Next desktop": {
+    "Next desktop": "Nästa skrivbord"
+  },
+  "Next one now": {
+    "Next one now": "Nästa nu"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Nästa eller föregående skrivbord"
+  },
+  "Next to the weather": {
+    "Next to the weather": "Bredvid vädret"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Nästa bakgrundsbild (slumpvis)"
+  },
+  "Next window": {
+    "Next window": "Nästa fönster"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Nästa<small id=\"vnext\">inget än</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Snyggt gjort. Resten kommer med användningen."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "Ingen `sudo dnf install` på systemet"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "Inga fler skrivbord används åt det hållet."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Du behöver inte öppna appen igen. <b>Ångra</b> sätter tillbaka det."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Det finns inga fel svar, och du behöver aldrig ställa in detta. Säg <b>Jag kan det</b> så får det kapitlet en bock och hoppas över. Listen överst tar dig fortfarande dit."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Inte besvarat än"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Inte kontrollerat än"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Kommer inte ihåg."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Inte sparat än. Inget ändras förrän du trycker Spara."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Inte den här: försök igen, eller <b>Visa mig</b>."
+  },
+  "Not yet": {
+    "Not yet": "Inte än"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Inte än, jag kommer tillbaka"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Anteckningar och vanliga textfiler"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Anteckningar och vanliga textfiler."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Inget hittades. Prova ett annat ord."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Inget hittades. Prova andra ord: “wifi”, “installera”, “skärmbild”."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "Inget här som standard"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Inget delas om du inte själv valt det. För att se vad du valde, och hur du ändrar varje val, kör:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Inget matchar."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Inget matchar. Prova “inställningar”, “filer” eller “skärmbild”. Eller tryck {Super+/} på ditt skrivbord för alla kortkommandon."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "Inget på den här mixen än"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Inget att stänga. Öppna något först."
+  },
+  "Notification Center": {
+    "Notification Center": "Notiscenter"
+  },
+  "Notifications": {
+    "Notifications": "Notiser"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Nu<small id=\"vnow\">Version 2</small>"
+  },
+  "Off": {
+    "Off": "Av"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Av: stapeln visar den verkliga nivån."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Kontors-, foto-, video-, design- och 3D-appar att välja bland: WordCraft, PhotoCraft, FilmCraft, CADCraft med flera. Lägg till eller ta bort: `ujust artcraft on` eller `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "På <b>Auto</b> lägger Oni Blue bara till en smal list på fönster som inte ritar en egen. När den gissar fel, ställ in appen själv:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "På Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "På Oni Blue: fönster delar skärmen"
+  },
+  "On Windows": {
+    "On Windows": "På Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "På Windows: fönster hamnar i högar"
+  },
+  "On a Mac": {
+    "On a Mac": "På en Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "På ett Mac-tangentbord är ⌘ din Super-tangent. Sök efter det du sträcker dig efter."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "På en Mac: fönster hamnar i högar"
+  },
+  "On a phone": {
+    "On a phone": "På en telefon"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "På en pekplatta sveper du i sidled med tre fingrar. Med en mus håller du ned {Super} och vrider på mushjulet."
+  },
+  "On battery.": {
+    "On battery.": "På batteri."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "På batteri. Snart slut: koppla in laddaren."
+  },
+  "On for all": {
+    "On for all": "På för alla"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Ensam skriver en tangent bara. Håll ned Super, Ctrl eller Alt först."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "På de flesta datorer: fönster hamnar i högar"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "På de flesta skrivbordsmiljöer: fönster hamnar i högar"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "På ditt skrivbord fungerar det direkt. {Super+/} visar dina kortkommandon som de är nu."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "På ditt skrivbord öppnar <kbd>S</kbd> (eller kugghjulet) väljarens inställningar: när länkar frågar, en standardprofil, webbappar med mera."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "På ditt skrivbord kopierar Enter svaret."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "På ditt skrivbord öppnar Enter <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "På: ett batteri som hålls vid gränsen visas som 100%."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "En ruta för att <em>hitta</em> allt"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "En och en i DMS-inställningar → Tillägg → Gester, eller en hel stil i appen **Presets**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "En inställningsapp för allt"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Ett fönster fyller skärmen."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Ett fönster fyller skärmen. Öppna ett andra och dra sedan ett i namnlisten."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (Version 2, föregående)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (Version 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue kommer med dessa, redo även offline. De som är märkta <span class=\"src fh\">Flathub</span> uppdateras av sig själva när du är online. Ta bort en så förblir den borttagen."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue är operativsystemet: det driver din dator, som Windows gjorde."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue är operativsystemet: det driver din dator, som iOS eller Android gör på en telefon."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue är operativsystemet: det driver din dator, som macOS gjorde."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue är operativsystemet: det driver din dator, som din förra distro gjorde."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue är det som <em>driver</em> din dator"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Oni Blues egen"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Oni Blues egna kortkommandon: Windows-kommandona, plus några extra. Super+/ visar alla."
+  },
+  "Open %1": {
+    "Open %1": "Öppna %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "Öppna **Presets** från appstartaren och välj stilen du känner: Windows, Mac eller GNOME"
+  },
+  "Open Files": {
+    "Open Files": "Öppna Filer"
+  },
+  "Open Settings": {
+    "Open Settings": "Öppna Inställningar"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Öppna Namnlister"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Öppna en dialogruta"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Öppna ett nytt, tomt skrivbord"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Öppna en profil, utan länk"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Öppna en terminal"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "Öppna en terminal med {Super+T} och kör:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "Öppna en terminal med {Super+T}, sedan en andra för att se delningen"
+  },
+  "Open an app": {
+    "Open an app": "Öppna en app"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Öppna ett ärende och berätta vad du ser. Ta med vad du har provat."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Öppna appar från appstartaren (logon längst ned), dra fönster i namnlisten, använd knapparna. Tangenter är valfria."
+  },
+  "Open it": {
+    "Open it": "Öppna den"
+  },
+  "Open link": {
+    "Open link": "Öppna länk"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Öppna eller stäng översikten över skrivbord och fönster"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Öppna snabbinställningar"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Öppna snabbinställningar med {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Öppna urklippshistoriken"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Öppna appstartaren"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "Öppna appstartaren (tryck och släpp)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Öppna appstartaren, som Start-menyn"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Öppna strömmenyn"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Öppna aktivitetshanteraren"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "Öppnade %1 i <b>%2</b>, i ett privat fönster."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "Öppnade %1 i <b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "Öppnade ett nytt fönster i <b>%1</b>, som privat fönster."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "Öppnade ett nytt fönster i <b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Öppnat från appstartaren."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "Öppnat med {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "Öppnar %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Öppnar och skapar arkiv: zip, 7z, tar, och öppnar även rar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Öppnar foton och bilder."
+  },
+  "Optional": {
+    "Optional": "Valfritt"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Valfritt, med Waydroid. Installeraren frågar: inte nu, Android utan Google (Aurora Store och F-Droid), eller Google Play. Ändra det senare i appen **Android-appar**: den installerar, kontrollerar och reparerar Android. Öppna en .apk-fil för att installera den."
+  },
+  "Other open windows": {
+    "Other open windows": "Andra öppna fönster"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "Ur helskärm."
+  },
+  "Overview": {
+    "Overview": "Översikt"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Översikt över skrivbord och fönster"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Översikt över fönster och skrivbord"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "PDF-visare"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF-filer öppnas i %1. Välj en annan i DMS-inställningar → Standardappar → PDF-läsare."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "Delar av DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Klistra in (inuti appar, som på Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Klistra in, i en terminal"
+  },
+  "Path": {
+    "Path": "Sökväg"
+  },
+  "Perfect": {
+    "Perfect": "Perfekt"
+  },
+  "Personal": {
+    "Personal": "Privat"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Anpassa → Bakgrund"
+  },
+  "Pick %1": {
+    "Pick %1": "Välj %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Välj Auto, Visa eller Dölj"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "Välj en webbläsare i DMS-inställningar → Standardappar, så frågar länkar fortfarande, med den webbläsaren först. Dess inställningar (kugghjulet, eller <kbd>S</kbd>) kan skicka länkar direkt dit, eller <b>Fråga aldrig</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Välj en färg från skärmen"
+  },
+  "Pick a part": {
+    "Pick a part": "Välj en del"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Välj en del"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Välj en stil ovan."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Välj en bakgrundsbild"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "Välj en bakgrundsbild med {Super+W}"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "Välj valfri färg på skärmen med {Super+Shift+C}, som PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "Välj en"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "Fortsätt vid “%1”"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Fortsätt där jag slutade"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Välj vad som hände"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Välj vad som händer. Varje val har ett nästa steg."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "Valde %1. Välj nu Auto, Visa eller Dölj för den."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Bilder/Skärmbilder"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Nyp ihop eller dra isär"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Nyp ihop med tummen och tre fingrar"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Fästa appar i aktivitetsfältet"
+  },
+  "Places your windows": {
+    "Places your windows": "Placerar dina fönster"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Spelar video och musik"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Spelar video och musik. Den öppnar nästan alla format."
+  },
+  "Plug in": {
+    "Plug in": "Koppla in"
+  },
+  "Plug it in": {
+    "Plug it in": "Koppla in laddaren"
+  },
+  "Plugins": {
+    "Plugins": "Tillägg"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "Tillägg ger de <em>små</em> sakerna"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "Tillägg<br><small>Appstartaren, Presets, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Peka på ett lager"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Peka på en del"
+  },
+  "Power menu": {
+    "Power menu": "Strömmeny"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "Tryck <kbd>R</kbd> så öppnas den webbplatsen alltid i den profilen. <kbd>Shift</kbd> med en siffra öppnar ett privat fönster. <kbd>C</kbd> kopierar länken."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Tryck <kbd>Shift</kbd>+<kbd>T</kbd> med skrivbordet markerat, eller använd knapparna. På ditt skrivbord är det {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Tryck Super+Q igen för att avsluta"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Tryck på ett kortkommando som öppnar en app så säger en glödande kapsel vad som öppnas, och tonar bort när fönstret visas. En långsam app känns aldrig som en missad tangent."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "Tryck och släpp {Super}, eller klicka på Oni Blue-logon längst till vänster i dockan"
+  },
+  "Press it": {
+    "Press it": "Tryck på den"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "Tryck {Super+.}, sök på namn, så skriver Enter in den och kopierar den."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "Tryck {Super+/} och skumma kortkommandona"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Tryck {Super+/} när som helst för hela listan. Den läser din nuvarande inställning, så den visar även kortkommandon du ändrat. Ändra dem i <b>DMS-inställningar → Kortkommandon</b>."
+  },
+  "Previous": {
+    "Previous": "Föregående"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Föregående skrivbord"
+  },
+  "Previous window": {
+    "Previous window": "Föregående fönster"
+  },
+  "Private": {
+    "Private": "Privat"
+  },
+  "Procession": {
+    "Procession": "Procession"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "Visa på en andra skärm"
+  },
+  "Protection": {
+    "Protection": "Skydd"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Nedrullningsbara snabbinställningar"
+  },
+  "Put it back together": {
+    "Put it back together": "Sätt ihop det igen"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "Fråga %1 av %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Snabbinställningar / Åtgärdscenter"
+  },
+  "Quick settings": {
+    "Quick settings": "Snabbinställningar"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, i mitten"
+  },
+  "Quit?": {
+    "Quit?": "Avsluta?"
+  },
+  "Quiz me": {
+    "Quiz me": "Förhör mig"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Skrivskyddat, varje gång. Dina egna filer finns i din hemmapp, som du kan ändra fritt."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "Läser PDF-filer: sök, zooma, skriv ut och fyll i formulär."
+  },
+  "Ready": {
+    "Ready": "Klar"
+  },
+  "Remember this site": {
+    "Remember this site": "Kom ihåg den här webbplatsen"
+  },
+  "Report a problem": {
+    "Report a problem": "Rapportera ett problem"
+  },
+  "Resize": {
+    "Resize": "Ändra storlek"
+  },
+  "Resize a window": {
+    "Resize a window": "Ändra storlek på ett fönster"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Storlek ändrad. På ditt skrivbord drar du valfri kant mellan fönster på samma sätt."
+  },
+  "Restart": {
+    "Restart": "Starta om"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Starta om och välj den äldre posten i startmenyn (håll ned Shift medan datorn startar för att se den)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Starta om och välj föregående version i startmenyn (håll ned Shift medan datorn startar för att se den). Dina filer rörs aldrig."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Starta om och håll ned Shift: startmenyn visar båda versionerna. Välj den föregående."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Startar om till Version %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "Startar om…"
+  },
+  "Restore": {
+    "Restore": "Återställ"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "Återställt till sin ruta."
+  },
+  "Results": {
+    "Results": "Resultat"
+  },
+  "Right-click": {
+    "Right-click": "Högerklick"
+  },
+  "Right:": {
+    "Right:": "Höger:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "Återställning gäller bara systemet. Använd en app för säkerhetskopiering för dina filer"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Kör ett kommando (appstartare)"
+  },
+  "Run a health check": {
+    "Run a health check": "Kör en hälsokontroll"
+  },
+  "Run dialog": {
+    "Run dialog": "Kör-dialog"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Sakura-tebåt"
+  },
+  "Save": {
+    "Save": "Spara"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Spara (inuti appar)"
+  },
+  "Save changes?": {
+    "Save changes?": "Spara ändringar?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Sparat. Det fungerar nu."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "Säger vad som öppnas när du trycker på ett kortkommando. Oni Blues egen."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Skala batterinivån till laddningsgränsen"
+  },
+  "School": {
+    "School": "Skola"
+  },
+  "Score": {
+    "Score": "Poäng"
+  },
+  "Screenshot": {
+    "Screenshot": "Skärmbild"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Skärmbild (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Skärmbild av ett fönster"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Skärmbild av ett område"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Skärmbild av hela skärmen"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Skärmbild sparad"
+  },
+  "Screenshots": {
+    "Screenshots": "Skärmbilder"
+  },
+  "Scrolling": {
+    "Scrolling": "Rullning"
+  },
+  "Search": {
+    "Search": "Sök"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Sök (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Sök appar, filer och inställningar"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Sök emoji efter namn"
+  },
+  "Search the guide": {
+    "Search the guide": "Sök i guiden"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Sök i guiden (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Sök i guiden: kortkommandon, appar, uppdateringar, bakgrundsbilder…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Sök: inställningar, skärmbild, butik…"
+  },
+  "Search…": {
+    "Search…": "Sök…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Se och ändra vad varje app får använda: dina filer, kamera, mikrofon, internet."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Se varje integritetsval"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Se alla fönster och skrivbord på en gång"
+  },
+  "See everything": {
+    "See everything": "Se allt"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "Se allt på en gång med {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "Se hur det fungerar"
+  },
+  "See more": {
+    "See more": "Se mer"
+  },
+  "See title bars": {
+    "See title bars": "Se namnlister"
+  },
+  "See-through": {
+    "See-through": "Genomskinlig"
+  },
+  "Select and copy": {
+    "Select and copy": "Markera och kopiera"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Ställ in Android-appar: Aurora Store, Google Play, eller båda. Kontrollera och reparera."
+  },
+  "Set up with %1": {
+    "Set up with %1": "Inställt med %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Ställ in, kontrollera och reparera Android"
+  },
+  "Settings": {
+    "Settings": "Inställningar"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Inställningar: <b>DMS-inställningar → Tillägg → Wisp</b>. Bara appar eller varje kortkommando, överst, mitten eller nederst, storlek, tangenterna och hur länge den ska vänta."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "Kortkommandon är valfria"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "Kortkommandon du ställt in själv behålls. <b>Tillbaka till Oni Blues standard</b> ångrar bara det Presets ändrade."
+  },
+  "Show": {
+    "Show": "Visa"
+  },
+  "Show desktop": {
+    "Show desktop": "Visa skrivbordet"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Visa alla kortkommandon"
+  },
+  "Show me": {
+    "Show me": "Visa mig"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Visa eller dölj namnlisten på ett fönster, och välj dess knappar"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Visa eller dölj namnlisten på ett fönster, och välj dess knappar. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Visa skrivbordet"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Visa skrivbordet (igen: tillbaka)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Visa skrivbordet (tryck igen för att gå tillbaka)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Visa dina notiser"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Visar reservkraft (UPS) i panelen. Dold tills en är inställd."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Sex fönster räcker gott för en så liten skärm. Stäng ett med {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "Hoppa över"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Hoppa till %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Hoppar över resten av %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Små tillägg för DMS. Oni Blue har med flera, som sin appstartare, Presets, Namnlister, Wisp och färgverktyget. Slå på och av dem i DMS-inställningar → Tillägg."
+  },
+  "Snap": {
+    "Snap": "Fäst"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Fäst ett fönster till vänster"
+  },
+  "Snap left": {
+    "Snap left": "Fäst vänster"
+  },
+  "Snap right": {
+    "Snap right": "Fäst höger"
+  },
+  "Snap window left": {
+    "Snap window left": "Fäst fönster till vänster"
+  },
+  "Snap window right": {
+    "Snap window right": "Fäst fönster till höger"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Fäst till vänster: det bytte plats med sin granne."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Fäst till höger: det bytte plats med sin granne."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Fästning fungerar på fönster sida vid sida. Klicka på ett först."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Skärmklippverktyget"
+  },
+  "Solid": {
+    "Solid": "Heltäckande"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Heltäckande eller genomskinlig"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Heltäckande fönster, eller genomskinliga med din DMS-fönsteropacitet, via en knapp i panelen."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Något gick sönder efter en uppdatering"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Något fel? Gå tillbaka"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Specialtangenter"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Snabbare här: en ny var 5:e sekund."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Snurra kometerna"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Delad skärm på en surfplatta, gjort åt dig"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight och Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "Börja från allra första början"
+  },
+  "Start here": {
+    "Start here": "Börja här"
+  },
+  "Start menu": {
+    "Start menu": "Start-meny"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Start-meny, aktivitetsfält, Utforskaren"
+  },
+  "Start over": {
+    "Start over": "Börja om"
+  },
+  "Start the tour over": {
+    "Start the tour over": "Börja om rundturen"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "Börja om rundturen?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Börja använda Oni Blue"
+  },
+  "Start with Super": {
+    "Start with Super": "Börja med Super"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Förblir öppen medan du tittar. Välj en annan, eller stäng med %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Fortfarande blockerat. Uppdateringar kan inte heller skada dem: varje uppdatering är en helt ny kopia."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Fortfarande på <b>Version %1</b>. Inget ändrades."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Fastnat? {Super+T} öppnar en terminal: `ujust check-health` kontrollerar allt."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Uträkningar och enhetsomvandling"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Uträkningar, plus ett vetenskapligt läge och enhetsomvandling."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + dra"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + högerdra"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + mushjul"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Tryck på den"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Svep eller rulla"
+  },
+  "Swiped.": {
+    "Swiped.": "Svept."
+  },
+  "Switch apps": {
+    "Switch apps": "Byt app"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Växla mellan mörkt och ljust"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Växla mellan frostat och heltäckande"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Byt skrivbord"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Byt skrivbord på en pekplatta"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Byt till en annan bakgrundsbild"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Byt till nästa fönster"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "Växlar DMS mellan ljust och mörkt läge, via en knapp i panelen."
+  },
+  "System": {
+    "System": "System"
+  },
+  "System Restore": {
+    "System Restore": "Systemåterställning"
+  },
+  "System Settings": {
+    "System Settings": "Systeminställningar"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Meddelandefält (klocka, Wi-Fi, volym)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Ta en skärmbild av ett område"
+  },
+  "Take it apart": {
+    "Take it apart": "Ta isär det"
+  },
+  "Take your time.": {
+    "Take your time.": "Ta den tid du behöver."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Tar foton och videor"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Tar foton och videor med din webbkamera."
+  },
+  "Tap it": {
+    "Tap it": "Tryck på den"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "Tryck på den ensam för appstartaren. Håll ned den med en annan tangent för ett kortkommando."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "Tryck på {Super} och öppna en app från appstartaren"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "Tryck på {Super} och skriv. Appstartaren hittar appar, filer, inställningar med mera"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "Tryck på {Super} eller klicka på logon i dockan för appstartaren. {Super+I} för inställningar."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Tryck på {Super} eller {Super+Space}. Skriv för att hitta appar, webbappar, filer och inställningar. Skriv = för att räkna. {Super+R} kör ett kommando, {Super+.} hittar en emoji."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Tryck på {Super}, tryck {Super+Space} eller klicka på logon i dockan. Skriv för att hitta appar, webbappar, filer och inställningar."
+  },
+  "Task Manager": {
+    "Task Manager": "Aktivitetshanteraren"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Aktivitetsvy / virtuella skrivbord"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Aktivitetshanterare (systemövervakning)"
+  },
+  "Taskbar": {
+    "Taskbar": "Aktivitetsfält"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Aktivitetsfält och meddelandefält"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "Tio skrivbord, <em>en tangent</em> bort"
+  },
+  "Terminal": {
+    "Terminal": "Terminal"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Terminal (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "Terminaler frågar först, så du aldrig förlorar arbete av misstag. Tryck {Super+Q} igen för att avsluta."
+  },
+  "Text Editor": {
+    "Text Editor": "Textredigerare"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "Textfiler öppnas i %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "Den gör inget som standard."
+  },
+  "That one: %1.": {
+    "That one: %1.": "Den: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "Det fönstret är redan på skrivbord %1."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "Det är ett tryck. Ensam öppnar den appstartaren. Håll ned den och tryck en annan tangent för ett kortkommando: {Super+T} öppnar en terminal."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "Appen **Presets** har GNOME-tangenter: tryck på Super för översikten, Super+A för appar, Super+V för notiser. Ändra dem i DMS-inställningar → Kortkommandon."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "Appen **Presets**: välj Mac. Den kan också få ⌘C och ⌘V att fungera i appar, och lägga ⌘ bredvid mellanslagstangenten"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "Appen **Presets**: välj Windows. Win+S sök, Win+; emoji och appbyte med tre fingrar följer med"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "Appen <b>Presets</b> ställer in kortkommandon, pekplattegester och rullning som dina händer förväntar sig: som Windows, en Mac eller GNOME. Välj var och en för sig. Inget ändras förrän du trycker <b>Spara</b>."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "Kalkylatortangenten öppnar appstartarens kalkylator"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Copilot-tangenten öppnar appstartaren"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "Bildskärmstangenten byter visningsläge"
+  },
+  "The Dock": {
+    "The Dock": "Dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "Utforskaren- eller Den här datorn-tangenten öppnar Filer"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "Linux-systemet under: drivrutinerna och kärnprogrammen. Det uppdateras i ett stycke och behåller versionen innan."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "Oni Blue-logon i dockan öppnar alla dina appar. Eller tryck på {Super}, din Super-tangent."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "Söktangenten öppnar appstartaren"
+  },
+  "The Settings app": {
+    "The Settings app": "Appen Inställningar"
+  },
+  "The Super key": {
+    "The Super key": "Super-tangenten"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "Super-tangenten på ditt tangentbord"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "Verktygstangenten öppnar Inställningar"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "Appbutiken. Appar kommer från Flathub och uppdateras dagligen av sig själva."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "Appbutiken. Sök efter en app, installera den, så uppdateras den av sig själv."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "Panelen överst: skrivbord till vänster, klockan i mitten, Wi-Fi, ljud och resten till höger."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "Panelen överst på skärmen"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "Panelen, appstartaren och inställningarna runt dina fönster"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Basen är en skrivskyddad avbild. Hämta appar från Flathub. Lägg CLI-verktyg i Homebrew (`brew`) eller en toolbox- eller distrobox-container. Att lägga RPM:er i lager med `rpm-ostree install` fungerar, men det gör uppdateringar långsammare och är sista utvägen."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "Webbläsarna du valde i installeraren. **Helium** är Oni Blues val: en privat Chromium-webbläsare, och Chrome-tillägg fungerar"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "Chippen som inte får plats väntar under <b>Mer</b>."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "Dockan längst ned på skärmen. Oni Blue-logon längst till vänster i den öppnar appstartaren. Byt app med {Alt+Tab} eller {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "Dockan längst ned. Oni Blue-logon längst till vänster i den öppnar också appstartaren."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "Motorn under huven"
+  },
+  "The essentials": {
+    "The essentials": "Det viktigaste"
+  },
+  "The foundation": {
+    "The foundation": "Grunden"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "Kugghjulet öppnar dess inställningar: vilka chipp som visas, och deras ordning. Webbsökning är av tills du slår på den där. Den talar ditt skrivbords språk."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "Kugghjulet öppnar appstartarens inställningar: vilka chipp som visas, och deras ordning. Att skriva <b>inställningar för appstartaren</b> tar dig också dit."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "Hemskärmen, statusfältet och de nedrullningsbara inställningarna på en telefon"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "Tangenterna för tangentbordsbelysning gör den ljusare eller mörkare"
+  },
+  "The launcher": {
+    "The launcher": "Appstartaren"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "Appstartarens egna inställningar, hittade efter namn."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "Appstartaren. Tryck på {Super} på ditt skrivbord för den riktiga. Välj en app."
+  },
+  "The list of all apps": {
+    "The list of all apps": "Listan över alla appar"
+  },
+  "The menu bar": {
+    "The menu bar": "Menyraden"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "Menyradens appmenyer"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "Menyraden, Dock, Spotlight och Kontrollcenter tillsammans"
+  },
+  "The mouse works too": {
+    "The mouse works too": "Musen fungerar också"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "Den nya kopian av systemet tar över. Den föregående finns kvar på disken."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "Nästa webbplats du öppnar går alltid till profilen du väljer. Klicka på en länk."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Den del av Windows som flyttar och fäster fönster"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Den del av Windows du aldrig ser, med Systemåterställning inbyggt"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "Den del av macOS som flyttar fönster, plus Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "Den del av macOS du aldrig ser, förseglad så att appar inte kan ändra den"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "Delen som ordnar dina fönster"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "Delarna som fungerar annorlunda än i en klassisk distro. Prova några kommandon."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "Väljaren frågar vilken profil. Klicka på ett kort, eller tryck <kbd>1</kbd> till <kbd>3</kbd>. <kbd>C</kbd> kopierar länken i stället."
+  },
+  "The pieces": {
+    "The pieces": "Delarna"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "Receptet jag berättade om:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "Samma sak i detalj: hitta de största filerna och mapparna."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "Samma flik flyttar knapparna till vänster eller höger, och ställer in <b>Alla fönster</b> på en gång."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Samma: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "Sessionen körs under uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "Skalet är fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "Skalet du faktiskt använder: panelen, dockan, notiserna, snabbinställningarna och inställningsappen. Ändra vad som helst i DMS-inställningar."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "Statusfältet på en telefon"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "Remsan överst på ett fönster med dess namn och stängknappen. Ändringar fungerar direkt."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "Systemet under, som uppdateras i ett stycke"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "Systemet uppdaterar sig själv i bakgrunden och byter vid nästa omstart."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "Systemet uppdaterar sig själv över natten och byter när du startar om."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "Aktivitetsfältet, Start-menyn, Åtgärdscenter och låsskärmen tillsammans"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "Terminalen är Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "Terminalen, för inskrivna kommandon."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "De tre kometerna i logon berättar historien: versionen du kör <b>nu</b>, <b>nästa</b> som väntar, och den från <b>förut</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "Toppanelen: klockan i mitten, Wi-Fi och volym till höger"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "Versionen innan sparas alltid. Välj den i startmenyn (håll ned Shift när datorn startar)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "Hjulet går från chipp till chipp."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "Hela operativsystemet: allt nedan, färdigställt för att fungera ihop."
+  },
+  "The whole thing": {
+    "The whole thing": "Helheten"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Dessa kortkommandon ändras. Alla andra förblir som de är."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "De byggs varje natt och kommer i bakgrunden. De tillämpas vid omstart, och den senaste versionen finns kvar i startmenyn. `rpm-ostree status` visar vad du kör."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "De lyser. Klicka på en."
+  },
+  "Think of…": {
+    "Think of…": "Tänk på…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Den här appen har alltid en namnlist."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Den här appen har aldrig en namnlist."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Detta rensar var du kommer från, dina svar, bockarna i listen och din lista för de första tio minuterna."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "Det här skrivbordet har inget fönster att bära med. Välj ett som har det."
+  },
+  "This guide as text": {
+    "This guide as text": "Den här guiden som text"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Den här guiden. Öppna den igen från appstartaren när som helst."
+  },
+  "This window": {
+    "This window": "Det här fönstret"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Tre fingrar åt vänster eller höger"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Tre fingrar i sidled"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Tre fingrar upp eller ned"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Bocka av när det är klart"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Demo av sida vid sida. Tryck T för en terminal, E för Filer, Q för att stänga, J för att vända delningen, F för helskärm, Shift+F för att flyta, piltangenter för att fästa och maximera."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Fönster sida vid sida"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Namnlister"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Demo av namnlister. Tryck Shift+T för att öppna fliken Namnlister, Escape för att stänga den."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Namnlister bara där de <em>behövs</em>"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Namnlister: Auto, Visa eller Dölj för varje app"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "Klicka här eller tryck F11 för att lämna helskärm"
+  },
+  "Touchpad": {
+    "Touchpad": "Pekplatta"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Pekplattegester"
+  },
+  "Traditional": {
+    "Traditional": "Traditionell"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Prova en bärbar dator utan stöd"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Prova: fönster <em>delar</em> skärmen"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Prova dessa på ditt riktiga skrivbord. Bocka av dem under tiden. Guiden kommer ihåg."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Prova: eld, måne, hjärta"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "Slå på <b>Använd ⌘ i appar, som på en Mac</b>, så kopierar och klistrar ⌘C och ⌘V in. På ett PC-tangentbord byter <b>Lägg ⌘ bredvid mellanslag</b> plats på tangenterna."
+  },
+  "Two title bars": {
+    "Two title bars": "Två namnlister"
+  },
+  "Two-finger click": {
+    "Two-finger click": "Klick med två fingrar"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Skriv <b>=</b> för uträkningar och enhetsomvandlingar. {Super+R} kör ett kommando, {Super+.} hittar en emoji."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Skriv <b>presets</b> i appstartaren. Installerarens skärm <b>Din stil</b> ställde in det en gång; ändra det här när som helst."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Skriv = i appstartaren, eller tryck på kalkylatortangenten"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Skriv en emoji"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Skriv i rutan, eller klicka på ett chipp."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "Under allt ligger Fedora Silverblue. Det är <b>avbildsbaserat</b> (kallas också atomärt eller oföränderligt): systemet är ett förseglat stycke som appar inte kan ändra, och varje uppdatering är en helt ny kopia."
+  },
+  "Undo": {
+    "Undo": "Ångra"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Ångra (inuti appar)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Ångrat: %1 är tillbaka som det var."
+  },
+  "Unplug": {
+    "Unplug": "Koppla ur"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Osparade ändringar"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "Upp till 10 skrivbord (arbetsytor): webbläsaren på ett, chatt på ett annat, ett spel på ett tredje. Dra i sidled på skrivbordet, som ett svep med tre fingrar."
+  },
+  "Update ready": {
+    "Update ready": "Uppdatering klar"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Uppdateringar och ångra"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "Uppdateringar är hela avbilder"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "Uppdateringar kommer hela, och versionen innan sparas alltid."
+  },
+  "Updates come at night": {
+    "Updates come at night": "Uppdateringar kommer på natten"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "Van vid GNOME?"
+  },
+  "Utilities": {
+    "Utilities": "Verktyg"
+  },
+  "Version %1": {
+    "Version %1": "Version %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "Version %1 startade inte ordentligt…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "Version %1, laddas ned"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "Version %1, föregående"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "Version %1, klar"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "Videor spelas i %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Gå igenom en <em>uppdatering</em>"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Bakgrundsbild"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Bakgrundsväljare"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Inställningar för bakgrundsbild"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Bakgrundsbilder"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Vill du ha en annan app? Välj den i <b>DMS-inställningar → Standardappar</b>, eller högerklicka på filen → <b>Öppna med</b> → <b>Använd alltid</b>. Ditt val vinner över vårt."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Vill du att det flyter?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "Vi jämför allt med det du redan känner till."
+  },
+  "Weather": {
+    "Weather": "Väder"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "Webbapp · Helium, Privat"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "Webbapp · Helium, Jobb"
+  },
+  "Web apps": {
+    "Web apps": "Webbappar"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "Webbappar och Android-appar"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Webbappar visar sin webbläsare och profil, som “Gmail · Jobb”. När Android-appar är inställda får de ett eget chipp och ett litet märke."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Webbappar du installerar från webbläsaren säger vilken webbläsare och profil de öppnar, som “Gmail · Jobb”."
+  },
+  "Web browser": {
+    "Web browser": "Webbläsare"
+  },
+  "Welcome": {
+    "Welcome": "Välkommen"
+  },
+  "Welcome back.": {
+    "Welcome back.": "Välkommen tillbaka."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Välkommen till Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "Det DMS är byggt med (du behöver aldrig röra det)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Vad Oni Blue är"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Vad vill du <em>installera?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Vad delar den här datorn?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "Och om den inte kan starta?"
+  },
+  "What it is": {
+    "What it is": "Vad det är"
+  },
+  "What opens files": {
+    "What opens files": "Vad som öppnar filer"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "Vad som öppnar dina <em>filer</em>"
+  },
+  "What you know": {
+    "What you know": "Det du känner till"
+  },
+  "What you want": {
+    "What you want": "Det du vill"
+  },
+  "What's happening": {
+    "What's happening": "Vad som händer"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "När något är <em>fel</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "När något är fel"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Vart tog allt <em>vägen?</em>"
+  },
+  "Where it is": {
+    "Where it is": "Var det finns"
+  },
+  "Where it lives": {
+    "Where it lives": "Var den bor"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "Var de flesta appar kommer ifrån"
+  },
+  "Where things are": {
+    "Where things are": "Var saker finns"
+  },
+  "Where you come from": {
+    "Where you come from": "Var du kommer från"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Vilka chipp som visas, och deras ordning"
+  },
+  "Which keys?": {
+    "Which keys?": "Vilka tangenter?"
+  },
+  "Which side": {
+    "Which side": "Vilken sida"
+  },
+  "Window transparency": {
+    "Window transparency": "Fönstertransparens"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows som helhet"
+  },
+  "Windows key": {
+    "Windows key": "Windows-tangent"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Fönster börjar lite genomskinliga. Knappen <b>Fönstertransparens</b> i toppanelen gör dem heltäckande; solen och månen bredvid växlar mellan ljust och mörkt."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: ett litet ljus som säger “på gång”"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "Med ett fönster finns det ingen annanstans att ta vägen. Öppna ett till och dra igen."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "Med starship, zoxide (`cd` hoppar till mappar du ofta använder), eza och bat. `micro` är standardredigeraren. bash finns kvar."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "Med tummen och tre fingrar: alla appar, eller ett tomt skrivbord"
+  },
+  "Work": {
+    "Work": "Jobb"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "Jobb, privat, skola. De flesta av oss har flera webbläsarprofiler, och länkar hamnar i den som var öppen senast. Oni Blue frågar först. Klicka på en länk i chatten."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Skriver en installerare (.iso-fil) till ett USB-minne."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Ja, jag har förstått"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Du kan byta när som helst med knappen %1 överst, eller <kbd>F11</kbd>."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "Du behöver inte namnen för att använda det. De hjälper när du söker hjälp."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Du behöver inte de här namnen för att använda Oni Blue. De hjälper när du söker hjälp, eller när någon säger “det är en Hyprland-grej”. Peka på en del."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "Du har tio skrivbord: {Super+1} till {Super+0}, eller svep med tre fingrar."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "Du kan dnf och en terminal"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Du behöver aldrig dessa: allt fungerar också med musen. Klicka på {Super} så tänds varje tangent som gör något med den. Klicka på en tänd tangent."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "Du är <em>redo</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "Du är på <b>Version %1</b>. Version %2 finns kvar i startmenyn, för säkerhets skull. Dina filer flyttades inte."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "Du är på skrivbord <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Du är på skrivbord <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "Du kör <b>Version %1</b>. Dina filer ligger i den öppna mitten, skilda från systemet. Tryck på steg 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "Du kör <b>Version 2</b>. Dina filer ligger i mitten, skilda från systemet. Tryck på steg 1."
+  },
+  "Your call": {
+    "Your call": "Ditt val"
+  },
+  "Your files": {
+    "Your files": "Dina filer"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "Dina filer och mappar. Enheter och USB-minnen dyker också upp här."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "Dina filer ligger för sig: uppdateringar och återgång rör dem aldrig."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "Dina filer<small>Separat. Rörs aldrig.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "Dina första <em>tio minuter</em>"
+  },
+  "Your map": {
+    "Your map": "Din karta"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "Dina egna tangenter finns kvar"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` säger `ID=oni-blue` och `ID_LIKE=\"fedora\"`, som Bluefin. Installationsskript som stöder Fedora läser `ID_LIKE`. Ett som bara kontrollerar `ID=fedora` kan säga \"unsupported\", så använd dess Fedora-instruktioner eller en toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar med mera), `xz` och `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, inte det gamla `.conf`-formatet. DMS äger filerna i `~/.config/hypr/dms/`: kortkommandon, färger, skärmar och fönsterregler. Redigera dem i DMS-inställningar, inte för hand, annars skriver DMS över dem. Lägg dina egna justeringar i `binds-user.lua` och dina egna filer."
+  },
+  "a web link": {
+    "a web link": "en webblänk"
+  },
+  "blue heart": {
+    "blue heart": "blått hjärta"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, containers"
+  },
+  "comet": {
+    "comet": "komet"
+  },
+  "current": {
+    "current": "aktuell"
+  },
+  "desktops demo": {
+    "desktops demo": "skrivbordsdemo"
+  },
+  "everyday things": {
+    "everyday things": "vardagssaker"
+  },
+  "fire": {
+    "fire": "eld"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · en demoterminal som förklarar, aldrig kör"
+  },
+  "getting apps": {
+    "getting apps": "hämta appar"
+  },
+  "heart": {
+    "heart": "hjärta"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock eller swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS eller Android på en telefon"
+  },
+  "launcher settings": {
+    "launcher settings": "inställningar för appstartaren"
+  },
+  "limit": {
+    "limit": "gräns"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS som helhet"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako eller swaync"
+  },
+  "moon": {
+    "moon": "måne"
+  },
+  "nothing waiting": {
+    "nothing waiting": "inget väntar"
+  },
+  "nothing yet": {
+    "nothing yet": "inget än"
+  },
+  "overnight": {
+    "overnight": "över natten"
+  },
+  "private": {
+    "private": "privat"
+  },
+  "rocket": {
+    "rocket": "raket"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi eller fuzzel"
+  },
+  "slide": {
+    "slide": "bild"
+  },
+  "sparkles": {
+    "sparkles": "gnistor"
+  },
+  "star": {
+    "star": "stjärna"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww eller hyprpaper, med matugen-färger"
+  },
+  "the Windows key": {
+    "the Windows key": "Windows-tangenten"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "Windows-tangenten eller ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "⌘ Command-tangenten"
+  },
+  "thumbs up": {
+    "thumbs up": "tummen upp"
+  },
+  "tiling demo": {
+    "tiling demo": "demo av sida vid sida"
+  },
+  "title bars": {
+    "title bars": "namnlister"
+  },
+  "title bars demo": {
+    "title bars demo": "demo av namnlister"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "uppdateringar och Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "vinka"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} bar med <b>%2</b> från skrivbord %3 till skrivbord %4, och du följde med."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} flyttade till <b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. Med Mac-tangenter från appen Presets: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} är för systemet: öppna appar, flytta fönster och byta skrivbord. Vill du ha ⌘C och ⌘V? Slå på **Använd ⌘ i appar, som på en Mac** i appen Presets."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. I en terminal använder du {Ctrl+Shift+C} och {Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, som Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} listar alla kortkommandon när som helst."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} till {Super+0} går till skrivbord 1 till 10. {Super+Ctrl+Left} och {Super+Ctrl+Right} stegar genom dem som används."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} öppnar snabbinställningar: Wi-Fi, Bluetooth, ljud, ljusstyrka."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} öppnar en profil utan länk."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Varje länk du klickar på frågar vilken webbläsare och profil som ska användas. Kugghjulet (eller S) öppnar dess inställningar"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Tryck igen för att få tillbaka dina fönster"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} öppnar DMS-inställningar, där nästan allt här kan ändras."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Snabbinställningar: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} vänder en delning. {Super+Left} {Super+Right} fäster ett fönster till en sida."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">eller</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} låser skärmen."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} visar dina notiser."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} byter till nästa skärmprofil"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (terminaler frågar först)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} till {Super+Shift+0} flyttar fönstret du är i till det skrivbordet, och du följer med."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} låter ett fönster flyta, och sätter tillbaka det."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} eller {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. Med Mac-tangenter från appen Presets: ⌘⇧3, ⌘⇧4 och ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}, eller <b>namnlister</b> i appstartaren"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}, eller tryck på {Super}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Översikt.</b> Klicka på ett skrivbord för att gå dit."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} visar alla fönster och skrivbord på en gång. {Super+Ctrl+D} öppnar ett nytt, tomt skrivbord."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}, och {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}, eller svep uppåt med tre fingrar"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} öppnar den."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} öppnar bakgrundsväljaren. Öppna appen **Bakgrundsbilder** för att lägga till egna bilder."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + dra"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + högerdra"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

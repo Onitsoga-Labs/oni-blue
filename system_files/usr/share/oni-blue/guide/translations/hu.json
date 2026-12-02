@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# Egy másik mód, hogy a CLI-eszközök konténerben, a rendszertől külön legyenek."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Ellenőrzi a frissítéseket, lemezeket, helyet és szolgáltatásokat."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Asztali alkalmazások: Bazaar (Flathub). CLI-eszközök: brew vagy egy toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Biztonságosan helyet szabadít fel."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: a parancssori eszközök helye. Nem kell újraindítás."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# Az ID=fedora azt írhatja: \"unsupported\": használd a Fedora-lépéseit vagy egy toolboxot."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Kijelentkeztet."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Ehhez a kiadáshoz illő Fedora-konténert készít."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Nincs telepítve. A terminál a Ghostty: a Super+T nyitja meg."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# Az alaprendszeren nem: az egy csak olvasható image."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Semmi sincs megosztva, hacsak te nem választottad."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Az Oni Blue segédparancsai. Próbáld ki: ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# A Fedorát támogató szkriptek az ID_LIKE-ot olvassák. Amelyik csak"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Megmutatja a futó rendszerverziót, a megtartott előzőt"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Megmutatja, mit oszt meg ez a számítógép, és hogyan módosíthatod."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# systemd-egységként indítja az alkalmazást. Ezt a formát használd a billentyűkombinációidban."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Lépések a toolbox-konténeredben."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Még megvan. A terminálok fish-t indítanak, a bash marad a bejelentkezési shell."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# Az alapértelmezett szerkesztő."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# A fő terminál. A Super+T nyitja meg."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# A rendszerfájlok csak olvashatók, így a legtöbb sudo-szokás nem érvényes."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Ez a demó ismer néhány parancsot. Írd be: help, hogy lásd őket."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Próbáld: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Írj be egy parancsot, amit más disztrón használnál. Ötletekért írd be: help."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Írd be: help, és látod a demó parancsait."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# A cat itt a bat-ot futtatja."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# a rendszerindító menüben, és a következő újraindításra váró frissítést."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# Az ls, ll és lt itt az eza-t futtatja."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# Az rpm-ostree install egy RPM-et rétegez az image-re. Működik, de"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# lassítja a frissítéseket, ezért ez a végső megoldás. A frissítések maguktól jönnek."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, aztán toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# ahol a dnf a szokásos módon működik."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: a cd a gyakran használt mappákba ugrik."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 és %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1: most van címsora. Azonnal megváltozott."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1: most nincs címsora. Zárd be a Super+Q-val, vagy húzd a Super lenyomva tartásával."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "%1 billentyű csinál most valamit"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1: most két címsora van, a sajátja és a miénk. Ezért hagyja békén az Auto."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 / %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 megnyitása itt:"
+  },
+  "%1 results": {
+    "%1 results": "%1 találat"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "%1 háttérkép"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 / %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Gyors ellenőrzés"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, később visszatérek rá"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, otthonos"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: vissza Auto-ra"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: címsor elrejtve"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: címsor megjelenítve"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**Fájlok**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Rendszerfigyelő** (a DMS része), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": "Az .exe programok nem futnak közvetlenül"
+  },
+  "0 of 0": {
+    "0 of 0": "0 / 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 billentyű csinál most valamit"
+  },
+  "1 result": {
+    "1 result": "1 találat"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 megnyitás · Shift+szám privát · R megjegyzés · C másolás · S beállítások · Esc mégse"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 ablak:</b> a legújabb kettéosztotta azt az ablakot, amelyikben voltál. Semmi sem bújik semmi mögé."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "<b>%1</b> címke."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "Az <b>Összes ablak</b> egyszerre állít be minden ablakot: Auto, <b>Mindnél be</b> vagy <b>Ki</b>. Az egyenként beállított alkalmazások megtartják a választásodat. Próbáld inkább egy alkalmazással."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Töltés</b> eddig: %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>DMS beállítások → Akkumulátor</b>, a <b>Védelem</b> kártyán. Egyszer kéri a jelszavadat az alkalmazáshoz, aztán ezt mutatja: „Töltési korlát alkalmazva”."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Lebegő.</b> Húzd a címsoránál fogva. Nyomd meg újra a {Super+Shift+F}-et, hogy visszakerüljön a csempék közé."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Ingyenes, és a tiéd.</b> Nem kell fiók, nincs reklám, semmi sem megy sehova, hacsak te nem választod."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Tele 100%-on.</b> Ezen a laptopon nincs korlát."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Teljes képernyő:</b> még a sáv is félreáll. Nyomd meg újra a {Super+F}-et a visszatéréshez."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>%1%-on tartja.</b> Csatlakoztatva, nem tölt. Az akkumulátor pihen."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Ez</b> rpm-ostree: csak olvasható image, egyben frissül. Nincs <code>dnf install</code> a gazdagépen; az alkalmazások a Flathubról, a CLI-eszközök a Homebrew-ból vagy egy toolboxból jönnek."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Mint</b> a Windows Update és a Rendszer-visszaállítás, beépítve és automatikusan. Soha nem indítja újra helyetted a gépet."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>Mint</b> egy telefonfrissítés: az egész rendszer egyszerre cserélődik, a régi pedig megmarad, biztos, ami biztos."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>Mint</b> a macOS lezárt rendszerkötete: az alkalmazások nem módosíthatják. Az előző verzió pedig mindig csak egy újraindításnyira van."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Teljes méret.</b> A sáv marad. A {Super+Down} visszaállítja."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Nem tölt.</b> A %1%-os korlát fölött van, ezért %2%-on marad. Csak akkor csökken, ha akkuról használod."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Megjegyezve:</b> %1 egyből itt nyílt meg: %2, kérdés nélkül."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>A visszaállítás a rendszerre vonatkozik, sosem a fájljaidra.</b> A frissítések és visszaállítások nem nyúlnak a saját mappádhoz. Készíts biztonsági mentést a fájljaidról, mint bármely gépen."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>Ugyanaz a feladata, mint</b> a KWinnek vagy a Mutternek, de csempéz, mint az i3 vagy a sway, sima animációkkal. Az asztalaidat (munkaterületeidet) is ő kezeli."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>Ugyanaz a feladata, mint</b> a Windows azon részének, amely mozgatja, illeszti és egymásra rakja az ablakokat. Gondolj a Snap Layoutsra, csak mindig elvégzi helyetted."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>Ugyanaz a feladata, mint</b> a macOS ablakmozgató részének, plusz a Spaces és a Mission Control. Gondolj a Split View-ra, csak mindig elvégzi helyetted."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Későbbre mentve.</b> Meg van jelölve a sávban, így bármikor visszatérhetsz."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>Gondolj</b> az osztott képernyőre egy tableten, amit minden alkalmazásnyitáskor elvégez helyetted."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>Kipipálva.</b> Látszik a felső sávban."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>Két ablak:</b> a képernyő kettéoszlik."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>A frissítés kész.</b> A következő újraindításkor települ. A jelenlegi verziód a rendszerindító menüben marad."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>lenyomva"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>csinál valamit azzal, amit lenyomva tartasz"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Könnyű"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Könnyed"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>Biztonságos"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Stabil"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "A <kbd>C</kbd> kimásolta: %1. Semmi sem nyílt meg."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: ez az oldal megjegyzi a választott profilt."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> vagy a felső sáv a mozgáshoz"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> mozgás <kbd>Enter</kbd> megnyitás"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Alul</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Éjjel töltődik le</small>Következő"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Megtartva, biztos, ami biztos</small>Előző"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Középen</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Lezárva, csak olvasható</small>Most"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Felül</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>Üdv az <em>új asztalodon</em>"
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "Akkumulátor, amely <em>évekkel</em> tovább bírja"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Konténer saját csomagkezelővel: `toolbox create`, aztán `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Asztali billentyűkombináció. Módosítsd itt: DMS beállítások → Billentyűkombinációk."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "Egy disztró: Fedora Silverblue Hyprlanddel és DMS-sel, beállítva neked"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "Szép kezdés. A Super+/ bármikor megmutatja a listát."
+  },
+  "A fresh start": {
+    "A fresh start": "Tiszta lap"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Teljes shell egyben: sáv, indító, értesítések és beállítások, Quickshellre írva"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Billentyűzet, amely <em>elmagyarázza</em> magát"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Karcsú asztal, amely a gép erejét az alkalmazásaidnak hagyja."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "A teljes méretű ablak a helyén marad. Kattints újra a <b>+</b> gombjára, vagy nyomd meg a {Super+Down}-t, hogy visszakerüljön a csempéjébe."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "Modern külső a 7-Ziphez: 7z, zip és tar fájlokat készít és nyit meg, valamint rar, gz, bz2 és xz fájlokat nyit meg."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "Új háttérkép 15 percenként"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "Jelszókezelő. A jelszavaid egyetlen zárolt fájlban maradnak ezen a gépen."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "Kép arról, mi tölti meg a lemezedet."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "Gyorsbeállítások panel"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "A második ablak kettéosztja a képernyőt. A harmadik az egyik felét osztja tovább."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "Rövid bemutató, képernyőnként. Itt minden kép játék: kattints rá, húzd, nyomj billentyűket. Semmi, amit itt teszel, nem változtat a gépeden."
+  },
+  "A slow app": {
+    "A slow app": "Egy lassú alkalmazás"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "Számolás, egyenesen az indítóban."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "Csempéző Wayland-kompozitor, mint a sway, animációkkal"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Eszközkészlet az ablakok körüli dolgok építéséhez: sávok, menük, felugrók. A DMS ezzel készült. Az asztalodon csak fut; sosem nyitod meg."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Műveletközpont / gyorsbeállítások"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Tevékenységfigyelő"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Adj hozzá vagy hagyj el egy billentyűt."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "Adj hozzá sajátot a <b>Háttérképek</b> alkalmazásban: Sötét, Világos vagy Mindkettő."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Add hozzá a saját háttérképeidet, és sorold őket ide: Sötét, Világos vagy Mindkettő."
+  },
+  "Again": {
+    "Again": "Újra"
+  },
+  "All": {
+    "All": "Mind"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "Kész is. Jó szórakozást az Oni Blue-val."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Minden billentyűkombináció"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "Mind a tíz asztalon van valami."
+  },
+  "All windows": {
+    "All windows": "Összes ablak"
+  },
+  "Already here": {
+    "Already here": "Már itt van"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Már a <em>gépeden</em>"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "Egy AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "Egy alkalmazás rosszalkodik"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Alkalmazás-billentyűkombináció: alkalmazásokon belül működik."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "Csak AppImage-ként elérhető alkalmazás"
+  },
+  "An update arrives": {
+    "An update arrives": "Frissítés érkezik"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "És a <em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "Android-beállítások"
+  },
+  "Android apps": {
+    "Android apps": "Android-alkalmazások"
+  },
+  "Another Linux": {
+    "Another Linux": "Másik Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "Válaszolj mindegyikre"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Alkalmaz"
+  },
+  "Apps": {
+    "Apps": "Alkalmazások"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Az alkalmazások kérdeznek, mielőtt a fájljaidat, kamerádat vagy mikrofonodat használnák."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Az alkalmazások systemd-egységként indulnak. A billentyűkombinációkban így indítsd őket: `uwsm app -- <app>`. Kijelentkezés: `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Az alkalmazások használat közben frissülnek. Sosem kell teljes újraindítás, csak az adott alkalmazás újraindítása."
+  },
+  "Archive tools": {
+    "Archive tools": "Archiválóeszközök"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Az archívumokat ez nyitja meg: %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft-indító"
+  },
+  "Ask for help": {
+    "Ask for help": "Kérj segítséget"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Mindig előbb kérdez"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Sarki fény csúcsai"
+  },
+  "Auto": {
+    "Auto": "Auto"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Auto, Megjelenítés vagy Elrejtés alkalmazásonként, és a kívánt gombok. Lásd a címsoros diát."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "Auto: az Oni Blue címsort ad ennek az alkalmazásnak."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Auto: csak akkor kap címsort, ha az alkalmazás nem rajzol sajátot."
+  },
+  "Automatic": {
+    "Automatic": "Automatikus"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Automatikus csempézés, plusz {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Automatikus. Soha nem indítja újra helyetted a gépet"
+  },
+  "Back": {
+    "Back": "Vissza"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Vissza a csempék közé."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Ismét a <b>%1. verzión</b>, pontosan úgy, ahogy volt. A fájljaidhoz senki sem nyúlt."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Vissza egy támogatott laptophoz"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Vissza a(z) %1. asztalra."
+  },
+  "Back to the start": {
+    "Back to the start": "Vissza az elejére"
+  },
+  "Bar": {
+    "Bar": "Sáv"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "Sávval vagy anélkül, ezek mindig működnek"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Az akkumulátorok 100%-on kopnak a leggyorsabban. A <b>töltési korlát</b> korábban leállítja a töltést, például 80%-nál. Húzd a korlátot, nyomd meg az Alkalmaz gombot, és csatlakoztasd a töltőt."
+  },
+  "Battery": {
+    "Battery": "Akkumulátor"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Akkumulátor: %1 százalék"
+  },
+  "Battery backup": {
+    "Battery backup": "Szünetmentes táp"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "A Bazaar az alkalmazásbolt. Az onnan származó alkalmazások maguktól frissülnek."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Bazaar-padlás"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Előző<small id=\"vbefore\">1. verzió</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "Legjobb: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Letiltva. A rendszerfájlok csak olvashatók, így az alkalmazások nem tehetnek bennük kárt."
+  },
+  "Boot menu": {
+    "Boot menu": "Rendszerindító menü"
+  },
+  "Browser": {
+    "Browser": "Böngésző"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Böngészőprofilok"
+  },
+  "Browser picker": {
+    "Browser picker": "Böngészőválasztó"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Böngészőprofil-választó"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Böngészők, csevegés, iroda, játékok, kreatív alkalmazások"
+  },
+  "Built in": {
+    "Built in": "Beépített"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Hűvösen ég. Sosem alszik ki."
+  },
+  "Calculator": {
+    "Calculator": "Számológép"
+  },
+  "Camera": {
+    "Camera": "Kamera"
+  },
+  "Cancel": {
+    "Cancel": "Mégse"
+  },
+  "Cancelled.": {
+    "Cancelled.": "Megszakítva."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "Megszakítva. Semmi sem nyílt meg."
+  },
+  "Carry a window": {
+    "Carry a window": "Ablak vitele"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "A vitel ki van kapcsolva. Az alábbi számok csak ugranak."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "A vitel be van kapcsolva: válassz lent egy asztalszámot, és az aktuális ablakod veled megy oda."
+  },
+  "Carry the window": {
+    "Carry the window": "Vidd az ablakot"
+  },
+  "Categories": {
+    "Categories": "Kategóriák"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "Bármikor módosíthatod a felső gombbal. A telepítő <b>A stílusod</b> képernyője is megkérdezte ezt; a <b>Presets</b> alkalmazás később módosítja a billentyűket, gesztusokat és a görgetést."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Gesztusok módosítása"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Háttérkép cseréje"
+  },
+  "Changed": {
+    "Changed": "Módosítva"
+  },
+  "Chapters": {
+    "Chapters": "Fejezetek"
+  },
+  "Charge limit": {
+    "Charge limit": "Töltési korlát"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Töltési korlát alkalmazva"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "A töltési korlát nem támogatott ezen a hardveren."
+  },
+  "Chat": {
+    "Chat": "Csevegés"
+  },
+  "Check": {
+    "Check": "Ellenőrzés"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "A címkék szűkítenek"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "A keresőmező alatti címkék rendezik az alkalmazásaidat; a többi a <b>Több ▾</b> alatt vár. Görgess rajtuk, vagy nyomd meg a {Ctrl+Tab}-ot; a {Ctrl+1}–{Ctrl+9} egy címkére ugrik."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Válassz böngészőprofilt"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Válaszd ki az indítandó verziót"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Válaszd az előző verziót a rendszerindító menüben"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Válaszd ki, mit csináljon a csúsztatás és a csippentés az érintőpadon. Kezdetben olyan, mint egy Mac trackpad."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Válaszd ki, mely alkalmazások kapjanak címsort"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Böngészőprofil választása"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Háttérkép választása"
+  },
+  "Class group": {
+    "Class group": "Osztálycsoport"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "Pipák törlése"
+  },
+  "Click Super": {
+    "Click Super": "Kattints a Superre"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Kattints újra a Superre az elengedéshez: a Super önálló megérintése megnyitja az indítót."
+  },
+  "Click a file": {
+    "Click a file": "Kattints egy fájlra"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Kattints egy fájlra, hogy lásd, melyik alkalmazás nyitja meg."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Kattints újra egy lenyomott billentyűre az elengedéshez."
+  },
+  "Click a link": {
+    "Click a link": "Kattints egy hivatkozásra"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Kattints egy hivatkozásra a csevegésben."
+  },
+  "Click a window": {
+    "Click a window": "Kattints egy ablakra"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Előbb kattints egy ablakra."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Kattints bármelyik ablakra az asztalon. Az asztalodon az Esc megszakítja."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Kattints rá, vagy bármelyik billentyűre. A világító billentyűk csinálnak valamit."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "Kattints a billentyűkre: előbb a nyomva tartandókra, aztán a billentyűre. A Super megérintése kétszer Super."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Kattints a logóra, vagy érintsd meg a <b>Super</b> gombot az indító megnyitásához. Vagy nyomd meg a <kbd>T</kbd>-t, amikor az asztal ki van jelölve."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Kattints a logóra az alkalmazások megnyitásához"
+  },
+  "Clipboard": {
+    "Clipboard": "Vágólap"
+  },
+  "Clipboard history": {
+    "Clipboard history": "Vágólap-előzmények"
+  },
+  "Close": {
+    "Close": "Bezárás"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Bezárás (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Ablak bezárása"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Zárd be, és nyisd meg újra"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "Zárd be a {Super+Q}-val, aztán nyisd meg az indítóból. Az alkalmazások a rendszertől külön frissülnek, így általában ennyi elég."
+  },
+  "Close search": {
+    "Close search": "Keresés bezárása"
+  },
+  "Close the guide": {
+    "Close the guide": "Útmutató bezárása"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Ablak bezárása (a terminálok előbb kérdeznek)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Bezárva. A többi megnő, és kitölti a helyet."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Tengerparti villamos"
+  },
+  "Color picker": {
+    "Color picker": "Színválasztó"
+  },
+  "Colors": {
+    "Colors": "Színek"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "A színek a háttérképedből jönnek. Az olyan bővítmények, mint a Wisp, hozzáadják az apróságokat."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "A színek követik a <em>háttérképet</em>"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Ebből a háttérképből vett színek:"
+  },
+  "Come back to this": {
+    "Come back to this": "Később visszatérek rá"
+  },
+  "Comfortable": {
+    "Comfortable": "Otthonos"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "Otthonos már: <em>%1</em>?"
+  },
+  "Coming from": {
+    "Coming from": "Honnan jössz"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Windowsról jössz. Kattints a módosításhoz"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Macről jössz. Kattints a módosításhoz"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Macről jössz?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Másik Linuxról jössz. Kattints a módosításhoz"
+  },
+  "Command": {
+    "Command": "Parancs"
+  },
+  "Command key": {
+    "Command key": "Command billentyű"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Parancssori és fejlesztőeszközök"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "Parancssori eszközök: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Vezérlőközpont"
+  },
+  "Control center": {
+    "Control center": "Vezérlőközpont"
+  },
+  "Copied": {
+    "Copied": "Másolva"
+  },
+  "Copy": {
+    "Copy": "Másolás"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Másolás (alkalmazásokon belül, mint Windowson)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "A másolás és beillesztés ugyanaz"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "A másolás és beillesztés Ctrl-lal megy, nem ⌘-dal"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Másolás terminálban"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Bíbor csúcsok"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "A DMS (Dux Modular Shell) a <b>shell</b>: a sáv, az indító, a dokk, az értesítések, a gyorsbeállítások, a zárolási képernyő és a beállítások. Válassz egy részt."
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS beállítások"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS beállítások → Akkumulátor"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS beállítások → Bővítmények"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "A DMS a Quickshell-lel készült, amely asztalok készítésére való eszközkészlet. Sosem kell hozzányúlnod. Ha a DMS a ház, amelyben laksz, a Quickshell a tégla, amiből épült."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "A DMS minden, ami az ablakaid <em>körül</em> van"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "A DMS a sáv, az indító, a dokk, a gyorsbeállítások és a beállítások: minden az ablakaid körül."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "A DMS a háttérképedből veszi a sáv, a menük, a gombok és sok alkalmazás színeit. Cseréld le a {Super+W}-vel, és minden követi. Válassz egyet."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "A DMS bővíthető: apró kiegészítők, amelyek a sávban laknak, vagy felugranak, amikor kellenek. Ezek az Oni Blue-val érkeznek."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, felül"
+  },
+  "Dark": {
+    "Dark": "Sötét"
+  },
+  "Dark mode": {
+    "Dark mode": "Sötét mód"
+  },
+  "Default": {
+    "Default": "Alapértelmezett"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "A laptoptól függ"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "%1. asztal, %2 ablak"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "%1. asztal, 1 ablak"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "%1. asztal, üres"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "<b>%1.</b> asztal, üres és kész."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "<b>%1.</b> asztal: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Asztali alkalmazások"
+  },
+  "Desktops": {
+    "Desktops": "Asztalok"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "1–10. asztal"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Asztalok demó. Nyomd meg az 1–0 billentyűt az ugráshoz, a Shiftet és egy számot az ablak áthelyezéséhez, a bal és jobb nyilat az előző és következő asztalhoz, a D-t új asztalhoz, az O-t az áttekintéshez."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Asztalok: {Super+1} … {Super+0}, vagy csúsztass oldalra három ujjal"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "A párbeszédablakok már lebegnek."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "A párbeszédablakok és kis felugrók <b>maguktól lebegnek</b>. Kattints az OK-ra a bezáráshoz."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Lemezhasználat-elemző"
+  },
+  "Disks": {
+    "Disks": "Lemezek"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Lemezek és tárhely"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Megjelenítési mód (következő profil)"
+  },
+  "Dock": {
+    "Dock": "Dokk"
+  },
+  "Docs": {
+    "Docs": "Dokumentumok"
+  },
+  "Documents": {
+    "Documents": "Dokumentumok"
+  },
+  "Done": {
+    "Done": "Kész"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "A <b>%1. verzió</b> letöltése a háttérben. Munka közben semmi sem változik."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Húzz egy címsort egy másik ablakra az oldalcseréhez. Az ablakok közti rést húzva méretezhetsz."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Húzd a címsort az ablak mozgatásához. A {Super+Shift+F} lebegővé tesz egyet."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Húzd a méretezéshez"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Nem ablakra ejtetted, ezért visszament. Ejtsd egy másik ablakra, hogy oda kerüljön."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: a sáv, a dokk, az értesítések, a gyorsbeállítások, a zárolási képernyő és a beállítások. Quickshell-lel készült. A bővítmények még többet adnak, például az Oni Blue indítóját."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Minden alkalmazás a saját ablakában tartja a menüit"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Minden új ablak a hely felét kapja. Semmi sem bújik el."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "Máshol"
+  },
+  "Emoji": {
+    "Emoji": "Emodzsi"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emodzsik és szimbólumok (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Emodzsipanel"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Üres asztal. Nyiss meg valamit a {Super+T}-vel vagy az indítóval."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Az Enter kimásolja az eredményt"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "Add meg a jelszavad a feloldáshoz"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Minden alkalmazásod a méretével és adataival. Töröld a maradékokat, térj vissza egy régebbi verzióra, vagy adj hozzá másik alkalmazásforrást."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Minden böngésző, minden profil"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "Minden számítógépnek kell egy operációs rendszer: a program, amely elindítja, megmutatja az alkalmazásaidat, és mindent működésben tart. A telefonokon iOS vagy Android van. Ezen a gépen Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "Minden funkció"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Minden hivatkozás megkérdezi, hova <em>tartozik</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Minden hivatkozás megkérdezi, melyik böngészőben és profilban nyíljon meg."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Minden hivatkozás megkérdezi, melyik böngészőben és profilban nyíljon meg. A {Super+B} bármikor megnyitja a választót."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Minden hivatkozás megkérdezi, melyik böngészőben és profilban nyíljon meg. Még nincs böngésződ? Szerezz egyet a Bazaarból, az alkalmazásboltból."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Minden hivatkozás megkérdezi, melyik böngészőben és profilban nyíljon meg: %1. Ott nyomd meg az R-t, és az az oldal mindig a választott profilban nyílik meg."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Mindet. Kiismered magad."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Minden billentyűkombináció"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Minden frissítés visszavonható"
+  },
+  "Everyday": {
+    "Everyday": "Mindennapi"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Minden az ablakaid körül"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Minden működik egérrel, érintőpaddal vagy érintőképernyővel. A billentyűkombinációk akkor jók, ha gyorsabb akarsz lenni: a {Super+/} mindet felsorolja."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Minden működik egérrel. A billentyűkombinációk extrák, sosem vizsga."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "Mindennek, amit eddig használtál, van itt helye, többnyire egy billentyűnyire. A Presets alkalmazással a billentyűk úgy működnek, mint az ismert gépeden."
+  },
+  "Explore": {
+    "Explore": "Felfedezés"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Kedvenc alkalmazások alul"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: rendszer, amely <em>nem tudja elrontani</em> önmagát"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, image-alapú, rpm-ostree-vel. Flatpakok az alkalmazásokhoz, toolbox vagy brew a többihez"
+  },
+  "File Explorer": {
+    "File Explorer": "Fájlkezelő"
+  },
+  "Files": {
+    "Files": "Fájlok"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Billentyűkombinációk szűrése"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Szűrő: képernyőkép, asztal, zárolás…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "Az első tíz perc"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Először: <em>honnan jössz?</em>"
+  },
+  "Five things": {
+    "Five things": "Öt dolog"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak és Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Felosztás forgatása egymás mellőlről egymás alá"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Forgatás és illesztés"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "A forgatáshoz két egymás melletti vagy egymás alatti ablak kell. Nyiss még egyet."
+  },
+  "Flip split": {
+    "Flip split": "Felosztás forgatása"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "Forgasd el a felosztást a {Super+J}-vel"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "A felosztás irányának forgatása"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Elforgatva: az <b>egymás mellett</b> ebből lett: <b>egymás alatt</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Elforgatva: az <b>egymás alatt</b> ebből lett: <b>egymás mellett</b>."
+  },
+  "Float": {
+    "Float": "Lebegtetés"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Ablak lebegtetése (nyomd meg újra a csempézéshez)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "A mappákat ez nyitja meg: %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "AppImage-ként érkező alkalmazásokhoz. Hozzáadja őket az indítóhoz, és naprakészen tartja őket."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "A kíváncsiaknak: ez egy QtQuick (QML) shell-eszközkészlet, a DMS pedig egy rá írt teljes shell."
+  },
+  "Forget everything": {
+    "Forget everything": "Mindent elfelejt"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Elfelejtve. Minden hivatkozás újra kérdez."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Meghajtó formázása, állapotának ellenőrzése"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Meghajtó formázása, állapotának ellenőrzése vagy lemezkép készítése."
+  },
+  "From Windows": {
+    "From Windows": "Windowsról"
+  },
+  "From a Mac": {
+    "From a Mac": "Macről"
+  },
+  "From another Linux": {
+    "From another Linux": "Másik Linuxról"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "Mostantól minden billentyűkombináció így mutatja, például {Super+T} a terminálhoz."
+  },
+  "From the launcher": {
+    "From the launcher": "Az indítóból"
+  },
+  "Full screen": {
+    "Full screen": "Teljes képernyő"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Teljes képernyő (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Teljes képernyő"
+  },
+  "Gestures": {
+    "Gestures": "Gesztusok"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "Szerezz be egy tetsző alkalmazást a **Bazaar**ból"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Alkalmazások beszerzése és kezelése"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Alkalmazások a Bazaarból"
+  },
+  "Getting apps": {
+    "Getting apps": "Alkalmazások beszerzése"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Izzó barlang"
+  },
+  "Go back one version": {
+    "Go back one version": "Vissza egy verzióval"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Átnézem most újra"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Ugrás a(z) %1. asztalra"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Ugrás az 1–10. asztalra (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Ugrás a 2. asztalra"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Ugrás a következő asztalra"
+  },
+  "Groups": {
+    "Groups": "Csoportok"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "Találkoztál már <em>ezekkel</em>?"
+  },
+  "Heard of it": {
+    "Heard of it": "Hallottam róla"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge és mások, maguktól megtalálva. Minden profil kap egy kártyát a nevével, színével és fotójával."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "Így érzel az egyes részekkel kapcsolatban. Kattints egyre, hogy visszatérj hozzá. Az útmutatót bármikor újra megnyithatod: <b>Üdv az Oni Blue-ban</b> az indítóban."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "Itt a hétfői terv:"
+  },
+  "Hide": {
+    "Hide": "Elrejtés"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Tartsd lenyomva a Shiftet a gép indulásakor, és válaszd az előző verziót. Ha nem tud elindulni, magától visszaáll. A fájljaid maradnak."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Tartsd lenyomva a Supert, és húzd az ablak mozgatásához. Csúsztass három ujjal. És a teljes lista, ha szereted a listákat."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew vagy toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. Vagy egy toolbox-konténer: `toolbox create`, aztán `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Kint van a házi feladat:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Hogyan szeretnéd látni a bemutatót?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "A Hyprland <em>rendezi</em> az ablakaidat"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "A Hyprland az <b>ablakkezelő</b>: megrajzol minden ablakot, eldönti, hova kerül, és animálja. A nagy különbség, amit észreveszel: az ablakok nem halmozódnak egymásra."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "A Hyprland elhelyezi az ablakaidat: felosztják a képernyőt, ahelyett hogy egymásra halmozódnának."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "A Hyprland a Lua-konfigurációját használja"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, alul"
+  },
+  "I know it": {
+    "I know it": "Ismerem"
+  },
+  "I use both": {
+    "I use both": "Mindkettőt használom"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Nem tudom pontosan, mi a baj"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Még mindig elakadtam"
+  },
+  "If you added it": {
+    "If you added it": "Ha te adtad hozzá"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "Ha <em>öt</em> dolgot megjegyzel"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Képnézegető"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "A képeket ez nyitja meg: %1."
+  },
+  "In a window": {
+    "In a window": "Ablakban"
+  },
+  "In the terminal": {
+    "In the terminal": "A terminálban"
+  },
+  "Internet": {
+    "Internet": "Internet"
+  },
+  "It changes at once": {
+    "It changes at once": "Azonnal megváltozik"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Ellenőrzi a frissítéseket, lemezeket, helyet és szolgáltatásokat. Hely biztonságos felszabadításához:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Nem tudott rendesen elindulni, ezért <b>a géped magától visszaállt a %1. verzióra</b>. A fájljaidhoz senki sem nyúlt."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Azt csinálja, amit a Windows: elindítja a gépedet, megmutatja az alkalmazásaidat, és mindent működésben tart. Ingyenes, nem figyeli, mit csinálsz, és nyílt részekből áll, amelyeket bárki ellenőrizhet."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Azt csinálja, amit a macOS: elindítja a gépedet, megmutatja az alkalmazásaidat, és mindent működésben tart. Ingyenes, nem figyeli, mit csinálsz, és nyílt részekből áll, amelyeket bárki ellenőrizhet."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "A háttérben, éjszaka töltődik le. Munka közben semmi sem változik."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Magukat az ablakokat rajzolja és mozgatja. Az előbb már találkoztál vele."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Megrajzolja az ablakaidat, megnyitáskor csempézi és animálja őket. Az asztalaidat is kezeli: legfeljebb tízet, egy billentyűnyire."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "AppImage-eket telepít és frissít."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "A következő újraindításkor települ."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Oni Blue-ként mutatkozik be, Fedorára építve"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Megnyitáskor feloszt"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "Az <b>Ez az ablak</b> lehetőségen indul, azon, amelyiket utoljára használtad. A <b>Kattints egy ablakra</b> másikat választ."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Az Ez az ablak lehetőségen indul: %1, amelyiket utoljára használtad. Válaszd: Auto, Megjelenítés vagy Elrejtés."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "Mostantól mindig ott nyílik meg."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Mentés után azonnal működik. Nem kell kijelentkezni."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Ott működik, ahol a laptop firmware-ében van töltési küszöb. Ahol nincs, a DMS jelzi, hogy ezen a hardveren nem támogatott."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Ez egy neked beállított Linux-rendszer: alul Fedora Silverblue, felül Hyprland és DMS, az alkalmazások, illesztőprogramok és frissítések pedig már együttműködnek."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Ennél balrább már nem mehet."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Ennél jobbrább már nem mehet."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Szabad. Adj neki feladatot itt: DMS beállítások → Billentyűkombinációk."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Részekből áll: Hyprland az ablakokhoz, DMS körülöttük, alul Fedora Silverblue."
+  },
+  "It's:": {
+    "It's:": "Ez:"
+  },
+  "Jump": {
+    "Jump": "Ugrás"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Ugorj egy részre, vagy írd be, amit keresel."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "Ugorj a 2. asztalra a {Super+2}-vel, és vissza a {Super+1}-gyel"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Csak a bemutató, semmi más a képernyőn. Az első megismeréshez a legjobb."
+  },
+  "Keep going.": {
+    "Keep going.": "Csak így tovább."
+  },
+  "Keep my progress": {
+    "Keep my progress": "Haladás megtartása"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Az asztalod körülötte marad, hogy közben kipróbálhass dolgokat."
+  },
+  "Keyboard": {
+    "Keyboard": "Billentyűzet"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Billentyűkombinációk"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Billentyűzet. Kattints a billentyűkre, vagy jelöld ki, és nyomj valódi billentyűket."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Billentyűk, érintőpad és görgetés, mint Windowson"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Billentyűk, érintőpad és görgetés, mint Macen"
+  },
+  "Language": {
+    "Language": "Nyelv"
+  },
+  "Language: %1": {
+    "Language: %1": "Nyelv: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "A Launch A az áttekintést, a Launch B az indítót mutatja"
+  },
+  "Launcher": {
+    "Launcher": "Indító"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Indító beállításai"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Kilépés a teljes képernyőből"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Kilépés a teljes képernyőből (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Hagyd, hogy egy alkalmazás rendszerfájlt módosítson"
+  },
+  "Let's begin": {
+    "Let's begin": "Kezdjük"
+  },
+  "Light": {
+    "Light": "Világos"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Világos és sötét, mindkettő saját háttérképekkel"
+  },
+  "Light mode": {
+    "Light mode": "Világos mód"
+  },
+  "Light or dark": {
+    "Light or dark": "Világos vagy sötét"
+  },
+  "Like…": {
+    "Like…": "Mint…"
+  },
+  "Lock": {
+    "Lock": "Zárolás"
+  },
+  "Lock screen": {
+    "Lock screen": "Zárolási képernyő"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Képernyő zárolása"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Zárolás, kijelentkezés vagy kikapcsolás"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Keresd meg, amihez nyúlnál."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Keresel valamit?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "Sok minden már itt van: Fájlok, PDF-nézegető, jelszókezelő és még több."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "<em>Négy</em> részből áll"
+  },
+  "Make a window float": {
+    "Make a window float": "Ablak lebegtetése"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Ablak teljes képernyőre"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "Működjön úgy, mint az <em>ismert</em> géped"
+  },
+  "Make it yours": {
+    "Make it yours": "Tedd a magadévá"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "A billentyűkombinációk, érintőpad-gesztusok és a görgetés működjenek úgy, mint Windowson, Macen vagy GNOME-ban. Mindegyiket külön választhatod."
+  },
+  "Maximize": {
+    "Maximize": "Teljes méret"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Ablak teljes méretre"
+  },
+  "Media": {
+    "Media": "Média"
+  },
+  "Meet %1": {
+    "Meet %1": "Ismerd meg: %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "Ismerd meg a DMS-t"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Ismerd meg a Hyprlandet"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Ismerd meg a Silverblue-t"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "Ismerd meg a <em>Super billentyűt</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Mód"
+  },
+  "More": {
+    "More": "Több"
+  },
+  "More help": {
+    "More help": "Több segítség"
+  },
+  "More than apps": {
+    "More than apps": "Több mint alkalmazások"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "A legtöbb Windows-billentyű itt is működik. Keresd meg, amihez nyúlnál."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "A legtöbb népszerű alkalmazásnak van Linux-verziója a Bazaarban. Sok más webalkalmazásként működik. A Steam magától futtatja a legtöbb Windows-játékot."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "A legtöbb billentyűkombináció egy billentyűvel kezdődik: ez a <b>Super</b>. A billentyűzeteden ez a <b>⌘ Command</b>, a szóköz mellett."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "A legtöbb billentyűkombináció egy billentyűvel kezdődik: ez a <b>Super</b>. A billentyűzeteden PC-n ez a <b>Windows billentyű</b>, Macen a <b>⌘ Command</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "A legtöbb billentyűkombináció egy billentyűvel kezdődik: ez a <b>Super</b>. A billentyűzeteden ez az, amelyiken a <b>Windows-logó</b> van."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "A legtöbb billentyűkombináció egy billentyűvel kezdődik: ez a <b>Super</b>. Melyik ez a te billentyűzeteden?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Egérgörgő"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Egér, érintőpad és <em>minden</em> billentyűkombináció"
+  },
+  "Move": {
+    "Move": "Mozgatás"
+  },
+  "Move a window": {
+    "Move a window": "Ablak mozgatása"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Keresés balra"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Keresés jobbra"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Ablak áthelyezése a(z) %1. asztalra"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Ablak áthelyezése az 1–10. asztalra (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Mozgatás balra"
+  },
+  "Move to the right": {
+    "Move to the right": "Mozgatás jobbra"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Ablak áthelyezése a bal monitorra"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Ablak áthelyezése a jobb monitorra"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Áthelyezve: elfoglalta ennek az <b>alsó</b> oldalát: %1. Ejtsd egy másik él közelébe, ha másik oldalt szeretnél."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Áthelyezve: elfoglalta ennek a <b>bal</b> oldalát: %1. Ejtsd egy másik él közelébe, ha másik oldalt szeretnél."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Áthelyezve: elfoglalta ennek a <b>jobb</b> oldalát: %1. Ejtsd egy másik él közelébe, ha másik oldalt szeretnél."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Áthelyezve: elfoglalta ennek a <b>felső</b> oldalát: %1. Ejtsd egy másik él közelébe, ha másik oldalt szeretnél."
+  },
+  "Mum": {
+    "Mum": "Anya"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "A zenét ez játssza le: %1."
+  },
+  "Natural": {
+    "Natural": "Természetes"
+  },
+  "New desktop": {
+    "New desktop": "Új asztal"
+  },
+  "New tab": {
+    "New tab": "Új lap"
+  },
+  "New to all of it": {
+    "New to all of it": "Minden új nekem"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Minden új neked. Kattints a módosításhoz"
+  },
+  "New to me": {
+    "New to me": "Új nekem"
+  },
+  "New window": {
+    "New window": "Új ablak"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Az új ablakok felülre kerülnek. Ki kell ásnod, amelyiket akarod."
+  },
+  "Next": {
+    "Next": "Következő"
+  },
+  "Next chip": {
+    "Next chip": "Következő címke"
+  },
+  "Next desktop": {
+    "Next desktop": "Következő asztal"
+  },
+  "Next one now": {
+    "Next one now": "Most a következő"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Következő vagy előző asztal"
+  },
+  "Next to the weather": {
+    "Next to the weather": "Az időjárás mellett"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Következő háttérkép (véletlenszerű)"
+  },
+  "Next window": {
+    "Next window": "Következő ablak"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Következő<small id=\"vnext\">még semmi</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Szép munka. A többi jön a használattal."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "Nincs `sudo dnf install` a rendszeren"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "Abban az irányban nincs több használt asztal."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Nem kell újra megnyitni az alkalmazást. A <b>Visszavonás</b> visszaállítja."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Nincs rossz válasz, és ezeket sosem kell beállítanod. Mondd, hogy <b>Ismerem</b>, és az a fejezet pipát kap, és kimarad. A felső sáv ettől még elvisz oda."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Még nincs megválaszolva"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Még nincs ellenőrizve"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Nem jegyzi meg."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Még nincs mentve. Semmi sem változik, amíg meg nem nyomod a Mentés gombot."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Nem ez: próbáld újra, vagy <b>Mutasd</b>."
+  },
+  "Not yet": {
+    "Not yet": "Még nem"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Még nem, visszajövök"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Jegyzetek és egyszerű szövegfájlok"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Jegyzetek és egyszerű szövegfájlok."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Nincs találat. Próbálj másik szót."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Nincs találat. Próbálj más szavakat: „wifi”, „telepítés”, „képernyőkép”."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "Alapból itt nincs semmi"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Semmi sincs megosztva, hacsak te nem választottad. Hogy lásd, mit választottál, és hogyan módosíthatod, futtasd ezt:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Nincs egyezés."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Nincs egyezés. Próbáld: „beállítások”, „fájlok” vagy „képernyőkép”. Vagy nyomd meg a {Super+/}-t az asztalodon az összes billentyűkombinációért."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "Ezen a keveréken még nincs semmi"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Nincs mit bezárni. Előbb nyiss meg valamit."
+  },
+  "Notification Center": {
+    "Notification Center": "Értesítési központ"
+  },
+  "Notifications": {
+    "Notifications": "Értesítések"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Most<small id=\"vnow\">2. verzió</small>"
+  },
+  "Off": {
+    "Off": "Ki"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Ki: a sáv a valódi szintet mutatja."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Irodai, fotó-, videó-, tervező- és 3D-alkalmazások választékban: WordCraft, PhotoCraft, FilmCraft, CADCraft és még több. Hozzáadás vagy eltávolítás: `ujust artcraft on` vagy `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "<b>Auto</b> módban az Oni Blue csak azokhoz az ablakokhoz ad keskeny sávot, amelyek nem rajzolnak sajátot. Ha rosszul tippel, állítsd be magad az alkalmazást:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "Oni Blue-n"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "Oni Blue-n: az ablakok osztoznak a képernyőn"
+  },
+  "On Windows": {
+    "On Windows": "Windowson"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "Windowson: az ablakok egymásra halmozódnak"
+  },
+  "On a Mac": {
+    "On a Mac": "Macen"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "Mac billentyűzeten a ⌘ a Super billentyű. Keresd meg, amihez nyúlnál."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "Macen: az ablakok egymásra halmozódnak"
+  },
+  "On a phone": {
+    "On a phone": "Telefonon"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "Érintőpadon csúsztass oldalra három ujjal. Egérrel tartsd lenyomva a {Super}-t, és forgasd a görgőt."
+  },
+  "On battery.": {
+    "On battery.": "Akkumulátorról."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "Akkumulátorról. Lemerülőben: csatlakoztasd a töltőt."
+  },
+  "On for all": {
+    "On for all": "Mindnél be"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Önmagában egy billentyű csak gépel. Előbb tartsd lenyomva a Supert, a Ctrl-t vagy az Altot."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "A legtöbb gépen: az ablakok egymásra halmozódnak"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "A legtöbb asztali környezetben: az ablakok egymásra halmozódnak"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "Az asztalodon azonnal működik. A {Super+/} a jelenlegi billentyűkombinációidat mutatja."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "Az asztalodon az <kbd>S</kbd> (vagy a fogaskerék) megnyitja a választó beállításait: mikor kérdezzenek a hivatkozások, alapértelmezett profil, webalkalmazások és még több."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "Az asztalodon az Enter kimásolja az eredményt."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "Az asztalodon az Enter megnyitja: <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "Be: a korláton tartott akkumulátor 100%-ot mutat."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "Egy mező, hogy bármit <em>megtalálj</em>"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "Egyenként itt: DMS beállítások → Bővítmények → Gesztusok, vagy egy egész stílus a **Presets** alkalmazásban"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "Egy beállításalkalmazás mindenhez"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Egy ablak kitölti a képernyőt."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Egy ablak kitölti a képernyőt. Nyiss meg egy másodikat, aztán húzz egyet a címsoránál fogva."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (2. verzió, előző)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (3. verzió)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Az Oni Blue ezekkel érkezik, offline is készen. A <span class=\"src fh\">Flathub</span> jelölésűek maguktól frissülnek, amint online vagy. Ha eltávolítasz egyet, eltávolítva marad."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Az Oni Blue az operációs rendszer: ez működteti a gépedet, ahogy a Windows tette."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Az Oni Blue az operációs rendszer: ez működteti a gépedet, ahogy az iOS vagy az Android a telefont."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Az Oni Blue az operációs rendszer: ez működteti a gépedet, ahogy a macOS tette."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Az Oni Blue az operációs rendszer: ez működteti a gépedet, ahogy az előző disztród tette."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Az Oni Blue <em>működteti</em> a gépedet"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Az Oni Blue sajátja"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Az Oni Blue saját billentyűkombinációi: a Windowsosak, plusz néhány extra. A Super+/ mindet megmutatja."
+  },
+  "Open %1": {
+    "Open %1": "Megnyitás: %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "Nyisd meg a **Presets**-et az indítóból, és válaszd az ismert stílust: Windows, Mac vagy GNOME"
+  },
+  "Open Files": {
+    "Open Files": "Fájlok megnyitása"
+  },
+  "Open Settings": {
+    "Open Settings": "Beállítások megnyitása"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Címsorok megnyitása"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Párbeszédablak megnyitása"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Új, üres asztal megnyitása"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Profil megnyitása hivatkozás nélkül"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Terminál megnyitása"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "Nyiss egy terminált a {Super+T}-vel, és futtasd:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "Nyiss egy terminált a {Super+T}-vel, aztán egy másodikat, hogy lásd a felosztást"
+  },
+  "Open an app": {
+    "Open an app": "Alkalmazás megnyitása"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Nyiss egy hibajegyet, és írd le, mit látsz. Írd bele azt is, mit próbáltál."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Nyiss alkalmazásokat az indítóból (a logó alul), húzd az ablakokat a címsoruknál, használd a gombokat. A billentyűk opcionálisak."
+  },
+  "Open it": {
+    "Open it": "Nyisd meg"
+  },
+  "Open link": {
+    "Open link": "Hivatkozás megnyitása"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Asztalok és ablakok áttekintésének megnyitása vagy bezárása"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Gyorsbeállítások megnyitása"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Nyisd meg a gyorsbeállításokat a {Super+A}-val"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Vágólap-előzmények megnyitása"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Indító megnyitása"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "Indító megnyitása (érintés és elengedés)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Indító megnyitása, mint a Start menü"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Főkapcsolómenü megnyitása"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Feladatkezelő megnyitása"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "Megnyitva: %1, itt: <b>%2</b>, privát ablakban."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "Megnyitva: %1, itt: <b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "Új ablak megnyitva itt: <b>%1</b>, privát ablakként."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "Új ablak megnyitva itt: <b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Az indítóból megnyitva."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "Megnyitva ezzel: {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "Megnyitás: %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Archívumokat nyit meg és készít: zip, 7z, tar, és a rart is megnyitja."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Fotókat és képeket nyit meg."
+  },
+  "Optional": {
+    "Optional": "Opcionális"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Opcionális, Waydroiddal. A telepítő megkérdezi: most nem, Android Google nélkül (Aurora Store és F-Droid), vagy Google Play. Később módosíthatod az **Android-alkalmazások** alkalmazásban: beállítja, ellenőrzi és javítja az Androidot. Egy .apk fájl megnyitásával telepítheted."
+  },
+  "Other open windows": {
+    "Other open windows": "Többi nyitott ablak"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "Kilépve a teljes képernyőből."
+  },
+  "Overview": {
+    "Overview": "Áttekintés"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Asztalok és ablakok áttekintése"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Ablakok és asztalok áttekintése"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "PDF-nézegető"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "A PDF-eket ez nyitja meg: %1. Másikat itt választhatsz: DMS beállítások → Alapértelmezett alkalmazások → PDF-olvasó."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "A DMS részei"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Beillesztés (alkalmazásokon belül, mint Windowson)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Beillesztés terminálban"
+  },
+  "Path": {
+    "Path": "Útvonal"
+  },
+  "Perfect": {
+    "Perfect": "Tökéletes"
+  },
+  "Personal": {
+    "Personal": "Személyes"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Személyre szabás → Háttér"
+  },
+  "Pick %1": {
+    "Pick %1": "Válaszd: %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Válaszd: Auto, Megjelenítés vagy Elrejtés"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "Válassz böngészőt itt: DMS beállítások → Alapértelmezett alkalmazások, és a hivatkozások továbbra is kérdeznek, azzal a böngészővel elöl. A beállításai (a fogaskerék vagy <kbd>S</kbd>) egyenesen oda küldhetik a hivatkozásokat, vagy: <b>Soha ne kérdezzen</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Szín választása a képernyőről"
+  },
+  "Pick a part": {
+    "Pick a part": "Válassz egy részt"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Válassz egy részt"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Válassz fent egy stílust."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Válassz háttérképet"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "Válassz háttérképet a {Super+W}-vel"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "Válassz bármilyen színt a képernyőről a {Super+Shift+C}-vel, mint a PowerToysban."
+  },
+  "Pick one": {
+    "Pick one": "Válassz egyet"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "Folytatás itt: „%1”"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Folytatom, ahol abbahagytam"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Válaszd ki, mi történt"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Válaszd ki, mi történik. Mindegyikhez van következő lépés."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "Kiválasztva: %1. Most válaszd: Auto, Megjelenítés vagy Elrejtés."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Képek/Képernyőképek"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Csippents össze vagy széthúzva"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Csippents össze a hüvelykujjaddal és három ujjal"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Tálcára rögzített alkalmazások"
+  },
+  "Places your windows": {
+    "Places your windows": "Elhelyezi az ablakaidat"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Videókat és zenét játszik le"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Videókat és zenét játszik le. Szinte bármilyen formátumot megnyit."
+  },
+  "Plug in": {
+    "Plug in": "Csatlakoztatás"
+  },
+  "Plug it in": {
+    "Plug it in": "Csatlakoztasd a töltőt"
+  },
+  "Plugins": {
+    "Plugins": "Bővítmények"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "A bővítmények hozzák az <em>apróságokat</em>"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "Bővítmények<br><small>Az indító, Presets, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Mutass egy rétegre"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Mutass egy részre"
+  },
+  "Power menu": {
+    "Power menu": "Főkapcsolómenü"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "Nyomd meg az <kbd>R</kbd>-t, és az az oldal mindig abban a profilban nyílik meg. A <kbd>Shift</kbd> egy számmal privát ablakot nyit. A <kbd>C</kbd> kimásolja a hivatkozást."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Nyomd meg a <kbd>Shift</kbd>+<kbd>T</kbd>-t, amikor az asztal ki van jelölve, vagy használd a gombokat. Az asztalodon ez a {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Nyomd meg újra a Super+Q-t a kilépéshez"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Nyomj meg egy alkalmazást nyitó billentyűkombinációt, és egy világító kapszula jelzi, mi nyílik, majd elhalványul, amikor az ablak megjelenik. Egy lassú alkalmazás sosem tűnik elvétett billentyűnek."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "Nyomd meg és engedd el a {Super}-t, vagy kattints az Oni Blue logóra a dokk bal végén"
+  },
+  "Press it": {
+    "Press it": "Nyomd meg"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "Nyomd meg a {Super+.}-ot, keress név szerint, és az Enter beírja és ki is másolja."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "Nyomd meg a {Super+/}-t, és fusd át a billentyűkombinációkat"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Nyomd meg bármikor a {Super+/}-t a teljes listáért. A jelenlegi beállításaidat olvassa, így a módosított billentyűkombinációkat is mutatja. Bármelyiket módosíthatod itt: <b>DMS beállítások → Billentyűkombinációk</b>."
+  },
+  "Previous": {
+    "Previous": "Előző"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Előző asztal"
+  },
+  "Previous window": {
+    "Previous window": "Előző ablak"
+  },
+  "Private": {
+    "Private": "Privát"
+  },
+  "Procession": {
+    "Procession": "Felvonulás"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "Kivetítés második képernyőre"
+  },
+  "Protection": {
+    "Protection": "Védelem"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Lehúzható gyorsbeállítások"
+  },
+  "Put it back together": {
+    "Put it back together": "Rakd össze újra"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "%1. kérdés / %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Gyorsbeállítások / Műveletközpont"
+  },
+  "Quick settings": {
+    "Quick settings": "Gyorsbeállítások"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, középen"
+  },
+  "Quit?": {
+    "Quit?": "Kilépsz?"
+  },
+  "Quiz me": {
+    "Quiz me": "Kérdezz ki"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Csak olvasható, mindig. A saját fájljaid a saját mappádban vannak, amit szabadon módosíthatsz."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "PDF-eket olvas: keresés, nagyítás, nyomtatás és űrlapkitöltés."
+  },
+  "Ready": {
+    "Ready": "Kész"
+  },
+  "Remember this site": {
+    "Remember this site": "Oldal megjegyzése"
+  },
+  "Report a problem": {
+    "Report a problem": "Hiba jelentése"
+  },
+  "Resize": {
+    "Resize": "Átméretezés"
+  },
+  "Resize a window": {
+    "Resize a window": "Ablak átméretezése"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Átméretezve. Az asztalodon ugyanígy húzhatod az ablakok közti éleket."
+  },
+  "Restart": {
+    "Restart": "Újraindítás"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Indítsd újra, és válaszd a régebbi bejegyzést a rendszerindító menüben (tartsd lenyomva a Shiftet a gép indulásakor, hogy lásd)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Indítsd újra, és válaszd az előző verziót a rendszerindító menüben (tartsd lenyomva a Shiftet a gép indulásakor, hogy lásd). A fájljaidhoz sosem nyúl."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Indítsd újra, és tartsd lenyomva a Shiftet: a rendszerindító menü mindkét verziót mutatja. Válaszd az előzőt."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Újraindítás a %1. verzióba…"
+  },
+  "Restarting…": {
+    "Restarting…": "Újraindítás…"
+  },
+  "Restore": {
+    "Restore": "Visszaállítás"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "Visszaállítva a csempéjébe."
+  },
+  "Results": {
+    "Results": "Találatok"
+  },
+  "Right-click": {
+    "Right-click": "Jobb kattintás"
+  },
+  "Right:": {
+    "Right:": "Jobbra:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "A visszaállítás csak a rendszerre vonatkozik. A fájljaidhoz használj biztonsági mentő alkalmazást"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Parancs futtatása (indító)"
+  },
+  "Run a health check": {
+    "Run a health check": "Állapotellenőrzés futtatása"
+  },
+  "Run dialog": {
+    "Run dialog": "Futtatás párbeszédablak"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Sakura teahajó"
+  },
+  "Save": {
+    "Save": "Mentés"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Mentés (alkalmazásokon belül)"
+  },
+  "Save changes?": {
+    "Save changes?": "Menti a módosításokat?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Mentve. Most már működik."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "Jelzi, mi nyílik meg, amikor megnyomsz egy billentyűkombinációt. Az Oni Blue sajátja."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Akkumulátorszint skálázása a töltési korláthoz"
+  },
+  "School": {
+    "School": "Iskola"
+  },
+  "Score": {
+    "Score": "Pontszám"
+  },
+  "Screenshot": {
+    "Screenshot": "Képernyőkép"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Képernyőkép (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Képernyőkép egy ablakról"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Képernyőkép egy területről"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Képernyőkép a teljes képernyőről"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Képernyőkép mentve"
+  },
+  "Screenshots": {
+    "Screenshots": "Képernyőképek"
+  },
+  "Scrolling": {
+    "Scrolling": "Görgetés"
+  },
+  "Search": {
+    "Search": "Keresés"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Keresés (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Alkalmazások, fájlok és beállítások keresése"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Emodzsi keresése név szerint"
+  },
+  "Search the guide": {
+    "Search the guide": "Keresés az útmutatóban"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Keresés az útmutatóban (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Keresés az útmutatóban: billentyűkombinációk, alkalmazások, frissítések, háttérképek…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Keresés: beállítások, képernyőkép, bolt…"
+  },
+  "Search…": {
+    "Search…": "Keresés…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Nézd meg és módosítsd, mit használhat az egyes alkalmazás: a fájljaidat, kamerát, mikrofont, internetet."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Minden adatvédelmi választás megtekintése"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Minden ablak és asztal egyszerre"
+  },
+  "See everything": {
+    "See everything": "Mindent látni"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "Láss mindent egyszerre a {Super+Tab}-bal"
+  },
+  "See how it works": {
+    "See how it works": "Nézd meg, hogyan működik"
+  },
+  "See more": {
+    "See more": "Több megtekintése"
+  },
+  "See title bars": {
+    "See title bars": "Címsorok megtekintése"
+  },
+  "See-through": {
+    "See-through": "Áttetsző"
+  },
+  "Select and copy": {
+    "Select and copy": "Kijelölés és másolás"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Android-alkalmazások beállítása: Aurora Store, Google Play vagy mindkettő. Ellenőrzés és javítás."
+  },
+  "Set up with %1": {
+    "Set up with %1": "Beállítva ezzel: %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Android beállítása, ellenőrzése és javítása"
+  },
+  "Settings": {
+    "Settings": "Beállítások"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Beállítások: <b>DMS beállítások → Bővítmények → Wisp</b>. Csak alkalmazások vagy minden billentyűkombináció, felül, középen vagy alul, méret, a billentyűk, és mennyit várjon."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "A billentyűkombinációk opcionálisak"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "Az általad beállított billentyűkombinációk megmaradnak. A <b>Vissza az Oni Blue alapértékeihez</b> csak azt vonja vissza, amit a Presets módosított."
+  },
+  "Show": {
+    "Show": "Megjelenítés"
+  },
+  "Show desktop": {
+    "Show desktop": "Asztal megjelenítése"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Minden billentyűkombináció megjelenítése"
+  },
+  "Show me": {
+    "Show me": "Mutasd"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Egy ablak címsorának megjelenítése vagy elrejtése, és a gombjai kiválasztása"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Egy ablak címsorának megjelenítése vagy elrejtése, és a gombjai kiválasztása. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Asztal megjelenítése"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Asztal megjelenítése (újra: vissza)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Asztal megjelenítése (nyomd meg újra a visszatéréshez)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Értesítések megjelenítése"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Szünetmentes tápot (UPS) mutat a sávban. Rejtett, amíg nincs beállítva."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Hat ablak bőven elég ilyen kis képernyőre. Zárj be egyet a {Super+Q}-val."
+  },
+  "Skip": {
+    "Skip": "Kihagyás"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Ugrás ide: %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Kihagyja a többit ebből: %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Apró kiegészítők a DMS-hez. Az Oni Blue többet is hoz, például az indítóját, a Presets-et, a Címsorokat, a Wispet és a színválasztót. Ki- és bekapcsolhatod őket itt: DMS beállítások → Bővítmények."
+  },
+  "Snap": {
+    "Snap": "Illesztés"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Ablak illesztése balra"
+  },
+  "Snap left": {
+    "Snap left": "Illesztés balra"
+  },
+  "Snap right": {
+    "Snap right": "Illesztés jobbra"
+  },
+  "Snap window left": {
+    "Snap window left": "Ablak illesztése balra"
+  },
+  "Snap window right": {
+    "Snap window right": "Ablak illesztése jobbra"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Balra illesztve: helyet cserélt a szomszédjával."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Jobbra illesztve: helyet cserélt a szomszédjával."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Az illesztés csempézett ablakokon működik. Előbb kattints egyre."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Kivágóeszköz"
+  },
+  "Solid": {
+    "Solid": "Tömör"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Tömör vagy áttetsző"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Tömör ablakok, vagy áttetszők a DMS ablakátlátszatlansági beállításával, egy gombbal a sávban."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Valami elromlott egy frissítés után"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Valami nem jó? Lépj vissza"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Speciális billentyűk"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Itt felgyorsítva: 5 másodpercenként új."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Pörgesd meg az üstökösöket"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Osztott képernyő egy tableten, elvégezve helyetted"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight és Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, a Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "Kezdés a legelejéről"
+  },
+  "Start here": {
+    "Start here": "Kezdd itt"
+  },
+  "Start menu": {
+    "Start menu": "Start menü"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Start menü, tálca, Fájlkezelő"
+  },
+  "Start over": {
+    "Start over": "Újrakezdés"
+  },
+  "Start the tour over": {
+    "Start the tour over": "A bemutató újrakezdése"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "Újrakezded a bemutatót?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Kezdd el használni az Oni Blue-t"
+  },
+  "Start with Super": {
+    "Start with Super": "Kezdd a Superrel"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Nyitva marad, amíg nézed. Válassz másikat, vagy zárd be ezzel: %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Továbbra is letiltva. A frissítések sem tehetnek bennük kárt: minden frissítés egy teljes új másolat."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Még mindig a <b>%1. verzión</b>. Semmi sem változott."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Elakadtál? A {Super+T} terminált nyit: az `ujust check-health` mindent ellenőriz."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Számolás és mértékegység-átváltás"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Számolás, plusz tudományos mód és mértékegység-átváltás."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + húzás"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + jobb gombos húzás"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + görgő"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Érintsd meg"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Csúsztatás vagy görgetés"
+  },
+  "Swiped.": {
+    "Swiped.": "Csúsztatva."
+  },
+  "Switch apps": {
+    "Switch apps": "Váltás alkalmazások között"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Váltás sötét és világos között"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Váltás matt és tömör között"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Váltás asztalok között"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Asztalváltás érintőpadon"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Váltás másik háttérképre"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Váltás a következő ablakra"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "A DMS-t világos és sötét mód között váltja, egy gombbal a sávban."
+  },
+  "System": {
+    "System": "Rendszer"
+  },
+  "System Restore": {
+    "System Restore": "Rendszer-visszaállítás"
+  },
+  "System Settings": {
+    "System Settings": "Rendszerbeállítások"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Értesítési terület (óra, Wi-Fi, hangerő)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Képernyőkép készítése egy területről"
+  },
+  "Take it apart": {
+    "Take it apart": "Szedd szét"
+  },
+  "Take your time.": {
+    "Take your time.": "Nyugodtan, ráérsz."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Fotókat és videókat készít"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Fotókat és videókat készít a webkamerával."
+  },
+  "Tap it": {
+    "Tap it": "Érintsd meg"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "Érintsd meg önmagában az indítóhoz. Tartsd lenyomva egy másik billentyűvel egy billentyűkombinációhoz."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "Érintsd meg a {Super}-t, és nyiss meg egy alkalmazást az indítóból"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "Érintsd meg a {Super}-t, és gépelj. Az indító megtalálja az alkalmazásokat, fájlokat, beállításokat és még többet"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "Érintsd meg a {Super}-t, vagy kattints a logóra a dokkban az indítóhoz. {Super+I} a beállításokhoz."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Érintsd meg a {Super}-t, vagy nyomd meg a {Super+Space}-t. Gépelj, hogy alkalmazásokat, webalkalmazásokat, fájlokat és beállításokat találj. Írj = jelet a számoláshoz. A {Super+R} parancsot futtat, a {Super+.} emodzsit keres."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Érintsd meg a {Super}-t, nyomd meg a {Super+Space}-t, vagy kattints a logóra a dokkban. Gépelj, hogy alkalmazásokat, webalkalmazásokat, fájlokat és beállításokat találj."
+  },
+  "Task Manager": {
+    "Task Manager": "Feladatkezelő"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Feladatnézet / virtuális asztalok"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Feladatkezelő (rendszerfigyelő)"
+  },
+  "Taskbar": {
+    "Taskbar": "Tálca"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Tálca és értesítési terület"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "Tíz asztal, <em>egy billentyűnyire</em>"
+  },
+  "Terminal": {
+    "Terminal": "Terminál"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Terminál (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "A terminálok előbb kérdeznek, így sosem veszítesz el véletlenül munkát. Nyomd meg újra a {Super+Q}-t a kilépéshez."
+  },
+  "Text Editor": {
+    "Text Editor": "Szövegszerkesztő"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "A szövegfájlokat ez nyitja meg: %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "Az alapból nem csinál semmit."
+  },
+  "That one: %1.": {
+    "That one: %1.": "Az: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "Az az ablak már a(z) %1. asztalon van."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "Ez egy érintés. Önmagában megnyitja az indítót. Tartsd lenyomva, és nyomj meg egy másik billentyűt egy billentyűkombinációhoz: a {Super+T} terminált nyit."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "A **Presets** alkalmazásban vannak GNOME-billentyűk: a Super érintése az áttekintés, a Super+A az alkalmazások, a Super+V az értesítések. Bármelyiket módosíthatod itt: DMS beállítások → Billentyűkombinációk."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "A **Presets** alkalmazás: válaszd a Macet. A ⌘C és ⌘V működését is beállíthatja az alkalmazásokban, és a ⌘-ot a szóköz mellé teheti"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "A **Presets** alkalmazás: válaszd a Windowst. A Win+S keresés, a Win+; emodzsi és a háromujjas alkalmazásváltás is jár vele"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "A <b>Presets</b> alkalmazás úgy állítja be a billentyűkombinációkat, érintőpad-gesztusokat és a görgetést, ahogy a kezed várja: mint Windowson, Macen vagy GNOME-ban. Mindegyiket külön választhatod. Semmi sem változik, amíg meg nem nyomod a <b>Mentés</b> gombot."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "A Számológép billentyű megnyitja az indító számológépét"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "A Copilot billentyű megnyitja az indítót"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "A Kijelző billentyű vált a megjelenítési módok között"
+  },
+  "The Dock": {
+    "The Dock": "A Dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "Az Intéző vagy Sajátgép billentyű megnyitja a Fájlokat"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "Az alatta lévő Linux-rendszer: az illesztőprogramok és az alapprogramok. Egyben frissül, és megtartja az előző verziót."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "A dokkban lévő Oni Blue logó megnyitja az összes alkalmazásodat. Vagy érintsd meg a {Super}-t, a Super billentyűdet."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "A Keresés billentyű megnyitja az indítót"
+  },
+  "The Settings app": {
+    "The Settings app": "A Beállítások alkalmazás"
+  },
+  "The Super key": {
+    "The Super key": "A Super billentyű"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "A Super billentyű a billentyűzeteden"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "Az Eszközök billentyű megnyitja a Beállításokat"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "Az alkalmazásbolt. Az alkalmazások a Flathubról jönnek, és naponta maguktól frissülnek."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "Az alkalmazásbolt. Keress egy alkalmazást, telepítsd, és magától frissül."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "A felső sáv: balra az asztalok, középen az óra, jobbra a Wi-Fi, a hang és a többi."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "A sáv a képernyő tetején"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "A sáv, az indító és a beállítások az ablakaid körül"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Az alap egy csak olvasható image. Az alkalmazásokat a Flathubról szerezd be. A CLI-eszközöket tedd Homebrew-ba (`brew`) vagy egy toolbox- vagy distrobox-konténerbe. RPM-ek rétegezése az `rpm-ostree install` paranccsal működik, de lassítja a frissítéseket, és ez a végső megoldás."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "A telepítőben választott böngészők. A **Helium** az Oni Blue választása: privát Chromium-böngésző, és a Chrome-bővítmények működnek"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "A ki nem férő címkék a <b>Több</b> alatt várnak."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "A dokk a képernyő alján. A bal végén lévő Oni Blue logó megnyitja az indítót. Alkalmazásváltás: {Alt+Tab} vagy {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "A dokk alul. A bal végén lévő Oni Blue logó is megnyitja az indítót."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "A motor a motorháztető alatt"
+  },
+  "The essentials": {
+    "The essentials": "Az alapok"
+  },
+  "The foundation": {
+    "The foundation": "Az alapzat"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "A fogaskerék megnyitja a beállításait: mely címkék látszanak, és milyen sorrendben. A webes keresés ki van kapcsolva, amíg ott be nem kapcsolod. Az asztalod nyelvén beszél."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "A fogaskerék megnyitja az indító beállításait: mely címkék látszanak, és milyen sorrendben. Oda jutsz akkor is, ha beírod: <b>indító beállításai</b>."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "A kezdőképernyő, az állapotsor és a lehúzható beállítások egy telefonon"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "A billentyűzet-világítás billentyűi világosabbá vagy halványabbá teszik"
+  },
+  "The launcher": {
+    "The launcher": "Az indító"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "Az indító saját beállításai, név szerint megtalálva."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "Az indító. Érintsd meg a {Super}-t az asztalodon az igaziért. Válassz egy alkalmazást."
+  },
+  "The list of all apps": {
+    "The list of all apps": "Az összes alkalmazás listája"
+  },
+  "The menu bar": {
+    "The menu bar": "A menüsor"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "A menüsor alkalmazásmenüi"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "A menüsor, a Dock, a Spotlight és a Vezérlőközpont együtt"
+  },
+  "The mouse works too": {
+    "The mouse works too": "Az egér is működik"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "A rendszer új másolata veszi át a helyét. Az előző a lemezen marad."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "A következő megnyitott oldal mindig a választott profilba kerül. Kattints egy hivatkozásra."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "A Windows azon része, amely mozgatja és illeszti az ablakokat"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "A Windows azon része, amelyet sosem látsz, beépített Rendszer-visszaállítással"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "A macOS ablakmozgató része, plusz a Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "A macOS azon része, amelyet sosem látsz, lezárva, hogy az alkalmazások ne módosíthassák"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "A rész, amely rendezi az ablakaidat"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "A részek, amelyek másképp működnek, mint egy klasszikus disztróban. Próbálj ki néhány parancsot."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "A választó megkérdezi, melyik profil legyen. Kattints egy kártyára, vagy nyomd meg az <kbd>1</kbd>–<kbd>3</kbd> billentyűt. A <kbd>C</kbd> inkább kimásolja a hivatkozást."
+  },
+  "The pieces": {
+    "The pieces": "A részek"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "A recept, amiről meséltem:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "Ugyanez részletesen: keresd meg a legnagyobb fájlokat és mappákat."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "Ugyanez a lap balra vagy jobbra teszi a gombokat, és egyszerre állítja be az <b>Összes ablak</b> értékét."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Ugyanaz: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "A munkamenet uwsm alatt fut"
+  },
+  "The shell is fish": {
+    "The shell is fish": "A shell a fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "A shell, amit ténylegesen használsz: a sáv, a dokk, az értesítések, a gyorsbeállítások és a beállítások alkalmazás. Bármit módosíthatsz a DMS beállításokban."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "Az állapotsor egy telefonon"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "A csík az ablak tetején a nevével és a bezárás gombbal. A módosítások azonnal érvényesek."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "Az alatta lévő rendszer, amely egyben frissül"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "A rendszer a háttérben frissíti magát, és a következő újraindításkor vált át."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "A rendszer éjszaka frissíti magát, és újraindításkor vált át."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "A tálca, a Start menü, a Műveletközpont és a zárolási képernyő együtt"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "A terminál a Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "A terminál, begépelt parancsokhoz."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "A logó három üstököse elmeséli a történetet: a verzió, amit <b>most</b> futtatsz, a várakozó <b>következő</b>, és az <b>előző</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "A felső sáv: középen az óra, jobbra a Wi-Fi és a hangerő"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "Az előző verzió mindig megmarad. Válaszd ki a rendszerindító menüben (tartsd lenyomva a Shiftet a gép indulásakor)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "A görgő címkéről címkére lép."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "A teljes operációs rendszer: minden alatta, együttműködésre beállítva."
+  },
+  "The whole thing": {
+    "The whole thing": "Az egész"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Ezek a billentyűkombinációk változnak. A többi marad, ahogy van."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "Minden éjjel elkészülnek, és a háttérben érkeznek. Újraindításkor lépnek életbe, az utolsó verzió pedig a rendszerindító menüben marad. Az `rpm-ostree status` megmutatja, mit futtatsz."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "Világítanak. Kattints egyre."
+  },
+  "Think of…": {
+    "Think of…": "Gondolj erre…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Ennek az alkalmazásnak mindig van címsora."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Ennek az alkalmazásnak sosincs címsora."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Ez törli, honnan jössz, a válaszaidat, a sáv pipáit és az első tíz perc listádat."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "Ezen az asztalon nincs vihető ablak. Válassz olyat, amelyiken van."
+  },
+  "This guide as text": {
+    "This guide as text": "Ez az útmutató szövegként"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Ez az útmutató. Bármikor újra megnyithatod az indítóból."
+  },
+  "This window": {
+    "This window": "Ez az ablak"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Három ujj balra vagy jobbra"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Három ujj oldalra"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Három ujj fel vagy le"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Pipáld ki, ha kész"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Csempézés demó. Nyomd meg a T-t terminálhoz, az E-t a Fájlokhoz, a Q-t bezáráshoz, a J-t a felosztás forgatásához, az F-et teljes képernyőhöz, a Shift+F-et lebegtetéshez, a nyilakat illesztéshez és teljes mérethez."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Csempéző ablakok"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Címsorok"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Címsorok demó. Nyomd meg a Shift+T-t a Címsorok lap megnyitásához, az Escape-et a bezáráshoz."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Címsorok csak ott, ahol <em>kellenek</em>"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Címsorok: Auto, Megjelenítés vagy Elrejtés alkalmazásonként"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "A teljes képernyőből kilépéshez kattints ide, vagy nyomd meg az F11-et"
+  },
+  "Touchpad": {
+    "Touchpad": "Érintőpad"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Érintőpad-gesztusok"
+  },
+  "Traditional": {
+    "Traditional": "Hagyományos"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Próbálj ki egy nem támogatott laptopot"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Próbáld ki: az ablakok <em>felosztják</em> a képernyőt"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Próbáld ki ezeket a valódi asztalodon. Közben pipáld ki őket. Az útmutató megjegyzi."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Próbáld: tűz, hold, szív"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "Kapcsold be: <b>⌘ használata alkalmazásokban, mint Macen</b>, és a ⌘C és ⌘V másol és beilleszt. PC-billentyűzeten a <b>⌘ a szóköz mellé</b> felcseréli a billentyűket."
+  },
+  "Two title bars": {
+    "Two title bars": "Két címsor"
+  },
+  "Two-finger click": {
+    "Two-finger click": "Kétujjas kattintás"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Írj <b>=</b> jelet számoláshoz és mértékegység-átváltáshoz. A {Super+R} parancsot futtat, a {Super+.} emodzsit keres."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Írd be az indítóba: <b>presets</b>. A telepítő <b>A stílusod</b> képernyője egyszer beállította; itt bármikor módosíthatod."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Írj = jelet az indítóba, vagy nyomd meg a Számológép billentyűt"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Emodzsi beírása"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Gépelj a mezőbe, vagy kattints egy címkére."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "Mindez alatt a Fedora Silverblue van. <b>Image-alapú</b> (atomi vagy megváltoztathatatlan néven is ismert): a rendszer egyetlen lezárt egység, amelyet az alkalmazások nem módosíthatnak, és minden frissítés egy teljes új másolat."
+  },
+  "Undo": {
+    "Undo": "Visszavonás"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Visszavonás (alkalmazásokon belül)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Visszavonva: %1 ismét olyan, mint volt."
+  },
+  "Unplug": {
+    "Unplug": "Kihúzás"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Nem mentett módosítások"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "Legfeljebb 10 asztal (munkaterület): az egyiken a böngésződ, a másikon a csevegés, a harmadikon egy játék. Húzd oldalra az asztalon, mint egy háromujjas csúsztatást."
+  },
+  "Update ready": {
+    "Update ready": "A frissítés kész"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Frissítések és visszavonás"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "A frissítések teljes image-ek"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "A frissítések egészben érkeznek, és az előző verzió mindig megmarad."
+  },
+  "Updates come at night": {
+    "Updates come at night": "A frissítések éjjel jönnek"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "GNOME-hoz szoktál?"
+  },
+  "Utilities": {
+    "Utilities": "Segédprogramok"
+  },
+  "Version %1": {
+    "Version %1": "%1. verzió"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "A %1. verzió nem indult el rendesen…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "%1. verzió, letöltés alatt"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "%1. verzió, előző"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "%1. verzió, kész"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "A videókat ez játssza le: %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Egy <em>frissítés</em> lépésről lépésre"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Háttérkép"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Háttérképválasztó"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Háttérkép-beállítások"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Háttérképek"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Másik alkalmazást szeretnél? Válaszd ki itt: <b>DMS beállítások → Alapértelmezett alkalmazások</b>, vagy kattints jobb gombbal a fájlra → <b>Megnyitás ezzel</b> → <b>Mindig ezt használja</b>. A te választásod nyer a miénkkel szemben."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Lebegjen?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "Mindent ahhoz hasonlítunk, amit már ismersz."
+  },
+  "Weather": {
+    "Weather": "Időjárás"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "Webalkalmazás · Helium, Személyes"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "Webalkalmazás · Helium, Munka"
+  },
+  "Web apps": {
+    "Web apps": "Webalkalmazások"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "Webalkalmazások és Android-alkalmazások"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "A webalkalmazások mutatják a böngészőjüket és profiljukat, például „Gmail · Munka”. Ha az Android-alkalmazások be vannak állítva, saját címkét és kis jelvényt kapnak."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "A böngészőből telepített webalkalmazások jelzik, melyik böngészőben és profilban nyílnak meg, például „Gmail · Munka”."
+  },
+  "Web browser": {
+    "Web browser": "Webböngésző"
+  },
+  "Welcome": {
+    "Welcome": "Üdv"
+  },
+  "Welcome back.": {
+    "Welcome back.": "Üdv újra."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Üdv az Oni Blue-ban"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "Amivel a DMS készült (sosem kell hozzányúlnod)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Mi az Oni Blue"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Mit szeretnél <em>telepíteni?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Mit oszt meg ez a számítógép?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "Mi van, ha nem tud elindulni?"
+  },
+  "What it is": {
+    "What it is": "Mi ez"
+  },
+  "What opens files": {
+    "What opens files": "Mi nyitja meg a fájlokat"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "Mi nyitja meg a <em>fájljaidat</em>"
+  },
+  "What you know": {
+    "What you know": "Amit ismersz"
+  },
+  "What you want": {
+    "What you want": "Amit szeretnél"
+  },
+  "What's happening": {
+    "What's happening": "Mi történik"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "Ha valami <em>nem jó</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "Ha valami nem jó"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Hova lett <em>minden?</em>"
+  },
+  "Where it is": {
+    "Where it is": "Hol van"
+  },
+  "Where it lives": {
+    "Where it lives": "Hol lakik"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "Honnan jön a legtöbb alkalmazás"
+  },
+  "Where things are": {
+    "Where things are": "Hol mi van"
+  },
+  "Where you come from": {
+    "Where you come from": "Honnan jössz"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Mely címkék látszanak, és milyen sorrendben"
+  },
+  "Which keys?": {
+    "Which keys?": "Mely billentyűk?"
+  },
+  "Which side": {
+    "Which side": "Melyik oldal"
+  },
+  "Window transparency": {
+    "Window transparency": "Ablakátlátszóság"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "A Windows egésze"
+  },
+  "Windows key": {
+    "Windows key": "Windows billentyű"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Az ablakok kissé áttetszőn indulnak. A felső sáv <b>Ablakátlátszóság</b> gombja tömörré teszi őket; a mellette lévő nap és hold vált világos és sötét között."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: egy kis fény, amely azt mondja: „már jön”"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "Egy ablakkal nincs hova menni. Nyiss meg egy másikat, aztán húzd újra."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "Starshippel, zoxide-dal (a `cd` a gyakran használt mappákba ugrik), eza-val és bat-tal. A `micro` az alapértelmezett szerkesztő. A bash is megvan még."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "A hüvelykujjaddal és három ujjal: összes alkalmazás vagy üres asztal"
+  },
+  "Work": {
+    "Work": "Munka"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "Munka, személyes, iskola. A legtöbbünknek több böngészőprofilja van, és a hivatkozások abban kötnek ki, amelyik utoljára nyitva volt. Az Oni Blue előbb kérdez. Kattints egy hivatkozásra a csevegésben."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Telepítőt (.iso fájlt) ír egy USB-meghajtóra."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Igen, értem"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Bármikor válthatsz a felső %1 gombbal, vagy az <kbd>F11</kbd>-gyel."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "A nevek nélkül is használhatod. Akkor segítenek, ha segítséget keresel."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Ezek a nevek nem kellenek az Oni Blue használatához. Akkor segítenek, ha segítséget keresel, vagy ha valaki azt mondja: „ez Hyprland-dolog”. Mutass egy részre."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "Tíz asztalod van: {Super+1}–{Super+0}, vagy csúsztass három ujjal."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "Ismered a dnf-et és a terminált"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Ezekre sosincs szükséged: minden egérrel is működik. Kattints a {Super}-re, és minden vele működő billentyű felvillan. Kattints egy világító billentyűre."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "<em>Készen</em> állsz"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "A <b>%1. verzión</b> vagy. A %2. verzió a rendszerindító menüben marad, biztos, ami biztos. A fájljaid nem mozdultak."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "A(z) <b>%1.</b> asztalon vagy."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Az <b>1.</b> asztalon vagy."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "A <b>%1. verziót</b> futtatod. A fájljaid a nyitott középen vannak, a rendszertől külön. Nyomd meg az 1. lépést."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "A <b>2. verziót</b> futtatod. A fájljaid középen vannak, a rendszertől külön. Nyomd meg az 1. lépést."
+  },
+  "Your call": {
+    "Your call": "Rajtad múlik"
+  },
+  "Your files": {
+    "Your files": "A fájljaid"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "A fájljaid és mappáid. A meghajtók és USB-meghajtók is itt jelennek meg."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "A fájljaid külön vannak: a frissítések és a visszaállás sosem nyúlnak hozzájuk."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "A fájljaid<small>Külön. Sosem nyúlnak hozzájuk.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "Az első <em>tíz perced</em>"
+  },
+  "Your map": {
+    "Your map": "A térképed"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "A saját billentyűid maradnak"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "Az `/etc/os-release` szerint `ID=oni-blue` és `ID_LIKE=\"fedora\"`, mint a Bluefinnél. A Fedorát támogató telepítőszkriptek az `ID_LIKE`-ot olvassák. Amelyik csak az `ID=fedora`-t nézi, azt írhatja: \"unsupported\", ilyenkor használd a Fedora-utasításait vagy egy toolboxot."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar és más), `xz` és `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, nem a régi `.conf` formátum. A `~/.config/hypr/dms/` fájljai a DMS-éi: billentyűkombinációk, színek, monitorok és ablakszabályok. Ezeket a DMS beállításokban szerkeszd, ne kézzel, különben a DMS felülírja őket. A saját módosításaidat a `binds-user.lua`-ba és a saját fájljaidba tedd."
+  },
+  "a web link": {
+    "a web link": "egy webes hivatkozás"
+  },
+  "blue heart": {
+    "blue heart": "kék szív"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, konténerek"
+  },
+  "comet": {
+    "comet": "üstökös"
+  },
+  "current": {
+    "current": "jelenlegi"
+  },
+  "desktops demo": {
+    "desktops demo": "asztalok demó"
+  },
+  "everyday things": {
+    "everyday things": "mindennapi dolgok"
+  },
+  "fire": {
+    "fire": "tűz"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · demóterminál, amely magyaráz, sosem futtat"
+  },
+  "getting apps": {
+    "getting apps": "alkalmazások beszerzése"
+  },
+  "heart": {
+    "heart": "szív"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock vagy swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS vagy Android egy telefonon"
+  },
+  "launcher settings": {
+    "launcher settings": "indító beállításai"
+  },
+  "limit": {
+    "limit": "korlát"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "A macOS egésze"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako vagy swaync"
+  },
+  "moon": {
+    "moon": "hold"
+  },
+  "nothing waiting": {
+    "nothing waiting": "semmi sem vár"
+  },
+  "nothing yet": {
+    "nothing yet": "még semmi"
+  },
+  "overnight": {
+    "overnight": "éjszaka"
+  },
+  "private": {
+    "private": "privát"
+  },
+  "rocket": {
+    "rocket": "rakéta"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi vagy fuzzel"
+  },
+  "slide": {
+    "slide": "dia"
+  },
+  "sparkles": {
+    "sparkles": "csillogás"
+  },
+  "star": {
+    "star": "csillag"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww vagy hyprpaper, matugen színekkel"
+  },
+  "the Windows key": {
+    "the Windows key": "a Windows billentyű"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "a Windows billentyű vagy a ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "a ⌘ Command billentyű"
+  },
+  "thumbs up": {
+    "thumbs up": "felfelé mutató hüvelykujj"
+  },
+  "tiling demo": {
+    "tiling demo": "csempézés demó"
+  },
+  "title bars": {
+    "title bars": "címsorok"
+  },
+  "title bars demo": {
+    "title bars demo": "címsorok demó"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "frissítések és Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "integetés"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "A {%1} átvitte ezt: <b>%2</b>, a(z) %3. asztalról a(z) %4. asztalra, és te is vele mentél."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "A {%1} áthelyezte ide: <b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. Mac-billentyűkkel a Presets alkalmazásból: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. A {Super} a rendszeré: alkalmazások megnyitása, ablakok mozgatása és asztalváltás. ⌘C és ⌘V kell? Kapcsold be a Presets alkalmazásban: **⌘ használata alkalmazásokban, mint Macen**."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. Terminálban használd a {Ctrl+Shift+C} és {Ctrl+Shift+V} kombinációt."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, mint a Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "A {Super+/} bármikor felsorol minden billentyűkombinációt."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "A {Super+1}–{Super+0} az 1–10. asztalra ugrik. A {Super+Ctrl+Left} és {Super+Ctrl+Right} a használt asztalokon lépked végig."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "A {Super+A} megnyitja a gyorsbeállításokat: Wi-Fi, Bluetooth, hang, fényerő."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "A {Super+B} hivatkozás nélkül nyit meg egy profilt."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Minden hivatkozás, amire kattintasz, megkérdezi, melyik böngészőt és profilt használja. A fogaskerék (vagy az S) megnyitja a beállításait"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Nyomd meg újra, hogy visszajöjjenek az ablakaid"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "A {Super+I} megnyitja a DMS beállításokat, ahol szinte minden itteni dolog módosítható."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Gyorsbeállítások: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "A {Super+J} elforgat egy felosztást. A {Super+Left} {Super+Right} egy oldalra illeszti az ablakot."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">vagy</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "A {Super+L} zárolja a képernyőt."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "A {Super+N} megmutatja az értesítéseidet."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "A {Super+P} a következő kijelzőprofilra vált"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (a terminálok előbb kérdeznek)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "A {Super+Shift+1}–{Super+Shift+0} arra az asztalra viszi az aktuális ablakot, és te is vele mész."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "A {Super+Shift+F} lebegteti az ablakot, és visszateszi."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} vagy {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. Mac-billentyűkkel a Presets alkalmazásból: ⌘⇧3, ⌘⇧4 és ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}, vagy <b>címsorok</b> az indítóban"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}, vagy érintsd meg a {Super}-t"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Áttekintés.</b> Kattints egy asztalra, hogy odaugorj."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "A {Super+Tab} minden ablakot és asztalt egyszerre mutat. A {Super+Ctrl+D} új, üres asztalt nyit."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}, és {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}, vagy csúsztass felfelé három ujjal"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "A {Super+T} megnyitja."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "A {Super+W} megnyitja a háttérképválasztót. Saját képek hozzáadásához nyisd meg a **Háttérképek** alkalmazást."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + húzás"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + jobb gombos húzás"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

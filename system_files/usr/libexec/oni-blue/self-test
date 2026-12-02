@@ -65,7 +65,7 @@ else
     t "DMS shell running"                          pgrep -u "$U" -f 'qs .*dms|quickshell'
     t "Dock has the app launcher (Oni Blue mark)"   grep -q '"launcherLogoCustomPath": "/usr/share/oni-blue/logo/' "$H/.config/dms/settings.json"
     t "Emoji picker plugin installed"              test -f /etc/xdg/quickshell/dms-plugins/oniEmoji/plugin.json
-    t "Super+. bound to the emoji picker"          grep -q 'spotlight toggleQuery' "$H/.config/hypr/dms/binds.lua"
+    t "Super+. bound to the emoji picker"          grep -qE 'SUPER \+ period.*(oni-launcher emoji|spotlight toggleQuery)' "$H/.config/hypr/dms/binds.lua"
     t "Disk warnings on (oni-disk-watch.timer)"    uctl is-active --quiet oni-disk-watch.timer
     t "Weekly tidy-up on (oni-housekeeping.timer)" uctl is-active --quiet oni-housekeeping.timer
     # The browsers picked in the installer (/etc/oni-blue/browsers), or Helium if it didn't ask

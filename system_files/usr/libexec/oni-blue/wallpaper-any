@@ -28,7 +28,8 @@ for f in "$ANY"/*; do
     n="${f##*/}"
     case "${n,,}" in
         .*|*$'\n'*) continue ;;
-        *.jpg|*.jpeg|*.png|*.webp|*.jxl|*.avif|*.gif|*.bmp|*.tif|*.tiff) ;;
+        # What DMS shows: the Wallpapers app's IMAGE_EXT (it converts .tif and .heic first)
+        *.jpg|*.jpeg|*.png|*.webp|*.gif|*.bmp|*.avif|*.jxl|*.heif|*.exr|*.svg) ;;
         *) continue ;;
     esac
     now[$n]=1

@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# Một cách khác để giữ công cụ CLI trong container, tách khỏi hệ thống."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Kiểm tra bản cập nhật, ổ đĩa, dung lượng và dịch vụ."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Ứng dụng desktop: Bazaar (Flathub). Công cụ CLI: brew, hoặc một toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Giải phóng dung lượng an toàn."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: nơi dành cho công cụ dòng lệnh. Không cần khởi động lại."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# script chỉ kiểm tra ID=fedora có thể báo \"unsupported\": hãy dùng hướng dẫn Fedora của nó hoặc một toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Đăng xuất bạn."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Tạo một container Fedora khớp với phiên bản này."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Chưa cài. Terminal ở đây là Ghostty: Super+T mở nó."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# Không có trên hệ thống gốc: đó là một image chỉ đọc."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Không gì được chia sẻ trừ khi bạn chọn."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Các lệnh trợ giúp của Oni Blue. Thử ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Các script hỗ trợ Fedora đọc ID_LIKE. Script nào chỉ kiểm tra"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Hiện phiên bản hệ thống bạn đang chạy, phiên bản trước được giữ"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Hiện những gì máy tính này chia sẻ, và cách thay đổi từng thứ."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# Chạy ứng dụng như một unit systemd. Dùng dạng này trong phím tắt của bạn."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Các bước bên trong container toolbox của bạn."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Vẫn còn. Terminal khởi động fish, còn bash vẫn là shell đăng nhập."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# Trình soạn thảo mặc định."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# Terminal chính. Super+T mở nó."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# Tệp hệ thống là chỉ đọc, nên phần lớn thói quen sudo không áp dụng."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Bản demo này biết vài lệnh. Gõ help để xem."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Thử: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Gõ một lệnh bạn hay dùng trên distro khác. Gõ help để có gợi ý."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Gõ help để xem các lệnh bản demo này biết."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# Ở đây cat chạy bat."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# trong menu khởi động, và bản cập nhật chờ lần khởi động lại tới."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# Ở đây ls, ll và lt chạy eza."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install thêm một RPM thành lớp trên image. Nó hoạt động, nhưng"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# làm chậm cập nhật, nên là cách cuối cùng. Bản cập nhật tự đến."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, rồi toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# nơi dnf hoạt động như bình thường."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd nhảy tới các thư mục bạn hay dùng."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 và %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 giờ đã có thanh tiêu đề. Thay đổi có hiệu lực ngay."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 giờ không có thanh tiêu đề. Đóng bằng Super+Q, hoặc giữ Super rồi kéo."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "Giờ %1 phím có tác dụng"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 giờ có hai thanh tiêu đề, của nó và của chúng tôi. Vì vậy chế độ Tự động để yên nó."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 / %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 mở trong"
+  },
+  "%1 results": {
+    "%1 results": "%1 kết quả"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "Hình nền %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 / %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Kiểm tra nhanh"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, quay lại sau"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, đã quen"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: về lại Tự động"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: đã ẩn thanh tiêu đề"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: đã hiện thanh tiêu đề"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**Tệp**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Giám sát hệ thống** (có sẵn trong DMS), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": "Chương trình .exe không chạy trực tiếp"
+  },
+  "0 of 0": {
+    "0 of 0": "0 / 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "Giờ 1 phím có tác dụng"
+  },
+  "1 result": {
+    "1 result": "1 kết quả"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 mở · Shift+số riêng tư · R ghi nhớ · C sao chép · S cài đặt · Esc hủy"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 cửa sổ:</b> cửa sổ mới nhất chia đôi cửa sổ bạn đang dùng. Không gì bị che khuất."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "Thẻ <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>Mọi cửa sổ</b> đặt tất cả cửa sổ cùng lúc: Tự động, <b>Bật cho tất cả</b> hoặc <b>Tắt</b>. Ứng dụng bạn đã đặt riêng vẫn giữ lựa chọn của bạn. Hãy thử với một ứng dụng thay vào đó."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Đang sạc</b> tới %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>Cài đặt DMS → Pin</b>, trong thẻ <b>Bảo vệ</b>. Nó hỏi mật khẩu một lần để áp dụng, rồi hiện “Đã áp dụng giới hạn sạc”."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Nổi.</b> Kéo nó đi bằng thanh tiêu đề. Nhấn {Super+Shift+F} lần nữa để xếp lại."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Miễn phí, và là của bạn.</b> Không cần tạo tài khoản, không quảng cáo, không gửi gì đi đâu trừ khi bạn chọn."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Đầy ở 100%.</b> Laptop này không có giới hạn."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Toàn màn hình:</b> ngay cả thanh cũng tránh sang bên. Nhấn {Super+F} lần nữa để quay lại."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Giữ ở %1%.</b> Đang cắm điện, không sạc. Pin được nghỉ."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Đó là</b> rpm-ostree: một image chỉ đọc, được cập nhật nguyên khối. Không có <code>dnf install</code> trên máy chủ; ứng dụng lấy từ Flathub, công cụ CLI từ Homebrew hoặc toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Giống</b> Windows Update và System Restore, có sẵn và tự động. Nó không bao giờ tự khởi động lại máy của bạn."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>Giống</b> cập nhật điện thoại: cả hệ thống được thay cùng lúc, và bản cũ được giữ lại để phòng hờ."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>Giống</b> phân vùng hệ thống niêm phong của macOS: ứng dụng không thể thay đổi nó. Và phiên bản trước luôn chỉ cách một lần khởi động lại."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Đã phóng to.</b> Thanh vẫn ở đó. {Super+Down} khôi phục nó."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Không sạc.</b> Pin đang trên giới hạn %1%, nên giữ ở %2%. Nó chỉ giảm khi bạn dùng pin."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Đã ghi nhớ:</b> %1 mở thẳng trong %2, không hỏi."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>Quay lại chỉ áp dụng cho hệ thống, không bao giờ cho tệp của bạn.</b> Cập nhật và quay lại không động tới thư mục home. Hãy sao lưu tệp của bạn, như trên mọi máy tính."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>Cùng việc với</b> KWin hay Mutter, nhưng xếp lát, như i3 hay sway, với hiệu ứng mượt. Nó cũng quản lý các desktop (không gian làm việc) của bạn."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>Cùng việc với</b> phần của Windows di chuyển, ghim và xếp chồng cửa sổ. Hãy nghĩ tới Snap Layouts, được làm sẵn cho bạn mỗi lần."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>Cùng việc với</b> phần của macOS di chuyển cửa sổ, cộng thêm Spaces và Mission Control. Hãy nghĩ tới Split View, được làm sẵn cho bạn mỗi lần."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Đã lưu để xem sau.</b> Nó được đánh dấu trên thanh để bạn quay lại bất cứ lúc nào."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>Hãy nghĩ tới</b> chia đôi màn hình trên máy tính bảng, được làm sẵn mỗi lần bạn mở ứng dụng."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>Đã đánh dấu.</b> Nó hiện trên thanh phía trên."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>Hai cửa sổ:</b> màn hình chia làm đôi."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>Bản cập nhật đã sẵn sàng.</b> Nó sẽ cài vào lần khởi động lại tới. Phiên bản hiện tại vẫn nằm trong menu khởi động."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>đang giữ"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>có tác dụng với phím bạn đang giữ"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Dễ dàng"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Nhẹ"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>An toàn"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Ổn định"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> đã sao chép %1. Không mở gì."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: trang này sẽ nhớ hồ sơ bạn chọn."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> hoặc thanh phía trên để di chuyển"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> di chuyển <kbd>Enter</kbd> mở"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Dưới cùng</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Tải về ban đêm</small>Kế tiếp"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Giữ lại để phòng hờ</small>Trước đó"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Ở giữa</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Niêm phong, chỉ đọc</small>Hiện tại"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Trên cùng</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>Chào mừng tới <em>desktop mới</em> của bạn"
+  },
+  "A Mac": {
+    "A Mac": "Máy Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "Pin bền thêm nhiều <em>năm</em>"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Một container có trình quản lý gói riêng: `toolbox create`, rồi `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Một phím tắt desktop. Đổi nó trong Cài đặt DMS → Phím tắt."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "Một distro: Fedora Silverblue với Hyprland và DMS, đã cài đặt sẵn cho bạn"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "Khởi đầu tốt. Super+/ hiện danh sách bất cứ khi nào bạn cần."
+  },
+  "A fresh start": {
+    "A fresh start": "Một khởi đầu mới"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Một shell đầy đủ: thanh, trình khởi chạy, thông báo và cài đặt, viết cho Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Bàn phím tự <em>giải thích</em>"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Một desktop gọn nhẹ, dành sức mạnh máy tính cho ứng dụng của bạn."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "Cửa sổ phóng to sẽ đứng yên. Nhấp <b>+</b> của nó lần nữa, hoặc nhấn {Super+Down}, để đưa về ô của nó."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "Giao diện hiện đại cho 7-Zip: tạo và mở 7z, zip và tar, và mở rar, gz, bz2 và xz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "Hình nền mới mỗi 15 phút"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "Trình quản lý mật khẩu. Mật khẩu của bạn nằm trong một tệp khóa trên máy này."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "Hình ảnh về những gì chiếm đầy ổ đĩa."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "Bảng cài đặt nhanh"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "Cửa sổ thứ hai chia đôi màn hình. Cửa sổ thứ ba lại chia đôi một nửa."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "Một chuyến tham quan ngắn, từng màn hình một. Mọi hình ở đây là đồ chơi: nhấp, kéo, nhấn phím. Không gì bạn làm ở đây thay đổi máy tính của bạn."
+  },
+  "A slow app": {
+    "A slow app": "Một ứng dụng chậm"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "Một phép tính, ngay trong trình khởi chạy."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "Một compositor Wayland xếp lát, như sway, có hiệu ứng"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Bộ công cụ để dựng những thứ quanh cửa sổ: thanh, menu, cửa sổ bật lên. DMS được xây bằng nó. Trên desktop nó chỉ chạy ngầm; bạn không bao giờ mở nó."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Action Center / cài đặt nhanh"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Activity Monitor"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Thêm hoặc bỏ một phím."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "Thêm hình của bạn trong ứng dụng <b>Hình nền</b>: Tối, Sáng hoặc Cả hai."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Thêm hình nền của bạn và xếp chúng vào Tối, Sáng hoặc Cả hai."
+  },
+  "Again": {
+    "Again": "Lại"
+  },
+  "All": {
+    "All": "Tất cả"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "Xong rồi. Chúc bạn vui với Oni Blue."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Mọi phím tắt"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "Cả mười desktop đều đã có gì đó."
+  },
+  "All windows": {
+    "All windows": "Mọi cửa sổ"
+  },
+  "Already here": {
+    "Already here": "Đã có sẵn"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Đã có trên <em>máy tính</em> của bạn"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "Một AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "Một ứng dụng chạy sai"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Phím tắt ứng dụng: dùng bên trong ứng dụng."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "Ứng dụng chỉ có dạng AppImage"
+  },
+  "An update arrives": {
+    "An update arrives": "Có bản cập nhật"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "Còn <em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "Cài đặt Android"
+  },
+  "Android apps": {
+    "Android apps": "Ứng dụng Android"
+  },
+  "Another Linux": {
+    "Another Linux": "Linux khác"
+  },
+  "Answer each one": {
+    "Answer each one": "Trả lời từng câu"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Áp dụng"
+  },
+  "Apps": {
+    "Apps": "Ứng dụng"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Ứng dụng hỏi trước khi dùng tệp, camera hay micro của bạn."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Ứng dụng chạy như các unit systemd. Mở ứng dụng bằng `uwsm app -- <app>` trong phím tắt. Đăng xuất bằng `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Ứng dụng tự cập nhật khi bạn đang dùng. Không bao giờ cần khởi động lại máy, chỉ cần mở lại ứng dụng đó."
+  },
+  "Archive tools": {
+    "Archive tools": "Công cụ nén"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Tệp nén mở trong %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "Trình khởi chạy ArtCraft"
+  },
+  "Ask for help": {
+    "Ask for help": "Nhờ trợ giúp"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Luôn hỏi trước"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Đỉnh cực quang"
+  },
+  "Auto": {
+    "Auto": "Tự động"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Tự động, Hiện hoặc Ẩn cho từng ứng dụng, và các nút bạn muốn. Xem trang về thanh tiêu đề."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "Tự động: Oni Blue thêm thanh tiêu đề cho ứng dụng này."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Tự động: chỉ thêm thanh tiêu đề nếu ứng dụng không tự vẽ."
+  },
+  "Automatic": {
+    "Automatic": "Tự động"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Xếp lát tự động, thêm {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Tự động. Không bao giờ tự khởi động lại máy của bạn"
+  },
+  "Back": {
+    "Back": "Quay lại"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Đã về lại ô."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Đã về <b>Phiên bản %1</b>, y như cũ. Tệp của bạn không hề bị động tới."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Quay lại laptop có hỗ trợ"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Về desktop %1."
+  },
+  "Back to the start": {
+    "Back to the start": "Về đầu"
+  },
+  "Bar": {
+    "Bar": "Thanh"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "Có thanh hay không, những phím này luôn hoạt động"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Pin hao mòn nhanh nhất ở 100%. <b>Giới hạn sạc</b> dừng sạc sớm, ví dụ ở 80%. Kéo giới hạn, nhấn Áp dụng rồi cắm sạc."
+  },
+  "Battery": {
+    "Battery": "Pin"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Pin ở mức %1 phần trăm"
+  },
+  "Battery backup": {
+    "Battery backup": "Pin dự phòng"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar là kho ứng dụng. Ứng dụng từ đó tự cập nhật."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Gác xép Bazaar"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Trước đó<small id=\"vbefore\">Phiên bản 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "Tốt nhất: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Bị chặn. Tệp hệ thống là chỉ đọc, nên ứng dụng không thể làm hỏng chúng."
+  },
+  "Boot menu": {
+    "Boot menu": "Menu khởi động"
+  },
+  "Browser": {
+    "Browser": "Trình duyệt"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Hồ sơ trình duyệt"
+  },
+  "Browser picker": {
+    "Browser picker": "Bộ chọn trình duyệt"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Bộ chọn hồ sơ trình duyệt"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Trình duyệt, chat, văn phòng, trò chơi, ứng dụng sáng tạo"
+  },
+  "Built in": {
+    "Built in": "Có sẵn"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Cháy mát. Không bao giờ tắt."
+  },
+  "Calculator": {
+    "Calculator": "Máy tính"
+  },
+  "Camera": {
+    "Camera": "Camera"
+  },
+  "Cancel": {
+    "Cancel": "Hủy"
+  },
+  "Cancelled.": {
+    "Cancelled.": "Đã hủy."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "Đã hủy. Không mở gì."
+  },
+  "Carry a window": {
+    "Carry a window": "Mang theo cửa sổ"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "Mang theo đang tắt. Các số bên dưới chỉ nhảy tới."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "Mang theo đang bật: chọn một số desktop bên dưới, cửa sổ bạn đang dùng sẽ đi cùng bạn tới đó."
+  },
+  "Carry the window": {
+    "Carry the window": "Mang cửa sổ theo"
+  },
+  "Categories": {
+    "Categories": "Danh mục"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "Đổi bất cứ lúc nào bằng nút phía trên. Màn hình <b>Phong cách của bạn</b> trong trình cài đặt cũng đã hỏi điều này; ứng dụng <b>Presets</b> đổi phím, cử chỉ và cuộn về sau."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Đổi cử chỉ"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Đổi hình nền"
+  },
+  "Changed": {
+    "Changed": "Đã đổi"
+  },
+  "Chapters": {
+    "Chapters": "Chương"
+  },
+  "Charge limit": {
+    "Charge limit": "Giới hạn sạc"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Đã áp dụng giới hạn sạc"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "Phần cứng này không hỗ trợ giới hạn sạc."
+  },
+  "Chat": {
+    "Chat": "Chat"
+  },
+  "Check": {
+    "Check": "Kiểm tra"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "Thẻ giúp thu hẹp"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "Các thẻ dưới ô tìm kiếm phân loại ứng dụng; phần còn lại nằm trong <b>Thêm ▾</b>. Cuộn trên chúng hoặc nhấn {Ctrl+Tab}; {Ctrl+1} đến {Ctrl+9} nhảy tới một thẻ."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Chọn hồ sơ trình duyệt"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Chọn phiên bản để khởi động"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Chọn phiên bản trước trong menu khởi động"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Chọn việc mà vuốt và chụm trên touchpad sẽ làm. Ban đầu giống trackpad của Mac."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Chọn ứng dụng nào có thanh tiêu đề"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Chọn hồ sơ trình duyệt"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Chọn hình nền"
+  },
+  "Class group": {
+    "Class group": "Nhóm lớp"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "Xóa đánh dấu"
+  },
+  "Click Super": {
+    "Click Super": "Nhấp Super"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Nhấp Super lần nữa để thả: chạm riêng Super sẽ mở trình khởi chạy."
+  },
+  "Click a file": {
+    "Click a file": "Nhấp một tệp"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Nhấp một tệp để xem ứng dụng nào mở nó."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Nhấp lại phím đang giữ để thả."
+  },
+  "Click a link": {
+    "Click a link": "Nhấp một liên kết"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Nhấp một liên kết trong cuộc chat."
+  },
+  "Click a window": {
+    "Click a window": "Nhấp một cửa sổ"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Hãy nhấp một cửa sổ trước."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Nhấp bất kỳ cửa sổ nào trên desktop. Trên desktop của bạn, Esc để hủy."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Nhấp vào nó, hoặc phím bất kỳ. Phím sáng là phím có tác dụng."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "Nhấp các phím: phím giữ trước, rồi tới phím chính. Chạm Super là nhấp Super hai lần."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Nhấp logo hoặc chạm <b>Super</b> trong các nút để mở trình khởi chạy. Hoặc nhấn <kbd>T</kbd> khi desktop đang được chọn."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Nhấp logo để mở ứng dụng"
+  },
+  "Clipboard": {
+    "Clipboard": "Bảng nhớ tạm"
+  },
+  "Clipboard history": {
+    "Clipboard history": "Lịch sử bảng nhớ tạm"
+  },
+  "Close": {
+    "Close": "Đóng"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Đóng (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Đóng cửa sổ"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Đóng rồi mở lại"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "Đóng bằng {Super+Q}, rồi mở lại từ trình khởi chạy. Ứng dụng cập nhật tách khỏi hệ thống, nên thường chỉ cần vậy."
+  },
+  "Close search": {
+    "Close search": "Đóng tìm kiếm"
+  },
+  "Close the guide": {
+    "Close the guide": "Đóng hướng dẫn"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Đóng cửa sổ (terminal hỏi trước)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Đã đóng. Các cửa sổ khác giãn ra lấp chỗ trống."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Tàu điện ven biển"
+  },
+  "Color picker": {
+    "Color picker": "Bộ chọn màu"
+  },
+  "Colors": {
+    "Colors": "Màu sắc"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "Màu sắc lấy từ hình nền. Các plugin như Wisp thêm những điều nhỏ."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "Màu sắc theo <em>hình nền</em> của bạn"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Màu lấy từ hình nền này:"
+  },
+  "Come back to this": {
+    "Come back to this": "Quay lại sau"
+  },
+  "Comfortable": {
+    "Comfortable": "Đã quen"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "Đã quen với <em>%1</em> chưa?"
+  },
+  "Coming from": {
+    "Coming from": "Đến từ"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Đến từ Windows. Nhấp để đổi"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Đến từ Mac. Nhấp để đổi"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Bạn đến từ Mac?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Đến từ Linux khác. Nhấp để đổi"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "Phím Command"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Công cụ dòng lệnh và lập trình"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "Công cụ dòng lệnh: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Trung tâm điều khiển"
+  },
+  "Control center": {
+    "Control center": "Trung tâm điều khiển"
+  },
+  "Copied": {
+    "Copied": "Đã sao chép"
+  },
+  "Copy": {
+    "Copy": "Sao chép"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Sao chép (trong ứng dụng, như trên Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "Sao chép và dán vẫn như cũ"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "Sao chép và dán dùng Ctrl, không phải ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Sao chép, trong terminal"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Đỉnh đỏ thẫm"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) là <b>shell</b>: thanh, trình khởi chạy, dock, thông báo, cài đặt nhanh, màn hình khóa và cài đặt. Chọn một phần."
+  },
+  "DMS Settings": {
+    "DMS Settings": "Cài đặt DMS"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "Cài đặt DMS → Pin"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "Cài đặt DMS → Plugin"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS được xây bằng Quickshell, bộ công cụ để làm desktop. Bạn không bao giờ cần động tới nó. Nếu DMS là ngôi nhà bạn ở, thì Quickshell là những viên gạch xây nên nó."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS là mọi thứ <em>quanh</em> cửa sổ của bạn"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS là thanh, trình khởi chạy, dock, cài đặt nhanh và cài đặt: mọi thứ quanh cửa sổ của bạn."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS lấy màu cho thanh, menu, nút và nhiều ứng dụng từ hình nền. Đổi hình nền bằng {Super+W} và mọi thứ đổi theo. Chọn một hình."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS nhận plugin: tiện ích nhỏ nằm trên thanh hoặc bật lên khi bạn cần. Những plugin này có sẵn cùng Oni Blue."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, trên cùng"
+  },
+  "Dark": {
+    "Dark": "Tối"
+  },
+  "Dark mode": {
+    "Dark mode": "Chế độ tối"
+  },
+  "Default": {
+    "Default": "Mặc định"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "Tùy laptop"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "Desktop %1, %2 cửa sổ"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "Desktop %1, 1 cửa sổ"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "Desktop %1, trống"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "Desktop <b>%1</b>, trống và sẵn sàng."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "Desktop <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Ứng dụng desktop"
+  },
+  "Desktops": {
+    "Desktops": "Desktop"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "Desktop 1 đến 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Demo desktop. Nhấn 1 đến 0 để nhảy tới, Shift và một số để chuyển cửa sổ tới đó, mũi tên trái phải để sang desktop trước và sau, D cho desktop mới, O cho tổng quan."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Desktop: {Super+1} … {Super+0}, hoặc vuốt ngang bằng ba ngón"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "Hộp thoại vốn đã nổi."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Hộp thoại và cửa sổ bật lên nhỏ <b>tự nổi</b>. Nhấp OK để đóng."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Phân tích dung lượng đĩa"
+  },
+  "Disks": {
+    "Disks": "Ổ đĩa"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Ổ đĩa và lưu trữ"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Chế độ hiển thị (hồ sơ tiếp theo)"
+  },
+  "Dock": {
+    "Dock": "Thanh dock"
+  },
+  "Docs": {
+    "Docs": "Tài liệu"
+  },
+  "Documents": {
+    "Documents": "Tài liệu"
+  },
+  "Done": {
+    "Done": "Xong"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "Đang tải <b>Phiên bản %1</b> trong nền. Không gì thay đổi khi bạn làm việc."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Kéo thanh tiêu đề lên cửa sổ khác để đổi bên. Kéo khe giữa các cửa sổ để đổi kích thước."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Kéo thanh tiêu đề để di chuyển cửa sổ. {Super+Shift+F} làm cửa sổ nổi."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Kéo để đổi kích thước"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Thả ra ngoài cửa sổ nên nó quay về. Thả lên cửa sổ khác để chuyển nó tới đó."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: thanh, dock, thông báo, cài đặt nhanh, màn hình khóa và cài đặt. Xây bằng Quickshell. Plugin thêm nhiều thứ nữa, như trình khởi chạy của Oni Blue."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Mỗi ứng dụng giữ menu trong cửa sổ của nó"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Mỗi cửa sổ mới chiếm một nửa chỗ. Không gì bị che."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "Ở nơi khác"
+  },
+  "Emoji": {
+    "Emoji": "Emoji"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emoji & Symbols (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Bảng emoji"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Desktop trống. Mở thứ gì đó bằng {Super+T} hoặc trình khởi chạy."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter sao chép kết quả"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "Nhập mật khẩu để mở khóa"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Mọi ứng dụng bạn có, kèm kích thước và dữ liệu. Xóa phần thừa, quay về phiên bản cũ, hoặc thêm nguồn ứng dụng khác."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Mọi trình duyệt, mọi hồ sơ"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "Mọi máy tính đều cần hệ điều hành: chương trình khởi động máy, hiện ứng dụng và giữ mọi thứ chạy. Điện thoại có iOS hoặc Android. Máy tính này có Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "Mọi tính năng"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Mỗi liên kết hỏi nó <em>thuộc về</em> đâu"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Mỗi liên kết hỏi mở trong trình duyệt và hồ sơ nào."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Mỗi liên kết hỏi mở trong trình duyệt và hồ sơ nào. {Super+B} mở nó bất cứ lúc nào."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Mỗi liên kết hỏi mở trong trình duyệt và hồ sơ nào. Chưa có trình duyệt? Lấy một cái từ Bazaar, kho ứng dụng."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Mỗi liên kết hỏi mở trong trình duyệt và hồ sơ nào: %1. Nhấn R ở đó và trang đó luôn mở trong hồ sơ bạn chọn."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Tất cả. Bạn đã thạo đường."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Mọi phím tắt"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Mọi bản cập nhật đều hoàn tác được"
+  },
+  "Everyday": {
+    "Everyday": "Hằng ngày"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Mọi thứ quanh cửa sổ của bạn"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Mọi thứ đều dùng được với chuột, touchpad hoặc màn hình cảm ứng. Phím tắt có sẵn khi bạn muốn nhanh hơn: {Super+/} liệt kê tất cả."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Mọi thứ đều dùng được bằng chuột. Phím tắt là phần thêm, không phải bài kiểm tra."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "Mọi thứ bạn từng dùng đều có chỗ ở đây, phần lớn chỉ cách một phím. Ứng dụng Presets làm phím hoạt động như máy tính bạn quen."
+  },
+  "Explore": {
+    "Explore": "Khám phá"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Ứng dụng yêu thích ở dưới"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: hệ thống <em>không thể tự làm hỏng</em> mình"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, dựa trên image với rpm-ostree. Flatpak cho ứng dụng, toolbox hoặc brew cho phần còn lại"
+  },
+  "File Explorer": {
+    "File Explorer": "File Explorer"
+  },
+  "Files": {
+    "Files": "Tệp"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Lọc phím tắt"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Lọc: chụp màn hình, desktop, khóa…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "Mười phút đầu tiên"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Trước hết: bạn <em>đến từ đâu?</em>"
+  },
+  "Five things": {
+    "Five things": "Năm điều"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak và Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Lật vùng chia từ cạnh nhau sang trên-dưới"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Lật và ghim"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "Lật cần hai cửa sổ cạnh nhau hoặc chồng lên nhau. Mở thêm một cửa sổ."
+  },
+  "Flip split": {
+    "Flip split": "Lật vùng chia"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "Lật vùng chia đó bằng {Super+J}"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "Lật hướng chia"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Đã lật: <b>cạnh nhau</b> thành <b>trên-dưới</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Đã lật: <b>trên-dưới</b> thành <b>cạnh nhau</b>."
+  },
+  "Float": {
+    "Float": "Nổi"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Cửa sổ nổi (nhấn lần nữa để xếp lại)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "Thư mục mở trong %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "Cho ứng dụng dạng AppImage. Nó thêm chúng vào trình khởi chạy và giữ chúng luôn mới."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "Cho người tò mò: đó là bộ công cụ shell QtQuick (QML), và DMS là một shell đầy đủ viết cho nó."
+  },
+  "Forget everything": {
+    "Forget everything": "Quên hết"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Đã quên. Mỗi liên kết sẽ hỏi lại."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Định dạng ổ, kiểm tra tình trạng"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Định dạng ổ, kiểm tra tình trạng, hoặc tạo ảnh đĩa."
+  },
+  "From Windows": {
+    "From Windows": "Từ Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "Từ Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "Từ Linux khác"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "Từ đây, mọi phím tắt đều hiện như vậy, như {Super+T} để mở terminal."
+  },
+  "From the launcher": {
+    "From the launcher": "Từ trình khởi chạy"
+  },
+  "Full screen": {
+    "Full screen": "Toàn màn hình"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Toàn màn hình (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Toàn màn hình"
+  },
+  "Gestures": {
+    "Gestures": "Cử chỉ"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "Lấy một ứng dụng bạn thích từ **Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Lấy và quản lý ứng dụng"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Lấy ứng dụng từ Bazaar"
+  },
+  "Getting apps": {
+    "Getting apps": "Lấy ứng dụng"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Hang động phát sáng"
+  },
+  "Go back one version": {
+    "Go back one version": "Quay về một phiên bản"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Xem lại ngay"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Đến desktop %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Đến desktop 1 đến 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Đến desktop 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Đến desktop tiếp theo"
+  },
+  "Groups": {
+    "Groups": "Nhóm"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "Bạn đã gặp <em>những thứ này</em> chưa?"
+  },
+  "Heard of it": {
+    "Heard of it": "Từng nghe"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge và hơn nữa, được tự tìm thấy. Mỗi hồ sơ có một thẻ với tên, màu và ảnh."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "Đây là cảm nhận của bạn về từng phần. Nhấp một phần để quay lại. Mở lại hướng dẫn này bất cứ lúc nào: <b>Chào mừng tới Oni Blue</b> trong trình khởi chạy."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "Đây là kế hoạch cho thứ Hai:"
+  },
+  "Hide": {
+    "Hide": "Ẩn"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Giữ Shift khi máy khởi động và chọn phiên bản trước. Nếu không khởi động được, máy tự quay về. Tệp của bạn vẫn còn."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Giữ Super và kéo để di chuyển cửa sổ. Vuốt bằng ba ngón. Và danh sách đầy đủ, nếu bạn thích danh sách."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew hoặc toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. Hoặc một container toolbox: `toolbox create`, rồi `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Bài tập về nhà đây:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Bạn muốn xem chuyến tham quan thế nào?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>sắp xếp</em> cửa sổ của bạn"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland là <b>trình quản lý cửa sổ</b>: nó vẽ mọi cửa sổ, quyết định vị trí và tạo hiệu ứng. Điểm khác lớn bạn sẽ thấy: cửa sổ không chồng chất lên nhau."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland đặt cửa sổ của bạn: chúng chia màn hình thay vì chồng chất."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland dùng cấu hình Lua của nó"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, dưới cùng"
+  },
+  "I know it": {
+    "I know it": "Tôi biết rồi"
+  },
+  "I use both": {
+    "I use both": "Tôi dùng cả hai"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Tôi không rõ có gì sai"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Tôi vẫn bị kẹt"
+  },
+  "If you added it": {
+    "If you added it": "Nếu bạn đã thêm"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "Nếu bạn nhớ <em>năm</em> điều"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Trình xem ảnh"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "Ảnh mở trong %1."
+  },
+  "In a window": {
+    "In a window": "Trong một cửa sổ"
+  },
+  "In the terminal": {
+    "In the terminal": "Trong terminal"
+  },
+  "Internet": {
+    "Internet": "Internet"
+  },
+  "It changes at once": {
+    "It changes at once": "Thay đổi ngay"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Nó kiểm tra bản cập nhật, ổ đĩa, dung lượng và dịch vụ. Để giải phóng dung lượng an toàn:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Nó không khởi động đúng, nên <b>máy đã tự quay về Phiên bản %1</b>. Tệp của bạn không hề bị động tới."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Nó làm việc mà Windows từng làm: khởi động máy, hiện ứng dụng và giữ mọi thứ chạy. Nó miễn phí, không theo dõi bạn, và được làm từ các phần mở mà ai cũng kiểm tra được."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Nó làm việc mà macOS từng làm: khởi động máy, hiện ứng dụng và giữ mọi thứ chạy. Nó miễn phí, không theo dõi bạn, và được làm từ các phần mở mà ai cũng kiểm tra được."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "Nó tải về trong nền, qua đêm. Không gì thay đổi khi bạn làm việc."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Nó vẽ chính các cửa sổ và di chuyển chúng. Bạn vừa gặp nó lúc nãy."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Nó vẽ cửa sổ, xếp lát khi bạn mở và tạo hiệu ứng cho chúng. Nó cũng quản lý desktop: tối đa mười, chỉ cách một phím."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "Nó cài đặt và cập nhật AppImage."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "Nó sẽ cài vào lần khởi động lại tới."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Nó tự nhận là Oni Blue, xây trên Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Chia ra khi bạn mở"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "Nó bắt đầu ở <b>Cửa sổ này</b>, cửa sổ bạn dùng gần nhất. <b>Nhấp một cửa sổ</b> để chọn cái khác."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Nó bắt đầu ở Cửa sổ này: %1, cửa sổ bạn dùng gần nhất. Chọn Tự động, Hiện hoặc Ẩn."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "Từ giờ nó sẽ luôn mở ở đó."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Có hiệu lực ngay khi bạn lưu. Không cần đăng xuất."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Tính năng này hoạt động khi firmware của laptop có ngưỡng sạc. Nếu không có, DMS báo phần cứng này không hỗ trợ."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Đó là một hệ thống Linux đã cài đặt sẵn cho bạn: Fedora Silverblue bên dưới, Hyprland và DMS bên trên, với ứng dụng, driver và bản cập nhật đã chạy ăn ý với nhau."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Nó đã ở tận cùng bên trái."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Nó đã ở tận cùng bên phải."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Phím này đang trống. Giao việc cho nó trong Cài đặt DMS → Phím tắt."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Nó gồm nhiều phần: Hyprland cho cửa sổ, DMS quanh chúng, Fedora Silverblue bên dưới."
+  },
+  "It's:": {
+    "It's:": "Đó là:"
+  },
+  "Jump": {
+    "Jump": "Nhảy"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Nhảy tới một phần, hoặc gõ thứ bạn đang tìm."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "Nhảy tới desktop 2 bằng {Super+2}, và quay lại bằng {Super+1}"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Chỉ chuyến tham quan, không gì khác trên màn hình. Tốt nhất cho lần xem đầu."
+  },
+  "Keep going.": {
+    "Keep going.": "Tiếp tục nhé."
+  },
+  "Keep my progress": {
+    "Keep my progress": "Giữ tiến độ của tôi"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Giữ desktop của bạn quanh nó, để thử ngay khi xem."
+  },
+  "Keyboard": {
+    "Keyboard": "Bàn phím"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Phím tắt bàn phím"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Bàn phím. Nhấp các phím, hoặc chọn nó rồi nhấn phím thật."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Phím, touchpad và cuộn như Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Phím, touchpad và cuộn như Mac"
+  },
+  "Language": {
+    "Language": "Ngôn ngữ"
+  },
+  "Language: %1": {
+    "Language: %1": "Ngôn ngữ: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A hiện tổng quan, Launch B hiện trình khởi chạy"
+  },
+  "Launcher": {
+    "Launcher": "Trình khởi chạy"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Cài đặt trình khởi chạy"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Thoát toàn màn hình"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Thoát toàn màn hình (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Để ứng dụng sửa tệp hệ thống"
+  },
+  "Let's begin": {
+    "Let's begin": "Bắt đầu nào"
+  },
+  "Light": {
+    "Light": "Sáng"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Sáng và tối, mỗi chế độ có hình nền riêng"
+  },
+  "Light mode": {
+    "Light mode": "Chế độ sáng"
+  },
+  "Light or dark": {
+    "Light or dark": "Sáng hay tối"
+  },
+  "Like…": {
+    "Like…": "Giống…"
+  },
+  "Lock": {
+    "Lock": "Khóa"
+  },
+  "Lock screen": {
+    "Lock screen": "Màn hình khóa"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Khóa màn hình"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Khóa, đăng xuất hoặc tắt nguồn"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Tra thứ bạn hay tìm tới."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Bạn đang tìm gì?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "Nhiều thứ đã có sẵn: Tệp, trình xem PDF, trình quản lý mật khẩu và hơn nữa."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "Gồm <em>bốn</em> phần"
+  },
+  "Make a window float": {
+    "Make a window float": "Làm cửa sổ nổi"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Đưa cửa sổ lên toàn màn hình"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "Làm nó hoạt động như máy tính bạn <em>quen</em>"
+  },
+  "Make it yours": {
+    "Make it yours": "Biến nó thành của bạn"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "Làm phím tắt, cử chỉ touchpad và cuộn hoạt động như Windows, Mac hoặc GNOME. Chọn riêng từng mục."
+  },
+  "Maximize": {
+    "Maximize": "Phóng to"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Phóng to cửa sổ"
+  },
+  "Media": {
+    "Media": "Đa phương tiện"
+  },
+  "Meet %1": {
+    "Meet %1": "Làm quen với %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "Làm quen với DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Làm quen với Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Làm quen với Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "Làm quen với <em>phím Super</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Chế độ"
+  },
+  "More": {
+    "More": "Thêm"
+  },
+  "More help": {
+    "More help": "Thêm trợ giúp"
+  },
+  "More than apps": {
+    "More than apps": "Không chỉ ứng dụng"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "Phần lớn phím Windows cũng dùng được ở đây. Tìm thứ bạn hay tìm tới."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "Phần lớn ứng dụng phổ biến có bản Linux trong Bazaar. Nhiều ứng dụng khác chạy dạng ứng dụng web. Steam tự chạy được phần lớn game Windows."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "Phần lớn phím tắt bắt đầu bằng một phím, gọi là <b>Super</b>. Trên bàn phím của bạn đó là <b>⌘ Command</b>, cạnh phím cách."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "Phần lớn phím tắt bắt đầu bằng một phím, gọi là <b>Super</b>. Trên bàn phím của bạn đó là <b>phím Windows</b> trên PC, <b>⌘ Command</b> trên Mac."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "Phần lớn phím tắt bắt đầu bằng một phím, gọi là <b>Super</b>. Trên bàn phím của bạn đó là phím có <b>logo Windows</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "Phần lớn phím tắt bắt đầu bằng một phím, gọi là <b>Super</b>. Trên bàn phím của bạn đó là phím nào?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Con lăn chuột"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Chuột, touchpad và <em>mọi</em> phím tắt"
+  },
+  "Move": {
+    "Move": "Di chuyển"
+  },
+  "Move a window": {
+    "Move a window": "Di chuyển cửa sổ"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Chuyển ô tìm kiếm sang trái"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Chuyển ô tìm kiếm sang phải"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Chuyển cửa sổ tới desktop %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Chuyển cửa sổ tới desktop 1 đến 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Chuyển sang trái"
+  },
+  "Move to the right": {
+    "Move to the right": "Chuyển sang phải"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Chuyển cửa sổ sang màn hình trái"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Chuyển cửa sổ sang màn hình phải"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Đã chuyển: nó chiếm phía <b>dưới</b> của %1. Thả gần cạnh khác để chọn phía khác."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Đã chuyển: nó chiếm phía <b>trái</b> của %1. Thả gần cạnh khác để chọn phía khác."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Đã chuyển: nó chiếm phía <b>phải</b> của %1. Thả gần cạnh khác để chọn phía khác."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Đã chuyển: nó chiếm phía <b>trên</b> của %1. Thả gần cạnh khác để chọn phía khác."
+  },
+  "Mum": {
+    "Mum": "Mẹ"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "Nhạc phát trong %1."
+  },
+  "Natural": {
+    "Natural": "Tự nhiên"
+  },
+  "New desktop": {
+    "New desktop": "Desktop mới"
+  },
+  "New tab": {
+    "New tab": "Thẻ mới"
+  },
+  "New to all of it": {
+    "New to all of it": "Mới với tất cả"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Mới với tất cả. Nhấp để đổi"
+  },
+  "New to me": {
+    "New to me": "Mới với tôi"
+  },
+  "New window": {
+    "New window": "Cửa sổ mới"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Cửa sổ mới nằm đè lên trên. Bạn phải lục tìm cửa sổ mình cần."
+  },
+  "Next": {
+    "Next": "Tiếp theo"
+  },
+  "Next chip": {
+    "Next chip": "Thẻ tiếp theo"
+  },
+  "Next desktop": {
+    "Next desktop": "Desktop tiếp theo"
+  },
+  "Next one now": {
+    "Next one now": "Cái tiếp theo ngay"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Desktop tiếp theo hoặc trước đó"
+  },
+  "Next to the weather": {
+    "Next to the weather": "Cạnh thời tiết"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Hình nền tiếp theo (ngẫu nhiên)"
+  },
+  "Next window": {
+    "Next window": "Cửa sổ tiếp theo"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Kế tiếp<small id=\"vnext\">chưa có gì</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Làm tốt lắm. Phần còn lại sẽ đến khi bạn dùng."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "Không có `sudo dnf install` trên hệ thống"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "Không còn desktop nào đang dùng theo hướng đó."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Không cần mở lại ứng dụng. <b>Hoàn tác</b> sẽ đưa nó về."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Không có câu trả lời sai, và bạn không bao giờ phải cài những thứ này. Chọn <b>Tôi biết rồi</b> và chương đó được đánh dấu và bỏ qua. Thanh phía trên vẫn đưa bạn tới đó."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Chưa trả lời"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Chưa đánh dấu"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Không ghi nhớ."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Chưa lưu. Không gì thay đổi cho tới khi bạn nhấn Lưu."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Không phải cái này: thử lại, hoặc <b>Chỉ cho tôi</b>."
+  },
+  "Not yet": {
+    "Not yet": "Chưa"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Chưa, tôi sẽ quay lại"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Ghi chú và tệp văn bản thuần"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Ghi chú và tệp văn bản thuần."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Không tìm thấy gì. Thử từ khác."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Không tìm thấy gì. Thử từ khác: “wifi”, “cài đặt”, “chụp màn hình”."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "Mặc định không có gì ở đây"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Không gì được chia sẻ trừ khi bạn chọn. Để xem bạn đã chọn gì, và cách đổi từng thứ, hãy chạy:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Không có kết quả khớp."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Không có kết quả khớp. Thử “cài đặt”, “tệp” hoặc “chụp màn hình”. Hoặc nhấn {Super+/} trên desktop để xem mọi phím tắt."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "Chưa có gì cho tổ hợp này"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Không có gì để đóng. Hãy mở thứ gì đó trước."
+  },
+  "Notification Center": {
+    "Notification Center": "Notification Center"
+  },
+  "Notifications": {
+    "Notifications": "Thông báo"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Hiện tại<small id=\"vnow\">Phiên bản 2</small>"
+  },
+  "Off": {
+    "Off": "Tắt"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Tắt: thanh hiện mức pin thật."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Ứng dụng văn phòng, ảnh, video, thiết kế và 3D để chọn: WordCraft, PhotoCraft, FilmCraft, CADCraft và hơn nữa. Thêm hoặc gỡ: `ujust artcraft on` hoặc `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "Ở chế độ <b>Tự động</b>, Oni Blue chỉ thêm thanh mảnh cho cửa sổ không tự vẽ thanh. Khi nó đoán sai, hãy tự đặt cho ứng dụng đó:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "Trên Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "Trên Oni Blue: cửa sổ chia sẻ màn hình"
+  },
+  "On Windows": {
+    "On Windows": "Trên Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "Trên Windows: cửa sổ chồng chất"
+  },
+  "On a Mac": {
+    "On a Mac": "Trên Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "Trên bàn phím Mac, ⌘ là phím Super của bạn. Tìm thứ bạn hay tìm tới."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "Trên Mac: cửa sổ chồng chất"
+  },
+  "On a phone": {
+    "On a phone": "Trên điện thoại"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "Trên touchpad, vuốt ngang bằng ba ngón. Với chuột, giữ {Super} và xoay con lăn."
+  },
+  "On battery.": {
+    "On battery.": "Đang dùng pin."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "Đang dùng pin. Pin sắp hết: hãy cắm sạc."
+  },
+  "On for all": {
+    "On for all": "Bật cho tất cả"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Một phím riêng lẻ chỉ gõ chữ. Hãy giữ Super, Ctrl hoặc Alt trước."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "Trên phần lớn máy tính: cửa sổ chồng chất"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "Trên phần lớn desktop: cửa sổ chồng chất"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "Trên desktop của bạn nó có hiệu lực ngay. {Super+/} hiện phím tắt như hiện tại."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "Trên desktop của bạn, <kbd>S</kbd> (hoặc bánh răng) mở cài đặt của bộ chọn: khi nào liên kết hỏi, hồ sơ mặc định, ứng dụng web và hơn nữa."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "Trên desktop của bạn, Enter sao chép kết quả."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "Trên desktop của bạn, Enter mở <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "Bật: pin giữ ở mức giới hạn sẽ hiện là 100%."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "Một ô để <em>tìm</em> mọi thứ"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "Từng cái trong Cài đặt DMS → Plugin → Cử chỉ, hoặc cả một phong cách trong ứng dụng **Presets**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "Một ứng dụng cài đặt cho tất cả"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Một cửa sổ lấp đầy màn hình."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Một cửa sổ lấp đầy màn hình. Mở cửa sổ thứ hai, rồi kéo một cái bằng thanh tiêu đề."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (Phiên bản 2, trước đó)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (Phiên bản 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue có sẵn những ứng dụng này, dùng được cả khi offline. Những cái có nhãn <span class=\"src fh\">Flathub</span> tự cập nhật khi bạn online. Gỡ một cái thì nó sẽ không quay lại."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue là hệ điều hành: nó vận hành máy tính của bạn, như Windows từng làm."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue là hệ điều hành: nó vận hành máy tính của bạn, như iOS hay Android trên điện thoại."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue là hệ điều hành: nó vận hành máy tính của bạn, như macOS từng làm."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue là hệ điều hành: nó vận hành máy tính của bạn, như distro trước của bạn từng làm."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue là thứ <em>vận hành</em> máy tính của bạn"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Của riêng Oni Blue"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Phím tắt của Oni Blue: các phím của Windows, cộng thêm vài phím nữa. Super+/ hiện tất cả."
+  },
+  "Open %1": {
+    "Open %1": "Mở %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "Mở **Presets** từ trình khởi chạy và chọn phong cách bạn quen: Windows, Mac hoặc GNOME"
+  },
+  "Open Files": {
+    "Open Files": "Mở Tệp"
+  },
+  "Open Settings": {
+    "Open Settings": "Mở Cài đặt"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Mở Thanh tiêu đề"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Mở hộp thoại"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Mở một desktop mới, trống"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Mở một hồ sơ, không kèm liên kết"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Mở terminal"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "Mở terminal bằng {Super+T} rồi chạy:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "Mở terminal bằng {Super+T}, rồi mở cái thứ hai để thấy màn hình chia"
+  },
+  "Open an app": {
+    "Open an app": "Mở ứng dụng"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Mở một issue và mô tả những gì bạn thấy. Kèm những gì bạn đã thử."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Mở ứng dụng từ trình khởi chạy (logo ở dưới), kéo cửa sổ bằng thanh tiêu đề, dùng các nút. Phím là tùy chọn."
+  },
+  "Open it": {
+    "Open it": "Mở nó"
+  },
+  "Open link": {
+    "Open link": "Mở liên kết"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Mở hoặc đóng tổng quan desktop và cửa sổ"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Mở cài đặt nhanh"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Mở cài đặt nhanh bằng {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Mở lịch sử bảng nhớ tạm"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Mở trình khởi chạy"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "Mở trình khởi chạy (chạm rồi thả)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Mở trình khởi chạy, như menu Start"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Mở menu nguồn"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Mở trình quản lý tác vụ"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "Đã mở %1 trong <b>%2</b>, ở cửa sổ riêng tư."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "Đã mở %1 trong <b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "Đã mở cửa sổ mới trong <b>%1</b>, ở chế độ riêng tư."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "Đã mở cửa sổ mới trong <b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Đã mở từ trình khởi chạy."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "Đã mở bằng {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "Đang mở %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Mở và tạo tệp nén: zip, 7z, tar, và mở cả rar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Mở ảnh và hình."
+  },
+  "Optional": {
+    "Optional": "Tùy chọn"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Tùy chọn, với Waydroid. Trình cài đặt sẽ hỏi: để sau, Android không có Google (Aurora Store và F-Droid), hoặc Google Play. Đổi sau trong ứng dụng **Ứng dụng Android**: nó cài đặt, kiểm tra và sửa Android. Mở một tệp .apk để cài nó."
+  },
+  "Other open windows": {
+    "Other open windows": "Các cửa sổ đang mở khác"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "Đã thoát toàn màn hình."
+  },
+  "Overview": {
+    "Overview": "Tổng quan"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Tổng quan desktop và cửa sổ"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Tổng quan cửa sổ và desktop"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "Trình xem PDF"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "Tệp PDF mở trong %1. Chọn cái khác trong Cài đặt DMS → Ứng dụng mặc định → Trình đọc PDF."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "Các phần của DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Dán (trong ứng dụng, như trên Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Dán, trong terminal"
+  },
+  "Path": {
+    "Path": "Đường dẫn"
+  },
+  "Perfect": {
+    "Perfect": "Hoàn hảo"
+  },
+  "Personal": {
+    "Personal": "Cá nhân"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Personalize → Background"
+  },
+  "Pick %1": {
+    "Pick %1": "Chọn %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Chọn Tự động, Hiện hoặc Ẩn"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "Chọn trình duyệt trong Cài đặt DMS → Ứng dụng mặc định, liên kết vẫn hỏi, với trình duyệt đó đứng đầu. Cài đặt của nó (bánh răng, hoặc <kbd>S</kbd>) có thể gửi liên kết thẳng tới đó, hoặc <b>Không bao giờ hỏi</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Chọn màu từ màn hình"
+  },
+  "Pick a part": {
+    "Pick a part": "Chọn một phần"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Chọn một mảnh"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Chọn một phong cách ở trên."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Chọn hình nền"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "Chọn hình nền bằng {Super+W}"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "Chọn bất kỳ màu nào trên màn hình bằng {Super+Shift+C}, như PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "Chọn một"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "Tiếp tục từ “%1”"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Tiếp tục từ chỗ tôi dừng"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Chọn điều đã xảy ra"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Chọn điều đang xảy ra. Mỗi mục có bước tiếp theo."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "Đã chọn %1. Giờ chọn Tự động, Hiện hoặc Ẩn cho nó."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Chụm vào hoặc mở ra"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Chụm vào bằng ngón cái và ba ngón"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Ứng dụng ghim trên thanh tác vụ"
+  },
+  "Places your windows": {
+    "Places your windows": "Đặt cửa sổ của bạn"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Phát video và nhạc"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Phát video và nhạc. Mở gần như mọi định dạng."
+  },
+  "Plug in": {
+    "Plug in": "Cắm sạc"
+  },
+  "Plug it in": {
+    "Plug it in": "Cắm sạc vào"
+  },
+  "Plugins": {
+    "Plugins": "Plugin"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "Plugin thêm những điều <em>nhỏ</em>"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "Plugin<br><small>Trình khởi chạy, Presets, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Trỏ vào một lớp"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Trỏ vào một mảnh"
+  },
+  "Power menu": {
+    "Power menu": "Menu nguồn"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "Nhấn <kbd>R</kbd> và trang đó luôn mở trong hồ sơ ấy. <kbd>Shift</kbd> kèm một số mở cửa sổ riêng tư. <kbd>C</kbd> sao chép liên kết."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Nhấn <kbd>Shift</kbd>+<kbd>T</kbd> khi desktop đang được chọn, hoặc dùng các nút. Trên desktop của bạn là {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Nhấn Super+Q lần nữa để thoát"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Nhấn phím tắt mở một ứng dụng, một viên sáng sẽ báo thứ đang mở, rồi mờ đi khi cửa sổ hiện ra. Ứng dụng chậm sẽ không bao giờ khiến bạn tưởng mình bấm trượt."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "Nhấn rồi thả {Super}, hoặc nhấp logo Oni Blue ở đầu trái của dock"
+  },
+  "Press it": {
+    "Press it": "Nhấn nó"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "Nhấn {Super+.}, tìm theo tên, và Enter sẽ gõ rồi sao chép nó."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "Nhấn {Super+/} và lướt qua các phím tắt"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Nhấn {Super+/} bất cứ lúc nào để xem danh sách đầy đủ. Nó đọc cấu hình hiện tại, nên cũng hiện cả phím tắt bạn đã đổi. Đổi bất kỳ phím nào trong <b>Cài đặt DMS → Phím tắt</b>."
+  },
+  "Previous": {
+    "Previous": "Trước"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Desktop trước"
+  },
+  "Previous window": {
+    "Previous window": "Cửa sổ trước"
+  },
+  "Private": {
+    "Private": "Riêng tư"
+  },
+  "Procession": {
+    "Procession": "Đoàn rước"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "Chiếu sang màn hình thứ hai"
+  },
+  "Protection": {
+    "Protection": "Bảo vệ"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Cài đặt nhanh kéo xuống"
+  },
+  "Put it back together": {
+    "Put it back together": "Ghép lại"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "Câu %1 / %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Quick Settings / Action Center"
+  },
+  "Quick settings": {
+    "Quick settings": "Cài đặt nhanh"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, ở giữa"
+  },
+  "Quit?": {
+    "Quit?": "Thoát?"
+  },
+  "Quiz me": {
+    "Quiz me": "Đố tôi"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Luôn chỉ đọc. Tệp của bạn nằm trong thư mục home, nơi bạn được thay đổi thoải mái."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "Đọc PDF: tìm kiếm, phóng to, in và điền biểu mẫu."
+  },
+  "Ready": {
+    "Ready": "Sẵn sàng"
+  },
+  "Remember this site": {
+    "Remember this site": "Ghi nhớ trang này"
+  },
+  "Report a problem": {
+    "Report a problem": "Báo lỗi"
+  },
+  "Resize": {
+    "Resize": "Đổi kích thước"
+  },
+  "Resize a window": {
+    "Resize a window": "Đổi kích thước cửa sổ"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Đã đổi kích thước. Trên desktop của bạn, kéo bất kỳ cạnh nào giữa các cửa sổ cũng như vậy."
+  },
+  "Restart": {
+    "Restart": "Khởi động lại"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Khởi động lại và chọn mục cũ hơn trong menu khởi động (giữ Shift khi máy khởi động để thấy nó)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Khởi động lại và chọn phiên bản trước trong menu khởi động (giữ Shift khi máy khởi động để thấy nó). Tệp của bạn không bao giờ bị động tới."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Khởi động lại và giữ Shift: menu khởi động liệt kê cả hai phiên bản. Chọn bản trước."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Đang khởi động lại vào Phiên bản %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "Đang khởi động lại…"
+  },
+  "Restore": {
+    "Restore": "Khôi phục"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "Đã về lại ô của nó."
+  },
+  "Results": {
+    "Results": "Kết quả"
+  },
+  "Right-click": {
+    "Right-click": "Nhấp chuột phải"
+  },
+  "Right:": {
+    "Right:": "Đúng:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "Quay lại chỉ áp dụng cho hệ thống. Dùng ứng dụng sao lưu cho tệp của bạn"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Chạy lệnh (trình khởi chạy)"
+  },
+  "Run a health check": {
+    "Run a health check": "Chạy kiểm tra sức khỏe"
+  },
+  "Run dialog": {
+    "Run dialog": "Hộp thoại Run"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Thuyền trà Sakura"
+  },
+  "Save": {
+    "Save": "Lưu"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Lưu (trong ứng dụng)"
+  },
+  "Save changes?": {
+    "Save changes?": "Lưu thay đổi?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Đã lưu. Giờ đã hoạt động."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "Báo thứ đang mở khi bạn nhấn phím tắt. Của riêng Oni Blue."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Quy đổi mức pin theo giới hạn sạc"
+  },
+  "School": {
+    "School": "Trường học"
+  },
+  "Score": {
+    "Score": "Điểm"
+  },
+  "Screenshot": {
+    "Screenshot": "Chụp màn hình"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Chụp màn hình (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Chụp một cửa sổ"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Chụp một vùng"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Chụp toàn màn hình"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Đã lưu ảnh chụp màn hình"
+  },
+  "Screenshots": {
+    "Screenshots": "Ảnh chụp màn hình"
+  },
+  "Scrolling": {
+    "Scrolling": "Cuộn"
+  },
+  "Search": {
+    "Search": "Tìm kiếm"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Tìm kiếm (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Tìm ứng dụng, tệp và cài đặt"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Tìm emoji theo tên"
+  },
+  "Search the guide": {
+    "Search the guide": "Tìm trong hướng dẫn"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Tìm trong hướng dẫn (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Tìm trong hướng dẫn: phím tắt, ứng dụng, cập nhật, hình nền…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Tìm: cài đặt, chụp màn hình, kho ứng dụng…"
+  },
+  "Search…": {
+    "Search…": "Tìm kiếm…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Xem và đổi những gì mỗi ứng dụng được dùng: tệp, camera, micro, internet."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Xem mọi lựa chọn quyền riêng tư"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Xem mọi cửa sổ và desktop cùng lúc"
+  },
+  "See everything": {
+    "See everything": "Xem mọi thứ"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "Xem mọi thứ cùng lúc bằng {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "Xem cách hoạt động"
+  },
+  "See more": {
+    "See more": "Xem thêm"
+  },
+  "See title bars": {
+    "See title bars": "Xem thanh tiêu đề"
+  },
+  "See-through": {
+    "See-through": "Trong suốt"
+  },
+  "Select and copy": {
+    "Select and copy": "Chọn và sao chép"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Cài đặt ứng dụng Android: Aurora Store, Google Play, hoặc cả hai. Kiểm tra và sửa chữa."
+  },
+  "Set up with %1": {
+    "Set up with %1": "Đã cài với %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Cài đặt, kiểm tra và sửa Android"
+  },
+  "Settings": {
+    "Settings": "Cài đặt"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Cài đặt: <b>Cài đặt DMS → Plugin → Wisp</b>. Chỉ ứng dụng hay mọi phím tắt, trên, giữa hay dưới, kích thước, các phím, và chờ bao lâu."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "Phím tắt là tùy chọn"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "Phím tắt bạn tự đặt được giữ nguyên. <b>Về mặc định của Oni Blue</b> chỉ hoàn tác những gì Presets đã đổi."
+  },
+  "Show": {
+    "Show": "Hiện"
+  },
+  "Show desktop": {
+    "Show desktop": "Hiện desktop"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Hiện mọi phím tắt"
+  },
+  "Show me": {
+    "Show me": "Chỉ cho tôi"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Hiện hoặc ẩn thanh tiêu đề của cửa sổ, và chọn các nút"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Hiện hoặc ẩn thanh tiêu đề của cửa sổ, và chọn các nút. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Hiện desktop"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Hiện desktop (lần nữa: quay lại)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Hiện desktop (nhấn lần nữa để quay lại)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Hiện thông báo"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Hiện pin dự phòng (UPS) trên thanh. Ẩn cho tới khi có thiết bị được cài."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Sáu cửa sổ là quá đủ cho màn hình nhỏ thế này. Đóng một cái bằng {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "Bỏ qua"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Bỏ qua tới %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Bỏ qua phần còn lại của %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Tiện ích nhỏ cho DMS. Oni Blue mang theo vài cái, như trình khởi chạy, Presets, Thanh tiêu đề, Wisp và bộ chọn màu. Bật tắt chúng trong Cài đặt DMS → Plugin."
+  },
+  "Snap": {
+    "Snap": "Ghim"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Ghim cửa sổ sang trái"
+  },
+  "Snap left": {
+    "Snap left": "Ghim trái"
+  },
+  "Snap right": {
+    "Snap right": "Ghim phải"
+  },
+  "Snap window left": {
+    "Snap window left": "Ghim cửa sổ sang trái"
+  },
+  "Snap window right": {
+    "Snap window right": "Ghim cửa sổ sang phải"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Đã ghim trái: nó đổi chỗ với cửa sổ bên cạnh."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Đã ghim phải: nó đổi chỗ với cửa sổ bên cạnh."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Ghim áp dụng cho cửa sổ xếp lát. Hãy nhấp một cái trước."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Snipping Tool"
+  },
+  "Solid": {
+    "Solid": "Đặc"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Đặc hoặc trong suốt"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Cửa sổ đặc, hoặc trong suốt theo độ mờ cửa sổ trong DMS, từ một nút trên thanh."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Có gì đó hỏng sau khi cập nhật"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Có vấn đề? Quay lại"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Phím đặc biệt"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Ở đây được tăng tốc: hình mới mỗi 5 giây."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Xoay các sao chổi"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Chia màn hình như trên máy tính bảng, làm sẵn cho bạn"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight và Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "Bắt đầu từ đầu"
+  },
+  "Start here": {
+    "Start here": "Bắt đầu ở đây"
+  },
+  "Start menu": {
+    "Start menu": "Menu Start"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Menu Start, thanh tác vụ, File Explorer"
+  },
+  "Start over": {
+    "Start over": "Làm lại từ đầu"
+  },
+  "Start the tour over": {
+    "Start the tour over": "Bắt đầu lại chuyến tham quan"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "Bắt đầu lại chuyến tham quan?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Bắt đầu dùng Oni Blue"
+  },
+  "Start with Super": {
+    "Start with Super": "Bắt đầu với Super"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Vẫn mở khi bạn xem. Chọn cái khác, hoặc đóng bằng %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Vẫn bị chặn. Bản cập nhật cũng không thể làm hỏng chúng: mỗi bản cập nhật là một bản sao mới hoàn chỉnh."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Vẫn ở <b>Phiên bản %1</b>. Không gì thay đổi."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Bị kẹt? {Super+T} mở terminal: `ujust check-health` kiểm tra mọi thứ."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Tính toán và đổi đơn vị"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Tính toán, cộng chế độ khoa học và đổi đơn vị."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + kéo"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + kéo chuột phải"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + con lăn"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Chạm vào nó"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Vuốt hoặc cuộn"
+  },
+  "Swiped.": {
+    "Swiped.": "Đã vuốt."
+  },
+  "Switch apps": {
+    "Switch apps": "Chuyển ứng dụng"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Chuyển giữa tối và sáng"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Chuyển giữa mờ kính và đặc"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Chuyển desktop"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Chuyển desktop trên touchpad"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Chuyển sang hình nền khác"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Chuyển sang cửa sổ tiếp theo"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "Chuyển DMS giữa chế độ sáng và tối, từ một nút trên thanh."
+  },
+  "System": {
+    "System": "Hệ thống"
+  },
+  "System Restore": {
+    "System Restore": "System Restore"
+  },
+  "System Settings": {
+    "System Settings": "System Settings"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Khay hệ thống (đồng hồ, Wi-Fi, âm lượng)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Chụp một vùng màn hình"
+  },
+  "Take it apart": {
+    "Take it apart": "Tháo rời"
+  },
+  "Take your time.": {
+    "Take your time.": "Cứ từ từ."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Chụp ảnh và quay video"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Chụp ảnh và quay video bằng webcam."
+  },
+  "Tap it": {
+    "Tap it": "Chạm vào nó"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "Chạm riêng nó để mở trình khởi chạy. Giữ nó cùng phím khác để dùng phím tắt."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "Chạm {Super} và mở một ứng dụng từ trình khởi chạy"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "Chạm {Super} và gõ. Trình khởi chạy tìm ứng dụng, tệp, cài đặt và hơn nữa"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "Chạm {Super} hoặc nhấp logo trên dock để mở trình khởi chạy. {Super+I} cho cài đặt."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Chạm {Super} hoặc nhấn {Super+Space}. Gõ để tìm ứng dụng, ứng dụng web, tệp và cài đặt. Gõ = để tính toán. {Super+R} chạy lệnh, {Super+.} tìm emoji."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Chạm {Super}, nhấn {Super+Space} hoặc nhấp logo trên dock. Gõ để tìm ứng dụng, ứng dụng web, tệp và cài đặt."
+  },
+  "Task Manager": {
+    "Task Manager": "Task Manager"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Task View / desktop ảo"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Trình quản lý tác vụ (giám sát hệ thống)"
+  },
+  "Taskbar": {
+    "Taskbar": "Thanh tác vụ"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Thanh tác vụ và khay hệ thống"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "Mười desktop, chỉ cách <em>một phím</em>"
+  },
+  "Terminal": {
+    "Terminal": "Cửa sổ dòng lệnh"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Cửa sổ dòng lệnh (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "Terminal hỏi trước, để bạn không bao giờ lỡ mất công việc. Nhấn {Super+Q} lần nữa để thoát."
+  },
+  "Text Editor": {
+    "Text Editor": "Trình soạn thảo văn bản"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "Tệp văn bản mở trong %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "Phím đó mặc định không làm gì."
+  },
+  "That one: %1.": {
+    "That one: %1.": "Phím đó: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "Cửa sổ đó đã ở desktop %1."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "Đó là chạm. Riêng nó mở trình khởi chạy. Giữ nó và nhấn phím khác để dùng phím tắt: {Super+T} mở terminal."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "Ứng dụng **Presets** có phím kiểu GNOME: chạm Super cho tổng quan, Super+A cho ứng dụng, Super+V cho thông báo. Đổi bất kỳ phím nào trong Cài đặt DMS → Phím tắt."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "Ứng dụng **Presets**: chọn Mac. Nó cũng có thể làm ⌘C và ⌘V hoạt động trong ứng dụng, và đặt ⌘ cạnh phím cách"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "Ứng dụng **Presets**: chọn Windows. Tìm bằng Win+S, emoji bằng Win+; và chuyển ứng dụng bằng ba ngón đi kèm"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "Ứng dụng <b>Presets</b> đặt phím tắt, cử chỉ touchpad và cuộn theo cách tay bạn quen: như Windows, Mac hoặc GNOME. Chọn riêng từng mục. Không gì thay đổi cho tới khi bạn nhấn <b>Lưu</b>."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "Phím Máy tính mở máy tính của trình khởi chạy"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Phím Copilot mở trình khởi chạy"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "Phím Màn hình đổi chế độ hiển thị"
+  },
+  "The Dock": {
+    "The Dock": "Thanh dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "Phím Explorer hoặc My Computer mở Tệp"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "Hệ thống Linux bên dưới: driver và các chương trình lõi. Nó cập nhật nguyên khối và giữ lại phiên bản trước."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "Logo Oni Blue trên dock mở mọi ứng dụng. Hoặc chạm {Super}, phím Super của bạn."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "Phím Tìm kiếm mở trình khởi chạy"
+  },
+  "The Settings app": {
+    "The Settings app": "Ứng dụng Cài đặt"
+  },
+  "The Super key": {
+    "The Super key": "Phím Super"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "Phím Super trên bàn phím của bạn"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "Phím Tools mở Cài đặt"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "Kho ứng dụng. Ứng dụng lấy từ Flathub và tự cập nhật hằng ngày."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "Kho ứng dụng. Tìm một ứng dụng, cài nó, và nó tự cập nhật."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "Thanh trải ngang phía trên: desktop bên trái, đồng hồ ở giữa, Wi-Fi, âm thanh và các thứ khác bên phải."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "Thanh ở đầu màn hình"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "Thanh, trình khởi chạy và cài đặt quanh cửa sổ của bạn"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Nền tảng là một image chỉ đọc. Lấy ứng dụng từ Flathub. Đặt công cụ CLI trong Homebrew (`brew`) hoặc một container toolbox hay distrobox. Thêm lớp RPM bằng `rpm-ostree install` vẫn được, nhưng làm chậm cập nhật và là cách cuối cùng."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "Các trình duyệt bạn đã chọn trong trình cài đặt. **Helium** là lựa chọn của Oni Blue: trình duyệt Chromium riêng tư, và tiện ích Chrome dùng được"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "Các thẻ không vừa sẽ nằm trong <b>Thêm</b>."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "Dock ở cuối màn hình. Logo Oni Blue ở đầu trái mở trình khởi chạy. Chuyển ứng dụng bằng {Alt+Tab} hoặc {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "Dock ở dưới. Logo Oni Blue ở đầu trái cũng mở trình khởi chạy."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "Động cơ bên dưới"
+  },
+  "The essentials": {
+    "The essentials": "Những điều cốt lõi"
+  },
+  "The foundation": {
+    "The foundation": "Nền móng"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "Bánh răng mở cài đặt của nó: thẻ nào hiện, và thứ tự. Tìm kiếm web tắt cho tới khi bạn bật ở đó. Nó dùng ngôn ngữ của desktop bạn."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "Bánh răng mở cài đặt trình khởi chạy: thẻ nào hiện, và thứ tự. Gõ <b>cài đặt trình khởi chạy</b> cũng tới đó."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "Màn hình chính, thanh trạng thái và cài đặt kéo xuống trên điện thoại"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "Phím đèn bàn phím làm sáng hơn hoặc tối hơn"
+  },
+  "The launcher": {
+    "The launcher": "Trình khởi chạy"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "Cài đặt riêng của trình khởi chạy, tìm theo tên."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "Trình khởi chạy. Chạm {Super} trên desktop để mở cái thật. Chọn một ứng dụng."
+  },
+  "The list of all apps": {
+    "The list of all apps": "Danh sách mọi ứng dụng"
+  },
+  "The menu bar": {
+    "The menu bar": "Thanh menu"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "Menu ứng dụng trên thanh menu"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "Thanh menu, Dock, Spotlight và Control Center gộp lại"
+  },
+  "The mouse works too": {
+    "The mouse works too": "Chuột cũng dùng được"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "Bản sao mới của hệ thống tiếp quản. Bản trước vẫn nằm trên đĩa."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "Trang tiếp theo bạn mở sẽ luôn vào hồ sơ bạn chọn. Nhấp một liên kết."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Phần của Windows di chuyển và ghim cửa sổ"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Phần của Windows bạn không bao giờ thấy, có sẵn System Restore"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "Phần của macOS di chuyển cửa sổ, cộng thêm Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "Phần của macOS bạn không bao giờ thấy, được niêm phong để ứng dụng không đổi được"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "Phần sắp xếp cửa sổ của bạn"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "Những phần hoạt động khác distro truyền thống. Thử vài lệnh."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "Bộ chọn hỏi hồ sơ nào. Nhấp một thẻ, hoặc nhấn <kbd>1</kbd> đến <kbd>3</kbd>. <kbd>C</kbd> thì sao chép liên kết."
+  },
+  "The pieces": {
+    "The pieces": "Các mảnh"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "Công thức mình kể bạn nghe:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "Cũng vậy nhưng chi tiết: tìm tệp và thư mục lớn nhất."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "Cùng thẻ đó chuyển các nút sang trái hoặc phải, và đặt <b>Mọi cửa sổ</b> cùng lúc."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Như cũ: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "Phiên chạy dưới uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "Shell là fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "Shell bạn thực sự dùng: thanh, dock, thông báo, cài đặt nhanh và ứng dụng cài đặt. Đổi mọi thứ trong Cài đặt DMS."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "Thanh trạng thái trên điện thoại"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "Dải trên đầu cửa sổ có tên và nút đóng. Thay đổi có hiệu lực ngay."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "Hệ thống bên dưới, cập nhật nguyên khối"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "Hệ thống tự cập nhật trong nền và chuyển sang bản mới ở lần khởi động lại tới."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "Hệ thống tự cập nhật qua đêm và chuyển sang bản mới khi bạn khởi động lại."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "Thanh tác vụ, menu Start, Action Center và màn hình khóa gộp lại"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "Terminal là Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "Terminal, để gõ lệnh."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "Ba sao chổi trong logo kể câu chuyện: phiên bản bạn chạy <b>hiện tại</b>, bản <b>kế tiếp</b> đang chờ, và bản <b>trước đó</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "Thanh trên cùng: đồng hồ ở giữa, Wi-Fi và âm lượng bên phải"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "Phiên bản trước luôn được giữ. Chọn nó trong menu khởi động (giữ Shift khi máy khởi động)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "Con lăn chuyển từ thẻ này sang thẻ khác."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "Toàn bộ hệ điều hành: mọi thứ bên dưới, được thiết lập để chạy cùng nhau."
+  },
+  "The whole thing": {
+    "The whole thing": "Toàn bộ"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Các phím tắt này thay đổi. Những phím khác giữ nguyên."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "Chúng được dựng mỗi đêm và tải về trong nền. Chúng có hiệu lực khi khởi động lại, và bản trước vẫn nằm trong menu khởi động. `rpm-ostree status` cho biết bạn đang chạy gì."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "Chúng đang sáng. Nhấp một phím."
+  },
+  "Think of…": {
+    "Think of…": "Hãy nghĩ tới…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Ứng dụng này luôn có thanh tiêu đề."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Ứng dụng này không bao giờ có thanh tiêu đề."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Thao tác này xóa nơi bạn đến từ, câu trả lời, các dấu trên thanh và danh sách mười phút đầu."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "Desktop này không có cửa sổ để mang theo. Chọn desktop có cửa sổ."
+  },
+  "This guide as text": {
+    "This guide as text": "Hướng dẫn này dạng văn bản"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Hướng dẫn này. Mở lại từ trình khởi chạy bất cứ lúc nào."
+  },
+  "This window": {
+    "This window": "Cửa sổ này"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Ba ngón sang trái hoặc phải"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Ba ngón vuốt ngang"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Ba ngón lên hoặc xuống"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Đánh dấu khi xong"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Demo xếp lát. Nhấn T mở terminal, E mở Tệp, Q để đóng, J để lật vùng chia, F toàn màn hình, Shift+F để nổi, phím mũi tên để ghim và phóng to."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Cửa sổ xếp lát"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Thanh tiêu đề"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Demo thanh tiêu đề. Nhấn Shift+T để mở thẻ Thanh tiêu đề, Escape để đóng."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Thanh tiêu đề chỉ ở nơi <em>cần</em>"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Thanh tiêu đề: Tự động, Hiện hoặc Ẩn cho từng ứng dụng"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "Để thoát toàn màn hình, nhấp vào đây hoặc nhấn F11"
+  },
+  "Touchpad": {
+    "Touchpad": "Touchpad"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Cử chỉ touchpad"
+  },
+  "Traditional": {
+    "Traditional": "Truyền thống"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Thử laptop không hỗ trợ"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Thử xem: cửa sổ <em>chia</em> màn hình"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Thử những điều này trên desktop thật. Đánh dấu khi làm xong. Hướng dẫn này sẽ nhớ."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Thử: lửa, trăng, tim"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "Bật <b>Dùng ⌘ trong ứng dụng, như Mac</b>, và ⌘C, ⌘V sẽ sao chép và dán. Trên bàn phím PC, <b>Đặt ⌘ cạnh phím cách</b> sẽ đổi chỗ các phím."
+  },
+  "Two title bars": {
+    "Two title bars": "Hai thanh tiêu đề"
+  },
+  "Two-finger click": {
+    "Two-finger click": "Nhấp hai ngón"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Gõ <b>=</b> để tính toán và đổi đơn vị. {Super+R} chạy lệnh, {Super+.} tìm emoji."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Gõ <b>presets</b> trong trình khởi chạy. Màn hình <b>Phong cách của bạn</b> trong trình cài đặt đã thiết lập một lần; đổi ở đây bất cứ lúc nào."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Gõ = trong trình khởi chạy, hoặc nhấn phím Máy tính"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Gõ emoji"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Gõ vào ô, hoặc nhấp một thẻ."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "Bên dưới tất cả là Fedora Silverblue. Nó <b>dựa trên image</b> (còn gọi là atomic hay bất biến): hệ thống là một khối niêm phong mà ứng dụng không đổi được, và mỗi bản cập nhật là một bản sao mới trọn vẹn."
+  },
+  "Undo": {
+    "Undo": "Hoàn tác"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Hoàn tác (trong ứng dụng)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Đã hoàn tác: %1 trở lại như cũ."
+  },
+  "Unplug": {
+    "Unplug": "Rút sạc"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Thay đổi chưa lưu"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "Tối đa 10 desktop (không gian làm việc): trình duyệt ở một cái, chat ở cái khác, game ở cái thứ ba. Kéo ngang trên desktop, như vuốt ba ngón."
+  },
+  "Update ready": {
+    "Update ready": "Bản cập nhật đã sẵn sàng"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Cập nhật và hoàn tác"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "Bản cập nhật là image trọn vẹn"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "Bản cập nhật đến trọn vẹn, và phiên bản trước luôn được giữ."
+  },
+  "Updates come at night": {
+    "Updates come at night": "Bản cập nhật đến vào ban đêm"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "Quen với GNOME?"
+  },
+  "Utilities": {
+    "Utilities": "Tiện ích"
+  },
+  "Version %1": {
+    "Version %1": "Phiên bản %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "Phiên bản %1 không khởi động đúng…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "Phiên bản %1, đang tải"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "Phiên bản %1, trước đó"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "Phiên bản %1, sẵn sàng"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "Video phát trong %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Đi qua một lần <em>cập nhật</em>"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Hình nền"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Bộ chọn hình nền"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Cài đặt hình nền"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Hình nền"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Muốn ứng dụng khác? Chọn trong <b>Cài đặt DMS → Ứng dụng mặc định</b>, hoặc nhấp chuột phải vào tệp → <b>Mở bằng</b> → <b>Luôn dùng</b>. Lựa chọn của bạn được ưu tiên hơn của chúng tôi."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Muốn nó nổi?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "Chúng tôi sẽ so sánh mọi thứ với những gì bạn đã biết."
+  },
+  "Weather": {
+    "Weather": "Thời tiết"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "Ứng dụng web · Helium, Cá nhân"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "Ứng dụng web · Helium, Công việc"
+  },
+  "Web apps": {
+    "Web apps": "Ứng dụng web"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "Ứng dụng web và ứng dụng Android"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Ứng dụng web hiện trình duyệt và hồ sơ của chúng, như “Gmail · Công việc”. Khi đã cài ứng dụng Android, chúng có thẻ riêng và một huy hiệu nhỏ."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Ứng dụng web bạn cài từ trình duyệt cho biết chúng mở trong trình duyệt và hồ sơ nào, như “Gmail · Công việc”."
+  },
+  "Web browser": {
+    "Web browser": "Trình duyệt web"
+  },
+  "Welcome": {
+    "Welcome": "Chào mừng"
+  },
+  "Welcome back.": {
+    "Welcome back.": "Chào mừng trở lại."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Chào mừng tới Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "Thứ dùng để xây DMS (bạn không bao giờ phải động tới)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Oni Blue là gì"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Bạn muốn <em>cài gì?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Máy tính này chia sẻ những gì?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "Nếu nó không khởi động được thì sao?"
+  },
+  "What it is": {
+    "What it is": "Nó là gì"
+  },
+  "What opens files": {
+    "What opens files": "Thứ mở tệp"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "Thứ mở <em>tệp</em> của bạn"
+  },
+  "What you know": {
+    "What you know": "Những gì bạn biết"
+  },
+  "What you want": {
+    "What you want": "Những gì bạn muốn"
+  },
+  "What's happening": {
+    "What's happening": "Điều đang xảy ra"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "Khi có gì đó <em>sai</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "Khi có gì đó sai"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Mọi thứ <em>đi đâu rồi?</em>"
+  },
+  "Where it is": {
+    "Where it is": "Nó ở đâu"
+  },
+  "Where it lives": {
+    "Where it lives": "Nơi nó nằm"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "Nơi phần lớn ứng dụng đến từ"
+  },
+  "Where things are": {
+    "Where things are": "Mọi thứ ở đâu"
+  },
+  "Where you come from": {
+    "Where you come from": "Bạn đến từ đâu"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Thẻ nào hiện, và thứ tự"
+  },
+  "Which keys?": {
+    "Which keys?": "Phím nào?"
+  },
+  "Which side": {
+    "Which side": "Phía nào"
+  },
+  "Window transparency": {
+    "Window transparency": "Độ trong suốt cửa sổ"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Toàn bộ Windows"
+  },
+  "Windows key": {
+    "Windows key": "Phím Windows"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Cửa sổ ban đầu hơi trong suốt. Nút <b>Độ trong suốt cửa sổ</b> trên thanh trên cùng làm chúng đặc lại; mặt trời và mặt trăng cạnh đó chuyển sáng và tối."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: một đốm sáng nhỏ báo “đang làm”"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "Với một cửa sổ thì không còn chỗ nào để đi. Mở thêm một cái, rồi kéo lại."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "Có starship, zoxide (`cd` nhảy tới thư mục bạn hay dùng), eza và bat. `micro` là trình soạn thảo mặc định. bash vẫn còn."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "Bằng ngón cái và ba ngón: mọi ứng dụng, hoặc một desktop trống"
+  },
+  "Work": {
+    "Work": "Công việc"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "Công việc, cá nhân, trường học. Phần lớn chúng ta có vài hồ sơ trình duyệt, và liên kết rơi vào cái nào mở gần nhất. Oni Blue hỏi trước. Nhấp một liên kết trong cuộc chat."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Ghi bộ cài (tệp .iso) vào USB."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Vâng, tôi hiểu rồi"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Bạn có thể đổi bất cứ lúc nào bằng nút %1 ở trên, hoặc <kbd>F11</kbd>."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "Bạn không cần biết tên để dùng. Chúng giúp khi bạn tìm trợ giúp."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Bạn không cần các tên này để dùng Oni Blue. Chúng giúp khi bạn tìm trợ giúp, hoặc khi ai đó nói “đó là chuyện của Hyprland”. Trỏ vào một mảnh."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "Bạn có mười desktop: {Super+1} đến {Super+0}, hoặc vuốt bằng ba ngón."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "Bạn biết dnf và terminal"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Bạn không bao giờ cần chúng: mọi thứ cũng dùng được bằng chuột. Nhấp {Super} và mọi phím có tác dụng với nó sẽ sáng lên. Nhấp một phím sáng."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "Bạn đã <em>sẵn sàng</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "Bạn đang ở <b>Phiên bản %1</b>. Phiên bản %2 vẫn ở menu khởi động, để phòng hờ. Tệp của bạn không dịch chuyển."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "Bạn đang ở desktop <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Bạn đang ở desktop <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "Bạn đang chạy <b>Phiên bản %1</b>. Tệp của bạn nằm ở vùng giữa mở, tách khỏi hệ thống. Nhấn bước 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "Bạn đang chạy <b>Phiên bản 2</b>. Tệp của bạn nằm ở giữa, tách khỏi hệ thống. Nhấn bước 1."
+  },
+  "Your call": {
+    "Your call": "Tùy bạn"
+  },
+  "Your files": {
+    "Your files": "Tệp của bạn"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "Tệp và thư mục của bạn. Ổ đĩa và USB cũng hiện ở đây."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "Tệp của bạn nằm riêng: cập nhật và quay lại không bao giờ động tới chúng."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "Tệp của bạn<small>Tách biệt. Không bị động tới.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "<em>Mười phút</em> đầu tiên của bạn"
+  },
+  "Your map": {
+    "Your map": "Bản đồ của bạn"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "Phím của bạn được giữ"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` ghi `ID=oni-blue` và `ID_LIKE=\"fedora\"`, như Bluefin. Script cài đặt hỗ trợ Fedora đọc `ID_LIKE`. Script nào chỉ kiểm tra `ID=fedora` có thể báo \"unsupported\", nên hãy dùng hướng dẫn Fedora của nó hoặc một toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar và hơn nữa), `xz` và `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, không phải định dạng `.conf` cũ. DMS quản lý các tệp trong `~/.config/hypr/dms/`: phím tắt, màu, màn hình và quy tắc cửa sổ. Sửa chúng trong Cài đặt DMS, đừng sửa tay, nếu không DMS sẽ ghi đè. Đặt tinh chỉnh của bạn trong `binds-user.lua` và các tệp riêng của bạn."
+  },
+  "a web link": {
+    "a web link": "một liên kết web"
+  },
+  "blue heart": {
+    "blue heart": "tim xanh"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, container"
+  },
+  "comet": {
+    "comet": "sao chổi"
+  },
+  "current": {
+    "current": "hiện tại"
+  },
+  "desktops demo": {
+    "desktops demo": "demo desktop"
+  },
+  "everyday things": {
+    "everyday things": "việc hằng ngày"
+  },
+  "fire": {
+    "fire": "lửa"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · terminal demo chỉ giải thích, không bao giờ chạy"
+  },
+  "getting apps": {
+    "getting apps": "lấy ứng dụng"
+  },
+  "heart": {
+    "heart": "tim"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock hoặc swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS hoặc Android trên điện thoại"
+  },
+  "launcher settings": {
+    "launcher settings": "cài đặt trình khởi chạy"
+  },
+  "limit": {
+    "limit": "giới hạn"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "Toàn bộ macOS"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako hoặc swaync"
+  },
+  "moon": {
+    "moon": "trăng"
+  },
+  "nothing waiting": {
+    "nothing waiting": "không có gì đang chờ"
+  },
+  "nothing yet": {
+    "nothing yet": "chưa có gì"
+  },
+  "overnight": {
+    "overnight": "qua đêm"
+  },
+  "private": {
+    "private": "riêng tư"
+  },
+  "rocket": {
+    "rocket": "tên lửa"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi hoặc fuzzel"
+  },
+  "slide": {
+    "slide": "trang"
+  },
+  "sparkles": {
+    "sparkles": "lấp lánh"
+  },
+  "star": {
+    "star": "ngôi sao"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww hoặc hyprpaper, với màu matugen"
+  },
+  "the Windows key": {
+    "the Windows key": "phím Windows"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "phím Windows hoặc ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "phím ⌘ Command"
+  },
+  "thumbs up": {
+    "thumbs up": "giơ ngón cái"
+  },
+  "tiling demo": {
+    "tiling demo": "demo xếp lát"
+  },
+  "title bars": {
+    "title bars": "thanh tiêu đề"
+  },
+  "title bars demo": {
+    "title bars demo": "demo thanh tiêu đề"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "cập nhật và Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "vẫy tay"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} đã mang <b>%2</b> từ desktop %3 sang desktop %4, và bạn đi cùng nó."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} đã chuyển tới <b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. Với phím Mac từ ứng dụng Presets: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} dành cho hệ thống: mở ứng dụng, di chuyển cửa sổ và chuyển desktop. Muốn ⌘C và ⌘V? Bật **Dùng ⌘ trong ứng dụng, như Mac** trong ứng dụng Presets."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. Trong terminal, dùng {Ctrl+Shift+C} và {Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, như Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} liệt kê mọi phím tắt bất cứ lúc nào."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} đến {Super+0} tới desktop 1 đến 10. {Super+Ctrl+Left} và {Super+Ctrl+Right} lần lượt qua các desktop đang dùng."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} mở cài đặt nhanh: Wi-Fi, Bluetooth, âm thanh, độ sáng."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} mở một hồ sơ không kèm liên kết."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Mỗi liên kết bạn nhấp sẽ hỏi dùng trình duyệt và hồ sơ nào. Bánh răng (hoặc S) mở cài đặt của nó"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Nhấn lần nữa để đưa cửa sổ trở lại"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} mở Cài đặt DMS, nơi đổi được gần như mọi thứ ở đây."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Cài đặt nhanh: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} lật vùng chia. {Super+Left} {Super+Right} ghim cửa sổ sang một bên."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">hoặc</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} khóa màn hình."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} hiện thông báo."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} chuyển sang hồ sơ hiển thị tiếp theo"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (terminal hỏi trước)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} đến {Super+Shift+0} chuyển cửa sổ bạn đang dùng sang desktop đó, và bạn đi cùng nó."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} làm cửa sổ nổi, và đặt nó trở lại."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} hoặc {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. Với phím Mac từ ứng dụng Presets: ⌘⇧3, ⌘⇧4 và ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}, hoặc <b>thanh tiêu đề</b> trong trình khởi chạy"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}, hoặc chạm {Super}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Tổng quan.</b> Nhấp một desktop để tới đó."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} hiện mọi cửa sổ và desktop cùng lúc. {Super+Ctrl+D} mở một desktop mới, trống."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}, và {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}, hoặc vuốt lên bằng ba ngón"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} mở nó."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} mở bộ chọn hình nền. Để thêm ảnh của bạn, mở ứng dụng **Hình nền**."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + kéo"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + kéo chuột phải"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

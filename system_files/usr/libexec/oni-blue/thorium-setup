@@ -89,18 +89,20 @@ echo "$tag" > "$STATE/thorium-version"
 
 # Menu entry and icon from inside the AppImage (the browser picker knows it as
 # thorium-browser.desktop)
-tmp="$(mktemp -d)"
-( cd "$tmp" && "$APP" --appimage-extract '*.desktop' >/dev/null 2>&1; "$APP" --appimage-extract '*.png' >/dev/null 2>&1 )
-icon="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.png' | head -1)"
-if [ -n "$icon" ]; then
-    mkdir -p "$ICONS/256x256/apps"
-    cp -f "$icon" "$ICONS/256x256/apps/thorium-browser.png"
-fi
-src="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.desktop' | head -1)"
-if [ -n "$src" ]; then
-    sed -E "s|^Exec=[^ ]+|Exec=$LAUNCHER|; s|^TryExec=.*|TryExec=$APP|; s|^Icon=.*|Icon=thorium-browser|" "$src" > "$APPS/thorium-browser.desktop"
-else
-    cat > "$APPS/thorium-browser.desktop" <<DESKTOP
+# Written once: a release never rewrites it, so your own changes to the entry stay
+if [ ! -e "$APPS/thorium-browser.desktop" ]; then
+    tmp="$(mktemp -d)"
+    ( cd "$tmp" && "$APP" --appimage-extract '*.desktop' >/dev/null 2>&1; "$APP" --appimage-extract '*.png' >/dev/null 2>&1 )
+    icon="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.png' | head -1)"
+    if [ -n "$icon" ]; then
+        mkdir -p "$ICONS/256x256/apps"
+        cp -f "$icon" "$ICONS/256x256/apps/thorium-browser.png"
+    fi
+    src="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.desktop' | head -1)"
+    if [ -n "$src" ]; then
+        sed -E "s|^Exec=[^ ]+|Exec=$LAUNCHER|; s|^TryExec=.*|TryExec=$APP|; s|^Icon=.*|Icon=thorium-browser|" "$src" > "$APPS/thorium-browser.desktop"
+    else
+        cat > "$APPS/thorium-browser.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Thorium
@@ -112,8 +114,9 @@ Categories=Network;WebBrowser;
 MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
 StartupWMClass=Thorium-browser
 DESKTOP
+    fi
+    rm -rf "$tmp"
 fi
-rm -rf "$tmp"
 update-desktop-database "$APPS" 2>/dev/null || true
 fix_entries
 

@@ -1,0 +1,122 @@
+#!/usr/bin/python3
+"""Open mail and map links on a website, in the person's browser (card ONI-155).
+
+  web-handler gmail|outlook [mailto:...]   write the mail on that site (no link: inbox)
+  web-handler osm [geo:...]                show the place on OpenStreetMap (no link: map)
+  web-handler --ask LINK                   ask which site (nothing is stored); Cancel does nothing
+  web-handler --print SERVICE [LINK]       print the web address instead of opening it
+
+Oni Blue ships no mail or maps app, so DMS Settings -> Default apps had nothing to offer
+for Mail and Maps. These menu entries are what it lists. Until the person picks one
+there, the system default is oni-web-ask.desktop (hyprland-mimeapps.list): a click on a
+link asks, and the link goes nowhere without a choice (owner's privacy rule). The site
+opens through xdg-open, so it goes to their default browser (the browser picker).
+"""
+import subprocess
+import sys
+from urllib.parse import quote, parse_qs
+
+HOME_PAGES = {
+    'gmail': 'https://mail.google.com/',
+    'outlook': 'https://outlook.live.com/mail/',
+    'osm': 'https://www.openstreetmap.org/',
+}
+
+
+def number(text):
+    try:
+        v = float(text)
+    except ValueError:
+        return None
+    return v if v == v and abs(v) != float('inf') else None
+
+
+def osm(link):
+    """geo:LAT,LON[,ALT][;params][?q=...&z=...] (RFC 5870, plus Android's q and z)."""
+    path, _, query = link[4:].partition('?')
+    q = parse_qs(query)
+    coords = path.split(';')[0].split(',')
+    lat = number(coords[0]) if coords else None
+    lon = number(coords[1]) if len(coords) > 1 else None
+    search = (q.get('q') or [''])[0].strip()
+    if search and (lat, lon) in ((0, 0), (None, None)):
+        return 'https://www.openstreetmap.org/search?query=' + quote(search, safe='')
+    if lat is None or lon is None or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return HOME_PAGES['osm']
+    zoom = number((q.get('z') or ['15'])[0]) or 15
+    zoom = int(min(max(zoom, 1), 19))
+    return f'https://www.openstreetmap.org/?mlat={lat:g}&mlon={lon:g}#map={zoom}/{lat:g}/{lon:g}'
+
+
+def web_address(service, link=''):
+    if service not in HOME_PAGES:
+        raise ValueError(f'unknown service: {service}')
+    scheme = link.split(':', 1)[0].lower() if ':' in link else ''
+    if service == 'osm':
+        return osm(link) if scheme == 'geo' else HOME_PAGES['osm']
+    if scheme != 'mailto':
+        return HOME_PAGES[service]
+    whole = quote(link, safe='')   # the sites read the whole mailto: link themselves
+    if service == 'gmail':
+        return 'https://mail.google.com/mail/?extsrc=mailto&url=' + whole
+    return 'https://outlook.live.com/mail/0/deeplink/compose?mailtouri=' + whole
+
+
+CHOICES = {'mailto': [('gmail', 'Gmail'), ('outlook', 'Outlook')],
+           'geo': [('osm', 'OpenStreetMap')]}
+
+
+def tr(text):
+    try:
+        sys.path.insert(0, '/usr/share/oni-blue/i18n')
+        from oni_i18n import load_tr
+        return load_tr()(text)
+    except ImportError:   # offline tests, outside the image
+        return text
+
+
+def ask(link):
+    """The service the person picks for LINK, or '' (Cancel, or not a mail/map link)."""
+    scheme = link.split(':', 1)[0].lower() if ':' in link else ''
+    if scheme not in CHOICES:
+        return ''
+    text = tr('The address, subject and text of this mail link go to the site you pick. '
+              'To choose one for good, use DMS Settings → Default apps.' if scheme == 'mailto' else
+              'The place in this link goes to the site you pick. '
+              'To choose one for good, use DMS Settings → Default apps.')
+    rows = [x for pair in CHOICES[scheme] for x in pair]
+    try:
+        r = subprocess.run(['zenity', '--list', '--title', tr('Choose a website'), '--text', text,
+                            '--width', '460', '--height', '300', '--column', 'id',
+                            '--column', tr('Website'), '--hide-column', '1', '--print-column', '1',
+                            *rows], capture_output=True, text=True)
+    except OSError:
+        return ''
+    picked = r.stdout.strip().split('|')[0]
+    return picked if r.returncode == 0 and picked in dict(CHOICES[scheme]) else ''
+
+
+def main(argv):
+    if argv[:1] == ['--ask']:
+        link = argv[1] if len(argv) > 1 else ''
+        service = ask(link)
+        return main([service, link]) if service else 0
+    show = argv[:1] == ['--print']
+    if show:
+        argv = argv[1:]
+    if not argv:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    try:
+        url = web_address(argv[0], argv[1] if len(argv) > 1 else '')
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 2
+    if show:
+        print(url)
+        return 0
+    return subprocess.call(['xdg-open', url])
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

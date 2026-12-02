@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fake zenity: logs its arguments, answers with $FAKE_PICK (empty: Cancel)
+printf '%s\n' "$@" > "$FAKE_LOG.zenity"
+[ -n "$FAKE_PICK" ] || exit 1
+echo "$FAKE_PICK"

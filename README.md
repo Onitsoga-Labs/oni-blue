@@ -34,8 +34,8 @@ family. It's **Fedora Silverblue** with Universal Blue's Homebrew underneath, an
 > **New here, or switching from Windows, a Mac or another Linux?** Read the
 > [Welcome guide](docs/GUIDE.md): what Hyprland and DMS are, what works differently, and
 > where everything is. On Oni Blue itself, the guide opens in its own window, before any
-> browser is installed: try tiling, a clickable keyboard, the browser picker and charge
-> limits right there.
+> browser is installed: try tiling, a clickable keyboard, the launcher, Presets, the
+> browser picker and charge limits right there, in your desktop's language.
 
 > [!NOTE]
 > **Status: early, and working.** Nightly x86 and ARM images build and pass a boot test
@@ -129,7 +129,9 @@ boot menu, and a bad boot rolls back on its own. GNOME is there as a safety net.
 
 ### 🪟 Easy to switch to
 Works with just a mouse or touchpad; shortcuts are there when you want them, familiar
-from Windows and macOS. A task manager on `Ctrl+Shift+Esc`, an emoji panel on `Super+.`,
+from Windows and macOS, and **Presets** makes keys, gestures and scrolling work like Windows,
+a Mac or GNOME with one Save. Tap `Super` for our own launcher: apps (Android ones too), files, settings
+and a calculator in one search. A task manager on `Ctrl+Shift+Esc`, an emoji panel on `Super+.`,
 and an interactive welcome guide written for people who've never used Linux.
 
 </td>
@@ -329,14 +331,15 @@ Updates come in two kinds:
 | Kind | What's in it | How it updates |
 |---|---|---|
 | **The OS** (image) | Kernel, drivers, Hyprland, DMS, Ghostty, system services | Downloaded in the background, applied on your next restart. Safe to roll back |
-| **Your apps** | Helium, every Flatpak app (Bazaar, Celluloid...), Homebrew tools, Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
+| **Your apps** | Helium, every Flatpak app (Bazaar, Celluloid...), Chrome, Edge and Vivaldi, Homebrew tools, Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
 
 **Where each app comes from:**
 
 | App | Source | Updater |
 |---|---|---|
 | Helium browser | Homebrew (official `helium-browser` package) | Homebrew's daily upgrade, automatically |
-| Firefox, Chrome, Brave, Zen and the other browsers you pick in the installer | Flathub | Our daily Flatpak update, automatically |
+| Firefox, Brave, Zen and the other Flathub browsers you pick in the installer | Flathub | Our daily Flatpak update, automatically |
+| Google Chrome, Microsoft Edge (Intel and AMD only) and Vivaldi, if you pick them | Their makers' own signed packages, checked against the makers' keys that come with Oni Blue, then unpacked into `/opt` (unchanged, except the sandbox helper runs without setuid) | Our daily updater, automatically (`ujust browsers` shows the last check) |
 | Thorium (if you pick it) | Its GitHub releases, checked against GitHub's checksum | Our daily updater, automatically |
 | Command-line tools you add (Claude Code, Codex, Aider...) | Homebrew | Homebrew's daily upgrade, automatically |
 | Bazaar, Celluloid, File Roller and every app you get in Bazaar (Steam, Zed...) | Flathub | Our daily Flatpak update, automatically |
@@ -354,8 +357,8 @@ within hours, without ever restarting your computer.
   to disk. No waiting on downloads.
 - **Few questions.** Disk, user, password, encryption, which of 53 extra wallpapers in
   seven styles to add (Oni Blue's own always come), Wi-Fi (optional), your browser
-  (only when the installer is online: Helium, Firefox, Chrome, Chromium, Brave, Zen,
-  LibreWolf, Vivaldi, Edge, Thorium, Tor Browser, or none, each described), and your
+  (only when the installer is online: Helium, Firefox, Chrome, Brave, Zen, LibreWolf,
+  Vivaldi, Edge, Thorium, Tor Browser, or none, each described), and your
   privacy: whether the bar shows the weather (your location, a city you type, or none)
   and what, if anything, this PC shares. Every sharing switch starts off. That's it.
 - **No setup wizard.** You land straight in Hyprland + DMS.
@@ -450,11 +453,13 @@ last disk again without rebuilding, run `scripts/test-vm.sh --boot`.
 
 Test login: `oni` / `oni`. This throwaway account lives in a test-only layer that
 `scripts/make-disk.sh` adds for the VM disk (`scripts/vm-test-layer/`). The published
-image and real installs never have it. At the login screen, pick the **Hyprland (uwsm-managed)** session.
+image and real installs never have it. The test VM logs `oni` in to Hyprland by itself;
+log out to see the login screen.
 
 The steps also run on their own: `scripts/build.sh`, `scripts/make-disk.sh`,
 `scripts/run-vm.sh`. `scripts/build.sh` also repacks the image into package-sized
-layers, as CI does before publishing (`scripts/rechunk.sh`; `ONI_RECHUNK=0` skips it).
+layers, as CI does before publishing (`scripts/rechunk.sh`; `ONI_RECHUNK=0` skips it,
+and `scripts/test-vm.sh` skips it unless you set `ONI_RECHUNK=1`).
 
 **Check everything at once:** with the VM running and `oni` logged in to Hyprland, run
 `scripts/vm-check.sh`. It runs the image's self-test (a PASS/FAIL list for boot health,
@@ -462,6 +467,27 @@ the splash, self-protection, Homebrew, Helium, the emoji picker and more) and sa
 screenshots of the desktop, launcher, emoji picker and quick settings to
 `output/vm-shots/`. On any Oni Blue PC, `sudo /usr/libexec/oni-blue/self-test` runs the
 same checks.
+
+**The quick loop.** Most changes never need the installer ISO:
+
+1. Test what you can offline first, in seconds: `scripts/test-gtk/run.sh`,
+   `scripts/test-wallpapers/run.sh`, `scripts/test-titlebars/run.sh`,
+   `bun scripts/test-launcher.js`.
+2. A small fix (a script, a plugin's QML, a config file) goes straight into the running
+   test VM: `scripts/vm-push.sh system_files/<path> ...` (or `--changed` for every
+   changed file; `--restart dms|hypr|all` to reload). It takes seconds and lasts until
+   the VM restarts.
+3. Run every VM check with no typing: `scripts/vm-checks/run.sh` first waits for the VM
+   step by step (`scripts/vm-ready.sh`), then prints each check as it finishes and one
+   PASS/FAIL summary (`--all` adds the browser check, which downloads Chrome).
+   `scripts/vm-stop.sh` stops the VM (forced after 15 s).
+4. One full `scripts/test-vm.sh` at the end of a batch. Build the ISO only when
+   `installer/` changes, or before writing a USB stick.
+5. A fresh install with no typing, for installer work:
+   `VM_NOGL=1 VM_AUTOINSTALL=scripts/autoinstall.example.json scripts/run-vm.sh`. The
+   wizard clicks through with those answers, and the installed test system logs `oni`
+   in by itself. Only a VM can pass the answers (QEMU's firmware config), so a real
+   install never does this. Offline: `scripts/test-autoinstall/run.sh`.
 
 The VM matches your PC: x86 on Intel/AMD, ARM on ARM (for example an Ampere or
 Snapdragon machine). The same scripts work on both.
@@ -494,6 +520,7 @@ Options for `run-vm.sh`, put before the command:
 | `VM_RES=2560x1600` | The screen size the VM reports |
 | `VM_SOCKETS=output/<name>` | Its own monitor and serial sockets, so two VMs never mix up keys |
 | `VM_NONET=1` | No network, like a laptop with no Wi-Fi set up (the installer skips the Browser screen) |
+| `VM_AUTOINSTALL=answers.json` | A fresh test install from the ISO with no typing (example: `scripts/autoinstall.example.json`) |
 
 The VM opens in virt-viewer's window. Your cursor moves in and out freely, because the
 VM gets a USB tablet as its mouse. While the window has focus, every key goes to the VM,
@@ -546,6 +573,7 @@ read-only copy of the board we work from, with every card and question.
 - [x] Hyprland + DMS working, GNOME as fallback
 - [x] Bazaar, Homebrew, Gear Lever, Helium as the default browser
 - [x] Pick your browser and join Wi-Fi in the installer
+- [x] Chrome, Edge and Vivaldi from their makers' signed packages, checked and updated every day
 - [x] Boot test before publishing, `:testing` and `:stable` channels
 - [x] Own identity: name, logo, wordmark, splash and wallpapers
 - [x] Android apps, set up on request: the installer asks, or the Android apps app (`ujust setup-android`), which also repairs it
@@ -598,18 +626,26 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Hyprland](https://hyprland.org/) | The window manager, packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/). Title bars: hyprbars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins), which we build with four small patches |
 | [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
 | [Dux Files](https://github.com/duxlabs-dev/dux-files) | The file manager, and every app's open and save dialog, from the same COPRs |
+| [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) | The GTK 3 theme that makes older apps (virt-manager and others) follow dark and light mode and the DMS colors |
 | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |
 | [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What DMS and our browser picker are built with, and wallpaper colors |
 | [DMS UPS Monitor](https://github.com/acmagn/DMS-UPS-Monitor) by acmagn | Oni UPS, our battery-backup widget, grew from it and keeps parts of its code (MIT) |
 | [Color Picker](https://github.com/bernardopg/color-picker-dms) by bernardopg | The idea behind Oni Color Picker (`Super+Shift+C`) |
 | [hyprpicker](https://github.com/hyprwm/hyprpicker) and [OKLab](https://bottosson.github.io/posts/oklab/) by Björn Ottosson | Picking a color from the screen, and the OKLCH color math |
+| [slurp](https://github.com/emersion/slurp) by Simon Ser | "Click a window" in the Title bars tab: it outlines the window under the pointer (MIT) |
 | [uwsm](https://github.com/Vladimir-csp/uwsm) | Starts the session and every app as systemd units |
+| [ddcutil](https://www.ddcutil.com/) by Sanford Rockowitz | Its udev rule (the rule only, not the program) lets the brightness slider reach desktop monitors over DDC/CI |
+| [Open-Meteo](https://open-meteo.com/), [BeaconDB](https://beacondb.net/) and [GeoClue](https://gitlab.freedesktop.org/geoclue/geoclue) | The forecast, and where you are for it and for night light's sunset, when you choose that in setup |
 
 #### 🧰 Apps and terminal
 | | |
 |---|---|
 | [Helium](https://helium.computer/) ([source](https://github.com/imputnet/helium)) | Oni Blue's pick of browser, by imput |
-| [Firefox](https://www.mozilla.org/firefox/), [Google Chrome](https://www.google.com/chrome/), [Chromium](https://www.chromium.org/), [Brave](https://brave.com/), [Zen](https://zen-browser.app/), [LibreWolf](https://librewolf.net/), [Vivaldi](https://vivaldi.com/), [Microsoft Edge](https://www.microsoft.com/edge), [Thorium](https://github.com/Alex313031/thorium) (Linux builds by [gz83](https://github.com/gz83/thorium)) and [Tor Browser](https://www.torproject.org/) | Browsers the installer offers; they download from [Flathub](https://flathub.org/) at first boot (Thorium from its GitHub releases) |
+| [Firefox](https://www.mozilla.org/firefox/), [Brave](https://brave.com/), [Zen](https://zen-browser.app/), [LibreWolf](https://librewolf.net/), [Thorium](https://github.com/Alex313031/thorium) (Linux builds by [gz83](https://github.com/gz83/thorium)) and [Tor Browser](https://www.torproject.org/) | Browsers the installer offers; they download from [Flathub](https://flathub.org/) at first boot (Thorium from its GitHub releases). Brave Software is Brave's verified publisher on Flathub |
+| [Google Chrome](https://www.google.com/chrome/) | The browser Oni Blue installs from Google's signed RPM on your PC when you pick it. Chrome is a trademark of Google LLC |
+| [Microsoft Edge](https://www.microsoft.com/edge) | Installed the same way from Microsoft's signed RPM, Intel and AMD only. Edge is a trademark of Microsoft |
+| [Vivaldi](https://vivaldi.com/) | Installed the same way from Vivaldi's signed RPM. Vivaldi is a trademark of Vivaldi Technologies |
+| [Chromium](https://www.chromium.org/) | The open-source base of Helium, Chrome, Edge, Vivaldi, Brave and Thorium; the browser picker knows it too |
 | [Ghostty](https://ghostty.org/) | The terminal. Cursor trail from [ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders) by Sahaj Bhatt |
 | [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec) | Opens your default terminal for apps that need one, by Vladimir Kudrya (Fedora package) |
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/) | The shell and its tools |
@@ -627,12 +663,14 @@ Hyprland desktop on an image-based system that's much harder to break.
 #### 🎨 Type and art
 | | |
 |---|---|
-| [Outfit](https://fonts.google.com/specimen/Outfit) and [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) | The wordmark |
-| [Inter](https://rsms.me/inter/), [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [Fira Code](https://github.com/tonsky/FiraCode) | Interface and code fonts. Inter also draws the boot menu |
-| [Google Sans Flex and DM Serif Display](https://github.com/google/fonts) | DMS's default fonts, from Google Fonts |
+| [Outfit](https://github.com/Outfitio/Outfit-Fonts) by the Outfit Project Authors and [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) by the Plus Jakarta Sans Project Authors | The wordmark: Outfit for the name, Plus Jakarta Sans for the tag (OFL) |
+| [Atkinson Hyperlegible Next and Mono](https://www.brailleinstitute.org/freefont/) by the Braille Institute of America | The desktop's text, code and terminal fonts, and the welcome guide's, made for easy reading (OFL) |
+| [IBM Plex Sans](https://github.com/IBM/plex) by IBM | Display text such as the clock and the welcome guide's headings, in its Light weight (OFL) |
+| [Inter](https://rsms.me/inter/), [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [Fira Code](https://github.com/tonsky/FiraCode) | Title bar glyphs and the boot menu (Inter), more code fonts |
+| [Google Sans Flex and DM Serif Display](https://github.com/google/fonts) | DMS's own default fonts, from Google Fonts (one pick away in DMS Settings) |
 | [Bibata cursors](https://github.com/ful1e5/Bibata_Cursor) | The mouse cursor, by Abdulkaiz Khatri |
 | [Material Symbols](https://fonts.google.com/icons) | Icons across DMS and our tools |
-| [Phosphor Icons](https://github.com/phosphor-icons/web) | The bold glyphs on the title bar buttons and the duotone icons on the browser picker's buttons, by Helena Zhang and Tobias Fried (MIT) |
+| [Phosphor Icons](https://github.com/phosphor-icons/web) | The thin glyphs on the title bar buttons, and the duotone icons in the installer, the Presets app, the launcher and on the browser picker's buttons, by Helena Zhang and Tobias Fried (MIT) |
 
 
 <div align="center">

@@ -1,0 +1,65 @@
+#!/bin/bash
+# A new account's first login: what "Apply GTK colors" in DMS Settings → Wallpaper &
+# colors → App theming does, once, with DMS's own script, unchanged (DMS has no setting or IPC for it). From
+# then on DMS itself switches GTK 3 apps between adw-gtk3 and adw-gtk3-dark with light and
+# dark mode, and recolors them from the wallpaper. Without it a new account's GTK 3 apps
+# stayed dark in light mode (ONI-167). Run by oni-gtk-first-apply.service, only while
+# /etc/skel's marker is there; it removes the marker first, so it never runs again.
+# Undo: pick another GTK theme (DMS then leaves gtk-theme alone), or remove
+# @import "dank-colors.css" from ~/.config/gtk-3.0/gtk.css and gtk-4.0/gtk.css.
+set -u
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
+MARK="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue/gtk-apply-pending"
+GTK_SH=/usr/share/quickshell/dms/scripts/gtk.sh
+KEY="org.gnome.desktop.interface gtk-theme"
+
+rm -f "$MARK"
+[ -f "$GTK_SH" ] || exit 0
+# Set up already (by the person or DMS), or another GTK theme picked: leave it alone
+grep -qs 'dank-colors\.css' "$CFG/gtk-3.0/gtk.css" "$CFG/gtk-4.0/gtk.css" && exit 0
+case "$(gsettings get $KEY 2>/dev/null)" in
+    "'adw-gtk3'"|"'adw-gtk3-dark'") ;;
+    *) exit 0 ;;
+esac
+
+# DMS writes its GTK 3 and GTK 4 colors at its first theme run, a few seconds after login
+colors() { [ -s "$CFG/gtk-3.0/dank-colors.css" ] && [ -s "$CFG/gtk-4.0/dank-colors.css" ]; }
+for _ in $(seq 1 90); do
+    colors && break
+    sleep 2
+done
+if ! colors; then
+    echo "DMS made no GTK colors (theme off?): nothing to apply"
+    exit 0
+fi
+
+# Light or dark, from DMS itself (its IPC; DMS's files are DMS's to read)
+mode=
+for _ in $(seq 1 10); do
+    mode=$(dms ipc call theme getMode 2>/dev/null)
+    case "$mode" in light|dark) break ;; esac
+    sleep 1
+done
+case "$mode" in
+    light|dark) ;;
+    *) echo "DMS didn't say light or dark: nothing applied (Apply GTK colors in DMS Settings does it)"; exit 0 ;;
+esac
+light=false; [ "$mode" = light ] && light=true
+
+# The button's steps (Theme.qml applyGtkColors, patchGtk3colors, refreshGtkTheme): apply,
+# patch, then the theme name for this mode; when it's already right and the colors
+# changed, set it away and back so open GTK 3 apps reload them (DMS's own reset names)
+bash "$GTK_SH" "$CFG" apply "$light" || exit 0
+bash "$GTK_SH" "$CFG" patch "$light"
+rc=$?
+[ "$rc" = 0 ] || [ "$rc" = 3 ] || exit 0
+theme=adw-gtk3-dark; reset=adw-gtk3
+[ "$light" = true ] && theme=adw-gtk3 && reset=Adwaita
+cur=$(gsettings get $KEY 2>/dev/null | tr -d "'")
+if [ "$cur" != "$theme" ]; then
+    gsettings set $KEY "$theme"
+elif [ "$rc" = 0 ]; then
+    gsettings set $KEY "$reset"
+    gsettings set $KEY "$theme"
+fi
+echo "GTK colors applied (DMS's own steps), gtk-theme $theme"

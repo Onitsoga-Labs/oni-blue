@@ -4,9 +4,11 @@
 # The installer's Browser screen (shown only when the installer had internet) saves the
 # picks in /etc/oni-blue/browsers, one id from /usr/share/oni-blue/browsers.json per
 # line, or an empty file for "I'll install my own later". Flathub browsers are installed
-# for the whole computer by oni-flatpak-install.service; this installs the ones that
-# live in each home folder: Helium (Homebrew) and Thorium (GitHub). Without that file
-# (no internet during the install, or an older install) it installs Helium.
+# for the whole computer by oni-flatpak-install.service, and the makers' own (Chrome,
+# Edge, Vivaldi) by oni-vendor-browsers-setup.service; this installs the ones that
+# live in each home folder: Helium (Homebrew) and Thorium (GitHub), then waits for the
+# makers' ones before it says the browsers are ready. Without that file (no internet
+# during the install, or an older install) it installs Helium.
 #
 # Links go through the browser picker: it opens the only browser straight away and
 # asks once there's a choice. Set once; never changed again here.
@@ -14,6 +16,16 @@ set -u
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
 CHOSEN=/etc/oni-blue/browsers
 mkdir -p "$STATE"
+# Notification text in the person's language; English where oni-tr isn't there
+tr() {
+    if [ -x /usr/share/oni-blue/i18n/oni-tr ]; then
+        /usr/share/oni-blue/i18n/oni-tr --dir /usr/share/oni-blue/browser-picker/translations "$@"
+    else
+        local s="$1" i=1 a; shift
+        for a in "$@"; do s="${s//%$i/"$a"}"; i=$((i + 1)); done
+        printf '%s\n' "$s"
+    fi
+}
 
 want=(helium)
 [ -r "$CHOSEN" ] && mapfile -t want < <(grep -Eo '^[a-z0-9_-]+' "$CHOSEN")
@@ -33,6 +45,14 @@ if [ "${#names[@]}" -gt 0 ]; then
     /usr/libexec/oni-blue/wait-online "${names[*]}"
 fi
 
+# The makers' browsers picked here, installed by the system at first boot
+VENDOR=/var/lib/oni-blue/vendor-browsers
+vendor=()
+for w in "${want[@]}"; do
+    n="$(jq -r --arg w "$w" '.[] | select(.id == $w and .how == "vendor") | .name' /usr/share/oni-blue/browsers.json 2>/dev/null)"
+    [ -n "$n" ] && vendor+=("$w")
+done
+
 rc=0
 if has helium && [ ! -e "$STATE/helium-installed" ]; then
     /usr/libexec/oni-blue/helium-setup || rc=1
@@ -40,10 +60,38 @@ fi
 if has thorium; then
     /usr/libexec/oni-blue/thorium-setup || rc=1
 fi
+# Wait for oni-vendor-browsers-setup.service: until each picked one is installed, or
+# it's finished (setup-done) or given up (failed), 2 hours at most. It tries again by
+# itself, waiting longer each time.
+if [ "${#vendor[@]}" -gt 0 ] && [ ! -e "$STATE/vendor-browsers-seen" ]; then
+    ready() { local v; for v in "${vendor[@]}"; do [ -e "$VENDOR/installed/$v.json" ] || return 1; done; }
+    deadline=$((SECONDS + 7200))
+    until ready || [ -e "$VENDOR/setup-done" ] || [ "$SECONDS" -ge "$deadline" ] \
+          || [ "$(systemctl show -p ActiveState --value oni-vendor-browsers-setup.service 2>/dev/null)" = failed ]; do
+        sleep 10
+    done
+    for v in "${vendor[@]}"; do
+        n="$(jq -r --arg v "$v" '.[] | select(.id == $v) | .name' /usr/share/oni-blue/browsers.json)"
+        if [ -e "$VENDOR/installed/$v.json" ]; then
+            names+=("$n")
+        else
+            notify-send -a "Oni Blue" -i dialog-warning "$(tr "%1 isn't installed yet" "$n")" \
+                "$(tr "Oni Blue tries again by itself. To try now, type %1 in a terminal." "ujust install-$v")" 2>/dev/null || true
+        fi
+    done
+    touch "$STATE/vendor-browsers-seen"
+fi
 if [ "${#names[@]}" -gt 0 ] && [ "$rc" = 0 ]; then
-    list="${names[0]}"; [ "${#names[@]}" -gt 1 ] && list="${names[0]} and ${names[1]}"
-    notify-send -a "Oni Blue" -i oni-browser-picker "Your browser is ready" \
-        "$list is installed. Press Super+B to open it." 2>/dev/null || true
+    list="${names[0]}"
+    if [ "${#names[@]}" -gt 1 ]; then
+        for m in "${names[@]:1:${#names[@]}-2}"; do list="$(tr "%1, %2" "$list" "$m")"; done
+        list="$(tr "%1 and %2" "$list" "${names[-1]}")"
+    fi
+    title="$(tr "Your browser is ready")" body="$(tr "%1 is installed. Press Super+B to open it." "$list")"
+    if [ "${#names[@]}" -gt 1 ]; then
+        title="$(tr "Your browsers are ready")" body="$(tr "%1 are installed. Press Super+B to open one." "$list")"
+    fi
+    notify-send -a "Oni Blue" -i oni-browser-picker "$title" "$body" 2>/dev/null || true
 fi
 # Done for this account (a failure tries again at the next login)
 [ "$rc" = 0 ] && touch "$STATE/browsers-installed"

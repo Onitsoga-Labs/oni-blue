@@ -1,0 +1,893 @@
+{
+  "%1 (Both) doesn't show in dark mode: another picture there has the same name.": {
+    "%1 (Both) doesn't show in dark mode: another picture there has the same name.": "%1 (هر دو) در حالت تیره نمایش داده نمی‌شود: تصویر دیگری آنجا همین نام را دارد."
+  },
+  "%1 (Both) doesn't show in light mode: another picture there has the same name.": {
+    "%1 (Both) doesn't show in light mode: another picture there has the same name.": "%1 (هر دو) در حالت روشن نمایش داده نمی‌شود: تصویر دیگری آنجا همین نام را دارد."
+  },
+  "%1 broken link removed.": {
+    "%1 broken link removed.": "%1 پیوند خراب حذف شد."
+  },
+  "%1 broken links removed.": {
+    "%1 broken links removed.": "%1 پیوند خراب حذف شدند."
+  },
+  "%1 files in the folders aren't pictures. They're never used.": {
+    "%1 files in the folders aren't pictures. They're never used.": "%1 فایل در پوشه‌ها تصویر نیستند. هرگز استفاده نمی‌شوند."
+  },
+  "%1 found": {
+    "%1 found": "%1 مورد پیدا شد"
+  },
+  "%1 is back in rotation.": {
+    "%1 is back in rotation.": "%1 به چرخش برگشت."
+  },
+  "%1 is set to Dark. Light mode is on now, and it shows only Light and Both pictures.": {
+    "%1 is set to Dark. Light mode is on now, and it shows only Light and Both pictures.": "%1 روی تیره تنظیم شده. الان حالت روشن فعال است و فقط تصاویر کم‌رنگ و هر دو را نشان می‌دهد."
+  },
+  "%1 is set to Light. Dark mode is on now, and it shows only Dark and Both pictures.": {
+    "%1 is set to Light. Dark mode is on now, and it shows only Dark and Both pictures.": "%1 روی کم‌رنگ تنظیم شده. الان حالت تیره فعال است و فقط تصاویر تیره و هر دو را نشان می‌دهد."
+  },
+  "%1 links in the folders point to pictures that are gone.": {
+    "%1 links in the folders point to pictures that are gone.": "%1 پیوند در پوشه‌ها به تصاویری اشاره می‌کنند که وجود ندارند."
+  },
+  "%1 other file in the folder isn't a picture.": {
+    "%1 other file in the folder isn't a picture.": "%1 فایل دیگر در پوشه تصویر نیست."
+  },
+  "%1 other files in the folder aren't pictures.": {
+    "%1 other files in the folder aren't pictures.": "%1 فایل دیگر در پوشه تصویر نیستند."
+  },
+  "%1 paused: its %2 picture stay here, out of rotation.": {
+    "%1 paused: its %2 picture stay here, out of rotation.": "%1 متوقف شد: %2 تصویرش اینجا می‌ماند، بیرون از چرخش."
+  },
+  "%1 paused: its %2 pictures stay here, out of rotation.": {
+    "%1 paused: its %2 pictures stay here, out of rotation.": "%1 متوقف شد: %2 تصویرش اینجا می‌مانند، بیرون از چرخش."
+  },
+  "%1 picture added.": {
+    "%1 picture added.": "%1 تصویر اضافه شد."
+  },
+  "%1 picture back in rotation.": {
+    "%1 picture back in rotation.": "%1 تصویر به چرخش برگشت."
+  },
+  "%1 picture back.": {
+    "%1 picture back.": "%1 تصویر برگشت."
+  },
+  "%1 picture couldn’t be added: %2": {
+    "%1 picture couldn’t be added: %2": "%1 تصویر اضافه نشد: %2"
+  },
+  "%1 picture in the folder %2 never shows: DMS reads only the top of each folder.": {
+    "%1 picture in the folder %2 never shows: DMS reads only the top of each folder.": "%1 تصویر در پوشه %2 هرگز نمایش داده نمی‌شود: DMS فقط بالای هر پوشه را می‌خواند."
+  },
+  "%1 picture moved to the Trash.": {
+    "%1 picture moved to the Trash.": "%1 تصویر به زباله‌دان رفت."
+  },
+  "%1 picture moved up, so they show now.": {
+    "%1 picture moved up, so they show now.": "%1 تصویر بالا رفت، پس الان نمایش داده می‌شود."
+  },
+  "%1 picture now only in %2.": {
+    "%1 picture now only in %2.": "%1 تصویر الان فقط در %2 است."
+  },
+  "%1 picture paused. They stay here, out of rotation.": {
+    "%1 picture paused. They stay here, out of rotation.": "%1 تصویر متوقف شد. اینجا می‌ماند، بیرون از چرخش."
+  },
+  "%1 picture set to %2.": {
+    "%1 picture set to %2.": "%1 تصویر روی %2 تنظیم شد."
+  },
+  "%1 picture stays paused: you paused it yourself, or another of its groups is paused.": {
+    "%1 picture stays paused: you paused it yourself, or another of its groups is paused.": "%1 تصویر متوقف می‌ماند: خودت متوقفش کردی، یا گروه دیگری از آن متوقف است."
+  },
+  "%1 pictures added to %2.": {
+    "%1 pictures added to %2.": "%1 تصویر به %2 اضافه شدند."
+  },
+  "%1 pictures added.": {
+    "%1 pictures added.": "%1 تصویر اضافه شدند."
+  },
+  "%1 pictures back in rotation.": {
+    "%1 pictures back in rotation.": "%1 تصویر به چرخش برگشتند."
+  },
+  "%1 pictures back.": {
+    "%1 pictures back.": "%1 تصویر برگشتند."
+  },
+  "%1 pictures couldn’t be added: %2": {
+    "%1 pictures couldn’t be added: %2": "%1 تصویر اضافه نشدند: %2"
+  },
+  "%1 pictures in the folder %2 never show: DMS reads only the top of each folder.": {
+    "%1 pictures in the folder %2 never show: DMS reads only the top of each folder.": "%1 تصویر در پوشه %2 هرگز نمایش داده نمی‌شوند: DMS فقط بالای هر پوشه را می‌خواند."
+  },
+  "%1 pictures moved to the Trash.": {
+    "%1 pictures moved to the Trash.": "%1 تصویر به زباله‌دان رفتند."
+  },
+  "%1 pictures moved up, so they show now.": {
+    "%1 pictures moved up, so they show now.": "%1 تصویر بالا رفتند، پس الان نمایش داده می‌شوند."
+  },
+  "%1 pictures now only in %2.": {
+    "%1 pictures now only in %2.": "%1 تصویر الان فقط در %2 هستند."
+  },
+  "%1 pictures paused. They stay here, out of rotation.": {
+    "%1 pictures paused. They stay here, out of rotation.": "%1 تصویر متوقف شدند. اینجا می‌مانند، بیرون از چرخش."
+  },
+  "%1 pictures set to %2.": {
+    "%1 pictures set to %2.": "%1 تصویر روی %2 تنظیم شدند."
+  },
+  "%1 pictures sit loose in the Wallpapers folder, so they never show. Sort them into a look.": {
+    "%1 pictures sit loose in the Wallpapers folder, so they never show. Sort them into a look.": "%1 تصویر بی‌جا در پوشه Wallpapers هستند، پس هرگز نمایش داده نمی‌شوند. آن‌ها را در یک ظاهر مرتب کن."
+  },
+  "%1 pictures stay paused: you paused them yourself, or another of their groups is paused.": {
+    "%1 pictures stay paused: you paused them yourself, or another of their groups is paused.": "%1 تصویر متوقف می‌مانند: خودت متوقفشان کردی، یا گروه دیگری از آن‌ها متوقف است."
+  },
+  "%1 pictures taken out of %2.": {
+    "%1 pictures taken out of %2.": "%1 تصویر از %2 بیرون آمدند."
+  },
+  "%1 pictures taken out of their groups.": {
+    "%1 pictures taken out of their groups.": "%1 تصویر از گروه‌هایشان بیرون آمدند."
+  },
+  "%1 selected": {
+    "%1 selected": "%1 مورد انتخاب شد"
+  },
+  "A file in the folders isn't a picture. It's never used.": {
+    "A file in the folders isn't a picture. It's never used.": "یک فایل در پوشه‌ها تصویر نیست. هرگز استفاده نمی‌شود."
+  },
+  "A link in the folders points to a picture that's gone.": {
+    "A link in the folders points to a picture that's gone.": "یک پیوند در پوشه‌ها به تصویری اشاره می‌کند که وجود ندارد."
+  },
+  "A picture sits loose in the Wallpapers folder, so it never shows. Sort it into a look.": {
+    "A picture sits loose in the Wallpapers folder, so it never shows. Sort it into a look.": "یک تصویر بی‌جا در پوشه Wallpapers است، پس هرگز نمایش داده نمی‌شود. آن را در یک ظاهر مرتب کن."
+  },
+  "A sparkle marks the suggested look. Keys: D, L or A sets all of them, Enter adds.": {
+    "A sparkle marks the suggested look. Keys: D, L or A sets all of them, Enter adds.": "یک درخشش ظاهر پیشنهادی را نشان می‌دهد. کلیدها: D، L یا A همه را تنظیم می‌کند، Enter اضافه می‌کند."
+  },
+  "Add": {
+    "Add": "افزودن"
+  },
+  "Add %1": {
+    "Add %1": "افزودن %1"
+  },
+  "Add %1 picture": {
+    "Add %1 picture": "افزودن %1 تصویر"
+  },
+  "Add %1 pictures": {
+    "Add %1 pictures": "افزودن %1 تصویر"
+  },
+  "Add Oni Blue's own wallpapers": {
+    "Add Oni Blue's own wallpapers": "افزودن تصاویر پس‌زمینه خود Oni Blue"
+  },
+  "Add a folder": {
+    "Add a folder": "افزودن پوشه"
+  },
+  "Add it to dark mode too": {
+    "Add it to dark mode too": "به حالت تیره هم اضافه شود"
+  },
+  "Add it to light mode too": {
+    "Add it to light mode too": "به حالت روشن هم اضافه شود"
+  },
+  "Add pictures": {
+    "Add pictures": "افزودن تصویر"
+  },
+  "Add pictures from your computer, or drag them here from Files. Each one is copied into Pictures/Wallpapers.": {
+    "Add pictures from your computer, or drag them here from Files. Each one is copied into Pictures/Wallpapers.": "از رایانه‌ات تصویر اضافه کن، یا از فایل‌ها به اینجا بکش. هر تصویر در Pictures/Wallpapers کپی می‌شود."
+  },
+  "Add pictures to it...": {
+    "Add pictures to it...": "افزودن تصویر به آن..."
+  },
+  "Add them to": {
+    "Add them to": "افزودن آن‌ها به"
+  },
+  "Added to %1.": {
+    "Added to %1.": "به %1 اضافه شد."
+  },
+  "All of them:": {
+    "All of them:": "همه آن‌ها:"
+  },
+  "All wallpapers": {
+    "All wallpapers": "همه تصاویر پس‌زمینه"
+  },
+  "Already in your wallpapers as %1.": {
+    "Already in your wallpapers as %1.": "از قبل با نام %1 در تصاویر پس‌زمینه شما هست."
+  },
+  "Already in your wallpapers.": {
+    "Already in your wallpapers.": "از قبل در تصاویر پس‌زمینه شما هست."
+  },
+  "Both": {
+    "Both": "هر دو"
+  },
+  "Both modes": {
+    "Both modes": "هر دو حالت"
+  },
+  "Camera RAW files can’t be wallpapers. Export a JPEG first.": {
+    "Camera RAW files can’t be wallpapers. Export a JPEG first.": "فایل‌های RAW دوربین نمی‌توانند پس‌زمینه باشند. اول یک JPEG خروجی بگیر."
+  },
+  "Cancel": {
+    "Cancel": "لغو"
+  },
+  "Change in DMS Settings": {
+    "Change in DMS Settings": "تغییر در تنظیمات DMS"
+  },
+  "Changes every %1 hours, in order.": {
+    "Changes every %1 hours, in order.": "هر %1 ساعت تغییر می‌کند، به ترتیب."
+  },
+  "Changes every %1 hours, in random order.": {
+    "Changes every %1 hours, in random order.": "هر %1 ساعت تغییر می‌کند، به ترتیب تصادفی."
+  },
+  "Changes every %1 minutes, in order.": {
+    "Changes every %1 minutes, in order.": "هر %1 دقیقه تغییر می‌کند، به ترتیب."
+  },
+  "Changes every %1 minutes, in random order.": {
+    "Changes every %1 minutes, in random order.": "هر %1 دقیقه تغییر می‌کند، به ترتیب تصادفی."
+  },
+  "Changes every %1 seconds, in order.": {
+    "Changes every %1 seconds, in order.": "هر %1 ثانیه تغییر می‌کند، به ترتیب."
+  },
+  "Changes every %1 seconds, in random order.": {
+    "Changes every %1 seconds, in random order.": "هر %1 ثانیه تغییر می‌کند، به ترتیب تصادفی."
+  },
+  "Changes every day at %1, in order.": {
+    "Changes every day at %1, in order.": "هر روز ساعت %1 تغییر می‌کند، به ترتیب."
+  },
+  "Changes every day at %1, in random order.": {
+    "Changes every day at %1, in random order.": "هر روز ساعت %1 تغییر می‌کند، به ترتیب تصادفی."
+  },
+  "Changes every hour, in order.": {
+    "Changes every hour, in order.": "هر ساعت تغییر می‌کند، به ترتیب."
+  },
+  "Changes every hour, in random order.": {
+    "Changes every hour, in random order.": "هر ساعت تغییر می‌کند، به ترتیب تصادفی."
+  },
+  "Changes every minute, in order.": {
+    "Changes every minute, in order.": "هر دقیقه تغییر می‌کند، به ترتیب."
+  },
+  "Changes every minute, in random order.": {
+    "Changes every minute, in random order.": "هر دقیقه تغییر می‌کند، به ترتیب تصادفی."
+  },
+  "Choose a folder of wallpapers": {
+    "Choose a folder of wallpapers": "یک پوشه تصاویر پس‌زمینه انتخاب کن"
+  },
+  "Choose wallpapers to add": {
+    "Choose wallpapers to add": "تصاویر پس‌زمینه برای افزودن انتخاب کن"
+  },
+  "Clean up": {
+    "Clean up": "پاک‌سازی"
+  },
+  "Clear selection (Esc)": {
+    "Clear selection (Esc)": "پاک کردن انتخاب (Esc)"
+  },
+  "Colorful pictures that suit dark and light mode alike.": {
+    "Colorful pictures that suit dark and light mode alike.": "تصاویر رنگارنگ که هم به حالت تیره و هم به حالت روشن می‌آیند."
+  },
+  "Couldn't move %1 to the Trash.": {
+    "Couldn't move %1 to the Trash.": "انتقال %1 به زباله‌دان ممکن نشد."
+  },
+  "Couldn't move %1 to the Trash: %2": {
+    "Couldn't move %1 to the Trash: %2": "انتقال %1 به زباله‌دان ممکن نشد: %2"
+  },
+  "DMS Settings": {
+    "DMS Settings": "تنظیمات DMS"
+  },
+  "DMS didn't switch the mode.": {
+    "DMS didn't switch the mode.": "DMS حالت را عوض نکرد."
+  },
+  "DMS didn't switch the mode: %1": {
+    "DMS didn't switch the mode: %1": "DMS حالت را عوض نکرد: %1"
+  },
+  "DMS didn't take the wallpaper.": {
+    "DMS didn't take the wallpaper.": "DMS پس‌زمینه را نپذیرفت."
+  },
+  "DMS didn't take the wallpaper: %1": {
+    "DMS didn't take the wallpaper: %1": "DMS پس‌زمینه را نپذیرفت: %1"
+  },
+  "DMS isn't running, so the mode can't be switched from here.": {
+    "DMS isn't running, so the mode can't be switched from here.": "DMS در حال اجرا نیست، پس حالت را از اینجا نمی‌شود عوض کرد."
+  },
+  "DMS still switches by itself at the times in DMS Settings.": {
+    "DMS still switches by itself at the times in DMS Settings.": "DMS همچنان در زمان‌های تعیین‌شده در تنظیمات DMS خودش حالت را عوض می‌کند."
+  },
+  "DMS takes turns through %1 (its cycling folder), not the %2 folder, so the looks here don't decide what shows. Change it in DMS Settings → Wallpaper.": {
+    "DMS takes turns through %1 (its cycling folder), not the %2 folder, so the looks here don't decide what shows. Change it in DMS Settings → Wallpaper.": "DMS به نوبت از %1 (پوشه چرخش خودش) استفاده می‌کند، نه پوشه %2، پس ظاهرهای اینجا تعیین نمی‌کنند چه نمایش داده شود. آن را در تنظیمات DMS ← پس‌زمینه تغییر بده."
+  },
+  "DMS took the switch, but %1 mode is still on. Try again in a moment.": {
+    "DMS took the switch, but %1 mode is still on. Try again in a moment.": "DMS تغییر را پذیرفت، اما حالت %1 هنوز فعال است. کمی بعد دوباره امتحان کن."
+  },
+  "DMS took the switch, but dark mode is still on. Try again in a moment.": {
+    "DMS took the switch, but dark mode is still on. Try again in a moment.": "DMS تغییر را پذیرفت، اما حالت تیره هنوز فعال است. کمی بعد دوباره امتحان کن."
+  },
+  "DMS took the switch, but light mode is still on. Try again in a moment.": {
+    "DMS took the switch, but light mode is still on. Try again in a moment.": "DMS تغییر را پذیرفت، اما حالت روشن هنوز فعال است. کمی بعد دوباره امتحان کن."
+  },
+  "DMS took the switch, but the old mode is still on. Try again in a moment.": {
+    "DMS took the switch, but the old mode is still on. Try again in a moment.": "DMS تغییر را پذیرفت، اما حالت قبلی هنوز فعال است. کمی بعد دوباره امتحان کن."
+  },
+  "Dark": {
+    "Dark": "تیره"
+  },
+  "Dark and light mode share one wallpaper now (DMS Settings → Wallpaper). The looks here still sort them.": {
+    "Dark and light mode share one wallpaper now (DMS Settings → Wallpaper). The looks here still sort them.": "حالت تیره و روشن الان یک پس‌زمینه مشترک دارند (تنظیمات DMS ← پس‌زمینه). ظاهرهای اینجا همچنان مرتبشان می‌کنند."
+  },
+  "Dark mode": {
+    "Dark mode": "حالت تیره"
+  },
+  "Dark mode has no wallpapers": {
+    "Dark mode has no wallpapers": "حالت تیره تصویر پس‌زمینه‌ای ندارد"
+  },
+  "Dark mode has no wallpapers yet. Select pictures and press D or A to show them there.": {
+    "Dark mode has no wallpapers yet. Select pictures and press D or A to show them there.": "حالت تیره هنوز تصویر پس‌زمینه‌ای ندارد. تصاویری انتخاب کن و D یا A را بزن تا آنجا نمایش داده شوند."
+  },
+  "Dark mode is on already, with the picture you picked.": {
+    "Dark mode is on already, with the picture you picked.": "حالت تیره از قبل فعال است، با تصویری که انتخاب کردی."
+  },
+  "Dark mode is on already.": {
+    "Dark mode is on already.": "حالت تیره از قبل فعال است."
+  },
+  "Dark mode is on, with the picture you picked.": {
+    "Dark mode is on, with the picture you picked.": "حالت تیره فعال است، با تصویری که انتخاب کردی."
+  },
+  "Dark mode is on.": {
+    "Dark mode is on.": "حالت تیره فعال است."
+  },
+  "Dark now": {
+    "Dark now": "الان تیره"
+  },
+  "Drop to add": {
+    "Drop to add": "برای افزودن رها کن"
+  },
+  "Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there.": {
+    "Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there.": "هر صفحه‌نمایش پس‌زمینه خودش را دارد (تنظیمات DMS ← پس‌زمینه). برای هر صفحه آنجا انتخاب کن."
+  },
+  "Each screen has its own wallpaper in DMS Settings. Rotation here works; set each screen's picture there.": {
+    "Each screen has its own wallpaper in DMS Settings. Rotation here works; set each screen's picture there.": "هر صفحه‌نمایش پس‌زمینه خودش را در تنظیمات DMS دارد. چرخش اینجا کار می‌کند؛ تصویر هر صفحه را آنجا تنظیم کن."
+  },
+  "Every wallpaper is in a group": {
+    "Every wallpaper is in a group": "همه تصاویر پس‌زمینه در گروهی هستند"
+  },
+  "Every wallpaper you have. Dimmed ones are paused.": {
+    "Every wallpaper you have. Dimmed ones are paused.": "همه تصاویر پس‌زمینه شما. کم‌رنگ‌ترها متوقف شده‌اند."
+  },
+  "Fix": {
+    "Fix": "درست کردن"
+  },
+  "Folders made.": {
+    "Folders made.": "پوشه‌ها ساخته شدند."
+  },
+  "For example: Anime, Nature, Space": {
+    "For example: Anime, Nature, Space": "برای مثال: انیمه، طبیعت، فضا"
+  },
+  "Give the group a name.": {
+    "Give the group a name.": "برای گروه یک نام بگذار."
+  },
+  "Group": {
+    "Group": "گروه"
+  },
+  "Group %1 made. Select pictures and press G to add them.": {
+    "Group %1 made. Select pictures and press G to add them.": "گروه %1 ساخته شد. تصاویری انتخاب کن و G را بزن تا اضافه شوند."
+  },
+  "Group %1 removed. Its %2 picture stay in your wallpapers.": {
+    "Group %1 removed. Its %2 picture stay in your wallpapers.": "گروه %1 حذف شد. %2 تصویرش در تصاویر پس‌زمینه شما می‌ماند."
+  },
+  "Group %1 removed. Its %2 pictures stay in your wallpapers.": {
+    "Group %1 removed. Its %2 pictures stay in your wallpapers.": "گروه %1 حذف شد. %2 تصویرش در تصاویر پس‌زمینه شما می‌مانند."
+  },
+  "Group names can be 40 letters at most.": {
+    "Group names can be 40 letters at most.": "نام گروه حداکثر ۴۰ حرف است."
+  },
+  "Group...": {
+    "Group...": "گروه..."
+  },
+  "Group:": {
+    "Group:": "گروه:"
+  },
+  "Groups": {
+    "Groups": "گروه‌ها"
+  },
+  "Groups for %1 pictures": {
+    "Groups for %1 pictures": "گروه‌های %1 تصویر"
+  },
+  "Groups for this picture": {
+    "Groups for this picture": "گروه‌های این تصویر"
+  },
+  "In dark mode": {
+    "In dark mode": "در حالت تیره"
+  },
+  "In light mode": {
+    "In light mode": "در حالت روشن"
+  },
+  "In use": {
+    "In use": "در حال استفاده"
+  },
+  "It becomes Both and shows now. Dark mode keeps it too.": {
+    "It becomes Both and shows now. Dark mode keeps it too.": "هر دو می‌شود و الان نمایش داده می‌شود. حالت تیره هم نگهش می‌دارد."
+  },
+  "It becomes Both and shows now. Light mode keeps it too.": {
+    "It becomes Both and shows now. Light mode keeps it too.": "هر دو می‌شود و الان نمایش داده می‌شود. حالت روشن هم نگهش می‌دارد."
+  },
+  "It can’t be read. Is it damaged?": {
+    "It can’t be read. Is it damaged?": "خوانده نمی‌شود. آسیب دیده؟"
+  },
+  "It couldn’t be copied.": {
+    "It couldn’t be copied.": "کپی نشد."
+  },
+  "It isn’t there any more.": {
+    "It isn’t there any more.": "دیگر وجود ندارد."
+  },
+  "It shows next time you switch to dark mode.": {
+    "It shows next time you switch to dark mode.": "دفعه بعد که به حالت تیره بروی نمایش داده می‌شود."
+  },
+  "It shows next time you switch to light mode.": {
+    "It shows next time you switch to light mode.": "دفعه بعد که به حالت روشن بروی نمایش داده می‌شود."
+  },
+  "Its %1 picture stays in your wallpapers, paused. Only the group goes.": {
+    "Its %1 picture stays in your wallpapers, paused. Only the group goes.": "%1 تصویرش در تصاویر پس‌زمینه شما می‌ماند، متوقف. فقط گروه حذف می‌شود."
+  },
+  "Its %1 picture stays in your wallpapers. Only the group goes.": {
+    "Its %1 picture stays in your wallpapers. Only the group goes.": "%1 تصویرش در تصاویر پس‌زمینه شما می‌ماند. فقط گروه حذف می‌شود."
+  },
+  "Its %1 pictures stay in your wallpapers, paused. Only the group goes.": {
+    "Its %1 pictures stay in your wallpapers, paused. Only the group goes.": "%1 تصویرش در تصاویر پس‌زمینه شما می‌مانند، متوقف. فقط گروه حذف می‌شود."
+  },
+  "Its %1 pictures stay in your wallpapers. Only the group goes.": {
+    "Its %1 pictures stay in your wallpapers. Only the group goes.": "%1 تصویرش در تصاویر پس‌زمینه شما می‌مانند. فقط گروه حذف می‌شود."
+  },
+  "Kept, but never shown as wallpaper. Resume them any time.": {
+    "Kept, but never shown as wallpaper. Resume them any time.": "نگه داشته می‌شوند، اما هرگز پس‌زمینه نمی‌شوند. هر وقت خواستی ازسرشان بگیر."
+  },
+  "Light": {
+    "Light": "روشن"
+  },
+  "Light mode": {
+    "Light mode": "حالت روشن"
+  },
+  "Light mode has no wallpapers": {
+    "Light mode has no wallpapers": "حالت روشن تصویر پس‌زمینه‌ای ندارد"
+  },
+  "Light mode has no wallpapers yet. Select pictures and press L or A to show them there.": {
+    "Light mode has no wallpapers yet. Select pictures and press L or A to show them there.": "حالت روشن هنوز تصویر پس‌زمینه‌ای ندارد. تصاویری انتخاب کن و L یا A را بزن تا آنجا نمایش داده شوند."
+  },
+  "Light mode is on already, with the picture you picked.": {
+    "Light mode is on already, with the picture you picked.": "حالت روشن از قبل فعال است، با تصویری که انتخاب کردی."
+  },
+  "Light mode is on already.": {
+    "Light mode is on already.": "حالت روشن از قبل فعال است."
+  },
+  "Light mode is on, with the picture you picked.": {
+    "Light mode is on, with the picture you picked.": "حالت روشن فعال است، با تصویری که انتخاب کردی."
+  },
+  "Light mode is on.": {
+    "Light mode is on.": "حالت روشن فعال است."
+  },
+  "Light now": {
+    "Light now": "الان روشن"
+  },
+  "Looking at %1 of %2...": {
+    "Looking at %1 of %2...": "بررسی %1 از %2..."
+  },
+  "Looking at your pictures...": {
+    "Looking at your pictures...": "در حال بررسی تصاویر شما..."
+  },
+  "Make group": {
+    "Make group": "ساختن گروه"
+  },
+  "Make groups like Anime or Nature, then pause a whole group when you're tired of it.": {
+    "Make groups like Anime or Nature, then pause a whole group when you're tired of it.": "گروه‌هایی مثل انیمه یا طبیعت بساز، و هر وقت از یکی خسته شدی کل گروه را متوقف کن."
+  },
+  "Make it Both and use": {
+    "Make it Both and use": "هر دو کن و استفاده کن"
+  },
+  "More": {
+    "More": "بیشتر"
+  },
+  "Move them up": {
+    "Move them up": "بالا بردن"
+  },
+  "Move to the Trash": {
+    "Move to the Trash": "انتقال به زباله‌دان"
+  },
+  "Move to the Trash (Delete)": {
+    "Move to the Trash (Delete)": "انتقال به زباله‌دان (Delete)"
+  },
+  "New group": {
+    "New group": "گروه جدید"
+  },
+  "New group...": {
+    "New group...": "گروه جدید..."
+  },
+  "Next: %1": {
+    "Next: %1": "بعدی: %1"
+  },
+  "No group": {
+    "No group": "بدون گروه"
+  },
+  "No permission to change %1.": {
+    "No permission to change %1.": "اجازه تغییر %1 نیست."
+  },
+  "No permission to change a file.": {
+    "No permission to change a file.": "اجازه تغییر یک فایل نیست."
+  },
+  "No wallpapers for both modes yet": {
+    "No wallpapers for both modes yet": "هنوز تصویری برای هر دو حالت نیست"
+  },
+  "No wallpapers yet": {
+    "No wallpapers yet": "هنوز تصویر پس‌زمینه‌ای نیست"
+  },
+  "None": {
+    "None": "هیچکدام"
+  },
+  "Not a picture.": {
+    "Not a picture.": "تصویر نیست."
+  },
+  "Not in a group": {
+    "Not in a group": "بدون گروه"
+  },
+  "Not in the Trash any more: %1.": {
+    "Not in the Trash any more: %1.": "دیگر در زباله‌دان نیست: %1."
+  },
+  "Not in the Trash any more: %1...": {
+    "Not in the Trash any more: %1...": "دیگر در زباله‌دان نیست: %1..."
+  },
+  "Not in your Wallpapers folder": {
+    "Not in your Wallpapers folder": "در پوشه Wallpapers شما نیست"
+  },
+  "Nothing called “%1”": {
+    "Nothing called “%1”": "چیزی به نام «%1» نیست"
+  },
+  "Nothing is paused": {
+    "Nothing is paused": "چیزی متوقف نشده"
+  },
+  "Nothing to add": {
+    "Nothing to add": "چیزی برای افزودن نیست"
+  },
+  "Nothing to change.": {
+    "Nothing to change.": "چیزی برای تغییر نیست."
+  },
+  "Nothing to clean up.": {
+    "Nothing to clean up.": "چیزی برای پاک‌سازی نیست."
+  },
+  "Nothing was added.": {
+    "Nothing was added.": "چیزی اضافه نشد."
+  },
+  "On now": {
+    "On now": "الان فعال"
+  },
+  "Oni Blue's own (not in your folder)": {
+    "Oni Blue's own (not in your folder)": "مال خود Oni Blue (در پوشه شما نیست)"
+  },
+  "Oni Blue's own wallpapers are all here already.": {
+    "Oni Blue's own wallpapers are all here already.": "تصاویر پس‌زمینه خود Oni Blue همه از قبل اینجا هستند."
+  },
+  "Oni Blue's own wallpapers aren't on this computer.": {
+    "Oni Blue's own wallpapers aren't on this computer.": "تصاویر پس‌زمینه خود Oni Blue روی این رایانه نیستند."
+  },
+  "Only the links go. They point to pictures that aren't there any more.": {
+    "Only the links go. They point to pictures that aren't there any more.": "فقط پیوندها حذف می‌شوند. به تصاویری اشاره می‌کنند که دیگر وجود ندارند."
+  },
+  "Open in Files": {
+    "Open in Files": "باز کردن در فایل‌ها"
+  },
+  "PDF files can’t be wallpapers.": {
+    "PDF files can’t be wallpapers.": "فایل‌های PDF نمی‌توانند پس‌زمینه باشند."
+  },
+  "Pause": {
+    "Pause": "توقف"
+  },
+  "Pause a picture (P) to keep it without seeing it as a wallpaper.": {
+    "Pause a picture (P) to keep it without seeing it as a wallpaper.": "یک تصویر را متوقف کن (P) تا نگهش داری بی‌آنکه پس‌زمینه شود."
+  },
+  "Pause group": {
+    "Pause group": "توقف گروه"
+  },
+  "Paused": {
+    "Paused": "متوقف شده"
+  },
+  "Photoshop files can’t be wallpapers. Export a PNG or JPEG first.": {
+    "Photoshop files can’t be wallpapers. Export a PNG or JPEG first.": "فایل‌های Photoshop نمی‌توانند پس‌زمینه باشند. اول یک PNG یا JPEG خروجی بگیر."
+  },
+  "Pick Dark, Light or Both first.": {
+    "Pick Dark, Light or Both first.": "اول تیره، کم‌رنگ یا هر دو را انتخاب کن."
+  },
+  "Pick another": {
+    "Pick another": "انتخاب یکی دیگر"
+  },
+  "Pictures": {
+    "Pictures": "تصاویر"
+  },
+  "Pictures and videos": {
+    "Pictures and videos": "تصاویر و ویدیوها"
+  },
+  "Put it back in rotation and use it?": {
+    "Put it back in rotation and use it?": "به چرخش برگردد و استفاده شود؟"
+  },
+  "Remove group": {
+    "Remove group": "حذف گروه"
+  },
+  "Remove group...": {
+    "Remove group...": "حذف گروه..."
+  },
+  "Remove links": {
+    "Remove links": "حذف پیوندها"
+  },
+  "Remove the broken links?": {
+    "Remove the broken links?": "پیوندهای خراب حذف شوند؟"
+  },
+  "Remove the group %1?": {
+    "Remove the group %1?": "گروه %1 حذف شود؟"
+  },
+  "Rename": {
+    "Rename": "تغییر نام"
+  },
+  "Rename group": {
+    "Rename group": "تغییر نام گروه"
+  },
+  "Rename...": {
+    "Rename...": "تغییر نام..."
+  },
+  "Renamed to %1.": {
+    "Renamed to %1.": "نام به %1 تغییر کرد."
+  },
+  "Resume": {
+    "Resume": "ازسرگیری"
+  },
+  "Resume and use": {
+    "Resume and use": "ازسرگیری و استفاده"
+  },
+  "Resume group": {
+    "Resume group": "ازسرگیری گروه"
+  },
+  "Rotation": {
+    "Rotation": "چرخش"
+  },
+  "Search": {
+    "Search": "جستجو"
+  },
+  "Search looks at file and group names.": {
+    "Search looks at file and group names.": "جستجو در نام فایل‌ها و گروه‌ها انجام می‌شود."
+  },
+  "Select a colorful picture and press A, so it shows in dark and light mode.": {
+    "Select a colorful picture and press A, so it shows in dark and light mode.": "یک تصویر رنگارنگ انتخاب کن و A را بزن تا در حالت تیره و روشن نمایش داده شود."
+  },
+  "Select a picture and press D (dark) or A (both), or add new ones.": {
+    "Select a picture and press D (dark) or A (both), or add new ones.": "یک تصویر انتخاب کن و D (تیره) یا A (هر دو) را بزن، یا تصویر تازه اضافه کن."
+  },
+  "Select a picture and press L (light) or A (both), or add new ones.": {
+    "Select a picture and press L (light) or A (both), or add new ones.": "یک تصویر انتخاب کن و L (روشن) یا A (هر دو) را بزن، یا تصویر تازه اضافه کن."
+  },
+  "Select pictures anywhere, press G and pick this group.": {
+    "Select pictures anywhere, press G and pick this group.": "از هر جا تصویر انتخاب کن، G را بزن و این گروه را برگزین."
+  },
+  "Shared by both modes.": {
+    "Shared by both modes.": "مشترک بین هر دو حالت."
+  },
+  "Show %1 more": {
+    "Show %1 more": "نمایش %1 مورد دیگر"
+  },
+  "Show and use": {
+    "Show and use": "نمایش و استفاده"
+  },
+  "Show fewer": {
+    "Show fewer": "نمایش کمتر"
+  },
+  "Show in Files": {
+    "Show in Files": "نمایش در فایل‌ها"
+  },
+  "Show it in both modes (Both), and use it?": {
+    "Show it in both modes (Both), and use it?": "در هر دو حالت (هر دو) نشان داده و استفاده شود؟"
+  },
+  "Show it in dark mode again, and use it?": {
+    "Show it in dark mode again, and use it?": "دوباره در حالت تیره نشان داده و استفاده شود؟"
+  },
+  "Show it in light mode again, and use it?": {
+    "Show it in light mode again, and use it?": "دوباره در حالت روشن نشان داده و استفاده شود؟"
+  },
+  "Something went wrong. Nothing was lost.": {
+    "Something went wrong. Nothing was lost.": "مشکلی پیش آمد. چیزی از دست نرفت."
+  },
+  "Something went wrong: %1": {
+    "Something went wrong: %1": "مشکلی پیش آمد: %1"
+  },
+  "Something went wrong: %1 (%2)": {
+    "Something went wrong: %1 (%2)": "مشکلی پیش آمد: %1 (%2)"
+  },
+  "Sort them": {
+    "Sort them": "مرتب کردن"
+  },
+  "Suggested": {
+    "Suggested": "پیشنهادی"
+  },
+  "Switch to dark mode": {
+    "Switch to dark mode": "رفتن به حالت تیره"
+  },
+  "Switch to dark mode and use it": {
+    "Switch to dark mode and use it": "رفتن به حالت تیره و استفاده از آن"
+  },
+  "Switch to light mode": {
+    "Switch to light mode": "رفتن به حالت روشن"
+  },
+  "Switch to light mode and use it": {
+    "Switch to light mode and use it": "رفتن به حالت روشن و استفاده از آن"
+  },
+  "Switching…": {
+    "Switching…": "در حال تغییر…"
+  },
+  "Taken out of %1.": {
+    "Taken out of %1.": "از %1 بیرون آمد."
+  },
+  "Taken out of its groups.": {
+    "Taken out of its groups.": "از گروه‌هایش بیرون آمد."
+  },
+  "That folder isn't there any more.": {
+    "That folder isn't there any more.": "آن پوشه دیگر وجود ندارد."
+  },
+  "The %1 folder can't be read.": {
+    "The %1 folder can't be read.": "پوشه %1 خوانده نمی‌شود."
+  },
+  "The Wallpapers folder is read-only, so nothing here can change.": {
+    "The Wallpapers folder is read-only, so nothing here can change.": "پوشه Wallpapers فقط‌خواندنی است، پس اینجا چیزی تغییر نمی‌کند."
+  },
+  "The dark mode wallpaper changes next time you switch.": {
+    "The dark mode wallpaper changes next time you switch.": "پس‌زمینه حالت تیره دفعه بعد که حالت را عوض کنی تغییر می‌کند."
+  },
+  "The dark mode wallpaper was moved or deleted outside this app.": {
+    "The dark mode wallpaper was moved or deleted outside this app.": "پس‌زمینه حالت تیره بیرون از این برنامه جابه‌جا یا حذف شد."
+  },
+  "The disk is full.": {
+    "The disk is full.": "دیسک پر است."
+  },
+  "The file dialog didn't open. Drag pictures from Files onto this window instead.": {
+    "The file dialog didn't open. Drag pictures from Files onto this window instead.": "پنجره انتخاب فایل باز نشد. به‌جایش تصاویر را از فایل‌ها روی این پنجره بکش."
+  },
+  "The file is empty.": {
+    "The file is empty.": "فایل خالی است."
+  },
+  "The file is gone": {
+    "The file is gone": "فایل وجود ندارد"
+  },
+  "The group is paused, so it stays out of rotation.": {
+    "The group is paused, so it stays out of rotation.": "گروه متوقف است، پس بیرون از چرخش می‌ماند."
+  },
+  "The group is paused, so they stay out of rotation.": {
+    "The group is paused, so they stay out of rotation.": "گروه متوقف است، پس بیرون از چرخش می‌مانند."
+  },
+  "The groups file can't be read. Your next change starts a new one and keeps the old one as .groups.json.bad.": {
+    "The groups file can't be read. Your next change starts a new one and keeps the old one as .groups.json.bad.": "فایل گروه‌ها خوانده نمی‌شود. تغییر بعدی شما فایل تازه‌ای می‌سازد و قبلی را به نام .groups.json.bad نگه می‌دارد."
+  },
+  "The light mode wallpaper changes next time you switch.": {
+    "The light mode wallpaper changes next time you switch.": "پس‌زمینه حالت روشن دفعه بعد که حالت را عوض کنی تغییر می‌کند."
+  },
+  "The light mode wallpaper was moved or deleted outside this app.": {
+    "The light mode wallpaper was moved or deleted outside this app.": "پس‌زمینه حالت روشن بیرون از این برنامه جابه‌جا یا حذف شد."
+  },
+  "The mode didn't change. Nothing was lost.": {
+    "The mode didn't change. Nothing was lost.": "حالت تغییر نکرد. چیزی از دست نرفت."
+  },
+  "The picture is paused too: either choice puts it back in rotation.": {
+    "The picture is paused too: either choice puts it back in rotation.": "تصویر متوقف هم هست: هر کدام را انتخاب کنی، به چرخش برمی‌گردد."
+  },
+  "The same picture as %1, above.": {
+    "The same picture as %1, above.": "همان تصویر %1 است، در بالا."
+  },
+  "There are no wallpapers to switch to. Add some first.": {
+    "There are no wallpapers to switch to. Add some first.": "تصویر پس‌زمینه‌ای برای رفتن به آن نیست. اول چند تا اضافه کن."
+  },
+  "There is a group called %1 already.": {
+    "There is a group called %1 already.": "گروهی به نام %1 از قبل هست."
+  },
+  "There is no group called %1.": {
+    "There is no group called %1.": "گروهی به نام %1 نیست."
+  },
+  "These take turns while your desktop is dark: the Dark ones and the Both ones.": {
+    "These take turns while your desktop is dark: the Dark ones and the Both ones.": "این‌ها وقتی میزکار تیره است به نوبت نمایش داده می‌شوند: تصاویر تیره و تصاویر هر دو."
+  },
+  "These take turns while your desktop is light: the Light ones and the Both ones.": {
+    "These take turns while your desktop is light: the Light ones and the Both ones.": "این‌ها وقتی میزکار روشن است به نوبت نمایش داده می‌شوند: تصاویر کم‌رنگ و تصاویر هر دو."
+  },
+  "They're copied into your Wallpapers folder. The originals stay where they are. Each picture has a suggested look: check it, or change it.": {
+    "They're copied into your Wallpapers folder. The originals stay where they are. Each picture has a suggested look: check it, or change it.": "در پوشه Wallpapers شما کپی می‌شوند. اصل‌ها سر جای خودشان می‌مانند. هر تصویر یک ظاهر پیشنهادی دارد: بررسی‌اش کن یا تغییرش بده."
+  },
+  "They're copied. The originals stay where they are.": {
+    "They're copied. The originals stay where they are.": "کپی می‌شوند. اصل‌ها سر جای خودشان می‌مانند."
+  },
+  "This group is empty": {
+    "This group is empty": "این گروه خالی است"
+  },
+  "This group is paused, so these won't show yet.": {
+    "This group is paused, so these won't show yet.": "این گروه متوقف شده، پس این‌ها هنوز نمایش داده نمی‌شوند."
+  },
+  "This group is paused: its pictures stay here, out of rotation.": {
+    "This group is paused: its pictures stay here, out of rotation.": "این گروه متوقف شده: تصاویرش اینجا می‌مانند، بیرون از چرخش."
+  },
+  "This iPhone photo (HEIC) can’t be read here. Save it as JPEG first.": {
+    "This iPhone photo (HEIC) can’t be read here. Save it as JPEG first.": "این عکس iPhone (HEIC) اینجا خوانده نمی‌شود. اول آن را به‌صورت JPEG ذخیره کن."
+  },
+  "This picture": {
+    "This picture": "این تصویر"
+  },
+  "This picture is for dark mode": {
+    "This picture is for dark mode": "این تصویر برای حالت تیره است"
+  },
+  "This picture is for light mode": {
+    "This picture is for light mode": "این تصویر برای حالت روشن است"
+  },
+  "This picture is paused.": {
+    "This picture is paused.": "این تصویر متوقف شده است."
+  },
+  "This picture is set to %1, so dark mode doesn't show it.": {
+    "This picture is set to %1, so dark mode doesn't show it.": "این تصویر روی %1 تنظیم شده، پس حالت تیره آن را نشان نمی‌دهد."
+  },
+  "This picture is set to %1, so light mode doesn't show it.": {
+    "This picture is set to %1, so light mode doesn't show it.": "این تصویر روی %1 تنظیم شده، پس حالت روشن آن را نشان نمی‌دهد."
+  },
+  "This picture's link in dark mode was removed.": {
+    "This picture's link in dark mode was removed.": "پیوند این تصویر در حالت تیره حذف شد."
+  },
+  "This picture's link in light mode was removed.": {
+    "This picture's link in light mode was removed.": "پیوند این تصویر در حالت روشن حذف شد."
+  },
+  "Those pictures aren't there any more. The list is up to date now.": {
+    "Those pictures aren't there any more. The list is up to date now.": "آن تصاویر دیگر وجود ندارند. فهرست الان به‌روز است."
+  },
+  "Too big (%1 × %2). Shrink it below 16K first.": {
+    "Too big (%1 × %2). Shrink it below 16K first.": "خیلی بزرگ (%1 × %2). اول آن را کوچک‌تر از 16K کن."
+  },
+  "Undo": {
+    "Undo": "واگرد"
+  },
+  "Unzip it first, then add the pictures.": {
+    "Unzip it first, then add the pictures.": "اول از حالت فشرده درش بیاور، بعد تصاویر را اضافه کن."
+  },
+  "Use in dark mode": {
+    "Use in dark mode": "استفاده در حالت تیره"
+  },
+  "Use in light mode": {
+    "Use in light mode": "استفاده در حالت روشن"
+  },
+  "Use now": {
+    "Use now": "الان استفاده کن"
+  },
+  "Use this name": {
+    "Use this name": "استفاده از این نام"
+  },
+  "Wallpaper changed.": {
+    "Wallpaper changed.": "پس‌زمینه تغییر کرد."
+  },
+  "Wallpaper fixed.": {
+    "Wallpaper fixed.": "پس‌زمینه درست شد."
+  },
+  "Wallpaper for dark mode changed.": {
+    "Wallpaper for dark mode changed.": "پس‌زمینه حالت تیره تغییر کرد."
+  },
+  "Wallpaper for light mode changed.": {
+    "Wallpaper for light mode changed.": "پس‌زمینه حالت روشن تغییر کرد."
+  },
+  "Wallpapers": {
+    "Wallpapers": "تصاویر پس‌زمینه"
+  },
+  "Wallpapers you haven't put in a group.": {
+    "Wallpapers you haven't put in a group.": "تصاویر پس‌زمینه‌ای که در گروهی نگذاشته‌ای."
+  },
+  "You don’t have permission to read it.": {
+    "You don’t have permission to read it.": "اجازه خواندنش را نداری."
+  },
+  "Your Wallpapers folder is empty": {
+    "Your Wallpapers folder is empty": "پوشه Wallpapers شما خالی است"
+  },
+  "Your desktop turns dark now, with this picture.": {
+    "Your desktop turns dark now, with this picture.": "میزکار الان تیره می‌شود، با این تصویر."
+  },
+  "Your desktop turns light now, with this picture.": {
+    "Your desktop turns light now, with this picture.": "میزکار الان روشن می‌شود، با این تصویر."
+  },
+  "Your own group. Pause it to take all of it out of rotation at once.": {
+    "Your own group. Pause it to take all of it out of rotation at once.": "گروه خودت. متوقفش کن تا همه‌اش را یک‌جا از چرخش بیرون ببری."
+  },
+  "Your wallpaper doesn't change by itself.": {
+    "Your wallpaper doesn't change by itself.": "پس‌زمینه شما خودبه‌خود تغییر نمی‌کند."
+  },
+  "another picture has this name: saved as %1": {
+    "another picture has this name: saved as %1": "تصویر دیگری این نام را دارد: با نام %1 ذخیره شد"
+  },
+  "no preview here, so no suggestion: pick a look": {
+    "no preview here, so no suggestion: pick a look": "اینجا پیش‌نمایش نیست، پس پیشنهادی نیست: یک ظاهر انتخاب کن"
+  },
+  "saved as JPEG, so it can be a wallpaper": {
+    "saved as JPEG, so it can be a wallpaper": "به‌صورت JPEG ذخیره شد تا بتواند پس‌زمینه باشد"
+  },
+  "very big: it uses a lot of memory as a wallpaper": {
+    "very big: it uses a lot of memory as a wallpaper": "خیلی بزرگ: به‌عنوان پس‌زمینه حافظه زیادی مصرف می‌کند"
+  },
+  "video wallpaper": {
+    "video wallpaper": "پس‌زمینه ویدیویی"
+  }
+}

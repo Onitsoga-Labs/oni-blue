@@ -12,10 +12,16 @@ Useful commands:
 
 ```bash
 scripts/build.sh                 # build and repack localhost/oni-blue-dx:dev
+scripts/test-vm.sh               # build, make the test disk, boot it (oni logs in by itself)
+scripts/vm-push.sh <paths>       # small fix into the running test VM, in seconds
+scripts/vm-ready.sh              # wait for the test VM, a line per step, fails fast
+scripts/vm-checks/run.sh         # every VM check, no typing, live lines, then a summary
+scripts/vm-stop.sh               # stop the test VM (forced after 15 s)
 scripts/vm-check.sh              # boot it in a VM and run the self-test
 scripts/make-iso.sh              # live installer ISO -> output/iso/install.iso
 VM_NOGL=1 scripts/run-vm.sh --iso   # try the installer in a VM
 scripts/check-credits.sh         # every upstream credited in README.md
+python3 scripts/check-translations.py   # every string in every DMS language
 ```
 
 Only one build or VM runs at a time on the build machine. When two sessions share it,
@@ -29,7 +35,52 @@ opens virt-viewer's `remote-viewer` on it, when that's installed and QEMU has SP
 Closing the viewer stops QEMU. On x86 the VM gets a USB tablet (the ARM machine already
 had one), so neither window grabs the cursor (owner, 2026-11-30: the cursor kept
 vanishing in QEMU's window). Screenshots: `screendump` on the monitor still needs
-`VM_NOGL=1`, with either window.
+`VM_NOGL=1`, with either window. With GPU acceleration on, the owner's PC once drew
+the installer wrong (2026-11-30, QEMU logged `eglMakeCurrent failed: EGL_BAD_ACCESS`);
+`VM_NOGL=1` fixed it. Use it whenever the VM's screen glitches.
+
+### The quick test loop (owner, 2026-11-30: "make everything way faster")
+
+A full round (image, ISO, an install typed by hand, checks one by one) took well over
+an hour. Now:
+
+- **Offline first.** `scripts/test-*` run in seconds on the host, with fakes for DMS,
+  gsettings and the rest. Each new fix that can be tested offline gets one.
+- **No ISO for desktop work.** `scripts/test-vm.sh` (build without the ~3 min repack,
+  which only published images need; `ONI_RECHUNK=1` keeps it, then `make-disk.sh`, boot) gives a
+  test disk whose layer (`scripts/vm-test-layer/`) has the oni / oni login, a serial
+  login (`scripts/vm-exec.sh`) and an automatic login to Hyprland (GDM `custom.conf` and
+  the AccountsService session file, both test-only). Build the ISO only when
+  `installer/` changes or before a USB write.
+- **Small fixes in seconds.** `scripts/vm-push.sh` copies files under `system_files/`
+  into the running test VM through the shared folder: `/usr` through a temporary
+  overlay (`rpm-ostree usroverlay`, gone at the next restart), `/etc` as is, labels
+  restored, `daemon-reload`; `--restart dms|hypr|all` reloads. `/etc/skel` only reaches
+  new accounts.
+- **All checks, no typing.** `scripts/vm-checks/run.sh` copies `check-<name>.sh` into
+  `output/vmshare`, starts `in-vm.sh` as a system unit in the VM over the serial login,
+  and waits for `vm-checks-summary.txt` (pass and fail counts per check, then every
+  FAIL line). It runs `scripts/vm-ready.sh` first (serial console, login, DMS up, oni's
+  desktop in front, one screenshot), each step with its own time limit, so a VM that
+  isn't ready fails in a minute instead of hanging a check. While checks run it prints
+  each result as it lands and, every minute, which check is still running. Each check
+  stops after 10 minutes and each screenshot after 30 s (`timeout 30 grim`).
+- **Why "in front":** GDM 51 opens its login screen on another console after the
+  automatic login and switches to it. oni's desktop keeps running but draws nothing,
+  so `grim` waits forever. `loginctl activate` brings it back (2026-12-01).
+- `scripts/vm-exec.sh` types only after it sees each prompt (login:, the password
+  prompt in any language, such as Passwort: on a German install, the shell) and returns when the command ends, so a slow getty can't turn the password
+  into the user name. A check writes `check-<name>.txt` with lines starting `PASS` or `FAIL`.
+  Boot the VM with `VM_RES=2560x1600` first: the title bars check needs a wide screen.
+  Add a new check there, in that form. Keys go through `press.py` (a real uinput
+  keyboard): Hyprland 0.57 runs no binds for wtype's virtual keyboard. A check that edits
+  `plugin_settings.json` restarts `dms.service`: DMS keeps plugin settings in memory.
+  `check-i18n.sh` switches DMS's Language to German, then Arabic, for screenshots.
+- **Downloads retry.** `build.sh` wraps `curl` (`--retry 4 --retry-all-errors`), and
+  `build-hyprbars.sh` retries its `git clone`: a GitHub HTTP 618 stopped a build on
+  2026-11-30. Release downloads are pinned with a sha256 (Bibata `BIBATA_VER`, Phosphor
+  `PH_VER`, Starship's own .sha256): to update one, change the version and the sum
+  together. Google Fonts' DMS fonts still come from `main` (OFL, fonts only).
 
 ## DMS (Dux Modular Shell)
 
@@ -62,17 +113,24 @@ What we do instead:
 
 ### Our plugins
 
+DMS 2.1.2 renamed its widgets: `DankIcon` is now `DIcon` from `qs.DCommon.Widgets`
+(`DankButton` → `DButton` and so on). The old names still work but log a deprecation
+error for the plugin each time DMS loads it, so our plugins use the new names. When DMS
+renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`).
+
 | Plugin (id) | What it does | Notes |
 |---|---|---|
 | Window transparency (`windowTransparency`) | Bar button: solid windows, or DMS's Window opacity | Only sets DMS's `hyprlandWindowOpacity` (100, or the value it remembers in its plugin data). Never Hyprland itself |
 | Light or Dark (`oniLightDark`) | Bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
-| Title bars (`titleBars`) | Settings tab for hyprbars: Auto / On / Off per app, buttons | Writes `~/.config/hypr/hyprbars-*.txt` |
+| Title bars (`titleBars`) | Dash tab for hyprbars: Auto / Show / Hide per window, All windows, buttons, Undo | Runs `hyprbars-toggle`, which writes `~/.config/hypr/hyprbars-*.txt` and runs `hyprctl reload`. See Title bars below |
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
 | Oni Emoji (`oniEmoji`) | Launcher plugin, trigger `:` (`Super+.`) | Data: `unicode-emoji` + `cldr-emoji-annotation`. Recents in `~/.local/state/dms/plugins/` |
 | Oni UPS (`oniUps`) | Bar widget + daemon reading NUT (`upsc ups@localhost`) | `oni-setup-ups` sets NUT up and shows the widget |
 | Gestures (`oniGestures`) | Settings page for touchpad swipes and pinches | See below. Writes nothing; DMS saves its choices |
 | Web apps (`oniWebApps`) | Daemon: labels web apps in the launcher by browser and profile, or hides them | See below. Changes DMS only through `SessionData`'s own per-app functions |
+| Launcher (`oniLauncher`) | Oni Blue's launcher: the keys, the gesture and its dock button open it through `oni-launcher` | See Launcher below. Runs DMS's own launcher engine; `ujust launcher oni\|dms` |
+| Presets (`oniPresets`) | Dash tab and launcher entry: keys, gestures and scrolling like Windows, Mac or GNOME | See Presets below. All changes go through `/usr/libexec/oni-blue/presets`, which uses DMS's own CLI and IPC |
 
 Third-party ideas we rebuilt as our own get a credit line in README.md → Credits, and keep
 the original MIT notice next to any code we kept.
@@ -121,6 +179,62 @@ treated the same; the person turns the setting off (or `ujust browser-picker off
 let another default stay. Accounts whose picker settings were saved with the old
 default keep their saved value (we don't rewrite them).
 
+### GTK 3 apps in light and dark (DMS's GTK colors)
+
+- GTK 3 apps read gsettings `gtk-theme`, not `color-scheme`. Our gschema override starts
+  it at `adw-gtk3-dark`. DMS switches it between `adw-gtk3` and `adw-gtk3-dark` with the
+  mode only after "Apply GTK colors" (DMS Settings → Wallpaper & colors → App theming)
+  has run once: that makes DMS's own copies of adw-gtk3 in `~/.local/share/themes/`
+  (with `.dms-copy`) and the `dank-colors.css` imports. Without it, DMS's `gtk.sh patch`
+  exits 2 and never touches `gtk-theme` (ONI-167: a new account stayed dark in light mode).
+- DMS has no setting or IPC for that button. `oni-gtk-first-apply.service` (user,
+  global, Hyprland only, `ConditionGroup=!gdm`, never on the live USB) runs
+  `/usr/libexec/oni-blue/gtk-first-apply` at a new account's first login, while the
+  `/etc/skel` marker `~/.local/state/oni-blue/gtk-apply-pending` is there. It removes
+  the marker first, waits up to 3 minutes for DMS's first `dank-colors.css` (GTK 3 and
+  4), then runs DMS's own `/usr/share/quickshell/dms/scripts/gtk.sh` `apply` and
+  `patch`, unchanged, and sets `gtk-theme` the way DMS's `refreshGtkTheme` does. It
+  does nothing when the person already has a `dank-colors.css` import or another GTK
+  theme. Accounts made before an update have no marker and stay as they are.
+- This calls a DMS script by its path, not a setting (DMS rule: allowed, since nothing
+  in DMS changes; the owner was told). **When DMS updates:** compare `gtk.sh` (its
+  `apply`/`patch` modes and exit codes 0, 2, 3) and `Theme.qml`
+  (`applyGtkColors`, `patchGtk3colors`, `refreshGtkTheme`) with `gtk-first-apply`.
+  The build checks the script is still there. Offline test:
+  `scripts/test-gtk/run.sh [path/to/gtk.sh]` (17 checks; fakes gsettings and dms).
+
+### Night light and the brightness slider
+
+Owner, 2026-11-30: brightness in quick settings, right of the volume slider, and night
+light on, timed by the place from setup. All DMS keys (looked up in DMS 2.1.2):
+
+- Quick settings: `brightnessSlider` (w 4, h 1) right after `volumeSlider` in skel
+  `controlCenterWidgets` (an 8-column grid, so it sits to the right). DMS's own default
+  puts it first. `build.sh` checks the order.
+- Night light, skel `session.json` (`Common/settings/SessionSpec.js`):
+  `nightModeEnabled` and `nightModeAutoEnabled` true; temperature, hours and transition
+  left to DMS (4500 K at night, 6500 K by day, 18:00 to 06:00, 60 minutes, starting at
+  sunset). Until 2026-11-30 skel set 5300 K; the owner saw almost no difference.
+  `nightModeAutoMode` and `latitude`/`longitude` come from the installer (Installer ISO).
+  `nightModeUseIPLocation` stays off: it asks ip-api.com over plain http.
+- Brightness devices (DMS's own backend, `core/internal/server/brightness`, no
+  ddcutil): a sysfs backlight (laptops, through logind), DDC/CI for monitors (it opens
+  `/dev/i2c-N` read-write itself), and "software" dimming through gamma for any other
+  output (monitors without DDC/CI). With none, the slider shows greyed out. A QEMU VM
+  (virtio-gpu) has no gamma table, so Hyprland refuses gamma there: no software dimming,
+  and night light shows no tint. `check-nightlight.sh` notes it instead of failing.
+- DDC/CI needs `i2c-dev` (`/usr/lib/modules-load.d/oni-blue-i2c-dev.conf`; fwupd loads
+  it too) and access for the person at the computer:
+  `/usr/lib/udev/rules.d/60-oni-blue-ddc.rules` tags graphics cards' I2C buses (PCI
+  class `0x03*`) `uaccess`. It is ddcutil's own `60-ddcutil-i2c.rules`, without the
+  ddcutil package (1.6 MB and i2c-tools, which DMS doesn't use). No service, no RAM.
+  Upstream ddcutil notes that `uaccess` can briefly fail after resume; DMS rescans then.
+- Update: after a DMS update, check that `SessionSpec.js` still has these night mode
+  keys and `SettingsSpec.js` still has `brightnessSlider`; check ddcutil's rule for
+  changes (`dnf download ddcutil`, `/usr/lib/udev/rules.d/60-ddcutil-i2c.rules`).
+- Accounts made before 2026-11-30 keep their own quick settings and night light (seeded
+  once). DMS's quick settings Edit adds the slider; Gamma control sets the rest.
+
 ### Moving DMS settings to another computer
 
 `dms backup create -o file.tar.gz` saves `~/.config/dms` (settings, plugin settings,
@@ -155,6 +269,13 @@ wallpaper paths with a user name, recent items).
   the image, with a test `HOME` and a `test.lua` that wraps `hl.gesture` to log calls,
   then `dofile`s `general.lua`, `dms/binds.lua` and `binds-user.lua`. Note
   `debug.getinfo` levels: called through `pcall` adds one.
+- **Switch apps** (`switchApps`, sideways swipes only; the Windows preset): two
+  gestures, left → `hl.dsp.window.cycle_next({ next = false })`, right → `cycle_next()`.
+- **IPC for the Presets app.** The daemon (`Gestures.qml`) answers
+  `dms ipc call oniGestures ping | get <key> | set <key> <value>`. `set` accepts only the
+  keys and values the settings page offers, saves through `PluginService.savePluginData`
+  (as the page does) and runs `hyprctl reload`. Keep its `allowed` table the same as
+  `GesturesSettings.qml`, `gestures.lua` and `GESTURES` in the presets helper.
 
 ### Wisp
 
@@ -203,7 +324,430 @@ wallpaper paths with a user name, recent items).
   `Services/AppSearchService.qml`); that DMS still doesn't reload `session.json` from disk;
   and that `PluginService.disablePlugin` still saves `enabled: false` before unloading.
 
+### Launcher
+
+Oni Blue's own launcher (card ONI-128, design in `docs/design/launcher.md`) is the system
+plugin `oniLauncher`. It draws its own window and view, and runs DMS's own launcher
+engine inside it for apps, files, clipboard, settings, power and DMS plugins. It adds an
+offline calculator and units (`Calc.js`), Run (`>`), a Web apps section and web search.
+
+- **How it opens.** `/usr/bin/oni-launcher` calls `dms ipc call oniLauncher …`. Any answer
+  that doesn't start with `ONI_LAUNCHER_OK` (plugin off, "Open this launcher" off, DMS
+  restarting) opens DMS's launcher instead (`dms ipc call spotlight …`). The seeded
+  `binds.lua` (Super tap, Super+Space, Super+R, Super+.) and `gestures.lua` (`launcher`)
+  call `oni-launcher`. Super+V stays DMS's clipboard.
+- **Dock.** New accounts get our dock widget (`widgetId` `oniLauncher`) and DMS's own
+  `launcherEnabled: false`, from `/etc/skel`. Existing accounts switch with
+  `ujust launcher oni|dms`, or the two buttons on the settings page. Both go through the
+  plugin (`dock` IPC, `SettingsData.updateDockConfig`), because DMS keeps its settings in
+  memory. Switching the plugin off in Settings → Plugins gives the dock DMS's button back.
+- **Keys of existing accounts.** `ujust launcher oni|dms` swaps only the four launcher
+  lines in `~/.config/hypr/dms/binds.lua`, and only while they read exactly as we or DMS
+  wrote them. A line the person changed is left alone. Then `hyprctl reload`.
+- **Web search** is off (privacy, below). Engines: DuckDuckGo, Startpage, Brave Search,
+  Google, or a custom `https://…%s` address (`Model.js`, `customUrlProblem`). It sends
+  only on Enter and makes no suggestions.
+- **Chips** (ONI-174). One row: the chips that fit whole, then a **More ▾** chip with the
+  rest (`Model.js`, `fitChips`); More shows the active chip's name when that one is in
+  it. The wheel over the row, Ctrl+Tab and Ctrl+1–9 step through all chips in the shown
+  order. The settings page saves `chipOrder` and `chipHidden` (plugin settings) by key:
+  `webapps`, `android` and DMS's English category names (`Model.js`, `CHIPS`), so a saved
+  order survives a language change. "All" stays first. A new DMS category needs a row in
+  `CHIPS` (icon and DMS's translation context from `AppSearchService._categoryMap`).
+- **Icons.** Phosphor Duotone (`/usr/share/fonts/phosphor/Phosphor-Duotone.ttf`) in soft
+  circles, like the installer: `Glyph.qml` draws a name from `Icons.js` (two code points
+  from phosphor-icons/web v2.1.2 `src/duotone/style.css`). Without the font, or for a
+  name not in `Icons.js`, DMS's Material icon stands in.
+- **Settings button.** The gear at the right end of the search pill, and the search
+  result "Launcher settings" (type "launcher settings"), open DMS Settings → Plugins →
+  Launcher: `PopoutService.openSettingsWithTab(SettingsTabs.pluginPrefix + "oniLauncher")`.
+- **Glass.** The panel follows DMS's Window opacity (`SettingsData.hyprlandWindowOpacity`,
+  read only; at least 30 %), like the windows, not DMS's popup transparency (owner,
+  ONI-174). Blur is DMS's `WindowBlur`, on only while DMS's Background blur is on. No
+  layer rule in `rules.lua`.
+- **Android** (ONI-175). An Android chip shows when a visible `waydroid.*` menu entry
+  exists (`DmsBridge.hasAndroid`, from `AppSearchService.applications`). Its section:
+  our **Android apps** app, Android's Settings, Waydroid, F-Droid, Aurora Store and Play
+  Store on top (`Model.js`, `ANDROID_TOP`), then the Android apps A–Z. Android apps wear an
+  Android badge in All and in search. The launcher only reads the entries `oni-android`
+  writes.
+- **Translations.** Words are in `oniLauncher/translations/<lang>.json` (DMS's plugin
+  format, the same as Presets), looked up with `I18n.trFor("oniLauncher", …)`. Words DMS
+  already has in every language (All, Apps, Open, Copy, Paste, Pinned, Settings, Plugins,
+  Launcher, Size, Grid, List…) come from DMS through the fallback or `I18n.tr`, and
+  aren't repeated. Every language has the same keys as `de.json`. Right-to-left
+  languages mirror the panel and the settings page (`LayoutMirroring`, `I18n.isRtl`).
+  The calculator's examples stay English, because it reads English words (`in`, `to`, `of`).
+- **Logic tests:** `bun scripts/test-launcher.js` (calculator, units, engines, triggers,
+  keyboard moves, chip order and fit, the settings phrase, Android groups). Run it after
+  changing `Model.js` or `Calc.js`.
+- **VM check:** `output/vmshare/check-launcher.sh` (as root in the VM).
+- **When DMS updates**, `DmsBridge.qml` holds the calls into DMS (the view also reads
+  `Theme`, `I18n` and `SettingsData`). Check in the
+  source: `Modals/DLauncherV2/Controller.qml` (`openSession`, `setSearchQuery`, `setMode`,
+  `executeItem`, `executeAction`, `pasteSelected`, `sections`, `searchMode`,
+  `activePlugin*`, `itemExecuted`); `ItemTransformers.js` (item fields `type`, `icon`,
+  `iconType`, `_hName`, `_hSub`, `actions`, `primaryAction`, `data.action`
+  `power:<name>`); `AppSearchService` (`getAllCategories`, `getBuiltInLauncherTriggers`,
+  `requestUninstallFlatpak`); `SessionData` dock pins and `hideApp`; `SettingsData`
+  (`dockConfigs`, `updateDockConfig`, `launcherEnabled`, `launcherUseOverlayLayer`,
+  `sortAppsAlphabetically`, `hyprlandWindowOpacity`); `AppSearchService.applications`
+  and `_categoryMap` (names and translation contexts); `SettingsTabs.pluginPrefix` and
+  `PopoutService.openSettingsWithTab`; `ClipboardLauncherPreview` and `AppEditView`; and the
+  `spotlight` IPC target that `oni-launcher` falls back to.
+
+### Presets
+
+ONI-178 (2026-11-30). One app makes keys, touchpad gestures and scrolling work like
+Windows, a Mac or GNOME. Three parts, each `windows`, `mac`, `gnome` or `default`.
+
+| Part | Where |
+|---|---|
+| The app | `oniPresets` DMS plugin, a dash tab (`PresetsTab.qml`). Launcher entry `com.onitsoga.OniBlue.Presets.desktop` runs `dms ipc call dash open plugin_oniPresets`. On for new accounts (`/etc/skel` plugin settings). Each style is a starting point: the shortcuts card's **Open Keybinds** button opens DMS Settings → Keybinds (`PopoutService.closeDankDash()`, then `openSettingsWithTab("keybinds")`, as DMS's own Weather dash tab does) |
+| Every change | `/usr/libexec/oni-blue/presets` (Python, JSON out): `status [--json]`, `apply [--keys S] [--gestures S] [--scroll S] [--cmd-copy on\|off] [--swap-alt-win on\|off]`, `reset`, `update`, `validate FILE`, `first-login`. The app only runs this |
+| The presets | `/usr/share/oni-blue/presets/presets.json` (`format` 1, `version`, `styles.{windows,mac,gnome}` with `keys`, `gestures`, `scroll`) |
+| What it set | `~/.local/state/oni-blue/presets.json`: the picks, `cmdCopy`, and `owned` (each key it set or removed, with the exact line DMS wrote) |
+| Use ⌘ in apps | Ordinary DMS keybinds that run `/usr/libexec/oni-blue/cmd-key KEY` or `cmd-key send MODS KEY` |
+| Small key actions | `/usr/libexec/oni-blue/keys desktop \| zoom in\|out\|reset\|toggle \| kbd-light up\|down`: changes only the running session, never a file |
+| First login | `oni-presets-first-apply.service` (user unit) runs `presets first-login` |
+
+**How each part is set (DMS is never changed, rule dms.md):**
+- **Keys:** `dms keybinds set|remove|reset hyprland "<KEYS>" "<action>" --desc …`. DMS
+  writes `~/.config/hypr/dms/binds-user.lua`, so DMS Settings → Keybinds shows every key
+  and the person can change it. Actions use names from an allowlist (`ACTIONS` in the
+  helper: `launcher`, `overview`, `switchNext`, `screenshotArea`…), each mapped to a
+  hyprlang action DMS 2.1.2 converts to Lua (`exec dms ipc call …`, `cyclenext`,
+  `cyclenext prev`, `fullscreen 0 toggle`, `workspace e-1`). `none` means "remove"
+  (`hl.unbind`). The helper never writes a command from the presets file.
+- **The person's own keys win.** Before setting a key it reads `binds-user.lua`: a key
+  that already has a line there is the person's, and is listed as `kept`. On a new
+  style or reset it resets only keys in `owned` whose line is still the one DMS wrote
+  for us; a changed line is the person's now and is dropped from `owned`.
+- **Custom Lua in `binds-user.lua`.** Saving through DMS rewrites that file and keeps
+  only `hl.bind`/`hl.unbind` lines. If other lines are there, the helper changes no
+  keys and answers `custom_lines`; the app says why.
+- **Gestures:** `dms ipc call oniGestures set <key> <value>` (see Gestures). Plugin off
+  → `plugin_off`, and the app offers no gesture styles.
+- **Scrolling:** `dms ipc call settings set touchpadNaturalScroll|mouseNaturalScroll true|false`.
+- After keys or gestures: `hyprctl reload`.
+
+**The keys of each style** (`presets.json` version 2, 2026-11-30). Each style adds what
+people from that system reach for first. Oni Blue's own keys already follow Windows.
+- Windows: `Win+S` and `Ctrl+Esc` launcher, `Win+;` emoji, `Win+Print` whole screen,
+  `Win+Space` next keyboard layout, `Win+=`/`Win+-`/`Win+Esc` magnifier.
+- Mac: `⌘Tab`, `⌃↑`, `⌘⇧3/4/5`, `⌃⌘Q`, plus `⌥⌘Space` Files, `⌘⇧/` shortcuts, `⌘H` show
+  desktop, `⌘⇧Q` power menu, `⌃⌥Space` layout, `⌃⌥←/→/↩/⌫` snap left, right, maximize,
+  restore (Rectangle's keys), `⌃⌥⌘←/→` monitor, `⌥⌘8`/`⌥⌘=`/`⌥⌘-` zoom.
+- GNOME: `Super+Space` layout, `Super+Alt+←/→` and `Ctrl+Alt+←/→` desktops,
+  `Super+Shift+Page Up/Down` and `Ctrl+Alt+Shift+←/→` move the window, `Super+Alt+8/=/-` zoom.
+- The magnifier is `keys zoom`: `hl.config({ cursor = { zoom_factor = z } })` through
+  `hyprctl eval`, ×1.25 a step, 1 to 10. It writes no file, so a config reload sets it back to 1.
+- Show desktop (`Win+D`, `Super+M`, `⌘H`) is `keys desktop`: from a desktop with windows
+  it goes to an empty one; pressed on an empty desktop it goes back (`workspace previous`).
+- Hold-to-repeat keys (zoom, arrows, `⌘Z`, `⌫`) get DMS's `--flags e` (`repeating = true`).
+  The presets file says `"repeat": true`.
+
+**Use ⌘ in apps, like a Mac** (Mac keys only, off unless the person turns it on). Owner
+rule (2026-11-30): never fight DMS. So these are ordinary keys, 117 of them, set like
+every other one, with a description DMS shows ("⌘C → app (Ctrl+C)"). `CMD_OPS` in the
+helper lists them:
+- `⌘` + a letter (not H, M), digit or `[ ]` → `cmd-key KEY`, which looks at what has the
+  keyboard: an app gets `Ctrl+key`; a terminal `Ctrl+Shift+key` (`⌘K` → `Ctrl+L`,
+  `⌘1` → `Alt+1`, `⌘[ ]` → `Ctrl+Page Up/Down`, `⌘⌫` → `Ctrl+U`); a browser `⌘[ ⌘]` →
+  `Alt+←/→`, `⌘Y` → `Ctrl+H`, and in the Chromium family `⌘Q` → `Ctrl+Shift+Q`.
+- `⌘` + `, . / ; - = ↩` and `⌘⇧` + a letter (not Q) → `cmd-key send CTRL|CTRL_SHIFT KEY`.
+- Text keys: `⌘←/→` Home/End, `⌘↑/↓` `Ctrl+Home/End`, `⌥←/→` `Ctrl+←/→`, with `⇧` to
+  select, `⌥⌫` `Ctrl+⌫`, `⌘⌫` deletes to the line start, `⌘⇧[ ]` tabs, `⌥⌘I/J` dev tools.
+- Oni Blue's keys that ⌘ takes move to `⌃⌘`: `⌃⌘V` clipboard, `⌃⌘A` quick settings,
+  `⌃⌘N` notifications, `⌃⌘,` Settings, `⌃⌘P` display, `⌃⌘B` browser picker, `⌃⌘W`
+  wallpaper, `⌃⌘C` color picker, `⌃⌘J` split, `⌃⌘⇧F` float. `⌘\`` switches apps.
+  Desktops: `⌃←/→`, `⌃1–9`; `⌃⇧1–9` moves the window there.
+- They are in `owned` like the others, so switching it off, another style or reset gives
+  back exactly these, never a key the person changed.
+- `cmd-key` is one `hyprctl eval` with `hl.dsp.send_shortcut({ mods, key })`. It names no
+  window, so the key goes to whatever has the keyboard, a DMS panel too (a mapped layer
+  with `keyboard_interactivity` 1 counts as an app). It must run outside the key's own
+  bind: inside it, Hyprland sends the press and then clears the modifiers while the key
+  is held, so held keys repeated without Ctrl. `send_shortcut` goes straight to the seat
+  and never fires our own binds (so `⌃←` from `⌥←` is safe). Keys are lowercase: Hyprland
+  resolves them on the unshifted level. `cmd-key` refuses any key or modifier not in its
+  list, and Wisp ignores it. Add a terminal or browser class to its tables when one is missing.
+- Not possible: `⌘`-click can't become `Ctrl`-click (a link in a new tab), so the tab
+  says to middle-click. Non-US layouts: letters work; `, . / ; [ ]` are sent as US
+  keysyms and may land on another key or none where the layout lacks them.
+Until 2026-11-30 a Lua file of ours (`cmd-keys.lua`) bound these keys around DMS's
+unbind lines; it was removed because DMS couldn't see or change them.
+
+**Put ⌘ next to the space bar** (Mac keys only, off until picked). Adds or removes only
+`altwin:swap_alt_win` in DMS's `keyboardOptions` (`dms ipc call settings set`), keeping
+the person's other options. DMS Settings → Keyboard → XKB options shows it. `status`
+reads it from DMS each time. Leaving Mac keys on Save turns it off, only if it was on.
+
+**Saving many keys.** `dms keybinds` has no batch form (about 12 ms a call) and DMS
+doesn't reload Hyprland, but Hyprland reloads on every change to a config file, so ~150
+writes meant ~150 reloads. The helper pauses that first
+(`hl.config({ misc = { disable_autoreload = true } })`), writes, then runs one `hyprctl
+reload`, which puts the config's own value back. The app shows Save as busy meanwhile.
+
+**Special keys for every style** (`/etc/skel/.config/hypr/dms/binds.lua`, new accounts):
+the Copilot key (`Super+Shift+F23`), `XF86Search`, `XF86Calculator` (the launcher's `=`),
+`XF86Explorer`/`XF86MyComputer` Files, `XF86Display` display mode, `XF86Tools` Settings,
+`XF86LaunchA` overview, `XF86LaunchB` launcher, `XF86AudioStop`, and
+`XF86KbdBrightnessUp/Down` (`keys kbd-light`: the `kbd_backlight` device from
+`dms ipc call brightness list`, 25 a step). Not done: `XF86TouchpadToggle` (DMS has no
+touchpad on/off setting) and an Alt+Tab switcher with pictures (DMS has none for
+Hyprland; Alt+Tab cycles windows).
+
+**First-login marker (for the installer's "Your style" screen).** The installer writes
+`~/.local/state/oni-blue/presets-pending` into the new account (owned by the person),
+one line of `name=value` words separated by spaces:
+
+```
+keys=mac gestures=mac scroll=mac cmdcopy=off
+```
+
+- `keys`, `gestures`, `scroll`: `windows`, `mac`, `gnome` or `default`. A missing word
+  means `default`. "Something else / not sure" → write no marker at all.
+- `cmdcopy`: `on` or `off` (only used with `keys=mac`).
+- Unknown words are ignored. The file is read once (4 KB at most) and deleted before
+  anything is applied, so it never runs twice. All `default` → nothing applied.
+- The unit runs only under Hyprland, never for gdm, never on the live USB
+  (`ConditionPathExists=!/usr/libexec/oni-blue/oni-install`), and only while the marker
+  exists. It waits for DMS (`dms ipc call settings get`, up to 90 s) and for the
+  Gestures plugin, then runs `presets apply`. Nothing is ever applied at a later login.
+
+**Check for newer presets** (privacy: a download, only on a click). `presets update`
+fetches `https://raw.githubusercontent.com/Onitsoga-Labs/oni-blue/main/system_files/usr/share/oni-blue/presets/presets.json`
+with curl (`--proto =https`, 20 s, 64 KB at most). Nothing about the person is sent.
+The file must pass the same allowlist as the shipped one (`validate`: known style names,
+key strings matching `KEY_RE`, action names from `ACTIONS`, gesture values from
+`GESTURES`, booleans for scrolling; nothing else). It is saved to
+`~/.local/share/oni-blue/presets/presets.json` and used only while its `version` is
+higher than the shipped one. **When you change the shipped presets, raise `version`.**
+
+**Nothing applies until Save** (owner, 2026-11-30). A tile, the ⌘ switches or "Back to
+Oni Blue's defaults" only changes a draft in the tab, which the lists show as a preview.
+The bar at the bottom (DMS's own "Unsaved changes", "Save" and "Cancel") runs one
+`presets apply` with every part that changed. Defaults set every part again. Cancel, or
+leaving the tab, drops the draft. "Check for newer presets" only downloads.
+
+**Never fight DMS** (owner, 2026-11-30). Every change goes in through DMS (`dms keybinds`,
+DMS's settings IPC, `PluginService.savePluginData` in our Gestures plugin) and shows in DMS
+Settings. Nothing of ours runs at login or reload over a DMS setting. The only runtime Lua
+is `gestures.lua`, which reads our Gestures plugin's choices (DMS has no gesture setting).
+
+**Translations.** The tab's words are in `oniPresets/translations/<lang>.json` (DMS's
+plugin format, `{"English": {"English": "translation"}}`), looked up with
+`I18n.trFor("oniPresets", …)`, which falls back to DMS's own `I18n.tr`. Words DMS already
+has (Default, Settings, Lock…) aren't repeated. The build checks every language has the
+same keys as `de.json`. The `.desktop` file has `Name[xx]` lines. Right-to-left languages
+mirror the tab (`LayoutMirroring`, `I18n.isRtl`).
+
+**Icons.** Phosphor Duotone (`/usr/share/fonts/phosphor/Phosphor-Duotone.ttf`) in soft
+circles, as in the installer: each glyph is a fill (20%) plus an outline code point. If
+the font is missing, DMS's Material icons stand in.
+
+**Tests.**
+- Offline, no VM: `bash scripts/test-presets/run.sh` (fake `dms`, `hyprctl`, `curl` in
+  `scripts/test-presets/bin/`). With DMS's real keybind writer, in the image:
+  `podman run --rm --network=none --user 1000:1000 -e HOME=/tmp -v $PWD:/repo:ro,Z localhost/oni-blue-dx:dev env REAL_DMS=/usr/bin/dms bash /repo/scripts/test-presets/run.sh`.
+- In the test VM: `scripts/vm-checks/run.sh presets` (`check-presets.sh`): keys, the
+  person's key left alone, each style's new keys, the magnifier and show desktop, the
+  ⌘ keys as DMS keybinds (with repeat), ⌘V and ⌘⌫ in a GTK app, ⌘V in Ghostty, the ⌘
+  swap through DMS's keyboardOptions, gestures, scrolling, reset.
+  It puts the account back at the end.
+- Pictures: `docs/design/presets/mock/render.sh [default mac draft mixed de ar]` (`draft`
+  shows the Save bar).
+
+**When DMS or Hyprland update, check:**
+- `dms keybinds` still takes `set|remove|reset hyprland KEY ACTION --desc` and still
+  converts the actions in `ACTIONS` (run the test with `REAL_DMS`).
+- DMS's binds-user.lua header still says it keeps only `hl.bind`/`hl.unbind` lines.
+- `hl.dsp.send_shortcut`, `hl.get_active_window().class`, `hl.get_layers()`
+  (`keyboard_interactivity`, `mapped`), `hl.get_active_workspace().windows`,
+  `hl.get_config`/`hl.config` (`cursor.zoom_factor`, `misc.disable_autoreload`),
+  `hl.dsp.window.cycle_next` (`/usr/share/hypr/stubs/hl.meta.lua`) and `hyprctl eval`,
+  which `cmd-key`, `keys` and the helper use.
+- `dms keybinds set --flags e` still writes `repeating = true`; DMS's `keyboardOptions`
+  setting and `brightness list|increment|decrement` IPC.
+- DMS's settings keys `touchpadNaturalScroll` and `mouseNaturalScroll`
+  (`Common/settings/SettingsSpec.js`).
+
+## Translations
+
+Owner rule (2026-11-30, `.claude/rules/i18n.md`): everything we make speaks every
+language DMS ships, in the same change. English is the source. A string missing in a
+language shows the English one, never a blank or a key.
+
+The languages are `LANGS` in `scripts/check-translations.py`: the 22 that DMS 2.1.2 has
+in `translations/poexports/` (ar, bg, de, eo, es, fa, fr, he, hu, it, ja, ko, nl, pl, pt,
+ru, sv, tr, uk, vi, zh_CN, zh_TW). The person's language comes from DMS's Language
+setting, then the system locale. A file is found as `zh_TW`, then `zh-TW`, then `zh`.
+
+### DMS plugins
+
+- Words: `<plugin>/translations/<lang>.json`, in DMS's format, with the English string as
+  its own context: `{"Copy as": {"Copy as": "Kopieren als"}}`. DMS's `PluginService`
+  loads the file for the person's language by itself.
+- Code: `function t(s) { return I18n.trFor("<id>", s); }` on the root item, and
+  `root.t("...")` (or `win.t`, `panel.t`) everywhere else in that file. A file without
+  that function calls `I18n.trFor("<id>", "...")`. Both update when the language changes.
+- One whole sentence per string, with `%1` and `.arg()`. Never glue pieces together.
+- Counts: one key for 1 and one for the rest (`"%1 web app"`, `"%1 web apps"`). Languages
+  with more plural forms use a wording that fits any number.
+- Words from data (emoji categories in `emoji.js`, title bar button names from
+  `hyprbars-toggle`) go through `t(name)`. The check can't see those, so add their keys
+  by hand.
+- `trFor` falls back to DMS's own words. We still keep every string as our key, so the
+  check needs no DMS: `--dms` copies DMS's translation in (below).
+- Right to left (ar, fa, he): `LayoutMirroring.enabled: I18n.isRtl` and
+  `LayoutMirroring.childrenInherit: true` on the root item, or on the first `Item` inside
+  a `PanelWindow`. Don't mirror what shows a real left and right: the Buttons card in
+  Title bars turns it off.
+- Times: `I18n.duration(seconds)` (DMS's words for hours and minutes),
+  `I18n.locale().toString(date, "ddd d MMM")`.
+- Stays as it is: plugin.json `name` and `description` (DMS 2.1.2 shows them untranslated
+  in Settings → Plugins; only `dash.title`, dash options and card titles go through
+  `trFor` in `Modules/DDash/DashRegistry.qml`, so `dash.title` is a key). Key names on
+  Wisp's keycaps (Super, Ctrl, Enter). CSS color names in the color picker (you type them).
+- Emoji names: from CLDR's short names (`type="tts"`) in the person's language, when
+  `cldr-emoji-annotation` has a file for it (`addAnnotations` in `oniEmoji/emoji.js`).
+- Not yet: Wisp shows each shortcut's description from the binds file. Those are English.
+
+### .desktop files
+
+`Name[xx]=`, `GenericName[xx]=`, `Comment[xx]=` and `Keywords[xx]=` go right under the
+English line, in `LANGS` order. The codes are DMS's: `pt`, `zh_CN`, `zh_TW`. Keywords are
+the search words people type in that language, plus product words as they are (helium,
+waydroid), and end with `;`.
+
+### Our apps
+
+Our Quickshell apps (Wallpapers, Android apps, Browser picker, the start-up screen) run
+outside DMS, so `I18n` isn't there. They share one helper in `/usr/share/oni-blue/i18n/`.
+
+- Words: `<app>/translations/<lang>.json` next to the app's `shell.qml`, in DMS's format.
+- QML: the app folder links `OniI18n.qml -> ../i18n/OniI18n.qml` (Quickshell only loads
+  QML from the program's own folder, like `OniMark.qml`). Then `OniI18n { id: i18n }` and
+  `i18n.tr("...")`, with `.arg()` for `%1`. It reads `./translations` and follows DMS's
+  Language setting live (`~/.local/state/dms/session.json`, key `locale`), then `LC_ALL`,
+  `LC_MESSAGES`, `LANG`.
+- Right to left: `LayoutMirroring.enabled: i18n.rtl` and `childrenInherit: true` on the
+  first `Item` in each window. Flip arrows and left/right keys where they mean a direction.
+- Python helpers (`wallpapers`, `browser-picker`, `pdf-viewer`):
+  `sys.path.insert(0, "/usr/share/oni-blue/i18n"); from oni_i18n import load_tr`, then
+  `tr = load_tr("<app>/translations")` (no folder: the shared one) and `tr("%1 left", n)`.
+  Keep an `except ImportError` that returns the English, so the offline tests run on a host.
+  `is_rtl()` tells GTK apps to mirror (`Gtk.Widget.set_default_direction`).
+- Shell helpers: `/usr/share/oni-blue/i18n/oni-tr [--dir FOLDER] "Text with %1" "$x"`
+  prints the translation. Notifications, zenity text and notification buttons go through it.
+  Without `--dir` it uses `/usr/share/oni-blue/i18n/translations` (notices from
+  `apps-status`, `disk-watch`, `ups-check`, `wait-online`, `claude-desktop-update`, and the
+  PDF Viewer). `oni-android` uses `--dir /usr/share/oni-blue/android/translations`; the
+  browser helpers use the Browser picker's folder.
+- Never translate what a window or script parses: JSON keys and values, status words, the
+  `# `, `OK: `, `ERROR: ` prefixes of `oni-android`, the Wallpapers window title
+  (`raise_window()` finds it by name). Terminal output, logs and `--help` stay English.
+- Keys are the literal first argument of `i18n.tr(`, `tr(` or `oni-tr`, so a script can find
+  them. Counts: a key for 1 and a key for the rest, as in the plugins.
+- Look at it without a VM: run the app's `shell.qml` offscreen in the image with
+  `LANG=de_DE.UTF-8` or `ar_EG.UTF-8` (each app's section says how to grab a picture).
+
+### The installer wizard
+
+The wizard (`installer/files/usr/share/oni-blue/installer/shell.qml`) uses the same
+helper: `OniI18n.qml -> ../i18n/OniI18n.qml` (the OS image has the target; the link
+dangles in the repo, so the check skips it) and `installer/translations/<lang>.json`.
+
+- It starts on the live system's language (`LC_ALL`, `LANG`), else English. The language
+  button on the welcome screen (globe, the language's own name) opens a list of all 23,
+  each in its own words, English first (`root.langs`). A pick switches the whole wizard
+  at once (`setLang`: it sets the helper's `dmsLocale`).
+- The list opens by itself once, on the welcome screen, with the detected language picked
+  and focused: Enter or a click keeps it (owner, 2026-12-01). A click outside closes it and
+  still reaches the button under it. Not with test answers (`root.auto`). The guide does the
+  same on its first load (`S.langAsked` in `guide.js`).
+- The language becomes the system's (owner, 2026-12-01: one language menu, not two).
+  The pick goes to `account.json` as `"lang"` (a DMS translation name: `de`, `zh_CN`), and
+  `finish` maps it, with the keyboard for the region, to a locale in `/etc/locale.conf`
+  (`de` → `de_DE`, `de` + `ch` → `de_CH`, `pt` → `pt_BR` unless the keyboard is `pt`,
+  `en` + `gb` → `en_GB`). The image has every glibc locale (glibc-all-langpacks); a
+  locale the target lacks falls back to `en_US`. DMS's own Language setting stays empty,
+  so DMS follows the system. When DMS adds a language, add it to `root.langs`, `LANGS`
+  and the locale map in `oni-install` too (`scripts/test-autoinstall/run.sh` tests it).
+- The keyboard is a menu on the welcome screen, like the language. Until the person picks
+  a layout, a language change also picks its layout (`langKeymap`: `de` → `de`, `sv` →
+  `se`, `pt` → `br`, `ja` → `jp`…); after a pick (`kbPicked`), the language leaves it.
+- Right to left (ar, fa, he): `LayoutMirroring` on the header, pages, footer and the two
+  drop-down lists. `Title` and `Label` put their icon on the right, the switch's knob
+  starts on the right, and `root.flip()` turns the Next and Back arrows.
+- A page that doesn't fit (a long language on a small screen) is laid out at the height
+  it needs and scaled down to fit (`Page.fit`), so nothing runs into the buttons.
+- Words the backend prints stay English in `oni-install` (the wizard parses them).
+  `root.said()` translates them on screen: lines with names in them by pattern (its
+  `known` list), fixed lines through `i18n.tr(line)`. The check can't see the fixed
+  lines, so their keys are added by hand: `DETAIL` and `ERROR` lines without a variable,
+  the disk kinds from `oni-install disks` (Drive, Hard drive, NVMe drive, Virtual
+  disk), the wallpaper style names (`STYLES` in `installer/build.sh`) and the card words
+  from `browsers.json` (`text`, `source`, `warn`, `privacy`, `terms`, `bazaar`,
+  `bazaarWhy`). Change one of those and add the new English as a key in every file; a
+  missing key shows the English. Command names, paths and log lines stay as they came.
+- Not translated: keyboard layout names (each in its own language already), time zone
+  ids and region headings from the system's list, app names on the Apps screen
+  (`apps.json`, from Flathub), product names, and the text console preview's `login:` and
+  `Password:`. The real console says `login:` in English but asks for the password in the
+  system language (`Passwort:` in German, seen 2026-12-01).
+- Look at it: `scripts/test-autoinstall/run.sh` mounts the translations and the helper
+  into the installer image. For pictures, see Installer ISO → "Test the wizard's look";
+  call `root.setLang("de")` before the grab.
+
+### Wording notes
+
+- German uses "Sie", the form DMS's own German uses, everywhere (apps, plugins, the
+  installer and the guide; owner, 2026-12-01).
+- DMS's Polish says "Akta" for Files; "Pliki" is the usual word. Not reported upstream
+  yet (owner, 2026-12-01). Our own Polish says "Pliki".
+- No native speaker has checked the translations yet (owner: not needed for now).
+
+### Add or change a string
+
+1. Write the English in the code inside `t("...")`.
+2. Add it to every `<lang>.json` in that folder, translated.
+   `python3 scripts/check-translations.py --dms output/dms-src` first adds DMS's own words
+   for strings DMS translates into every language (DMS's source: `oni-update-dms`, or
+   `/usr/share/quickshell/dms` in the image). Translate the rest.
+3. Run `python3 scripts/check-translations.py`. It must say OK.
+
+To drop a string, delete its key from every file. The check doesn't flag unused keys.
+
+### Add or drop a language
+
+When DMS adds or drops one (`oni-update-dms`): change `LANGS` in the check, add or delete
+`<lang>.json` in every `translations/` folder, and add or delete the `[lang]` lines in
+every `.desktop` file. Run the check.
+
+### The check
+
+`scripts/check-translations.py` runs before every build (`scripts/build.sh`) and in CI
+next to `check-credits.sh`. It reads the repo. It can't run inside the image build,
+because that build only sees `build_files/`. It fails when:
+
+- a `translations/` folder under `system_files/` or `installer/files/` lacks a language
+  file, a file isn't valid JSON in DMS's format, a translation is empty, or two
+  languages have different keys;
+- a `t("...")` or `trFor("<id>", "...")` string in the `.qml` and `.js` files next to that
+  folder is not a key (`<id>` is plugin.json's `id`, or the folder's name);
+- a `.desktop` file we ship lacks `Name` or `Comment`, or any of its `Name`,
+  `GenericName`, `Comment` or `Keywords` lacks a language.
+
 ## Title bars (hyprbars)
+
+- **The way in** (owner, 2026-11-30): the per-app panel is the `titleBars` plugin's dash
+  tab. `Super+Shift+T` (skel `binds.lua`) and the launcher entry **Title bars**
+  (`com.onitsoga.OniBlue.TitleBars.desktop`, for older accounts too) both run
+  `dms ipc call dash toggle plugin_titleBars`; DMS 2.0 names a plugin's dash tab
+  `plugin_<id>`. The guide's Title bars slide teaches exactly that: open it, pick, open
+  the app again. If the plugin's id or DMS's naming changes, change all three.
 
 - Built from `hyprland-plugins` for the exact Hyprland version in the image, in a
   throwaway stage: `build_files/build-hyprbars.sh`. A plugin loads only in the Hyprland
@@ -213,24 +757,30 @@ wallpaper paths with a user name, recent items).
   1. **Auto bars:** no bar on windows that draw their own: xdg-decoration's request,
      then KDE server-decoration's, then for X11 `_MOTIF_WM_HINTS` (read on Hyprland's
      own XWM connection). A window that asked for neither gets no bar.
-  2. **Button feedback:** hover lighten, pressed look, action on release
-     (`m_iOniPressed`, `oniButtonAt`).
-  3. **Big bold glyphs, centered:** the glyph font is `Phosphor-Bold` (installed by
+  2. **Button feedback:** action on release, only if still on the button
+     (`m_iOniPressed`, `oniButtonAt`), and a redraw on every hover change.
+  3. **Big thin glyphs, centered:** the glyph font is `Phosphor-Thin` (installed by
      `build.sh`, sha256-checked; the title font is the fallback), drawn at 0.95 of the
      button instead of 0.62. Hyprland centers a text's line box, not the glyph, so
      `oniInkOffset` measures the glyph once with the same Pango layout and moves it.
      Links `pangocairo`.
-  4. **Squircle buttons:** `roundingPower` 4 instead of 2 on the button box (owner,
-     2026-11-29). Window corners match: `decoration.rounding_power = 4` in
-     `general.lua` (DMS sets the radius, never the power).
+  4. **Bare glyphs that change color** (owner, 2026-12-01): no button shape is drawn.
+     Each button keeps three textures of its glyph: `fg_color` at rest (DMS's text
+     color), `bg_color` under the cursor (the button's DMS color), and that color at 72%
+     while held (`oniTexHover`, `oniTexPress`). Unfocused windows draw the glyph at 55%.
+     `inactive_button_color` is no longer set (it only colored the shape).
 - Button glyphs and colors: `_hb_style` in `general.lua`. Glyphs are Phosphor code
-  points written as UTF-8 bytes (x U+E4F6, plus U+E3D4, corners-out U+E1D0); look a new
-  one up in Phosphor's `Phosphor-Bold` font, not in Inter. The saved
+  points written as UTF-8 bytes (x U+E4F6, square U+E45E, browsers U+E0F6, corners-out
+  U+E1D0); look a new one up in Phosphor's thin `style.css`, not in Inter. The DMS
+  Title bars tab's preview (`glyphOf`, `buttonColor`) uses the same glyphs and colors. The saved
   `~/.config/hypr/hyprbars-buttons.txt` only picks actions; the style comes from us.
-- Default buttons, right to left: close, maximize (owner, 2026-11-29; the float button
-  went: it dropped windows under the DMS bar, out of reach). They're
+- Default buttons, right to left: close, maximize, float (owner, 2026-12-01). Float
+  toggles floating and centers the window (`hl.dsp.window.center()`), so it never lands
+  under the DMS bar, out of reach (why it was left out from 2026-11-29). They're
   the `_hb_add` lines in `general.lua` and the defaults in `/usr/bin/hyprbars-toggle`;
-  keep the two the same. A user's own `hyprbars-buttons.txt` wins over both.
+  keep the two the same. A user's own `hyprbars-buttons.txt` wins over both. It lists
+  actions from the outer edge in, so close stays in the corner when `side=left`
+  (`hyprbars-style.txt`) flips them.
 - Colors come from DMS's theme, like GTK apps' own header bars: `general.lua` reads
   (never writes) `~/.cache/dms/dms-colors.json`, the whole palette DMS writes about
   40 ms before `~/.config/hypr/dms/colors.lua`. Hyprland reloads on colors.lua, so the
@@ -251,6 +801,35 @@ wallpaper paths with a user name, recent items).
   own header. When DMS Settings → Theme → Title bars (`floatingWindowTitleBars`) is
   off, DMS leaves its windows to the compositor, so `general.lua` adds a rule that
   gives the shell's windows our bar (read from `settings.json` at each reload).
+- **Who gets a bar (ONI-163).** `general.lua` makes every `hyprbars:no_bar` rule in ONE
+  `hyprctl eval`, in this order (Hyprland applies rules in order; a later one wins):
+  1. `hyprbars-style.txt` `all=1` ("On for all"): a catch-all bar.
+  2. Our defaults, `/usr/share/oni-blue/hypr/hyprbars-defaults.txt`: class regex, bar or
+     nobar, optional title regex. DMS windows none; Ghostty, Android apps (our window and
+     Waydroid's: `Waydroid`, `waydroid.<package>`) and Wallpapers a bar. A class with a title line there (org.quickshell) is listed per title in the tab.
+  3. The `floatingWindowTitleBars` rule above.
+  4. The user's `hyprbars-user.txt`: `class<TAB>bar|nobar`, then lines with a third
+     column (an exact title). Old two-column files work unchanged.
+  Separate `exec_cmd`s run in parallel, so before ONI-163 the order (and who won) was a
+  race. `hyprbars-toggle` (the tab's backend; `json` gives the state) writes the files and
+  runs `hyprctl reload`, so a change works at once and matches a fresh login.
+  - **One screen:** the tab is the only place to set title bars by hand. With no
+    arguments, `hyprbars-toggle` opens it. Its old Zenity screens were removed (owner,
+    2026-11-30), and a `build.sh` check fails if Zenity comes back in it.
+  - Names become regexes with only regex characters escaped: RE2 refuses escapes like
+    `\_`, and UTF-8 titles must stay as they are (`_hb_exact`).
+  - Hyprland's Lua is 5.5: a `for` loop variable can't be reassigned.
+  - A same-name `hl.window_rule` updates the old rule in place and keeps its position;
+    `hyprctl reload` clears all rules first. Hyprland 0.57.2 source:
+    `src/config/lua/bindings/LuaBindingsConfigRules.cpp`, `src/desktop/rule/`.
+  - **Test without a VM:** `scripts/test-titlebars/run.sh` (14 scenarios on fake homes:
+    the real `hyprbars-toggle`, then `general.lua` in Lua 5.5 with a stub `hl`; must say
+    `failed 0`). Renders of the tab: `docs/design/titlebars/mock/render.sh`
+    (real DMS widgets on a headless mutter's Xwayland). In a VM:
+    `output/vmshare/check-titlebars.sh`.
+  - **When DMS updates:** the tab uses `DashTabComponent`, `DButtonGroup`, `DButton`,
+    `DActionButton`, `Paths.getAppIcon` / `getAppName`-style lookups and
+    `dms ipc call dash open plugin_titleBars` (the launcher entry). Check they still exist.
 - **When Hyprland updates:** the plugins tag is `v<major>.<minor>.0`. Compile-test the
   patch before a full build:
 
@@ -366,6 +945,18 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   DMS shows it; `/etc/xdg/xdg-terminals.list` is the default for accounts without one.
   DMS's own launcher runs terminal apps with its session `terminalOverride`, or
   `$TERMINAL`, not this list.
+- Mail and Maps (ONI-155): DMS Settings → Default apps reads `x-scheme-handler/mailto`
+  and `x-scheme-handler/geo` (`DefaultAppsTab.qml`) and lists the visible apps that claim
+  them. Oni Blue ships no mail or maps app, so `/usr/libexec/oni-blue/web-handler` and
+  three menu entries offer websites: `oni-webmail-gmail.desktop`,
+  `oni-webmail-outlook.desktop`, `oni-webmaps-osm.desktop` (they open in the default
+  browser through `xdg-open`). None is picked (privacy rule): `hyprland-mimeapps.list`
+  points both at the hidden `oni-web-ask.desktop` (`web-handler --ask`), a zenity list
+  that says what goes to the site, stores nothing, and opens nothing on Cancel. A new
+  provider goes in `CHOICES` and `web_address` in `web-handler`, in its own visible
+  `.desktop` (22 languages), and in `scripts/test-web-handler/run.sh`. The dialog's words
+  are in `/usr/share/oni-blue/i18n/translations`. Not checked yet: what DMS shows while
+  the hidden ask entry is the default (probably nothing picked).
 
 ### Open and save dialogs (Dux Files)
 
@@ -435,6 +1026,39 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
 - `browser-picker --app ID` opens a web app. If its program is gone (a Thorium web app from
   before 2026-11-30, see Browsers), it starts it through its browser with the same arguments.
 
+### Profile avatars (Chromium family)
+
+Owner, 2026-11-30: the picker shows each profile as the browser's own profile menu does,
+for local and signed-in profiles. `chromium_avatar()` in the helper; read again every
+time the picker opens. Nothing is downloaded and no profile is written.
+
+- From `Local State` → `profile.info_cache.<dir>`, as Chromium's `GetAvatarIconWithType`
+  (`chrome/browser/profiles/profile_attributes_entry.cc`) does:
+  1. The Google photo `<dir>/<gaia_picture_file_name>` when `use_gaia_picture` is on, or
+     when `is_using_default_avatar` is on and the file is there.
+  2. `avatar_icon` 26 (`chrome://theme/IDR_PROFILE_AVATAR_26`): the placeholder, a filled
+     Material Symbols `person` in `default_avatar_stroke_color` on
+     `default_avatar_fill_color` (only when `profile_highlight_color` is set, as in
+     Chromium; else the profile's color). Firefox family keeps the initial.
+  3. Any other n: `<user data>/Avatars/<file>` (Chrome downloads these; names in
+     `AVATAR_FILES`, from `kDefaultAvatarIconResourceInfo` in
+     `profile_avatar_icon_util.cc`), else the picture in the browser's own
+     `chrome_200_percent.pak` (or 100), else the placeholder.
+- The pak: resource ids change with each build, so `pak_avatars()` finds the avatars by
+  shape. IDR_PROFILE_AVATAR_0…55 have consecutive ids; 27…55 are the one run of 29+
+  square PNGs of one size (96 px), and 0…26 sit just before it, all one other size.
+  Checked on Chromium 155. If Chromium adds avatars, check `AVATAR_FILES` and the run.
+  More than one run, or none: the journal says `browser-picker: skipped avatars in …`
+  and profiles show the placeholder.
+- Where the pak is (`pak_files()`, `PAK_DIRS`): the program's own folder, the Flatpak's
+  `files/`, `/opt/...`. Helium is an AppImage, so its pak is there only while it runs
+  (`/tmp/.mount_Helium*`). Copies go to `~/.cache/oni-blue/browser-avatars/<browser>-<n>.png`
+  with `<browser>.sig` (the pak's size and time), so they stay when Helium is closed
+  and are made again after a browser update.
+- Test without a desktop: load the helper with `importlib` (HOME and XDG_* pointed at a
+  temp folder), write a fake `Local State`, put a real `chrome_200_percent.pak` in a fake
+  `.mount_Helium*` folder (`PAK_DIRS`), and check what `chromium_profiles()` returns.
+
 ### Site and web-app icons
 
 Owner, 2026-11-29: favicons, "reliable, and something that doesn't stay stale", and a
@@ -478,9 +1102,12 @@ computer; nothing is downloaded (privacy rule).
 
 - One list, `system_files/usr/share/oni-blue/browsers.json`, for the installer's Browser
   screen and for first boot: id (the browser picker's id), name, maker, engine, brand
-  color, icon (an address, see Installer ISO), how (`homebrew`, `flathub` or `github`), app (cask, Flathub id or GitHub
-  repo), the card's text and source line, `pick` (starts picked), `warn`, `remove`, and
-  for Flathub ones `verified` and `bazaar` (+ `bazaarWhy`). The build checks every entry.
+  color, icon (an address, see Installer ISO), how (`homebrew`, `flathub`, `github` or
+  `vendor`), app (cask, Flathub id, GitHub repo, or the id in `vendor-browsers.json`), the
+  card's text and source line, `pick` (starts picked), `warn`, `remove`, `arches` (shown
+  only on these processors), for Flathub ones `verified` and `bazaar` (+ `bazaarWhy`), and
+  for `vendor` ones `terms`, `termsLinks` and `privacy` (see Browsers from their makers).
+  The build checks every entry.
 - **Bazaar's rating on the cards** (owner, 2026-11-29: "verify all the browsers"):
   `scripts/check-browsers.py` reads Flathub's public data and rates each Flathub browser
   with Bazaar's own rules (`bz-app-permissions.c`, `bz-safety-calculator.c` in
@@ -489,8 +1116,9 @@ computer; nothing is downloaded (privacy rule).
   in the warning color for High Risk. Rerun it when you touch browsers, and when Bazaar
   changes its rules. Firefox is in Bazaar but not on its front page: search for it.
 - **Adding and removing later.** Bazaar adds and removes the Flathub ones. Helium
-  (Homebrew) and Thorium (an AppImage) aren't in Bazaar, so their entries carry
-  `remove` (`ujust remove-helium`, `ujust remove-thorium`), and the installer shows it
+  (Homebrew), Thorium (an AppImage) and the makers' Chrome, Edge and Vivaldi aren't in
+  Bazaar, so their entries carry `remove` (`ujust remove-helium`, `ujust remove-thorium`,
+  `ujust remove-chrome`…), and the installer shows it
   on their cards in a highlighted box (owner, 2026-11-29). The build fails if a browser
   that isn't from Flathub has no `remove`, or names a recipe `oni-blue.just` doesn't
   have. Removing keeps the profiles; `ujust install-helium` / `install-thorium` bring
@@ -501,9 +1129,11 @@ computer; nothing is downloaded (privacy rule).
 - Who installs what: `oni-flatpak-install.service` installs the picked Flathub ones for
   the whole computer, with the rest of `flatpaks.list` (remembered in
   `/var/lib/oni-blue/flatpaks-seen`, so a browser the person removes stays removed).
+  `oni-vendor-browsers-setup.service` installs the makers' ones (Chrome, Edge, Vivaldi;
+  see Browsers from their makers), once each.
   `oni-browser-setup.service` (user, first login, `browser-setup`) installs Helium
   (`helium-setup`, Homebrew) and Thorium (`thorium-setup`) in the home folder, sets the
-  browser picker as the default browser once, and notifies when done. No
+  browser picker as the default browser once, waits for the makers' ones, and notifies when done. No
   `/etc/oni-blue/browsers` (the installer had no internet, or an older install):
   Helium. Done once per account: `~/.local/state/oni-blue/browsers-installed`.
 - Without internet, all of them wait (`nm-online`) and start the moment a connection
@@ -535,7 +1165,158 @@ computer; nothing is downloaded (privacy rule).
   AppImages again, switch `app` back.
 - Adding a browser: an entry in `browsers.json`, and (for its profiles) a line in the
   browser picker's `BROWSERS`. A new `how` needs code in `flatpak-install` or
-  `browser-setup`.
+  `browser-setup`. One from its maker's RPM repo: see Browsers from their makers.
+- **Chromium left the installer** (owner, 2026-11-30): Flathub's copy is a community
+  build and nobody ships a maker package. It stays in Bazaar, and the picker knows it.
+
+## Browsers from their makers
+
+Owner (2026-11-30): Chrome, Edge and Vivaldi come from the makers' own signed RPMs, not
+Flathub's community copies ("not verified, High Risk" in Bazaar). Never in the image:
+each PC downloads only the ones its person picked, from the maker (their terms forbid
+redistribution; ONI-145).
+
+- **Files.** `/usr/libexec/oni-blue/vendor-browser` (root: `install|update|remove|setup`,
+  anyone: `status [--json]`), the list `/usr/share/oni-blue/vendor-browsers.json` (repo
+  per processor, package, `/opt` folder, menu entries, icon name, command aliases, key
+  file and its primary-key fingerprints, profile folders, the Flathub copy's id; `bin`:
+  the only command names it may put in `/usr/local/bin`; `desktopAlso`: more menu
+  entries kept when the RPM has them, such as `com.google.Chrome.desktop`), pinned
+  keys in `/usr/share/oni-blue/browser-keys/`. `vendor-browser-user` is the ujust side
+  (terms, Flathub-copy note, pkexec, one-time profile copy). State:
+  `/var/lib/oni-blue/vendor-browsers/` (`installed/<id>.json` with the files it put in
+  `/usr/local`, `status.json` with last check, last good check, last error, latest
+  version and the repo revision and timestamp seen). Downloads:
+  `/var/cache/oni-blue/vendor-browsers/`, emptied each run except `rpms/`: the package,
+  named by its SHA-256, checked or half-done, so a failed try never downloads it all
+  again (curl carries on); deleted once installed or removed.
+- **The check, in order, before anything changes:** `repomd.xml.asc` by `gpgv` with a
+  keyring that holds only the pinned key, and gpg's `VALIDSIG` must name one of the
+  list's fingerprints (an expired or revoked key fails); the repo's `<revision>` never
+  lower than the last one seen (no replay of an old, validly signed repo), and its newest
+  `<timestamp>` neither older than the last one seen nor more than 30 days old
+  (`MAX_AGE`: a mirror can't freeze a browser on an old version; the makers' repos
+  change every few days); primary.xml's
+  SHA-256 from repomd; the newest package for the processor and its SHA-256 from
+  primary; `rpmkeys --checksig` with a throwaway rpmdb that holds only the pinned key,
+  each signature `OK` by a key in that file; name, version and arch from the RPM's header
+  match primary. Never a lower version than installed. HTTPS only (`curl --proto =https`),
+  sizes and times capped (`--max-time`: 5 minutes for the index files, 10 minutes plus
+  20 s per MB for the package; slower than 10 KB/s for a minute stops). Any failure:
+  the installed browser stays, the error goes in `status.json`.
+- **Unpack, not install.** `rpm2archive` into Python's tarfile: only the RPM's `/opt`
+  tree, and `/usr/share/{applications,icons,appdata,metainfo,man}` into
+  `/usr/local/share`; `/usr/bin` links become `/usr/local/bin` links (they must point
+  into the browser's own folder). Skipped: `/etc` (cron job), every scriptlet (yum repo,
+  AppArmor, `update-alternatives`, Vivaldi's codec download), GNOME's default-apps file.
+  Every file ends up 0755 or 0644 (no setuid, setgid or sticky: Chromium then uses its
+  user-namespace sandbox, which Fedora allows). Nothing follows a link while it writes:
+  each folder is opened from the one before with `O_NOFOLLOW` (openat), files are made
+  with `O_EXCL|O_NOFOLLOW`, and a hard link must be to a plain file. A link must point
+  inside the browser's folder, checked by name as it comes and again with `realpath` on
+  the finished tree, so a chain of links can't leave it (Sentinel and Mallory, ONI-144).
+  Only names from the list reach `/usr/local`: `bin` for commands, `desktop` and
+  `desktopAlso` for menu entries, `icon`, app data named after those, man pages of the
+  commands; everything else is reported as not used. It never replaces a file there
+  that isn't this browser's (`installed/<id>.json`, or `pending-<id>.json` from a run
+  that stopped half-way). Menu entries' `Exec=/usr/bin/…` becomes `/usr/local/bin/…`. Icons come
+  from `product_logo_<size>.png` in the tree, as the makers' scripts do. The command
+  aliases (`google-chrome`, `microsoft-edge`, `vivaldi`) replace `update-alternatives`.
+  In our words for users: "unchanged, except the sandbox helper runs without setuid".
+- **Swap in place.** The new tree is unpacked in `/var/opt/.oni-vendor-browsers/stage`
+  (same filesystem as `/opt`), labelled for its final path (`setfiles -r`), then swapped
+  with the live one by `mv --exchange` (renameat2). The path never changes, which matters:
+  the makers' wrappers put `readlink -f $0` in `CHROME_WRAPPER`, and every web app stores
+  it (a versioned folder behind a link broke Thorium's web apps, ONI-141). Then
+  `restorecon -R`. The old tree moves to `/var/opt/.oni-vendor-browsers/old` and is
+  deleted on a later run, once no process has it as its program, folder, open file or
+  mapping (`/proc`). A running browser keeps working and shows its own "restart to
+  update" as with any package update.
+- **Sandbox.** `oni-vendor-browsers.service` (daily via `oni-vendor-browsers.timer`,
+  random 2 h delay, a oneshot: no idle RAM), `oni-vendor-browsers-setup.service` (first
+  boot, `Type=exec` so boot isn't held) and ujust runs (the tool re-runs itself through
+  `systemd-run` with the same properties, `SANDBOX` in the tool) all get ProtectSystem
+  strict, ProtectHome, PrivateTmp, NoNewPrivileges, RestrictSUIDSGID,
+  `SystemCallFilter=@system-service`, 4 hours at most, and write only `/var/opt`,
+  `/var/usrlocal/bin`, `/var/usrlocal/share` (made at boot by
+  `tmpfiles.d/oni-vendor-browsers.conf`) and their own state and cache folders. Root keeps
+  only `CAP_DAC_READ_SEARCH` and `CAP_SYS_PTRACE`: the in-use check reads every process's
+  `/proc` entries (one it can't read counts as in use, so the old tree stays; a zombie
+  holds no files and is skipped). It writes
+  only files it made, so it needs no other capability. `/var/opt` stays writable as a
+  whole: the swap is one rename inside it, and Vivaldi's folder (`/opt/vivaldi`) is
+  directly in it; a rename across two bind mounts fails (EXDEV or EBUSY). The build
+  checks the units and the tool's list still match.
+- **Output of a ujust run (ONI-168).** `systemd-run --pipe` hands the caller's stdin,
+  stdout and stderr to PID 1. SELinux lets `init_t` use a terminal, `/dev/null` or a
+  socket, but not the caller's file or pipe: systemd-run then fails with "Failed to set
+  unit properties: Bad message" and an AVC. So `sandboxed()` passes a terminal as it is
+  (curl's progress bar) and gives a file or a pipe a socketpair that the tool copies out
+  (`pump()`); stdin becomes `/dev/null`. The exit code still comes from `--wait`. The two
+  services log to the journal and never call systemd-run. Test with output to a file, a
+  pipe and a terminal. `--pty` works too, but merges stderr into stdout and adds `\r`.
+- **Labels in `/usr/local`.** After `put_local`, `restorecon` runs on each file and each
+  folder it made under `bin/` and `share/` (`share/man` must be `man_t`, not `usr_t`).
+- **Disk space.** About 4 × the package plus 1 GB free on `/var`, or it refuses (the
+  package, the unpacked tree and the old tree, about 600 MB for one browser).
+- **First boot.** `vendor-browser setup` installs the `vendor` ids from
+  `/etc/oni-blue/browsers`, once each (`offered`), waits for the internet
+  (`wait-online`), and writes `setup-done`. A failed try runs again after 5 minutes, then
+  waits longer each time up to 6 hours (`RestartSteps`, `RestartMaxDelaySec`), and stops
+  after 8 tries in a day (`StartLimitBurst`) until the next boot or `ujust install-<id>`.
+  `browser-setup` (first login) waits for each picked one to be in `installed/`, or for
+  `setup-done`, 2 hours at most, before "Your browsers are ready"; a missing one gets
+  its own notice.
+- **ujust.** `install-chrome|edge|vivaldi` print the maker's terms line and links and the
+  privacy line, note a Flathub copy (never touched), run the tool with pkexec, and offer
+  once to copy the Flathub profile when `~/.config/<browser>` doesn't exist yet: files
+  and folders only, no links, and never `NativeMessagingHosts` (programs extensions
+  start; outside Flatpak they would run unconfined as the user).
+  `remove-*` keeps profiles and points links back at the picker if that browser was the
+  default. `ujust browsers` = `vendor-browser status` and the next check, with a warning
+  when one had no good check for 7 days (`STALE`). Then `oni-vendor-browsers-notice.timer`
+  (each account, every 6 hours) sends a notification too, once a day at most
+  (`vendor-browser-user notice`).
+- **Terms and names (ONI-145, owner 2026-11-30).** Each card shows the maker's terms line
+  and links (`terms`, `termsLinks`), and a PrivacyNote naming the server (`privacy`).
+  The Browser screen says the three are trademarks of their owners and that Oni Blue is
+  not affiliated. The makers' logos stay on the cards (owner's call).
+- **Vivaldi's codecs.** Its RPM script runs `/opt/vivaldi/update-ffmpeg` as root; we
+  don't. Vivaldi runs it itself on first start, as the user (`--user`), into
+  `~/.local/lib/vivaldi/media-codecs-<version>/`. The script (read 2026-11-30, Vivaldi
+  8.3) downloads `libffmpeg.so` from Electron's GitHub releases
+  (`api.github.com/repos/electron/electron/releases/assets/…`, a ranged download of the
+  ffmpeg zip), or else from the Snap Store (`api.snapcraft.io`), and checks a SHA-256
+  written in the script. That's Vivaldi's own behavior, like its updater; we don't ship
+  or mirror codecs (H.264 and AAC patents). Vivaldi's PrivacyNote, the installer's
+  Privacy screen and `ujust privacy` say so.
+- **Fonts.** The makers' RPMs ask for `liberation-fonts`; the image already has Liberation
+  Sans and Serif (Arial and Times New Roman stand-ins), and the build checks `fc-match`.
+- **Keys.** Fingerprints (checked 2026-11-30): Google
+  `EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796` (signs with subkeys; FD533C07C264648F today),
+  Microsoft `BC528686B50D79E339D3721CEB3E94ADBE1229CF`, Vivaldi
+  `8D1FA52AEF58A09D889DD4221256C34716BD9233` (**expires 2027-02-07**), Brave
+  `DBF1A116C220B8C7164F98230686B78420038257`, `47D32A74E9A9E013A4B4926C68D513D36A73CD96`,
+  `B2A3DCA350E67256740DF904DE4EC67BE4B0DCA0`. Key files from `keyUrl` in the list.
+  The build fails if a key file holds other primary keys than the list pins.
+- **When a maker rotates or extends its key** (ONI-148 watches): download the new key
+  from `keyUrl` over HTTPS, compare its fingerprint with the maker's own page, replace the
+  file in `browser-keys/`, update `fingerprints`, ship it in an OS update. Until then
+  updates fail safe: the browser stays at its version and `ujust browsers` shows the
+  error. An expired key fails too, so renew Vivaldi's before 2027-02-07 (Vivaldi usually
+  extends it; re-download and check it's the same fingerprint).
+- **Adding a browser from its maker.** An entry in `vendor-browsers.json` (try it in a
+  container: `vendor-browser install <id>`; look at what the run says it didn't use),
+  its key file, an entry in `browsers.json` with `how: vendor` and the terms and privacy
+  lines, `install-<id>` and `remove-<id>` in `oni-blue.just`, a line in the browser
+  picker's `BROWSERS`, README Credits. Brave is in the list but stays on Flathub (its
+  Flathub copy is made and verified by Brave); switching is its `browsers.json` entry.
+  Brave's RPM may need a `libudev.so.0` link: untested.
+- **Testing.** A container can test downloads, signatures, replay, downgrade, update and
+  remove (fake HTTPS repo with a test key), and the unpacking against crafted tar streams
+  (`extract()`); it can't test SELinux labels, the systemd sandbox or starting the
+  browser as a user: `output/vmshare/check-browsers.sh` in the test VM does, with the
+  service's capabilities, pruning under them and the stale-update notice.
 
 ## Helium
 
@@ -551,6 +1332,7 @@ computer; nothing is downloaded (privacy rule).
 build-chunked-oci`, run from the image itself. CI runs it right after the build, and
 the boot test and publishing use the repacked image. `scripts/build.sh` runs it too
 (about 3 minutes; `ONI_RECHUNK=0` skips it), so local tests match what ships.
+`scripts/test-vm.sh` skips it by default: the layers change, not what's in them.
 
 - Why: a Containerfile only adds layers. A package that `build.sh` removes stays in
   Silverblue's layers, hidden, so it is still downloaded, copied at install and kept
@@ -587,6 +1369,16 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
 - `scripts/make-iso.sh` builds `installer/` on top of the OS image (live boot plus our
   wizard), then runs bootc-image-builder's `image-builder build generic-iso` inside a
   throwaway VM (it needs real root).
+- **One copy of each image into the builder VM** (ONI-173). The VM sees your podman
+  storage read-only (`/run/virtiofs-mnt-hoststorage`, no locks), so `skopeo` reads it as
+  an extra image store of an empty store, written as a store spec:
+  `containers-storage:[overlay@<empty graphroot>+<runroot>:overlay.imagestore=<host storage>]IMAGE`,
+  and copies straight into root's storage. Until then each image went to an OCI folder
+  first (gzipped there, unpacked again): two copies. On the host, a 779 MB image took
+  7-9 s that way and 3 s in one copy, with the same image ID and layers. The inner
+  script prints `copied <image> in N s`. If a skopeo update breaks the spec, the old
+  way was `CONTAINERS_STORAGE_CONF` with `additionalimagestores`, copied to
+  `oci:<folder>:img`, then from there into `containers-storage:`.
 - **Disk space.** The VM's scratch disk (`output/iso/scratch.img`, sparse) grows to about
   60 GB since the apps came on the stick. `make-iso.sh` stops if less than 70 GB is free
   and removes the scratch disk at exit, also after a failure (2026-11-29: a failed run
@@ -599,16 +1391,40 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   `PROGRESS pct done total` (bytes on the new disk against the image size) and
   `ERROR text`. Any failed command stops it with an ERROR naming the command; tool
   output goes to `/run/oni-install/install.log` (bootc's to `bootc.log`).
-- Steps: Welcome, Disk, Account, Wallpapers, Internet, Apps (the stick's apps, then
+- Steps: Welcome, Disk, Account, Style, Wallpapers, Internet, Apps (the stick's apps, then
   Browser and Android, those two only with internet), Privacy, Install (owner's order,
   2026-11-29). One screen per topic; page numbers in `shell.qml`: 0 welcome, 1 disk,
-  2 confirm, 3 account, 7 wallpapers, 9 internet, 12 apps, 10 browser, 11 android,
+  2 confirm, 3 account, 13 style, 7 wallpapers, 9 internet, 12 apps, 10 browser, 11 android,
   8 privacy, 4 installing, 5 done, 6 error. The step bar is built from a
   list of steps and their pages (`stepsRep.steps`). The copy starts at "Erase and
   install", so everything after Disk happens while it runs; nothing before the
   Internet screen needs the internet (wallpaper previews and time zones are on the
-  stick). Account → Wallpapers → Internet → Apps → Browser → Android → Privacy use Next; Install is on
+  stick). Account → Style → Wallpapers → Internet → Apps → Browser → Android → Privacy use Next; Install is on
   the Privacy screen.
+- **Your style** (page 13, ONI-179, owner 2026-11-30), right after Account. Light or
+  dark: two tiny desktops drawn in QML, Dark starts picked. Where are you coming from:
+  Windows, Mac, GNOME, or Something else (starts picked; changes nothing). Natural
+  scrolling follows the pick and can be flipped; with Mac, "Use ⌘ in apps, like a Mac"
+  (off to start with). "Buttons on the left" (title bars, hyprbars): on when Mac is picked,
+  off otherwise, and either can be flipped (`tbLeftPick`; a new pick resets it). "My
+  screen has a notch" (`screenNotch`, off to start with; owner 2026-12-01: "a handle for
+  the notch", not full notch support). Nothing here is privacy-related, so no PrivacyNote.
+  The wizard's header always sits 80 px from the top (`topMargin: 80`), room for the
+  tallest MacBook notch (about 74 px at 1x), so the wizard needs no question of its own.
+  `account.json` gets `light`, `from`, `scroll` (a Presets scroll style: the pick's own,
+  `windows` when natural is switched on for Something else, `default` when it's switched
+  off), `cmdcopy`, `tbside` (`left` or `right`) and `notch` (`1` or empty). For `left`, `finish` writes `side=left`
+  to Title bars' own `~/.config/hypr/hyprbars-style.txt` once (no file means right). For
+  `notch`, it changes `barConfigs[0]` in DMS's `settings.json` once: `centerWidgets`
+  becomes DMS's own `spacer` widget (`size` 400; its width is a stepper in DMS → Bar →
+  Widgets), `cpuUsage`, `memUsage` and `music` go to the end of `leftWidgets`, and the
+  other center widgets to the start of `rightWidgets`. If DMS renames the spacer or its
+  `size` key (`BarWidgetDefaults.js`), fix the jq in `finish` and its test. It seeds DMS's own `isLightMode` in
+  `~/.local/state/dms/session.json` (DMS's light/dark switch changes it later) and,
+  unless all of it is Oni Blue's default, writes the Presets marker
+  `~/.local/state/oni-blue/presets-pending` (`keys=… gestures=… scroll=… cmdcopy=on|off`),
+  which the first login applies through DMS and deletes (see Presets). When a style's
+  keys change, update its short line in `fromChoices`.
 - **Apps on the stick** (owner, 2026-11-29, ONI-125). `installer/build.sh` installs
   `flatpaks.list` from Flathub into a Flatpak installation of its own,
   `/usr/share/oni-blue/flatpak` (`FLATPAK_SYSTEM_DIR`), on the installer image only. It
@@ -668,6 +1484,19 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   `weatherEnabled` in `settings.json`, the city in `session.json`. "Use my location"
   also writes `~/.config/autostart/geoclue-demo-agent.desktop` (the system entry without
   `Hidden=true`), so GeoClue's agent starts at login for that account only.
+- Night light follows the same answer (owner, 2026-11-30; no new question). `finish`
+  calls `night_place`: for a city it asks Open-Meteo's geocoder with DMS's own weather
+  query (`count=1`, so night light and the forecast pick the same place); for "Use my
+  location" it asks BeaconDB once, as GeoClue does (nearby Wi-Fi from `nmcli`, skipping
+  `_nomap` networks, and the internet address). An answer writes DMS's location mode in
+  `session.json`: `nightModeAutoMode: "location"`, `latitude`, `longitude`,
+  `nightModeLocationName`, `nightModeUseIPLocation: false`. No weather, offline (curl
+  fails at once), several matches (the first wins), no match, or a captive portal's page:
+  nothing is written, and /etc/skel's time mode (18:00 to 06:00) stays. It runs in a
+  subshell with no ERR trap and 8-second timeouts, so it never stops the install. The
+  log says `night light: follows the sun (city)` or `night light: 18:00 to 06:00 ...`,
+  never the place. Test it with a fake home: `output/vmshare/check-nightlight.sh` runs
+  the same function in the VM; in a container, `sed` the function out of `oni-install`.
 - The Privacy screen's sharing switches all start off (see Privacy defaults). `finish`
   turns on only what was switched on: `systemctl --root enable rpm-ostree-countme.timer`,
   `/etc/oni-blue/homebrew-analytics-on` (read by `brew-setup` at first boot), and
@@ -680,12 +1509,75 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   installer and the start-up screen each have a link to it named `OniMark.qml`,
   because Quickshell only loads QML from the program's own folder ("Module path is
   outside of the config folder").
+- Icons: Phosphor Duotone, from the font the OS image already has
+  (`/usr/share/fonts/phosphor`, pinned in `build_files/build.sh`). `root.duo` in
+  `shell.qml` maps each icon's name (as on phosphoricons.com) to its two code points: the
+  soft fill (drawn at 20%) and the outline. To add one, take both from Phosphor's
+  `src/duotone/style.css` at the pinned version (`:before` is the fill, `:after` the
+  outline). Pieces: `Icon` (one icon), `Badge` (an icon in a soft circle), `Tick` (a
+  small Phosphor Bold check), and an `icon` property on `Title`, `Label`, `Labeled`,
+  `Chip`, `Btn` (`icon` before the text, `iconAfter` after it) and `ShareRow`. The step
+  bar is icons in circles; the step you're on shows its name, the others on hover. Owner
+  (2026-11-30): icons wherever they fit.
 - Test the wizard's look without building an ISO: copy `shell.qml` and `OniMark.qml`
   (the real file, not the link), swap `PanelWindow` for a `FloatingWindow`, and run it
   in the installer image with `QT_QPA_PLATFORM=offscreen qs -p shell.qml` (it has the
   wallpaper list). The window itself can't be grabbed offscreen ("item has no QML
-  engine"): `grabToImage` the `header`, `pages` and `footer` items and stitch the PNGs.
-  The grab is asynchronous, so wait a second before changing the page again.
+  engine"): `grabToImage` the `header`, `pages` and `footer` items and stitch the PNGs,
+  or wrap the window's children in one `Item` (with a night `Rectangle` first) in the
+  copy and grab that: then the drop-down lists show too. The grab is asynchronous, so
+  wait a second before changing the page again. Mount the wizard's words in too
+  (`installer/translations` and `system_files/usr/share/oni-blue/i18n/OniI18n.qml` as
+  `installer/OniI18n.qml`) when the image predates them.
+- Languages (ONI-165): every word goes through `i18n.tr()`, a language button on the
+  welcome screen switches it, and the picked language becomes the installed system's
+  language. See Translations → The installer wizard.
+- **Unattended test install** (tests only, ONI-173). `VM_AUTOINSTALL=scripts/autoinstall.example.json
+  scripts/run-vm.sh` boots the ISO on a new empty target disk and installs with no
+  typing; after the restart, the installed system logs the account in to Hyprland.
+  - Trigger: QEMU's fw_cfg file `opt/oni-blue/autoinstall` (`-fw_cfg
+    name=...,file=answers.json`), read by `oni-install autoinstall` (root) from
+    `/sys/firmware/qemu_fw_cfg/by_name/opt/oni-blue/autoinstall/raw` (it loads
+    `qemu_fw_cfg` if needed). Only whoever starts the VM can set it: not a USB stick,
+    not a disk, not the network, and real computers have no fw_cfg. A kernel argument
+    was ruled out: anyone can edit it on a stick's boot menu. The shared folder was
+    ruled out: it needs a mount, and a disk could carry the same file. Nothing on the
+    published ISO changes; without the fw_cfg file the wizard waits for a person.
+  - Answers (`scripts/autoinstall.example.json`): `disk` (must be one the Disk screen
+    lists), `encrypt`, `username`, `password` (also the disk password, as in the
+    wizard), `fullname`, `hostname`, `timezone`, `keymap`, `weather` and
+    `weathercity`, `walls` (`"all"` or a list of ids), `browsers` (a list; left out:
+    the Browser screen's own pick when online), `android`, `artcraft`, `light`,
+    `from` (windows, mac, gnome or default), `naturalscroll` and `tbleft` (left out: follow `from`),
+    `cmdcopy`, `notch`, `lang` (a DMS language code, or `""`/`en` for none: the language button),
+    `countme`, `brewanalytics`, `netcheck`, `serial`, `autologin` and `reboot` (these three
+    default to true).
+    Everything privacy-related is off unless the file says so; weather defaults to
+    off here (the wizard starts on "Use my location"). Bad answers are refused whole,
+    with the reason in `/run/oni-install/autoinstall.log` and the journal.
+  - The wizard (`shell.qml`, "Unattended test install" block) asks `autoinstall` at
+    start. With answers it waits about 8 s for the disk, wallpaper and browser lists
+    and the network check, sets what each screen would, then calls the same
+    `confirmErase()` and `install()`. So `finish` gets the same `account.json`. It
+    restarts 5 s after the Done screen. It shows no text of its own; its log lines
+    (`autoinstall: ...`) are English, in the live session's journal.
+  - Test-only extras, like `scripts/make-disk.sh` disks (`scripts/vm-test-layer/`), and
+    only when the fw_cfg answers are there and valid: `oni-install start` adds the
+    serial login (`console=ttyS0,115200n8 console=tty0`, `ttyAMA0` on ARM), and
+    `finish` writes GDM's automatic login (`/etc/gdm/custom.conf`) and the
+    AccountsService file that picks `hyprland-uwsm` for the account, then labels it.
+    `scripts/vm-exec.sh` and `scripts/vm-checks/run.sh` then work on the installed
+    system (login from the answers, oni / oni in the example). A normal install never
+    gets either.
+  - With `"encrypt": true` the installed system asks for the disk password at boot:
+    type it in the VM window. The example file doesn't encrypt.
+  - The VM keeps the ISO after the restart; the disk boots first through the "Oni Blue"
+    boot entry `boot_setup` makes. If the ISO ever boots again with the same fw_cfg,
+    it installs again.
+  - Offline test, no VM: `scripts/test-autoinstall/run.sh` (about 45 s). It checks the
+    backend's answers on the host, then runs the real `shell.qml` offscreen in the
+    installer image with a fake sudo/backend: with answers it must hand `finish` the
+    expected `account.json` and restart; without, it must touch no disk.
 - Known traps, already handled:
   - The builder's work folder must be on a real disk
     (`-v …/osbuild:/var/cache/image-builder/store`). Overlay-on-overlay fails when it
@@ -885,9 +1777,14 @@ owner's call (2026-11-29): the installer's weather question starts on "Use my lo
 | Homebrew analytics | Off, unless switched on in the installer; set once | `brew-setup.service.d/10-oni-blue.conf`: `homebrew.analyticsdisabled` in Homebrew's own git config, skipped when `/etc/oni-blue/homebrew-analytics-on` exists | `brew analytics on` |
 | NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
 | DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
+| Launcher web search (what you typed goes to the engine you pick, on Enter only; no suggestions) | Off | `oniLauncher` plugin default (`webOn`), also `false` in `/etc/skel` plugin settings | DMS Settings → Plugins → Launcher (PRIVACY tag on the row); `ujust privacy` shows it |
 | ArtCraft launcher (downloads from getartcraft.com and GitHub, font previews from ArtCraft's server) | Not added, unless switched on on the installer's Apps screen; then first boot downloads it | `oni-install` (finish) writes `/etc/oni-blue/artcraft`; `flatpak-install` | `ujust artcraft on` (`off` removes it, its apps and the source) |
 | Android apps (Aurora Store, Google Play) | Not set up, unless picked on the installer's Android screen ("Not now" starts picked) | `oni-install` writes `/etc/oni-blue/android`; `oni-android-setup.service` downloads it once | `ujust setup-android` |
+| Chrome, Edge, Vivaldi from their makers (download from dl.google.com, packages.microsoft.com, repo.vivaldi.com, then a daily update check there; Vivaldi fetches its video codecs from GitHub or the Snap Store at its first start) | Not installed, unless picked on the installer's Browser screen (only Helium starts picked); its card's PrivacyNote names the server | `oni-install` writes `/etc/oni-blue/browsers`; `oni-vendor-browsers-setup.service`, then `oni-vendor-browsers.timer` only while one is installed | `ujust install-chrome` (`remove-chrome` stops it; also `-edge`, `-vivaldi`) |
+| Night light's place (sunset times) | Time mode, 18:00 to 06:00, unless the weather answer gives a place: then setup asks the weather's own service once (Open-Meteo for a city, BeaconDB for "Use my location") and DMS works out sunset on the computer. DMS's "Use IP Location" (ip-api.com) stays off | `oni-install` (finish, `night_place`) writes `session.json` | DMS Settings → Displays → Gamma control → Location |
+| Mail and map links (the link's address, subject and text, or the place, go to the site) | None picked: a click asks which site (Gmail, Outlook / OpenStreetMap), and nothing opens on Cancel | `hyprland-mimeapps.list` → `oni-web-ask.desktop` | DMS Settings → Default apps → Mail, Maps |
 | Computer name | `oni-blue-<random word>`, never the person's name | installer `newHostName()` | Settings, or the installer's Account screen |
+| Newer presets (Presets app: one file from raw.githubusercontent.com; GitHub sees your internet address) | Nothing downloaded; the shipped presets are used | `presets update` runs only from the app's **Check for newer presets** button (PRIVACY tag next to it) | Press the button; `ujust privacy` says whether a file was downloaded |
 
 ### Privacy in setup: always visible
 
@@ -896,7 +1793,8 @@ setup screen.
 
 - A choice that sends something off the computer, uses location, signs in to an account
   or is seen by others on the network shows a `PrivacyNote` next to it (blue PRIVACY
-  tag plus one line: who gets what). Today: Account (computer name), Browser, Android
+  tag plus one line: who gets what). Today: Account (computer name), Browser (and each
+  card from its maker: Chrome, Edge, Vivaldi), Android
   (Aurora Store, Google Play), and the Privacy screen itself (weather, sharing).
 - The Privacy screen's "Also in setup" column lists the choices from the other screens,
   with what was picked and a Change button (`privacyElsewhere` in `shell.qml`).
@@ -930,6 +1828,11 @@ in a virtual machine shows how; it writes back to `output/vmshare/`). It lists u
 slabs, running services and boot times. Measure after a reboot. Restarting DMS in
 place doesn't give a fair reading: Hyprland keeps about 120 MB more after each DMS
 restart, and the screen stops updating after you switch to a text console and back.
+With the SPICE viewer (the default when `remote-viewer` is installed) the VM has a
+vdagent channel, so `spice-vdagent` (the VM's guest agent) runs and starts GVFS's five
+volume monitors plus GNOME Online Accounts (about 25 MB). Real hardware has no SPICE:
+leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
+(found 2026-12-01 by stopping the monitors and restarting each login process).
 
 **Where it goes** (2026-11-29, 8 GB VM, 1280x800, after login):
 
@@ -939,14 +1842,31 @@ restart, and the screen stops updating after you switch to a text console and ba
 | DMS (`qs`), private | 318 MB | 205 MB |
 | Hyprland, private | 123 MB | 75 MB |
 
-- The kernel's share is fixed: about 110 MB of slab, 66 MB `min_free_kbytes` (set by
-  the kernel for large pages) and other reserves count as used.
+- The kernel's share is fixed: about 110 MB of slab, `min_free_kbytes` and other
+  reserves count as used. The kernel set `min_free_kbytes` to 66 MB (for large pages);
+  Oni Blue sets 16 MB (`/usr/lib/sysctl.d/60-oni-blue-memory.conf`, ONI-133), which
+  still keeps room for network and disk drivers. A file in `/etc/sysctl.d/` wins.
+  firewalld (32 MB) stays: it guards the network.
 - Screen size barely matters: 2560x1600 used 12 MB more than 1280x800 (`VM_RES`).
 - DMS is the biggest part. Its windows load on demand already (LazyLoader). DMS sets
   its own allocator options (`MALLOC_CONF`), so changing them saved nothing.
   `QSG_RENDER_LOOP=basic` saved nothing. Turning off our six DMS plugins made no
   measurable difference.
-- DMS is two programs: the shell (`qs -p /run/user/…/dms-shell/…`, the big one) and its
+- DMS's shell files: the `dms` program carries its own copy of the shell and, by default,
+  unpacks it into `/run/user/<uid>/dms-shell/` at every start. `/run/user` is memory, so
+  that was 48 MB per logged-in user, never given back. The dms package also installs
+  the same files on disk (`/usr/share/quickshell/dms`). `DMS_SHELL_DIR` (DMS's own
+  setting, which DMS calls a supported setup, in `dms.service.d/10-oni-blue.conf`) makes
+  DMS read that copy: it sits in the page cache, shared by every user, and the system
+  frees it when apps need the room. Users' DMS settings (`~/.config/dms`,
+  `~/.local/state/dms`) don't move. DMS itself is unchanged (`rpm -V` is clean). The
+  build checks the setting names only that folder, nothing passes `-c`, and the folder
+  is the package's at the program's version. Owner approved 2026-12-01 (before, the rule
+  banned it: on 2026-11-28 it pointed DMS at a patched copy). Measured 2026-11-29, GPU
+  drawing, after a reboot each: 1060 MB used before, 1015 MB after. If a DMS update
+  stops shipping that folder, the build fails there: remove the setting, don't copy
+  files in.
+- DMS is two programs: the shell (`qs -p /usr/share/quickshell/dms`, the big one) and its
   helper `dms run` (about 90 MB PSS, but only about 10 MB its own; the rest is its
   program file, shared and reclaimable). DMS's process list names both after the first
   menu entry whose Exec runs `dms`, so our entries never do: "Help: Keyboard Shortcuts"
@@ -975,7 +1895,9 @@ restart, and the screen stops updating after you switch to a text console and ba
 - Without a fix from GeoClue, the daemon's `GetLocation()` asks ip-api.com once. It runs
   only when something wants a location: weather with Auto location
   (`Services/LocationService.qml` subscribes only then), or night mode and the automatic
-  theme set to follow the location. None of those is on in /etc/skel.
+  theme set to "Use IP Location". None of those is on in /etc/skel. Night mode with a
+  latitude and longitude (what the installer writes) asks nothing: upstream
+  `core/internal/server/wayland` `getLocation()` returns them first (checked 2026-11-30).
 - Weather: /etc/skel has no city (`weatherLocation: ""` in
   `~/.local/state/dms/session.json`; DMS's own default is "New York, NY") and auto
   location off. The installer writes the person's answer (see Installer ISO).
@@ -1106,7 +2028,7 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
     the window (`qs -n -p /usr/share/oni-blue/wallpapers-app/shell.qml`). With a
     command it does one job and prints JSON: `list`, `thumbs`, `analyze`, `pick`, `add`,
     `add-builtin`, `look`, `pause`, `resume`, `group-*`, `use`, `trash`, `restore`,
-    `cleanup`, `flatten`, `fix-folders`, `fix-current`, `show`, `apply-pending`.
+    `cleanup`, `flatten`, `fix-folders`, `fix-current`, `show`, `apply-pending`, `clean-bridges`, `mode`.
     `wallpapers --help` lists them.
   - `shell.qml`: Quickshell. It only shows and asks; every change is one helper call.
     Colors and fonts from DMS's cache, like the Android apps window.
@@ -1121,18 +2043,49 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
 - Out of rotation ("Paused"): `Wallpapers/Paused/Dark|Light|Any`. It's next to the mode
   folders, not inside, so DMS never lists it, not even with recursive cycling on.
 - Groups: `Wallpapers/.groups.json`, next to the pictures, so they move with the folder.
-  `{"version": 1, "groups": [{"name", "paused"}], "pictures": {"file.webp": {"group", "qh"}}}`.
-  `qh` is a quick hash (size, first and last 64 KB): a picture renamed in Files keeps
-  its group. Written only when the person changes something. An unreadable file is
-  kept as `.groups.json.bad` on the next change, never thrown away. The installer's
-  `finish` writes the first one from the styles in `index.json` (Anime, Pixel Oni,
-  Oni Blue…), only if there's none.
+  `{"version": 1, "groups": [{"name", "paused"}], "pictures": {"file.webp": {"groups", "group", "qh", "hand"}}}`.
+  A picture can be in several groups (ONI-164): `groups` is the list. `group` is the
+  first one, still written so an older image after a rollback reads it; a file with only
+  `group` (ONI-156) loads as a one-item list. `qh` is a quick hash (size, first and last
+  64 KB): a picture renamed in Files keeps its groups. `hand: true` means the person
+  paused it themselves. Written only when the person changes something. An unreadable
+  file is kept as `.groups.json.bad` on the next change, never thrown away. The
+  installer's `finish` writes the first one from the styles in `index.json` (Anime,
+  Pixel Oni, Oni Blue…), only if there's none, in the same shape.
+  - Commands: `group-set NAME ID…` (only that group, `""` for none), `group-add`,
+    `group-remove`, `group-new`, `group-rename`, `group-delete`, `group-pause NAME on|off`.
+  - Pause rule: a picture is out of rotation when it's paused by hand or any of its
+    groups is paused. Resuming a group brings back only pictures with no other paused
+    group and no `hand`. A picture already paused when its group pauses, with no paused
+    group to explain it, gets `hand` (pictures paused before ONI-164 have no mark).
+    Resume (or Use now) clears `hand`. Deleting a paused group leaves its pictures
+    paused, as the dialog says, now marked `hand`.
+  - Trash and Undo keep every group (the undo list carries `groups` and `hand`).
+  - The window's G menu shows a check per group for the selected pictures (all, some,
+    none). A click adds or removes and the menu stays open. Tiles show all groups;
+    search matches any of them.
 - Links and `wallpaper-any`: the helper makes and removes the `Dark/x -> ../Any/x` links
   itself, under the same lock (`flock` on `~/.local/state/oni-blue/wallpaper-any.seen.lock`)
   and updates the same seen list. So a link the person deleted stays deleted, and
   asking for Both again (A) brings it back on purpose. A real file in Dark with the
   same name as an Any picture is a clash: the app shows it, and Fix renames the Any one
   (" (2)") and links it.
+- Light or dark: the two cards on top are buttons. The one that's on says "On now"; the
+  other says "Switch to light mode" (or dark), shows "Switching…", then a toast. A click
+  runs `wallpapers mode light`: DMS's own IPC `dms ipc call theme light` (the Control
+  Center tile does the same; `Common/Theme.qml` IpcHandler `theme`), checks the answer,
+  waits for `theme getMode` to match (DMS switches after its screen transition), then
+  runs `apply-pending` so a picture picked for that mode shows at once. DMS not running:
+  a plain message, nothing changes. DMS files are never written. With DMS's automatic
+  light/dark on (`themeModeAutoEnabled`), the toast says DMS still switches by itself.
+  With one wallpaper for both modes (`perModeWallpaper` off) both cards show it.
+- Use now on a picture the mode doesn't show (a Light one while dark): a choice, not a
+  single button. "Switch to light mode and use it" (marked, Enter) runs
+  `use light ID --make-fit`, then `mode light`; "Add it to dark mode too" runs
+  `use dark ID --make-fit` (it becomes Both). A paused picture gets the same two, plus
+  a line that either one resumes it. `use` answers `needs`: `both` (look doesn't fit),
+  `resume` (only paused) or `link` (a Both picture whose link in that mode was
+  deleted), with `look` and `paused`. The menu's "Use in light mode" keeps one confirm.
 - Setting the wallpaper: only DMS's IPC, `dms ipc call wallpaper set PATH`, which sets
   the current mode's wallpaper. The path given is always inside that mode's folder
   (`Dark/x.webp`, the link for a Both picture), so DMS keeps rotating in the right
@@ -1153,6 +2106,17 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
   picture's new path in that mode, else another picture of that mode (random when
   DMS's Random is on). Wallpapers outside the folder (Oni Blue's set in `/usr`) are
   left alone. `fix-current` does the same after a delete in Files.
+- Bridges (after ONI-166's "Theme worker failed"): DMS runs its theme worker (matugen)
+  on each mode's saved path without checking the file is there, both for a run it had
+  queued and at the next switch to the other mode (2.1.2 `syncWallpaperForCurrentMode`).
+  So a change that moves a picture DMS still uses leaves a bridge first thing: a link at
+  the old path to the picture's new place (its copy in the Trash, if trashed). Listed in
+  `~/.local/state/oni-blue/wallpaper-bridges.json`, skipped by `list`, and a real
+  picture that needs the name replaces it in one step. A bridge goes 10 s after DMS
+  uses another wallpaper there: `wallpapers clean-bridges --wait` runs in the background
+  after a change and after `apply-pending`. Test without a VM:
+  `scripts/test-wallpapers/run.sh` (a fake `dms`; must say `failed 0`; give it an older
+  copy of the helper to see the bug).
 - Adding: copy, never move (except a picture lying loose in `Wallpapers/` itself, which
   DMS never shows: "Sort them" moves it). `analyze` reads each picture once and
   suggests a look with the installer's numbers (`LIGHT`, `ANY_COLOR`, `ANY_BRIGHT`: keep
@@ -1183,9 +2147,14 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
   HOME and `ONI_WALLPAPERS_DMS` pointing at a fake `dms`. For pictures of the window,
   `ONI_WALLPAPERS_CMD` swaps the helper, `ONI_WALLPAPERS_SHOT=file.png` saves one and
   quits, `ONI_WALLPAPERS_DEMO='{"view": "dark", "select": [ids], "menu": true}'` sets the
-  scene, `QT_QPA_PLATFORM=offscreen`. Run the container as root (no `--userns=keep-id`:
-  it chowns the whole image and holds podman's lock for many minutes).
+  scene (more keys: `groups` opens the G menu, `use` an id runs Use now and shows the
+  choice, `mode` switches like a card click, `switching` draws "Switching…"),
+  `QT_QPA_PLATFORM=offscreen`. The fake `dms` needs `theme getMode|light|dark`. Run the
+  container as root (no `--userns=keep-id`: it chowns the whole image and holds
+  podman's lock for many minutes); run the helper checks as `--user 1000`, so the
+  read-only folder check means something.
 - After a DMS update: check `wallpaper` IPC still has `get` and `set`, `theme getMode`,
+  `theme light` and `theme dark` (they answer the mode's name),
   `settings openWith wallpaper_cycling`, the `session.json` keys (`perModeWallpaper`,
   `isLightMode`, `wallpaperPath*`, `perMonitorWallpaper`, `wallpaperCycling*`) and
   `WallpaperFormats.js`. If DMS gets a "set for mode" IPC, use it in `set_wallpaper()`
@@ -1224,6 +2193,75 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
   `~/.local/state/oni-blue/android-ready`.
 - The live ISO masks both (`installer/build.sh`). Test: pick each option in the VM
   installer, boot, check `journalctl -u oni-android-setup` and the user unit.
+- Where Android downloads from: `/usr/share/waydroid-extra/channels.cfg` (Waydroid's
+  own servers, `ota.waydro.id`). Fedora's waydroid 1.6.3 leaves `system_channel` and
+  `vendor_channel` empty, so `waydroid init` stopped with "You must provide 'System
+  OTA' and 'Vendor OTA' URLs" (owner's install, 2026-11-30). The build checks both
+  lines. If Waydroid moves its servers, change them there.
+- Lessons from that bug, kept in `oni-android`:
+  - `waydroid init` can log an ERROR and still exit 0. `root_init` checks the images
+    are really there (`images_ok`), so a failed download is never marked done.
+  - The first-boot service has no `HOME` (`set -u` stopped the script). The script
+    takes the account's home from `getent` when `HOME` is unset.
+  - After an update, a machine that hit the bug needs Repair once in Android apps:
+    the old script had marked the first-boot download done.
+- Graphics: Waydroid picks the first render node whose driver isn't `nvidia` and draws
+  with Mesa through it; with none, it draws in software (SwiftShader). Some chips have
+  a render node Android's Mesa can't draw on (a VM without 3D, `virtio_gpu` with
+  `VM_NOGL=1`): surfaceflinger crashes again and again and Android never finishes
+  starting. `start_android` watches `init.svc.surfaceflinger`; after 3 `restarting`
+  checks it switches to software drawing once (`--root-graphics software`, a password
+  prompt) and starts again. It sets `ro.hardware.gralloc=default` and
+  `ro.hardware.egl=swiftshader` in waydroid.cfg's `[properties]` (Waydroid's own
+  override, applied by `waydroid upgrade -o`), never Waydroid's files.
+  `oni-android graphics gpu|software` switches by hand; `status --json` has `graphics`.
+- One window per app: Waydroid's default (`persist.waydroid.multi_windows` false) is one
+  window for all of Android, so the launcher's Android apps never got windows of their
+  own (ONI-176). `root_init` adds `persist.waydroid.multi_windows=true` to waydroid.cfg's
+  `[properties]` once, at setup, only if the key isn't there, then `waydroid upgrade -o`.
+  Windows are `waydroid.<package>`; Android's whole screen is `Waydroid`. A user's
+  `waydroid prop set persist.waydroid.multi_windows false` is saved inside Android and wins.
+- Rust binder (2026-12-01, ONI-176): Fedora 45's kernel 7.3 has only the Rust binder
+  (`CONFIG_ANDROID_BINDER_IPC_RUST=y`, no `CONFIG_ANDROID_BINDER_IPC`). In the VM, Android
+  boots, but `system_server` keeps dying ("DeadSystemException: The system died") after
+  `rust_binder: Failed to allocate buffer`, so `waydroid app launch` opens no window.
+  Upstream: waydroid/waydroid#2422 (Rust binder fails large transactions, fixed by a
+  kernel backport) and Fedora reports of apps not launching until Waydroid restarts. We
+  can't pick the C binder without our own kernel. Watch Fedora's kernel updates; Repair
+  (stop and start Android) is the way back meanwhile. Check on real hardware first.
+- `waydroid prop get` run from a system service (not the user's session) always says
+  "WayDroid session is stopped". Test `oni-android` as a user job (`systemd-run --user`),
+  like the app does, never from a root `systemd-run`.
+- SELinux: the VM log shows `waydroid_t` denied `getattr` on `/dev/binderfs/anbox-*`
+  (`binderfs_t`). Android starts anyway (Waydroid uses `binder`, `vndbinder`,
+  `hwbinder`, labeled `binder_device_t`), so no local policy is added. Look here
+  first if a future Waydroid uses the `anbox-*` nodes.
+
+## Fonts
+
+Owner's picks (2026-12-01): Atkinson Hyperlegible Next for text, Atkinson Hyperlegible
+Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora packages
+(`build_files/packages.txt`: `atkinson-hyperlegible-next-fonts`,
+`atkinson-hyperlegible-mono-fonts`, `ibm-plex-sans-fonts`).
+
+- DMS: `fontFamily`, `monoFontFamily`, `displayFontFamily` in the skel `settings.json`
+  (keys in `DCommon/Common/settings/SharedSettingsSpec.js`). DMS's `fontWeight` is one
+  shift for all three, so the Light weight comes from the family name "IBM Plex Sans
+  Light", which fontconfig resolves to `IBMPlexSans-Light.otf`.
+- GTK: `font-name`, `document-font-name`, `monospace-font-name` in
+  `90_oni-blue.gschema.override`.
+- Everything else: `/usr/share/fontconfig/conf.avail/52-oni-blue-fonts.conf`, linked from
+  `/etc/fonts/conf.d/`. 52 loads after the user's `50-user.conf` (so theirs wins) and
+  before Fedora's Noto rules (57), so sans-serif and monospace mean Atkinson.
+- Ghostty: `font-family` in its skel config. Ghostty has Nerd Font symbols built in and
+  draws box lines itself, so the prompt's icons don't need a Nerd Font.
+- Missing letters: Atkinson covers Latin (de es fr it nl pt sv pl tr hu), not eo, vi,
+  Cyrillic, Greek, Arabic or Hebrew. Those fall back to Noto Sans, Noto Sans Arabic,
+  Noto Sans Hebrew and Noto CJK (checked with `fc-match ':lang=ru'`). IBM Plex Sans has
+  eo, vi, Cyrillic and Greek, so the clock keeps Plex there.
+- The build checks the three families are installed and that `fc-match sans-serif` and
+  `monospace` give Atkinson.
+- Inter stays for the title bar glyphs (`bar_text_font`) and the boot menu.
 
 ## Shell (fish)
 
@@ -1250,9 +2288,140 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
   GIO's defaults; `welcome --defaults` prints it), so "What opens your files" names
   them. Without it (the page on the web), the examples name Oni Blue's own apps and no
   browser. `welcome --check` is the build and self-test check.
+- It opens in a window. **"Let's begin" asks: full screen or in a window** (owner,
+  2026-11-30), and the guide remembers the answer (`S.view`) and opens that way next
+  time. The title bar shows only in a window; F11 or the guide's own button switches any
+  time. The page posts `'close'`, `'fullscreen'` (switch), `'fullscreen-on'` and
+  `'fullscreen-off'` to the `oni` script message handler; the app calls
+  `window.oniFullscreen(bool)` back when F11 changes it.
 - The page: `system_files/usr/share/oni-blue/guide/`
-  (`index.html`, `guide.css`, `guide.js`, `icon.svg`). No build step, no network.
-  `docs/GUIDE.md` is the text version for GitHub; keep the two saying the same things.
+  (`index.html`, `guide.css`, `deck.css`, `guide.js`, `icon.svg`, `walls/`). No build
+  step, no network. `docs/GUIDE.md` is the text version for GitHub; keep the two saying
+  the same things.
+- **It's slides, never a scrolling page** (owner, 2026-11-30). Everything sits on one
+  1600 × 900 stage (`#stage16`) scaled to fit the screen, so it keeps 16:9 at any size.
+  Each slide is a `<section class="slide" id="s-NAME" data-name data-ch>`; `data-ch` is its
+  chapter in the top bar (`CHAPTERS` in `guide.js`). A slide's content must fit the stage
+  at 1600 × 900: check it with a screenshot, never let it scroll (a long list goes in a
+  `.scrollpane`). `#NAME` in the address opens that slide; old anchors map in `OLD`.
+- Flow: where you're coming from (Windows, Mac, Linux or new) → how well you know each
+  name → what Oni Blue is → its pieces → Hyprland → DMS → Silverblue → apps → everyday →
+  ready. Text for one path only uses `data-for="windows|mac|linux|new"`. Each chapter ends
+  with a check slide (`data-check`): "comfortable yet?" marks the chapter in the top bar
+  (✓ or …). It's all in `localStorage` (`oni-guide-v1`); Reset keeps only the theme.
+- `deck.css` is the slides (stage, top bar, transitions, layouts); `guide.css` is the
+  demos inside them. Motion follows `prefers-reduced-motion`.
+- **Diagrams hold still** (owner, 2026-11-30): pointing at a part lights it and changes
+  the text beside it, but nothing moves, grows or changes size, so the eye can follow
+  what lit up. Info cards next to a diagram have a fixed height. Pointing works both
+  ways: at the list or at the picture (the pieces, the Quickshell layers). Diagrams
+  people follow with their eyes don't tilt under the pointer.
+- **What to try first glows** (owner, 2026-11-30): `HINTS` in `guide.js` names, per
+  slide, the thing to click and a short label ("Open an app", "Click Super"). It glows
+  (`.tryglow`) with a small pill (`.tryit`, `'end'` puts it at the target's right end)
+  until the person uses that slide; `S.tried` remembers it, Reset clears it.
+- **Search on every slide** (owner, 2026-11-30): the Search button in the top bar, `/`
+  or Ctrl+K, and "Looking for something?" on the first slide. It searches slide titles
+  and the items on them (`FIND` in `guide.js`; `ALIAS` adds the words people use, like
+  "wifi" or "start menu"). Picking a result goes to that slide and lights the item; the
+  search then docks to one side and stays open (arrows switch sides, the X or Esc
+  closes it, and the Search button flashes to show where it went).
+- **Skip what you know** (owner, 2026-11-30): "I know it" on the What you know slide
+  ticks that chapter (`S.fromKnow`) and **Next** goes past it (`step()` in `DECK`); its
+  tooltip says what it skips. Inside a chapter, **Skip to X** beside Next jumps to the
+  next chapter you haven't said you know. The chapter bar still opens a known chapter,
+  and inside one Next goes slide by slide.
+- **Tooltips** (owner, 2026-11-30): `TIP` in `guide.js`. Any element with `data-tip`,
+  `title` or (for icon buttons) `aria-label` gets one quiet label after a short wait,
+  instantly once one has shown. `title` is moved to `data-tip` so the browser's own
+  doesn't double it. Labels that change (theme, full screen) use `TIP.set`.
+  `TIP.flash` shows one on its own: after someone picks full screen, the full-screen
+  button pulses and says how to leave (click it or F11).
+- **Lists are grouped, not boxed** (owner, 2026-11-30): rows of the same kind (the
+  checks' takeaways, What you know, notes beside a demo, the help questions, first ten
+  minutes, Where did everything go) sit on one panel with hairlines between them, like a
+  settings page, drawn the way DMS draws a grouped list: each row its own tile, 2px
+  apart, tight inner corners and rounded outer ends. The chosen row gets a tint and its
+  corners open up; never a bar down one side. A box of its own is for something that
+  stands alone (an info card, a demo). Cards whose picture
+  already has a tile (five things, plugins) have no outer box. An icon beside a title
+  sits on its line, never alone in a corner.
+- **Depth, like our DMS** (owner, 2026-11-30: "feel like our DMS"): the tokens at the
+  top of `guide.css` come from DMS 2.0's Theme and our seeded `settings.json`.
+  Surfaces have no outline: they sit one tone up (`--panel`, `--panel-2`, `--panel-3`;
+  in light mode raised surfaces are lighter than the paper) and cast DMS's elevation
+  shadows, an offset key shadow plus a soft ambient one (`--e1` resting, `--e2`
+  hovered, `--e3` floating, `--e4` the big demo screens). Hover and press are state
+  layers (`--hover`, `--press`, 8% and 12% of the text color), never an accent border;
+  picked is `--picked`. Radii are DMS's at our radius strength 38 (`--r-xs` … `--r-xl`).
+  Buttons are pills that close toward a rounded square while pressed, like DMS's;
+  segmented choices are DMS's connected button group. Floating things (tooltips,
+  popovers, search) are blurred with a hairline edge, as our DMS has blur and blur
+  borders on. Motion uses DMS's curves (`--back-out` is its expressive spatial spring,
+  `--fx` its effects curve), and slides arrive like its Depth effect. If the DMS
+  look or our `radiusStrength` changes, change these tokens, not single rules. The
+  Title bars demo draws the DMS dash on our plugin's tab (`TitleBarsTab.qml`); keep
+  them alike. In the demo the dash sits over the big window on the left so the two on
+  the right stay in view: a pick shows at once on their window as **Open X again to
+  drop its bar** (Hyprland applies the rule when a window opens, so reopening is the
+  real step). The windows behind are not dimmed, as our DMS doesn't darken behind
+  popouts.
+- **Demos hold still** (owner, 2026-11-30): nothing a demo says or does may move the
+  layout. The status line under a demo (`.live`) keeps two lines free, and the title
+  bars one is fixed at two; write messages that fit. No bouncing buttons; a dashed
+  outline or a tint says "here" instead.
+- **Choice cards are centered** (owner, 2026-11-30): where you're coming from and what
+  you want to install are cards, not pills: icon on its tile, name, line under it, all
+  centered.
+- **Type in the guide** (owner, 2026-12-01): the desktop's fonts. Text is Atkinson
+  Hyperlegible Next, big headings IBM Plex Sans Light (`--display`, weight 300), code and
+  terminals Atkinson Hyperlegible Mono (`--mono`), never labels, counts or badges. The
+  demo desktops (`.desk` and the other DMS pictures) use `--dms-font`, the same text face
+  DMS gets on Oni Blue. All are system fonts; Noto fills in other scripts. When the
+  desktop's fonts change (Fonts section), change `guide.css` too.
+- **One moment per slide** (owner, 2026-11-30): as a slide turns in, its heading comes
+  into focus (a short blur) and then its `<em>` word lights to the accent, the way the
+  logo's dots fade to lit blue. Keep one `<em>` per heading; reduced motion shows it
+  lit at once. The small chapter label above a heading stays gray (only its icon is
+  blue), so the heading's word is the one blue thing at the top of a slide.
+- **The logo is for the start and the end** (owner, 2026-11-30): the quick-check slides
+  show their own chapter's icon (`CHIC`), which spins on "Yes"; the logo stays on the
+  welcome, "what it is", ten minutes and the end. Mock browser windows draw a page
+  (`wbody page`: heading, picture, text), not bare bars. Slide text stays short: the
+  details live in `docs/GUIDE.md`, so move a long paragraph there instead of shrinking
+  its type.
+- **Guide colors and controls work in both themes** (2026-11-30): demo text uses tokens
+  (`--accent`, `--d-text`, `--later` for "come back later", `--spy` for private), never
+  a fixed dark-theme hex, which drops to about 1.5:1 contrast on the light theme.
+  Everything you can press shows the pointing hand, as in DMS. A pop-up that is closed
+  is `visibility: hidden`, not only see-through, so Tab never reaches it. Timers that
+  drive a demo run only while its slide is on: each tick rewrites text, and the stage's
+  observer re-scans the page on every change.
+- **Super is drawn as the key** (owner, 2026-11-30): the slide after "where you come
+  from" (`s-super`) shows the Super key. Windows and Mac get theirs (Windows logo, `⌘`);
+  another Linux is asked, and "I use both" shows both with a slash. The answer is
+  `S.superKey` (reset when the place you come from changes); `superKind()` falls back to
+  the path. Everywhere else the word never shows: `comboHTML` draws Super with
+  `superCap()`, `<kbd data-superkey>` becomes it, and `superize()` swaps the word
+  "Super" in any text on the stage for the key. "Super key" stays in words (it names the
+  key), and anything inside `kbd`, `code` or `.nosk` is left alone. Write "Super" or
+  `{Super+X}` in copy as before; the key is drawn for you. The text guide
+  (`docs/GUIDE.md`) keeps `Super` as a word.
+- **Small rewards** (owner, 2026-11-30): buttons give a little when pressed, big ones
+  catch the light on hover, icons wiggle when you point at their row, and `burst()`
+  throws comets for "Yes, I've got it", each first-ten-minutes tick, finishing that
+  list and a perfect quiz. None of it runs with reduced motion.
+- **Icons are Phosphor** (duotone, MIT), from one sprite inside `index.html` between
+  `<!--ph-->` and `<!--/ph-->`. In the page, `<svg class="ph"><use href="#ph-NAME"/></svg>`;
+  in `guide.js`, `ph('NAME')`. Buttons and chips get an icon by their label
+  (`LABEL_ICON`), chapters by `CHIC`. After using a new icon, run
+  `scripts/guide-icons.py` with Phosphor's `assets/duotone` folder to refresh the sprite.
+- **The demos follow light and dark**: their colors are the `--d-*` variables in
+  `deck.css` (dark values in `:root`, light in `:root[data-theme="light"]`), and the
+  desktops show the procession wallpaper of the same theme (`--d-wall`). A new demo uses
+  those variables, never fixed colors.
+- `walls/` holds small copies of the colorful "Any" wallpapers for the Colors slide (it
+  rotates every 5 seconds there). Their colors in `WALLS` are measured from the pictures.
 - **Opens once at a new account's first login** (owner, 2026-11-30). `/etc/skel` has
   `.local/state/oni-blue/welcome-guide-pending`; `oni-welcome-guide.service` (user,
   global, Hyprland only) runs when that file exists, after `dms.service` is ready and

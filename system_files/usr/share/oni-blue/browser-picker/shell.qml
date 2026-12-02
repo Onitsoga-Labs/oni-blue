@@ -22,6 +22,7 @@ ShellRoot {
     id: root
 
     readonly property string helper: "/usr/libexec/oni-blue/browser-picker"
+    OniI18n { id: i18n }
 
     // ---- data ---------------------------------------------------------------
     FileView {
@@ -329,6 +330,8 @@ ShellRoot {
             Behavior on opacity { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
             Behavior on scale { NumberAnimation { duration: 320; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
             MouseArea { anchors.fill: parent }   // clicks on the panel don't close it
+            LayoutMirroring.enabled: i18n.rtl
+            LayoutMirroring.childrenInherit: true
 
             focus: true
             Keys.onPressed: e => {
@@ -346,8 +349,8 @@ ShellRoot {
                 switch (e.key) {
                 case Qt.Key_Escape: root.close(); break
                 case Qt.Key_Return: case Qt.Key_Enter: case Qt.Key_Space: root.activate(e.modifiers & Qt.ShiftModifier); break
-                case Qt.Key_Right: root.move(1, 0); break
-                case Qt.Key_Left: root.move(-1, 0); break
+                case Qt.Key_Right: root.move(i18n.rtl ? -1 : 1, 0); break
+                case Qt.Key_Left: root.move(i18n.rtl ? 1 : -1, 0); break
                 case Qt.Key_Down: root.move(0, 1); break
                 case Qt.Key_Up: root.move(0, -1); break
                 case Qt.Key_Tab: case Qt.Key_Backtab:
@@ -407,18 +410,19 @@ ShellRoot {
                             Text {
                                 Layout.fillWidth: true
                                 text: root.url.replace(/^https?:\/\//, "")
+                                horizontalAlignment: Text.AlignLeft   // mirrors with the layout (right to left)
                                 elide: Text.ElideMiddle
                                 font.family: root.font; font.pixelSize: 16; font.weight: Font.Medium
                                 color: root.ink
                             }
                             Text {
                                 visible: !!root.data.from && root.opt("show_source", true)
-                                text: "from " + root.data.from
+                                text: i18n.tr("from %1").arg(root.data.from)
                                 font.family: root.font; font.pixelSize: 13
                                 color: root.dim
                             }
                             Chip {
-                                text: root.copied ? "Copied" : "Copy"
+                                text: root.copied ? i18n.tr("Copied") : i18n.tr("Copy")
                                 icon: root.copied ? "check" : "content_copy"
                                 on: root.copied
                                 onPicked: root.copyLink()
@@ -428,7 +432,7 @@ ShellRoot {
                     Text {
                         visible: !root.linkMode || root.showSettings
                         Layout.fillWidth: true
-                        text: root.showSettings ? "Browser picker settings" : "Open a browser"
+                        text: root.showSettings ? i18n.tr("Browser picker settings") : i18n.tr("Open a browser")
                         font.family: root.font; font.pixelSize: 28; font.weight: Font.DemiBold
                         color: root.ink
                     }
@@ -532,11 +536,11 @@ ShellRoot {
                     color: root.dim
                     readonly property string n: root.profiles.length > 1 ? "1–" + Math.min(root.profiles.length, 9) : "1"
                     text: root.linkMode
-                        ? `<b>${n}</b> pick a profile · <b>Arrows</b> move · <b>Enter</b> open · <b>Shift</b> private`
-                          + (root.browsers.length > 1 ? " · <b>Tab</b> browser" : "")
-                          + (root.host ? ` · <b>R</b> ${root.remember ? "<font color='" + root.primary + "'>will remember " + root.host + "</font>" : "remember for " + root.host}` : "")
-                          + " · <b>C</b> copy · <b>S</b> settings · <b>Esc</b> cancel"
-                        : `<b>${n}</b> new window · <b>Arrows</b> move · <b>Enter</b> open · <b>Shift</b> private` + (root.browsers.length > 1 ? " · <b>Tab</b> browser" : "") + " · <b>S</b> settings · <b>Esc</b> close"
+                        ? i18n.tr("<b>%1</b> pick a profile").arg(n) + " · " + i18n.tr("<b>Arrows</b> move") + " · " + i18n.tr("<b>Enter</b> open") + " · " + i18n.tr("<b>Shift</b> private")
+                          + (root.browsers.length > 1 ? " · " + i18n.tr("<b>Tab</b> browser") : "")
+                          + (root.host ? " · <b>R</b> " + (root.remember ? "<font color='" + root.primary + "'>" + i18n.tr("will remember %1").arg(root.host) + "</font>" : i18n.tr("remember for %1").arg(root.host)) : "")
+                          + " · " + i18n.tr("<b>C</b> copy") + " · " + i18n.tr("<b>S</b> settings") + " · " + i18n.tr("<b>Esc</b> cancel")
+                        : i18n.tr("<b>%1</b> new window").arg(n) + " · " + i18n.tr("<b>Arrows</b> move") + " · " + i18n.tr("<b>Enter</b> open") + " · " + i18n.tr("<b>Shift</b> private") + (root.browsers.length > 1 ? " · " + i18n.tr("<b>Tab</b> browser") : "") + " · " + i18n.tr("<b>S</b> settings") + " · " + i18n.tr("<b>Esc</b> close")
                 }
             }
         }
@@ -594,7 +598,9 @@ ShellRoot {
 
             RowLayout {
                 spacing: 14
-                // Avatar: the profile photo if it has one, else its initial in its color
+                // Avatar, as the browser shows it: its photo or picked avatar (photo), else
+                // Chromium's placeholder, a person in the profile's colors (person, fill,
+                // stroke), else the initial in the profile's color (Firefox family)
                 Rectangle {
                     Layout.preferredWidth: 52; Layout.preferredHeight: 52
                     radius: 26
@@ -602,23 +608,45 @@ ShellRoot {
                     border.width: 2
                     border.color: pc.tint
                     ClippingRectangle {
+                        id: face
                         anchors.fill: parent
                         anchors.margins: 4
                         radius: width / 2
-                        color: pc.tint
+                        readonly property bool showPhoto: !!pc.modelData.photo && avatarImg.status !== Image.Error
+                        readonly property bool person: !showPhoto && !!pc.modelData.person
+                        color: person && pc.modelData.fill ? Qt.color(pc.modelData.fill) : pc.tint
                         Text {
                             anchors.centerIn: parent
-                            visible: !pc.modelData.photo
+                            visible: !face.showPhoto && !face.person
                             text: (pc.modelData.name || "?").charAt(0).toUpperCase()
                             font.family: root.font; font.pixelSize: 20; font.weight: Font.Bold
                             color: Qt.darker(pc.tint, 3.2)
                         }
-                        Image {
+                        // Chromium's placeholder person: a head and shoulders, drawn (the
+                        // filled icon font glyph rendered with marks at this size, 2026-11-30)
+                        Item {
                             anchors.fill: parent
-                            visible: !!pc.modelData.photo
+                            visible: face.person
+                            readonly property color ink: pc.modelData.stroke ? Qt.color(pc.modelData.stroke) : Qt.darker(pc.tint, 3.2)
+                            Rectangle {
+                                width: Math.round(parent.width * 0.36); height: width; radius: width / 2
+                                x: (parent.width - width) / 2; y: Math.round(parent.height * 0.2)
+                                color: parent.ink
+                            }
+                            Rectangle {
+                                width: Math.round(parent.width * 0.72); height: width; radius: width / 2
+                                x: (parent.width - width) / 2; y: Math.round(parent.height * 0.62)
+                                color: parent.ink
+                            }
+                        }
+                        Image {
+                            id: avatarImg
+                            anchors.fill: parent
+                            visible: face.showPhoto
                             source: pc.modelData.photo ? "file://" + pc.modelData.photo : ""
                             fillMode: Image.PreserveAspectCrop
                             sourceSize: Qt.size(96, 96)
+                            cache: false
                         }
                     }
                 }
@@ -628,6 +656,7 @@ ShellRoot {
                     Text {
                         Layout.fillWidth: true
                         text: pc.modelData.name
+                        horizontalAlignment: Text.AlignLeft
                         elide: Text.ElideRight
                         font.family: root.font; font.pixelSize: 19; font.weight: Font.DemiBold
                         color: root.ink
@@ -635,7 +664,7 @@ ShellRoot {
                     Row {
                         spacing: 8
                         Text {
-                            text: pc.index < 9 ? "Press " + (pc.index + 1) : ""
+                            text: pc.index < 9 ? i18n.tr("Press %1").arg(pc.index + 1) : ""
                             font.family: root.font; font.pixelSize: 13
                             color: root.dim
                         }
@@ -646,7 +675,7 @@ ShellRoot {
                             Text {
                                 id: lastText
                                 anchors.centerIn: parent
-                                text: "Last used"
+                                text: i18n.tr("Last used")
                                 font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold
                                 color: root.inkOnSecondaryContainer
                             }
@@ -674,7 +703,7 @@ ShellRoot {
                             anchors.verticalCenter: parent.verticalCenter
                         }
                         Text {
-                            text: root.linkMode ? "Open link here" : "New window"
+                            text: root.linkMode ? i18n.tr("Open link here") : i18n.tr("New window")
                             font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold
                             color: root.inkOnPrimary
                             anchors.verticalCenter: parent.verticalCenter
@@ -692,7 +721,7 @@ ShellRoot {
                     border.width: 1
                     border.color: root.outline
                     DuoIcon { id: privIcon; anchors.centerIn: parent; name: "detective"; fallback: "visibility_off"; size: 24 }
-                    Text { anchors.centerIn: parent; visible: !privIcon.visible; text: "Private"; font.family: root.font; font.pixelSize: 12; color: root.dim }
+                    Text { anchors.centerIn: parent; visible: !privIcon.visible; text: i18n.tr("Private"); font.family: root.font; font.pixelSize: 12; color: root.dim }
                     HoverHandler { id: privHover; cursorShape: Qt.PointingHandCursor }
                     TapHandler { onTapped: root.openProfile(pc.index, true) }
                 }
@@ -703,7 +732,7 @@ ShellRoot {
                 visible: !root.linkMode && pc.apps.length > 0 && root.opt("show_web_apps", true)
                 spacing: 10
                 Text {
-                    text: "Web apps"
+                    text: i18n.tr("Web apps")
                     font.family: root.font; font.pixelSize: 13; font.weight: Font.Medium; font.letterSpacing: 0.4
                     color: root.dim
                 }
@@ -777,31 +806,31 @@ ShellRoot {
             spacing: 14
 
             Section {
-                title: "Links"
+                title: i18n.tr("Links")
                 icon: "link"
                 Line {
-                    label: "When a link opens"
+                    label: i18n.tr("When a link opens")
                     Segmented {
                         value: root.opt("ask", "always")
-                        options: [{ v: "choice", t: "Ask if there's a choice" }, { v: "always", t: "Always ask" }, { v: "never", t: "Never ask" }]
+                        options: [{ v: "choice", t: i18n.tr("Ask if there's a choice") }, { v: "always", t: i18n.tr("Always ask") }, { v: "never", t: i18n.tr("Never ask") }]
                         onPicked: v => root.setSetting("ask", v)
                     }
                 }
-                Note { text: root.opt("ask", "always") === "never" ? "Links go straight to the default profile below. Press Super+B to pick by hand." : "Sites you remember (R) always skip the question." }
+                Note { text: root.opt("ask", "always") === "never" ? i18n.tr("Links go straight to the default profile below. Press Super+B to pick by hand.") : i18n.tr("Sites you remember (R) always skip the question.") }
                 Line {
-                    label: "Keep the picker as the default browser"
+                    label: i18n.tr("Keep the picker as the default browser")
                     Toggle { on: root.opt("keep_default", true); onPicked: root.setSetting("keep_default", !on) }
                 }
-                Note { text: root.opt("keep_default", true) ? "If a browser makes itself the default, or you pick one in DMS Settings, links still come here, and that browser comes first." : "Links come here while the picker is the default. A browser that makes itself the default, or one you pick in DMS Settings → Default apps, then gets links straight away." }
+                Note { text: root.opt("keep_default", true) ? i18n.tr("If a browser makes itself the default, or you pick one in DMS Settings, links still come here, and that browser comes first.") : i18n.tr("Links come here while the picker is the default. A browser that makes itself the default, or one you pick in DMS Settings → Default apps, then gets links straight away.") }
                 Text {
-                    text: "Default profile (Enter, and links when it never asks)"
+                    text: i18n.tr("Default profile (Enter, and links when it never asks)")
                     font.family: root.font; font.pixelSize: 14; color: root.ink
                 }
                 Flow {
                     Layout.fillWidth: true
                     spacing: 8
                     Chip {
-                        text: "Last used"
+                        text: i18n.tr("Last used")
                         on: !root.opt("default", null)
                         onPicked: root.setSetting("default", null)
                     }
@@ -825,9 +854,9 @@ ShellRoot {
             }
 
             Section {
-                title: "Browsers and profiles"
+                title: i18n.tr("Browsers and profiles")
                 icon: "tab_group"
-                Note { text: "Hide what you never use. Arrows change the order of the browser tabs." }
+                Note { text: i18n.tr("Hide what you never use. Arrows change the order of the browser tabs.") }
                 Repeater {
                     model: root.orderedBrowsers
                     ColumnLayout {
@@ -850,6 +879,7 @@ ShellRoot {
                             Text {
                                 Layout.fillWidth: true
                                 text: brow.modelData.name
+                                horizontalAlignment: Text.AlignLeft
                                 font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold
                                 color: brow.shown ? root.ink : root.dim
                             }
@@ -879,34 +909,34 @@ ShellRoot {
             }
 
             Section {
-                title: "Show"
+                title: i18n.tr("Show")
                 icon: "visibility"
-                Line { label: "Web apps under each profile"; Toggle { on: root.opt("show_web_apps", true); onPicked: root.setSetting("show_web_apps", !on) } }
-                Note { text: "Web apps in the app launcher: DMS Settings → Plugins → Web apps. Label them by profile, or hide them there." }
-                Line { label: "Private window button"; Toggle { on: root.opt("show_private", true); onPicked: root.setSetting("show_private", !on) } }
-                Line { label: "Keyboard hints"; Toggle { on: root.opt("show_hints", true); onPicked: root.setSetting("show_hints", !on) } }
-                Line { label: "Which app the link came from"; Toggle { on: root.opt("show_source", true); onPicked: root.setSetting("show_source", !on) } }
-                Line { label: "Close on a click outside"; Toggle { on: root.opt("close_on_outside", true); onPicked: root.setSetting("close_on_outside", !on) } }
+                Line { label: i18n.tr("Web apps under each profile"); Toggle { on: root.opt("show_web_apps", true); onPicked: root.setSetting("show_web_apps", !on) } }
+                Note { text: i18n.tr("Web apps in the app launcher: DMS Settings → Plugins → Web apps. Label them by profile, or hide them there.") }
+                Line { label: i18n.tr("Private window button"); Toggle { on: root.opt("show_private", true); onPicked: root.setSetting("show_private", !on) } }
+                Line { label: i18n.tr("Keyboard hints"); Toggle { on: root.opt("show_hints", true); onPicked: root.setSetting("show_hints", !on) } }
+                Line { label: i18n.tr("Which app the link came from"); Toggle { on: root.opt("show_source", true); onPicked: root.setSetting("show_source", !on) } }
+                Line { label: i18n.tr("Close on a click outside"); Toggle { on: root.opt("close_on_outside", true); onPicked: root.setSetting("close_on_outside", !on) } }
             }
 
             Section {
-                title: "Look"
+                title: i18n.tr("Look")
                 icon: "palette"
                 Line {
-                    label: "Cards"
+                    label: i18n.tr("Cards")
                     Segmented {
                         value: root.opt("density", "comfortable")
-                        options: [{ v: "comfortable", t: "Roomy" }, { v: "compact", t: "Compact" }]
+                        options: [{ v: "comfortable", t: i18n.tr("Roomy") }, { v: "compact", t: i18n.tr("Compact") }]
                         onPicked: v => root.setSetting("density", v)
                     }
                 }
-                Note { text: "Colors and fonts follow DMS and your wallpaper. Glass follows DMS too: popup transparency and Background blur, in DMS Settings → Theme → Surfaces." }
+                Note { text: i18n.tr("Colors and fonts follow DMS and your wallpaper. Glass follows DMS too: popup transparency and Background blur, in DMS Settings → Theme → Surfaces.") }
             }
 
             Section {
-                title: "Remembered sites"
+                title: i18n.tr("Remembered sites")
                 icon: "bookmark"
-                Note { visible: root.remembered.length === 0; text: "None yet. When a link asks, press R to always open that site in the profile you pick." }
+                Note { visible: root.remembered.length === 0; text: i18n.tr("None yet. When a link asks, press R to always open that site in the profile you pick.") }
                 Repeater {
                     model: root.remembered
                     RowLayout {
@@ -938,12 +968,13 @@ ShellRoot {
                         }
                         Text {
                             Layout.fillWidth: true
-                            text: "→ " + root.browserName(modelData.browser) + " · " + root.profileName(modelData.browser, modelData.profile)
+                            text: (i18n.rtl ? "← " : "→ ") + root.browserName(modelData.browser) + " · " + root.profileName(modelData.browser, modelData.profile)
+                            horizontalAlignment: Text.AlignLeft
                             elide: Text.ElideRight
                             font.family: root.font; font.pixelSize: 14
                             color: root.dim
                         }
-                        Chip { text: "Forget"; icon: "close"; on: false; onPicked: root.forget(modelData.host) }
+                        Chip { text: i18n.tr("Forget"); icon: "close"; on: false; onPicked: root.forget(modelData.host) }
                     }
                 }
             }
@@ -951,7 +982,7 @@ ShellRoot {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 4
-                text: "Changes save as you go · Esc goes back"
+                text: i18n.tr("Changes save as you go · Esc goes back")
                 font.family: root.font; font.pixelSize: 13
                 color: root.dim
             }
@@ -1018,7 +1049,7 @@ ShellRoot {
         Rectangle {
             width: tg.on ? 20 : 16; height: width; radius: width / 2
             anchors.verticalCenter: parent.verticalCenter
-            x: tg.on ? parent.width - width - 4 : 6
+            x: tg.on !== i18n.rtl ? parent.width - width - (tg.on ? 4 : 6) : (tg.on ? 4 : 6)
             color: tg.on ? root.inkOnPrimary : root.dim
             Behavior on x { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
             Behavior on width { NumberAnimation { duration: 180 } }

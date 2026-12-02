@@ -8,9 +8,16 @@ PluginSettings {
     id: root
     pluginId: "oniEmoji"
 
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
+
+    function t(s) {
+        return I18n.trFor("oniEmoji", s);
+    }
+
     StyledText {
         width: parent.width
-        text: "Press Super+. and type a name or a word like \"lol\", \"+1\" or \"jp\". Shift+Enter pastes. Right-click an emoji for other skin tones."
+        text: root.t("Press Super+. and type a name or a word like \"lol\", \"+1\" or \"jp\". Shift+Enter pastes. Right-click an emoji for other skin tones.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap
@@ -18,50 +25,50 @@ PluginSettings {
 
     SelectionSetting {
         settingKey: "enterAction"
-        label: "Enter"
+        label: root.t("Enter")
         options: [
-            { label: "Type it and copy it", value: "type" },
-            { label: "Copy only", value: "copy" }
+            { label: root.t("Type it and copy it"), value: "type" },
+            { label: root.t("Copy only"), value: "copy" }
         ]
         defaultValue: "type"
     }
 
     SelectionSetting {
         settingKey: "skinTone"
-        label: "Skin tone"
+        label: root.t("Skin tone")
         options: [
-            { label: "👋 Default", value: "0" },
-            { label: "👋🏻 Light", value: "1" },
-            { label: "👋🏼 Medium light", value: "2" },
-            { label: "👋🏽 Medium", value: "3" },
-            { label: "👋🏾 Medium dark", value: "4" },
-            { label: "👋🏿 Dark", value: "5" }
+            { label: "👋 " + root.t("Default"), value: "0" },
+            { label: "👋🏻 " + root.t("Light"), value: "1" },
+            { label: "👋🏼 " + root.t("Medium light"), value: "2" },
+            { label: "👋🏽 " + root.t("Medium"), value: "3" },
+            { label: "👋🏾 " + root.t("Medium dark"), value: "4" },
+            { label: "👋🏿 " + root.t("Dark"), value: "5" }
         ]
         defaultValue: "0"
     }
 
     ToggleSetting {
         settingKey: "recentFirst"
-        label: "Recent first"
-        description: "Show the emoji you use most at the top."
+        label: root.t("Recent first")
+        description: root.t("Show the emoji you use most at the top.")
         defaultValue: true
     }
 
     StringSetting {
         settingKey: "trigger"
-        label: "Trigger"
-        description: "Type this in the launcher to search emoji. Super+. types \":\" for you."
+        label: root.t("Trigger")
+        description: root.t("Type this in the launcher to search emoji. Super+. types \":\" for you.")
         placeholder: ":"
         defaultValue: ":"
     }
 
     DButton {
-        text: "Forget recent emoji"
+        text: root.t("Forget recent emoji")
         iconName: "history"
         variant: "tonal"
         onClicked: {
             root.clearState();
-            ToastService.showInfo("Recent emoji cleared");
+            ToastService.showInfo(root.t("Recent emoji cleared"));
         }
     }
 }

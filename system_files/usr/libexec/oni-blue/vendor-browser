@@ -1,0 +1,1282 @@
+#!/usr/bin/python3 -I
+"""Install and update browsers from their makers' own signed RPM repositories.
+
+  vendor-browser install ID...   install (or update) these browsers           (root)
+  vendor-browser update [ID...]  update the installed ones (daily timer)      (root)
+  vendor-browser remove ID...    remove them; profiles in home folders stay   (root)
+  vendor-browser setup           first boot: the ones picked in the installer (root)
+  vendor-browser status [ID] [--json]   what's installed, last check, last error
+
+Browsers and their makers' repos, keys and paths: /usr/share/oni-blue/vendor-browsers.json.
+The keys are pinned in /usr/share/oni-blue/browser-keys and change only with an OS
+update. Nothing here trusts the system's RPM keys or anything a download says about
+itself. See docs/MAINTAINING.md -> "Browsers from their makers".
+
+Every download is checked, in this order, before anything on the computer changes:
+  1. repodata/repomd.xml: its signature (.asc) by the pinned key (gpgv, nothing else
+     in the keyring); never older than the last one seen (no replay of an old repo),
+     and never more than 30 days old (no freeze on an old one).
+  2. primary.xml: the SHA-256 repomd.xml lists for it.
+  3. the newest package for this processor: the SHA-256 primary.xml lists for it.
+  4. the RPM's own signature (rpmkeys, a keyring with only the pinned key), and its
+     name, version and processor match what primary.xml said.
+  Never a lower version than the installed one.
+Any failure keeps the installed browser as it is and saves the error in the status file.
+A browser that hasn't been checked for a week is shown in `ujust browsers` and in a
+notification (vendor-browser-user notice).
+
+The RPM is unpacked, never installed: no rpm database entry, none of its scripts (they
+add a yum repo, a cron job and AppArmor rules), no /etc files. Only its /opt tree and
+its menu entries, icons, man pages and app data are used: /usr/share goes to
+/usr/local/share and /usr/bin links to /usr/local/bin (both writable on this system).
+Only the names listed in vendor-browsers.json go there (bin, desktop, icon), and never
+over a file that isn't this browser's. Nothing follows a link while it writes (openat
+with O_NOFOLLOW at every step), and every link in the package must resolve inside its
+own folder. Setuid bits are removed: Chromium then uses its user-namespace sandbox. The new tree
+swaps in place (renameat2 RENAME_EXCHANGE), so the browser keeps its path
+(/opt/google/chrome): web apps store that path. A browser that's running keeps its
+old files; they're deleted on a later run, once nothing uses them.
+"""
+import errno
+import fcntl
+import gzip
+import hashlib
+import json
+import lzma
+import os
+import re
+import select
+import shutil
+import socket
+import stat
+import subprocess
+import sys
+import tarfile
+import tempfile
+import threading
+import time
+import xml.etree.ElementTree as ET
+
+CATALOG = '/usr/share/oni-blue/vendor-browsers.json'
+KEYS = '/usr/share/oni-blue/browser-keys'
+PICKS = '/etc/oni-blue/browsers'                   # the installer's Browser screen
+BROWSERS = '/usr/share/oni-blue/browsers.json'      # what the installer offers
+LIB = '/var/lib/oni-blue/vendor-browsers'
+INSTALLED = LIB + '/installed'                      # <id>.json per installed browser
+STATUS = LIB + '/status.json'                       # last check, last error (readable by all)
+OFFERED = LIB + '/offered'                          # ids first boot already installed once
+SETUP_DONE = LIB + '/setup-done'
+CACHE = '/var/cache/oni-blue/vendor-browsers'       # downloads, deleted after each run…
+KEEP = CACHE + '/rpms'                              # …but packages: kept (or resumed) for the next try
+WORK = '/var/opt/.oni-vendor-browsers'              # staging and old trees: same filesystem as /opt
+LOCAL = '/var/usrlocal'                             # /usr/local
+FREE_MARGIN = 1 << 30                               # keep 1 GB free on top of what's needed
+MAX_AGE = 30 * 86400                                # a repository index older than this is refused
+STALE = 7 * 86400                                   # no good check for this long: tell the person
+
+# Same rules as oni-vendor-browsers.service, for runs that don't come from systemd
+# (ujust): the work happens in a sandbox that can write only these folders. /var/opt is
+# writable as a whole: the swap is a rename inside one filesystem view, and Vivaldi's
+# folder (/opt/vivaldi) is directly in it (a rename across two bind mounts fails).
+# Root keeps only two capabilities: reading /proc of every process (is an old tree
+# still in use?). Files it writes are its own, so it needs nothing else.
+SANDBOX = [
+    'ProtectSystem=strict', 'ProtectHome=yes', 'PrivateTmp=yes', 'NoNewPrivileges=yes',
+    'ReadWritePaths=/var/opt /var/usrlocal/bin /var/usrlocal/share',
+    'StateDirectory=oni-blue/vendor-browsers', 'CacheDirectory=oni-blue/vendor-browsers',
+    'CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_SYS_PTRACE',
+    'SystemCallFilter=@system-service', 'SystemCallErrorNumber=EPERM', 'RuntimeMaxSec=4h',
+    'RestrictSUIDSGID=yes', 'PrivateDevices=yes', 'ProtectKernelTunables=yes',
+    'ProtectKernelModules=yes', 'ProtectKernelLogs=yes', 'ProtectControlGroups=yes',
+    'ProtectClock=yes', 'ProtectHostname=yes', 'RestrictRealtime=yes',
+    'RestrictNamespaces=yes', 'LockPersonality=yes', 'SystemCallArchitectures=native',
+    'RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK',
+]
+SANDBOX_ENV = 'ONI_VENDOR_BROWSER_SANDBOX'
+
+LIMITS = {'repomd': 2 << 20, 'asc': 64 << 10, 'primary': 64 << 20, 'rpm': 1 << 30}
+RPM_NS = '{http://linux.duke.edu/metadata/common}'
+REPO_NS = '{http://linux.duke.edu/metadata/repo}'
+VER_RE = re.compile(r'^[0-9A-Za-z._+~^]{1,64}$')
+HREF_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._+/-]*\.rpm$')
+# What the RPM may give us besides its /opt tree (all go to /usr/local/share)
+SHARE_KEEP = ('applications/', 'icons/', 'appdata/', 'metainfo/', 'man/')
+
+
+class Fail(Exception):
+    pass
+
+
+def say(msg):
+    print(msg, flush=True)
+
+
+def now():
+    return time.strftime('%Y-%m-%dT%H:%M:%S%z')
+
+
+# --- Versions (rpmvercmp, as rpm compares them) ------------------------------
+def vercmp(a, b):
+    if a == b:
+        return 0
+    i = j = 0
+    la, lb = len(a), len(b)
+    while i < la or j < lb:
+        while i < la and not a[i].isalnum() and a[i] not in '~^':
+            i += 1
+        while j < lb and not b[j].isalnum() and b[j] not in '~^':
+            j += 1
+        if (i < la and a[i] == '~') or (j < lb and b[j] == '~'):
+            if not (i < la and a[i] == '~'):
+                return 1
+            if not (j < lb and b[j] == '~'):
+                return -1
+            i += 1
+            j += 1
+            continue
+        if (i < la and a[i] == '^') or (j < lb and b[j] == '^'):
+            if i >= la:
+                return -1
+            if j >= lb:
+                return 1
+            if a[i] != '^':
+                return 1
+            if b[j] != '^':
+                return -1
+            i += 1
+            j += 1
+            continue
+        if not (i < la and j < lb):
+            break
+        num = a[i].isdigit()
+        k, m = i, j
+        if num:
+            while k < la and a[k].isdigit():
+                k += 1
+            while m < lb and b[m].isdigit():
+                m += 1
+        else:
+            while k < la and a[k].isalpha():
+                k += 1
+            while m < lb and b[m].isalpha():
+                m += 1
+        s1, s2 = a[i:k], b[j:m]
+        if not s2:
+            return 1 if num else -1
+        if num:
+            s1, s2 = s1.lstrip('0'), s2.lstrip('0')
+            if len(s1) != len(s2):
+                return 1 if len(s1) > len(s2) else -1
+        if s1 != s2:
+            return 1 if s1 > s2 else -1
+        i, j = k, m
+    if i >= la and j >= lb:
+        return 0
+    return -1 if i >= la else 1
+
+
+def evr_cmp(x, y):
+    """Compare (epoch, version, release) tuples."""
+    if int(x[0]) != int(y[0]):
+        return 1 if int(x[0]) > int(y[0]) else -1
+    return vercmp(x[1], y[1]) or vercmp(x[2], y[2])
+
+
+def evr_str(e):
+    return ('%s:' % e[0] if str(e[0]) not in ('', '0') else '') + '%s-%s' % (e[1], e[2])
+
+
+# --- Files and state ---------------------------------------------------------
+def read_json(path, default):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path, data, mode=0o644):
+    tmp = path + '.new'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=2, sort_keys=True)
+        f.write('\n')
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+
+
+def catalog():
+    data = read_json(CATALOG, None)
+    if not isinstance(data, dict) or not isinstance(data.get('browsers'), dict):
+        raise Fail('The browser list %s is missing or broken.' % CATALOG)
+    return data['browsers']
+
+
+def entry_for(cat, bid):
+    if bid not in cat:
+        raise Fail('Unknown browser "%s". Known: %s' % (bid, ', '.join(sorted(cat))))
+    e = cat[bid]
+    arch = os.uname().machine
+    repo = (e.get('repos') or {}).get(arch)
+    if not repo:
+        raise Fail('%s has no version for this processor (%s).' % (e['name'], arch))
+    if not repo.startswith('https://') or not re.match(r'^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9._~/-]*)?$', repo):
+        raise Fail('The repository address for %s is not a plain HTTPS address.' % e['name'])
+    d = e['dir']
+    if not re.match(r'^/opt/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$', d) or '/..' in d or '/.' in d:
+        raise Fail('The install folder for %s must be a plain folder in /opt.' % e['name'])
+    return e, arch, repo.rstrip('/')
+
+
+def installed(bid):
+    return read_json(os.path.join(INSTALLED, bid + '.json'), None)
+
+
+def real_dir(e):
+    """/opt/x/y -> /var/opt/x/y (the folder behind the /opt link)."""
+    return '/var/opt/' + e['dir'][len('/opt/'):]
+
+
+def lock():
+    os.makedirs(LIB, exist_ok=True)
+    f = open(os.path.join(LIB, '.lock'), 'w')
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        say('Another browser install or update is running. Waiting for it to finish…')
+        fcntl.flock(f, fcntl.LOCK_EX)
+    return f
+
+
+def set_status(bid, **kw):
+    st = read_json(STATUS, {})
+    if not isinstance(st, dict):
+        st = {}
+    s = st.get(bid) if isinstance(st.get(bid), dict) else {}
+    s.update(kw)
+    st[bid] = s
+    write_json(STATUS, st)
+    return s
+
+
+def status_of(bid):
+    st = read_json(STATUS, {})
+    return st.get(bid, {}) if isinstance(st, dict) and isinstance(st.get(bid), dict) else {}
+
+
+# --- Downloads ---------------------------------------------------------------
+def fetch(url, dest, limit, progress=False, resume=False, max_time=300):
+    """Download url to dest. Never longer than max_time seconds, never slower than
+    10 KB/s for a minute (no slow drip that never ends). resume: carry on from a
+    half-done dest."""
+    if not url.startswith('https://'):
+        raise Fail('Refusing a download that is not HTTPS: %s' % url)
+    cmd = ['curl', '-q', '-#' if progress and sys.stdout.isatty() else '-sS',
+           '--proto', '=https', '--proto-redir', '=https', '--tlsv1.2',
+           '-fL', '--retry', '3', '--retry-delay', '5', '--retry-max-time', str(max_time),
+           '--connect-timeout', '30', '--max-time', str(max_time),
+           '--speed-limit', '10240', '--speed-time', '60', '--max-filesize', str(limit)]
+    r = subprocess.run(cmd + (['-C', '-'] if resume else []) + ['-o', dest, url])
+    if resume and r.returncode in (22, 33, 36):      # can't resume here: start again once
+        try:
+            os.unlink(dest)
+        except FileNotFoundError:
+            pass
+        r = subprocess.run(cmd + ['-o', dest, url])
+    if r.returncode != 0:
+        raise Fail('Could not download %s (curl exit %d).' % (url, r.returncode))
+    if os.path.getsize(dest) > limit:
+        raise Fail('The download %s is bigger than allowed.' % url)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# --- Keys and signatures -----------------------------------------------------
+def pinned_key(e, tmp):
+    """The pinned key, dearmored, after checking it holds exactly the catalog's keys."""
+    src = os.path.join(KEYS, e['key'])
+    if os.path.dirname(os.path.realpath(src)) != os.path.realpath(KEYS):
+        raise Fail('The key file for %s must be in %s.' % (e['name'], KEYS))
+    want = {f.upper() for f in e['fingerprints']}
+    env = dict(os.environ, GNUPGHOME=tmp, LC_ALL='C')
+    out = subprocess.run(['gpg', '--batch', '--with-colons', '--show-keys', src],
+                         capture_output=True, text=True, env=env)
+    if out.returncode != 0:
+        raise Fail('The pinned key for %s cannot be read.' % e['name'])
+    prim, every, take = set(), set(), False
+    for line in out.stdout.splitlines():
+        f = line.split(':')
+        if f[0] == 'pub':
+            take = True
+        elif f[0] == 'fpr':
+            every.add(f[9].upper())
+            if take:
+                prim.add(f[9].upper())
+            take = False
+        elif f[0] == 'sub':
+            take = False
+    if not prim or prim != want:
+        raise Fail('The pinned key for %s does not match its fingerprints in the list.' % e['name'])
+    kr = os.path.join(tmp, 'pinned.gpg')
+    with open(src, 'rb') as i, open(kr, 'wb') as o:
+        r = subprocess.run(['gpg', '--batch', '--dearmor'], stdin=i, stdout=o, env=env)
+    if r.returncode != 0:
+        raise Fail('The pinned key for %s cannot be read.' % e['name'])
+    return src, kr, want, every
+
+
+def check_repomd(sig, data, kr, want, tmp, name):
+    env = dict(os.environ, GNUPGHOME=tmp, LC_ALL='C')
+    r = subprocess.run(['gpgv', '--status-fd', '1', '--keyring', kr, sig, data],
+                       capture_output=True, text=True, env=env)
+    good = False
+    for line in r.stdout.splitlines():
+        f = line.split()
+        if len(f) < 2 or f[0] != '[GNUPG:]':
+            continue
+        if f[1] in ('BADSIG', 'ERRSIG', 'EXPSIG', 'EXPKEYSIG', 'REVKEYSIG', 'NO_PUBKEY'):
+            raise Fail('%s: the repository index signature is not valid (%s).' % (name, f[1]))
+        # VALIDSIG <sig-fpr> <date> <ts> <expire> <ver> <rsvd> <pk-algo> <hash> <class> <primary-fpr>
+        if f[1] == 'VALIDSIG' and len(f) >= 12 and f[11].upper() in want:
+            good = True
+    if r.returncode != 0 or not good:
+        raise Fail('%s: the repository index is not signed by the pinned key.' % name)
+
+
+def check_rpm(pkg, key_asc, every, tmp, expect, name):
+    db = os.path.join(tmp, 'rpmdb')
+    os.makedirs(db, exist_ok=True)
+    base = ['rpmkeys', '--dbpath', db, '--define', '_keyring rpmdb',
+            '--define', '_keyringpath %s/pubkeys/' % db]
+    env = dict(os.environ, LC_ALL='C', HOME=tmp)
+    r = subprocess.run(base + ['--import', key_asc], capture_output=True, text=True, env=env)
+    if r.returncode != 0:
+        raise Fail('%s: cannot load the pinned key for the package check: %s' % (name, r.stderr.strip()))
+    r = subprocess.run(base + ['--checksig', '-v', pkg], capture_output=True, text=True, env=env)
+    out = r.stdout + r.stderr
+    # "Header OpenPGP V4 RSA/SHA256 signature, key fingerprint: <fpr>: OK"
+    sigs = re.findall(r'signature, key (?:fingerprint|ID):? ([0-9a-fA-F]+): (\S+)', out)
+    if (r.returncode != 0 or not sigs or re.search(r'\bNOKEY\b|NOT OK|\bBAD\b|NOTTRUSTED|UNTRUSTED', out)
+            or not all(st == 'OK' and f.upper() in every for f, st in sigs)
+            or not re.search(r'Payload SHA[0-9-]+ digest: OK', out)):
+        raise Fail('%s: the package is not signed by the pinned key.' % name)
+    q = subprocess.run(['rpm', '--dbpath', db, '-qp', '--nosignature', '--qf',
+                        '%{NAME}|%{EPOCHNUM}|%{VERSION}|%{RELEASE}|%{ARCH}', pkg],
+                       capture_output=True, text=True, env=env)
+    got = q.stdout.strip().split('|')
+    if q.returncode != 0 or got != [expect['name'], str(int(expect['epoch'])), expect['ver'], expect['rel'], expect['arch']]:
+        raise Fail('%s: the package is not the one the repository index lists.' % name)
+    return sigs[0][0].upper()
+
+
+# --- Repository metadata ------------------------------------------------------
+def repomd_info(path, name):
+    root = ET.parse(path).getroot()
+    rev = root.findtext(REPO_NS + 'revision')
+    stamps = [int(t.text) for t in root.iter(REPO_NS + 'timestamp') if t.text and t.text.isdigit()]
+    revision = int(rev) if rev and rev.strip().isdigit() else max(stamps or [0])
+    stamp = max(stamps or [0])
+    for d in root.findall(REPO_NS + 'data'):
+        if d.get('type') != 'primary':
+            continue
+        loc = d.find(REPO_NS + 'location')
+        cs = d.find(REPO_NS + 'checksum')
+        href = loc.get('href') if loc is not None else ''
+        if loc is None or loc.get('{http://www.w3.org/XML/1998/namespace}base') or loc.get('base'):
+            raise Fail('%s: the repository index points elsewhere.' % name)
+        if not re.match(r'^repodata/[A-Za-z0-9._-]+\.xml(\.gz|\.xz|\.zst)?$', href):
+            raise Fail('%s: unexpected primary.xml address %r.' % (name, href))
+        if cs is None or cs.get('type') != 'sha256' or not re.match(r'^[0-9a-f]{64}$', cs.text or ''):
+            raise Fail('%s: the repository index has no SHA-256 for primary.xml.' % name)
+        return revision, stamp, href, cs.text
+    raise Fail('%s: the repository index lists no primary.xml.' % name)
+
+
+def open_primary(path, href):
+    if href.endswith('.gz'):
+        return gzip.open(path, 'rb')
+    if href.endswith('.xz'):
+        return lzma.open(path, 'rb')
+    if href.endswith('.zst'):
+        p = subprocess.Popen(['zstd', '-dc', path], stdout=subprocess.PIPE)
+        return p.stdout
+    return open(path, 'rb')
+
+
+def newest(path, href, package, arch, name):
+    best = None
+    with open_primary(path, href) as f:
+        for _, el in ET.iterparse(f):
+            if el.tag != RPM_NS + 'package':
+                continue
+            if el.findtext(RPM_NS + 'name') == package and el.findtext(RPM_NS + 'arch') == arch:
+                v = el.find(RPM_NS + 'version')
+                loc = el.find(RPM_NS + 'location')
+                cs = el.find(RPM_NS + 'checksum')
+                size = el.find(RPM_NS + 'size')
+                p = {'name': package, 'arch': arch, 'epoch': v.get('epoch') or '0',
+                     'ver': v.get('ver'), 'rel': v.get('rel'),
+                     'href': loc.get('href') if loc is not None else '',
+                     'base': loc.get('{http://www.w3.org/XML/1998/namespace}base') or loc.get('base') if loc is not None else None,
+                     'sha': cs.text if cs is not None and cs.get('type') == 'sha256' else '',
+                     'size': int(size.get('package') or 0) if size is not None else 0}
+                if (p['base'] or not HREF_RE.match(p['href'] or '') or '..' in p['href']
+                        or not re.match(r'^[0-9a-f]{64}$', p['sha'] or '')
+                        or not p['epoch'].isdigit()
+                        or not VER_RE.match(p['ver'] or '') or not VER_RE.match(p['rel'] or '')):
+                    raise Fail('%s: the repository lists %s with a bad address, version or checksum.' % (name, package))
+                if best is None or evr_cmp((p['epoch'], p['ver'], p['rel']), (best['epoch'], best['ver'], best['rel'])) > 0:
+                    best = p
+            el.clear()
+    if best is None:
+        raise Fail('%s: the repository has no %s for %s.' % (name, package, arch))
+    return best
+
+
+# --- Unpacking ---------------------------------------------------------------
+# Nothing here follows a link while it writes: every folder on the way is opened from
+# the one before with O_NOFOLLOW (openat), files are made with O_EXCL|O_NOFOLLOW, and
+# every link the package brings must resolve inside its own folder: checked by name as
+# it comes, and again on the finished tree, so a chain of links can't point out either.
+DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+FILE_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
+
+
+def open_dir(base, parts, what, create=True):
+    """An fd for base/parts/..., never through a link. Makes missing folders (0755)."""
+    fd = os.open(base, DIR_FLAGS)
+    try:
+        for p in parts:
+            try:
+                nfd = os.open(p, DIR_FLAGS, dir_fd=fd)
+            except FileNotFoundError:
+                if not create:
+                    raise
+                os.mkdir(p, 0o755, dir_fd=fd)
+                nfd = os.open(p, DIR_FLAGS, dir_fd=fd)
+            os.close(fd)
+            fd = nfd
+    except OSError as ex:
+        os.close(fd)
+        if ex.errno in (errno.ELOOP, errno.ENOTDIR):
+            raise Fail('%s goes through a link or a file; refusing it.' % what)
+        raise
+    return fd
+
+
+def make_dir(base, rel):
+    fd = open_dir(base, rel.split('/'), '/' + rel)
+    try:
+        os.fchmod(fd, 0o755)
+    finally:
+        os.close(fd)
+
+
+def make_file(base, rel, src, mode):
+    parts = rel.split('/')
+    d = open_dir(base, parts[:-1], '/' + rel)
+    try:
+        try:
+            fd = os.open(parts[-1], FILE_FLAGS, 0o600, dir_fd=d)
+        except FileExistsError:
+            raise Fail('The package has /%s twice, or over a link; refusing it.' % rel)
+        with os.fdopen(fd, 'wb') as o:
+            shutil.copyfileobj(src, o, 1 << 20)
+            os.fchmod(o.fileno(), mode)
+    finally:
+        os.close(d)
+
+
+def make_link(base, rel, target):
+    parts = rel.split('/')
+    d = open_dir(base, parts[:-1], '/' + rel)
+    try:
+        os.symlink(target, parts[-1], dir_fd=d)
+    except FileExistsError:
+        raise Fail('The package has /%s twice; refusing it.' % rel)
+    finally:
+        os.close(d)
+
+
+def make_hardlink(src_base, src_rel, base, rel):
+    sp, dp = src_rel.split('/'), rel.split('/')
+    try:
+        s = open_dir(src_base, sp[:-1], '/' + src_rel, create=False)
+    except FileNotFoundError:
+        raise Fail('The package hard-links /%s to a file it does not have.' % rel)
+    try:
+        try:
+            st = os.stat(sp[-1], dir_fd=s, follow_symlinks=False)
+        except FileNotFoundError:
+            raise Fail('The package hard-links /%s to a file it does not have.' % rel)
+        if not stat.S_ISREG(st.st_mode):
+            raise Fail('The package hard-links /%s to something that is not a file.' % rel)
+        d = open_dir(base, dp[:-1], '/' + rel)
+        try:
+            os.link(sp[-1], dp[-1], src_dir_fd=s, dst_dir_fd=d, follow_symlinks=False)
+        except FileExistsError:
+            raise Fail('The package has /%s twice; refusing it.' % rel)
+        finally:
+            os.close(d)
+    finally:
+        os.close(s)
+
+
+def check_links(top, what):
+    """Every link under top must resolve, all the way through other links, inside top."""
+    base = os.path.realpath(top)
+    for dp, dirs, files in os.walk(top):             # never walks into a link
+        for f in dirs + files:
+            p = os.path.join(dp, f)
+            if os.path.islink(p):
+                r = os.path.realpath(p)
+                if not (r == base or r.startswith(base + '/')):
+                    raise Fail('The package links %s outside its own folder.' % (what + p[len(top):]))
+
+
+def unpack(pkg, stage, e):
+    """Unpack the RPM's /opt tree into stage/root and the kept /usr/share files into
+    stage/share. Returns ({command: link target}, [skipped paths])."""
+    with open(pkg, 'rb') as src:
+        p = subprocess.Popen(['rpm2archive', '-n', '-'], stdin=src, stdout=subprocess.PIPE)
+    try:
+        out = extract(p.stdout, stage, e)
+    finally:
+        p.stdout.close()
+        rc = p.wait()
+    if rc != 0:
+        raise Fail('The package could not be unpacked.')
+    return out
+
+
+def extract(stream, stage, e):
+    """The tar stream of an RPM's files (rpm2archive) into stage; see unpack."""
+    top = e['dir'].lstrip('/') + '/'                       # opt/google/chrome/
+    root, share = os.path.join(stage, 'root'), os.path.join(stage, 'share')
+    os.mkdir(root, 0o755)
+    os.mkdir(share, 0o755)
+    bins = set(e.get('bin') or [])
+    links, skipped, n = {}, [], 0
+    with tarfile.open(fileobj=stream, mode='r|') as tar:
+        for m in tar:
+            name = m.name
+            while name.startswith('./'):
+                name = name[2:]
+            name = name.lstrip('/')
+            parts = name.split('/')
+            if not name or any(x in ('', '.', '..') for x in parts):
+                raise Fail('The package has a bad file name: %r' % m.name)
+            if name + '/' == top or name.startswith(top):
+                base, rel, inside = root, name, e['dir']
+            elif name.startswith('usr/share/') and name[len('usr/share/'):].startswith(SHARE_KEEP):
+                rel = name[len('usr/share/'):]
+                base, inside = share, '/usr/share/' + rel.split('/')[0]
+            elif name.startswith('usr/bin/') and len(parts) == 3 and m.issym():
+                if parts[2] not in bins:                 # only the names in vendor-browsers.json
+                    skipped.append('/' + name)
+                    continue
+                t = m.linkname
+                if not (t == e['dir'] or t.startswith(e['dir'] + '/')) or '..' in t.split('/'):
+                    raise Fail('The package links %s outside its own folder (%s).' % (name, t))
+                links[parts[2]] = t
+                continue
+            else:
+                if not m.isdir():
+                    skipped.append('/' + name)
+                continue
+            if m.isdir():
+                make_dir(base, rel)
+            elif m.isfile():
+                if m.mode & 0o6000:
+                    say('  %s: setuid/setgid removed' % ('/' + name))
+                # No setuid, setgid or sticky bits, and nothing writable but by root
+                make_file(base, rel, tar.extractfile(m), 0o755 if m.mode & 0o111 else 0o644)
+                n += 1
+            elif m.issym():
+                t = m.linkname
+                if t.startswith('/'):
+                    if base is share:                # /usr/share: only a link next to its file
+                        skipped.append('/' + name)
+                        continue
+                    if not (t == inside or t.startswith(inside + '/')):
+                        raise Fail('The package links %s outside its own folder (%s).' % (name, t))
+                    t = os.path.relpath(t, os.path.dirname('/' + name))
+                resolved = os.path.normpath(os.path.join(os.path.dirname('/' + name), t))
+                if not (resolved == inside or resolved.startswith(inside + '/')):
+                    raise Fail('The package links %s outside its own folder (%s).' % (name, m.linkname))
+                make_link(base, rel, t)
+            elif m.islnk():
+                tgt = m.linkname
+                while tgt.startswith('./'):
+                    tgt = tgt[2:]
+                tgt = tgt.lstrip('/')
+                if not tgt.startswith(top) or any(x in ('', '.', '..') for x in tgt.split('/')):
+                    raise Fail('The package hard-links %s outside its own folder.' % name)
+                make_hardlink(root, tgt, base, rel)
+            else:
+                raise Fail('The package has a special file %s; refusing it.' % name)
+    tree = os.path.join(root, top.rstrip('/'))
+    try:
+        real = stat.S_ISDIR(os.lstat(tree).st_mode)
+    except FileNotFoundError:
+        real = False
+    if n == 0 or not real:
+        raise Fail('The package has no files in %s.' % e['dir'])
+    check_links(tree, e['dir'])
+    for sub in os.listdir(share):
+        p = os.path.join(share, sub)
+        if not stat.S_ISDIR(os.lstat(p).st_mode):
+            raise Fail('The package has /usr/share/%s as a link; refusing it.' % sub)
+        check_links(p, '/usr/share/' + sub)
+    return links, skipped
+
+
+def share_ok(e, rel):
+    """Only this browser's own files, by the names in vendor-browsers.json."""
+    names = set(e.get('bin') or [])
+    desk = set(e.get('desktop') or []) | set(e.get('desktopAlso') or [])
+    stems = names | {d[:-len('.desktop')] for d in desk if d.endswith('.desktop')}
+    m = re.match(r'^applications/([^/]+)$', rel)
+    if m:
+        return m.group(1) in desk
+    m = re.match(r'^icons/hicolor/(?:[0-9]+x[0-9]+|scalable|symbolic)/apps/([^/]+)\.(?:png|svg)$', rel)
+    if m:
+        return bool(e.get('icon')) and m.group(1) in (e['icon'], e['icon'] + '-symbolic')
+    m = re.match(r'^(?:appdata|metainfo)/([^/]+)\.(?:appdata|metainfo)\.xml$', rel)
+    if m:
+        return m.group(1) in stems
+    m = re.match(r'^man/man1/([^/]+)\.1(?:\.gz)?$', rel)
+    if m:
+        return m.group(1) in names
+    return False
+
+
+def read_plain(path):
+    """A regular file's bytes, never through a link."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    with os.fdopen(fd, 'rb') as fh:
+        if not stat.S_ISREG(os.fstat(fh.fileno()).st_mode):
+            raise Fail('%s is not a plain file.' % path)
+        return fh.read()
+
+
+def local_files(e, stage, links):
+    """What goes into /usr/local: ({path under /var/usrlocal: (kind, data)}, [skipped])."""
+    out, skipped = {}, []
+    share = os.path.join(stage, 'share')
+    for dp, dirs, files in os.walk(share):
+        for f in sorted(dirs + files):
+            src = os.path.join(dp, f)
+            rel = os.path.relpath(src, share)
+            mode = os.lstat(src).st_mode
+            if stat.S_ISDIR(mode):
+                continue
+            if not share_ok(e, rel):
+                skipped.append('/usr/share/' + rel)
+            elif stat.S_ISLNK(mode):
+                out['share/' + rel] = ('link', os.readlink(src))
+            elif stat.S_ISREG(mode):
+                out['share/' + rel] = ('bytes', read_plain(src))
+    # A link in /usr/share only to a file that is kept too (man pages)
+    for rel in [k for k, v in out.items() if v[0] == 'link']:
+        to = os.path.normpath(os.path.join(os.path.dirname(rel), out[rel][1]))
+        if to not in out or out[to][0] == 'link':
+            skipped.append('/usr/' + rel)
+            del out[rel]
+    # Menu entries start the browser from /usr/local/bin (the RPM's /usr/bin)
+    for rel in [k for k in out if k.startswith('share/applications/') and k.endswith('.desktop')]:
+        if out[rel][0] != 'bytes':
+            continue
+        text = out[rel][1].decode('utf-8', errors='replace')
+        text = re.sub(r'^((?:Try)?Exec=)/usr/bin/', r'\1/usr/local/bin/', text, flags=re.M)
+        out[rel] = ('text', text)
+    # Icons: the makers' scripts install product_logo_<size>.png from the /opt tree
+    tree = os.path.join(stage, 'root', e['dir'].lstrip('/'))
+    for f in sorted(os.listdir(tree)):
+        m = re.match(r'^product_logo_(\d+)\.png$', f)
+        if m and e.get('icon') and stat.S_ISREG(os.lstat(os.path.join(tree, f)).st_mode):
+            s = m.group(1)
+            out['share/icons/hicolor/%sx%s/apps/%s.png' % (s, s, e['icon'])] = ('bytes', read_plain(os.path.join(tree, f)))
+    bins = set(e.get('bin') or [])
+    for cmd, target in links.items():
+        if cmd in bins:
+            out['bin/' + cmd] = ('link', target)
+    for alias, cmd in (e.get('commands') or {}).items():
+        if cmd in links and alias in bins:
+            out['bin/' + alias] = ('link', links[cmd])
+    return out, skipped
+
+
+def put_local(files):
+    """Write into /usr/local, never through a link: tmp file (O_EXCL), then rename."""
+    for rel, (kind, data) in sorted(files.items()):
+        parts = rel.split('/')
+        d = open_dir(LOCAL, parts[:-1], '/usr/local/' + rel)
+        try:
+            tmp = parts[-1] + '.oni-new'
+            try:
+                os.unlink(tmp, dir_fd=d)
+            except FileNotFoundError:
+                pass
+            if kind == 'link':
+                os.symlink(data, tmp, dir_fd=d)
+            else:
+                fd = os.open(tmp, FILE_FLAGS, 0o644, dir_fd=d)
+                with os.fdopen(fd, 'wb') as f:
+                    f.write(data.encode('utf-8') if kind == 'text' else data)
+                    os.fchmod(f.fileno(), 0o644)
+            os.replace(tmp, parts[-1], src_dir_fd=d, dst_dir_fd=d)
+        finally:
+            os.close(d)
+
+
+def not_ours(bid, files):
+    """Files in /usr/local this install would replace that aren't from this browser."""
+    owned = set((installed(bid) or {}).get('files') or [])
+    owned |= set(read_json(os.path.join(LIB, 'pending-%s.json' % bid), {}).get('files') or [])
+    return sorted(r for r in files if r not in owned and os.path.lexists(os.path.join(LOCAL, r)))
+
+
+def drop_local(paths):
+    for rel in paths:
+        parts = rel.split('/')
+        try:
+            d = open_dir(LOCAL, parts[:-1], '/usr/local/' + rel, create=False)
+        except (OSError, Fail):
+            continue
+        try:
+            os.unlink(parts[-1], dir_fd=d)
+        except FileNotFoundError:
+            pass
+        finally:
+            os.close(d)
+        d = os.path.dirname(os.path.join(LOCAL, rel))
+        while d.startswith(LOCAL + '/share/') or d.startswith(LOCAL + '/bin/'):
+            try:
+                os.rmdir(d)
+            except OSError:
+                break
+            d = os.path.dirname(d)
+
+
+def refresh_caches():
+    apps = os.path.join(LOCAL, 'share/applications')
+    if os.path.isdir(apps):
+        subprocess.run(['update-desktop-database', apps], stderr=subprocess.DEVNULL)
+    icons = os.path.join(LOCAL, 'share/icons/hicolor')
+    if os.path.isdir(icons):
+        subprocess.run(['gtk-update-icon-cache', '-f', '-t', '-q', icons], stderr=subprocess.DEVNULL)
+
+
+def selinux_on():
+    return subprocess.run(['selinuxenabled']).returncode == 0 if shutil.which('selinuxenabled') else False
+
+
+def label_stage(stage, e):
+    """Label the new tree for its final path before it goes live (setfiles -r)."""
+    if not selinux_on():
+        return
+    cfg = {}
+    try:
+        with open('/etc/selinux/config') as f:
+            for line in f:
+                if '=' in line and not line.startswith('#'):
+                    k, v = line.strip().split('=', 1)
+                    cfg[k] = v
+    except OSError:
+        pass
+    fc = '/etc/selinux/%s/contexts/files/file_contexts' % cfg.get('SELINUXTYPE', 'targeted')
+    root = os.path.join(stage, 'root')
+    r = subprocess.run(['setfiles', '-F', '-r', root, fc, os.path.join(root, e['dir'].lstrip('/'))],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        say('  (labels are set after the swap instead: %s)' % r.stderr.strip()[:200])
+
+
+def restorecon(path):
+    if selinux_on():
+        subprocess.run(['restorecon', '-R', '-F', path])
+
+
+# --- Old trees ---------------------------------------------------------------
+def in_use(prefix):
+    """True when a running program has a file in prefix open, mapped or as its folder."""
+    pre = prefix.rstrip('/') + '/'
+
+    def hit(p):
+        return p == prefix or p.startswith(pre)
+    gone = (FileNotFoundError, ProcessLookupError)  # it ended meanwhile, or a kernel thread
+    for pid in os.listdir('/proc'):
+        if not pid.isdigit():
+            continue
+        base = '/proc/' + pid
+        try:
+            with open(base + '/stat') as f:          # a zombie holds no files (and hides its fd)
+                if f.read().rsplit(')', 1)[1].split()[0] in ('Z', 'X'):
+                    continue
+        except gone:
+            continue
+        except OSError:
+            return True
+        try:
+            for l in ('exe', 'cwd', 'root'):
+                try:
+                    if hit(os.readlink(base + '/' + l)):
+                        return True
+                except gone:
+                    pass
+            try:
+                fds = os.listdir(base + '/fd')
+            except gone:
+                fds = []
+            for fd in fds:
+                try:
+                    if hit(os.readlink(base + '/fd/' + fd)):
+                        return True
+                except gone:
+                    pass
+            try:
+                with open(base + '/maps') as f:
+                    for line in f:
+                        i = line.find('/')
+                        if i >= 0 and hit(line[i:].rstrip('\n').replace(' (deleted)', '')):
+                            return True
+            except gone:
+                pass
+        except Exception:                            # can't see what it uses (EACCES…): keep
+            return True
+    return False
+
+
+def prune_old():
+    old = os.path.join(WORK, 'old')
+    if not os.path.isdir(old):
+        return
+    for d in sorted(os.listdir(old)):
+        p = os.path.join(old, d)
+        if in_use(p):
+            say('Keeping the old files of %s: a running browser still uses them.' % d)
+            continue
+        shutil.rmtree(p, ignore_errors=True)
+
+
+def retire(path, label):
+    """Move a live tree out of the way (same filesystem), to delete once unused."""
+    old = os.path.join(WORK, 'old')
+    os.makedirs(old, mode=0o700, exist_ok=True)
+    dest = os.path.join(old, '%s-%d' % (label, time.time_ns()))
+    os.rename(path, dest)
+    return dest
+
+
+def exchange(a, b):
+    """Swap two paths atomically (renameat2 RENAME_EXCHANGE)."""
+    r = subprocess.run(['mv', '--exchange', '-T', '--', a, b], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise Fail('Could not swap in the new version: %s' % r.stderr.strip())
+
+
+# --- Install and update ------------------------------------------------------
+def free_bytes(path):
+    s = os.statvfs(path)
+    return s.f_bavail * s.f_frsize
+
+
+def do_install(cat, bid, quiet_uptodate=False):
+    e, arch, repo = entry_for(cat, bid)
+    name = e['name']
+    have = installed(bid)
+    if have and not os.path.isdir(real_dir(e)):
+        have = None                                  # its folder was deleted: install again
+    st = status_of(bid)
+    os.makedirs(CACHE, mode=0o700, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix=bid + '-', dir=CACHE)
+    stage = None
+    try:
+        key_asc, kr, want, every = pinned_key(e, tmp)
+        # 1. The signed index
+        fetch(repo + '/repodata/repomd.xml', os.path.join(tmp, 'repomd.xml'), LIMITS['repomd'])
+        fetch(repo + '/repodata/repomd.xml.asc', os.path.join(tmp, 'repomd.xml.asc'), LIMITS['asc'])
+        check_repomd(os.path.join(tmp, 'repomd.xml.asc'), os.path.join(tmp, 'repomd.xml'), kr, want, tmp, name)
+        revision, stamp, href, psha = repomd_info(os.path.join(tmp, 'repomd.xml'), name)
+        seen = int(st.get('revision') or 0)
+        if revision < seen or stamp < int(st.get('stamp') or 0):
+            raise Fail('%s: the repository index is older than one seen before (%d < %d). '
+                       'Someone may be replaying an old copy; nothing was changed.' % (name, revision, seen))
+        if time.time() - stamp > MAX_AGE:
+            raise Fail('%s: the repository index is %d days old (the limit is %d). Someone may be '
+                       'holding back updates, or this computer\'s clock is wrong; nothing was changed.'
+                       % (name, (time.time() - stamp) // 86400, MAX_AGE // 86400))
+        # 2. primary.xml
+        pf = os.path.join(tmp, 'primary' + os.path.splitext(href)[1])
+        fetch(repo + '/' + href, pf, LIMITS['primary'])
+        if sha256(pf) != psha:
+            raise Fail('%s: primary.xml does not match the signed index.' % name)
+        pkg = newest(pf, href, e['package'], arch, name)
+        new = (pkg['epoch'], pkg['ver'], pkg['rel'])
+        set_status(bid, revision=revision, stamp=stamp, latest=evr_str(new))
+        if have:
+            cur = (have['epoch'], have['version'], have['release'])
+            c = evr_cmp(new, cur)
+            if c < 0:
+                raise Fail('%s: the repository offers %s, older than the installed %s. '
+                           'Refusing to go back.' % (name, evr_str(new), evr_str(cur)))
+            if c == 0:
+                set_status(bid, lastOk=now(), lastOkTs=int(time.time()), lastError='')
+                if not quiet_uptodate:
+                    say('%s %s is up to date.' % (name, pkg['ver']))
+                return False
+        # 3. The package
+        need = pkg['size'] * 4 + FREE_MARGIN
+        os.makedirs('/var/opt', exist_ok=True)
+        if free_bytes('/var/opt') < need or free_bytes(CACHE) < pkg['size'] + FREE_MARGIN:
+            raise Fail('%s: not enough free disk space (needs about %d MB).' % (name, need >> 20))
+        # Kept between tries, by its checksum: a failed try never downloads it all again
+        os.makedirs(KEEP, mode=0o700, exist_ok=True)
+        rpm = os.path.join(KEEP, '%s-%s.rpm' % (bid, pkg['sha']))
+        for f in os.listdir(KEEP):                   # an older version's download
+            if f.startswith(bid + '-') and not f.startswith(os.path.basename(rpm)):
+                os.unlink(os.path.join(KEEP, f))
+        if os.path.exists(rpm):
+            say('Using the download of %s %s from an earlier try.' % (name, pkg['ver']))
+        else:
+            part = rpm + '.part'
+            have_part = os.path.getsize(part) if os.path.exists(part) else 0
+            say('Downloading %s %s from %s (%d MB)%s…' % (name, pkg['ver'], e['maker'], pkg['size'] >> 20,
+                                                           ', carrying on' if have_part else ''))
+            if not (pkg['size'] and have_part == pkg['size']):
+                fetch(repo + '/' + pkg['href'], part,
+                      min(LIMITS['rpm'], pkg['size'] + (1 << 20)) if pkg['size'] else LIMITS['rpm'],
+                      progress=True, resume=True, max_time=600 + pkg['size'] // 50000)
+            if sha256(part) != pkg['sha']:
+                os.unlink(part)
+                raise Fail('%s: the download does not match the signed index.' % name)
+            os.rename(part, rpm)
+        if sha256(rpm) != pkg['sha']:
+            os.unlink(rpm)
+            raise Fail('%s: the download does not match the signed index.' % name)
+        # 4. The maker's signature on the package
+        try:
+            signer = check_rpm(rpm, key_asc, every, tmp, pkg, name)
+        except Fail:
+            os.unlink(rpm)
+            raise
+        say('Checked: signed by %s (key %s).' % (e['maker'], signer[-16:]))
+        # Unpack next to /opt (same filesystem, so the swap is one rename)
+        os.makedirs(os.path.join(WORK, 'stage'), mode=0o700, exist_ok=True)
+        stage = tempfile.mkdtemp(prefix=bid + '-', dir=os.path.join(WORK, 'stage'))
+        os.chmod(stage, 0o755)
+        links, skipped = unpack(rpm, stage, e)
+        files, more = local_files(e, stage, links)
+        skipped += more
+        if skipped:
+            say('  Not used from the package: %s' % ', '.join(sorted(skipped)[:8]) + (' …' if len(skipped) > 8 else ''))
+        for d in e.get('desktop') or []:
+            if 'share/applications/' + d not in files:
+                raise Fail('%s: the package has no menu entry %s.' % (name, d))
+        theirs = not_ours(bid, files)
+        if theirs:
+            raise Fail('%s: %s is already there and is not from %s; nothing was changed. Move it '
+                       'away and try again.' % (name, ', '.join('/usr/local/' + r for r in theirs[:3]), name))
+        label_stage(stage, e)
+        # Swap in place
+        live = real_dir(e)
+        os.makedirs(os.path.dirname(live), mode=0o755, exist_ok=True)
+        newtree = os.path.join(stage, 'root', e['dir'].lstrip('/'))
+        os.chmod(newtree, 0o755)
+        if os.path.lexists(live):
+            exchange(newtree, live)
+            retire(newtree, '%s-%s' % (bid, have['version'] if have else 'old'))
+        else:
+            os.rename(newtree, live)
+        restorecon(live)
+        # Menu entries, icons, commands
+        old_files = set((installed(bid) or {}).get('files') or [])
+        pending = os.path.join(LIB, 'pending-%s.json' % bid)  # ours, should this stop half-way
+        write_json(pending, {'files': sorted(set(files) | set(read_json(pending, {}).get('files') or []))})
+        put_local(files)
+        drop_local(sorted(old_files - set(files)))
+        if selinux_on() and files:                   # only what we wrote in /usr/local, and the
+            mine = set()                             # folders put_local made (share/man is man_t)
+            for r in files:
+                parts = r.split('/')
+                mine.update(os.path.join(LOCAL, *parts[:i]) for i in range(2, len(parts) + 1))
+            subprocess.run(['restorecon'] + sorted(mine))
+        refresh_caches()
+        os.makedirs(INSTALLED, mode=0o755, exist_ok=True)
+        write_json(os.path.join(INSTALLED, bid + '.json'), {
+            'id': bid, 'name': name, 'epoch': pkg['epoch'], 'version': pkg['ver'],
+            'release': pkg['rel'], 'arch': arch, 'dir': e['dir'], 'files': sorted(files),
+            'installed': now()})
+        os.unlink(pending)
+        os.unlink(rpm)
+        set_status(bid, version=evr_str(new), lastSuccess=now(), lastOk=now(),
+                   lastOkTs=int(time.time()), lastError='')
+        say('%s %s is installed%s.' % (name, pkg['ver'], ' (was %s)' % have['version'] if have else ''))
+        return True
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+        if stage:
+            shutil.rmtree(stage, ignore_errors=True)
+
+
+def run_install(cat, ids, quiet_uptodate=False):
+    rc = 0
+    for bid in ids:
+        set_status(bid, lastCheck=now())
+        try:
+            do_install(cat, bid, quiet_uptodate)
+        except Fail as ex:
+            set_status(bid, lastError=str(ex), lastErrorAt=now())
+            print(str(ex), file=sys.stderr, flush=True)
+            rc = 1
+        except Exception as ex:                      # keep the installed one, say what broke
+            msg = '%s: %s: %s' % (bid, type(ex).__name__, ex)
+            set_status(bid, lastError=msg, lastErrorAt=now())
+            print(msg, file=sys.stderr, flush=True)
+            rc = 1
+    return rc
+
+
+def do_remove(cat, bid):
+    if bid not in cat:
+        raise Fail('Unknown browser "%s".' % bid)
+    e = cat[bid]
+    have = installed(bid)
+    live = real_dir(e)
+    if not have and not os.path.lexists(live):
+        say('%s is not installed.' % e['name'])
+        return
+    if os.path.lexists(live):
+        retire(live, '%s-removed' % bid)
+    pending = os.path.join(LIB, 'pending-%s.json' % bid)   # a run that stopped half-way
+    drop_local(sorted(set((have or {}).get('files') or []) | set(read_json(pending, {}).get('files') or [])))
+    if os.path.exists(pending):
+        os.unlink(pending)
+    if os.path.isdir(KEEP):
+        for f in os.listdir(KEEP):
+            if f.startswith(bid + '-'):
+                os.unlink(os.path.join(KEEP, f))
+    if os.path.dirname(live) != '/var/opt':
+        try:
+            os.rmdir(os.path.dirname(live))          # /opt/google, when nothing else is in it
+        except OSError:
+            pass
+    refresh_caches()
+    try:
+        os.unlink(os.path.join(INSTALLED, bid + '.json'))
+    except FileNotFoundError:
+        pass
+    set_status(bid, version='', removed=now(), lastError='')
+    say('%s is removed. Profiles in home folders stay.' % e['name'])
+
+
+# --- First boot ---------------------------------------------------------------
+def setup(cat):
+    """Install the vendor browsers picked in the installer, once each."""
+    if not os.path.exists(PICKS):
+        return 0
+    with open(PICKS, encoding='utf-8') as f:
+        picks = [l.strip() for l in f if re.match(r'^[a-z0-9_-]+$', l.strip())]
+    vendor = {b['id'] for b in read_json(BROWSERS, []) if isinstance(b, dict) and b.get('how') == 'vendor'}
+    arch = os.uname().machine
+    offered = set()
+    if os.path.exists(OFFERED):
+        with open(OFFERED) as f:
+            offered = {l.strip() for l in f if l.strip()}
+    todo = [b for b in picks if b in vendor and b in cat and b not in offered
+            and arch in (cat[b].get('repos') or {})]
+    if not todo:
+        open(SETUP_DONE, 'a').close()
+        return 0
+    subprocess.run(['/usr/libexec/oni-blue/wait-online', ' and '.join(cat[b]['name'] for b in todo)])
+    rc = 0
+    for bid in todo:
+        if run_install(cat, [bid]) == 0:
+            with open(OFFERED, 'a') as f:
+                f.write(bid + '\n')
+        else:
+            rc = 1
+    if rc == 0:
+        open(SETUP_DONE, 'a').close()
+    return rc
+
+
+# --- Status ------------------------------------------------------------------
+def status(cat, ids, as_json):
+    arch = os.uname().machine
+    out = {}
+    if not ids:                                      # the ones offered here, and any installed
+        offer = {b.get('app') for b in read_json(BROWSERS, []) if isinstance(b, dict) and b.get('how') == 'vendor'}
+        ids = sorted(b for b in cat if b in offer or installed(b))
+    for bid in ids:
+        if bid not in cat:
+            raise Fail('Unknown browser "%s".' % bid)
+        have = installed(bid)
+        st = status_of(bid)
+        ok = int(st.get('lastOkTs') or 0)
+        days = int((time.time() - ok) // 86400) if ok else -1
+        out[bid] = {
+            'name': cat[bid]['name'], 'offered': arch in (cat[bid].get('repos') or {}),
+            'installed': bool(have), 'version': have['version'] if have else '',
+            'lastCheck': st.get('lastCheck', ''), 'lastSuccess': st.get('lastSuccess', ''),
+            'lastOk': st.get('lastOk', ''), 'daysSinceOk': days,
+            'stale': bool(have) and (not ok or time.time() - ok > STALE),
+            'lastError': st.get('lastError', ''), 'latest': st.get('latest', ''),
+        }
+    if as_json:
+        print(json.dumps(out, indent=2))
+        return 0
+    for bid, s in out.items():
+        if not s['offered']:
+            line = 'not offered on %s' % arch
+        elif s['installed']:
+            line = s['version']
+        else:
+            line = 'not installed'
+        print('%-15s %s' % (s['name'], line))
+        if s['installed'] or s['lastCheck']:
+            print('%-15s last check %s' % ('', s['lastCheck'] or 'never'))
+        if s['lastError']:
+            print('%-15s last error: %s' % ('', s['lastError']))
+        if s['stale']:
+            print('%-15s WARNING: no good update check for %s. It may miss security fixes.'
+                  % ('', '%d days' % s['daysSinceOk'] if s['daysSinceOk'] >= 0 else 'a while'))
+    return 0
+
+
+# --- Main --------------------------------------------------------------------
+def sandboxed(argv):
+    """Run again inside systemd's sandbox (same rules as the service), unless already."""
+    if os.environ.get(SANDBOX_ENV) == '1':           # oni-vendor-browsers*.service set it
+        return None
+    if not shutil.which('systemd-run') or not os.path.isdir('/run/systemd/system'):
+        return None                                  # no systemd (a container): run as is
+    cmd = ['systemd-run', '--quiet', '--wait', '--pipe', '--collect', '--service-type=exec',
+           '--unit', 'oni-vendor-browser-%d' % os.getpid(), '--description', 'Browser from its maker',
+           '--setenv', SANDBOX_ENV + '=1', '-p', 'Nice=10', '-p', 'IOSchedulingClass=idle']
+    for p in SANDBOX:
+        cmd += ['-p', p]
+    # --pipe hands our stdin, stdout and stderr to systemd (PID 1). SELinux lets PID 1 use a
+    # terminal, /dev/null or a socket, but not the caller's file or pipe ("Failed to set unit
+    # properties: Bad message", ONI-168). So a terminal goes as it is (curl's progress bar);
+    # a file or a pipe gets a socket that we copy out. The run never reads its input.
+    stdio, ends, pumps, same = [None, None, None], [], [], {}
+    stop = threading.Event()
+    if not os.isatty(0):
+        stdio[0] = subprocess.DEVNULL
+    for fd in (1, 2):
+        if os.isatty(fd):
+            continue
+        try:
+            st = os.fstat(fd)
+            key = (st.st_dev, st.st_ino)
+        except OSError:
+            key = None                               # closed: its output is dropped
+        if key in same:                              # 2>&1: one socket keeps the order
+            stdio[fd] = same[key]
+            continue
+        ours, theirs = socket.socketpair()
+        stdio[fd] = theirs.fileno()
+        ends.append(theirs)
+        if key:
+            same[key] = theirs.fileno()
+        pumps.append(threading.Thread(target=pump, args=(ours, fd if key else None, stop), daemon=True))
+    for t in pumps:
+        t.start()
+    try:
+        return subprocess.run(cmd + [os.path.realpath(__file__)] + argv,
+                              stdin=stdio[0], stdout=stdio[1], stderr=stdio[2]).returncode
+    finally:
+        for s in ends:
+            s.close()
+        stop.set()                                   # the unit has ended: drain what's left
+        for t in pumps:
+            t.join()
+
+
+def pump(src, dest, stop):
+    """Copy the sandboxed run's output from a socket to our fd, until it ends."""
+    while True:
+        if stop.is_set():
+            src.setblocking(False)
+        elif not select.select([src], [], [], 0.2)[0]:
+            continue
+        try:
+            data = src.recv(65536)
+        except OSError:                              # all read (stop) or the other end is gone
+            break
+        if not data:
+            break
+        while dest is not None and data:
+            try:
+                data = data[os.write(dest, data):]
+            except OSError:                          # our reader left (| head): keep reading,
+                dest = None                          # so the run isn't cut short
+    src.close()
+
+
+def main(argv):
+    if not argv or argv[0] in ('-h', '--help', 'help'):
+        print(__doc__.strip())
+        return 0
+    cmd, args = argv[0], argv[1:]
+    as_json = '--json' in args
+    args = [a for a in args if a != '--json']
+    for a in args:
+        if not re.match(r'^[a-z0-9_-]+$', a):
+            raise Fail('Bad browser id %r.' % a)
+    cat = catalog()
+    if cmd == 'status':
+        return status(cat, args, as_json)
+    if cmd not in ('install', 'update', 'remove', 'setup'):
+        raise Fail('Unknown command %r. Use install, update, remove, setup or status.' % cmd)
+    if os.geteuid() != 0:
+        raise Fail('This needs administrator rights: run it with pkexec or sudo.')
+    if cmd in ('install', 'remove') and not args:
+        raise Fail('Name a browser: %s' % ', '.join(sorted(cat)))
+    rc = sandboxed(argv)
+    if rc is not None:
+        return rc
+    for d in (LIB, INSTALLED):
+        os.makedirs(d, mode=0o755, exist_ok=True)
+    os.umask(0o022)
+    held = lock()
+    try:
+        # Leftovers of an interrupted run
+        shutil.rmtree(os.path.join(WORK, 'stage'), ignore_errors=True)
+        if os.path.isdir(CACHE):
+            for d in os.listdir(CACHE):
+                if os.path.join(CACHE, d) != KEEP:
+                    shutil.rmtree(os.path.join(CACHE, d), ignore_errors=True)
+        if cmd == 'install':
+            rc = run_install(cat, args)
+        elif cmd == 'update':
+            ids = args or sorted(b for b in cat if installed(b))
+            rc = run_install(cat, ids, quiet_uptodate=not args and not sys.stdout.isatty())
+        elif cmd == 'remove':
+            rc = 0
+            for bid in args:
+                do_remove(cat, bid)
+        else:
+            rc = setup(cat)
+        prune_old()
+        return rc
+    finally:
+        held.close()
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Fail as ex:
+        print(str(ex), file=sys.stderr)
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print('Stopped. Nothing was changed.', file=sys.stderr)
+        sys.exit(130)

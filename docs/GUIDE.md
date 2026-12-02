@@ -2,8 +2,26 @@
 
 A short guide for people coming from Windows, a Mac or another Linux. It explains what
 the pieces are, what works differently, and where to find things.
-It opens by itself the first time you log in. Open it again any time: **Welcome to Oni
-Blue** in the launcher.
+It opens by itself the first time you log in, and asks whether you'd like it full
+screen or in a window. Open it again any time: **Welcome to Oni Blue** in the launcher.
+There it's a set of slides: it asks where you're coming from, compares each piece with
+what you know, and after each part asks whether you're comfortable with it yet. The bar
+at the top shows your answers, so you can come back to the parts you marked, or reset
+them all. Parts you say you already know get a tick and are skipped: **Next** goes past
+them, and **Skip to …** beside it jumps to the next part you haven't covered. Looking for
+one thing? Press `/` or **Search** on any slide.
+The guide speaks the desktop's language: the one picked in DMS Settings, or else your
+system's. The language button on the first slide switches it at once; Arabic, Persian
+and Hebrew read right to left.
+
+**Your Super key.** Most shortcuts start with one key, called **Super**. On a PC keyboard
+it's the one with the Windows logo, between Ctrl and Alt; on a Mac keyboard it's
+`⌘` Command, next to the space bar. Tap it alone for the launcher, or hold it and press
+another key for a shortcut: `Super+T` opens a terminal. In the slides, right after you
+say where you're coming from, the guide shows you that key, and from then on every
+shortcut is drawn with it instead of the word "Super". Coming from another Linux, you
+pick which key your keyboard has: the Windows key, `⌘` Command, or both (then shortcuts
+show both, with a slash between them).
 
 **In 30 seconds:**
 
@@ -23,7 +41,7 @@ Blue** in the launcher.
 | **Fedora Silverblue** | The foundation: the Linux system underneath, the drivers and the core programs. Oni Blue is built on it | The part of Windows you never see |
 | **Hyprland** | The *window manager*. It draws your windows, arranges them and animates them | The part of Windows that moves and snaps windows |
 | **DMS** (Dux Modular Shell) | Everything around your windows: the top bar, app launcher, notifications, quick settings, lock screen and settings app | The taskbar, Start menu, Action Center and lock screen together |
-| **GNOME** | A second, more traditional desktop, kept as a backup | A spare desktop for when you want something familiar |
+| **Quickshell** | The toolkit DMS is built with. You never need to touch it: if DMS is the house you live in, Quickshell is the bricks | The parts the taskbar is made of |
 
 You don't need to know any of these names to use Oni Blue. They help when you search the
 web for help, or when someone says "that's a Hyprland thing".
@@ -50,8 +68,28 @@ They split the screen, so everything you opened stays visible.
 ### Title bars appear only where they're needed
 
 Many apps draw their own title bar with their own buttons, so Oni Blue adds no second one.
-Windows without one get a slim bar with buttons to float, maximize or close them. That's **Auto**, the
-default. You can set any app to **On** or **Off** instead in **DMS Settings → Title bars**.
+Windows without one get a slim bar with buttons to float, maximize or close them. These bars
+come from **hyprbars**, a Hyprland plugin. On **Auto**, the default, Oni Blue does its best to
+tell which windows already have a bar, but it can guess wrong. When it does, change that app:
+
+1. Press `Super+Shift+T`, or type **title bars** in the launcher. The Title bars panel opens
+   on **This window**: the one you used last. **Click a window** picks another one on screen.
+2. Pick **Auto**, **Show** or **Hide**. It's saved for every window of that app.
+3. It changes at once. **Undo** puts it back.
+
+**Other open windows** lists the rest, with a **Changed** tag on the ones you set. **All
+windows** at the bottom is **Auto**, **On for all** or **Off**; apps you set one by one keep
+their choice. The **Buttons** tab moves the buttons left or right.
+
+Bar or no bar, these always work:
+
+| Keys | What they do |
+|---|---|
+| `Super` + drag | Move a window |
+| `Super` + right-drag | Resize it |
+| `Super+Q` | Close it |
+| `Super+Up` / `Super+Down` | Maximize / restore |
+| `Super+Left` / `Super+Right` | Snap it to a side |
 
 ### Colors follow your wallpaper
 
@@ -63,6 +101,38 @@ at 87%. Change how much in **Window opacity** in DMS Settings → Hyprland; **Ba
 Theme → Surfaces frosts what shows through. The **Window transparency** button in the top
 bar switches between solid and your setting, and the sun and moon button next to the
 weather switches light and dark.
+
+### Plugins add the little things
+
+DMS takes plugins: small add-ons that live in the bar or pop up when you need them. Oni
+Blue comes with its own, all in **DMS Settings → Plugins**. **Wisp**: press a shortcut that
+opens an app and a glowing pill says what's opening, then fades when the window appears,
+so a slow app never feels like a missed key. Others set title bars and touchpad gestures,
+make web apps, switch window transparency or light and dark from the bar, pick a color
+from the screen, find emoji, and show a battery backup (UPS). The launcher and Presets
+are plugins too.
+
+### The launcher
+
+Tap `Super`, press `Super+Space` or click the logo in the dock. Type to find apps, web
+apps, files and settings.
+
+- Type `=` for sums and unit conversions. `Super+R` runs a command, `Super+.` finds an emoji.
+- **Chips** under the search box sort your apps: All, Web apps, Internet, Media and more;
+  the rest wait under **More ▾**. Scroll over them or press `Ctrl+Tab` to move along, and
+  `Ctrl+1` to `Ctrl+9` jump to one.
+- Web apps say which browser and profile they open in, like "Gmail · Work". Once Android
+  apps are set up, an **Android** chip lists them, each with a small Android badge.
+- The gear in the search box (or typing **launcher settings**) opens its settings: which
+  chips show, and their order. Web search stays off until you turn it on there.
+- It's see-through like your windows and speaks your desktop's language.
+
+### Presets: your old habits in one click
+
+Open **Presets** from the launcher. Pick **Windows**, **Mac** or **GNOME** for the keyboard
+shortcuts, the touchpad gestures and the scroll direction, or keep Oni Blue's own. Nothing
+changes until you press **Save**, then it works at once. Shortcuts you set yourself are
+kept. The installer's **Your style** screen asks the same question.
 
 ### Your wallpapers
 
@@ -86,7 +156,9 @@ Open **Wallpapers** from the launcher to add and sort your own pictures.
 
 You have up to 10 desktops. `Super+1` to `Super+0` jump between them.
 `Super+Shift+1` to `0` move the current window there. `Super+Tab` shows everything at once.
-On a touchpad, swipe sideways with three fingers to switch desktops.
+On a touchpad, like on a Mac: three fingers sideways switch desktops, three fingers up show
+everything. Pinch in with your thumb and three fingers to see all apps; spread them out
+for an empty desktop. Change them in **Presets** or DMS Settings → Plugins → Gestures.
 
 ### The system can't break itself
 
@@ -107,15 +179,19 @@ Oni Blue is *image-based* (also called *atomic* or *immutable*):
 |---|---|
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
-| Android apps | Optional. The installer asks (Not now, without Google, or Google Play), and `ujust setup-android` changes it later |
+| Android apps | Optional. The installer asks (Not now, without Google, or Google Play). The **Android apps** app sets it up or changes it later |
 | Command-line and developer tools | **Homebrew**: `brew install <name>`. Or a *toolbox* container (`toolbox create`, then `toolbox enter`) |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
 
 ### Already on your computer
 
-Apps marked *Flathub* download the first time you're online. A notice says when they're
-waiting for the internet, downloading, and ready. If you remove one, it stays removed.
+Oni Blue's own apps: **Welcome to Oni Blue** (this guide), **Presets**, **Title bars**,
+**Wallpapers** (Dark, Light or Both), **Browser Profiles**, **Android apps** and **PDF Viewer**.
+
+Apps marked *Flathub* come with the installer and update by themselves once you're online.
+If one didn't come along, a notice says when it's waiting for the internet, downloading,
+and ready. If you remove one, it stays removed.
 
 | App | What it's for | |
 |---|---|---|
@@ -145,6 +221,22 @@ They come with the installer, so they're there the first time you start, even
 offline, and update by themselves once you're online. Missing one of the Flathub apps?
 Run `sudo systemctl restart oni-flatpak-install.service` to try the download again now.
 
+### Every link asks where it belongs
+
+Work, personal, school: most of us have several browser profiles, and links land in
+whichever was open last. Oni Blue asks first.
+
+- **Every browser, every profile.** Helium, Chrome, Brave, Chromium, Edge, Vivaldi,
+  Firefox, LibreWolf and Zen, native or Flatpak, found on their own. Each profile gets a
+  card with its own name, color and photo, and its web apps.
+- **Asks first, every time.** Press `R` and that site always opens in that profile. `C`
+  copies the link. `Shift` with a number opens a private window. `Super+B` opens the
+  picker without a link.
+- **Your call.** The picker starts as the default browser. Pick another in DMS Settings
+  → Default apps, or keep **Keep the picker as the default browser** on and the browser
+  you pick there comes first in the picker. Want no question at all? The gear (or `S`)
+  opens its settings, where you can choose **Never ask**.
+
 ---
 
 ## Coming from Windows
@@ -167,11 +259,13 @@ Run `sudo systemctl restart oni-flatpak-install.service` to try the download aga
 | Task View / virtual desktops | `Super+Tab`, and `Super+Ctrl+Left/Right` |
 | `Alt+Tab`, `Alt+F4`, `Ctrl+Alt+Del` | The same |
 | Microsoft Store | **Bazaar** |
-| Edge / Chrome | **Helium**, a private Chromium browser. It installs at your first login. Chrome extensions work |
-| Choosing a browser profile | `Super+B`. Once you have more than one profile or browser, links ask which one to use. The gear (or `S`) opens its settings |
+| Search | Tap `Super` and type. `=` does sums |
+| Edge / Chrome | The browsers you picked in the installer. Oni Blue's pick is **Helium**, a private Chromium browser. Chrome extensions work |
+| Choosing a browser profile | `Super+B`. Every link you click asks which browser and profile to use. The gear (or `S`) opens its settings |
 | Windows Update | Automatic. It never restarts your computer for you |
 | System Restore | Choose the previous version in the boot menu |
 | PowerToys Color Picker | `Super+Shift+C` |
+| Your Windows shortcuts and gestures | **Presets** → Windows |
 
 **`.exe` programs don't run directly.** Most popular apps have a Linux version in Bazaar.
 Many others work as web apps. Steam runs most Windows games on its own.
@@ -203,6 +297,7 @@ opening apps, moving windows and switching desktops.
 | Dock | At the bottom, like the Mac dock, with the Oni Blue logo at the left end for the launcher. Switch windows with `Alt+Tab` or `Super+Tab` |
 | The menu bar's app menus | Each app keeps its menus in its own window |
 | Time Machine | Rollback covers the system only. Use a backup app for your files |
+| Mac shortcuts (`⌘+Tab`, `⌘+Shift+4`, `⌘` in apps) | **Presets** → Mac |
 
 ---
 
@@ -227,9 +322,7 @@ The parts that work differently from a classic distro:
   in your binds. Log out with `uwsm stop`.
 - **The shell is fish**, with starship, zoxide (`cd` jumps to folders you use often), eza and bat.
   `micro` is the default editor. bash is still there.
-- **The terminal is Ghostty** (`Super+T`). The GNOME session has GNOME's own terminal.
-- **GNOME is a full second session.** Pick it at the login screen. It has its own settings and
-  doesn't share Hyprland's shortcuts.
+- **The terminal is Ghostty** (`Super+T`).
 
 ---
 
@@ -243,7 +336,7 @@ The full default list is in [FEATURES.md](FEATURES.md#keybindings).
 ## When something's wrong
 
 1. **Not sure what's wrong?** Open a terminal and run `ujust check-health`. It checks updates, disks, space and services. `ujust clean-system` frees up space safely.
-2. **An app misbehaves:** close it and open it again. Apps update separately from the system.
-3. **Something broke after an update:** restart and choose the previous version in the boot menu.
-4. **The desktop won't start:** choose **GNOME** at the login screen. It doesn't depend on Hyprland or DMS.
+2. **What does this computer share?** Run `ujust privacy`. It lists every privacy choice and how to change it.
+3. **An app misbehaves:** close it and open it again. Apps update separately from the system.
+4. **Something broke after an update:** restart and choose the previous version in the boot menu.
 5. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).

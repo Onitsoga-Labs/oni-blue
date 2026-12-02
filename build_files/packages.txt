@@ -63,7 +63,7 @@ nut-client
 nut
 # Color picker plugin
 hyprpicker
-# Title bars settings dialog (hyprbars-toggle)
+# Dialogs from helpers (oni-android)
 zenity
 # AppImages (Gear Lever) need the FUSE 2 library
 fuse-libs
@@ -99,6 +99,11 @@ libvirt-daemon-config-network
 swtpm
 swtpm-tools
 # Fonts
+# Oni Blue system fonts (owner, 2026-12-01): Atkinson Hyperlegible for text and
+# terminals, IBM Plex Sans for big type and for letters Atkinson lacks
+atkinson-hyperlegible-next-fonts
+atkinson-hyperlegible-mono-fonts
+ibm-plex-sans-fonts
 rsms-inter-fonts
 jetbrains-mono-fonts
 # DMS default monospace font

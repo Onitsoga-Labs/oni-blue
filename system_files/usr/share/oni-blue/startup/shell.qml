@@ -23,6 +23,7 @@ ShellRoot {
     property bool firstLogin: false
     // The live USB: what starts is the installer, not a desktop of your own
     property bool live: false
+    OniI18n { id: i18n }
 
     Process {
         command: ["test", "-e", "/usr/libexec/oni-blue/oni-install"]
@@ -108,8 +109,8 @@ ShellRoot {
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: root.live ? "Getting the installer ready"
-                              : root.firstLogin ? "Setting up your desktop" : "Starting your desktop"
+                        text: root.live ? i18n.tr("Getting the installer ready")
+                              : root.firstLogin ? i18n.tr("Setting up your desktop") : i18n.tr("Starting your desktop")
                         color: root.cream
                         font { family: "Inter"; pixelSize: 22; weight: Font.Medium }
                     }
@@ -119,8 +120,8 @@ ShellRoot {
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap
                         text: root.firstLogin
-                              ? "The first start takes a little longer while your apps are added in the background."
-                              : "Almost there."
+                              ? i18n.tr("The first start takes a little longer while your apps are added in the background.")
+                              : i18n.tr("Almost there.")
                         color: root.muted
                         font { family: "Inter"; pixelSize: 15 }
                         opacity: root.elapsed >= 4 ? 1 : 0

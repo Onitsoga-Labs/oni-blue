@@ -17,7 +17,8 @@ and a site you told it to remember (R in the picker) opens in that profile. If t
 picker window can't start, the link still opens in your default profile.
 
 Reads (never writes) each browser's own files: Chromium-family "Local State" for
-profiles, names, colors and photos, Firefox "profiles.ini", and the web-app menu
+profiles, names, colors, photos and picked avatars (see Profile avatars), Firefox
+"profiles.ini", and the web-app menu
 entries the browsers create in ~/.local/share/applications.
 
 Site and web-app icons come only from what the browsers already saved on this computer
@@ -26,6 +27,7 @@ picker keeps copies in ~/.cache/oni-blue/browser-icons, shows those at once, and
 refreshes them in the background (--refresh-icons, run by the picker window).
 """
 import configparser
+import contextlib
 import fcntl
 import glob
 import hashlib
@@ -41,6 +43,22 @@ import time
 import traceback
 from pathlib import Path
 from urllib.parse import urlparse
+
+_tr = None
+
+
+def tr(text, *args):
+    """Notification text in the person's language (oni_i18n); English without it."""
+    global _tr
+    if _tr is None:
+        try:
+            sys.path.insert(0, '/usr/share/oni-blue/i18n')
+            from oni_i18n import load_tr
+            _tr = load_tr('/usr/share/oni-blue/browser-picker/translations')
+        except ImportError:   # offline tests, outside the image
+            import re
+            _tr = lambda t, *a: re.sub(r'%(\d+)', lambda m: str(a[int(m.group(1)) - 1]), t)
+    return _tr(text, *args)
 
 HOME = os.path.expanduser('~')
 CONFIG = os.environ.get('XDG_CONFIG_HOME', os.path.join(HOME, '.config'))
@@ -168,33 +186,257 @@ def read_json(path):
         return {}
 
 
-def chromium_profiles(root, light=False):
-    """Profiles from "Local State". light: names only (no colors or photos, which need
-    each profile's big Preferences file)."""
-    state = read_json(os.path.join(root, 'Local State')).get('profile', {})
-    cache = state.get('info_cache', {}) or {}
-    order = [d for d in state.get('profiles_order', []) if d in cache] or sorted(cache)
+# ---- Profile avatars (Chromium family) ------------------------------------------------
+# Chromium keeps each profile's picture in "Local State" → profile.info_cache.<dir>, and
+# shows (chrome/browser/profiles/profile_attributes_entry.cc, GetAvatarIconWithType):
+# 1. the Google photo, when "use_gaia_picture" is on (or the profile still has the
+#    default avatar) and the photo file "gaia_picture_file_name" is there;
+# 2. for avatar 26 (the placeholder), a person in "default_avatar_fill_color" and
+#    "default_avatar_stroke_color";
+# 3. the picked avatar "avatar_icon" = chrome://theme/IDR_PROFILE_AVATAR_<n>: its big copy
+#    in "<user data>/Avatars/<file>" (Chrome downloads these), else the picture inside
+#    the browser's own chrome_200_percent.pak.
+# Ungoogled builds (Helium) download nothing, so the pak is the only copy. We read it
+# (never the profile), keep the avatars we need in AVATARS and nothing is downloaded.
+AVATAR_URL = 'chrome://theme/IDR_PROFILE_AVATAR_'
+AVATAR_PLACEHOLDER = 26
+AVATARS = os.path.join(os.path.dirname(ICONS), 'browser-avatars')
+# profile_avatar_icon_util.cc, kDefaultAvatarIconResourceInfo: index → Avatars/ file
+AVATAR_FILES = {27 + i: f'avatar_{n}.png' for i, n in enumerate(
+    ['origami_' + a for a in ('cat', 'corgi', 'dragon', 'elephant', 'fox', 'monkey', 'panda',
+                              'penguin', 'pinkbutterfly', 'rabbit', 'unicorn')] +
+    ['illustration_' + a for a in ('basketball', 'bike', 'bird', 'cheese', 'football', 'ramen',
+                                   'sunglasses', 'sushi', 'tamagotchi', 'vinyl')] +
+    ['abstract_' + a for a in ('avocado', 'cappuccino', 'icecream', 'icewater', 'melon',
+                               'onigiri', 'pizza', 'sandwich')])}
+# Where each browser keeps its paks (besides the folder of the program it runs)
+PAK_DIRS = {
+    'helium': ['/tmp/.mount_Helium*'],     # its AppImage, mounted while Helium runs
+    'thorium': ['/opt/chromium.org/thorium'],
+    'brave': ['/opt/brave.com/brave', '/opt/brave.com/brave-beta'],
+    'chrome': ['/opt/google/chrome', '/opt/google/chrome-beta'],
+    'chromium': ['/usr/lib64/chromium-browser', '/usr/lib/chromium-browser', '/usr/lib/chromium'],
+    'edge': ['/opt/microsoft/msedge', '/opt/microsoft/msedge-beta'],
+    'vivaldi': ['/opt/vivaldi', '/opt/vivaldi-snapshot'],
+}
+PAKS = ('chrome_200_percent.pak', 'chrome_100_percent.pak')
+
+
+def avatar_index(url):
+    """n from chrome://theme/IDR_PROFILE_AVATAR_<n>, or None."""
+    if not isinstance(url, str) or not url.startswith(AVATAR_URL):
+        return None
+    tail = url[len(AVATAR_URL):]
+    return int(tail) if tail.isdigit() and len(tail) < 4 else None
+
+
+def read_pak(path):
+    """{resource id: bytes} from a Chromium .pak (versions 4 and 5)."""
+    with open(path, 'rb') as f:
+        b = f.read(64 << 20)
+    ver = int.from_bytes(b[:4], 'little')
+    if ver == 5:
+        n, aliases, off = int.from_bytes(b[8:10], 'little'), int.from_bytes(b[10:12], 'little'), 12
+    elif ver == 4:
+        n, aliases, off = int.from_bytes(b[4:8], 'little'), 0, 9
+    else:
+        raise ValueError(f'pak version {ver}')
+    ents = [(int.from_bytes(b[off + 6 * i:off + 6 * i + 2], 'little'),
+             int.from_bytes(b[off + 6 * i + 2:off + 6 * i + 6], 'little')) for i in range(n + 1)]
+    res = {ents[i][0]: b[ents[i][1]:ents[i + 1][1]] for i in range(n)}
+    a = off + 6 * (n + 1)
+    for i in range(aliases):
+        rid = int.from_bytes(b[a + 4 * i:a + 4 * i + 2], 'little')
+        idx = int.from_bytes(b[a + 4 * i + 2:a + 4 * i + 4], 'little')
+        if idx < n:
+            res[rid] = res[ents[idx][0]]
+    return res
+
+
+def png_size(d):
+    if d[:8] == b'\x89PNG\r\n\x1a\n' and len(d) >= 24:
+        return int.from_bytes(d[16:20], 'big'), int.from_bytes(d[20:24], 'big')
+    return None
+
+
+def pak_avatars(path):
+    """{avatar index: PNG bytes} from a pak. Resource ids change with every build, so
+    find the avatars by their shape: IDR_PROFILE_AVATAR_0…55 have consecutive ids, and
+    27…55 (the ones Chromium offers) are the one run of 29 or more square pictures of one
+    size. 0…26 (old ones and the placeholder) sit just before, all of one other size."""
+    res = read_pak(path)
+    runs, cur = [], []
+    for rid in sorted(res):
+        s = png_size(res[rid])
+        if cur and rid == cur[-1][0] + 1 and s == cur[-1][1]:
+            cur.append((rid, s))
+            continue
+        if len(cur) >= 29:
+            runs.append(cur)
+        cur = [(rid, s)] if s and s[0] == s[1] and s[0] >= 64 else []
+    if len(cur) >= 29:
+        runs.append(cur)
+    if len(runs) != 1 or len(runs[0]) > 60:
+        raise ValueError(f'{len(runs)} runs of avatar-like pictures')
+    start = runs[0][0][0]
+    out = {27 + i: res[rid] for i, (rid, _s) in enumerate(runs[0])}
+    # The old avatars and the placeholder, when they're there as expected
+    old = [png_size(res.get(start - 27 + i, b'')) for i in range(27)]
+    if old[0] and all(s == old[0] for s in old):
+        out.update({i: res[start - 27 + i] for i in range(27)})
+    return out
+
+
+def pak_files(bid, cmd, desktop_id):
+    """The browser's own chrome_200_percent.pak (or 100) files that may hold its
+    avatars, best first."""
+    near, deep = [], []        # near: the program's own folder; deep: search below too
+    if cmd and os.path.basename(cmd[0]) == 'flatpak':
+        app = desktop_id[:-len('.desktop')]
+        for base in (os.path.join(DATA, 'flatpak/app'), '/var/lib/flatpak/app'):
+            deep.append(os.path.join(base, app, 'current/active/files'))
+    elif cmd:
+        prog = cmd[0] if os.path.isabs(cmd[0]) else shutil.which(cmd[0])
+        if prog:
+            near.append(os.path.dirname(os.path.realpath(prog)))
+    for pat in PAK_DIRS.get(bid, []):
+        deep += sorted(glob.glob(pat))
+    out = []
+    for d in near:
+        out += [os.path.join(d, n) for n in PAKS]
+    for d in deep:
+        for depth in ('', '*', '*/*', '*/*/*'):
+            for n in PAKS:
+                out += sorted(glob.glob(os.path.join(glob.escape(d), depth, n)))
+    return [p for p in dict.fromkeys(out) if os.path.isfile(p)]
+
+
+class Avatars:
+    """The pictures for one browser's avatars, read from its pak once per picker run and
+    kept in AVATARS/<browser>-<n>.png (written atomically, so a half file never shows).
+    The copies stay when the pak can't be found (Helium's AppImage is mounted only while
+    it runs), and are made again when the pak changes (a browser update)."""
+
+    def __init__(self, bid, cmd, desktop_id):
+        self.bid, self.cmd, self.desktop_id = bid, cmd, desktop_id
+        self.checked = False
+
+    def path(self, n):
+        p = os.path.join(AVATARS, f'{self.bid}-{n}.png')
+        if not self.checked:
+            self.checked = True
+            try:
+                self.refresh()
+            except Exception:
+                warn(f'{self.bid} avatars')
+        return p if os.path.isfile(p) else ''
+
+    def refresh(self):
+        sigf = os.path.join(AVATARS, f'{self.bid}.sig')
+        try:
+            with open(sigf, encoding='utf-8') as f:
+                old = f.read().strip()
+        except OSError:
+            old = ''
+        for pak in pak_files(self.bid, self.cmd, self.desktop_id):
+            st = os.stat(pak)
+            sig = f'{st.st_size}:{int(st.st_mtime)}'
+            if sig == old:
+                return                     # our copies came from this pak
+            try:
+                found = pak_avatars(pak)
+            except Exception:
+                warn(f'avatars in {pak}')
+                continue
+            os.makedirs(AVATARS, mode=0o700, exist_ok=True)
+            for n, data in found.items():
+                write_atomic(os.path.join(AVATARS, f'{self.bid}-{n}.png'), data)
+            write_atomic(sigf, sig.encode())
+            return
+
+
+def write_atomic(path, data):
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix='.part-')
+    try:
+        with os.fdopen(fd, 'wb') as f:
+            f.write(data)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def chromium_avatar(root, pdir, info, avatars):
+    """{'photo': file, 'fill', 'stroke'} for one profile, the way Chromium shows it.
+    No photo means the placeholder: a person in fill and stroke (both '' when the
+    profile has no colors, and the picker uses its own)."""
+    photo = ''
+    pic = info.get('gaia_picture_file_name') or ''
+    gaia = os.path.join(pdir, pic) if pic and '/' not in pic else ''
+    if gaia and not os.path.isfile(gaia):
+        gaia = ''
+    n = avatar_index(info.get('avatar_icon'))
+    if gaia and (info.get('use_gaia_picture') or info.get('is_using_default_avatar')):
+        photo = gaia
+    elif n is not None and n != AVATAR_PLACEHOLDER:
+        if n in AVATAR_FILES:
+            hi = os.path.join(root, 'Avatars', AVATAR_FILES[n])
+            try:
+                with open(hi, 'rb') as f:
+                    if png_size(f.read(32)):
+                        photo = hi
+            except OSError:
+                pass
+        if not photo and avatars:
+            photo = avatars.path(n)
+    fill = stroke = ''
+    if isinstance(info.get('profile_highlight_color'), int):
+        fill, stroke = argb(info.get('default_avatar_fill_color')), argb(info.get('default_avatar_stroke_color'))
+    return {'photo': photo, 'fill': fill, 'stroke': stroke}
+
+
+def chromium_profiles(root, light=False, avatars=None):
+    """Profiles from "Local State", read again every time the picker opens. light: names
+    only (no colors or pictures, which need each profile's big Preferences file).
+    avatars: an Avatars for this browser (the pictures inside its pak)."""
+    ls = read_json(os.path.join(root, 'Local State'))
+    state = ls.get('profile') if isinstance(ls, dict) else None
+    if not isinstance(state, dict):
+        state = {}
+    cache = state.get('info_cache', {})
+    if not isinstance(cache, dict):
+        cache = {}
+    order = [d for d in state.get('profiles_order', []) if isinstance(d, str) and d in cache] or sorted(cache)
     last = state.get('last_used', 'Default')
     out = []
     for i, d in enumerate(order):
-        info = cache.get(d, {})
+        info = cache.get(d)
+        if not isinstance(info, dict):
+            info = {}
+        name = info.get('name') if isinstance(info.get('name'), str) and info.get('name') else d
         if light:
-            out.append({'id': d, 'name': info.get('name') or d, 'last': d == last})
+            out.append({'id': d, 'name': name, 'last': d == last})
             continue
         pdir = os.path.join(root, d)
         prefs = read_json(os.path.join(pdir, 'Preferences'))
+        if not isinstance(prefs, dict):
+            prefs = {}
+        theme = (prefs.get('browser') or {}).get('theme') or {}
+        auto = (prefs.get('autogenerated') or {}).get('theme') or {}
         color = argb(info.get('profile_highlight_color')) or argb(
-            prefs.get('browser', {}).get('theme', {}).get('user_color')) or argb(
-            prefs.get('autogenerated', {}).get('theme', {}).get('color')) or argb(
+            theme.get('user_color') if isinstance(theme, dict) else None) or argb(
+            auto.get('color') if isinstance(auto, dict) else None) or argb(
             info.get('default_avatar_fill_color')) or PALETTE[i % len(PALETTE)]
-        photo = ''
-        pic = info.get('gaia_picture_file_name') or 'Google Profile Picture.png'
-        for cand in (os.path.join(pdir, pic), os.path.join(pdir, 'Google Profile Picture.png')):
-            if os.path.isfile(cand):
-                photo = cand
-                break
-        out.append({'id': d, 'name': info.get('name') or d, 'color': color, 'photo': photo,
-                    'last': d == last})
+        try:
+            av = chromium_avatar(root, pdir, info, avatars)
+        except Exception:
+            warn(f'the avatar of {pdir}')
+            av = {'photo': '', 'fill': '', 'stroke': ''}
+        out.append({'id': d, 'name': name, 'color': color, 'last': d == last,
+                    'person': not av['photo'], **av})
     return out
 
 
@@ -701,7 +943,11 @@ def installed(light=False):
                 if not cmd:
                     continue
                 root = os.path.expanduser(prof_root)
-                profiles = chromium_profiles(root, light) if kind == CHROMIUM else firefox_profiles(root)
+                if kind == CHROMIUM:
+                    avatars = None if light else Avatars(bid, cmd, desktop_id)
+                    profiles = chromium_profiles(root, light, avatars)
+                else:
+                    profiles = firefox_profiles(root)
                 if not profiles:
                     profiles = [{'id': 'Default' if kind == CHROMIUM else '', 'name': 'Default',
                                  'color': PALETTE[0], 'photo': '', 'last': True}]
@@ -830,10 +1076,10 @@ def keep_default():
     name = name or cur.removesuffix('.desktop')
     try:
         subprocess.call(['notify-send', '-a', 'Browser', '-i', 'oni-browser-picker',
-                         'Links still open in Browser Profiles',
-                         f'{name} was made the default browser, so it comes first in the picker now. '
-                         'To send links straight to a browser instead, turn off "Keep the picker '
-                         'as the default browser" in the picker\'s settings (Super+B, then S).'])
+                         tr('Links still open in Browser Profiles'),
+                         tr('%1 was made the default browser, so it comes first in the picker now. '
+                            'To send links straight to a browser instead, turn off "Keep the picker '
+                            'as the default browser" in the picker\'s settings (Super+B, then S).', name)])
     except OSError:
         pass
     return 0
@@ -846,9 +1092,21 @@ def load_state():
     return s
 
 
+@contextlib.contextmanager
+def changing_state():
+    """Load, change and save the settings under a lock: the settings screen can run
+    several --set at once, and each must keep the others' changes."""
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE + '.lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        s = load_state()
+        yield s
+        save_state(s)
+
+
 def save_state(s):
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
-    tmp = STATE + '.tmp'
+    tmp = f'{STATE}.{os.getpid()}.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(s, f, indent=2)
     os.replace(tmp, STATE)
@@ -873,9 +1131,9 @@ def launch(browsers, bid, pid, url='', private=False):
         except OSError:
             none_picked = False
         if none_picked:
-            msg = ('No browser installed', 'Get one in Bazaar, the app store: search for "browser".')
+            msg = (tr('No browser installed'), tr('Get one in Bazaar, the app store: search for "browser".'))
         else:
-            msg = ('No browser yet', 'Your browser is still installing. Try again in a minute.')
+            msg = (tr('No browser yet'), tr('Your browser is still installing. Try again in a minute.'))
         subprocess.call(['notify-send', '-a', 'Browser', '-i', 'oni-browser-picker', *msg])
         return 1
     cmd = list(b['cmd'])
@@ -890,7 +1148,9 @@ def launch(browsers, bid, pid, url='', private=False):
         if pid:
             cmd += ['-P', pid]
         cmd.append('--private-window' if private else '--new-window' if not url else '--new-tab')
-    if url:
+    if url and '--file-forwarding' in cmd:
+        cmd += ['@@u', url, '@@']   # Flatpak shares a local file:// page with the browser
+    elif url:
         cmd.append(url)
     return subprocess.call([LAUNCH] + cmd)
 
@@ -938,9 +1198,8 @@ def set_setting(key, value):
     if key not in DEFAULTS or key == 'remember':
         print(f'Unknown setting: {key}', file=sys.stderr)
         return 2
-    s = load_state()
-    s[key] = json.loads(value)
-    save_state(s)
+    with changing_state() as s:
+        s[key] = json.loads(value)
     return 0
 
 
@@ -948,9 +1207,8 @@ def main(argv):
     if argv[:1] == ['--app']:
         return open_web_app(argv[1])
     if argv[:1] == ['--forget']:
-        s = load_state()
-        s['remember'].pop(argv[1], None)
-        save_state(s)
+        with changing_state() as s:
+            s['remember'].pop(argv[1], None)
         return 0
     if argv[:1] == ['--set']:
         return set_setting(argv[1], argv[2])
@@ -962,7 +1220,8 @@ def main(argv):
     if argv[:1] == ['--refresh-icons']:
         print(json.dumps(refresh_icons(argv[1:])))
         return 0
-    all_browsers = installed()
+    # --launch only starts the picked browser: no colors, photos or default lookup needed
+    all_browsers = installed(light=argv[:1] == ['--launch'])
     state = load_state()
     browsers = visible(all_browsers, state) or all_browsers
     if argv[:1] == ['--launch']:
@@ -973,9 +1232,8 @@ def main(argv):
             remember = rest[rest.index('--remember') + 1]
         url = next((a for a in rest if '://' in a or a.startswith('about:')), '')
         if remember:
-            s = load_state()
-            s['remember'][remember] = {'browser': bid, 'profile': pid}
-            save_state(s)
+            with changing_state() as s:
+                s['remember'][remember] = {'browser': bid, 'profile': pid}
         return launch(browsers, bid, pid, url, private)
 
     as_json = argv[:1] == ['--json']
@@ -1020,11 +1278,15 @@ def main(argv):
         if choices <= 1 and state['ask'] != 'always' and not (has_apps and not url):
             return launch(browsers, dflt[0], dflt[1], url)
 
-    run = os.path.join(os.environ.get('XDG_RUNTIME_DIR', '/tmp'), 'oni-browser-picker.json')
-    with open(run, 'w', encoding='utf-8') as f:
-        json.dump(data, f)
-    env = dict(os.environ, ONI_PICKER_DATA=run)
-    rc = subprocess.call(['qs', '-p', QML], env=env)
+    # One file per run: two links opened at once each get their own picker data
+    fd, run = tempfile.mkstemp(prefix='oni-browser-picker-', suffix='.json',
+                               dir=os.environ.get('XDG_RUNTIME_DIR') or None)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(data, f)
+        rc = subprocess.call(['qs', '-p', QML], env=dict(os.environ, ONI_PICKER_DATA=run))
+    finally:
+        os.unlink(run)
     if rc != 0 and url:
         # The picker couldn't start: never lose the link
         return launch(browsers, dflt[0], dflt[1], url)

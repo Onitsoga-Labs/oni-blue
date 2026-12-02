@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "version": 2,
+  "styles": {
+    "windows": {
+      "keys": [
+        { "key": "SUPER + S", "action": "launcher" },
+        { "key": "CTRL + Escape", "action": "launcher" },
+        { "key": "SUPER + semicolon", "action": "emoji" },
+        { "key": "SUPER + Print", "action": "screenshotFull" },
+        { "key": "SUPER + SPACE", "action": "nextLayout" },
+        { "key": "SUPER + equal", "action": "zoomIn", "repeat": true },
+        { "key": "SUPER + minus", "action": "zoomOut", "repeat": true },
+        { "key": "SUPER + Escape", "action": "zoomReset" }
+      ],
+      "gestures": {
+        "swipe3h": "switchApps",
+        "swipe3up": "overview",
+        "swipe3down": "desktop",
+        "swipe4h": "desktops",
+        "swipe4up": "overview",
+        "swipe4down": "desktop",
+        "pinchIn": "launcher",
+        "pinchOut": "desktop"
+      },
+      "scroll": { "touchpad": true, "mouse": false }
+    },
+    "mac": {
+      "keys": [
+        { "key": "SUPER + TAB", "action": "switchNext" },
+        { "key": "SUPER + SHIFT + TAB", "action": "switchPrev" },
+        { "key": "CTRL + up", "action": "overview" },
+        { "key": "SUPER + SHIFT + 3", "action": "screenshotFull" },
+        { "key": "SUPER + SHIFT + 4", "action": "screenshotArea" },
+        { "key": "SUPER + SHIFT + 5", "action": "screenshotArea" },
+        { "key": "SUPER + CTRL + Q", "action": "lock" },
+        { "key": "SUPER + ALT + Escape", "action": "taskManager" },
+        { "key": "SUPER + CTRL + SPACE", "action": "emoji" },
+        { "key": "SUPER + CTRL + F", "action": "fullscreen" },
+        { "key": "SUPER + ALT + SPACE", "action": "files" },
+        { "key": "SUPER + SHIFT + slash", "action": "shortcuts" },
+        { "key": "SUPER + H", "action": "showDesktop" },
+        { "key": "SUPER + SHIFT + Q", "action": "powerMenu" },
+        { "key": "CTRL + ALT + SPACE", "action": "nextLayout" },
+        { "key": "CTRL + ALT + left", "action": "snapLeft" },
+        { "key": "CTRL + ALT + right", "action": "snapRight" },
+        { "key": "CTRL + ALT + Return", "action": "maximize" },
+        { "key": "CTRL + ALT + BackSpace", "action": "restore" },
+        { "key": "SUPER + CTRL + ALT + left", "action": "monitorLeft" },
+        { "key": "SUPER + CTRL + ALT + right", "action": "monitorRight" },
+        { "key": "SUPER + ALT + 8", "action": "zoomToggle" },
+        { "key": "SUPER + ALT + equal", "action": "zoomIn", "repeat": true },
+        { "key": "SUPER + ALT + minus", "action": "zoomOut", "repeat": true }
+      ],
+      "gestures": {
+        "swipe3h": "desktops",
+        "swipe3up": "overview",
+        "swipe3down": "closeOverview",
+        "swipe4h": "off",
+        "swipe4up": "off",
+        "swipe4down": "off",
+        "pinchIn": "launcher",
+        "pinchOut": "desktop"
+      },
+      "scroll": { "touchpad": true, "mouse": true }
+    },
+    "gnome": {
+      "keys": [
+        { "key": "SUPER + Super_L", "action": "overview", "release": true },
+        { "key": "SUPER + A", "action": "launcher" },
+        { "key": "SUPER + S", "action": "quickSettings" },
+        { "key": "SUPER + V", "action": "notifications" },
+        { "key": "SUPER + SHIFT + V", "action": "clipboard" },
+        { "key": "SUPER + TAB", "action": "switchNext" },
+        { "key": "SUPER + SHIFT + TAB", "action": "switchPrev" },
+        { "key": "SUPER + Page_Up", "action": "desktopPrev" },
+        { "key": "SUPER + Page_Down", "action": "desktopNext" },
+        { "key": "SHIFT + Print", "action": "screenshotFull" },
+        { "key": "ALT + F2", "action": "run" },
+        { "key": "ALT + F10", "action": "maximize" },
+        { "key": "SUPER + SPACE", "action": "nextLayout" },
+        { "key": "SUPER + ALT + left", "action": "desktopPrev" },
+        { "key": "SUPER + ALT + right", "action": "desktopNext" },
+        { "key": "CTRL + ALT + left", "action": "desktopPrev" },
+        { "key": "CTRL + ALT + right", "action": "desktopNext" },
+        { "key": "SUPER + SHIFT + Page_Up", "action": "moveDesktopPrev" },
+        { "key": "SUPER + SHIFT + Page_Down", "action": "moveDesktopNext" },
+        { "key": "CTRL + ALT + SHIFT + left", "action": "moveDesktopPrev" },
+        { "key": "CTRL + ALT + SHIFT + right", "action": "moveDesktopNext" },
+        { "key": "SUPER + ALT + 8", "action": "zoomToggle" },
+        { "key": "SUPER + ALT + equal", "action": "zoomIn", "repeat": true },
+        { "key": "SUPER + ALT + minus", "action": "zoomOut", "repeat": true }
+      ],
+      "gestures": {
+        "swipe3h": "desktops",
+        "swipe3up": "overview",
+        "swipe3down": "closeOverview",
+        "swipe4h": "off",
+        "swipe4up": "off",
+        "swipe4down": "off",
+        "pinchIn": "launcher",
+        "pinchOut": "desktop"
+      },
+      "scroll": { "touchpad": true, "mouse": false }
+    }
+  }
+}

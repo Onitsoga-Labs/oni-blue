@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# Alia maniero teni CLI-ilojn en ujo, for de la sistemo."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Kontrolas ĝisdatigojn, diskojn, spacon kaj servojn."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Labortablaj aplikaĵoj: Bazaar (Flathub). CLI-iloj: brew, aŭ toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Sekure liberigas spacon."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: la loko por komandliniaj iloj. Ne necesas restartigi."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# skripto kiu kontrolas nur ID=fedora povas diri \"unsupported\": uzu ĝiajn Fedora-paŝojn aŭ toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Elsalutigas vin."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Kreas Fedora-ujon kiu kongruas kun ĉi tiu eldono."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Ne instalita. La terminalo estas Ghostty: Super+T malfermas ĝin."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# Ne en la baza sistemo: ĝi estas nurlega bildo."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Nenio estas kunhavigata, krom se vi elektis tion."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# La helpaj komandoj de Oni Blue. Provu ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Skriptoj kiuj subtenas Fedora legas ID_LIKE. Tiu kiu kontrolas nur"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Montras la sisteman version kiun vi uzas, la antaŭan konservitan"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Montras kion ĉi tiu komputilo kunhavigas, kaj kiel ŝanĝi ĉiun."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# Lanĉas la aplikaĵon kiel systemd-unuon. Uzu ĉi tiun formon en viaj klavkombinoj."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Paŝoj ene de via toolbox-ujo."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Ankoraŭ ĉeestas. Terminaloj lanĉas fish, kaj bash restas la ensaluta ŝelo."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# La defaŭlta redaktilo."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# La ĉefa terminalo. Super+T malfermas ĝin."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# La sistemaj dosieroj estas nurlegaj, do plej multaj sudo-kutimoj ne validas."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Ĉi tiu demo konas kelkajn komandojn. Tajpu help por vidi ilin."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Provu: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Tajpu komandon kiun vi uzus en alia distribuaĵo. Tajpu help por ideoj."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Tajpu help por la komandoj kiujn ĉi tiu demo konas."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# Ĉi tie cat rulas bat."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# en la startmenuo, kaj ĝisdatigon kiu atendas vian sekvan restartigon."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# Ĉi tie ls, ll kaj lt rulas eza."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install aldonas RPM kiel tavolon sur la bildo. Ĝi funkcias, sed ĝi"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# malrapidigas ĝisdatigojn, do ĝi estas la lasta rimedo. Ĝisdatigoj venas memstare."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, poste toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# kie dnf funkcias kiel kutime."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd saltas al dosierujoj kiujn vi ofte uzas."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 kaj %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 nun havas titolbreton. Ĝi ŝanĝiĝis tuj."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 nun ne havas titolbreton. Fermu ĝin per Super+Q, aŭ trenu ĝin tenante Super."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "%1 klavoj nun faras ion"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 nun havas du titolbretojn, sian kaj nian. Tial Aŭtomata lasas ĝin trankvila."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 el %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 malfermiĝas en"
+  },
+  "%1 results": {
+    "%1 results": "%1 rezultoj"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "Fonbildo %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 el %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Rapida kontrolo"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, revenos al tio"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, komforte"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: reen al Aŭtomata"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: titolbreto kaŝita"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: titolbreto montrata"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**Dosieroj**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Sistem-monitoro** (enkonstruita en DMS), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": ".exe-programoj ne ruliĝas rekte"
+  },
+  "0 of 0": {
+    "0 of 0": "0 el 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 klavo nun faras ion"
+  },
+  "1 result": {
+    "1 result": "1 rezulto"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 malfermi · Shift+cifero privata · R memori · C kopii · S agordoj · Esc nuligi"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 fenestroj:</b> la plej nova dividis la fenestron en kiu vi estis. Nenio kaŝiĝas malantaŭ io."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "Etikedo <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>Ĉiuj fenestroj</b> agordas ĉiujn fenestrojn samtempe: Aŭtomata, <b>Ŝaltita por ĉiuj</b> aŭ <b>Malŝaltita</b>. Aplikaĵoj kiujn vi agordis unuope gardas vian elekton. Provu prefere unu aplikaĵon."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Ŝargiĝas</b> ĝis %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>DMS-agordoj → Baterio</b>, en la karto <b>Protekto</b>. Ĝi petas vian pasvorton unufoje por apliki, poste montras “Ŝarglimo aplikita”."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Glita.</b> Trenu ĝin per ĝia titolbreto. Premu {Super+Shift+F} denove por kaheligi ĝin."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Senpaga, kaj via.</b> Neniu konto por krei, neniuj reklamoj, nenio sendata ien krom se vi elektas tion."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Plena je 100%.</b> Neniu limo ĉe ĉi tiu tekkomputilo."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Tutekrane:</b> eĉ la breto flankeniĝas. Premu {Super+F} denove por reveni."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Tenata je %1%.</b> Konektita, ne ŝargiĝas. La baterio ripozas."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Ĝi estas</b> rpm-ostree: nurlega bildo, ĝisdatigata tute. Neniu <code>dnf install</code> en la gastiganto; aplikaĵoj venas el Flathub, CLI-iloj el Homebrew aŭ toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Kiel</b> Windows Update kaj System Restore, enkonstruitaj kaj aŭtomataj. Ĝi neniam restartigas vian komputilon por vi."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>Kiel</b> telefona ĝisdatigo: la tuta sistemo estas interŝanĝata samtempe, kaj la malnova estas konservata por ĉiu okazo."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>Kiel</b> la sigelita sistema volumo de macOS: aplikaĵoj ne povas ŝanĝi ĝin. Kaj la antaŭa versio ĉiam estas nur unu restartigon for."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Maksimumigita.</b> La breto restas. {Super+Down} restarigas ĝin."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Ne ŝargiĝas.</b> Ĝi estas super la limo de %1%, do ĝi restas je %2%. Ĝi malpliiĝas nur dum vi uzas la baterion."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Memorita:</b> %1 malfermiĝis rekte en %2, sen demando."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>Malfaro koncernas la sistemon, neniam viajn dosierojn.</b> Ĝisdatigoj kaj malfaroj ne tuŝas vian hejman dosierujon. Tenu savkopiojn de viaj dosieroj, kiel ĉe ĉiu komputilo."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>Sama tasko kiel</b> KWin aŭ Mutter, sed kahela, kiel i3 aŭ sway, kun glataj animacioj. Ĝi ankaŭ regas viajn labortablojn (laborspacojn)."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>Sama tasko kiel</b> la parto de Windows kiu movas, kroĉas kaj stakigas fenestrojn. Pensu pri Snap Layouts, farata por vi ĉiufoje."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>Sama tasko kiel</b> la parto de macOS kiu movas fenestrojn, plus Spaces kaj Mission Control. Pensu pri Split View, farata por vi ĉiufoje."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Konservita por poste.</b> Ĝi estas markita en la breto, por ke vi povu reveni iam ajn."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>Pensu pri</b> dividita ekrano en tabulkomputilo, farata por vi ĉiufoje kiam vi malfermas aplikaĵon."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>Markita.</b> Ĝi aperas en la supra breto."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>Du fenestroj:</b> la ekrano dividiĝas en du."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>Ĝisdatigo preta.</b> Ĝi instaliĝos ĉe via sekva restartigo. Via nuna versio restas en la startmenuo."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>tenata"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>faras ion kun tio kion vi tenas"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Facila"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Malpeza"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>Sekura"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Stabila"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> kopiis %1. Nenio malfermiĝis."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: ĉi tiu retejo memoros la profilon kiun vi elektas."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> aŭ la supra breto por navigi"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> movi <kbd>Enter</kbd> malfermi"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Malsupre</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Elŝutiĝas nokte</small>Sekva"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Konservita por ĉiu okazo</small>Antaŭa"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Meze</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Sigelita, nurlega</small>Nun"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Supre</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>Bonvenon al via <em>nova labortablo</em>"
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "Baterio kiu daŭras <em>jarojn</em> pli longe"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Ujo kun propra pakaĵmastrumilo: `toolbox create`, poste `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Labortabla klavkombino. Ŝanĝu ĝin en DMS-agordoj → Klavkombinoj."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "Distribuaĵo: Fedora Silverblue kun Hyprland kaj DMS, agordita por vi"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "Bona komenco. Super+/ montras la liston kiam ajn vi bezonas ĝin."
+  },
+  "A fresh start": {
+    "A fresh start": "Freŝa komenco"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Plena ŝelo en unu: breto, lanĉilo, sciigoj kaj agordoj, verkita por Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Klavaro kiu <em>klarigas</em> sin"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Svelta labortablo kiu lasas la forton de via komputilo al viaj aplikaĵoj."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "Maksimumigita fenestro restas surloke. Alklaku ĝian <b>+</b> denove, aŭ premu {Super+Down}, por remeti ĝin en ĝian kahelon."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "Moderna aspekto por 7-Zip: kreas kaj malfermas 7z, zip kaj tar, kaj malfermas rar, gz, bz2 kaj xz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "Nova fonbildo ĉiujn 15 minutojn"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "Pasvortmastrumilo. Viaj pasvortoj restas en unu ŝlosita dosiero en ĉi tiu komputilo."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "Bildo de tio, kio plenigas vian diskon."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "Panelo de rapidaj agordoj"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "Dua fenestro dividas la ekranon en du. Tria denove dividas unu duonon."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "Mallonga trarigardo, po unu ekrano. Ĉiu bildo ĉi tie estas ludilo: alklaku ĝin, trenu ĝin, premu klavojn. Nenio kion vi faras ĉi tie ŝanĝas vian komputilon."
+  },
+  "A slow app": {
+    "A slow app": "Malrapida aplikaĵo"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "Kalkulo, rekte en la lanĉilo."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "Kahela Wayland-kompoziciilo, kiel sway, kun animacioj"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Ilaro por konstrui la aferojn ĉirkaŭ fenestroj: bretojn, menuojn, ŝprucfenestrojn. DMS estas konstruita per ĝi. En via labortablo ĝi simple funkcias; vi neniam malfermas ĝin."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Action Center / rapidaj agordoj"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Activity Monitor"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Aldonu aŭ forigu klavon."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "Aldonu viajn proprajn en la aplikaĵo <b>Fonbildoj</b>: Malhela, Hela aŭ Ambaŭ."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Aldonu viajn proprajn fonbildojn kaj ordigu ilin en Malhela, Hela aŭ Ambaŭ."
+  },
+  "Again": {
+    "Again": "Denove"
+  },
+  "All": {
+    "All": "Ĉio"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "Ĉio farita. Ĝuu Oni Blue."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Ĉiuj klavkombinoj"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "Ĉiuj dek labortabloj jam havas ion."
+  },
+  "All windows": {
+    "All windows": "Ĉiuj fenestroj"
+  },
+  "Already here": {
+    "Already here": "Jam ĉi tie"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Jam en via <em>komputilo</em>"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "Aplikaĵo misfunkcias"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Aplikaĵa klavkombino: ĝi funkcias ene de aplikaĵoj."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "Aplikaĵo havebla nur kiel AppImage"
+  },
+  "An update arrives": {
+    "An update arrives": "Alvenas ĝisdatigo"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "Kaj <em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "Android-agordoj"
+  },
+  "Android apps": {
+    "Android apps": "Android-aplikaĵoj"
+  },
+  "Another Linux": {
+    "Another Linux": "Alia Linukso"
+  },
+  "Answer each one": {
+    "Answer each one": "Respondu ĉiun"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Apliki"
+  },
+  "Apps": {
+    "Apps": "Aplikaĵoj"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Aplikaĵoj demandas antaŭ ol uzi viajn dosierojn, kameraon aŭ mikrofonon."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Aplikaĵoj startas kiel systemd-unuoj. Lanĉu aplikaĵojn per `uwsm app -- <app>` en viaj klavkombinoj. Elsalutu per `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Aplikaĵoj ĝisdatiĝas dum vi uzas ilin. Ili neniam bezonas plenan restartigon, nur restartigon de tiu aplikaĵo."
+  },
+  "Archive tools": {
+    "Archive tools": "Arĥivaj iloj"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Arĥivoj malfermiĝas en %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft-lanĉilo"
+  },
+  "Ask for help": {
+    "Ask for help": "Peti helpon"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Demandas unue, ĉiufoje"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Aŭroraj pintoj"
+  },
+  "Auto": {
+    "Auto": "Aŭtomata"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Aŭtomata, Montri aŭ Kaŝi por ĉiu aplikaĵo, kaj la butonoj kiujn vi volas. Vidu la lumbildon pri titolbretoj."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "Aŭtomata: Oni Blue donas al ĉi tiu aplikaĵo titolbreton."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Aŭtomata: titolbreto nur se la aplikaĵo ne desegnas sian propran."
+  },
+  "Automatic": {
+    "Automatic": "Aŭtomata"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Aŭtomata kahelado, plus {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Aŭtomata. Ĝi neniam restartigas vian komputilon por vi"
+  },
+  "Back": {
+    "Back": "Reen"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Reen en la kaheloj."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Reen ĉe <b>Versio %1</b>, ĝuste kiel ĝi estis. Viaj dosieroj neniam estis tuŝitaj."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Reen al tekkomputilo kun subteno"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Reen al labortablo %1."
+  },
+  "Back to the start": {
+    "Back to the start": "Reen al la komenco"
+  },
+  "Bar": {
+    "Bar": "Breto"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "Kun aŭ sen breto, ĉi tiuj ĉiam funkcias"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Baterioj eluziĝas plej rapide je 100%. <b>Ŝarglimo</b> ĉesigas la ŝargadon frue, ekzemple je 80%. Trenu la limon, premu Apliki kaj konektu."
+  },
+  "Battery": {
+    "Battery": "Baterio"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Baterio je %1 procentoj"
+  },
+  "Battery backup": {
+    "Battery backup": "Rezerva baterio"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar estas la aplikaĵvendejo. Aplikaĵoj el ĝi ĝisdatiĝas memstare."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Bazaar-subtegmento"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Antaŭa<small id=\"vbefore\">Versio 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "Plej bona: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Blokita. La sistemaj dosieroj estas nurlegaj, do aplikaĵoj ne povas difekti ilin."
+  },
+  "Boot menu": {
+    "Boot menu": "Startmenuo"
+  },
+  "Browser": {
+    "Browser": "Retumilo"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Retumilaj profiloj"
+  },
+  "Browser picker": {
+    "Browser picker": "Retumilelektilo"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Elektilo de retumila profilo"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Retumiloj, babilo, oficejo, ludoj, kreivaj aplikaĵoj"
+  },
+  "Built in": {
+    "Built in": "Enkonstruita"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Brulas malvarme. Neniam estingiĝas."
+  },
+  "Calculator": {
+    "Calculator": "Kalkulilo"
+  },
+  "Camera": {
+    "Camera": "Kamerao"
+  },
+  "Cancel": {
+    "Cancel": "Nuligi"
+  },
+  "Cancelled.": {
+    "Cancelled.": "Nuligita."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "Nuligita. Nenio malfermiĝis."
+  },
+  "Carry a window": {
+    "Carry a window": "Porti fenestron"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "Portado estas malŝaltita. La ciferoj sube nur saltas."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "Portado estas ŝaltita: elektu labortablan numeron sube, kaj la fenestro en kiu vi estas iras tien kun vi."
+  },
+  "Carry the window": {
+    "Carry the window": "Portu la fenestron"
+  },
+  "Categories": {
+    "Categories": "Kategorioj"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "Ŝanĝu ĝin iam ajn per la butono supre. La ekrano <b>Via stilo</b> de la instalilo ankaŭ demandis tion; la aplikaĵo <b>Presets</b> poste ŝanĝas viajn klavojn, gestojn kaj rulumadon."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Ŝanĝi la gestojn"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Ŝanĝi la fonbildon"
+  },
+  "Changed": {
+    "Changed": "Ŝanĝita"
+  },
+  "Chapters": {
+    "Chapters": "Ĉapitroj"
+  },
+  "Charge limit": {
+    "Charge limit": "Ŝarglimo"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Ŝarglimo aplikita"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "Ŝarglimo ne estas subtenata en ĉi tiu aparataro."
+  },
+  "Chat": {
+    "Chat": "Babilo"
+  },
+  "Check": {
+    "Check": "Kontroli"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "Etikedoj malvastigas ĝin"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "Etikedoj sub la serĉkampo ordigas viajn aplikaĵojn; la aliaj atendas sub <b>Pli ▾</b>. Rulumu super ili aŭ premu {Ctrl+Tab}; {Ctrl+1} ĝis {Ctrl+9} saltas al unu."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Elektu retumilan profilon"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Elektu version por starti"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Elektu la antaŭan version en la startmenuo"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Elektu kion faras glitoj kaj pinĉoj sur la tuŝplato. Komence kiel Mac-tuŝplato."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Elektu kiuj aplikaĵoj ricevas titolbreton"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Elekti retumilan profilon"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Elekti fonbildon"
+  },
+  "Class group": {
+    "Class group": "Klasa grupo"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "Forigi la markojn"
+  },
+  "Click Super": {
+    "Click Super": "Alklaku Super"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Alklaku Super denove por malteni: frapeto de nur Super malfermas la lanĉilon."
+  },
+  "Click a file": {
+    "Click a file": "Alklaku dosieron"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Alklaku dosieron por vidi kiu aplikaĵo malfermas ĝin."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Alklaku tenatan klavon denove por malteni ĝin."
+  },
+  "Click a link": {
+    "Click a link": "Alklaku ligilon"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Alklaku ligilon en la babilo."
+  },
+  "Click a window": {
+    "Click a window": "Alklaku fenestron"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Unue alklaku fenestron."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Alklaku iun ajn fenestron en la labortablo. En via labortablo, Esc nuligas."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Alklaku ĝin, aŭ iun ajn klavon. Lumigitaj klavoj faras ion."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "Alklaku la klavojn: unue la tenklavojn, poste la klavon. Frapeto de Super estas Super dufoje."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Alklaku la emblemon aŭ frapetu <b>Super</b> en la butonoj por malfermi la lanĉilon. Aŭ premu <kbd>T</kbd> kiam la labortablo estas elektita."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Alklaku la emblemon por malfermi aplikaĵojn"
+  },
+  "Clipboard": {
+    "Clipboard": "Tondujo"
+  },
+  "Clipboard history": {
+    "Clipboard history": "Tonduja historio"
+  },
+  "Close": {
+    "Close": "Fermi"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Fermi (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Fermi fenestron"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Fermu ĝin kaj malfermu denove"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "Fermu ĝin per {Super+Q}, poste malfermu ĝin el la lanĉilo. Aplikaĵoj ĝisdatiĝas aparte de la sistemo, do kutime tio sufiĉas."
+  },
+  "Close search": {
+    "Close search": "Fermi serĉon"
+  },
+  "Close the guide": {
+    "Close the guide": "Fermi la gvidilon"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Fermi fenestron (terminaloj demandas unue)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Fermita. La aliaj kreskas por plenigi la spacon."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Marborda tramo"
+  },
+  "Color picker": {
+    "Color picker": "Kolorelektilo"
+  },
+  "Colors": {
+    "Colors": "Koloroj"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "Koloroj venas el via fonbildo. Kromprogramoj kiel Wisp aldonas la etaĵojn."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "Koloroj sekvas vian <em>fonbildon</em>"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Koloroj prenitaj el ĉi tiu fonbildo:"
+  },
+  "Come back to this": {
+    "Come back to this": "Revenos al tio"
+  },
+  "Comfortable": {
+    "Comfortable": "Komforte"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "Ĉu jam komforta kun <em>%1</em>?"
+  },
+  "Coming from": {
+    "Coming from": "Venante de"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Venante de Windows. Alklaku por ŝanĝi"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Venante de Mac. Alklaku por ŝanĝi"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Ĉu vi venas de Mac?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Venante de alia Linukso. Alklaku por ŝanĝi"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "Klavo Command"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Komandliniaj kaj programistaj iloj"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "Komandliniaj iloj: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Regcentro"
+  },
+  "Control center": {
+    "Control center": "Regcentro"
+  },
+  "Copied": {
+    "Copied": "Kopiita"
+  },
+  "Copy": {
+    "Copy": "Kopii"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Kopii (ene de aplikaĵoj, kiel en Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "Kopii kaj alglui estas same"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "Kopii kaj alglui uzas Ctrl, ne ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Kopii, en terminalo"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Karmezinaj pintoj"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) estas la <b>ŝelo</b>: la breto, lanĉilo, doko, sciigoj, rapidaj agordoj, ŝlosekrano kaj agordoj. Elektu parton."
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS-agordoj"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS-agordoj → Baterio"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS-agordoj → Kromprogramoj"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS estas konstruita per Quickshell, ilaro por fari labortablojn. Vi neniam bezonas tuŝi ĝin. Se DMS estas la domo en kiu vi loĝas, Quickshell estas la brikoj el kiuj ĝi estas farita."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS estas ĉio <em>ĉirkaŭ</em> viaj fenestroj"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS estas la breto, lanĉilo, doko, rapidaj agordoj kaj agordoj: ĉio ĉirkaŭ viaj fenestroj."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS prenas la kolorojn de la breto, menuoj, butonoj kaj multaj aplikaĵoj el via fonbildo. Ŝanĝu ĝin per {Super+W} kaj ĉio sekvas. Elektu unu."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS akceptas kromprogramojn: etajn aldonaĵojn kiuj loĝas en la breto aŭ aperas kiam vi bezonas ilin. Ĉi tiuj venas kun Oni Blue."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, supre"
+  },
+  "Dark": {
+    "Dark": "Malhela"
+  },
+  "Dark mode": {
+    "Dark mode": "Malhela reĝimo"
+  },
+  "Default": {
+    "Default": "Defaŭlta"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "Dependas de la tekkomputilo"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "Labortablo %1, %2 fenestroj"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "Labortablo %1, 1 fenestro"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "Labortablo %1, malplena"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "Labortablo <b>%1</b>, malplena kaj preta."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "Labortablo <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Labortablaj aplikaĵoj"
+  },
+  "Desktops": {
+    "Desktops": "Labortabloj"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "Labortabloj 1 ĝis 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Demo de labortabloj. Premu 1 ĝis 0 por salti, Shift kaj ciferon por movi la fenestron tien, maldekstran kaj dekstran sagojn por la antaŭa kaj sekva labortablo, D por nova labortablo, O por la superrigardo."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Labortabloj: {Super+1} … {Super+0}, aŭ glitu flanken per tri fingroj"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "Dialogoj jam glitas."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Dialogoj kaj etaj ŝprucfenestroj <b>glitas memstare</b>. Alklaku OK por fermi ĝin."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Analizilo de diskuzo"
+  },
+  "Disks": {
+    "Disks": "Diskoj"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Diskoj kaj konservado"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Ekranreĝimo (sekva profilo)"
+  },
+  "Dock": {
+    "Dock": "Doko"
+  },
+  "Docs": {
+    "Docs": "Dokumentoj"
+  },
+  "Documents": {
+    "Documents": "Dokumentoj"
+  },
+  "Done": {
+    "Done": "Farita"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "Elŝutante <b>Version %1</b> fone. Nenio ŝanĝiĝas dum vi laboras."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Trenu titolbreton sur alian fenestron por interŝanĝi flankojn. Trenu la interspacon inter fenestroj por ŝanĝi grandon."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Trenu titolbreton por movi fenestron. {Super+Shift+F} igas ĝin gliti."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Trenu por ŝanĝi grandon"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Faligita sur neniun fenestron, do ĝi revenis. Faligu ĝin sur alian fenestron por movi ĝin tien."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: la breto, doko, sciigoj, rapidaj agordoj, ŝlosekrano kaj agordoj. Konstruita per Quickshell. Kromprogramoj aldonas pli, kiel la lanĉilo de Oni Blue."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Ĉiu aplikaĵo tenas siajn menuojn en sia propra fenestro"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Ĉiu nova fenestro prenas duonon de la spaco. Nenio kaŝiĝas."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "Aliloke"
+  },
+  "Emoji": {
+    "Emoji": "Emoĝioj"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emoji & Symbols (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Emoĝia panelo"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Malplena labortablo. Malfermu ion per {Super+T} aŭ la lanĉilo."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter kopias la respondon"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "Enigu vian pasvorton por malŝlosi"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Ĉiu aplikaĵo kiun vi havas, kun ĝia grando kaj datumoj. Forigu restaĵojn, revenu al pli malnova versio, aŭ aldonu alian aplikaĵfonton."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Ĉiu retumilo, ĉiu profilo"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "Ĉiu komputilo bezonas operaciumon: la programon kiu startigas ĝin, montras viajn aplikaĵojn kaj tenas ĉion funkcianta. Telefonoj havas iOS aŭ Android. Ĉi tiu komputilo havas Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "Ĉiu funkcio"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Ĉiu ligilo demandas kie ĝi <em>apartenas</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Ĉiu ligilo demandas en kiu retumilo kaj profilo ĝi malfermiĝu."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Ĉiu ligilo demandas en kiu retumilo kaj profilo ĝi malfermiĝu. {Super+B} malfermas ĝin iam ajn."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Ĉiu ligilo demandas en kiu retumilo kaj profilo malfermi ĝin. Ankoraŭ neniu retumilo? Prenu unu el Bazaar, la aplikaĵvendejo."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Ĉiu ligilo demandas en kiu retumilo kaj profilo malfermi ĝin: %1. Premu R tie, kaj tiu retejo ĉiam malfermiĝos en la profilo kiun vi elektas."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Ĉiujn. Vi konas la vojon."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Ĉiu klavkombino"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Ĉiu ĝisdatigo estas malfarebla"
+  },
+  "Everyday": {
+    "Everyday": "Ĉiutage"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Ĉio ĉirkaŭ viaj fenestroj"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Ĉio funkcias per muso, tuŝplato aŭ tuŝekrano. Klavkombinoj estas tie kiam vi volas iri pli rapide: {Super+/} listigas ilin ĉiujn."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Ĉio funkcias per la muso. Klavkombinoj estas aldonaĵoj, neniam ekzameno."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "Ĉio kion vi uzis antaŭe havas lokon ĉi tie, plejparte je unu klavo. La aplikaĵo Presets igas klavojn funkcii kiel la komputilo kiun vi konas."
+  },
+  "Explore": {
+    "Explore": "Esplori"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Ŝatataj aplikaĵoj malsupre"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: sistemo kiu <em>ne povas rompi</em> sin mem"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, bild-bazita kun rpm-ostree. Flatpak por aplikaĵoj, toolbox aŭ brew por la cetero"
+  },
+  "File Explorer": {
+    "File Explorer": "File Explorer"
+  },
+  "Files": {
+    "Files": "Dosieroj"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Filtri klavkombinojn"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Filtrilo: ekrankopio, labortablo, ŝlosi…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "Unuaj dek minutoj"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Unue: de kie vi <em>venas?</em>"
+  },
+  "Five things": {
+    "Five things": "Kvin aferoj"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak kaj Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Turni dividon de flank-al-flanke al supre-kaj-malsupre"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Turni kaj kroĉi"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "Turnado bezonas du fenestrojn flank-al-flanke aŭ stakigitajn. Malfermu alian."
+  },
+  "Flip split": {
+    "Flip split": "Turni dividon"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "Turnu tiun dividon per {Super+J}"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "Turni la dividan direkton"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Turnita: <b>flank-al-flanke</b> fariĝis <b>supre-kaj-malsupre</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Turnita: <b>supre-kaj-malsupre</b> fariĝis <b>flank-al-flanke</b>."
+  },
+  "Float": {
+    "Float": "Gliti"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Glitigi fenestron (premu denove por kaheligi)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "Dosierujoj malfermiĝas en %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "Por aplikaĵoj kiuj venas kiel AppImage. Ĝi aldonas ilin al la lanĉilo kaj tenas ilin ĝisdataj."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "Por la scivolemaj: ĝi estas QtQuick (QML) ŝel-ilaro, kaj DMS estas plena ŝelo verkita por ĝi."
+  },
+  "Forget everything": {
+    "Forget everything": "Forgesi ĉion"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Forgesita. Ĉiu ligilo denove demandas."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Formatu diskon, kontrolu ĝian sanon"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Formatu diskon, kontrolu ĝian sanon, aŭ faru diskobildon."
+  },
+  "From Windows": {
+    "From Windows": "De Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "De Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "De alia Linukso"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "De nun ĉiu klavkombino montras ĝin tiel, kiel {Super+T} por terminalo."
+  },
+  "From the launcher": {
+    "From the launcher": "El la lanĉilo"
+  },
+  "Full screen": {
+    "Full screen": "Tutekrane"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Tutekrane (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Tutekrano"
+  },
+  "Gestures": {
+    "Gestures": "Gestoj"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "Prenu aplikaĵon kiun vi ŝatas el **Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Akiri kaj mastrumi aplikaĵojn"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Prenu aplikaĵojn el Bazaar"
+  },
+  "Getting apps": {
+    "Getting apps": "Akiri aplikaĵojn"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Brila groto"
+  },
+  "Go back one version": {
+    "Go back one version": "Reiru unu version"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Trarigardi ĝin denove nun"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Iri al labortablo %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Iri al labortablo 1 ĝis 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Iri al labortablo 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Iri al la sekva labortablo"
+  },
+  "Groups": {
+    "Groups": "Grupoj"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "Ĉu vi jam renkontis <em>ĉi tiujn</em>?"
+  },
+  "Heard of it": {
+    "Heard of it": "Aŭdis pri ĝi"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge kaj pli, trovitaj memstare. Ĉiu profilo ricevas karton kun sia nomo, koloro kaj foto."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "Jen kiel vi sentas pri ĉiu parto. Alklaku unu por reveni al ĝi. Malfermu ĉi tiun gvidilon denove iam ajn: <b>Bonvenon al Oni Blue</b> en la lanĉilo."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "Jen la plano por lundo:"
+  },
+  "Hide": {
+    "Hide": "Kaŝi"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Tenu Shift dum la komputilo startas kaj elektu la antaŭan version. Se ĝi ne povas starti, ĝi revenas memstare. Viaj dosieroj restas."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Tenu Super kaj trenu por movi fenestron. Glitu per tri fingroj. Kaj la plena listo, se vi ŝatas listojn."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew aŭ toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. Aŭ toolbox-ujo: `toolbox create`, poste `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Hejmtasko afiŝita:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Kiel vi volas vidi la trarigardon?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>aranĝas</em> viajn fenestrojn"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland estas la <b>fenestroadministrilo</b>: ĝi desegnas ĉiun fenestron, decidas kien ĝi iras kaj animacias ĝin. La granda diferenco kiun vi rimarkos: fenestroj ne amasiĝas."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland lokigas viajn fenestrojn: ili dividas la ekranon anstataŭ amasiĝi."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland uzas sian Lua-agordon"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, malsupre"
+  },
+  "I know it": {
+    "I know it": "Mi konas ĝin"
+  },
+  "I use both": {
+    "I use both": "Mi uzas ambaŭ"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Mi ne certas kio misas"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Mi ankoraŭ blokiĝas"
+  },
+  "If you added it": {
+    "If you added it": "Se vi aldonis ĝin"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "Se vi memoras <em>kvin</em> aferojn"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Bildomontrilo"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "Bildoj malfermiĝas en %1."
+  },
+  "In a window": {
+    "In a window": "En fenestro"
+  },
+  "In the terminal": {
+    "In the terminal": "En la terminalo"
+  },
+  "Internet": {
+    "Internet": "Interreto"
+  },
+  "It changes at once": {
+    "It changes at once": "Ĝi ŝanĝiĝas tuj"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Ĝi kontrolas ĝisdatigojn, diskojn, spacon kaj servojn. Por sekure liberigi spacon:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Ĝi ne povis starti ĝuste, do <b>via komputilo revenis al Versio %1 memstare</b>. Viaj dosieroj neniam estis tuŝitaj."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Ĝi faras la laboron kiun Windows faris: ĝi startigas vian komputilon, montras viajn aplikaĵojn kaj tenas ĉion funkcianta. Ĝi estas senpaga, ĝi ne observas kion vi faras, kaj ĝi konsistas el malfermaj pecoj kiujn ĉiu povas kontroli."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Ĝi faras la laboron kiun macOS faris: ĝi startigas vian komputilon, montras viajn aplikaĵojn kaj tenas ĉion funkcianta. Ĝi estas senpaga, ĝi ne observas kion vi faras, kaj ĝi konsistas el malfermaj pecoj kiujn ĉiu povas kontroli."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "Ĝi elŝutiĝas fone, dum la nokto. Nenio ŝanĝiĝas dum vi laboras."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Ĝi desegnas la fenestrojn mem kaj movas ilin. Vi renkontis ĝin antaŭ momento."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Ĝi desegnas viajn fenestrojn, kaheligas ilin dum vi malfermas ilin kaj animacias ilin. Ĝi ankaŭ regas viajn labortablojn: ĝis dek, je unu klavo."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "Ĝi instalas kaj ĝisdatigas AppImage-ojn."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "Ĝi instaliĝos ĉe via sekva restartigo."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Ĝi prezentas sin kiel Oni Blue, konstruita sur Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Ĝi dividiĝas dum vi malfermas"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "Ĝi komenciĝas ĉe <b>Ĉi tiu fenestro</b>, tiu kiun vi uzis laste. <b>Alklaki fenestron</b> elektas alian."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Ĝi komenciĝas ĉe Ĉi tiu fenestro: %1, tiu kiun vi uzis laste. Elektu Aŭtomata, Montri aŭ Kaŝi."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "De nun ĝi ĉiam malfermiĝos tie."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Ĝi funkcias tuj kiam vi konservas. Ne necesas elsaluti."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Ĝi funkcias kie la mikroprogramo de la tekkomputilo havas ŝargsojlon. Kie ne, DMS diras ke ĝi ne estas subtenata en ĉi tiu aparataro."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Ĝi estas Linuksa sistemo, agordita por vi: Fedora Silverblue sube, Hyprland kaj DMS supre, kun aplikaĵoj, peliloj kaj ĝisdatigoj kiuj jam funkcias kune."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Ĝi jam estas kiel eble plej maldekstre."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Ĝi jam estas kiel eble plej dekstre."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Ĝi estas libera. Donu al ĝi taskon en DMS-agordoj → Klavkombinoj."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Ĝi konsistas el pecoj: Hyprland por fenestroj, DMS ĉirkaŭ ili, Fedora Silverblue sube."
+  },
+  "It's:": {
+    "It's:": "Ĝi estas:"
+  },
+  "Jump": {
+    "Jump": "Salti"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Saltu al parto, aŭ tajpu kion vi serĉas."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "Saltu al labortablo 2 per {Super+2}, kaj reen per {Super+1}"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Nur la trarigardo, nenio alia sur la ekrano. Plej bone por unua rigardo."
+  },
+  "Keep going.": {
+    "Keep going.": "Daŭrigu."
+  },
+  "Keep my progress": {
+    "Keep my progress": "Konservi mian progreson"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Tenu vian labortablon ĉirkaŭ ĝi, por provi aferojn dum vi iras."
+  },
+  "Keyboard": {
+    "Keyboard": "Klavaro"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Klavkombinoj"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Klavaro. Alklaku klavojn, aŭ elektu ĝin kaj premu verajn klavojn."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Klavoj, tuŝplato kaj rulumado kiel en Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Klavoj, tuŝplato kaj rulumado kiel en Mac"
+  },
+  "Language": {
+    "Language": "Lingvo"
+  },
+  "Language: %1": {
+    "Language: %1": "Lingvo: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A montras la superrigardon, Launch B la lanĉilon"
+  },
+  "Launcher": {
+    "Launcher": "Lanĉilo"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Agordoj de la lanĉilo"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Forlasi tutekranon"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Forlasi tutekranon (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Lasi aplikaĵon ŝanĝi sisteman dosieron"
+  },
+  "Let's begin": {
+    "Let's begin": "Ni komencu"
+  },
+  "Light": {
+    "Light": "Hela"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Hela kaj malhela, ĉiu kun siaj propraj fonbildoj"
+  },
+  "Light mode": {
+    "Light mode": "Hela reĝimo"
+  },
+  "Light or dark": {
+    "Light or dark": "Hela aŭ malhela"
+  },
+  "Like…": {
+    "Like…": "Kiel…"
+  },
+  "Lock": {
+    "Lock": "Ŝlosi"
+  },
+  "Lock screen": {
+    "Lock screen": "Ŝlosekrano"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Ŝlosi la ekranon"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Ŝlosi, elsaluti aŭ malŝalti"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Serĉu la aferon al kiu vi etendas la manon."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Ĉu vi serĉas ion?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "Multo jam estas ĉi tie: Dosieroj, PDF-montrilo, pasvortmastrumilo kaj pli."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "Farita el <em>kvar</em> pecoj"
+  },
+  "Make a window float": {
+    "Make a window float": "Glitigi fenestron"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Tutekranigi fenestron"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "Igu ĝin funkcii kiel la komputilo kiun vi <em>konas</em>"
+  },
+  "Make it yours": {
+    "Make it yours": "Faru ĝin via"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "Igu klavkombinojn, tuŝplatajn gestojn kaj rulumadon funkcii kiel Windows, Mac aŭ GNOME. Elektu ĉiun aparte."
+  },
+  "Maximize": {
+    "Maximize": "Maksimumigi"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Maksimumigi fenestron"
+  },
+  "Media": {
+    "Media": "Aŭdvidaĵoj"
+  },
+  "Meet %1": {
+    "Meet %1": "Konatiĝu kun %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "Konatiĝu kun DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Konatiĝu kun Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Konatiĝu kun Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "Konatiĝu kun via <em>klavo Super</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Reĝimo"
+  },
+  "More": {
+    "More": "Pli"
+  },
+  "More help": {
+    "More help": "Pli da helpo"
+  },
+  "More than apps": {
+    "More than apps": "Pli ol aplikaĵoj"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "Plej multaj Windows-klavoj funkcias ankaŭ ĉi tie. Serĉu la aferon al kiu vi etendas la manon."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "Plej multaj popularaj aplikaĵoj havas Linuksan version en Bazaar. Multaj aliaj funkcias kiel retaplikaĵoj. Steam memstare rulas plej multajn Windows-ludojn."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "Plej multaj klavkombinoj komenciĝas per unu klavo, nomata <b>Super</b>. Sur via klavaro ĝi estas <b>⌘ Command</b>, apud la spacoklavo."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "Plej multaj klavkombinoj komenciĝas per unu klavo, nomata <b>Super</b>. Sur via klavaro ĝi estas la <b>Windows-klavo</b> ĉe PC, <b>⌘ Command</b> ĉe Mac."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "Plej multaj klavkombinoj komenciĝas per unu klavo, nomata <b>Super</b>. Sur via klavaro ĝi estas tiu kun la <b>Windows-emblemo</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "Plej multaj klavkombinoj komenciĝas per unu klavo, nomata <b>Super</b>. Kiu ĝi estas sur via klavaro?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Musrado"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Muso, tuŝplato kaj <em>ĉiu</em> klavkombino"
+  },
+  "Move": {
+    "Move": "Movi"
+  },
+  "Move a window": {
+    "Move a window": "Movi fenestron"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Movi serĉon maldekstren"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Movi serĉon dekstren"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Movi la fenestron al labortablo %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Movi la fenestron al labortablo 1 ĝis 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Movi maldekstren"
+  },
+  "Move to the right": {
+    "Move to the right": "Movi dekstren"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Movi fenestron al la maldekstra ekrano"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Movi fenestron al la dekstra ekrano"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Movita: ĝi prenis la <b>malsupran</b> flankon de %1. Faligu ĝin apud alia rando por elekti alian flankon."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Movita: ĝi prenis la <b>maldekstran</b> flankon de %1. Faligu ĝin apud alia rando por elekti alian flankon."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Movita: ĝi prenis la <b>dekstran</b> flankon de %1. Faligu ĝin apud alia rando por elekti alian flankon."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Movita: ĝi prenis la <b>supran</b> flankon de %1. Faligu ĝin apud alia rando por elekti alian flankon."
+  },
+  "Mum": {
+    "Mum": "Panjo"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "Muziko ludas en %1."
+  },
+  "Natural": {
+    "Natural": "Natura"
+  },
+  "New desktop": {
+    "New desktop": "Nova labortablo"
+  },
+  "New tab": {
+    "New tab": "Nova langeto"
+  },
+  "New to all of it": {
+    "New to all of it": "Ĉio nova por mi"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Ĉio nova por mi. Alklaku por ŝanĝi"
+  },
+  "New to me": {
+    "New to me": "Nova por mi"
+  },
+  "New window": {
+    "New window": "Nova fenestro"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Novaj fenestroj surteriĝas supre. Vi fosas por trovi tiun kiun vi volas."
+  },
+  "Next": {
+    "Next": "Sekva"
+  },
+  "Next chip": {
+    "Next chip": "Sekva etikedo"
+  },
+  "Next desktop": {
+    "Next desktop": "Sekva labortablo"
+  },
+  "Next one now": {
+    "Next one now": "La sekvan nun"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Sekva aŭ antaŭa labortablo"
+  },
+  "Next to the weather": {
+    "Next to the weather": "Apud la vetero"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Sekva fonbildo (hazarda)"
+  },
+  "Next window": {
+    "Next window": "Sekva fenestro"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Sekva<small id=\"vnext\">ankoraŭ nenio</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Bone farite. La cetero venos per uzado."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "Neniu `sudo dnf install` en la sistemo"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "Ne plu estas uzataj labortabloj en tiu direkto."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Ne necesas malfermi la aplikaĵon denove. <b>Malfari</b> remetas ĝin."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Ne estas malĝustaj respondoj, kaj vi neniam devas agordi ĉi tiujn. Diru <b>Mi konas ĝin</b>, kaj tiu ĉapitro ricevas markon kaj estas preterlasita. La supra breto ankoraŭ kondukas vin tien."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Ankoraŭ ne respondita"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Ankoraŭ ne markita"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Ne memoras."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Ankoraŭ ne konservita. Nenio ŝanĝiĝas ĝis vi premas Konservi."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Ne ĉi tiu: provu denove, aŭ <b>Montru al mi</b>."
+  },
+  "Not yet": {
+    "Not yet": "Ankoraŭ ne"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Ankoraŭ ne, mi revenos"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Notoj kaj simplaj tekstdosieroj"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Notoj kaj simplaj tekstdosieroj."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Nenio trovita. Provu alian vorton."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Nenio trovita. Provu aliajn vortojn: “wifi”, “instali”, “ekrankopio”."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "Defaŭlte nenio ĉi tie"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Nenio estas kunhavigata, krom se vi elektis tion. Por vidi kion vi elektis, kaj kiel ŝanĝi ĉiun, rulu:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Nenio kongruas."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Nenio kongruas. Provu “agordoj”, “dosieroj” aŭ “ekrankopio”. Aŭ premu {Super+/} en via labortablo por ĉiu klavkombino."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "Ankoraŭ nenio por ĉi tiu miksaĵo"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Nenio por fermi. Unue malfermu ion."
+  },
+  "Notification Center": {
+    "Notification Center": "Notification Center"
+  },
+  "Notifications": {
+    "Notifications": "Sciigoj"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Nun<small id=\"vnow\">Versio 2</small>"
+  },
+  "Off": {
+    "Off": "Malŝaltita"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Malŝaltita: la breto montras la veran nivelon."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Oficejaj, fotaj, videaj, dezajnaj kaj 3D-aplikaĵoj por elekti: WordCraft, PhotoCraft, FilmCraft, CADCraft kaj pli. Aldonu aŭ forigu ĝin: `ujust artcraft on` aŭ `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "Je <b>Aŭtomata</b>, Oni Blue aldonas maldikan breton nur al fenestroj kiuj ne desegnas sian propran. Kiam ĝi malĝuste divenas, agordu tiun aplikaĵon mem:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "En Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "En Oni Blue: fenestroj dividas la ekranon"
+  },
+  "On Windows": {
+    "On Windows": "En Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "En Windows: fenestroj amasiĝas"
+  },
+  "On a Mac": {
+    "On a Mac": "En Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "Sur Mac-klavaro, ⌘ estas via klavo Super. Serĉu la aferon al kiu vi etendas la manon."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "En Mac: fenestroj amasiĝas"
+  },
+  "On a phone": {
+    "On a phone": "En telefono"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "Sur tuŝplato, glitu flanken per tri fingroj. Per muso, tenu {Super} kaj turnu la rulradon."
+  },
+  "On battery.": {
+    "On battery.": "Per baterio."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "Per baterio. Malmulte restas: konektu ĝin."
+  },
+  "On for all": {
+    "On for all": "Ŝaltita por ĉiuj"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Sola klavo nur tajpas. Unue tenu Super, Ctrl aŭ Alt."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "En plej multaj komputiloj: fenestroj amasiĝas"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "En plej multaj labortabloj: fenestroj amasiĝas"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "En via labortablo ĝi funkcias tuj. {Super+/} montras viajn klavkombinojn kiaj ili estas nun."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "En via labortablo, <kbd>S</kbd> (aŭ la dentrado) malfermas la agordojn de la elektilo: kiam ligiloj demandas, defaŭlta profilo, retaplikaĵoj kaj pli."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "En via labortablo, Enter kopias la respondon."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "En via labortablo, Enter malfermas <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "Ŝaltita: baterio tenata ĉe la limo montriĝas kiel 100%."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "Unu kampo por <em>trovi</em> ĉion"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "Unuope en DMS-agordoj → Kromprogramoj → Gestoj, aŭ tutan stilon en la aplikaĵo **Presets**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "Unu agorda aplikaĵo por ĉio"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Unu fenestro plenigas la ekranon."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Unu fenestro plenigas la ekranon. Malfermu duan, poste trenu unu per ĝia titolbreto."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (Versio 2, antaŭa)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (Versio 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue venas kun ĉi tiuj, pretaj eĉ senrete. Tiuj markitaj <span class=\"src fh\">Flathub</span> ĝisdatiĝas memstare kiam vi estas enrete. Forigu unu kaj ĝi restas forigita."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue estas la operaciumo: ĝi funkciigas vian komputilon, kiel Windows faris."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue estas la operaciumo: ĝi funkciigas vian komputilon, kiel iOS aŭ Android faras en telefono."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue estas la operaciumo: ĝi funkciigas vian komputilon, kiel macOS faris."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue estas la operaciumo: ĝi funkciigas vian komputilon, kiel via lasta distribuaĵo faris."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue estas tio, kio <em>funkciigas</em> vian komputilon"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Propra de Oni Blue"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "La propraj klavkombinoj de Oni Blue: tiuj de Windows, plus kelkaj aldonaj. Super+/ montras ilin ĉiujn."
+  },
+  "Open %1": {
+    "Open %1": "Malfermi %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "Malfermu **Presets** el la lanĉilo kaj elektu la stilon kiun vi konas: Windows, Mac aŭ GNOME"
+  },
+  "Open Files": {
+    "Open Files": "Malfermi Dosierojn"
+  },
+  "Open Settings": {
+    "Open Settings": "Malfermi Agordojn"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Malfermi Titolbretojn"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Malfermi dialogon"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Malfermi novan, malplenan labortablon"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Malfermi profilon, sen ligilo"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Malfermi terminalon"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "Malfermu terminalon per {Super+T} kaj rulu:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "Malfermu terminalon per {Super+T}, poste duan por vidi la dividon"
+  },
+  "Open an app": {
+    "Open an app": "Malfermi aplikaĵon"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Malfermu issue kaj diru kion vi vidas. Aldonu kion vi provis."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Malfermu aplikaĵojn el la lanĉilo (la emblemo malsupre), trenu fenestrojn per iliaj titolbretoj, uzu la butonojn. Klavoj estas nedevigaj."
+  },
+  "Open it": {
+    "Open it": "Malfermu ĝin"
+  },
+  "Open link": {
+    "Open link": "Malfermi ligilon"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Malfermi aŭ fermi la superrigardon de labortabloj kaj fenestroj"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Malfermi rapidajn agordojn"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Malfermu rapidajn agordojn per {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Malfermi la tondujan historion"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Malfermi la lanĉilon"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "Malfermi la lanĉilon (frapetu kaj lasu)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Malfermi la lanĉilon, kiel la Start-menuo"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Malfermi la energimenuon"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Malfermi la taskomastrumilon"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "Malfermis %1 en <b>%2</b>, en privata fenestro."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "Malfermis %1 en <b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "Malfermis novan fenestron en <b>%1</b>, kiel privatan fenestron."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "Malfermis novan fenestron en <b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Malfermita el la lanĉilo."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "Malfermita per {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "Malfermante %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Malfermas kaj kreas arĥivojn: zip, 7z, tar, kaj malfermas ankaŭ rar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Malfermas fotojn kaj bildojn."
+  },
+  "Optional": {
+    "Optional": "Nedeviga"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Nedeviga, kun Waydroid. La instalilo demandas: ne nun, Android sen Google (Aurora Store kaj F-Droid), aŭ Google Play. Ŝanĝu ĝin poste en la aplikaĵo **Android-aplikaĵoj**: ĝi agordas, kontrolas kaj riparas Android. Malfermu .apk-dosieron por instali ĝin."
+  },
+  "Other open windows": {
+    "Other open windows": "Aliaj malfermitaj fenestroj"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "For el tutekrano."
+  },
+  "Overview": {
+    "Overview": "Superrigardo"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Superrigardo de labortabloj kaj fenestroj"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Superrigardo de fenestroj kaj labortabloj"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "PDF-montrilo"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF-oj malfermiĝas en %1. Elektu alian en DMS-agordoj → Defaŭltaj aplikaĵoj → PDF-legilo."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "Partoj de DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Alglui (ene de aplikaĵoj, kiel en Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Alglui, en terminalo"
+  },
+  "Path": {
+    "Path": "Vojo"
+  },
+  "Perfect": {
+    "Perfect": "Perfekte"
+  },
+  "Personal": {
+    "Personal": "Persona"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Personalize → Background"
+  },
+  "Pick %1": {
+    "Pick %1": "Elekti %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Elektu Aŭtomata, Montri aŭ Kaŝi"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "Elektu retumilon en DMS-agordoj → Defaŭltaj aplikaĵoj, kaj ligiloj ankoraŭ demandas, kun tiu retumilo unua. Ĝiaj agordoj (la dentrado, aŭ <kbd>S</kbd>) povas sendi ligilojn rekte tien, aŭ <b>Neniam demandi</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Preni koloron el la ekrano"
+  },
+  "Pick a part": {
+    "Pick a part": "Elektu parton"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Elektu pecon"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Elektu stilon supre."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Elektu fonbildon"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "Elektu fonbildon per {Super+W}"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "Prenu iun ajn koloron sur la ekrano per {Super+Shift+C}, kiel PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "Elektu unu"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "Daŭrigi ĉe “%1”"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Daŭrigi kie mi haltis"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Elektu kio okazis"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Elektu kio okazas. Ĉiu havas sekvan paŝon."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "Elektis %1. Nun elektu Aŭtomata, Montri aŭ Kaŝi por ĝi."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Pinĉi aŭ disetendi"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Pinĉu per via dikfingro kaj tri fingroj"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Alpinglitaj aplikaĵoj en la taskobreto"
+  },
+  "Places your windows": {
+    "Places your windows": "Lokigas viajn fenestrojn"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Ludas videojn kaj muzikon"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Ludas videojn kaj muzikon. Ĝi malfermas preskaŭ ĉiun formaton."
+  },
+  "Plug in": {
+    "Plug in": "Konekti"
+  },
+  "Plug it in": {
+    "Plug it in": "Konektu ĝin"
+  },
+  "Plugins": {
+    "Plugins": "Kromprogramoj"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "Kromprogramoj aldonas la <em>etaĵojn</em>"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "Kromprogramoj<br><small>La lanĉilo, Presets, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Montru tavolon"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Montru pecon"
+  },
+  "Power menu": {
+    "Power menu": "Energimenuo"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "Premu <kbd>R</kbd> kaj tiu retejo ĉiam malfermiĝas en tiu profilo. <kbd>Shift</kbd> kun cifero malfermas privatan fenestron. <kbd>C</kbd> kopias la ligilon."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Premu <kbd>Shift</kbd>+<kbd>T</kbd> kiam la labortablo estas elektita, aŭ uzu la butonojn. En via labortablo ĝi estas {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Premu Super+Q denove por ĉesi"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Premu klavkombinon kiu malfermas aplikaĵon, kaj brila kapsulo diras kio malfermiĝas, poste paliĝas kiam la fenestro aperas. Malrapida aplikaĵo neniam sentiĝas kiel maltrafita klavo."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "Premu kaj lasu {Super}, aŭ alklaku la emblemon de Oni Blue ĉe la maldekstra fino de la doko"
+  },
+  "Press it": {
+    "Press it": "Premu ĝin"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "Premu {Super+.}, serĉu laŭ nomo, kaj Enter tajpas kaj kopias ĝin."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "Premu {Super+/} kaj trafoliumu la klavkombinojn"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Premu {Super+/} iam ajn por la plena listo. Ĝi legas vian nunan agordon, do ĝi montras ankaŭ klavkombinojn kiujn vi ŝanĝis. Ŝanĝu iun ajn el ili en <b>DMS-agordoj → Klavkombinoj</b>."
+  },
+  "Previous": {
+    "Previous": "Antaŭa"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Antaŭa labortablo"
+  },
+  "Previous window": {
+    "Previous window": "Antaŭa fenestro"
+  },
+  "Private": {
+    "Private": "Privata"
+  },
+  "Procession": {
+    "Procession": "Procesio"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "Projekcii al dua ekrano"
+  },
+  "Protection": {
+    "Protection": "Protekto"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Malsupren tireblaj rapidaj agordoj"
+  },
+  "Put it back together": {
+    "Put it back together": "Rekunmeti ĝin"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "Demando %1 el %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Quick Settings / Action Center"
+  },
+  "Quick settings": {
+    "Quick settings": "Rapidaj agordoj"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, meze"
+  },
+  "Quit?": {
+    "Quit?": "Ĉu ĉesi?"
+  },
+  "Quiz me": {
+    "Quiz me": "Kvizu min"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Nurlega, ĉiufoje. Viaj propraj dosieroj loĝas en via hejma dosierujo, kiun vi povas libere ŝanĝi."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "Legas PDF-ojn: serĉi, zomi, presi kaj plenigi formularojn."
+  },
+  "Ready": {
+    "Ready": "Preta"
+  },
+  "Remember this site": {
+    "Remember this site": "Memori ĉi tiun retejon"
+  },
+  "Report a problem": {
+    "Report a problem": "Raporti problemon"
+  },
+  "Resize": {
+    "Resize": "Ŝanĝi grandon"
+  },
+  "Resize a window": {
+    "Resize a window": "Ŝanĝi grandon de fenestro"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Grando ŝanĝita. En via labortablo, trenu iun ajn randon inter fenestroj same."
+  },
+  "Restart": {
+    "Restart": "Restartigi"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Restartigu kaj elektu la pli malnovan eron en la startmenuo (tenu Shift dum la komputilo startas por vidi ĝin)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Restartigu kaj elektu la antaŭan version en la startmenuo (tenu Shift dum la komputilo startas por vidi ĝin). Viaj dosieroj neniam estas tuŝataj."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Restartigu kaj tenu Shift: la startmenuo listigas ambaŭ versiojn. Elektu la antaŭan."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Restartigante en Version %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "Restartigante…"
+  },
+  "Restore": {
+    "Restore": "Restarigi"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "Restarigita en sian kahelon."
+  },
+  "Results": {
+    "Results": "Rezultoj"
+  },
+  "Right-click": {
+    "Right-click": "Dekstra klako"
+  },
+  "Right:": {
+    "Right:": "Ĝuste:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "Malfaro koncernas nur la sistemon. Uzu savkopian aplikaĵon por viaj dosieroj"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Ruli komandon (lanĉilo)"
+  },
+  "Run a health check": {
+    "Run a health check": "Ruli sankontrolon"
+  },
+  "Run dialog": {
+    "Run dialog": "Run-dialogo"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Sakura-teboato"
+  },
+  "Save": {
+    "Save": "Konservi"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Konservi (ene de aplikaĵoj)"
+  },
+  "Save changes?": {
+    "Save changes?": "Ĉu konservi ŝanĝojn?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Konservita. Ĝi funkcias nun."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "Diras kio malfermiĝas kiam vi premas klavkombinon. Propra de Oni Blue."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Skali baterinivelon al la ŝarglimo"
+  },
+  "School": {
+    "School": "Lernejo"
+  },
+  "Score": {
+    "Score": "Poentaro"
+  },
+  "Screenshot": {
+    "Screenshot": "Ekrankopio"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Ekrankopio (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Ekrankopio de fenestro"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Ekrankopio de areo"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Ekrankopio de la tuta ekrano"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Ekrankopio konservita"
+  },
+  "Screenshots": {
+    "Screenshots": "Ekrankopioj"
+  },
+  "Scrolling": {
+    "Scrolling": "Rulumado"
+  },
+  "Search": {
+    "Search": "Serĉi"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Serĉi (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Serĉi aplikaĵojn, dosierojn kaj agordojn"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Serĉi emoĝiojn laŭ nomo"
+  },
+  "Search the guide": {
+    "Search the guide": "Serĉi en la gvidilo"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Serĉi en la gvidilo (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Serĉi en la gvidilo: klavkombinoj, aplikaĵoj, ĝisdatigoj, fonbildoj…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Serĉi: agordoj, ekrankopio, vendejo…"
+  },
+  "Search…": {
+    "Search…": "Serĉi…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Vidu kaj ŝanĝu kion ĉiu aplikaĵo rajtas uzi: viajn dosierojn, kameraon, mikrofonon, la interreton."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Vidi ĉiun privatecan elekton"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Vidi ĉiujn fenestrojn kaj labortablojn samtempe"
+  },
+  "See everything": {
+    "See everything": "Vidi ĉion"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "Vidu ĉion samtempe per {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "Vidi kiel ĝi funkcias"
+  },
+  "See more": {
+    "See more": "Vidi pli"
+  },
+  "See title bars": {
+    "See title bars": "Vidi titolbretojn"
+  },
+  "See-through": {
+    "See-through": "Travidebla"
+  },
+  "Select and copy": {
+    "Select and copy": "Elekti kaj kopii"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Agordi Android-aplikaĵojn: Aurora Store, Google Play, aŭ ambaŭ. Kontroli kaj ripari."
+  },
+  "Set up with %1": {
+    "Set up with %1": "Agordita kun %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Agordi, kontroli kaj ripari Android"
+  },
+  "Settings": {
+    "Settings": "Agordoj"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Agordoj: <b>DMS-agordoj → Kromprogramoj → Wisp</b>. Nur aplikaĵoj aŭ ĉiu klavkombino, supre, meze aŭ malsupre, grando, la klavoj, kaj kiom longe atendi."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "Klavkombinoj estas nedevigaj"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "Klavkombinoj kiujn vi mem agordis restas. <b>Reen al la defaŭltoj de Oni Blue</b> malfaras nur tion kion Presets ŝanĝis."
+  },
+  "Show": {
+    "Show": "Montri"
+  },
+  "Show desktop": {
+    "Show desktop": "Montri labortablon"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Montri ĉiun klavkombinon"
+  },
+  "Show me": {
+    "Show me": "Montru al mi"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Montri aŭ kaŝi la titolbreton de fenestro, kaj elekti ĝiajn butonojn"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Montri aŭ kaŝi la titolbreton de fenestro, kaj elekti ĝiajn butonojn. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Montri la labortablon"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Montri la labortablon (denove: reen)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Montri la labortablon (premu denove por reveni)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Montri viajn sciigojn"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Montras rezervan baterion (UPS) en la breto. Kaŝita ĝis iu estas agordita."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Ses fenestroj sufiĉas por tiel malgranda ekrano. Fermu unu per {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "Preterlasi"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Salti al %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Preterlasas la reston de %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Etaj aldonaĵoj por DMS. Oni Blue alportas plurajn, kiel sian lanĉilon, Presets, Titolbretoj, Wisp kaj la kolorelektilon. Ŝaltu kaj malŝaltu ilin en DMS-agordoj → Kromprogramoj."
+  },
+  "Snap": {
+    "Snap": "Kroĉi"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Kroĉi fenestron maldekstren"
+  },
+  "Snap left": {
+    "Snap left": "Kroĉi maldekstren"
+  },
+  "Snap right": {
+    "Snap right": "Kroĉi dekstren"
+  },
+  "Snap window left": {
+    "Snap window left": "Kroĉi fenestron maldekstren"
+  },
+  "Snap window right": {
+    "Snap window right": "Kroĉi fenestron dekstren"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Kroĉita maldekstren: ĝi interŝanĝis lokon kun sia najbaro."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Kroĉita dekstren: ĝi interŝanĝis lokon kun sia najbaro."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Kroĉado funkcias ĉe kahelaj fenestroj. Unue alklaku unu."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Snipping Tool"
+  },
+  "Solid": {
+    "Solid": "Opaka"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Opaka aŭ travidebla"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Opakaj fenestroj, aŭ travideblaj laŭ via DMS-fenestra opakeco, per butono en la breto."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Io rompiĝis post ĝisdatigo"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Ĉu io misas? Reiru"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Specialaj klavoj"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Rapidigita ĉi tie: nova ĉiujn 5 sekundojn."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Turnu la kometojn"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Dividita ekrano kiel en tabulkomputilo, farata por vi"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight kaj Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, la Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "Komenci de la plej komenco"
+  },
+  "Start here": {
+    "Start here": "Komencu ĉi tie"
+  },
+  "Start menu": {
+    "Start menu": "Start-menuo"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Start-menuo, taskobreto, File Explorer"
+  },
+  "Start over": {
+    "Start over": "Rekomenci"
+  },
+  "Start the tour over": {
+    "Start the tour over": "Rekomenci la trarigardon"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "Ĉu rekomenci la trarigardon?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Komencu uzi Oni Blue"
+  },
+  "Start with Super": {
+    "Start with Super": "Komencu per Super"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Restas malfermita dum vi rigardas. Elektu alian, aŭ fermu per %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Ankoraŭ blokita. Ankaŭ ĝisdatigoj ne povas difekti ilin: ĉiu ĝisdatigo estas kompleta nova kopio."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Ankoraŭ ĉe <b>Versio %1</b>. Nenio ŝanĝiĝis."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Ĉu blokita? {Super+T} malfermas terminalon: `ujust check-health` kontrolas ĉion."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Kalkuloj kaj unuokonverto"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Kalkuloj, plus scienca reĝimo kaj unuokonverto."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + treni"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + dekstra trenado"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + rulrado"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Frapetu ĝin"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Glitu aŭ rulumu"
+  },
+  "Swiped.": {
+    "Swiped.": "Glitita."
+  },
+  "Switch apps": {
+    "Switch apps": "Ŝanĝi aplikaĵon"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Ŝanĝi inter malhela kaj hela"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Ŝanĝi inter frostvitra kaj opaka"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Ŝanĝi labortablon"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Ŝanĝi labortablon per tuŝplato"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Ŝanĝi al alia fonbildo"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Ŝanĝi al la sekva fenestro"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "Ŝanĝas DMS inter hela kaj malhela reĝimo, per butono en la breto."
+  },
+  "System": {
+    "System": "Sistemo"
+  },
+  "System Restore": {
+    "System Restore": "System Restore"
+  },
+  "System Settings": {
+    "System Settings": "System Settings"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Sistempleto (horloĝo, Wi-Fi, laŭteco)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Fari ekrankopion de areo"
+  },
+  "Take it apart": {
+    "Take it apart": "Malmunti ĝin"
+  },
+  "Take your time.": {
+    "Take your time.": "Ne hastu."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Faras fotojn kaj videojn"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Faras fotojn kaj videojn per via retkamerao."
+  },
+  "Tap it": {
+    "Tap it": "Frapetu ĝin"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "Frapetu ĝin sola por la lanĉilo. Tenu ĝin kun alia klavo por klavkombino."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "Frapetu {Super} kaj malfermu aplikaĵon el la lanĉilo"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "Frapetu {Super} kaj tajpu. La lanĉilo trovas aplikaĵojn, dosierojn, agordojn kaj pli"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "Frapetu {Super} aŭ alklaku la emblemon en la doko por la lanĉilo. {Super+I} por agordoj."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Frapetu {Super} aŭ premu {Super+Space}. Tajpu por trovi aplikaĵojn, retaplikaĵojn, dosierojn kaj agordojn. Tajpu = por kalkuli. {Super+R} rulas komandon, {Super+.} trovas emoĝion."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Frapetu {Super}, premu {Super+Space} aŭ alklaku la emblemon en la doko. Tajpu por trovi aplikaĵojn, retaplikaĵojn, dosierojn kaj agordojn."
+  },
+  "Task Manager": {
+    "Task Manager": "Task Manager"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Task View / virtualaj labortabloj"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Taskomastrumilo (sistem-monitoro)"
+  },
+  "Taskbar": {
+    "Taskbar": "Taskobreto"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Taskobreto kaj sistempleto"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "Dek labortabloj, je <em>unu klavo</em>"
+  },
+  "Terminal": {
+    "Terminal": "Terminalo"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Terminalo (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "Terminaloj demandas unue, por ke vi neniam perdu laboron hazarde. Premu {Super+Q} denove por ĉesi."
+  },
+  "Text Editor": {
+    "Text Editor": "Tekstredaktilo"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "Tekstdosieroj malfermiĝas en %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "Tiu defaŭlte faras nenion."
+  },
+  "That one: %1.": {
+    "That one: %1.": "Tiu: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "Tiu fenestro jam estas en labortablo %1."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "Tio estas frapeto. Sola ĝi malfermas la lanĉilon. Tenu ĝin kaj premu alian klavon por klavkombino: {Super+T} malfermas terminalon."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "La aplikaĵo **Presets** havas GNOME-klavojn: frapetu Super por la superrigardo, Super+A por aplikaĵoj, Super+V por sciigoj. Ŝanĝu iun ajn el ili en DMS-agordoj → Klavkombinoj."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "La aplikaĵo **Presets**: elektu Mac. Ĝi ankaŭ povas igi ⌘C kaj ⌘V funkcii en aplikaĵoj, kaj meti ⌘ apud la spacoklavon"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "La aplikaĵo **Presets**: elektu Windows. Serĉo per Win+S, emoĝioj per Win+; kaj aplikaĵŝanĝo per tri fingroj venas kun ĝi"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "La aplikaĵo <b>Presets</b> agordas klavkombinojn, tuŝplatajn gestojn kaj rulumadon kiel viaj manoj atendas: kiel Windows, Mac aŭ GNOME. Elektu ĉiun aparte. Nenio ŝanĝiĝas ĝis vi premas <b>Konservi</b>."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "La Kalkulilo-klavo malfermas la kalkulilon de la lanĉilo"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "La Copilot-klavo malfermas la lanĉilon"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "La Ekrano-klavo ŝanĝas la ekranreĝimon"
+  },
+  "The Dock": {
+    "The Dock": "La doko"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "La klavo Explorer aŭ My Computer malfermas Dosierojn"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "La Linuksa sistemo sube: la peliloj kaj la kernaj programoj. Ĝi ĝisdatiĝas en unu peco kaj konservas la antaŭan version."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "La emblemo de Oni Blue en la doko malfermas ĉiujn viajn aplikaĵojn. Aŭ frapetu {Super}, vian klavon Super."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "La Serĉo-klavo malfermas la lanĉilon"
+  },
+  "The Settings app": {
+    "The Settings app": "La aplikaĵo Agordoj"
+  },
+  "The Super key": {
+    "The Super key": "La klavo Super"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "La klavo Super sur via klavaro"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "La Tools-klavo malfermas Agordojn"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "La aplikaĵvendejo. Aplikaĵoj venas el Flathub kaj ĝisdatiĝas ĉiutage memstare."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "La aplikaĵvendejo. Serĉu aplikaĵon, instalu ĝin, kaj ĝi ĝisdatiĝas memstare."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "La breto trans la supro: labortabloj maldekstre, la horloĝo meze, Wi-Fi, sono kaj la cetero dekstre."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "La breto ĉe la supro de la ekrano"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "La breto, lanĉilo kaj agordoj ĉirkaŭ viaj fenestroj"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "La bazo estas nurlega bildo. Prenu aplikaĵojn el Flathub. Metu CLI-ilojn en Homebrew (`brew`) aŭ en toolbox- aŭ distrobox-ujon. Tavoligi RPM-ojn per `rpm-ostree install` funkcias, sed ĝi malrapidigas ĝisdatigojn kaj estas la lasta rimedo."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "La retumiloj kiujn vi elektis en la instalilo. **Helium** estas la elekto de Oni Blue: privata Chromium-retumilo, kaj Chrome-etendaĵoj funkcias"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "La etikedoj kiuj ne trovas lokon atendas sub <b>Pli</b>."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "La doko ĉe la malsupro de la ekrano. La emblemo de Oni Blue ĉe ĝia maldekstra fino malfermas la lanĉilon. Ŝanĝu aplikaĵon per {Alt+Tab} aŭ {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "La doko malsupre. La emblemo de Oni Blue ĉe ĝia maldekstra fino ankaŭ malfermas la lanĉilon."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "La motoro sub la kapoto"
+  },
+  "The essentials": {
+    "The essentials": "La esencaĵoj"
+  },
+  "The foundation": {
+    "The foundation": "La fundamento"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "La dentrado malfermas ĝiajn agordojn: kiuj etikedoj aperas, kaj ilia ordo. Retserĉo restas malŝaltita ĝis vi ŝaltas ĝin tie. Ĝi parolas la lingvon de via labortablo."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "La dentrado malfermas la agordojn de la lanĉilo: kiuj etikedoj aperas, kaj ilia ordo. Tajpi <b>agordoj de la lanĉilo</b> ankaŭ kondukas tien."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "La hejmekrano, la statobreto kaj la malsupren tireblaj agordoj en telefono"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "La klavarlumaj klavoj igas ĝin pli hela aŭ pli malhela"
+  },
+  "The launcher": {
+    "The launcher": "La lanĉilo"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "La propraj agordoj de la lanĉilo, trovitaj laŭ nomo."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "La lanĉilo. Frapetu {Super} en via labortablo por la vera. Elektu aplikaĵon."
+  },
+  "The list of all apps": {
+    "The list of all apps": "La listo de ĉiuj aplikaĵoj"
+  },
+  "The menu bar": {
+    "The menu bar": "La menubreto"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "La aplikaĵaj menuoj de la menubreto"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "La menubreto, Dock, Spotlight kaj Control Center kune"
+  },
+  "The mouse works too": {
+    "The mouse works too": "Ankaŭ la muso funkcias"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "La nova kopio de la sistemo transprenas. La antaŭa restas sur la disko."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "La sekva retejo kiun vi malfermos ĉiam iros al la profilo kiun vi elektas. Alklaku ligilon."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "La parto de Windows kiu movas kaj kroĉas fenestrojn"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "La parto de Windows kiun vi neniam vidas, kun enkonstruita System Restore"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "La parto de macOS kiu movas fenestrojn, plus Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "La parto de macOS kiun vi neniam vidas, sigelita por ke aplikaĵoj ne povu ŝanĝi ĝin"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "La parto kiu aranĝas viajn fenestrojn"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "La partoj kiuj funkcias alie ol klasika distribuaĵo. Provu kelkajn komandojn."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "La elektilo demandas kiun profilon. Alklaku karton, aŭ premu <kbd>1</kbd> ĝis <kbd>3</kbd>. <kbd>C</kbd> anstataŭe kopias la ligilon."
+  },
+  "The pieces": {
+    "The pieces": "La pecoj"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "La recepto pri kiu mi rakontis al vi:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "La sama detale: trovu la plej grandajn dosierojn kaj dosierujojn."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "La sama langeto movas la butonojn maldekstren aŭ dekstren, kaj agordas <b>Ĉiuj fenestroj</b> samtempe."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "La seanco ruliĝas sub uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "La ŝelo estas fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "La ŝelo kiun vi efektive uzas: la breto, doko, sciigoj, rapidaj agordoj kaj agorda aplikaĵo. Ŝanĝu ion ajn en DMS-agordoj."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "La statobreto en telefono"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "La strio supre de fenestro kun ĝia nomo kaj la ferma butono. Ŝanĝoj funkcias tuj."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "La sistemo sube, kiu ĝisdatiĝas en unu peco"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "La sistemo ĝisdatigas sin fone kaj transiras ĉe via sekva restartigo."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "La sistemo ĝisdatigas sin dum la nokto kaj transiras kiam vi restartigas."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "La taskobreto, Start-menuo, Action Center kaj ŝlosekrano kune"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "La terminalo estas Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "La terminalo, por tajpitaj komandoj."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "La tri kometoj en la emblemo rakontas la historion: la versio kiun vi uzas <b>nun</b>, la <b>sekva</b> kiu atendas, kaj tiu de <b>antaŭe</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "La supra breto: la horloĝo meze, Wi-Fi kaj laŭteco dekstre"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "La antaŭa versio ĉiam estas konservata. Elektu ĝin en la startmenuo (tenu Shift dum la komputilo startas)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "La rado moviĝas de etikedo al etikedo."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "La tuta operaciumo: ĉio sube, agordita por funkcii kune."
+  },
+  "The whole thing": {
+    "The whole thing": "La tuto"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Ĉi tiuj klavkombinoj ŝanĝiĝas. Ĉiuj aliaj restas kiaj ili estas."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "Ili estas konstruataj ĉiunokte kaj venas fone. Ili efektiviĝas ĉe restartigo, kaj la lasta versio restas en la startmenuo. `rpm-ostree status` montras kion vi uzas."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "Ili estas lumigitaj. Alklaku unu."
+  },
+  "Think of…": {
+    "Think of…": "Pensu pri…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Ĉi tiu aplikaĵo ĉiam havas titolbreton."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Ĉi tiu aplikaĵo neniam havas titolbreton."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Ĉi tio forigas de kie vi venas, viajn respondojn, la markojn en la breto kaj vian liston de la unuaj dek minutoj."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "Ĉi tiu labortablo ne havas fenestron por porti. Elektu tian kiu havas."
+  },
+  "This guide as text": {
+    "This guide as text": "Ĉi tiu gvidilo kiel teksto"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Ĉi tiu gvidilo. Malfermu ĝin denove el la lanĉilo iam ajn."
+  },
+  "This window": {
+    "This window": "Ĉi tiu fenestro"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Tri fingroj maldekstren aŭ dekstren"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Tri fingroj flanken"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Tri fingroj supren aŭ malsupren"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Marku ĝin kiam farite"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Kahela demo. Premu T por terminalo, E por Dosieroj, Q por fermi, J por turni la dividon, F por tutekrano, Shift+F por gliti, sagoklavojn por kroĉi kaj maksimumigi."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Kahelaj fenestroj"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Titolbretoj"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Demo de titolbretoj. Premu Shift+T por malfermi la langeton Titolbretoj, Escape por fermi ĝin."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Titolbretoj nur kie ili estas <em>bezonataj</em>"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Titolbretoj: Aŭtomata, Montri aŭ Kaŝi por ĉiu aplikaĵo"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "Por forlasi tutekranon, alklaku ĉi tie aŭ premu F11"
+  },
+  "Touchpad": {
+    "Touchpad": "Tuŝplato"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Tuŝplataj gestoj"
+  },
+  "Traditional": {
+    "Traditional": "Tradicia"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Provu tekkomputilon sen subteno"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Provu: fenestroj <em>dividas</em> la ekranon"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Provu ĉi tiujn en via vera labortablo. Marku ilin dum vi iras. Ĉi tiu gvidilo memoras."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Provu: fajro, luno, koro"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "Ŝaltu <b>Uzi ⌘ en aplikaĵoj, kiel Mac</b>, kaj ⌘C kaj ⌘V kopias kaj algluas. Sur PC-klavaro, <b>Meti ⌘ apud la spacoklavon</b> interŝanĝas la klavojn."
+  },
+  "Two title bars": {
+    "Two title bars": "Du titolbretoj"
+  },
+  "Two-finger click": {
+    "Two-finger click": "Dufingra klako"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Tajpu <b>=</b> por kalkuloj kaj unuokonvertoj. {Super+R} rulas komandon, {Super+.} trovas emoĝion."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Tajpu <b>presets</b> en la lanĉilo. La ekrano <b>Via stilo</b> de la instalilo agordis ĝin unufoje; ŝanĝu ĝin ĉi tie iam ajn."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Tajpu = en la lanĉilo, aŭ premu la Kalkulilo-klavon"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Tajpi emoĝion"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Tajpu en la kampo, aŭ alklaku etikedon."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "Sub ĉio estas Fedora Silverblue. Ĝi estas <b>bild-bazita</b> (ankaŭ nomata atoma aŭ neŝanĝebla): la sistemo estas unu sigelita peco kiun aplikaĵoj ne povas ŝanĝi, kaj ĉiu ĝisdatigo estas tuta nova kopio."
+  },
+  "Undo": {
+    "Undo": "Malfari"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Malfari (ene de aplikaĵoj)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Malfarita: %1 estas reen kiel ĝi estis."
+  },
+  "Unplug": {
+    "Unplug": "Malkonekti"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Nekonservitaj ŝanĝoj"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "Ĝis 10 labortabloj (laborspacoj): via retumilo en unu, babilo en alia, ludo en tria. Trenu flanken sur la labortablo, kiel trifingra glito."
+  },
+  "Update ready": {
+    "Update ready": "Ĝisdatigo preta"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Ĝisdatigoj kaj malfaro"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "Ĝisdatigoj estas tutaj bildoj"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "Ĝisdatigoj alvenas tutaj, kaj la antaŭa versio ĉiam estas konservata."
+  },
+  "Updates come at night": {
+    "Updates come at night": "Ĝisdatigoj venas nokte"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "Ĉu kutima al GNOME?"
+  },
+  "Utilities": {
+    "Utilities": "Utilaĵoj"
+  },
+  "Version %1": {
+    "Version %1": "Versio %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "Versio %1 ne startis ĝuste…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "Versio %1, elŝutante"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "Versio %1, antaŭa"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "Versio %1, preta"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "Videoj ludas en %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Trairi <em>ĝisdatigon</em>"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Fonbildo"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Fonbildelektilo"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Fonbildaj agordoj"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Fonbildoj"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Ĉu vi volas alian aplikaĵon? Elektu ĝin en <b>DMS-agordoj → Defaŭltaj aplikaĵoj</b>, aŭ dekstre alklaku la dosieron → <b>Malfermi per</b> → <b>Ĉiam uzi</b>. Via elekto venkas la nian."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Ĉu vi volas ke ĝi glitu?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "Ni komparos ĉion kun tio kion vi jam konas."
+  },
+  "Weather": {
+    "Weather": "Vetero"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "Retaplikaĵo · Helium, Persona"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "Retaplikaĵo · Helium, Laboro"
+  },
+  "Web apps": {
+    "Web apps": "Retaplikaĵoj"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "Retaplikaĵoj kaj Android-aplikaĵoj"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Retaplikaĵoj montras sian retumilon kaj profilon, kiel “Gmail · Laboro”. Kiam Android-aplikaĵoj estas agorditaj, ili ricevas propran etikedon kaj etan insignon."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Retaplikaĵoj kiujn vi instalas el via retumilo diras en kiu retumilo kaj profilo ili malfermiĝas, kiel “Gmail · Laboro”."
+  },
+  "Web browser": {
+    "Web browser": "Retumilo"
+  },
+  "Welcome": {
+    "Welcome": "Bonvenon"
+  },
+  "Welcome back.": {
+    "Welcome back.": "Bonvenon reen."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Bonvenon al Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "Per kio DMS estas konstruita (vi neniam devas tuŝi ĝin)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Kio estas Oni Blue"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Kion vi volas <em>instali?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Kion ĉi tiu komputilo kunhavigas?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "Kio se ĝi ne povas starti?"
+  },
+  "What it is": {
+    "What it is": "Kio ĝi estas"
+  },
+  "What opens files": {
+    "What opens files": "Kio malfermas dosierojn"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "Kio malfermas viajn <em>dosierojn</em>"
+  },
+  "What you know": {
+    "What you know": "Kion vi konas"
+  },
+  "What you want": {
+    "What you want": "Kion vi volas"
+  },
+  "What's happening": {
+    "What's happening": "Kio okazas"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "Kiam io <em>misas</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "Kiam io misas"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Kien ĉio <em>iris?</em>"
+  },
+  "Where it is": {
+    "Where it is": "Kie ĝi estas"
+  },
+  "Where it lives": {
+    "Where it lives": "Kie ĝi loĝas"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "De kie venas plej multaj aplikaĵoj"
+  },
+  "Where things are": {
+    "Where things are": "Kie aferoj estas"
+  },
+  "Where you come from": {
+    "Where you come from": "De kie vi venas"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Kiuj etikedoj aperas, kaj ilia ordo"
+  },
+  "Which keys?": {
+    "Which keys?": "Kiuj klavoj?"
+  },
+  "Which side": {
+    "Which side": "Kiu flanko"
+  },
+  "Window transparency": {
+    "Window transparency": "Fenestra travidebleco"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows kiel tuto"
+  },
+  "Windows key": {
+    "Windows key": "Windows-klavo"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Fenestroj komenciĝas iom travideblaj. La butono <b>Fenestra travidebleco</b> en la supra breto igas ilin opakaj; la suno kaj luno apude ŝanĝas inter hela kaj malhela."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: eta lumo kiu diras “mi okupiĝas”"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "Kun unu fenestro ne estas alia loko por iri. Malfermu alian, poste trenu denove."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "Kun starship, zoxide (`cd` saltas al dosierujoj kiujn vi ofte uzas), eza kaj bat. `micro` estas la defaŭlta redaktilo. bash ankoraŭ ĉeestas."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "Per via dikfingro kaj tri fingroj: ĉiuj aplikaĵoj, aŭ malplena labortablo"
+  },
+  "Work": {
+    "Work": "Laboro"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "Laboro, persona, lernejo. Plej multaj el ni havas plurajn retumilajn profilojn, kaj ligiloj alvenas en tiu kiu estis malfermita laste. Oni Blue demandas unue. Alklaku ligilon en la babilo."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Skribas instalilon (.iso-dosieron) al USB-memorilo."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Jes, mi komprenis"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Vi povas ŝanĝi iam ajn per la butono %1 supre, aŭ <kbd>F11</kbd>."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "Vi ne bezonas la nomojn por uzi ĝin. Ili helpas kiam vi serĉas helpon."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Vi ne bezonas ĉi tiujn nomojn por uzi Oni Blue. Ili helpas kiam vi serĉas helpon, aŭ kiam iu diras “tio estas afero de Hyprland”. Montru pecon."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "Vi havas dek labortablojn: {Super+1} ĝis {Super+0}, aŭ glitu per tri fingroj."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "Vi konas dnf kaj terminalon"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Vi neniam bezonas ĉi tiujn: ĉio funkcias ankaŭ per la muso. Alklaku {Super}, kaj ĉiu klavo kiu faras ion kun ĝi lumiĝas. Alklaku lumigitan klavon."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "Vi estas <em>preta</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "Vi estas ĉe <b>Versio %1</b>. Versio %2 restas en la startmenuo, por ĉiu okazo. Viaj dosieroj ne moviĝis."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "Vi estas en labortablo <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Vi estas en labortablo <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "Vi uzas <b>Version %1</b>. Viaj dosieroj sidas en la malferma centro, aparte de la sistemo. Premu paŝon 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "Vi uzas <b>Version 2</b>. Viaj dosieroj sidas en la mezo, aparte de la sistemo. Premu paŝon 1."
+  },
+  "Your call": {
+    "Your call": "Via decido"
+  },
+  "Your files": {
+    "Your files": "Viaj dosieroj"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "Viaj dosieroj kaj dosierujoj. Diskoj kaj USB-memoriloj ankaŭ aperas ĉi tie."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "Viaj dosieroj sidas aparte: ĝisdatigoj kaj reiro neniam tuŝas ilin."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "Viaj dosieroj<small>Apartaj. Neniam tuŝitaj.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "Viaj unuaj <em>dek minutoj</em>"
+  },
+  "Your map": {
+    "Your map": "Via mapo"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "Viaj propraj klavoj restas"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` diras `ID=oni-blue` kaj `ID_LIKE=\"fedora\"`, kiel Bluefin. Instalaj skriptoj kiuj subtenas Fedora legas `ID_LIKE`. Tiu kiu kontrolas nur `ID=fedora` povas diri \"unsupported\", do uzu ĝiajn Fedora-instrukciojn aŭ toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar kaj pli), `xz` kaj `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, ne la malnova `.conf`-formato. DMS posedas la dosierojn en `~/.config/hypr/dms/`: klavkombinojn, kolorojn, ekranojn kaj fenestrajn regulojn. Redaktu ilin en DMS-agordoj, ne mane, alie DMS anstataŭigos ilin. Metu viajn proprajn alĝustigojn en `binds-user.lua` kaj viajn proprajn dosierojn."
+  },
+  "a web link": {
+    "a web link": "retligilo"
+  },
+  "blue heart": {
+    "blue heart": "blua koro"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, ujoj"
+  },
+  "comet": {
+    "comet": "kometo"
+  },
+  "current": {
+    "current": "nuna"
+  },
+  "desktops demo": {
+    "desktops demo": "demo de labortabloj"
+  },
+  "everyday things": {
+    "everyday things": "ĉiutagaj aferoj"
+  },
+  "fire": {
+    "fire": "fajro"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · demonstra terminalo kiu klarigas, neniam rulas"
+  },
+  "getting apps": {
+    "getting apps": "akiri aplikaĵojn"
+  },
+  "heart": {
+    "heart": "koro"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock aŭ swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS aŭ Android en telefono"
+  },
+  "launcher settings": {
+    "launcher settings": "agordoj de la lanĉilo"
+  },
+  "limit": {
+    "limit": "limo"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS kiel tuto"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako aŭ swaync"
+  },
+  "moon": {
+    "moon": "luno"
+  },
+  "nothing waiting": {
+    "nothing waiting": "nenio atendas"
+  },
+  "nothing yet": {
+    "nothing yet": "ankoraŭ nenio"
+  },
+  "overnight": {
+    "overnight": "dum la nokto"
+  },
+  "private": {
+    "private": "privata"
+  },
+  "rocket": {
+    "rocket": "raketo"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi aŭ fuzzel"
+  },
+  "slide": {
+    "slide": "lumbildo"
+  },
+  "sparkles": {
+    "sparkles": "briletoj"
+  },
+  "star": {
+    "star": "stelo"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww aŭ hyprpaper, kun matugen-koloroj"
+  },
+  "the Windows key": {
+    "the Windows key": "la Windows-klavo"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "la Windows-klavo aŭ ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "la klavo ⌘ Command"
+  },
+  "thumbs up": {
+    "thumbs up": "dikfingro supren"
+  },
+  "tiling demo": {
+    "tiling demo": "kahela demo"
+  },
+  "title bars": {
+    "title bars": "titolbretoj"
+  },
+  "title bars demo": {
+    "title bars demo": "demo de titolbretoj"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "ĝisdatigoj kaj Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "mansvingo"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} portis <b>%2</b> de labortablo %3 al labortablo %4, kaj vi iris kun ĝi."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} moviĝis al <b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. Kun Mac-klavoj el la aplikaĵo Presets: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} estas por la sistemo: malfermi aplikaĵojn, movi fenestrojn kaj ŝanĝi labortablojn. Ĉu vi volas ⌘C kaj ⌘V? Ŝaltu **Uzi ⌘ en aplikaĵoj, kiel Mac** en la aplikaĵo Presets."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. En terminalo, uzu {Ctrl+Shift+C} kaj {Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, kiel Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} listigas ĉiun klavkombinon iam ajn."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} ĝis {Super+0} iras al labortabloj 1 ĝis 10. {Super+Ctrl+Left} kaj {Super+Ctrl+Right} paŝas tra la uzataj."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} malfermas rapidajn agordojn: Wi-Fi, Bluetooth, sono, heleco."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} malfermas profilon sen ligilo."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Ĉiu ligilo kiun vi alklakas demandas kiun retumilon kaj profilon uzi. La dentrado (aŭ S) malfermas ĝiajn agordojn"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Premu ĝin denove por revenigi viajn fenestrojn"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} malfermas DMS-agordojn, kie preskaŭ ĉio ĉi tie estas ŝanĝebla."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Rapidaj agordoj: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} turnas dividon. {Super+Left} {Super+Right} kroĉas fenestron al flanko."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">aŭ</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} ŝlosas la ekranon."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} montras viajn sciigojn."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} ŝanĝas al la sekva ekranprofilo"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (terminaloj demandas unue)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} ĝis {Super+Shift+0} movas la fenestron en kiu vi estas al tiu labortablo, kaj vi iras kun ĝi."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} glitigas fenestron, kaj remetas ĝin."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} aŭ {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. Kun Mac-klavoj el la aplikaĵo Presets: ⌘⇧3, ⌘⇧4 kaj ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}, aŭ <b>titolbretoj</b> en la lanĉilo"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}, aŭ frapetu {Super}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Superrigardo.</b> Alklaku labortablon por iri tien."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} montras ĉiujn fenestrojn kaj labortablojn samtempe. {Super+Ctrl+D} malfermas freŝan, malplenan labortablon."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}, kaj {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}, aŭ glitu supren per tri fingroj"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} malfermas ĝin."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} malfermas la fonbildelektilon. Por aldoni viajn proprajn bildojn, malfermu la aplikaĵon **Fonbildoj**."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + treni"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + dekstra trenado"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

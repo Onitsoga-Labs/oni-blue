@@ -13,6 +13,10 @@ import "ColorMath.js" as CM
 PanelWindow {
     id: win
 
+    function t(s) {
+        return I18n.trFor("oniColorPicker", s);
+    }
+
     required property var api
     readonly property bool hovered: hover.hovered
     readonly property var c: api.rgb
@@ -60,6 +64,8 @@ PanelWindow {
     Item {
         id: stage
         anchors.fill: parent
+        LayoutMirroring.enabled: I18n.isRtl
+        LayoutMirroring.childrenInherit: true
         focus: true
         opacity: win.api.cardOpen ? 1 : 0
         scale: win.api.cardOpen ? 1 : 0.94
@@ -175,7 +181,7 @@ PanelWindow {
 
                         StyledText {
                             width: parent.width
-                            text: (win.hoverFormat !== "" ? CM.formatLabel(win.hoverFormat) : (win.api.cardCopied ? "Copied · " : "Picked · ") + CM.formatLabel(win.api.cardFormat)).toUpperCase()
+                            text: (win.hoverFormat !== "" ? CM.formatLabel(win.hoverFormat) : (win.api.cardCopied ? win.t("Copied · %1") : win.t("Picked · %1")).arg(CM.formatLabel(win.api.cardFormat))).toUpperCase()
                             font.pixelSize: Theme.fontSizeXSmall
                             font.weight: Theme.fontWeightMedium
                             font.letterSpacing: 1.3

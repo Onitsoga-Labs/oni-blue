@@ -3,17 +3,17 @@
 -- which loads after this file and wins). Super+/ shows them all.
 
 -- === Same as Windows ===
-hl.bind("SUPER + Super_L", hl.dsp.exec_cmd("dms ipc call spotlight toggle"), { release = true, description = "Launcher (tap Super, like Start)" })
+hl.bind("SUPER + Super_L", hl.dsp.exec_cmd("oni-launcher toggle"), { release = true, description = "Launcher (tap Super, like Start)" })
 hl.bind("SUPER + E", hl.dsp.exec_cmd("uwsm app -- dev.duxlabs.files.desktop"), { description = "Files" })
 hl.bind("SUPER + L", hl.dsp.exec_cmd("dms ipc call lock lock"), { description = "Lock" })
-hl.bind("SUPER + D", hl.dsp.focus({ workspace = "empty" }), { description = "Show desktop" })
-hl.bind("SUPER + M", hl.dsp.focus({ workspace = "empty" }), { description = "Show desktop" })
+hl.bind("SUPER + D", hl.dsp.exec_cmd("/usr/libexec/oni-blue/keys desktop"), { description = "Show desktop (again: back)" })
+hl.bind("SUPER + M", hl.dsp.exec_cmd("/usr/libexec/oni-blue/keys desktop"), { description = "Show desktop (again: back)" })
 hl.bind("SUPER + V", hl.dsp.exec_cmd("dms ipc call clipboard toggle"), { description = "Clipboard history" })
-hl.bind("SUPER + period", hl.dsp.exec_cmd("dms ipc call spotlight toggleQuery ':'"), { description = "Emoji" })
+hl.bind("SUPER + period", hl.dsp.exec_cmd("oni-launcher emoji"), { description = "Emoji" })
 hl.bind("SUPER + I", hl.dsp.exec_cmd("dms ipc call settings focusOrToggle"), { description = "Settings" })
 hl.bind("SUPER + A", hl.dsp.exec_cmd("dms ipc call control-center toggle"), { description = "Quick settings" })
 hl.bind("SUPER + N", hl.dsp.exec_cmd("dms ipc call notifications toggle"), { description = "Notifications" })
-hl.bind("SUPER + R", hl.dsp.exec_cmd("dms ipc call spotlight toggle"), { description = "Run (launcher)" })
+hl.bind("SUPER + R", hl.dsp.exec_cmd("oni-launcher run"), { description = "Run (launcher)" })
 hl.bind("SUPER + X", hl.dsp.exec_cmd("dms ipc call powermenu toggle"), { description = "Power menu" })
 hl.bind("SUPER + P", hl.dsp.exec_cmd("dms ipc outputs cycleProfile"), { description = "Display mode (next profile)" })
 hl.bind("SUPER + TAB", hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"), { description = "Overview of windows and desktops" })
@@ -36,9 +36,10 @@ hl.bind("ALT + Print", hl.dsp.exec_cmd("dms screenshot window"), { description =
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("dms ipc call oni-color-picker pick"), { description = "Color picker" })
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("dms ipc call processlist focusOrToggle"), { description = "Task manager (DMS system monitor)" })
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("dms ipc call powermenu toggle"), { description = "Lock, log out or power" })
+hl.bind("SUPER + SHIFT + F23", hl.dsp.exec_cmd("oni-launcher toggle"), { description = "Launcher (Copilot key)" })
 
 -- === Oni Blue extras ===
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("dms ipc call spotlight toggle"), { description = "Launcher" })
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("oni-launcher toggle"), { description = "Launcher" })
 hl.bind("SUPER + T", hl.dsp.exec_cmd("uwsm app -- ghostty"), { description = "Terminal" })
 hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("uwsm app -- ghostty"), { description = "Terminal" })
 hl.bind("SUPER + B", hl.dsp.exec_cmd("uwsm app -- /usr/libexec/oni-blue/browser-picker --show"), { description = "Browser profile picker" })
@@ -49,6 +50,7 @@ hl.bind("SUPER + J", hl.dsp.layout("togglesplit"), { description = "Toggle split
 hl.bind("SUPER + W", hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper"), { description = "Wallpaper picker" })
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper"), { description = "Wallpaper picker" })
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("dms ipc call wallpaper next"), { description = "Next wallpaper (random order)" })
+hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("dms ipc call dash toggle plugin_titleBars"), { description = "Title bars (per app: Auto, Show or Hide)" })
 hl.bind("SUPER + comma", hl.dsp.exec_cmd("dms ipc call settings focusOrToggle"), { description = "Settings" })
 hl.bind("SUPER + Slash", hl.dsp.exec_cmd("dms ipc call keybinds toggle hyprland"), { description = "Show keyboard shortcuts" })
 for i = 1, 10 do
@@ -75,3 +77,16 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("dms ipc call mpris previous"), { locke
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("dms ipc call mpris next"), { locked = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd([[dms ipc call brightness increment 5 ""]]), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd([[dms ipc call brightness decrement 5 ""]]), { locked = true, repeating = true })
+hl.bind("XF86AudioStop", hl.dsp.exec_cmd("dms ipc call mpris stop"), { locked = true, description = "Stop playing" })
+hl.bind("XF86KbdBrightnessUp", hl.dsp.exec_cmd("/usr/libexec/oni-blue/keys kbd-light up"), { locked = true, repeating = true, description = "Keyboard light brighter" })
+hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("/usr/libexec/oni-blue/keys kbd-light down"), { locked = true, repeating = true, description = "Keyboard light dimmer" })
+
+-- === Special keys on some keyboards ===
+hl.bind("XF86Search", hl.dsp.exec_cmd("oni-launcher toggle"), { description = "Launcher" })
+hl.bind("XF86Calculator", hl.dsp.exec_cmd("oni-launcher toggle ="), { description = "Calculator (launcher)" })
+hl.bind("XF86Explorer", hl.dsp.exec_cmd("uwsm app -- dev.duxlabs.files.desktop"), { description = "Files" })
+hl.bind("XF86MyComputer", hl.dsp.exec_cmd("uwsm app -- dev.duxlabs.files.desktop"), { description = "Files" })
+hl.bind("XF86Display", hl.dsp.exec_cmd("dms ipc outputs cycleProfile"), { description = "Display mode (next profile)" })
+hl.bind("XF86Tools", hl.dsp.exec_cmd("dms ipc call settings focusOrToggle"), { description = "Settings" })
+hl.bind("XF86LaunchA", hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"), { description = "Overview of windows and desktops" })
+hl.bind("XF86LaunchB", hl.dsp.exec_cmd("oni-launcher toggle"), { description = "Launcher" })

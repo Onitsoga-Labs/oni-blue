@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Stand-in hyprctl for the renders: the scene's windows, nothing else
+case "$1" in
+    clients) cat "${FAKE_CLIENTS:-/dev/null}" 2>/dev/null || echo '[]' ;;
+    monitors) echo '[]' ;;
+    *) echo ok ;;
+esac

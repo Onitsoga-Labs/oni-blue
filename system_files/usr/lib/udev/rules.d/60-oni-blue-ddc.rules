@@ -1,0 +1,6 @@
+# Screen brightness for desktop monitors. DMS's brightness slider talks to a monitor over
+# DDC/CI itself (no ddcutil), through /dev/i2c-N. This gives the person at the computer
+# (the active local session, systemd's "uaccess") access to the I2C buses of graphics
+# cards only, not other I2C devices. The same rule as ddcutil's 60-ddcutil-i2c.rules
+# (ddcutil.com), without installing ddcutil. Laptop screens use the backlight instead.
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-[0-9]*", ATTRS{class}=="0x03*", TAG+="uaccess"

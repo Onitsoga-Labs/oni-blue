@@ -55,6 +55,34 @@ remove-thorium:
     echo "Your Thorium profiles are still in ~/.config/thorium: delete that folder to remove them too."
     echo "Want it back? ujust install-thorium"
 
+# Install Google Chrome from Google's signed packages, or update it now (checked daily)
+install-chrome:
+    /usr/libexec/oni-blue/vendor-browser-user install chrome
+
+# Remove Google Chrome (it isn't in Bazaar). Your profiles stay; install-chrome brings it back
+remove-chrome:
+    /usr/libexec/oni-blue/vendor-browser-user remove chrome
+
+# Install Microsoft Edge from Microsoft's signed packages (Intel/AMD only), or update it now
+install-edge:
+    /usr/libexec/oni-blue/vendor-browser-user install edge
+
+# Remove Microsoft Edge (it isn't in Bazaar). Your profiles stay; install-edge brings it back
+remove-edge:
+    /usr/libexec/oni-blue/vendor-browser-user remove edge
+
+# Install Vivaldi from Vivaldi's signed packages, or update it now (checked daily)
+install-vivaldi:
+    /usr/libexec/oni-blue/vendor-browser-user install vivaldi
+
+# Remove Vivaldi (it isn't in Bazaar). Your profiles stay; install-vivaldi brings it back
+remove-vivaldi:
+    /usr/libexec/oni-blue/vendor-browser-user remove vivaldi
+
+# Chrome, Edge and Vivaldi from their makers: version, last update check, last error
+browsers:
+    /usr/libexec/oni-blue/vendor-browser-user status
+
 # Links: ask which browser and profile (on), or always open Helium (off).
 # "on" also keeps the picker as the default when a browser makes itself the default;
 # "off" lets the default change (the picker's "Keep the picker as the default browser").
@@ -90,6 +118,65 @@ dms-plugins state="on":
     systemctl --user restart dms.service 2>/dev/null || true
     echo "$msg"
 
+# Oni Blue's launcher (oni) or DMS's own (dms): the Launcher plugin, the dock button and
+# the launcher keys (Super, Super+Space, Super+R, Super+.) in ~/.config/hypr/dms/binds.lua.
+# Only those four lines change, and only while they're as Oni Blue or DMS wrote them;
+# the rest of the file stays yours. New accounts start with Oni Blue's launcher.
+# Launcher: oni or dms (your choice is kept)
+launcher state="oni":
+    #!/usr/bin/env bash
+    set -eu
+    case "{{state}}" in
+      oni|dms) ;;
+      *) echo "Use: ujust launcher oni|dms"; exit 1 ;;
+    esac
+    if ! dms ipc call plugins status oniLauncher >/dev/null 2>&1; then
+        echo "DMS isn't running. Log in to the desktop and run this again."; exit 1
+    fi
+    f="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/dms/binds.lua"
+    if [ -f "$f" ]; then
+        python3 - "$f" "{{state}}" <<'PY'
+    import sys
+    path, want = sys.argv[1], sys.argv[2]
+    pairs = [
+        ('hl.bind("SUPER + Super_L", hl.dsp.exec_cmd("dms ipc call spotlight toggle")',
+         'hl.bind("SUPER + Super_L", hl.dsp.exec_cmd("oni-launcher toggle")'),
+        ('hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("dms ipc call spotlight toggle")',
+         'hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("oni-launcher toggle")'),
+        ('hl.bind("SUPER + R", hl.dsp.exec_cmd("dms ipc call spotlight toggle")',
+         'hl.bind("SUPER + R", hl.dsp.exec_cmd("oni-launcher run")'),
+        ('hl.bind("SUPER + period", hl.dsp.exec_cmd("dms ipc call spotlight toggleQuery \':\'")',
+         'hl.bind("SUPER + period", hl.dsp.exec_cmd("oni-launcher emoji")'),
+    ]
+    lines = open(path).read().split("\n")
+    changed = 0
+    for n, line in enumerate(lines):
+        for dms, oni in pairs:
+            old, new = (dms, oni) if want == "oni" else (oni, dms)
+            if line.startswith(old):
+                lines[n] = new + line[len(old):]
+                changed += 1
+    if changed:
+        open(path, "w").write("\n".join(lines))
+    print(f"Keys: {changed} line(s) changed in {path}.")
+    PY
+    fi
+    if [ "{{state}}" = oni ]; then
+        dms ipc call plugins enable oniLauncher >/dev/null
+        for _ in $(seq 20); do
+            dms ipc call oniLauncher status >/dev/null 2>&1 && break
+            sleep 0.25
+        done
+        dms ipc call oniLauncher dock oni >/dev/null
+        msg="Oni Blue's launcher is on: the keys and the dock button open it."
+    else
+        dms ipc call oniLauncher dock dms >/dev/null 2>&1 || true
+        dms ipc call plugins disable oniLauncher >/dev/null
+        msg="DMS's launcher is back: the keys and the dock button open it. ujust launcher oni switches again."
+    fi
+    hyprctl reload >/dev/null 2>&1 || true
+    echo "$msg"
+
 # Location, Fedora's install count, Homebrew analytics and the Wi-Fi sign-in check.
 # All off unless you turned them on in the installer's Privacy screen or here.
 # What this PC shares, and how to change it
@@ -118,14 +205,56 @@ privacy:
     else
         echo "  off  ArtCraft apps                    ujust artcraft on|off"
     fi
+    # Chrome, Edge, Vivaldi from their makers: each asks its maker's server daily for updates
+    vb=$(/usr/libexec/oni-blue/vendor-browser status --json 2>/dev/null | jq -r '[.[] | select(.installed) | .name] | join(", ")')
+    if [ -n "$vb" ]; then
+        echo "  on   Daily update check at the maker: $vb   ujust browsers"
+        case "$vb" in *Vivaldi*) echo "       Vivaldi also downloads its video codecs (GitHub or the Snap Store) at its first start" ;; esac
+    else
+        echo "  off  Browsers from their makers       ujust install-chrome|edge|vivaldi"
+    fi
     case "$(oni-android status 2>/dev/null)" in
         nogoogle) echo "  on   Android: Aurora Store, F-Droid     ujust setup-android" ;;
         google)   echo "  on   Android: Google Play (Google)      ujust setup-android" ;;
         both)     echo "  on   Android: Google Play and Aurora    ujust setup-android" ;;
         *)        echo "  off  Android apps                    ujust setup-android" ;;
     esac
+    # The launcher's web search: sends what you typed to the engine you picked, on Enter
+    # (asked of the running plugin; off when the launcher plugin is off)
+    lw=$(oni-launcher status 2>/dev/null | jq -r 'if .webSearch == true then .webEngine else "" end' 2>/dev/null || true)
+    if [ -n "$lw" ]; then
+        echo "  on   Launcher web search ($lw)    DMS Settings -> Plugins -> Launcher"
+    else
+        echo "  off  Launcher web search             DMS Settings -> Plugins -> Launcher"
+    fi
+    # Mail and map links: a site gets the link only once one is picked (else a click asks)
+    for t in mailto geo; do
+        d=$(xdg-mime query default "x-scheme-handler/$t" 2>/dev/null)
+        case "$d" in ""|oni-web-ask.desktop) echo "  off  $t links: ask each time          DMS Settings -> Default apps" ;;
+                     *) echo "  on   $t links open with ${d%.desktop}   DMS Settings -> Default apps" ;; esac
+    done
     echo
+    # Presets app: one file from GitHub, only when "Check for newer presets" is pressed
+    if [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/oni-blue/presets/presets.json" ]; then
+        echo "Presets: newer presets were downloaded from GitHub when you pressed Check for newer presets. GitHub saw your internet address then, as any website does."
+    else
+        echo "Presets: nothing downloaded. Check for newer presets in the Presets app asks GitHub, only when you press it."
+    fi
     echo "Weather: DMS Settings -> Weather. Its Auto location asks ip-api.com, by your internet address."
+    se="$HOME/.local/state/dms/session.json"
+    nl() { jq -r "$1" "$se" 2>/dev/null; }
+    if [ "$(nl '.nightModeEnabled // false')" != true ]; then
+        echo "Night light: off."
+    elif [ "$(nl '.nightModeAutoEnabled // false')" != true ]; then
+        echo "Night light: on all the time. Uses no location."
+    elif [ "$(nl '.nightModeAutoMode // "time"')" != location ]; then
+        echo "Night light: by the clock (18:00 to 06:00 unless you changed it). Uses no location."
+    elif [ "$(nl '.nightModeUseIPLocation // false')" = true ]; then
+        echo "Night light: follows the sun. Use IP Location is on: DMS asks ip-api.com, by your internet address."
+    else
+        echo "Night light: follows the sun at the place in its settings (from setup, or yours). Worked out here, nothing sent."
+    fi
+    echo "  Change it: DMS Settings -> Displays -> Gamma control."
 
 # Every 5 minutes, NetworkManager asks fedoraproject.org whether the internet works, so
 # apps notice Wi-Fi sign-in pages (hotels, cafés). Off on Oni Blue unless you turn it on.

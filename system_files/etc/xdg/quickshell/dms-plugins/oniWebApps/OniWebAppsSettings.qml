@@ -8,6 +8,13 @@ PluginSettings {
     id: root
     pluginId: "oniWebApps"
 
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
+
+    function t(s) {
+        return I18n.trFor("oniWebApps", s);
+    }
+
     // Live copies of the settings and of what the plugin found (it shares a "status")
     property string mode: "label"
     property var hiddenProfiles: []
@@ -32,8 +39,8 @@ PluginSettings {
         saveValue("hiddenProfiles", list);
     }
 
-    function plural(n, one, many) {
-        return n + " " + (n === 1 ? one : many);
+    function webApps(n) {
+        return (n === 1 ? t("%1 web app") : t("%1 web apps")).arg(n);
     }
 
     Component.onCompleted: {
@@ -59,7 +66,7 @@ PluginSettings {
 
     StyledText {
         width: parent.width
-        text: "Web apps are sites you install from your browser (\"Install as app\"). With more than one profile, the same site shows up once per profile, with the same name and icon. This tells them apart: each one says which browser and profile it opens."
+        text: root.t("Web apps are sites you install from your browser (\"Install as app\"). With more than one profile, the same site shows up once per profile, with the same name and icon. This tells them apart: each one says which browser and profile it opens.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap
@@ -67,12 +74,12 @@ PluginSettings {
 
     SelectionSetting {
         settingKey: "mode"
-        label: "Web apps in the launcher"
-        description: "Hidden: open them from the browser picker (Super+B) under each profile."
+        label: root.t("Web apps in the launcher")
+        description: root.t("Hidden: open them from the browser picker (Super+B) under each profile.")
         options: [
-            { label: "Labeled by profile", value: "label" },
-            { label: "As the browser made them", value: "browser" },
-            { label: "Hidden", value: "hide" }
+            { label: root.t("Labeled by profile"), value: "label" },
+            { label: root.t("As the browser made them"), value: "browser" },
+            { label: root.t("Hidden"), value: "hide" }
         ]
         defaultValue: "label"
     }
@@ -80,12 +87,12 @@ PluginSettings {
     SelectionSetting {
         visible: root.mode === "label"
         settingKey: "nameProfile"
-        label: "Profile in the name"
-        description: "The grid shows only the name, so this is how you tell Gmail · Work from Gmail · Personal."
+        label: root.t("Profile in the name")
+        description: root.t("The grid shows only the name, so this is how you tell Gmail · Work from Gmail · Personal.")
         options: [
-            { label: "Only when an app is in more than one profile", value: "dupes" },
-            { label: "Always", value: "always" },
-            { label: "Never", value: "never" }
+            { label: root.t("Only when an app is in more than one profile"), value: "dupes" },
+            { label: root.t("Always"), value: "always" },
+            { label: root.t("Never"), value: "never" }
         ]
         defaultValue: "dupes"
     }
@@ -93,12 +100,12 @@ PluginSettings {
     SelectionSetting {
         visible: root.mode === "label"
         settingKey: "secondLine"
-        label: "Second line"
-        description: "Shown under the name in list view and in search."
+        label: root.t("Second line")
+        description: root.t("Shown under the name in list view and in search.")
         options: [
-            { label: "Browser and profile (Helium · Work)", value: "both" },
-            { label: "Profile only (Work)", value: "profile" },
-            { label: "Nothing", value: "none" }
+            { label: root.t("Browser and profile (Helium · Work)"), value: "both" },
+            { label: root.t("Profile only (Work)"), value: "profile" },
+            { label: root.t("Nothing"), value: "none" }
         ]
         defaultValue: "both"
     }
@@ -109,7 +116,7 @@ PluginSettings {
         spacing: Theme.spacingS
 
         StyledText {
-            text: "Profiles"
+            text: root.t("Profiles")
             font.pixelSize: Theme.fontSizeLarge
             font.weight: Theme.fontWeightMedium
             color: Theme.surfaceText
@@ -117,7 +124,7 @@ PluginSettings {
 
         StyledText {
             width: parent.width
-            text: root.profiles.length > 0 ? "Switch a profile off to keep its web apps out of the launcher. They stay in the browser picker." : root.status.scanned ? "No web apps yet. In your browser, open a site and choose \"Install as app\" in its menu. It shows up here by itself." : "Looking for web apps…"
+            text: root.profiles.length > 0 ? root.t("Switch a profile off to keep its web apps out of the launcher. They stay in the browser picker.") : root.status.scanned ? root.t("No web apps yet. In your browser, open a site and choose \"Install as app\" in its menu. It shows up here by itself.") : root.t("Looking for web apps…")
             font.pixelSize: Theme.fontSizeSmall
             color: Theme.surfaceVariantText
             wrapMode: Text.WordWrap
@@ -130,7 +137,7 @@ PluginSettings {
                 required property var modelData
                 width: parent.width
                 text: (modelData.browserName ? modelData.browserName + " · " : "") + modelData.profileName
-                description: root.plural(modelData.apps || 0, "web app", "web apps")
+                description: root.webApps(modelData.apps || 0)
                 checked: root.hiddenProfiles.indexOf(root.profileKey(modelData)) < 0
                 onToggled: isChecked => root.setProfileShown(modelData, isChecked)
             }
@@ -144,12 +151,12 @@ PluginSettings {
             const s = root.status;
             const parts = [];
             if (s.labeled > 0)
-                parts.push(root.plural(s.labeled, "web app", "web apps") + " labeled");
+                parts.push(root.t("Labeled: %1.").arg(root.webApps(s.labeled)));
             if (s.hidden > 0)
-                parts.push(root.plural(s.hidden, "web app", "web apps") + " hidden");
-            let line = parts.length ? parts.join(", ") + "." : (s.found > 0 ? "Nothing changed: web apps look as the browser made them." : "");
+                parts.push(root.t("Hidden: %1.").arg(root.webApps(s.hidden)));
+            let line = parts.length ? parts.join(" ") : (s.found > 0 ? root.t("Nothing changed: web apps look as the browser made them.") : "");
             if (s.yours > 0)
-                line += (line ? " " : "") + "You changed " + root.plural(s.yours, "web app", "web apps") + " yourself, so Oni Blue leaves " + (s.yours === 1 ? "it" : "them") + " alone.";
+                line += (line ? " " : "") + root.t("You changed %1 yourself, so Oni Blue leaves those alone.").arg(root.webApps(s.yours));
             return line;
         }
         font.pixelSize: Theme.fontSizeSmall
@@ -159,26 +166,26 @@ PluginSettings {
 
     StyledText {
         width: parent.width
-        text: "Your own changes always win. Rename a web app (right-click → Edit) or show a hidden one (Settings → Launcher → Hidden apps), and Oni Blue leaves that app alone. New web apps are labeled within seconds, and removed ones go away by themselves."
+        text: root.t("Your own changes always win. Rename a web app (right-click → Edit) or show a hidden one (Settings → Launcher → Hidden apps), and Oni Blue leaves that app alone. New web apps are labeled within seconds, and removed ones go away by themselves.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap
     }
 
     DButton {
-        text: "Put everything back"
+        text: root.t("Put everything back")
         iconName: "undo"
         variant: "tonal"
         onClicked: {
             root.saveValue("mode", "browser");
             PluginService.setGlobalVar("oniWebApps", "restore", Date.now());
-            ToastService.showInfo("Web apps are back as your browser made them");
+            ToastService.showInfo(root.t("Web apps are back as your browser made them"));
         }
     }
 
     StyledText {
         width: parent.width
-        text: "Removes every name Oni Blue added and shows every web app it hid. Switching this plugin off does the same."
+        text: root.t("Removes every name Oni Blue added and shows every web app it hid. Switching this plugin off does the same.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap

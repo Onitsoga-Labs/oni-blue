@@ -35,28 +35,21 @@
     "engine": "Chromium",
     "color": "#4285F4",
     "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.google.Chrome.png",
-    "how": "flathub",
-    "app": "com.google.Chrome",
+    "how": "vendor",
+    "app": "chrome",
     "text": "The most used browser. Your Google account syncs passwords, tabs and history with your phone. Sends usage data to Google, and allows only the lighter uBlock Origin Lite.",
-    "source": "Flathub, Google's Chrome packaged by the Flathub community (not by Google) · updates by itself",
-    "verified": false,
-    "bazaar": "High Risk",
-    "bazaarWhy": "uses the older X11 display system, closed source"
-  },
-  {
-    "id": "chromium",
-    "name": "Chromium",
-    "maker": "The Chromium project",
-    "engine": "Chromium",
-    "color": "#7BAAF7",
-    "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.chromium.Chromium.png",
-    "how": "flathub",
-    "app": "org.chromium.Chromium",
-    "text": "The open-source browser Chrome is made from, without Google's sign-in, sync and usage reports. Plain and fast, with few extras. Chrome extensions work.",
-    "source": "Flathub, packaged by the Flathub community · updates by itself",
-    "verified": false,
-    "bazaar": "Medium Risk",
-    "bazaarWhy": "uses the older X11 display system, your whole home folder"
+    "source": "From Google, signed by Google · Oni Blue looks for a new version every day",
+    "remove": "ujust remove-chrome",
+    "arches": [
+      "x86_64",
+      "aarch64"
+    ],
+    "terms": "By choosing Chrome you accept Google's Terms of Service and Chrome Additional Terms. Oni Blue downloads it from Google.",
+    "termsLinks": [
+      "https://www.google.com/chrome/terms",
+      "https://policies.google.com/terms"
+    ],
+    "privacy": "Contacts Google (dl.google.com) to download it and to look for updates every day."
   },
   {
     "id": "brave",
@@ -110,13 +103,20 @@
     "engine": "Chromium",
     "color": "#EF3939",
     "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.vivaldi.Vivaldi.png",
-    "how": "flathub",
-    "app": "com.vivaldi.Vivaldi",
+    "how": "vendor",
+    "app": "vivaldi",
     "text": "Chromium for people who love settings: tab stacks and tiling, side panels, notes, and a built-in mail client, calendar and feed reader. Its ad blocker is there when you want it. The interface isn't open source.",
-    "source": "Flathub, packaged by the Flathub community · updates by itself",
-    "verified": false,
-    "bazaar": "High Risk",
-    "bazaarWhy": "uses the older X11 display system, closed source"
+    "source": "From Vivaldi, signed by Vivaldi · Oni Blue looks for a new version every day",
+    "remove": "ujust remove-vivaldi",
+    "arches": [
+      "x86_64",
+      "aarch64"
+    ],
+    "terms": "By choosing Vivaldi you accept Vivaldi's EULA. Oni Blue downloads it from Vivaldi.",
+    "termsLinks": [
+      "https://vivaldi.com/blog/vivaldi-end-user-license-agreement/"
+    ],
+    "privacy": "Contacts Vivaldi (repo.vivaldi.com) to download it and to look for updates every day. When it first starts, Vivaldi downloads its video codecs from GitHub or the Snap Store."
   },
   {
     "id": "edge",
@@ -125,13 +125,19 @@
     "engine": "Chromium",
     "color": "#1FA0E8",
     "icon": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.microsoft.Edge.png",
-    "how": "flathub",
-    "app": "com.microsoft.Edge",
+    "how": "vendor",
+    "app": "edge",
     "text": "Microsoft's browser, built on Chromium. Syncs with your Microsoft account (handy with Windows and Office), has Copilot built in, and sends usage data to Microsoft.",
-    "source": "Flathub, Microsoft's Edge packaged by the Flathub community (not by Microsoft) · updates by itself",
-    "verified": false,
-    "bazaar": "High Risk",
-    "bazaarWhy": "uses the older X11 display system, closed source"
+    "source": "From Microsoft, signed by Microsoft · Oni Blue looks for a new version every day",
+    "remove": "ujust remove-edge",
+    "arches": [
+      "x86_64"
+    ],
+    "terms": "By choosing Microsoft Edge you accept Microsoft's Edge terms. Oni Blue downloads it from Microsoft.",
+    "termsLinks": [
+      "https://explore.microsoft.com/en-us/edge/terms"
+    ],
+    "privacy": "Contacts Microsoft (packages.microsoft.com) to download it and to look for updates every day."
   },
   {
     "id": "thorium",

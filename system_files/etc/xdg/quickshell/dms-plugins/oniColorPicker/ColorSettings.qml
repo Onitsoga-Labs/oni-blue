@@ -8,9 +8,16 @@ PluginSettings {
     id: root
     pluginId: "oniColorPicker"
 
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
+
+    function t(s) {
+        return I18n.trFor("oniColorPicker", s);
+    }
+
     StyledText {
         width: parent.width
-        text: "Press Super+Shift+C, then click anywhere on the screen. The color is copied and shown in a small card. Click a format on the card to copy that one instead."
+        text: root.t("Press Super+Shift+C, then click anywhere on the screen. The color is copied and shown in a small card. Click a format on the card to copy that one instead.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap
@@ -18,8 +25,8 @@ PluginSettings {
 
     SelectionSetting {
         settingKey: "format"
-        label: "Copy as"
-        description: "The format you get after a pick."
+        label: root.t("Copy as")
+        description: root.t("The format you get after a pick.")
         options: [
             { label: "HEX  #4F8DF5", value: "hex" },
             { label: "RGB  rgb(79, 141, 245)", value: "rgb" },
@@ -34,40 +41,40 @@ PluginSettings {
 
     ToggleSetting {
         settingKey: "lowercaseHex"
-        label: "Lowercase hex"
-        description: "#4f8df5 instead of #4F8DF5."
+        label: root.t("Lowercase hex")
+        description: root.t("#4f8df5 instead of #4F8DF5.")
         defaultValue: false
     }
 
     ToggleSetting {
         settingKey: "autoCopy"
-        label: "Copy right away"
-        description: "Off: the card shows the color and you click a format to copy it."
+        label: root.t("Copy right away")
+        description: root.t("Off: the card shows the color and you click a format to copy it.")
         defaultValue: true
     }
 
     ToggleSetting {
         settingKey: "showCard"
-        label: "Show the card"
-        description: "Off: just a short note that it was copied."
+        label: root.t("Show the card")
+        description: root.t("Off: just a short note that it was copied.")
         defaultValue: true
     }
 
     SelectionSetting {
         settingKey: "cardPosition"
-        label: "Where the card shows"
+        label: root.t("Where the card shows")
         options: [
-            { label: "Top", value: "top" },
-            { label: "Center", value: "center" },
-            { label: "Bottom", value: "bottom" }
+            { label: root.t("Top"), value: "top" },
+            { label: root.t("Center"), value: "center" },
+            { label: root.t("Bottom"), value: "bottom" }
         ]
         defaultValue: "top"
     }
 
     SliderSetting {
         settingKey: "cardSeconds"
-        label: "Hide the card after"
-        description: "It stays while the mouse is on it."
+        label: root.t("Hide the card after")
+        description: root.t("It stays while the mouse is on it.")
         defaultValue: 6
         minimum: 2
         maximum: 20
@@ -76,8 +83,8 @@ PluginSettings {
 
     SliderSetting {
         settingKey: "historySize"
-        label: "Recent colors to keep"
-        description: "0 keeps none."
+        label: root.t("Recent colors to keep")
+        description: root.t("0 keeps none.")
         defaultValue: 12
         minimum: 0
         maximum: 30
@@ -85,12 +92,12 @@ PluginSettings {
 
     SelectionSetting {
         settingKey: "backend"
-        label: "Picker"
-        description: "The tool that reads the screen. Auto uses hyprpicker, or DMS's own picker if hyprpicker is missing."
+        label: root.t("Picker")
+        description: root.t("The tool that reads the screen. Auto uses hyprpicker, or DMS's own picker if hyprpicker is missing.")
         options: [
-            { label: "Auto", value: "auto" },
+            { label: root.t("Auto"), value: "auto" },
             { label: "hyprpicker", value: "hyprpicker" },
-            { label: "DMS picker", value: "dms" }
+            { label: root.t("DMS picker"), value: "dms" }
         ]
         defaultValue: "auto"
     }
@@ -103,7 +110,7 @@ PluginSettings {
             anchors.left: parent.left
             anchors.right: clearBtn.left
             anchors.verticalCenter: parent.verticalCenter
-            text: "Recent colors are kept in ~/.local/state, not in your settings."
+            text: root.t("Recent colors are kept in ~/.local/state, not in your settings.")
             font.pixelSize: Theme.fontSizeSmall
             color: Theme.surfaceVariantText
             wrapMode: Text.WordWrap
@@ -113,7 +120,7 @@ PluginSettings {
             id: clearBtn
             anchors.right: parent.right
             variant: "tonal"
-            text: "Clear recent"
+            text: root.t("Clear recent")
             iconName: "delete_sweep"
             onClicked: PluginService.savePluginState("oniColorPicker", "recent", [])
         }

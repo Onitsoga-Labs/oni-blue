@@ -8,7 +8,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [ "${1:-}" != "--boot" ]; then
-  scripts/build.sh
+  # The repack (rechunk) only matters for published images; skip it here unless asked
+  ONI_RECHUNK="${ONI_RECHUNK:-0}" scripts/build.sh
   scripts/make-disk.sh
 fi
 

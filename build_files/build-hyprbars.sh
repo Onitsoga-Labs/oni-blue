@@ -14,7 +14,13 @@ HYPR_VER="$(rpm -q --qf '%{VERSION}' hyprland)"        # e.g. 0.57.2
 TAG="v${HYPR_VER%.*}.0"                                 # plugins tag per minor: v0.57.0
 echo "Hyprland $HYPR_VER -> hyprland-plugins $TAG"
 
-git clone --depth 1 --branch "$TAG" https://github.com/hyprwm/hyprland-plugins /tmp/hp
+# Tries again on a passing GitHub error (see build.sh)
+for i in 1 2 3 4; do
+  rm -rf /tmp/hp
+  git clone --depth 1 --branch "$TAG" https://github.com/hyprwm/hyprland-plugins /tmp/hp && break
+  [ "$i" = 4 ] && exit 1
+  sleep 5
+done
 
 # Oni Blue patch 1: bars only on windows that don't draw their own title bar.
 # Decided per window from what the app asks for, and kept up to date:
@@ -155,17 +161,14 @@ grep -q 'm_hidden = \*(m_oniRule = truthy' "$DECO"
 grep -q 'const bool OWN = oniDrawsOwnTitleBar' "$DECO"
 grep -q 'std::optional<bool>        m_oniRule;' "$DHPP"
 
-# Oni Blue patch 2: buttons that feel like buttons. A button lights up under the
-# cursor, presses in (darker, a touch smaller) while held, and acts on release,
-# only if the cursor is still on it. Drag off to cancel, like any button.
+# Oni Blue patch 2: buttons that feel like buttons. A button acts on release, only if
+# the cursor is still on it (patch 5 colors it under the cursor and while held). Drag off to cancel, like any button.
 # Touch keeps the old instant action (touch-up only reaches a bar mid-drag).
 HPP=/tmp/hp/hyprbars/barDeco.hpp
 grep -q '^    unsigned int m_iButtonHoverState = 0;$' "$HPP"
 grep -q '^            // hit on close$' "$DECO"
 grep -q '^void CHyprBar::handleUpEvent(Event::SCallbackInfo& info) {$' "$DECO"
 grep -q '^    if (g_pGlobalState->config.iconOnHover->value())$' "$DECO"
-grep -q '^        color.a \*= a;$' "$DECO"
-grep -q '^        buttonBox.round();$' "$DECO"
 python3 - "$DECO" "$HPP" <<'PY'
 import sys
 deco, hpp = sys.argv[1], sys.argv[2]
@@ -207,32 +210,7 @@ s = s.replace('''void CHyprBar::handleUpEvent(Event::SCallbackInfo& info) {
 # 3. Hover redraws always (not only with icon_on_hover)
 s = s.replace('''    if (g_pGlobalState->config.iconOnHover->value())
         damageOnButtonHover();''', '''    damageOnButtonHover(); // Oni Blue: hover and press looks need it too''', 1)
-# 4. Look: lighter under the cursor, darker and smaller while pressed
-s = s.replace('''        color.a *= a;
-
-        CBox buttonBox''', '''        // Oni Blue: hover and press feedback
-        const bool ONIPRESS = m_iOniPressed == sc<int>(i);
-        const bool ONIHOVER = (m_iButtonHoverState & (1 << i)) != 0;
-        if (ONIPRESS) {
-            color.r *= 0.70;
-            color.g *= 0.70;
-            color.b *= 0.70;
-        } else if (ONIHOVER) {
-            color.r += (1.0 - color.r) * 0.22;
-            color.g += (1.0 - color.g) * 0.22;
-            color.b += (1.0 - color.b) * 0.22;
-        }
-        color.a *= a;
-
-        CBox buttonBox''', 1)
-s = s.replace('''        buttonBox.round();
-
-        g_pHyprOpenGL->renderRect(ctx, buttonBox''', '''        if (ONIPRESS)
-            buttonBox.expand(-std::max(1.0, std::round(scaledButtonSize * 0.09)));
-        buttonBox.round();
-
-        g_pHyprOpenGL->renderRect(ctx, buttonBox''', 1)
-# 5. Which button is under a point (same layout math as doButtonPress)
+# 4. Which button is under a point (same layout math as doButtonPress)
 s += '''
 // Oni Blue: index of the button under COORDS (bar-relative), or -1
 int CHyprBar::oniButtonAt(const Vector2D& coords) {
@@ -256,11 +234,9 @@ open(deco, 'w').write(s)
 PY
 grep -q 'm_iOniPressed = oniButtonAt(COORDS);' "$DECO"
 grep -q 'if (oniButtonAt(cursorRelativeToBar()) == IDX' "$DECO"
-grep -q 'const bool ONIPRESS' "$DECO"
-grep -q 'buttonBox.expand' "$DECO"
 grep -q 'int oniButtonAt' "$HPP"
 
-# Oni Blue patch 3: big, bold button glyphs, centered. Glyphs come from Phosphor Bold
+# Oni Blue patch 3: big, thin button glyphs, centered. Glyphs come from Phosphor Thin
 # (an icon font, installed by build.sh; the title font stays as the fallback for a
 # plain letter), drawn at almost the button's size instead of 0.62 of it. Hyprland
 # centers a text's whole line box, not the glyph you see, so the glyph's own box is
@@ -322,7 +298,7 @@ static void oniInkOffset(const std::string& text, int px, const std::string& fam
 }
 """
 s = s.replace('#include "barDeco.hpp"\n', helper, 1)
-FONT = 'std::string("Phosphor-Bold,") + std::string(g_pGlobalState->config.barTextFont->value())'
+FONT = 'std::string("Phosphor-Thin,") + std::string(g_pGlobalState->config.barTextFont->value())'
 old = ('                g_pHyprRenderer->renderText(button.icon, fgcol, std::round(button.size * 0.62 * scale), false, '
        'g_pGlobalState->config.barTextFont->value(), scaledButtonSize);\n')
 new = ('                g_pHyprRenderer->renderText(button.icon, fgcol, std::round(button.size * 0.95 * scale), false, ' + FONT + ', scaledButtonSize);\n'
@@ -339,13 +315,45 @@ grep -q 'm_size.y / 2.0 + button.oniInkY;' "$DECO"
 grep -q 'oniInkX = 0, oniInkY = 0;' "$GHPP"
 grep -q '^    pangocairo$' "$CML"
 
-# Oni Blue patch 4: squircle buttons (owner's call, 2026-11-29). Hyprland draws a
-# rounded box's corners as |x|^p + |y|^p = r^p: p 2 is a circle, 4 a squircle. With the
-# radius at half the button, the whole button is one squircle. Same 4 as the window
-# corners (decoration rounding_power in general.lua).
+# Oni Blue patch 4: bare glyphs, no button shape (owner, 2026-12-01). At rest a glyph is
+# in its fg_color (DMS's text color); under the cursor it takes its bg_color (the
+# button's DMS color: error, primary, tertiary), and a darker shade of it while held.
+# Each look is its own texture, made once with the icon. Unfocused windows dim them.
 grep -q '^        g_pHyprOpenGL->renderRect(ctx, buttonBox, color, {.round = sc<int>(std::round(scaledButtonSize / 2.0)), .roundingPower = 2.F});$' "$DECO"
-sed -i 's|^        g_pHyprOpenGL->renderRect(ctx, buttonBox, color, {.round = sc<int>(std::round(scaledButtonSize / 2.0)), .roundingPower = 2.F});$|        g_pHyprOpenGL->renderRect(ctx, buttonBox, color, {.round = sc<int>(std::round(scaledButtonSize / 2.0)), .roundingPower = 4.F}); // Oni Blue: squircle|' "$DECO"
-grep -q '.roundingPower = 4.F}); // Oni Blue: squircle$' "$DECO"
+grep -q '^            g_pHyprOpenGL->renderTexture(ctx, button.iconTex, pos, {.a = a});$' "$DECO"
+python3 - "$DECO" "$GHPP" <<'PY'
+import sys
+deco, ghpp = sys.argv[1:3]
+g = open(ghpp).read()
+g = g.replace('    double               oniInkX = 0, oniInkY = 0; // Oni Blue: centers the glyph you see\n',
+              '    double               oniInkX = 0, oniInkY = 0; // Oni Blue: centers the glyph you see\n'
+              '    SP<Render::ITexture> oniTexHover, oniTexPress;  // Oni Blue: the glyph under the cursor, and held\n', 1)
+open(ghpp, 'w').write(g)
+s = open(deco).read()
+s = s.replace('        g_pHyprOpenGL->renderRect(ctx, buttonBox, color, {.round = sc<int>(std::round(scaledButtonSize / 2.0)), .roundingPower = 2.F});\n',
+              '        (void)color; // Oni Blue: bare glyphs, no button shape\n', 1)
+FONT = 'std::string("Phosphor-Thin,") + std::string(g_pGlobalState->config.barTextFont->value())'
+ink = '            oniInkOffset(button.icon, std::round(button.size * 0.95 * scale), ' + FONT + ', scaledButtonSize, button.oniInkX, button.oniInkY);\n'
+assert s.count(ink) == 1
+s = s.replace(ink, ink +
+    '            CHyprColor oniHov = button.bgcol;\n'
+    '            oniHov.a          = 1.0;\n'
+    '            CHyprColor oniPrs = CHyprColor(oniHov.r * 0.72, oniHov.g * 0.72, oniHov.b * 0.72, 1.0);\n'
+    '            button.oniTexHover = g_pHyprRenderer->renderText(button.icon, oniHov, std::round(button.size * 0.95 * scale), false, ' + FONT + ', scaledButtonSize);\n'
+    '            button.oniTexPress = g_pHyprRenderer->renderText(button.icon, oniPrs, std::round(button.size * 0.95 * scale), false, ' + FONT + ', scaledButtonSize);\n', 1)
+s = s.replace('            g_pHyprOpenGL->renderTexture(ctx, button.iconTex, pos, {.a = a});\n',
+    '        {\n'
+    '            const bool ONIPRESS = m_iOniPressed == sc<int>(i);\n'
+    '            const bool ONIHOVER = (m_iButtonHoverState & (1 << i)) != 0;\n'
+    '            auto       oniTex   = (ONIPRESS && button.oniTexPress) ? button.oniTexPress : (ONIHOVER && button.oniTexHover) ? button.oniTexHover : button.iconTex;\n'
+    '            g_pHyprOpenGL->renderTexture(ctx, oniTex, pos, {.a = a * ((m_bWindowHasFocus || ONIHOVER) ? 1.F : 0.55F)});\n'
+    '        }\n', 1)
+open(deco, 'w').write(s)
+PY
+grep -q '(void)color; // Oni Blue: bare glyphs' "$DECO"
+grep -q 'button.oniTexPress = g_pHyprRenderer->renderText' "$DECO"
+grep -q 'auto       oniTex   =' "$DECO"
+grep -q 'oniTexHover, oniTexPress;' "$GHPP"
 
 cmake -S /tmp/hp/hyprbars -B /tmp/hp/build -DCMAKE_BUILD_TYPE=Release
 cmake --build /tmp/hp/build -j"$(nproc)"

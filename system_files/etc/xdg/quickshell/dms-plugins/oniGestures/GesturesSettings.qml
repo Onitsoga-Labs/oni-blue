@@ -7,9 +7,18 @@ import qs.Modules.Plugins
 // DMS saves each choice in ~/.config/dms/plugin_settings.json ("oniGestures").
 // /usr/share/oni-blue/hypr/gestures.lua reads them; the defaults here must match
 // the ones there. After a change Hyprland reloads its config, so it works at once.
+// The Presets app sets a whole style through this plugin's IPC (Gestures.qml).
 PluginSettings {
     id: root
     pluginId: "oniGestures"
+
+    // Arabic, Persian and Hebrew read right to left: the page mirrors, like DMS's
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
+
+    function t(s) {
+        return I18n.trFor("oniGestures", s);
+    }
 
     property Timer reloadTimer: Timer {
         interval: 400
@@ -19,7 +28,7 @@ PluginSettings {
 
     StyledText {
         width: parent.width
-        text: "Pick what each touchpad gesture does. Changes work right away. Two-finger scrolling, tapping and right-click are in Settings → Mouse & touchpad."
+        text: root.t("Pick what each touchpad gesture does. Changes work right away. Two-finger scrolling, tapping and right-click are in Settings → Mouse & touchpad.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap
@@ -27,112 +36,114 @@ PluginSettings {
 
     SelectionSetting {
         settingKey: "swipe3h"
-        label: "Three fingers left or right"
-        description: "Like Spaces on a Mac."
+        label: root.t("Three fingers left or right")
+        description: root.t("Like Spaces on a Mac.")
         options: [
-            { label: "Switch desktops", value: "desktops" },
-            { label: "Off", value: "off" }
+            { label: root.t("Switch desktops"), value: "desktops" },
+            { label: root.t("Switch apps"), value: "switchApps" },
+            { label: root.t("Off"), value: "off" }
         ]
         defaultValue: "desktops"
     }
 
     SelectionSetting {
         settingKey: "swipe3up"
-        label: "Three fingers up"
-        description: "Like Mission Control on a Mac."
+        label: root.t("Three fingers up")
+        description: root.t("Like Mission Control on a Mac.")
         options: [
-            { label: "Overview of desktops and windows", value: "overview" },
-            { label: "All apps", value: "launcher" },
-            { label: "Show an empty desktop", value: "desktop" },
-            { label: "Window full screen", value: "fullscreen" },
-            { label: "Off", value: "off" }
+            { label: root.t("Overview of desktops and windows"), value: "overview" },
+            { label: root.t("All apps"), value: "launcher" },
+            { label: root.t("Show an empty desktop"), value: "desktop" },
+            { label: root.t("Window full screen"), value: "fullscreen" },
+            { label: root.t("Off"), value: "off" }
         ]
         defaultValue: "overview"
     }
 
     SelectionSetting {
         settingKey: "swipe3down"
-        label: "Three fingers down"
+        label: root.t("Three fingers down")
         options: [
-            { label: "Close the overview", value: "closeOverview" },
-            { label: "Show an empty desktop", value: "desktop" },
-            { label: "Off", value: "off" }
+            { label: root.t("Close the overview"), value: "closeOverview" },
+            { label: root.t("Show an empty desktop"), value: "desktop" },
+            { label: root.t("Off"), value: "off" }
         ]
         defaultValue: "closeOverview"
     }
 
     SelectionSetting {
         settingKey: "pinchIn"
-        label: "Pinch in with thumb and three fingers"
-        description: "Like Launchpad on a Mac."
+        label: root.t("Pinch in with thumb and three fingers")
+        description: root.t("Like Launchpad on a Mac.")
         options: [
-            { label: "All apps", value: "launcher" },
-            { label: "Overview of desktops and windows", value: "overview" },
-            { label: "Off", value: "off" }
+            { label: root.t("All apps"), value: "launcher" },
+            { label: root.t("Overview of desktops and windows"), value: "overview" },
+            { label: root.t("Off"), value: "off" }
         ]
         defaultValue: "launcher"
     }
 
     SelectionSetting {
         settingKey: "pinchOut"
-        label: "Spread out with thumb and three fingers"
-        description: "Like Show Desktop on a Mac."
+        label: root.t("Spread out with thumb and three fingers")
+        description: root.t("Like Show Desktop on a Mac.")
         options: [
-            { label: "Show an empty desktop", value: "desktop" },
-            { label: "Overview of desktops and windows", value: "overview" },
-            { label: "Off", value: "off" }
+            { label: root.t("Show an empty desktop"), value: "desktop" },
+            { label: root.t("Overview of desktops and windows"), value: "overview" },
+            { label: root.t("Off"), value: "off" }
         ]
         defaultValue: "desktop"
     }
 
     SelectionSetting {
         settingKey: "swipe4h"
-        label: "Four fingers left or right"
-        description: "Not used while three-finger drag is on."
+        label: root.t("Four fingers left or right")
+        description: root.t("Not used while three-finger drag is on.")
         options: [
-            { label: "Off", value: "off" },
-            { label: "Switch desktops", value: "desktops" }
+            { label: root.t("Off"), value: "off" },
+            { label: root.t("Switch desktops"), value: "desktops" },
+            { label: root.t("Switch apps"), value: "switchApps" }
         ]
         defaultValue: "off"
     }
 
     SelectionSetting {
         settingKey: "swipe4up"
-        label: "Four fingers up"
-        description: "Not used while three-finger drag is on."
+        label: root.t("Four fingers up")
+        description: root.t("Not used while three-finger drag is on.")
         options: [
-            { label: "Off", value: "off" },
-            { label: "Overview of desktops and windows", value: "overview" },
-            { label: "All apps", value: "launcher" },
-            { label: "Show an empty desktop", value: "desktop" },
-            { label: "Window full screen", value: "fullscreen" }
+            { label: root.t("Off"), value: "off" },
+            { label: root.t("Overview of desktops and windows"), value: "overview" },
+            { label: root.t("All apps"), value: "launcher" },
+            { label: root.t("Show an empty desktop"), value: "desktop" },
+            { label: root.t("Window full screen"), value: "fullscreen" }
         ]
         defaultValue: "off"
     }
 
     SelectionSetting {
         settingKey: "swipe4down"
-        label: "Four fingers down"
-        description: "Not used while three-finger drag is on."
+        label: root.t("Four fingers down")
+        description: root.t("Not used while three-finger drag is on.")
         options: [
-            { label: "Off", value: "off" },
-            { label: "Close the overview", value: "closeOverview" },
-            { label: "Show an empty desktop", value: "desktop" }
+            { label: root.t("Off"), value: "off" },
+            { label: root.t("Close the overview"), value: "closeOverview" },
+            { label: root.t("Show an empty desktop"), value: "desktop" }
         ]
         defaultValue: "off"
     }
 
     ToggleSetting {
         settingKey: "drag3"
-        label: "Three-finger drag"
-        description: "Move windows and select text by sliding three fingers, as on a Mac. The three-finger swipes above then use four fingers."
+        label: root.t("Three-finger drag")
+        description: root.t("Move windows and select text by sliding three fingers, as on a Mac. The three-finger swipes above then use four fingers.")
         defaultValue: false
     }
 
     SliderSetting {
         settingKey: "distance"
-        label: "Swipe distance"
-        description: "How far you swipe to reach the next desktop. Shorter is quicker."
+        label: root.t("Swipe distance")
+        description: root.t("How far you swipe to reach the next desktop. Shorter is quicker.")
         minimum: 100
         maximum: 600
         defaultValue: 300
@@ -141,14 +152,14 @@ PluginSettings {
 
     ToggleSetting {
         settingKey: "createNew"
-        label: "New desktop past the last one"
-        description: "Swipe past your last desktop to start an empty one."
+        label: root.t("New desktop past the last one")
+        description: root.t("Swipe past your last desktop to start an empty one.")
         defaultValue: true
     }
 
     StyledText {
         width: parent.width
-        text: "Want something else? Your own hl.gesture lines in ~/.config/hypr/dms/binds-user.lua win over these."
+        text: root.t("Want something else? Your own hl.gesture lines in ~/.config/hypr/dms/binds-user.lua win over these.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap

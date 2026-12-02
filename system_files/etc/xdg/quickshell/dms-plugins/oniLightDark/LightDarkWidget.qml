@@ -3,6 +3,7 @@ import Quickshell
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 // A bar button for DMS's own light / dark mode: the same switch as the Dark mode tile
@@ -15,9 +16,13 @@ PluginComponent {
     readonly property string modeIcon: light ? "light_mode" : "dark_mode"
 
     ccWidgetIcon: modeIcon
-    ccWidgetPrimaryText: "Light or Dark"
-    ccWidgetSecondaryText: light ? "Light" : "Dark"
+    ccWidgetPrimaryText: t("Light or Dark")
+    ccWidgetSecondaryText: light ? t("Light") : t("Dark")
     ccWidgetIsActive: !light
+
+    function t(s) {
+        return I18n.trFor("oniLightDark", s)
+    }
 
     function runToggle() {
         Theme.screenTransition()
@@ -31,7 +36,7 @@ PluginComponent {
     pillClickAction: runToggle
 
     horizontalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: root.modeIcon
             size: Theme.iconSize - 2
             color: Theme.surfaceVariantText
@@ -40,7 +45,7 @@ PluginComponent {
     }
 
     verticalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: root.modeIcon
             size: Theme.iconSize - 2
             color: Theme.surfaceVariantText

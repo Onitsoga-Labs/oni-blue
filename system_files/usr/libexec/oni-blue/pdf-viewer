@@ -21,8 +21,20 @@ gi.require_version("Adw", "1")
 gi.require_version("WebKit", "6.0")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, WebKit  # noqa: E402
 
+try:    # the person's language (DMS's Language setting, then the system locale)
+    sys.path.insert(0, "/usr/share/oni-blue/i18n")
+    from oni_i18n import is_rtl, load_tr
+    tr = load_tr()
+    if is_rtl():
+        Gtk.Widget.set_default_direction(Gtk.TextDirection.RTL)
+except ImportError:
+    def tr(text, *args):
+        for i, a in enumerate(args, 1):
+            text = text.replace(f"%{i}", str(a))
+        return text
+
 APP_ID = "com.onitsoga.OniBlue.PdfViewer"   # its menu entry: /usr/share/applications/<APP_ID>.desktop
-NAME = "PDF Viewer"
+NAME = tr("PDF Viewer")
 ICON = "x-office-document"
 PDFJS = "PDFJSViewer"                       # WebKit's built-in PDF.js (on by default since 2.42)
 OUTSIDE = ("http", "https", "mailto", "ftp", "tel")
@@ -95,8 +107,8 @@ class Viewer(Adw.Application):
         return self.session
 
     def pick(self, win):
-        dlg = Gtk.FileDialog(title="Open a PDF")
-        filt = Gtk.FileFilter(name="PDF files")
+        dlg = Gtk.FileDialog(title=tr("Open a PDF"))
+        filt = Gtk.FileFilter(name=tr("PDF files"))
         filt.add_mime_type("application/pdf")
         store = Gio.ListStore.new(Gtk.FileFilter)
         store.append(filt)
@@ -145,13 +157,13 @@ class Window(Adw.ApplicationWindow):
 
         self.wtitle = Adw.WindowTitle(title=NAME)
         header = Adw.HeaderBar(title_widget=self.wtitle)
-        opener = Gtk.Button(icon_name="document-open-symbolic", tooltip_text="Open a PDF (Ctrl+O)")
+        opener = Gtk.Button(icon_name="document-open-symbolic", tooltip_text=tr("Open a PDF (Ctrl+O)"))
         opener.connect("clicked", lambda *_: app.pick(self))
         header.pack_start(opener)
 
-        empty = Adw.StatusPage(icon_name=ICON, title="Open a PDF",
-                               description="Or drop one here. PDFs you open in Files show up here too.")
-        button = Gtk.Button(label="Open a PDF…", halign=Gtk.Align.CENTER)
+        empty = Adw.StatusPage(icon_name=ICON, title=tr("Open a PDF"),
+                               description=tr("Or drop one here. PDFs you open in Files show up here too."))
+        button = Gtk.Button(label=tr("Open a PDF…"), halign=Gtk.Align.CENTER)
         button.add_css_class("pill")
         button.add_css_class("suggested-action")
         button.connect("clicked", lambda *_: app.pick(self))
@@ -192,12 +204,12 @@ class Window(Adw.ApplicationWindow):
         self.wtitle.set_title(name)
         parent = gfile.get_parent()
         self.wtitle.set_subtitle(parent.get_path() or "" if parent else "")
-        self.set_title(f"{name} – {NAME}")
+        self.set_title(tr("%1 – %2", name, NAME))
         self.stack.set_visible_child_name("pdf")
         self.view.load_uri(gfile.get_uri())
 
     def saved(self, path):
-        toast = Adw.Toast(title=f"Saved in Downloads as {os.path.basename(path)}", button_label="Show")
+        toast = Adw.Toast(title=tr("Saved in Downloads as %1", os.path.basename(path)), button_label=tr("Show"))
         toast.connect("button-clicked",
                       lambda *_: Gtk.FileLauncher.new(Gio.File.new_for_path(path)).open_containing_folder(self, None, None))
         self.toasts.add_toast(toast)

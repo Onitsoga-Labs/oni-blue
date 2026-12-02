@@ -1,0 +1,12 @@
+# Looks for new versions of the browsers installed from their makers, once a day
+[Unit]
+Description=Look for new versions of browsers from their makers
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=1d
+RandomizedDelaySec=2h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

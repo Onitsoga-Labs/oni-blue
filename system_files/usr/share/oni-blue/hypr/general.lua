@@ -21,10 +21,11 @@ local _hb_buttons_user = _hb_cfg() .. "/hypr/hyprbars-buttons.txt"
 local _hb_btn_actions = {
     close = "hyprctl eval 'hl.dispatch(hl.dsp.window.close())'",
     maximize = "hyprctl eval 'hl.dispatch(hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\" }))'",
-    fullscreen = "hyprctl eval 'hl.dispatch(hl.dsp.window.fullscreen({ mode = \"fullscreen\", action = \"toggle\" }))'"
+    fullscreen = "hyprctl eval 'hl.dispatch(hl.dsp.window.fullscreen({ mode = \"fullscreen\", action = \"toggle\" }))'",
+    -- Float or tile again (owner, 2026-12-01). Centered, so a window that floats never
+    -- lands under the DMS bar where it can't be grabbed (why it was left out before).
+    float = "hyprctl eval 'hl.dispatch(hl.dsp.window.float({ action = \"toggle\" })); hl.dispatch(hl.dsp.window.center())'"
 }
--- No float button (owner, 2026-11-29): it dropped windows where they couldn't be
--- grabbed, such as under the DMS bar. A saved "float" line is skipped.
 -- Colors follow DMS's theme (the wallpaper and light or dark), like GTK apps' own
 -- header bars: the bar is DMS's surface_container, its title on_surface, and each
 -- button a DMS color (primary, error, tertiary) with its "on" color for the glyph.
@@ -80,24 +81,23 @@ local function _hb_on(bg, want, min)
 end
 local _hb_bar  = _hb_pal.surface_container or "1c1c1c"
 local _hb_text = _hb_on(_hb_bar, _hb_pal.on_surface or "e8e8e8", 4.5)
-local _hb_idle = _hb_on(_hb_bar, _hb_pal.outline or "8a8f98", 3)   -- unfocused windows' buttons
--- Button look, by action (the saved icon letter only says which action): squircles
--- (our hyprbars patch 4) with a bold Phosphor glyph (Phosphor-Bold font; our hyprbars patch 3 draws it big
--- and centered) that shows while the cursor is near them. Our patch 2 lights a button
--- on hover and presses it in while held. Glyphs, as UTF-8 bytes (Phosphor's codes):
--- x U+E4F6, plus U+E3D4, corners-out U+E1D0.
+-- Button look, by action (the saved icon letter only says which action): a bare thin
+-- Phosphor glyph (Phosphor-Thin; our hyprbars patch 3 draws it big and centered), no
+-- shape behind it (owner, 2026-12-01). At rest it is DMS's text color; under the
+-- cursor it turns the button's DMS color, and a darker shade while held (patch 4).
+-- Unfocused windows dim it. Glyphs, as UTF-8 bytes (Phosphor's codes): x U+E4F6,
+-- square U+E45E, browsers (two windows) U+E0F6, corners-out U+E1D0.
 local _hb_style = {
-    close      = { color = "error",    fallback = "ee635e", icon = "\238\147\182" },
-    maximize   = { color = "primary",  fallback = "4f8df5", icon = "\238\143\148" },  -- Onibi blue
-    fullscreen = { color = "tertiary", fallback = "f3ece0", icon = "\238\135\144" }   -- cream
+    close      = { color = "error",     fallback = "ee635e", icon = "\238\147\182" },
+    maximize   = { color = "primary",   fallback = "4f8df5", icon = "\238\145\158" },  -- Onibi blue
+    float      = { color = "tertiary",  fallback = "f3ece0", icon = "\238\131\182" },  -- cream
+    fullscreen = { color = "secondary", fallback = "8fa8d8", icon = "\238\135\144" }
 }
 local function _hb_add(action)
     local st = _hb_style[action]
     if not st then return end
-    local bg = _hb_pal[st.color] or st.fallback
-    if _hb_contrast(_hb_bar, bg) < 3 then bg = _hb_on(_hb_bar, nil, 3) end
-    local fg = _hb_on(bg, _hb_pal["on_" .. st.color], 4.5)
-    hl.plugin.hyprbars.add_button({ bg_color = "rgb(" .. bg .. ")", fg_color = "rgb(" .. fg .. ")", size = 16, icon = st.icon, action = _hb_btn_actions[action] })
+    local hover = _hb_on(_hb_bar, _hb_pal[st.color] or st.fallback, 3)
+    hl.plugin.hyprbars.add_button({ bg_color = "rgb(" .. hover .. ")", fg_color = "rgb(" .. _hb_text .. ")", size = 22, icon = st.icon, action = _hb_btn_actions[action] })
 end
 if hl.plugin.hyprbars ~= nil and hl.plugin.hyprbars.add_button ~= nil then
     local f = io.open(_hb_buttons_user, "r")
@@ -108,60 +108,101 @@ if hl.plugin.hyprbars ~= nil and hl.plugin.hyprbars.add_button ~= nil then
         end
         f:close()
     else
-        -- Right to left: close, maximize (owner, 2026-11-29)
+        -- Right to left: close, maximize, float (owner, 2026-12-01)
         _hb_add("close")
         _hb_add("maximize")
+        _hb_add("float")
     end
 end
 
 -- Title bars are AUTO: our hyprbars build (build-hyprbars.sh) gives a bar only to
 -- windows that don't draw their own, decided per window from what the app asks
 -- for (xdg-decoration). So a browser's main window has none, but its profile
--- picker gets one. Per-app Auto/On/Off: DMS → Title bars (or `hyprbars-toggle`).
--- Defaults that differ from Auto ship in /etc/skel/.config/hypr/hyprbars-user.txt
--- (Ghostty: On), so they show in that tab and can be changed.
-local function no_bar(name, class_re)
-    hl.exec_cmd("hyprctl eval 'hl.window_rule({ name = \"" .. name .. "\", match = { class = \"" .. class_re .. "\" }, [\"hyprbars:no_bar\"] = true })'")
+-- picker gets one. Per app: DMS → Title bars (a dash tab), or `hyprbars-toggle`.
+--
+-- Who gets a bar, in this order (Hyprland applies rules in order; a later one wins):
+--   1. All windows → "On for all" (hyprbars-style.txt all=1): a bar on every window.
+--   2. Our defaults, /usr/share/oni-blue/hypr/hyprbars-defaults.txt: DMS's own windows
+--      none, Ghostty and our Quickshell windows (Android apps, Wallpapers) a bar.
+--   3. DMS Settings → Theme → Title bars off: DMS leaves its own windows (Settings and
+--      the like) to the compositor, so they get ours. Read from DMS, never written.
+--   4. Your choices, ~/.config/hypr/hyprbars-user.txt: per app, then per window title.
+--      Lines are class<TAB>bar|nobar, with an optional third column: an exact title.
+-- All in ONE hyprctl eval, so that order holds (separate exec_cmds run in parallel).
+-- hyprbars-toggle runs `hyprctl reload` after a change, so this file builds them again.
+local function _hb_rows(path)
+    local rows, f = {}, io.open(path, "r")
+    if not f then return rows end
+    for raw in f:lines() do  -- Lua 5.5: a loop variable can't be reassigned
+        local line = raw:gsub("\r$", "")
+        if line ~= "" and line:sub(1, 1) ~= "#" then
+            local a, mode, rest = line:match("^([^\t]+)\t(%a+)(.*)$")
+            if a and (mode == "bar" or mode == "nobar") then
+                local title = rest:match("^\t([^\t]*)") or ""
+                rows[#rows + 1] = { a = a, bar = (mode == "bar"), title = title }
+            end
+        end
+    end
+    f:close()
+    return rows
 end
--- DMS and the other Dux Labs apps (Files, Notepad) draw their own header but don't
--- say so to Hyprland, so Auto can't see it. Title Bars → On still overrides this.
-no_bar("no-hyprbars-dms", [[^(dev\\.duxlabs\\..*|com\\.danklinux\\..*)$]])
--- Except when DMS Settings → Theme → Title bars is off: DMS then leaves its own
--- windows (Settings and the like) to the compositor, so they get ours. Read from DMS's
--- settings, never written. Takes effect when Hyprland next reloads.
+-- A saved name as a whole-name regex. Only regex characters get a backslash: Hyprland's
+-- regex engine (RE2) refuses some escapes, such as "\_", and UTF-8 must stay as it is.
+local function _hb_exact(s)
+    return "^(" .. s:gsub("[%^%$%(%)%.%[%]%*%+%?%{%}|\\]", "\\%0") .. ")$"
+end
+local _hb_style_txt = ""
+do
+    local sf = io.open(_hb_cfg() .. "/hypr/hyprbars-style.txt", "r")
+    if sf then _hb_style_txt = sf:read("*a") or ""; sf:close() end
+end
+local function _hb_style_get(key, def)
+    local v = nil
+    for k, val in _hb_style_txt:gmatch("([%w_]+)=([%w_]+)") do
+        if k == key then v = val end
+    end
+    return v or def
+end
+local _hb_enabled = _hb_style_get("enabled", "1") ~= "0"
+local _hb_side = (_hb_style_get("side", "right") == "left") and "left" or "right"
+local _hb_rules = {}
+local function _hb_rule(name, class_re, title_re, bar)
+    local match = string.format("class = %q", class_re)
+    if title_re then match = match .. string.format(", title = %q", title_re) end
+    _hb_rules[#_hb_rules + 1] = string.format('hl.window_rule({ name = %q, match = { %s }, ["hyprbars:no_bar"] = %s })',
+        name, match, bar and "false" or "true")
+end
+if _hb_style_get("all", "0") == "1" then
+    _hb_rule("hyprbars-all", ".*", nil, true)
+end
+for i, r in ipairs(_hb_rows("/usr/share/oni-blue/hypr/hyprbars-defaults.txt")) do
+    _hb_rule("hyprbars-default-" .. i, "^(" .. r.a .. ")$", r.title ~= "" and ("^(" .. r.title .. ")$") or nil, r.bar)
+end
 do
     local sf = io.open(_hb_cfg() .. "/dms/settings.json", "r")
     local st = sf and sf:read("*a") or ""
     if sf then sf:close() end
     if st:match('"floatingWindowTitleBars"%s*:%s*false') then
-        hl.exec_cmd("hyprctl eval 'hl.window_rule({ name = \"hyprbars-dms-own\", match = { class = \"" .. shell_app_class:gsub("\\", "\\\\") .. "\" }, [\"hyprbars:no_bar\"] = false })'")
+        _hb_rule("hyprbars-dms-own", shell_app_class, nil, true)
     end
 end
-
--- Per-app overrides saved by hyprbars-toggle (~/.config/hypr/hyprbars-user.txt).
--- Applied after the lists above, so one app can force its bar back on.
--- Format: class<TAB>bar   or   class<TAB>nobar
-local _hb_user = _hb_cfg() .. "/hypr/hyprbars-user.txt"
-local _hb_f = io.open(_hb_user, "r")
-if _hb_f then
-    for line in _hb_f:lines() do
-        local class, mode = line:match("^([^#\t][^\t]*)\t(nobar)%s*$")
-        if not class then class, mode = line:match("^([^#\t][^\t]*)\t(bar)%s*$") end
-        if class and mode then
-            local rex = (class:gsub("([^%w])", "\\%1"):gsub("\\", "\\\\"))
-            local name = "hyprbars-user-" .. class:gsub("[^%w]", "_")
-            local flag = (mode == "nobar") and "true" or "false"
-            hl.exec_cmd(string.format(
-                [[hyprctl eval 'hyprbars_user = hyprbars_user or {}; if hyprbars_user["%s"] then hyprbars_user["%s"]:set_enabled(false) end; hyprbars_user["%s"] = hl.window_rule({ name = "%s", match = { class = "^(%s)$" }, ["hyprbars:no_bar"] = %s })']],
-                name, name, name, name, rex, flag))
+local _hb_mine = _hb_rows(_hb_cfg() .. "/hypr/hyprbars-user.txt")
+for pass = 1, 2 do  -- whole apps first, then single titles, so a title wins
+    for i, r in ipairs(_hb_mine) do
+        if (pass == 1) == (r.title == "") then
+            _hb_rule("hyprbars-user-" .. pass .. "-" .. i, _hb_exact(r.a), r.title ~= "" and _hb_exact(r.title) or nil, r.bar)
         end
     end
-    _hb_f:close()
+end
+if #_hb_rules > 0 then
+    local code = table.concat(_hb_rules, "; ")
+    hl.exec_cmd("hyprctl eval '" .. code:gsub("'", "'\\''") .. "'")
 end
 
 -- Bar style: 30px, Inter 14, opaque, in DMS's colors (above). Height is bumped twice so
 -- title text redraws. Unfocused windows' buttons take DMS's outline color, as their borders do.
-hl.exec_cmd([[hyprctl eval 'local en = true; local sf = io.open((os.getenv("HOME") or "") .. "/.config/hypr/hyprbars-style.txt"); if sf then local tx = sf:read("*a") or ""; sf:close(); if tx:find("enabled=0", 1, true) then en = false end end; hl.config({ plugin = { hyprbars = { enabled = en, bar_height = 31, bar_color = "rgb(]] .. _hb_bar .. [[)", bar_blur = false, bar_text_font = "Inter", bar_text_size = 14, bar_text_align = "left", bar_title_enabled = true, bar_buttons_alignment = "right", bar_precedence_over_border = false, bar_part_of_window = true, bar_padding = 14, bar_button_padding = 9, icon_on_hover = true, inactive_button_color = "rgb(]] .. _hb_idle .. [[)", ["col.text"] = "rgb(]] .. _hb_text .. [[)" } } })']])
+-- Off for all windows (hyprbars-style.txt enabled=0) and the button side are yours too.
+hl.exec_cmd([[hyprctl eval 'hl.config({ plugin = { hyprbars = { enabled = ]] .. tostring(_hb_enabled) .. [[, bar_height = 31, bar_color = "rgb(]] .. _hb_bar .. [[)", bar_blur = false, bar_text_font = "Inter", bar_text_size = 14, bar_text_align = "left", bar_title_enabled = true, bar_buttons_alignment = "]] .. _hb_side .. [[", bar_precedence_over_border = false, bar_part_of_window = true, bar_padding = 14, bar_button_padding = 6, icon_on_hover = false, ["col.text"] = "rgb(]] .. _hb_text .. [[)" } } })']])
 hl.exec_cmd([[hyprctl eval 'hl.config({ plugin = { hyprbars = { bar_height = 30 } } })']])
 
 -- ── Wisp: tell the Wisp DMS plugin when a shortcut runs a command ──

@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# CLI ツールをシステムから離してコンテナに置く、もう一つの方法です。"
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# 更新、ディスク、空き容量、サービスを確認します。"
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# デスクトップアプリ: Bazaar (Flathub)。CLI ツール: brew、または"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# 安全に空き容量を増やします。"
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: コマンドラインツールの置き場所です。再起動は不要です。"
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# ID=fedora だけを見るものは「unsupported」と出ることがあります。Fedora 向けの手順か toolbox を使ってください。"
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# ログアウトします。"
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# このリリースに合った Fedora コンテナを作ります。"
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# インストールされていません。ターミナルは Ghostty です。Super+T で開きます。"
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# ベースシステムには入れられません。読み取り専用のイメージだからです。"
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# 選んだもの以外は何も共有されません。"
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Oni Blue のヘルパーコマンドです。ujust check-health を試してください。"
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Fedora 対応のスクリプトは ID_LIKE を読みます。ただし"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# 実行中のシステムのバージョン、起動メニューに残した前のバージョン、"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# このコンピューターが共有しているものと、それぞれの変え方を表示します。"
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# アプリを systemd ユニットとして起動します。キーバインドではこの形を使ってください。"
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# toolbox コンテナの中での手順です。"
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# ちゃんとあります。ターミナルは fish で始まり、ログインシェルは bash のままです。"
+  },
+  "# The default editor.": {
+    "# The default editor.": "# 標準のエディターです。"
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# メインのターミナルです。Super+T で開きます。"
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# システムファイルは読み取り専用なので、sudo の習慣はほとんど当てはまりません。"
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# このデモはいくつかのコマンドを知っています。help と入力すると一覧が出ます。"
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# 試してください: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# 別のディストロで使うコマンドを入力してください。help でヒントが出ます。"
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# このデモが知っているコマンドは help で表示されます。"
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# ここでは cat を実行すると bat が動きます。"
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# そして次の再起動を待っている更新を表示します。"
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# ここでは ls、ll、lt を実行すると eza が動きます。"
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install はイメージに RPM を重ねます。動きはしますが、"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# 更新が遅くなるので最後の手段です。更新は自動で届きます。"
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create のあと、toolbox enter。"
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# dnf がいつもどおり使える toolbox。"
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd でよく使うフォルダーへジャンプできます。"
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 と %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 にタイトルバーが付きました。すぐに反映されます。"
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 のタイトルバーがなくなりました。Super+Q で閉じるか、Super を押しながらドラッグして動かせます。"
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "%1 個のキーが今使えます"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 にはタイトルバーが 2 本あります。アプリ自身のものと私たちのものです。だから自動では何もしません。"
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 / %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 で開く"
+  },
+  "%1 results": {
+    "%1 results": "%1 件の結果"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "%1 の壁紙"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 / %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · クイックチェック"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1、あとで戻る"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1、慣れた"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: 自動に戻しました"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: タイトルバーを非表示"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: タイトルバーを表示"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**ファイル**、{Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**システムモニタ** (DMS に内蔵)、{Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": ".exe プログラムはそのままでは動きません"
+  },
+  "0 of 0": {
+    "0 of 0": "0 / 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 個のキーが今使えます"
+  },
+  "1 result": {
+    "1 result": "1 件の結果"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 開く · Shift+数字 プライベート · R 記憶 · C コピー · S 設定 · Esc キャンセル"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 個のウィンドウ:</b> 新しいウィンドウが、いたウィンドウを分割しました。何も隠れません。"
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "<b>%1</b> チップ。"
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>すべてのウィンドウ</b> は全ウィンドウを一度に設定します: 自動、<b>すべてオン</b>、<b>オフ</b>。個別に設定したアプリはその設定のままです。まず 1 つのアプリで試してください。"
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "%1% まで<b>充電中</b>…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>DMS 設定 → バッテリー</b> の <b>保護</b> カードにあります。適用するときに一度だけパスワードを聞かれ、そのあと「充電上限を適用しました」と表示されます。"
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>フローティング。</b> タイトルバーをドラッグして動かせます。もう一度 {Super+Shift+F} でタイル表示に戻ります。"
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>無料で、あなたのもの。</b> アカウント作成も広告もありません。あなたが選ばない限り、どこにも何も送られません。"
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>100% で満充電。</b> このノートパソコンには上限がありません。"
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>フルスクリーン:</b> バーまでどきます。もう一度 {Super+F} で戻ります。"
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>%1% で維持中。</b> 電源につながっていますが、充電はしていません。バッテリーは休んでいます。"
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>正体は</b> rpm-ostree: 読み取り専用のイメージを丸ごと更新します。ホストで <code>dnf install</code> は使いません。アプリは Flathub から、CLI ツールは Homebrew か toolbox から入れます。"
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>例えるなら</b> Windows Update とシステムの復元が、最初から自動で入っている感じです。勝手にコンピューターを再起動することはありません。"
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>例えるなら</b> スマホのアップデート: システム全体が一度に入れ替わり、念のため古いものも残ります。"
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>例えるなら</b> macOS の封印されたシステムボリューム: アプリは変更できません。そして前のバージョンにはいつでも再起動ひとつで戻れます。"
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>最大化。</b> バーは残ります。{Super+Down} で元に戻ります。"
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>充電していません。</b> 上限の %1% を超えているので、%2% のままです。バッテリーで使ったときだけ減ります。"
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>記憶済み:</b> %1 は確認なしで %2 で開きました。"
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>ロールバックの対象はシステムだけで、ファイルには触れません。</b> 更新もロールバックもホームフォルダーには触れません。どのコンピューターでもそうですが、ファイルのバックアップは取っておきましょう。"
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>役割は</b> KWin や Mutter と同じですが、i3 や sway のようにタイル型で、なめらかなアニメーション付きです。デスクトップ (ワークスペース) も管理します。"
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>役割は</b> Windows でウィンドウを動かし、スナップし、重ねる部分と同じです。スナップレイアウトを毎回自動でやってくれる感じです。"
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>役割は</b> macOS でウィンドウを動かす部分に、操作スペースと Mission Control を足したものです。Split View を毎回自動でやってくれる感じです。"
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>あとで見るために保存しました。</b> バーに印が付くので、いつでも戻れます。"
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>例えるなら</b> タブレットの画面分割を、アプリを開くたびに自動でやってくれる感じです。"
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>チェック済み。</b> 上のバーに表示されます。"
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>ウィンドウ 2 つ:</b> 画面が 2 つに分かれます。"
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>更新の準備ができました。</b> 次の再起動でインストールされます。今のバージョンは起動メニューに残ります。"
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>押したまま"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>押しているキーと組み合わせて動く"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>簡単"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>軽い"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>安全"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>安定"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> で %1 をコピーしました。何も開いていません。"
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: このサイトは選んだプロファイルを記憶します。"
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> か上のバーで移動"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> 移動 <kbd>Enter</kbd> 開く"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>下</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>夜にダウンロード</small>次"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>念のため残す</small>前"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>中</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>封印、読み取り専用</small>今"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>上</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue。</span>あなたの<em>新しいデスクトップ</em>へようこそ"
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "バッテリーが<em>何年も</em>長持ち"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "独自のパッケージマネージャーを持つコンテナです: `toolbox create` のあと `toolbox enter`。"
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "デスクトップのショートカットです。DMS 設定 → キーバインド で変更できます。"
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "ディストロです: Hyprland と DMS を載せた Fedora Silverblue を、設定済みで"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "いいスタートです。Super+/ でいつでも一覧を表示できます。"
+  },
+  "A fresh start": {
+    "A fresh start": "新しいスタート"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "シェル一式: バー、ランチャー、通知、設定。Quickshell 向けに作られています"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "<em>自分で説明してくれる</em>キーボード"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "軽いデスクトップなので、コンピューターの力はアプリのために残ります。"
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "最大化したウィンドウはそのままです。もう一度 <b>+</b> をクリックするか {Super+Down} を押すと、タイルに戻ります。"
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "7-Zip の現代的な見た目版: 7z、zip、tar を作成・展開し、rar、gz、bz2、xz を展開できます。"
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "15 分ごとに新しい壁紙"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "パスワードマネージャーです。パスワードはこのコンピューター上の鍵のかかったファイル 1 つにまとめて保存されます。"
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "ディスクを何が埋めているかを図で表示します。"
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "クイック設定パネル"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "2 つ目のウィンドウで画面が 2 つに分かれます。3 つ目で片方がさらに分かれます。"
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "1 画面ずつの短いツアーです。ここの絵はすべておもちゃです。クリックしたり、ドラッグしたり、キーを押したりしてください。ここで何をしてもコンピューターは変わりません。"
+  },
+  "A slow app": {
+    "A slow app": "動作の遅いアプリ"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "ランチャーの中でそのまま計算。"
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "sway のような、アニメーション付きのタイル型 Wayland コンポジター"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "ウィンドウのまわりのもの (バー、メニュー、ポップアップ) を作るツールキットです。DMS はこれで作られています。デスクトップでは裏で動くだけで、開くことはありません。"
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "アクションセンター / クイック設定"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "アクティビティモニタ"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "キーを足すか外します。"
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "<b>壁紙</b> アプリで自分の壁紙を追加できます: ダーク、ライト、両方。"
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "自分の壁紙を追加して、ダーク、ライト、両方に分けられます。"
+  },
+  "Again": {
+    "Again": "もう一度"
+  },
+  "All": {
+    "All": "すべて"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "完了です。Oni Blue を楽しんでください。"
+  },
+  "All shortcuts": {
+    "All shortcuts": "すべてのショートカット"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "10 個のデスクトップすべてに何かがあります。"
+  },
+  "All windows": {
+    "All windows": "すべてのウィンドウ"
+  },
+  "Already here": {
+    "Already here": "もう入っています"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "もう<em>コンピューター</em>に入っています"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab、Alt+F4、Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "アプリの調子がおかしい"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "アプリのショートカットです: アプリの中で使えます。"
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "AppImage でしか配布されていないアプリ"
+  },
+  "An update arrives": {
+    "An update arrives": "更新が届く"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "では <em>Quickshell</em> は？"
+  },
+  "Android Settings": {
+    "Android Settings": "Android 設定"
+  },
+  "Android apps": {
+    "Android apps": "Android アプリ"
+  },
+  "Another Linux": {
+    "Another Linux": "別の Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "1 つずつ答える"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "適用"
+  },
+  "Apps": {
+    "Apps": "アプリ"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "アプリはファイル、カメラ、マイクを使う前に確認します。"
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "アプリは systemd ユニットとして起動します。キーバインドでは `uwsm app -- <app>` でアプリを起動してください。ログアウトは `uwsm stop` です。"
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "アプリは使っている間に更新されます。全体の再起動は不要で、そのアプリを開き直すだけです。"
+  },
+  "Archive tools": {
+    "Archive tools": "アーカイブツール"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "アーカイブは %1 で開きます。"
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft ランチャー"
+  },
+  "Ask for help": {
+    "Ask for help": "助けを求める"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "毎回、先に確認します"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "オーロラの峰"
+  },
+  "Auto": {
+    "Auto": "自動"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "アプリごとに自動・表示・非表示と、ほしいボタンを選べます。タイトルバーのスライドを見てください。"
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "自動: Oni Blue がこのアプリにタイトルバーを付けます。"
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "自動: アプリが自分で描かない場合だけタイトルバーを付けます。"
+  },
+  "Automatic": {
+    "Automatic": "自動"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "自動タイル配置、さらに {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "自動。勝手にコンピューターを再起動することはありません"
+  },
+  "Back": {
+    "Back": "戻る"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "タイルに戻りました。"
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "<b>バージョン %1</b> に、元のまま戻りました。ファイルには一切触れていません。"
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "サポートのあるノートパソコンに戻る"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "デスクトップ %1 に戻りました。"
+  },
+  "Back to the start": {
+    "Back to the start": "最初に戻る"
+  },
+  "Bar": {
+    "Bar": "バー"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "バーがあってもなくても、これはいつでも使えます"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "バッテリーは 100% のときに一番早く劣化します。<b>充電上限</b> は、例えば 80% で充電を止めます。上限をドラッグし、適用を押して電源につないでください。"
+  },
+  "Battery": {
+    "Battery": "バッテリー"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "バッテリー残量 %1 パーセント"
+  },
+  "Battery backup": {
+    "Battery backup": "バッテリーバックアップ"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar はアプリストアです。ここから入れたアプリは自動で更新されます。"
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Bazaar のロフト"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "前<small id=\"vbefore\">バージョン 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "最高: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "ブロックしました。システムファイルは読み取り専用なので、アプリが壊すことはできません。"
+  },
+  "Boot menu": {
+    "Boot menu": "起動メニュー"
+  },
+  "Browser": {
+    "Browser": "ブラウザー"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "ブラウザープロファイル"
+  },
+  "Browser picker": {
+    "Browser picker": "ブラウザーピッカー"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "ブラウザープロファイルピッカー"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "ブラウザー、チャット、オフィス、ゲーム、クリエイティブアプリ"
+  },
+  "Built in": {
+    "Built in": "内蔵"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "涼しく燃え、決して消えません。"
+  },
+  "Calculator": {
+    "Calculator": "電卓"
+  },
+  "Camera": {
+    "Camera": "カメラ"
+  },
+  "Cancel": {
+    "Cancel": "キャンセル"
+  },
+  "Cancelled.": {
+    "Cancelled.": "キャンセルしました。"
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "キャンセルしました。何も開いていません。"
+  },
+  "Carry a window": {
+    "Carry a window": "ウィンドウを持って行く"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "持って行くはオフです。下の数字ではジャンプだけします。"
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "持って行くはオンです: 下のデスクトップ番号を選ぶと、今いるウィンドウも一緒に移ります。"
+  },
+  "Carry the window": {
+    "Carry the window": "ウィンドウを持って行く"
+  },
+  "Categories": {
+    "Categories": "カテゴリー"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "いつでも上のボタンで変更できます。インストーラーの <b>あなたのスタイル</b> 画面でも聞きました。キー、ジェスチャー、スクロールはあとで <b>Presets</b> アプリで変えられます。"
+  },
+  "Change the gestures": {
+    "Change the gestures": "ジェスチャーを変える"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "壁紙を変える"
+  },
+  "Changed": {
+    "Changed": "変更しました"
+  },
+  "Chapters": {
+    "Chapters": "チャプター"
+  },
+  "Charge limit": {
+    "Charge limit": "充電上限"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "充電上限を適用しました"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "このハードウェアは充電上限に対応していません。"
+  },
+  "Chat": {
+    "Chat": "チャット"
+  },
+  "Check": {
+    "Check": "確認"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "チップで絞り込む"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "検索ボックスの下のチップでアプリを分類します。残りは <b>その他 ▾</b> の中です。チップの上でスクロールするか {Ctrl+Tab} を押してください。{Ctrl+1} 〜 {Ctrl+9} で直接選べます。"
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "ブラウザープロファイルを選ぶ"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "起動するバージョンを選ぶ"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "起動メニューで前のバージョンを選ぶ"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "タッチパッドのスワイプやピンチの動作を選びます。最初は Mac のトラックパッドと同じです。"
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "タイトルバーを付けるアプリを選ぶ"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "ブラウザープロファイルの選択"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "壁紙の選択"
+  },
+  "Class group": {
+    "Class group": "クラスグループ"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "チェックを外す"
+  },
+  "Click Super": {
+    "Click Super": "Super をクリック"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "もう一度 Super をクリックすると離します。Super だけを軽く押すとランチャーが開きます。"
+  },
+  "Click a file": {
+    "Click a file": "ファイルをクリック"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "ファイルをクリックすると、どのアプリで開くかがわかります。"
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "押したままのキーをもう一度クリックすると離します。"
+  },
+  "Click a link": {
+    "Click a link": "リンクをクリック"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "チャットのリンクをクリックしてください。"
+  },
+  "Click a window": {
+    "Click a window": "ウィンドウをクリック"
+  },
+  "Click a window first.": {
+    "Click a window first.": "まずウィンドウをクリックしてください。"
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "デスクトップのウィンドウをどれかクリックしてください。実際のデスクトップでは Esc でキャンセルできます。"
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "これか、どれかのキーをクリックしてください。光っているキーは何かができます。"
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "キーをクリックしてください: 先に押したままにするキー、次にそのキー。Super の軽押しは Super 2 回です。"
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "ロゴをクリックするか、ボタンの <b>Super</b> を押すとランチャーが開きます。デスクトップを選んだ状態で <kbd>T</kbd> を押しても開きます。"
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "ロゴをクリックしてアプリを開く"
+  },
+  "Clipboard": {
+    "Clipboard": "クリップボード"
+  },
+  "Clipboard history": {
+    "Clipboard history": "クリップボード履歴"
+  },
+  "Close": {
+    "Close": "閉じる"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "閉じる (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "ウィンドウを閉じる"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "閉じて、もう一度開く"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "{Super+Q} で閉じて、ランチャーから開き直してください。アプリはシステムとは別に更新されるので、たいていはこれで直ります。"
+  },
+  "Close search": {
+    "Close search": "検索を閉じる"
+  },
+  "Close the guide": {
+    "Close the guide": "ガイドを閉じる"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "ウィンドウを閉じる (ターミナルは先に確認します)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "閉じました。ほかのウィンドウが広がって空きを埋めます。"
+  },
+  "Coastal tram": {
+    "Coastal tram": "海辺の路面電車"
+  },
+  "Color picker": {
+    "Color picker": "カラーピッカー"
+  },
+  "Colors": {
+    "Colors": "色"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "色は壁紙から取られます。Wisp のようなプラグインがちょっとしたものを足します。"
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "色は<em>壁紙</em>に合わせて変わります"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "この壁紙から取った色:"
+  },
+  "Come back to this": {
+    "Come back to this": "あとで戻る"
+  },
+  "Comfortable": {
+    "Comfortable": "慣れた"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "<em>%1</em> にはもう慣れましたか？"
+  },
+  "Coming from": {
+    "Coming from": "以前の環境"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Windows から。クリックで変更"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Mac から。クリックで変更"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Mac から来ましたか？"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "別の Linux から。クリックで変更"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "Command キー"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "コマンドラインと開発者向けツール"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "コマンドラインツール: `brew install <name>`。"
+  },
+  "Control Center": {
+    "Control Center": "コントロールセンター"
+  },
+  "Control center": {
+    "Control center": "コントロールセンター"
+  },
+  "Copied": {
+    "Copied": "コピーしました"
+  },
+  "Copy": {
+    "Copy": "コピー"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "コピー (アプリの中では Windows と同じ)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "コピーと貼り付けは同じです"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "コピーと貼り付けは ⌘ ではなく Ctrl です"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "ターミナルでのコピー"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "真紅の峰"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) は<b>シェル</b>です: バー、ランチャー、ドック、通知、クイック設定、ロック画面、設定。1 つ選んでください。"
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS 設定"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS 設定 → バッテリー"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS 設定 → プラグイン"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS は、デスクトップを作るためのツールキット Quickshell で作られています。触る必要はまったくありません。DMS があなたの住む家なら、Quickshell はそのレンガです。"
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS はウィンドウの<em>まわり</em>のすべてです"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS はバー、ランチャー、ドック、クイック設定、設定です。ウィンドウのまわりのすべてです。"
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS はバー、メニュー、ボタン、多くのアプリの色を壁紙から選びます。{Super+W} で壁紙を変えると、すべてが合わせて変わります。1 つ選んでください。"
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS にはプラグインを追加できます。バーに住んだり、必要なときに出てきたりする小さなアドオンです。これらは Oni Blue に付属しています。"
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS、一番上"
+  },
+  "Dark": {
+    "Dark": "ダーク"
+  },
+  "Dark mode": {
+    "Dark mode": "ダークモード"
+  },
+  "Default": {
+    "Default": "デフォルト"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "ノートパソコンによります"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "デスクトップ %1、ウィンドウ %2 個"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "デスクトップ %1、ウィンドウ 1 個"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "デスクトップ %1、空"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "デスクトップ <b>%1</b>、空いていて準備完了です。"
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "デスクトップ <b>%1</b>: %2。"
+  },
+  "Desktop apps": {
+    "Desktop apps": "デスクトップアプリ"
+  },
+  "Desktops": {
+    "Desktops": "デスクトップ"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "デスクトップ 1 〜 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "デスクトップのデモです。1 〜 0 でジャンプ、Shift と数字でウィンドウをそこへ移動、左右の矢印で前後のデスクトップ、D で新しいデスクトップ、O で概要を表示します。"
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "デスクトップ: {Super+1} … {Super+0}、または 3 本指で横にスワイプ"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "ダイアログは最初からフローティングです。"
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "ダイアログや小さなポップアップは<b>自動でフローティング</b>します。OK をクリックして閉じてください。"
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "ディスク使用量アナライザー"
+  },
+  "Disks": {
+    "Disks": "ディスク"
+  },
+  "Disks and storage": {
+    "Disks and storage": "ディスクとストレージ"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "表示モード (次のプロファイル)"
+  },
+  "Dock": {
+    "Dock": "ドック"
+  },
+  "Docs": {
+    "Docs": "ドキュメント"
+  },
+  "Documents": {
+    "Documents": "書類"
+  },
+  "Done": {
+    "Done": "完了"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "<b>バージョン %1</b> を裏でダウンロード中です。作業中は何も変わりません。"
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "タイトルバーを別のウィンドウの上にドラッグすると入れ替わります。ウィンドウ間のすき間をドラッグするとサイズが変わります。"
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "タイトルバーをドラッグしてウィンドウを動かします。{Super+Shift+F} でフローティングになります。"
+  },
+  "Drag to resize": {
+    "Drag to resize": "ドラッグでサイズ変更"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "どのウィンドウの上でもなかったので、元に戻りました。別のウィンドウの上に落とすとそこへ移動します。"
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: バー、ドック、通知、クイック設定、ロック画面、設定。Quickshell で作られています。Oni Blue のランチャーのように、プラグインで機能を足せます。"
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "各アプリはメニューを自分のウィンドウの中に持っています"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "新しいウィンドウは空きの半分を使います。何も隠れません。"
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "その他の場所"
+  },
+  "Emoji": {
+    "Emoji": "絵文字"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "絵文字と記号 (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "絵文字パネル"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "空のデスクトップです。{Super+T} かランチャーで何か開いてください。"
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter で答えをコピー"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "パスワードを入力してロックを解除"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "持っているすべてのアプリを、サイズやデータと一緒に表示します。残りかすを消したり、古いバージョンに戻したり、アプリの入手元を追加したりできます。"
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "すべてのブラウザー、すべてのプロファイル"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "どのコンピューターにもオペレーティングシステムが必要です。コンピューターを起動し、アプリを表示し、すべてを動かし続けるプログラムです。スマホには iOS か Android があります。このコンピューターには Oni Blue があります。"
+  },
+  "Every feature": {
+    "Every feature": "すべての機能"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "どのリンクも、<em>どこで開くか</em>を聞きます"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "どのリンクも、どのブラウザーとプロファイルで開くかを聞きます。"
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "どのリンクも、どのブラウザーとプロファイルで開くかを聞きます。{Super+B} でいつでも開けます。"
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "どのリンクも、どのブラウザーとプロファイルで開くかを聞きます。ブラウザーがまだない？ アプリストアの Bazaar から入れてください。"
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "どのリンクも、どのブラウザーとプロファイルで開くかを聞きます: %1。そこで R を押すと、そのサイトはいつも選んだプロファイルで開きます。"
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "全部です。もう使い方はわかっていますね。"
+  },
+  "Every shortcut": {
+    "Every shortcut": "すべてのショートカット"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "どの更新も元に戻せます"
+  },
+  "Everyday": {
+    "Everyday": "毎日使うもの"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "ウィンドウのまわりのすべて"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "すべてマウス、タッチパッド、タッチスクリーンで使えます。速くしたいときはショートカットがあります: {Super+/} で全部の一覧が出ます。"
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "すべてマウスで使えます。ショートカットはおまけで、テストではありません。"
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "以前使っていたものはすべてここにあり、たいていキー 1 つで届きます。Presets アプリで、キーを慣れたコンピューターと同じ動きにできます。"
+  },
+  "Explore": {
+    "Explore": "探索"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "お気に入りのアプリは下に"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: <em>自分では壊れない</em>システム"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "rpm-ostree によるイメージ型の Fedora。アプリは Flatpak、それ以外は toolbox か brew"
+  },
+  "File Explorer": {
+    "File Explorer": "エクスプローラー"
+  },
+  "Files": {
+    "Files": "ファイル"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "ショートカットを絞り込む"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "絞り込み: スクリーンショット、デスクトップ、ロック…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "最初の 10 分"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "まず: <em>どこから来ましたか？</em>"
+  },
+  "Five things": {
+    "Five things": "5 つのこと"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak と Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "左右の分割を上下に切り替える"
+  },
+  "Flip and snap": {
+    "Flip and snap": "切り替えとスナップ"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "切り替えるには、左右か上下に並んだウィンドウが 2 つ必要です。もう 1 つ開いてください。"
+  },
+  "Flip split": {
+    "Flip split": "分割を切り替える"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "{Super+J} で分割の向きを切り替える"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "分割の向きを切り替える"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "切り替えました: <b>左右</b> が <b>上下</b> になりました。"
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "切り替えました: <b>上下</b> が <b>左右</b> になりました。"
+  },
+  "Float": {
+    "Float": "フローティング"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "ウィンドウをフローティング (もう一度押すとタイルに戻る)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "フォルダーは %1 で開きます。"
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "AppImage で配布されるアプリ向けです。ランチャーに追加し、最新の状態に保ちます。"
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "興味がある方へ: これは QtQuick (QML) のシェル用ツールキットで、DMS はそれで書かれた完全なシェルです。"
+  },
+  "Forget everything": {
+    "Forget everything": "すべて忘れる"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "忘れました。どのリンクもまた聞くようになります。"
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "ドライブのフォーマット、健康状態の確認"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "ドライブのフォーマット、健康状態の確認、ディスクイメージの作成ができます。"
+  },
+  "From Windows": {
+    "From Windows": "Windows から"
+  },
+  "From a Mac": {
+    "From a Mac": "Mac から"
+  },
+  "From another Linux": {
+    "From another Linux": "別の Linux から"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "ここから先、ショートカットはすべてこの形で表示します。例えばターミナルは {Super+T} です。"
+  },
+  "From the launcher": {
+    "From the launcher": "ランチャーから"
+  },
+  "Full screen": {
+    "Full screen": "全画面"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "全画面 (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "フルスクリーン"
+  },
+  "Gestures": {
+    "Gestures": "ジェスチャー"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "**Bazaar** から好きなアプリを入れる"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "アプリの入手と管理"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Bazaar からアプリを入れる"
+  },
+  "Getting apps": {
+    "Getting apps": "アプリの入手"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "光る洞窟"
+  },
+  "Go back one version": {
+    "Go back one version": "1 つ前のバージョンに戻る"
+  },
+  "Go over it again now": {
+    "Go over it again now": "今もう一度見る"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "デスクトップ %1 へ移動"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "デスクトップ 1 〜 10 へ移動 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "デスクトップ 2 へ移動"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "次のデスクトップへ移動"
+  },
+  "Groups": {
+    "Groups": "グループ"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "<em>これら</em>に会ったことはありますか？"
+  },
+  "Heard of it": {
+    "Heard of it": "聞いたことはある"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium、Chrome、Firefox、Brave、Edge など、自動で見つけます。プロファイルごとに、名前、色、写真付きのカードができます。"
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "各パートについてのあなたの答えです。1 つクリックするとそこへ戻ります。このガイドはランチャーの <b>Oni Blue へようこそ</b> からいつでも開けます。"
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "月曜日の予定です:"
+  },
+  "Hide": {
+    "Hide": "非表示"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "PC の起動中に Shift を押したままにして、前のバージョンを選んでください。起動できないときは自動で戻ります。ファイルはそのままです。"
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Super を押したままドラッグするとウィンドウを動かせます。3 本指でスワイプ。一覧が好きなら全リストもあります。"
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew か toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`。または toolbox コンテナ: `toolbox create` のあと `toolbox enter`。"
+  },
+  "Homework is up:": {
+    "Homework is up:": "宿題が出たよ:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "ツアーをどう見たいですか？"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland はウィンドウを<em>並べます</em>"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland は<b>ウィンドウマネージャー</b>です: すべてのウィンドウを描き、置き場所を決め、アニメーションさせます。一番の違いは、ウィンドウが積み重ならないことです。"
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland がウィンドウを配置します: 積み重ねずに画面を分け合います。"
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland は Lua の設定を使います"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland、一番下"
+  },
+  "I know it": {
+    "I know it": "知っている"
+  },
+  "I use both": {
+    "I use both": "両方使う"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "何がおかしいのかわからない"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "まだ解決しない"
+  },
+  "If you added it": {
+    "If you added it": "自分で追加した場合"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "<em>5 つ</em>だけ覚えるなら"
+  },
+  "Image Viewer": {
+    "Image Viewer": "画像ビューアー"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "画像は %1 で開きます。"
+  },
+  "In a window": {
+    "In a window": "ウィンドウで"
+  },
+  "In the terminal": {
+    "In the terminal": "ターミナルで"
+  },
+  "Internet": {
+    "Internet": "インターネット"
+  },
+  "It changes at once": {
+    "It changes at once": "すぐに反映されます"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "更新、ディスク、空き容量、サービスを確認します。安全に空き容量を増やすには:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "正しく起動できなかったので、<b>PC は自動でバージョン %1 に戻りました</b>。ファイルには一切触れていません。"
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Windows がしていた仕事をします: コンピューターを起動し、アプリを表示し、すべてを動かし続けます。無料で、あなたの行動を見張らず、誰でも確認できるオープンな部品でできています。"
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "macOS がしていた仕事をします: コンピューターを起動し、アプリを表示し、すべてを動かし続けます。無料で、あなたの行動を見張らず、誰でも確認できるオープンな部品でできています。"
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "夜の間に、裏でダウンロードします。作業中は何も変わりません。"
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "ウィンドウそのものを描いて、動かします。さっき会いましたね。"
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "ウィンドウを描き、開いたそばからタイル状に並べ、アニメーションさせます。デスクトップも管理します: 最大 10 個、キー 1 つで移動できます。"
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "AppImage をインストールして更新します。"
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "次の再起動でインストールされます。"
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Fedora ベースの Oni Blue と名乗ります"
+  },
+  "It splits as you open": {
+    "It splits as you open": "開くたびに分割されます"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "最初は <b>このウィンドウ</b> (最後に使ったウィンドウ) が選ばれています。<b>ウィンドウをクリック</b> で別のものを選べます。"
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "最初はこのウィンドウ (%1、最後に使ったウィンドウ) が選ばれています。自動・表示・非表示から選んでください。"
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "これからはいつもそこで開きます。"
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "保存した瞬間に反映されます。ログアウトは不要です。"
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "ノートパソコンのファームウェアに充電しきい値がある場合に使えます。ない場合、DMS はこのハードウェアには対応していないと表示します。"
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "あなたのために設定済みの Linux システムです: 土台に Fedora Silverblue、その上に Hyprland と DMS。アプリ、ドライバー、更新がすでに連携して動いています。"
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "もうこれ以上左には行けません。"
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "もうこれ以上右には行けません。"
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "空いています。DMS 設定 → キーバインド で役割を割り当ててください。"
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "部品でできています: ウィンドウは Hyprland、そのまわりは DMS、土台は Fedora Silverblue。"
+  },
+  "It's:": {
+    "It's:": "正体は:"
+  },
+  "Jump": {
+    "Jump": "ジャンプ"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "パートへジャンプするか、探しているものを入力してください。"
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "{Super+2} でデスクトップ 2 へ、{Super+1} で戻る"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "ツアーだけを画面に表示します。初めて見るならこれがおすすめです。"
+  },
+  "Keep going.": {
+    "Keep going.": "続けましょう。"
+  },
+  "Keep my progress": {
+    "Keep my progress": "進み具合を残す"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "まわりにデスクトップを残して、試しながら進みます。"
+  },
+  "Keyboard": {
+    "Keyboard": "キーボード"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "キーボードショートカット"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "キーボードです。キーをクリックするか、選んでから本物のキーを押してください。"
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "キー、タッチパッド、スクロールを Windows と同じに"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "キー、タッチパッド、スクロールを Mac と同じに"
+  },
+  "Language": {
+    "Language": "言語"
+  },
+  "Language: %1": {
+    "Language: %1": "言語: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A で概要、Launch B でランチャー"
+  },
+  "Launcher": {
+    "Launcher": "ランチャー"
+  },
+  "Launcher settings": {
+    "Launcher settings": "ランチャーの設定"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "全画面を終了"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "全画面を終了 (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "アプリにシステムファイルを変更させる"
+  },
+  "Let's begin": {
+    "Let's begin": "始めましょう"
+  },
+  "Light": {
+    "Light": "ライト"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "ライトとダーク、それぞれに専用の壁紙"
+  },
+  "Light mode": {
+    "Light mode": "ライトモード"
+  },
+  "Light or dark": {
+    "Light or dark": "ライトかダーク"
+  },
+  "Like…": {
+    "Like…": "例えば…"
+  },
+  "Lock": {
+    "Lock": "ロック"
+  },
+  "Lock screen": {
+    "Lock screen": "ロック画面"
+  },
+  "Lock the screen": {
+    "Lock the screen": "画面をロック"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "ロック、ログアウト、電源"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "いつも使うものを探してください。"
+  },
+  "Looking for something?": {
+    "Looking for something?": "何かお探しですか？"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "すでにたくさん入っています: ファイル、PDF ビューアー、パスワードマネージャーなど。"
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "<em>4 つ</em>の部品でできています"
+  },
+  "Make a window float": {
+    "Make a window float": "ウィンドウをフローティングにする"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "ウィンドウをフルスクリーンにする"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "<em>慣れた</em>コンピューターと同じように動かす"
+  },
+  "Make it yours": {
+    "Make it yours": "自分好みにする"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "ショートカット、タッチパッドのジェスチャー、スクロールを Windows、Mac、GNOME と同じにできます。それぞれ個別に選べます。"
+  },
+  "Maximize": {
+    "Maximize": "最大化"
+  },
+  "Maximize a window": {
+    "Maximize a window": "ウィンドウを最大化"
+  },
+  "Media": {
+    "Media": "メディア"
+  },
+  "Meet %1": {
+    "Meet %1": "%1 を紹介"
+  },
+  "Meet DMS": {
+    "Meet DMS": "DMS を紹介"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Hyprland を紹介"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Silverblue を紹介"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "<em>Super キー</em>を紹介"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "モード"
+  },
+  "More": {
+    "More": "その他"
+  },
+  "More help": {
+    "More help": "その他のヘルプ"
+  },
+  "More than apps": {
+    "More than apps": "アプリ以上のもの"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "Windows のキーもほとんどここで使えます。いつも使うものを探してください。"
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "人気のアプリはたいてい Bazaar に Linux 版があります。ほかの多くはウェブアプリとして使えます。Steam はほとんどの Windows ゲームをそのまま動かします。"
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "ほとんどのショートカットは <b>Super</b> というキーから始まります。あなたのキーボードでは、スペースバーの隣の <b>⌘ Command</b> です。"
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "ほとんどのショートカットは <b>Super</b> というキーから始まります。あなたのキーボードでは、PC なら <b>Windows キー</b>、Mac なら <b>⌘ Command</b> です。"
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "ほとんどのショートカットは <b>Super</b> というキーから始まります。あなたのキーボードでは <b>Windows ロゴ</b> のキーです。"
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "ほとんどのショートカットは <b>Super</b> というキーから始まります。あなたのキーボードではどれでしょう？"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "マウスホイール"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "マウス、タッチパッド、<em>すべての</em>ショートカット"
+  },
+  "Move": {
+    "Move": "移動"
+  },
+  "Move a window": {
+    "Move a window": "ウィンドウを移動"
+  },
+  "Move search to the left": {
+    "Move search to the left": "検索を左へ移動"
+  },
+  "Move search to the right": {
+    "Move search to the right": "検索を右へ移動"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "ウィンドウをデスクトップ %1 へ移動"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "ウィンドウをデスクトップ 1 〜 10 へ移動 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "左へ移動"
+  },
+  "Move to the right": {
+    "Move to the right": "右へ移動"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "ウィンドウを左のモニターへ移動"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "ウィンドウを右のモニターへ移動"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "移動しました: %1 の<b>下</b>側に入りました。別の辺の近くに落とすと、別の側を選べます。"
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "移動しました: %1 の<b>左</b>側に入りました。別の辺の近くに落とすと、別の側を選べます。"
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "移動しました: %1 の<b>右</b>側に入りました。別の辺の近くに落とすと、別の側を選べます。"
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "移動しました: %1 の<b>上</b>側に入りました。別の辺の近くに落とすと、別の側を選べます。"
+  },
+  "Mum": {
+    "Mum": "お母さん"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "音楽は %1 で再生されます。"
+  },
+  "Natural": {
+    "Natural": "ナチュラル"
+  },
+  "New desktop": {
+    "New desktop": "新しいデスクトップ"
+  },
+  "New tab": {
+    "New tab": "新しいタブ"
+  },
+  "New to all of it": {
+    "New to all of it": "全部はじめて"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "全部はじめて。クリックで変更"
+  },
+  "New to me": {
+    "New to me": "はじめて"
+  },
+  "New window": {
+    "New window": "新しいウィンドウ"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "新しいウィンドウは一番上に来ます。目的のウィンドウを掘り出すことになります。"
+  },
+  "Next": {
+    "Next": "次へ"
+  },
+  "Next chip": {
+    "Next chip": "次のチップ"
+  },
+  "Next desktop": {
+    "Next desktop": "次のデスクトップ"
+  },
+  "Next one now": {
+    "Next one now": "次へ進む"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "次か前のデスクトップ"
+  },
+  "Next to the weather": {
+    "Next to the weather": "天気の隣"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "次の壁紙 (ランダム)"
+  },
+  "Next window": {
+    "Next window": "次のウィンドウ"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "次<small id=\"vnext\">まだなし</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "お見事です。残りは使ううちに身につきます。"
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "システムでは `sudo dnf install` は使えません"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "その方向には使っているデスクトップがもうありません。"
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "アプリを開き直す必要はありません。<b>元に戻す</b> で戻せます。"
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "間違った答えはありません。設定する必要もありません。<b>知っている</b> と答えると、そのチャプターにチェックが付いて飛ばされます。上のバーからいつでも行けます。"
+  },
+  "Not answered yet": {
+    "Not answered yet": "まだ答えていません"
+  },
+  "Not checked yet": {
+    "Not checked yet": "まだ確認していません"
+  },
+  "Not remembering.": {
+    "Not remembering.": "記憶しません。"
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "まだ保存されていません。保存を押すまで何も変わりません。"
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "これではありません。もう一度試すか、<b>見せて</b> を押してください。"
+  },
+  "Not yet": {
+    "Not yet": "まだ"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "まだ。あとで戻ります"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "メモとプレーンテキストファイル"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "メモとプレーンテキストファイル。"
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "見つかりませんでした。別の言葉で試してください。"
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "見つかりませんでした。別の言葉で試してください:「wifi」「install」「screenshot」。"
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "最初は何もありません"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "選んだもの以外は何も共有されません。選んだものと、それぞれの変え方を見るには、次を実行してください:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "一致するものがありません。"
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "一致するものがありません。「settings」「files」「screenshot」で試してください。デスクトップで {Super+/} を押すと、すべてのショートカットが出ます。"
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "この組み合わせにはまだ何もありません"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "閉じるものがありません。まず何か開いてください。"
+  },
+  "Notification Center": {
+    "Notification Center": "通知センター"
+  },
+  "Notifications": {
+    "Notifications": "通知"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "今<small id=\"vnow\">バージョン 2</small>"
+  },
+  "Off": {
+    "Off": "オフ"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "オフ: バーには実際の残量が表示されます。"
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "オフィス、写真、動画、デザイン、3D のアプリから選べます: WordCraft、PhotoCraft、FilmCraft、CADCraft など。追加や削除: `ujust artcraft on` または `ujust artcraft off`。"
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "<b>自動</b> では、Oni Blue は自分でタイトルバーを描かないウィンドウにだけ細いバーを付けます。判断を間違えたら、そのアプリを自分で設定してください:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "Oni Blue では"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "Oni Blue では: ウィンドウが画面を分け合います"
+  },
+  "On Windows": {
+    "On Windows": "Windows では"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "Windows では: ウィンドウが積み重なります"
+  },
+  "On a Mac": {
+    "On a Mac": "Mac では"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "Mac のキーボードでは、⌘ が Super キーです。いつも使うものを探してください。"
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "Mac では: ウィンドウが積み重なります"
+  },
+  "On a phone": {
+    "On a phone": "スマホでは"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "タッチパッドでは 3 本指で横にスワイプ。マウスでは {Super} を押したままスクロールホイールを回します。"
+  },
+  "On battery.": {
+    "On battery.": "バッテリーで動作中。"
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "バッテリーで動作中。残りわずかです: 電源につないでください。"
+  },
+  "On for all": {
+    "On for all": "すべてオン"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "キーだけを押すと、ただ文字が入力されます。先に Super、Ctrl、Alt を押したままにしてください。"
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "ほとんどのコンピューターでは: ウィンドウが積み重なります"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "ほとんどのデスクトップでは: ウィンドウが積み重なります"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "デスクトップではすぐに反映されます。{Super+/} で今のショートカットが表示されます。"
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "デスクトップでは <kbd>S</kbd> (または歯車) でピッカーの設定が開きます: リンクで聞くタイミング、デフォルトのプロファイル、ウェブアプリなど。"
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "デスクトップでは Enter で答えをコピーします。"
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "デスクトップでは Enter で <b>%1</b> を開きます。"
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "オン: 上限で止めたバッテリーを 100% と表示します。"
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "何でも<em>見つかる</em>ボックス 1 つ"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "DMS 設定 → プラグイン → ジェスチャー で 1 つずつ、または **Presets** アプリでスタイルごと"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "すべてを 1 つの設定アプリで"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "1 つのウィンドウが画面いっぱいに広がります。"
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "1 つのウィンドウが画面いっぱいに広がります。2 つ目を開いて、どちらかをタイトルバーでドラッグしてください。"
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (バージョン 2、前のもの)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (バージョン 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue にはこれらが付属していて、オフラインでもすぐ使えます。<span class=\"src fh\">Flathub</span> の印が付いたものは、オンラインになると自動で更新されます。削除したものは削除されたままです。"
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue はオペレーティングシステムです: Windows と同じように、コンピューターを動かします。"
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue はオペレーティングシステムです: スマホの iOS や Android と同じように、コンピューターを動かします。"
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue はオペレーティングシステムです: macOS と同じように、コンピューターを動かします。"
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue はオペレーティングシステムです: 前のディストロと同じように、コンピューターを動かします。"
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue はコンピューターを<em>動かす</em>ものです"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Oni Blue 独自"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Oni Blue 独自のショートカット: Windows のものに、いくつかおまけ付き。Super+/ で全部表示します。"
+  },
+  "Open %1": {
+    "Open %1": "%1 を開く"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "ランチャーから **Presets** を開いて、慣れたスタイルを選んでください: Windows、Mac、GNOME"
+  },
+  "Open Files": {
+    "Open Files": "ファイルを開く"
+  },
+  "Open Settings": {
+    "Open Settings": "設定を開く"
+  },
+  "Open Title bars": {
+    "Open Title bars": "タイトルバーを開く"
+  },
+  "Open a dialog": {
+    "Open a dialog": "ダイアログを開く"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "新しい空のデスクトップを開く"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "リンクなしでプロファイルを開く"
+  },
+  "Open a terminal": {
+    "Open a terminal": "ターミナルを開く"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "{Super+T} でターミナルを開いて、次を実行してください:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "{Super+T} でターミナルを開き、もう 1 つ開いて分割を見る"
+  },
+  "Open an app": {
+    "Open an app": "アプリを開く"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "issue を作って、見えている状況を書いてください。試したことも書いてください。"
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "ランチャー (下のロゴ) からアプリを開き、タイトルバーでウィンドウをドラッグし、ボタンを使ってください。キーは使わなくても大丈夫です。"
+  },
+  "Open it": {
+    "Open it": "開く"
+  },
+  "Open link": {
+    "Open link": "リンクを開く"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "デスクトップとウィンドウの概要を開く・閉じる"
+  },
+  "Open quick settings": {
+    "Open quick settings": "クイック設定を開く"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "{Super+A} でクイック設定を開く"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "クリップボード履歴を開く"
+  },
+  "Open the launcher": {
+    "Open the launcher": "ランチャーを開く"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "ランチャーを開く (押してすぐ離す)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "スタートメニューのようにランチャーを開く"
+  },
+  "Open the power menu": {
+    "Open the power menu": "電源メニューを開く"
+  },
+  "Open the task manager": {
+    "Open the task manager": "タスクマネージャーを開く"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1 を <b>%2</b> のプライベートウィンドウで開きました。"
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1 を <b>%2</b> で開きました。"
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "<b>%1</b> のプライベートウィンドウで新しいウィンドウを開きました。"
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "<b>%1</b> で新しいウィンドウを開きました。"
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "ランチャーから開きました。"
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "{Super+Shift+T} で開きました。"
+  },
+  "Opening %1": {
+    "Opening %1": "%1 を開いています"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "アーカイブを展開・作成します: zip、7z、tar。rar も開けます。"
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "写真や画像を開きます。"
+  },
+  "Optional": {
+    "Optional": "オプション"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "オプションで、Waydroid を使います。インストーラーが聞きます: 今はしない、Google なしの Android (Aurora Store と F-Droid)、Google Play。あとで **Android アプリ** アプリで変更できます。Android のセットアップ、確認、修復ができます。.apk ファイルを開くとインストールされます。"
+  },
+  "Other open windows": {
+    "Other open windows": "ほかの開いているウィンドウ"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "フルスクリーンを終了しました。"
+  },
+  "Overview": {
+    "Overview": "概要"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "デスクトップとウィンドウの概要"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "ウィンドウとデスクトップの概要"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "PDF ビューアー"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF は %1 で開きます。別のものは DMS 設定 → デフォルトアプリ → PDF リーダー で選べます。"
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "DMS の部品"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "貼り付け (アプリの中では Windows と同じ)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "ターミナルでの貼り付け"
+  },
+  "Path": {
+    "Path": "パス"
+  },
+  "Perfect": {
+    "Perfect": "完璧"
+  },
+  "Personal": {
+    "Personal": "個人"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "個人用設定 → 背景"
+  },
+  "Pick %1": {
+    "Pick %1": "%1 を選ぶ"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "自動・表示・非表示から選ぶ"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "DMS 設定 → デフォルトアプリ でブラウザーを選ぶと、リンクはそのブラウザーを先頭にして聞きます。その設定 (歯車か <kbd>S</kbd>) で、リンクを直接そこへ送ったり、<b>聞かない</b> にしたりできます。"
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "画面から色を選ぶ"
+  },
+  "Pick a part": {
+    "Pick a part": "パートを選ぶ"
+  },
+  "Pick a piece": {
+    "Pick a piece": "部品を選ぶ"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "上でスタイルを選んでください。"
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "壁紙を選ぶ"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "{Super+W} で壁紙を選ぶ"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "PowerToys のように、{Super+Shift+C} で画面上の好きな色を選べます。"
+  },
+  "Pick one": {
+    "Pick one": "1 つ選んでください"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "「%1」から再開"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "前回の続きから"
+  },
+  "Pick what happened": {
+    "Pick what happened": "起きたことを選ぶ"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "起きていることを選んでください。それぞれに次の手順があります。"
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "%1 を選びました。次に自動・表示・非表示を選んでください。"
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "ピンチイン・ピンチアウト"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "親指と 3 本指でピンチイン"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "タスクバーにピン留めしたアプリ"
+  },
+  "Places your windows": {
+    "Places your windows": "ウィンドウを配置します"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "動画と音楽を再生します"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "動画と音楽を再生します。ほとんどの形式を開けます。"
+  },
+  "Plug in": {
+    "Plug in": "電源につなぐ"
+  },
+  "Plug it in": {
+    "Plug it in": "電源につないでください"
+  },
+  "Plugins": {
+    "Plugins": "プラグイン"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "プラグインが<em>ちょっとした</em>ものを足します"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "プラグイン<br><small>ランチャー、Presets、Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "層を指す"
+  },
+  "Point at a piece": {
+    "Point at a piece": "部品を指す"
+  },
+  "Power menu": {
+    "Power menu": "電源メニュー"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys カラーピッカー"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "<kbd>R</kbd> を押すと、そのサイトはいつもそのプロファイルで開きます。<kbd>Shift</kbd> と数字でプライベートウィンドウを開きます。<kbd>C</kbd> でリンクをコピーします。"
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "デスクトップを選んだ状態で <kbd>Shift</kbd>+<kbd>T</kbd> を押すか、ボタンを使ってください。実際のデスクトップでは {Super+Shift+T} です。"
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "もう一度 Super+Q を押すと終了します"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "アプリを開くショートカットを押すと、光るピルが何を開いているかを表示し、ウィンドウが出ると消えます。遅いアプリでも、キーを押し損ねたように感じません。"
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "{Super} を押して離すか、ドックの左端にある Oni Blue のロゴをクリック"
+  },
+  "Press it": {
+    "Press it": "押す"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "{Super+.} を押して名前で探し、Enter で入力とコピーをします。"
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "{Super+/} を押してショートカットをざっと見る"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "{Super+/} でいつでも全リストが出ます。今の設定を読むので、変更したショートカットも表示されます。どれも <b>DMS 設定 → キーバインド</b> で変更できます。"
+  },
+  "Previous": {
+    "Previous": "前へ"
+  },
+  "Previous desktop": {
+    "Previous desktop": "前のデスクトップ"
+  },
+  "Previous window": {
+    "Previous window": "前のウィンドウ"
+  },
+  "Private": {
+    "Private": "プライベート"
+  },
+  "Procession": {
+    "Procession": "行列"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "2 つ目の画面に映す"
+  },
+  "Protection": {
+    "Protection": "保護"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "引き下ろすクイック設定"
+  },
+  "Put it back together": {
+    "Put it back together": "元に組み立てる"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "質問 %1 / %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "クイック設定 / アクションセンター"
+  },
+  "Quick settings": {
+    "Quick settings": "クイック設定"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell、真ん中"
+  },
+  "Quit?": {
+    "Quit?": "終了しますか？"
+  },
+  "Quiz me": {
+    "Quiz me": "クイズを出して"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "いつでも読み取り専用です。自分のファイルはホームフォルダーにあり、そこは自由に変更できます。"
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "PDF を読みます: 検索、拡大、印刷、フォームへの入力。"
+  },
+  "Ready": {
+    "Ready": "準備完了"
+  },
+  "Remember this site": {
+    "Remember this site": "このサイトを記憶"
+  },
+  "Report a problem": {
+    "Report a problem": "問題を報告"
+  },
+  "Resize": {
+    "Resize": "サイズ変更"
+  },
+  "Resize a window": {
+    "Resize a window": "ウィンドウのサイズを変える"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "サイズを変えました。実際のデスクトップでも、ウィンドウ間の辺を同じようにドラッグできます。"
+  },
+  "Restart": {
+    "Restart": "再起動"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "再起動して、起動メニューで古い方の項目を選んでください (PC の起動中に Shift を押したままにすると表示されます)。"
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "再起動して、起動メニューで前のバージョンを選んでください (PC の起動中に Shift を押したままにすると表示されます)。ファイルには一切触れません。"
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "再起動して Shift を押したままにしてください: 起動メニューに両方のバージョンが出ます。前のものを選んでください。"
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "バージョン %1 で再起動しています…"
+  },
+  "Restarting…": {
+    "Restarting…": "再起動しています…"
+  },
+  "Restore": {
+    "Restore": "元に戻す"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "タイルに戻しました。"
+  },
+  "Results": {
+    "Results": "結果"
+  },
+  "Right-click": {
+    "Right-click": "右クリック"
+  },
+  "Right:": {
+    "Right:": "右:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "ロールバックの対象はシステムだけです。ファイルにはバックアップアプリを使ってください"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "コマンドを実行 (ランチャー)"
+  },
+  "Run a health check": {
+    "Run a health check": "ヘルスチェックを実行"
+  },
+  "Run dialog": {
+    "Run dialog": "ファイル名を指定して実行"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "桜の茶舟"
+  },
+  "Save": {
+    "Save": "保存"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "保存 (アプリの中で)"
+  },
+  "Save changes?": {
+    "Save changes?": "変更を保存しますか？"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "保存しました。もう使えます。"
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "ショートカットを押すと、何が開いているかを表示します。Oni Blue 独自です。"
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "バッテリー残量を充電上限に合わせて表示"
+  },
+  "School": {
+    "School": "学校"
+  },
+  "Score": {
+    "Score": "スコア"
+  },
+  "Screenshot": {
+    "Screenshot": "スクリーンショット"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "スクリーンショット (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "ウィンドウのスクリーンショット"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "範囲のスクリーンショット"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "画面全体のスクリーンショット"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "スクリーンショットを保存しました"
+  },
+  "Screenshots": {
+    "Screenshots": "スクリーンショット"
+  },
+  "Scrolling": {
+    "Scrolling": "スクロール"
+  },
+  "Search": {
+    "Search": "検索"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "検索 (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "アプリ、ファイル、設定を検索"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "絵文字を名前で検索"
+  },
+  "Search the guide": {
+    "Search the guide": "ガイドを検索"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "ガイドを検索 (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "ガイドを検索: ショートカット、アプリ、更新、壁紙…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "検索: 設定、スクリーンショット、ストア…"
+  },
+  "Search…": {
+    "Search…": "検索…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "各アプリが使えるもの (ファイル、カメラ、マイク、インターネット) を確認・変更します。"
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "プライバシーの選択をすべて見る"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "すべてのウィンドウとデスクトップを一度に見る"
+  },
+  "See everything": {
+    "See everything": "すべてを見る"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "{Super+Tab} ですべてを一度に見る"
+  },
+  "See how it works": {
+    "See how it works": "仕組みを見る"
+  },
+  "See more": {
+    "See more": "もっと見る"
+  },
+  "See title bars": {
+    "See title bars": "タイトルバーを見る"
+  },
+  "See-through": {
+    "See-through": "半透明"
+  },
+  "Select and copy": {
+    "Select and copy": "選択してコピー"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Android アプリをセットアップ: Aurora Store、Google Play、または両方。確認と修復もできます。"
+  },
+  "Set up with %1": {
+    "Set up with %1": "%1 でセットアップ"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Android のセットアップ、確認、修復"
+  },
+  "Settings": {
+    "Settings": "設定"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "設定: <b>DMS 設定 → プラグイン → Wisp</b>。アプリだけかすべてのショートカットか、上・中央・下、サイズ、キー、待ち時間を選べます。"
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "ショートカットは使わなくても大丈夫"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "自分で設定したショートカットは残ります。<b>Oni Blue のデフォルトに戻す</b> は、Presets が変えたものだけを元に戻します。"
+  },
+  "Show": {
+    "Show": "表示"
+  },
+  "Show desktop": {
+    "Show desktop": "デスクトップを表示"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "すべてのキーボードショートカットを表示"
+  },
+  "Show me": {
+    "Show me": "見せて"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "ウィンドウのタイトルバーを表示・非表示にし、ボタンを選ぶ"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "ウィンドウのタイトルバーを表示・非表示にし、ボタンを選ぶ。{Super+Shift+T}。"
+  },
+  "Show the desktop": {
+    "Show the desktop": "デスクトップを表示"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "デスクトップを表示 (もう一度で戻る)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "デスクトップを表示 (もう一度押すと戻る)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "通知を表示"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "バッテリーバックアップ (UPS) をバーに表示します。設定するまでは隠れています。"
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "この小さな画面にはウィンドウ 6 つで十分です。{Super+Q} で 1 つ閉じてください。"
+  },
+  "Skip": {
+    "Skip": "スキップ"
+  },
+  "Skip to %1": {
+    "Skip to %1": "%1 へスキップ"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "%1 の残りを飛ばします"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "DMS 用の小さなアドオンです。Oni Blue はランチャー、Presets、タイトルバー、Wisp、カラーピッカーなど、いくつか付けています。DMS 設定 → プラグイン でオン・オフできます。"
+  },
+  "Snap": {
+    "Snap": "スナップ"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "スナップレイアウト"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "ウィンドウを左にスナップ"
+  },
+  "Snap left": {
+    "Snap left": "左にスナップ"
+  },
+  "Snap right": {
+    "Snap right": "右にスナップ"
+  },
+  "Snap window left": {
+    "Snap window left": "ウィンドウを左にスナップ"
+  },
+  "Snap window right": {
+    "Snap window right": "ウィンドウを右にスナップ"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "左にスナップしました: 隣のウィンドウと入れ替わりました。"
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "右にスナップしました: 隣のウィンドウと入れ替わりました。"
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "スナップはタイル配置のウィンドウで使えます。まず 1 つクリックしてください。"
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Snipping Tool"
+  },
+  "Solid": {
+    "Solid": "不透明"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "不透明か半透明か"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "ウィンドウを不透明にするか、DMS のウィンドウ不透明度で半透明にするかを、バーのボタンで切り替えます。"
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "更新のあとで何かが壊れた"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "何かおかしい？ 戻しましょう"
+  },
+  "Spaces": {
+    "Spaces": "操作スペース"
+  },
+  "Special keys": {
+    "Special keys": "特殊キー"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "ここでは早回し: 5 秒ごとに新しくなります。"
+  },
+  "Spin the comets": {
+    "Spin the comets": "彗星を回す"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "タブレットの画面分割を自動で"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight と Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight、Dock、Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "最初からやり直す"
+  },
+  "Start here": {
+    "Start here": "ここから始める"
+  },
+  "Start menu": {
+    "Start menu": "スタートメニュー"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "スタートメニュー、タスクバー、エクスプローラー"
+  },
+  "Start over": {
+    "Start over": "やり直す"
+  },
+  "Start the tour over": {
+    "Start the tour over": "ツアーを最初からやり直す"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "ツアーを最初からやり直しますか？"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Oni Blue を使い始める"
+  },
+  "Start with Super": {
+    "Start with Super": "Super から始める"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "見ている間は開いたままです。別のものを選ぶか、%1 で閉じてください"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "やはりブロックされます。更新でも壊れません: 更新のたびに完全な新しいコピーになるからです。"
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "<b>バージョン %1</b> のままです。何も変わっていません。"
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "困ったら？ {Super+T} でターミナルを開き、`ujust check-health` ですべてを確認します。"
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "計算と単位変換"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "計算に加えて、関数電卓モードと単位変換。"
+  },
+  "Super + drag": {
+    "Super + drag": "Super + ドラッグ"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + 右ドラッグ"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + スクロールホイール"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super、%1。軽く押してください"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "スワイプかスクロール"
+  },
+  "Swiped.": {
+    "Swiped.": "スワイプしました。"
+  },
+  "Switch apps": {
+    "Switch apps": "アプリを切り替える"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "ダークとライトを切り替える"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "すりガラスと不透明を切り替える"
+  },
+  "Switch desktops": {
+    "Switch desktops": "デスクトップを切り替える"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "タッチパッドでデスクトップを切り替える"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "別の壁紙に切り替える"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "次のウィンドウに切り替える"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "バーのボタンで、DMS のライトモードとダークモードを切り替えます。"
+  },
+  "System": {
+    "System": "システム"
+  },
+  "System Restore": {
+    "System Restore": "システムの復元"
+  },
+  "System Settings": {
+    "System Settings": "システム設定"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "システムトレイ (時計、Wi-Fi、音量)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "範囲のスクリーンショットを撮る"
+  },
+  "Take it apart": {
+    "Take it apart": "分解する"
+  },
+  "Take your time.": {
+    "Take your time.": "ゆっくりどうぞ。"
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "写真と動画を撮ります"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "ウェブカメラで写真と動画を撮ります。"
+  },
+  "Tap it": {
+    "Tap it": "軽く押す"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "単独で軽く押すとランチャー。ほかのキーと一緒に押したままにするとショートカットです。"
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "{Super} を軽く押して、ランチャーからアプリを開く"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "{Super} を軽く押して入力します。ランチャーがアプリ、ファイル、設定などを見つけます"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "{Super} を軽く押すか、ドックのロゴをクリックするとランチャー。{Super+I} で設定。"
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "{Super} を軽く押すか {Super+Space}。入力してアプリ、ウェブアプリ、ファイル、設定を探します。= を入力すると計算。{Super+R} でコマンド実行、{Super+.} で絵文字を探します。"
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "{Super} を軽く押すか、{Super+Space} を押すか、ドックのロゴをクリック。入力してアプリ、ウェブアプリ、ファイル、設定を探します。"
+  },
+  "Task Manager": {
+    "Task Manager": "タスクマネージャー"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "タスクビュー / 仮想デスクトップ"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "タスクマネージャー (システムモニタ)"
+  },
+  "Taskbar": {
+    "Taskbar": "タスクバー"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "タスクバーとシステムトレイ"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "10 個のデスクトップ、<em>キー 1 つ</em>で"
+  },
+  "Terminal": {
+    "Terminal": "ターミナル"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "ターミナル (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "ターミナルは先に確認するので、うっかり作業を失うことはありません。もう一度 {Super+Q} で終了します。"
+  },
+  "Text Editor": {
+    "Text Editor": "テキストエディター"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "テキストファイルは %1 で開きます。"
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "それはデフォルトでは何もしません。"
+  },
+  "That one: %1.": {
+    "That one: %1.": "それは: %1。"
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "そのウィンドウはもうデスクトップ %1 にあります。"
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "それが軽押しです。単独ではランチャーを開きます。押したまま別のキーを押すとショートカット: {Super+T} でターミナルが開きます。"
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "**Presets** アプリには GNOME のキーがあります: Super を軽く押すと概要、Super+A でアプリ、Super+V で通知。どれも DMS 設定 → キーバインド で変更できます。"
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "**Presets** アプリ: Mac を選んでください。アプリで ⌘C と ⌘V を使えるようにしたり、⌘ をスペースバーの隣に置いたりもできます"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "**Presets** アプリ: Windows を選んでください。Win+S の検索、Win+; の絵文字、3 本指のアプリ切り替えが付いてきます"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "<b>Presets</b> アプリは、ショートカット、タッチパッドのジェスチャー、スクロールを手が覚えているとおりにします: Windows、Mac、GNOME のように。それぞれ個別に選べます。<b>保存</b> を押すまで何も変わりません。"
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "電卓キーでランチャーの電卓が開きます"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Copilot キーでランチャーが開きます"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "ディスプレイキーで表示モードが切り替わります"
+  },
+  "The Dock": {
+    "The Dock": "ドック"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "エクスプローラーキーやマイコンピューターキーでファイルが開きます"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "土台の Linux システムです: ドライバーと中心となるプログラム。まとめて 1 つで更新され、前のバージョンを残します。"
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "ドックの Oni Blue ロゴですべてのアプリが開きます。または Super キー {Super} を軽く押してください。"
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "検索キーでランチャーが開きます"
+  },
+  "The Settings app": {
+    "The Settings app": "設定アプリ"
+  },
+  "The Super key": {
+    "The Super key": "Super キー"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "キーボードの Super キー"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "ツールキーで設定が開きます"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "アプリストアです。アプリは Flathub から来て、毎日自動で更新されます。"
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "アプリストアです。アプリを探してインストールすれば、あとは自動で更新されます。"
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "上部を横切るバー: 左にデスクトップ、真ん中に時計、右に Wi-Fi、サウンドなど。"
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "画面上部のバー"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "ウィンドウのまわりのバー、ランチャー、設定"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "ベースは読み取り専用のイメージです。アプリは Flathub から入れてください。CLI ツールは Homebrew (`brew`) か、toolbox や distrobox のコンテナに入れます。`rpm-ostree install` で RPM を重ねることもできますが、更新が遅くなるので最後の手段です。"
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "インストーラーで選んだブラウザーです。**Helium** は Oni Blue のおすすめ: プライバシー重視の Chromium ブラウザーで、Chrome の拡張機能も使えます"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "入りきらないチップは <b>その他</b> の中にあります。"
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "画面下部のドックです。左端の Oni Blue ロゴでランチャーが開きます。アプリの切り替えは {Alt+Tab} か {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "下部のドックです。左端の Oni Blue ロゴでもランチャーが開きます。"
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "内部のエンジン"
+  },
+  "The essentials": {
+    "The essentials": "基本"
+  },
+  "The foundation": {
+    "The foundation": "土台"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "歯車で設定が開きます: 表示するチップとその順番。ウェブ検索は、そこでオンにするまでオフです。デスクトップと同じ言語を話します。"
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "歯車でランチャーの設定が開きます: 表示するチップとその順番。<b>launcher settings</b> と入力しても開けます。"
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "スマホのホーム画面、ステータスバー、引き下ろす設定"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "キーボードライトのキーで明るさを上げ下げします"
+  },
+  "The launcher": {
+    "The launcher": "ランチャー"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "ランチャー自身の設定も、名前で見つかります。"
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "ランチャーです。デスクトップで {Super} を軽く押すと本物が開きます。アプリを選んでください。"
+  },
+  "The list of all apps": {
+    "The list of all apps": "すべてのアプリの一覧"
+  },
+  "The menu bar": {
+    "The menu bar": "メニューバー"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "メニューバーのアプリメニュー"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "メニューバー、Dock、Spotlight、コントロールセンターをまとめたもの"
+  },
+  "The mouse works too": {
+    "The mouse works too": "マウスでも使えます"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "システムの新しいコピーが引き継ぎます。前のものはディスクに残ります。"
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "次に開くサイトは、いつも選んだプロファイルで開きます。リンクをクリックしてください。"
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Windows でウィンドウを動かしてスナップする部分"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Windows の目に見えない部分に、システムの復元が組み込まれたもの"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "macOS でウィンドウを動かす部分に、操作スペースを足したもの"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "macOS の目に見えない部分で、アプリが変更できないよう封印されたもの"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "ウィンドウを並べる部分"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "従来のディストロとは動きが違う部分です。コマンドをいくつか試してください。"
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "ピッカーがどのプロファイルにするか聞きます。カードをクリックするか、<kbd>1</kbd> 〜 <kbd>3</kbd> を押してください。<kbd>C</kbd> ならリンクをコピーします。"
+  },
+  "The pieces": {
+    "The pieces": "部品"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "話してたレシピだよ:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "同じものを詳しく: 一番大きなファイルとフォルダーを探します。"
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "同じタブで、ボタンを左右に動かしたり、<b>すべてのウィンドウ</b> を一度に設定したりできます。"
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "同じです: {Alt+Tab}、{Alt+F4}、{Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "セッションは uwsm の下で動きます"
+  },
+  "The shell is fish": {
+    "The shell is fish": "シェルは fish です"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "実際に使うシェルです: バー、ドック、通知、クイック設定、設定アプリ。何でも DMS 設定で変更できます。"
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "スマホのステータスバー"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "ウィンドウの上にある、名前と閉じるボタンの付いた帯です。変更はすぐに反映されます。"
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "まとめて 1 つで更新される、土台のシステム"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "システムは裏で自分を更新し、次の再起動で切り替わります。"
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "システムは夜の間に自分を更新し、再起動すると切り替わります。"
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "タスクバー、スタートメニュー、アクションセンター、ロック画面をまとめたもの"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "ターミナルは Ghostty です"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "ターミナル: コマンドを入力するためのものです。"
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "ロゴの 3 つの彗星が物語を語ります: <b>今</b> 動いているバージョン、待っている<b>次</b> のもの、そして<b>前</b> のもの。"
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "上部のバー: 真ん中に時計、右に Wi-Fi と音量"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "前のバージョンはいつも残っています。起動メニューで選んでください (PC の起動中に Shift を押したまま)。"
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "ホイールでチップからチップへ移動します。"
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "オペレーティングシステム全体: 下のすべてが、連携して動くよう設定されています。"
+  },
+  "The whole thing": {
+    "The whole thing": "全体"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "これらのショートカットが変わります。ほかはそのままです。"
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "毎晩ビルドされ、裏で届きます。再起動で適用され、前のバージョンは起動メニューに残ります。`rpm-ostree status` で今動いているものがわかります。"
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "光っています。1 つクリックしてください。"
+  },
+  "Think of…": {
+    "Think of…": "例えるなら…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "このアプリにはいつもタイトルバーがあります。"
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "このアプリにはタイトルバーを付けません。"
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "以前の環境、答え、バーのチェック、最初の 10 分のリストを消去します。"
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "このデスクトップには持って行くウィンドウがありません。ウィンドウのあるものを選んでください。"
+  },
+  "This guide as text": {
+    "This guide as text": "このガイドをテキストで"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "このガイドです。ランチャーからいつでも開き直せます。"
+  },
+  "This window": {
+    "This window": "このウィンドウ"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "3 本指で左右"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "3 本指で横に"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "3 本指で上下"
+  },
+  "Tick it when done": {
+    "Tick it when done": "終わったらチェック"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "タイル配置のデモです。T でターミナル、E でファイル、Q で閉じる、J で分割を切り替え、F でフルスクリーン、Shift+F でフローティング、矢印キーでスナップと最大化。"
+  },
+  "Tiling windows": {
+    "Tiling windows": "タイル型のウィンドウ"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "タイトルバー"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "タイトルバーのデモです。Shift+T でタイトルバーのタブを開き、Escape で閉じます。"
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "タイトルバーは<em>必要な</em>ところだけ"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "タイトルバー: アプリごとに自動・表示・非表示"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "全画面を終了するには、ここをクリックするか F11 を押してください"
+  },
+  "Touchpad": {
+    "Touchpad": "タッチパッド"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "タッチパッドのジェスチャー"
+  },
+  "Traditional": {
+    "Traditional": "トラディショナル"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "サポートのないノートパソコンを試す"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "試してみよう: ウィンドウが画面を<em>分け合います</em>"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "これを実際のデスクトップで試してください。終わったらチェックしてください。このガイドが覚えておきます。"
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "試してください: 炎、月、ハート"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "<b>アプリで ⌘ を使う (Mac のように)</b> をオンにすると、⌘C と ⌘V でコピーと貼り付けができます。PC のキーボードでは、<b>⌘ をスペースバーの隣に置く</b> でキーを入れ替えます。"
+  },
+  "Two title bars": {
+    "Two title bars": "タイトルバーが 2 本"
+  },
+  "Two-finger click": {
+    "Two-finger click": "2 本指クリック"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "<b>=</b> を入力すると計算と単位変換。{Super+R} でコマンド実行、{Super+.} で絵文字を探します。"
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "ランチャーで <b>presets</b> と入力してください。インストーラーの <b>あなたのスタイル</b> 画面で一度設定しました。ここでいつでも変更できます。"
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "ランチャーで = を入力するか、電卓キーを押す"
+  },
+  "Type an emoji": {
+    "Type an emoji": "絵文字を入力"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "ボックスに入力するか、チップをクリックしてください。"
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "すべての土台は Fedora Silverblue です。<b>イメージ型</b> (アトミック、イミュータブルとも呼ばれます) で、システムはアプリが変更できない封印された 1 つのかたまりです。更新のたびに丸ごと新しいコピーになります。"
+  },
+  "Undo": {
+    "Undo": "元に戻す"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "元に戻す (アプリの中で)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "元に戻しました: %1 は元のとおりです。"
+  },
+  "Unplug": {
+    "Unplug": "電源を抜く"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "保存されていない変更"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "最大 10 個のデスクトップ (ワークスペース): 1 つにブラウザー、別のにチャット、3 つ目にゲーム。デスクトップを横にドラッグすると、3 本指スワイプと同じです。"
+  },
+  "Update ready": {
+    "Update ready": "更新の準備完了"
+  },
+  "Updates and undo": {
+    "Updates and undo": "更新と取り消し"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "更新はイメージ丸ごと"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "更新は丸ごと届き、前のバージョンはいつも残ります。"
+  },
+  "Updates come at night": {
+    "Updates come at night": "更新は夜に届きます"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "GNOME に慣れていますか？"
+  },
+  "Utilities": {
+    "Utilities": "ユーティリティ"
+  },
+  "Version %1": {
+    "Version %1": "バージョン %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "バージョン %1 は正しく起動しませんでした…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "バージョン %1、ダウンロード中"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "バージョン %1、前のもの"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "バージョン %1、準備完了"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "動画は %1 で再生されます。"
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "<em>更新</em>の流れを見る"
+  },
+  "Wallpaper": {
+    "Wallpaper": "壁紙"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "壁紙ピッカー"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "壁紙の設定"
+  },
+  "Wallpapers": {
+    "Wallpapers": "壁紙"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "別のアプリがいいですか？ <b>DMS 設定 → デフォルトアプリ</b> で選ぶか、ファイルを右クリック → <b>このアプリで開く</b> → <b>常に使う</b>。あなたの選択が私たちの設定より優先されます。"
+  },
+  "Want it floating?": {
+    "Want it floating?": "フローティングにしますか？"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "すべてを、あなたがもう知っているものと比べて説明します。"
+  },
+  "Weather": {
+    "Weather": "天気"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "ウェブアプリ · Helium、個人"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "ウェブアプリ · Helium、仕事"
+  },
+  "Web apps": {
+    "Web apps": "ウェブアプリ"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "ウェブアプリと Android アプリ"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "ウェブアプリには、「Gmail · 仕事」のようにブラウザーとプロファイルが表示されます。Android アプリをセットアップすると、専用のチップと小さなバッジが付きます。"
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "ブラウザーからインストールしたウェブアプリは、「Gmail · 仕事」のように、どのブラウザーとプロファイルで開くかを表示します。"
+  },
+  "Web browser": {
+    "Web browser": "ウェブブラウザー"
+  },
+  "Welcome": {
+    "Welcome": "ようこそ"
+  },
+  "Welcome back.": {
+    "Welcome back.": "おかえりなさい。"
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Oni Blue へようこそ"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "DMS を作っているもの (触る必要はありません)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Oni Blue とは"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "何を<em>インストール</em>したいですか？"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "このコンピューターは何を共有していますか？"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "起動できなかったら？"
+  },
+  "What it is": {
+    "What it is": "正体"
+  },
+  "What opens files": {
+    "What opens files": "ファイルを開くアプリ"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "<em>ファイル</em>を開くアプリ"
+  },
+  "What you know": {
+    "What you know": "知っているもの"
+  },
+  "What you want": {
+    "What you want": "やりたいこと"
+  },
+  "What's happening": {
+    "What's happening": "起きていること"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "何かが<em>おかしい</em>とき"
+  },
+  "When something's wrong": {
+    "When something's wrong": "何かがおかしいとき"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "みんな<em>どこへ行った？</em>"
+  },
+  "Where it is": {
+    "Where it is": "場所"
+  },
+  "Where it lives": {
+    "Where it lives": "置き場所"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "ほとんどのアプリの入手元"
+  },
+  "Where things are": {
+    "Where things are": "ものの場所"
+  },
+  "Where you come from": {
+    "Where you come from": "以前の環境"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "表示するチップとその順番"
+  },
+  "Which keys?": {
+    "Which keys?": "どのキー？"
+  },
+  "Which side": {
+    "Which side": "どちら側"
+  },
+  "Window transparency": {
+    "Window transparency": "ウィンドウの透明度"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows 全体"
+  },
+  "Windows key": {
+    "Windows key": "Windows キー"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "ウィンドウは最初、少し透けています。上のバーの <b>ウィンドウの透明度</b> ボタンで不透明になります。その隣の太陽と月でライトとダークを切り替えます。"
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp:「了解」と知らせる小さな光"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "ウィンドウが 1 つでは、ほかに行く場所がありません。もう 1 つ開いてから、もう一度ドラッグしてください。"
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "starship、zoxide (`cd` でよく使うフォルダーへジャンプ)、eza、bat 付き。標準のエディターは `micro` です。bash もあります。"
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "親指と 3 本指で: すべてのアプリ、または空のデスクトップ"
+  },
+  "Work": {
+    "Work": "仕事"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "仕事、個人、学校。たいていの人はブラウザープロファイルをいくつか持っていて、リンクは最後に開いていたものに飛んでしまいます。Oni Blue は先に聞きます。チャットのリンクをクリックしてください。"
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "インストーラー (.iso ファイル) を USB メモリーに書き込みます。"
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "はい、わかりました"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "いつでも上の %1 ボタンか <kbd>F11</kbd> で切り替えられます。"
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "使うのに名前は必要ありません。助けを探すときに役立ちます。"
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Oni Blue を使うのにこれらの名前は必要ありません。助けを探すときや、誰かに「それは Hyprland の話だよ」と言われたときに役立ちます。部品を指してください。"
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "デスクトップは 10 個あります: {Super+1} 〜 {Super+0}、または 3 本指でスワイプ。"
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "dnf とターミナルは知っていますね"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "これは使わなくても大丈夫です: すべてマウスでも使えます。{Super} をクリックすると、一緒に使えるキーがすべて光ります。光ったキーをクリックしてください。"
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "<em>準備完了</em>です"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "今は<b>バージョン %1</b> です。バージョン %2 は念のため起動メニューに残ります。ファイルは動いていません。"
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "今いるのはデスクトップ <b>%1</b> です。"
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "今いるのはデスクトップ <b>1</b> です。"
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "<b>バージョン %1</b> を実行中です。ファイルはシステムから離れた、開いた中央にあります。ステップ 1 を押してください。"
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "<b>バージョン 2</b> を実行中です。ファイルはシステムから離れた真ん中にあります。ステップ 1 を押してください。"
+  },
+  "Your call": {
+    "Your call": "お好みで"
+  },
+  "Your files": {
+    "Your files": "あなたのファイル"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "ファイルとフォルダーです。ドライブや USB メモリーもここに表示されます。"
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "ファイルは別の場所にあります: 更新も巻き戻しも触れません。"
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "あなたのファイル<small>別の場所。触れません。</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "最初の<em>10 分</em>"
+  },
+  "Your map": {
+    "Your map": "あなたの地図"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "自分のキーは残ります"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` には Bluefin と同じく `ID=oni-blue` と `ID_LIKE=\"fedora\"` と書かれています。Fedora に対応したインストールスクリプトは `ID_LIKE` を読みます。`ID=fedora` だけを確認するものは「unsupported」と言うことがあるので、その Fedora 向けの手順か toolbox を使ってください。"
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip)、`zip`、`unzip`、`unar` (rar など)、`xz`、`zstd`。"
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "古い `.conf` 形式ではなく `~/.config/hypr/hyprland.lua` です。`~/.config/hypr/dms/` のファイルは DMS のものです: ショートカット、色、モニター、ウィンドウルール。これらは手で編集せず DMS 設定で変えてください。手で変えると DMS が上書きします。自分の調整は `binds-user.lua` と自分のファイルに書いてください。"
+  },
+  "a web link": {
+    "a web link": "ウェブリンク"
+  },
+  "blue heart": {
+    "blue heart": "青いハート"
+  },
+  "brew, containers": {
+    "brew, containers": "brew、コンテナ"
+  },
+  "comet": {
+    "comet": "彗星"
+  },
+  "current": {
+    "current": "現在"
+  },
+  "desktops demo": {
+    "desktops demo": "デスクトップのデモ"
+  },
+  "everyday things": {
+    "everyday things": "毎日使うもの"
+  },
+  "fire": {
+    "fire": "炎"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · 説明するだけで実行はしないデモ用ターミナル"
+  },
+  "getting apps": {
+    "getting apps": "アプリの入手"
+  },
+  "heart": {
+    "heart": "ハート"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock か swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "スマホの iOS や Android"
+  },
+  "launcher settings": {
+    "launcher settings": "ランチャーの設定"
+  },
+  "limit": {
+    "limit": "上限"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS 全体"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako か swaync"
+  },
+  "moon": {
+    "moon": "月"
+  },
+  "nothing waiting": {
+    "nothing waiting": "待っているものなし"
+  },
+  "nothing yet": {
+    "nothing yet": "まだなし"
+  },
+  "overnight": {
+    "overnight": "夜の間に"
+  },
+  "private": {
+    "private": "プライベート"
+  },
+  "rocket": {
+    "rocket": "ロケット"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi か fuzzel"
+  },
+  "slide": {
+    "slide": "スライド"
+  },
+  "sparkles": {
+    "sparkles": "キラキラ"
+  },
+  "star": {
+    "star": "星"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww か hyprpaper、matugen の色付き"
+  },
+  "the Windows key": {
+    "the Windows key": "Windows キー"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "Windows キーか ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "⌘ Command キー"
+  },
+  "thumbs up": {
+    "thumbs up": "いいね"
+  },
+  "tiling demo": {
+    "tiling demo": "タイル配置のデモ"
+  },
+  "title bars": {
+    "title bars": "タイトルバー"
+  },
+  "title bars demo": {
+    "title bars demo": "タイトルバーのデモ"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "更新と Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "手を振る"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} で <b>%2</b> をデスクトップ %3 からデスクトップ %4 へ持って行き、あなたも一緒に移りました。"
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} で <b>%2</b> へ移動しました。"
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}。Presets アプリで Mac のキーにした場合: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}、{Ctrl+V}、{Ctrl+Z}、{Ctrl+S}。{Super} はシステム用です: アプリを開く、ウィンドウを動かす、デスクトップを切り替える。⌘C と ⌘V を使いたい？ Presets アプリで **アプリで ⌘ を使う (Mac のように)** をオンにしてください。"
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}、{Ctrl+V}。ターミナルでは {Ctrl+Shift+C} と {Ctrl+Shift+V} を使います。"
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}、Win+. と同じ"
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} でいつでもすべてのショートカットを一覧表示します。"
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} 〜 {Super+0} でデスクトップ 1 〜 10 へ。{Super+Ctrl+Left} と {Super+Ctrl+Right} で使用中のデスクトップを順に移動します。"
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} でクイック設定が開きます: Wi-Fi、Bluetooth、サウンド、明るさ。"
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} でリンクなしでプロファイルを開きます。"
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}。クリックしたリンクはすべて、どのブラウザーとプロファイルを使うか聞きます。歯車 (か S) で設定が開きます"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}。もう一度押すとウィンドウが戻ります"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} で DMS 設定が開きます。ここにあるものはほとんどそこで変更できます。"
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}。クイック設定: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} で分割を切り替えます。{Super+Left} {Super+Right} でウィンドウを端にスナップします。"
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">または</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} で画面をロックします。"
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} で通知を表示します。"
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} で次のディスプレイプロファイルに切り替えます"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (ターミナルは先に確認します)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} 〜 {Super+Shift+0} で今いるウィンドウをそのデスクトップへ移動し、あなたも一緒に移ります。"
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} でウィンドウをフローティングにし、もう一度で戻します。"
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} または {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}。Presets アプリで Mac のキーにした場合: ⌘⇧3、⌘⇧4、⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}、またはランチャーで <b>title bars</b>"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space}、または {Super} を軽く押す"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>概要。</b> デスクトップをクリックするとそこへ移動します。"
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} ですべてのウィンドウとデスクトップを一度に表示します。{Super+Ctrl+D} で新しい空のデスクトップを開きます。"
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}、そして {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}、または 3 本指で上にスワイプ"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} で開きます。"
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} で壁紙ピッカーが開きます。自分の写真を追加するには **壁紙** アプリを開いてください。"
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + ドラッグ"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + 右ドラッグ"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

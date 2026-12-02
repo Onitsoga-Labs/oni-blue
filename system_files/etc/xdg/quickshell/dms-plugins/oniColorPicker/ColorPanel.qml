@@ -8,6 +8,13 @@ import "ColorMath.js" as CM
 Column {
     id: panel
 
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
+
+    function t(s) {
+        return I18n.trFor("oniColorPicker", s);
+    }
+
     required property var api
     readonly property var c: api.rgb
     readonly property bool hasColor: c !== null
@@ -87,13 +94,13 @@ Column {
             }
             StyledText {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "No color yet"
+                text: panel.t("No color yet")
                 font.pixelSize: Theme.fontSizeMedium
                 color: Theme.surfaceText
             }
             StyledText {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "Pick one from the screen, or type one below."
+                text: panel.t("Pick one from the screen, or type one below.")
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.surfaceVariantText
             }
@@ -116,7 +123,7 @@ Column {
 
         DButton {
             id: pickBtn
-            text: panel.api.picking ? "Picking…" : "Pick"
+            text: panel.api.picking ? panel.t("Picking…") : panel.t("Pick")
             iconName: "colorize"
             enabled: !panel.api.picking
             anchors.verticalCenter: parent.verticalCenter
@@ -127,7 +134,7 @@ Column {
             id: entry
             width: parent.width - pickBtn.width - parent.spacing
             anchors.verticalCenter: parent.verticalCenter
-            placeholderText: "Type a color: #4f8df5, rgb(…), tomato"
+            placeholderText: panel.t("Type a color: #4f8df5, rgb(…), tomato")
             onAccepted: {
                 if (panel.api.use(entry.text)) {
                     entry.clear();
@@ -210,7 +217,7 @@ Column {
         spacing: Theme.spacingXS
 
         Caption {
-            text: "SHADES"
+            text: panel.t("Shades").toUpperCase()
         }
 
         Row {
@@ -264,15 +271,15 @@ Column {
 
         Repeater {
             model: [
-                { label: "White text", ink: "#FFFFFF" },
-                { label: "Black text", ink: "#000000" }
+                { label: panel.t("White text"), ink: "#FFFFFF" },
+                { label: panel.t("Black text"), ink: "#000000" }
             ]
 
             Rectangle {
                 id: inkChip
                 required property var modelData
                 readonly property real ratio: panel.hasColor ? CM.contrast(panel.c, CM.fromHex(modelData.ink)) : 1
-                readonly property string grade: ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? "Large text" : "Too low"
+                readonly property string grade: ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? panel.t("Large text") : panel.t("Too low")
                 width: (parent.width - parent.spacing) / 2
                 height: 44
                 radius: Theme.cornerRadius
@@ -336,14 +343,14 @@ Column {
             Caption {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                text: "RECENT"
+                text: panel.t("Recent").toUpperCase()
             }
 
             DButton {
                 id: clearBtn
                 anchors.right: parent.right
                 variant: "text"
-                text: "Clear"
+                text: panel.t("Clear")
                 onClicked: panel.api.clearRecent()
             }
         }

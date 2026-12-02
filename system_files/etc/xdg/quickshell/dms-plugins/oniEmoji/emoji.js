@@ -285,17 +285,26 @@ function decode(s) {
 }
 
 // <annotation cp="👋">bye | hello | wave</annotation>  (the type="tts" lines are names; skipped)
-function addAnnotations(db, xml) {
+// withNames: the file is in the person's language, so its short names ("tts") are shown
+function addAnnotations(db, xml, withNames) {
     if (!xml)
         return 0;
-    var re = /<annotation cp="([^"]+)">([^<]+)<\/annotation>/g;
+    var re = /<annotation cp="([^"]+)"( type="tts")?>([^<]+)<\/annotation>/g;
     var m;
     var count = 0;
     while ((m = re.exec(xml)) !== null) {
         var e = db.byKey[keyOf(decode(m[1]))];
         if (!e)
             continue;
-        addKeywords(e, decode(m[2]).split("|"));
+        if (m[2]) {
+            if (withNames) {
+                var name = decode(m[3]).trim();
+                e.n = capitalize(name);
+                addKeywords(e, [name]);
+            }
+            continue;
+        }
+        addKeywords(e, decode(m[3]).split("|"));
         count++;
     }
     return count;

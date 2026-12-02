@@ -4,6 +4,8 @@
 set -u
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
 mkdir -p "$STATE"
+# The person's language (DMS's Language setting, then the system locale); %1 is $2
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
 
 # Answer a notification button
 act() {
@@ -26,8 +28,8 @@ if [ "$level" -gt "$last" ]; then
     echo "$level" > "$STATE/disk-warned"
     urgency=normal; [ "$level" -ge 95 ] && urgency=critical
     choice=$(notify-send --app-name="Oni Blue" -i drive-harddisk -u "$urgency" \
-        -A big="See what's big" -A clean="Safe clean-up" \
-        "Your disk is ${pct}% full" "${free_gb} GB left. Free up some space to keep things running smoothly.")
+        -A big="$(T "See what's big")" -A clean="$(T "Safe clean-up")" \
+        "$(T "Your disk is %1% full" "$pct")" "$(T "%1 GB left. Free up some space to keep things running smoothly." "$free_gb")")
     [ -n "$choice" ] && act "$choice"
 elif [ "$pct" -lt 80 ] && [ "$last" != 0 ]; then
     echo 0 > "$STATE/disk-warned"
@@ -38,8 +40,8 @@ W=/var/lib/oni-blue/smart-warning
 if [ -f "$W" ] && [ "$W" -nt "$STATE/smart-seen" ]; then
     touch "$STATE/smart-seen"
     dev=$(sed -n 's/^device=//p' "$W")
-    choice=$(notify-send --app-name="Oni Blue" -i drive-harddisk -u critical -A health="Details" \
-        "A disk may be failing" "${dev} reported a health problem. Back up your files soon.")
+    choice=$(notify-send --app-name="Oni Blue" -i drive-harddisk -u critical -A health="$(T "Details")" \
+        "$(T "A disk may be failing")" "$(T "%1 reported a health problem. Back up your files soon." "$dev")")
     [ -n "$choice" ] && act "$choice"
 fi
 true

@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# Eine weitere Möglichkeit, CLI-Tools in einem Container vom System getrennt zu halten."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Prüft Updates, Datenträger, Speicherplatz und Dienste."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Desktop-Apps: Bazaar (Flathub). CLI-Tools: brew oder eine toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Schafft sicher Platz."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: der Ort für Kommandozeilen-Tools. Kein Neustart nötig."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# ID=fedora prüft, meldet evtl. „unsupported“: Nehmen Sie die Fedora-Schritte oder eine toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Meldet Sie ab."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Erstellt einen Fedora-Container passend zu diesem Release."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Nicht installiert. Ghostty ist das Terminal: Super+T öffnet es."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# Nicht im Basissystem: Es ist ein schreibgeschütztes Image."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Nichts wird geteilt, außer Sie haben es gewählt."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Die Hilfsbefehle von Oni Blue. Probieren Sie ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Skripte mit Fedora-Unterstützung lesen ID_LIKE. Eines, das nur"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Zeigt die laufende Systemversion, die vorherige, die"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Zeigt, was dieser Computer teilt und wie Sie jedes ändern können."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# Startet die App als systemd-Unit. Nehmen Sie diese Form in Ihren Binds."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Schritte in Ihrem toolbox-Container."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Gibt es weiterhin. Terminals starten fish, bash bleibt die Login-Shell."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# Der Standardeditor."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# Das Haupt-Terminal. Super+T öffnet es."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# Die Systemdateien sind schreibgeschützt, deshalb passen die meisten sudo-Gewohnheiten nicht."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Diese Demo kennt ein paar Befehle. Tippen Sie help, um sie zu sehen."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Probieren Sie: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Tippen Sie einen Befehl, den Sie von einer anderen Distro kennen. Tippen Sie help für Ideen."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Tippen Sie help für die Befehle, die diese Demo kennt."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# cat startet hier bat."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# im Bootmenü bleibt, und ein Update, das auf Ihren nächsten Neustart wartet."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# ls, ll und lt starten hier eza."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install legt ein RPM auf das Image. Das geht, aber es"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# verlangsamt Updates, also nur als letzter Ausweg. Updates kommen von allein."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, dann toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# wo dnf wie gewohnt funktioniert."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd springt zu Ordnern, die Sie oft nutzen."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 und %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 hat jetzt eine Titelleiste. Das gilt sofort."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 hat jetzt keine Titelleiste. Schließen Sie das Fenster mit Super+Q oder ziehen Sie es bei gedrückter Super."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "%1 Tasten tun jetzt etwas"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 hat jetzt zwei Titelleisten, die eigene und unsere. Darum lässt Auto es in Ruhe."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 von %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 öffnet in"
+  },
+  "%1 results": {
+    "%1 results": "%1 Ergebnisse"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "%1 Hintergrundbild"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 von %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Kurzcheck"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, kommen Sie später darauf zurück"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, sicher"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: zurück auf Auto"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: Titelleiste ausgeblendet"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: Titelleiste gezeigt"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**Dateien**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Systemmonitor** (in DMS eingebaut), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": ".exe-Programme laufen nicht direkt"
+  },
+  "0 of 0": {
+    "0 of 0": "0 von 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 Taste tut jetzt etwas"
+  },
+  "1 result": {
+    "1 result": "1 Ergebnis"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 öffnen · Shift+Zahl privat · R merken · C kopieren · S Einstellungen · Esc abbrechen"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 Fenster:</b> Das neueste hat das Fenster geteilt, in dem Sie waren. Nichts versteckt sich hinter etwas."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "<b>%1</b>-Chip."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>Alle Fenster</b> stellt alle Fenster auf einmal ein: Auto, <b>Für alle ein</b> oder <b>Aus</b>. Apps, die Sie einzeln eingestellt haben, behalten Ihre Wahl. Probieren Sie stattdessen eine App."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Lädt</b> auf %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>DMS-Einstellungen → Akku</b>, in der Karte <b>Schutz</b>. Zum Anwenden fragt es einmal nach Ihrem Passwort und zeigt dann „Ladelimit angewendet“."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Schwebend.</b> Ziehen Sie es an der Titelleiste herum. Drücken Sie {Super+Shift+F} nochmal, um es wieder einzukacheln."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Gratis und in Ihrer Hand.</b> Kein Konto nötig, keine Werbung, nichts wird irgendwohin gesendet, außer Sie möchten es."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Voll bei 100%.</b> Auf diesem Laptop gibt es kein Limit."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Vollbild:</b> Sogar die Leiste weicht. Drücken Sie {Super+F} nochmal, um zurückzukommen."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Hält bei %1%.</b> Angesteckt, lädt nicht. Der Akku ruht."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Es ist</b> rpm-ostree: ein schreibgeschütztes Image, das als Ganzes aktualisiert wird. Kein <code>dnf install</code> auf dem Host; Apps kommen von Flathub, CLI-Tools von Homebrew oder aus einer toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Wie</b> Windows Update und Systemwiederherstellung, eingebaut und automatisch. Ihr Computer wird nie ungefragt neu gestartet."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>Wie</b> ein Handy-Update: Das ganze System wird auf einmal getauscht, das alte bleibt zur Sicherheit erhalten."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>Wie</b> das versiegelte Systemvolume von macOS: Apps können es nicht ändern. Und die Version davor ist immer einen Neustart entfernt."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Maximiert.</b> Die Leiste bleibt. {Super+Down} stellt es wieder her."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Lädt nicht.</b> Es liegt über dem Limit von %1%, also bleibt es bei %2%. Es sinkt nur, wenn Sie im Akkubetrieb arbeiten."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Gemerkt:</b> %1 hat sich direkt in %2 geöffnet, ohne Frage."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>Ein Rollback betrifft das System, nie Ihre Dateien.</b> Updates und Rollbacks lassen Ihren Home-Ordner in Ruhe. Machen Sie Backups Ihrer Dateien, wie auf jedem Computer."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>Gleiche Aufgabe wie</b> KWin oder Mutter, aber kachelnd, wie i3 oder sway, mit flüssigen Animationen. Er verwaltet auch Ihre Arbeitsflächen."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>Gleiche Aufgabe wie</b> der Teil von Windows, der Fenster verschiebt, einrastet und stapelt. Denken Sie an Snap Layouts, jedes Mal automatisch."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>Gleiche Aufgabe wie</b> der Teil von macOS, der Fenster verschiebt, plus Spaces und Mission Control. Denken Sie an Split View, jedes Mal automatisch."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Für später gemerkt.</b> Es ist in der Leiste markiert, Sie können jederzeit zurückkommen."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>Denken Sie an</b> den geteilten Bildschirm beim Tablet, jedes Mal automatisch, wenn Sie eine App öffnen."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>Abgehakt.</b> Es erscheint in der Leiste oben."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>Zwei Fenster:</b> Der Bildschirm wird in zwei geteilt."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>Update bereit.</b> Es wird beim nächsten Neustart installiert. Ihre aktuelle Version bleibt im Bootmenü."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>gehalten"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>tut etwas mit der gehaltenen Taste"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Einfach"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Leicht"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>Sicher"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Stabil"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> hat %1 kopiert. Nichts wurde geöffnet."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: Diese Seite merkt sich das Profil, das Sie wählen."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> oder die Leiste oben zum Navigieren"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> bewegen <kbd>Enter</kbd> öffnen"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Unten</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Download nachts</small>Danach"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Zur Sicherheit behalten</small>Davor"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Mitte</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Versiegelt, schreibgeschützt</small>Jetzt"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Oben</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>Willkommen auf Ihrem <em>neuen Desktop</em>"
+  },
+  "A Mac": {
+    "A Mac": "Ein Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "Ein Akku, der <em>Jahre</em> länger hält"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Ein Container mit eigener Paketverwaltung: `toolbox create`, dann `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Eine Desktop-Tastenkombination. Ändern Sie sie unter DMS-Einstellungen → Tastenkombinationen."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "Eine Distro: Fedora Silverblue mit Hyprland und DMS, für Sie eingerichtet"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "Ein guter Anfang. Super+/ zeigt Ihnen die Liste, wann immer Sie sie brauchen."
+  },
+  "A fresh start": {
+    "A fresh start": "Ein frischer Start"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Eine komplette Shell in einem: Leiste, Launcher, Benachrichtigungen und Einstellungen, geschrieben für Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Eine Tastatur, die sich <em>selbst erklärt</em>"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Ein schlanker Desktop, der die Leistung Ihres Computers für Ihre Apps lässt."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "Ein maximiertes Fenster bleibt, wo es ist. Klicken Sie nochmal auf sein <b>+</b> oder drücken Sie {Super+Down}, um es zurück in seine Kachel zu setzen."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "Ein moderner Look für 7-Zip: erstellt und öffnet 7z, zip und tar und öffnet rar, gz, bz2 und xz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "Alle 15 Minuten ein neues Hintergrundbild"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "Ein Passwortmanager. Ihre Passwörter bleiben in einer gesperrten Datei auf diesem Computer."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "Ein Bild davon, was Ihren Datenträger füllt."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "Ein Panel für Schnelleinstellungen"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "Ein zweites Fenster teilt den Bildschirm in zwei. Ein drittes teilt eine Hälfte nochmal."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "Eine kurze Tour, Bildschirm für Bildschirm. Jedes Bild hier ist ein Spielzeug: Klicken Sie darauf, ziehen Sie daran, drücken Sie Tasten. Nichts, was Sie hier tun, ändert Ihren Computer."
+  },
+  "A slow app": {
+    "A slow app": "Eine langsame App"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "Eine Rechnung, direkt im Launcher."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "Ein kachelnder Wayland-Compositor wie sway, mit Animationen"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Ein Toolkit für alles rund um Fenster: Leisten, Menüs, Pop-ups. DMS ist damit gebaut. Auf Ihrem Desktop läuft es einfach; Sie öffnen es nie."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Action Center / Schnelleinstellungen"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Activity Monitor"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Eine Taste hinzufügen oder entfernen."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "Fügen Sie eigene in der App <b>Hintergrundbilder</b> hinzu: Dunkel, Hell oder Beide."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Fügen Sie eigene Hintergrundbilder hinzu und sortieren Sie sie in Dunkel, Hell oder Beide."
+  },
+  "Again": {
+    "Again": "Nochmal"
+  },
+  "All": {
+    "All": "Alle"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "Alles erledigt. Viel Spaß mit Oni Blue."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Alle Tastenkombinationen"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "Alle zehn Arbeitsflächen sind belegt."
+  },
+  "All windows": {
+    "All windows": "Alle Fenster"
+  },
+  "Already here": {
+    "Already here": "Schon da"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Schon auf Ihrem <em>Computer</em>"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "Ein AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "Eine App spinnt"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Eine App-Tastenkombination: Sie gilt innerhalb von Apps."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "Eine App, die es nur als AppImage gibt"
+  },
+  "An update arrives": {
+    "An update arrives": "Ein Update kommt"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "Und <em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "Android-Einstellungen"
+  },
+  "Android apps": {
+    "Android apps": "Android-Apps"
+  },
+  "Another Linux": {
+    "Another Linux": "Ein anderes Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "Beantworte jede"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Anwenden"
+  },
+  "Apps": {
+    "Apps": "Apps"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Apps fragen, bevor sie auf Ihre Dateien, Kamera oder Ihr Mikrofon zugreifen."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Apps starten als systemd-Units. Starten Sie Apps in Ihren Binds mit `uwsm app -- <app>`. Melden Sie sich mit `uwsm stop` ab."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Apps werden aktualisiert, während Sie sie nutzen. Sie brauchen nie einen kompletten Neustart, nur einen Neustart der App."
+  },
+  "Archive tools": {
+    "Archive tools": "Archivtools"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Archive öffnen in %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft launcher"
+  },
+  "Ask for help": {
+    "Ask for help": "Hilfe holen"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Fragt jedes Mal zuerst"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Aurora-Gipfel"
+  },
+  "Auto": {
+    "Auto": "Auto"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Auto, Zeigen oder Ausblenden für jede App und die Schaltflächen, die Sie möchten. Siehe die Folie zur Titelleiste."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "Auto: Oni Blue gibt dieser App eine Titelleiste."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Auto: eine Titelleiste nur, wenn die App keine eigene zeichnet."
+  },
+  "Automatic": {
+    "Automatic": "Automatisch"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Automatisches Kacheln, dazu {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Automatisch. Ihr Computer wird nie ungefragt neu gestartet"
+  },
+  "Back": {
+    "Back": "Zurück"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Zurück in den Kacheln."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Zurück auf <b>Version %1</b>, genau wie vorher. Ihre Dateien wurden nie angefasst."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Zurück zu einem Laptop mit Support"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Zurück auf Arbeitsfläche %1."
+  },
+  "Back to the start": {
+    "Back to the start": "Zurück zum Anfang"
+  },
+  "Bar": {
+    "Bar": "Leiste"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "Mit oder ohne Leiste, diese gehen immer"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Akkus verschleißen bei 100% am schnellsten. Ein <b>Ladelimit</b> beendet das Laden früher, zum Beispiel bei 80%. Ziehen Sie das Limit, drücken Sie Anwenden und stecken Sie das Ladekabel an."
+  },
+  "Battery": {
+    "Battery": "Akku"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Akku bei %1 Prozent"
+  },
+  "Battery backup": {
+    "Battery backup": "Notstrom-Akku"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar ist der App-Store. Apps daraus aktualisieren sich selbst."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Bazaar-Loft"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Davor<small id=\"vbefore\">Version 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "Beste: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Blockiert. Die Systemdateien sind schreibgeschützt, deshalb können Apps sie nicht beschädigen."
+  },
+  "Boot menu": {
+    "Boot menu": "Bootmenü"
+  },
+  "Browser": {
+    "Browser": "Browser"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Browser Profiles"
+  },
+  "Browser picker": {
+    "Browser picker": "Browserauswahl"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Browser-Profilauswahl"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Browser, Chat, Office, Spiele, Kreativ-Apps"
+  },
+  "Built in": {
+    "Built in": "Eingebaut"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Brennt kühl. Geht nie aus."
+  },
+  "Calculator": {
+    "Calculator": "Rechner"
+  },
+  "Camera": {
+    "Camera": "Kamera"
+  },
+  "Cancel": {
+    "Cancel": "Abbrechen"
+  },
+  "Cancelled.": {
+    "Cancelled.": "Abgebrochen."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "Abgebrochen. Nichts wurde geöffnet."
+  },
+  "Carry a window": {
+    "Carry a window": "Ein Fenster mitnehmen"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "Mitnehmen ist aus. Die Zahlen unten springen nur."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "Mitnehmen ist an: Wählen Sie unten eine Arbeitsflächen-Nummer, und das Fenster, in dem Sie sind, kommt mit."
+  },
+  "Carry the window": {
+    "Carry the window": "Das Fenster mitnehmen"
+  },
+  "Categories": {
+    "Categories": "Kategorien"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "Ändern Sie es jederzeit mit dem Knopf oben. Der Installer-Bildschirm <b>Ihr Stil</b> hat das auch gefragt; die App <b>Voreinstellungen</b> ändert später Ihre Tasten, Gesten und das Scrollen."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Die Gesten ändern"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Das Hintergrundbild ändern"
+  },
+  "Changed": {
+    "Changed": "Geändert"
+  },
+  "Chapters": {
+    "Chapters": "Kapitel"
+  },
+  "Charge limit": {
+    "Charge limit": "Ladelimit"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Ladelimit angewendet"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "Das Ladelimit wird von dieser Hardware nicht unterstützt."
+  },
+  "Chat": {
+    "Chat": "Chat"
+  },
+  "Check": {
+    "Check": "Prüfen"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "Chips grenzen es ein"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "Chips unter dem Suchfeld sortieren Ihre Apps; der Rest wartet unter <b>Mehr ▾</b>. Scrollen Sie über sie oder drücken Sie {Ctrl+Tab}; {Ctrl+1} bis {Ctrl+9} springen zu einem."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Wählen Sie ein Browserprofil"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Eine Version zum Starten wählen"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Wählen Sie im Bootmenü die vorherige Version"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Wählen Sie, was Wischen und Zusammenziehen auf dem Touchpad tun. Es startet wie ein Mac-Trackpad."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Wählen Sie, welche Apps eine Titelleiste bekommen"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Ein Browserprofil auswählen"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Ein Hintergrundbild auswählen"
+  },
+  "Class group": {
+    "Class group": "Klassengruppe"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "Haken entfernen"
+  },
+  "Click Super": {
+    "Click Super": "Super anklicken"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Klicken Sie nochmal auf Super, um loszulassen: Ein einzelnes Antippen von Super öffnet den Launcher."
+  },
+  "Click a file": {
+    "Click a file": "Eine Datei anklicken"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Klicken Sie auf eine Datei, um zu sehen, welche App sie öffnet."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Klicken Sie nochmal auf eine gehaltene Taste, um sie loszulassen."
+  },
+  "Click a link": {
+    "Click a link": "Einen Link anklicken"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Klicken Sie im Chat auf einen Link."
+  },
+  "Click a window": {
+    "Click a window": "Klicken Sie auf ein Fenster"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Klicken Sie zuerst auf ein Fenster."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Klicken Sie auf ein beliebiges Fenster auf dem Desktop. Auf Ihrem Desktop bricht Esc ab."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Klicken Sie darauf oder drücken Sie eine beliebige Taste. Leuchtende Tasten tun etwas."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "Klicken Sie auf die Tasten: erst die Haltetasten, dann die Taste. Ein Antippen von Super ist zweimal Super."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Klicken Sie auf das Logo oder tippen Sie in den Schaltflächen auf <b>Super</b>, um den Launcher zu öffnen. Oder drücken Sie <kbd>T</kbd>, wenn der Desktop ausgewählt ist."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Klicken Sie auf das Logo, um Apps zu öffnen"
+  },
+  "Clipboard": {
+    "Clipboard": "Zwischenablage"
+  },
+  "Clipboard history": {
+    "Clipboard history": "Zwischenablage-Historie"
+  },
+  "Close": {
+    "Close": "Schließen"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Schließen (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Ein Fenster schließen"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Schließen und neu öffnen"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "Schließen Sie sie mit {Super+Q} und öffnen Sie sie dann im Launcher. Apps werden getrennt vom System aktualisiert, meistens reicht das schon."
+  },
+  "Close search": {
+    "Close search": "Suche schließen"
+  },
+  "Close the guide": {
+    "Close the guide": "Die Tour schließen"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Fenster schließen (Terminals fragen vorher)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Geschlossen. Die anderen wachsen und füllen den Platz."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Küstenbahn"
+  },
+  "Color picker": {
+    "Color picker": "Farbwähler"
+  },
+  "Colors": {
+    "Colors": "Farben"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "Die Farben kommen von Ihrem Hintergrundbild. Plugins wie Wisp fügen die kleinen Dinge hinzu."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "Farben folgen Ihrem <em>Hintergrundbild</em>"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Aus diesem Hintergrundbild gewählte Farben:"
+  },
+  "Come back to this": {
+    "Come back to this": "Kommen Sie später darauf zurück"
+  },
+  "Comfortable": {
+    "Comfortable": "Sicher"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "Schon sicher mit <em>%1</em>?"
+  },
+  "Coming from": {
+    "Coming from": "Sie kommen von"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Sie kommen von Windows. Klicken Sie zum Ändern"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Sie kommen von einem Mac. Klicken Sie zum Ändern"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Sie kommen von einem Mac?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Sie kommen von einem anderen Linux. Klicken Sie zum Ändern"
+  },
+  "Command": {
+    "Command": "Befehl"
+  },
+  "Command key": {
+    "Command key": "Befehlstaste"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Kommandozeilen- und Entwickler-Tools"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "Kommandozeilen-Tools: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Control Center"
+  },
+  "Control center": {
+    "Control center": "Control center"
+  },
+  "Copied": {
+    "Copied": "Kopiert"
+  },
+  "Copy": {
+    "Copy": "Kopieren"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Kopieren (in Apps, wie unter Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "Kopieren und Einfügen sind gleich"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "Kopieren und Einfügen nutzen Ctrl, nicht ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Kopieren, im Terminal"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Karmesingipfel"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) ist die <b>Shell</b>: Leiste, Launcher, Dock, Benachrichtigungen, Schnelleinstellungen, Sperrbildschirm und Einstellungen. Wählen Sie einen Teil."
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS-Einstellungen"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS-Einstellungen → Akku"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS-Einstellungen → Plugins"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS ist mit Quickshell gebaut, einem Toolkit für Desktops. Sie müssen es nie anfassen. Wenn DMS das Haus ist, in dem Sie wohnen, ist Quickshell der Baustoff, aus dem es besteht."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS ist alles <em>rund um</em> Ihre Fenster"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS ist die Leiste, der Launcher, das Dock, die Schnelleinstellungen und die Einstellungen: alles rund um Ihre Fenster."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS wählt die Farben von Leiste, Menüs, Schaltflächen und vielen Apps aus Ihrem Hintergrundbild. Ändern Sie es mit {Super+W}, und alles folgt. Wählen Sie eines."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS nimmt Plugins auf: kleine Add-ons, die in der Leiste leben oder aufpoppen, wenn Sie sie brauchen. Diese kommen mit Oni Blue."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, oben"
+  },
+  "Dark": {
+    "Dark": "Dunkel"
+  },
+  "Dark mode": {
+    "Dark mode": "Dunkelmodus"
+  },
+  "Default": {
+    "Default": "Vorgabe"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "Hängt vom Laptop ab"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "Arbeitsfläche %1, %2 Fenster"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "Arbeitsfläche %1, 1 Fenster"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "Arbeitsfläche %1, leer"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "Arbeitsfläche <b>%1</b>, leer und bereit."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "Arbeitsfläche <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Desktop-Apps"
+  },
+  "Desktops": {
+    "Desktops": "Arbeitsflächen"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "Arbeitsflächen 1 bis 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Demo der Arbeitsflächen. Drücken Sie 1 bis 0 zum Springen, Shift und eine Zahl, um das Fenster dorthin zu schieben, die Pfeiltasten links und rechts für die vorherige und nächste Arbeitsfläche, D für eine neue Arbeitsfläche, O für die Übersicht."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Arbeitsflächen: {Super+1} … {Super+0} oder mit drei Fingern seitlich wischen"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "Dialoge schweben schon."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Dialoge und kleine Pop-ups <b>schweben von selbst</b>. Klicken Sie auf OK, um es zu schließen."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Disk Usage Analyzer"
+  },
+  "Disks": {
+    "Disks": "Datenträger"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Datenträger und Speicher"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Anzeigemodus (nächstes Profil)"
+  },
+  "Dock": {
+    "Dock": "Dock"
+  },
+  "Docs": {
+    "Docs": "Docs"
+  },
+  "Documents": {
+    "Documents": "Dokumente"
+  },
+  "Done": {
+    "Done": "Fertig"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "<b>Version %1</b> wird im Hintergrund heruntergeladen. Währenddessen ändert sich nichts."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Ziehen Sie eine Titelleiste auf ein anderes Fenster, um die Seiten zu tauschen. Ziehen Sie die Lücke zwischen Fenstern, um die Größe zu ändern."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Ziehen Sie an einer Titelleiste, um ein Fenster zu bewegen. {Super+Shift+F} lässt eines schweben."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Zum Ändern der Größe ziehen"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Auf kein Fenster abgelegt, also ging es zurück. Legen Sie es auf einem anderen Fenster ab, um es dorthin zu verschieben."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: Leiste, Dock, Benachrichtigungen, Schnelleinstellungen, Sperrbildschirm und Einstellungen. Mit Quickshell gebaut. Plugins fügen mehr hinzu, wie den Launcher von Oni Blue."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Jede App hat ihre Menüs im eigenen Fenster"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Jedes neue Fenster nimmt die Hälfte des Platzes. Nichts versteckt sich."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "Anderswo"
+  },
+  "Emoji": {
+    "Emoji": "Emoji"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emoji & Symbole (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Emoji-Panel"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Leere Arbeitsfläche. Öffnen Sie etwas mit {Super+T} oder dem Launcher."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter kopiert die Antwort"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "Geben Sie Ihr Passwort zum Entsperren ein"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Jede App, die Sie haben, mit Größe und Daten. Entfernen Sie Reste, gehen Sie zu einer älteren Version zurück oder fügen Sie eine weitere App-Quelle hinzu."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Jeder Browser, jedes Profil"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "Jeder Computer braucht ein Betriebssystem: das Programm, das ihn startet, Ihre Apps zeigt und alles am Laufen hält. Handys haben iOS oder Android. Dieser Computer hat Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "Jede Funktion"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Jeder Link fragt, wohin er <em>gehört</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Jeder Link fragt, in welchem Browser und Profil er sich öffnet."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Jeder Link fragt, in welchem Browser und Profil er sich öffnet. {Super+B} öffnet die Auswahl jederzeit."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Jeder Link fragt, in welchem Browser und Profil er geöffnet wird. Noch kein Browser? Holen Sie sich einen aus Bazaar, dem App-Store."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Jeder Link fragt, in welchem Browser und Profil er geöffnet wird: %1. Drücken Sie dort R, und diese Seite öffnet sich immer im gewählten Profil."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Alle. Sie kennen sich aus."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Jede Tastenkombination"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Jedes Update lässt sich rückgängig machen"
+  },
+  "Everyday": {
+    "Everyday": "Alltag"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Alles rund um Ihre Fenster"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Alles geht mit Maus, Touchpad oder Touchscreen. Tastenkombinationen sind da, wenn Sie schneller sein möchten: {Super+/} listet alle auf."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Alles geht mit der Maus. Tastenkombinationen sind Extras, nie eine Prüfung."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "Alles, was Sie vorher genutzt haben, hat hier einen Platz, meist eine Taste entfernt. Die App Voreinstellungen lassen die Tasten wie auf dem Computer arbeiten, den Sie kennen."
+  },
+  "Explore": {
+    "Explore": "Entdecken"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Lieblings-Apps unten"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: ein System, das sich <em>nicht selbst kaputt machen kann</em>"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, image-basiert mit rpm-ostree. Flatpaks für Apps, toolbox oder brew für den Rest"
+  },
+  "File Explorer": {
+    "File Explorer": "File Explorer"
+  },
+  "Files": {
+    "Files": "Dateien"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Tastenkombinationen filtern"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Filter: Screenshot, Arbeitsfläche, Sperren…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "Die ersten zehn Minuten"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Zuerst: Woher <em>kommen Sie?</em>"
+  },
+  "Five things": {
+    "Five things": "Fünf Dinge"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak and Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Eine Teilung von nebeneinander auf übereinander umschalten"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Umschalten und einrasten"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "Umschalten braucht zwei Fenster nebeneinander oder übereinander. Öffnen Sie ein weiteres."
+  },
+  "Flip split": {
+    "Flip split": "Teilung umschalten"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "Schalten Sie die Teilung mit {Super+J} um"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "Die Teilungsrichtung umschalten"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Umgeschaltet: <b>nebeneinander</b> wurde zu <b>übereinander</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Umgeschaltet: <b>übereinander</b> wurde zu <b>nebeneinander</b>."
+  },
+  "Float": {
+    "Float": "Schweben"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Fenster schweben lassen (nochmal drücken, um es einzukacheln)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "Ordner öffnen in %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "Für Apps, die als AppImage kommen. Es fügt sie zum Launcher hinzu und hält sie aktuell."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "Für Neugierige: Es ist ein QtQuick-(QML-)Shell-Toolkit, und DMS ist eine vollständige Shell dafür."
+  },
+  "Forget everything": {
+    "Forget everything": "Alles vergessen"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Vergessen. Jeder Link fragt wieder."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Ein Laufwerk formatieren, seinen Zustand prüfen"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Ein Laufwerk formatieren, seinen Zustand prüfen oder ein Datenträgerabbild erstellen."
+  },
+  "From Windows": {
+    "From Windows": "Von Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "Von einem Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "Von einem anderen Linux"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "Ab jetzt zeigt jede Tastenkombination es so, etwa {Super+T} für ein Terminal."
+  },
+  "From the launcher": {
+    "From the launcher": "Aus dem Launcher"
+  },
+  "Full screen": {
+    "Full screen": "Vollbild"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Vollbild (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Vollbild"
+  },
+  "Gestures": {
+    "Gestures": "Gesten"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "Holen Sie sich eine App, die Ihnen gefällt, aus **Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Apps holen und verwalten"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Apps aus Bazaar holen"
+  },
+  "Getting apps": {
+    "Getting apps": "Apps bekommen"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Leuchtende Grotte"
+  },
+  "Go back one version": {
+    "Go back one version": "Eine Version zurückgehen"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Jetzt nochmal durchgehen"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Zu Arbeitsfläche %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Zu Arbeitsfläche 1 bis 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Zu Arbeitsfläche 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Zur nächsten Arbeitsfläche"
+  },
+  "Groups": {
+    "Groups": "Gruppen"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "Kennen Sie <em>die</em> schon?"
+  },
+  "Heard of it": {
+    "Heard of it": "Schon gehört"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge und mehr, von selbst gefunden. Jedes Profil bekommt eine Karte mit Name, Farbe und Foto."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "So fühlen Sie sich bei jedem Teil. Klicken Sie auf einen, um dorthin zurückzugehen. Öffnen Sie diese Tour jederzeit wieder: <b>Willkommen bei Oni Blue</b> im Launcher."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "Der Plan für Montag:"
+  },
+  "Hide": {
+    "Hide": "Ausblenden"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Halten Sie Shift beim Start des PCs gedrückt und wählen Sie die vorherige Version. Wenn sie nicht starten kann, geht es von selbst zurück. Ihre Dateien bleiben."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Halten Sie Super gedrückt und ziehen Sie, um ein Fenster zu bewegen. Wischen Sie mit drei Fingern. Und die ganze Liste, wenn Sie Listen mögen."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew oder eine toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. Oder ein toolbox-Container: `toolbox create`, dann `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Hausaufgaben sind online:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Wie möchten Sie die Tour sehen?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>ordnet</em> Ihre Fenster an"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland ist der <b>Fenstermanager</b>: Er zeichnet jedes Fenster, entscheidet, wohin es kommt, und animiert es. Der große Unterschied, den Sie merken: Fenster stapeln sich nicht."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland platziert Ihre Fenster: Sie teilen den Bildschirm, statt sich zu stapeln."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland nutzt seine Lua-Konfiguration"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, ganz unten"
+  },
+  "I know it": {
+    "I know it": "Kenne ich"
+  },
+  "I use both": {
+    "I use both": "Ich nutze beides"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Ich weiß nicht, was falsch ist"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Ich komme immer noch nicht weiter"
+  },
+  "If you added it": {
+    "If you added it": "Wenn Sie es hinzugefügt haben"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "Wenn Sie sich <em>fünf</em> Dinge merken"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Image Viewer"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "Bilder öffnen in %1."
+  },
+  "In a window": {
+    "In a window": "In einem Fenster"
+  },
+  "In the terminal": {
+    "In the terminal": "Im Terminal"
+  },
+  "Internet": {
+    "Internet": "Internet"
+  },
+  "It changes at once": {
+    "It changes at once": "Es ändert sich sofort"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Es prüft Updates, Datenträger, Speicherplatz und Dienste. So schaffen Sie sicher Platz:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Es konnte nicht richtig starten, deshalb ist <b>Ihr PC von selbst auf Version %1 zurückgegangen</b>. Ihre Dateien wurden nie angefasst."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Es macht den Job, den Windows gemacht hat: Es startet Ihren Computer, zeigt Ihre Apps und hält alles am Laufen. Es ist gratis, es beobachtet nicht, was Sie tun, und besteht aus offenen Teilen, die jeder prüfen kann."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Es macht den Job, den macOS gemacht hat: Es startet Ihren Computer, zeigt Ihre Apps und hält alles am Laufen. Es ist gratis, es beobachtet nicht, was Sie tun, und besteht aus offenen Teilen, die jeder prüfen kann."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "Der Download läuft im Hintergrund, über Nacht. Währenddessen ändert sich nichts."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Er zeichnet die Fenster selbst und bewegt sie herum. Sie haben ihn eben kennengelernt."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Er zeichnet Ihre Fenster, kachelt sie beim Öffnen und animiert sie. Er verwaltet auch Ihre Arbeitsflächen: bis zu zehn, eine Taste entfernt."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "Es installiert und aktualisiert AppImages."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "Es wird beim nächsten Neustart installiert."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Es meldet sich als Oni Blue, gebaut auf Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Es teilt sich beim Öffnen"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "Es startet bei <b>Dieses Fenster</b>, dem zuletzt genutzten. <b>Klicken Sie auf ein Fenster</b> wählt ein anderes."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Es startet bei Dieses Fenster: %1, dem zuletzt genutzten. Wählen Sie Auto, Zeigen oder Ausblenden."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "Es öffnet sich jetzt immer dort."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Es gilt, sobald Sie speichern. Kein Abmelden nötig."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Es funktioniert, wenn die Firmware des Laptops eine Ladeschwelle hat. Sonst sagt DMS, dass es auf dieser Hardware nicht unterstützt wird."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Es ist ein Linux-System, für Sie eingerichtet: unten Fedora Silverblue, oben Hyprland und DMS, mit Apps, Treibern und Updates, die schon zusammenarbeiten."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Es ist schon ganz links."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Es ist schon ganz rechts."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Sie ist frei. Geben Sie ihr eine Aufgabe unter DMS-Einstellungen → Tastenkombinationen."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Es besteht aus Teilen: Hyprland für Fenster, DMS drumherum, Fedora Silverblue darunter."
+  },
+  "It's:": {
+    "It's:": "Es ist:"
+  },
+  "Jump": {
+    "Jump": "Springen"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Springen Sie zu einem Teil oder tippen Sie, was Sie suchen."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "Springen Sie mit {Super+2} zu Arbeitsfläche 2 und mit {Super+1} zurück"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Nur die Tour, sonst nichts auf dem Bildschirm. Am besten für einen ersten Blick."
+  },
+  "Keep going.": {
+    "Keep going.": "Weiter so."
+  },
+  "Keep my progress": {
+    "Keep my progress": "Meinen Fortschritt behalten"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Behalten Sie Ihren Desktop drumherum, um beim Weitermachen Dinge auszuprobieren."
+  },
+  "Keyboard": {
+    "Keyboard": "Tastatur"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Tastenkombinationen"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Tastatur. Klicken Sie auf Tasten, oder wählen Sie sie aus und drücken Sie echte Tasten."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Tasten, Touchpad und Scrollen wie unter Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Tasten, Touchpad und Scrollen wie auf dem Mac"
+  },
+  "Language": {
+    "Language": "Sprache"
+  },
+  "Language: %1": {
+    "Language: %1": "Sprache: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A zeigt die Übersicht, Launch B den Launcher"
+  },
+  "Launcher": {
+    "Launcher": "Launcher"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Launcher-Einstellungen"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Vollbild verlassen"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Vollbild verlassen (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Eine App eine Systemdatei ändern lassen"
+  },
+  "Let's begin": {
+    "Let's begin": "Los geht's"
+  },
+  "Light": {
+    "Light": "Hell"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Hell und dunkel, jeweils mit eigenen Hintergrundbildern"
+  },
+  "Light mode": {
+    "Light mode": "Hellmodus"
+  },
+  "Light or dark": {
+    "Light or dark": "Hell oder dunkel"
+  },
+  "Like…": {
+    "Like…": "Wie…"
+  },
+  "Lock": {
+    "Lock": "Sperren"
+  },
+  "Lock screen": {
+    "Lock screen": "Sperrbildschirm"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Den Bildschirm sperren"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Sperren, abmelden oder ausschalten"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Suchen Sie das, wonach Sie sonst greifen."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Suchen Sie etwas?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "Vieles ist schon da: Dateien, ein PDF-Viewer, ein Passwortmanager und mehr."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "Aus <em>vier</em> Teilen gemacht"
+  },
+  "Make a window float": {
+    "Make a window float": "Ein Fenster schweben lassen"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Ein Fenster im Vollbild zeigen"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "Lassen Sie es wie den Computer arbeiten, den Sie <em>kennen</em>"
+  },
+  "Make it yours": {
+    "Make it yours": "Machen Sie es zu Ihrem"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "Lassen Sie Tastenkombinationen, Touchpad-Gesten und Scrollen wie unter Windows, auf dem Mac oder in GNOME arbeiten. Wählen Sie jedes einzeln."
+  },
+  "Maximize": {
+    "Maximize": "Maximieren"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Ein Fenster maximieren"
+  },
+  "Media": {
+    "Media": "Medien"
+  },
+  "Meet %1": {
+    "Meet %1": "Lernen Sie %1 kennen"
+  },
+  "Meet DMS": {
+    "Meet DMS": "Lernen Sie DMS kennen"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Lernen Sie Hyprland kennen"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Lernen Sie Silverblue kennen"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "Lernen Sie Ihre <em>Super-Taste</em> kennen"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Modus"
+  },
+  "More": {
+    "More": "Mehr"
+  },
+  "More help": {
+    "More help": "Mehr Hilfe"
+  },
+  "More than apps": {
+    "More than apps": "Mehr als Apps"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "Die meisten Windows-Tasten gehen hier auch. Suchen Sie das, wonach Sie sonst greifen."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "Die meisten beliebten Apps haben eine Linux-Version in Bazaar. Viele andere laufen als Web-Apps. Steam spielt die meisten Windows-Spiele von allein."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "Die meisten Tastenkombinationen beginnen mit einer Taste namens <b>Super</b>. Auf Ihrer Tastatur ist das <b>⌘ Command</b>, neben der Leertaste."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "Die meisten Tastenkombinationen beginnen mit einer Taste namens <b>Super</b>. Auf Ihrer Tastatur ist das auf einem PC die <b>Windows-Taste</b>, auf einem Mac <b>⌘ Command</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "Die meisten Tastenkombinationen beginnen mit einer Taste namens <b>Super</b>. Auf Ihrer Tastatur ist es die mit dem <b>Windows-Logo</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "Die meisten Tastenkombinationen beginnen mit einer Taste namens <b>Super</b>. Welche ist es auf Ihrer Tastatur?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Mausrad"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Maus, Touchpad und <em>jede</em> Tastenkombination"
+  },
+  "Move": {
+    "Move": "Bewegen"
+  },
+  "Move a window": {
+    "Move a window": "Ein Fenster bewegen"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Suche nach links schieben"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Suche nach rechts schieben"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Das Fenster auf Arbeitsfläche %1 schieben"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Das Fenster auf Arbeitsfläche 1 bis 10 schieben (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Nach links"
+  },
+  "Move to the right": {
+    "Move to the right": "Nach rechts"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Fenster auf den linken Monitor verschieben"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Fenster auf den rechten Monitor verschieben"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Verschoben: Es hat die <b>untere</b> Seite von %1 genommen. Legen Sie es nahe einer anderen Kante ab, um eine andere Seite zu wählen."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Verschoben: Es hat die <b>linke</b> Seite von %1 genommen. Legen Sie es nahe einer anderen Kante ab, um eine andere Seite zu wählen."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Verschoben: Es hat die <b>rechte</b> Seite von %1 genommen. Legen Sie es nahe einer anderen Kante ab, um eine andere Seite zu wählen."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Verschoben: Es hat die <b>obere</b> Seite von %1 genommen. Legen Sie es nahe einer anderen Kante ab, um eine andere Seite zu wählen."
+  },
+  "Mum": {
+    "Mum": "Mama"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "Musik läuft in %1."
+  },
+  "Natural": {
+    "Natural": "Natürlich"
+  },
+  "New desktop": {
+    "New desktop": "Neue Arbeitsfläche"
+  },
+  "New tab": {
+    "New tab": "Neuer Tab"
+  },
+  "New to all of it": {
+    "New to all of it": "Ganz neu bei allem"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Ganz neu bei allem. Klicken Sie zum Ändern"
+  },
+  "New to me": {
+    "New to me": "Neu für mich"
+  },
+  "New window": {
+    "New window": "Neues Fenster"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Neue Fenster landen oben. Das gewünschte müssen Sie erst suchen."
+  },
+  "Next": {
+    "Next": "Weiter"
+  },
+  "Next chip": {
+    "Next chip": "Nächster Chip"
+  },
+  "Next desktop": {
+    "Next desktop": "Nächste Arbeitsfläche"
+  },
+  "Next one now": {
+    "Next one now": "Jetzt das nächste"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Nächste oder vorherige Arbeitsfläche"
+  },
+  "Next to the weather": {
+    "Next to the weather": "Neben dem Wetter"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Nächstes Hintergrundbild (zufällig)"
+  },
+  "Next window": {
+    "Next window": "Nächstes Fenster"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Danach<small id=\"vnext\">noch nichts</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Gut gemacht. Der Rest kommt mit der Übung."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "Kein `sudo dnf install` auf dem System"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "In dieser Richtung ist keine Arbeitsfläche mehr in Benutzung."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Sie müssen die App nicht nochmal öffnen. <b>Rückgängig</b> stellt es wieder her."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Keine falschen Antworten, und Sie müssen nichts davon einrichten. Sagen Sie <b>Kenne ich</b>, und das Kapitel bekommt einen Haken und wird übersprungen. Die Leiste oben bringt Sie trotzdem hin."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Noch nicht beantwortet"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Noch nicht geprüft"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Wird nicht gemerkt."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Noch nicht gespeichert. Nichts ändert sich, bis Sie auf Speichern drücken."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Das war nicht richtig: Versuchen Sie es nochmal oder <b>Zeigen Sie es mir</b>."
+  },
+  "Not yet": {
+    "Not yet": "Noch nicht"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Noch nicht, ich komme zurück"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Notizen und reine Textdateien"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Notizen und reine Textdateien."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Nichts gefunden. Versuchen Sie ein anderes Wort."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Nichts gefunden. Versuchen Sie andere Wörter: „WLAN“, „installieren“, „Screenshot“."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "Standardmäßig nichts hier"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Nichts wird geteilt, außer Sie haben es gewählt. So sehen Sie, was Sie gewählt haben und wie Sie jedes ändern können:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Nichts passt."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Nichts passt. Versuchen Sie „Einstellungen“, „Dateien“ oder „Screenshot“. Oder drücken Sie {Super+/} auf Ihrem Desktop für jede Tastenkombination."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "Noch nichts in dieser Mischung"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Nichts zu schließen. Öffnen Sie zuerst etwas."
+  },
+  "Notification Center": {
+    "Notification Center": "Notification Center"
+  },
+  "Notifications": {
+    "Notifications": "Benachrichtigungen"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Jetzt<small id=\"vnow\">Version 2</small>"
+  },
+  "Off": {
+    "Off": "Aus"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Aus: Die Leiste zeigt den echten Stand."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Office-, Foto-, Video-, Design- und 3D-Apps zur Auswahl: WordCraft, PhotoCraft, FilmCraft, CADCraft und mehr. Ein- oder ausschalten: `ujust artcraft on` oder `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "Bei <b>Auto</b> fügt Oni Blue nur Fenstern eine schmale Leiste hinzu, die keine eigene zeichnen. Liegt es daneben, stellen Sie diese App selbst ein:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "Auf Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "Auf Oni Blue: Fenster teilen sich den Bildschirm"
+  },
+  "On Windows": {
+    "On Windows": "Unter Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "Unter Windows: Fenster stapeln sich"
+  },
+  "On a Mac": {
+    "On a Mac": "Auf einem Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "Auf einer Mac-Tastatur ist ⌘ Ihre Super-Taste. Suchen Sie das, wonach Sie sonst greifen."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "Auf einem Mac: Fenster stapeln sich"
+  },
+  "On a phone": {
+    "On a phone": "Auf einem Handy"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "Wischen Sie auf einem Touchpad mit drei Fingern zur Seite. Mit einer Maus halten Sie {Super} gedrückt und drehen Sie am Mausrad."
+  },
+  "On battery.": {
+    "On battery.": "Im Akkubetrieb."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "Im Akkubetrieb. Er wird knapp: Stecken Sie das Ladekabel an."
+  },
+  "On for all": {
+    "On for all": "Für alle ein"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Allein tippt eine Taste nur. Halten Sie zuerst Super, Ctrl oder Alt gedrückt."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "Auf den meisten Computern: Fenster stapeln sich"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "Auf den meisten Desktops: Fenster stapeln sich"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "Auf Ihrem Desktop gilt es sofort. {Super+/} zeigt Ihre Tastenkombinationen, wie sie jetzt sind."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "Auf Ihrem Desktop öffnet <kbd>S</kbd> (oder das Zahnrad) die Einstellungen der Auswahl: wann Links fragen, ein Standardprofil, Web-Apps und mehr."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "Auf Ihrem Desktop kopiert Enter die Antwort."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "Auf Ihrem Desktop öffnet Enter <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "Ein: Ein Akku, der am Limit gehalten wird, zeigt 100% an."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "Ein Feld, um <em>alles</em> zu finden"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "Einzeln unter DMS-Einstellungen → Plugins → Gesten oder ein ganzer Stil in der App **Voreinstellungen**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "Eine Einstellungs-App für alles"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Ein Fenster füllt den Bildschirm."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Ein Fenster füllt den Bildschirm. Öffnen Sie ein zweites und ziehen Sie dann eines an seiner Titelleiste."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (Version 2, vorherige)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (Version 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue bringt diese mit, auch offline startklar. Die mit <span class=\"src fh\">Flathub</span> markierten aktualisieren sich von selbst, sobald Sie online sind. Entfernen Sie eine, bleibt sie entfernt."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue ist das Betriebssystem: Es betreibt Ihren Computer, wie es Windows getan hat."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue ist das Betriebssystem: Es betreibt Ihren Computer, wie iOS oder Android auf einem Handy."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue ist das Betriebssystem: Es betreibt Ihren Computer, wie es macOS getan hat."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue ist das Betriebssystem: Es betreibt Ihren Computer, wie Ihre letzte Distro."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue ist das, was Ihren Computer <em>betreibt</em>"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Von Oni Blue"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Die eigenen Tastenkombinationen von Oni Blue: die von Windows plus ein paar Extras. Super+/ zeigt sie alle."
+  },
+  "Open %1": {
+    "Open %1": "%1 öffnen"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "Öffnen Sie **Voreinstellungen** im Launcher und wählen Sie den Stil, den Sie kennen: Windows, Mac oder GNOME"
+  },
+  "Open Files": {
+    "Open Files": "Dateien öffnen"
+  },
+  "Open Settings": {
+    "Open Settings": "Einstellungen öffnen"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Titelleisten öffnen"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Einen Dialog öffnen"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Eine neue, leere Arbeitsfläche öffnen"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Ein Profil öffnen, ohne Link"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Ein Terminal öffnen"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "Öffnen Sie mit {Super+T} ein Terminal und führen Sie aus:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "Öffnen Sie mit {Super+T} ein Terminal, dann ein zweites, um die Teilung zu sehen"
+  },
+  "Open an app": {
+    "Open an app": "Eine App öffnen"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Eröffnen Sie ein Issue und beschreiben Sie, was Sie sehen. Schreiben Sie dazu, was Sie versucht haben."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Öffnen Sie Apps im Launcher (das Logo unten), ziehen Sie Fenster an ihren Titelleisten, nutzen Sie die Schaltflächen. Tasten sind optional."
+  },
+  "Open it": {
+    "Open it": "Öffnen"
+  },
+  "Open link": {
+    "Open link": "Link öffnen"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Die Übersicht der Arbeitsflächen und Fenster öffnen oder schließen"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Schnelleinstellungen öffnen"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Öffnen Sie die Schnelleinstellungen mit {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Die Zwischenablage-Historie öffnen"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Den Launcher öffnen"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "Den Launcher öffnen (antippen und loslassen)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Den Launcher öffnen, wie das Startmenü"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Das Energiemenü öffnen"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Den Task-Manager öffnen"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1 in <b>%2</b> geöffnet, in einem privaten Fenster."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1 in <b>%2</b> geöffnet."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "Ein neues Fenster in <b>%1</b> geöffnet, in einem privaten Fenster."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "Ein neues Fenster in <b>%1</b> geöffnet."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Aus dem Launcher geöffnet."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "Mit {Super+Shift+T} geöffnet."
+  },
+  "Opening %1": {
+    "Opening %1": "%1 wird geöffnet"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Öffnet und erstellt Archive: zip, 7z, tar, und öffnet auch rar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Öffnet Fotos und Bilder."
+  },
+  "Optional": {
+    "Optional": "Optional"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "Optional, mit Waydroid. Der Installer fragt: nicht jetzt, Android ohne Google (Aurora Store und F-Droid) oder Google Play. Ändern Sie es später in der App **Android-Apps**: Sie richtet Android ein, prüft und repariert es. Öffnen Sie eine .apk-Datei, um sie zu installieren."
+  },
+  "Other open windows": {
+    "Other open windows": "Andere offene Fenster"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "Aus dem Vollbild."
+  },
+  "Overview": {
+    "Overview": "Übersicht"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Übersicht der Arbeitsflächen und Fenster"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Übersicht der Fenster und Arbeitsflächen"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "PDF Viewer"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDFs öffnen in %1. Wählen Sie einen anderen unter DMS-Einstellungen → Standard-Apps → PDF-Reader."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "Teile von DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Einfügen (in Apps, wie unter Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Einfügen, im Terminal"
+  },
+  "Path": {
+    "Path": "Pfad"
+  },
+  "Perfect": {
+    "Perfect": "Perfekt"
+  },
+  "Personal": {
+    "Personal": "Persönlich"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Personalisierung → Hintergrund"
+  },
+  "Pick %1": {
+    "Pick %1": "%1 wählen"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Wählen Sie Auto, Zeigen oder Ausblenden"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "Wählen Sie einen Browser unter DMS-Einstellungen → Standard-Apps, und Links fragen weiter, mit diesem Browser zuerst. Seine Einstellungen (das Zahnrad oder <kbd>S</kbd>) können Links direkt dorthin schicken oder auf <b>Nie fragen</b> stellen."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Eine Farbe vom Bildschirm wählen"
+  },
+  "Pick a part": {
+    "Pick a part": "Wählen Sie einen Teil"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Wählen Sie ein Stück"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Wählen Sie oben einen Stil."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Wählen Sie ein Hintergrundbild"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "Wählen Sie mit {Super+W} ein Hintergrundbild"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "Wählen Sie mit {Super+Shift+C} eine beliebige Farbe auf dem Bildschirm, wie PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "Wählen Sie eines"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "Weiter bei „%1“"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Dort weitermachen, wo ich war"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Wählen Sie, was passiert ist"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Wählen Sie, was los ist. Jedes hat einen nächsten Schritt."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "%1 gewählt. Wählen Sie jetzt Auto, Zeigen oder Ausblenden dafür."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Zusammenziehen oder auseinanderziehen"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Mit Daumen und drei Fingern zusammenziehen"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Angeheftete Taskleisten-Apps"
+  },
+  "Places your windows": {
+    "Places your windows": "Platziert Ihre Fenster"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Spielt Videos und Musik ab"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Spielt Videos und Musik ab. Es öffnet fast jedes Format."
+  },
+  "Plug in": {
+    "Plug in": "Ladekabel anstecken"
+  },
+  "Plug it in": {
+    "Plug it in": "Stecken Sie es an"
+  },
+  "Plugins": {
+    "Plugins": "Plugins"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "Plugins fügen die <em>kleinen</em> Dinge hinzu"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "Plugins<br><small>Der Launcher, Voreinstellungen, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Zeigen Sie auf eine Ebene"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Zeigen Sie auf ein Stück"
+  },
+  "Power menu": {
+    "Power menu": "Energiemenü"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Voreinstellungen"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "Drücken Sie <kbd>R</kbd>, und diese Seite öffnet sich immer in diesem Profil. <kbd>Shift</kbd> mit einer Zahl öffnet ein privates Fenster. <kbd>C</kbd> kopiert den Link."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Drücken Sie <kbd>Shift</kbd>+<kbd>T</kbd>, wenn der Desktop ausgewählt ist, oder nutzen Sie die Schaltflächen. Auf Ihrem Desktop ist es {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Drücken Sie Super+Q nochmal zum Beenden"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Drücken Sie eine Tastenkombination, die eine App öffnet, sagt eine leuchtende Pille, was sich öffnet, und verblasst, wenn das Fenster erscheint. Eine langsame App fühlt sich nie wie eine verpasste Taste an."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "Drücken Sie {Super} und lassen Sie es los oder klicken Sie auf das Oni-Blue-Logo am linken Ende des Docks"
+  },
+  "Press it": {
+    "Press it": "Drücken Sie sie"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "Drücken Sie {Super+.}, suchen Sie nach dem Namen, und Enter tippt es und kopiert es."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "Drücken Sie {Super+/} und überfliegen Sie die Tastenkombinationen"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Drücken Sie jederzeit {Super+/} für die ganze Liste. Sie lesen Ihre aktuelle Einrichtung, zeigt also auch Tastenkombinationen, die Sie geändert haben. Ändern Sie jede in <b>DMS-Einstellungen → Tastenkombinationen</b>."
+  },
+  "Previous": {
+    "Previous": "Vorherige"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Vorherige Arbeitsfläche"
+  },
+  "Previous window": {
+    "Previous window": "Vorheriges Fenster"
+  },
+  "Private": {
+    "Private": "Privat"
+  },
+  "Procession": {
+    "Procession": "Prozession"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "Auf einen zweiten Bildschirm übertragen"
+  },
+  "Protection": {
+    "Protection": "Schutz"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Ausklappbare Schnelleinstellungen"
+  },
+  "Put it back together": {
+    "Put it back together": "Wieder zusammensetzen"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "Frage %1 von %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Schnelleinstellungen / Action Center"
+  },
+  "Quick settings": {
+    "Quick settings": "Schnelleinstellungen"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, in der Mitte"
+  },
+  "Quit?": {
+    "Quit?": "Beenden?"
+  },
+  "Quiz me": {
+    "Quiz me": "Frag mich ab"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Immer schreibgeschützt. Ihre eigenen Dateien liegen in Ihrem Home-Ordner, den Sie frei ändern können."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "Liest PDFs: suchen, zoomen, drucken und Formulare ausfüllen."
+  },
+  "Ready": {
+    "Ready": "Bereit"
+  },
+  "Remember this site": {
+    "Remember this site": "Diese Seite merken"
+  },
+  "Report a problem": {
+    "Report a problem": "Ein Problem melden"
+  },
+  "Resize": {
+    "Resize": "Größe ändern"
+  },
+  "Resize a window": {
+    "Resize a window": "Die Größe eines Fensters ändern"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Größe geändert. Auf Ihrem Desktop ziehen Sie jede Kante zwischen Fenstern genauso."
+  },
+  "Restart": {
+    "Restart": "Neu starten"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Starten Sie neu und wählen Sie den älteren Eintrag im Bootmenü (halten Sie Shift beim Start des PCs gedrückt, um es zu sehen)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Starten Sie neu und wählen Sie die vorherige Version im Bootmenü (halten Sie Shift beim Start des PCs gedrückt, um es zu sehen). Ihre Dateien bleiben unberührt."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Starten Sie neu und halten Sie Shift gedrückt: Das Bootmenü listet beide Versionen. Wählen Sie die vorherige."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Neustart in Version %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "Neustart…"
+  },
+  "Restore": {
+    "Restore": "Wiederherstellen"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "In die Kachel zurückgesetzt."
+  },
+  "Results": {
+    "Results": "Ergebnisse"
+  },
+  "Right-click": {
+    "Right-click": "Rechtsklick"
+  },
+  "Right:": {
+    "Right:": "Rechts:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "Der Rollback gilt nur für das System. Nehmen Sie eine Backup-App für Ihre Dateien"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Einen Befehl ausführen (Launcher)"
+  },
+  "Run a health check": {
+    "Run a health check": "Einen Gesundheitscheck ausführen"
+  },
+  "Run dialog": {
+    "Run dialog": "Ausführen-Dialog"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Sakura-Teeboot"
+  },
+  "Save": {
+    "Save": "Speichern"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Speichern (in Apps)"
+  },
+  "Save changes?": {
+    "Save changes?": "Änderungen speichern?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Gespeichert. Es gilt jetzt."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "Sagt, was sich öffnet, wenn Sie eine Tastenkombination drücken. Von Oni Blue."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Akkustand auf Ladelimit skalieren"
+  },
+  "School": {
+    "School": "Schule"
+  },
+  "Score": {
+    "Score": "Punkte"
+  },
+  "Screenshot": {
+    "Screenshot": "Screenshot"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Screenshot (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Screenshot eines Fensters"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Screenshot eines Bereichs"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Screenshot des ganzen Bildschirms"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Screenshot gespeichert"
+  },
+  "Screenshots": {
+    "Screenshots": "Screenshots"
+  },
+  "Scrolling": {
+    "Scrolling": "Scrolling"
+  },
+  "Search": {
+    "Search": "Suche"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Suche (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Apps, Dateien und Einstellungen suchen"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Emoji nach Namen suchen"
+  },
+  "Search the guide": {
+    "Search the guide": "Die Tour durchsuchen"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Die Tour durchsuchen (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Die Tour durchsuchen: Tastenkombinationen, Apps, Updates, Hintergrundbilder…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Suche: Einstellungen, Screenshot, Store…"
+  },
+  "Search…": {
+    "Search…": "Suche…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Sehen Sie und ändern Sie, was jede App nutzen darf: Ihre Dateien, Kamera, Mikrofon, das Internet."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Alle Datenschutz-Optionen ansehen"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Alle Fenster und Arbeitsflächen auf einmal sehen"
+  },
+  "See everything": {
+    "See everything": "Alles ansehen"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "Sehen Sie alles auf einmal mit {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "Sehen Sie, wie es funktioniert"
+  },
+  "See more": {
+    "See more": "Mehr ansehen"
+  },
+  "See title bars": {
+    "See title bars": "Titelleisten ansehen"
+  },
+  "See-through": {
+    "See-through": "Durchsichtig"
+  },
+  "Select and copy": {
+    "Select and copy": "Auswählen und kopieren"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Android-Apps einrichten: Aurora Store, Google Play oder beides. Prüfen und reparieren."
+  },
+  "Set up with %1": {
+    "Set up with %1": "Mit %1 einrichten"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Android einrichten, prüfen und reparieren"
+  },
+  "Settings": {
+    "Settings": "Einstellungen"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Einstellungen: <b>DMS-Einstellungen → Plugins → Wisp</b>. Nur Apps oder jede Tastenkombination, oben, Mitte oder unten, Größe, die Tasten und wie lange gewartet wird."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "Tastenkombinationen sind optional"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "Tastenkombinationen, die Sie selbst gesetzt haben, bleiben. <b>Zurück zu den Standardeinstellungen von Oni Blue</b> macht nur rückgängig, was Voreinstellungen geändert haben."
+  },
+  "Show": {
+    "Show": "Zeigen"
+  },
+  "Show desktop": {
+    "Show desktop": "Arbeitsfläche zeigen"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Alle Tastenkombinationen anzeigen"
+  },
+  "Show me": {
+    "Show me": "Zeigen Sie es mir"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Die Titelleiste eines Fensters zeigen oder ausblenden und ihre Schaltflächen wählen"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Die Titelleiste eines Fensters zeigen oder ausblenden und ihre Schaltflächen wählen. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Die Arbeitsfläche zeigen"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Arbeitsfläche zeigen (nochmal: zurück)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Die Arbeitsfläche zeigen (nochmal drücken, um zurückzugehen)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Ihre Benachrichtigungen zeigen"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Zeigt einen Notstrom-Akku (USV) in der Leiste. Verborgen, bis einer eingerichtet ist."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Sechs Fenster sind viel für einen so kleinen Bildschirm. Schließen Sie eines mit {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "Überspringen"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Zu %1 springen"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Überspringt den Rest von %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Kleine Add-ons für DMS. Oni Blue bringt mehrere mit, wie seinen Launcher, Voreinstellungen, Titelleisten, Wisp und den Farbwähler. Schalten Sie sie unter DMS-Einstellungen → Plugins ein und aus."
+  },
+  "Snap": {
+    "Snap": "Einrasten"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Ein Fenster links einrasten"
+  },
+  "Snap left": {
+    "Snap left": "Links einrasten"
+  },
+  "Snap right": {
+    "Snap right": "Rechts einrasten"
+  },
+  "Snap window left": {
+    "Snap window left": "Fenster links einrasten"
+  },
+  "Snap window right": {
+    "Snap window right": "Fenster rechts einrasten"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Links eingerastet: Es hat den Platz mit seinem Nachbarn getauscht."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Rechts eingerastet: Es hat den Platz mit seinem Nachbarn getauscht."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Einrasten geht bei gekachelten Fenstern. Klicken Sie zuerst auf eines."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Snipping Tool"
+  },
+  "Solid": {
+    "Solid": "Deckend"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Deckend oder durchsichtig"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Deckende Fenster oder durchsichtig mit Ihrer DMS-Fenster-Deckkraft, per Knopf in der Leiste."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Nach einem Update ist etwas kaputt"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Stimmt etwas nicht? Gehen Sie zurück"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Sondertasten"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Hier beschleunigt: alle 5 Sekunden eine neue."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Drehen Sie die Kometen"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Geteilter Bildschirm beim Tablet, automatisch für Sie"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight und Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, das Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "Ganz von vorn beginnen"
+  },
+  "Start here": {
+    "Start here": "Hier starten"
+  },
+  "Start menu": {
+    "Start menu": "Startmenü"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Startmenü, Taskleiste, File Explorer"
+  },
+  "Start over": {
+    "Start over": "Von vorn beginnen"
+  },
+  "Start the tour over": {
+    "Start the tour over": "Die Tour von vorn beginnen"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "Die Tour von vorn beginnen?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Oni Blue benutzen"
+  },
+  "Start with Super": {
+    "Start with Super": "Mit Super beginnen"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Bleibt offen, solange Sie schauen. Wählen Sie ein anderes oder schließen Sie mit %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Weiter blockiert. Auch Updates können sie nicht beschädigen: Jedes Update ist eine komplett neue Kopie."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Weiter auf <b>Version %1</b>. Nichts hat sich geändert."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Hängen Sie fest? {Super+T} öffnet ein Terminal: `ujust check-health` prüft alles."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Rechnen und Einheiten umrechnen"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Rechnen, dazu ein wissenschaftlicher Modus und Einheitenumrechnung."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + ziehen"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + mit Rechtsklick ziehen"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + Mausrad"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Tippen Sie darauf"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Wischen oder scrollen"
+  },
+  "Swiped.": {
+    "Swiped.": "Gewischt."
+  },
+  "Switch apps": {
+    "Switch apps": "Apps wechseln"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Zwischen dunkel und hell wechseln"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Zwischen Milchglas und deckend wechseln"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Arbeitsflächen wechseln"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Arbeitsflächen auf einem Touchpad wechseln"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Zu einem anderen Hintergrundbild wechseln"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Zum nächsten Fenster wechseln"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "Schaltet DMS zwischen Hell- und Dunkelmodus um, per Knopf in der Leiste."
+  },
+  "System": {
+    "System": "System"
+  },
+  "System Restore": {
+    "System Restore": "Systemwiederherstellung"
+  },
+  "System Settings": {
+    "System Settings": "Systemeinstellungen"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Infobereich (Uhr, WLAN, Lautstärke)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Einen Screenshot eines Bereichs machen"
+  },
+  "Take it apart": {
+    "Take it apart": "Nehmen Sie es auseinander"
+  },
+  "Take your time.": {
+    "Take your time.": "Nehmen Sie sich Zeit."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Macht Fotos und Videos"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Macht Fotos und Videos mit Ihrer Webcam."
+  },
+  "Tap it": {
+    "Tap it": "Tippen Sie darauf"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "Tippen Sie sie allein für den Launcher. Halten Sie sie mit einer anderen Taste für eine Tastenkombination."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "Tippen Sie auf {Super} und öffnen Sie eine App im Launcher"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "Tippen Sie auf {Super} und tippen Sie los. Der Launcher findet Apps, Dateien, Einstellungen und mehr"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "Tippen Sie auf {Super} oder klicken Sie auf das Logo im Dock für den Launcher. {Super+I} für Einstellungen."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Tippen Sie auf {Super} oder drücken Sie {Super+Space}. Tippen Sie, um Apps, Web-Apps, Dateien und Einstellungen zu finden. Tippen Sie = und rechnen Sie. {Super+R} führt einen Befehl aus, {Super+.} findet ein Emoji."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Tippen Sie {Super} an, drücken Sie {Super+Space} oder klicken Sie auf das Logo im Dock. Tippen Sie, um Apps, Web-Apps, Dateien und Einstellungen zu finden."
+  },
+  "Task Manager": {
+    "Task Manager": "Task-Manager"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Task View / virtuelle Desktops"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Task-Manager (Systemmonitor)"
+  },
+  "Taskbar": {
+    "Taskbar": "Taskleiste"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Taskleiste und Infobereich"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "Zehn Arbeitsflächen, <em>eine Taste</em> entfernt"
+  },
+  "Terminal": {
+    "Terminal": "Terminal"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Terminal (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "Terminals fragen vorher, damit Sie nie versehentlich Arbeit verlieren. Drücken Sie {Super+Q} nochmal zum Beenden."
+  },
+  "Text Editor": {
+    "Text Editor": "Text Editor"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "Textdateien öffnen in %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "Die tut standardmäßig nichts."
+  },
+  "That one: %1.": {
+    "That one: %1.": "Die da: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "Dieses Fenster ist schon auf Arbeitsfläche %1."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "Das war ein Antippen. Allein öffnet es den Launcher. Halten Sie es mit einer anderen Taste für eine Tastenkombination: {Super+T} öffnet ein Terminal."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "Die App **Voreinstellungen** hat GNOME-Tasten: Super antippen für die Übersicht, Super+A für Apps, Super+V für Benachrichtigungen. Ändern Sie jede unter DMS-Einstellungen → Tastenkombinationen."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "Die App **Voreinstellungen**: Wählen Sie Mac. Sie lässt auch ⌘C und ⌘V in Apps funktionieren und legt ⌘ neben die Leertaste"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "Die App **Voreinstellungen**: Wählen Sie Windows. Win+S zum Suchen, Win+; für Emoji und App-Wechsel mit drei Fingern sind dabei"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "Die App <b>Voreinstellungen</b> stellt Tastenkombinationen, Touchpad-Gesten und Scrollen so ein, wie Ihre Hände es erwarten: wie unter Windows, auf dem Mac oder in GNOME. Wählen Sie jedes einzeln. Nichts ändert sich, bis Sie auf <b>Speichern</b> drücken."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "Die Taschenrechner-Taste öffnet den Rechner des Launchers"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Die Copilot-Taste öffnet den Launcher"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "Die Display-Taste wechselt den Anzeigemodus"
+  },
+  "The Dock": {
+    "The Dock": "Das Dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "Die Explorer- oder Arbeitsplatz-Taste öffnet Dateien"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "Das Linux-System darunter: die Treiber und die Kernprogramme. Es wird als Ganzes aktualisiert und behält die Version davor."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "Das Oni-Blue-Logo im Dock öffnet alle Ihre Apps. Oder tippen Sie auf {Super}, Ihre Super-Taste."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "Die Such-Taste öffnet den Launcher"
+  },
+  "The Settings app": {
+    "The Settings app": "Die Einstellungen-App"
+  },
+  "The Super key": {
+    "The Super key": "Die Super-Taste"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "Die Super-Taste auf Ihrer Tastatur"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "Die Tools-Taste öffnet die Einstellungen"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "Der App-Store. Apps kommen von Flathub und aktualisieren sich täglich von selbst."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "Der App-Store. Suchen Sie eine App, installieren Sie sie, und sie aktualisiert sich von selbst."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "Die Leiste oben: Arbeitsflächen links, die Uhr in der Mitte, WLAN, Ton und der Rest rechts."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "Die Leiste oben am Bildschirm"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "Leiste, Launcher und Einstellungen rund um Ihre Fenster"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Die Basis ist ein schreibgeschütztes Image. Holen Sie Apps von Flathub. Legen Sie CLI-Tools in Homebrew (`brew`) oder in einen toolbox- oder distrobox-Container. RPMs mit `rpm-ostree install` zu schichten geht, bremst aber Updates und ist der letzte Ausweg."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "Die Browser, die Sie im Installer gewählt haben. **Helium** ist die Wahl von Oni Blue: ein privater Chromium-Browser, und Chrome-Erweiterungen funktionieren"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "Chips, die nicht passen, warten unter <b>Mehr</b>."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "Das Dock unten am Bildschirm. Das Oni-Blue-Logo an seinem linken Ende öffnet den Launcher. Wechseln Sie Apps mit {Alt+Tab} oder {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "Das Dock unten. Das Oni-Blue-Logo an seinem linken Ende öffnet auch den Launcher."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "Der Motor unter der Haube"
+  },
+  "The essentials": {
+    "The essentials": "Das Wichtigste"
+  },
+  "The foundation": {
+    "The foundation": "Das Fundament"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "Das Zahnrad öffnet seine Einstellungen: welche Chips erscheinen und in welcher Reihenfolge. Die Websuche bleibt aus, bis Sie sie dort einschalten. Er spricht die Sprache Ihres Desktops."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "Das Zahnrad öffnet die Einstellungen des Launchers: welche Chips erscheinen und in welcher Reihenfolge. Auch die Eingabe von <b>Launcher-Einstellungen</b> führt dorthin."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "Der Startbildschirm, die Statusleiste und die ausklappbaren Einstellungen auf einem Handy"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "Die Tasten fürs Tastaturlicht machen es heller oder dunkler"
+  },
+  "The launcher": {
+    "The launcher": "Der Launcher"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "Die eigenen Einstellungen des Launchers, per Name zu finden."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "Der Launcher. Tippen Sie auf {Super} auf Ihrem Desktop für den echten. Wählen Sie eine App."
+  },
+  "The list of all apps": {
+    "The list of all apps": "Die Liste aller Apps"
+  },
+  "The menu bar": {
+    "The menu bar": "Die Menüleiste"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "Die App-Menüs der Menüleiste"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "Menüleiste, Dock, Spotlight und Control Center zusammen"
+  },
+  "The mouse works too": {
+    "The mouse works too": "Die Maus geht auch"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "Die neue Kopie des Systems übernimmt. Die vorherige bleibt auf dem Datenträger."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "Die nächste Seite, die Sie öffnen, geht immer in das Profil, das Sie wählen. Klicken Sie auf einen Link."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Der Teil von Windows, der Fenster bewegt und einrasten lässt"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Der Teil von Windows, den Sie nie sehen, mit eingebauter Systemwiederherstellung"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "Der Teil von macOS, der Fenster bewegt, plus Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "Der Teil von macOS, den Sie nie sehen, versiegelt, damit Apps ihn nicht ändern können"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "Der Teil, der Ihre Fenster anordnet"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "Die Teile, die anders funktionieren als bei einer klassischen Distro. Probieren Sie ein paar Befehle."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "Die Auswahl fragt nach dem Profil. Klicken Sie auf eine Karte oder drücken Sie <kbd>1</kbd> bis <kbd>3</kbd>. <kbd>C</kbd> kopiert stattdessen den Link."
+  },
+  "The pieces": {
+    "The pieces": "Die Teile"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "Das Rezept, von dem ich Ihnen erzählt habe:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "Dasselbe im Detail: die größten Dateien und Ordner finden."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "Derselbe Tab schiebt die Schaltflächen nach links oder rechts und stellt <b>Alle Fenster</b> auf einmal ein."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Genauso: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "Die Sitzung läuft unter uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "Die Shell ist fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "Die Shell, die Sie wirklich nutzen: Leiste, Dock, Benachrichtigungen, Schnelleinstellungen und Einstellungs-App. Ändern Sie alles in den DMS-Einstellungen."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "Die Statusleiste auf einem Handy"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "Die Leiste oben am Fenster mit seinem Namen und der Schließen-Schaltfläche. Änderungen gelten sofort."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "Das System darunter, das als Ganzes aktualisiert wird"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "Das System aktualisiert sich im Hintergrund selbst und wechselt beim nächsten Neustart."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "Das System aktualisiert sich über Nacht selbst und wechselt, wenn Sie neu starten."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "Taskleiste, Startmenü, Action Center und Sperrbildschirm zusammen"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "Das Terminal ist Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "Das Terminal für getippte Befehle."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "Die drei Kometen im Logo erzählen die Geschichte: die Version, die Sie <b>jetzt</b> nutzen, die <b>nächste</b>, die wartet, und die von <b>davor</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "Die Leiste oben: Uhr in der Mitte, WLAN und Lautstärke rechts"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "Die Version davor bleibt immer erhalten. Wählen Sie sie im Bootmenü (halten Sie Shift beim Start des PCs gedrückt)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "Das Rad wandert von Chip zu Chip."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "Das ganze Betriebssystem: alles darunter, aufeinander abgestimmt."
+  },
+  "The whole thing": {
+    "The whole thing": "Das große Ganze"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Diese Tastenkombinationen ändern sich. Alle anderen bleiben, wie sie sind."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "Sie werden jede Nacht gebaut und kommen im Hintergrund. Sie gelten nach einem Neustart, und die letzte Version bleibt im Bootmenü. `rpm-ostree status` zeigt, was Sie nutzen."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "Sie leuchten. Klicken Sie auf eine."
+  },
+  "Think of…": {
+    "Think of…": "Denken Sie an…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Diese App hat immer eine Titelleiste."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Diese App hat nie eine Titelleiste."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Das löscht, woher Sie kommen, Ihre Antworten, die Haken in der Leiste und Ihre Liste der ersten zehn Minuten."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "Auf dieser Arbeitsfläche gibt es kein Fenster zum Mitnehmen. Wählen Sie eine, die eines hat."
+  },
+  "This guide as text": {
+    "This guide as text": "Diese Tour als Text"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Diese Tour. Öffnen Sie sie jederzeit wieder im Launcher."
+  },
+  "This window": {
+    "This window": "Dieses Fenster"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Drei Finger nach links oder rechts"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Drei Finger seitlich"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Drei Finger nach oben oder unten"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Haken Sie es ab, wenn Sie fertig sind"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Demo zum Kacheln. Drücken Sie T für ein Terminal, E für Dateien, Q zum Schließen, J zum Umschalten der Teilung, F für Vollbild, Shift+F zum Schweben, Pfeiltasten zum Einrasten und Maximieren."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Fenster kacheln"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Titelleisten"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Demo der Titelleisten. Drücken Sie Shift+T, um den Tab Titelleisten zu öffnen, Escape zum Schließen."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Titelleisten nur, wo sie <em>nötig</em> sind"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Titelleisten: Auto, Zeigen oder Ausblenden für jede App"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "Zum Verlassen des Vollbilds klicken Sie hier oder drücken Sie F11"
+  },
+  "Touchpad": {
+    "Touchpad": "Touchpad"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Touchpad-Gesten"
+  },
+  "Traditional": {
+    "Traditional": "Traditionell"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Einen Laptop ohne Support ausprobieren"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Probieren Sie es: Fenster <em>teilen</em> den Bildschirm"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Probieren Sie diese auf Ihrem echten Desktop. Haken Sie sie ab, während Sie gehen. Diese Tour merkt es sich."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Probieren Sie: Feuer, Mond, Herz"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "Schalten Sie <b>⌘ in Apps verwenden, wie auf dem Mac</b> ein, und ⌘C und ⌘V kopieren und fügen ein. Auf einer PC-Tastatur tauscht <b>⌘ neben die Leertaste legen</b> die Tasten."
+  },
+  "Two title bars": {
+    "Two title bars": "Zwei Titelleisten"
+  },
+  "Two-finger click": {
+    "Two-finger click": "Klick mit zwei Fingern"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Tippen Sie <b>=</b> für Rechnungen und Einheiten. {Super+R} führt einen Befehl aus, {Super+.} findet ein Emoji."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Tippen Sie <b>Voreinstellungen</b> im Launcher. Der Installer-Bildschirm <b>Ihr Stil</b> hat es einmal eingerichtet; ändern Sie es hier jederzeit."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Tippen Sie = im Launcher oder drücken Sie die Taschenrechner-Taste"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Ein Emoji tippen"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Tippen Sie in das Feld oder klicken Sie auf einen Chip."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "Darunter liegt Fedora Silverblue. Es ist <b>image-basiert</b> (auch atomar oder unveränderlich genannt): Das System ist ein versiegeltes Stück, das Apps nicht ändern können, und jedes Update ist eine ganz neue Kopie."
+  },
+  "Undo": {
+    "Undo": "Rückgängig"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Rückgängig (in Apps)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Rückgängig gemacht: %1 ist wieder wie vorher."
+  },
+  "Unplug": {
+    "Unplug": "Ladekabel abziehen"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Ungespeicherte Änderungen"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "Bis zu 10 Arbeitsflächen: Ihr Browser auf einer, Chat auf einer anderen, ein Spiel auf einer dritten. Ziehen Sie auf dem Desktop zur Seite, wie bei einem Wisch mit drei Fingern."
+  },
+  "Update ready": {
+    "Update ready": "Update bereit"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Updates und Rückgängig"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "Updates sind ganze Images"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "Updates kommen als Ganzes, und die Version davor bleibt immer erhalten."
+  },
+  "Updates come at night": {
+    "Updates come at night": "Updates kommen nachts"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "An GNOME gewöhnt?"
+  },
+  "Utilities": {
+    "Utilities": "Hilfsprogramme"
+  },
+  "Version %1": {
+    "Version %1": "Version %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "Version %1 ist nicht richtig gestartet…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "Version %1, wird heruntergeladen"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "Version %1, vorherige"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "Version %1, bereit"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "Videos spielen in %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Ein <em>Update</em> durchspielen"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Hintergrundbild"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Hintergrundbild-Auswahl"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Einstellungen für Hintergrundbilder"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Hintergrundbilder"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Möchten Sie eine andere App? Wählen Sie sie unter <b>DMS-Einstellungen → Standard-Apps</b> oder klicken Sie die Datei mit rechts an → <b>Öffnen mit</b> → <b>Immer verwenden</b>. Ihre Wahl gilt vor unserer."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Soll es schweben?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "Wir vergleichen alles mit dem, was Sie schon kennen."
+  },
+  "Weather": {
+    "Weather": "Wetter"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "Web-App · Helium, Persönlich"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "Web-App · Helium, Arbeit"
+  },
+  "Web apps": {
+    "Web apps": "Web-Apps"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "Web-Apps und Android-Apps"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Web-Apps zeigen ihren Browser und ihr Profil, etwa „Gmail · Arbeit“. Sobald Android-Apps eingerichtet sind, bekommen sie einen eigenen Chip und ein kleines Abzeichen."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Web-Apps, die Sie aus Ihrem Browser installieren, sagen, in welchem Browser und Profil sie sich öffnen, etwa „Gmail · Arbeit“."
+  },
+  "Web browser": {
+    "Web browser": "Webbrowser"
+  },
+  "Welcome": {
+    "Welcome": "Willkommen"
+  },
+  "Welcome back.": {
+    "Welcome back.": "Willkommen zurück."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Willkommen bei Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "Womit DMS gebaut ist (Sie müssen es nie anfassen)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Was Oni Blue ist"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Was möchten Sie <em>installieren?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Was teilt dieser Computer?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "Was, wenn es nicht starten kann?"
+  },
+  "What it is": {
+    "What it is": "Was es ist"
+  },
+  "What opens files": {
+    "What opens files": "Was Dateien öffnet"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "Was Ihre <em>Dateien</em> öffnet"
+  },
+  "What you know": {
+    "What you know": "Was Sie kennen"
+  },
+  "What you want": {
+    "What you want": "Was Sie möchten"
+  },
+  "What's happening": {
+    "What's happening": "Was passiert"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "Wenn etwas <em>nicht stimmt</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "Wenn etwas nicht stimmt"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Wo ist alles <em>hin?</em>"
+  },
+  "Where it is": {
+    "Where it is": "Wo es ist"
+  },
+  "Where it lives": {
+    "Where it lives": "Wo es lebt"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "Woher die meisten Apps kommen"
+  },
+  "Where things are": {
+    "Where things are": "Wo was ist"
+  },
+  "Where you come from": {
+    "Where you come from": "Woher Sie kommen"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Welche Chips erscheinen und in welcher Reihenfolge"
+  },
+  "Which keys?": {
+    "Which keys?": "Welche Tasten?"
+  },
+  "Which side": {
+    "Which side": "Welche Seite"
+  },
+  "Window transparency": {
+    "Window transparency": "Fenstertransparenz"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows als Ganzes"
+  },
+  "Windows key": {
+    "Windows key": "Windows-Taste"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Fenster starten etwas durchsichtig. Die Schaltfläche <b>Fenstertransparenz</b> in der oberen Leiste macht sie deckend; Sonne und Mond daneben wechseln zwischen hell und dunkel."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: ein kleines Licht, das „bin dran“ sagt"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "Mit einem Fenster gibt es nirgends hin. Öffnen Sie ein weiteres und ziehen Sie dann nochmal."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "Mit starship, zoxide (`cd` springt zu Ordnern, die Sie oft nutzen), eza und bat. `micro` ist der Standardeditor. bash ist weiterhin da."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "Mit Daumen und drei Fingern: alle Apps oder eine leere Arbeitsfläche"
+  },
+  "Work": {
+    "Work": "Arbeit"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "Arbeit, privat, Schule. Die meisten von uns haben mehrere Browserprofile, und Links landen in dem, das zuletzt offen war. Oni Blue fragt zuerst. Klicken Sie auf einen Link im Chat."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Schreibt einen Installer (.iso-Datei) auf einen USB-Stick."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Ja, hab ich"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Sie können jederzeit mit der Schaltfläche %1 oben oder <kbd>F11</kbd> wechseln."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "Sie brauchen die Namen nicht, um es zu nutzen. Sie helfen, wenn Sie Hilfe suchen."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Sie brauchen diese Namen nicht, um Oni Blue zu nutzen. Sie helfen, wenn Sie Hilfe suchen oder jemand sagt: „Das ist ein Hyprland-Ding“. Zeigen Sie auf ein Stück."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "Sie haben zehn Arbeitsflächen: {Super+1} bis {Super+0} oder wischen Sie mit drei Fingern."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "Sie kennen dnf und ein Terminal"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Sie brauchen diese nie: Alles geht auch mit der Maus. Klicken Sie auf {Super}, und jede Taste, die damit etwas tut, leuchtet auf. Klicken Sie auf eine leuchtende Taste."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "Sie sind <em>bereit</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "Sie sind auf <b>Version %1</b>. Version %2 bleibt zur Sicherheit im Bootmenü. Ihre Dateien haben sich nicht bewegt."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "Sie sind auf Arbeitsfläche <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Sie sind auf Arbeitsfläche <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "Sie nutzen <b>Version %1</b>. Ihre Dateien liegen in der offenen Mitte, getrennt vom System. Drücken Sie Schritt 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "Sie nutzen <b>Version 2</b>. Ihre Dateien liegen in der Mitte, getrennt vom System. Drücken Sie Schritt 1."
+  },
+  "Your call": {
+    "Your call": "Ihre Entscheidung"
+  },
+  "Your files": {
+    "Your files": "Ihre Dateien"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "Ihre Dateien und Ordner. Laufwerke und USB-Sticks erscheinen auch hier."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "Ihre Dateien liegen getrennt: Updates und Zurückgehen berühren sie nie."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "Ihre Dateien<small>Getrennt. Nie berührt.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "Ihre ersten <em>zehn Minuten</em>"
+  },
+  "Your map": {
+    "Your map": "Ihre Karte"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "Ihre eigenen Tasten bleiben"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` sagt `ID=oni-blue` und `ID_LIKE=\"fedora\"`, wie Bluefin. Installationsskripte mit Fedora-Unterstützung lesen `ID_LIKE`. Eines, das nur `ID=fedora` prüft, meldet vielleicht \"unsupported\": Nehmen Sie dann seine Fedora-Anleitung oder eine toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar und mehr), `xz` und `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, nicht das alte `.conf`-Format. DMS besitzt die Dateien in `~/.config/hypr/dms/`: Tastenkombinationen, Farben, Monitore und Fensterregeln. Ändern Sie sie in den DMS-Einstellungen, nicht von Hand, sonst überschreibt DMS sie. Legen Sie Ihre eigenen Anpassungen in `binds-user.lua` und in eigene Dateien."
+  },
+  "a web link": {
+    "a web link": "ein Weblink"
+  },
+  "blue heart": {
+    "blue heart": "blaues Herz"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, Container"
+  },
+  "comet": {
+    "comet": "Komet"
+  },
+  "current": {
+    "current": "aktuell"
+  },
+  "desktops demo": {
+    "desktops demo": "Demo der Arbeitsflächen"
+  },
+  "everyday things": {
+    "everyday things": "Alltägliches"
+  },
+  "fire": {
+    "fire": "Feuer"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · ein Demo-Terminal, das erklärt und nie ausführt"
+  },
+  "getting apps": {
+    "getting apps": "Apps bekommen"
+  },
+  "heart": {
+    "heart": "Herz"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock oder swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS oder Android auf einem Handy"
+  },
+  "launcher settings": {
+    "launcher settings": "Launcher-Einstellungen"
+  },
+  "limit": {
+    "limit": "Limit"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS als Ganzes"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako oder swaync"
+  },
+  "moon": {
+    "moon": "Mond"
+  },
+  "nothing waiting": {
+    "nothing waiting": "nichts wartet"
+  },
+  "nothing yet": {
+    "nothing yet": "noch nichts"
+  },
+  "overnight": {
+    "overnight": "über Nacht"
+  },
+  "private": {
+    "private": "privat"
+  },
+  "rocket": {
+    "rocket": "Rakete"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi oder fuzzel"
+  },
+  "slide": {
+    "slide": "Folie"
+  },
+  "sparkles": {
+    "sparkles": "Funkeln"
+  },
+  "star": {
+    "star": "Stern"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww oder hyprpaper, mit matugen-Farben"
+  },
+  "the Windows key": {
+    "the Windows key": "die Windows-Taste"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "die Windows-Taste oder ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "die ⌘-Command-Taste"
+  },
+  "thumbs up": {
+    "thumbs up": "Daumen hoch"
+  },
+  "tiling demo": {
+    "tiling demo": "Demo zum Kacheln"
+  },
+  "title bars": {
+    "title bars": "Titelleisten"
+  },
+  "title bars demo": {
+    "title bars demo": "Demo der Titelleisten"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "Updates und Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "Winken"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} hat <b>%2</b> von Arbeitsfläche %3 auf Arbeitsfläche %4 mitgenommen, und Sie sind mitgegangen."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} ist zu <b>%2</b> gewandert."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. Mit Mac-Tasten aus der App Voreinstellungen: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} ist fürs System: Apps öffnen, Fenster bewegen und Arbeitsflächen wechseln. Möchten Sie ⌘C und ⌘V? Schalten Sie in der App Voreinstellungen **⌘ in Apps verwenden, wie auf dem Mac** ein."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. Im Terminal nehmen Sie {Ctrl+Shift+C} und {Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, wie Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} listet jederzeit jede Tastenkombination auf."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} bis {Super+0} gehen zu den Arbeitsflächen 1 bis 10. {Super+Ctrl+Left} und {Super+Ctrl+Right} gehen durch die genutzten."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} öffnet die Schnelleinstellungen: WLAN, Bluetooth, Ton, Helligkeit."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} öffnet ein Profil ohne Link."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Jeder Link, den Sie anklicken, fragt, welchen Browser und welches Profil er nutzen soll. Das Zahnrad (oder S) öffnet die Einstellungen"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Drücken Sie es nochmal, um Ihre Fenster zurückzuholen"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} öffnet die DMS-Einstellungen, in denen sich fast alles hier ändern lässt."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Schnelleinstellungen: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} schaltet eine Teilung um. {Super+Left} {Super+Right} rasten ein Fenster an einer Seite ein."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">oder</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} sperrt den Bildschirm."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} zeigt Ihre Benachrichtigungen."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} wechselt zum nächsten Anzeigeprofil"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (Terminals fragen vorher)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} bis {Super+Shift+0} schieben das Fenster, in dem Sie sind, auf diese Arbeitsfläche, und Sie gehen mit."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} lässt ein Fenster schweben und setzt es zurück."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} oder {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. Mit Mac-Tasten aus der App Voreinstellungen: ⌘⇧3, ⌘⇧4 und ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T} oder <b>Titelleisten</b> im Launcher"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space} oder tippen Sie auf {Super}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Übersicht.</b> Klicken Sie auf eine Arbeitsfläche, um dorthin zu gehen."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} zeigt jedes Fenster und jede Arbeitsfläche auf einmal. {Super+Ctrl+D} öffnet eine frische, leere Arbeitsfläche."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab} und {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab} oder mit drei Fingern nach oben wischen"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} öffnet es."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} öffnet die Hintergrundbild-Auswahl. Um eigene Bilder hinzuzufügen, öffnen Sie die App **Hintergrundbilder**."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + ziehen"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + mit Rechtsklick ziehen"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

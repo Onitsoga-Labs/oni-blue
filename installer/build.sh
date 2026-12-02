@@ -72,7 +72,8 @@ systemctl --global disable dms.service oni-startup-screen.service
 for u in brew-setup.service oni-flatpak-install.service flatpak-add-fedora-repos.service \
          bootloader-update.service rpm-ostreed-automatic.timer rpm-ostree-countme.timer \
          brew-update.timer brew-upgrade.timer oni-flatpak-update.timer oni-disk-guard.timer \
-         fedora-atomic-desktop-mandb-update.service oni-android-setup.service; do
+         fedora-atomic-desktop-mandb-update.service oni-android-setup.service \
+         oni-vendor-browsers-setup.service oni-vendor-browsers.timer; do
   systemctl disable "$u" 2>/dev/null || true
   systemctl mask "$u" 2>/dev/null || true
 done
@@ -239,6 +240,8 @@ test ! -e /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.se
 test "$(systemctl is-enabled kmsconvt@tty1.service)" = masked
 command -v mksquashfs xorrisofs implantisomd5 >/dev/null   # ISO tools for image-builder
 test -s /usr/share/oni-blue/installer/shell.qml
+test -s /usr/share/oni-blue/installer/OniI18n.qml          # the link to the OS image's i18n helper
+test -s /usr/share/oni-blue/installer/translations/de.json # the wizard's words (ONI-165)
 grep -q /usr/share/oni-blue/installer/shell.qml /usr/share/oni-blue/preload.list
 systemctl -q is-enabled oni-preload.service
 grep -q retain-splash /usr/lib/systemd/system/plymouth-quit.service.d/oni-live.conf

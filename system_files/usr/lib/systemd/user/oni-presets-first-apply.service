@@ -1,0 +1,24 @@
+# A new account's first desktop login: apply the style picked in the installer's
+# "Your style" screen (Windows, Mac or GNOME keys, gestures and scrolling), once. The
+# installer writes the marker with the pick, for example
+#   keys=mac gestures=mac scroll=mac cmdcopy=off
+# (docs/MAINTAINING.md → Presets). The helper removes it before it applies anything, so
+# this never runs again. No marker (accounts made before, or "something else" picked):
+# nothing happens. Hyprland session only; never on the live USB.
+[Unit]
+# Not for the login screen: its greeter user (group gdm) runs user services too
+ConditionGroup=!gdm
+Description=Apply the style picked in the installer (first login)
+After=graphical-session.target dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+ConditionPathExists=%h/.local/state/oni-blue/presets-pending
+ConditionPathExists=!/usr/libexec/oni-blue/oni-install
+
+[Service]
+Type=oneshot
+# Waits for DMS to answer (up to 90 s), then goes through DMS like the Presets app
+ExecStart=/usr/libexec/oni-blue/presets first-login
+TimeoutStartSec=300
+
+[Install]
+WantedBy=graphical-session.target

@@ -10,9 +10,11 @@ upsc ups@localhost >/dev/null 2>&1 && exit 0
 upower -e 2>/dev/null | grep -q '/ups_' || exit 0
 
 mkdir -p "${ASKED%/*}"
+# The person's language (DMS's Language setting, then the system locale); %1 is $2
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
 choice="$(notify-send --app-name="Oni Blue" --icon=battery-good \
-  --action=setup="Set up" --action=later="Not now" --wait \
-  "Battery backup found" "Show it in the bar and shut down safely when its battery runs low?")"
+  --action=setup="$(T "Set up")" --action=later="$(T "Not now")" --wait \
+  "$(T "Battery backup found")" "$(T "Show it in the bar and shut down safely when its battery runs low?")")"
 case "$choice" in
   setup) touch "$ASKED"; exec /usr/libexec/oni-blue/launch --terminal oni-setup-ups ;;
   later) touch "$ASKED" ;;   # they can run oni-setup-ups any time

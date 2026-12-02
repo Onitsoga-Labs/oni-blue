@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# fake slurp -r: picks the box labelled $FAKE_PICK (or the first), records the boxes
+cat > "${FAKE_BOXES:-/dev/null}"
+want="${FAKE_PICK:-}"
+[[ "$want" == cancel ]] && exit 1
+if [[ -n "$want" ]]; then grep -o "$want\$" "${FAKE_BOXES}" | head -1; else head -1 "$FAKE_BOXES" | awk '{print $3}'; fi

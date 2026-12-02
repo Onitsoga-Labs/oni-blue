@@ -8,8 +8,11 @@
 # CHROME_WRAPPER, web apps start Thorium through here, whatever version is installed.
 APP="$HOME/Applications/Thorium.AppImage"
 if [ ! -x "$APP" ]; then
-    notify-send -a Thorium -i thorium-browser "Thorium isn't installed" \
-        "Install it again with: ujust install-thorium" 2>/dev/null
+    T=/usr/share/oni-blue/i18n/oni-tr D=/usr/share/oni-blue/browser-picker/translations
+    title="Thorium isn't installed" body="Install it again with: %1"
+    if [ -x "$T" ]; then title="$("$T" --dir "$D" "$title")" body="$("$T" --dir "$D" "$body" "ujust install-thorium")"
+    else body="Install it again with: ujust install-thorium"; fi
+    notify-send -a Thorium -i thorium-browser "$title" "$body" 2>/dev/null
     exit 1
 fi
 export CHROME_WRAPPER=/usr/libexec/oni-blue/thorium

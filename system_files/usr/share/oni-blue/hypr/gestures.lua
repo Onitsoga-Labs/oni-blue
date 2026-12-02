@@ -18,7 +18,8 @@
 -- Defaults match GesturesSettings.qml and a Mac trackpad: 3 fingers sideways
 -- switch desktops (Spaces), up opens the overview (Mission Control), down closes
 -- it; thumb + 3 fingers pinch in shows all apps (Launchpad), spread out shows an
--- empty desktop (as Super+D).
+-- empty desktop (as Super+D). The Presets app can set a whole style at once (Windows:
+-- three fingers sideways switch apps, down shows the desktop; four sideways: desktops).
 
 if type(hl) ~= "table" or type(hl.gesture) ~= "function" then return end
 
@@ -70,10 +71,17 @@ local ACTIONS = {
     desktops      = "workspace",
     overview      = run("dms ipc call hypr openOverview"),
     closeOverview = run("dms ipc call hypr closeOverview"),
-    launcher      = run("dms ipc call launcher open"),
+    launcher      = run("oni-launcher open"),
     desktop       = function() hl.dispatch(hl.dsp.focus({ workspace = "empty" })) end,
     fullscreen    = "fullscreen",
+    -- Like Windows: three fingers left or right switch apps, as Alt+Tab does
+    switchApps    = "switchApps",
 }
+local function cycle(nextOne)
+    return function()
+        hl.dispatch(nextOne and hl.dsp.window.cycle_next() or hl.dsp.window.cycle_next({ next = false }))
+    end
+end
 
 -- Which way a direction goes, to tell when two gestures would cover the same swipe
 local AXES = {
@@ -96,6 +104,15 @@ local function add(fingers, direction, choice)
     local action = ACTIONS[choice]
     if not action then return end                              -- "off" or unknown
     if action == "workspace" and direction ~= "horizontal" then return end
+    if action == "switchApps" then
+        if direction ~= "horizontal" then return end
+        for _, d in ipairs({ { "left", false }, { "right", true } }) do
+            if pcall(gesture, { fingers = fingers, direction = d[1], action = cycle(d[2]) }) then
+                ours[#ours + 1] = { fingers = fingers, direction = d[1] }
+            end
+        end
+        return
+    end
     if pcall(gesture, { fingers = fingers, direction = direction, action = action }) then
         ours[#ours + 1] = { fingers = fingers, direction = direction }
     end

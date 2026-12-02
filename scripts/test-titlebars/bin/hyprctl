@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# fake hyprctl for the battle test
+log="${FAKE_LOG:-/dev/null}"
+case "$1" in
+  clients) cat "${FAKE_CLIENTS:-/dev/null}" 2>/dev/null || echo '[]' ;;
+  monitors) echo '[{"activeWorkspace":{"id":1},"specialWorkspace":{"id":0}}]' ;;
+  reload) echo "reload" >> "$log"; echo ok ;;
+  eval) printf 'eval\t%s\n' "$2" >> "$log"; echo ok ;;
+  getoption) echo '{"bool":true}' ;;
+  *) echo "other $*" >> "$log" ;;
+esac

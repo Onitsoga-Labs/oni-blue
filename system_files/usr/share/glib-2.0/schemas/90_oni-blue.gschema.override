@@ -5,3 +5,16 @@
 # so DMS shows and keeps Bibata, also when you only change the size.
 [org.gnome.desktop.interface]
 cursor-theme='Bibata-Modern-Classic'
+
+# Oni Blue's fonts for GTK apps (the same as DMS's Font and Monospace).
+font-name='Atkinson Hyperlegible Next 11'
+document-font-name='Atkinson Hyperlegible Next 11'
+monospace-font-name='Atkinson Hyperlegible Mono 11'
+
+# GTK 3 apps (virt-manager, Gear Lever...) read gtk-theme, not color-scheme, so they drew
+# light in dark mode. adw-gtk3-dark is the starting theme. DMS flips it to adw-gtk3 in
+# light mode and back only once its GTK colors are applied ("Apply GTK colors" in DMS
+# Settings → App theming);
+# a new account's first login does that once (oni-gtk-first-apply.service, ONI-167).
+# A gtk-theme you pick yourself is never replaced by DMS.
+gtk-theme='adw-gtk3-dark'

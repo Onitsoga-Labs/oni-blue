@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# CLI araçlarını sistemden uzakta, bir konteynerde tutmanın başka bir yolu."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Güncellemeleri, diskleri, alanı ve servisleri kontrol eder."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Masaüstü uygulamaları: Bazaar (Flathub). CLI araçları: brew ya da bir toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Güvenle yer açar."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: komut satırı araçlarının yeri. Yeniden başlatma gerekmez."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# ID=fedora \"unsupported\" diyebilir: Fedora adımlarını ya da bir toolbox kullanın."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Oturumu kapatır."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Bu sürüme uyan bir Fedora konteyneri oluşturur."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Kurulu değil. Terminal Ghostty: Super+T onu açar."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# Temel sistemde değil: o salt okunur bir imaj."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Siz seçmedikçe hiçbir şey paylaşılmaz."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Oni Blue'nun yardımcı komutları. ujust check-health deneyin."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Fedora'yı destekleyen betikler ID_LIKE okur. Yalnızca"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Çalıştırdığınız sistem sürümünü, saklanan öncekini"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Bu bilgisayarın neyi paylaştığını ve her birini nasıl değiştireceğinizi gösterir."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# Uygulamayı bir systemd birimi olarak başlatır. Kısayollarınızda bu biçimi kullanın."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Toolbox konteynerinizin içindeki adımlar."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Hâlâ orada. Terminaller fish başlatır, bash giriş kabuğu olarak kalır."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# Varsayılan düzenleyici."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# Ana terminal. Super+T onu açar."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# Sistem dosyaları salt okunur, bu yüzden çoğu sudo alışkanlığı geçerli değil."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Bu demo birkaç komut biliyor. Görmek için help yazın."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Deneyin: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Başka bir dağıtımda kullanacağınız bir komut yazın. Fikir için help yazın."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Bu demonun bildiği komutlar için help yazın."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# cat burada bat çalıştırır."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# ve bir sonraki yeniden başlatmayı bekleyen güncellemeyi gösterir."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# ls, ll ve lt burada eza çalıştırır."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install imajın üstüne bir RPM katmanlar. Çalışır, ama"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# güncellemeleri yavaşlatır, bu yüzden son çaredir. Güncellemeler kendiliğinden gelir."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, ardından toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# orada dnf her zamanki gibi çalışır."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd sık kullandığınız klasörlere atlar."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 ve %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 artık başlık çubuğuna sahip. Hemen değişti."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 artık başlık çubuğuna sahip değil. Super+Q ile kapatın ya da Super basılıyken sürükleyin."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "%1 tuş artık bir şey yapıyor"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 artık iki başlık çubuğuna sahip: kendisininki ve bizimki. Bu yüzden Oto ona dokunmaz."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 / %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 şununla açılır:"
+  },
+  "%1 results": {
+    "%1 results": "%1 sonuç"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "%1 duvar kağıdı"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 / %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Hızlı kontrol"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, sonra döneceğim"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, rahat"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: Oto'ya döndü"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: başlık çubuğu gizli"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: başlık çubuğu gösteriliyor"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**Dosyalar**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Sistem Monitörü** (DMS'te yerleşik), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": ".exe programları doğrudan çalışmaz"
+  },
+  "0 of 0": {
+    "0 of 0": "0 / 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 tuş artık bir şey yapıyor"
+  },
+  "1 result": {
+    "1 result": "1 sonuç"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 aç · Shift+sayı gizli · R hatırla · C kopyala · S ayarlar · Esc iptal"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 pencere:</b> en yenisi bulunduğunuz pencereyi böldü. Hiçbir şey bir şeyin arkasına saklanmaz."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "<b>%1</b> çipi."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>Tüm pencereler</b> her pencereyi aynı anda ayarlar: Oto, <b>Hepsi için açık</b> ya da <b>Kapalı</b>. Tek tek ayarladığınız uygulamalar seçiminizi korur. Bunun yerine tek bir uygulamayı deneyin."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Şarj oluyor</b>, hedef %%1…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>DMS Ayarları → Pil</b>, <b>Koruma</b> kartında. Uygulamak için parolanızı bir kez sorar, sonra “Şarj sınırı uygulandı” gösterir."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Yüzen.</b> Başlık çubuğundan tutup sürükleyin. Döşemek için {Super+Shift+F} tuşuna tekrar basın."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Ücretsiz ve sizin.</b> Açılacak hesap yok, reklam yok, siz seçmedikçe hiçbir yere bir şey gönderilmez."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Yüzde 100'de dolu.</b> Bu dizüstünde sınır yok."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Tam ekran:</b> bar bile kenara çekilir. Geri dönmek için {Super+F} tuşuna tekrar basın."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>%%1 seviyesinde tutuluyor.</b> Prize takılı, şarj olmuyor. Pil dinleniyor."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Bu</b> rpm-ostree: bütün olarak güncellenen salt okunur bir imaj. Ana sistemde <code>dnf install</code> yok; uygulamalar Flathub'dan, CLI araçları Homebrew'dan ya da bir toolbox'tan gelir."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "Windows Update ve Sistem Geri Yükleme <b>gibi</b>, yerleşik ve otomatik. Bilgisayarınızı asla sizin yerinize yeniden başlatmaz."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "Bir telefon güncellemesi <b>gibi</b>: tüm sistem tek seferde değişir, eskisi de ne olur ne olmaz diye saklanır."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "macOS'un mühürlü sistem birimi <b>gibi</b>: uygulamalar onu değiştiremez. Önceki sürüm de her zaman bir yeniden başlatma uzaklıkta."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Büyütüldü.</b> Bar yerinde kalır. {Super+Down} eski haline getirir."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Şarj olmuyor.</b> %%1 sınırının üstünde, bu yüzden %%2 seviyesinde kalıyor. Yalnızca pille kullandıkça azalır."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Hatırlandı:</b> %1 soru sormadan doğrudan %2 içinde açıldı."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>Geri alma sistemi kapsar, dosyalarınızı asla.</b> Güncellemeler ve geri almalar ev klasörünüze dokunmaz. Her bilgisayarda olduğu gibi dosyalarınızın yedeğini alın."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "KWin ya da Mutter <b>ile aynı işi yapar</b>, ama i3 ya da sway gibi döşemeli, akıcı animasyonlarla. Masaüstlerinizi (çalışma alanlarınızı) da yönetir."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "Windows'un pencereleri taşıyan, yaslayan ve istifleyen kısmı <b>ile aynı işi yapar</b>. Snap Layouts'u düşünün, her seferinde sizin için yapılmış hali."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "macOS'un pencereleri taşıyan kısmı, artı Spaces ve Mission Control <b>ile aynı işi yapar</b>. Split View'u düşünün, her seferinde sizin için yapılmış hali."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Sonraya kaydedildi.</b> Barda işaretli, istediğiniz zaman dönebilirsiniz."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "Tabletteki bölünmüş ekranı <b>düşünün</b>, her uygulama açtığınızda sizin için yapılır."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>İşaretlendi.</b> Üstteki barda görünür."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>İki pencere:</b> ekran ikiye bölünür."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>Güncelleme hazır.</b> Bir sonraki yeniden başlatmada kurulur. Mevcut sürümünüz önyükleme menüsünde kalır."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>basılı"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>basılı tuttuğunuzla bir şey yapar"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Kolay"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Hafif"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>Güvenli"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Kararlı"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> kopyaladı: %1. Hiçbir şey açılmadı."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: bu site seçtiğiniz profili hatırlar."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "Gezinmek için <kbd>←</kbd><kbd>→</kbd> ya da üstteki bar"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> gezin <kbd>Enter</kbd> aç"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Alt</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Gece iner</small>Sonraki"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Ne olur ne olmaz diye saklandı</small>Önceki"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Orta</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Mühürlü, salt okunur</small>Şimdi"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Üst</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span><em>Yeni masaüstünüze</em> hoş geldiniz"
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "<em>Yıllarca</em> daha uzun dayanan bir pil"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Kendi paket yöneticisi olan bir konteyner: `toolbox create`, ardından `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Bir masaüstü kısayolu. DMS Ayarları → Kısayollar içinden değiştirin."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "Bir dağıtım: Hyprland ve DMS ile Fedora Silverblue, sizin için kurulmuş"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "Güzel bir başlangıç. Super+/ listeyi ne zaman isterseniz gösterir."
+  },
+  "A fresh start": {
+    "A fresh start": "Temiz bir başlangıç"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Hepsi bir arada tam bir kabuk: bar, başlatıcı, bildirimler ve ayarlar, Quickshell için yazılmış"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Kendini <em>anlatan</em> bir klavye"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Bilgisayarınızın gücünü uygulamalarınıza bırakan hafif bir masaüstü."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "Büyütülmüş pencere yerinde kalır. Döşemesine geri koymak için <b>+</b> düğmesine tekrar tıklayın ya da {Super+Down} tuşuna basın."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "7-Zip için modern bir görünüm: 7z, zip ve tar oluşturur ve açar; rar, gz, bz2 ve xz açar."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "Her 15 dakikada yeni bir duvar kağıdı"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "Bir parola yöneticisi. Parolalarınız bu bilgisayarda kilitli tek bir dosyada kalır."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "Diskinizi neyin doldurduğunun bir resmi."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "Bir hızlı ayarlar paneli"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "İkinci pencere ekranı ikiye böler. Üçüncüsü yarılardan birini yeniden böler."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "Kısa bir tur, her seferinde bir ekran. Buradaki her resim bir oyuncak: tıklayın, sürükleyin, tuşlara basın. Burada yaptığınız hiçbir şey bilgisayarınızı değiştirmez."
+  },
+  "A slow app": {
+    "A slow app": "Yavaş bir uygulama"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "Bir hesap, doğrudan başlatıcıda."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "sway gibi döşemeli bir Wayland birleştiricisi, animasyonlu"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Pencerelerin etrafındaki şeyleri yapmak için bir araç takımı: barlar, menüler, açılır pencereler. DMS onunla yapıldı. Masaüstünüzde yalnızca çalışır; onu hiç açmazsınız."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "İşlem Merkezi / hızlı ayarlar"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Etkinlik Monitörü"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Bir tuş ekleyin ya da çıkarın."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "<b>Duvar Kağıtları</b> uygulamasında kendinizinkini ekleyin: Koyu, Açık ya da İkisi."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Kendi duvar kağıtlarınızı ekleyin ve Koyu, Açık ya da İkisi olarak ayırın."
+  },
+  "Again": {
+    "Again": "Tekrar"
+  },
+  "All": {
+    "All": "Tümü"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "Hepsi tamam. Oni Blue'nun keyfini çıkarın."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Tüm kısayollar"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "On masaüstünün hepsinde bir şey var."
+  },
+  "All windows": {
+    "All windows": "Tüm pencereler"
+  },
+  "Already here": {
+    "Already here": "Zaten burada"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Zaten <em>bilgisayarınızda</em>"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "Bir AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "Bir uygulama sorun çıkarıyor"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Bir uygulama kısayolu: uygulamaların içinde çalışır."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "Yalnızca AppImage olarak sunulan bir uygulama"
+  },
+  "An update arrives": {
+    "An update arrives": "Bir güncelleme gelir"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "Peki <em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "Android Ayarları"
+  },
+  "Android apps": {
+    "Android apps": "Android uygulamaları"
+  },
+  "Another Linux": {
+    "Another Linux": "Başka bir Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "Her birini yanıtlayın"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Uygula"
+  },
+  "Apps": {
+    "Apps": "Uygulamalar"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Uygulamalar dosyalarınızı, kameranızı ya da mikrofonunuzu kullanmadan önce sorar."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Uygulamalar systemd birimleri olarak başlar. Kısayollarınızda uygulamaları `uwsm app -- <app>` ile başlatın. Oturumu `uwsm stop` ile kapatın."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Uygulamalar siz kullanırken güncellenir. Asla tam yeniden başlatma gerekmez, yalnızca o uygulamanın yeniden başlatılması."
+  },
+  "Archive tools": {
+    "Archive tools": "Arşiv araçları"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Arşivler şununla açılır: %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft başlatıcısı"
+  },
+  "Ask for help": {
+    "Ask for help": "Yardım isteyin"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Her seferinde önce sorar"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Kutup ışığı zirveleri"
+  },
+  "Auto": {
+    "Auto": "Oto"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Her uygulama için Oto, Göster ya da Gizle, ve istediğiniz düğmeler. Başlık çubuğu slaytına bakın."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "Oto: Oni Blue bu uygulamaya bir başlık çubuğu verir."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Oto: yalnızca uygulama kendininkini çizmiyorsa başlık çubuğu."
+  },
+  "Automatic": {
+    "Automatic": "Otomatik"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Otomatik döşeme, artı {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Otomatik. Bilgisayarınızı asla sizin yerinize yeniden başlatmaz"
+  },
+  "Back": {
+    "Back": "Geri"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Döşemelere geri döndü."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Yeniden <b>Sürüm %1</b> üzerinde, tam olarak eskisi gibi. Dosyalarınıza hiç dokunulmadı."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Destekli bir dizüstüne dön"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Geri dönüldü: masaüstü %1."
+  },
+  "Back to the start": {
+    "Back to the start": "Başa dön"
+  },
+  "Bar": {
+    "Bar": "Bar"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "Bar olsun olmasın, bunlar her zaman çalışır"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Piller en hızlı yüzde 100'de yıpranır. Bir <b>şarj sınırı</b> şarjı erken durdurur, örneğin yüzde 80'de. Sınırı sürükleyin, Uygula'ya basın ve prize takın."
+  },
+  "Battery": {
+    "Battery": "Pil"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Pil yüzde %1"
+  },
+  "Battery backup": {
+    "Battery backup": "Yedek güç kaynağı"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar uygulama mağazasıdır. Oradaki uygulamalar kendiliğinden güncellenir."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Bazaar çatı katı"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Önceki<small id=\"vbefore\">Sürüm 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "En iyi: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Engellendi. Sistem dosyaları salt okunur, bu yüzden uygulamalar onlara zarar veremez."
+  },
+  "Boot menu": {
+    "Boot menu": "Önyükleme menüsü"
+  },
+  "Browser": {
+    "Browser": "Tarayıcı"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Tarayıcı Profilleri"
+  },
+  "Browser picker": {
+    "Browser picker": "Tarayıcı seçici"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Tarayıcı profili seçici"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Tarayıcılar, sohbet, ofis, oyunlar, yaratıcı uygulamalar"
+  },
+  "Built in": {
+    "Built in": "Yerleşik"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Serin yanar. Hiç sönmez."
+  },
+  "Calculator": {
+    "Calculator": "Hesap Makinesi"
+  },
+  "Camera": {
+    "Camera": "Kamera"
+  },
+  "Cancel": {
+    "Cancel": "İptal"
+  },
+  "Cancelled.": {
+    "Cancelled.": "İptal edildi."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "İptal edildi. Hiçbir şey açılmadı."
+  },
+  "Carry a window": {
+    "Carry a window": "Bir pencereyi taşı"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "Taşıma kapalı. Aşağıdaki sayılar yalnızca geçiş yapar."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "Taşıma açık: aşağıdan bir masaüstü numarası seçin, bulunduğunuz pencere sizinle oraya gider."
+  },
+  "Carry the window": {
+    "Carry the window": "Pencereyi taşı"
+  },
+  "Categories": {
+    "Categories": "Kategoriler"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "Üstteki düğmeyle istediğiniz zaman değiştirin. Kurulumdaki <b>Tarzınız</b> ekranı da bunu sordu; <b>Presets</b> uygulaması tuşlarınızı, hareketlerinizi ve kaydırmayı daha sonra değiştirir."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Hareketleri değiştir"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Duvar kağıdını değiştir"
+  },
+  "Changed": {
+    "Changed": "Değişti"
+  },
+  "Chapters": {
+    "Chapters": "Bölümler"
+  },
+  "Charge limit": {
+    "Charge limit": "Şarj sınırı"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Şarj sınırı uygulandı"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "Bu donanımda şarj sınırı desteklenmiyor."
+  },
+  "Chat": {
+    "Chat": "Sohbet"
+  },
+  "Check": {
+    "Check": "Kontrol et"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "Çipler daraltır"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "Arama kutusunun altındaki çipler uygulamalarınızı ayırır; geri kalanlar <b>Daha fazla ▾</b> altında bekler. Üzerlerinde kaydırın ya da {Ctrl+Tab} tuşuna basın; {Ctrl+1}–{Ctrl+9} birine atlar."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Bir tarayıcı profili seçin"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Başlatılacak sürümü seçin"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Önyükleme menüsünde önceki sürümü seçin"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Dokunmatik yüzeyde kaydırma ve sıkıştırmaların ne yapacağını seçin. Başlangıçta bir Mac izleme dörtgeni gibidir."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Hangi uygulamaların başlık çubuğu alacağını seçin"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Tarayıcı profili seçme"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Duvar kağıdı seçme"
+  },
+  "Class group": {
+    "Class group": "Sınıf grubu"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "İşaretleri temizle"
+  },
+  "Click Super": {
+    "Click Super": "Super'e tıklayın"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Bırakmak için Super'e tekrar tıklayın: Super'e tek başına dokunmak başlatıcıyı açar."
+  },
+  "Click a file": {
+    "Click a file": "Bir dosyaya tıklayın"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Hangi uygulamanın açtığını görmek için bir dosyaya tıklayın."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Bırakmak için basılı bir tuşa tekrar tıklayın."
+  },
+  "Click a link": {
+    "Click a link": "Bir bağlantıya tıklayın"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Sohbetteki bir bağlantıya tıklayın."
+  },
+  "Click a window": {
+    "Click a window": "Bir pencereye tıklayın"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Önce bir pencereye tıklayın."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Masaüstündeki herhangi bir pencereye tıklayın. Masaüstünüzde Esc iptal eder."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Ona ya da herhangi bir tuşa tıklayın. Yanan tuşlar bir şey yapar."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "Tuşlara tıklayın: önce basılı tutulanlar, sonra tuşun kendisi. Super'e dokunmak iki kez Super demektir."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Başlatıcıyı açmak için logoya tıklayın ya da düğmelerdeki <b>Super</b>'e dokunun. Ya da masaüstü seçiliyken <kbd>T</kbd> tuşuna basın."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Uygulamaları açmak için logoya tıklayın"
+  },
+  "Clipboard": {
+    "Clipboard": "Pano"
+  },
+  "Clipboard history": {
+    "Clipboard history": "Pano geçmişi"
+  },
+  "Close": {
+    "Close": "Kapat"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Kapat (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Bir pencereyi kapat"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Kapatıp yeniden açın"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "{Super+Q} ile kapatın, sonra başlatıcıdan açın. Uygulamalar sistemden ayrı güncellenir, bu yüzden genellikle bu kadarı yeter."
+  },
+  "Close search": {
+    "Close search": "Aramayı kapat"
+  },
+  "Close the guide": {
+    "Close the guide": "Rehberi kapat"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Pencereyi kapat (terminaller önce sorar)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Kapandı. Diğerleri boşluğu doldurmak için büyür."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Sahil tramvayı"
+  },
+  "Color picker": {
+    "Color picker": "Renk Seçici"
+  },
+  "Colors": {
+    "Colors": "Renkler"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "Renkler duvar kağıdınızdan gelir. Wisp gibi eklentiler küçük ayrıntıları ekler."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "Renkler <em>duvar kağıdınızı</em> izler"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Bu duvar kağıdından seçilen renkler:"
+  },
+  "Come back to this": {
+    "Come back to this": "Buna sonra döneceğim"
+  },
+  "Comfortable": {
+    "Comfortable": "Rahat"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "<em>%1</em> ile rahat mısınız?"
+  },
+  "Coming from": {
+    "Coming from": "Geldiğiniz yer"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Windows'tan geliyorsunuz. Değiştirmek için tıklayın"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Mac'ten geliyorsunuz. Değiştirmek için tıklayın"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Mac'ten mi geliyorsunuz?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Başka bir Linux'tan geliyorsunuz. Değiştirmek için tıklayın"
+  },
+  "Command": {
+    "Command": "Komut"
+  },
+  "Command key": {
+    "Command key": "Command tuşu"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Komut satırı ve geliştirici araçları"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "Komut satırı araçları: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Kontrol Merkezi"
+  },
+  "Control center": {
+    "Control center": "Kontrol Merkezi"
+  },
+  "Copied": {
+    "Copied": "Kopyalandı"
+  },
+  "Copy": {
+    "Copy": "Kopyala"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Kopyala (uygulamaların içinde, Windows'taki gibi)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "Kopyala ve yapıştır aynı"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "Kopyala ve yapıştır ⌘ değil, Ctrl kullanır"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Kopyala, terminalde"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Kızıl zirveler"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) <b>kabuktur</b>: bar, başlatıcı, dock, bildirimler, hızlı ayarlar, kilit ekranı ve ayarlar. Bir parça seçin."
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS Ayarları"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS Ayarları → Pil"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS Ayarları → Eklentiler"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS, masaüstü yapmak için bir araç takımı olan Quickshell ile yapıldı. Ona hiç dokunmanız gerekmez. DMS içinde yaşadığınız evse, Quickshell onu oluşturan tuğlalardır."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS pencerelerinizin <em>etrafındaki</em> her şeydir"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS bar, başlatıcı, dock, hızlı ayarlar ve ayarlardır: pencerelerinizin etrafındaki her şey."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS barın, menülerin, düğmelerin ve birçok uygulamanın renklerini duvar kağıdınızdan alır. {Super+W} ile değiştirin, her şey ona uyar. Birini seçin."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS eklenti alır: barda yaşayan ya da ihtiyacınız olduğunda açılan küçük eklentiler. Bunlar Oni Blue ile gelir."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, en üstte"
+  },
+  "Dark": {
+    "Dark": "Koyu"
+  },
+  "Dark mode": {
+    "Dark mode": "Koyu mod"
+  },
+  "Default": {
+    "Default": "Varsayılan"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "Dizüstüne bağlı"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "Masaüstü %1, %2 pencere"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "Masaüstü %1, 1 pencere"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "Masaüstü %1, boş"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "Masaüstü <b>%1</b>, boş ve hazır."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "Masaüstü <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Masaüstü uygulamaları"
+  },
+  "Desktops": {
+    "Desktops": "Masaüstleri"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "Masaüstü 1–10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Masaüstleri demosu. Geçmek için 1–0'a, pencereyi oraya taşımak için Shift ve bir sayıya, önceki ve sonraki masaüstü için sol ve sağ oklara, yeni masaüstü için D'ye, genel görünüm için O'ya basın."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Masaüstleri: {Super+1} … {Super+0}, ya da üç parmakla yana kaydırın"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "İletişim kutuları zaten yüzer."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "İletişim kutuları ve küçük açılır pencereler <b>kendiliğinden yüzer</b>. Kapatmak için Tamam'a tıklayın."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Disk Kullanım Çözümleyici"
+  },
+  "Disks": {
+    "Disks": "Diskler"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Diskler ve depolama"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Ekran modu (sonraki profil)"
+  },
+  "Dock": {
+    "Dock": "Dock"
+  },
+  "Docs": {
+    "Docs": "Belgeler"
+  },
+  "Documents": {
+    "Documents": "Belgeler"
+  },
+  "Done": {
+    "Done": "Bitti"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "<b>Sürüm %1</b> arka planda indiriliyor. Siz çalışırken hiçbir şey değişmez."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Taraf değiştirmek için bir başlık çubuğunu başka bir pencerenin üstüne sürükleyin. Boyutlandırmak için pencereler arasındaki boşluğu sürükleyin."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Pencereyi taşımak için başlık çubuğunu sürükleyin. {Super+Shift+F} bir pencereyi yüzdürür."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Boyutlandırmak için sürükleyin"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Bir pencerenin üstüne bırakılmadı, bu yüzden geri döndü. Oraya taşımak için başka bir pencerenin üstüne bırakın."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: bar, dock, bildirimler, hızlı ayarlar, kilit ekranı ve ayarlar. Quickshell ile yapıldı. Eklentiler daha fazlasını ekler, Oni Blue'nun başlatıcısı gibi."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Her uygulama menülerini kendi penceresinde tutar"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Her yeni pencere alanın yarısını alır. Hiçbir şey saklanmaz."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "Başka yerde"
+  },
+  "Emoji": {
+    "Emoji": "Emoji"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emoji ve Simgeler (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Emoji paneli"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Boş masaüstü. {Super+T} ya da başlatıcı ile bir şey açın."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter sonucu kopyalar"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "Kilidi açmak için parolanızı girin"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Sahip olduğunuz her uygulama, boyutu ve verisiyle. Artıkları kaldırın, eski bir sürüme dönün ya da başka bir uygulama kaynağı ekleyin."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Her tarayıcı, her profil"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "Her bilgisayarın bir işletim sistemine ihtiyacı vardır: onu başlatan, uygulamalarınızı gösteren ve her şeyi çalışır tutan program. Telefonlarda iOS ya da Android vardır. Bu bilgisayarda Oni Blue var."
+  },
+  "Every feature": {
+    "Every feature": "Her özellik"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Her bağlantı <em>nereye ait olduğunu</em> sorar"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Her bağlantı hangi tarayıcı ve profilde açılacağını sorar."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Her bağlantı hangi tarayıcı ve profilde açılacağını sorar. {Super+B} seçiciyi istediğiniz zaman açar."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Her bağlantı hangi tarayıcı ve profilde açılacağını sorar. Henüz tarayıcı yok mu? Uygulama mağazası Bazaar'dan bir tane alın."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Her bağlantı hangi tarayıcı ve profilde açılacağını sorar: %1. Orada R'ye basın, o site hep seçtiğiniz profilde açılsın."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Hepsini. Yolunuzu biliyorsunuz."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Her kısayol"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Her güncelleme geri alınabilir"
+  },
+  "Everyday": {
+    "Everyday": "Gündelik"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Pencerelerinizin etrafındaki her şey"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Her şey fare, dokunmatik yüzey ya da dokunmatik ekranla çalışır. Daha hızlı gitmek istediğinizde kısayollar var: {Super+/} hepsini listeler."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Her şey fareyle çalışır. Kısayollar ekstradır, asla bir sınav değil."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "Daha önce kullandığınız her şeyin burada bir yeri var, çoğu bir tuş uzakta. Presets uygulaması tuşları bildiğiniz bilgisayardaki gibi çalıştırır."
+  },
+  "Explore": {
+    "Explore": "Keşfet"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Altta sık kullanılan uygulamalar"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: kendini <em>bozamayan</em> bir sistem"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, rpm-ostree ile imaj tabanlı. Uygulamalar için Flatpak, gerisi için toolbox ya da brew"
+  },
+  "File Explorer": {
+    "File Explorer": "Dosya Gezgini"
+  },
+  "Files": {
+    "Files": "Dosyalar"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Kısayolları filtrele"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Filtre: ekran görüntüsü, masaüstü, kilit…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "İlk on dakika"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Önce: <em>nereden geliyorsunuz?</em>"
+  },
+  "Five things": {
+    "Five things": "Beş şey"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak ve Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Bölmeyi yan yanadan üst üste çevirin"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Çevir ve yasla"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "Çevirmek için yan yana ya da üst üste iki pencere gerekir. Bir tane daha açın."
+  },
+  "Flip split": {
+    "Flip split": "Bölmeyi çevir"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "O bölmeyi {Super+J} ile çevirin"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "Bölme yönünü çevir"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Çevrildi: <b>yan yana</b>, <b>üst üste</b> oldu."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Çevrildi: <b>üst üste</b>, <b>yan yana</b> oldu."
+  },
+  "Float": {
+    "Float": "Yüzdür"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Pencereyi yüzdür (döşemek için tekrar basın)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "Klasörler şununla açılır: %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "AppImage olarak gelen uygulamalar için. Onları başlatıcıya ekler ve güncel tutar."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "Merak edenler için: bir QtQuick (QML) kabuk araç takımıdır, DMS de onun için yazılmış tam bir kabuktur."
+  },
+  "Forget everything": {
+    "Forget everything": "Her şeyi unut"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Unutuldu. Her bağlantı yeniden sorar."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Bir sürücüyü biçimlendirin, sağlığını kontrol edin"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Bir sürücüyü biçimlendirin, sağlığını kontrol edin ya da disk imajı oluşturun."
+  },
+  "From Windows": {
+    "From Windows": "Windows'tan"
+  },
+  "From a Mac": {
+    "From a Mac": "Mac'ten"
+  },
+  "From another Linux": {
+    "From another Linux": "Başka bir Linux'tan"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "Bundan sonra her kısayol onu böyle gösterir, terminal için {Super+T} gibi."
+  },
+  "From the launcher": {
+    "From the launcher": "Başlatıcıdan"
+  },
+  "Full screen": {
+    "Full screen": "Tam ekran"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Tam ekran (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Tam Ekran"
+  },
+  "Gestures": {
+    "Gestures": "Hareketler"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "**Bazaar**'dan sevdiğiniz bir uygulamayı alın"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Uygulama edinin ve yönetin"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Uygulamaları Bazaar'dan alın"
+  },
+  "Getting apps": {
+    "Getting apps": "Uygulama edinme"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Parlayan mağara"
+  },
+  "Go back one version": {
+    "Go back one version": "Bir sürüm geri dön"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Şimdi tekrar gözden geçir"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Şu masaüstüne git: %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Masaüstü 1–10'a git (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Masaüstü 2'ye git"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Sonraki masaüstüne git"
+  },
+  "Groups": {
+    "Groups": "Gruplar"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "<em>Bunlarla</em> daha önce tanıştınız mı?"
+  },
+  "Heard of it": {
+    "Heard of it": "Duydum"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge ve dahası, kendiliğinden bulunur. Her profil adı, rengi ve fotoğrafıyla bir kart alır."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "Her bölüm hakkında hissettikleriniz burada. Geri dönmek için birine tıklayın. Bu rehberi istediğiniz zaman yeniden açın: başlatıcıda <b>Oni Blue'ya hoş geldiniz</b>."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "Pazartesi için plan şu:"
+  },
+  "Hide": {
+    "Hide": "Gizle"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Bilgisayar açılırken Shift'i basılı tutun ve önceki sürümü seçin. Başlayamazsa kendiliğinden geri döner. Dosyalarınız kalır."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Pencereyi taşımak için Super'i basılı tutup sürükleyin. Üç parmakla kaydırın. Listeleri seviyorsanız, tam liste de var."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew ya da bir toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. Ya da bir toolbox konteyneri: `toolbox create`, ardından `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Ödev yayında:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Turu nasıl görmek istersiniz?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland pencerelerinizi <em>düzenler</em>"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland <b>pencere yöneticisidir</b>: her pencereyi çizer, nereye gideceğine karar verir ve canlandırır. Fark edeceğiniz büyük fark: pencereler üst üste yığılmaz."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland pencerelerinizi yerleştirir: üst üste yığılmak yerine ekranı bölüşürler."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland kendi Lua yapılandırmasını kullanır"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, en altta"
+  },
+  "I know it": {
+    "I know it": "Biliyorum"
+  },
+  "I use both": {
+    "I use both": "İkisini de kullanıyorum"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Neyin yanlış olduğundan emin değilim"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Hâlâ takıldım"
+  },
+  "If you added it": {
+    "If you added it": "Eğer siz eklediyseniz"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "<em>Beş</em> şey hatırlarsanız"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Resim Görüntüleyici"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "Resimler şununla açılır: %1."
+  },
+  "In a window": {
+    "In a window": "Bir pencerede"
+  },
+  "In the terminal": {
+    "In the terminal": "Terminalde"
+  },
+  "Internet": {
+    "Internet": "İnternet"
+  },
+  "It changes at once": {
+    "It changes at once": "Hemen değişir"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Güncellemeleri, diskleri, alanı ve servisleri kontrol eder. Güvenle yer açmak için:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Düzgün başlayamadı, bu yüzden <b>bilgisayarınız kendiliğinden Sürüm %1 üzerine geri döndü</b>. Dosyalarınıza hiç dokunulmadı."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Windows'un yaptığı işi yapar: bilgisayarınızı başlatır, uygulamalarınızı gösterir ve her şeyi çalışır tutar. Ücretsizdir, ne yaptığınızı izlemez ve herkesin inceleyebileceği açık parçalardan oluşur."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "macOS'un yaptığı işi yapar: bilgisayarınızı başlatır, uygulamalarınızı gösterir ve her şeyi çalışır tutar. Ücretsizdir, ne yaptığınızı izlemez ve herkesin inceleyebileceği açık parçalardan oluşur."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "Arka planda, gece boyunca iner. Siz çalışırken hiçbir şey değişmez."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Pencerelerin kendisini çizer ve onları taşır. Az önce onunla tanıştınız."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Pencerelerinizi çizer, açtıkça döşer ve canlandırır. Masaüstlerinizi de yönetir: ona kadar, bir tuş uzakta."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "AppImage'ları kurar ve günceller."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "Bir sonraki yeniden başlatmada kurulur."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Kendini Fedora üzerine kurulu Oni Blue olarak tanıtır"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Açtıkça bölünür"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "<b>Bu pencere</b> ile başlar, en son kullandığınız pencere. <b>Bir pencereye tıklayın</b> başka birini seçer."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Bu pencere ile başlar: %1, en son kullandığınız. Oto, Göster ya da Gizle'yi seçin."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "Artık hep orada açılacak."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Kaydettiğiniz anda çalışır. Oturumu kapatmaya gerek yok."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Dizüstünün donanım yazılımında şarj eşiği varsa çalışır. Yoksa DMS bu donanımda desteklenmediğini söyler."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Sizin için kurulmuş bir Linux sistemi: altta Fedora Silverblue, üstte Hyprland ve DMS; uygulamalar, sürücüler ve güncellemeler zaten birlikte çalışıyor."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Zaten en solda."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Zaten en sağda."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Boşta. DMS Ayarları → Kısayollar içinde ona bir görev verin."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Parçalardan oluşur: pencereler için Hyprland, etraflarında DMS, altta Fedora Silverblue."
+  },
+  "It's:": {
+    "It's:": "O:"
+  },
+  "Jump": {
+    "Jump": "Atla"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Bir bölüme atlayın ya da aradığınızı yazın."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "{Super+2} ile masaüstü 2'ye atlayın, {Super+1} ile geri dönün"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Yalnızca tur, ekranda başka bir şey yok. İlk bakış için en iyisi."
+  },
+  "Keep going.": {
+    "Keep going.": "Devam edin."
+  },
+  "Keep my progress": {
+    "Keep my progress": "İlerlememi koru"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Masaüstünüz etrafında kalsın, ilerledikçe bir şeyler deneyin."
+  },
+  "Keyboard": {
+    "Keyboard": "Klavye"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Klavye kısayolları"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Klavye. Tuşlara tıklayın ya da onu seçip gerçek tuşlara basın."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Windows gibi tuşlar, dokunmatik yüzey ve kaydırma"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Mac gibi tuşlar, dokunmatik yüzey ve kaydırma"
+  },
+  "Language": {
+    "Language": "Dil"
+  },
+  "Language: %1": {
+    "Language: %1": "Dil: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A genel görünümü, Launch B başlatıcıyı gösterir"
+  },
+  "Launcher": {
+    "Launcher": "Başlatıcı"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Başlatıcı ayarları"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Tam ekrandan çık"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Tam ekrandan çık (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Bir uygulamanın bir sistem dosyasını değiştirmesine izin ver"
+  },
+  "Let's begin": {
+    "Let's begin": "Başlayalım"
+  },
+  "Light": {
+    "Light": "Açık"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Açık ve koyu, her biri kendi duvar kağıtlarıyla"
+  },
+  "Light mode": {
+    "Light mode": "Açık mod"
+  },
+  "Light or dark": {
+    "Light or dark": "Açık ya da koyu"
+  },
+  "Like…": {
+    "Like…": "Şunun gibi…"
+  },
+  "Lock": {
+    "Lock": "Kilitle"
+  },
+  "Lock screen": {
+    "Lock screen": "Kilit ekranı"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Ekranı kilitle"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Kilitle, oturumu kapat ya da güç"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Aradığınız şeye bakın."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Bir şey mi arıyorsunuz?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "Pek çok şey zaten burada: Dosyalar, bir PDF görüntüleyici, bir parola yöneticisi ve dahası."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "<em>Dört</em> parçadan oluşur"
+  },
+  "Make a window float": {
+    "Make a window float": "Bir pencereyi yüzdür"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Bir pencereyi tam ekran yap"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "<em>Bildiğiniz</em> bilgisayar gibi çalışsın"
+  },
+  "Make it yours": {
+    "Make it yours": "Kendinize göre yapın"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "Kısayolları, dokunmatik yüzey hareketlerini ve kaydırmayı Windows, Mac ya da GNOME gibi çalıştırın. Her birini ayrı seçin."
+  },
+  "Maximize": {
+    "Maximize": "Büyüt"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Bir pencereyi büyüt"
+  },
+  "Media": {
+    "Media": "Medya"
+  },
+  "Meet %1": {
+    "Meet %1": "Tanışın: %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "DMS ile tanışın"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Hyprland ile tanışın"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Silverblue ile tanışın"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "<em>Super tuşunuzla</em> tanışın"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Mod"
+  },
+  "More": {
+    "More": "Daha fazla"
+  },
+  "More help": {
+    "More help": "Daha fazla yardım"
+  },
+  "More than apps": {
+    "More than apps": "Uygulamalardan fazlası"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "Windows tuşlarının çoğu burada da çalışır. Aradığınız şeyi arayın."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "Popüler uygulamaların çoğunun Bazaar'da Linux sürümü var. Diğer birçoğu web uygulaması olarak çalışır. Steam çoğu Windows oyununu kendiliğinden çalıştırır."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "Çoğu kısayol <b>Super</b> adlı tek bir tuşla başlar. Klavyenizde bu, boşluk çubuğunun yanındaki <b>⌘ Command</b> tuşudur."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "Çoğu kısayol <b>Super</b> adlı tek bir tuşla başlar. Klavyenizde bu, PC'de <b>Windows tuşu</b>, Mac'te <b>⌘ Command</b> tuşudur."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "Çoğu kısayol <b>Super</b> adlı tek bir tuşla başlar. Klavyenizde bu, <b>Windows logolu</b> tuştur."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "Çoğu kısayol <b>Super</b> adlı tek bir tuşla başlar. Klavyenizde hangisi?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Fare tekerleği"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Fare, dokunmatik yüzey ve <em>her</em> kısayol"
+  },
+  "Move": {
+    "Move": "Taşı"
+  },
+  "Move a window": {
+    "Move a window": "Bir pencereyi taşı"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Aramayı sola taşı"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Aramayı sağa taşı"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Pencereyi şu masaüstüne taşı: %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Pencereyi masaüstü 1–10'a taşı (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Sola taşı"
+  },
+  "Move to the right": {
+    "Move to the right": "Sağa taşı"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Pencereyi sol monitöre taşı"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Pencereyi sağ monitöre taşı"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Taşındı: şunun <b>alt</b> tarafını aldı: %1. Başka bir taraf seçmek için başka bir kenarın yakınına bırakın."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Taşındı: şunun <b>sol</b> tarafını aldı: %1. Başka bir taraf seçmek için başka bir kenarın yakınına bırakın."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Taşındı: şunun <b>sağ</b> tarafını aldı: %1. Başka bir taraf seçmek için başka bir kenarın yakınına bırakın."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Taşındı: şunun <b>üst</b> tarafını aldı: %1. Başka bir taraf seçmek için başka bir kenarın yakınına bırakın."
+  },
+  "Mum": {
+    "Mum": "Annem"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "Müzik şununla çalar: %1."
+  },
+  "Natural": {
+    "Natural": "Doğal"
+  },
+  "New desktop": {
+    "New desktop": "Yeni masaüstü"
+  },
+  "New tab": {
+    "New tab": "Yeni sekme"
+  },
+  "New to all of it": {
+    "New to all of it": "Hepsi bana yeni"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Hepsi size yeni. Değiştirmek için tıklayın"
+  },
+  "New to me": {
+    "New to me": "Bana yeni"
+  },
+  "New window": {
+    "New window": "Yeni pencere"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Yeni pencereler en üste gelir. İstediğinizi bulmak için kazırsınız."
+  },
+  "Next": {
+    "Next": "Sonraki"
+  },
+  "Next chip": {
+    "Next chip": "Sonraki çip"
+  },
+  "Next desktop": {
+    "Next desktop": "Sonraki masaüstü"
+  },
+  "Next one now": {
+    "Next one now": "Şimdi sıradaki"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Sonraki ya da önceki masaüstü"
+  },
+  "Next to the weather": {
+    "Next to the weather": "Hava durumunun yanında"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Sonraki duvar kağıdı (rastgele)"
+  },
+  "Next window": {
+    "Next window": "Sonraki pencere"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Sonraki<small id=\"vnext\">henüz yok</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Güzel iş. Gerisi kullandıkça gelir."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "Sistemde `sudo dnf install` yok"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "O yönde kullanılan başka masaüstü yok."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Uygulamayı yeniden açmaya gerek yok. <b>Geri al</b> onu eski haline getirir."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Yanlış cevap yok ve bunları asla ayarlamanız gerekmez. <b>Biliyorum</b> deyin, o bölüm işaretlenip atlanır. Üstteki bar sizi yine oraya götürür."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Henüz yanıtlanmadı"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Henüz kontrol edilmedi"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Hatırlanmıyor."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Henüz kaydedilmedi. Kaydet'e basana kadar hiçbir şey değişmez."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Bu değil: tekrar deneyin ya da <b>Göster</b>."
+  },
+  "Not yet": {
+    "Not yet": "Henüz değil"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Henüz değil, geri döneceğim"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Notlar ve düz metin dosyaları"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Notlar ve düz metin dosyaları."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Hiçbir şey bulunamadı. Başka bir kelime deneyin."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Hiçbir şey bulunamadı. Başka kelimeler deneyin: “wifi”, “kur”, “ekran görüntüsü”."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "Varsayılan olarak burada bir şey yok"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Siz seçmedikçe hiçbir şey paylaşılmaz. Neyi seçtiğinizi ve her birini nasıl değiştireceğinizi görmek için çalıştırın:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Eşleşen yok."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Eşleşen yok. “ayarlar”, “dosyalar” ya da “ekran görüntüsü” deneyin. Ya da tüm kısayollar için masaüstünüzde {Super+/} tuşuna basın."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "Bu karışımda henüz bir şey yok"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Kapatılacak bir şey yok. Önce bir şey açın."
+  },
+  "Notification Center": {
+    "Notification Center": "Bildirim Merkezi"
+  },
+  "Notifications": {
+    "Notifications": "Bildirimler"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Şimdi<small id=\"vnow\">Sürüm 2</small>"
+  },
+  "Off": {
+    "Off": "Kapalı"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Kapalı: çubuk gerçek seviyeyi gösterir."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Seçebileceğiniz ofis, fotoğraf, video, tasarım ve 3D uygulamaları: WordCraft, PhotoCraft, FilmCraft, CADCraft ve dahası. Eklemek ya da kaldırmak için: `ujust artcraft on` ya da `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "<b>Oto</b> modunda Oni Blue yalnızca kendininkini çizmeyen pencerelere ince bir çubuk ekler. Yanlış tahmin ettiğinde o uygulamayı kendiniz ayarlayın:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "Oni Blue'da"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "Oni Blue'da: pencereler ekranı paylaşır"
+  },
+  "On Windows": {
+    "On Windows": "Windows'ta"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "Windows'ta: pencereler üst üste yığılır"
+  },
+  "On a Mac": {
+    "On a Mac": "Mac'te"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "Mac klavyesinde ⌘ sizin Super tuşunuzdur. Aradığınız şeyi arayın."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "Mac'te: pencereler üst üste yığılır"
+  },
+  "On a phone": {
+    "On a phone": "Telefonda"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "Dokunmatik yüzeyde üç parmakla yana kaydırın. Fareyle {Super}'i basılı tutup tekerleği çevirin."
+  },
+  "On battery.": {
+    "On battery.": "Pilde."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "Pilde. Azalıyor: prize takın."
+  },
+  "On for all": {
+    "On for all": "Hepsi için açık"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Tek başına bir tuş yalnızca yazar. Önce Super, Ctrl ya da Alt'ı basılı tutun."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "Çoğu bilgisayarda: pencereler üst üste yığılır"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "Çoğu masaüstü ortamında: pencereler üst üste yığılır"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "Masaüstünüzde hemen çalışır. {Super+/} kısayollarınızı şu anki halleriyle gösterir."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "Masaüstünüzde <kbd>S</kbd> (ya da dişli) seçicinin ayarlarını açar: bağlantıların ne zaman soracağı, varsayılan profil, web uygulamaları ve dahası."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "Masaüstünüzde Enter sonucu kopyalar."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "Masaüstünüzde Enter şunu açar: <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "Açık: sınırda tutulan pil yüzde 100 görünür."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "Her şeyi <em>bulmak</em> için tek kutu"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "Tek tek DMS Ayarları → Eklentiler → Hareketler içinde, ya da bütün bir tarz **Presets** uygulamasında"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "Hepsi için tek bir ayarlar uygulaması"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Tek pencere ekranı doldurur."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Tek pencere ekranı doldurur. İkincisini açın, sonra birini başlık çubuğundan sürükleyin."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (Sürüm 2, önceki)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (Sürüm 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue bunlarla gelir, çevrimdışı bile hazır. <span class=\"src fh\">Flathub</span> işaretli olanlar çevrimiçi olunca kendiliğinden güncellenir. Birini kaldırırsanız kaldırılmış kalır."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue işletim sistemidir: Windows'un yaptığı gibi bilgisayarınızı çalıştırır."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue işletim sistemidir: telefonda iOS ya da Android'in yaptığı gibi bilgisayarınızı çalıştırır."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue işletim sistemidir: macOS'un yaptığı gibi bilgisayarınızı çalıştırır."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue işletim sistemidir: önceki dağıtımınızın yaptığı gibi bilgisayarınızı çalıştırır."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Bilgisayarınızı <em>çalıştıran</em> Oni Blue'dur"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Oni Blue'nun kendi"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Oni Blue'nun kendi kısayolları: Windows'takiler, artı birkaç ekstra. Super+/ hepsini gösterir."
+  },
+  "Open %1": {
+    "Open %1": "Aç: %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "Başlatıcıdan **Presets** uygulamasını açın ve bildiğiniz tarzı seçin: Windows, Mac ya da GNOME"
+  },
+  "Open Files": {
+    "Open Files": "Dosyalar'ı aç"
+  },
+  "Open Settings": {
+    "Open Settings": "Ayarlar'ı aç"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Başlık Çubukları'nı aç"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Bir iletişim kutusu aç"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Yeni, boş bir masaüstü aç"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Bağlantısız bir profil aç"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Bir terminal aç"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "{Super+T} ile bir terminal açın ve çalıştırın:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "{Super+T} ile bir terminal açın, bölünmeyi görmek için sonra bir ikincisini"
+  },
+  "Open an app": {
+    "Open an app": "Bir uygulama aç"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Bir sorun kaydı açın ve ne gördüğünüzü yazın. Neleri denediğinizi de ekleyin."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Uygulamaları başlatıcıdan (alttaki logo) açın, pencereleri başlık çubuklarından sürükleyin, düğmeleri kullanın. Tuşlar isteğe bağlıdır."
+  },
+  "Open it": {
+    "Open it": "Açın"
+  },
+  "Open link": {
+    "Open link": "Bağlantıyı aç"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Masaüstleri ve pencerelerin genel görünümünü aç ya da kapat"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Hızlı ayarları aç"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Hızlı ayarları {Super+A} ile açın"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Pano geçmişini aç"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Başlatıcıyı aç"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "Başlatıcıyı aç (dokun ve bırak)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Başlat menüsü gibi başlatıcıyı aç"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Güç menüsünü aç"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Görev yöneticisini aç"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1, <b>%2</b> içinde gizli pencerede açıldı."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1, <b>%2</b> içinde açıldı."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "<b>%1</b> içinde yeni bir gizli pencere açıldı."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "<b>%1</b> içinde yeni bir pencere açıldı."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Başlatıcıdan açıldı."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "{Super+Shift+T} ile açıldı."
+  },
+  "Opening %1": {
+    "Opening %1": "Açılıyor: %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Arşivleri açar ve oluşturur: zip, 7z, tar; rar da açar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Fotoğrafları ve resimleri açar."
+  },
+  "Optional": {
+    "Optional": "İsteğe bağlı"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "İsteğe bağlı, Waydroid ile. Kurulum sorar: şimdi değil, Google'sız Android (Aurora Store ve F-Droid) ya da Google Play. Daha sonra **Android uygulamaları** uygulamasında değiştirin: Android'i kurar, kontrol eder ve onarır. Kurmak için bir .apk dosyası açın."
+  },
+  "Other open windows": {
+    "Other open windows": "Diğer açık pencereler"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "Tam ekrandan çıkıldı."
+  },
+  "Overview": {
+    "Overview": "Genel Görünüm"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Masaüstleri ve pencerelerin genel görünümü"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Pencereler ve masaüstlerinin genel görünümü"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "PDF Görüntüleyici"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF'ler şununla açılır: %1. DMS Ayarları → Varsayılan uygulamalar → PDF okuyucu içinden başkasını seçin."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "DMS'in parçaları"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Yapıştır (uygulamaların içinde, Windows'taki gibi)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Yapıştır, terminalde"
+  },
+  "Path": {
+    "Path": "Yol"
+  },
+  "Perfect": {
+    "Perfect": "Mükemmel"
+  },
+  "Personal": {
+    "Personal": "Kişisel"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Kişiselleştir → Arka plan"
+  },
+  "Pick %1": {
+    "Pick %1": "Seç: %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Oto, Göster ya da Gizle'yi seçin"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "DMS Ayarları → Varsayılan uygulamalar içinde bir tarayıcı seçin; bağlantılar yine sorar, o tarayıcı en başta olur. Ayarları (dişli ya da <kbd>S</kbd>) bağlantıları doğrudan oraya gönderebilir ya da <b>Asla sorma</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Ekrandan bir renk seç"
+  },
+  "Pick a part": {
+    "Pick a part": "Bir parça seçin"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Bir parça seçin"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Yukarıdan bir tarz seçin."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Bir duvar kağıdı seçin"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "{Super+W} ile bir duvar kağıdı seçin"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "PowerToys gibi, {Super+Shift+C} ile ekrandaki herhangi bir rengi seçin."
+  },
+  "Pick one": {
+    "Pick one": "Birini seçin"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "“%1” bölümünden devam et"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Kaldığım yerden devam et"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Ne olduğunu seçin"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Ne olduğunu seçin. Her birinin bir sonraki adımı var."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "Seçildi: %1. Şimdi onun için Oto, Göster ya da Gizle'yi seçin."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Resimler/Ekran Görüntüleri"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Sıkıştırın ya da açın"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Başparmağınız ve üç parmağınızla sıkıştırın"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Görev çubuğuna sabitlenmiş uygulamalar"
+  },
+  "Places your windows": {
+    "Places your windows": "Pencerelerinizi yerleştirir"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Video ve müzik oynatır"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Video ve müzik oynatır. Neredeyse her biçimi açar."
+  },
+  "Plug in": {
+    "Plug in": "Prize tak"
+  },
+  "Plug it in": {
+    "Plug it in": "Prize takın"
+  },
+  "Plugins": {
+    "Plugins": "Eklentiler"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "Eklentiler <em>küçük</em> ayrıntıları ekler"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "Eklentiler<br><small>Başlatıcı, Presets, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Bir katmanı gösterin"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Bir parçayı gösterin"
+  },
+  "Power menu": {
+    "Power menu": "Güç menüsü"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Presets"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "<kbd>R</kbd>'ye basın, o site hep o profilde açılsın. <kbd>Shift</kbd> ile bir sayı gizli pencere açar. <kbd>C</kbd> bağlantıyı kopyalar."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Masaüstü seçiliyken <kbd>Shift</kbd>+<kbd>T</kbd> tuşlarına basın ya da düğmeleri kullanın. Masaüstünüzde bu {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Çıkmak için Super+Q'ya tekrar basın"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Uygulama açan bir kısayola basın; parlayan bir kapsül neyin açıldığını söyler, pencere görününce de kaybolur. Yavaş bir uygulama hiçbir zaman ıskalanmış bir tuş gibi hissettirmez."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "{Super} tuşuna basıp bırakın ya da dock'un sol ucundaki Oni Blue logosuna tıklayın"
+  },
+  "Press it": {
+    "Press it": "Basın"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "{Super+.} tuşuna basın, adıyla arayın; Enter onu yazar ve kopyalar."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "{Super+/} tuşuna basın ve kısayollara göz atın"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Tam liste için istediğiniz zaman {Super+/} tuşuna basın. Mevcut ayarlarınızı okur, bu yüzden değiştirdiğiniz kısayolları da gösterir. Herhangi birini <b>DMS Ayarları → Kısayollar</b> içinde değiştirin."
+  },
+  "Previous": {
+    "Previous": "Önceki"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Önceki masaüstü"
+  },
+  "Previous window": {
+    "Previous window": "Önceki pencere"
+  },
+  "Private": {
+    "Private": "Gizli"
+  },
+  "Procession": {
+    "Procession": "Alay"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "İkinci ekrana yansıtma"
+  },
+  "Protection": {
+    "Protection": "Koruma"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Aşağı çekilen hızlı ayarlar"
+  },
+  "Put it back together": {
+    "Put it back together": "Yeniden birleştir"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "Soru %1 / %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Hızlı Ayarlar / İşlem Merkezi"
+  },
+  "Quick settings": {
+    "Quick settings": "Hızlı ayarlar"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, ortada"
+  },
+  "Quit?": {
+    "Quit?": "Çıkılsın mı?"
+  },
+  "Quiz me": {
+    "Quiz me": "Beni sına"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Her zaman salt okunur. Kendi dosyalarınız, özgürce değiştirebileceğiniz ev klasörünüzde durur."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "PDF okur: arama, yakınlaştırma, yazdırma ve form doldurma."
+  },
+  "Ready": {
+    "Ready": "Hazır"
+  },
+  "Remember this site": {
+    "Remember this site": "Bu siteyi hatırla"
+  },
+  "Report a problem": {
+    "Report a problem": "Bir sorun bildir"
+  },
+  "Resize": {
+    "Resize": "Boyutlandır"
+  },
+  "Resize a window": {
+    "Resize a window": "Bir pencereyi boyutlandır"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Boyutlandırıldı. Masaüstünüzde pencereler arasındaki herhangi bir kenarı aynı şekilde sürükleyin."
+  },
+  "Restart": {
+    "Restart": "Yeniden başlat"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Yeniden başlatın ve önyükleme menüsünde eski girdiyi seçin (görmek için bilgisayar açılırken Shift'i basılı tutun)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Yeniden başlatın ve önyükleme menüsünde önceki sürümü seçin (görmek için bilgisayar açılırken Shift'i basılı tutun). Dosyalarınıza asla dokunulmaz."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Yeniden başlatın ve Shift'i basılı tutun: önyükleme menüsü iki sürümü de listeler. Öncekini seçin."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Sürüm %1 ile yeniden başlatılıyor…"
+  },
+  "Restarting…": {
+    "Restarting…": "Yeniden başlatılıyor…"
+  },
+  "Restore": {
+    "Restore": "Geri yükle"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "Döşemesine geri yüklendi."
+  },
+  "Results": {
+    "Results": "Sonuçlar"
+  },
+  "Right-click": {
+    "Right-click": "Sağ tık"
+  },
+  "Right:": {
+    "Right:": "Sağ:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "Geri alma yalnızca sistemi kapsar. Dosyalarınız için bir yedekleme uygulaması kullanın"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Bir komut çalıştır (başlatıcı)"
+  },
+  "Run a health check": {
+    "Run a health check": "Bir sağlık kontrolü çalıştır"
+  },
+  "Run dialog": {
+    "Run dialog": "Çalıştır iletişim kutusu"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Sakura çay teknesi"
+  },
+  "Save": {
+    "Save": "Kaydet"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Kaydet (uygulamaların içinde)"
+  },
+  "Save changes?": {
+    "Save changes?": "Değişiklikler kaydedilsin mi?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Kaydedildi. Artık çalışıyor."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "Bir kısayola bastığınızda neyin açıldığını söyler. Oni Blue'nun kendi eklentisi."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Pil seviyesini şarj sınırına göre ölçekle"
+  },
+  "School": {
+    "School": "Okul"
+  },
+  "Score": {
+    "Score": "Puan"
+  },
+  "Screenshot": {
+    "Screenshot": "Ekran görüntüsü"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Ekran görüntüsü (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Bir pencerenin ekran görüntüsü"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Bir alanın ekran görüntüsü"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Tüm ekranın ekran görüntüsü"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Ekran görüntüsü kaydedildi"
+  },
+  "Screenshots": {
+    "Screenshots": "Ekran görüntüleri"
+  },
+  "Scrolling": {
+    "Scrolling": "Kaydırma"
+  },
+  "Search": {
+    "Search": "Ara"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Ara (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Uygulama, dosya ve ayar ara"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Emojiyi adıyla ara"
+  },
+  "Search the guide": {
+    "Search the guide": "Rehberde ara"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Rehberde ara (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Rehberde ara: kısayollar, uygulamalar, güncellemeler, duvar kağıtları…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Ara: ayarlar, ekran görüntüsü, mağaza…"
+  },
+  "Search…": {
+    "Search…": "Ara…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Her uygulamanın neyi kullanabileceğini görün ve değiştirin: dosyalarınız, kamera, mikrofon, internet."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Her gizlilik seçimini gör"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Tüm pencereleri ve masaüstlerini aynı anda gör"
+  },
+  "See everything": {
+    "See everything": "Her şeyi gör"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "{Super+Tab} ile her şeyi aynı anda görün"
+  },
+  "See how it works": {
+    "See how it works": "Nasıl çalıştığını görün"
+  },
+  "See more": {
+    "See more": "Daha fazlası"
+  },
+  "See title bars": {
+    "See title bars": "Başlık çubuklarını gör"
+  },
+  "See-through": {
+    "See-through": "Saydam"
+  },
+  "Select and copy": {
+    "Select and copy": "Seç ve kopyala"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Android uygulamalarını kurun: Aurora Store, Google Play ya da ikisi. Kontrol edin ve onarın."
+  },
+  "Set up with %1": {
+    "Set up with %1": "Kurulum: %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Android'i kur, kontrol et ve onar"
+  },
+  "Settings": {
+    "Settings": "Ayarlar"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Ayarlar: <b>DMS Ayarları → Eklentiler → Wisp</b>. Yalnızca uygulamalar ya da her kısayol; üst, orta ya da alt; boyut, tuşlar ve ne kadar bekleneceği."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "Kısayollar isteğe bağlıdır"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "Kendi ayarladığınız kısayollar korunur. <b>Oni Blue varsayılanlarına dön</b> yalnızca Presets'in değiştirdiklerini geri alır."
+  },
+  "Show": {
+    "Show": "Göster"
+  },
+  "Show desktop": {
+    "Show desktop": "Masaüstünü göster"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Tüm klavye kısayollarını göster"
+  },
+  "Show me": {
+    "Show me": "Göster"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Bir pencerenin başlık çubuğunu göster ya da gizle, düğmelerini seç"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Bir pencerenin başlık çubuğunu göster ya da gizle, düğmelerini seç. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Masaüstünü göster"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Masaüstünü göster (tekrar: geri)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Masaüstünü göster (geri dönmek için tekrar basın)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Bildirimlerinizi göster"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Barda yedek güç kaynağını (UPS) gösterir. Biri kurulana kadar gizlidir."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Bu kadar küçük bir ekran için altı pencere yeter de artar. {Super+Q} ile birini kapatın."
+  },
+  "Skip": {
+    "Skip": "Geç"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Şuna geç: %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Şunun kalanını atlar: %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "DMS için küçük eklentiler. Oni Blue birkaçını getirir: başlatıcısı, Presets, Başlık Çubukları, Wisp ve renk seçici gibi. Onları DMS Ayarları → Eklentiler içinde açıp kapatın."
+  },
+  "Snap": {
+    "Snap": "Yasla"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Bir pencereyi sola yasla"
+  },
+  "Snap left": {
+    "Snap left": "Sola yasla"
+  },
+  "Snap right": {
+    "Snap right": "Sağa yasla"
+  },
+  "Snap window left": {
+    "Snap window left": "Pencereyi sola yasla"
+  },
+  "Snap window right": {
+    "Snap window right": "Pencereyi sağa yasla"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Sola yaslandı: komşusuyla yer değiştirdi."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Sağa yaslandı: komşusuyla yer değiştirdi."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Yaslama döşenmiş pencerelerde çalışır. Önce birine tıklayın."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Ekran Alıntısı Aracı"
+  },
+  "Solid": {
+    "Solid": "Opak"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Opak ya da saydam"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Bardaki bir düğmeyle opak pencereler ya da DMS pencere opaklığınızda saydam pencereler."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Bir güncellemeden sonra bir şey bozuldu"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Bir sorun mu var? Geri dönün"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Özel tuşlar"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Burada hızlandırıldı: her 5 saniyede yeni biri."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Kuyruklu yıldızları döndür"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Tabletteki bölünmüş ekran, sizin için yapılmış hali"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight ve Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "En baştan başla"
+  },
+  "Start here": {
+    "Start here": "Buradan başlayın"
+  },
+  "Start menu": {
+    "Start menu": "Başlat menüsü"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Başlat menüsü, görev çubuğu, Dosya Gezgini"
+  },
+  "Start over": {
+    "Start over": "Baştan başla"
+  },
+  "Start the tour over": {
+    "Start the tour over": "Turu baştan başlat"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "Tur baştan başlatılsın mı?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Oni Blue'yu kullanmaya başlayın"
+  },
+  "Start with Super": {
+    "Start with Super": "Super ile başlayın"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Siz bakarken açık kalır. Başka birini seçin ya da şununla kapatın: %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Yine engellendi. Güncellemeler de onlara zarar veremez: her güncelleme eksiksiz yeni bir kopyadır."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Hâlâ <b>Sürüm %1</b> üzerinde. Hiçbir şey değişmedi."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Takıldınız mı? {Super+T} bir terminal açar: `ujust check-health` her şeyi kontrol eder."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Hesaplar ve birim dönüştürme"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Hesaplar, artı bilimsel mod ve birim dönüştürme."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + sürükle"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + sağ tuşla sürükle"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + kaydırma tekerleği"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Dokunun"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Kaydırın"
+  },
+  "Swiped.": {
+    "Swiped.": "Kaydırıldı."
+  },
+  "Switch apps": {
+    "Switch apps": "Uygulama değiştir"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Koyu ve açık arasında geçiş yap"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Buzlu ve opak arasında geçiş yap"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Masaüstü değiştir"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Dokunmatik yüzeyde masaüstü değiştir"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Başka bir duvar kağıdına geç"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Sonraki pencereye geç"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "Bardaki bir düğmeyle DMS'i açık ve koyu mod arasında değiştirir."
+  },
+  "System": {
+    "System": "Sistem"
+  },
+  "System Restore": {
+    "System Restore": "Sistem Geri Yükleme"
+  },
+  "System Settings": {
+    "System Settings": "Sistem Ayarları"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Sistem tepsisi (saat, Wi-Fi, ses)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Bir alanın ekran görüntüsünü al"
+  },
+  "Take it apart": {
+    "Take it apart": "Parçalarına ayır"
+  },
+  "Take your time.": {
+    "Take your time.": "Acele etmeyin."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Fotoğraf ve video çeker"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Web kameranızla fotoğraf ve video çeker."
+  },
+  "Tap it": {
+    "Tap it": "Dokunun"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "Başlatıcı için tek başına dokunun. Kısayol için başka bir tuşla birlikte basılı tutun."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "{Super} tuşuna dokunun ve başlatıcıdan bir uygulama açın"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "{Super} tuşuna dokunun ve yazın. Başlatıcı uygulamaları, dosyaları, ayarları ve dahasını bulur"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "Başlatıcı için {Super} tuşuna dokunun ya da dock'taki logoya tıklayın. Ayarlar için {Super+I}."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "{Super} tuşuna dokunun ya da {Super+Space} tuşlarına basın. Uygulama, web uygulaması, dosya ve ayar bulmak için yazın. Hesap yapmak için = yazın. {Super+R} komut çalıştırır, {Super+.} emoji bulur."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "{Super} tuşuna dokunun, {Super+Space} tuşlarına basın ya da dock'taki logoya tıklayın. Uygulama, web uygulaması, dosya ve ayar bulmak için yazın."
+  },
+  "Task Manager": {
+    "Task Manager": "Görev Yöneticisi"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Görev Görünümü / sanal masaüstleri"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Görev yöneticisi (sistem monitörü)"
+  },
+  "Taskbar": {
+    "Taskbar": "Görev çubuğu"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Görev çubuğu ve sistem tepsisi"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "On masaüstü, <em>bir tuş</em> uzakta"
+  },
+  "Terminal": {
+    "Terminal": "Terminal"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Terminal (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "Terminaller önce sorar, böylece yanlışlıkla iş kaybetmezsiniz. Çıkmak için {Super+Q} tuşuna tekrar basın."
+  },
+  "Text Editor": {
+    "Text Editor": "Metin Düzenleyici"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "Metin dosyaları şununla açılır: %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "O, varsayılan olarak hiçbir şey yapmaz."
+  },
+  "That one: %1.": {
+    "That one: %1.": "O: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "O pencere zaten şu masaüstünde: %1."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "Bu bir dokunuş. Tek başına başlatıcıyı açar. Kısayol için basılı tutup başka bir tuşa basın: {Super+T} bir terminal açar."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "**Presets** uygulamasında GNOME tuşları var: genel görünüm için Super'e dokunun, uygulamalar için Super+A, bildirimler için Super+V. Herhangi birini DMS Ayarları → Kısayollar içinde değiştirin."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "**Presets** uygulaması: Mac'i seçin. ⌘C ve ⌘V'yi uygulamalarda çalıştırabilir ve ⌘'yi boşluk çubuğunun yanına koyabilir"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "**Presets** uygulaması: Windows'u seçin. Win+S arama, Win+; emoji ve üç parmakla uygulama değiştirme de gelir"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "<b>Presets</b> uygulaması kısayolları, dokunmatik yüzey hareketlerini ve kaydırmayı ellerinizin beklediği gibi ayarlar: Windows, Mac ya da GNOME gibi. Her birini ayrı seçin. <b>Kaydet</b>'e basana kadar hiçbir şey değişmez."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "Hesap Makinesi tuşu başlatıcının hesap makinesini açar"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Copilot tuşu başlatıcıyı açar"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "Ekran tuşu ekran modunu değiştirir"
+  },
+  "The Dock": {
+    "The Dock": "Dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "Gezgin ya da Bilgisayarım tuşu Dosyalar'ı açar"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "Alttaki Linux sistemi: sürücüler ve temel programlar. Tek parça halinde güncellenir ve önceki sürümü saklar."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "Dock'taki Oni Blue logosu tüm uygulamalarınızı açar. Ya da Super tuşunuz {Super}'e dokunun."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "Arama tuşu başlatıcıyı açar"
+  },
+  "The Settings app": {
+    "The Settings app": "Ayarlar uygulaması"
+  },
+  "The Super key": {
+    "The Super key": "Super tuşu"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "Klavyenizdeki Super tuşu"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "Araçlar tuşu Ayarlar'ı açar"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "Uygulama mağazası. Uygulamalar Flathub'dan gelir ve her gün kendiliğinden güncellenir."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "Uygulama mağazası. Bir uygulama arayın, kurun; kendiliğinden güncellenir."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "Üstteki bar: solda masaüstleri, ortada saat, sağda Wi-Fi, ses ve gerisi."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "Ekranın üstündeki bar"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "Pencerelerinizin etrafındaki bar, başlatıcı ve ayarlar"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Temel, salt okunur bir imajdır. Uygulamaları Flathub'dan alın. CLI araçlarını Homebrew'a (`brew`) ya da bir toolbox veya distrobox konteynerine koyun. `rpm-ostree install` ile RPM katmanlamak çalışır, ama güncellemeleri yavaşlatır ve son çaredir."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "Kurulumda seçtiğiniz tarayıcılar. **Helium** Oni Blue'nun seçimi: gizliliğe önem veren bir Chromium tarayıcısı, Chrome eklentileri de çalışır"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "Sığmayan çipler <b>Daha fazla</b> altında bekler."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "Ekranın altındaki dock. Sol ucundaki Oni Blue logosu başlatıcıyı açar. {Alt+Tab} ya da {Super+Tab} ile uygulama değiştirin"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "Alttaki dock. Sol ucundaki Oni Blue logosu da başlatıcıyı açar."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "Kaputun altındaki motor"
+  },
+  "The essentials": {
+    "The essentials": "Temeller"
+  },
+  "The foundation": {
+    "The foundation": "Temel"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "Dişli ayarlarını açar: hangi çiplerin göründüğü ve sıraları. Web araması siz oradan açana kadar kapalı kalır. Masaüstünüzün dilini konuşur."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "Dişli başlatıcının ayarlarını açar: hangi çiplerin göründüğü ve sıraları. <b>başlatıcı ayarları</b> yazmak da oraya götürür."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "Telefondaki ana ekran, durum çubuğu ve aşağı çekilen ayarlar"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "Klavye ışığı tuşları onu daha parlak ya da daha loş yapar"
+  },
+  "The launcher": {
+    "The launcher": "Başlatıcı"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "Başlatıcının kendi ayarları, adıyla bulunur."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "Başlatıcı. Gerçeği için masaüstünüzde {Super} tuşuna dokunun. Bir uygulama seçin."
+  },
+  "The list of all apps": {
+    "The list of all apps": "Tüm uygulamaların listesi"
+  },
+  "The menu bar": {
+    "The menu bar": "Menü çubuğu"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "Menü çubuğundaki uygulama menüleri"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "Menü çubuğu, Dock, Spotlight ve Denetim Merkezi bir arada"
+  },
+  "The mouse works too": {
+    "The mouse works too": "Fare de çalışır"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "Sistemin yeni kopyası devralır. Önceki diskte kalır."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "Açacağınız bir sonraki site hep seçtiğiniz profile gidecek. Bir bağlantıya tıklayın."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Windows'un pencereleri taşıyan ve yaslayan kısmı"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Windows'un hiç görmediğiniz kısmı, yerleşik Sistem Geri Yükleme ile"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "macOS'un pencereleri taşıyan kısmı, artı Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "macOS'un hiç görmediğiniz kısmı, uygulamalar değiştiremesin diye mühürlü"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "Pencerelerinizi düzenleyen kısım"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "Klasik bir dağıtımdan farklı çalışan kısımlar. Birkaç komut deneyin."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "Seçici hangi profili sorar. Bir karta tıklayın ya da <kbd>1</kbd>–<kbd>3</kbd> tuşlarına basın. <kbd>C</kbd> bunun yerine bağlantıyı kopyalar."
+  },
+  "The pieces": {
+    "The pieces": "Parçalar"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "Sana bahsettiğim tarif:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "Aynısı ayrıntılı: en büyük dosya ve klasörleri bulun."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "Aynı sekme düğmeleri sola ya da sağa taşır ve <b>Tüm pencereler</b> ayarını tek seferde yapar."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Aynısı: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "Oturum uwsm altında çalışır"
+  },
+  "The shell is fish": {
+    "The shell is fish": "Kabuk fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "Asıl kullandığınız kabuk: bar, dock, bildirimler, hızlı ayarlar ve ayarlar uygulaması. Her şeyi DMS Ayarları içinde değiştirin."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "Telefondaki durum çubuğu"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "Pencerenin üstünde adını ve kapatma düğmesini taşıyan şerit. Değişiklikler hemen işler."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "Alttaki sistem, tek parça halinde güncellenir"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "Sistem kendini arka planda günceller ve bir sonraki yeniden başlatmada geçiş yapar."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "Sistem kendini gece günceller ve yeniden başlattığınızda geçiş yapar."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "Görev çubuğu, Başlat menüsü, İşlem Merkezi ve kilit ekranı bir arada"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "Terminal Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "Terminal, yazılan komutlar için."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "Logodaki üç kuyruklu yıldız hikayeyi anlatır: <b>şimdi</b> çalıştırdığınız sürüm, bekleyen <b>sonraki</b> ve <b>önceki</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "Üst bar: ortada saat, sağda Wi-Fi ve ses"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "Önceki sürüm her zaman saklanır. Önyükleme menüsünde onu seçin (bilgisayar açılırken Shift'i basılı tutun)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "Tekerlek çipten çipe geçer."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "Bütün işletim sistemi: aşağıdaki her şey, birlikte çalışacak şekilde kurulmuş."
+  },
+  "The whole thing": {
+    "The whole thing": "Bütünü"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Bu kısayollar değişir. Diğerleri olduğu gibi kalır."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "Her gece derlenir ve arka planda gelir. Yeniden başlatınca uygulanır, son sürüm de önyükleme menüsünde kalır. `rpm-ostree status` neyi çalıştırdığınızı gösterir."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "Yanıyorlar. Birine tıklayın."
+  },
+  "Think of…": {
+    "Think of…": "Şunu düşünün…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Bu uygulamanın her zaman başlık çubuğu olur."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Bu uygulamanın hiçbir zaman başlık çubuğu olmaz."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Bu, nereden geldiğinizi, yanıtlarınızı, bardaki işaretleri ve ilk on dakika listenizi temizler."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "Bu masaüstünde taşınacak pencere yok. Penceresi olan birini seçin."
+  },
+  "This guide as text": {
+    "This guide as text": "Bu rehber metin olarak"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Bu rehber. İstediğiniz zaman başlatıcıdan yeniden açın."
+  },
+  "This window": {
+    "This window": "Bu pencere"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Üç parmak sola ya da sağa"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Üç parmak yana"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Üç parmak yukarı ya da aşağı"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Bitince işaretleyin"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Döşeme demosu. Terminal için T'ye, Dosyalar için E'ye, kapatmak için Q'ya, bölmeyi çevirmek için J'ye, tam ekran için F'ye, yüzdürmek için Shift+F'ye, yaslamak ve büyütmek için ok tuşlarına basın."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Döşenen pencereler"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Başlık Çubukları"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Başlık çubukları demosu. Başlık Çubukları sekmesini açmak için Shift+T'ye, kapatmak için Escape'e basın."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Başlık çubukları yalnızca <em>gereken</em> yerde"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Başlık çubukları: her uygulama için Oto, Göster ya da Gizle"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "Tam ekrandan çıkmak için buraya tıklayın ya da F11'e basın"
+  },
+  "Touchpad": {
+    "Touchpad": "Dokunmatik yüzey"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Dokunmatik yüzey hareketleri"
+  },
+  "Traditional": {
+    "Traditional": "Geleneksel"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Desteksiz bir dizüstü deneyin"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Deneyin: pencereler ekranı <em>böler</em>"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Bunları gerçek masaüstünüzde deneyin. İlerledikçe işaretleyin. Bu rehber hatırlar."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Deneyin: ateş, ay, kalp"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "<b>Uygulamalarda ⌘ kullan, Mac gibi</b> seçeneğini açın; ⌘C ve ⌘V kopyalar ve yapıştırır. PC klavyesinde <b>⌘'yi boşluk çubuğunun yanına koy</b> tuşların yerini değiştirir."
+  },
+  "Two title bars": {
+    "Two title bars": "İki başlık çubuğu"
+  },
+  "Two-finger click": {
+    "Two-finger click": "İki parmakla tıklama"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Hesaplar ve birim dönüştürme için <b>=</b> yazın. {Super+R} komut çalıştırır, {Super+.} emoji bulur."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Başlatıcıya <b>presets</b> yazın. Kurulumdaki <b>Tarzınız</b> ekranı bunu bir kez ayarladı; burada istediğiniz zaman değiştirin."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Başlatıcıya = yazın ya da Hesap Makinesi tuşuna basın"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Emoji yazın"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Kutuya yazın ya da bir çipe tıklayın."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "Hepsinin altında Fedora Silverblue var. <b>İmaj tabanlıdır</b> (atomik ya da değişmez de denir): sistem, uygulamaların değiştiremediği mühürlü tek bir parçadır ve her güncelleme bütünüyle yeni bir kopyadır."
+  },
+  "Undo": {
+    "Undo": "Geri al"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Geri al (uygulamaların içinde)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Geri alındı: %1 eski haline döndü."
+  },
+  "Unplug": {
+    "Unplug": "Prizden çek"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Kaydedilmemiş değişiklikler"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "10 masaüstüne kadar (çalışma alanı): birinde tarayıcınız, diğerinde sohbet, üçüncüsünde bir oyun. Masaüstünde yana sürükleyin, üç parmakla kaydırma gibi."
+  },
+  "Update ready": {
+    "Update ready": "Güncelleme hazır"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Güncellemeler ve geri alma"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "Güncellemeler bütün imajlardır"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "Güncellemeler bütün olarak gelir ve önceki sürüm her zaman saklanır."
+  },
+  "Updates come at night": {
+    "Updates come at night": "Güncellemeler gece gelir"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "GNOME'a mı alışkınsınız?"
+  },
+  "Utilities": {
+    "Utilities": "Yardımcı programlar"
+  },
+  "Version %1": {
+    "Version %1": "Sürüm %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "Sürüm %1 düzgün başlamadı…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "Sürüm %1, iniyor"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "Sürüm %1, önceki"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "Sürüm %1, hazır"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "Videolar şununla oynar: %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Bir <em>güncellemeyi</em> adım adım izleyin"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Duvar Kağıdı"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Duvar kağıdı seçici"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Duvar kağıdı ayarları"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Duvar Kağıtları"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Başka bir uygulama mı istiyorsunuz? <b>DMS Ayarları → Varsayılan uygulamalar</b> içinden seçin ya da dosyaya sağ tıklayın → <b>Birlikte aç</b> → <b>Her zaman kullan</b>. Sizin seçiminiz bizimkinden önce gelir."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Yüzsün mü?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "Her şeyi zaten bildiklerinizle karşılaştıracağız."
+  },
+  "Weather": {
+    "Weather": "Hava Durumu"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "Web uygulaması · Helium, Kişisel"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "Web uygulaması · Helium, İş"
+  },
+  "Web apps": {
+    "Web apps": "Web uygulamaları"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "Web uygulamaları ve Android uygulamaları"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Web uygulamaları tarayıcılarını ve profillerini gösterir, “Gmail · İş” gibi. Android uygulamaları kurulunca kendi çiplerini ve küçük bir rozet alırlar."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Tarayıcınızdan kurduğunuz web uygulamaları hangi tarayıcı ve profilde açıldıklarını söyler, “Gmail · İş” gibi."
+  },
+  "Web browser": {
+    "Web browser": "Web tarayıcısı"
+  },
+  "Welcome": {
+    "Welcome": "Hoş geldiniz"
+  },
+  "Welcome back.": {
+    "Welcome back.": "Tekrar hoş geldiniz."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Oni Blue'ya hoş geldiniz"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "DMS'in yapıldığı şey (ona hiç dokunmanız gerekmez)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Oni Blue nedir"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Ne <em>kurmak</em> istiyorsunuz?"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Bu bilgisayar neyi paylaşıyor?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "Ya başlayamazsa?"
+  },
+  "What it is": {
+    "What it is": "Nedir"
+  },
+  "What opens files": {
+    "What opens files": "Dosyaları ne açar"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "<em>Dosyalarınızı</em> ne açar"
+  },
+  "What you know": {
+    "What you know": "Bildiğiniz"
+  },
+  "What you want": {
+    "What you want": "İstediğiniz"
+  },
+  "What's happening": {
+    "What's happening": "Ne oluyor"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "Bir şey <em>ters</em> gittiğinde"
+  },
+  "When something's wrong": {
+    "When something's wrong": "Bir şey ters gittiğinde"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Her şey <em>nereye gitti?</em>"
+  },
+  "Where it is": {
+    "Where it is": "Nerede"
+  },
+  "Where it lives": {
+    "Where it lives": "Nerede yaşar"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "Çoğu uygulamanın geldiği yer"
+  },
+  "Where things are": {
+    "Where things are": "Neyin nerede olduğu"
+  },
+  "Where you come from": {
+    "Where you come from": "Nereden geldiğiniz"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Hangi çiplerin göründüğü ve sıraları"
+  },
+  "Which keys?": {
+    "Which keys?": "Hangi tuşlar?"
+  },
+  "Which side": {
+    "Which side": "Hangi taraf"
+  },
+  "Window transparency": {
+    "Window transparency": "Pencere saydamlığı"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Bütün olarak Windows"
+  },
+  "Windows key": {
+    "Windows key": "Windows tuşu"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Pencereler biraz saydam başlar. Üst bardaki <b>Pencere saydamlığı</b> düğmesi onları opak yapar; yanındaki güneş ve ay açık ile koyu arasında geçiş yapar."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: “geliyor” diyen küçük bir ışık"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "Tek pencereyle gidecek başka yer yok. Bir tane daha açın, sonra tekrar sürükleyin."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "starship, zoxide (`cd` sık kullandığınız klasörlere atlar), eza ve bat ile. `micro` varsayılan düzenleyicidir. bash hâlâ orada."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "Başparmağınız ve üç parmağınızla: tüm uygulamalar ya da boş bir masaüstü"
+  },
+  "Work": {
+    "Work": "İş"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "İş, kişisel, okul. Çoğumuzun birkaç tarayıcı profili var ve bağlantılar en son hangisi açıksa oraya düşer. Oni Blue önce sorar. Sohbetteki bir bağlantıya tıklayın."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Bir USB belleğe kurulum dosyası (.iso dosyası) yazar."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Evet, anladım"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Üstteki %1 düğmesiyle ya da <kbd>F11</kbd> ile istediğiniz zaman geçiş yapabilirsiniz."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "Kullanmak için adlara ihtiyacınız yok. Yardım ararken işe yararlar."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Oni Blue'yu kullanmak için bu adlara ihtiyacınız yok. Yardım ararken ya da biri “bu bir Hyprland meselesi” dediğinde işe yararlar. Bir parçayı gösterin."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "On masaüstünüz var: {Super+1}–{Super+0}, ya da üç parmakla kaydırın."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "dnf'i ve terminali biliyorsunuz"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Bunlara hiç ihtiyacınız yok: her şey fareyle de çalışır. {Super}'e tıklayın, onunla bir şey yapan her tuş yanar. Yanan bir tuşa tıklayın."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "<em>Hazırsınız</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "<b>Sürüm %1</b> üzerindesiniz. Sürüm %2 ne olur ne olmaz diye önyükleme menüsünde kalır. Dosyalarınız yerinden oynamadı."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "Şu masaüstündesiniz: <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Şu masaüstündesiniz: <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "<b>Sürüm %1</b> çalıştırıyorsunuz. Dosyalarınız sistemden ayrı, açık ortada durur. 1. adıma basın."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "<b>Sürüm 2</b> çalıştırıyorsunuz. Dosyalarınız sistemden ayrı, ortada durur. 1. adıma basın."
+  },
+  "Your call": {
+    "Your call": "Karar sizin"
+  },
+  "Your files": {
+    "Your files": "Dosyalarınız"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "Dosyalarınız ve klasörleriniz. Sürücüler ve USB bellekler de burada görünür."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "Dosyalarınız ayrı durur: güncellemeler ve geri dönme onlara asla dokunmaz."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "Dosyalarınız<small>Ayrı. Asla dokunulmaz.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "İlk <em>on dakikanız</em>"
+  },
+  "Your map": {
+    "Your map": "Haritanız"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "Kendi tuşlarınız kalır"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release`, Bluefin gibi `ID=oni-blue` ve `ID_LIKE=\"fedora\"` der. Fedora'yı destekleyen kurulum betikleri `ID_LIKE` okur. Yalnızca `ID=fedora` kontrol eden bir betik \"unsupported\" diyebilir; o zaman Fedora talimatlarını ya da bir toolbox kullanın."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar ve dahası), `xz` ve `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, eski `.conf` biçimi değil. `~/.config/hypr/dms/` içindeki dosyalar DMS'indir: kısayollar, renkler, monitörler ve pencere kuralları. Onları elle değil DMS Ayarları içinde düzenleyin, yoksa DMS üzerine yazar. Kendi ince ayarlarınızı `binds-user.lua` ve kendi dosyalarınıza koyun."
+  },
+  "a web link": {
+    "a web link": "bir web bağlantısı"
+  },
+  "blue heart": {
+    "blue heart": "mavi kalp"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, konteynerler"
+  },
+  "comet": {
+    "comet": "kuyruklu yıldız"
+  },
+  "current": {
+    "current": "mevcut"
+  },
+  "desktops demo": {
+    "desktops demo": "masaüstleri demosu"
+  },
+  "everyday things": {
+    "everyday things": "gündelik işler"
+  },
+  "fire": {
+    "fire": "ateş"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · açıklayan, asla çalıştırmayan bir demo terminal"
+  },
+  "getting apps": {
+    "getting apps": "uygulama edinme"
+  },
+  "heart": {
+    "heart": "kalp"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock ya da swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "Telefonda iOS ya da Android"
+  },
+  "launcher settings": {
+    "launcher settings": "başlatıcı ayarları"
+  },
+  "limit": {
+    "limit": "sınır"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "Bütün olarak macOS"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako ya da swaync"
+  },
+  "moon": {
+    "moon": "ay"
+  },
+  "nothing waiting": {
+    "nothing waiting": "bekleyen yok"
+  },
+  "nothing yet": {
+    "nothing yet": "henüz yok"
+  },
+  "overnight": {
+    "overnight": "gece boyunca"
+  },
+  "private": {
+    "private": "gizli"
+  },
+  "rocket": {
+    "rocket": "roket"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi ya da fuzzel"
+  },
+  "slide": {
+    "slide": "slayt"
+  },
+  "sparkles": {
+    "sparkles": "ışıltılar"
+  },
+  "star": {
+    "star": "yıldız"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww ya da hyprpaper, matugen renkleriyle"
+  },
+  "the Windows key": {
+    "the Windows key": "Windows tuşu"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "Windows tuşu ya da ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "⌘ Command tuşu"
+  },
+  "thumbs up": {
+    "thumbs up": "başparmak yukarı"
+  },
+  "tiling demo": {
+    "tiling demo": "döşeme demosu"
+  },
+  "title bars": {
+    "title bars": "başlık çubukları"
+  },
+  "title bars demo": {
+    "title bars demo": "başlık çubukları demosu"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "güncellemeler ve Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "el sallama"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1}, <b>%2</b> penceresini taşıdı (masaüstü %3 → masaüstü %4), siz de onunla gittiniz."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} şuraya taşıdı: <b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. Presets uygulamasındaki Mac tuşlarıyla: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} sistem içindir: uygulama açmak, pencere taşımak ve masaüstü değiştirmek. ⌘C ve ⌘V mi istiyorsunuz? Presets uygulamasında **Uygulamalarda ⌘ kullan, Mac gibi** seçeneğini açın."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. Terminalde {Ctrl+Shift+C} ve {Ctrl+Shift+V} kullanın."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, Win+. gibi"
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} her kısayolu istediğiniz zaman listeler."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1}–{Super+0} masaüstü 1–10'a gider. {Super+Ctrl+Left} ve {Super+Ctrl+Right} kullanımdakiler arasında gezinir."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} hızlı ayarları açar: Wi-Fi, Bluetooth, ses, parlaklık."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} bağlantısız bir profil açar."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Tıkladığınız her bağlantı hangi tarayıcı ve profilin kullanılacağını sorar. Dişli (ya da S) ayarlarını açar"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Pencerelerinizi geri getirmek için tekrar basın"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I}, buradaki neredeyse her şeyin değiştirilebildiği DMS Ayarları'nı açar."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Hızlı ayarlar: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} bir bölmeyi çevirir. {Super+Left} {Super+Right} bir pencereyi bir tarafa yaslar."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">ya da</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} ekranı kilitler."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} bildirimlerinizi gösterir."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} sonraki ekran profiline geçer"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (terminaller önce sorar)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1}–{Super+Shift+0} bulunduğunuz pencereyi o masaüstüne taşır, siz de onunla gidersiniz."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} bir pencereyi yüzdürür ve geri koyar."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} ya da {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. Presets uygulamasındaki Mac tuşlarıyla: ⌘⇧3, ⌘⇧4 ve ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T} ya da başlatıcıda <b>başlık çubukları</b>"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space} ya da {Super} tuşuna dokunun"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Genel Görünüm.</b> Oraya gitmek için bir masaüstüne tıklayın."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} tüm pencereleri ve masaüstlerini aynı anda gösterir. {Super+Ctrl+D} yeni, boş bir masaüstü açar."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab} ve {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab} ya da üç parmakla yukarı kaydırın"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} onu açar."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} duvar kağıdı seçiciyi açar. Kendi resimlerinizi eklemek için **Duvar Kağıtları** uygulamasını açın."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + sürükle"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + sağ tuşla sürükle"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

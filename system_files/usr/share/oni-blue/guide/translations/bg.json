@@ -1,0 +1,3521 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# Още един начин CLI инструментите да стоят в контейнер, отделно от системата."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Проверява обновления, дискове, място и услуги."
+  },
+  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
+    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Приложения: Bazaar (Flathub). CLI инструменти: brew или toolbox,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Освобождава място безопасно."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: мястото за инструменти от командния ред. Не е нужен рестарт."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# Скрипт, който проверява ID=fedora, може да каже \"unsupported\": ползвайте стъпките за Fedora или toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Излизане от сесията."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Създава Fedora контейнер, който съвпада с тази версия."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Не е инсталиран. Терминалът е Ghostty: Super+T го отваря."
+  },
+  "# Not on the base system: it's a read-only image.": {
+    "# Not on the base system: it's a read-only image.": "# Не е в базовата система: тя е образ само за четене."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Нищо не се споделя, освен ако не сте го избрали."
+  },
+  "# Oni Blue's helper commands. Try ujust check-health.": {
+    "# Oni Blue's helper commands. Try ujust check-health.": "# Помощните команди на Oni Blue. Опитайте ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Скриптовете с поддръжка на Fedora четат ID_LIKE. Скрипт, който проверява само"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Показва версията на системата, която ползвате, предишната, запазена"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Показва какво споделя този компютър и как да промените всяко нещо."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# Стартира приложението като systemd unit. Ползвайте тази форма в комбинациите си."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Стъпки във вашия toolbox контейнер."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Още е тук. Терминалите стартират fish, а bash остава обвивката за вход."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# Редакторът по подразбиране."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# Основният терминал. Super+T го отваря."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# Системните файлове са само за четене, затова повечето навици със sudo не важат."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Тази демонстрация знае няколко команди. Въведете help, за да ги видите."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Опитайте: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Въведете команда, която бихте ползвали в друга дистрибуция. Въведете help за идеи."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Въведете help за командите, които тази демонстрация знае."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# cat тук стартира bat."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# в менюто за зареждане, и обновление, което чака следващия рестарт."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# ls, ll и lt тук стартират eza."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install наслагва RPM върху образа. Работи, но"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# забавя обновленията, затова е крайна мярка. Обновленията идват сами."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, после toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# where dnf works as usual.": {
+    "# where dnf works as usual.": "# където dnf работи както обикновено."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd скача до папки, които ползвате често."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 и %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 вече има заглавна лента. Промяната важи веднага."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 вече няма заглавна лента. Затворете го със Super+Q или го влачете със задържан Super."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "Клавиши, които вече правят нещо: %1"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 вече има две заглавни ленти: своята и нашата. Затова „Автоматично“ не го пипа."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 от %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 се отваря в"
+  },
+  "%1 results": {
+    "%1 results": "%1 резултата"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "Тапет: %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 от %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Бърза проверка"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, ще се върна към това"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, уверено"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: обратно на „Автоматично“"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: заглавната лента е скрита"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: заглавната лента е показана"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**Файлове**, {Super+E}"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Наблюдение на системата** (вградено в DMS), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": "Програмите .exe не се стартират директно"
+  },
+  "0 of 0": {
+    "0 of 0": "0 от 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 клавиш вече прави нещо"
+  },
+  "1 result": {
+    "1 result": "1 резултат"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 отваряне · Shift+цифра поверително · R запомняне · C копиране · S настройки · Esc отказ"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>Прозорци: %1.</b> Най-новият раздели прозореца, в който бяхте. Нищо не се крие зад нищо."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "Етикет <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>Всички прозорци</b> настройва всички прозорци наведнъж: „Автоматично“, <b>Вкл. за всички</b> или <b>Изкл.</b>. Приложенията, настроени поотделно, запазват избора ви. Опитайте по-добре с едно приложение."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Зарежда се</b> до %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>DMS Настройки → Батерия</b>, в картата <b>Защита</b>. За да се приложи, пита веднъж за паролата ви, после показва „Лимитът на зареждане е приложен“."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Плаващ.</b> Влачете го за заглавната лента. Натиснете {Super+Shift+F} отново, за да го върнете в плочка."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Безплатно и ваше.</b> Без профил, без реклами, нищо не се изпраща никъде, освен ако не го изберете."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Пълен при 100%.</b> На този лаптоп няма лимит."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Цял екран:</b> дори лентата се отдръпва. Натиснете {Super+F} отново, за да се върнете."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Задържа се на %1%.</b> Включено, не се зарежда. Батерията почива."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Това е</b> rpm-ostree: образ само за четене, който се обновява изцяло. Без <code>dnf install</code> на хоста; приложенията идват от Flathub, CLI инструментите от Homebrew или toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Като</b> Windows Update и възстановяването на системата, вградени и автоматични. Никога не рестартира компютъра вместо вас."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>Като</b> обновление на телефон: цялата система се сменя наведнъж, а старата се пази за всеки случай."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>Като</b> запечатания системен том на macOS: приложенията не могат да го променят. А предишната версия винаги е на един рестарт разстояние."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Максимизиран.</b> Лентата остава. {Super+Down} го възстановява."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Не се зарежда.</b> Над лимита от %1% е, затова остава на %2%. Спада само когато работите на батерия."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Запомнено:</b> %1 се отвори направо в %2, без въпрос."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>Връщането назад засяга системата, никога файловете ви.</b> Обновленията и връщанията не пипат домашната ви папка. Правете резервни копия на файловете си, както на всеки компютър."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>Същата работа като</b> KWin или Mutter, но с плочки, като i3 или sway, и с плавни анимации. Той управлява и работните ви плотове."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>Същата работа като</b> частта от Windows, която мести, прилепва и подрежда прозорци. Като Snap Layouts, само че всеки път автоматично."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>Същата работа като</b> частта от macOS, която мести прозорци, плюс Spaces и Mission Control. Като Split View, само че всеки път автоматично."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Запазено за по-късно.</b> Отбелязано е в лентата, за да се върнете по всяко време."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>Представете си</b> разделен екран на таблет, който се прави сам всеки път, щом отворите приложение."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>Отметнато.</b> Вижда се в лентата горе."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>Два прозореца:</b> екранът се разделя на две."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>Обновлението е готово.</b> Ще се инсталира при следващия рестарт. Текущата ви версия остава в менюто за зареждане."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>задържан"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>прави нещо със задържания клавиш"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Лесно"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Леко"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>Сигурно"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Стабилно"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> копира %1. Нищо не се отвори."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: този сайт ще запомни профила, който изберете."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> или лентата горе за придвижване"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> избор <kbd>Enter</kbd> отваряне"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Долу</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Изтегля се нощем</small>Следваща"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Пази се за всеки случай</small>Предишна"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Среда</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Запечатана, само за четене</small>Сега"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Горе</small>DMS"
+  },
+  "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">Oni Blue. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">Oni Blue. </span>Добре дошли на вашия <em>нов работен плот</em>"
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "Батерия, която издържа <em>години</em> повече"
+  },
+  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
+    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Контейнер със собствен мениджър на пакети: `toolbox create`, после `toolbox enter`."
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Клавишна комбинация на работния плот. Променете я в DMS Настройки → Клавишни комбинации."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "Дистрибуция: Fedora Silverblue с Hyprland и DMS, настроена за вас"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "Добро начало. Super+/ показва списъка, когато ви потрябва."
+  },
+  "A fresh start": {
+    "A fresh start": "Ново начало"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Цяла обвивка: лента, стартер, известия и настройки, написани за Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Клавиатура, която се <em>обяснява</em> сама"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Лек работен плот, който оставя мощта на компютъра за вашите приложения."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "Максимизираният прозорец остава на мястото си. Натиснете неговото <b>+</b> отново или {Super+Down}, за да го върнете в плочката му."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "Модерен вид за 7-Zip: създава и отваря 7z, zip и tar, и отваря rar, gz, bz2 и xz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "Нов тапет на всеки 15 минути"
+  },
+  "A password manager. Your passwords stay in one locked file on this computer.": {
+    "A password manager. Your passwords stay in one locked file on this computer.": "Мениджър на пароли. Паролите ви стоят в един заключен файл на този компютър."
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "Картина на това какво пълни диска ви."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "Панел с бързи настройки"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "Вторият прозорец разделя екрана на две. Третият отново разделя едната половина."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "Кратка обиколка, един екран наведнъж. Всяка картинка тук е играчка: щракайте, влачете, натискайте клавиши. Нищо, което правите тук, не променя компютъра ви."
+  },
+  "A slow app": {
+    "A slow app": "Бавно приложение"
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "Сметка направо в стартера."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "Wayland композитор с плочки, като sway, с анимации"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Набор от инструменти за нещата около прозорците: ленти, менюта, изскачащи прозорци. DMS е изграден с него. На работния ви плот той просто работи; никога не го отваряте."
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Център за действия / бързи настройки"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Монитор на активността"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Добавяне или махане на клавиш."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "Добавете свои в приложението <b>Тапети</b>: Тъмни, Светли или И двете."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Добавете свои тапети и ги подредете в Тъмни, Светли или И двете."
+  },
+  "Again": {
+    "Again": "Отново"
+  },
+  "All": {
+    "All": "Всички"
+  },
+  "All done. Enjoy Oni Blue.": {
+    "All done. Enjoy Oni Blue.": "Готово. Приятна работа с Oni Blue."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Всички комбинации"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "И на десетте работни плота има нещо."
+  },
+  "All windows": {
+    "All windows": "Всички прозорци"
+  },
+  "Already here": {
+    "Already here": "Вече е тук"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Вече на вашия <em>компютър</em>"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "Приложение се държи странно"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Комбинация на приложение: работи вътре в приложенията."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "Приложение, което се предлага само като AppImage"
+  },
+  "An update arrives": {
+    "An update arrives": "Идва обновление"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "А <em>Quickshell</em>?"
+  },
+  "Android Settings": {
+    "Android Settings": "Настройки на Android"
+  },
+  "Android apps": {
+    "Android apps": "Приложения за Android"
+  },
+  "Another Linux": {
+    "Another Linux": "Друг Linux"
+  },
+  "Answer each one": {
+    "Answer each one": "Отговорете на всеки"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Прилагане"
+  },
+  "Apps": {
+    "Apps": "Приложения"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Приложенията питат, преди да ползват файловете, камерата или микрофона ви."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Приложенията стартират като systemd units. Стартирайте приложения в комбинациите си с `uwsm app -- <app>`. Излизане от сесията с `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Приложенията се обновяват, докато ги ползвате. Никога не им трябва пълен рестарт, само рестарт на самото приложение."
+  },
+  "Archive tools": {
+    "Archive tools": "Архиватори"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Архивите се отварят в %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "ArtCraft launcher"
+  },
+  "Ask for help": {
+    "Ask for help": "Поискайте помощ"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Пита първо, всеки път"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Полярни върхове"
+  },
+  "Auto": {
+    "Auto": "Автоматично"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "„Автоматично“, „Показване“ или „Скриване“ за всяко приложение и бутоните, които искате. Вижте слайда за заглавните ленти."
+  },
+  "Auto: Oni Blue gives this app a title bar.": {
+    "Auto: Oni Blue gives this app a title bar.": "Автоматично: Oni Blue дава заглавна лента на това приложение."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Автоматично: заглавна лента само ако приложението няма своя."
+  },
+  "Automatic": {
+    "Automatic": "Автоматично"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Автоматично подреждане в плочки, плюс {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Автоматично. Никога не рестартира компютъра вместо вас"
+  },
+  "Back": {
+    "Back": "Назад"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Отново в плочките."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Отново на <b>версия %1</b>, точно както беше. Файловете ви не са пипани."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Обратно към лаптоп с поддръжка"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Отново на работен плот %1."
+  },
+  "Back to the start": {
+    "Back to the start": "Към началото"
+  },
+  "Bar": {
+    "Bar": "Лента"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "С лента или без, тези винаги работят"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Батериите се износват най-бързо при 100%. <b>Лимитът на зареждане</b> спира зареждането по-рано, например при 80%. Плъзнете лимита, натиснете „Прилагане“ и включете захранването."
+  },
+  "Battery": {
+    "Battery": "Батерия"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Батерия: %1 процента"
+  },
+  "Battery backup": {
+    "Battery backup": "Резервно захранване"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar е магазинът за приложения. Приложенията от него се обновяват сами."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Таванът на Bazaar"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Предишна<small id=\"vbefore\">Версия 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "Най-добър: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Блокирано. Системните файлове са само за четене, затова приложенията не могат да ги повредят."
+  },
+  "Boot menu": {
+    "Boot menu": "Меню за зареждане"
+  },
+  "Browser": {
+    "Browser": "Браузър"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Browser Profiles"
+  },
+  "Browser picker": {
+    "Browser picker": "Избор на браузър"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Избор на профил на браузъра"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Браузъри, чат, офис, игри, творчески приложения"
+  },
+  "Built in": {
+    "Built in": "Вградено"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Гори хладно. Никога не угасва."
+  },
+  "Calculator": {
+    "Calculator": "Калкулатор"
+  },
+  "Camera": {
+    "Camera": "Камера"
+  },
+  "Cancel": {
+    "Cancel": "Отказ"
+  },
+  "Cancelled.": {
+    "Cancelled.": "Отказано."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "Отказано. Нищо не се отвори."
+  },
+  "Carry a window": {
+    "Carry a window": "Носете прозорец със себе си"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "Пренасянето е изключено. Цифрите долу само прескачат."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "Пренасянето е включено: изберете номер на работен плот долу и прозорецът, в който сте, идва там с вас."
+  },
+  "Carry the window": {
+    "Carry the window": "Носете прозореца със себе си"
+  },
+  "Categories": {
+    "Categories": "Категории"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Presets</b> app changes your keys, gestures and scrolling later.": "Променяйте по всяко време с бутона горе. Екранът <b>Вашият стил</b> в инсталатора също питаше за това; приложението <b>Предварителни настройки</b> по-късно променя клавишите, жестовете и превъртането."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Промяна на жестовете"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Смяна на тапета"
+  },
+  "Changed": {
+    "Changed": "Променено"
+  },
+  "Chapters": {
+    "Chapters": "Глави"
+  },
+  "Charge limit": {
+    "Charge limit": "Лимит на зареждане"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Лимитът на зареждане е приложен"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "Лимитът на зареждане не се поддържа от този хардуер."
+  },
+  "Chat": {
+    "Chat": "Чат"
+  },
+  "Check": {
+    "Check": "Проверка"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "Етикетите стесняват търсенето"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "Етикетите под полето за търсене сортират приложенията ви; останалите чакат под <b>Още ▾</b>. Превъртете над тях или натиснете {Ctrl+Tab}; {Ctrl+1} до {Ctrl+9} скачат до някой от тях."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Изберете профил на браузъра"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Изберете версия за стартиране"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Изберете предишната версия в менюто за зареждане"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Изберете какво правят плъзганията и прищипванията на тъчпада. В началото е като тракпад на Mac."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Изберете кои приложения да имат заглавна лента"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Избор на профил на браузъра"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Избор на тапет"
+  },
+  "Class group": {
+    "Class group": "Група на класа"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "Махане на отметките"
+  },
+  "Click Super": {
+    "Click Super": "Щракнете Super"
+  },
+  "Click Super again to let go: a tap of Super alone opens the launcher.": {
+    "Click Super again to let go: a tap of Super alone opens the launcher.": "Щракнете Super отново, за да го пуснете: самостоятелно натискане на Super отваря стартера."
+  },
+  "Click a file": {
+    "Click a file": "Щракнете върху файл"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Щракнете върху файл, за да видите кое приложение го отваря."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Щракнете задържан клавиш отново, за да го пуснете."
+  },
+  "Click a link": {
+    "Click a link": "Щракнете върху връзка"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Щракнете върху връзка в чата."
+  },
+  "Click a window": {
+    "Click a window": "Щракнете върху прозорец"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Първо щракнете върху прозорец."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Щракнете върху който и да е прозорец на работния плот. На вашия работен плот Esc отказва."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Щракнете върху нея или натиснете който и да е клавиш. Светещите клавиши правят нещо."
+  },
+  "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": {
+    "Click the keys: hold-keys first, then the key. A tap of Super is Super twice.": "Щракнете клавишите: първо задържаните, после самия клавиш. Едно натискане на Super е Super два пъти."
+  },
+  "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or tap <b>Super</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Щракнете върху логото или натиснете <b>Super</b> в бутоните, за да отворите стартера. Или натиснете <kbd>T</kbd>, когато работният плот е избран."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Щракнете върху логото, за да отворите приложения"
+  },
+  "Clipboard": {
+    "Clipboard": "Буфер за обмен"
+  },
+  "Clipboard history": {
+    "Clipboard history": "История на буфера за обмен"
+  },
+  "Close": {
+    "Close": "Затваряне"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Затваряне (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Затваряне на прозорец"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Затворете го и го отворете отново"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "Затворете го с {Super+Q}, после го отворете от стартера. Приложенията се обновяват отделно от системата, така че обикновено това е всичко."
+  },
+  "Close search": {
+    "Close search": "Затваряне на търсенето"
+  },
+  "Close the guide": {
+    "Close the guide": "Затваряне на обиколката"
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Затваряне на прозорец (терминалите питат първо)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Затворено. Другите се разширяват и запълват мястото."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Крайбрежен трамвай"
+  },
+  "Color picker": {
+    "Color picker": "Пипета"
+  },
+  "Colors": {
+    "Colors": "Цветове"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "Цветовете идват от тапета ви. Приставки като Wisp добавят дребните неща."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "Цветовете следват <em>тапета</em> ви"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Цветове, взети от този тапет:"
+  },
+  "Come back to this": {
+    "Come back to this": "Ще се върна към това"
+  },
+  "Comfortable": {
+    "Comfortable": "Уверено"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "Вече уверено ли ползвате <em>%1</em>?"
+  },
+  "Coming from": {
+    "Coming from": "Идвате от"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Идвате от Windows. Щракнете, за да промените"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Идвате от Mac. Щракнете, за да промените"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Идвате от Mac?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Идвате от друг Linux. Щракнете, за да промените"
+  },
+  "Command": {
+    "Command": "Command"
+  },
+  "Command key": {
+    "Command key": "Клавиш Command"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Инструменти за командния ред и за разработчици"
+  },
+  "Command-line tools: `brew install <name>`.": {
+    "Command-line tools: `brew install <name>`.": "Инструменти за командния ред: `brew install <name>`."
+  },
+  "Control Center": {
+    "Control Center": "Контролен център"
+  },
+  "Control center": {
+    "Control center": "Контролен център"
+  },
+  "Copied": {
+    "Copied": "Копирано"
+  },
+  "Copy": {
+    "Copy": "Копиране"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Копиране (в приложенията, както в Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "Копирането и поставянето са същите"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "Копирането и поставянето ползват Ctrl, не ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Копиране в терминал"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Пурпурни върхове"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) е <b>обвивката</b>: лентата, стартерът, докът, известията, бързите настройки, заключеният екран и настройките. Изберете част."
+  },
+  "DMS Settings": {
+    "DMS Settings": "DMS Настройки"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "DMS Настройки → Батерия"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "DMS Настройки → Приставки"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS е изграден с Quickshell, набор от инструменти за създаване на работни среди. Никога не е нужно да го пипате. Ако DMS е къщата, в която живеете, Quickshell е тухлите, от които е построена."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS е всичко <em>около</em> прозорците ви"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS е лентата, стартерът, докът, бързите настройки и настройките: всичко около прозорците ви."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS взема цветовете на лентата, менютата, бутоните и много приложения от тапета ви. Сменете го с {Super+W} и всичко го следва. Изберете един."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with Oni Blue.": "DMS приема приставки: малки добавки, които живеят в лентата или изскачат, когато ви трябват. Тези идват с Oni Blue."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, най-горе"
+  },
+  "Dark": {
+    "Dark": "Тъмни"
+  },
+  "Dark mode": {
+    "Dark mode": "Тъмен режим"
+  },
+  "Default": {
+    "Default": "По подразбиране"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "Зависи от лаптопа"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "Работен плот %1, прозорци: %2"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "Работен плот %1, 1 прозорец"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "Работен плот %1, празен"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "Работен плот <b>%1</b>, празен и готов."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "Работен плот <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Настолни приложения"
+  },
+  "Desktops": {
+    "Desktops": "Работни плотове"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "Работни плотове от 1 до 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Демонстрация на работните плотове. Натиснете 1 до 0 за прескачане, Shift и цифра, за да преместите прозореца там, стрелките наляво и надясно за предишния и следващия плот, D за нов плот, O за обзора."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Работни плотове: {Super+1} … {Super+0} или плъзнете настрани с три пръста"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "Диалозите и без това са плаващи."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Диалозите и малките изскачащи прозорци <b>плават сами</b>. Натиснете OK, за да го затворите."
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Анализатор на дисковото пространство"
+  },
+  "Disks": {
+    "Disks": "Дискове"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Дискове и съхранение"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Режим на дисплея (следващ профил)"
+  },
+  "Dock": {
+    "Dock": "Док"
+  },
+  "Docs": {
+    "Docs": "Docs"
+  },
+  "Documents": {
+    "Documents": "Документи"
+  },
+  "Done": {
+    "Done": "Готово"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "<b>Версия %1</b> се изтегля на заден план. Нищо не се променя, докато работите."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Плъзнете заглавна лента върху друг прозорец, за да размените страните. Влачете процепа между прозорците, за да промените размера."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Влачете заглавна лента, за да преместите прозорец. {Super+Shift+F} прави прозореца плаващ."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Влачете, за да промените размера"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Пуснат не върху прозорец, затова се върна. Пуснете го върху друг прозорец, за да го преместите там."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue's launcher.": "Dux Modular Shell: лентата, докът, известията, бързите настройки, заключеният екран и настройките. Изграден с Quickshell. Приставките добавят още, като стартера на Oni Blue."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Всяко приложение държи менютата си в собствения си прозорец"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Всеки нов прозорец заема половината място. Нищо не се крие."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "Другаде"
+  },
+  "Emoji": {
+    "Emoji": "Емоджи"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Емоджи и символи (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Панел с емоджи"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Празен работен плот. Отворете нещо с {Super+T} или стартера."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter копира отговора"
+  },
+  "Enter your password to unlock": {
+    "Enter your password to unlock": "Въведете паролата си, за да отключите"
+  },
+  "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": {
+    "Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.": "Всяко приложение, което имате, с размера и данните му. Махайте остатъци, връщайте се към по-стара версия или добавете друг източник на приложения."
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Всеки браузър, всеки профил"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has Oni Blue.": "Всеки компютър има нужда от операционна система: програмата, която го стартира, показва приложенията ви и поддържа всичко в работа. Телефоните имат iOS или Android. Този компютър има Oni Blue."
+  },
+  "Every feature": {
+    "Every feature": "Всяка функция"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Всяка връзка пита къде <em>принадлежи</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Всяка връзка пита в кой браузър и профил да се отвори."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Всяка връзка пита в кой браузър и профил да се отвори. {Super+B} го отваря по всяко време."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Всяка връзка пита в кой браузър и профил да бъде отворена. Още нямате браузър? Вземете си от Bazaar, магазина за приложения."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Всяка връзка пита в кой браузър и профил да бъде отворена: %1. Натиснете R там и този сайт винаги ще се отваря в профила, който изберете."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Всички. Ориентирате се отлично."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Всяка комбинация"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Всяко обновление може да се отмени"
+  },
+  "Everyday": {
+    "Everyday": "Ежедневие"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Всичко около прозорците ви"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Всичко работи с мишка, тъчпад или сензорен екран. Комбинациите са там, когато искате да сте по-бързи: {Super+/} ги показва всички."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Всичко работи с мишката. Комбинациите са екстра, никога изпит."
+  },
+  "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.": "Всичко, което сте ползвали преди, има място тук, обикновено на един клавиш разстояние. Приложението Предварителни настройки кара клавишите да работят като на компютъра, който познавате."
+  },
+  "Explore": {
+    "Explore": "Разглеждане"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Любими приложения долу"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: система, която <em>не може да се счупи</em> сама"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, базирана на образ с rpm-ostree. Flatpak за приложения, toolbox или brew за останалото"
+  },
+  "File Explorer": {
+    "File Explorer": "File Explorer"
+  },
+  "Files": {
+    "Files": "Файлове"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Филтриране на комбинациите"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Филтър: снимка на екрана, работен плот, заключване…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "Първите десет минути"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Първо: откъде <em>идвате?</em>"
+  },
+  "Five things": {
+    "Five things": "Пет неща"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak и Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Обръщане на разделянето от едно до друго към едно над друго"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Обръщане и прилепване"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "За обръщане трябват два прозореца един до друг или един над друг. Отворете още един."
+  },
+  "Flip split": {
+    "Flip split": "Обръщане на разделянето"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "Обърнете разделянето с {Super+J}"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "Обръщане на посоката на разделяне"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Обърнато: <b>един до друг</b> стана <b>един над друг</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Обърнато: <b>един над друг</b> стана <b>един до друг</b>."
+  },
+  "Float": {
+    "Float": "Плаващ"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Плаващ прозорец (натиснете отново, за да е в плочка)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "Папките се отварят в %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "За приложения, които идват като AppImage. Добавя ги в стартера и ги поддържа обновени."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "За любопитните: това е набор от инструменти за обвивки на QtQuick (QML), а DMS е цяла обвивка, написана за него."
+  },
+  "Forget everything": {
+    "Forget everything": "Забравяне на всичко"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Забравено. Всяка връзка пак пита."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Форматиране на диск, проверка на състоянието му"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Форматиране на диск, проверка на състоянието му или създаване на образ на диска."
+  },
+  "From Windows": {
+    "From Windows": "От Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "От Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "От друг Linux"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "Оттук нататък всяка комбинация се показва така, например {Super+T} за терминал."
+  },
+  "From the launcher": {
+    "From the launcher": "От стартера"
+  },
+  "Full screen": {
+    "Full screen": "Цял екран"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Цял екран (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Цял екран"
+  },
+  "Gestures": {
+    "Gestures": "Жестове"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "Вземете приложение, което харесвате, от **Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Вземане и управление на приложения"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Приложения от Bazaar"
+  },
+  "Getting apps": {
+    "Getting apps": "Вземане на приложения"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Светеща пещера"
+  },
+  "Go back one version": {
+    "Go back one version": "Връщане една версия назад"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Преминете през това отново сега"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Към работен плот %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Към работен плот от 1 до 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Към работен плот 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Към следващия работен плот"
+  },
+  "Groups": {
+    "Groups": "Групи"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "Срещали ли сте <em>тези</em> преди?"
+  },
+  "Heard of it": {
+    "Heard of it": "Чувал съм"
+  },
+  "Helium": {
+    "Helium": "Helium"
+  },
+  "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": {
+    "Helium, Chrome, Firefox, Brave, Edge and more, found on their own. Each profile gets a card with its name, color and photo.": "Helium, Chrome, Firefox, Brave, Edge и още се намират сами. Всеки профил получава карта с име, цвят и снимка."
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to Oni Blue</b> in the launcher.": "Ето как се чувствате за всяка част. Щракнете някоя, за да се върнете към нея. Отворете тази обиколка отново по всяко време: <b>Добре дошли в Oni Blue</b> в стартера."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "Ето плана за понеделник:"
+  },
+  "Hide": {
+    "Hide": "Скриване"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Задръжте Shift при стартиране на компютъра и изберете предишната версия. Ако не може да стартира, се връща сама. Файловете ви остават."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Задръжте Super и влачете, за да преместите прозорец. Плъзнете с три пръста. И пълният списък, ако обичате списъци."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew или toolbox"
+  },
+  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": {
+    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.": "Homebrew: `brew install <name>`. Или toolbox контейнер: `toolbox create`, после `toolbox enter`."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Домашното е качено:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Как искате да видите обиколката?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>подрежда</em> прозорците ви"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland е <b>мениджърът на прозорци</b>: рисува всеки прозорец, решава къде да отиде и го анимира. Голямата разлика, която ще забележите: прозорците не се трупат един върху друг."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland подрежда прозорците ви: те делят екрана, вместо да се трупат."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland ползва своята Lua конфигурация"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, най-долу"
+  },
+  "I know it": {
+    "I know it": "Знам го"
+  },
+  "I use both": {
+    "I use both": "Ползвам и двете"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Не съм сигурен какво не е наред"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Още не се получава"
+  },
+  "If you added it": {
+    "If you added it": "Ако сте го добавили"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "Ако запомните <em>пет</em> неща"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Преглед на изображения"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "Изображенията се отварят в %1."
+  },
+  "In a window": {
+    "In a window": "В прозорец"
+  },
+  "In the terminal": {
+    "In the terminal": "В терминала"
+  },
+  "Internet": {
+    "Internet": "Интернет"
+  },
+  "It changes at once": {
+    "It changes at once": "Променя се веднага"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Проверява обновления, дискове, място и услуги. За да освободите място безопасно:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Не успя да стартира правилно, затова <b>компютърът ви се върна сам към версия %1</b>. Файловете ви не са пипани."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Върши работата, която вършеше Windows: стартира компютъра ви, показва приложенията и поддържа всичко в работа. Безплатна е, не следи какво правите и е изградена от отворени части, които всеки може да провери."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Върши работата, която вършеше macOS: стартира компютъра ви, показва приложенията и поддържа всичко в работа. Безплатна е, не следи какво правите и е изградена от отворени части, които всеки може да провери."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "Изтегля се на заден план, през нощта. Нищо не се променя, докато работите."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Той сам рисува прозорците и ги мести. Току-що се запознахте с него."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Рисува прозорците ви, подрежда ги в плочки, щом ги отворите, и ги анимира. Управлява и работните ви плотове: до десет, на един клавиш разстояние."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "Инсталира и обновява AppImage."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "Ще се инсталира при следващия рестарт."
+  },
+  "It reports itself as Oni Blue, built on Fedora": {
+    "It reports itself as Oni Blue, built on Fedora": "Представя се като Oni Blue, изградена върху Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Разделя се, щом отваряте"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "Започва от <b>Този прозорец</b>, последно ползвания. <b>Щракнете върху прозорец</b>, за да изберете друг."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Започва от „Този прозорец“: %1, последно ползвания. Изберете „Автоматично“, „Показване“ или „Скриване“."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "Вече винаги ще се отваря там."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Работи веднага щом запазите. Не е нужно да излизате."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Работи, ако фърмуерът на лаптопа има праг на зареждане. Ако няма, DMS казва, че не се поддържа на този хардуер."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Това е Linux система, настроена за вас: отдолу Fedora Silverblue, отгоре Hyprland и DMS, с приложения, драйвери и обновления, които вече работят заедно."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Вече е най-вляво."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Вече е най-вдясно."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Свободен е. Дайте му задача в DMS Настройки → Клавишни комбинации."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Изградена е от части: Hyprland за прозорците, DMS около тях, Fedora Silverblue отдолу."
+  },
+  "It's:": {
+    "It's:": "Тя е:"
+  },
+  "Jump": {
+    "Jump": "Скок"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Скочете до част или напишете какво търсите."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "Скочете до работен плот 2 с {Super+2} и обратно с {Super+1}"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Само обиколката, нищо друго на екрана. Най-добре за първи поглед."
+  },
+  "Keep going.": {
+    "Keep going.": "Продължавайте."
+  },
+  "Keep my progress": {
+    "Keep my progress": "Запазване на напредъка ми"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Работният ви плот остава около нея, за да пробвате нещата по пътя."
+  },
+  "Keyboard": {
+    "Keyboard": "Клавиатура"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Клавишни комбинации"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Клавиатура. Щракайте клавишите или я изберете и натискайте истински клавиши."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Клавиши, тъчпад и превъртане като в Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Клавиши, тъчпад и превъртане като на Mac"
+  },
+  "Language": {
+    "Language": "Език"
+  },
+  "Language: %1": {
+    "Language: %1": "Език: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A показва обзора, Launch B стартера"
+  },
+  "Launcher": {
+    "Launcher": "Стартер"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Настройки на стартера"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Изход от цял екран"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Изход от цял екран (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Позволяване на приложение да промени системен файл"
+  },
+  "Let's begin": {
+    "Let's begin": "Да започваме"
+  },
+  "Light": {
+    "Light": "Светли"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Светъл и тъмен, всеки със свои тапети"
+  },
+  "Light mode": {
+    "Light mode": "Светъл режим"
+  },
+  "Light or dark": {
+    "Light or dark": "Светъл или тъмен"
+  },
+  "Like…": {
+    "Like…": "Като…"
+  },
+  "Lock": {
+    "Lock": "Заключване"
+  },
+  "Lock screen": {
+    "Lock screen": "Заключен екран"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Заключване на екрана"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Заключване, изход или изключване"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Потърсете това, към което посягате."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Търсите нещо?"
+  },
+  "Lots is already here: Files, a PDF viewer, a password manager and more.": {
+    "Lots is already here: Files, a PDF viewer, a password manager and more.": "Много неща вече са тук: Файлове, преглед на PDF, мениджър на пароли и още."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "Изградена от <em>четири</em> части"
+  },
+  "Make a window float": {
+    "Make a window float": "Плаващ прозорец"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Прозорец на цял екран"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "Нека работи като компютъра, който <em>познавате</em>"
+  },
+  "Make it yours": {
+    "Make it yours": "Направете го свое"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "Комбинациите, жестовете на тъчпада и превъртането да работят като в Windows, на Mac или в GNOME. Изберете всяко поотделно."
+  },
+  "Maximize": {
+    "Maximize": "Максимизиране"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Максимизиране на прозорец"
+  },
+  "Media": {
+    "Media": "Медия"
+  },
+  "Meet %1": {
+    "Meet %1": "Запознайте се с %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "Запознайте се с DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Запознайте се с Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Запознайте се със Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "Запознайте се с <em>клавиша Super</em>"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Режим"
+  },
+  "More": {
+    "More": "Още"
+  },
+  "More help": {
+    "More help": "Още помощ"
+  },
+  "More than apps": {
+    "More than apps": "Повече от приложения"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "Повечето клавиши от Windows работят и тук. Потърсете това, към което посягате."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "Повечето популярни приложения имат Linux версия в Bazaar. Много други работят като уеб приложения. Steam сам пуска повечето игри за Windows."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "Повечето комбинации започват с един клавиш, наречен <b>Super</b>. На вашата клавиатура това е <b>⌘ Command</b>, до интервала."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "Повечето комбинации започват с един клавиш, наречен <b>Super</b>. На вашата клавиатура това е <b>клавишът Windows</b> на компютър и <b>⌘ Command</b> на Mac."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "Повечето комбинации започват с един клавиш, наречен <b>Super</b>. На вашата клавиатура това е клавишът с <b>логото на Windows</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "Повечето комбинации започват с един клавиш, наречен <b>Super</b>. Кой е той на вашата клавиатура?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Колелце на мишката"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Мишка, тъчпад и <em>всяка</em> комбинация"
+  },
+  "Move": {
+    "Move": "Преместване"
+  },
+  "Move a window": {
+    "Move a window": "Преместване на прозорец"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Преместване на търсенето наляво"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Преместване на търсенето надясно"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Преместване на прозореца на работен плот %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Преместване на прозореца на работен плот от 1 до 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Наляво"
+  },
+  "Move to the right": {
+    "Move to the right": "Надясно"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Преместване на прозореца на левия монитор"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Преместване на прозореца на десния монитор"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Преместено: зае <b>долната</b> страна на %1. Пуснете го близо до друг ръб, за да изберете друга страна."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Преместено: зае <b>лявата</b> страна на %1. Пуснете го близо до друг ръб, за да изберете друга страна."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Преместено: зае <b>дясната</b> страна на %1. Пуснете го близо до друг ръб, за да изберете друга страна."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Преместено: зае <b>горната</b> страна на %1. Пуснете го близо до друг ръб, за да изберете друга страна."
+  },
+  "Mum": {
+    "Mum": "Мама"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "Музиката свири в %1."
+  },
+  "Natural": {
+    "Natural": "Естествено"
+  },
+  "New desktop": {
+    "New desktop": "Нов работен плот"
+  },
+  "New tab": {
+    "New tab": "Нов раздел"
+  },
+  "New to all of it": {
+    "New to all of it": "Всичко ми е ново"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Всичко ми е ново. Щракнете, за да промените"
+  },
+  "New to me": {
+    "New to me": "Ново за мен"
+  },
+  "New window": {
+    "New window": "Нов прозорец"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Новите прозорци излизат отгоре. Ровите, за да намерите нужния."
+  },
+  "Next": {
+    "Next": "Напред"
+  },
+  "Next chip": {
+    "Next chip": "Следващ етикет"
+  },
+  "Next desktop": {
+    "Next desktop": "Следващ работен плот"
+  },
+  "Next one now": {
+    "Next one now": "Следващото сега"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Следващ или предишен работен плот"
+  },
+  "Next to the weather": {
+    "Next to the weather": "До времето"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Следващ тапет (случаен)"
+  },
+  "Next window": {
+    "Next window": "Следващ прозорец"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Следваща<small id=\"vnext\">още нищо</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Браво. Останалото идва с ползването."
+  },
+  "No `sudo dnf install` on the system": {
+    "No `sudo dnf install` on the system": "Без `sudo dnf install` в системата"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "В тази посока няма повече използвани работни плотове."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Не е нужно да отваряте приложението отново. <b>Отмяна</b> го връща."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Няма грешни отговори и никога не е нужно да настройвате тези неща. Кажете <b>Знам го</b> и тази глава получава отметка и се прескача. Лентата горе пак ще ви отведе там."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Още без отговор"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Още не е проверено"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Без запомняне."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Още не е запазено. Нищо не се променя, докато не натиснете Запазване."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Не е това: опитайте пак или <b>Покажете ми</b>."
+  },
+  "Not yet": {
+    "Not yet": "Още не"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Още не, ще се върна"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Бележки и обикновени текстови файлове"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Бележки и обикновени текстови файлове."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Нищо не е намерено. Опитайте друга дума."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Нищо не е намерено. Опитайте други думи: „wifi“, „инсталиране“, „снимка на екрана“."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "По подразбиране тук няма нищо"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Нищо не се споделя, освен ако не сте го избрали. За да видите какво сте избрали и как да промените всяко нещо, изпълнете:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Няма съвпадения."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Няма съвпадения. Опитайте „настройки“, „файлове“ или „снимка на екрана“. Или натиснете {Super+/} на работния плот за всички комбинации."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "Още нищо в тази смесица"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Няма какво да се затвори. Първо отворете нещо."
+  },
+  "Notification Center": {
+    "Notification Center": "Център за известия"
+  },
+  "Notifications": {
+    "Notifications": "Известия"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Сега<small id=\"vnow\">Версия 2</small>"
+  },
+  "Off": {
+    "Off": "Изкл."
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Изкл.: лентата показва реалното ниво."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Офис, снимки, видео, дизайн и 3D приложения за избор: WordCraft, PhotoCraft, FilmCraft, CADCraft и още. Добавяне или махане: `ujust artcraft on` или `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, Oni Blue adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "При <b>Автоматично</b> Oni Blue добавя тънка лента само на прозорци, които нямат своя. Когато не познае, настройте приложението сами:"
+  },
+  "On Oni Blue": {
+    "On Oni Blue": "В Oni Blue"
+  },
+  "On Oni Blue: windows share the screen": {
+    "On Oni Blue: windows share the screen": "В Oni Blue: прозорците делят екрана"
+  },
+  "On Windows": {
+    "On Windows": "В Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "В Windows: прозорците се трупат"
+  },
+  "On a Mac": {
+    "On a Mac": "На Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "На клавиатура на Mac ⌘ е вашият клавиш Super. Потърсете това, към което посягате."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "На Mac: прозорците се трупат"
+  },
+  "On a phone": {
+    "On a phone": "На телефон"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "На тъчпад плъзнете настрани с три пръста. С мишка задръжте {Super} и въртете колелцето."
+  },
+  "On battery.": {
+    "On battery.": "На батерия."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "На батерия. Свършва: включете захранването."
+  },
+  "On for all": {
+    "On for all": "Вкл. за всички"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Сам по себе си клавишът само пише. Първо задръжте Super, Ctrl или Alt."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "На повечето компютри: прозорците се трупат"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "В повечето работни среди: прозорците се трупат"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "На вашия работен плот работи веднага. {Super+/} показва комбинациите ви такива, каквито са сега."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "На вашия работен плот <kbd>S</kbd> (или зъбчатото колело) отваря настройките на избора: кога връзките питат, профил по подразбиране, уеб приложения и още."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "На вашия работен плот Enter копира отговора."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "На вашия работен плот Enter отваря <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "Вкл.: батерия, задържана на лимита, показва 100%."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "Едно поле, за да <em>намерите</em> всичко"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app": "Поотделно в DMS Настройки → Приставки → Жестове или цял стил в приложението **Предварителни настройки**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "Едно приложение за настройки за всичко"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Един прозорец запълва екрана."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Един прозорец запълва екрана. Отворете втори, после влачете единия за заглавната му лента."
+  },
+  "Oni Blue (Version 2, previous)": {
+    "Oni Blue (Version 2, previous)": "Oni Blue (версия 2, предишна)"
+  },
+  "Oni Blue (Version 3)": {
+    "Oni Blue (Version 3)": "Oni Blue (версия 3)"
+  },
+  "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "Oni Blue comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Oni Blue идва с тези, готови дори без интернет. Отбелязаните с <span class=\"src fh\">Flathub</span> се обновяват сами, щом сте онлайн. Махнете ли някое, остава махнато."
+  },
+  "Oni Blue is the operating system: it runs your computer, like Windows did.": {
+    "Oni Blue is the operating system: it runs your computer, like Windows did.": "Oni Blue е операционната система: тя управлява компютъра ви, както преди Windows."
+  },
+  "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.": "Oni Blue е операционната система: тя управлява компютъра ви, както iOS или Android на телефон."
+  },
+  "Oni Blue is the operating system: it runs your computer, like macOS did.": {
+    "Oni Blue is the operating system: it runs your computer, like macOS did.": "Oni Blue е операционната система: тя управлява компютъра ви, както преди macOS."
+  },
+  "Oni Blue is the operating system: it runs your computer, like your last distro did.": {
+    "Oni Blue is the operating system: it runs your computer, like your last distro did.": "Oni Blue е операционната система: тя управлява компютъра ви, както предишната ви дистрибуция."
+  },
+  "Oni Blue is what <em>runs</em> your computer": {
+    "Oni Blue is what <em>runs</em> your computer": "Oni Blue е това, което <em>управлява</em> компютъра ви"
+  },
+  "Oni Blue's own": {
+    "Oni Blue's own": "Собствено на Oni Blue"
+  },
+  "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Собствените комбинации на Oni Blue: тези от Windows плюс няколко екстри. Super+/ ги показва всички."
+  },
+  "Open %1": {
+    "Open %1": "Отваряне на %1"
+  },
+  "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME": "Отворете **Предварителни настройки** от стартера и изберете стила, който познавате: Windows, Mac или GNOME"
+  },
+  "Open Files": {
+    "Open Files": "Отваряне на Файлове"
+  },
+  "Open Settings": {
+    "Open Settings": "Отваряне на настройките"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Отваряне на Заглавни ленти"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Отваряне на диалог"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Отваряне на нов, празен работен плот"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Отваряне на профил без връзка"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Отваряне на терминал"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "Отворете терминал с {Super+T} и изпълнете:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "Отворете терминал с {Super+T}, после втори, за да видите разделянето"
+  },
+  "Open an app": {
+    "Open an app": "Отваряне на приложение"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Отворете issue и кажете какво виждате. Добавете какво сте опитали."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Отваряйте приложения от стартера (логото долу), влачете прозорците за заглавните им ленти, ползвайте бутоните. Клавишите не са задължителни."
+  },
+  "Open it": {
+    "Open it": "Отваряне"
+  },
+  "Open link": {
+    "Open link": "Отваряне на връзката"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Отваряне или затваряне на обзора на работните плотове и прозорците"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Отваряне на бързите настройки"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Отворете бързите настройки с {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Отваряне на историята на буфера за обмен"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Отваряне на стартера"
+  },
+  "Open the launcher (tap and release)": {
+    "Open the launcher (tap and release)": "Отваряне на стартера (натиснете и пуснете)"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Отваряне на стартера, като менюто „Старт“"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Отваряне на менюто за захранване"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Отваряне на диспечера на задачите"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1 е отворено в <b>%2</b>, в поверителен прозорец."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1 е отворено в <b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "Отворен е нов прозорец в <b>%1</b>, в поверителен режим."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "Отворен е нов прозорец в <b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Отворено от стартера."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "Отворено с {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "Отваряне на %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Отваря и създава архиви: zip, 7z, tar, и отваря също rar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Отваря снимки и изображения."
+  },
+  "Optional": {
+    "Optional": "По избор"
+  },
+  "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": {
+    "Optional, with Waydroid. The installer asks: not now, Android without Google (Aurora Store and F-Droid), or Google Play. Change it later in the **Android apps** app: it sets up, checks and repairs Android. Open an .apk file to install it.": "По избор, с Waydroid. Инсталаторът пита: не сега, Android без Google (Aurora Store и F-Droid) или Google Play. Променете го по-късно в приложението **Приложения за Android**: то настройва, проверява и поправя Android. Отворете .apk файл, за да го инсталирате."
+  },
+  "Other open windows": {
+    "Other open windows": "Други отворени прозорци"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "Излязохте от цял екран."
+  },
+  "Overview": {
+    "Overview": "Обзор"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Обзор на работните плотове и прозорците"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Обзор на прозорците и работните плотове"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "Преглед на PDF"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF файловете се отварят в %1. Изберете друго в DMS Настройки → Приложения по подразбиране → PDF четец."
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "Части на DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Поставяне (в приложенията, както в Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Поставяне в терминал"
+  },
+  "Path": {
+    "Path": "Път"
+  },
+  "Perfect": {
+    "Perfect": "Перфектно"
+  },
+  "Personal": {
+    "Personal": "Лично"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Персонализиране → Фон"
+  },
+  "Pick %1": {
+    "Pick %1": "Избор на %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Изберете „Автоматично“, „Показване“ или „Скриване“"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "Изберете браузър в DMS Настройки → Приложения по подразбиране и връзките пак ще питат, с този браузър първи. Настройките му (зъбчатото колело или <kbd>S</kbd>) могат да пращат връзките направо там или <b>Никога не питай</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Взимане на цвят от екрана"
+  },
+  "Pick a part": {
+    "Pick a part": "Изберете част"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Изберете парче"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Изберете стил горе."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Изберете тапет"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "Изберете тапет с {Super+W}"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "Вземете всеки цвят от екрана с {Super+Shift+C}, като в PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "Изберете един"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "Продължете от „%1“"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Продължаване оттам, докъдето стигнах"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Изберете какво се случи"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Изберете какво става. Всяко има следваща стъпка."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "Избрано: %1. Сега изберете „Автоматично“, „Показване“ или „Скриване“ за него."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Прищипване или разтваряне"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Прищипване с палеца и три пръста"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Закачени приложения в лентата на задачите"
+  },
+  "Places your windows": {
+    "Places your windows": "Подрежда прозорците ви"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Пуска видео и музика"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Пуска видео и музика. Отваря почти всеки формат."
+  },
+  "Plug in": {
+    "Plug in": "Включване"
+  },
+  "Plug it in": {
+    "Plug it in": "Включете захранването"
+  },
+  "Plugins": {
+    "Plugins": "Приставки"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "Приставките добавят <em>дребните</em> неща"
+  },
+  "Plugins<br><small>The launcher, Presets, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Presets, Wisp…</small>": "Приставки<br><small>Стартерът, Предварителни настройки, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Посочете слой"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Посочете парче"
+  },
+  "Power menu": {
+    "Power menu": "Меню за захранване"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Presets": {
+    "Presets": "Предварителни настройки"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "Натиснете <kbd>R</kbd> и този сайт винаги се отваря в този профил. <kbd>Shift</kbd> с цифра отваря поверителен прозорец. <kbd>C</kbd> копира връзката."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Натиснете <kbd>Shift</kbd>+<kbd>T</kbd>, когато работният плот е избран, или ползвайте бутоните. На вашия работен плот това е {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Натиснете Super+Q отново, за да излезете"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Натиснете комбинация, която отваря приложение, и светещо хапче казва какво се отваря, после избледнява, щом се появи прозорецът. Бавното приложение никога не изглежда като пропуснат клавиш."
+  },
+  "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": {
+    "Press and release {Super}, or click the Oni Blue logo at the left end of the dock": "Натиснете и пуснете {Super} или щракнете върху логото на Oni Blue в левия край на дока"
+  },
+  "Press it": {
+    "Press it": "Натиснете го"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "Натиснете {Super+.}, потърсете по име и Enter го въвежда и копира."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "Натиснете {Super+/} и прегледайте комбинациите"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Натиснете {Super+/} по всяко време за пълния списък. Той чете текущата ви настройка, затова показва и комбинациите, които сте променили. Променете всяка в <b>DMS Настройки → Клавишни комбинации</b>."
+  },
+  "Previous": {
+    "Previous": "Назад"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Предишен работен плот"
+  },
+  "Previous window": {
+    "Previous window": "Предишен прозорец"
+  },
+  "Private": {
+    "Private": "Поверително"
+  },
+  "Procession": {
+    "Procession": "Шествие"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "Прожектиране на втори екран"
+  },
+  "Protection": {
+    "Protection": "Защита"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Падащи бързи настройки"
+  },
+  "Put it back together": {
+    "Put it back together": "Сглобете го отново"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "Въпрос %1 от %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Бързи настройки / Център за действия"
+  },
+  "Quick settings": {
+    "Quick settings": "Бързи настройки"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, в средата"
+  },
+  "Quit?": {
+    "Quit?": "Изход?"
+  },
+  "Quiz me": {
+    "Quiz me": "Изпитайте ме"
+  },
+  "R": {
+    "R": "R"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Само за четене, винаги. Вашите файлове живеят в домашната ви папка, която можете да променяте свободно."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "Чете PDF: търсене, мащабиране, печат и попълване на формуляри."
+  },
+  "Ready": {
+    "Ready": "Готово"
+  },
+  "Remember this site": {
+    "Remember this site": "Запомняне на този сайт"
+  },
+  "Report a problem": {
+    "Report a problem": "Докладване на проблем"
+  },
+  "Resize": {
+    "Resize": "Преоразмеряване"
+  },
+  "Resize a window": {
+    "Resize a window": "Преоразмеряване на прозорец"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Преоразмерено. На вашия работен плот влачете всеки ръб между прозорците по същия начин."
+  },
+  "Restart": {
+    "Restart": "Рестартиране"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Рестартирайте и изберете по-стария запис в менюто за зареждане (задръжте Shift при стартиране на компютъра, за да го видите)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Рестартирайте и изберете предишната версия в менюто за зареждане (задръжте Shift при стартиране на компютъра, за да го видите). Файловете ви никога не се пипат."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Рестартирайте и задръжте Shift: менюто за зареждане показва и двете версии. Изберете предишната."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Рестартиране към версия %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "Рестартиране…"
+  },
+  "Restore": {
+    "Restore": "Възстановяване"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "Върнат в плочката си."
+  },
+  "Results": {
+    "Results": "Резултати"
+  },
+  "Right-click": {
+    "Right-click": "Десен клик"
+  },
+  "Right:": {
+    "Right:": "Вдясно:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "Връщането засяга само системата. Ползвайте приложение за резервни копия за файловете си"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Изпълнение на команда (стартер)"
+  },
+  "Run a health check": {
+    "Run a health check": "Проверка на състоянието"
+  },
+  "Run dialog": {
+    "Run dialog": "Диалог „Изпълни“"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Чайна лодка сакура"
+  },
+  "Save": {
+    "Save": "Запазване"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Запазване (в приложенията)"
+  },
+  "Save changes?": {
+    "Save changes?": "Запазване на промените?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Запазено. Вече работи."
+  },
+  "Says what's opening when you press a shortcut. Oni Blue's own.": {
+    "Says what's opening when you press a shortcut. Oni Blue's own.": "Казва какво се отваря, когато натиснете комбинация. Собствено на Oni Blue."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Мащабиране на нивото на батерията спрямо лимита"
+  },
+  "School": {
+    "School": "Училище"
+  },
+  "Score": {
+    "Score": "Резултат"
+  },
+  "Screenshot": {
+    "Screenshot": "Снимка на екрана"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Снимка на екрана (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Снимка на прозорец"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Снимка на област"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Снимка на целия екран"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Снимката на екрана е запазена"
+  },
+  "Screenshots": {
+    "Screenshots": "Снимки на екрана"
+  },
+  "Scrolling": {
+    "Scrolling": "Превъртане"
+  },
+  "Search": {
+    "Search": "Търсене"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Търсене (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Търсене на приложения, файлове и настройки"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Търсене на емоджи по име"
+  },
+  "Search the guide": {
+    "Search the guide": "Търсене в обиколката"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Търсене в обиколката (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Търсене в обиколката: комбинации, приложения, обновления, тапети…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Търсене: настройки, снимка на екрана, магазин…"
+  },
+  "Search…": {
+    "Search…": "Търсене…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Вижте и променете какво може да ползва всяко приложение: файловете ви, камерата, микрофона, интернет."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Всички избори за поверителност"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Всички прозорци и работни плотове наведнъж"
+  },
+  "See everything": {
+    "See everything": "Вижте всичко"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "Вижте всичко наведнъж с {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "Вижте как работи"
+  },
+  "See more": {
+    "See more": "Вижте още"
+  },
+  "See title bars": {
+    "See title bars": "Към заглавните ленти"
+  },
+  "See-through": {
+    "See-through": "Прозрачни"
+  },
+  "Select and copy": {
+    "Select and copy": "Избиране и копиране"
+  },
+  "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": {
+    "Set up Android apps: Aurora Store, Google Play, or both. Check and repair it.": "Настройте приложенията за Android: Aurora Store, Google Play или и двете. Проверка и поправка."
+  },
+  "Set up with %1": {
+    "Set up with %1": "Настроено с %1"
+  },
+  "Set up, check and repair Android": {
+    "Set up, check and repair Android": "Настройка, проверка и поправка на Android"
+  },
+  "Settings": {
+    "Settings": "Настройки"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Настройки: <b>DMS Настройки → Приставки → Wisp</b>. Само приложения или всяка комбинация, горе, в средата или долу, размер, клавишите и колко да чака."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "Комбинациите не са задължителни"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to Oni Blue's defaults</b> undoes only what Presets changed.": "Комбинациите, които сте задали сами, се запазват. <b>Обратно към стандартните настройки на Oni Blue</b> отменя само това, което Предварителни настройки са променили."
+  },
+  "Show": {
+    "Show": "Показване"
+  },
+  "Show desktop": {
+    "Show desktop": "Показване на работния плот"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Показване на всички клавишни комбинации"
+  },
+  "Show me": {
+    "Show me": "Покажете ми"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Показване или скриване на заглавната лента на прозорец и избор на бутоните ѝ"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Показване или скриване на заглавната лента на прозорец и избор на бутоните ѝ. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Показване на работния плот"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Показване на работния плот (отново: назад)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Показване на работния плот (натиснете отново, за да се върнете)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Показване на известията ви"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Показва резервно захранване (UPS) в лентата. Скрито, докато не се настрои."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Шест прозореца са много за толкова малък екран. Затворете един с {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "Пропускане"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Прескачане до %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Пропуска остатъка от %1"
+  },
+  "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Малки добавки за DMS. Oni Blue носи няколко, като стартера си, Предварителни настройки, Заглавни ленти, Wisp и пипетата. Включвайте и изключвайте ги в DMS Настройки → Приставки."
+  },
+  "Snap": {
+    "Snap": "Прилепване"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Прилепване на прозорец вляво"
+  },
+  "Snap left": {
+    "Snap left": "Прилепване вляво"
+  },
+  "Snap right": {
+    "Snap right": "Прилепване вдясно"
+  },
+  "Snap window left": {
+    "Snap window left": "Прилепване на прозореца вляво"
+  },
+  "Snap window right": {
+    "Snap window right": "Прилепване на прозореца вдясно"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Прилепен вляво: размени мястото си със съседа си."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Прилепен вдясно: размени мястото си със съседа си."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Прилепването работи за прозорци в плочки. Първо щракнете върху един."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Snipping Tool"
+  },
+  "Solid": {
+    "Solid": "Плътни"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Плътни или прозрачни"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Плътни прозорци или прозрачни според непрозрачността на прозорците в DMS, с бутон в лентата."
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Нещо се счупи след обновление"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Нещо не е наред? Върнете се"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Специални клавиши"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Ускорено тук: нов на всеки 5 секунди."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Завъртете кометите"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Разделен екран като на таблет, направен за вас"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight и Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "Започване от самото начало"
+  },
+  "Start here": {
+    "Start here": "Започнете оттук"
+  },
+  "Start menu": {
+    "Start menu": "Меню „Старт“"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Меню „Старт“, лента на задачите, File Explorer"
+  },
+  "Start over": {
+    "Start over": "Отначало"
+  },
+  "Start the tour over": {
+    "Start the tour over": "Обиколката отначало"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "Обиколката отначало?"
+  },
+  "Start using Oni Blue": {
+    "Start using Oni Blue": "Започнете да ползвате Oni Blue"
+  },
+  "Start with Super": {
+    "Start with Super": "Започнете със Super"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Остава отворено, докато гледате. Изберете друго или затворете с %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Пак е блокирано. И обновленията не могат да ги повредят: всяко обновление е цяло ново копие."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Още на <b>версия %1</b>. Нищо не се промени."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Заседнахте? {Super+T} отваря терминал: `ujust check-health` проверява всичко."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Сметки и преобразуване на мерни единици"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Сметки, плюс научен режим и преобразуване на мерни единици."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + влачене"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + влачене с десен бутон"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + колелце на мишката"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Натиснете го"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Плъзгане или превъртане"
+  },
+  "Swiped.": {
+    "Swiped.": "Плъзнато."
+  },
+  "Switch apps": {
+    "Switch apps": "Превключване между приложения"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Превключване между тъмен и светъл"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Превключване между матово и плътно"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Превключване между работни плотове"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Превключване на работни плотове на тъчпад"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Смяна с друг тапет"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Към следващия прозорец"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "Превключва DMS между светъл и тъмен режим, с бутон в лентата."
+  },
+  "System": {
+    "System": "Система"
+  },
+  "System Restore": {
+    "System Restore": "Възстановяване на системата"
+  },
+  "System Settings": {
+    "System Settings": "Системни настройки"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Системна област (часовник, Wi-Fi, звук)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Снимка на област от екрана"
+  },
+  "Take it apart": {
+    "Take it apart": "Разглобете го"
+  },
+  "Take your time.": {
+    "Take your time.": "Не бързайте."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Прави снимки и видео"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Прави снимки и видео с уебкамерата ви."
+  },
+  "Tap it": {
+    "Tap it": "Натиснете го"
+  },
+  "Tap it alone for the launcher. Hold it with another key for a shortcut.": {
+    "Tap it alone for the launcher. Hold it with another key for a shortcut.": "Натиснете го самостоятелно за стартера. Задръжте го с друг клавиш за комбинация."
+  },
+  "Tap {Super} and open an app from the launcher": {
+    "Tap {Super} and open an app from the launcher": "Натиснете {Super} и отворете приложение от стартера"
+  },
+  "Tap {Super} and type. The launcher finds apps, files, settings and more": {
+    "Tap {Super} and type. The launcher finds apps, files, settings and more": "Натиснете {Super} и пишете. Стартерът намира приложения, файлове, настройки и още"
+  },
+  "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.": "Натиснете {Super} или щракнете върху логото в дока за стартера. {Super+I} за настройките."
+  },
+  "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Натиснете {Super} или {Super+Space}. Пишете, за да намерите приложения, уеб приложения, файлове и настройки. Въведете =, за да смятате. {Super+R} изпълнява команда, {Super+.} намира емоджи."
+  },
+  "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Tap {Super}, press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Натиснете {Super}, {Super+Space} или щракнете върху логото в дока. Пишете, за да намерите приложения, уеб приложения, файлове и настройки."
+  },
+  "Task Manager": {
+    "Task Manager": "Диспечер на задачите"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Изглед на задачите / виртуални работни плотове"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Диспечер на задачите (наблюдение на системата)"
+  },
+  "Taskbar": {
+    "Taskbar": "Лента на задачите"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Лента на задачите и системна област"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "Десет работни плота, на <em>един клавиш</em> разстояние"
+  },
+  "Terminal": {
+    "Terminal": "Терминал"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Терминал (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "Терминалите питат първо, за да не загубите работа по случайност. Натиснете {Super+Q} отново, за да излезете."
+  },
+  "Text Editor": {
+    "Text Editor": "Текстов редактор"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "Текстовите файлове се отварят в %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "Този по подразбиране не прави нищо."
+  },
+  "That one: %1.": {
+    "That one: %1.": "Този: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "Този прозорец вече е на работен плот %1."
+  },
+  "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": {
+    "That's a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.": "Това е натискане. Самостоятелно отваря стартера. Задръжте го и натиснете друг клавиш за комбинация: {Super+T} отваря терминал."
+  },
+  "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": {
+    "The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.": "Приложението **Предварителни настройки** има клавиши като в GNOME: натиснете Super за обзора, Super+A за приложенията, Super+V за известията. Променете всеки от тях в DMS Настройки → Клавишни комбинации."
+  },
+  "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "Приложението **Предварителни настройки**: изберете Mac. То може също да накара ⌘C и ⌘V да работят в приложенията и да сложи ⌘ до интервала"
+  },
+  "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "Приложението **Предварителни настройки**: изберете Windows. Търсене с Win+S, емоджи с Win+; и превключване на приложения с три пръста идват заедно с него"
+  },
+  "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Presets</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "Приложението <b>Предварителни настройки</b> настройва комбинациите, жестовете на тъчпада и превъртането така, както очакват ръцете ви: като в Windows, на Mac или в GNOME. Изберете всяко поотделно. Нищо не се променя, докато не натиснете <b>Запазване</b>."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "Клавишът Калкулатор отваря калкулатора на стартера"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Клавишът Copilot отваря стартера"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "Клавишът за дисплей сменя режима на дисплея"
+  },
+  "The Dock": {
+    "The Dock": "Докът"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "Клавишът Explorer или My Computer отваря Файлове"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "Linux системата отдолу: драйверите и основните програми. Обновява се като едно цяло и пази предишната версия."
+  },
+  "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": {
+    "The Oni Blue logo in the dock opens all your apps. Or tap {Super}, your Super key.": "Логото на Oni Blue в дока отваря всичките ви приложения. Или натиснете {Super}, вашия клавиш Super."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "Клавишът за търсене отваря стартера"
+  },
+  "The Settings app": {
+    "The Settings app": "Приложението Настройки"
+  },
+  "The Super key": {
+    "The Super key": "Клавишът Super"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "Клавишът Super на вашата клавиатура"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "Клавишът Tools отваря Настройки"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "Магазинът за приложения. Приложенията идват от Flathub и се обновяват сами всеки ден."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "Магазинът за приложения. Потърсете приложение, инсталирайте го и то се обновява само."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "Лентата горе: работните плотове вляво, часовникът в средата, Wi-Fi, звукът и останалото вдясно."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "Лентата в горната част на екрана"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "Лентата, стартерът и настройките около прозорците ви"
+  },
+  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
+    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Основата е образ само за четене. Вземайте приложения от Flathub. Слагайте CLI инструменти в Homebrew (`brew`) или в toolbox или distrobox контейнер. Наслагването на RPM с `rpm-ostree install` работи, но забавя обновленията и е крайна мярка."
+  },
+  "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": {
+    "The browsers you picked in the installer. **Helium** is Oni Blue's pick: a private Chromium browser, and Chrome extensions work": "Браузърите, които избрахте в инсталатора. **Helium** е изборът на Oni Blue: поверителен браузър на Chromium, и разширенията за Chrome работят"
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "Етикетите, които не се побират, чакат под <b>Още</b>."
+  },
+  "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "Докът в долната част на екрана. Логото на Oni Blue в левия му край отваря стартера. Превключвайте приложения с {Alt+Tab} или {Super+Tab}"
+  },
+  "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.": "Докът долу. Логото на Oni Blue в левия му край също отваря стартера."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "Двигателят под капака"
+  },
+  "The essentials": {
+    "The essentials": "Най-важното"
+  },
+  "The foundation": {
+    "The foundation": "Основата"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "Зъбчатото колело отваря настройките му: кои етикети се показват и в какъв ред. Търсенето в мрежата е изключено, докато не го включите там. Говори езика на вашата работна среда."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "Зъбчатото колело отваря настройките на стартера: кои етикети се показват и в какъв ред. Въвеждането на <b>настройки на стартера</b> също води там."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "Началният екран, лентата на състоянието и падащите настройки на телефон"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "Клавишите за подсветката на клавиатурата я правят по-ярка или по-тъмна"
+  },
+  "The launcher": {
+    "The launcher": "Стартерът"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "Собствените настройки на стартера, намирани по име."
+  },
+  "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Tap {Super} on your desktop to get the real one. Pick an app.": "Стартерът. Натиснете {Super} на работния си плот за истинския. Изберете приложение."
+  },
+  "The list of all apps": {
+    "The list of all apps": "Списъкът с всички приложения"
+  },
+  "The menu bar": {
+    "The menu bar": "Лентата с менюта"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "Менютата на приложенията в лентата с менюта"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "Лентата с менюта, Dock, Spotlight и Control Center заедно"
+  },
+  "The mouse works too": {
+    "The mouse works too": "Мишката също работи"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "Новото копие на системата поема. Предишното остава на диска."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "Следващият сайт, който отворите, винаги ще отива в профила, който изберете. Щракнете върху връзка."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Частта от Windows, която мести и прилепва прозорци"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Частта от Windows, която никога не виждате, с вградено възстановяване на системата"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "Частта от macOS, която мести прозорци, плюс Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "Частта от macOS, която никога не виждате, запечатана, за да не могат приложенията да я променят"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "Частта, която подрежда прозорците ви"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "Частите, които работят различно от класическа дистрибуция. Опитайте няколко команди."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "Изборът пита кой профил. Щракнете върху карта или натиснете <kbd>1</kbd> до <kbd>3</kbd>. <kbd>C</kbd> вместо това копира връзката."
+  },
+  "The pieces": {
+    "The pieces": "Частите"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "Рецептата, за която ти казах:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "Същото в подробности: намерете най-големите файлове и папки."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "Същият раздел мести бутоните наляво или надясно и настройва <b>Всички прозорци</b> наведнъж."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Същото: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "Сесията работи под uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "Обвивката е fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "Обвивката, която реално ползвате: лентата, докът, известията, бързите настройки и приложението за настройки. Променяйте всичко в DMS Настройки."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "Лентата на състоянието на телефон"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "Лентата в горната част на прозореца с името му и бутона за затваряне. Промените важат веднага."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "Системата отдолу, която се обновява като едно цяло"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "Системата се обновява сама на заден план и превключва при следващия рестарт."
+  },
+  "The system updates itself overnight and switches over when you restart.": {
+    "The system updates itself overnight and switches over when you restart.": "Системата се обновява сама през нощта и превключва, когато рестартирате."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "Лентата на задачите, менюто „Старт“, Центърът за действия и заключеният екран заедно"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "Терминалът е Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "Терминалът, за въвеждани команди."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "Трите комети в логото разказват историята: версията, която ползвате <b>сега</b>, <b>следващата</b>, която чака, и тази от <b>преди</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "Горната лента: часовникът в средата, Wi-Fi и звукът вдясно"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "Предишната версия винаги се пази. Изберете я в менюто за зареждане (задръжте Shift при стартиране на компютъра)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "Колелцето минава от етикет на етикет."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "Цялата операционна система: всичко отдолу, настроено да работи заедно."
+  },
+  "The whole thing": {
+    "The whole thing": "Цялото нещо"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Тези клавишни комбинации се променят. Всички останали си остават."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "Те се изграждат всяка нощ и идват на заден план. Прилагат се при рестарт, а последната версия остава в менюто за зареждане. `rpm-ostree status` показва какво ползвате."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "Светят. Щракнете върху един."
+  },
+  "Think of…": {
+    "Think of…": "Представете си…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Това приложение винаги има заглавна лента."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Това приложение никога няма заглавна лента."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Това изчиства откъде идвате, отговорите ви, отметките в лентата и списъка ви за първите десет минути."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "На този работен плот няма прозорец за пренасяне. Изберете плот, на който има."
+  },
+  "This guide as text": {
+    "This guide as text": "Тази обиколка като текст"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Тази обиколка. Отворете я отново от стартера по всяко време."
+  },
+  "This window": {
+    "This window": "Този прозорец"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Три пръста наляво или надясно"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Три пръста настрани"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Три пръста нагоре или надолу"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Отметнете, когато е готово"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Демонстрация на плочките. Натиснете T за терминал, E за Файлове, Q за затваряне, J за обръщане на разделянето, F за цял екран, Shift+F за плаващ, стрелките за прилепване и максимизиране."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Прозорци в плочки"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Заглавни ленти"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Демонстрация на заглавните ленти. Натиснете Shift+T, за да отворите раздела Заглавни ленти, Escape, за да го затворите."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Заглавни ленти само където са <em>нужни</em>"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Заглавни ленти: „Автоматично“, „Показване“ или „Скриване“ за всяко приложение"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "За изход от цял екран щракнете тук или натиснете F11"
+  },
+  "Touchpad": {
+    "Touchpad": "Тъчпад"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Жестове на тъчпада"
+  },
+  "Traditional": {
+    "Traditional": "Традиционно"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Пробване на лаптоп без поддръжка"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Опитайте: прозорците <em>делят</em> екрана"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Опитайте тези на истинския си работен плот. Отмятайте ги по пътя. Тази обиколка помни."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Опитайте: огън, луна, сърце"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "Включете <b>⌘ в приложенията, като на Mac</b> и ⌘C и ⌘V копират и поставят. На клавиатура за PC <b>⌘ до интервала</b> разменя клавишите."
+  },
+  "Two title bars": {
+    "Two title bars": "Две заглавни ленти"
+  },
+  "Two-finger click": {
+    "Two-finger click": "Щракване с два пръста"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Въведете <b>=</b> за сметки и преобразуване на мерни единици. {Super+R} изпълнява команда, {Super+.} намира емоджи."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Въведете <b>предварителни настройки</b> в стартера. Екранът <b>Вашият стил</b> в инсталатора го настрои веднъж; променяйте го тук по всяко време."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Въведете = в стартера или натиснете клавиша Калкулатор"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Въвеждане на емоджи"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Пишете в полето или щракнете върху етикет."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "Под всичко стои Fedora Silverblue. Тя е <b>базирана на образ</b> (наричана още атомарна или неизменяема): системата е едно запечатано цяло, което приложенията не могат да променят, а всяко обновление е изцяло ново копие."
+  },
+  "Undo": {
+    "Undo": "Отмяна"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Отмяна (в приложенията)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Отменено: %1 е отново както беше."
+  },
+  "Unplug": {
+    "Unplug": "Изключване от захранването"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Незапазени промени"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "До 10 работни плота: браузърът на единия, чатът на друг, игра на трети. Влачете настрани по работния плот, като при плъзгане с три пръста."
+  },
+  "Update ready": {
+    "Update ready": "Обновлението е готово"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Обновления и отмяна"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "Обновленията са цели образи"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "Обновленията идват цели, а предишната версия винаги се пази."
+  },
+  "Updates come at night": {
+    "Updates come at night": "Обновленията идват през нощта"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "Свикнали сте с GNOME?"
+  },
+  "Utilities": {
+    "Utilities": "Помощни програми"
+  },
+  "Version %1": {
+    "Version %1": "Версия %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "Версия %1 не стартира правилно…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "Версия %1, изтегля се"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "Версия %1, предишна"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "Версия %1, готова"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "Видеото се пуска в %1."
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Преминете през <em>обновление</em>"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Тапет"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Избор на тапет"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Настройки на тапета"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Тапети"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Искате друго приложение? Изберете го в <b>DMS Настройки → Приложения по подразбиране</b> или щракнете с десен бутон върху файла → <b>Отваряне с</b> → <b>Винаги да се ползва</b>. Вашият избор е над нашия."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Да е плаващ?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "Ще сравняваме всичко с това, което вече познавате."
+  },
+  "Weather": {
+    "Weather": "Времето"
+  },
+  "Web app · Helium, Personal": {
+    "Web app · Helium, Personal": "Уеб приложение · Helium, Лично"
+  },
+  "Web app · Helium, Work": {
+    "Web app · Helium, Work": "Уеб приложение · Helium, Работа"
+  },
+  "Web apps": {
+    "Web apps": "Уеб приложения"
+  },
+  "Web apps and Android apps": {
+    "Web apps and Android apps": "Уеб приложения и приложения за Android"
+  },
+  "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": {
+    "Web apps show their browser and profile, like “Gmail · Work”. Once Android apps are set up, they get their own chip and a small badge.": "Уеб приложенията показват своя браузър и профил, например „Gmail · Работа“. Щом приложенията за Android са настроени, те получават свой етикет и малка значка."
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Уеб приложенията, инсталирани от браузъра ви, казват в кой браузър и профил се отварят, например „Gmail · Работа“."
+  },
+  "Web browser": {
+    "Web browser": "Уеб браузър"
+  },
+  "Welcome": {
+    "Welcome": "Добре дошли"
+  },
+  "Welcome back.": {
+    "Welcome back.": "Добре дошли отново."
+  },
+  "Welcome to Oni Blue": {
+    "Welcome to Oni Blue": "Добре дошли в Oni Blue"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "С какво е изграден DMS (никога не е нужно да го пипате)"
+  },
+  "What Oni Blue is": {
+    "What Oni Blue is": "Какво е Oni Blue"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Какво искате да <em>инсталирате?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Какво споделя този компютър?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "Ами ако не може да стартира?"
+  },
+  "What it is": {
+    "What it is": "Какво е"
+  },
+  "What opens files": {
+    "What opens files": "Какво отваря файловете"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "Какво отваря вашите <em>файлове</em>"
+  },
+  "What you know": {
+    "What you know": "Какво познавате"
+  },
+  "What you want": {
+    "What you want": "Какво искате"
+  },
+  "What's happening": {
+    "What's happening": "Какво става"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "Когато нещо <em>не е наред</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "Когато нещо не е наред"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Къде <em>отиде</em> всичко?"
+  },
+  "Where it is": {
+    "Where it is": "Къде е"
+  },
+  "Where it lives": {
+    "Where it lives": "Къде живее"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "Откъде идват повечето приложения"
+  },
+  "Where things are": {
+    "Where things are": "Къде какво е"
+  },
+  "Where you come from": {
+    "Where you come from": "Откъде идвате"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Кои етикети се показват и в какъв ред"
+  },
+  "Which keys?": {
+    "Which keys?": "Кои клавиши?"
+  },
+  "Which side": {
+    "Which side": "Коя страна"
+  },
+  "Window transparency": {
+    "Window transparency": "Прозрачност на прозорците"
+  },
+  "Windows": {
+    "Windows": "Windows"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Windows като цяло"
+  },
+  "Windows key": {
+    "Windows key": "Клавиш Windows"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Прозорците започват леко прозрачни. Бутонът <b>Прозрачност на прозорците</b> в горната лента ги прави плътни; слънцето и луната до него превключват светло и тъмно."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: малка светлинка, която казва „заемам се“"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "С един прозорец няма къде другаде да отиде. Отворете още един, после влачете отново."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "Със starship, zoxide (`cd` скача до папки, които ползвате често), eza и bat. `micro` е редакторът по подразбиране. bash още е тук."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "С палеца и три пръста: всички приложения или празен работен плот"
+  },
+  "Work": {
+    "Work": "Работа"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. Oni Blue asks first. Click a link in the chat.": "Работа, лично, училище. Повечето от нас имат няколко профила в браузъра, а връзките попадат в този, който е бил отворен последен. Oni Blue пита първо. Щракнете върху връзка в чата."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Записва инсталатор (.iso файл) на USB флашка."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Да, разбрах"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Можете да превключите по всяко време с бутона %1 горе или с <kbd>F11</kbd>."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "Не ви трябват имената, за да я ползвате. Те помагат, когато търсите помощ."
+  },
+  "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use Oni Blue. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Не ви трябват тези имена, за да ползвате Oni Blue. Те помагат, когато търсите помощ или някой каже „това е от Hyprland“. Посочете парче."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "Имате десет работни плота: {Super+1} до {Super+0} или плъзнете с три пръста."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "Познавате dnf и терминал"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Никога не ви трябват: всичко работи и с мишката. Щракнете върху {Super} и всеки клавиш, който прави нещо с него, светва. Щракнете върху светещ клавиш."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "<em>Готови</em> сте"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "Вие сте на <b>версия %1</b>. Версия %2 остава в менюто за зареждане за всеки случай. Файловете ви не са мърдали."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "Вие сте на работен плот <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Вие сте на работен плот <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "Ползвате <b>версия %1</b>. Файловете ви стоят в отворения център, отделно от системата. Натиснете стъпка 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "Ползвате <b>версия 2</b>. Файловете ви стоят в средата, отделно от системата. Натиснете стъпка 1."
+  },
+  "Your call": {
+    "Your call": "Вие решавате"
+  },
+  "Your files": {
+    "Your files": "Вашите файлове"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "Вашите файлове и папки. Дисковете и USB флашките също се показват тук."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "Файловете ви стоят отделно: обновленията и връщането назад никога не ги пипат."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "Вашите файлове<small>Отделно. Никога не се пипат.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "Първите ви <em>десет минути</em>"
+  },
+  "Your map": {
+    "Your map": "Вашата карта"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "Вашите клавиши остават"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` казва `ID=oni-blue` и `ID_LIKE=\"fedora\"`, като Bluefin. Инсталационните скриптове с поддръжка на Fedora четат `ID_LIKE`. Скрипт, който проверява само `ID=fedora`, може да каже \"unsupported\", затова ползвайте инструкциите му за Fedora или toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar и още), `xz` и `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, а не старият формат `.conf`. DMS притежава файловете в `~/.config/hypr/dms/`: клавишни комбинации, цветове, монитори и правила за прозорци. Редактирайте ги в DMS Настройки, не на ръка, иначе DMS ще ги презапише. Слагайте своите промени в `binds-user.lua` и в свои файлове."
+  },
+  "a web link": {
+    "a web link": "уеб връзка"
+  },
+  "blue heart": {
+    "blue heart": "синьо сърце"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, контейнери"
+  },
+  "comet": {
+    "comet": "комета"
+  },
+  "current": {
+    "current": "текуща"
+  },
+  "desktops demo": {
+    "desktops demo": "демонстрация на работните плотове"
+  },
+  "everyday things": {
+    "everyday things": "ежедневни неща"
+  },
+  "fire": {
+    "fire": "огън"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · демонстрационен терминал, който обяснява, но не изпълнява"
+  },
+  "getting apps": {
+    "getting apps": "вземане на приложения"
+  },
+  "heart": {
+    "heart": "сърце"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock или swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS или Android на телефон"
+  },
+  "launcher settings": {
+    "launcher settings": "настройки на стартера"
+  },
+  "limit": {
+    "limit": "лимит"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS като цяло"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako или swaync"
+  },
+  "moon": {
+    "moon": "луна"
+  },
+  "nothing waiting": {
+    "nothing waiting": "нищо не чака"
+  },
+  "nothing yet": {
+    "nothing yet": "още нищо"
+  },
+  "overnight": {
+    "overnight": "през нощта"
+  },
+  "private": {
+    "private": "поверително"
+  },
+  "rocket": {
+    "rocket": "ракета"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi или fuzzel"
+  },
+  "slide": {
+    "slide": "слайд"
+  },
+  "sparkles": {
+    "sparkles": "искри"
+  },
+  "star": {
+    "star": "звезда"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww или hyprpaper, с цветове от matugen"
+  },
+  "the Windows key": {
+    "the Windows key": "клавишът Windows"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "клавишът Windows или ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "клавишът ⌘ Command"
+  },
+  "thumbs up": {
+    "thumbs up": "палец нагоре"
+  },
+  "tiling demo": {
+    "tiling demo": "демонстрация на плочките"
+  },
+  "title bars": {
+    "title bars": "заглавни ленти"
+  },
+  "title bars demo": {
+    "title bars demo": "демонстрация на заглавните ленти"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "обновления и Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "махване"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} пренесе <b>%2</b> от работен плот %3 на работен плот %4, а вие отидохте с него."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} се премести в <b>%2</b>."
+  },
+  "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab": "{Alt+Tab}. С клавиши като на Mac от Предварителни настройки: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} е за системата: отваряне на приложения, местене на прозорци и смяна на работни плотове. Искате ⌘C и ⌘V? Включете **⌘ в приложенията, като на Mac** в приложението Предварителни настройки."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. В терминал ползвайте {Ctrl+Shift+C} и {Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, като Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} показва всяка комбинация по всяко време."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} до {Super+0} отиват на работни плотове от 1 до 10. {Super+Ctrl+Left} и {Super+Ctrl+Right} минават през използваните."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} отваря бързите настройки: Wi-Fi, Bluetooth, звук, яркост."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} отваря профил без връзка."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Всяка връзка, която щракнете, пита кой браузър и профил да ползва. Зъбчатото колело (или S) отваря настройките му"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Натиснете отново, за да върнете прозорците си"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} отваря DMS Настройки, където може да се промени почти всичко тук."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Бързи настройки: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} обръща разделянето. {Super+Left} {Super+Right} прилепват прозорец към страна."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">или</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} заключва екрана."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} показва известията ви."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} превключва към следващия профил на дисплея"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (терминалите питат първо)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} до {Super+Shift+0} местят прозореца, в който сте, на този работен плот, и вие отивате с него."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} прави прозореца плаващ и го връща обратно."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} или {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. С клавиши като на Mac от Предварителни настройки: ⌘⇧3, ⌘⇧4 и ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T} или <b>заглавни ленти</b> в стартера"
+  },
+  "{Super+Space}, or tap {Super}": {
+    "{Super+Space}, or tap {Super}": "{Super+Space} или натиснете {Super}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Обзор.</b> Щракнете върху работен плот, за да отидете там."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} показва всички прозорци и работни плотове наведнъж. {Super+Ctrl+D} отваря нов, празен работен плот."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab} и {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab} или плъзнете нагоре с три пръста"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} го отваря."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} отваря избора на тапет. За да добавите свои снимки, отворете приложението **Тапети**."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + влачене"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + влачене с десен бутон"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  }
+}

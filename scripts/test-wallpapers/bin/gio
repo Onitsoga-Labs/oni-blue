@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Fake `gio trash -- PATH`: into $XDG_DATA_HOME/Trash/files, like gio
+[ "$1" = trash ] || exit 2
+shift; [ "$1" = -- ] && shift
+mkdir -p "$XDG_DATA_HOME/Trash/files" "$XDG_DATA_HOME/Trash/info"
+for p in "$@"; do
+    n=$(basename "$p")
+    mv -- "$p" "$XDG_DATA_HOME/Trash/files/$n"
+    printf '[Trash Info]\nPath=%s\nDeletionDate=%s\n' "$p" "$(date +%Y-%m-%dT%H:%M:%S)" > "$XDG_DATA_HOME/Trash/info/$n.trashinfo"
+done

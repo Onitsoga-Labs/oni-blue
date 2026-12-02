@@ -14,6 +14,8 @@
 // start-up screen shares in /usr/share/oni-blue/mark): Boot on the welcome screen,
 // Progress while installing, the Spin-up finish when done, Needs attention on errors.
 // Brand colors only: night #0A1020, cream #F3ECE0, Onibi blue #4F8DF5.
+// Every word on screen goes through i18n.tr() (translations/<lang>.json, ONI-165);
+// right-to-left languages mirror the layout. docs/MAINTAINING.md → Translations.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -34,10 +36,159 @@ ShellRoot {
     readonly property color blue: "#4F8DF5"
     readonly property color warn: "#F5B44F"
     readonly property string font: "Inter"
+    // Phosphor icons (MIT, by Helena Zhang and Tobias Fried; the fonts come with the OS
+    // image, pinned in build_files/build.sh). Duotone: each icon is two glyphs, a soft
+    // fill at 20% and the outline on top. Bold: the small ticks. Names as on
+    // phosphoricons.com; add one with its two code points from Phosphor's duotone CSS.
+    FontLoader { id: duoFont; source: "file:///usr/share/fonts/phosphor/Phosphor-Duotone.ttf" }
+    FontLoader { id: boldFont; source: "file:///usr/share/fonts/phosphor/Phosphor-Bold.ttf" }
+    readonly property bool hasDuo: duoFont.status === FontLoader.Ready
+    readonly property bool hasBold: boldFont.status === FontLoader.Ready
+    readonly property var duo: ({
+        "android-logo": ["\ue008", "\ue009"],
+        "app-window": ["\ue5da", "\ue5db"],
+        "apple-logo": ["\ue516", "\ue517"],
+        "arrow-clockwise": ["\ue036", "\ue037"],
+        "arrow-counter-clockwise": ["\ue038", "\ue039"],
+        "arrow-left": ["\ue058", "\ue059"],
+        "arrow-right": ["\ue06c", "\ue06d"],
+        "beer-stein": ["\ueb62", "\ueb63"],
+        "buildings": ["\ue102", "\ue105"],
+        "caret-down": ["\ue136", "\ue137"],
+        "caret-up": ["\ue13c", "\ue13d"],
+        "check-circle": ["\ue184", "\ue185"],
+        "circle-half": ["\ue18c", "\ue18d"],
+        "clock": ["\ue19a", "\ue19b"],
+        "cloud-slash": ["\ue1b6", "\ue1b7"],
+        "cloud-sun": ["\ue540", "\ue541"],
+        "command": ["\ue1c4", "\ue1c5"],
+        "compass": ["\ue1c8", "\ue1c9"],
+        "desktop": ["\ue560", "\ue561"],
+        "dice-five": ["\ue1ee", "\ue1ef"],
+        "download-simple": ["\ue20c", "\ue20d"],
+        "eye": ["\ue220", "\ue221"],
+        "eye-slash": ["\ue224", "\ue225"],
+        "footprints": ["\uea88", "\uea89"],
+        "globe": ["\ue288", "\ue289"],
+        "globe-hemisphere-west": ["\ue28c", "\ue28d"],
+        "hand-waving": ["\ue580", "\ue581"],
+        "hard-drive": ["\ue29e", "\ue29f"],
+        "hard-drives": ["\ue2a0", "\ue2a1"],
+        "identification-card": ["\ue2c8", "\ue2c9"],
+        "images": ["\ue836", "\ue837"],
+        "laptop": ["\ue586", "\ue587"],
+        "keyboard": ["\ue2d8", "\ue2d9"],
+        "link": ["\ue2e2", "\ue2e3"],
+        "list-checks": ["\ueadc", "\ueadd"],
+        "lock-key": ["\ue2fe", "\ue2ff"],
+        "lock-simple": ["\ue308", "\ue309"],
+        "map-pin": ["\ue316", "\ue317"],
+        "moon": ["\ue330", "\ue331"],
+        "mouse-scroll": ["\ue332", "\ue333"],
+        "palette": ["\ue6c8", "\ue6c9"],
+        "pencil-simple": ["\ue3b4", "\ue3b5"],
+        "play-circle": ["\ue3d2", "\ue3d3"],
+        "plugs-connected": ["\ueb5a", "\ueb5b"],
+        "plus-circle": ["\ue3d6", "\ue3d7"],
+        "share-network": ["\ue408", "\ue40b"],
+        "shield-check": ["\ue40c", "\ue40f"],
+        "sign-in": ["\ue428", "\ue429"],
+        "sliders-horizontal": ["\ue434", "\ue435"],
+        "sparkle": ["\ue6a2", "\ue6a3"],
+        "squares-four": ["\ue464", "\ue465"],
+        "stack": ["\ue466", "\ue467"],
+        "sun": ["\ue472", "\ue473"],
+        "trash": ["\ue4a6", "\ue4a7"],
+        "usb": ["\ue956", "\ue957"],
+        "user": ["\ue4c2", "\ue4c3"],
+        "user-circle": ["\ue4c4", "\ue4c5"],
+        "users-three": ["\ue68e", "\ue68f"],
+        "warning": ["\ue4e0", "\ue4e1"],
+        "wifi-high": ["\ue4ea", "\ue4eb"],
+        "wifi-low": ["\ue4ec", "\ue4ed"],
+        "wifi-medium": ["\ue4ee", "\ue4ef"],
+        "wifi-slash": ["\ue4f2", "\ue4f3"],
+        "windows-logo": ["\ue692", "\ue693"]
+    })
     readonly property string mono: "JetBrains Mono"
 
+    // ---- language -----------------------------------------------------------
+    // OniI18n.qml links to /usr/share/oni-blue/i18n (part of the OS image) and reads
+    // ./translations. It starts on the live system's language (LC_ALL, LANG), else English;
+    // the language button on the welcome screen switches the whole wizard. The language
+    // picked there becomes the installed system's language (finish writes
+    // /etc/locale.conf; DMS follows it). Names: each language in its own words.
+    OniI18n { id: i18n }
+    readonly property var langs: [
+        { c: "en", n: "English" }, { c: "ar", n: "العربية" }, { c: "bg", n: "Български" },
+        { c: "de", n: "Deutsch" }, { c: "eo", n: "Esperanto" }, { c: "es", n: "Español" },
+        { c: "fa", n: "فارسی" }, { c: "fr", n: "Français" }, { c: "he", n: "עברית" },
+        { c: "hu", n: "Magyar" }, { c: "it", n: "Italiano" }, { c: "ja", n: "日本語" },
+        { c: "ko", n: "한국어" }, { c: "nl", n: "Nederlands" }, { c: "pl", n: "Polski" },
+        { c: "pt", n: "Português" }, { c: "ru", n: "Русский" }, { c: "sv", n: "Svenska" },
+        { c: "tr", n: "Türkçe" }, { c: "uk", n: "Українська" }, { c: "vi", n: "Tiếng Việt" },
+        { c: "zh_CN", n: "简体中文" }, { c: "zh_TW", n: "繁體中文" }
+    ]
+    property string uiLang: ""          // "" until the person picks one with the button
+    property string autoLang: "en"      // what the live system's locale gave at start
+    readonly property string langNow: uiLang || autoLang
+    property bool langOpen: false
+    property bool langAsked: false    // the list opens by itself once, on the first screen
+    // The same file OniI18n loads for a locale: "pt_BR" -> pt, "zh_TW" -> zh_TW, "fi" -> en
+    function langOf(loc) {
+        const has = c => langs.some(x => x.c === c)
+        const u = String(loc).replace("-", "_"), l = u.split("_")[0]
+        return has(u) ? u : has(l) ? l : "en"
+    }
+    function langName(c) {
+        for (const x of langs) if (x.c === c) return x.n
+        return "English"
+    }
+    // A language brings its keyboard until the person picks one in the Keyboard menu.
+    // Languages not written in Latin letters keep US, so passwords stay typeable.
+    readonly property var langKeymap: ({ de: "de", fr: "fr", es: "es", it: "it", pt: "br", pl: "pl", sv: "se", nl: "nl", hu: "hu", tr: "tr", ja: "jp" })
+    property bool kbPicked: false
+    property bool kbOpen: false
+    function keymapName(k) {
+        for (const m of keymaps) if (m.k === k) return m.t
+        return k
+    }
+    function setLang(c) {
+        uiLang = c; i18n.dmsLocale = c
+        if (!kbPicked && langKeymap[c] && langKeymap[c] !== keymap) setKeymap(langKeymap[c])
+    }
+    // OniI18n re-reads DMS's session.json when it changes; the button's pick stays
+    Connections {
+        target: i18n
+        function onDmsLocaleChanged() { if (root.uiLang !== "" && i18n.dmsLocale !== root.uiLang) i18n.dmsLocale = root.uiLang }
+    }
+    // What the backend prints (oni-install DETAIL and ERROR lines, disk kinds), in the
+    // person's language. The backend stays English, because this file parses it. Names,
+    // paths and commands inside a line stay as they came. Fixed lines go through
+    // i18n.tr(line): their keys are added by hand (docs/MAINTAINING.md → Translations).
+    function said(l) {
+        const known = [
+            [/^Erasing (.+) \((.+)\)$/, i18n.tr("Erasing %1 (%2)")],
+            [/^(\d+) apps from the installer, no internet needed$/, i18n.tr("%1 apps from the installer, no internet needed")],
+            [/^(.+), administrator of this computer$/, i18n.tr("%1, administrator of this computer")],
+            [/^(.*) · (.*) · (.*) keyboard$/, i18n.tr("%1 · %2 · %3 keyboard")],
+            [/^This step failed: (.*)$/, i18n.tr("This step failed: %1")],
+            [/^(.+) isn't a disk\.$/, i18n.tr("%1 isn't a disk.")],
+            [/^(.+) is out of range now\. Move closer, or look again\.$/, i18n.tr("%1 is out of range now. Move closer, or look again.")],
+            [/^Couldn't join (.+?): (.*)$/, i18n.tr("Couldn't join %1: %2")]
+        ]
+        for (const k of known) {
+            const m = String(l).match(k[0])
+            if (!m) continue
+            let s = k[1]
+            for (let i = 1; i < m.length; i++) s = s.arg(m[i])
+            return s
+        }
+        return i18n.tr(l)
+    }
+
     // ---- state --------------------------------------------------------------
-    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 7 wallpapers, 9 internet, 12 apps, 10 browser, 11 android, 8 privacy, 4 installing, 5 done, 6 error
+    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 13 style, 7 wallpapers, 9 internet, 12 apps, 10 browser, 11 android, 8 privacy, 4 installing, 5 done, 6 error
     property var disks: []
     property var disk: null
     property bool encrypt: true
@@ -93,51 +244,80 @@ ShellRoot {
     property bool androidAsked: false   // the screen was shown, so its answer counts
     readonly property bool askAndroid: online || androidAsked
     readonly property var androidChoices: [
-        { id: "", name: "Not now", tag: "",
-          text: "Nothing downloads. Add Android apps any time: type ujust setup-android in a terminal.",
+        { id: "", name: i18n.tr("Not now"), tag: "",
+          text: i18n.tr("Nothing downloads. Add Android apps any time: type ujust setup-android in a terminal."),
           privacy: "", source: "" },
-        { id: "nogoogle", name: "Android without Google", tag: "Oni Blue's pick",
-          text: "Aurora Store gets you apps from the Play Store with no Google account. F-Droid has free, open-source apps. You can also double-click any .apk file to install it.",
-          privacy: "Aurora Store borrows a shared, anonymous Google account from Aurora's own server, then downloads from Google Play. Aurora and Google see your internet address and device type, not who you are. F-Droid needs no account.",
-          source: "Aurora Store and F-Droid come from f-droid.org" },
+        { id: "nogoogle", name: i18n.tr("Android without Google"), tag: i18n.tr("Oni Blue's pick"),
+          text: i18n.tr("Aurora Store gets you apps from the Play Store with no Google account. F-Droid has free, open-source apps. You can also double-click any .apk file to install it."),
+          privacy: i18n.tr("Aurora Store borrows a shared, anonymous Google account from Aurora's own server, then downloads from Google Play. Aurora and Google see your internet address and device type, not who you are. F-Droid needs no account."),
+          source: i18n.tr("Aurora Store and F-Droid come from f-droid.org") },
         { id: "google", name: "Google Play", tag: "",
-          text: "The real Play Store, signed in with your Google account. One step after setup: register this computer on Google's own page. Oni Blue copies the code for you.",
-          privacy: "You sign in to Google, and Google Play Services run inside Android. Google sees your account, your apps and this computer, as on an Android phone.",
-          source: "From Waydroid's servers: Google doesn't license Play for PCs, so Oni Blue can't include it" }
+          text: i18n.tr("The real Play Store, signed in with your Google account. One step after setup: register this computer on Google's own page. Oni Blue copies the code for you."),
+          privacy: i18n.tr("You sign in to Google, and Google Play Services run inside Android. Google sees your account, your apps and this computer, as on an Android phone."),
+          source: i18n.tr("From Waydroid's servers: Google doesn't license Play for PCs, so Oni Blue can't include it") }
     ]
     // Apps screen: the apps on this stick (installer/build.sh lists them), copied while the
     // person types, and the ArtCraft launcher, an extra: not picked to start with. It's a
     // download (first boot, once online), never on the stick.
     property var stickApps: []          // app names, /usr/share/oni-blue/installer/apps.json
     property bool artcraft: false
-    readonly property string artcraftNote: "The launcher and the apps you pick download from ArtCraft (getartcraft.com) and GitHub, and check there for updates. Font previews come from ArtCraft's preview server. These servers see your internet address, as any website does. ArtCraft and its apps have their own privacy settings, which you manage in each app."
+    // Your style (page 13, ONI-179): light or dark, and the computer the person knows.
+    // Not privacy-related. finish seeds DMS's own light mode (session isLightMode) and
+    // the Presets marker (~/.local/state/oni-blue/presets-pending) once; the first login
+    // applies the marker through DMS. The Presets app changes all of it later.
+    property bool lightMode: false            // dark to start with (owner, ONI-179)
+    property string comingFrom: "default"     // windows, mac, gnome, or default (not sure)
+    property var naturalPick: null            // null: scrolling follows comingFrom
+    property bool cmdCopy: false              // Mac only: ⌘C, ⌘V and the rest go to the app
+    property var tbLeftPick: null             // null: window buttons follow comingFrom (Mac: left)
+    readonly property bool tbLeft: tbLeftPick !== null ? tbLeftPick : comingFrom === "mac"
+    property bool screenNotch: false          // a camera notch (newer MacBooks): the bar keeps its middle free
+    readonly property bool naturalScroll: naturalPick !== null ? naturalPick : comingFrom !== "default"
+    // The marker's scroll style: the pick's own, or the nearest one when flipped
+    // (presets.json: windows and gnome natural on the touchpad, mac on the mouse too)
+    readonly property string scrollStyle: naturalPick === null || naturalPick === (comingFrom !== "default") ? comingFrom
+        : naturalPick ? "windows" : "default"
+    readonly property var fromChoices: [
+        { id: "windows", t: "Windows", i: "windows-logo", d: i18n.tr("Win for Start, Alt+Tab, Win+D, Win+Shift+S") },
+        { id: "mac", t: "Mac", i: "apple-logo", d: i18n.tr("⌘Space, ⌘Tab, ⌘⇧4 and natural scrolling") },
+        { id: "gnome", t: "GNOME", i: "footprints", d: i18n.tr("Super for Activities, Super+A for apps") },
+        { id: "default", t: i18n.tr("Something else"), i: "sparkle", d: i18n.tr("Or not sure. Oni Blue's own, close to Windows") }
+    ]
+    function pickFrom(id) { comingFrom = id; naturalPick = null; tbLeftPick = null }
+    readonly property string artcraftNote: i18n.tr("The launcher and the apps you pick download from ArtCraft (getartcraft.com) and GitHub, and check there for updates. Font previews come from ArtCraft's preview server. These servers see your internet address, as any website does. ArtCraft and its apps have their own privacy settings, which you manage in each app.")
     // What the launcher offers, grouped so the choice is clear before picking it
     readonly property var artcraftSuites: [
-        { t: "Office", apps: "Documents (WordCraft), spreadsheets (GridCraft), slides (DeckCraft), PDFs (PdfCraft)" },
-        { t: "Photo, video and sound", apps: "Photo editing (PhotoCraft), photo library and raw (LightCraft), video (FilmCraft), audio (SoundCraft), animation (AniCraft), effects (EffectCraft)" },
-        { t: "Design", apps: "Illustration (VectorCraft), page layout (DesignCraft), app and web design (FigCraft)" },
-        { t: "3D and industrial design", apps: "CAD (CADCraft), materials (MaterialCraft), 3D texture painting (TextureCraft)" }
+        { t: i18n.tr("Office"), apps: i18n.tr("Documents (WordCraft), spreadsheets (GridCraft), slides (DeckCraft), PDFs (PdfCraft)") },
+        { t: i18n.tr("Photo, video and sound"), apps: i18n.tr("Photo editing (PhotoCraft), photo library and raw (LightCraft), video (FilmCraft), audio (SoundCraft), animation (AniCraft), effects (EffectCraft)") },
+        { t: i18n.tr("Design"), apps: i18n.tr("Illustration (VectorCraft), page layout (DesignCraft), app and web design (FigCraft)") },
+        { t: i18n.tr("3D and industrial design"), apps: i18n.tr("CAD (CADCraft), materials (MaterialCraft), 3D texture painting (TextureCraft)") }
     ]
     function androidChoice(id) {
         for (const c of androidChoices) if (c.id === id) return c
         return androidChoices[0]
     }
+    // Picked browsers that come from their makers' servers (how: vendor in browsers.json)
+    readonly property var vendorPicked: askBrowser ? browsers.filter(id => browserList.some(b => b.id === id && b.how === "vendor")) : []
     // Privacy choices made on other screens, listed on the Privacy screen with a way back
     readonly property var privacyElsewhere: {
         const out = [{
-            page: askBrowser ? 10 : -1, what: "Browser",
-            picked: !askBrowser ? "Helium, at first start" : browsers.length === 0 ? "None for now" : browsers.map(id => browserName(id)).join(", "),
-            note: "Each browser has its own privacy settings: tracking, sync, sign-in and what it reports to its maker. Oni Blue leaves them to you."
+            page: askBrowser ? 10 : -1, what: i18n.tr("Browser"),
+            picked: !askBrowser ? i18n.tr("Helium, at first start") : browsers.length === 0 ? i18n.tr("None for now") : browsers.map(id => browserName(id)).join(", "),
+            note: i18n.tr("Each browser has its own privacy settings: tracking, sync, sign-in and what it reports to its maker. Oni Blue leaves them to you.")
+                + (vendorPicked.length ? " " + (vendorPicked.length > 1
+                   ? i18n.tr("%1 download from their makers, and Oni Blue checks there for a new version every day.")
+                   : i18n.tr("%1 downloads from its maker, and Oni Blue checks there for a new version every day.")).arg(vendorPicked.map(id => browserName(id)).join(", ")) : "")
+                + (vendorPicked.indexOf("vivaldi") >= 0 ? " " + i18n.tr("Vivaldi downloads its video codecs from GitHub or the Snap Store when it first starts.") : "")
         }]
         if (askAndroid) {
             const c = androidChoice(android)
-            out.push({ page: 11, what: "Android apps", picked: c.name, note: c.privacy || "Nothing downloads, nothing is shared." })
+            out.push({ page: 11, what: i18n.tr("Android apps"), picked: c.name, note: c.privacy || i18n.tr("Nothing downloads, nothing is shared.") })
         }
-        out.push({ page: 12, what: "ArtCraft apps", picked: artcraft ? "Launcher added" : "Not added",
-                   note: artcraft ? artcraftNote : "Not added, so nothing asks ArtCraft's servers." })
+        out.push({ page: 12, what: i18n.tr("ArtCraft apps"), picked: artcraft ? i18n.tr("Launcher added") : i18n.tr("Not added"),
+                   note: artcraft ? artcraftNote : i18n.tr("Not added, so nothing asks ArtCraft's servers.") })
         out.push({
-            page: 3, what: "Computer name", picked: hostName,
-            note: "Other devices on your network see this name. It doesn't include your own name unless you type it in."
+            page: 3, what: i18n.tr("Computer name"), picked: hostName,
+            note: i18n.tr("Other devices on your network see this name. It doesn't include your own name unless you type it in.")
         })
         return out
     }
@@ -168,23 +348,24 @@ ShellRoot {
         { k: "nl", t: "Nederlands (US layout)", tz: "Europe/Amsterdam" }, { k: "se", t: "Svenska", tz: "Europe/Stockholm" },
         { k: "no", t: "Norsk", tz: "Europe/Oslo" }, { k: "dk", t: "Dansk", tz: "Europe/Copenhagen" },
         { k: "fi", t: "Suomi", tz: "Europe/Helsinki" }, { k: "pl", t: "Polski", tz: "Europe/Warsaw" },
-        { k: "cz", t: "Čeština", tz: "Europe/Prague" }, { k: "jp", t: "日本語", tz: "Asia/Tokyo" }
+        { k: "cz", t: "Čeština", tz: "Europe/Prague" }, { k: "hu", t: "Magyar", tz: "Europe/Budapest" },
+        { k: "tr", t: "Türkçe", tz: "Europe/Istanbul" }, { k: "jp", t: "日本語", tz: "Asia/Tokyo" }
     ]
     // Time zones most people need, by a name they'd recognize
     readonly property var popular: [
-        { z: "America/New_York", n: "US Eastern (New York)" }, { z: "America/Chicago", n: "US Central (Chicago)" },
-        { z: "America/Denver", n: "US Mountain (Denver)" }, { z: "America/Phoenix", n: "Arizona (Phoenix)" },
-        { z: "America/Los_Angeles", n: "US Pacific (Los Angeles)" }, { z: "America/Anchorage", n: "Alaska (Anchorage)" },
-        { z: "Pacific/Honolulu", n: "Hawaii (Honolulu)" }, { z: "America/Toronto", n: "Canada Eastern (Toronto)" },
-        { z: "America/Vancouver", n: "Canada Pacific (Vancouver)" }, { z: "America/Mexico_City", n: "Mexico (Mexico City)" },
-        { z: "America/Sao_Paulo", n: "Brazil (São Paulo)" }, { z: "Europe/London", n: "UK and Ireland (London)" },
-        { z: "Europe/Berlin", n: "Central Europe (Berlin)" }, { z: "Europe/Paris", n: "France (Paris)" },
-        { z: "Europe/Athens", n: "Eastern Europe (Athens)" }, { z: "Africa/Lagos", n: "West Africa (Lagos)" },
-        { z: "Africa/Johannesburg", n: "South Africa (Johannesburg)" }, { z: "Asia/Dubai", n: "Gulf (Dubai)" },
-        { z: "Asia/Kolkata", n: "India (Kolkata)" }, { z: "Asia/Singapore", n: "Singapore" },
-        { z: "Asia/Shanghai", n: "China (Shanghai)" }, { z: "Asia/Tokyo", n: "Japan (Tokyo)" },
-        { z: "Asia/Seoul", n: "Korea (Seoul)" }, { z: "Australia/Sydney", n: "Australia Eastern (Sydney)" },
-        { z: "Pacific/Auckland", n: "New Zealand (Auckland)" }, { z: "UTC", n: "UTC (no time zone)" }
+        { z: "America/New_York", n: i18n.tr("US Eastern (New York)") }, { z: "America/Chicago", n: i18n.tr("US Central (Chicago)") },
+        { z: "America/Denver", n: i18n.tr("US Mountain (Denver)") }, { z: "America/Phoenix", n: i18n.tr("Arizona (Phoenix)") },
+        { z: "America/Los_Angeles", n: i18n.tr("US Pacific (Los Angeles)") }, { z: "America/Anchorage", n: i18n.tr("Alaska (Anchorage)") },
+        { z: "Pacific/Honolulu", n: i18n.tr("Hawaii (Honolulu)") }, { z: "America/Toronto", n: i18n.tr("Canada Eastern (Toronto)") },
+        { z: "America/Vancouver", n: i18n.tr("Canada Pacific (Vancouver)") }, { z: "America/Mexico_City", n: i18n.tr("Mexico (Mexico City)") },
+        { z: "America/Sao_Paulo", n: i18n.tr("Brazil (São Paulo)") }, { z: "Europe/London", n: i18n.tr("UK and Ireland (London)") },
+        { z: "Europe/Berlin", n: i18n.tr("Central Europe (Berlin)") }, { z: "Europe/Paris", n: i18n.tr("France (Paris)") },
+        { z: "Europe/Athens", n: i18n.tr("Eastern Europe (Athens)") }, { z: "Africa/Lagos", n: i18n.tr("West Africa (Lagos)") },
+        { z: "Africa/Johannesburg", n: i18n.tr("South Africa (Johannesburg)") }, { z: "Asia/Dubai", n: i18n.tr("Gulf (Dubai)") },
+        { z: "Asia/Kolkata", n: i18n.tr("India (Kolkata)") }, { z: "Asia/Singapore", n: i18n.tr("Singapore") },
+        { z: "Asia/Shanghai", n: i18n.tr("China (Shanghai)") }, { z: "Asia/Tokyo", n: i18n.tr("Japan (Tokyo)") },
+        { z: "Asia/Seoul", n: i18n.tr("Korea (Seoul)") }, { z: "Australia/Sydney", n: i18n.tr("Australia Eastern (Sydney)") },
+        { z: "Pacific/Auckland", n: i18n.tr("New Zealand (Auckland)") }, { z: "UTC", n: i18n.tr("UTC (no time zone)") }
     ]
     // Computer names start as oni-blue-<word>; the whole name can be changed.
     // Words: light, space, fire, elements, gems and stones.
@@ -252,7 +433,7 @@ ShellRoot {
     }
     function accountNext() {
         if (!accountOk) return
-        page = wallChoices.length > 0 ? 7 : 9
+        page = 13
     }
     function toggleBrowser(id) {
         const b = browsers.slice(), i = b.indexOf(id)
@@ -276,6 +457,7 @@ ShellRoot {
         out.push(cur)
         return out
     }
+    function flip(icon) { return !i18n.rtl ? icon : icon === "arrow-right" ? "arrow-left" : icon === "arrow-left" ? "arrow-right" : icon }
     function mmss(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }
 
     // Password strength: only a tip. Any password is allowed.
@@ -317,14 +499,14 @@ ShellRoot {
         const out = []
         const pop = popular.filter(p => q === "" || match(p.n) || match(p.z))
         if (pop.length > 0) {
-            out.push({ head: "Popular" })
+            out.push({ head: i18n.tr("Popular") })
             for (const p of pop) out.push({ z: p.z, n: p.n, sub: p.z.replace(/_/g, " ") })
         }
         let last = ""
         for (const z of zones) {
             if (q !== "" && !match(z)) continue
             const parts = z.split("/")
-            const region = parts.length > 1 ? parts[0] : "Other"
+            const region = parts.length > 1 ? parts[0] : i18n.tr("Other")
             if (region !== last) { out.push({ head: region }); last = region }
             out.push({ z: z, n: parts[parts.length - 1].replace(/_/g, " "), sub: parts.length > 2 ? parts.slice(1, -1).join(" · ").replace(/_/g, " ") : region })
         }
@@ -341,14 +523,14 @@ ShellRoot {
 
     // Install steps as the person sees them
     readonly property var plan: [
-        { key: "disk", proc: "start", ids: ["prepare", "format"], t: "Get the disk ready" },
-        { key: "encrypt", proc: "start", ids: ["encrypt"], t: "Encrypt the disk", only: "encrypt" },
-        { key: "copy", proc: "start", ids: ["copy"], t: "Copy Oni Blue" },
-        { key: "apps", proc: "start", ids: ["apps", "copied"], t: "Add your apps" },
-        { key: "password", proc: "finish", ids: ["password"], t: "Lock the disk with your password", only: "encrypt" },
-        { key: "account", proc: "finish", ids: ["account"], t: "Create your account" },
-        { key: "settings", proc: "finish", ids: ["settings"], t: "Save your settings" },
-        { key: "wrap", proc: "finish", ids: ["unmount", "done"], t: "Wrap up" }
+        { key: "disk", proc: "start", ids: ["prepare", "format"], t: i18n.tr("Get the disk ready") },
+        { key: "encrypt", proc: "start", ids: ["encrypt"], t: i18n.tr("Encrypt the disk"), only: "encrypt" },
+        { key: "copy", proc: "start", ids: ["copy"], t: i18n.tr("Copy Oni Blue") },
+        { key: "apps", proc: "start", ids: ["apps", "copied"], t: i18n.tr("Add your apps") },
+        { key: "password", proc: "finish", ids: ["password"], t: i18n.tr("Lock the disk with your password"), only: "encrypt" },
+        { key: "account", proc: "finish", ids: ["account"], t: i18n.tr("Create your account") },
+        { key: "settings", proc: "finish", ids: ["settings"], t: i18n.tr("Save your settings") },
+        { key: "wrap", proc: "finish", ids: ["unmount", "done"], t: i18n.tr("Wrap up") }
     ].filter(s => !s.only || encrypt)
     function stepState(s) {
         const order = s.proc === "start" ? startOrder : finishOrder
@@ -363,25 +545,25 @@ ShellRoot {
     }
     function stepDetail(s) {
         if (s.key === "copy" && stepState(s) === "now") {
-            if (copyTotal <= 0) return details["copy"] || ""
+            if (copyTotal <= 0) return said(details["copy"] || "")
             // The disk holds a bit more than the image (file system overhead), and
             // bootc still writes the boot loader after the last byte lands
-            if (copyBytes >= copyTotal * 0.98) return human(copyTotal) + " copied · getting it ready to start"
-            let d = human(copyBytes) + " of " + human(copyTotal)
+            if (copyBytes >= copyTotal * 0.98) return i18n.tr("%1 copied · getting it ready to start").arg(human(copyTotal))
+            let d = i18n.tr("%1 of %2").arg(human(copyBytes)).arg(human(copyTotal))
             // The first seconds are slow (the copy is still starting up), so a guess then is
             // far off. Say nothing until 20 seconds and 3% are in, then use the last 20
             // seconds' speed.
             const t = elapsed - rateT0
-            if (rateT0 < 0 || t < 20 || copyBytes - rateB0 < copyTotal * 0.03) return d + " · working out the time left"
+            if (rateT0 < 0 || t < 20 || copyBytes - rateB0 < copyTotal * 0.03) return d + " · " + i18n.tr("working out the time left")
             const s0 = rateSamples.length ? rateSamples[0] : null
             const rate = s0 && elapsed - s0.t >= 5 && copyBytes > s0.b ? (copyBytes - s0.b) / (elapsed - s0.t)
                                                                       : (copyBytes - rateB0) / t
             const left = (copyTotal - copyBytes) / rate
-            d += left < 60 ? " · less than a minute left" : " · about " + Math.ceil(left / 60) + " min left"
+            d += " · " + (left < 60 ? i18n.tr("less than a minute left") : i18n.tr("about %1 min left").arg(Math.ceil(left / 60)))
             return d
         }
-        if (s.key === "copy" && stepState(s) === "done") return "Copied in " + mmss(copyTime)
-        for (let i = s.ids.length - 1; i >= 0; i--) if (details[s.ids[i]]) return details[s.ids[i]]
+        if (s.key === "copy" && stepState(s) === "done") return i18n.tr("Copied in %1").arg(mmss(copyTime))
+        for (let i = s.ids.length - 1; i >= 0; i--) if (details[s.ids[i]]) return said(details[s.ids[i]])
         return ""
     }
     property int copyTime: 0
@@ -436,11 +618,18 @@ ShellRoot {
     }
     Process {
         id: listBrowsers
-        command: ["cat", "/usr/share/oni-blue/browsers.json"]
+        // First line: this processor (uname -m); then the list. A browser with "arches"
+        // shows only on those (Microsoft Edge: x86_64 only).
+        command: ["sh", "-c", "uname -m; cat /usr/share/oni-blue/browsers.json"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {
-                try { root.browserList = JSON.parse(text) } catch (e) { root.browserList = [] }
+                const nl = text.indexOf("\n")
+                const arch = text.slice(0, nl).trim()
+                try {
+                    root.browserList = JSON.parse(text.slice(nl + 1))
+                        .filter(b => !b.arches || b.arches.indexOf(arch) >= 0)
+                } catch (e) { root.browserList = [] }
                 root.browsers = root.browserList.filter(b => b.pick).map(b => b.id)
             }
         }
@@ -502,11 +691,11 @@ ShellRoot {
     Process {
         id: wifiJoin
         command: ["sh", "-c", "sudo -n \"$0\" wifi < \"$1\"; rc=$?; rm -f \"$1\"; exit $rc", root.backend, wifiFile.path]
-        stdout: SplitParser { onRead: l => { if (l.startsWith("ERROR ")) root.wifiErr = l.slice(6) } }
+        stdout: SplitParser { onRead: l => { if (l.startsWith("ERROR ")) root.wifiErr = root.said(l.slice(6)) } }
         onExited: code => {
             root.wifiBusy = false
             if (code === 0) { root.wifiErr = ""; root.wifiPick = "" }
-            else if (root.wifiErr === "") root.wifiErr = "Couldn't join that network. Try again."
+            else if (root.wifiErr === "") root.wifiErr = i18n.tr("Couldn't join that network. Try again.")
             netState.running = true
             wifiScan.running = true
         }
@@ -538,7 +727,7 @@ ShellRoot {
             const keep = root.rateSamples.filter(x => root.elapsed - x.t <= 20)
             keep.push({ t: root.elapsed, b: root.copyBytes })
             root.rateSamples = keep
-        } else if (l.startsWith("ERROR ")) root.errorText += l.slice(6) + "\n"
+        } else if (l.startsWith("ERROR ")) root.errorText += root.said(l.slice(6)) + "\n"
     }
     property string lastStep: ""
 
@@ -551,7 +740,7 @@ ShellRoot {
             root.copyState = code === 0 ? "done" : "failed"
             if (code === 0) { root.copyPct = 100; if (!root.copyTime) root.copyTime = root.elapsed }
             else {
-                if (root.errorText === "") root.errorText = startErr.text || ("Copying stopped unexpectedly (code " + code + ").")
+                if (root.errorText === "") root.errorText = startErr.text || i18n.tr("Copying stopped unexpectedly (code %1).").arg(code)
                 if (root.page !== 6) root.page = 6
             }
         }
@@ -564,7 +753,7 @@ ShellRoot {
         stderr: StdioCollector { id: finishErr }
         onExited: code => {
             if (code === 0) { root.installed = true; return }   // the mark lands, then Done
-            if (root.errorText === "") root.errorText = finishErr.text || ("The last step stopped unexpectedly (code " + code + ").")
+            if (root.errorText === "") root.errorText = finishErr.text || i18n.tr("The last step stopped unexpectedly (code %1).").arg(code)
             root.page = 6
         }
     }
@@ -611,7 +800,12 @@ ShellRoot {
             countme: shareCountme ? "1" : "", brewanalytics: shareBrew ? "1" : "", netcheck: netCheck ? "1" : "",
             browserasked: browserAsked ? "1" : "", browsers: browsers.join(" "),
             androidasked: androidAsked ? "1" : "", android: androidAsked ? android : "",
-            artcraft: artcraft ? "1" : ""
+            artcraft: artcraft ? "1" : "",
+            light: lightMode ? "1" : "", from: comingFrom, scroll: scrollStyle,
+            cmdcopy: comingFrom === "mac" && cmdCopy ? "1" : "",
+            tbside: tbLeft ? "left" : "right",
+            notch: screenNotch ? "1" : "",
+            lang: uiLang !== "en" ? uiLang : ""
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
         page = 4
@@ -625,10 +819,98 @@ ShellRoot {
     Timer { interval: 1000; repeat: true; running: root.copyState === "running" || (root.page === 4 && !root.installed); onTriggered: root.elapsed++ }
     Timer { id: tryQuit; interval: 1200; onTriggered: Qt.quit() }
 
+    // ---- Unattended test install (tests only) ---------------------------------
+    // A test VM started by scripts/run-vm.sh with VM_AUTOINSTALL passes answers through
+    // QEMU's fw_cfg, which no USB stick, disk or network can set; `oni-install autoinstall`
+    // reads and checks them. With answers, the wizard clicks through by itself: it sets
+    // what the screens would, then the same confirmErase() and install(), so the backend
+    // gets the same account.json as from a person. Without answers (every real install)
+    // nothing here runs. No text on screen; English log lines only (console.warn, so the
+    // journal shows them). docs/MAINTAINING.md -> Installer ISO.
+    property var auto: null
+    property int autoStage: 0           // 0 loading, 1 copy started, 2 installing, 3 stopped
+    property int autoTicks: 0
+    property int autoMark: 0
+    Process {
+        id: autoAnswers
+        command: ["sudo", "-n", root.backend, "autoinstall"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const a = JSON.parse(text)
+                    if (a && a.disk) { root.auto = a; root.langOpen = false; console.warn("autoinstall: test answers for " + a.disk) }
+                } catch (e) {}
+            }
+        }
+        stderr: StdioCollector { onStreamFinished: if (text.trim() !== "") console.warn(text.trim()) }
+    }
+    Timer {
+        interval: 1000; repeat: true
+        running: root.auto !== null && root.autoStage < 3
+        onTriggered: root.autoStep()
+    }
+    Timer { id: autoReboot; interval: 5000; onTriggered: Quickshell.execDetached(["systemctl", "reboot"]) }
+    function autoStop(why) { console.warn("autoinstall: stopped: " + why); autoStage = 3 }
+    function autoStep() {
+        const a = auto
+        autoTicks++
+        if (autoStage === 0) {
+            // Wait for what the screens list (disks, wallpapers, browsers) and a few
+            // network checks, about as long as a person takes; at most a minute
+            const d = disks.filter(x => x.path === a.disk)
+            const loaded = d.length === 1 && wallList.length > 0 && browserList.length > 0
+            if (autoTicks < 8 || (!loaded && autoTicks < 60)) return
+            if (d.length !== 1) return autoStop("disk " + a.disk + " isn't in the list")
+            setKeymap(a.keymap); kbPicked = true
+            if (a.timezone !== "") { timezone = a.timezone; tzPicked = true }
+            fullName = a.fullname; userName = a.username; userNameEdited = true
+            if (a.hostname !== "") hostName = a.hostname
+            root.password = a.password; password2 = a.password
+            weather = a.weather; weatherCity = a.weathercity
+            shareCountme = a.countme; shareBrew = a.brewanalytics; netCheck = a.netcheck
+            if (a.walls !== "all") {
+                const off = {}
+                for (const w of wallChoices) if (a.walls.indexOf(w.id) < 0) off[w.id] = true
+                wallsOff = off
+            }
+            // The Browser and Android screens show only with internet; so here too, unless
+            // the answers say
+            browserAsked = a.browsers !== null || (online && browserList.length > 0)
+            if (a.browsers !== null) browsers = a.browsers.filter(id => browserList.some(b => b.id === id))
+            androidAsked = online || a.android !== ""
+            android = a.android
+            artcraft = a.artcraft
+            lightMode = a.light; pickFrom(a.from); naturalPick = a.naturalscroll; cmdCopy = a.cmdcopy; tbLeftPick = a.tbleft; screenNotch = a.notch
+            if (a.lang !== "") setLang(a.lang)
+            encrypt = a.encrypt
+            disk = d[0]
+            if (!accountOk || !wallsOk || !weatherOk) return autoStop("the answers don't fill the account screen")
+            console.warn("autoinstall: erasing " + a.disk + (encrypt ? ", encrypted" : "") + ", online " + online)
+            confirmErase()
+            autoStage = 1
+        } else if (autoStage === 1) {
+            if (copyState === "failed" || page === 6) return autoStop("the copy failed")
+            // finish waits for the copy, once start has begun (its first step)
+            if (startIdx < 0 && copyState !== "done") return
+            install()
+            autoStage = 2; autoMark = autoTicks
+        } else if (autoStage === 2) {
+            if (page === 6) return autoStop("the install failed")
+            if (!installed) { autoMark = autoTicks; return }
+            // The mark's landing turns the page to Done; without it, go on after 30 s
+            if (page !== 5 && autoTicks - autoMark < 30) return
+            autoStage = 3
+            console.warn("autoinstall: installed" + (a.reboot ? ", restarting" : ""))
+            if (a.reboot) autoReboot.start()
+        }
+    }
+
     // Each page puts the keyboard on its main action. The erase page starts on Back,
     // so Enter alone never erases a disk.
     onPageChanged: {
         focusTimer.start()
+        langOpen = false
         if (page === 10) browserAsked = true
         if (page === 11) androidAsked = true
         if (page === 5 && stickDisk === "") unplugWatch.running = true
@@ -636,10 +918,15 @@ ShellRoot {
     Timer {
         id: focusTimer; interval: 280
         onTriggered: {
-            if (root.page === 0) installBtn.forceActiveFocus()
+            if (root.page === 0) {
+                installBtn.forceActiveFocus()
+                // Open the language list once, the detected language picked and focused: Enter keeps it
+                if (!root.langAsked && root.auto === null) { root.langAsked = true; root.langOpen = true }
+            }
             else if (root.page === 1) { if (!root.disk) { const own = root.disks.filter(d => !d.removable); if (own.length === 1) root.disk = own[0] } nextBtn.forceActiveFocus() }
             else if (root.page === 2) backBtn.forceActiveFocus()
             else if (root.page === 3) nameField.focusIt()
+            else if (root.page === 13) styleNext.forceActiveFocus()
             else if (root.page === 9) netNext.forceActiveFocus()
             else if (root.page === 7) { wallFlick.contentY = 0; wallAll.forceActiveFocus() }
             else if (root.page === 10) { browserFlick.contentY = 0; browserNext.forceActiveFocus() }
@@ -650,7 +937,7 @@ ShellRoot {
             else if (root.page === 6) againBtn.forceActiveFocus()
         }
     }
-    Component.onCompleted: { newHostName(); focusTimer.start() }
+    Component.onCompleted: { autoLang = langOf(i18n.locale); newHostName(); focusTimer.start() }
 
     // ---- window -------------------------------------------------------------
     PanelWindow {
@@ -670,52 +957,101 @@ ShellRoot {
             color: root.blue; opacity: 0.07
         }
 
-        // Header: logo, name, steps
+        // Header: logo, name, steps. Each step is an icon in a circle; the step you're on
+        // shows its name, the others on hover. Icons only, so every step fits on one line.
         RowLayout {
             id: header
-            anchors { top: parent.top; left: parent.left; right: parent.right; margins: 36 }
+            readonly property bool tight: width < 900   // small screens: no name, shorter lines
+            LayoutMirroring.enabled: i18n.rtl; LayoutMirroring.childrenInherit: true
+            // topMargin: room for a camera notch, always assumed (owner, 2026-12-01); the tallest
+            // MacBook notch is about 74 px at 1x
+            anchors { top: parent.top; left: parent.left; right: parent.right; margins: 36; topMargin: 80 }
+            z: 2                                        // step names on hover go over the page
             spacing: 14
             Image {
                 source: "file:///usr/share/oni-blue/logo/oni-blue-mark-on-dark.svg"
                 sourceSize.width: 40; sourceSize.height: 40
                 Layout.preferredWidth: 40; Layout.preferredHeight: 40
             }
-            Text { text: "Oni Blue"; color: root.cream; font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold }
+            Text { visible: !header.tight; text: "Oni Blue"; color: root.cream; font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold }
             Item { Layout.fillWidth: true }
             Repeater {
                 id: stepsRep
-                // Each step and its pages; Apps: the stick's apps, then browser and Android
-                // (those two only with internet)
+                // Each step: its name, its icon and its pages. Apps: the stick's apps, then
+                // browser and Android (those two only with internet)
                 readonly property var steps: [
-                    { t: "Welcome", p: [0] }, { t: "Disk", p: [1, 2] }, { t: "Account", p: [3] },
-                    { t: "Wallpapers", p: [7] }, { t: "Internet", p: [9] }, { t: "Apps", p: [12, 10, 11] },
-                    { t: "Privacy", p: [8] }, { t: "Install", p: [4, 6] }
+                    { t: i18n.tr("Welcome"), i: "hand-waving", p: [0] }, { t: i18n.tr("Disk"), i: "hard-drives", p: [1, 2] },
+                    { t: i18n.tr("Account"), i: "user-circle", p: [3] },
+                    { t: i18n.tr("Style"), i: "palette", p: [13] }, { t: i18n.tr("Wallpapers"), i: "images", p: [7] },
+                    { t: i18n.tr("Internet"), i: "wifi-high", p: [9] }, { t: i18n.tr("Apps"), i: "squares-four", p: [12, 10, 11] },
+                    { t: i18n.tr("Privacy"), i: "shield-check", p: [8] }, { t: i18n.tr("Install"), i: "download-simple", p: [4, 6] }
                 ]
                 readonly property int stepOf: {
                     if (root.page === 5) return steps.length          // done: every step ticked
                     for (let i = 0; i < steps.length; i++) if (steps[i].p.indexOf(root.page) >= 0) return i
                     return 0
                 }
-                model: steps.map(x => x.t)
+                model: steps
                 delegate: RowLayout {
+                    id: st
                     required property int index
-                    required property string modelData
-                    readonly property int stepOf: stepsRep.stepOf
-                    spacing: 8
+                    required property var modelData
+                    readonly property bool done: index < stepsRep.stepOf
+                    readonly property bool now: index === stepsRep.stepOf
+                    spacing: 10
                     Rectangle {
-                        width: 26; height: 26; radius: 13
-                        color: index < stepOf ? root.blue : "transparent"
-                        border.color: index <= stepOf ? root.blue : root.line; border.width: 2
-                        Behavior on color { ColorAnimation { duration: 200 } }
-                        Text {
+                        Layout.preferredWidth: 36; Layout.preferredHeight: 36
+                        radius: 18
+                        color: st.now ? root.blue : st.done ? Qt.rgba(0.31, 0.55, 0.96, 0.18) : (stHover.hovered ? root.panel2 : root.panel)
+                        border.color: st.now ? root.blue : st.done ? Qt.rgba(0.31, 0.55, 0.96, 0.6) : root.line
+                        border.width: 1
+                        Behavior on color { ColorAnimation { duration: 220 } }
+                        Accessible.role: Accessible.StaticText
+                        Accessible.name: st.modelData.t
+                        // A soft ring around the step you're on
+                        Rectangle {
                             anchors.centerIn: parent
-                            text: index < stepOf ? "✓" : (index + 1)
-                            color: index < stepOf ? root.night : (index === stepOf ? root.cream : root.muted)
+                            width: parent.width + 10; height: width; radius: width / 2
+                            color: "transparent"; border.color: Qt.rgba(0.31, 0.55, 0.96, 0.3); border.width: 2
+                            opacity: st.now ? 1 : 0
+                            Behavior on opacity { NumberAnimation { duration: 220 } }
+                        }
+                        Icon {
+                            anchors.centerIn: parent
+                            name: st.modelData.i; size: 19
+                            color: st.now ? root.night : st.done ? root.blue : root.muted
+                            fill: st.now ? 0.3 : 0.2
+                        }
+                        // Without the icon font: the step's number
+                        Text {
+                            visible: !root.hasDuo
+                            anchors.centerIn: parent
+                            text: st.index + 1
+                            color: st.now ? root.night : root.muted
                             font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold
                         }
+                        HoverHandler { id: stHover }
+                        // The step's name on hover (the step you're on shows it already)
+                        Rectangle {
+                            visible: stHover.hovered && !st.now
+                            anchors { top: parent.bottom; topMargin: 10; horizontalCenter: parent.horizontalCenter }
+                            width: tipT.implicitWidth + 20; height: 26; radius: 13
+                            color: root.panel2; border.color: root.line
+                            Text { id: tipT; anchors.centerIn: parent; text: st.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold }
+                        }
                     }
-                    Text { text: modelData; color: index === stepOf ? root.cream : root.muted; font.family: root.font; font.pixelSize: 14 }
-                    Rectangle { visible: index < stepsRep.count - 1; width: stepsRep.count > 7 ? 18 : 28; height: 2; color: index < stepOf ? root.blue : root.line }
+                    Text {
+                        visible: st.now
+                        text: st.modelData.t
+                        color: root.cream; font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold
+                    }
+                    Rectangle {
+                        visible: st.index < stepsRep.count - 1
+                        Layout.preferredWidth: header.tight ? 8 : 18; Layout.preferredHeight: 2
+                        radius: 1
+                        color: st.done ? root.blue : root.line
+                        Behavior on color { ColorAnimation { duration: 220 } }
+                    }
                 }
             }
         }
@@ -724,6 +1060,7 @@ ShellRoot {
         Item {
             id: pages
             anchors { top: header.bottom; bottom: footer.top; left: parent.left; right: parent.right }
+            LayoutMirroring.enabled: i18n.rtl; LayoutMirroring.childrenInherit: true
             Item {
                 id: stage
                 anchors.centerIn: parent
@@ -742,20 +1079,20 @@ ShellRoot {
                             Layout.preferredWidth: 168; Layout.preferredHeight: 168
                             mode: "boot"
                         }
-                        Title { text: "Welcome to Oni Blue"; Layout.alignment: Qt.AlignHCenter }
-                        Sub { text: "A calm, fast desktop that looks after itself. Installing takes a few minutes and needs no internet."; Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560 }
+                        Title { text: i18n.tr("Welcome to Oni Blue"); Layout.alignment: Qt.AlignHCenter }
+                        Sub { text: i18n.tr("A calm, fast desktop that looks after itself. Installing takes a few minutes and needs no internet."); Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560 }
                         Item { height: 6 }
-                        Label { text: "Keyboard"; Layout.alignment: Qt.AlignHCenter }
-                        Flow {
+                        Label { icon: "keyboard"; text: i18n.tr("Keyboard"); Layout.alignment: Qt.AlignHCenter }
+                        // One menu, like the language button; it follows the language until picked
+                        Btn {
+                            id: kbBtn
                             Layout.alignment: Qt.AlignHCenter
-                            Layout.preferredWidth: 640
-                            spacing: 8
-                            Repeater {
-                                model: root.keymaps
-                                delegate: Chip { required property var modelData; text: modelData.t; on: root.keymap === modelData.k; onPicked: root.setKeymap(modelData.k) }
-                            }
+                            text: root.keymapName(root.keymap)
+                            iconAfter: root.kbOpen ? "caret-up" : "caret-down"
+                            ghost: true
+                            onPicked: { root.langOpen = false; root.kbOpen = !root.kbOpen }
                         }
-                        Field { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 360; placeholder: "Try your keyboard here" }
+                        Field { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 360; placeholder: i18n.tr("Try your keyboard here") }
                         Item { Layout.fillHeight: true }
                     }
                 }
@@ -766,8 +1103,8 @@ ShellRoot {
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 16
-                        Title { text: "Where should Oni Blue go?" }
-                        Sub { text: "Pick the disk inside this computer. The drive you started from isn't listed." }
+                        Title { icon: "hard-drives"; text: i18n.tr("Where should Oni Blue go?") }
+                        Sub { text: i18n.tr("Pick the disk inside this computer. The drive you started from isn't listed.") }
                         Repeater {
                             model: root.disks
                             delegate: Rectangle {
@@ -786,21 +1123,21 @@ ShellRoot {
                                 RowLayout {
                                     anchors { fill: parent; leftMargin: 22; rightMargin: 22 }
                                     spacing: 18
-                                    Text { text: dk.modelData.removable ? "⏏" : "▤"; color: root.blue; font.pixelSize: 30 }
+                                    Badge { icon: dk.modelData.removable ? "usb" : "hard-drive"; size: 48; tint: dk.picked ? root.blue : root.muted }
                                     ColumnLayout {
                                         spacing: 2
-                                        Text { text: dk.modelData.model; color: root.cream; font.family: root.font; font.pixelSize: 18; font.weight: Font.DemiBold }
-                                        Text { text: root.human(dk.modelData.size) + "  ·  " + dk.modelData.path + (dk.modelData.removable ? "  ·  external" : ""); color: root.muted; font.family: root.font; font.pixelSize: 14 }
+                                        Text { text: root.said(dk.modelData.model); color: root.cream; font.family: root.font; font.pixelSize: 18; font.weight: Font.DemiBold }
+                                        Text { text: root.human(dk.modelData.size) + "  ·  " + dk.modelData.path + (dk.modelData.removable ? "  ·  " + i18n.tr("external") : ""); color: root.muted; font.family: root.font; font.pixelSize: 14 }
                                     }
                                     Item { Layout.fillWidth: true }
-                                    Text { visible: dk.picked; text: "✓"; color: root.blue; font.pixelSize: 22; font.weight: Font.Bold }
+                                    Icon { visible: dk.picked; name: "check-circle"; size: 28; color: root.blue }
                                 }
                                 MouseArea { id: dka; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.disk = dk.modelData }
                             }
                         }
                         Text {
                             visible: root.disks.length === 0
-                            text: listDisks.running ? "Looking for disks…" : "No disk big enough was found. Oni Blue needs one of at least 30 GB."
+                            text: listDisks.running ? i18n.tr("Looking for disks…") : i18n.tr("No disk big enough was found. Oni Blue needs one of at least 30 GB.")
                             color: root.muted; font.family: root.font; font.pixelSize: 16
                         }
                         Item { height: 4 }
@@ -810,8 +1147,8 @@ ShellRoot {
                             Toggle { on: root.encrypt; onPicked: root.encrypt = !root.encrypt }
                             ColumnLayout {
                                 spacing: 2
-                                Text { text: "Encrypt the disk"; color: root.cream; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold }
-                                Text { text: "Recommended. Your password unlocks it each time the computer starts, so a lost laptop keeps your files private."; color: root.muted; font.family: root.font; font.pixelSize: 14; wrapMode: Text.WordWrap; Layout.maximumWidth: 600 }
+                                Label { icon: "lock-key"; text: i18n.tr("Encrypt the disk"); font.pixelSize: 16 }
+                                Text { text: i18n.tr("Recommended. Your password unlocks it each time the computer starts, so a lost laptop keeps your files private."); color: root.muted; font.family: root.font; font.pixelSize: 14; wrapMode: Text.WordWrap; Layout.maximumWidth: 600 }
                             }
                         }
                         Item { Layout.fillHeight: true }
@@ -825,15 +1162,15 @@ ShellRoot {
                         anchors.fill: parent
                         spacing: 18
                         Item { Layout.fillHeight: true }
-                        Text { text: "⚠"; color: root.warn; font.pixelSize: 56; Layout.alignment: Qt.AlignHCenter }
-                        Title { text: "Erase " + (root.disk ? root.disk.model : "") + "?"; Layout.alignment: Qt.AlignHCenter }
+                        Badge { icon: "warning"; tint: root.warn; size: 96; Layout.alignment: Qt.AlignHCenter }
+                        Title { text: i18n.tr("Erase %1?").arg(root.disk ? root.said(root.disk.model) : ""); Layout.alignment: Qt.AlignHCenter }
                         Sub {
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560
-                            text: "Everything on this " + (root.disk ? root.human(root.disk.size) : "") + " disk will be erased, including Windows or any other system on it. This can't be undone, so copy anything you want to keep first."
+                            text: i18n.tr("Everything on this %1 disk will be erased, including Windows or any other system on it. This can't be undone, so copy anything you want to keep first.").arg(root.disk ? root.human(root.disk.size) : "")
                         }
                         Sub {
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter
-                            text: root.encrypt ? "Your files will be encrypted. Only your password, which you choose next, can unlock them." : "The disk won't be encrypted, so anyone who has it can read your files."
+                            text: root.encrypt ? i18n.tr("Your files will be encrypted. Only your password, which you choose next, can unlock them.") : i18n.tr("The disk won't be encrypted, so anyone who has it can read your files.")
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -850,16 +1187,16 @@ ShellRoot {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             spacing: 14
-                            Title { text: "Make your account" }
-                            Sub { text: "You're in charge of this computer: you can install apps and change any setting." + (root.encrypt ? " Your password also unlocks the disk each time it starts." : "") }
+                            Title { icon: "user-circle"; text: i18n.tr("Make your account") }
+                            Sub { text: i18n.tr("You're in charge of this computer: you can install apps and change any setting.") + (root.encrypt ? " " + i18n.tr("Your password also unlocks the disk each time it starts.") : "") }
                             Item { height: 2 }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 16
                                 Labeled {
                                     Layout.fillWidth: true
-                                    label: "Your name"
-                                    hint: "Shown on the login and lock screens."
+                                    label: i18n.tr("Your name"); icon: "user"
+                                    hint: i18n.tr("Shown on the login and lock screens.")
                                     Field {
                                         id: nameField
                                         Layout.fillWidth: true
@@ -873,8 +1210,8 @@ ShellRoot {
                                 }
                                 Labeled {
                                     Layout.fillWidth: true
-                                    label: "Username"
-                                    hint: root.userName !== "" && !root.userOk ? "Use small letters, numbers, - or _, and start with a letter." : "A short name for your home folder and the terminal."
+                                    label: i18n.tr("Username"); icon: "identification-card"
+                                    hint: root.userName !== "" && !root.userOk ? i18n.tr("Use small letters, numbers, - or _, and start with a letter.") : i18n.tr("A short name for your home folder and the terminal.")
                                     hintWarn: root.userName !== "" && !root.userOk
                                     Field {
                                         Layout.fillWidth: true
@@ -894,9 +1231,9 @@ ShellRoot {
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
                                     spacing: 6
-                                    Label { text: "Password" }
+                                    Label { icon: "lock-key"; text: i18n.tr("Password") }
                                     Field {
-                                        Layout.fillWidth: true; secret: true; placeholder: "Choose a password"
+                                        Layout.fillWidth: true; secret: true; placeholder: i18n.tr("Choose a password")
                                         revealed: root.showPassword; sharedReveal: true
                                         onRevealClicked: root.showPassword = !root.showPassword
                                         onEdited: t => root.password = t
@@ -922,22 +1259,22 @@ ShellRoot {
                                         wrapMode: Text.WordWrap
                                         font.family: root.font; font.pixelSize: 13
                                         color: root.pwLevel === 0 ? root.dim : root.muted
-                                        text: (["Any password works. A few words with spaces are easy to remember and hard to guess.",
-                                                "Easy to guess. A longer one, or a few words, is safer.",
-                                                "Fair. A few more letters or another word make it stronger.",
-                                                "Good password.",
-                                                "Strong password."][root.pwLevel]) + (root.pwLevel > 0 ? " Just a tip: any password works." : "")
+                                        text: ([i18n.tr("Any password works. A few words with spaces are easy to remember and hard to guess."),
+                                                i18n.tr("Easy to guess. A longer one, or a few words, is safer."),
+                                                i18n.tr("Fair. A few more letters or another word make it stronger."),
+                                                i18n.tr("Good password."),
+                                                i18n.tr("Strong password.")][root.pwLevel]) + (root.pwLevel > 0 ? " " + i18n.tr("Just a tip: any password works.") : "")
                                     }
                                 }
                                 Labeled {
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
                                     Layout.alignment: Qt.AlignTop
-                                    label: "Type it again"
-                                    hint: root.password2 === "" ? "To make sure there's no typo." : (root.password2 === root.password ? "✓ They match." : "They don't match yet.")
+                                    label: i18n.tr("Type it again"); icon: "lock-key"
+                                    hint: root.password2 === "" ? i18n.tr("To make sure there's no typo.") : (root.password2 === root.password ? "✓ " + i18n.tr("They match.") : i18n.tr("They don't match yet."))
                                     hintWarn: root.password2 !== "" && root.password2 !== root.password
                                     Field {
-                                        Layout.fillWidth: true; secret: true; placeholder: "Same password"
+                                        Layout.fillWidth: true; secret: true; placeholder: i18n.tr("Same password")
                                         revealed: root.showPassword; sharedReveal: true
                                         onRevealClicked: root.showPassword = !root.showPassword
                                         bad: root.password2 !== "" && root.password2 !== root.password
@@ -952,8 +1289,8 @@ ShellRoot {
                                 Labeled {
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
-                                    label: "Computer name"
-                                    hint: root.hostOk ? "How other devices on your network see it. Change it if you like." : "Use only letters, numbers and -."
+                                    label: i18n.tr("Computer name"); icon: "desktop"
+                                    hint: root.hostOk ? i18n.tr("How other devices on your network see it. Change it if you like.") : i18n.tr("Use only letters, numbers and -.")
                                     hintWarn: !root.hostOk
                                     RowLayout {
                                         Layout.fillWidth: true
@@ -967,14 +1304,14 @@ ShellRoot {
                                             onEdited: t => root.hostName = t.replace(/[^A-Za-z0-9-]/g, "-")
                                             onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                         }
-                                        Chip { tabStop: false; text: "🎲  Shuffle"; onPicked: root.newHostName() }
+                                        Chip { tabStop: false; icon: "dice-five"; text: i18n.tr("Shuffle"); onPicked: root.newHostName() }
                                     }
                                 }
                                 Labeled {
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
-                                    label: "Time zone"
-                                    hint: "Pick the one whose clock matches yours."
+                                    label: i18n.tr("Time zone"); icon: "clock"
+                                    hint: i18n.tr("Pick the one whose clock matches yours.")
                                     Rectangle {
                                         id: tzButton
                                         Layout.fillWidth: true
@@ -988,7 +1325,7 @@ ShellRoot {
                                         RowLayout {
                                             anchors { fill: parent; leftMargin: 14; rightMargin: 12 }
                                             spacing: 8
-                                            Text { text: "🌐"; font.pixelSize: 15 }
+                                            Icon { name: "globe-hemisphere-west"; size: 19; color: root.blue }
                                             Text {
                                                 Layout.fillWidth: true
                                                 text: root.zoneName(root.timezone)
@@ -996,13 +1333,13 @@ ShellRoot {
                                                 color: root.cream; font.family: root.font; font.pixelSize: 15
                                             }
                                             Text { text: root.zoneTime(root.timezone); color: root.blue; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold }
-                                            Text { text: root.tzOpen ? "▴" : "▾"; color: root.muted; font.pixelSize: 14 }
+                                            Icon { name: root.tzOpen ? "caret-up" : "caret-down"; size: 16; color: root.muted }
                                         }
                                         MouseArea { id: tzba; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.tzOpen = !root.tzOpen }
                                     }
                                 }
                             }
-                            PrivacyNote { Layout.topMargin: 6; text: "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in." }
+                            PrivacyNote { Layout.topMargin: 6; text: i18n.tr("Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.") }
                             Item { Layout.fillHeight: true }
                         }
 
@@ -1019,8 +1356,8 @@ ShellRoot {
                                 id: pv
                                 anchors { left: parent.left; right: parent.right; top: parent.top; margins: 22 }
                                 spacing: 10
-                                Cap { text: "How it will look" ; color: root.blue }
-                                Cap { text: "Login screen" }
+                                Cap { text: i18n.tr("How it will look"); color: root.blue }
+                                Cap { text: i18n.tr("Login screen") }
                                 RowLayout {
                                     spacing: 14
                                     Rectangle {
@@ -1035,19 +1372,19 @@ ShellRoot {
                                         spacing: 4
                                         Text {
                                             Layout.maximumWidth: 200; elide: Text.ElideRight
-                                            text: root.fullName.trim() || "Your name"
+                                            text: root.fullName.trim() || i18n.tr("Your name")
                                             color: root.fullName.trim() ? root.cream : root.dim
                                             font.family: root.font; font.pixelSize: 17; font.weight: Font.DemiBold
                                         }
                                         Rectangle {
                                             width: 150; height: 26; radius: 13
                                             color: root.night; border.color: root.line
-                                            Text { anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: 12 } text: "•".repeat(Math.min(12, root.password.length)) || "Password"; color: root.password ? root.cream : root.dim; font.family: root.font; font.pixelSize: 12 }
+                                            Text { anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: 12 } text: "•".repeat(Math.min(12, root.password.length)) || i18n.tr("Password"); color: root.password ? root.cream : root.dim; font.family: root.font; font.pixelSize: 12 }
                                         }
                                     }
                                 }
                                 Item { height: 2 }
-                                Cap { text: "Text console" }
+                                Cap { text: i18n.tr("Text console") }
                                 Rectangle {
                                     Layout.fillWidth: true
                                     implicitHeight: con.implicitHeight + 22
@@ -1060,22 +1397,240 @@ ShellRoot {
                                         Text { width: parent.width; elide: Text.ElideRight; text: "Oni Blue 45"; color: root.dim; font.family: root.mono; font.pixelSize: 12 }
                                         Text {
                                             width: parent.width; elide: Text.ElideRight; textFormat: Text.StyledText
-                                            text: "<font color='#A9B0C2'>" + (root.hostName || "oni-blue") + " login:</font> " + (root.userName || "you")
+                                            text: "<font color='#A9B0C2'>" + (root.hostName || "oni-blue") + " login:</font> " + (root.userName || i18n.tr("you"))
                                             color: root.cream; font.family: root.mono; font.pixelSize: 12
                                         }
-                                        Text { text: "Password:"; color: root.muted; font.family: root.mono; font.pixelSize: 12 }
+                                        Text { text: i18n.tr("Password:"); color: root.muted; font.family: root.mono; font.pixelSize: 12 }
                                     }
                                 }
                                 Item { height: 2 }
-                                Cap { text: "Your files" }
-                                Text { Layout.fillWidth: true; elide: Text.ElideRight; text: "/home/" + (root.userName || "you"); color: root.cream; font.family: root.mono; font.pixelSize: 13 }
+                                Cap { text: i18n.tr("Your files") }
+                                Text { Layout.fillWidth: true; elide: Text.ElideRight; text: "/home/" + (root.userName || i18n.tr("you")); color: root.cream; font.family: root.mono; font.pixelSize: 13 }
                                 Item { height: 2 }
-                                Cap { text: "Clock" }
+                                Cap { text: i18n.tr("Clock") }
                                 Text {
                                     Layout.fillWidth: true; elide: Text.ElideRight
                                     text: (root.zoneTime(root.timezone) || "—") + "  ·  " + root.zoneName(root.timezone)
                                     color: root.cream; font.family: root.font; font.pixelSize: 14
                                 }
+                            }
+                        }
+                    }
+                }
+
+                // 13 — Your style: light or dark, and the computer the person knows. Keys,
+                // gestures and scrolling come from the Presets engine (ONI-178); the first
+                // login applies them through DMS. Nothing here is privacy-related.
+                Page {
+                    pages: [13]
+                    wide: true
+                    ColumnLayout {
+                        anchors.fill: parent
+                        spacing: 12
+                        Title { icon: "palette"; text: i18n.tr("Your style") }
+                        Sub { text: i18n.tr("Pick a look, and the computer you know best. Shortcuts, touchpad gestures and scrolling will work the way your hands expect.") }
+                        Label { icon: "circle-half"; text: i18n.tr("Light or dark"); Layout.topMargin: 6 }
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: false
+                            spacing: 14
+                            Repeater {
+                                model: [
+                                    { light: false, t: i18n.tr("Dark"), i: "moon", d: i18n.tr("Easy on the eyes, day and night") },
+                                    { light: true, t: i18n.tr("Light"), i: "sun", d: i18n.tr("Bright and clear, like paper") }
+                                ]
+                                delegate: Rectangle {
+                                    id: lk
+                                    required property var modelData
+                                    readonly property bool picked: root.lightMode === modelData.light
+                                    readonly property bool lt: modelData.light
+                                    Layout.fillWidth: true
+                                    Layout.preferredWidth: 1
+                                    implicitHeight: 186; radius: 18
+                                    color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (lka.containsMouse ? root.panel2 : root.panel)
+                                    border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
+                                    border.width: 2
+                                    activeFocusOnTab: true
+                                    Keys.onReturnPressed: root.lightMode = lk.lt
+                                    Keys.onSpacePressed: root.lightMode = lk.lt
+                                    Behavior on color { ColorAnimation { duration: 140 } }
+                                    // A tiny desktop: wallpaper, bar, two windows and the dock
+                                    Rectangle {
+                                        id: mini
+                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+                                        height: 124; radius: 11
+                                        clip: true
+                                        readonly property color bar: lk.lt ? Qt.rgba(1, 1, 1, 0.88) : Qt.rgba(0.07, 0.10, 0.18, 0.9)
+                                        readonly property color win: lk.lt ? "#FFFFFF" : "#141C30"
+                                        readonly property color edge: lk.lt ? "#D5DCEA" : "#2A3654"
+                                        readonly property color strip: lk.lt ? "#EEF2F8" : "#1B2440"
+                                        readonly property color ink: lk.lt ? "#C9D2E3" : "#34405E"
+                                        gradient: Gradient {
+                                            GradientStop { position: 0; color: lk.lt ? "#DCE7FA" : "#0B1222" }
+                                            GradientStop { position: 1; color: lk.lt ? "#F3ECE0" : "#1A2F5C" }
+                                        }
+                                        Rectangle {
+                                            width: parent.width * 0.7; height: width; radius: width / 2
+                                            x: parent.width * 0.45; y: -height * 0.35
+                                            color: Qt.rgba(0.31, 0.55, 0.96, lk.lt ? 0.16 : 0.22)
+                                        }
+                                        Rectangle {                                     // the bar
+                                            x: 7; y: 6; width: parent.width - 14; height: 13; radius: 6.5
+                                            color: mini.bar
+                                            Row {
+                                                x: 6; anchors.verticalCenter: parent.verticalCenter; spacing: 3
+                                                Rectangle { width: 13; height: 5; radius: 2.5; color: root.blue }
+                                                Rectangle { width: 5; height: 5; radius: 2.5; color: mini.ink }
+                                                Rectangle { width: 5; height: 5; radius: 2.5; color: mini.ink }
+                                            }
+                                            Rectangle { anchors.centerIn: parent; width: 26; height: 4; radius: 2; color: mini.ink }
+                                            Row {
+                                                anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                                                spacing: 3
+                                                Repeater { model: 3; Rectangle { width: 5; height: 5; radius: 2.5; color: mini.ink } }
+                                            }
+                                        }
+                                        Rectangle {                                     // a window behind
+                                            x: parent.width * 0.5; y: 34; width: parent.width * 0.36; height: 62; radius: 7
+                                            color: mini.win; border.color: mini.edge
+                                            Rectangle { x: 1; y: 1; width: parent.width - 2; height: 11; radius: 6; color: mini.strip }
+                                            Grid {
+                                                x: 8; y: 18; columns: 3; spacing: 4
+                                                Repeater {
+                                                    model: ["#4F8DF5", "#F5B44F", "#5BC29A", "#B78CF5", "#F57A7A", "#4FC3D9"]
+                                                    Rectangle { required property string modelData; width: (mini.width * 0.36 - 24) / 3; height: 16; radius: 3; color: modelData; opacity: lk.lt ? 0.75 : 0.6 }
+                                                }
+                                            }
+                                        }
+                                        Rectangle {                                     // the window in front
+                                            x: parent.width * 0.1; y: 26; width: parent.width * 0.48; height: 70; radius: 7
+                                            color: mini.win; border.color: mini.edge
+                                            Rectangle {
+                                                x: 1; y: 1; width: parent.width - 2; height: 12; radius: 6; color: mini.strip
+                                                Row {
+                                                    LayoutMirroring.enabled: false      // the window's real side, as in Title bars
+                                                    anchors { right: root.tbLeft ? undefined : parent.right; left: root.tbLeft ? parent.left : undefined; margins: 6; verticalCenter: parent.verticalCenter }
+                                                    layoutDirection: root.tbLeft ? Qt.RightToLeft : Qt.LeftToRight   // close stays in the corner
+                                                    spacing: 3
+                                                    Rectangle { width: 5; height: 5; radius: 2.5; color: "#5BC29A" }
+                                                    Rectangle { width: 5; height: 5; radius: 2.5; color: "#F5B44F" }
+                                                    Rectangle { width: 5; height: 5; radius: 2.5; color: "#F57A7A" }
+                                                }
+                                            }
+                                            Column {
+                                                x: 9; y: 21; spacing: 5
+                                                Rectangle { width: mini.width * 0.3; height: 5; radius: 2.5; color: mini.ink }
+                                                Rectangle { width: mini.width * 0.38; height: 4; radius: 2; color: mini.ink; opacity: 0.7 }
+                                                Rectangle { width: mini.width * 0.33; height: 4; radius: 2; color: mini.ink; opacity: 0.7 }
+                                                Rectangle { width: 30; height: 9; radius: 4.5; color: root.blue }
+                                            }
+                                        }
+                                        Rectangle {                                     // the dock
+                                            anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 6 }
+                                            width: dockRow.width + 12; height: 17; radius: 8.5
+                                            color: mini.bar
+                                            Row {
+                                                id: dockRow
+                                                anchors.centerIn: parent
+                                                spacing: 4
+                                                Repeater {
+                                                    model: ["#4F8DF5", "#F5B44F", "#5BC29A", "#B78CF5", "#F57A7A"]
+                                                    Rectangle { required property string modelData; width: 10; height: 10; radius: 3; color: modelData }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    RowLayout {
+                                        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 16; rightMargin: 14; bottomMargin: 12 }
+                                        spacing: 10
+                                        Icon { name: lk.modelData.i; size: 22; color: lk.picked ? root.blue : root.muted }
+                                        Text { text: lk.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold }
+                                        Text { Layout.fillWidth: true; elide: Text.ElideRight; text: lk.modelData.d; color: root.muted; font.family: root.font; font.pixelSize: 13 }
+                                        Icon { visible: lk.picked; name: "check-circle"; size: 24; color: root.blue }
+                                    }
+                                    MouseArea { id: lka; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.lightMode = lk.lt }
+                                }
+                            }
+                        }
+                        Label { icon: "keyboard"; text: i18n.tr("Where are you coming from?"); Layout.topMargin: 6 }
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: false
+                            spacing: 12
+                            Repeater {
+                                model: root.fromChoices
+                                delegate: Rectangle {
+                                    id: fc
+                                    required property var modelData
+                                    readonly property bool picked: root.comingFrom === modelData.id
+                                    Layout.fillWidth: true
+                                    Layout.preferredWidth: 1
+                                    Layout.fillHeight: true
+                                    implicitHeight: fcl.implicitHeight + 26; radius: 16
+                                    color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (fca.containsMouse ? root.panel2 : root.panel)
+                                    border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
+                                    border.width: 2
+                                    activeFocusOnTab: true
+                                    Keys.onReturnPressed: root.pickFrom(fc.modelData.id)
+                                    Keys.onSpacePressed: root.pickFrom(fc.modelData.id)
+                                    Behavior on color { ColorAnimation { duration: 140 } }
+                                    RowLayout {
+                                        id: fcl
+                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 13 }
+                                        spacing: 12
+                                        Badge { icon: fc.modelData.i; size: 40; tint: fc.picked ? root.blue : root.muted; Layout.alignment: Qt.AlignTop }
+                                        ColumnLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 3
+                                            Text { text: fc.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold }
+                                            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: fc.modelData.d; color: root.muted; font.family: root.font; font.pixelSize: 12 }
+                                        }
+                                    }
+                                    Icon { visible: fc.picked; name: "check-circle"; size: 20; color: root.blue; anchors { right: parent.right; top: parent.top; margins: 10 } }
+                                    MouseArea { id: fca; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.pickFrom(fc.modelData.id) }
+                                }
+                            }
+                        }
+                        GridLayout {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: false
+                            columns: 2; rowSpacing: 12; columnSpacing: 12      // two to a row, so no card gets too narrow
+                            ShareRow {
+                                Layout.preferredWidth: 1
+                                title: i18n.tr("Natural scrolling"); icon: "mouse-scroll"
+                                text: i18n.tr("On the touchpad, the page moves with your fingers, like on a phone.") + (root.naturalScroll && root.scrollStyle === "mac" ? " " + i18n.tr("The mouse wheel too, as on a Mac.") : "")
+                                on: root.naturalScroll; onPicked: root.naturalPick = !root.naturalScroll
+                            }
+                            ShareRow {
+                                Layout.preferredWidth: 1
+                                visible: root.comingFrom === "mac"
+                                title: i18n.tr("Use ⌘ in apps, like a Mac"); icon: "command"
+                                text: i18n.tr("⌘C, ⌘V, ⌘Z and the rest go to the app. On a PC keyboard, ⌘ is the key with the Windows logo.")
+                                on: root.cmdCopy; onPicked: root.cmdCopy = !root.cmdCopy
+                            }
+                            ShareRow {
+                                Layout.preferredWidth: 1
+                                title: i18n.tr("Buttons on the left"); icon: "app-window"
+                                text: i18n.tr("Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.")
+                                on: root.tbLeft; onPicked: root.tbLeftPick = !root.tbLeft
+                            }
+                            ShareRow {
+                                Layout.preferredWidth: 1
+                                title: i18n.tr("My screen has a notch"); icon: "laptop"
+                                text: i18n.tr("Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.")
+                                on: root.screenNotch; onPicked: root.screenNotch = !root.screenNotch
+                            }
+                        }
+                        Item { Layout.fillHeight: true }
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: false
+                            spacing: 10
+                            Icon { name: "sliders-horizontal"; size: 20; color: root.blue }
+                            Text {
+                                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                text: i18n.tr("Nothing here is final. Change any of it later in the Presets app, in a click.")
+                                color: root.muted; font.family: root.font; font.pixelSize: 14
                             }
                         }
                     }
@@ -1088,11 +1643,11 @@ ShellRoot {
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 12
-                        Title { text: "Pick extra wallpapers" }
+                        Title { icon: "images"; text: i18n.tr("Pick extra wallpapers") }
                         Sub {
-                            text: "Oni Blue's own wallpapers always come along, and all of these extras are picked too. Leave out any you don't want: the dark or light ones, a whole style, or one at a time. "
-                                + "Dark ones show in dark mode, light ones in light mode and the colorful ones (◐) in both, with a new one every 15 minutes. "
-                                + "They go in your Pictures → Wallpapers folder, yours to keep or delete. Updates never add more."
+                            text: i18n.tr("Oni Blue's own wallpapers always come along, and all of these extras are picked too. Leave out any you don't want: the dark or light ones, a whole style, or one at a time.")
+                                + " " + i18n.tr("Dark ones show in dark mode, light ones in light mode and the colorful ones (◐) in both, with a new one every 15 minutes.")
+                                + " " + i18n.tr("They go in your Pictures → Wallpapers folder, yours to keep or delete. Updates never add more.")
                         }
                         Flow {
                             Layout.fillWidth: true
@@ -1100,24 +1655,24 @@ ShellRoot {
                             Chip {
                                 id: wallAll
                                 readonly property var c: root.wallCount(w => true)
-                                text: "All  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                icon: "stack"; text: i18n.tr("All") + "  " + c[0] + "/" + c[1]; on: c[0] === c[1]
                                 onPicked: root.toggleWalls(w => true)
                             }
                             Chip {
                                 readonly property var c: root.wallCount(w => w.tone === "dark")
-                                text: "☾  Dark  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                icon: "moon"; text: i18n.tr("Dark") + "  " + c[0] + "/" + c[1]; on: c[0] === c[1]
                                 onPicked: root.toggleWalls(w => w.tone === "dark")
                             }
                             Chip {
                                 readonly property var c: root.wallCount(w => w.tone === "light")
-                                text: "☀  Light  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                icon: "sun"; text: i18n.tr("Light") + "  " + c[0] + "/" + c[1]; on: c[0] === c[1]
                                 onPicked: root.toggleWalls(w => w.tone === "light")
                             }
                             Chip {
                                 // Colorful ones that suit both modes: they show up in dark and in light.
                                 readonly property var c: root.wallCount(w => w.tone === "any")
                                 visible: c[1] > 0
-                                text: "◐  Any  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                icon: "circle-half"; text: i18n.tr("Any") + "  " + c[0] + "/" + c[1]; on: c[0] === c[1]
                                 onPicked: root.toggleWalls(w => w.tone === "any")
                             }
                             Rectangle { width: 1; height: 36; color: root.line }
@@ -1126,14 +1681,14 @@ ShellRoot {
                                 Chip {
                                     required property string modelData
                                     readonly property var c: root.wallCount(w => w.style === modelData)
-                                    text: modelData + "  " + c[0] + "/" + c[1]; on: c[0] === c[1]
+                                    text: i18n.tr(modelData) + "  " + c[0] + "/" + c[1]; on: c[0] === c[1]
                                     onPicked: root.toggleWalls(w => w.style === modelData)
                                 }
                             }
                         }
                         Text {
-                            text: root.extrasKept.length + " of " + root.wallChoices.length + " picked · "
-                                + Math.round(root.extrasKept.reduce((a, w) => a + w.bytes, 0) / 1e6) + " MB"
+                            text: i18n.tr("%1 of %2 picked · %3 MB").arg(root.extrasKept.length).arg(root.wallChoices.length)
+                                .arg(Math.round(root.extrasKept.reduce((a, w) => a + w.bytes, 0) / 1e6))
                             color: root.muted; font.family: root.font; font.pixelSize: 14
                         }
                         Item {
@@ -1156,7 +1711,7 @@ ShellRoot {
                                             required property string modelData
                                             width: wallCol.width
                                             spacing: 8
-                                            Cap { text: sec.modelData; topPadding: 8 }
+                                            Cap { text: i18n.tr(sec.modelData); topPadding: 8 }
                                             Flow {
                                                 width: sec.width
                                                 spacing: 10
@@ -1199,13 +1754,13 @@ ShellRoot {
                                                             anchors { right: parent.right; top: parent.top; margins: 8 }
                                                             width: 20; height: 20; radius: 10
                                                             color: root.blue
-                                                            Text { anchors.centerIn: parent; text: "✓"; color: root.night; font.pixelSize: 12; font.weight: Font.Bold }
+                                                            Tick { anchors.centerIn: parent }
                                                         }
                                                         Rectangle {
                                                             anchors { left: parent.left; bottom: parent.bottom; margins: 8 }
-                                                            width: 22; height: 20; radius: 10
+                                                            width: 24; height: 24; radius: 12
                                                             color: Qt.rgba(0.04, 0.06, 0.13, 0.75)
-                                                            Text { anchors.centerIn: parent; text: wt.modelData.tone === "dark" ? "☾" : wt.modelData.tone === "any" ? "◐" : "☀"; color: root.cream; font.pixelSize: 12 }
+                                                            Icon { anchors.centerIn: parent; name: wt.modelData.tone === "dark" ? "moon" : wt.modelData.tone === "any" ? "circle-half" : "sun"; size: 15; color: root.cream; fill: 0.35 }
                                                         }
                                                         MouseArea { id: wma; anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: wt.toggle() }
                                                     }
@@ -1235,8 +1790,8 @@ ShellRoot {
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 14
-                        Title { text: "Your privacy" }
-                        Sub { text: "Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal." }
+                        Title { icon: "shield-check"; text: i18n.tr("Your privacy") }
+                        Sub { text: i18n.tr("Choose how the weather finds you. Anything that shares data stays off unless you switch it on. Everything in setup that touches your privacy is listed here. Change your mind any time: type ujust privacy in a terminal.") }
                         RowLayout {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -1249,43 +1804,43 @@ ShellRoot {
                                 Labeled {
                                     Layout.fillWidth: true
                                     Layout.topMargin: 4
-                                    label: "Weather on the bar"
-                                    hint: root.weather === "location" ? "The forecast follows you when you travel. Your location comes from nearby Wi-Fi networks or your internet address, looked up at BeaconDB. Open-Meteo sends the forecast and OpenStreetMap the place name."
-                                    : root.weather === "city" ? "Only your city's name is sent, to Open-Meteo, for its forecast."
-                                    : root.weather === "off" ? "No weather. You can turn it on later in Settings → Weather."
-                                    : "Your choice. You can change it later in Settings → Weather."
+                                    label: i18n.tr("Weather on the bar"); icon: "cloud-sun"
+                                    hint: root.weather === "location" ? i18n.tr("The forecast follows you when you travel. Your location comes from nearby Wi-Fi networks or your internet address, looked up at BeaconDB. Open-Meteo sends the forecast and OpenStreetMap the place name. Setup looks it up once now, so night light follows your sunset. That stays on this computer.")
+                                    : root.weather === "city" ? i18n.tr("Only your city's name is sent, to Open-Meteo, for its forecast and where it is. Night light uses that, on this computer, to follow your sunset.")
+                                    : root.weather === "off" ? i18n.tr("No weather. Night light warms the screen from 6 p.m. to 6 a.m. You can turn weather on later in Settings → Weather.")
+                                    : i18n.tr("Your choice. You can change it later in Settings → Weather.")
                                     RowLayout {
                                         Layout.fillWidth: true
                                         spacing: 8
-                                        Chip { id: wLoc; text: "📍  Use my location"; on: root.weather === "location"; onPicked: root.weather = "location" }
-                                        Chip { text: "🏙  Type a city"; on: root.weather === "city"; onPicked: { root.weather = "city"; cityField.focusIt() } }
-                                        Chip { text: "No weather"; on: root.weather === "off"; onPicked: root.weather = "off" }
+                                        Chip { id: wLoc; icon: "map-pin"; text: i18n.tr("Use my location"); on: root.weather === "location"; onPicked: root.weather = "location" }
+                                        Chip { icon: "buildings"; text: i18n.tr("Type a city"); on: root.weather === "city"; onPicked: { root.weather = "city"; cityField.focusIt() } }
+                                        Chip { icon: "cloud-slash"; text: i18n.tr("No weather"); on: root.weather === "off"; onPicked: root.weather = "off" }
                                         Field {
                                             id: cityField
                                             visible: root.weather === "city"
                                             Layout.fillWidth: true
                                             text: root.weatherCity
-                                            placeholder: "Your city"
+                                            placeholder: i18n.tr("Your city")
                                             onEdited: t => root.weatherCity = t
                                             onAccepted: focusNext()
                                         }
                                         Item { visible: root.weather !== "city"; Layout.fillWidth: true; implicitHeight: 46 }
                                     }
                                 }
-                                Label { text: "Sharing"; Layout.topMargin: 6 }
+                                Label { icon: "share-network"; text: i18n.tr("Sharing"); Layout.topMargin: 6 }
                                 ShareRow {
-                                    title: "Help Fedora count its users"
-                                    text: "Once a week, this computer tells Fedora it's in use, with its Fedora version and roughly how long it's been installed. No name or ID is sent. Fedora sees your internet address, as any website does."
+                                    title: i18n.tr("Help Fedora count its users"); icon: "users-three"
+                                    text: i18n.tr("Once a week, this computer tells Fedora it's in use, with its Fedora version and roughly how long it's been installed. No name or ID is sent. Fedora sees your internet address, as any website does.")
                                     on: root.shareCountme; onPicked: root.shareCountme = !root.shareCountme
                                 }
                                 ShareRow {
-                                    title: "Homebrew analytics"
-                                    text: "When you install a terminal app with Homebrew, it tells Homebrew which app, and your system's version. No name or ID. It helps Homebrew decide what to support."
+                                    title: i18n.tr("Homebrew analytics"); icon: "beer-stein"
+                                    text: i18n.tr("When you install a terminal app with Homebrew, it tells Homebrew which app, and your system's version. No name or ID. It helps Homebrew decide what to support.")
                                     on: root.shareBrew; onPicked: root.shareBrew = !root.shareBrew
                                 }
                                 ShareRow {
-                                    title: "Check for Wi-Fi sign-in pages"
-                                    text: "Every 5 minutes, this computer asks fedoraproject.org if the internet works, so it notices when hotel or café Wi‑Fi wants you to sign in. Without it, just open any website to sign in."
+                                    title: i18n.tr("Check for Wi-Fi sign-in pages"); icon: "globe"
+                                    text: i18n.tr("Every 5 minutes, this computer asks fedoraproject.org if the internet works, so it notices when hotel or café Wi‑Fi wants you to sign in. Without it, just open any website to sign in.")
                                     on: root.netCheck; onPicked: root.netCheck = !root.netCheck
                                 }
                                 Item { Layout.fillHeight: true }
@@ -1296,7 +1851,7 @@ ShellRoot {
                                 Layout.preferredWidth: 2
                                 Layout.alignment: Qt.AlignTop
                                 spacing: 10
-                                Label { text: "Also in setup"; Layout.topMargin: 4 }
+                                Label { icon: "list-checks"; text: i18n.tr("Also in setup"); Layout.topMargin: 4 }
                                 Repeater {
                                     model: root.privacyElsewhere
                                     Rectangle {
@@ -1315,8 +1870,8 @@ ShellRoot {
                                                 Layout.fillWidth: true
                                                 spacing: 10
                                                 PrivacyTag {}
-                                                Label { text: pe.modelData.what; Layout.fillWidth: true; elide: Text.ElideRight }
-                                                Chip { visible: pe.modelData.page >= 0; text: "Change"; onPicked: root.page = pe.modelData.page }
+                                                Label { text: pe.modelData.what; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+                                                Chip { visible: pe.modelData.page >= 0; icon: "pencil-simple"; text: i18n.tr("Change"); onPicked: root.page = pe.modelData.page }
                                             }
                                             Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: pe.modelData.picked; color: root.cream; font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold }
                                             Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: pe.modelData.note; color: root.muted; font.family: root.font; font.pixelSize: 12 }
@@ -1335,8 +1890,8 @@ ShellRoot {
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 14
-                        Title { text: "Connect to the internet" }
-                        Sub { text: "Optional, but handy: once you're online, you can pick your browser in a moment. No internet here? Skip this step. Your apps come with the installer, and your browser downloads the first time you connect." }
+                        Title { icon: "wifi-high"; text: i18n.tr("Connect to the internet") }
+                        Sub { text: i18n.tr("Optional, but handy: once you're online, you can pick your browser in a moment. No internet here? Skip this step. Your apps come with the installer, and your browser downloads the first time you connect.") }
                         Rectangle {
                             Layout.fillWidth: true
                             implicitHeight: 64; radius: 14
@@ -1345,16 +1900,16 @@ ShellRoot {
                             RowLayout {
                                 anchors { fill: parent; leftMargin: 18; rightMargin: 18 }
                                 spacing: 14
-                                Rectangle { width: 12; height: 12; radius: 6; color: root.online ? root.blue : root.dim }
+                                Badge { icon: root.cable ? "plugs-connected" : root.online ? "wifi-high" : "wifi-slash"; size: 40; tint: root.online ? root.blue : root.muted }
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 1
-                                    Label { text: root.cable ? "Connected by cable" : root.wifiNow !== "" ? "Connected to " + root.wifiNow : "Not connected" }
+                                    Label { text: root.cable ? i18n.tr("Connected by cable") : root.wifiNow !== "" ? i18n.tr("Connected to %1").arg(root.wifiNow) : i18n.tr("Not connected") }
                                     Text {
                                         Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                        text: root.online ? (root.cable ? "You're online. Nothing to set up here." : "You're online. Oni Blue remembers this Wi-Fi, so you'll be connected after you install too.")
-                                            : root.hasWifi ? "Plug in a cable, or pick a Wi-Fi network below."
-                                            : "This computer has no Wi-Fi. Plug in a network cable, or skip this step."
+                                        text: root.online ? (root.cable ? i18n.tr("You're online. Nothing to set up here.") : i18n.tr("You're online. Oni Blue remembers this Wi-Fi, so you'll be connected after you install too."))
+                                            : root.hasWifi ? i18n.tr("Plug in a cable, or pick a Wi-Fi network below.")
+                                            : i18n.tr("This computer has no Wi-Fi. Plug in a network cable, or skip this step.")
                                         color: root.muted; font.family: root.font; font.pixelSize: 13
                                     }
                                 }
@@ -1364,10 +1919,11 @@ ShellRoot {
                             visible: root.hasWifi
                             Layout.fillWidth: true
                             Layout.topMargin: 4
-                            Label { text: "Wi-Fi networks" }
+                            Label { icon: "wifi-high"; text: i18n.tr("Wi-Fi networks") }
                             Item { Layout.fillWidth: true }
                             Chip {
-                                text: wifiScan.running ? "Looking…" : "↻  Look again"
+                                icon: "arrow-clockwise"
+                                text: wifiScan.running ? i18n.tr("Looking…") : i18n.tr("Look again")
                                 onPicked: if (!wifiScan.running) { wifiScan.rescan = true; wifiScan.running = true }
                             }
                         }
@@ -1389,7 +1945,7 @@ ShellRoot {
                                     spacing: 6
                                     Text {
                                         visible: root.wifiList.length === 0
-                                        text: wifiScan.running ? "Looking for networks…" : "No networks found yet. Move closer to your router, or look again."
+                                        text: wifiScan.running ? i18n.tr("Looking for networks…") : i18n.tr("No networks found yet. Move closer to your router, or look again.")
                                         color: root.muted; font.family: root.font; font.pixelSize: 14
                                     }
                                     Repeater {
@@ -1416,30 +1972,21 @@ ShellRoot {
                                             RowLayout {
                                                 anchors { fill: parent; leftMargin: 16; rightMargin: 16 }
                                                 spacing: 14
-                                                // Signal: four bars
-                                                Row {
-                                                    spacing: 2
-                                                    Layout.alignment: Qt.AlignVCenter
-                                                    Repeater {
-                                                        model: 4
-                                                        Rectangle {
-                                                            required property int index
-                                                            width: 4; height: 5 + index * 4; radius: 1
-                                                            anchors.bottom: parent.bottom
-                                                            color: wr.modelData.signal > index * 25 ? root.blue : root.line
-                                                        }
-                                                    }
+                                                // Signal strength
+                                                Icon {
+                                                    name: wr.modelData.signal > 66 ? "wifi-high" : wr.modelData.signal > 33 ? "wifi-medium" : "wifi-low"
+                                                    size: 22; color: root.blue
                                                 }
                                                 Text { Layout.fillWidth: true; elide: Text.ElideRight; text: wr.modelData.ssid; color: root.cream; font.family: root.font; font.pixelSize: 15 }
                                                 Text {
                                                     visible: text !== ""
-                                                    text: wr.modelData.on ? "Connected" : (root.wifiBusy && wr.picked ? "Joining…" : "")
+                                                    text: wr.modelData.on ? i18n.tr("Connected") : (root.wifiBusy && wr.picked ? i18n.tr("Joining…") : "")
                                                     color: root.blue; font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold
                                                 }
                                                 // Same place on every row: a lock for a network with a password
                                                 Item {
                                                     Layout.preferredWidth: 18; Layout.preferredHeight: 18
-                                                    Text { anchors.centerIn: parent; visible: wr.modelData.secure; text: "🔒"; font.pixelSize: 13 }
+                                                    Icon { anchors.centerIn: parent; visible: wr.modelData.secure; name: "lock-simple"; size: 17; color: root.muted }
                                                 }
                                             }
                                             MouseArea { id: wra; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: wr.choose() }
@@ -1458,11 +2005,12 @@ ShellRoot {
                                 id: wifiPassField
                                 Layout.fillWidth: true
                                 secret: true
-                                placeholder: "Password for " + root.wifiPick
+                                placeholder: i18n.tr("Password for %1").arg(root.wifiPick)
                                 onAccepted: if (text !== "") root.joinWifi(root.wifiPick, text)
                             }
                             Btn {
-                                text: root.wifiBusy ? "Joining…" : "Join"
+                                icon: "sign-in"
+                                text: root.wifiBusy ? i18n.tr("Joining…") : i18n.tr("Join")
                                 enabled: !root.wifiBusy && wifiPassField.text !== ""
                                 onPicked: root.joinWifi(root.wifiPick, wifiPassField.text)
                             }
@@ -1484,12 +2032,17 @@ ShellRoot {
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 12
-                        Title { text: "Pick your browser" }
-                        Sub { text: "Pick as many as you like, or none. They download the first time you start Oni Blue and keep themselves up to date. Add or remove them later in Bazaar, the app store. Helium and Thorium aren't in Bazaar: their cards say how to remove them." }
-                        PrivacyNote { text: "Browsers can report to their maker and sync with your account. Each one has its own privacy settings, which you manage in the browser. Oni Blue never changes them." }
+                        Title { icon: "compass"; text: i18n.tr("Pick your browser") }
+                        Sub { text: i18n.tr("Pick as many as you like, or none. They download the first time you start Oni Blue and keep themselves up to date. Add or remove the Flathub ones later in Bazaar, the app store. The others aren't in Bazaar: their cards say how to remove them.") }
+                        PrivacyNote { text: i18n.tr("Browsers can report to their maker and sync with your account. Each one has its own privacy settings, which you manage in the browser. Oni Blue never changes them. Chrome, Edge and Vivaldi download from Google, Microsoft and Vivaldi, and Oni Blue checks there for a new version every day.") }
                         Text {
-                            text: root.browsers.length === 0 ? "None picked: you'll install your own later"
-                                : root.browsers.length + " picked: " + root.browsers.map(id => root.browserName(id)).join(", ")
+                            Layout.fillWidth: true; wrapMode: Text.WordWrap
+                            text: i18n.tr("Chrome, Edge and Vivaldi are trademarks of their owners. Oni Blue is not affiliated with them.")
+                            color: root.dim; font.family: root.font; font.pixelSize: 11
+                        }
+                        Text {
+                            text: root.browsers.length === 0 ? i18n.tr("None picked: you'll install your own later")
+                                : i18n.tr("%1 picked: %2").arg(root.browsers.length).arg(root.browsers.map(id => root.browserName(id)).join(", "))
                             color: root.muted; font.family: root.font; font.pixelSize: 14
                         }
                         Item {
@@ -1519,14 +2072,11 @@ ShellRoot {
                                             id: pkText
                                             Layout.fillWidth: true
                                             spacing: 4
-                                            Cap { text: "Built in: the browser picker"; color: root.blue }
-                                            Label { text: "Every link lands in the right profile"; font.pixelSize: 17 }
+                                            Cap { text: i18n.tr("Built in: the browser picker"); color: root.blue }
+                                            Label { icon: "link"; text: i18n.tr("Every link lands in the right profile"); font.pixelSize: 17 }
                                             Text {
                                                 Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                                text: "Work, personal, school: click a link anywhere (chat, email, a PDF) and the picker slides up with a card "
-                                                    + "for every profile in every browser you have, each with its own name, color and photo. One click or a number key, "
-                                                    + "and the link opens where it belongs. Press R and a site always opens in the same profile. "
-                                                    + "Super+B summons it any time. Works with every browser here, so picking several is easy."
+                                                text: i18n.tr("Work, personal, school: click a link anywhere (chat, email, a PDF) and the picker slides up with a card for every profile in every browser you have, each with its own name, color and photo. One click or a number key, and the link opens where it belongs. Press R and a site always opens in the same profile. Super+B summons it any time. Works with every browser here, so picking several is easy.")
                                                 color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1
                                             }
                                         }
@@ -1539,7 +2089,7 @@ ShellRoot {
                                                 const ids = root.browsers.length > 0 ? root.browsers : ["helium"]
                                                 const by = {}
                                                 for (const b of root.browserList) by[b.id] = b
-                                                const names = ["Personal", "Work", "School"], colors = ["#7FA8FF", "#5ED3B5", "#F2C25B"]
+                                                const names = [i18n.tr("Personal"), i18n.tr("Work"), i18n.tr("School")], colors = ["#7FA8FF", "#5ED3B5", "#F2C25B"]
                                                 const out = []
                                                 for (let i = 0; out.length < 3 && i < 6; i++) {
                                                     const b = by[ids[i % ids.length]]
@@ -1586,9 +2136,9 @@ ShellRoot {
                                     columns: 2
                                     spacing: 10
                                     Repeater {
-                                        model: root.browserList.concat([{ id: "", name: "I'll install my own later", maker: "", engine: "",
-                                            text: "No browser for now. Get one any time from Bazaar, the app store, or from the browser's own website.",
-                                            source: "Until then, clicking a link tells you how to get one" }])
+                                        model: root.browserList.concat([{ id: "", name: i18n.tr("I'll install my own later"), maker: "", engine: "",
+                                            text: i18n.tr("No browser for now. Get one any time from Bazaar, the app store, or from the browser's own website."),
+                                            source: i18n.tr("Until then, clicking a link tells you how to get one") }])
                                         Rectangle {
                                             id: bc
                                             required property var modelData
@@ -1651,7 +2201,7 @@ ShellRoot {
                                                         Label { text: bc.modelData.name; Layout.fillWidth: true; elide: Text.ElideRight }
                                                         Text {
                                                             visible: !bc.none
-                                                            text: bc.modelData.maker + "  ·  " + bc.modelData.engine + " engine"
+                                                            text: bc.modelData.maker + "  ·  " + i18n.tr("%1 engine").arg(bc.modelData.engine)
                                                             color: root.dim; font.family: root.font; font.pixelSize: 12
                                                         }
                                                     }
@@ -1659,28 +2209,34 @@ ShellRoot {
                                                         visible: !!bc.modelData.pick
                                                         implicitWidth: pickT.implicitWidth + 16; implicitHeight: 22; radius: 11
                                                         color: "transparent"; border.color: root.blue
-                                                        Text { id: pickT; anchors.centerIn: parent; text: "Oni Blue's pick"; color: root.blue; font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold }
+                                                        Text { id: pickT; anchors.centerIn: parent; text: i18n.tr("Oni Blue's pick"); color: root.blue; font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold }
                                                     }
                                                     Rectangle {
                                                         width: 22; height: 22; radius: bc.none ? 11 : 6
                                                         color: bc.on ? root.blue : "transparent"
                                                         border.color: bc.on ? root.blue : root.line; border.width: 2
-                                                        Text { visible: bc.on; anchors.centerIn: parent; text: "✓"; color: root.night; font.pixelSize: 12; font.weight: Font.Bold }
+                                                        Tick { visible: bc.on; anchors.centerIn: parent }
                                                     }
                                                 }
-                                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: bc.modelData.text; color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1 }
+                                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: i18n.tr(bc.modelData.text); color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1 }
                                                 Text {
                                                     visible: !!bc.modelData.warn
                                                     Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                                    text: "⚠  " + (bc.modelData.warn || "")
+                                                    text: i18n.tr(bc.modelData.warn || "")
+                                                    leftPadding: root.hasDuo ? 22 : 0
+                                                    Icon { name: "warning"; size: 16; color: root.warn }
                                                     color: root.warn; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
                                                 }
                                                 // How Bazaar rates it, as Bazaar shows it (scripts/check-browsers.py saves it)
                                                 Text {
                                                     visible: !!bc.modelData.bazaar
                                                     Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                                    text: "Bazaar says " + (bc.modelData.bazaar || "") + (bc.modelData.verified ? ", verified" : ", not verified")
-                                                        + (bc.modelData.bazaarWhy ? ": " + bc.modelData.bazaarWhy : "") + "."
+                                                    text: !bc.modelData.bazaar ? ""
+                                                        : bc.modelData.bazaarWhy
+                                                        ? (bc.modelData.verified ? i18n.tr("Bazaar says %1, verified: %2.") : i18n.tr("Bazaar says %1, not verified: %2."))
+                                                            .arg(i18n.tr(bc.modelData.bazaar)).arg(i18n.tr(bc.modelData.bazaarWhy))
+                                                        : (bc.modelData.verified ? i18n.tr("Bazaar says %1, verified.") : i18n.tr("Bazaar says %1, not verified."))
+                                                            .arg(i18n.tr(bc.modelData.bazaar))
                                                     color: bc.modelData.bazaar === "High Risk" ? root.warn : root.muted
                                                     font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
                                                 }
@@ -1696,11 +2252,19 @@ ShellRoot {
                                                         id: rmT
                                                         anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 10; rightMargin: 10 }
                                                         wrapMode: Text.WordWrap
-                                                        text: "Not in Bazaar. To remove it, type " + (bc.modelData.remove || "") + " in a terminal."
+                                                        text: i18n.tr("Not in Bazaar. To remove it, type %1 in a terminal.").arg(bc.modelData.remove || "")
                                                         color: root.cream; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
                                                     }
                                                 }
-                                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: bc.modelData.source; color: root.dim; font.family: root.font; font.pixelSize: 11 }
+                                                // From its maker (how: vendor): who it contacts, and the maker's terms (ONI-145)
+                                                PrivacyNote { visible: !!bc.modelData.privacy; text: i18n.tr(bc.modelData.privacy || "") }
+                                                Text {
+                                                    visible: !!bc.modelData.terms
+                                                    Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                                    text: i18n.tr(bc.modelData.terms || "") + ((bc.modelData.termsLinks || []).length ? " " + bc.modelData.termsLinks.join("  ") : "")
+                                                    color: root.muted; font.family: root.font; font.pixelSize: 11
+                                                }
+                                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: i18n.tr(bc.modelData.source); color: root.dim; font.family: root.font; font.pixelSize: 11 }
                                             }
                                         }
                                     }
@@ -1727,8 +2291,8 @@ ShellRoot {
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 12
-                        Title { text: "Android apps?" }
-                        Sub { text: "Run Android apps in their own windows, next to your other apps. If you want them, Android downloads after you first start Oni Blue (about 1 GB), and a notice says when it's ready. It uses no memory until you open an Android app. Change your mind any time: type ujust setup-android in a terminal." }
+                        Title { icon: "android-logo"; text: i18n.tr("Android apps?") }
+                        Sub { text: i18n.tr("Run Android apps in their own windows, next to your other apps. If you want them, Android downloads after you first start Oni Blue (about 1 GB), and a notice says when it's ready. It uses no memory until you open an Android app. Change your mind any time: type ujust setup-android in a terminal.") }
                         RowLayout {
                             id: andRow
                             Layout.fillWidth: true
@@ -1772,7 +2336,7 @@ ShellRoot {
                                                 width: 22; height: 22; radius: 11
                                                 color: ac.on ? root.blue : "transparent"
                                                 border.color: ac.on ? root.blue : root.line; border.width: 2
-                                                Text { visible: ac.on; anchors.centerIn: parent; text: "✓"; color: root.night; font.pixelSize: 12; font.weight: Font.Bold }
+                                                Tick { visible: ac.on; anchors.centerIn: parent }
                                             }
                                         }
                                         Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: ac.modelData.text; color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1 }
@@ -1784,7 +2348,7 @@ ShellRoot {
                         }
                         Text {
                             Layout.fillWidth: true; wrapMode: Text.WordWrap
-                            text: "Good to know: some apps refuse to run on a PC, such as many banking apps, Netflix in HD and games with strict checks."
+                            text: i18n.tr("Good to know: some apps refuse to run on a PC, such as many banking apps, Netflix in HD and games with strict checks.")
                             color: root.dim; font.family: root.font; font.pixelSize: 13
                         }
                         Item { Layout.fillHeight: true }
@@ -1800,8 +2364,8 @@ ShellRoot {
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 12
-                        Title { text: "Your apps" }
-                        Sub { text: "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more." }
+                        Title { icon: "squares-four"; text: i18n.tr("Your apps") }
+                        Sub { text: i18n.tr("These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.") }
                         Flow {
                             Layout.fillWidth: true
                             Layout.topMargin: 4
@@ -1816,10 +2380,10 @@ ShellRoot {
                                 }
                             }
                         }
-                        Label { text: "Want more?"; Layout.topMargin: 10 }
+                        Label { icon: "plus-circle"; text: i18n.tr("Want more?"); Layout.topMargin: 10 }
                         ShareRow {
-                            title: "ArtCraft: office, media and design apps"
-                            text: "Adds the ArtCraft launcher. Open it to pick the apps you want; each one downloads then and keeps itself up to date. The launcher downloads the first time you're online. Free and open source. Add or remove it later: ujust artcraft on|off."
+                            title: i18n.tr("ArtCraft: office, media and design apps"); icon: "palette"
+                            text: i18n.tr("Adds the ArtCraft launcher. Open it to pick the apps you want; each one downloads then and keeps itself up to date. The launcher downloads the first time you're online. Free and open source. Add or remove it later: ujust artcraft on|off.")
                             on: root.artcraft; onPicked: root.artcraft = !root.artcraft
                         }
                         GridLayout {
@@ -1849,7 +2413,7 @@ ShellRoot {
                         PrivacyNote { text: root.artcraftNote }
                         Text {
                             Layout.fillWidth: true; wrapMode: Text.WordWrap
-                            text: "From ArtCraft (storytold on GitHub), signed by them. Young and still early: the launcher says alpha. Bazaar shows its apps as not from Flathub."
+                            text: i18n.tr("From ArtCraft (storytold on GitHub), signed by them. Young and still early: the launcher says alpha. Bazaar shows its apps as not from Flathub.")
                             color: root.dim; font.family: root.font; font.pixelSize: 11
                         }
                         Item { Layout.fillHeight: true }
@@ -1877,7 +2441,7 @@ ShellRoot {
                         Item { height: 6 }
                         Title {
                             Layout.alignment: Qt.AlignHCenter
-                            text: root.page === 5 ? "All set, " + (root.fullName.trim().split(" ")[0] || "friend") + "." : root.installed ? "Done" : "Installing Oni Blue"
+                            text: root.page === 5 ? i18n.tr("All set, %1.").arg(root.fullName.trim().split(" ")[0] || i18n.tr("friend")) : root.installed ? i18n.tr("Done") : i18n.tr("Installing Oni Blue")
                         }
                         Text {
                             Layout.alignment: Qt.AlignHCenter
@@ -1888,15 +2452,14 @@ ShellRoot {
                         Sub {
                             visible: root.page === 5
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560
-                            text: root.hasStick ? "Oni Blue is installed. One last step:"
-                                : root.stickDisk === "" ? "Oni Blue is installed."
-                                : "Oni Blue is installed. Restart, and take out the drive you installed from when the screen goes dark." + (root.encrypt ? " Then type your password to unlock the disk." : "")
+                            text: i18n.tr("Oni Blue is installed. One last step:")
                         }
                         Item { height: 8 }
-                        // Done, from a stick: take it out now, and the computer restarts by
-                        // itself (oni-install unplug-watch), so when to unplug is never a guess
+                        // Done: one message for every way in (USB stick, disc, ISO), so it never
+                        // depends on what we detect (owner, 2026-11-30). A stick taken out still
+                        // restarts the computer by itself (oni-install unplug-watch).
                         Rectangle {
-                            visible: root.page === 5 && root.hasStick
+                            visible: root.page === 5
                             Layout.alignment: Qt.AlignHCenter
                             Layout.preferredWidth: 560
                             implicitHeight: unplugCol.implicitHeight + 40
@@ -1910,20 +2473,21 @@ ShellRoot {
                                 Unplug { Layout.alignment: Qt.AlignHCenter; done: root.unplugged }
                                 Text {
                                     Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-                                    text: root.unplugged ? "Restarting…" : root.stickUsb ? "Take out the USB stick now" : "Take out the drive you installed from now"
+                                    text: root.unplugged ? i18n.tr("Restarting…") : i18n.tr("Take out the USB stick")
                                     color: root.cream; font.family: root.font; font.pixelSize: 20; font.weight: Font.DemiBold
                                 }
                                 Text {
                                     Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-                                    text: root.unplugged ? "Oni Blue starts in a moment." + (root.encrypt ? " Type your password to unlock the disk." : "")
-                                        : "Your computer then restarts into Oni Blue by itself." + (root.encrypt ? " Type your password to unlock the disk." : "")
+                                    text: root.unplugged ? i18n.tr("Oni Blue starts in a moment.") + (root.encrypt ? " " + i18n.tr("Type your password to unlock the disk.") : "")
+                                        : i18n.tr("Your computer then restarts into Oni Blue by itself. Not using a USB stick? Eject the disc or unmount the ISO, then press Restart.")
+                                          + (root.encrypt ? " " + i18n.tr("Then type your password to unlock the disk.") : "")
                                     color: root.muted; font.family: root.font; font.pixelSize: 15
                                 }
                             }
                         }
                         // The steps, with what each one is doing right now
                         Rectangle {
-                            visible: !(root.page === 5 && root.hasStick)
+                            visible: root.page !== 5
                             Layout.alignment: Qt.AlignHCenter
                             Layout.preferredWidth: 560
                             implicitHeight: stepList.implicitHeight + 32
@@ -1949,7 +2513,7 @@ ShellRoot {
                                                 width: 20; height: 20; radius: 10
                                                 color: srow.st === "done" ? root.blue : "transparent"
                                                 border.color: srow.st === "todo" ? root.line : root.blue; border.width: 2
-                                                Text { anchors.centerIn: parent; visible: srow.st === "done"; text: "✓"; color: root.night; font.pixelSize: 12; font.weight: Font.Bold }
+                                                Tick { anchors.centerIn: parent; visible: srow.st === "done" }
                                                 Rectangle {
                                                     anchors.centerIn: parent
                                                     visible: srow.st === "now"
@@ -1994,7 +2558,7 @@ ShellRoot {
                                 id: timeRow
                                 anchors.centerIn: parent
                                 spacing: 8
-                                Text { text: root.page === 5 || root.installed ? "Installed in" : "Install time"; color: root.muted; font.family: root.font; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
+                                Text { text: root.page === 5 || root.installed ? i18n.tr("Installed in") : i18n.tr("Install time"); color: root.muted; font.family: root.font; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
                                 Text { text: root.mmss(root.elapsed); color: root.cream; font.family: root.mono; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
                             }
                         }
@@ -2015,8 +2579,8 @@ ShellRoot {
                             built: true
                             mode: "attention"
                         }
-                        Title { text: "Something went wrong"; Layout.alignment: Qt.AlignHCenter }
-                        Sub { text: "Nothing on your computer was changed except the disk you picked. You can try again, or restart."; Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560 }
+                        Title { text: i18n.tr("Something went wrong"); Layout.alignment: Qt.AlignHCenter }
+                        Sub { text: i18n.tr("Nothing on your computer was changed except the disk you picked. You can try again, or restart."); Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560 }
                         Rectangle {
                             Layout.fillWidth: true; Layout.preferredHeight: 180
                             radius: 12; color: root.panel; border.color: root.line
@@ -2027,12 +2591,12 @@ ShellRoot {
                                 Text {
                                     id: errText
                                     width: parent.width
-                                    text: root.errorText || "No details."
+                                    text: root.errorText || i18n.tr("No details.")
                                     color: root.cream; font.family: root.mono; font.pixelSize: 13; wrapMode: Text.WrapAnywhere
                                 }
                             }
                         }
-                        Sub { text: "If you ask someone for help, share the logs in /run/oni-install (install.log and bootc.log)."; Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter }
+                        Sub { text: i18n.tr("If you ask someone for help, share the logs in /run/oni-install (install.log and bootc.log)."); Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter }
                         Item { Layout.fillHeight: true }
                     }
                 }
@@ -2044,9 +2608,21 @@ ShellRoot {
             id: footer
             anchors { bottom: parent.bottom; left: parent.left; right: parent.right; margins: 36 }
             spacing: 12
+            LayoutMirroring.enabled: i18n.rtl; LayoutMirroring.childrenInherit: true
+            // The language, in its own words; the list opens above it
+            Btn {
+                id: langBtn
+                visible: root.page === 0
+                text: root.langName(root.langNow)
+                icon: "globe"
+                iconAfter: root.langOpen ? "caret-down" : "caret-up"
+                ghost: true
+                onPicked: { root.kbOpen = false; root.langOpen = !root.langOpen }
+            }
             Btn {
                 visible: root.page === 0
-                text: "Try Oni Blue first"
+                text: i18n.tr("Try Oni Blue first")
+                icon: "play-circle"
                 ghost: true
                 // The live session starts without DMS (lighter). Start it and the
                 // start-up screen, then step aside once that screen is up.
@@ -2057,108 +2633,128 @@ ShellRoot {
             }
             Btn {
                 id: backBtn
-                visible: [1, 2, 7, 12, 9, 10, 11, 8].indexOf(root.page) >= 0
-                text: "Back"
+                visible: [1, 2, 13, 7, 12, 9, 10, 11, 8].indexOf(root.page) >= 0
+                text: i18n.tr("Back")
+                icon: "arrow-left"
                 ghost: true
-                onPicked: root.page = root.page === 1 ? 0 : root.page === 2 ? 1 : root.page === 7 ? 3
-                    : root.page === 9 ? (root.wallChoices.length > 0 ? 7 : 3)
+                onPicked: root.page = root.page === 1 ? 0 : root.page === 2 ? 1 : root.page === 13 ? 3
+                    : root.page === 7 ? 13
+                    : root.page === 9 ? (root.wallChoices.length > 0 ? 7 : 13)
                     : root.page === 12 ? 9
                     : root.page === 10 ? 12
                     : root.page === 11 ? (root.askBrowser ? 10 : 12)
                     : root.askAndroid ? 11 : root.askBrowser ? 10 : 12
             }
-            CopyBar { visible: [3, 7, 12, 9, 10, 11, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
+            CopyBar { visible: [3, 13, 7, 12, 9, 10, 11, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
             Item { Layout.fillWidth: true }
             Text {
                 visible: root.page === 3 && !root.accountOk
-                text: root.password2 !== "" && !root.passOk ? "The passwords don't match" : ""
+                text: root.password2 !== "" && !root.passOk ? i18n.tr("The passwords don't match") : ""
                 color: root.warn; font.family: root.font; font.pixelSize: 14
             }
             Btn {
                 id: installBtn
                 visible: root.page === 0
-                text: "Install Oni Blue"
+                text: i18n.tr("Install Oni Blue")
+                iconAfter: "arrow-right"
                 onPicked: root.page = 1
             }
             Btn {
                 id: netNext
                 visible: root.page === 9
-                text: root.online ? "Next" : "Skip"
+                text: root.online ? i18n.tr("Next") : i18n.tr("Skip")
+                iconAfter: "arrow-right"
                 ghost: !root.online
                 onPicked: root.page = 12
             }
             Btn {
                 id: nextBtn
                 visible: root.page === 1
-                text: "Next"
+                text: i18n.tr("Next")
+                iconAfter: "arrow-right"
                 enabled: root.disk !== null
                 onPicked: root.page = 2
             }
             Btn {
                 visible: root.page === 2
-                text: "Erase and install"
+                text: i18n.tr("Erase and install")
+                icon: "trash"
                 danger: true
                 onPicked: root.confirmErase()
             }
             Text {
                 visible: root.page === 7 && !root.wallsOk
-                text: "Pick at least one wallpaper"
+                text: i18n.tr("Pick at least one wallpaper")
                 color: root.warn; font.family: root.font; font.pixelSize: 14
             }
             Text {
                 visible: root.page === 8 && !root.weatherOk
-                text: root.weather === "city" ? "Type your city for the weather" : "Pick an option for the weather"
+                text: root.weather === "city" ? i18n.tr("Type your city for the weather") : i18n.tr("Pick an option for the weather")
                 color: root.warn; font.family: root.font; font.pixelSize: 14
             }
             Btn {
                 visible: root.page === 3
-                text: "Next"
+                text: i18n.tr("Next")
+                iconAfter: "arrow-right"
                 enabled: root.accountOk
                 onPicked: root.accountNext()
             }
             Btn {
+                id: styleNext
+                visible: root.page === 13
+                text: i18n.tr("Next")
+                iconAfter: "arrow-right"
+                onPicked: root.page = root.wallChoices.length > 0 ? 7 : 9
+            }
+            Btn {
                 visible: root.page === 7
-                text: "Next"
+                text: i18n.tr("Next")
+                iconAfter: "arrow-right"
                 enabled: root.wallsOk
                 onPicked: root.page = 9
             }
             Btn {
                 id: appsNext
                 visible: root.page === 12
-                text: "Next"
+                text: i18n.tr("Next")
+                iconAfter: "arrow-right"
                 onPicked: root.page = root.askBrowser ? 10 : root.askAndroid ? 11 : 8
             }
             Btn {
                 id: browserNext
                 visible: root.page === 10
-                text: "Next"
+                text: i18n.tr("Next")
+                iconAfter: "arrow-right"
                 onPicked: root.page = root.askAndroid ? 11 : 8
             }
             Btn {
                 id: androidNext
                 visible: root.page === 11
-                text: "Next"
+                text: i18n.tr("Next")
+                iconAfter: "arrow-right"
                 onPicked: root.page = 8
             }
             Btn {
                 visible: root.page === 8
-                text: "Install"
+                text: i18n.tr("Install")
+                icon: "download-simple"
                 enabled: root.accountOk && root.wallsOk && root.weatherOk
                 onPicked: root.install()
             }
             Btn {
                 id: againBtn
                 visible: root.page === 6
-                text: "Try again"
+                text: i18n.tr("Try again")
+                icon: "arrow-counter-clockwise"
                 ghost: true
                 onPicked: root.tryAgain()
             }
             Btn {
                 id: restartBtn
                 visible: root.page === 5 || root.page === 6
-                // With a stick to take out, taking it out restarts; this is for keeping it in
-                text: root.page === 5 && root.hasStick ? "Restart now" : "Restart"
-                ghost: root.page === 5 && root.hasStick
+                // For a disc or an ISO (a stick taken out restarts by itself)
+                text: i18n.tr("Restart")
+                icon: "arrow-clockwise"
                 onPicked: Quickshell.execDetached(["systemctl", "reboot"])
             }
         }
@@ -2173,6 +2769,7 @@ ShellRoot {
             id: tzDrop
             visible: root.tzOpen
             z: 20
+            LayoutMirroring.enabled: i18n.rtl; LayoutMirroring.childrenInherit: true
             readonly property point at: root.tzOpen ? tzButton.mapToItem(null, 0, 0) : Qt.point(0, 0)
             readonly property real below: win.height - (at.y + tzButton.height) - 24
             width: Math.max(tzButton.width, 380)
@@ -2190,7 +2787,7 @@ ShellRoot {
                 Field {
                     id: tzSearch
                     Layout.fillWidth: true
-                    placeholder: "Search a city or region…"
+                    placeholder: i18n.tr("Search a city or region…")
                     onEdited: t => { tzList.model = root.tzItems(t); tzList.currentIndex = -1 }
                     onAccepted: {
                         const i = tzList.currentIndex >= 0 ? tzList.currentIndex : tzList.firstZone()
@@ -2242,7 +2839,7 @@ ShellRoot {
                                     Text { Layout.fillWidth: true; elide: Text.ElideRight; text: zrow.modelData.sub || ""; color: root.dim; font.family: root.font; font.pixelSize: 11 }
                                 }
                                 Text { text: zrow.modelData.z ? root.zoneTime(zrow.modelData.z) : ""; color: root.muted; font.family: root.font; font.pixelSize: 13 }
-                                Text { visible: root.timezone === zrow.modelData.z; text: "✓"; color: root.blue; font.pixelSize: 14; font.weight: Font.Bold }
+                                Icon { visible: root.timezone === zrow.modelData.z; name: "check-circle"; size: 20; color: root.blue }
                             }
                             MouseArea { id: za; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: tzList.pick(zrow.modelData) }
                         }
@@ -2250,33 +2847,195 @@ ShellRoot {
                 }
             }
         }
+
+        // Language list: opens above the language button. Each language in its own words,
+        // English first; picking one switches the whole wizard at once.
+        MouseArea {
+            anchors.fill: parent
+            visible: root.langOpen
+            // A click outside closes the list and still reaches what's under it (Install works at once)
+            onPressed: mouse => { root.langOpen = false; mouse.accepted = false }
+        }
+        Rectangle {
+            id: langDrop
+            visible: root.langOpen
+            z: 20
+            LayoutMirroring.enabled: i18n.rtl; LayoutMirroring.childrenInherit: true
+            readonly property int cols: win.width < 700 ? 2 : 3
+            function close() { root.langOpen = false; langBtn.forceActiveFocus() }
+            width: langGrid.width + 24; height: langGrid.height + 24
+            // Above the button, which is the footer's first (mirrored: right) item
+            anchors { left: footer.left; bottom: footer.top; bottomMargin: 10 }
+            radius: 14
+            color: root.panel
+            border.color: root.blue; border.width: 2
+            onVisibleChanged: if (visible) Qt.callLater(() => { const i = root.langs.findIndex(x => x.c === root.langNow); if (langRep.itemAt(i)) langRep.itemAt(i).forceActiveFocus() })
+            MouseArea { anchors.fill: parent }   // clicks inside don't close it
+            Grid {
+                id: langGrid
+                anchors.centerIn: parent
+                columns: langDrop.cols
+                spacing: 8
+                Repeater {
+                    id: langRep
+                    model: root.langs
+                    Chip {
+                        required property var modelData
+                        width: 172
+                        text: modelData.n
+                        icon: root.langNow === modelData.c ? "check-circle" : ""
+                        on: root.langNow === modelData.c
+                        onPicked: { root.setLang(modelData.c); root.langOpen = false; installBtn.forceActiveFocus() }
+                        Keys.onEscapePressed: langDrop.close()
+                    }
+                }
+            }
+        }
+        // Keyboard list: opens under the Keyboard menu (above it when there's no room)
+        MouseArea {
+            anchors.fill: parent
+            visible: root.kbOpen
+            onPressed: mouse => { root.kbOpen = false; mouse.accepted = false }
+        }
+        Rectangle {
+            id: kbDrop
+            visible: root.kbOpen
+            z: 20
+            LayoutMirroring.enabled: i18n.rtl; LayoutMirroring.childrenInherit: true
+            property real atX: 0
+            property real atY: 0
+            function close() { root.kbOpen = false; kbBtn.forceActiveFocus() }
+            width: kbGrid.width + 24; height: kbGrid.height + 24
+            x: Math.max(12, Math.min(parent.width - width - 12, atX - width / 2)); y: atY
+            radius: 14
+            color: root.panel
+            border.color: root.blue; border.width: 2
+            onVisibleChanged: if (visible) {
+                const b = kbBtn.mapToItem(parent, kbBtn.width / 2, 0)
+                atX = b.x
+                atY = b.y + kbBtn.height + 10 + height > parent.height - 12 ? b.y - height - 10 : b.y + kbBtn.height + 10
+                Qt.callLater(() => { const i = root.keymaps.findIndex(m => m.k === root.keymap); if (kbRep.itemAt(i)) kbRep.itemAt(i).forceActiveFocus() })
+            }
+            MouseArea { anchors.fill: parent }   // clicks inside don't close it
+            Grid {
+                id: kbGrid
+                anchors.centerIn: parent
+                columns: win.width < 700 ? 2 : 3
+                spacing: 8
+                Repeater {
+                    id: kbRep
+                    model: root.keymaps
+                    Chip {
+                        required property var modelData
+                        width: 200
+                        text: modelData.t
+                        icon: root.keymap === modelData.k ? "check-circle" : ""
+                        on: root.keymap === modelData.k
+                        onPicked: { root.kbPicked = true; root.setKeymap(modelData.k); kbDrop.close() }
+                        Keys.onEscapePressed: kbDrop.close()
+                    }
+                }
+            }
+        }
     }
 
     // ---- components ---------------------------------------------------------
+    // A Phosphor duotone icon by name (root.duo): a soft fill, the outline on top
+    component Icon: Item {
+        id: ic
+        property string name: ""
+        property color color: root.blue
+        property int size: 20
+        property real fill: 0.2
+        readonly property var glyphs: root.hasDuo ? (root.duo[name] || null) : null
+        visible: glyphs !== null
+        width: size; height: size
+        implicitWidth: size; implicitHeight: size
+        Text {
+            anchors.centerIn: parent
+            text: ic.glyphs ? ic.glyphs[0] : ""
+            font.family: duoFont.name; font.pixelSize: ic.size
+            color: ic.color; opacity: ic.fill
+        }
+        Text {
+            anchors.centerIn: parent
+            text: ic.glyphs ? ic.glyphs[1] : ""
+            font.family: duoFont.name; font.pixelSize: ic.size
+            color: ic.color
+        }
+    }
+    // An icon in a soft round badge, tinted
+    component Badge: Rectangle {
+        id: bd
+        property string icon: ""
+        property color tint: root.blue
+        property int size: 44
+        width: size; height: size; radius: size / 2
+        implicitWidth: size; implicitHeight: size
+        color: Qt.rgba(tint.r, tint.g, tint.b, 0.14)
+        border.color: Qt.rgba(tint.r, tint.g, tint.b, 0.4); border.width: 1
+        Behavior on color { ColorAnimation { duration: 160 } }
+        Icon { anchors.centerIn: parent; name: bd.icon; color: bd.tint; size: Math.round(bd.size * 0.52) }
+    }
+    // A small tick for picked things (Phosphor Bold's check)
+    component Tick: Text {
+        text: root.hasBold ? "\ue182" : "✓"
+        font.family: root.hasBold ? boldFont.name : root.font
+        font.pixelSize: 12; font.weight: root.hasBold ? Font.Normal : Font.Bold
+        color: root.night
+    }
     // A page that fades and rises in when its number comes up
     component Page: Item {
         id: pg
         property var pages: []
         property bool wide: false
         readonly property bool on: pages.indexOf(root.page) >= 0
+        // More than the screen holds (a small screen, a long language): lay it out at the
+        // height it needs and scale it down to fit, so nothing runs into the buttons
+        readonly property real need: children.length > 0 ? children[0].implicitHeight : 0
+        readonly property real fit: need > stage.height ? stage.height / need : 1
         width: wide ? stage.width : Math.min(stage.width, 760)
-        height: stage.height
+        height: stage.height / fit
         anchors.horizontalCenter: parent.horizontalCenter
         opacity: on ? 1 : 0
         visible: opacity > 0.01
         Behavior on opacity { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
-        transform: Translate { y: pg.on ? 0 : 14; Behavior on y { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } } }
+        transform: [
+            Scale { origin.x: pg.width / 2; xScale: pg.fit; yScale: pg.fit },
+            Translate { y: pg.on ? 0 : 14; Behavior on y { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } } }
+        ]
     }
+    // A page title; with an icon, the icon sits in a soft circle before it
     component Title: Text {
+        id: tt
+        property string icon: ""
         color: root.cream; font.family: root.font; font.pixelSize: 34; font.weight: Font.Bold
         wrapMode: Text.WordWrap
+        leftPadding: icon !== "" && root.hasDuo && !i18n.rtl ? 60 : 0
+        rightPadding: icon !== "" && root.hasDuo && i18n.rtl ? 60 : 0
+        Badge {
+            visible: tt.icon !== "" && root.hasDuo
+            x: i18n.rtl ? tt.width - width : 0
+            icon: tt.icon; size: 46
+            y: Math.round((tt.font.pixelSize * 1.21 - size) / 2)
+        }
     }
     component Sub: Text {
         color: root.muted; font.family: root.font; font.pixelSize: 16; wrapMode: Text.WordWrap
         Layout.fillWidth: true
     }
+    // A small heading; with an icon, the icon goes before it in Onibi blue
     component Label: Text {
+        id: lbl
+        property string icon: ""
         color: root.cream; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold
+        leftPadding: icon !== "" && root.hasDuo && !i18n.rtl ? font.pixelSize + 12 : 0
+        rightPadding: icon !== "" && root.hasDuo && i18n.rtl ? font.pixelSize + 12 : 0
+        Icon {
+            x: i18n.rtl ? lbl.width - width : 0
+            name: lbl.icon; size: lbl.font.pixelSize + 5; color: root.blue
+            y: Math.round((lbl.font.pixelSize * 1.21 - size) / 2)
+        }
     }
     component Cap: Text {
         color: root.dim; font.family: root.font; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 1.2
@@ -2286,11 +3045,12 @@ ShellRoot {
     component Labeled: ColumnLayout {
         id: lb
         property string label: ""
+        property string icon: ""
         property string hint: ""
         property bool hintWarn: false
         default property alias content: slot.data
         spacing: 6
-        Label { text: lb.label }
+        Label { text: lb.label; icon: lb.icon }
         ColumnLayout { id: slot; Layout.fillWidth: true; spacing: 0 }
         Text {
             Layout.fillWidth: true
@@ -2304,6 +3064,8 @@ ShellRoot {
     component Btn: Rectangle {
         id: b
         property string text: ""
+        property string icon: ""            // a Phosphor duotone icon before the text
+        property string iconAfter: ""       // ... or after it (Next →)
         property bool ghost: false
         property bool danger: false
         signal picked()
@@ -2318,12 +3080,20 @@ ShellRoot {
         scale: ba.pressed ? 0.97 : 1
         Behavior on scale { NumberAnimation { duration: 90 } }
         Behavior on color { ColorAnimation { duration: 120 } }
-        Text { id: bl; anchors.centerIn: parent; text: b.text; color: b.ghost ? root.cream : root.night; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold }
+        Row {
+            id: bl
+            anchors.centerIn: parent
+            spacing: 8
+            Icon { name: root.flip(b.icon); size: 20; color: b.ghost ? root.blue : root.night; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: b.text; color: b.ghost ? root.cream : root.night; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter }
+            Icon { name: root.flip(b.iconAfter); size: 20; color: b.ghost ? root.blue : root.night; anchors.verticalCenter: parent.verticalCenter }
+        }
         MouseArea { id: ba; anchors.fill: parent; hoverEnabled: true; enabled: b.enabled; cursorShape: Qt.PointingHandCursor; onClicked: b.picked() }
     }
     component Chip: Rectangle {
         id: c
         property string text: ""
+        property string icon: ""
         property bool on: false
         property bool tabStop: true     // false: Tab skips it (buttons beside a text field)
         signal picked()
@@ -2335,7 +3105,13 @@ ShellRoot {
         border.color: activeFocus ? root.cream : (on ? root.blue : root.line); border.width: activeFocus ? 2 : 1
         scale: cma.pressed ? 0.96 : 1
         Behavior on scale { NumberAnimation { duration: 90 } }
-        Text { id: cl; anchors.centerIn: parent; text: c.text; color: c.on ? root.night : root.cream; font.family: root.font; font.pixelSize: 14 }
+        Row {
+            id: cl
+            anchors.centerIn: parent
+            spacing: 7
+            Icon { name: c.icon; size: 17; color: c.on ? root.night : root.blue; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: c.text; color: c.on ? root.night : root.cream; font.family: root.font; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
+        }
         MouseArea { id: cma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: c.picked() }
     }
     component Toggle: Rectangle {
@@ -2350,7 +3126,7 @@ ShellRoot {
         color: on ? root.blue : root.line
         Rectangle {
             width: 24; height: 24; radius: 12; y: 3
-            x: t.on ? t.width - width - 3 : 3
+            x: t.on !== i18n.rtl ? t.width - width - 3 : 3
             color: root.cream
             Behavior on x { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
         }
@@ -2360,9 +3136,15 @@ ShellRoot {
     // or signs in to an account gets this tag and a note saying who gets what. The same
     // look everywhere, so it's easy to spot (owner, 2026-11-29; docs/MAINTAINING.md).
     component PrivacyTag: Rectangle {
-        implicitWidth: ptT.implicitWidth + 14; implicitHeight: 20; radius: 10
+        implicitWidth: ptR.implicitWidth + 14; implicitHeight: 20; radius: 10
         color: root.blue
-        Text { id: ptT; anchors.centerIn: parent; text: "PRIVACY"; color: root.night; font.family: root.font; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1 }
+        Row {
+            id: ptR
+            anchors.centerIn: parent
+            spacing: 4
+            Icon { name: "shield-check"; size: 13; color: root.night; fill: 0.3; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: i18n.tr("PRIVACY"); color: root.night; font.family: root.font; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1; anchors.verticalCenter: parent.verticalCenter }
+        }
     }
     component PrivacyNote: Rectangle {
         id: pn
@@ -2385,6 +3167,7 @@ ShellRoot {
     component ShareRow: Rectangle {
         id: sr
         property string title: ""
+        property string icon: ""
         property string text: ""
         property bool on: false
         signal picked()
@@ -2399,10 +3182,11 @@ ShellRoot {
             id: srl
             anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 18; rightMargin: 16 }
             spacing: 16
+            Badge { visible: sr.icon !== "" && root.hasDuo; icon: sr.icon; size: 42; tint: sr.on ? root.blue : root.muted }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 3
-                Label { text: sr.title }
+                Label { text: sr.title; Layout.fillWidth: true; wrapMode: Text.WordWrap }   // narrow cards wrap, never push the switch out
                 Text { Layout.fillWidth: true; text: sr.text; wrapMode: Text.WordWrap; color: root.muted; font.family: root.font; font.pixelSize: 13 }
             }
             Toggle { on: sr.on; onPicked: sr.picked() }
@@ -2455,15 +3239,20 @@ ShellRoot {
             anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter }
             width: 36; height: 36
             Accessible.role: Accessible.Button
-            Accessible.name: f.revealed ? "Hide password" : "Show password"
-            Image {
+            Accessible.name: f.revealed ? i18n.tr("Hide password") : i18n.tr("Show password")
+            Icon {
                 anchors.centerIn: parent
-                width: 20; height: 20; sourceSize: Qt.size(40, 40)
-                source: "file:///usr/share/oni-blue/installer/" + (f.revealed ? "eye-off.svg" : "eye.svg")
+                name: f.revealed ? "eye-slash" : "eye"; size: 21; color: root.cream
                 opacity: eyeMa.containsMouse ? 1 : 0.6
                 scale: eyeMa.pressed ? 0.9 : 1
                 Behavior on opacity { NumberAnimation { duration: 120 } }
                 Behavior on scale { NumberAnimation { duration: 90 } }
+            }
+            Text {
+                visible: !root.hasDuo
+                anchors.centerIn: parent
+                text: f.revealed ? i18n.tr("Hide") : i18n.tr("Show")
+                color: root.muted; font.family: root.font; font.pixelSize: 12
             }
             MouseArea {
                 id: eyeMa
@@ -2493,19 +3282,20 @@ ShellRoot {
                 Layout.fillWidth: true
                 spacing: 0
                 Text {
-                    text: root.copyState === "done" ? "Oni Blue is on the disk"
-                        : root.startIdx >= root.startOrder.indexOf("apps") ? "Adding your apps in the background" : "Copying Oni Blue in the background"
+                    text: root.copyState === "done" ? i18n.tr("Oni Blue is on the disk")
+                        : root.startIdx >= root.startOrder.indexOf("apps") ? i18n.tr("Adding your apps in the background") : i18n.tr("Copying Oni Blue in the background")
                     color: root.cream; font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold
                 }
                 Text {
                     Layout.fillWidth: true; elide: Text.ElideRight
-                    text: root.copyState === "done" ? "Ready when you are"
-                        : root.startIdx >= root.startOrder.indexOf("apps") ? (root.details["apps"] || "From the installer")
-                        : (root.copyTotal > 0 ? root.human(Math.min(root.copyBytes, root.copyTotal)) + " of " + root.human(root.copyTotal) : (root.current ? root.current.t : "Starting") + "…")
+                    text: root.copyState === "done" ? i18n.tr("Ready when you are")
+                        : root.startIdx >= root.startOrder.indexOf("apps") ? (root.said(root.details["apps"] || "") || i18n.tr("From the installer"))
+                        : (root.copyTotal > 0 ? i18n.tr("%1 of %2").arg(root.human(Math.min(root.copyBytes, root.copyTotal))).arg(root.human(root.copyTotal)) : (root.current ? root.current.t : i18n.tr("Starting")) + "…")
                     color: root.muted; font.family: root.font; font.pixelSize: 12
                 }
             }
-            Text { text: root.copyState === "done" ? "✓" : Math.round(root.copyPct) + "%"; color: root.blue; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold }
+            Text { visible: root.copyState !== "done" || !root.hasDuo; text: root.copyState === "done" ? "✓" : Math.round(root.copyPct) + "%"; color: root.blue; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold }
+            Icon { visible: root.copyState === "done"; name: "check-circle"; size: 24; color: root.blue }
         }
     }
 }

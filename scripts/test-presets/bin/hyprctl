@@ -1,0 +1,6 @@
+#!/bin/sh
+mkdir -p "$HOME/fake-dms"
+echo "hyprctl $1" >> "$HOME/fake-dms/calls.log"
+# cmd-key's Lua, kept for the test to read
+[ "$1" = eval ] && printf '%s' "$2" > "$HOME/fake-dms/eval.lua"
+exit 0

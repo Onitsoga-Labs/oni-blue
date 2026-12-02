@@ -11,6 +11,10 @@ import qs.Widgets
 PluginComponent {
     id: root
 
+    function t(s) {
+        return I18n.trFor("oniUps", s);
+    }
+
     layerNamespacePlugin: "oni-ups"
     popoutWidth: 380
 
@@ -78,11 +82,8 @@ PluginComponent {
     function longTime(sec) {
         if (sec < 0)
             return "";
-        if (sec < 60)
-            return "under a minute";
-        const h = Math.floor(sec / 3600);
-        const m = Math.round((sec % 3600) / 60);
-        return h > 0 ? h + " h" + (m > 0 ? " " + m + " min" : "") : m + " min";
+        // DMS's own words for hours and minutes
+        return sec < 60 ? t("less than a minute") : I18n.duration(Math.round(sec / 60) * 60);
     }
 
     function clock(ms) {
@@ -94,10 +95,10 @@ PluginComponent {
         const today = new Date();
         const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
         if (d.toDateString() === today.toDateString())
-            return "Today " + clock(ms);
+            return t("Today %1").arg(clock(ms));
         if (d.toDateString() === yesterday.toDateString())
-            return "Yesterday " + clock(ms);
-        return Qt.formatDate(d, "ddd d MMM") + " " + clock(ms);
+            return t("Yesterday %1").arg(clock(ms));
+        return I18n.locale().toString(d, "ddd d MMM") + " " + clock(ms);
     }
 
     // A fresh reading each time the popout opens.
@@ -157,13 +158,15 @@ PluginComponent {
     popoutContent: Component {
         PopoutComponent {
             id: pop
+            LayoutMirroring.enabled: I18n.isRtl
+            LayoutMirroring.childrenInherit: true
 
-            headerText: "Battery backup"
+            headerText: root.t("Battery backup")
             detailsText: root.s?.name || root.s?.device || ""
             headerActions: Component {
                 DActionButton {
                     iconName: "refresh"
-                    tooltipText: "Check now"
+                    tooltipText: root.t("Check now")
                     onClicked: root.refresh()
                 }
             }
@@ -174,7 +177,7 @@ PluginComponent {
                     return t;
                 if (root.runtime > 0)
                     t.push({
-                        "label": root.onBattery ? "Time left" : "Backup time",
+                        "label": root.onBattery ? root.t("Time left") : root.t("Backup time"),
                         "value": root.longTime(root.runtime),
                         "icon": "schedule",
                         "ratio": -1,
@@ -182,7 +185,7 @@ PluginComponent {
                     });
                 if (root.s.load >= 0)
                     t.push({
-                        "label": "Load",
+                        "label": root.t("Load"),
                         "value": Math.round(root.s.load) + "%",
                         "icon": "speed",
                         "ratio": Math.min(1, root.s.load / 100),
@@ -190,7 +193,7 @@ PluginComponent {
                     });
                 if (root.s.watts >= 0)
                     t.push({
-                        "label": "Power use",
+                        "label": root.t("Power use"),
                         "value": Math.round(root.s.watts) + " W",
                         "icon": "bolt",
                         "ratio": -1,
@@ -204,13 +207,13 @@ PluginComponent {
                 if (!root.s)
                     return n;
                 if (root.s.status === "lost")
-                    n.push(root.s.message || "No signal from the battery backup.");
+                    n.push(root.s.message || root.t("No signal from the battery backup."));
                 if (root.s.replaceBattery)
-                    n.push("Its battery is worn out. Replace it soon.");
+                    n.push(root.t("Its battery is worn out. Replace it soon."));
                 if (root.s.overload)
-                    n.push("Too much is plugged into it. Unplug something.");
+                    n.push(root.t("Too much is plugged into it. Unplug something."));
                 if (root.s.shuttingDown)
-                    n.push("Shutting down to keep your files safe.");
+                    n.push(root.t("Shutting down to keep your files safe."));
                 return n;
             }
 
@@ -272,7 +275,7 @@ PluginComponent {
 
                             StyledText {
                                 width: parent.width
-                                text: root.ok ? (root.charge >= 0 ? root.charge + "%" : "Ready") : "No signal"
+                                text: root.ok ? (root.charge >= 0 ? root.charge + "%" : root.t("Ready")) : root.t("No signal")
                                 font.pixelSize: Theme.fontSizeXXLarge
                                 color: root.low ? Theme.error : Theme.onSurface
                             }
@@ -284,10 +287,10 @@ PluginComponent {
                                 color: Theme.onSurfaceVariant
                                 text: {
                                     if (!root.ok)
-                                        return root.s?.status === "lost" ? "It stopped answering." : "";
+                                        return root.s?.status === "lost" ? root.t("It stopped answering.") : "";
                                     if (root.onBattery)
-                                        return "On battery" + (root.s.outageStart > 0 ? " since " + root.clock(root.s.outageStart) : "") + (root.runtime > 0 ? " · about " + root.longTime(root.runtime) + " left" : "");
-                                    return "On wall power · " + (root.s.charging ? "Charging" : "Ready");
+                                        return (root.s.outageStart > 0 ? root.t("On battery since %1").arg(root.clock(root.s.outageStart)) : root.t("On battery")) + (root.runtime > 0 ? " · " + root.t("about %1 left").arg(root.longTime(root.runtime)) : "");
+                                    return root.t("On wall power") + " · " + (root.s.charging ? root.t("Charging") : root.t("Ready"));
                                 }
                             }
                         }
@@ -423,7 +426,7 @@ PluginComponent {
 
                             StyledText {
                                 id: histTitle
-                                text: "Last 24 hours"
+                                text: root.t("Last 24 hours")
                                 font.pixelSize: Theme.fontSizeSmall
                                 font.weight: Theme.fontWeightMedium
                                 color: Theme.primary
@@ -431,7 +434,7 @@ PluginComponent {
 
                             StyledText {
                                 anchors.right: parent.right
-                                text: "Lowest " + pop.histLow + "%"
+                                text: root.t("Lowest %1%").arg(pop.histLow)
                                 font.pixelSize: Theme.fontSizeSmall
                                 color: Theme.onSurfaceVariant
                             }
@@ -464,10 +467,9 @@ PluginComponent {
                         const o = root.s?.lastOutage;
                         if (!o || !o.start || root.onBattery)
                             return "";
-                        let t = "Last power cut: " + root.when(o.start);
                         if (o.end > o.start)
-                            t += ", for " + root.longTime(Math.round((o.end - o.start) / 1000));
-                        return t;
+                            return root.t("Last power cut: %1, for %2").arg(root.when(o.start)).arg(root.longTime(Math.round((o.end - o.start) / 1000)));
+                        return root.t("Last power cut: %1").arg(root.when(o.start));
                     }
                 }
             }

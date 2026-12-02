@@ -5,7 +5,9 @@ The guide is a local web page (/usr/share/oni-blue/guide). This shows it with
 WebKitGTK, the system's own web engine: the same engine family as Safari, kept
 current with Fedora. Help (yelp) and GNOME's apps already use it, so this adds
 nothing to download. It opens before any browser is installed, and links that
-leave the guide go to your browser.
+leave the guide go to your browser. The guide is slides: its first button
+asks whether to show them full screen or in a window, and it remembers. F11 or
+its own button switches any time.
 
     welcome              open the guide (or bring it to the front)
     welcome '#keys'      open it at a section
@@ -35,6 +37,7 @@ FILE_TYPES = [("img", "image/jpeg"), ("music", "audio/mpeg"), ("video", "video/m
               ("text", "text/plain"), ("zip", "application/zip"), ("pdf", "application/pdf"),
               ("folder", "inode/directory")]
 NOT_BROWSERS = ("oni-browser-picker.desktop", "dms-open.desktop")
+I18N_DIR = "/usr/share/oni-blue/i18n"       # oni_i18n: DMS's Language setting, then the locale
 APPS_STATUS = "/run/oni-blue/apps"        # the first-start app download: "waiting 11" and so on
 
 
@@ -51,6 +54,23 @@ def default_apps():
             out["apps"] = f.read().strip()
     except OSError:
         out["apps"] = ""
+    # The language the desktop speaks, and the guide's words in it (the page falls back
+    # to English for anything missing)
+    try:
+        sys.path.insert(0, I18N_DIR)
+        import oni_i18n
+        out["lang"] = oni_i18n.locale()
+        out["i18n"] = oni_i18n.load(os.path.join(GUIDE_DIR, "translations"))
+    except Exception as e:   # noqa: BLE001 - the guide still works in English
+        print(f"No translations: {e}", file=sys.stderr)
+    # The keys the Presets app set (windows, mac, gnome or default), so the guide can say
+    # when its lists show Oni Blue's own keys instead
+    try:
+        state = os.path.join(GLib.get_user_state_dir(), "oni-blue", "presets.json")
+        with open(state, encoding="utf-8") as f:
+            out["presetKeys"] = str(json.load(f).get("keys", "default"))
+    except (OSError, ValueError, AttributeError):
+        out["presetKeys"] = "default"
     return out
 
 
@@ -84,6 +104,7 @@ class Welcome(Adw.Application):
             ("zoom-reset", ["<Control>0", "<Control>KP_0"], lambda *_: self.zoom(0)),
             ("back", ["<Alt>Left"], lambda *_: self.view and self.view.go_back()),
             ("forward", ["<Alt>Right"], lambda *_: self.view and self.view.go_forward()),
+            ("fullscreen", ["F11"], lambda *_: self.toggle_fullscreen()),
         ]:
             act = Gio.SimpleAction.new(name, None)
             act.connect("activate", fn)
@@ -100,6 +121,35 @@ class Welcome(Adw.Application):
         if self.view:
             level = 1.0 if factor == 0 else self.view.get_zoom_level() * factor
             self.view.set_zoom_level(max(0.5, min(3.0, level)))
+
+    def toggle_fullscreen(self):
+        if self.win:
+            if self.win.is_fullscreen():
+                self.win.unfullscreen()
+            else:
+                self.win.fullscreen()
+
+    def on_message(self, _manager, value):
+        """The page's own buttons: 'close', 'fullscreen' (switch), 'fullscreen-on' and
+        'fullscreen-off' (the choice from its first slide)."""
+        msg = value.to_string() if value is not None else ""
+        if msg == "close" and self.win:
+            self.win.close()
+        elif msg == "fullscreen":
+            self.toggle_fullscreen()
+        elif msg == "fullscreen-on" and self.win:
+            self.win.fullscreen()
+        elif msg == "fullscreen-off" and self.win:
+            self.win.unfullscreen()
+
+    def on_fullscreened(self, win, _pspec):
+        # The guide's own top bar has Close, so the title bar hides in full screen.
+        # The page is told, so it remembers F11 the same as its own button.
+        full = win.is_fullscreen()
+        self.bar.set_reveal_top_bars(not full)
+        if self.view:
+            js = "window.oniFullscreen && window.oniFullscreen(%s);" % ("true" if full else "false")
+            self.view.evaluate_javascript(js, -1, None, None, None, None, None)
 
     def present(self, anchor=""):
         if self.win is None:
@@ -119,24 +169,31 @@ class Welcome(Adw.Application):
         view = WebKit.WebView(network_session=session)
         # The page reads window.oniDefaults, so its examples name this computer's real apps
         script = "window.oniDefaults = " + json.dumps(default_apps()) + ";"
-        view.get_user_content_manager().add_script(WebKit.UserScript.new(
+        ucm = view.get_user_content_manager()
+        ucm.add_script(WebKit.UserScript.new(
             script, WebKit.UserContentInjectedFrames.TOP_FRAME,
             WebKit.UserScriptInjectionTime.START, None, None))
+        # Its Close and Full screen buttons post 'close' and 'fullscreen' here
+        ucm.register_script_message_handler("oni", None)
+        ucm.connect("script-message-received::oni", self.on_message)
         # One local page: keep the engine's memory small
         view.get_context().set_cache_model(WebKit.CacheModel.DOCUMENT_VIEWER)
         s = view.get_settings()
-        s.set_enable_developer_extras(False)
-        s.set_enable_smooth_scrolling(True)
         s.set_enable_back_forward_navigation_gestures(True)
         s.set_javascript_can_access_clipboard(True)       # the guide's Copy buttons
-        s.set_enable_write_console_messages_to_stdout(False)
-        dark = Adw.StyleManager.get_default().get_dark()
-        bg = Gdk.RGBA()
-        bg.parse(NIGHT if dark else CREAM)
-        view.set_background_color(bg)
+        # The language button loads translations/<lang>.json next to the page. Other
+        # pages never load here (on_policy sends them to the browser).
+        s.set_allow_file_access_from_file_urls(True)
+        def paint(sm, *_):   # follows the system's light or dark while open
+            bg = Gdk.RGBA()
+            bg.parse(NIGHT if sm.get_dark() else CREAM)
+            view.set_background_color(bg)
+        sm = Adw.StyleManager.get_default()
+        paint(sm)
+        sm.connect("notify::dark", paint)
         view.connect("decide-policy", self.on_policy)
-        view.connect("create", self.on_create)
         view.connect("notify::title", self.on_title)
+        view.connect("close", lambda *_: self.win and self.win.close())   # window.close()
         self.view = view
 
         title = Adw.WindowTitle(title="Welcome to Oni Blue")
@@ -144,10 +201,12 @@ class Welcome(Adw.Application):
         header = Adw.HeaderBar(title_widget=title)
         bar = Adw.ToolbarView(content=view)
         bar.add_top_bar(header)
+        self.bar = bar
 
         win = Adw.ApplicationWindow(application=self, title="Welcome to Oni Blue",
                                     default_width=1200, default_height=840, content=bar)
         win.connect("close-request", self.on_close)
+        win.connect("notify::fullscreened", self.on_fullscreened)
         self.win = win
 
     def on_title(self, view, _pspec):
@@ -168,14 +227,6 @@ class Welcome(Adw.Application):
         decision.ignore()                   # the web, mail, files: the system's apps
         open_outside(uri)
         return True
-
-    def on_create(self, view, action):
-        uri = action.get_request().get_uri() or ""
-        if inside(uri):
-            view.load_uri(uri)
-        elif uri:
-            open_outside(uri)
-        return None                         # never a second web view
 
     def on_close(self, _win):
         self.win = None

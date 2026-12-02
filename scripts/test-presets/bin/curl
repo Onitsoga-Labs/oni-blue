@@ -1,0 +1,7 @@
+#!/bin/sh
+# Fake curl: copies $FAKE_CURL_SRC to the -o file; no source = a network error
+out=
+while [ $# -gt 0 ]; do [ "$1" = -o ] && { out=$2; shift; }; shift; done
+echo "curl" >> "$HOME/fake-dms/calls.log"
+[ -n "${FAKE_CURL_SRC:-}" ] && [ -n "$out" ] || exit 6
+cp "$FAKE_CURL_SRC" "$out"

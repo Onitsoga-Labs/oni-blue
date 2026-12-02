@@ -1,0 +1,94 @@
+#!/bin/sh
+# "Use ⌘ in apps, like a Mac" (Presets app, Mac keys; off unless the person turns it on).
+# DMS runs this: the Presets helper sets each ⌘ key through `dms keybinds set hyprland`,
+# so they all show in DMS Settings → Keybinds, where the person can change or remove them.
+#
+#   cmd-key send MODS KEY   always the same key: cmd-key send CTRL_SHIFT z
+#   cmd-key KEY             depends on the window (letters, digits, [ ] and BackSpace):
+#       an app gets Ctrl+key; a terminal Ctrl+Shift+key (⌘K clears: Ctrl+L, ⌘1: Alt+1,
+#       ⌘[ ⌘]: Ctrl+Page Up/Down); a browser ⌘[ ⌘] back and forward (Alt+←/→), ⌘Y
+#       history (Ctrl+H), and ⌘Q is Ctrl+Shift+Q in the Chromium family.
+#
+# One hyprctl eval, outside the key's own bind, so the press and the release go together
+# (inside a bind Hyprland would clear the modifiers while the key is still held). No
+# window is named, so the key goes to whatever has the keyboard: a window, or a DMS panel
+# such as the launcher's search box. While a panel holds the keyboard it counts as an app.
+# Keep the keys the same as the ones CMD_OPS binds in /usr/libexec/oni-blue/presets.
+set -u
+mods=""
+case "${1:-}" in
+    send)
+        case "${2:-}" in
+            NONE | CTRL | SHIFT | ALT | CTRL_SHIFT | CTRL_ALT) mods=$2 ;;
+            *) echo "cmd-key: bad modifiers" >&2; exit 2 ;;
+        esac
+        key=${3:-}
+        case "$key" in
+            [a-z] | [0-9] | comma | period | slash | semicolon | minus | equal | Return | Home | End | \
+            left | right | up | down | BackSpace | Page_Up | Page_Down) ;;
+            *) echo "cmd-key: bad key" >&2; exit 2 ;;
+        esac
+        ;;
+    [a-z] | [0-9] | bracketleft | bracketright | BackSpace) key=$1 ;;
+    *) echo "use: cmd-key KEY | cmd-key send MODS KEY" >&2; exit 2 ;;
+esac
+
+exec hyprctl eval "
+local key, fixed = '$key', '$mods'
+local function send(mods, k) hl.dispatch(hl.dsp.send_shortcut({ mods = mods, key = k })) end
+if fixed ~= '' then send(fixed, key) return end
+
+-- What has the keyboard: a panel (layer with exclusive keyboard), or the active window
+local panel = false
+for _, l in ipairs(hl.get_layers() or {}) do
+    if l.mapped and l.keyboard_interactivity == 1 then panel = true end
+end
+local w = (not panel) and hl.get_active_window() or nil
+local class = w and string.lower(w.class or '') or ''
+
+local terminals = {
+    ['com.mitchellh.ghostty'] = 1, kitty = 1, foot = 1, footclient = 1, alacritty = 1,
+    ['org.alacritty.alacritty'] = 1, wezterm = 1, ['org.wezfurlong.wezterm'] = 1,
+    ['org.kde.konsole'] = 1, konsole = 1, ['org.gnome.terminal'] = 1, ['gnome-terminal-server'] = 1,
+    ['org.gnome.console'] = 1, kgx = 1, ['org.gnome.ptyxis'] = 1, ['org.gnome.ptyxis.devel'] = 1,
+    ['com.gexperts.tilix'] = 1, xterm = 1, terminator = 1, ['st-256color'] = 1, rio = 1,
+    blackbox = 1, ['com.raggesilver.blackbox'] = 1, ['com.system76.cosmicterm'] = 1,
+    ['io.elementary.terminal'] = 1, ['dev.warp.warp'] = 1, warp = 1, contour = 1,
+    ['org.contourterminal.contour'] = 1, tabby = 1, hyper = 1, ['xfce4-terminal'] = 1,
+}
+local chromium = {
+    helium = 1, ['helium-browser'] = 1, thorium = 1, ['thorium-browser'] = 1, chromium = 1,
+    ['chromium-browser'] = 1, ['org.chromium.chromium'] = 1,
+    ['io.github.ungoogled_software.ungoogled_chromium'] = 1, ['google-chrome'] = 1,
+    ['google-chrome-stable'] = 1, ['com.google.chrome'] = 1, ['brave-browser'] = 1,
+    ['com.brave.browser'] = 1, vivaldi = 1, ['vivaldi-stable'] = 1, ['com.vivaldi.vivaldi'] = 1,
+    ['microsoft-edge'] = 1, ['microsoft-edge-stable'] = 1, ['com.microsoft.edge'] = 1,
+}
+local firefox = {
+    firefox = 1, ['org.mozilla.firefox'] = 1, librewolf = 1, ['io.gitlab.librewolf-community'] = 1,
+    zen = 1, ['zen-alpha'] = 1, ['zen-beta'] = 1, ['app.zen_browser.zen'] = 1, floorp = 1,
+    ['one.ablaze.floorp'] = 1, torbrowser = 1, ['tor browser'] = 1,
+}
+
+if terminals[class] then
+    if key == 'k' then send('CTRL', 'l')
+    elseif key:match('^%d$') then send('ALT', key)
+    elseif key == 'bracketleft' then send('CTRL', 'Page_Up')
+    elseif key == 'bracketright' then send('CTRL', 'Page_Down')
+    elseif key == 'BackSpace' then send('CTRL', 'u')
+    else send('CTRL_SHIFT', key) end
+    return
+end
+if chromium[class] or firefox[class] then
+    if key == 'bracketleft' then send('ALT', 'left') return end
+    if key == 'bracketright' then send('ALT', 'right') return end
+    if key == 'y' then send('CTRL', 'h') return end
+    if key == 'q' and chromium[class] then send('CTRL_SHIFT', 'q') return end
+end
+if key == 'BackSpace' then
+    send('SHIFT', 'Home')
+    send('NONE', 'BackSpace')
+    return
+end
+send('CTRL', key)
+" >/dev/null

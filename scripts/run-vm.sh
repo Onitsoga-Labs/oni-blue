@@ -16,22 +16,37 @@
 #   menu and splash show while the stick is read).
 # VM_SOCKETS=<dir>: put the sockets and serial.log there instead of output/, so two
 #   VMs (two sessions) never share a monitor socket.
+# VM_AUTOINSTALL=scripts/autoinstall.example.json: test the installer with no typing.
+#   Implies --iso, on a new empty target disk. The wizard takes its answers from that
+#   file (passed as QEMU fw_cfg opt/oni-blue/autoinstall, which only a VM has), installs,
+#   restarts into the new system, and gives it the serial login, so scripts/vm-exec.sh
+#   works there. Test only: docs/MAINTAINING.md -> Installer ISO.
 # Debug helpers (for troubleshooting a hung boot):
 #   output/serial.log   the boot log (kernel + systemd), written live
 #   output/serial.sock  a text login console into the VM: socat -,raw,echo=0 unix-connect:output/serial.sock
 #   output/monitor.sock QEMU monitor, e.g. take a screenshot of the VM screen:
 #     echo "screendump output/screen.ppm" | socat - unix-connect:output/monitor.sock
 set -euo pipefail
+[[ -f "${VM_AUTOINSTALL:-}" ]] && VM_AUTOINSTALL="$(realpath "$VM_AUTOINSTALL")"   # before the cd
 cd "$(dirname "$0")/.."
 ARCH="$(uname -m)"   # the VM matches this PC: x86_64 or aarch64 (ARM)
 DISK=output/qcow2/disk.qcow2 VARSFILE="output/VARS-$ARCH.fd" EXTRA=()
+if [[ -n "${VM_AUTOINSTALL:-}" ]]; then
+  [[ -f "$VM_AUTOINSTALL" ]] || { echo "No answers file at $VM_AUTOINSTALL" >&2; exit 1; }
+  ANSWERS="$(realpath "$VM_AUTOINSTALL")"
+  [[ "$ANSWERS" != *,* ]] || { echo "The answers file's path can't have a comma (QEMU option)" >&2; exit 1; }
+  set -- --iso
+fi
 if [[ "${1:-}" == --iso ]]; then
   [[ -f output/iso/install.iso ]] || { echo "No ISO yet. Run scripts/make-iso.sh first." >&2; exit 1; }
   DISK=output/iso/target.qcow2 VARSFILE="output/iso/VARS-$ARCH.fd"
+  # A test install starts over: new empty disk, new boot settings
+  [[ -n "${ANSWERS:-}" ]] && rm -f "$DISK" "$VARSFILE"
   [[ -f "$DISK" ]] || qemu-img create -q -f qcow2 "$DISK" 64G
   # The installer boots from the ISO until the disk has a system, then the disk wins
   THROTTLE=""; [[ -n "${VM_ISO_MBPS:-}" ]] && THROTTLE=",throttling.bps-read=$((VM_ISO_MBPS * 1000000))"
   EXTRA=(-drive "file=output/iso/install.iso,media=cdrom,readonly=on$THROTTLE" -boot order=dc)
+  [[ -n "${ANSWERS:-}" ]] && EXTRA+=(-fw_cfg "name=opt/oni-blue/autoinstall,file=$ANSWERS")
 fi
 
 # UEFI firmware: from nixpkgs on NixOS, from Fedora's edk2 packages on Oni Blue / Fedora.
