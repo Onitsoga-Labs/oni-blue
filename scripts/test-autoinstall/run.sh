@@ -124,6 +124,29 @@ bad "a PIN too short" '{"disk":"/dev/vda","username":"oni","password":"oni","enc
 bad "an unknown unlock" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"face","pin":"2468"}'
 check "the reason is logged" grep -q "answers not used" "$tmp/err"
 
+echo "== backend: the disk list says what is on each disk"
+diskinfo() { # lsblk JSON on stdin -> cmd_disks' list
+    local f; f="$(cat)"
+    eval "$(sed -n '/^cmd_disks() {/,/^}/p' "$BACKEND")"
+    live_disk() { echo sdz; }; lsblk() { printf '%s' "$f"; }
+    cmd_disks
+}
+P() { printf '{"name":"%s","size":1,"type":"part","fstype":%s,"label":%s,"parttype":"%s"}' "$1" "$2" "$3" "$4"; }
+D() { local n="$1" t="$2" r="$3"; shift 3; local IFS=,; printf '{"name":"%s","size":64000000000,"type":"disk","ro":false,"rm":false,"rota":%s,"tran":"%s","model":"M","vendor":null,"children":[%s]}' "$n" "$r" "$t" "$*"; }
+win="$(D nvme0n1 nvme false "$(P p1 '"vfat"' '"SYSTEM"' c12a7328-f81f-11d2-ba4b-00a0c93ec93b)" "$(P p2 null null e3c9e316-0b5c-4db8-817d-f92df00215ae)" "$(P p3 '"ntfs"' '"Windows"' ebd0a0a2-b9e5-4433-87c0-68b6b72699c7)")"
+mac="$(D sda sata false "$(P a1 '"apfs"' '"Macintosh HD"' 7c3457ef-0000-11aa-aa11-00306543ecac)")"
+data="$(D sdb usb true "$(P b1 '"exfat"' '"Photos"' ebd0a0a2-b9e5-4433-87c0-68b6b72699c7)")"
+lux="$(D sdc sata true "$(P c1 '"crypto_LUKS"' null 0fc63daf-8483-4772-8e79-3d69d8477de4)")"
+empty='{"name":"vda","size":64000000000,"type":"disk","ro":false,"rm":false,"rota":false,"tran":null,"model":null,"vendor":"0x1af4"}'
+live='{"name":"sdz","size":64000000000,"type":"disk","ro":false,"rm":true,"rota":false,"tran":"usb","model":"Stick","vendor":null}'
+dl="$(printf '{"blockdevices":[%s,%s,%s,%s,%s,%s]}' "$win" "$mac" "$data" "$lux" "$empty" "$live" | diskinfo)"
+check "disks: Windows found by its reserved partition, not called plain files" j '.[] | select(.name == "nvme0n1") | .systems == ["windows"] and .media == "nvme" and .labels == ["Windows"]' <<<"$dl"
+check "disks: a Mac disk by APFS, with its name" j '.[] | select(.name == "sda") | .systems == ["macos"] and .labels == ["Macintosh HD"] and .media == "ssd"' <<<"$dl"
+check "disks: a USB disk with files, and its label" j '.[] | select(.name == "sdb") | .systems == ["files"] and .media == "usb" and .removable and .labels == ["Photos"]' <<<"$dl"
+check "disks: Linux encryption, hard drive" j '.[] | select(.name == "sdc") | .systems == ["encrypted"] and .media == "hdd"' <<<"$dl"
+check "disks: an empty disk has no partitions" j '.[] | select(.name == "vda") | .systems == [] and .parts == 0 and .model == "Virtual disk"' <<<"$dl"
+check "disks: the installer's own stick is never offered" j 'all(.[]; .name != "sdz") and length == 5' <<<"$dl"
+
 echo "== backend: serial login and automatic login only for test installs"
 # finish's automatic login, run alone on a fake new system
 autologin() { # autologin ROOT: finish's block, with and without answers

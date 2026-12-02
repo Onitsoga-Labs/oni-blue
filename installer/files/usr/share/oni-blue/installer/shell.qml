@@ -194,19 +194,17 @@ ShellRoot {
     property var disks: []
     property var disk: null
     property bool encrypt: true
-    // How the encrypted disk unlocks: "password" at start-up, "pin" (the password at
-    // start-up, then a PIN logs in for 72 hours; the default, owner 2026-12-02) or "tpm"
-    // (the TPM chip and a PIN at start-up; the password stays as a backup). The Disk
-    // screen picks it, takes the PIN and draws what happens (UnlockFlow); the password is
-    // the Account screen's. docs/MAINTAINING.md -> PIN and TPM.
+    // How the encrypted disk unlocks: "password" at start-up, or "pin" (the password at
+    // start-up, then a PIN logs in for 72 hours; the default, owner 2026-12-02). The Disk
+    // screen picks it and takes the password, which is the account's too; the Account
+    // screen takes the PIN (owner, 2026-12-02). No TPM: the owner dropped "PIN at
+    // start-up" (2026-12-02). docs/MAINTAINING.md -> PIN and TPM.
     property string unlock: "pin"
     property string pin: ""
     property string pin2: ""
     property bool showPin: false
-    property bool hasTpm: false
     readonly property string unlockMode: encrypt ? unlock : "none"
-    readonly property string tpmLater: encrypt && unlock === "tpm" ? " " + i18n.tr("From the next start, your PIN does.") : ""
-    readonly property bool usesPin: encrypt && unlock !== "password"
+    readonly property bool usesPin: encrypt && unlock === "pin"
     readonly property bool pinOk: !usesPin || (/^[0-9]{4,12}$/.test(pin) && pin === pin2)
     function pickUnlock(k) {
         encrypt = k !== "none"
@@ -215,9 +213,8 @@ ShellRoot {
     readonly property var unlockChoices: [
         { k: "none", icon: "hard-drive", t: i18n.tr("Don't encrypt"), d: i18n.tr("Anyone who has the disk can read your files.") },
         { k: "password", icon: "lock-key", t: i18n.tr("Password at start-up"), d: i18n.tr("Your password at start-up and at the login screen. A lost laptop keeps your files private.") },
-        { k: "pin", icon: "sign-in", t: i18n.tr("Password at start-up, PIN at the login screen"), d: i18n.tr("Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.") },
-        { k: "tpm", icon: "shield-check", t: i18n.tr("PIN at start-up"), d: i18n.tr("This computer's security chip (TPM) unlocks the disk when you type a short PIN. Your password works too.") }
-    ].filter(c => c.k !== "tpm" || hasTpm)
+        { k: "pin", icon: "sign-in", t: i18n.tr("Password at start-up, PIN at the login screen"), d: i18n.tr("Recommended. Like a phone: your password when the computer starts, then a short PIN logs you in.") }
+    ]
     property string keymap: "us"
     property string fullName: ""
     property string userName: ""
@@ -469,9 +466,14 @@ ShellRoot {
     }
     readonly property bool userOk: /^[a-z_][a-z0-9_-]{0,31}$/.test(userName)
     readonly property bool hostOk: /^[A-Za-z0-9][A-Za-z0-9-]{0,62}$/.test(hostName)
-    readonly property bool passOk: password.length >= 1 && password === password2
+    // The password locks the disk too when it's encrypted: then at least 10 characters
+    // and not easy to guess (owner, 2026-12-02). Length, not symbols: the start-up screen
+    // types with the installer's keyboard layout. Without encryption, any password.
+    readonly property bool strongOk: (password.length >= 10 && pwLevel >= 3) || auto !== null   // test installs keep oni/oni
+    readonly property bool passOk: password.length >= 1 && password === password2 && (!encrypt || strongOk)
+    property bool passEdit: false       // Account screen: show the Disk screen's password to change it
     readonly property bool weatherOk: (weather === "location" && (placeState === "found" || auto !== null)) || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
-    readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk
+    readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk && pinOk
     // Oni Blue's own wallpapers ("always" in the list) always come along and aren't
     // shown; the Wallpapers screen offers only the extras.
     readonly property var wallChoices: wallList.filter(w => !w.always)
@@ -521,6 +523,19 @@ ShellRoot {
         return out
     }
     function flip(icon) { return !i18n.rtl ? icon : icon === "arrow-right" ? "arrow-left" : icon === "arrow-left" ? "arrow-right" : icon }
+    // The disk list's facts in words (oni-install disks: media, systems, labels, parts)
+    function mediaName(d) {
+        return ({ nvme: i18n.tr("NVMe SSD"), ssd: i18n.tr("SSD"), hdd: i18n.tr("Hard drive"), usb: i18n.tr("USB drive"),
+                  sd: i18n.tr("SD card"), virtual: i18n.tr("Virtual disk") })[d.media] || (d.removable ? i18n.tr("external") : "")
+    }
+    function diskTags(d) {
+        const names = { windows: "Windows", macos: "macOS", linux: "Linux", encrypted: i18n.tr("Encrypted"), files: i18n.tr("Files") }
+        const t = (d.systems || []).map(k => ({ t: k === "windows" || k === "macos" || k === "linux" ? i18n.tr("Has %1").arg(names[k]) : names[k], os: k !== "files" }))
+        for (const l of d.labels || []) t.push({ t: "“" + l + "”", os: false })
+        if (!d.parts) t.push({ t: i18n.tr("Empty"), os: false })
+        else if (t.length === 0) t.push({ t: i18n.tr("Partitions: %1").arg(d.parts), os: false })
+        return t
+    }
     function mmss(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }
 
     // Password strength: only a tip. Any password is allowed.
@@ -828,7 +843,7 @@ ShellRoot {
 
     Process {
         id: startCopy
-        command: ["sudo", "-n", root.backend, "start", root.disk ? root.disk.path : "/dev/null"].concat(root.encrypt ? ["--encrypt"].concat(root.unlock === "tpm" ? ["--tpm"] : []) : [])
+        command: ["sudo", "-n", root.backend, "start", root.disk ? root.disk.path : "/dev/null"].concat(root.encrypt ? ["--encrypt"] : [])
         stdout: SplitParser { onRead: l => root.handle(l, "start") }
         stderr: StdioCollector { id: startErr }
         onExited: code => {
@@ -866,12 +881,6 @@ ShellRoot {
             }
         }
         onExited: code => { if (root.stickDisk === "") root.stickDisk = "none" }
-    }
-    FileView {
-        // A TPM 2.0 chip: "PIN at start-up" is offered only then
-        path: "/sys/class/tpm/tpm0/tpm_version_major"
-        printErrors: false
-        onLoaded: root.hasTpm = text().trim() === "2"
     }
     FileView {
         id: stickSize
@@ -1035,8 +1044,8 @@ ShellRoot {
             }
             else if (root.page === 1) {
                 if (!root.disk) { const own = root.disks.filter(d => !d.removable); if (own.length === 1) root.disk = own[0] }
-                // Next waits for the PIN (the default unlock): start there, not on a dead button
-                if (root.pinOk) nextBtn.forceActiveFocus(); else pinField.focusIt()
+                // Next waits for the password when encrypting: start there, not on a dead button
+                if (!root.encrypt || root.passOk) nextBtn.forceActiveFocus(); else diskPass.focusIt()
             }
             else if (root.page === 2) backBtn.forceActiveFocus()
             else if (root.page === 3) nameField.focusIt()
@@ -1250,7 +1259,7 @@ ShellRoot {
                             Item {
                                 visible: root.disks.length > 0
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: Math.min(root.disks.length, 3) * 92 - 8
+                                Layout.preferredHeight: Math.min(root.disks.length, 3) * 112 - 8
                                 clip: true
                                 Flickable {
                                     id: diskFlick
@@ -1268,7 +1277,7 @@ ShellRoot {
                                                 required property var modelData
                                                 readonly property bool picked: root.disk !== null && root.disk.path === modelData.path
                                                 width: diskCol.width
-                                                height: 84; radius: 16
+                                                height: 104; radius: 16
                                                 color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (dka.containsMouse ? root.panel2 : root.panel)
                                                 border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
                                                 border.width: 2
@@ -1285,11 +1294,25 @@ ShellRoot {
                                                     spacing: 18
                                                     Badge { icon: dk.modelData.removable ? "usb" : "hard-drive"; size: 48; tint: dk.picked ? root.blue : root.muted }
                                                     ColumnLayout {
-                                                        spacing: 2
-                                                        Text { text: root.said(dk.modelData.model); color: root.cream; font.family: root.font; font.pixelSize: 18; font.weight: Font.DemiBold }
-                                                        Text { text: root.human(dk.modelData.size) + "  ·  " + dk.modelData.path + (dk.modelData.removable ? "  ·  " + i18n.tr("external") : ""); color: root.muted; font.family: root.font; font.pixelSize: 14 }
+                                                        Layout.fillWidth: true
+                                                        spacing: 3
+                                                        Text { Layout.fillWidth: true; elide: Text.ElideRight; text: root.said(dk.modelData.model); color: root.cream; font.family: root.font; font.pixelSize: 18; font.weight: Font.DemiBold }
+                                                        Text { Layout.fillWidth: true; elide: Text.ElideRight; text: [root.mediaName(dk.modelData), root.human(dk.modelData.size), dk.modelData.path].join("  ·  "); color: root.muted; font.family: root.font; font.pixelSize: 14 }
+                                                        // What's on it, so two disks can be told apart (owner, 2026-12-02)
+                                                        Row {
+                                                            spacing: 6
+                                                            Repeater {
+                                                                model: root.diskTags(dk.modelData)
+                                                                Rectangle {
+                                                                    required property var modelData
+                                                                    height: 22; radius: 11; width: tagT.implicitWidth + 18
+                                                                    color: modelData.os ? Qt.rgba(0.96, 0.71, 0.31, 0.14) : "transparent"
+                                                                    border.color: modelData.os ? Qt.rgba(0.96, 0.71, 0.31, 0.6) : root.line
+                                                                    Text { id: tagT; anchors.centerIn: parent; text: parent.modelData.t; color: parent.modelData.os ? root.warn : root.muted; font.family: root.font; font.pixelSize: 12 }
+                                                                }
+                                                            }
+                                                        }
                                                     }
-                                                    Item { Layout.fillWidth: true }
                                                     Icon { visible: dk.picked; name: "check-circle"; size: 28; color: root.blue }
                                                 }
                                                 MouseArea { id: dka; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.disk = dk.modelData }
@@ -1344,53 +1367,9 @@ ShellRoot {
                             }
                             // Plainly, next to the choices: this one stays (owner, 2026-12-02)
                             Later { final: true; text: i18n.tr("Encryption can't be turned on or off after the install. Your password and PIN can be changed any time.") }
-                            // The login-screen PIN (owner, 2026-12-02: the password is the
-                            // start-up one, chosen on the Account screen; the PIN is for the
-                            // login and lock screens). With the TPM it is the start-up PIN too.
-                            RowLayout {
-                                visible: root.usesPin
-                                Layout.fillWidth: true
-                                spacing: 16
-                                Labeled {
-                                    Layout.fillWidth: true; Layout.preferredWidth: 1
-                                    Layout.alignment: Qt.AlignTop
-                                    label: root.unlock === "tpm" ? i18n.tr("Your PIN, for start-up and the login screen") : i18n.tr("Your PIN for the login screen")
-                                    icon: "lock-simple"
-                                    hint: root.unlock === "tpm" ? i18n.tr("4 to 12 digits. It unlocks the disk at start-up, and the login and lock screens.")
-                                        : i18n.tr("4 to 12 digits. It logs you in and unlocks the screen. Your start-up password comes on the Account step.")
-                                    Field {
-                                        id: pinField
-                                        Layout.fillWidth: true; secret: true; mono: true
-                                        text: root.pin
-                                        placeholder: i18n.tr("Digits only")
-                                        revealed: root.showPin; sharedReveal: true
-                                        onRevealClicked: root.showPin = !root.showPin
-                                        bad: root.pin !== "" && root.pin.length < 4
-                                        // A space, a letter or a 13th digit would show as a dot that
-                                        // isn't in the PIN: the field shows only what counts
-                                        onEdited: t => { root.pin = t.replace(/[^0-9]/g, "").slice(0, 12); if (text !== root.pin) text = root.pin }
-                                        onAccepted: focusNext()
-                                    }
-                                }
-                                Labeled {
-                                    Layout.fillWidth: true; Layout.preferredWidth: 1
-                                    Layout.alignment: Qt.AlignTop
-                                    label: i18n.tr("Type it again"); icon: "lock-simple"
-                                    hint: root.pin2 === "" ? i18n.tr("Your password always works too. A fingerprint can be added after the install.")
-                                        : (root.pin2 === root.pin ? "✓ " + i18n.tr("They match.") : i18n.tr("They don't match yet."))
-                                    hintWarn: root.pin2 !== "" && root.pin2 !== root.pin
-                                    Field {
-                                        Layout.fillWidth: true; secret: true; mono: true
-                                        text: root.pin2
-                                        placeholder: i18n.tr("Same PIN")
-                                        revealed: root.showPin; sharedReveal: true
-                                        onRevealClicked: root.showPin = !root.showPin
-                                        bad: root.pin2 !== "" && root.pin2 !== root.pin
-                                        onEdited: t => { root.pin2 = t.replace(/[^0-9]/g, "").slice(0, 12); if (text !== root.pin2) text = root.pin2 }
-                                        onAccepted: if (root.disk !== null && root.pinOk) root.page = 2
-                                    }
-                                }
-                            }
+                            // The password, right under the choice (owner, 2026-12-02): it
+                            // unlocks the disk and is the account's too
+                            PassFields { id: diskPass; visible: root.encrypt; Layout.fillWidth: true }
                             Item { Layout.fillHeight: true }
                         }
                         UnlockFlow {
@@ -1417,8 +1396,7 @@ ShellRoot {
                         Sub {
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter
                             text: !root.encrypt ? i18n.tr("The disk won't be encrypted, so anyone who has it can read your files.")
-                                : root.unlock === "tpm" ? i18n.tr("Your files will be encrypted. Your PIN unlocks them at start-up, with this computer's security chip. Your password, which you choose next, works too.")
-                                : i18n.tr("Your files will be encrypted. Only your password, which you choose next, can unlock them.")
+                                : i18n.tr("Your files will be encrypted. Only your password can unlock them.")
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -1553,61 +1531,62 @@ ShellRoot {
                                     ScrollTrack { flick: avGrid }
                                 }
                             }
+                            // Encrypted: the Disk screen took the password; here it shows as set,
+                            // with Change (the same fields). Not encrypted: chosen here.
                             RowLayout {
+                                visible: root.encrypt && !root.passEdit
+                                Layout.fillWidth: true
+                                spacing: 10
+                                Icon { name: "lock-key"; size: 18; color: root.blue }
+                                Text {
+                                    Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                    text: i18n.tr("Your password is the one you chose for start-up. It logs you in too.")
+                                    color: root.muted; font.family: root.font; font.pixelSize: 14
+                                }
+                                Chip { icon: "pencil-simple"; text: i18n.tr("Change"); onPicked: { root.passEdit = true; acctPass.focusIt() } }
+                            }
+                            PassFields { id: acctPass; visible: !root.encrypt || root.passEdit; Layout.fillWidth: true }
+                            // The login-screen PIN, here since 2026-12-02 (owner): the Disk
+                            // screen took the password, this screen takes the PIN
+                            RowLayout {
+                                visible: root.usesPin
                                 Layout.fillWidth: true
                                 spacing: 16
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    Layout.preferredWidth: 1
-                                    spacing: 6
-                                    Label { icon: "lock-key"; text: i18n.tr("Password") }
+                                Labeled {
+                                    Layout.fillWidth: true; Layout.preferredWidth: 1
+                                    Layout.alignment: Qt.AlignTop
+                                    label: i18n.tr("Your PIN for the login screen")
+                                    icon: "lock-simple"
+                                    hint: i18n.tr("4 to 12 digits. It logs you in and unlocks the screen once your password was typed at start-up.")
                                     Field {
-                                        Layout.fillWidth: true; secret: true; placeholder: i18n.tr("Choose a password")
-                                        revealed: root.showPassword; sharedReveal: true
-                                        onRevealClicked: root.showPassword = !root.showPassword
-                                        onEdited: t => root.password = t
-                                        onAccepted: root.accountOk ? root.accountNext() : focusNext()
-                                    }
-                                    // Strength: a tip, never a rule
-                                    RowLayout {
-                                        Layout.fillWidth: true
-                                        spacing: 4
-                                        Repeater {
-                                            model: 4
-                                            Rectangle {
-                                                required property int index
-                                                Layout.fillWidth: true
-                                                height: 4; radius: 2
-                                                color: index < root.pwLevel ? (root.pwLevel <= 1 ? root.warn : root.pwLevel === 2 ? Qt.lighter(root.warn, 1.15) : root.blue) : root.line
-                                                Behavior on color { ColorAnimation { duration: 160 } }
-                                            }
-                                        }
-                                    }
-                                    Text {
-                                        Layout.fillWidth: true
-                                        wrapMode: Text.WordWrap
-                                        font.family: root.font; font.pixelSize: 13
-                                        color: root.pwLevel === 0 ? root.dim : root.muted
-                                        text: ([i18n.tr("Any password works. A few words with spaces are easy to remember and hard to guess."),
-                                                i18n.tr("Easy to guess. A longer one, or a few words, is safer."),
-                                                i18n.tr("Fair. A few more letters or another word make it stronger."),
-                                                i18n.tr("Good password."),
-                                                i18n.tr("Strong password.")][root.pwLevel]) + (root.pwLevel > 0 ? " " + i18n.tr("Just a tip: any password works.") : "")
+                                        id: pinField
+                                        Layout.fillWidth: true; secret: true; mono: true
+                                        text: root.pin
+                                        placeholder: i18n.tr("Digits only")
+                                        revealed: root.showPin; sharedReveal: true
+                                        onRevealClicked: root.showPin = !root.showPin
+                                        bad: root.pin !== "" && root.pin.length < 4
+                                        // A space, a letter or a 13th digit would show as a dot that
+                                        // isn't in the PIN: the field shows only what counts
+                                        onEdited: t => { root.pin = t.replace(/[^0-9]/g, "").slice(0, 12); if (text !== root.pin) text = root.pin }
+                                        onAccepted: focusNext()
                                     }
                                 }
                                 Labeled {
-                                    Layout.fillWidth: true
-                                    Layout.preferredWidth: 1
+                                    Layout.fillWidth: true; Layout.preferredWidth: 1
                                     Layout.alignment: Qt.AlignTop
-                                    label: i18n.tr("Type it again"); icon: "lock-key"
-                                    hint: root.password2 === "" ? i18n.tr("To make sure there's no typo.") : (root.password2 === root.password ? "✓ " + i18n.tr("They match.") : i18n.tr("They don't match yet."))
-                                    hintWarn: root.password2 !== "" && root.password2 !== root.password
+                                    label: i18n.tr("Type it again"); icon: "lock-simple"
+                                    hint: root.pin2 === "" ? i18n.tr("Your password always works too. A fingerprint can be added after the install.")
+                                        : (root.pin2 === root.pin ? "✓ " + i18n.tr("They match.") : i18n.tr("They don't match yet."))
+                                    hintWarn: root.pin2 !== "" && root.pin2 !== root.pin
                                     Field {
-                                        Layout.fillWidth: true; secret: true; placeholder: i18n.tr("Same password")
-                                        revealed: root.showPassword; sharedReveal: true
-                                        onRevealClicked: root.showPassword = !root.showPassword
-                                        bad: root.password2 !== "" && root.password2 !== root.password
-                                        onEdited: t => root.password2 = t
+                                        Layout.fillWidth: true; secret: true; mono: true
+                                        text: root.pin2
+                                        placeholder: i18n.tr("Same PIN")
+                                        revealed: root.showPin; sharedReveal: true
+                                        onRevealClicked: root.showPin = !root.showPin
+                                        bad: root.pin2 !== "" && root.pin2 !== root.pin
+                                        onEdited: t => { root.pin2 = t.replace(/[^0-9]/g, "").slice(0, 12); if (text !== root.pin2) text = root.pin2 }
                                         onAccepted: root.accountOk ? root.accountNext() : focusNext()
                                     }
                                 }
@@ -1701,7 +1680,6 @@ ShellRoot {
                                         }
                                         // The field the login screen asks for, as the Disk step's
                                         // unlock picked it (UnlockFlow): the PIN for "pin"; for
-                                        // "tpm" the password first after each start (the line below)
                                         Rectangle {
                                             readonly property bool pinNow: root.unlockMode === "pin"
                                             readonly property string typed: pinNow ? root.pin : root.password
@@ -1710,12 +1688,6 @@ ShellRoot {
                                             Text { anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: 12 } text: "•".repeat(Math.min(12, parent.typed.length)) || (parent.pinNow ? i18n.tr("PIN") : i18n.tr("Password")); color: parent.typed ? root.cream : root.dim; font.family: root.font; font.pixelSize: 12 }
                                         }
                                     }
-                                }
-                                Text {
-                                    Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                    visible: root.unlockMode === "tpm"
-                                    text: i18n.tr("Your password once after each start, then your PIN.")
-                                    color: root.muted; font.family: root.font; font.pixelSize: 12
                                 }
                                 Item { height: 2 }
                                 Cap { text: i18n.tr("Text console") }
@@ -2865,9 +2837,9 @@ ShellRoot {
                                 }
                                 Text {
                                     Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-                                    text: root.unplugged ? i18n.tr("Oni Blue starts in a moment.") + (root.encrypt ? " " + i18n.tr("Type your password to unlock the disk.") : "") + root.tpmLater
+                                    text: root.unplugged ? i18n.tr("Oni Blue starts in a moment.") + (root.encrypt ? " " + i18n.tr("Type your password to unlock the disk.") : "") + ""
                                         : i18n.tr("Your computer then restarts into Oni Blue by itself. Not using a USB stick? Eject the disc or unmount the ISO, then press Restart.")
-                                          + (root.encrypt ? " " + i18n.tr("Then type your password to unlock the disk.") : "") + root.tpmLater
+                                          + (root.encrypt ? " " + i18n.tr("Then type your password to unlock the disk.") : "") + ""
                                     color: root.muted; font.family: root.font; font.pixelSize: 15
                                 }
                             }
@@ -3030,8 +3002,8 @@ ShellRoot {
             CopyBar { visible: [3, 13, 7, 12, 9, 10, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
             Item { Layout.fillWidth: true }
             Text {
-                visible: root.page === 3 && !root.accountOk
-                text: root.password2 !== "" && !root.passOk ? i18n.tr("The passwords don't match") : ""
+                visible: (root.page === 3 && !root.accountOk) || (root.page === 1 && root.encrypt && !root.passOk)
+                text: root.password2 !== "" && root.password2 !== root.password ? i18n.tr("The passwords don't match") : ""
                 color: root.warn; font.family: root.font; font.pixelSize: 14
             }
             Btn {
@@ -3054,7 +3026,7 @@ ShellRoot {
                 visible: root.page === 1
                 text: i18n.tr("Next")
                 iconAfter: "arrow-right"
-                enabled: root.disk !== null && root.pinOk
+                enabled: root.disk !== null && (!root.encrypt || root.passOk)
                 onPicked: root.page = 2
             }
             Btn {
@@ -3808,17 +3780,15 @@ ShellRoot {
             FlowStep {
                 title: i18n.tr("Start-up screen")
                 skipped: uf.m === "none"
-                screen: uf.m === "none" ? "" : uf.m === "tpm" ? "pin" : "password"
+                screen: uf.m === "none" ? "" : "password"
                 text: uf.m === "none" ? i18n.tr("Nothing to type: the disk isn't locked.")
-                    : uf.m === "tpm" ? i18n.tr("Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.")
-                    : i18n.tr("Your password unlocks the disk. You choose it on the Account step.")
+                    : i18n.tr("Your password unlocks the disk. You choose it here.")
             }
             FlowStep {
                 title: i18n.tr("Login screen")
                 account: true
                 screen: uf.m === "pin" ? "pin" : "password"
                 text: uf.m === "pin" ? i18n.tr("Your PIN logs you in and unlocks the screen. The password at start-up already counts.")
-                    : uf.m === "tpm" ? i18n.tr("Your password once after each start, then your PIN.")
                     : i18n.tr("Your password logs you in.")
             }
             FlowStep { icon: "desktop"; title: i18n.tr("Your desktop"); last: true }
@@ -3965,6 +3935,73 @@ ShellRoot {
         }
     }
     // A text field. Tab and Shift+Tab move between fields; Enter says accepted().
+    // The password and "Type it again", with its strength line: on the Disk screen when
+    // encrypting (then it's a rule: strongOk), else on the Account screen (a tip)
+    component PassFields: RowLayout {
+        id: pf
+        spacing: 16
+        function focusIt() { pfMain.focusIt() }
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            spacing: 6
+            Label { icon: "lock-key"; text: i18n.tr("Password") }
+            Field {
+                id: pfMain
+                text: root.password
+                Layout.fillWidth: true; secret: true; placeholder: i18n.tr("Choose a password")
+                revealed: root.showPassword; sharedReveal: true
+                onRevealClicked: root.showPassword = !root.showPassword
+                onEdited: t => root.password = t
+                onAccepted: root.page === 3 && root.accountOk ? root.accountNext() : root.page === 1 && root.passOk && root.disk !== null ? (root.page = 2) : focusNext()
+            }
+            // Strength: a tip, or the rule when it locks the disk
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 4
+                Repeater {
+                    model: 4
+                    Rectangle {
+                        required property int index
+                        Layout.fillWidth: true
+                        height: 4; radius: 2
+                        color: index < root.pwLevel ? (root.pwLevel <= 1 ? root.warn : root.pwLevel === 2 ? Qt.lighter(root.warn, 1.15) : root.blue) : root.line
+                        Behavior on color { ColorAnimation { duration: 160 } }
+                    }
+                }
+            }
+            Text {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                font.family: root.font; font.pixelSize: 13
+                color: root.encrypt && root.password !== "" && !root.strongOk ? root.warn : root.pwLevel === 0 ? root.dim : root.muted
+                text: root.encrypt ? (root.strongOk ? (root.pwLevel >= 4 ? i18n.tr("Strong password.") : i18n.tr("Good password."))
+                        : i18n.tr("At least 10 characters, hard to guess: it locks the disk. A few words with spaces are easy to remember."))
+                    : ([i18n.tr("Any password works. A few words with spaces are easy to remember and hard to guess."),
+                        i18n.tr("Easy to guess. A longer one, or a few words, is safer."),
+                        i18n.tr("Fair. A few more letters or another word make it stronger."),
+                        i18n.tr("Good password."),
+                        i18n.tr("Strong password.")][root.pwLevel]) + (root.pwLevel > 0 ? " " + i18n.tr("Just a tip: any password works.") : "")
+            }
+        }
+        Labeled {
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            Layout.alignment: Qt.AlignTop
+            label: i18n.tr("Type it again"); icon: "lock-key"
+            hint: root.password2 === "" ? i18n.tr("To make sure there's no typo.") : (root.password2 === root.password ? "✓ " + i18n.tr("They match.") : i18n.tr("They don't match yet."))
+            hintWarn: root.password2 !== "" && root.password2 !== root.password
+            Field {
+                Layout.fillWidth: true; secret: true; placeholder: i18n.tr("Same password")
+                revealed: root.showPassword; sharedReveal: true
+                onRevealClicked: root.showPassword = !root.showPassword
+                bad: root.password2 !== "" && root.password2 !== root.password
+                text: root.password2
+                onEdited: t => root.password2 = t
+                onAccepted: root.page === 3 && root.accountOk ? root.accountNext() : root.page === 1 && root.passOk && root.disk !== null ? (root.page = 2) : focusNext()
+            }
+        }
+    }
     component Field: Rectangle {
         id: f
         property alias text: input.text

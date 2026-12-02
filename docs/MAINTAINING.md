@@ -1480,6 +1480,13 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   Time zones: a list. The language and keyboard pop-ups are as tall as the screen
   allows, then scroll. A focused row (Tab, arrows) scrolls into view. New lists: the same
   `Flickable` + `ScrollTrack` pattern.
+- **Disk cards** (owner 2026-12-02): each disk says what it is and what's on it, so
+  people pick the right one. `oni-install disks` adds `media` (nvme, ssd, hdd, usb, sd,
+  virtual), `parts`, `systems` (windows: its reserved MSR partition or BitLocker; macos:
+  APFS or HFS+; linux: ext4, btrfs, xfs or LVM; encrypted: LUKS; files: NTFS or exFAT
+  without Windows) and up to three partition `labels` people gave (not EFI, root and the
+  like). The card shows "NVMe SSD · 1.0 TB · /dev/nvme0n1" and tags: "Has Windows" in
+  amber, labels in quotes, or Empty. Tests: `scripts/test-autoinstall/run.sh` (disks:).
 - **Account picture** (page 3, owner 2026-12-02). A grid three rows high that scrolls,
   64 px pictures (`GridView`, arrows move the pick like radio buttons; a click; Shuffle), with a 112 px
   preview next to the name fields and the same picture in "How it will look". The list
@@ -1997,19 +2004,23 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes 
 ## PIN and TPM
 
 ONI-192 and ONI-117 (2026-12-01). The installer's Disk screen asks how the disk unlocks:
-**Don't encrypt**, **Password at start-up**, **Password at start-up, PIN at the login
-screen** (`pin`, the default since 2026-12-02, owner) and **PIN at start-up** (TPM chip
-and PIN; only when `/sys/class/tpm/tpm0` says TPM 2.0). The password is the account's,
-chosen on the Account step. The PIN is 4 to 12 digits, typed twice on the Disk screen
-under the choices, labelled for the login screen (for `tpm`: start-up and login); Next
-waits for it. Next to the choices, `UnlockFlow` draws what happens when the computer is
-turned on: start-up screen (password, PIN or nothing), login screen (PIN, or password),
-desktop, animated when the pick changes. For `tpm` the login step says "Your password
-once after each start, then your PIN": no password was typed at start-up, so
-`oni-pin-boot` can't open the PIN window. The 72-hour rule is one small line under it.
+**Don't encrypt**, **Password at start-up** and **Password at start-up, PIN at the login
+screen** (`pin`, the default since 2026-12-02, owner). "PIN at start-up" (TPM chip and
+PIN) left the wizard on 2026-12-02 (owner: not wanted); `oni-install start --tpm` and
+`ujust tpm` still exist and wait for the TPM-backed password (see the explainer's plan).
+Picking an encrypted choice shows the password fields right under it (`PassFields`, owner
+2026-12-02). The password is the account's too, so it must be at least 10 characters and
+`strength()` level 3 or more (`strongOk`; length, not symbols: the start-up screen types
+with the installer's keyboard layout); a test install (`root.auto`) skips the rule. Next
+waits for it. The Account screen then says the password is set, with Change (the same
+fields), and takes the PIN (4 to 12 digits, typed twice) for `pin`. Without encryption the
+Account screen asks for the password as before, and any password works. Next to the
+choices, `UnlockFlow` draws what happens when the computer is turned on: start-up screen
+(password or nothing), login screen (PIN, or password), desktop, animated when the pick
+changes. The 72-hour rule is one small line under it.
 A `final` line says encryption can't be turned on or off after the install, while the
-password and PIN can (`ujust tpm on|off` too). Nothing leaves the computer, so there's
-no PrivacyNote. When the PIN behaviour changes, fix `UnlockFlow`'s words with it.
+password and PIN can. Nothing leaves the computer, so there's no PrivacyNote. When the
+PIN behaviour changes, fix `UnlockFlow`'s words with it.
 
 **Security rules (audit, 2026-12-02).** The PIN stops working the moment the account's
 password changes or the account is locked: every PIN login checks the password it holds

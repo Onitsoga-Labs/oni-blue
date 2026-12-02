@@ -67,7 +67,12 @@ live_disk() {
 cmd_disks() {
     local live
     live="$(live_disk)"
-    lsblk -J -d -b -o NAME,SIZE,MODEL,VENDOR,TRAN,RM,TYPE,RO,ROTA | jq --arg live "$live" '
+    lsblk -J -b -o NAME,SIZE,MODEL,VENDOR,TRAN,RM,TYPE,RO,ROTA,FSTYPE,LABEL,PARTTYPE | jq --arg live "$live" '
+      # What is on a disk, so people can tell their disks apart (owner, 2026-12-02): the
+      # systems its partitions show (by type and file system), and their own names
+      def parts: [.children[]?, (.children[]?.children[]?)];
+      def has_type($t): any(parts[]; (.parttype // "") == $t);
+      def has_fs($f): any(parts[]; (.fstype // "") as $x | $f | index($x));
       [.blockdevices[]
        | select(.type == "disk" and (.ro | not) and .name != $live)
        | select(.name | test("^(zram|loop|sr|fd)") | not)
@@ -77,8 +82,20 @@ cmd_disks() {
        | ((((.vendor // "") | if test("^0x") then "" else . end) + " " + (.model // "")) | gsub("^\\s+|\\s+$"; "")) as $m
        | (if (.name | startswith("nvme")) then "NVMe drive" elif (.name | startswith("vd")) then "Virtual disk"
           elif .rota == true then "Hard drive" else "Drive" end) as $kind
+       # Windows: its reserved partition (MSR) or BitLocker; a Mac: APFS or HFS+
+       | ((has_type("e3c9e316-0b5c-4db8-817d-f92df00215ae") or has_fs(["BitLocker"]))) as $win
+       | ([(if $win then "windows" else empty end),
+           (if has_fs(["apfs", "hfsplus"]) or has_type("7c3457ef-0000-11aa-aa11-00306543ecac") then "macos" else empty end),
+           (if has_fs(["ext4", "ext3", "ext2", "btrfs", "xfs", "LVM2_member"]) then "linux" else empty end),
+           (if has_fs(["crypto_LUKS"]) then "encrypted" else empty end),
+           (if ($win | not) and has_fs(["ntfs", "exfat"]) then "files" else empty end)]) as $sys
        | {name, path: ("/dev/" + .name), size, model: (if $m == "" then $kind else $m end), kind: $kind,
-          removable: (.rm == true or .tran == "usb"), transport: (.tran // "")}]'
+          removable: (.rm == true or .tran == "usb"), transport: (.tran // ""),
+          media: (if (.name | startswith("mmcblk")) then "sd" elif .tran == "usb" then "usb" elif (.name | startswith("vd")) then "virtual"
+                  elif (.name | startswith("nvme")) then "nvme" elif .rota == true then "hdd" else "ssd" end),
+          parts: (.children // [] | length), systems: $sys,
+          # Names people gave their partitions; not the usual system ones
+          labels: ([parts[].label // empty | select(test("^(EFI|SYSTEM|ESP|Recovery|boot|MSR|root|fedora|home|swap)$"; "i") | not)] | unique | .[:3])}]'
 }
 
 # ---- Unattended test install (tests only) -------------------------------------------
