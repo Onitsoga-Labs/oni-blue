@@ -54,7 +54,7 @@ jobs:
         run: |
           IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
           SHA="${GITHUB_SHA::12}"; DATE="$(date -u +%Y%m%d)"
-          echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for i in 1 2 3; do echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin && break; [ $i = 3 ] && exit 1; sleep 30; done
           podman manifest create oni
           for a in amd64 arm64; do podman manifest add oni "docker://$IMG:$SHA-$a"; done
           TAGS="$SHA testing testing-$DATE latest"
