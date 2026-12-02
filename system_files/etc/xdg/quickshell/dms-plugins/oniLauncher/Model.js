@@ -102,47 +102,6 @@ function isWebApp(dmsItem) {
     return ex.indexOf("--app-id=") >= 0;
 }
 
-// ── Android apps (Waydroid) ─────────────────────────────────────────────
-
-function desktopId(dmsItem) {
-    const d = dmsItem && dmsItem.data;
-    return String((d && d.id) || "").replace(/\.desktop$/, "");
-}
-
-// Waydroid adds one menu entry per Android app: waydroid.<package>.desktop
-function isAndroidId(id) {
-    return String(id || "").indexOf("waydroid.") === 0;
-}
-
-// The top of the Android section, in this order: our Android apps app, Android's
-// Settings, Waydroid's full Android screen, then the app stores that are there
-const ANDROID_TOP = ["oni-blue-android", "waydroid.com.android.settings", "Waydroid", "waydroid.org.fdroid.fdroid", "waydroid.com.aurora.store", "waydroid.com.android.vending"];
-
-// items: DMS app items. { top, apps (A–Z) }, or null when there's no Android app.
-function androidGroups(items) {
-    const top = [];
-    const apps = [];
-    const seen = {};
-    let any = false;
-    for (let i = 0; i < (items || []).length; i++) {
-        const id = desktopId(items[i]);
-        if (seen[id])
-            continue;
-        seen[id] = true;
-        if (isAndroidId(id))
-            any = true;
-        if (ANDROID_TOP.indexOf(id) >= 0)
-            top.push(items[i]);
-        else if (isAndroidId(id))
-            apps.push(items[i]);
-    }
-    if (!any)
-        return null;
-    top.sort((a, b) => ANDROID_TOP.indexOf(desktopId(a)) - ANDROID_TOP.indexOf(desktopId(b)));
-    apps.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
-    return { top: top, apps: apps };
-}
-
 // ── Chips ───────────────────────────────────────────────────────────────
 
 // Home chips after All, in the default order: key, Phosphor icon, Material icon (no
@@ -151,7 +110,6 @@ function androidGroups(items) {
 // language change.
 const CHIPS = [
     ["webapps", "globe", "language", ""],
-    ["android", "android-logo", "android", ""],
     ["Development", "code", "code", "launcher app category"],
     ["Education", "graduation-cap", "school", "launcher app category"],
     ["Games", "game-controller", "sports_esports", "launcher app category"],
@@ -185,7 +143,6 @@ const SECTION_ICONS = {
     pinned: "push-pin",
     apps: "squares-four",
     webapps: "globe",
-    android: "android-logo",
     settings: "gear-six",
     "oni-settings": "gear-six",
     clipboard: "clipboard-text",

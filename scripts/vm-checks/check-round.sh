@@ -26,7 +26,6 @@ for d in oni-webmail-gmail oni-webmail-outlook oni-webmaps-osm oni-web-ask; do
 done
 echo "INFO DMS handlers for mailto: $(as dms ipc call apps handlers x-scheme-handler/mailto 2>&1 | head -3 | tr '\n' ' ')"
 echo "INFO locale.conf: $(cat /etc/locale.conf)"
-echo "INFO android: $(as oni-android status 2>&1 | head -1)"
 # A terminal (prompt icons) and a window with Cyrillic, Greek, Arabic and Hebrew
 as ghostty >/dev/null 2>&1 & G=$!; sleep 6
 cat > /tmp/roundwin.py <<'PY'

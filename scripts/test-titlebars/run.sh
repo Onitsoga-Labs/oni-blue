@@ -64,7 +64,7 @@ check "no Lua errors" ! grep -q '^ERROR' "$H/cmds.txt"
 check "one rules eval (order holds)" test "$(grep -c window_rule "$H/evals.log")" = 1
 check "Ghostty bar by default" test "$(eff 'com.mitchellh.ghostty | ~/code')" = bar
 check "Wallpapers bar by default" test "$(eff $'org.quickshell | Wallpapers')" = bar
-check "Android apps bar by default" test "$(eff $'org.quickshell | Android apps')" = bar
+check "another Quickshell window plain Auto" test "$(eff 'org.quickshell | Browser picker')" = auto
 check "DMS Settings no bar" test "$(eff 'dev.duxlabs.shell | Settings')" = nobar
 check "Firefox plain Auto" test "$(eff 'org.mozilla.firefox | Mozilla Firefox')" = auto
 check "tab and rules agree" agree
@@ -96,19 +96,19 @@ echo "S4 Shared class: hide only Wallpapers"
 new_home s4; t set org.quickshell nobar Wallpapers; lua_state
 check "file line has the title" grep -qxP 'org\.quickshell\tnobar\tWallpapers' "$H/.config/hypr/hyprbars-user.txt"
 check "Wallpapers no bar" test "$(eff 'org.quickshell | Wallpapers')" = nobar
-check "Android apps keeps its bar" test "$(eff 'org.quickshell | Android apps')" = bar
+check "Browser picker stays Auto" test "$(eff 'org.quickshell | Browser picker')" = auto
 check "tab and rules agree" agree
 
 echo "S5 Old two-column file (people have these)"
 new_home s5
 printf '%s\n' '# class<TAB>bar or nobar. Missing line = Auto (a bar only if the app draws none).' $'com.mitchellh.ghostty\tbar' $'org.quickshell\tnobar' $'XTerm\tnobar ' > "$H/.config/hypr/hyprbars-user.txt"
 t json; lua_state
-check "class-wide org.quickshell beats our title defaults" test "$(eff 'org.quickshell | Wallpapers')$(eff 'org.quickshell | Android apps')" = nobarnobar
+check "class-wide org.quickshell beats our title defaults" test "$(eff 'org.quickshell | Wallpapers')$(eff 'org.quickshell | Browser picker')" = nobarnobar
 check "trailing space still read" test "$(eff 'XTerm | xterm')" = nobar
 check "tab shows Wallpapers as Hide (from the app line)" test "$(jq -r '.windows[] | select(.title=="Wallpapers") | .result + " " + .inherited' "$H/last.json")" = "nobar nobar"
 check "tab and rules agree" agree
 t set org.quickshell bar Wallpapers; lua_state
-check "a title line beats the class line" test "$(eff 'org.quickshell | Wallpapers')$(eff 'org.quickshell | Android apps')" = barnobar
+check "a title line beats the class line" test "$(eff 'org.quickshell | Wallpapers')$(eff 'org.quickshell | Browser picker')" = barnobar
 check "old lines kept" test "$(grep -c $'\t' "$H/.config/hypr/hyprbars-user.txt")" = 4
 check "tab and rules agree" agree
 

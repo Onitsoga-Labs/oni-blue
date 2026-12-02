@@ -5,7 +5,7 @@
 # (`ujust firewall open 8080/tcp` writes local.nft there). See docs/MAINTAINING.md → Firewall.
 #
 # This file only ever replaces its own table. Never `flush ruleset`: that would wipe
-# libvirt's, Podman's, Waydroid's and Tailscale's rules too.
+# libvirt's, Podman's and Tailscale's rules too.
 
 # Create, then delete: a reload replaces only our table, in one step
 table inet oni_blue
@@ -30,12 +30,12 @@ table inet oni_blue {
 	set nm_shared {
 		type ifname
 	}
-	# Bridges of VMs and containers on this PC: libvirt, Waydroid, Podman, Docker.
+	# Bridges of VMs and containers on this PC: libvirt, Podman, Docker.
 	# A drop here is final for every table, so their own "accept" rules can't help them.
 	set bridges {
 		type ifname
 		flags interval
-		elements = { "virbr*", "waydroid*", "podman*", "cni-*", "docker*", "br-*" }
+		elements = { "virbr*", "podman*", "cni-*", "docker*", "br-*" }
 	}
 
 	# Your own rules (`add rule inet oni_blue local_input ...` in /etc/oni-blue/firewall.d/).
@@ -82,7 +82,7 @@ table inet oni_blue {
 		ct status dnat accept
 		ct state invalid drop
 		jump local_forward
-		# Out from containers, Android and hotspot clients. Not in: the network can't open
+		# Out from containers and hotspot clients. Not in: the network can't open
 		# connections to them (replies and published ports are let in above)
 		iifname @bridges accept
 		iifname @nm_shared accept

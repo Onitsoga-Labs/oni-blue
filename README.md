@@ -92,8 +92,8 @@ Two editions, built from this one repo. Same desktop, same safety, same updates.
 writer, image viewer, video player, text editor, calculator, disk tools, task manager,
 a password manager, a PDF reader (our own) and the app stores. The Flathub ones come
 with the installer, so they're there at first start, even offline, and update by
-themselves. ArtCraft's office, media and design apps are an option in the installer. Steam and the rest are one click away in Bazaar. Tailscale is an add-on
-(`ujust install-tailscale`).
+themselves. ArtCraft's office, media and design apps are an option in the installer. Steam and the rest are one click away in Bazaar. Tailscale isn't
+in the image; `ujust install-tailscale` adds it from Tailscale's own repository.
 
 **DX adds:** Podman and toolbox containers, virtual machines (QEMU, virt-manager and
 virt-viewer), and Homebrew for
@@ -131,7 +131,7 @@ clean desktop if your settings ever get in the way.
 ### 🪟 Easy to switch to
 Works with just a mouse or touchpad; shortcuts are there when you want them, familiar
 from Windows and macOS, and **Presets** makes keys, gestures and scrolling work like Windows,
-a Mac or GNOME with one Save. Tap `Super` for our own launcher: apps (Android ones too), files, settings
+a Mac or GNOME with one Save. Tap `Super` for our own launcher: apps, files, settings
 and a calculator in one search. A task manager on `Ctrl+Shift+Esc`, an emoji panel on `Super+.`,
 and an interactive welcome guide written for people who've never used Linux.
 
@@ -246,8 +246,7 @@ Each is our ARM image with the Asahi Linux kernel and
 graphics drivers, built on Fedora Asahi Remix (Fedora, like us). M3 and M4 support in
 Asahi is still early. Macs install from inside macOS with Asahi's installer, so the
 install path needs work first. Macs use a different memory page size than PCs, so a few
-things differ there: x86 apps and Steam run through a translation layer, and Android
-apps (Waydroid) don't work.
+things differ there: x86 apps and Steam run through a translation layer.
 
 ### 2. Desktop: Hyprland + Dux Modular Shell
 
@@ -586,7 +585,6 @@ read-only copy of the board we work from, with every card and question.
 - [x] Boot test before publishing, `:testing` and `:stable` channels
 - [x] Own identity: name, logo, wordmark, splash and wallpapers
 - [x] Trim GNOME: DMS's own login screen, no GNOME desktop, safe mode instead
-- [x] Android apps, set up on request: the installer asks, or the Android apps app (`ujust setup-android`), which also repairs it
 - [x] A short PIN to log in and unlock the screen after the disk password; the password always works
 - [ ] Image signing
 - [ ] Offline installer ISO, with install time measured
@@ -665,7 +663,6 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Celluloid](https://celluloid-player.github.io/), GNOME's [Image Viewer](https://apps.gnome.org/Loupe/), [Text Editor](https://apps.gnome.org/TextEditor/), [Calculator](https://apps.gnome.org/Calculator/), [Camera](https://apps.gnome.org/Snapshot/), [File Roller](https://gitlab.gnome.org/GNOME/file-roller) and [Disk Usage Analyzer](https://apps.gnome.org/Baobab/), [Akizip](https://github.com/AkiZip/AkiZip), [Impression](https://gitlab.com/adhami3310/Impression), [Flatseal](https://github.com/tchx84/Flatseal), [Warehouse](https://github.com/flattool/warehouse), all from [Flathub](https://flathub.org/) | Everyday apps. The installer stick carries them, with their GNOME and Freedesktop runtimes |
 | [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, inside WebKitGTK | PDF Viewer, Oni Blue's own PDF reader |
 | [ArtCraft](https://getartcraft.com/) ([launcher source](https://github.com/storytold/craft-launcher)) by the ArtCraft team | The office, media and design apps you can add in the installer |
-| [Waydroid](https://waydro.id/), with [F-Droid](https://f-droid.org/) and [Aurora Store](https://gitlab.com/AuroraOSS/AuroraStore) | Android apps, and the app stores it adds when you pick Android without Google |
 | [WebKitGTK](https://webkitgtk.org/) and [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita) | The welcome guide's window: Fedora's own web engine, so it opens before any browser |
 | [KeePassXC](https://keepassxc.org/) | Password manager, linked to Helium for the KeePassXC-Browser extension |
 | [Unicode emoji data](https://unicode.org/emoji/), [CLDR](https://cldr.unicode.org/) and [wtype](https://github.com/atx/wtype) | The emoji picker: every emoji, everyday search words, and typing them in |

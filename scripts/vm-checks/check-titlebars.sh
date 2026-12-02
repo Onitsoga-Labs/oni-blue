@@ -98,33 +98,28 @@ as setsid ghostty >/dev/null 2>&1 &
 # left with the GNOME desktop on 2026-12-01). By title: the X11 test is zenity too.
 as setsid zenity --info --title="GTK4 test" --text="A GTK 4 window (libadwaita)" >/dev/null 2>&1 &
 as setsid /usr/libexec/oni-blue/wallpapers >/dev/null 2>&1 &
-as setsid /usr/libexec/oni-blue/android-app >/dev/null 2>&1 &
 as setsid env GDK_BACKEND=x11 zenity --info --title="X11 test" --text="An X11 window (GTK on XWayland)" >/dev/null 2>&1 &
 X11APP=""
 for a in xterm xeyes xclock xmessage; do command -v $a >/dev/null && { X11APP=$a; break; }; done
 [ -n "$X11APP" ] && as setsid $X11APP >/dev/null 2>&1 &
 GH=$(wait_for com.mitchellh.ghostty); NA=$(wait_for zenity "GTK4 test")
 WP=$(wait_for org.quickshell Wallpapers)
-# Android apps' title is in the person's language: take the other new org.quickshell window
-AN=$(OLD="$OLD $WP" wait_for org.quickshell)
 ZX=$(as hyprctl clients -j | jq -r '[.[] | select(.title == "X11 test")][0].address // empty')
 XA=""; [ -n "$X11APP" ] && XA=$(as hyprctl clients -j | jq -r --arg c "$X11APP" '[.[] | select((.class | ascii_downcase) == $c)][0].address // empty')
-echo "ghostty=$GH gtk4=$NA wallpapers=$WP android=$AN zenity-x11=$ZX $X11APP=$XA"
+echo "ghostty=$GH gtk4=$NA wallpapers=$WP zenity-x11=$ZX $X11APP=$XA"
 [ -n "$GH" ] && float_at $GH 40 80 760 420
 [ -n "$NA" ] && float_at $NA 840 80 760 420
 [ -n "$WP" ] && float_at $WP 40 560 760 420
-[ -n "$AN" ] && float_at $AN 840 560 760 420
 [ -n "$ZX" ] && float_at $ZX 1640 80 420 200
 [ -n "$XA" ] && float_at $XA 1640 560 420 300
 sleep 1.5
-for v in GH NA WP AN ZX XA; do [ -n "${!v}" ] && report $v ${!v}; done
+for v in GH NA WP ZX XA; do [ -n "${!v}" ] && report $v ${!v}; done
 shot 1-auto 1
 
 echo "== S1 Auto (new account): who gets a bar"
 ok "Ghostty: bar (our default)"           "has_bar $GH"
 ok "GTK4 window: none, draws its own"    "! has_bar $NA"
 ok "Wallpapers: bar (our default)"        "has_bar $WP"
-ok "Android apps: bar (our default)"      "has_bar $AN"
 [ -n "$ZX" ] && ok "X11 GTK dialog: none (asks for none)" "! has_bar $ZX"
 [ -n "$XA" ] && ok "X11 $X11APP: bar"     "has_bar $XA"
 
@@ -151,7 +146,6 @@ ok "Auto: its own bar only"            "! has_bar $NA"
 echo "== S5 Shared class: hide Wallpapers only"
 tb set org.quickshell nobar Wallpapers
 ok "Wallpapers: none"                     "! has_bar $WP"
-ok "Android apps keeps its bar"           "has_bar $AN"
 ok "saved with its title"                 "grep -qP '^org\.quickshell\tnobar\tWallpapers$' $HY/hyprbars-user.txt"
 focus $WP; as dms ipc call dash open plugin_titleBars; shot 5-tab-wallpapers 2; as dms ipc call dash close
 tb set org.quickshell auto Wallpapers
@@ -162,12 +156,12 @@ printf '%s\n' '# class<TAB>bar or nobar. Missing line = Auto (a bar only if the 
     "com.mitchellh.ghostty	bar" "org.quickshell	nobar" > $HY/hyprbars-user.txt
 chown oni:oni $HY/hyprbars-user.txt
 as hyprctl reload >/dev/null; sleep 1.5
-ok "old org.quickshell line: both none"   "! has_bar $WP && ! has_bar $AN"
+ok "old org.quickshell line: none"        "! has_bar $WP"
 ok "old Ghostty line: bar"                "has_bar $GH"
 tb set org.quickshell bar Wallpapers
-ok "a title line beats the old app line"  "has_bar $WP && ! has_bar $AN"
+ok "a title line beats the old app line"  "has_bar $WP"
 tb reset
-ok "reset: back to our defaults"          "has_bar $WP && has_bar $AN && has_bar $GH"
+ok "reset: back to our defaults"          "has_bar $WP && has_bar $GH"
 
 echo "== S7 All windows: Off, On for all, Auto"
 tb set zenity nobar "GTK4 test"
@@ -225,7 +219,7 @@ ok "no TitleBarsTab errors"               "! as journalctl --user -u dms --since
 ok "no Hyprland config errors"            "[ -z \"\$(as hyprctl configerrors | grep -v '^$' | grep -v 'no errors')\" ]"
 
 echo "== Put the account back"
-for v in GH NA WP AN ZX XA; do [ -n "${!v}" ] && as hyprctl eval "hl.dispatch(hl.dsp.window.close({ window = \"address:${!v}\" }))" >/dev/null 2>&1; done
+for v in GH NA WP ZX XA; do [ -n "${!v}" ] && as hyprctl eval "hl.dispatch(hl.dsp.window.close({ window = \"address:${!v}\" }))" >/dev/null 2>&1; done
 pkill -u oni -f 'zenity --info --title=X11 test'
 for f in hyprbars-user.txt hyprbars-style.txt hyprbars-buttons.txt; do
     if [ -f $B/$f ]; then cp -a $B/$f $HY/$f; else rm -f $HY/$f; fi

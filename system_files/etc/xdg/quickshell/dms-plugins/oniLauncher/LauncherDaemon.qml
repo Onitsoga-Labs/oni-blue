@@ -33,7 +33,7 @@ PluginComponent {
             "preview": pluginData.preview !== false,
             "hints": pluginData.hints !== false,
             "chips": pluginData.chips !== false,
-            // Chip order and hidden chips, by key ("webapps", "android", DMS's English
+            // Chip order and hidden chips, by key ("webapps", DMS's English
             // category names); the settings page writes them
             "chipOrder": toArray(pluginData.chipOrder),
             "chipHidden": toArray(pluginData.chipHidden),

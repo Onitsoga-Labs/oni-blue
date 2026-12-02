@@ -56,9 +56,11 @@ check "example: serial login, automatic login and restart on" j '.serial == true
 
 echo '{"disk":"/dev/vda","username":"oni","password":"oni"}' > "$tmp/fwcfg"
 out="$(answers)"
-check "least answers: privacy choices all off" j '.weather == "off" and .countme == false and .brewanalytics == false and .netcheck == false and .android == "" and .artcraft == false' <<<"$out"
+check "least answers: privacy choices all off" j '.weather == "off" and .countme == false and .brewanalytics == false and .netcheck == false and .artcraft == false' <<<"$out"
 check "least answers: wizard's own picks for walls and browsers" j '.walls == "all" and .browsers == null' <<<"$out"
 check "least answers: full name from the username" j '.fullname == "oni" and .keymap == "us"' <<<"$out"
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","android":"google"}' > "$tmp/fwcfg"
+check "old answers with android: accepted, android left out" j 'has("android") | not' <<<"$(answers)"
 
 echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"weather":"city","weathercity":"Lisbon","browsers":["firefox"],"walls":[],"countme":true}' > "$tmp/fwcfg"
 out="$(answers)"
@@ -98,7 +100,6 @@ bad "a tbleft that is not true or false" '{"disk":"/dev/vda","username":"oni","p
 bad "a bad username" '{"disk":"/dev/vda","username":"Root Me","password":"x"}'
 bad "encrypt as text" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":"yes"}'
 bad "city weather without a city" '{"disk":"/dev/vda","username":"oni","password":"oni","weather":"city"}'
-bad "an unknown android choice" '{"disk":"/dev/vda","username":"oni","password":"oni","android":"yes"}'
 bad "a language the wizard doesn't have" '{"disk":"/dev/vda","username":"oni","password":"oni","lang":"xx"}'
 bad "walls as text" '{"disk":"/dev/vda","username":"oni","password":"oni","walls":"none"}'
 bad "not JSON" 'disk=/dev/vda'
@@ -258,7 +259,7 @@ esac
 EOF
     printf '#!/bin/sh\necho "systemctl $*" >> /w/out/calls.log\n' > "$w/bin/systemctl"
     printf '#!/bin/sh\n:\n' > "$w/bin/hyprctl"
-    # A cable is plugged in: the Browser and Android screens would show
+    # A cable is plugged in: the Browser screen would show
     cat > "$w/bin/nmcli" <<'EOF'
 #!/bin/sh
 case "$*" in *TYPE,STATE,CONNECTION*) echo "ethernet:connected:Wired" ;; esac
@@ -288,10 +289,10 @@ EOF
     check "wizard ran finish" test -s "$acc"
     check "account.json: oni / oni, the hostname from the answers" j '.username == "oni" and .password == "oni" and .fullname == "Oni" and .hostname == "oni-blue-test"' "$acc"
     check "account.json: time zone and keyboard" j '.timezone == "UTC" and .keymap == "us"' "$acc"
-    check "account.json: privacy choices off" j '.weather == "off" and .countme == "" and .brewanalytics == "" and .netcheck == "" and .android == "" and .artcraft == ""' "$acc"
-    check "account.json: online, so the Browser screen's own pick (Helium)" j '.browserasked == "1" and .browsers == "helium" and .androidasked == "1"' "$acc"
+    check "account.json: privacy choices off" j '.weather == "off" and .countme == "" and .brewanalytics == "" and .netcheck == "" and .artcraft == ""' "$acc"
+    check "account.json: online, so the Browser screen's own pick (Helium)" j '.browserasked == "1" and .browsers == "helium"' "$acc"
     check "account.json: every wallpaper kept, as the screen starts" j '(.walls | split(" ") | length) >= 14' "$acc"
-    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","browserasked","browsers","androidasked","android","artcraft","light","from","scroll","cmdcopy","tbside","notch","ramsaver","fastfetch","unlock","pin","lang"] | sort)' "$acc"
+    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","browserasked","browsers","artcraft","light","from","scroll","cmdcopy","tbside","notch","ramsaver","fastfetch","unlock","pin","lang"] | sort)' "$acc"
     check "account.json: window buttons on the right (not coming from a Mac)" j '.tbside == "right"' "$acc"
     check "account.json: no notch, as the screen starts" j '.notch == ""' "$acc"
     check "account.json: terminal logo on, no PIN (as the answers say)" j '.fastfetch == "1" and .unlock == "password" and .pin == ""' "$acc"

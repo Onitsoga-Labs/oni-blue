@@ -358,7 +358,7 @@ offline calculator and units (`Calc.js`), Run (`>`), a Web apps section and web 
   rest (`Model.js`, `fitChips`); More shows the active chip's name when that one is in
   it. The wheel over the row, Ctrl+Tab and Ctrl+1–9 step through all chips in the shown
   order. The settings page saves `chipOrder` and `chipHidden` (plugin settings) by key:
-  `webapps`, `android` and DMS's English category names (`Model.js`, `CHIPS`), so a saved
+  `webapps` and DMS's English category names (`Model.js`, `CHIPS`), so a saved
   order survives a language change. "All" stays first. A new DMS category needs a row in
   `CHIPS` (icon and DMS's translation context from `AppSearchService._categoryMap`).
 - **Icons.** Phosphor Duotone (`/usr/share/fonts/phosphor/Phosphor-Duotone.ttf`) in soft
@@ -372,12 +372,6 @@ offline calculator and units (`Calc.js`), Run (`>`), a Web apps section and web 
   read only; at least 30 %), like the windows, not DMS's popup transparency (owner,
   ONI-174). Blur is DMS's `WindowBlur`, on only while DMS's Background blur is on. No
   layer rule in `rules.lua`.
-- **Android** (ONI-175). An Android chip shows when a visible `waydroid.*` menu entry
-  exists (`DmsBridge.hasAndroid`, from `AppSearchService.applications`). Its section:
-  our **Android apps** app, Android's Settings, Waydroid, F-Droid, Aurora Store and Play
-  Store on top (`Model.js`, `ANDROID_TOP`), then the Android apps A–Z. Android apps wear an
-  Android badge in All and in search. The launcher only reads the entries `oni-android`
-  writes.
 - **Translations.** Words are in `oniLauncher/translations/<lang>.json` (DMS's plugin
   format, the same as Presets), looked up with `I18n.trFor("oniLauncher", …)`. Words DMS
   already has in every language (All, Apps, Open, Copy, Paste, Pinned, Settings, Plugins,
@@ -386,7 +380,7 @@ offline calculator and units (`Calc.js`), Run (`>`), a Web apps section and web 
   languages mirror the panel and the settings page (`LayoutMirroring`, `I18n.isRtl`).
   The calculator's examples stay English, because it reads English words (`in`, `to`, `of`).
 - **Logic tests:** `bun scripts/test-launcher.js` (calculator, units, engines, triggers,
-  keyboard moves, chip order and fit, the settings phrase, Android groups). Run it after
+  keyboard moves, chip order and fit, the settings phrase). Run it after
   changing `Model.js` or `Calc.js`.
 - **VM check:** `output/vmshare/check-launcher.sh` (as root in the VM).
 - **When DMS updates**, `DmsBridge.qml` holds the calls into DMS (the view also reads
@@ -625,12 +619,12 @@ setting, then the system locale. A file is found as `zh_TW`, then `zh-TW`, then 
 
 `Name[xx]=`, `GenericName[xx]=`, `Comment[xx]=` and `Keywords[xx]=` go right under the
 English line, in `LANGS` order. The codes are DMS's: `pt`, `zh_CN`, `zh_TW`. Keywords are
-the search words people type in that language, plus product words as they are (helium,
-waydroid), and end with `;`.
+the search words people type in that language, plus product words as they are (helium),
+and end with `;`.
 
 ### Our apps
 
-Our Quickshell apps (Wallpapers, Android apps, Browser picker, the start-up screen) run
+Our Quickshell apps (Wallpapers, Browser picker, the start-up screen) run
 outside DMS, so `I18n` isn't there. They share one helper in `/usr/share/oni-blue/i18n/`.
 
 - Words: `<app>/translations/<lang>.json` next to the app's `shell.qml`, in DMS's format.
@@ -650,10 +644,9 @@ outside DMS, so `I18n` isn't there. They share one helper in `/usr/share/oni-blu
   prints the translation. Notifications, zenity text and notification buttons go through it.
   Without `--dir` it uses `/usr/share/oni-blue/i18n/translations` (notices from
   `apps-status`, `disk-watch`, `ups-check`, `wait-online`, `claude-desktop-update`, and the
-  PDF Viewer). `oni-android` uses `--dir /usr/share/oni-blue/android/translations`; the
-  browser helpers use the Browser picker's folder.
+  PDF Viewer). The browser helpers use the Browser picker's folder.
 - Never translate what a window or script parses: JSON keys and values, status words, the
-  `# `, `OK: `, `ERROR: ` prefixes of `oni-android`, the Wallpapers window title
+  Wallpapers window title
   (`raise_window()` finds it by name). Terminal output, logs and `--help` stay English.
 - Keys are the literal first argument of `i18n.tr(`, `tr(` or `oni-tr`, so a script can find
   them. Counts: a key for 1 and a key for the rest, as in the plugins.
@@ -812,8 +805,7 @@ because that build only sees `build_files/`. It fails when:
   `hyprctl eval`, in this order (Hyprland applies rules in order; a later one wins):
   1. `hyprbars-style.txt` `all=1` ("On for all"): a catch-all bar.
   2. Our defaults, `/usr/share/oni-blue/hypr/hyprbars-defaults.txt`: class regex, bar or
-     nobar, optional title regex. DMS windows none; Ghostty, Android apps (our window and
-     Waydroid's: `Waydroid`, `waydroid.<package>`) and Wallpapers a bar. A class with a title line there (org.quickshell) is listed per title in the tab.
+     nobar, optional title regex. DMS windows none; Ghostty and Wallpapers a bar. A class with a title line there (org.quickshell) is listed per title in the tab.
   3. The `floatingWindowTitleBars` rule above.
   4. The user's `hyprbars-user.txt`: `class<TAB>bar|nobar`, then lines with a third
      column (an exact title). Old two-column files work unchanged.
@@ -1423,14 +1415,14 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   `ERROR text`. Any failed command stops it with an ERROR naming the command; tool
   output goes to `/run/oni-install/install.log` (bootc's to `bootc.log`).
 - Steps: Welcome, Disk, Account, Style, Wallpapers, Internet, Apps (the stick's apps, then
-  Browser and Android, those two only with internet), Privacy, Install (owner's order,
+  Browser, only with internet), Privacy, Install (owner's order,
   2026-11-29). One screen per topic; page numbers in `shell.qml`: 0 welcome, 1 disk,
-  2 confirm, 3 account, 13 style, 7 wallpapers, 9 internet, 12 apps, 10 browser, 11 android,
+  2 confirm, 3 account, 13 style, 7 wallpapers, 9 internet, 12 apps, 10 browser,
   8 privacy, 4 installing, 5 done, 6 error. The step bar is built from a
   list of steps and their pages (`stepsRep.steps`). The copy starts at "Erase and
   install", so everything after Disk happens while it runs; nothing before the
   Internet screen needs the internet (wallpaper previews and time zones are on the
-  stick). Account → Style → Wallpapers → Internet → Apps → Browser → Android → Privacy use Next; Install is on
+  stick). Account → Style → Wallpapers → Internet → Apps → Browser → Privacy use Next; Install is on
   the Privacy screen.
 - **Your style** (page 13, ONI-179, owner 2026-11-30), right after Account. Light or
   dark: two tiny desktops drawn in QML, Dark starts picked. Where are you coming from:
@@ -1581,7 +1573,7 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     lists), `encrypt`, `username`, `password` (also the disk password, as in the
     wizard), `fullname`, `hostname`, `timezone`, `keymap`, `weather` and
     `weathercity`, `walls` (`"all"` or a list of ids), `browsers` (a list; left out:
-    the Browser screen's own pick when online), `android`, `artcraft`, `light`,
+    the Browser screen's own pick when online), `artcraft`, `light`,
     `from` (windows, mac, gnome or default), `naturalscroll` and `tbleft` (left out: follow `from`),
     `cmdcopy`, `notch`, `lang` (a DMS language code, or `""`/`en` for none: the language button),
     `countme`, `brewanalytics`, `netcheck`, `serial`, `autologin` and `reboot` (these three
@@ -2002,7 +1994,6 @@ reaches the Privacy screen, and nothing follows them afterwards.
 | DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
 | Launcher web search (what you typed goes to the engine you pick, on Enter only; no suggestions) | Off | `oniLauncher` plugin default (`webOn`), also `false` in `/etc/skel` plugin settings | DMS Settings → Plugins → Launcher (PRIVACY tag on the row); `ujust privacy` shows it |
 | ArtCraft launcher (downloads from getartcraft.com and GitHub, font previews from ArtCraft's server) | Not added, unless switched on on the installer's Apps screen; then first boot downloads it | `oni-install` (finish) writes `/etc/oni-blue/artcraft`; `flatpak-install` | `ujust artcraft on` (`off` removes it, its apps and the source) |
-| Android apps (Aurora Store, Google Play) | Not set up, unless picked on the installer's Android screen ("Not now" starts picked) | `oni-install` writes `/etc/oni-blue/android`; `oni-android-setup.service` downloads it once | `ujust setup-android` |
 | Chrome, Edge, Vivaldi from their makers (download from dl.google.com, packages.microsoft.com, repo.vivaldi.com, then a daily update check there; Vivaldi fetches its video codecs from GitHub or the Snap Store at its first start) | Not installed, unless picked on the installer's Browser screen (only Helium starts picked); its card's PrivacyNote names the server | `oni-install` writes `/etc/oni-blue/browsers`; `oni-vendor-browsers-setup.service`, then `oni-vendor-browsers.timer` only while one is installed | `ujust install-chrome` (`remove-chrome` stops it; also `-edge`, `-vivaldi`) |
 | Night light's place (sunset times) | Time mode, 18:00 to 06:00, unless the weather answer gives a place: then setup asks the weather's own service once (Open-Meteo for a city; for "Find my city once", the same place the wizard found) and DMS works out sunset on the computer. DMS's "Use IP Location" (ip-api.com) stays off | `oni-install` (finish, `night_place`) writes `session.json` | DMS Settings → Displays → Gamma control → Location |
 | Mail and map links (the link's address, subject and text, or the place, go to the site) | None picked: a click asks which site (Gmail, Outlook / OpenStreetMap), and nothing opens on Cancel | `hyprland-mimeapps.list` → `oni-web-ask.desktop` | DMS Settings → Default apps → Mail, Maps |
@@ -2017,8 +2008,7 @@ setup screen.
 - A choice that sends something off the computer, uses location, signs in to an account
   or is seen by others on the network shows a `PrivacyNote` next to it (blue PRIVACY
   tag plus one line: who gets what). Today: Account (computer name), Browser (and each
-  card from its maker: Chrome, Edge, Vivaldi), Android
-  (Aurora Store, Google Play), and the Privacy screen itself (weather, sharing).
+  card from its maker: Chrome, Edge, Vivaldi), and the Privacy screen itself (weather, sharing).
 - The Privacy screen's "Also in setup" column lists the choices from the other screens,
   with what was picked and a Change button (`privacyElsewhere` in `shell.qml`).
 - `installer/build.sh` fails when a screen has a `PrivacyNote` but no `page:` entry in
@@ -2052,16 +2042,16 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   reverse-path check. **One change: port 22 (ssh) is closed** (owner, 2026-12-01).
 - Loaded by `oni-firewall.service` (oneshot, before `network-pre.target`) through
   `/usr/libexec/oni-blue/firewall load`. Never `flush ruleset` (Fedora's
-  `nftables.service` does, on reload and stop): it would wipe libvirt's, Podman's,
-  Waydroid's and Tailscale's rules. The file creates and deletes our table first, so a
+  `nftables.service` does, on reload and stop): it would wipe libvirt's, Podman's
+  and Tailscale's rules. The file creates and deletes our table first, so a
   reload replaces only ours. The build fails if any of our files runs `flush ruleset`, and
   loads the rules in a throwaway network namespace (`unshare -rn`).
 - Bridges: in nftables a drop in any table is final, so their own "accept" rules can't
   help them. Our table allows DHCP and DNS into, and forwarding through, `virbr*`
-  (libvirt), `waydroid*`, `podman*`, `cni-*`, `docker*`, `br-*` (set `bridges`),
+  (libvirt), `podman*`, `cni-*`, `docker*`, `br-*` (set `bridges`),
   `tailscale0` (forward only) and `ct status dnat` (published container ports). Add a new
   bridge name there when a new tool appears. Forwarding is out of bridges and hotspots
-  only (`iifname`): the network can't open connections into containers, Android or
+  only (`iifname`): the network can't open connections into containers or
   hotspot clients by routing through this PC (audit, 2026-12-02); replies and published
   ports still come in.
 - Hotspot (NetworkManager "shared" connections; firewalld had its `nm-shared` zone):
@@ -2087,7 +2077,7 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
 - Fedora changes the zone: compare `FedoraWorkstation.xml` and the services it names
   with `oni-blue.nft` after a Fedora version bump.
 - VM test: `nft list ruleset` (ours plus libvirt's, no firewalld), a NAT VM gets DHCP and
-  reaches the internet, an Android app is online, Podman with `-p`, 8080 reachable and 22
+  reaches the internet, Podman with `-p`, 8080 reachable and 22
   and 445 refused from the host, `open 22/tcp` kept after a reboot and an update, a
   broken personal file, `systemctl --failed` empty. Hotspot needs real hardware.
 
@@ -2324,7 +2314,7 @@ installer) turns off DMS's `frameEnabled`, `frameBlurEnabled` and `blurEnabled`,
 Owner, 2026-11-30: an app so people add, sort and group their own wallpapers without
 touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
 
-- Two parts, like the Android apps app:
+- Two parts:
   - `/usr/libexec/oni-blue/wallpapers`: Python. With no arguments (or files) it opens
     the window (`qs -n -p /usr/share/oni-blue/wallpapers-app/shell.qml`). With a
     command it does one job and prints JSON: `list`, `thumbs`, `analyze`, `pick`, `add`,
@@ -2332,7 +2322,7 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
     `cleanup`, `flatten`, `fix-folders`, `fix-current`, `show`, `apply-pending`, `clean-bridges`, `mode`.
     `wallpapers --help` lists them.
   - `shell.qml`: Quickshell. It only shows and asks; every change is one helper call.
-    Colors and fonts from DMS's cache, like the Android apps window.
+    Colors and fonts from DMS's cache.
 - One window: `qs -n`. Started again while open, the helper calls the window's
   IpcHandler (`qs ipc -p … call wallpapers open '[files]'`) and focuses it with
   `hyprctl` (title `Wallpapers`, class `org.quickshell`). Hyprland rule
@@ -2460,83 +2450,6 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
   `isLightMode`, `wallpaperPath*`, `perMonitorWallpaper`, `wallpaperCycling*`) and
   `WallpaperFormats.js`. If DMS gets a "set for mode" IPC, use it in `set_wallpaper()`
   and drop `oni-wallpaper-next`.
-
-## Android apps
-
-- `/usr/bin/oni-android` does everything (Waydroid). Its app, **Android apps**
-  (`/usr/share/oni-blue/android/shell.qml`, Quickshell, opened by
-  `/usr/libexec/oni-blue/android-app` or `ujust setup-android`), shows what's set up and
-  fixes it: pick Aurora Store, Google Play or both, Repair, Reset Play Store, register
-  with Google, Remove, Copy report.
-  - The app runs every change as `oni-android job …`: a `systemd-run --user` unit
-    (`oni-android-job`), so closing the window doesn't stop it. Output goes to
-    `~/.local/state/oni-blue/android.log`, which the app follows (`# step`, `OK:`,
-    `ERROR:` lines, Waydroid's download progress).
-  - It polls `oni-android status --json` (every 2 s while busy, else 8 s). Status never
-    wakes a frozen Android.
-  - Root steps go through `pkexec oni-android --root-…` with our polkit action
-    `org.oniblue.android` (a plain message instead of a command line). The root
-    commands are an allow-list.
-  - Test the window without Android: `ONI_ANDROID_CMD` points it at a fake helper, and
-    `ONI_ANDROID_SHOT=file.png` saves a picture and quits.
-  - Bug reports: `oni-android report` (also the app's Copy report) prints the OS,
-    graphics, status, unit journals and the log tail. It drops IP addresses and
-    Google device ids.
-- The installer's Android screen (page 11, after Browser, only with internet) saves
-  `nogoogle` or `google` in `/etc/oni-blue/android`. "Not now" starts picked and leaves
-  no file.
-- First boot: `oni-android-setup.service` (system) runs `oni-android --root-firstboot`:
-  waits for the internet, `waydroid init` (with `-s GAPPS` for Google), then touches
-  `/var/lib/oni-blue/android-firstboot` so it never runs again, even after a remove.
-- Then `oni-android-apps.path` (user, global) sees that file and starts
-  `oni-android-apps.service`: `oni-android finish` starts Android, adds F-Droid and
-  Aurora Store (or opens Google's registration step), and marks the account done in
-  `~/.local/state/oni-blue/android-ready`.
-- The live ISO masks both (`installer/build.sh`). Test: pick each option in the VM
-  installer, boot, check `journalctl -u oni-android-setup` and the user unit.
-- Where Android downloads from: `/usr/share/waydroid-extra/channels.cfg` (Waydroid's
-  own servers, `ota.waydro.id`). Fedora's waydroid 1.6.3 leaves `system_channel` and
-  `vendor_channel` empty, so `waydroid init` stopped with "You must provide 'System
-  OTA' and 'Vendor OTA' URLs" (owner's install, 2026-11-30). The build checks both
-  lines. If Waydroid moves its servers, change them there.
-- Lessons from that bug, kept in `oni-android`:
-  - `waydroid init` can log an ERROR and still exit 0. `root_init` checks the images
-    are really there (`images_ok`), so a failed download is never marked done.
-  - The first-boot service has no `HOME` (`set -u` stopped the script). The script
-    takes the account's home from `getent` when `HOME` is unset.
-  - After an update, a machine that hit the bug needs Repair once in Android apps:
-    the old script had marked the first-boot download done.
-- Graphics: Waydroid picks the first render node whose driver isn't `nvidia` and draws
-  with Mesa through it; with none, it draws in software (SwiftShader). Some chips have
-  a render node Android's Mesa can't draw on (a VM without 3D, `virtio_gpu` with
-  `VM_NOGL=1`): surfaceflinger crashes again and again and Android never finishes
-  starting. `start_android` watches `init.svc.surfaceflinger`; after 3 `restarting`
-  checks it switches to software drawing once (`--root-graphics software`, a password
-  prompt) and starts again. It sets `ro.hardware.gralloc=default` and
-  `ro.hardware.egl=swiftshader` in waydroid.cfg's `[properties]` (Waydroid's own
-  override, applied by `waydroid upgrade -o`), never Waydroid's files.
-  `oni-android graphics gpu|software` switches by hand; `status --json` has `graphics`.
-- One window per app: Waydroid's default (`persist.waydroid.multi_windows` false) is one
-  window for all of Android, so the launcher's Android apps never got windows of their
-  own (ONI-176). `root_init` adds `persist.waydroid.multi_windows=true` to waydroid.cfg's
-  `[properties]` once, at setup, only if the key isn't there, then `waydroid upgrade -o`.
-  Windows are `waydroid.<package>`; Android's whole screen is `Waydroid`. A user's
-  `waydroid prop set persist.waydroid.multi_windows false` is saved inside Android and wins.
-- Rust binder (2026-12-01, ONI-176): Fedora 45's kernel 7.3 has only the Rust binder
-  (`CONFIG_ANDROID_BINDER_IPC_RUST=y`, no `CONFIG_ANDROID_BINDER_IPC`). In the VM, Android
-  boots, but `system_server` keeps dying ("DeadSystemException: The system died") after
-  `rust_binder: Failed to allocate buffer`, so `waydroid app launch` opens no window.
-  Upstream: waydroid/waydroid#2422 (Rust binder fails large transactions, fixed by a
-  kernel backport) and Fedora reports of apps not launching until Waydroid restarts. We
-  can't pick the C binder without our own kernel. Watch Fedora's kernel updates; Repair
-  (stop and start Android) is the way back meanwhile. Check on real hardware first.
-- `waydroid prop get` run from a system service (not the user's session) always says
-  "WayDroid session is stopped". Test `oni-android` as a user job (`systemd-run --user`),
-  like the app does, never from a root `systemd-run`.
-- SELinux: the VM log shows `waydroid_t` denied `getattr` on `/dev/binderfs/anbox-*`
-  (`binderfs_t`). Android starts anyway (Waydroid uses `binder`, `vndbinder`,
-  `hwbinder`, labeled `binder_device_t`), so no local policy is added. Look here
-  first if a future Waydroid uses the `anbox-*` nodes.
 
 ## Fonts
 

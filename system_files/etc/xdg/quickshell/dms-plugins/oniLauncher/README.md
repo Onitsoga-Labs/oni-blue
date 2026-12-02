@@ -8,7 +8,6 @@ clipboard, settings, power and DMS plugins, and draws its own view on top. It ad
 - an offline calculator and unit conversion (`Calc.js`, no currency);
 - Run a command (`>`), with history kept on this computer;
 - a Web apps chip and section, grouped by browser and profile (names from oniWebApps);
-- an Android chip and section when Waydroid apps are there, with an Android badge;
 - chips that fit in one row, then More ▾; the wheel steps through them; the settings
   page picks which show and their order;
 - a gear that opens DMS Settings → Plugins → Launcher;

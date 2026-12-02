@@ -194,7 +194,7 @@ Item {
         if (mode || !cfg.chips)
             return [];
         if (home) {
-            // Chip id: "all", "webapps", "android" or DMS's category name (what DMS
+            // Chip id: "all", "webapps" or DMS's category name (what DMS
             // filters by); key: the same, with DMS's English category name, for settings
             const all = bridge.allLabel();
             const byKey = {
@@ -208,8 +208,6 @@ Item {
             };
             if (cfg.webAppsOn && Object.keys(webAppInfo).length > 0)
                 add("webapps", "webapps", t("Web apps"));
-            if (bridge.hasAndroid)
-                add("android", "android", "Android");
             for (const c of bridge.categories()) {
                 if (c !== all)
                     add(categoryKey(c), c, c);
@@ -244,7 +242,7 @@ Item {
         _textChanged = true;
         _userMoved = false;
         if (home)
-            bridge.setAppCategory(id === "all" || id === "webapps" || id === "android" ? bridge.allLabel() : id);
+            bridge.setAppCategory(id === "all" || id === "webapps" ? bridge.allLabel() : id);
         schedule();
     }
 
@@ -291,7 +289,7 @@ Item {
         else if (mode && mode.kind === "web")
             out = webSections(true);
         else if (home)
-            out = chip === "webapps" ? webAppSections() : chip === "android" ? androidSections() : homeSections();
+            out = chip === "webapps" ? webAppSections() : homeSections();
         else {
             const ours = mode ? 0 : Math.max(M.matchPhrase(query, t("Launcher settings")), M.matchPhrase(query, "launcher settings"));
             if (!mode)
@@ -359,14 +357,11 @@ Item {
         const primary = Theme.primary.toString();
         const web = M.isWebApp(it);
         const info = web ? webAppInfo[String((it.data && it.data.id) || "").replace(/\.desktop$/, "")] : null;
-        const android = M.isAndroidId(M.desktopId(it));
         let badge = it.badgeLabel || "";
         if (!badge && it.source === "flatpak")
             badge = "Flatpak";
         if (web)
             badge = t("Web app");
-        if (android)
-            badge = "Android";
         return {
             "key": "d:" + it.type + ":" + it.id,
             "kind": "dms",
@@ -377,8 +372,7 @@ Item {
             "richSub": it._hRich ? M.tint(it._hSub, primary) : "",
             "icon": icon,
             "badge": badge,
-            "web": web,
-            "android": android
+            "web": web
         };
     }
 
@@ -465,19 +459,6 @@ Item {
             groups[g].items.push(e);
         }
         return order.map(g => groups[g]);
-    }
-
-    // Android: our Android apps app, Android's Settings and the stores on top, then the
-    // Android apps A–Z (ONI-175)
-    function androidSections() {
-        const view = cfg.appsView === "list" ? "list" : "grid";
-        const g = M.androidGroups(appItems());
-        if (!g)
-            return [];
-        return [
-            { "id": "android", "title": "Android", "icon": "android", "view": view, "items": g.top.map(it => fromDms(it)) },
-            { "id": "android-apps", "title": I18n.tr("Apps"), "icon": "apps", "extra": "A–Z", "view": view, "items": g.apps.map(it => fromDms(it)) }
-        ];
     }
 
     // "launcher settings" finds the launcher's own settings page

@@ -16,9 +16,7 @@ end
 -- Fullscreen (F or double-click) still works.
 hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid)$" }, suppress_event = "maximize" })
 
--- The Android apps window (Quickshell) floats in the middle, like a settings window
-hl.window_rule({ name = "oni-android-app", match = { title = "^(Android apps)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
--- The Wallpapers app (Quickshell) too
+-- The Wallpapers app (Quickshell) floats in the middle, like a settings window
 hl.window_rule({ name = "oni-wallpapers-app", match = { title = "^(Wallpapers)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
 
 -- Open and save dialogs (Dux Files' portal backend) float in the middle, like GTK's.

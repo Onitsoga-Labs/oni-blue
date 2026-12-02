@@ -213,12 +213,6 @@ privacy:
     else
         echo "  off  Browsers from their makers       ujust install-chrome|edge|vivaldi"
     fi
-    case "$(oni-android status 2>/dev/null)" in
-        nogoogle) echo "  on   Android: Aurora Store, F-Droid     ujust setup-android" ;;
-        google)   echo "  on   Android: Google Play (Google)      ujust setup-android" ;;
-        both)     echo "  on   Android: Google Play and Aurora    ujust setup-android" ;;
-        *)        echo "  off  Android apps                    ujust setup-android" ;;
-    esac
     # The launcher's web search: sends what you typed to the engine you picked, on Enter
     # (asked of the running plugin; off when the launcher plugin is off)
     lw=$(oni-launcher status 2>/dev/null | jq -r 'if .webSearch == true then .webEngine else "" end' 2>/dev/null || true)
@@ -433,9 +427,24 @@ artcraft state="on":
 test-image image="localhost/oni-blue-check":
     bcvk ephemeral run-ssh {{image}}
 
-# Tailscale add-on: the official Tailscale service plus the Trayscale app. Add --remove to undo
+# Tailscale from Tailscale's own signed Fedora repository, plus the Trayscale app. Add --remove to undo
 install-tailscale *args:
-    /usr/libexec/oni-blue/tailscale-addon {{args}}
+    #!/usr/bin/bash
+    set -euo pipefail
+    if [ "{{args}}" = "--remove" ]; then
+        flatpak uninstall -y --noninteractive dev.deedles.Trayscale 2>/dev/null || true
+        pkexec sh -c 'systemctl disable --now tailscaled.service 2>/dev/null; rpm-ostree uninstall tailscale; rm -f /etc/yum.repos.d/tailscale.repo'
+        echo "Tailscale is removed after you restart. Your login stays in /var/lib/tailscale."
+        exit 0
+    fi
+    echo "Adding Tailscale (you'll be asked for your password once)…"
+    # Same steps as Tailscale's guide for Fedora Silverblue; packages are GPG-checked (repo_gpgcheck=1, gpgcheck=1)
+    pkexec sh -c 'curl -fsSL https://pkgs.tailscale.com/stable/fedora/tailscale.repo -o /etc/yum.repos.d/tailscale.repo \
+        && rpm-ostree install --idempotent --apply-live -y tailscale && systemctl enable --now tailscaled.service \
+        && for _ in $(seq 30); do tailscale status >/dev/null 2>&1 && break; [ -S /run/tailscale/tailscaled.sock ] && break; sleep 1; done; \
+        tailscale set --operator="$1"' sh "$USER"
+    flatpak install -y --noninteractive flathub dev.deedles.Trayscale || echo "Trayscale didn't install; get it from Bazaar later."
+    echo "Done. Open Trayscale, or run: tailscale up"
 
 # Claude Desktop from Anthropic's signed repository, updated daily (no restart). Add --remove to undo
 install-claude-desktop *args:
@@ -448,22 +457,6 @@ install-claude-desktop *args:
     fi
     /usr/libexec/oni-blue/claude-desktop-update
     echo "Open Claude from the launcher. It updates itself every day."
-
-# Android apps (Waydroid): opens the Android apps window. Or straight from here:
-# ujust setup-android nogoogle|google|both|repair|remove
-setup-android choice="":
-    #!/usr/bin/env bash
-    set -u
-    case "{{choice}}" in
-      "") exec /usr/libexec/oni-blue/launch /usr/libexec/oni-blue/android-app ;;
-      nogoogle|google|both) oni-android setup "{{choice}}" ;;
-      repair) oni-android repair ;;
-      remove)
-        [ "$(oni-android status)" = none ] && { echo "Android isn't set up."; exit 0; }
-        read -rp "Remove Android and all its apps and data? [y/N] " a
-        case "$a" in y|Y|yes) oni-android remove && echo "Android is removed. Want it back? ujust setup-android" ;; esac ;;
-      *) echo "Use: ujust setup-android [nogoogle|google|both|repair|remove]"; exit 1 ;;
-    esac
 
 # Time zone: shows it, or sets it (ujust timezone Europe/Berlin). "list" shows every
 # zone. The clock itself stays in sync over the network (timedatectl set-ntp).

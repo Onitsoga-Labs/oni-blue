@@ -121,8 +121,7 @@ apps, files and settings.
 - **Chips** under the search box sort your apps: All, Web apps, Internet, Media and more;
   the rest wait under **More ▾**. Scroll over them or press `Ctrl+Tab` to move along, and
   `Ctrl+1` to `Ctrl+9` jump to one.
-- Web apps say which browser and profile they open in, like "Gmail · Work". Once Android
-  apps are set up, an **Android** chip lists them, each with a small Android badge.
+- Web apps say which browser and profile they open in, like "Gmail · Work".
 - The gear in the search box (or typing **launcher settings**) opens its settings: which
   chips show, and their order. Web search stays off until you turn it on there.
 - It's see-through like your windows and speaks your desktop's language.
@@ -179,7 +178,6 @@ Oni Blue is *image-based* (also called *atomic* or *immutable*):
 |---|---|
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
-| Android apps | Optional. The installer asks (Not now, without Google, or Google Play). The **Android apps** app sets it up or changes it later |
 | Command-line and developer tools | **Homebrew**: `brew install <name>`. Or a *toolbox* container (`toolbox create`, then `toolbox enter`) |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
@@ -187,7 +185,7 @@ Apps update while you use them. They never need a full restart, only a restart o
 ### Already on your computer
 
 Oni Blue's own apps: **Welcome to Oni Blue** (this guide), **Presets**, **Title bars**,
-**Wallpapers** (Dark, Light or Both), **Browser Profiles**, **Android apps** and **PDF Viewer**.
+**Wallpapers** (Dark, Light or Both), **Browser Profiles** and **PDF Viewer**.
 
 Apps marked *Flathub* come with the installer and update by themselves once you're online.
 If one didn't come along, a notice says when it's waiting for the internet, downloading,

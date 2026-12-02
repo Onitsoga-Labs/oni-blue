@@ -4,7 +4,7 @@
 # Our rules: /usr/share/oni-blue/firewall/oni-blue.nft (updates with the OS).
 # Yours: /etc/oni-blue/firewall.d/*.nft. The image never ships a file there, so updates
 # keep them. open/close write local.nft. Only our table is ever touched (never
-# `flush ruleset`: libvirt, Podman, Waydroid and Tailscale keep their own rules).
+# `flush ruleset`: libvirt, Podman and Tailscale keep their own rules).
 set -euo pipefail
 RULES=${ONI_FW_RULES:-/usr/share/oni-blue/firewall/oni-blue.nft}
 DIR=${ONI_FW_DIR:-/etc/oni-blue/firewall.d}
@@ -93,7 +93,7 @@ case "${1:-}" in
         echo "  Open to your network, TCP: $(ports open_tcp)"
         echo "  Open to your network, UDP: $(ports open_udp)"
         echo "  Always allowed: replies to your own connections, ping, network discovery (mDNS),"
-        echo "  and DHCP and DNS for your VMs, containers, Android apps and Wi-Fi hotspot."
+        echo "  and DHCP and DNS for your VMs, containers and Wi-Fi hotspot."
     elif systemctl -q is-active firewalld.service; then
         echo "Firewall: on, firewalld (zone $(firewall-cmd --get-default-zone 2>/dev/null)). Back to Oni Blue's: ujust firewall use-oni"
     else

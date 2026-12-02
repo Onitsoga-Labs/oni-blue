@@ -208,7 +208,7 @@ systemctl disable systemd-homed.service systemd-homed-activate.service
 systemctl disable firewalld.service
 systemctl enable oni-firewall.service
 chmod 0755 /usr/libexec/oni-blue/firewall /usr/lib/NetworkManager/dispatcher.d/50-oni-blue-firewall
-# Never `flush ruleset`: it would wipe libvirt's, Podman's, Waydroid's and Tailscale's rules
+# Never `flush ruleset`: it would wipe libvirt's, Podman's and Tailscale's rules
 ( ! grep -n '^[^#]*flush ruleset' /usr/share/oni-blue/firewall/oni-blue.nft /usr/libexec/oni-blue/firewall \
     /usr/lib/systemd/system/oni-firewall.service /usr/lib/NetworkManager/dispatcher.d/50-oni-blue-firewall )
 # Load the rules in a throwaway network namespace (nft needs one). A broken personal
@@ -295,16 +295,12 @@ systemctl --global enable dms.service       # DMS shell for every user (Hyprland
 systemctl --global enable oo7-daemon.service  # the password store; takes the login password from pam_oo7 (its drop-in skips the greeter)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
-chmod 0755 /usr/bin/oni-android /usr/libexec/oni-blue/android-app
 chmod 0755 /usr/bin/oni-launcher
 chmod 0755 /usr/libexec/oni-blue/wallpaper-any
 systemctl --global enable oni-wallpaper-any.path  # a picture put in Wallpapers/Any shows in dark and light mode
 chmod 0755 /usr/libexec/oni-blue/wallpapers
 systemctl --global enable oni-wallpaper-next.path  # a wallpaper picked for the other mode (Wallpapers app) is used on the switch
 test -f /usr/lib/systemd/user/oni-wallpaper-any.service
-systemctl disable waydroid-container.service 2>/dev/null || true   # off until Android is chosen
-systemctl enable oni-android-setup.service       # first boot: Android, only if the installer's Android screen asked
-systemctl --global enable oni-android-apps.path  # then, in that session: start it, add the app stores (once)
 systemctl enable oni-flatpak-update.timer          # Flathub apps update daily on their own
 
 # --- Self-protection (README section 7) ----------------------------------------
@@ -544,18 +540,10 @@ test -f /etc/xdg/uwsm/env-hyprland
 sh -n /etc/xdg/uwsm/env-hyprland
 # GTK 4 apps frosted: GTK must not ask Hyprland for an empty blur area (see the file)
 grep -q '^export GDK_WAYLAND_DISABLE=.*ext_background_effect_manager_v1' /etc/xdg/uwsm/env-hyprland
-rpm -q waydroid
-# Where waydroid init downloads Android from (Fedora's package leaves both empty)
-grep -q '^system_channel = https://' /usr/share/waydroid-extra/channels.cfg && grep -q '^vendor_channel = https://' /usr/share/waydroid-extra/channels.cfg
-test -x /usr/bin/oni-android || { echo "FAIL: oni-android not executable"; exit 1; }
-bash -n /usr/bin/oni-android
-test -f /usr/lib/systemd/system/oni-android-setup.service && test -f /usr/lib/systemd/user/oni-android-apps.path && test -f /usr/lib/systemd/user/oni-android-apps.service
-# The Android apps window: its launcher entry, its opener and its QML
-test -x /usr/libexec/oni-blue/android-app && test -f /usr/share/oni-blue/android/shell.qml
-desktop-file-validate /usr/share/applications/oni-blue-android.desktop
-grep -q 'oni-android-app' /usr/share/oni-blue/hypr/rules.lua
+# Android (Waydroid) support was removed (owner, 2026-12-02); keep it out
+( ! rpm -q waydroid )
+test ! -e /usr/bin/oni-android && test ! -e /usr/share/oni-blue/android
 grep -q 'oni-file-dialogs' /usr/share/oni-blue/hypr/rules.lua   # Dux Files' open/save dialogs float
-grep -q '^setup-android' /usr/share/oni-blue/just/oni-blue.just   # the docs name it
 # Wallpapers app (docs/MAINTAINING.md -> Wallpapers app)
 test -x /usr/libexec/oni-blue/wallpapers && test -s /usr/share/oni-blue/wallpapers-app/shell.qml
 python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/wallpapers').read())"
@@ -594,13 +582,6 @@ grep -q 'ANY_COLOR, ANY_BRIGHT = 65, (0.22, 0.58)' /usr/libexec/oni-blue/wallpap
   test -f "$t/Pictures/Wallpapers/Any/$n"
   rm -rf "$t"
 )
-wd_state="$(systemctl is-enabled waydroid-container.service 2>/dev/null || true)"
-echo "waydroid-container: ${wd_state:-unknown}"
-[ "$wd_state" != enabled ] || { echo "FAIL: Android must stay off until chosen"; exit 1; }
-# Android needs the binder driver in the kernel (warn only: checked again in the VM)
-kcfg="$(ls /usr/lib/modules/*/config 2>/dev/null | head -n1 || true)"
-if [ -n "$kcfg" ] && grep -E '^CONFIG_ANDROID_BINDER(FS|_IPC)=' "$kcfg"; then :; else
-  echo "WARNING: no Android binder setting found in kernel config (${kcfg:-none})"; fi
 test -L /etc/systemd/system/timers.target.wants/oni-flatpak-update.timer
 ( ! grep -qx com.valvesoftware.Steam /usr/share/oni-blue/flatpaks.list )   # Steam is offered, not forced
 ( ! grep -qx org.mozilla.firefox /usr/share/oni-blue/flatpaks.list )   # No Firefox: Helium is the browser; Firefox is one click in Bazaar
@@ -729,8 +710,8 @@ for d in google microsoft vivaldi; do test ! -e "/var/opt/$d"; done
 # for liberation-fonts; we don't install the RPM, so check the fonts are there)
 [ "$(fc-match -f '%{family[0]}' Arial)" = "Liberation Sans" ]
 [ "$(fc-match -f '%{family[0]}' 'Times New Roman')" = "Liberation Serif" ]
-# Tailscale is an add-on: its unit ships unused, never enabled in the image
-test -f /usr/share/oni-blue/tailscale/tailscaled.container && ! test -e /etc/containers/systemd/tailscaled.container
+# Tailscale isn't in the image: `ujust install-tailscale` adds it from Tailscale's own repo
+grep -q '^install-tailscale' /usr/share/oni-blue/just/oni-blue.just
 ( ! rpm -q tailscale )
 test -x /usr/libexec/oni-blue/self-test && bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
 test -L /etc/systemd/user/timers.target.wants/oni-claude-desktop-update.timer
@@ -905,7 +886,7 @@ test -s /usr/share/oni-blue/startup/shell.qml && test -s /usr/share/oni-blue/mar
 chmod 0755 /usr/share/oni-blue/i18n/oni_i18n.py
 test -s /usr/share/oni-blue/i18n/OniI18n.qml
 test -x /usr/share/oni-blue/i18n/oni-tr
-for a in startup wallpapers-app android browser-picker; do
+for a in startup wallpapers-app browser-picker; do
     test -f "/usr/share/oni-blue/$a/OniI18n.qml"
     test -s "/usr/share/oni-blue/$a/translations/de.json"
 done
@@ -1037,7 +1018,7 @@ test ! -e /usr/bin/oni-extras
 test ! -e /usr/lib/systemd/user/oni-welcome.service   # (the app picker's; the guide's is oni-welcome-guide)
 # Notification buttons and helpers start apps with launch, so the app outlives the job
 test -x /usr/libexec/oni-blue/launch
-( ! grep -rn 'setsid -f' /usr/libexec/oni-blue /usr/bin/oni-android )
+( ! grep -rn 'setsid -f' /usr/libexec/oni-blue )
 # DMS stays exactly as packaged: we change what it reads (os-release, icons), not DMS
 test -z "$(rpm -V dms | grep -v ' /etc/')"
 # RAM saver uses these DMS keys: a DMS update that renames one must fail here, not later
@@ -1057,7 +1038,6 @@ done
 # system default the user's hyprbars-user.txt overrides (ONI-163)
 grep -qP '^com\\\.mitchellh\\\.ghostty\tbar$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt
 grep -qP '^org\\\.quickshell\tbar\tWallpapers$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt
-grep -qP '^\[Ww\]aydroid\(\\\.\.\*\)\?\tbar$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt   # Android apps get a bar
 grep -q 'hyprbars-defaults.txt' /usr/share/oni-blue/hypr/general.lua
 ( ! grep -qvP '^#' /etc/skel/.config/hypr/hyprbars-user.txt )
 test -x /usr/bin/hyprbars-toggle && bash -n /usr/bin/hyprbars-toggle

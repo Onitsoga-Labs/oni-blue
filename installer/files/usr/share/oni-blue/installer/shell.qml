@@ -3,7 +3,7 @@
 //
 // Screens: Welcome (keyboard) -> Internet (optional) -> Disk (+ encryption) ->
 // Confirm erase -> Account (the copy already runs here) -> Wallpapers -> Internet ->
-// Apps -> Browser and Android apps (only with internet) -> Privacy -> Installing -> Done.
+// Apps -> Browser (only with internet) -> Privacy -> Installing -> Done.
 // Privacy in setup (owner, 2026-11-29): every choice that sends something off this
 // computer, uses your location or signs in to an account carries a PrivacyNote, and
 // the Privacy screen lists the ones from other screens (privacyElsewhere). Add, change
@@ -45,7 +45,6 @@ ShellRoot {
     readonly property bool hasDuo: duoFont.status === FontLoader.Ready
     readonly property bool hasBold: boldFont.status === FontLoader.Ready
     readonly property var duo: ({
-        "android-logo": ["\ue008", "\ue009"],
         "app-window": ["\ue5da", "\ue5db"],
         "apple-logo": ["\ue516", "\ue517"],
         "arrow-clockwise": ["\ue036", "\ue037"],
@@ -189,7 +188,7 @@ ShellRoot {
     }
 
     // ---- state --------------------------------------------------------------
-    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 13 style, 7 wallpapers, 9 internet, 12 apps, 10 browser, 11 android, 8 privacy, 4 installing, 5 done, 6 error
+    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 13 style, 7 wallpapers, 9 internet, 12 apps, 10 browser, 8 privacy, 4 installing, 5 done, 6 error
     property var disks: []
     property var disk: null
     property bool encrypt: true
@@ -275,24 +274,6 @@ ShellRoot {
     property var browsers: []           // picked ids; empty: "I'll install my own later"
     property bool browserAsked: false   // the screen was shown, so its answer counts
     readonly property bool askBrowser: (online || browserAsked) && browserList.length > 0
-    // Android screen: only with internet, after Browser. Nothing is picked to start with;
-    // first boot downloads Android only if asked (oni-android-setup.service).
-    property string android: ""         // "" (not now), "nogoogle" or "google"
-    property bool androidAsked: false   // the screen was shown, so its answer counts
-    readonly property bool askAndroid: online || androidAsked
-    readonly property var androidChoices: [
-        { id: "", name: i18n.tr("Not now"), tag: "",
-          text: i18n.tr("Nothing downloads. Add Android apps any time: type ujust setup-android in a terminal."),
-          privacy: "", source: "" },
-        { id: "nogoogle", name: i18n.tr("Android without Google"), tag: i18n.tr("Oni Blue's pick"),
-          text: i18n.tr("Aurora Store gets you apps from the Play Store with no Google account. F-Droid has free, open-source apps. You can also double-click any .apk file to install it."),
-          privacy: i18n.tr("Aurora Store borrows a shared, anonymous Google account from Aurora's own server, then downloads from Google Play. Aurora and Google see your internet address and device type, not who you are. F-Droid needs no account."),
-          source: i18n.tr("Aurora Store and F-Droid come from f-droid.org") },
-        { id: "google", name: "Google Play", tag: "",
-          text: i18n.tr("The real Play Store, signed in with your Google account. One step after setup: register this computer on Google's own page. Oni Blue copies the code for you."),
-          privacy: i18n.tr("You sign in to Google, and Google Play Services run inside Android. Google sees your account, your apps and this computer, as on an Android phone."),
-          source: i18n.tr("From Waydroid's servers: Google doesn't license Play for PCs, so Oni Blue can't include it") }
-    ]
     // Apps screen: the apps on this stick (installer/build.sh lists them), copied while the
     // person types, and the ArtCraft launcher, an extra: not picked to start with. It's a
     // download (first boot, once online), never on the stick.
@@ -335,10 +316,6 @@ ShellRoot {
         { t: i18n.tr("Design"), apps: i18n.tr("Illustration (VectorCraft), page layout (DesignCraft), app and web design (FigCraft)") },
         { t: i18n.tr("3D and industrial design"), apps: i18n.tr("CAD (CADCraft), materials (MaterialCraft), 3D texture painting (TextureCraft)") }
     ]
-    function androidChoice(id) {
-        for (const c of androidChoices) if (c.id === id) return c
-        return androidChoices[0]
-    }
     // Picked browsers that come from their makers' servers (how: vendor in browsers.json)
     readonly property var vendorPicked: askBrowser ? browsers.filter(id => browserList.some(b => b.id === id && b.how === "vendor")) : []
     // Privacy choices made on other screens, listed on the Privacy screen with a way back
@@ -352,10 +329,6 @@ ShellRoot {
                    : i18n.tr("%1 downloads from its maker, and Oni Blue checks there for a new version every day.")).arg(vendorPicked.map(id => browserName(id)).join(", ")) : "")
                 + (vendorPicked.indexOf("vivaldi") >= 0 ? " " + i18n.tr("Vivaldi downloads its video codecs from GitHub or the Snap Store when it first starts.") : "")
         }]
-        if (askAndroid) {
-            const c = androidChoice(android)
-            out.push({ page: 11, what: i18n.tr("Android apps"), picked: c.name, note: c.privacy || i18n.tr("Nothing downloads, nothing is shared.") })
-        }
         out.push({ page: 12, what: i18n.tr("ArtCraft apps"), picked: artcraft ? i18n.tr("Launcher added") : i18n.tr("Not added"),
                    note: artcraft ? artcraftNote : i18n.tr("Not added, so nothing asks ArtCraft's servers.") })
         out.push({
@@ -868,7 +841,6 @@ ShellRoot {
             walls: wallsKept.map(w => w.id).join(" "),
             countme: shareCountme ? "1" : "", brewanalytics: shareBrew ? "1" : "", netcheck: netCheck ? "1" : "",
             browserasked: browserAsked ? "1" : "", browsers: browsers.join(" "),
-            androidasked: androidAsked ? "1" : "", android: androidAsked ? android : "",
             artcraft: artcraft ? "1" : "",
             light: lightMode ? "1" : "", from: comingFrom, scroll: scrollStyle,
             cmdcopy: comingFrom === "mac" && cmdCopy ? "1" : "",
@@ -945,12 +917,10 @@ ShellRoot {
                 for (const w of wallChoices) if (a.walls.indexOf(w.id) < 0) off[w.id] = true
                 wallsOff = off
             }
-            // The Browser and Android screens show only with internet; so here too, unless
+            // The Browser screen shows only with internet; so here too, unless
             // the answers say
             browserAsked = a.browsers !== null || (online && browserList.length > 0)
             if (a.browsers !== null) browsers = a.browsers.filter(id => browserList.some(b => b.id === id))
-            androidAsked = online || a.android !== ""
-            android = a.android
             artcraft = a.artcraft
             lightMode = a.light; pickFrom(a.from); naturalPick = a.naturalscroll; cmdCopy = a.cmdcopy; tbLeftPick = a.tbleft; screenNotch = a.notch
             if (a.ramsaver !== null) ramSaverPick = a.ramsaver
@@ -986,7 +956,6 @@ ShellRoot {
         focusTimer.start()
         langOpen = false
         if (page === 10) browserAsked = true
-        if (page === 11) androidAsked = true
         if (page === 8) findPlace()
         if (page === 5 && stickDisk === "") unplugWatch.running = true
     }
@@ -1005,7 +974,6 @@ ShellRoot {
             else if (root.page === 9) netNext.forceActiveFocus()
             else if (root.page === 7) { wallFlick.contentY = 0; wallAll.forceActiveFocus() }
             else if (root.page === 10) { browserFlick.contentY = 0; browserNext.forceActiveFocus() }
-            else if (root.page === 11) androidNext.forceActiveFocus()
             else if (root.page === 12) appsNext.forceActiveFocus()
             else if (root.page === 8) wLoc.forceActiveFocus()
             else if (root.page === 5) restartBtn.forceActiveFocus()
@@ -1053,12 +1021,12 @@ ShellRoot {
             Repeater {
                 id: stepsRep
                 // Each step: its name, its icon and its pages. Apps: the stick's apps, then
-                // browser and Android (those two only with internet)
+                // the browser (only with internet)
                 readonly property var steps: [
                     { t: i18n.tr("Welcome"), i: "hand-waving", p: [0] }, { t: i18n.tr("Disk"), i: "hard-drives", p: [1, 2] },
                     { t: i18n.tr("Account"), i: "user-circle", p: [3] },
                     { t: i18n.tr("Style"), i: "palette", p: [13] }, { t: i18n.tr("Wallpapers"), i: "images", p: [7] },
-                    { t: i18n.tr("Internet"), i: "wifi-high", p: [9] }, { t: i18n.tr("Apps"), i: "squares-four", p: [12, 10, 11] },
+                    { t: i18n.tr("Internet"), i: "wifi-high", p: [9] }, { t: i18n.tr("Apps"), i: "squares-four", p: [12, 10] },
                     { t: i18n.tr("Privacy"), i: "shield-check", p: [8] }, { t: i18n.tr("Install"), i: "download-simple", p: [4, 6] }
                 ]
                 readonly property int stepOf: {
@@ -2456,78 +2424,6 @@ ShellRoot {
                     }
                 }
 
-                // 11 — Android apps: only with internet, after Browser. "Not now" to start with;
-                // first boot downloads Android only if asked (oni-android-setup.service)
-                Page {
-                    pages: [11]
-                    wide: true
-                    ColumnLayout {
-                        anchors.fill: parent
-                        spacing: 12
-                        Title { icon: "android-logo"; text: i18n.tr("Android apps?") }
-                        Sub { text: i18n.tr("Run Android apps in their own windows, next to your other apps. If you want them, Android downloads after you first start Oni Blue (about 1 GB), and a notice says when it's ready. It uses no memory until you open an Android app. Change your mind any time: type ujust setup-android in a terminal.") }
-                        RowLayout {
-                            id: andRow
-                            Layout.fillWidth: true
-                            Layout.topMargin: 4
-                            spacing: 10
-                            Repeater {
-                                model: root.androidChoices
-                                Rectangle {
-                                    id: ac
-                                    required property var modelData
-                                    readonly property bool on: root.android === modelData.id
-                                    function choose() { root.android = modelData.id }
-                                    Layout.fillWidth: true
-                                    Layout.preferredWidth: 1
-                                    Layout.alignment: Qt.AlignTop
-                                    implicitHeight: acl.implicitHeight + 28
-                                    radius: 14
-                                    color: on ? Qt.rgba(0.31, 0.55, 0.96, 0.12) : (acm.containsMouse ? root.panel2 : root.panel)
-                                    border.color: activeFocus ? root.cream : (on ? root.blue : root.line)
-                                    border.width: activeFocus || on ? 2 : 1
-                                    activeFocusOnTab: true
-                                    Keys.onReturnPressed: choose()
-                                    Keys.onSpacePressed: choose()
-                                    Behavior on color { ColorAnimation { duration: 140 } }
-                                    MouseArea { id: acm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ac.choose() }
-                                    ColumnLayout {
-                                        id: acl
-                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14; leftMargin: 16 }
-                                        spacing: 6
-                                        RowLayout {
-                                            Layout.fillWidth: true
-                                            spacing: 10
-                                            Label { text: ac.modelData.name; Layout.fillWidth: true; wrapMode: Text.WordWrap }
-                                            Rectangle {
-                                                visible: ac.modelData.tag !== ""
-                                                implicitWidth: acTag.implicitWidth + 16; implicitHeight: 22; radius: 11
-                                                color: "transparent"; border.color: root.blue
-                                                Text { id: acTag; anchors.centerIn: parent; text: ac.modelData.tag; color: root.blue; font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold }
-                                            }
-                                            Rectangle {
-                                                width: 22; height: 22; radius: 11
-                                                color: ac.on ? root.blue : "transparent"
-                                                border.color: ac.on ? root.blue : root.line; border.width: 2
-                                                Tick { visible: ac.on; anchors.centerIn: parent }
-                                            }
-                                        }
-                                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: ac.modelData.text; color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1 }
-                                        PrivacyNote { visible: ac.modelData.privacy !== ""; text: ac.modelData.privacy }
-                                        Text { visible: ac.modelData.source !== ""; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: ac.modelData.source; color: root.dim; font.family: root.font; font.pixelSize: 11 }
-                                    }
-                                }
-                            }
-                        }
-                        Text {
-                            Layout.fillWidth: true; wrapMode: Text.WordWrap
-                            text: i18n.tr("Good to know: some apps refuse to run on a PC, such as many banking apps, Netflix in HD and games with strict checks.")
-                            color: root.dim; font.family: root.font; font.pixelSize: 13
-                        }
-                        Item { Layout.fillHeight: true }
-                    }
-                }
-
                 // 12 — Apps: what comes on this stick (copied while the person types, so it's
                 // there with no internet), and the ArtCraft launcher: an extra download, not
                 // picked to start with
@@ -2806,7 +2702,7 @@ ShellRoot {
             }
             Btn {
                 id: backBtn
-                visible: [1, 2, 13, 7, 12, 9, 10, 11, 8].indexOf(root.page) >= 0
+                visible: [1, 2, 13, 7, 12, 9, 10, 8].indexOf(root.page) >= 0
                 text: i18n.tr("Back")
                 icon: "arrow-left"
                 ghost: true
@@ -2815,10 +2711,9 @@ ShellRoot {
                     : root.page === 9 ? (root.wallChoices.length > 0 ? 7 : 13)
                     : root.page === 12 ? 9
                     : root.page === 10 ? 12
-                    : root.page === 11 ? (root.askBrowser ? 10 : 12)
-                    : root.askAndroid ? 11 : root.askBrowser ? 10 : 12
+                    : root.askBrowser ? 10 : 12
             }
-            CopyBar { visible: [3, 13, 7, 12, 9, 10, 11, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
+            CopyBar { visible: [3, 13, 7, 12, 9, 10, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
             Item { Layout.fillWidth: true }
             Text {
                 visible: root.page === 3 && !root.accountOk
@@ -2891,18 +2786,11 @@ ShellRoot {
                 visible: root.page === 12
                 text: i18n.tr("Next")
                 iconAfter: "arrow-right"
-                onPicked: root.page = root.askBrowser ? 10 : root.askAndroid ? 11 : 8
+                onPicked: root.page = root.askBrowser ? 10 : 8
             }
             Btn {
                 id: browserNext
                 visible: root.page === 10
-                text: i18n.tr("Next")
-                iconAfter: "arrow-right"
-                onPicked: root.page = root.askAndroid ? 11 : 8
-            }
-            Btn {
-                id: androidNext
-                visible: root.page === 11
                 text: i18n.tr("Next")
                 iconAfter: "arrow-right"
                 onPicked: root.page = 8

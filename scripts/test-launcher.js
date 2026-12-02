@@ -12,7 +12,7 @@ function load(file, names) {
 }
 
 const C = load("Calc.js", ["evaluate", "tryMath", "convert", "results", "plain", "pretty", "unit"]);
-const M = load("Model.js", ["engine", "customUrlProblem", "searchUrl", "matchTrigger", "tint", "buildRows", "flatten", "move", "needsConfirm", "remember", "isWebApp", "orderChips", "fitChips", "moveChip", "matchPhrase", "androidGroups", "isAndroidId", "chipKeys", "chipInfo"]);
+const M = load("Model.js", ["engine", "customUrlProblem", "searchUrl", "matchTrigger", "tint", "buildRows", "flatten", "move", "needsConfirm", "remember", "isWebApp", "orderChips", "fitChips", "moveChip", "matchPhrase", "chipKeys", "chipInfo"]);
 
 let fails = 0;
 let count = 0;
@@ -146,17 +146,17 @@ eq("remember", M.remember(["b", "a", "c"], "a", 3), ["a", "b", "c"]);
 eq("web app", M.isWebApp({ data: { execString: "helium --profile-directory=Default --app-id=abc" } }), true);
 
 // Chips: order and hidden from settings, "all" always first (ONI-174)
-const keys = ["all", "webapps", "android", "Games", "Office"];
+const keys = ["all", "webapps", "Media", "Games", "Office"];
 eq("chip default order", M.orderChips(keys, [], []), keys);
-eq("chip saved order", M.orderChips(keys, ["Office", "webapps"], []), ["all", "Office", "webapps", "android", "Games"]);
-eq("chip hidden", M.orderChips(keys, [], ["android", "Games"]), ["all", "webapps", "Office"]);
-eq("all can't be hidden or moved", M.orderChips(keys, ["Office", "all"], ["all"]), ["all", "Office", "webapps", "android", "Games"]);
-eq("saved chip that's gone", M.orderChips(["all", "Office"], ["android", "Office"], []), ["all", "Office"]);
+eq("chip saved order", M.orderChips(keys, ["Office", "webapps"], []), ["all", "Office", "webapps", "Media", "Games"]);
+eq("chip hidden", M.orderChips(keys, [], ["Media", "Games"]), ["all", "webapps", "Office"]);
+eq("all can't be hidden or moved", M.orderChips(keys, ["Office", "all"], ["all"]), ["all", "Office", "webapps", "Media", "Games"]);
+eq("saved chip that's gone", M.orderChips(["all", "Office"], ["android", "Office"], []), ["all", "Office"]);   // e.g. the old Android chip
 eq("no all chip", M.orderChips(["webapps"], [], []), ["webapps"]);
 eq("move chip up", M.moveChip(["all", "a", "b", "c"], "c", -1), ["all", "a", "c", "b"]);
 eq("move chip never above all", M.moveChip(["all", "a", "b"], "a", -1), ["all", "a", "b"]);
 eq("move last chip down stays", M.moveChip(["all", "a", "b"], "b", 1), ["all", "a", "b"]);
-eq("chip keys", M.chipKeys().slice(0, 2), ["webapps", "android"]);
+eq("chip keys", M.chipKeys().slice(0, 2), ["webapps", "Development"]);
 eq("chip info", M.chipInfo("Media").icon, "music-notes");
 eq("chip info unknown", M.chipInfo("Nope").fallback, "folder");
 
@@ -176,16 +176,6 @@ eq("phrase second word only", M.matchPhrase("settings", "Launcher settings"), 1)
 eq("phrase too short", M.matchPhrase("la", "Launcher settings"), 0);
 eq("phrase other word", M.matchPhrase("launcher firefox", "Launcher settings"), 0);
 eq("phrase empty", M.matchPhrase("", "Launcher settings"), 0);
-
-// Android apps (ONI-175)
-const app = (id, name) => ({ name: name, data: { id: id } });
-const items = [app("waydroid.com.whatsapp", "WhatsApp"), app("firefox", "Firefox"), app("waydroid.com.android.vending", "Play Store"), app("oni-blue-android", "Android apps"), app("waydroid.com.android.settings", "Settings"), app("waydroid.de.bahn", "DB Navigator"), app("waydroid.com.whatsapp", "WhatsApp")];
-const g = M.androidGroups(items);
-eq("android top order", g.top.map(i => i.data.id), ["oni-blue-android", "waydroid.com.android.settings", "waydroid.com.android.vending"]);
-eq("android apps A-Z, no dupes", g.apps.map(i => i.name), ["DB Navigator", "WhatsApp"]);
-eq("no android", M.androidGroups([app("firefox", "Firefox"), app("oni-blue-android", "Android apps")]), null);
-eq("android id", M.isAndroidId("waydroid.org.fdroid.fdroid"), true);
-eq("waydroid itself isn't an app", M.isAndroidId("Waydroid"), false);
 
 console.log(fails === 0 ? `ok: ${count} checks passed` : `${fails} of ${count} checks failed`);
 process.exit(fails === 0 ? 0 : 1);

@@ -42,7 +42,7 @@ wears the PRIVACY tag.
   result count and an Esc key cap on the right. In a trigger mode the mark becomes a
   chip ("Emoji", "Clipboard", "Run").
 - **Chips** under the pill, each a Phosphor duotone icon in a soft circle and a name.
-  Empty query: All, Web apps, Android, then app categories. With a query: the parts
+  Empty query: All, Web apps, then app categories. With a query: the parts
   that matched, with counts. One row: chips that don't fit go in **More ▾** (ONI-174).
   The wheel, Ctrl+Tab and Ctrl+1–9 step through them. A gear at the right end of the
   pill opens the launcher's settings.
@@ -314,8 +314,5 @@ From the owner's VM test on 2026-11-30.
   "launcher settings", opens the launcher's settings page. It replaces the footer text.
 - **Glass.** The panel follows DMS's Window opacity (87 % for new accounts), like the
   windows, and DMS's blur when Background blur is on. DMS's settings are only read.
-- **Android.** An Android chip appears once an Android app is there. Its section: the
-  **Android apps** app, Android's Settings, Waydroid and the app stores on top, then the
-  Android apps A–Z. In All and in search, Android apps wear a small Android badge.
 - **Every language.** All launcher words are in `oniLauncher/translations/` (22
   languages); words DMS has come from DMS. Arabic, Persian and Hebrew mirror.

@@ -123,7 +123,7 @@ end
 -- Who gets a bar, in this order (Hyprland applies rules in order; a later one wins):
 --   1. All windows → "On for all" (hyprbars-style.txt all=1): a bar on every window.
 --   2. Our defaults, /usr/share/oni-blue/hypr/hyprbars-defaults.txt: DMS's own windows
---      none, Ghostty and our Quickshell windows (Android apps, Wallpapers) a bar.
+--      none, Ghostty and our Quickshell windows (Wallpapers) a bar.
 --   3. DMS Settings → Theme → Title bars off: DMS leaves its own windows (Settings and
 --      the like) to the compositor, so they get ours. Read from DMS, never written.
 --   4. Your choices, ~/.config/hypr/hyprbars-user.txt: per app, then per window title.

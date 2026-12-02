@@ -1825,7 +1825,7 @@ ShellRoot {
         }
     }
 
-    // ---- small parts (the Android app's look) -----------------------------------------
+    // ---- small parts -----------------------------------------------------------
     component LinkText: Text {
         id: lt
         signal clicked()

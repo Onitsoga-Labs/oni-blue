@@ -73,13 +73,13 @@ systemctl --global disable dms.service oni-startup-screen.service
 for u in brew-setup.service oni-flatpak-install.service flatpak-add-fedora-repos.service \
          bootloader-update.service rpm-ostreed-automatic.timer rpm-ostree-countme.timer \
          brew-update.timer brew-upgrade.timer oni-flatpak-update.timer oni-disk-guard.timer \
-         fedora-atomic-desktop-mandb-update.service oni-android-setup.service \
+         fedora-atomic-desktop-mandb-update.service \
          oni-vendor-browsers-setup.service oni-vendor-browsers.timer; do
   systemctl disable "$u" 2>/dev/null || true
   systemctl mask "$u" 2>/dev/null || true
 done
 for u in oni-browser-setup.service oni-thorium-update.timer oni-claude-desktop-update.timer oni-housekeeping.timer \
-         oni-disk-watch.timer grub-boot-success.timer oni-ups-check.service oni-android-apps.path \
+         oni-disk-watch.timer grub-boot-success.timer oni-ups-check.service \
          oni-apps-status.service oni-apps-status.path; do
   systemctl --global disable "$u" 2>/dev/null || true
   systemctl --global mask "$u" 2>/dev/null || true

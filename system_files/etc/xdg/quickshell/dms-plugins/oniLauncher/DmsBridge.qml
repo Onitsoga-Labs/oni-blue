@@ -3,7 +3,6 @@ import Quickshell
 import qs.Common
 import qs.Services
 import qs.Modals.DLauncherV2 as DmsLauncher
-import "Model.js" as M
 
 // Every call our launcher makes into DMS goes through this file (ONI-128).
 // DMS is never changed: we run DMS's own launcher brain (DLauncherV2/Controller.qml)
@@ -69,10 +68,8 @@ Item {
     // DMS fills its category cache on the first read; reading it inside a binding
     // would loop, so keep our own copy and refresh it when the apps change.
     property var _cats: []
-    property bool hasAndroid: false      // a Waydroid app entry exists (ONI-175)
     function refreshCategories() {
         _cats = AppSearchService.getAllCategories();
-        hasAndroid = (AppSearchService.applications || []).some(a => a && !a.noDisplay && M.isAndroidId(a.id));
     }
     Component.onCompleted: refreshCategories()
     Connections {

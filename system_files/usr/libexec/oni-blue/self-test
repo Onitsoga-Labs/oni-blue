@@ -56,7 +56,6 @@ echo "== Apps"
 ti "Homebrew unpacked"                              test -x /home/linuxbrew/.linuxbrew/bin/brew
 t "Welcome guide (its own window, no browser needed)" /usr/libexec/oni-blue/welcome --check
 t "Emoji list and typing tool"                     sh -c 'test -s /usr/share/unicode/emoji/emoji-test.txt && command -v wtype'
-t "Tailscale is an add-on (not installed)"         sh -c '! rpm -q tailscale && ! test -e /etc/containers/systemd/tailscaled.container'
 
 echo "== Desktop ($U)"
 if ! loginctl show-user "$U" >/dev/null 2>&1 || ! pgrep -u "$U" -x Hyprland >/dev/null; then

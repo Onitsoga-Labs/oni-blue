@@ -15,8 +15,4 @@ com\.mitchellh\.ghostty	bar
 # Our own Quickshell windows draw no title bar or close button (owner, 2026-11-30). They
 # share the class org.quickshell, so the title tells them apart. The Title bars tab lists
 # org.quickshell windows one per title for that reason.
-org\.quickshell	bar	Android apps
-# Android apps (Waydroid) draw no title bar: "Waydroid" is Android's whole screen,
-# "waydroid.<package>" each app in its own window (owner, 2026-11-30).
-[Ww]aydroid(\..*)?	bar
 org\.quickshell	bar	Wallpapers

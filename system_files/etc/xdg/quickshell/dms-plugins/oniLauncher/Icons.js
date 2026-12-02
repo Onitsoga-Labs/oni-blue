@@ -5,7 +5,6 @@
 // src/duotone/style.css: the fill (:before, drawn at 20 percent) and the outline
 // (:after). Add one by name with both code points. Glyph.qml draws them.
 const DUO = {
-    "android-logo": ["\ue008", "\ue009"],
     "briefcase": ["\ue0ee", "\ue0ef"],
     "calculator": ["\ue538", "\ue539"],
     "caret-down": ["\ue136", "\ue137"],

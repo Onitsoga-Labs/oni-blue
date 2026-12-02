@@ -21,7 +21,7 @@
 #
 # account.json: {"username","fullname","password","hostname","timezone","keymap",
 #   "weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck",
-#   "browserasked","browsers","androidasked","android","artcraft",
+#   "browserasked","browsers","artcraft",
 #   "light","from","scroll","cmdcopy","tbside","notch","ramsaver","fastfetch",   (those eight: the Your style screen)
 #   "unlock","pin"}   (unlock: password, pin or tpm; pin: 4-12 digits for pin and tpm)
 # Lines on stdout for the wizard:
@@ -109,12 +109,13 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
             | if . == $d or (type == "array" and all(.[]; type == "string")) then .
               else error("\($k) must be a list of ids\(if $d == null then "" else " or \"\($d)\"" end)") end;
         need(type == "object"; "the answers must be one JSON object")
+        # Only the keys below are kept: older answers with others (such as android) still work
         | {disk: text("disk"; ""), encrypt: flag("encrypt"; false),
            username: text("username"; ""), fullname: text("fullname"; ""), password: text("password"; ""),
            hostname: text("hostname"; ""), timezone: text("timezone"; ""), keymap: text("keymap"; "us"),
            weather: text("weather"; "off"), weathercity: text("weathercity"; ""),
            walls: list("walls"; "all"), browsers: list("browsers"; null),
-           android: text("android"; ""), artcraft: flag("artcraft"; false),
+           artcraft: flag("artcraft"; false),
            light: flag("light"; false), from: text("from"; "default"), cmdcopy: flag("cmdcopy"; false), notch: flag("notch"; false),
            lang: text("lang"; ""), unlock: text("unlock"; "password"), pin: text("pin"; ""),
            naturalscroll: ((if has("naturalscroll") then .naturalscroll else null end)
@@ -133,7 +134,6 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
         | need(.hostname == "" or (.hostname | test("^[A-Za-z0-9][A-Za-z0-9-]{0,62}$")); "hostname can'"'"'t be used")
         | need(.keymap | test("^[A-Za-z0-9_-]+$"); "keymap can'"'"'t be used")
         | need(.weather == "off" or .weather == "location" or (.weather == "city" and .weathercity != ""); "weather must be off, location, or city with a weathercity")
-        | need(.android == "" or .android == "nogoogle" or .android == "google"; "android must be \"\", nogoogle or google")
         | need(.from == "windows" or .from == "mac" or .from == "gnome" or .from == "default"; "from must be windows, mac, gnome or default")
         | need(.unlock == "password" or .unlock == "pin" or .unlock == "tpm"; "unlock must be password, pin or tpm")
         | need(.unlock == "password" or .encrypt; "unlock pin or tpm needs encrypt true")
@@ -718,18 +718,6 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
     else
         echo "browsers: not asked (no internet), Helium at first login" >> "$LOG"
     fi
-    # Android apps (the Android screen, only with internet): nogoogle or google, saved for
-    # first boot, which downloads Android once (oni-android-setup.service). Nothing is
-    # picked to start with; "not now" leaves no file.
-    local android=""
-    [ "$(get androidasked)" = 1 ] && android="$(get android)"
-    case "$android" in
-        nogoogle|google)
-            mkdir -p "$d/etc/oni-blue"
-            echo "$android" > "$d/etc/oni-blue/android"
-            echo "android: $android, downloads at first boot" >> "$LOG" ;;
-        *) echo "android: not now" >> "$LOG" ;;
-    esac
     # The ArtCraft launcher (the Apps screen; not picked to start with): a download, never
     # on the stick. Picked, first boot installs it once online (oni-flatpak-install).
     if [ "$(get artcraft)" = 1 ]; then

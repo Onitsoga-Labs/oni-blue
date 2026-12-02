@@ -52,8 +52,6 @@ PluginSettings {
             return I18n.tr("All");
         if (key === "webapps")
             return t("Web apps");
-        if (key === "android")
-            return "Android";
         return I18n.tr(key, M.chipInfo(key).context || undefined);
     }
 
@@ -468,7 +466,7 @@ PluginSettings {
         }
 
         Note {
-            text: root.t("Web apps and Android show only when you have some.")
+            text: root.t("Web apps show only when you have some.")
         }
     }
 

@@ -35,33 +35,6 @@ Rectangle {
             value: root.entry ? root.entry.icon : ""
             fallback: root.entry && root.entry.title ? root.entry.title.charAt(0) : "?"
             size: root.iconSize
-
-            // Android apps wear a small Android badge, so they're told apart from a
-            // Linux app with the same name (ONI-175)
-            Loader {
-                active: !!root.entry && root.entry.android === true
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                anchors.margins: -4
-
-                sourceComponent: Rectangle {
-                    width: 22
-                    height: 22
-                    radius: 11
-                    color: Theme.surfaceContainerHighest
-                    border.width: 1
-                    border.color: Theme.outlineVariant
-                    Accessible.name: "Android"
-
-                    Glyph {
-                        anchors.centerIn: parent
-                        name: "android-logo"
-                        fallback: "android"
-                        size: 14
-                        color: Theme.primary
-                    }
-                }
-            }
         }
 
         StyledText {

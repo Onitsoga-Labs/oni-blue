@@ -75,7 +75,7 @@ nut-client
 nut
 # Color picker plugin
 hyprpicker
-# Dialogs from helpers (oni-android)
+# Dialogs from helpers (web-handler's website picker)
 zenity
 # AppImages (Gear Lever) need the FUSE 2 library
 fuse-libs
@@ -87,9 +87,6 @@ libappindicator-gtk3
 # Quit protection dialog (oni-close-confirm)
 rofi
 jq
-# Android apps (Waydroid). Installed but off: nothing runs until the user picks
-# Android (ujust setup-android; oni-android downloads Android itself then)
-waydroid
 # DX: build and test Oni Blue on Oni Blue (scripts/test-vm.sh, run-vm.sh, vm-exec.sh).
 # podman and sudo come with Silverblue; bootc-image-builder runs as a container.
 # The emulator and firmware for this PC's own architecture are added in build.sh.

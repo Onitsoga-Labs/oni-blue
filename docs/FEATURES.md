@@ -25,9 +25,8 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Fedora /
 | No "recent files" tracking | ✅ | Privacy default |
 | Wi-Fi in the installer | ✅ | Optional Internet screen: shows a cable connection, lists Wi-Fi networks to join (or Skip). The installed system keeps the network you joined, so your browser and apps download at first boot. Hidden and work (802.1X) networks: set them up after installing |
 | Pick your browser in the installer | ✅ | Only when the installer is online: Helium, Firefox, Chrome, Brave, Zen, LibreWolf, Vivaldi, Edge (Intel and AMD only), Thorium, Tor Browser, or "I'll install my own later". Each Flathub card shows how Bazaar rates it (Safe to High Risk, verified or not, and why). Chrome, Edge and Vivaldi come from their makers: their cards say so, name the server they contact, and link the maker's terms. See Browsers below |
-| Android apps in the installer | ✅ | Only when the installer is online, after the browsers: Not now (starts picked), Android without Google (Aurora Store and F-Droid), or Google Play. First boot downloads it. See Android apps below |
 | Your style in the installer | ✅ | Right after the account: light or dark (Dark starts picked, each shown as a tiny desktop), and where you're coming from: Windows, Mac, GNOME or Something else. Keys, touchpad gestures and scrolling then work like that system from the first login (the Presets app's styles); natural scrolling follows the pick and can be flipped, and Mac adds "Use ⌘ in apps, like a Mac" (off to start with). "Buttons on the left" puts the title bars' close and maximize on the left, as on a Mac (on when you pick Mac, off otherwise; flip it either way). "My screen has a notch" (off to start with) keeps the middle of the top bar free for a camera notch. Something else keeps Oni Blue's defaults. Change any of it later in the Presets app (buttons: DMS → Title bars; the bar: DMS → Bar → Widgets). The installer itself always leaves room at the top for a notch |
-| Privacy always marked in setup | ✅ | Every setup choice that touches privacy (computer name, browsers, Android, weather, sharing) carries a blue PRIVACY note saying who gets what, and the Privacy screen lists them all with a Change button |
+| Privacy always marked in setup | ✅ | Every setup choice that touches privacy (computer name, browsers, weather, sharing) carries a blue PRIVACY note saying who gets what, and the Privacy screen lists them all with a Change button |
 | Nothing shared unless you say so | ✅ | Privacy default. The installer has a Privacy screen: the weather (your location, which starts picked; a city; or none) and three switches, all off: Fedora's weekly install count (countme), Homebrew's analytics, and NetworkManager's Wi-Fi sign-in check (asks fedoraproject.org every 5 minutes). `ujust privacy` shows what's on and how to change it |
 
 ### Title bars: Auto, Show or Hide
@@ -38,8 +37,8 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Fedora /
   never a double bar. It decides per window, not per app: Helium's main window draws its
   own bar, but its profile picker doesn't, so the picker gets ours. X11 apps keep a bar.
 - **Oni Blue's own Auto picks** for a few apps (`/usr/share/oni-blue/hypr/hyprbars-defaults.txt`,
-  updates with the OS): a bar for Ghostty and our Android apps and Wallpapers windows
-  (they draw none) and for each Android app, none for DMS's own windows (they draw their own header).
+  updates with the OS): a bar for Ghostty and our Wallpapers window
+  (they draw none), none for DMS's own windows (they draw their own header).
 - **The Title bars tab** (search "Title bars" in the launcher, or the clock's dash) starts
   with **This window**, the one you used last, by its app name and icon. Pick **Auto**,
   **Show** or **Hide**; it works at once on open windows and after a restart, and an
@@ -177,7 +176,7 @@ so changing focus never closes the wrong one. To protect other apps, copy the li
 | USB writer | Impression (Linux ISOs). Ventoy for Windows ISOs: planned | Flathub |
 | Stores | Bazaar, Gear Lever, Flatseal, Warehouse | Flathub |
 | Display settings | DMS built in (monitor layout, scaling, profiles) | No separate app |
-| Network | Tailscale is an add-on, not in the image (below) | `ujust` |
+| Network | Tailscale isn't in the image; one command adds it (below) | `ujust` |
 
 **Flathub** apps are listed in `system_files/usr/share/oni-blue/flatpaks.list`. They come with the
 installer and are copied while you type your account, so they're there at first start,
@@ -199,50 +198,11 @@ app store). No app picker pops up at first login; only the welcome guide opens, 
 | `ujust install-creative` | **Planned.** Creative suite: GIMP, Krita, Inkscape, Blender, Darktable, Kdenlive, Audacity, OBS |
 | `ujust install-ventoy` | **Planned.** Ventoy, the most reliable way to make Windows install USBs |
 | `ujust install-mx-tools` | **Planned.** Choose OpenLogi or Solaar for Logitech MX devices |
-| `ujust setup-android` | Android apps menu (below) |
 | `ujust install-claude-desktop` | Claude Desktop (Chat, Cowork, Claude Code) from Anthropic's signed repository, x86 and ARM. Checks Anthropic's signature and hashes like apt does, installs into your home folder and updates daily with no restart. Anthropic officially supports Debian and Ubuntu; on Oni Blue it's community-supported. `--remove` undoes it |
-| `ujust install-tailscale` | Tailscale plus Trayscale (the Tailscale app, from Flathub, also in Bazaar). Tailscale runs from Tailscale's own official image and updates daily on its own, never with the OS and never needing a restart. Nothing is layered onto the system. `--remove` undoes it. (DMS Tailscale widget: planned) |
+| `ujust install-tailscale` | Tailscale from Tailscale's own signed Fedora repository (the same steps as Tailscale's guide for Fedora Silverblue), plus Trayscale (the Tailscale app, from Flathub, also in Bazaar). It works at once, no restart, and updates with the OS. Doing it by hand works too: add Tailscale's repo file to `/etc/yum.repos.d/`, then `sudo rpm-ostree install --apply-live tailscale` and `sudo systemctl enable --now tailscaled`. The firewall already lets Tailscale through. `--remove` undoes it |
 
 Everything else (Obsidian, Signal...) is one click away in Bazaar instead of baked in.
 Keeps the image lean.
-
-### Android apps
-
-Android apps run in **Waydroid**: a real Android in a sealed-off container, with each
-app in its own window next to your Linux apps. Waydroid is in the image but off; it only
-uses resources while an Android app is open. The installer asks on its
-Android screen (only with internet; "Not now" starts picked), and first boot downloads
-it once. Later, the **Android apps** app (in the launcher, or `ujust setup-android`)
-shows what's set up and fixes what isn't. It shows each part (Android downloaded, its
-service, Android running, each app store, Google registration) with a fix for anything
-missing. It can switch between Aurora Store, Google Play or both, Repair, Reset the Play
-Store, Remove Android, and Copy report for a bug report. Its changes keep running if you
-close the window. From a terminal: `ujust setup-android nogoogle|google|both|repair|remove`
-or `oni-android setup nogoogle|google|both`:
-
-| Choice | What you get |
-|---|---|
-| **None** (default) | Nothing installed |
-| **No Google** (recommended) | **Aurora Store** (Play Store apps, no Google account needed), F-Droid, and double-click any `.apk` to install it |
-| **Both** | Google Play and Aurora Store, plus F-Droid. Only from the Android apps app or a terminal |
-| **Google Play** | The real Play Store. The menu downloads it from Waydroid's own servers, then opens Google's official device-registration page with your device ID already copied |
-
-If Android's screen keeps crashing on a graphics chip it can't draw with (a virtual
-machine without 3D, for example), Android switches to software drawing by itself, once,
-after asking for your password. It works on any computer, a bit slower.
-`oni-android graphics gpu` switches back.
-
-ARM translation (for ARM-only apps on Intel/AMD PCs) is planned. Its usual parts have
-license problems, so it needs research first.
-
-**Why Google Play isn't built in:** Google's apps are closed source and need a license
-from Google to be redistributed. So Oni Blue never ships or hosts them. The menu only
-fetches Waydroid's image on your own computer, at your request, the same way Waydroid's
-own docs and Bazzite do it.
-
-**Good to know:** apps with strict integrity checks (many banking apps, Netflix in HD,
-some games) refuse to run in Waydroid. Waydroid doesn't work on Apple Silicon Macs
-(see the README's Mac note).
 
 ### AI tools menu
 
@@ -281,7 +241,7 @@ Computer Use or dictation yet, and it needs an unlocked keyring to stay signed i
 | DMS settings | Shipped defaults | Copied from the NixOS setup: wallpaper-based colors, animation speed, dock. The dock has a 2 px border in the theme's primary color and no magnification (DMS Settings → Dock changes both). `Super`, `Super+Space` and the launcher button at the left end of the dock open Oni Blue's launcher (see Oni Blue tools; `ujust launcher dms` brings DMS's own back). The owner's look (2026-11-30): the connected screen frame is on (bar 40 px, frosted, primary-container color, slightly bigger icons), windows are see-through at 87% with proportional blur, a 1 px border, no forced split, windows aren't centered when dragged, and a middle click on a dock icon closes the app. DMS's background blur is on (frosted bar and panels) |
 | Oni Color Picker (`Super+Shift+C`) | DMS plugin (system) | Pick any color on screen. A card shows it with its nearest name and copies it (HEX by default; RGB, HSL, OKLCH, HSV, CMYK and Hyprland's own format too). Recent colors, shades, readability on white and black, and a typed-in color box in the bar popout. Settings: DMS → Plugins → Oni Color Picker. Inspired by bernardopg's Color Picker |
 | Oni Emoji (`Super+.`) | DMS plugin (system, launcher) | Search by name or everyday word, recent and most-used first, your skin tone, categories. Enter types it and copies it, or copy only |
-| Launcher (`Super`, `Super+Space`, the dock button) | DMS plugin (system, `oniLauncher`) | Oni Blue's own launcher. One search for apps, files, folders, clipboard, settings, emoji and DMS plugins, with a details pane and every action on the keyboard. Adds an offline calculator and unit conversion (`=`, or just type `12*4` or `5 km in mi`), Run (`>`), Web apps grouped by browser and profile, Android apps (a chip and section when you have some: the Android apps app, Android's Settings, Waydroid and the app stores on top, then your Android apps A–Z; an Android badge tells them apart everywhere), and web search (`!`, off until you turn it on; you pick DuckDuckGo, Startpage, Brave Search, Google or your own address). Category chips with duotone icons: the ones that fit, then **More ▾** with the rest; the mouse wheel, `Ctrl+Tab` and `Ctrl+1–9` step through them; pick which chips show and their order in its settings. The gear at the end of the search box (or typing "launcher settings") opens its settings. As see-through as your windows (DMS's Window opacity), with DMS's blur. In every language DMS offers. Log out, restart and shut down ask once. `ujust launcher dms` goes back to DMS's launcher |
+| Launcher (`Super`, `Super+Space`, the dock button) | DMS plugin (system, `oniLauncher`) | Oni Blue's own launcher. One search for apps, files, folders, clipboard, settings, emoji and DMS plugins, with a details pane and every action on the keyboard. Adds an offline calculator and unit conversion (`=`, or just type `12*4` or `5 km in mi`), Run (`>`), Web apps grouped by browser and profile, and web search (`!`, off until you turn it on; you pick DuckDuckGo, Startpage, Brave Search, Google or your own address). Category chips with duotone icons: the ones that fit, then **More ▾** with the rest; the mouse wheel, `Ctrl+Tab` and `Ctrl+1–9` step through them; pick which chips show and their order in its settings. The gear at the end of the search box (or typing "launcher settings") opens its settings. As see-through as your windows (DMS's Window opacity), with DMS's blur. In every language DMS offers. Log out, restart and shut down ask once. `ujust launcher dms` goes back to DMS's launcher |
 | Web apps | DMS plugin (system, background) | Tells web apps apart in the launcher. Each one says which browser and profile it opens: "Helium · Work" on the second line, and "Gmail · Work" in the name when the same app is in more than one profile. Or hide them and open them from the browser picker. Settings: the mode, when the profile goes in the name, what the second line says, and which profiles show. "Put everything back" undoes it all |
 | Oni UPS | DMS plugin (system, bar widget) | Battery-backup status, hidden until a UPS answers. Calm notes when power goes out and comes back, a popout with charge, time left, load and a 24-hour graph. Grew from acmagn's DMS UPS Monitor |
 | Welcome guide | Its own window (`/usr/libexec/oni-blue/welcome`, WebKitGTK) | **Welcome to Oni Blue** in the launcher: what Hyprland and DMS are, what works differently, the launcher, Presets, title bars, shortcuts, apps and what opens your files. Speaks the desktop's language (DMS's language setting, then the system's; a language button on the first slide switches it, and its list opens by itself the first time; right to left for Arabic, Persian and Hebrew). Opens by itself once, at a new account's first desktop login (after the installer, or for an account added later), when the bar is up. Never again after that, and never for accounts that existed before an update |
@@ -352,7 +312,7 @@ system, not your choices.
 | App settings: Ghostty, DMS, Hyprland, title bars | Copied into your home folder when your account is made | Yours. Updates never touch them |
 | Screen lock | Locks before the computer sleeps (lid closed too), after 10 minutes idle on power and 5 on battery: DMS keys `lockBeforeSuspend`, `acLockTimeout`, `batteryLockTimeout`, copied into your home once | DMS Settings → Power & Sleep. Your choice stays |
 | Terminal logo (fastfetch) | On, unless you turned it off in the installer. The layout is `/etc/xdg/fastfetch/config.jsonc`, updated with the OS | `ujust fastfetch off` saves your choice in `~/.config/oni-blue/fastfetch-off`. Your own `~/.config/fastfetch/config.jsonc` wins over our layout |
-| Title bars | Auto, with Oni Blue's picks for a few apps (a bar on Ghostty, Android apps (our app and each Android app) and Wallpapers; none on DMS's windows), in `/usr/share/oni-blue/hypr/hyprbars-defaults.txt`, updated with the OS | Your Show, Hide, All windows and button choices (Title bars tab, saved in `~/.config/hypr/hyprbars-*.txt`) load after ours and always win |
+| Title bars | Auto, with Oni Blue's picks for a few apps (a bar on Ghostty and Wallpapers; none on DMS's windows), in `/usr/share/oni-blue/hypr/hyprbars-defaults.txt`, updated with the OS | Your Show, Hide, All windows and button choices (Title bars tab, saved in `~/.config/hypr/hyprbars-*.txt`) load after ours and always win |
 | Colors | DMS's own Material palette ("dms"), from the wallpaper | DMS Settings → Theme & Colors → Material palette (2021, 2025 or dms) |
 | Helium | A new profile ("Personal") starts in Compact layout with GTK colors (they follow your wallpaper), and doesn't nag to be the default browser (the browser picker is, on purpose) | Change the layout or theme in Helium; updates leave it alone |
 | Thorium | A new profile draws its own title bar with its own close button ("Use system title bar and borders" off), so Oni Blue's title bar doesn't add a second one | Thorium's Settings → Appearance; updates leave it alone |
@@ -383,9 +343,7 @@ system, not your choices.
 | Default apps (images, video, text, archives, folders) | Under Hyprland, images open in Loupe, video and music in Celluloid, text in Text Editor, archives in File Roller, folders in Files, PDFs in PDF Viewer, Word, spreadsheet and presentation files (docx, xlsx, pptx and the OpenDocument ones) in File Roller until an office app ships, and Ghostty is the terminal (`/usr/share/applications/hyprland-mimeapps.list`, `~/.config/xdg-terminals.list`). Web pages go to the browser. The welcome guide shows what your computer really uses | DMS Settings → Default apps, or right-click → Open with → "Always use": yours wins |
 | Mail and Maps links | None picked: a click on a mail or map link asks which website gets it (Gmail, Outlook / OpenStreetMap), says what goes there, and opens nothing on Cancel. Those sites are listed in DMS Settings → Default apps | DMS Settings → Default apps → Mail and Maps: your pick wins (`~/.config/mimeapps.list`) |
 | Open and save dialogs | Dux Files, DMS's file manager, shows every app's open and save dialog (`/etc/xdg/xdg-desktop-portal/hyprland-portals.conf`). It floats in the middle of the screen (Hyprland rule `oni-file-dialogs`) | `ujust file-dialogs gtk` for GTK's dialog, `ujust file-dialogs dux` back. It writes `~/.config/xdg-desktop-portal/hyprland-portals.conf`, which wins. A DMS window rule of yours wins over the floating |
-| Android apps | What you picked on the installer's Android screen ("Not now" starts picked), downloaded once at first boot | `ujust setup-android` to add, change or remove it. Removing it sticks: first boot's download never runs again |
 | RAM saver | Asked in the installer: picked when the computer has under 5.5 GB or no GPU drawing; on, it writes DMS's blur, frame and window opacity once | `ujust ram-saver on` or `off`, or the same settings in DMS Settings |
-| Android app windows | Each Android app opens in its own window (Waydroid's multi-window mode, set once when Android is set up) | `waydroid prop set persist.waydroid.multi_windows false` for one window with all of Android |
 | Wisp (shortcut feedback) | On, at the top, apps only | DMS Settings → Plugins → Wisp. Turning it off sticks |
 | Gestures plugin | On, with the Mac-like gestures above; three-finger drag off | DMS Settings → Plugins → Gestures. Off means Oni Blue's defaults |
 | Presets (keys, gestures, scrolling like Windows, Mac or GNOME) | Nothing applied: Oni Blue's defaults. A style you pick in the installer is applied once, at the first login, then never again. The app is on for new accounts (`oniPresets`) | The Presets app, any time. A shortcut you set yourself in DMS Settings → Keybinds is never changed by a preset, and **Back to Oni Blue's defaults** removes only what the app set. DMS Settings still changes every key, gesture and scroll direction one by one |
