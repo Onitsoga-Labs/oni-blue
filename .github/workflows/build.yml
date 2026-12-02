@@ -60,8 +60,10 @@ jobs:
           TAGS="$SHA testing testing-$DATE latest"
           if [ "$(cat result/boot-test)" = success ]; then TAGS="$TAGS stable stable-$DATE"
           else echo "::warning::Boot test failed: published :testing only, :stable stays on the last good build"; fi
-          for t in $TAGS; do podman manifest push --all oni "docker://$IMG:$t"; done
-          podman manifest push --all --digestfile digest oni "docker://$IMG:$SHA"
+          # GHCR answers 503 now and then; try each push 3 times
+          push() { for i in 1 2 3; do podman manifest push --all "$@" && return 0; echo "push failed, try $i of 3"; sleep 30; done; return 1; }
+          for t in $TAGS; do push oni "docker://$IMG:$t"; done
+          push --digestfile digest oni "docker://$IMG:$SHA"
           echo "ref=$IMG@$(cat digest)" >> "$GITHUB_OUTPUT"
           cat result/self-test.txt 2>/dev/null | tail -3 || true
       # PCs pull updates with no login (rpm-ostreed runs as root). A private package
