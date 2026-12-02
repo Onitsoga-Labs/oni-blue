@@ -414,6 +414,20 @@ avatar_for() ( # avatar_for ROOT USER ID
     echo "avatar: $id" >> "$LOG"
 )
 
+# The login screen starts with the new account picked: dux-greeter opens on the
+# lastSuccessfulUser in its memory.json. Written once here, with the session keys the
+# tmpfiles seed has (oni-blue-greeter.conf); the greeter rewrites it after each login.
+greeter_user() ( # greeter_user ROOT USER
+    trap - ERR; set +eE
+    local m="$1/var/cache/dms-greeter/.local/state"
+    install -d -m 0750 -o 880 -g 880 "$1/var/cache/dms-greeter" \
+        && install -d -m 0755 -o 880 -g 880 "$1/var/cache/dms-greeter/.local" "$m" || exit 0
+    jq -n --arg u "$2" '{lastSessionId: "/usr/share/wayland-sessions/hyprland-uwsm.desktop",
+        lastSessionDesktopId: "hyprland-uwsm.desktop", lastSuccessfulUser: $u}' > "$m/memory.json" \
+        && chown 880:880 "$m/memory.json" && chmod 0644 "$m/memory.json" \
+        && echo "greeter: starts on $2" >> "$LOG"
+)
+
 cmd_finish() {
     need_root
     logto
@@ -539,6 +553,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
     fi
     unset pin
     avatar_for "$d" "$user" "$(get avatar)"
+    greeter_user "$d" "$user"
     # Weather on the bar, as the person chose in the wizard (seeded once; DMS Settings ->
     # Weather changes it later). location: the city found once (the wizard's, or looked up
     # now), never followed later; city: that place; off: no weather.
@@ -800,7 +815,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
     local fc="$d/etc/selinux/targeted/contexts/files/file_contexts" rd
     rd="$(realpath "$d")"
     if [ -f "$fc" ]; then
-        if setfiles -F -r "$rd" "$fc" "$rd/etc" "$rd/var/home" $([ -d "$rd/var/lib/oni-blue" ] && echo "$rd/var/lib/oni-blue") $([ -d "$rd/var/lib/AccountsService" ] && echo "$rd/var/lib/AccountsService") 2>&1 | tail -5 >> "$LOG"; [ "${PIPESTATUS[0]}" = 0 ]; then
+        if setfiles -F -r "$rd" "$fc" "$rd/etc" "$rd/var/home" $([ -d "$rd/var/lib/oni-blue" ] && echo "$rd/var/lib/oni-blue") $([ -d "$rd/var/lib/AccountsService" ] && echo "$rd/var/lib/AccountsService") $([ -d "$rd/var/cache/dms-greeter" ] && echo "$rd/var/cache/dms-greeter") 2>&1 | tail -5 >> "$LOG"; [ "${PIPESTATUS[0]}" = 0 ]; then
             echo "selinux: labeled /etc and /var/home" >> "$LOG"
         else
             echo "selinux: setfiles failed (see above)" >> "$LOG"

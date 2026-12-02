@@ -110,5 +110,9 @@ jobs:
         run: |
           IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
           echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
-          podman push "localhost/$IMAGE_NAME:${{ matrix.arch }}" "docker://$IMG:${GITHUB_SHA::12}-${{ matrix.arch }}"
+          # GHCR drops long uploads now and then ("use of closed network connection"); finished layers are kept
+          for i in 1 2 3; do
+            podman push "localhost/$IMAGE_NAME:${{ matrix.arch }}" "docker://$IMG:${GITHUB_SHA::12}-${{ matrix.arch }}" && exit 0
+            echo "push failed, try $i of 3"; sleep 30
+          done; exit 1
 

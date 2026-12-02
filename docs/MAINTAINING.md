@@ -1938,6 +1938,10 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes 
   last one used, else the first. `build.sh` names `hyprland-uwsm.desktop` "Oni Blue",
   hides the plain `hyprland.desktop` (`NoDisplay`; uwsm reads only `Hidden`), and
   tmpfiles seeds `/var/cache/dms-greeter/.local/state/memory.json` with Oni Blue once.
+- **First user picked.** `oni-install` writes that `memory.json` in the new system with
+  the installer's account as `lastSuccessfulUser` (uid 880, the pinned `greeter`), so the
+  login screen opens on it. dux-greeter rewrites it after each login
+  (`greeterRememberLastUser`, on by default).
 - **Safe mode.** "Oni Blue (safe mode)" (`oni-blue-safe.desktop`, names in every
   language) runs `/usr/libexec/oni-blue/safe-mode`: DMS and Hyprland with `/etc/skel`'s
   settings in a temporary folder (`XDG_CONFIG_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME`)
