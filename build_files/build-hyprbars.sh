@@ -7,7 +7,9 @@ set -euo pipefail
 # Slow mirrors (COPR's pulp server): wait and retry instead of failing the build
 # (2026-12-02: CI and a local build failed on "All mirrors were tried"). Build only.
 mkdir -p /etc/dnf/libdnf5.conf.d
-printf '[main]\nretries=10\ntimeout=120\nminrate=100\n' > /etc/dnf/libdnf5.conf.d/90-oni-build.conf
+printf '[main]\nretries=10\ntimeout=120\nminrate=100\nkeepcache=1\n' > /etc/dnf/libdnf5.conf.d/90-oni-build.conf
+# A whole install tries 3 times, a minute apart; downloaded packages are kept between tries
+dnf_install() { local i; for i in 1 2 3; do dnf5 -y install "$@" && return 0; echo "dnf install failed (try $i of 3), waiting 60 s"; sleep 60; done; return 1; }
 
 source /ctx/hyprland-pins.sh   # exact Hyprland and hyprland-plugins (pinned, owner 2026-12-02)
 
@@ -16,7 +18,7 @@ dnf5 -y copr enable nett00n/hyprland
 DEVEL=()
 for p in "${HYPR_RPMS[@]}"; do DEVEL+=("${p%%-*}-devel-${p#*-}"); done   # hyprland-devel-0.57.2-4.fc45
 hypr_pins_available "${HYPR_RPMS[@]}" "${DEVEL[@]}"
-dnf5 -y install "${HYPR_RPMS[@]}" "${DEVEL[@]}" git cmake gcc-c++ pkgconf-pkg-config python3 \
+dnf_install "${HYPR_RPMS[@]}" "${DEVEL[@]}" git cmake gcc-c++ pkgconf-pkg-config python3 \
   libdrm-devel libinput-devel systemd-devel pixman-devel wayland-devel libxkbcommon-devel \
   pango-devel cairo-devel
 rpm -q "${HYPR_RPMS[@]}" "${DEVEL[@]}"   # exactly the pins, nothing newer

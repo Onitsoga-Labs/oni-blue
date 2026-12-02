@@ -8,7 +8,9 @@ curl() { command curl --retry 4 --retry-all-errors --retry-delay 5 --connect-tim
 # Slow mirrors (COPR's pulp server): wait and retry instead of failing the build
 # (2026-12-02: CI and a local build failed on "All mirrors were tried"). Build only.
 mkdir -p /etc/dnf/libdnf5.conf.d
-printf '[main]\nretries=10\ntimeout=120\nminrate=100\n' > /etc/dnf/libdnf5.conf.d/90-oni-build.conf
+printf '[main]\nretries=10\ntimeout=120\nminrate=100\nkeepcache=1\n' > /etc/dnf/libdnf5.conf.d/90-oni-build.conf
+# A whole install tries 3 times, a minute apart; downloaded packages are kept between tries
+dnf_install() { local i; for i in 1 2 3; do dnf5 -y install "$@" && return 0; echo "dnf install failed (try $i of 3), waiting 60 s"; sleep 60; done; return 1; }
 
 COPRS=(
   nett00n/hyprland   # Hyprland, uwsm (not in official Fedora repos)
@@ -33,7 +35,7 @@ PKGS+=("${HYPR_RPMS[@]}")
 # The login screen's users get fixed numbers (/etc/sysusers.d), made before their
 # packages would make them with whatever number is free
 systemd-sysusers /etc/sysusers.d/dms-greeter.conf /etc/sysusers.d/greetd.conf
-dnf5 -y install "${PKGS[@]}"
+dnf_install "${PKGS[@]}"
 rpm -q "${HYPR_RPMS[@]}"   # exactly the pins, nothing newer
 
 # --- Login screen: greetd with DMS's greeter; the GNOME desktop goes (owner, 2026-12-01) ---
