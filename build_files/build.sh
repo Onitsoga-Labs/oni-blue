@@ -21,7 +21,48 @@ case "$(uname -m)" in
   x86_64)  PKGS+=(qemu-system-x86-core qemu-device-display-virtio-vga-gl edk2-ovmf) ;;
   aarch64) PKGS+=(qemu-system-aarch64-core qemu-device-display-virtio-gpu-gl edk2-aarch64) ;;
 esac
+# The login screen's users get fixed numbers (/etc/sysusers.d), made before their
+# packages would make them with whatever number is free
+systemd-sysusers /etc/sysusers.d/dms-greeter.conf /etc/sysusers.d/greetd.conf
 dnf5 -y install "${PKGS[@]}"
+
+# --- Login screen: greetd with DMS's greeter; the GNOME desktop goes (owner, 2026-12-01) ---
+# GDM was GNOME Shell, so the login screen kept the whole GNOME desktop in the image. A
+# broken update is undone by booting the previous version; settings that break the desktop,
+# by the login screen's safe mode. docs/MAINTAINING.md -> Login screen.
+# This set takes nothing else with it (dnf5 remove --assumeno, 2026-12-01). GNOME Software
+# goes here, not with the replaced apps below: it holds gnome-app-list.
+dnf5 -y remove gnome-software gdm gnome-shell mutter gnome-session gnome-session-wayland-session gnome-classic-session \
+  gnome-control-center nautilus ptyxis gnome-initial-setup yelp malcontent-control gnome-user-share \
+  gnome-remote-desktop xdg-desktop-portal-gnome gnome-settings-daemon gnome-online-accounts gvfs-goa \
+  localsearch evolution-data-server gnome-browser-connector
+# What only those held. rpm -e stops the build if anything still needs one (dnf would
+# remove that too). Never libtinysparql (it takes DMS and Dux Files) or malcontent-libs (Flatpak).
+mapfile -t ORPH < <(rpm -q --qf '%{NAME}\n' gnome-shell-common mutter-common gnome-control-center-filesystem \
+  gnome-online-accounts-libs msgraph gnome-bluetooth gnome-bluetooth-libs gjs mozjs140 tinysparql gnome-autoar \
+  desktop-backgrounds-gnome gnome-app-list xorg-x11-xinit malcontent | grep -v ' ')
+[ "${#ORPH[@]}" -eq 0 ] || rpm -e "${ORPH[@]}"
+# Ours: config.toml (system_files) names the greeter, so dux-greeter's install script left
+# it alone; greetd's own copy lands as .rpmnew. Enabled by hand, never `dms-greeter enable`
+# (it asks questions and edits more than this).
+rm -f /etc/greetd/config.toml.rpmnew /etc/greetd/config.toml.backup-*
+systemctl enable greetd.service oni-greeter-keyboard.service
+chmod 0755 /usr/libexec/oni-blue/greeter-keyboard /usr/libexec/oni-blue/safe-mode /usr/libexec/oni-blue/safe-mode-note
+# The greeter's Oni Blue look until someone syncs their own (tmpfiles oni-blue-greeter.conf):
+# the colors DMS makes from a new account's wallpaper, made here the same way, as nobody
+mkdir -p /usr/share/oni-blue/greeter /tmp/greeter-colors/cfg
+chown -R nobody /tmp/greeter-colors
+setpriv --reuid=nobody --regid=nobody --clear-groups env HOME=/tmp/greeter-colors \
+  dms matugen generate --state-dir /tmp/greeter-colors --config-dir /tmp/greeter-colors/cfg \
+  --shell-dir /usr/share/quickshell/dms --kind image --mode dark --run-user-templates=false \
+  --value "$(jq -r .wallpaperPathDark /etc/skel/.local/state/dms/session.json)" >/dev/null
+install -m 0644 /tmp/greeter-colors/dms-colors.json /usr/share/oni-blue/greeter/colors.json
+rm -rf /tmp/greeter-colors
+# The login screen lists Oni Blue and its safe mode only: plain Hyprland (no uwsm) is
+# hidden, and the uwsm session is called Oni Blue
+f=/usr/share/wayland-sessions/hyprland.desktop
+grep -q '^NoDisplay=true' "$f" || sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$f"
+sed -i -e 's/^Name=.*/Name=Oni Blue/' -e '/^Name\[/d' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 
 # --- Cursor not packaged in Fedora (fetched from the upstream release) ---
 # (No Nerd Font download: Ghostty has JetBrains Mono and Nerd Font icons built in,
@@ -159,10 +200,6 @@ else
   # shortcut: no user namespaces in this builder, so nft can't check; local builds do
   echo "WARN: firewall rules not checked with nft (no network namespace here)" >&2
 fi
-# Evolution's calendar alarms are GNOME-only; don't autostart them in Hyprland.
-f=/etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop
-sed -i 's/^NotShowIn=GNOME;$/NotShowIn=GNOME;Hyprland;/' "$f"
-grep -q '^NotShowIn=GNOME;Hyprland;$' "$f"
 # Location is the person's choice: GeoClue answers no app unless its agent runs, and the
 # agent starts only for accounts that chose "Use my location" in the installer (it writes
 # ~/.config/autostart/geoclue-demo-agent.desktop; `ujust location on|off` changes it later).
@@ -191,7 +228,7 @@ dnf5 -y remove gnome-system-monitor
 # leaves it out of the published image.)
 # Leaf packages from the Silverblue base that nothing here needs (~230 MB): the AWS
 # SDK (only an optional upload target of the sos report tool), GNOME's help pages and
-# GNOME's own wallpapers (dconf and DMS point at ours everywhere).
+# GNOME's own wallpapers (DMS points at ours everywhere).
 for p in python3-boto3 python3-botocore python3-s3transfer gnome-user-docs gnome-backgrounds; do
   if rpm -q "$p" >/dev/null; then dnf5 -y remove "$p"; fi
 done
@@ -205,8 +242,8 @@ for p in rygel gnome-software firefox firefox-langpacks gnome-tour; do rpm -q "$
 for f in /usr/share/applications/rofi.desktop /usr/share/applications/rofi-theme-selector.desktop; do
   sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$f"
 done
-# Hide in Hyprland only (GNOME fallback keeps them): every GNOME/KDE-only app
-# (DMS's launcher ignores OnlyShowIn), plus duplicates of our own apps.
+# Hide in Hyprland: every GNOME/KDE-only app (DMS's launcher ignores OnlyShowIn),
+# plus duplicates of our own apps.
 HID=/usr/share/oni-blue/hyprland/applications
 mkdir -p "$HID"
 hide() { [ -f "$1" ] || return 0; sed '/^\[Desktop Entry\]$/a NoDisplay=true' "$1" > "$HID/$(basename "$1")"; }
@@ -214,9 +251,7 @@ for f in /usr/share/applications/*.desktop; do
   osi="$(grep -m1 '^OnlyShowIn=' "$f" || true)"
   [ -n "$osi" ] && [[ "$osi" != *Hyprland* ]] && hide "$f"
 done
-for id in org.gnome.Nautilus org.gnome.Ptyxis org.gnome.ColorProfileViewer org.gnome.Settings; do
-  hide "/usr/share/applications/$id.desktop"
-done
+hide /usr/share/applications/org.gnome.ColorProfileViewer.desktop
 
 # --- Services --------------------------------------------------------------
 systemctl enable oni-flatpak-tray.service   # tray icons for Flatpak apps
@@ -226,6 +261,7 @@ systemctl --global enable oni-vendor-browsers-notice.timer  # a notification whe
 systemctl --global enable oni-apps-status.service oni-apps-status.path  # a notice while they download
 chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status /usr/libexec/oni-blue/pdf-viewer
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
+systemctl --global enable oo7-daemon.service  # the password store; takes the login password from pam_oo7 (its drop-in skips the greeter)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
 chmod 0755 /usr/bin/oni-android /usr/libexec/oni-blue/android-app
@@ -291,7 +327,7 @@ chmod 0755 /usr/libexec/oni-blue/boot-backdrop /usr/libexec/oni-blue/splash-fini
 # uwsm sets XDG_MENU_PREFIX=hyprland-; give it the standard Fedora app menu
 ln -sf applications.menu /etc/xdg/menus/hyprland-applications.menu
 
-# GNOME fallback session: show tray icons too (AppIndicator extension on by default)
+# dconf's system database (GTK and other GSettings defaults from /etc/dconf/db)
 dconf update
 
 # --- Wallpapers: images in all/ suit both modes. DMS rotates within the current
@@ -319,7 +355,7 @@ dracut --no-hostonly --kver "$KVER" --reproducible --zstd --add ostree -f "/usr/
 chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
 
 # --- Smoke checks: fail the build if a key piece is missing -------------
-for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq gnome-shell-extension-appindicator \
+for p in hyprland hyprland-guiutils dms quickshell ghostty fish uwsm rofi jq \
          dux-files lm_sensors nethogs 7zip unar qdirstat gnome-disk-utility nut-client nut \
          hyprpicker zenity fuse-libs adw-gtk3-theme fira-code-fonts; do rpm -q "$p"; done
 # One terminal: Ghostty. kitty was dropped (2026-11-29); nothing needs it.
@@ -380,13 +416,62 @@ test -f /etc/skel/.config/hypr/dms/outputs.lua
 dups="$(find /etc/skel -type f -exec sha256sum {} + | sort | uniq -w64 -D)"
 [ -z "$dups" ] || { echo "identical files in /etc/skel (give each its own text):"; echo "$dups"; exit 1; }
 grep -q '^require("dms.outputs")$' /etc/skel/.config/hypr/hyprland.lua
-# Removals must not take the GNOME fallback session with them
-rpm -q gnome-shell gnome-control-center nautilus gdm
-# File previews (Dux Files, Nautilus): photos, video, PDF, Office
+# Login screen (docs/MAINTAINING.md -> Login screen): GNOME's desktop and GDM are gone;
+# greetd runs DMS's greeter on Hyprland; the keyring unlocks at login (pam_oo7)
+( ! rpm -q gdm gnome-shell mutter gnome-session gnome-control-center nautilus ptyxis gnome-online-accounts >/dev/null )
+rpm -q greetd dux-greeter pam_oo7 oo7-daemon oo7-portal xdg-desktop-portal-gtk
+test -L /etc/systemd/user/default.target.wants/oo7-daemon.service
+# What the removals must leave: Flatpak (malcontent-libs), DMS and Dux Files (libtinysparql),
+# file shares, thumbnails, Disks, the welcome guide's web engine
+rpm -q flatpak malcontent-libs libtinysparql dux-files gvfs gvfs-smb gvfs-mtp gnome-disk-utility \
+       webkitgtk6.0 libadwaita accountsservice geoclue2 gsettings-desktop-schemas
+[ "$(readlink /etc/systemd/system/display-manager.service)" = /usr/lib/systemd/system/greetd.service ]
+systemctl -q is-enabled greetd.service
+test -L /etc/systemd/system/greetd.service.wants/oni-greeter-keyboard.service
+# Our config, with the greeter's keyboard file; no backups or .rpmnew next to it
+grep -qx 'command = "/usr/bin/dms-greeter --command hyprland --cache-dir /var/cache/dms-greeter -C /etc/greetd/dms-hypr.lua"' /etc/greetd/config.toml
+grep -qx 'user = "greeter"' /etc/greetd/config.toml
+( ! grep -q initial_session /etc/greetd/config.toml )   # no automatic login in the image
+[ "$(ls /etc/greetd)" = config.toml ]
+# Fixed numbers for the login screen's users (/etc/sysusers.d)
+[ "$(id -u greeter):$(id -g greeter):$(id -u greetd)" = 880:880:881 ]
+# Fedora's greetd PAM file opens the keyring; nothing of ours replaces it
+grep -q 'pam_oo7.so auto_start' /usr/lib/pam.d/greetd && test ! -e /etc/pam.d/greetd
+# The keyboard helper: writes the file once from the installer's layout, puts -C back
+# after a `dms-greeter sync`, keeps the rest of the file, and runs twice without change
+(
+  set -e
+  t=$(mktemp -d); mkdir -p "$t/g" "$t/e"
+  printf '[default_session]\nuser = "greeter"\ncommand = "/usr/bin/dms-greeter --command hyprland --cache-dir /var/cache/dms-greeter"\n\n[initial_session]\nuser = "oni"\ncommand = "x dms-greeter"\n' > "$t/g/config.toml"
+  echo 'KEYMAP=de' > "$t/e/vconsole.conf"
+  ONI_GREETD_DIR="$t/g" ONI_ETC_DIR="$t/e" /usr/libexec/oni-blue/greeter-keyboard >/dev/null
+  grep -q 'kb_layout = "de"' "$t/g/dms-hypr.lua"
+  grep -qx "command = \"/usr/bin/dms-greeter --command hyprland --cache-dir /var/cache/dms-greeter -C $t/g/dms-hypr.lua\"" "$t/g/config.toml"
+  grep -qx 'command = "x dms-greeter"' "$t/g/config.toml"
+  cp "$t/g/config.toml" "$t/before"; echo 'KEYMAP=fr' > "$t/e/vconsole.conf"
+  ONI_GREETD_DIR="$t/g" ONI_ETC_DIR="$t/e" /usr/libexec/oni-blue/greeter-keyboard >/dev/null
+  cmp -s "$t/before" "$t/g/config.toml" && grep -q 'kb_layout = "de"' "$t/g/dms-hypr.lua"   # written once, kept
+  rm -rf "$t"
+)
+# The greeter's default look: links where DMS looks, to a new account's files and colors
+jq -e '.colors.dark.primary | test("^#[0-9a-f]{6}$")' /usr/share/oni-blue/greeter/colors.json >/dev/null
+for l in $(awk '$1 == "L" {print $7}' /usr/lib/tmpfiles.d/oni-blue-greeter.conf); do test -s "$l"; done
+grep -q '^d /var/cache/dms-greeter ' /usr/lib/tmpfiles.d/dms-greeter.conf   # dux-greeter still makes the folder
+# Sessions at the login screen: Oni Blue and its safe mode
+grep -q '^NoDisplay=true' /usr/share/wayland-sessions/hyprland.desktop
+grep -qx 'Name=Oni Blue' /usr/share/wayland-sessions/hyprland-uwsm.desktop
+grep -qx 'Exec=/usr/libexec/oni-blue/safe-mode' /usr/share/wayland-sessions/oni-blue-safe.desktop   # a session file: DesktopNames fails desktop-file-validate
+[ "$(LC_ALL=C ls /usr/share/wayland-sessions)" = "$(printf 'hyprland-uwsm.desktop\nhyprland.desktop\noni-blue-safe.desktop')" ]
+test -x /usr/libexec/oni-blue/safe-mode && sh -n /usr/libexec/oni-blue/safe-mode && sh -n /usr/libexec/oni-blue/safe-mode-note
+grep -q 'HYPRLAND_NO_SD_TARGET=1' /usr/libexec/oni-blue/safe-mode   # no dms.service with the person's settings
+( ! grep -q '\.config/hypr/hyprland' /usr/share/oni-blue/hypr/safe-mode.lua )
+command -v start-hyprland notify-send busctl timedatectl localectl fwupdmgr >/dev/null
+for r in timezone locale firmware reset-desktop; do grep -q "^$r" /usr/share/oni-blue/just/oni-blue.just; done
+# DMS's greeter is never changed either (.claude/rules/dms.md)
+test -z "$(rpm -V dux-greeter greetd | grep -v ' /etc/')"
+# File previews (Dux Files): photos, video, PDF, Office
 rpm -q ffmpegthumbnailer poppler-utils qt6-qtpdf bubblewrap
 for t in glycin-image-rs glycin-heif gst-video-thumbnailer papers gsf-office; do test -f "/usr/share/thumbnailers/$t.thumbnailer"; done
-test -f /usr/share/oni-blue/hyprland/applications/org.gnome.Settings.desktop
-test -f /usr/share/oni-blue/hyprland/applications/org.gnome.Nautilus.desktop
 grep -q '^NoDisplay=true' /usr/share/applications/rofi.desktop
 test -f /etc/xdg/uwsm/env-hyprland
 sh -n /etc/xdg/uwsm/env-hyprland
@@ -479,10 +564,12 @@ test -f /etc/xdg/quickshell/dms-plugins/oniUps/plugin.json
 test -x /usr/libexec/oni-blue/flatpak-install
 test -x /usr/libexec/oni-blue/apps-status && sh -n /usr/libexec/oni-blue/apps-status
 test -f /usr/lib/systemd/user/oni-apps-status.service && test -f /usr/lib/systemd/user/oni-apps-status.path
-# Our user services skip the login screen: GDM's greeter user (group gdm) runs user units too
+# Our user services skip the login screen: its user (greeter) runs user units too. By user,
+# not group: "Sync" in DMS Settings -> Greeter puts people in the greeter group.
 for u in /usr/lib/systemd/user/oni-*; do
-  grep -q '^\[Install\]' "$u" && { grep -q '^ConditionGroup=!gdm$' "$u" || { echo "$u: add ConditionGroup=!gdm"; exit 1; }; }
+  grep -q '^\[Install\]' "$u" && { grep -q '^ConditionUser=!greeter$' "$u" || { echo "$u: add ConditionUser=!greeter"; exit 1; }; }
 done
+( ! grep -rq 'ConditionGroup=!gdm' /usr/lib/systemd/user/ )
 # Homebrew and the default browser
 test -s /usr/share/homebrew.tar.zst
 test -L /etc/systemd/system/multi-user.target.wants/brew-setup.service
@@ -742,7 +829,7 @@ test -f /usr/share/applications/com.onitsoga.OniBlue.PdfViewer.desktop
 # Installs and updates from ArtCraft's OCI source need a session bus of their own
 command -v dbus-run-session >/dev/null && systemctl -q is-enabled dbus-broker.service
 grep -q "dbus-run-session" /usr/lib/systemd/system/oni-flatpak-update.service
-test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # default session (etc/accountsservice/user-templates)
+test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # the Oni Blue session (greeter memory, tmpfiles oni-blue-greeter.conf)
 # First boot and login: no wait for the whole boot, start-up screen, splash backdrop
 grep -q '^Exec=uwsm start -g -1 ' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 test -L /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.service
@@ -765,7 +852,7 @@ grep -q '^ID=oni-blue$' /usr/lib/os-release && grep -q '^ID_LIKE="fedora"$' /usr
 grep -q '^LOGO=oni-blue-logo$' /usr/lib/os-release
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue-logo.svg
 grep -q "^release = \"$FEDORA_VER\"$" /etc/containers/toolbox.conf
-# Wallpapers: the DMS and GNOME defaults exist, and each mode has its folder
+# Wallpapers: the DMS defaults exist, and each mode has its folder
 test -s /usr/share/backgrounds/oni-blue/dark/oni-blue-procession-dark.png
 test -s /usr/share/backgrounds/oni-blue/light/oni-blue-procession-light.png
 for p in $(jq -r '.wallpaperPath, .wallpaperPathDark, .wallpaperPathLight' /etc/skel/.local/state/dms/session.json); do test -s "$p"; done

@@ -94,20 +94,22 @@ echo "== Open the test windows"
 OLD=$(as hyprctl clients -j | jq -r '[.[].address] | join(" ")')
 as hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = "9" }))' >/dev/null
 as setsid ghostty >/dev/null 2>&1 &
-as setsid nautilus --new-window >/dev/null 2>&1 &
+# A GTK 4 window that draws its own title bar (zenity 4 is GTK 4 + libadwaita; Nautilus
+# left with the GNOME desktop on 2026-12-01). By title: the X11 test is zenity too.
+as setsid zenity --info --title="GTK4 test" --text="A GTK 4 window (libadwaita)" >/dev/null 2>&1 &
 as setsid /usr/libexec/oni-blue/wallpapers >/dev/null 2>&1 &
 as setsid /usr/libexec/oni-blue/android-app >/dev/null 2>&1 &
 as setsid env GDK_BACKEND=x11 zenity --info --title="X11 test" --text="An X11 window (GTK on XWayland)" >/dev/null 2>&1 &
 X11APP=""
 for a in xterm xeyes xclock xmessage; do command -v $a >/dev/null && { X11APP=$a; break; }; done
 [ -n "$X11APP" ] && as setsid $X11APP >/dev/null 2>&1 &
-GH=$(wait_for com.mitchellh.ghostty); NA=$(wait_for org.gnome.Nautilus)
+GH=$(wait_for com.mitchellh.ghostty); NA=$(wait_for zenity "GTK4 test")
 WP=$(wait_for org.quickshell Wallpapers)
 # Android apps' title is in the person's language: take the other new org.quickshell window
 AN=$(OLD="$OLD $WP" wait_for org.quickshell)
 ZX=$(as hyprctl clients -j | jq -r '[.[] | select(.title == "X11 test")][0].address // empty')
 XA=""; [ -n "$X11APP" ] && XA=$(as hyprctl clients -j | jq -r --arg c "$X11APP" '[.[] | select((.class | ascii_downcase) == $c)][0].address // empty')
-echo "ghostty=$GH nautilus=$NA wallpapers=$WP android=$AN zenity-x11=$ZX $X11APP=$XA"
+echo "ghostty=$GH gtk4=$NA wallpapers=$WP android=$AN zenity-x11=$ZX $X11APP=$XA"
 [ -n "$GH" ] && float_at $GH 40 80 760 420
 [ -n "$NA" ] && float_at $NA 840 80 760 420
 [ -n "$WP" ] && float_at $WP 40 560 760 420
@@ -120,7 +122,7 @@ shot 1-auto 1
 
 echo "== S1 Auto (new account): who gets a bar"
 ok "Ghostty: bar (our default)"           "has_bar $GH"
-ok "Files (GTK4): none, draws its own"    "! has_bar $NA"
+ok "GTK4 window: none, draws its own"    "! has_bar $NA"
 ok "Wallpapers: bar (our default)"        "has_bar $WP"
 ok "Android apps: bar (our default)"      "has_bar $AN"
 [ -n "$ZX" ] && ok "X11 GTK dialog: none (asks for none)" "! has_bar $ZX"
@@ -139,12 +141,12 @@ shot 3-ghostty-hidden 0.3
 tb set com.mitchellh.ghostty auto
 ok "Undo: Ghostty bar back"               "has_bar $GH"
 
-echo "== S4 Two bars on purpose: Show on Files (GTK4), then back to Auto"
-tb set org.gnome.Nautilus bar
-ok "Files gets our bar"                   "has_bar $NA"
+echo "== S4 Two bars on purpose: Show on a GTK4 window, then back to Auto"
+tb set zenity bar "GTK4 test"
+ok "GTK4 window gets our bar"                   "has_bar $NA"
 shot 4-files-two-bars 0.3
-tb set org.gnome.Nautilus auto
-ok "Auto: Files' own bar only"            "! has_bar $NA"
+tb set zenity auto "GTK4 test"
+ok "Auto: its own bar only"            "! has_bar $NA"
 
 echo "== S5 Shared class: hide Wallpapers only"
 tb set org.quickshell nobar Wallpapers
@@ -168,18 +170,18 @@ tb reset
 ok "reset: back to our defaults"          "has_bar $WP && has_bar $AN && has_bar $GH"
 
 echo "== S7 All windows: Off, On for all, Auto"
-tb set org.gnome.Nautilus nobar
+tb set zenity nobar "GTK4 test"
 tb global off
 ok "Off: Ghostty none"                    "! has_bar $GH"
 ok "Off: Wallpapers none"                 "! has_bar $WP"
 shot 7-all-off 0.3
 tb global all
-ok "On for all: Files, set to Hide, keeps none" "! has_bar $NA"
-tb set org.gnome.Nautilus auto
-ok "On for all: Files bar once Auto"      "has_bar $NA"
+ok "On for all: GTK4 window, set to Hide, keeps none" "! has_bar $NA"
+tb set zenity auto "GTK4 test"
+ok "On for all: GTK4 window bar once Auto"      "has_bar $NA"
 shot 7-all-on 0.3
 tb global auto
-ok "Auto again: Files none, Ghostty bar"  "! has_bar $NA && has_bar $GH"
+ok "Auto again: GTK4 window none, Ghostty bar"  "! has_bar $NA && has_bar $GH"
 
 echo "== S8 Buttons: left side, full screen added, order"
 tb side left; tb buttons close,maximize,fullscreen

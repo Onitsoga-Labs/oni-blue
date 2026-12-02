@@ -1,7 +1,7 @@
 # Looks for a new Thorium every day (it lags on security fixes, so don't wait longer)
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Look for a new Thorium
 
 [Timer]

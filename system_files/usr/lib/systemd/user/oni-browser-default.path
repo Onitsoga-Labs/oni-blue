@@ -4,8 +4,8 @@
 # picked it in DMS Settings → Default apps), the picker puts itself back and shows that
 # browser first. Turned off, another default stays.
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Watch the default browser
 
 [Path]

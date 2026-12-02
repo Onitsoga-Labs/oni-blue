@@ -1,6 +1,6 @@
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Keep the browser picker as the default browser
 
 [Service]

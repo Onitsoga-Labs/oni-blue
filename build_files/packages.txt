@@ -9,6 +9,16 @@ hyprland-guiutils
 dms
 quickshell
 matugen
+# Login screen: greetd (Fedora) with DMS's greeter (dux-greeter, COPR duxlabs/dux-repo).
+# Replaces GDM, so the GNOME desktop could go (docs/MAINTAINING.md -> Login screen).
+greetd
+dux-greeter
+# Passwords keyring (Secret Service) and its unlock at login (pam_oo7 in greetd's PAM
+# file). Only GDM held these before; the GTK portal only gnome-shell.
+oo7-daemon
+oo7-portal
+pam_oo7
+xdg-desktop-portal-gtk
 # Terminal + shell
 ghostty
 fish
@@ -69,10 +79,9 @@ zenity
 fuse-libs
 # GTK3 apps follow the DMS colors
 adw-gtk3-theme
-# Tray icons: libraries native apps use for tray icons, and GNOME fallback support
+# Tray icons: libraries native apps use for tray icons
 libayatana-appindicator-gtk3
 libappindicator-gtk3
-gnome-shell-extension-appindicator
 # Quit protection dialog (oni-close-confirm)
 rofi
 jq

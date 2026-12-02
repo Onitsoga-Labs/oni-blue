@@ -1,0 +1,15 @@
+# The login screen types with this computer's keyboard layout (a password with y, z or
+# @ works on a German keyboard). Writes /etc/greetd/dms-hypr.lua once if it is missing
+# and keeps -C on the greeter's command line. A few milliseconds, then it exits.
+# /usr/libexec/oni-blue/greeter-keyboard says how; docs/MAINTAINING.md -> Login screen.
+[Unit]
+Description=Keyboard layout for the login screen
+Before=greetd.service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/greeter-keyboard
+
+[Install]
+WantedBy=greetd.service

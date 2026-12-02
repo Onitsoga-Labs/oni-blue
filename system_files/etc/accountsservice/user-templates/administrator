@@ -1,9 +1,0 @@
-# Oni Blue: new users start in Hyprland (with DMS). GDM 51 takes the default
-# session from here; GNOME stays available from the gear menu at the login screen.
-# Same as Fedora's template in /usr/share/accountsservice, plus the session.
-[Template]
-#EnvironmentFiles=/etc/os-release;
-
-[User]
-Session=hyprland-uwsm
-Icon=${HOME}/.face

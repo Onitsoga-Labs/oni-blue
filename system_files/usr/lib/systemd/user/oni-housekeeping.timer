@@ -1,6 +1,6 @@
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Tidy up every week
 
 [Timer]

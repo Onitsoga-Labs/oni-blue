@@ -100,16 +100,17 @@ echo "== backend: serial login and automatic login only for test installs"
 # finish's automatic login, run alone on a fake new system
 autologin() { # autologin ROOT: finish's block, with and without answers
     local d="$1" user=oni LOG="$1/install.log"
-    mkdir -p "$d/etc" "$d/var/lib"
+    mkdir -p "$d/etc/greetd"; cp "$repo/system_files/etc/greetd/config.toml" "$d/etc/greetd/"
     eval "$(sed -n '/# Test installs only (the fw_cfg answers, see auto_answers): the account logs in/,/^    fi$/p' "$BACKEND")"
 }
 ( source <(sed -n '/^AUTO_FWCFG=/,/^}/p' "$tmp/oni-install"; grep "^cmd_disks() { echo" "$tmp/oni-install")
   cp "$repo/scripts/autoinstall.example.json" "$tmp/fwcfg"; autologin "$tmp/sys1"
   rm -f "$tmp/fwcfg"; autologin "$tmp/sys2" )
-check "test install: GDM logs oni in by itself" grep -qx "AutomaticLogin=oni" "$tmp/sys1/etc/gdm/custom.conf"
-check "test install: ...into Hyprland, file root-only" \
-    test "$(stat -c %a "$tmp/sys1/var/lib/AccountsService/users/oni" 2>/dev/null)" = 600 -a -n "$(grep -x 'Session=hyprland-uwsm' "$tmp/sys1/var/lib/AccountsService/users/oni")"
-check "normal install: no automatic login" test ! -e "$tmp/sys2/etc/gdm/custom.conf" -a ! -e "$tmp/sys2/var/lib/AccountsService"
+check "test install: greetd logs oni in by itself" \
+    sh -c "grep -qx '\[initial_session\]' '$tmp/sys1/etc/greetd/config.toml' && grep -qx 'user = \"oni\"' '$tmp/sys1/etc/greetd/config.toml'"
+check "test install: ...into Hyprland, login screen kept" \
+    sh -c "grep -q '^command = \"uwsm start -g -1 -e -D Hyprland hyprland.desktop\"' '$tmp/sys1/etc/greetd/config.toml' && grep -q dms-greeter '$tmp/sys1/etc/greetd/config.toml'"
+check "normal install: no automatic login" cmp -s "$tmp/sys2/etc/greetd/config.toml" "$repo/system_files/etc/greetd/config.toml"
 # start's console= arguments sit behind auto_answers (the fw_cfg answers), nowhere else
 check "console= sits behind the fw_cfg answers" grep -q 'if auto="$(auto_answers 2>/dev/null)" && \[ "$(jq -r .serial <<<"$auto")" = true \]' "$BACKEND"
 

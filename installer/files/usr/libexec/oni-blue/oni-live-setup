@@ -4,7 +4,4 @@
 set -eu
 id liveuser >/dev/null 2>&1 || useradd -m -c "Oni Blue" -G wheel liveuser
 passwd -d liveuser >/dev/null
-# Skip DMS's first-run tour and GNOME's first-login setup in the live session
-mkdir -p /var/home/liveuser/.config
-touch /var/home/liveuser/.config/gnome-initial-setup-done
 chown -R liveuser: /var/home/liveuser

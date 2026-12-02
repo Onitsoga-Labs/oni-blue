@@ -585,18 +585,6 @@ def dms_state():
     return st
 
 
-def gnome_set(mode, path):
-    """In the GNOME session (the fallback), its own setting too."""
-    if 'GNOME' not in os.environ.get('XDG_CURRENT_DESKTOP', '').upper():
-        return
-    key = 'picture-uri-dark' if mode == 'dark' else 'picture-uri'
-    try:
-        subprocess.run(['gsettings', 'set', 'org.gnome.desktop.background', key,
-                        'file://' + urllib.parse.quote(path)], timeout=5)
-    except (OSError, subprocess.TimeoutExpired):
-        pass
-
-
 NEXT_PICK = 'next'   # in wallpaper-next.json: let DMS pick its next one at the switch
 
 
@@ -614,11 +602,10 @@ def builtin_default(mode):
 
 def next_wallpaper(dms, mode, fallback):
     """DMS picks the next one itself, from the folder it rotates (its order, or Random).
-    fallback: a picture of that mode, used only if DMS can't (and for GNOME's setting)."""
+    fallback: a picture of that mode, used only if DMS can't."""
     if not dms['running']:
-        gnome_set(mode, fallback)
         save_wish(mode, NEXT_PICK, dms[mode])
-        return 'now' if 'GNOME' in os.environ.get('XDG_CURRENT_DESKTOP', '').upper() else 'later'
+        return 'later'
     if dms['perMonitor']:
         raise Fail(tr("Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there."))
     if dms['perMode'] and mode != dms['mode']:
@@ -652,13 +639,12 @@ def save_wish(mode, path, was=''):
 
 def set_wallpaper(dms, mode, path):
     """Use path in mode. Returns 'now', 'later' (next switch to that mode) or raises."""
-    gnome_set(mode, path)
     if not dms['running']:
-        # DMS isn't running (the GNOME session, or it stopped). DMS's files are DMS's own
-        # and never written here (owner rule): GNOME's setting is set above, and DMS takes
-        # the choice when it next saves its session (oni-wallpaper-next).
+        # DMS isn't running (it stopped). DMS's files are DMS's own and never written
+        # here (owner rule): DMS takes the choice when it next saves its session
+        # (oni-wallpaper-next).
         save_wish(mode, path, dms[mode])
-        return 'now' if 'GNOME' in os.environ.get('XDG_CURRENT_DESKTOP', '').upper() else 'later'
+        return 'later'
     if dms['perMonitor']:
         raise Fail(tr("Each screen has its own wallpaper (DMS Settings → Wallpaper). Pick per screen there."))
     if not dms['perMode'] or mode == dms['mode']:

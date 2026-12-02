@@ -122,7 +122,8 @@ pictures for dark and light mode, in groups you make.
 
 ### 🛟 Can't brick itself
 Updates install in the background and apply on reboot. The last version stays in the
-boot menu, and a bad boot rolls back on its own. GNOME is there as a safety net.
+boot menu, and a bad boot rolls back on its own. Safe mode at the login screen starts a
+clean desktop if your settings ever get in the way.
 
 </td>
 <td width="33%" valign="top">
@@ -230,8 +231,9 @@ What Bluefin-DX adds, we add ourselves as we need it: Podman, toolbox, QEMU with
 virt-manager and Fedora's free media codecs now; Docker and VS Code later. NVIDIA drivers are x86-only
 and come later as an extra.
 
-**The plan: add first, remove later.** GNOME stays as a fallback session. Once
-Hyprland is solid, we trim GNOME pieces a few at a time.
+**The plan: add first, remove later.** GNOME was the fallback session at first. Since
+2026-12-01 the login screen is DMS's own greeter (on greetd), and the GNOME desktop is
+gone from the image. GNOME's apps and libraries that Oni Blue uses stay.
 
 **About ARM laptops (Snapdragon X Elite and friends):** the image will build and be
 tested for ARM from day one. Real hardware support on Snapdragon laptops is still
@@ -316,7 +318,9 @@ nightly build pulls the newest Fedora Silverblue, Homebrew layer and packages.
 4. **Boot-menu rollback.** The previous version is always one reboot away.
 5. **Automatic rollback.** If a new version fails its health checks on 3 boots in a
    row, your PC goes back to the previous one by itself (greenboot).
-6. **GNOME fallback.** If the Hyprland desktop breaks, log into GNOME instead.
+6. **Safe mode.** If your desktop settings break something, pick "Oni Blue (safe mode)"
+   at the login screen: a clean desktop with Oni Blue's settings, yours untouched.
+   `ujust reset-desktop` starts over (it keeps a backup).
 7. **Dated versions.** Every build is also saved by date, so you can go back to any day.
 8. **Failure alerts.** A failed nightly build sends an email, so nothing breaks silently.
 
@@ -576,12 +580,12 @@ read-only copy of the board we work from, with every card and question.
 - [x] Chrome, Edge and Vivaldi from their makers' signed packages, checked and updated every day
 - [x] Boot test before publishing, `:testing` and `:stable` channels
 - [x] Own identity: name, logo, wordmark, splash and wallpapers
+- [x] Trim GNOME: DMS's own login screen, no GNOME desktop, safe mode instead
 - [x] Android apps, set up on request: the installer asks, or the Android apps app (`ujust setup-android`), which also repairs it
 - [ ] Image signing
 - [ ] Offline installer ISO, with install time measured
 - [ ] Unlock the disk with the TPM chip plus a short PIN, offered in the installer
 - [ ] Convert to BlueBuild
-- [ ] Trim GNOME
 - [ ] Second edition: Oni Blue (no developer tools)
 - [ ] Apple M1/M2 Macs via Asahi Linux, both editions (`oni-blue-dx-asahi`, `oni-blue-asahi`)
 
@@ -626,6 +630,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Hyprland](https://hyprland.org/) | The window manager, packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/). Title bars: hyprbars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins), which we build with four small patches |
 | [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
 | [Dux Files](https://github.com/duxlabs-dev/dux-files) | The file manager, and every app's open and save dialog, from the same COPRs |
+| [DMS Greeter](https://github.com/duxlabs-dev/dux-greeter) and [greetd](https://sr.ht/~kennylevinsen/greetd/) | The login screen: DMS's greeter (from the Dux COPR) on greetd, the login manager by Kenny Levinsen (Fedora) |
 | [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) | The GTK 3 theme that makes older apps (virt-manager and others) follow dark and light mode and the DMS colors |
 | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |
 | [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What DMS and our browser picker are built with, and wallpaper colors |

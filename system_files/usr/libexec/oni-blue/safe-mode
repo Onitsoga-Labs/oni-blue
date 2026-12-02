@@ -1,0 +1,22 @@
+#!/bin/sh
+# Oni Blue safe mode: the login screen's "Oni Blue (safe mode)" session. For when your
+# own settings stop Hyprland or DMS from starting (booting the previous system version
+# doesn't help with that: your settings live in your home folder).
+# Hyprland reads only Oni Blue's defaults (/usr/share/oni-blue/hypr/safe-mode.lua), not
+# ~/.config/hypr. The whole session (DMS and the apps you open) gets fresh settings
+# folders in memory, started from a new account's (/etc/skel), and they are gone at
+# logout. Your own files are never read or changed by them; you fix or reset them from
+# here (ujust reset-desktop). docs/MAINTAINING.md -> Login screen -> Safe mode.
+set -u
+d="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/oni-safe-mode.XXXXXX")" || exit 1
+mkdir -p "$d/config/hypr" "$d/state" "$d/cache"
+cp -r /etc/skel/.config/dms /etc/skel/.config/xdg-terminals.list "$d/config/" 2>/dev/null
+cp -r /etc/skel/.config/hypr/dms "$d/config/hypr/" 2>/dev/null
+cp -r /etc/skel/.local/state/dms "$d/state/" 2>/dev/null
+cp -r /etc/skel/.cache/dms "$d/cache/" 2>/dev/null
+export XDG_CONFIG_HOME="$d/config" XDG_STATE_HOME="$d/state" XDG_CACHE_HOME="$d/cache"
+export ONI_SAFE_MODE=1
+# No graphical-session.target: dms.service and our user services (which read your
+# settings) stay off; safe-mode.lua starts DMS itself
+export HYPRLAND_NO_SD_TARGET=1
+exec start-hyprland -- --config /usr/share/oni-blue/hypr/safe-mode.lua

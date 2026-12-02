@@ -53,9 +53,10 @@ YAML
 done
 
 # --- Live session: auto-login to Hyprland, installer on screen ----------------------
-# No GDM: tty1 logs liveuser in and starts Hyprland (getty@tty1 drop-in, profile.d)
+# No login screen: tty1 logs liveuser in and starts Hyprland (getty@tty1 drop-in,
+# profile.d). greetd would take tty1 (it conflicts with getty@tty1), so it stays off.
 # (Fedora runs kmscon on tty1, which keeps getty off it; other consoles stay kmscon)
-systemctl disable gdm.service
+systemctl disable greetd.service oni-greeter-keyboard.service
 systemctl mask kmsconvt@tty1.service
 systemctl enable getty@tty1.service
 # liveuser is made at boot (oni-live-setup.service); passwordless admin, live only
@@ -233,7 +234,8 @@ echo "ghcr.io/onitsoga-labs/oni-blue-dx:stable" > /usr/share/oni-blue/installer/
 
 # Checks
 test -x /usr/libexec/oni-blue/oni-install
-if systemctl -q is-enabled gdm.service; then echo 'gdm is still on'; exit 1; fi   # tty1 logs in, not GDM
+if systemctl -q is-enabled greetd.service; then echo 'greetd is still on'; exit 1; fi   # tty1 logs in, not greetd
+test ! -e /etc/systemd/system/display-manager.service
 systemctl -q is-enabled getty@tty1.service
 test ! -e /etc/systemd/user/graphical-session.target.wants/dms.service      # no DMS behind the installer
 test ! -e /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.service

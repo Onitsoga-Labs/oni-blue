@@ -1,6 +1,6 @@
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Link new pictures in Wallpapers/Any into Dark and Light
 # Copying many pictures at once starts this many times in a row
 StartLimitIntervalSec=0

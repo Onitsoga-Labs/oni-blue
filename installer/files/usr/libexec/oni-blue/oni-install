@@ -677,19 +677,15 @@ cmd_finish() {
         n_wifi=$((n_wifi + 1))
     done
     echo "wifi: $n_wifi network(s) kept" >> "$LOG"
-    # The live system's own first-boot setup must not run on the installed one
-    rm -f "$d/var/lib/gdm/run-initial-setup" 2>/dev/null || true
     # Test installs only (the fw_cfg answers, see auto_answers): the account logs in to
     # Hyprland by itself at boot, as on scripts/make-disk.sh disks (scripts/vm-test-layer).
-    # A normal install never gets this.
-    local answers autolabel=()
+    # greetd's initial_session runs once per boot, with no password, so the keyring
+    # asks for it on first use. A normal install never gets this.
+    local answers
     if answers="$(auto_answers 2>/dev/null)" && [ "$(jq -r .autologin <<<"$answers")" = true ] \
         && [ "$(jq -r .username <<<"$answers")" = "$user" ]; then
-        mkdir -p "$d/etc/gdm"
-        printf '[daemon]\nAutomaticLoginEnable=True\nAutomaticLogin=%s\n' "$user" > "$d/etc/gdm/custom.conf"
-        install -d -m 700 "$d/var/lib/AccountsService/users"
-        ( umask 077; printf '[User]\nSession=hyprland-uwsm\nSystemAccount=false\n' > "$d/var/lib/AccountsService/users/$user" )
-        autolabel=("$(realpath "$d")/var/lib/AccountsService")
+        printf '\n[initial_session]\nuser = "%s"\ncommand = "uwsm start -g -1 -e -D Hyprland hyprland.desktop"\n' \
+            "$user" >> "$d/etc/greetd/config.toml"
         echo "test install: $user logs in by itself" >> "$LOG"
     fi
 
@@ -699,7 +695,7 @@ cmd_finish() {
     local fc="$d/etc/selinux/targeted/contexts/files/file_contexts" rd
     rd="$(realpath "$d")"
     if [ -f "$fc" ]; then
-        if setfiles -F -r "$rd" "$fc" "$rd/etc" "$rd/var/home" "${autolabel[@]}" 2>&1 | tail -5 >> "$LOG"; [ "${PIPESTATUS[0]}" = 0 ]; then
+        if setfiles -F -r "$rd" "$fc" "$rd/etc" "$rd/var/home" 2>&1 | tail -5 >> "$LOG"; [ "${PIPESTATUS[0]}" = 0 ]; then
             echo "selinux: labeled /etc and /var/home" >> "$LOG"
         else
             echo "selinux: setfiles failed (see above)" >> "$LOG"

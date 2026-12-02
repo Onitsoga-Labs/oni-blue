@@ -1,7 +1,7 @@
 # Looks every few hours whether the makers' browsers still get their updates
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Look whether the makers' browsers still update
 
 [Timer]

@@ -3,8 +3,8 @@
 # choice in ~/.local/state/oni-blue/wallpaper-next.json. When DMS saves its session
 # (a switch to light mode, say), this uses it. Nothing runs unless that file is there.
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Use a wallpaper picked for the other mode once DMS switches to it
 
 [Path]

@@ -4,7 +4,8 @@
 # as a check that hangs later. Exits 0 when ready, 1 with the step that failed.
 #   scripts/vm-ready.sh            after scripts/test-vm.sh --boot (or a test install)
 # Steps: serial console up, serial login works, oni's desktop (DMS) running, oni's
-# desktop in front (GDM 51 puts its login screen over the automatic login), a
+# desktop in front (GDM 51 put its login screen over the automatic login; greetd
+# shouldn't, the step stays until a VM run proves it), a
 # screenshot works (grim needs a desktop that draws).
 set -uo pipefail
 cd "$(dirname "$0")/.."

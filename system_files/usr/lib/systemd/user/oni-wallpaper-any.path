@@ -3,8 +3,8 @@
 # link in Dark and in Light. The installer makes the first links. This adds them for a
 # picture you put in Any later. A link you delete stays deleted.
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Show new pictures in Wallpapers/Any in dark and light mode
 
 [Path]

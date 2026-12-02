@@ -3,8 +3,8 @@
 # guide never opens by itself again. Accounts made before an update have no marker and
 # never get it. Hyprland session only; never on the live USB (the installer runs there).
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Open the welcome guide (first login)
 After=graphical-session.target dms.service
 ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland

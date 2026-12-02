@@ -1,0 +1,10 @@
+#!/bin/sh
+# Safe mode's note (safe-mode.lua starts it): once DMS shows notifications, say where
+# the person is, how to reset and how to go back. Then it exits.
+tr() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s' "$1"; }
+for _ in $(seq 1 60); do
+    busctl --user status org.freedesktop.Notifications >/dev/null 2>&1 && break
+    sleep 1
+done
+exec notify-send -u critical -a "Oni Blue" -i oni-blue-logo "$(tr 'Safe mode')" \
+    "$(tr "Oni Blue's own settings are in use, and nothing you change here is kept. To start over with fresh settings, run ujust reset-desktop in a terminal (Ctrl+Alt+T). Log out and pick Oni Blue to go back.")"

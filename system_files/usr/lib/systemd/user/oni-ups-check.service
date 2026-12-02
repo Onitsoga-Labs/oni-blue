@@ -1,7 +1,7 @@
 # Offers to set up a UPS (battery backup) when one is plugged in. Asks once.
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Offer to set up a UPS
 PartOf=graphical-session.target
 After=graphical-session.target dms.service

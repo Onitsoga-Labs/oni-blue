@@ -65,8 +65,7 @@ png oni-blue-mark-on-light.svg 48 /usr/share/pixmaps/fedora-logo-small.png
 png oni-blue-app-icon.svg      128 /usr/share/pixmaps/bootloader/bootlogo_128.png
 png oni-blue-app-icon.svg      256 /usr/share/pixmaps/bootloader/bootlogo_256.png
 png oni-blue-app-icon.svg     32 /etc/favicon.png
-# Login screen (GDM, dark ground) and boot splash watermark (night ground)
-png oni-blue-mark-white.svg    64  /usr/share/pixmaps/fedora-gdm-logo.png
+# Boot splash watermark (night ground)
 png oni-blue-mark-white.svg    96  /usr/share/plymouth/themes/spinner/watermark.png
 
 # The logo files themselves, for anything else that wants them

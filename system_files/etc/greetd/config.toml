@@ -1,0 +1,11 @@
+# Oni Blue: the login screen. greetd starts DMS's greeter (dux-greeter) on Hyprland.
+# -C: the greeter's Hyprland file, with the keyboard layout picked in the installer
+# (oni-greeter-keyboard writes it at boot if it is missing, and puts -C back if
+# `dms-greeter sync` (DMS Settings -> Greeter) wrote its own command line without it).
+# docs/MAINTAINING.md -> Login screen.
+[terminal]
+vt = 1
+
+[default_session]
+user = "greeter"
+command = "/usr/bin/dms-greeter --command hyprland --cache-dir /var/cache/dms-greeter -C /etc/greetd/dms-hypr.lua"

@@ -9,8 +9,9 @@ for _ in $(seq 1 90); do   # the desktop must be up (DMS running for oni)
     systemctl --user -M oni@ -q is-active dms.service 2>/dev/null && break
     sleep 2
 done
-# GDM 51 starts its login screen after the automatic login and it takes the screen; bring
-# oni's desktop back to the front, or Hyprland draws nothing and grim waits forever.
+# GDM 51 started its login screen after the automatic login and took the screen. greetd
+# shouldn't; until a VM run proves it, bring oni's desktop to the front, or Hyprland
+# draws nothing and grim waits forever.
 loginctl activate "$(loginctl show-user oni -p Display --value)" 2>/dev/null; sleep 2
 for name in $(cat $O/vm-checks-list); do
     f=$O/check-$name.sh

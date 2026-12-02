@@ -33,7 +33,7 @@ DMS tints it with one color, so the centre takes the accent too.
 (`oni-blue-comets-solid-*.svg`, same generator). The knockout's thin outlines blurred together at
 that size; the filled comets stay crisp.
 
-## GNOME fallback session and system apps
+## System apps
 
 | Place | What it shows now | Source | Our version | Status |
 |---|---|---|---|---|
@@ -41,7 +41,6 @@ that size; the filled comets stay crisp.
 | App menus, `start-here` icon (hicolor) | Oni Blue app icon | `icons/hicolor/*/places/start-here.*` | Full-color app icon | 🟡 |
 | `fedora-logo-icon` (anything that asks by name) | Oni Blue app icon | `icons/hicolor/*/apps/fedora-logo-icon.*` | Full-color app icon | 🟡 |
 | Symbolic logo (theme-recolored) | Oni Blue small mark | `icons/hicolor/symbolic/apps/oni-blue-symbolic.svg` | Small mark, one color | 🟡 |
-| GNOME background | Procession pair | dconf `20-oni-blue-background` | Done | 🟡 |
 | Old Bluecurve theme menu icons (`start-here`, `kmenu`, `gnome-main-menu`, `icon-panel-menu`) | Oni Blue app icon | `icons/Bluecurve/*/apps/` from `fedora-logos` | Full-color app icon | 🟡 |
 | KDE Oxygen `start-here-kde-fedora` | Fedora logo | `oxygen/*/places/` | ➖ KDE only, not shipped as a desktop | ➖ |
 | Installer icon `org.fedoraproject.AnacondaInstaller` | Fedora installer | hicolor and oxygen | Only the Anaconda ISO (`make-iso.sh --anaconda`) shows it. Our own wizard uses the mark | 🟡 |
@@ -52,7 +51,7 @@ that size; the filled comets stay crisp.
 
 | Place | What it shows now | Source | Our version | Status |
 |---|---|---|---|---|
-| Login screen (GDM) logo | White knockout | `pixmaps/fedora-gdm-logo.png` | White knockout, 64 px | 🟡 |
+| Login screen (DMS greeter, greetd) | Oni Blue wallpaper and colors, no logo | DMS's greeter with our seeded look (`/usr/lib/tmpfiles.d/oni-blue-greeter.conf`) | Done; each person can change it in DMS Settings → Greeter | 🟡 |
 | Boot splash (Plymouth) | Oni Blue theme on the night background | `oni-blue` script theme in the initramfs; `rhgb quiet` from `/usr/lib/bootc/kargs.d/10-oni-blue-splash.toml` | Built and previewed in a browser, not yet booted | 🟡 |
 | Boot animation | Centre opens, dots fly out, ring draws, dots light in turn, comets spin up to cruise | `oni-blue.script`, pieces from `build_files/render-plymouth.py` | **Boot** motion from BRAND.md | 🟡 |
 | Shutdown / restart animation | Comets land "now" on top, then the mark folds back in | `oni-blue.script` | **Shutdown** motion. Disk passwords use **Needs attention** (brake, dots lit) with a drawn password box: a dot per character and a blinking caret | 🟡 |

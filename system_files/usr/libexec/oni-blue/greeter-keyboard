@@ -1,0 +1,58 @@
+#!/bin/sh
+# Oni Blue: the login screen types with the computer's keyboard layout, so a password
+# works there as it does on the desktop (oni-greeter-keyboard.service, at boot, before
+# greetd). DMS's greeter has no layout setting of its own; it reads its Hyprland file
+# through -C in /etc/greetd/config.toml.
+#  1. /etc/greetd/dms-hypr.lua, written once if it is missing: the layout from
+#     localectl's X11 setting, else the installer's /etc/vconsole.conf, else US.
+#     Never rewritten: edit it as root to change the login screen's layout.
+#  2. -C back on the greeter's command line when `dms-greeter sync` (DMS Settings ->
+#     Greeter) wrote its own line without it. Only that flag; the rest stays as DMS wrote it.
+# docs/MAINTAINING.md -> Login screen. ONI_GREETD_DIR: a test folder instead of /etc/greetd.
+set -eu
+dir="${ONI_GREETD_DIR:-/etc/greetd}"
+etc="${ONI_ETC_DIR:-/etc}"
+cfg="$dir/config.toml" lua="$dir/dms-hypr.lua"
+
+if [ ! -e "$lua" ]; then
+    layout="" variant=""
+    x11="$etc/X11/xorg.conf.d/00-keyboard.conf"
+    if [ -f "$x11" ]; then
+        layout="$(sed -n 's/^[[:space:]]*Option[[:space:]]*"XkbLayout"[[:space:]]*"\([^"]*\)".*/\1/p' "$x11" | head -n1)"
+        variant="$(sed -n 's/^[[:space:]]*Option[[:space:]]*"XkbVariant"[[:space:]]*"\([^"]*\)".*/\1/p' "$x11" | head -n1)"
+    fi
+    if [ -z "$layout" ] && [ -f "$etc/vconsole.conf" ]; then
+        # The installer writes an XKB layout code here (us, de, gb, latam...). A console
+        # map's variant (de-latin1) isn't an XKB one, so only the layout is used, as DMS does.
+        layout="$(sed -n 's/^KEYMAP="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$etc/vconsole.conf" | head -n1)"
+        layout="${layout%%-*}"
+    fi
+    # Only plain codes reach Hyprland: a bad one would leave the password box on US anyway
+    printf '%s' "$layout" | grep -Eqx '[a-z]{2,8}(,[a-z]{2,8})*' || layout=us
+    printf '%s' "$variant" | grep -Eqx '[a-z0-9_]*(,[a-z0-9_]*)*' || variant=""
+    mkdir -p "$dir"
+    cat > "$lua.new" <<EOF
+-- Oni Blue: the login screen's Hyprland (DMS's greeter reads it through -C in
+-- config.toml). Written once by oni-greeter-keyboard; edit it as root, it is kept.
+hl.env("DMS_RUN_GREETER", "1")
+hl.config({ input = { kb_layout = "$layout", kb_variant = "$variant" } })
+-- The look, in its own call: a problem here can't cost the keyboard line above
+pcall(hl.config, { misc = { disable_hyprland_logo = true, disable_splash_rendering = true, background_color = "rgb(10,16,32)" } })
+EOF
+    chmod 0644 "$lua.new"
+    mv "$lua.new" "$lua"
+    command -v restorecon >/dev/null 2>&1 && restorecon "$lua" 2>/dev/null || true
+    echo "login screen keyboard: $layout${variant:+ ($variant)}"
+fi
+
+# The [default_session] command line runs dms-greeter but has no -C: add ours at its end
+[ -f "$cfg" ] || exit 0
+missing="$(awk '
+    /^[[:space:]]*\[/ { sect = $0; gsub(/[[:space:]\[\]]/, "", sect); next }
+    sect == "default_session" && /^[[:space:]]*command[[:space:]]*=/ && /dms-greeter/ && !/ -C | --config[ =]/ { print "yes" }
+' "$cfg")"
+if [ "$missing" = yes ]; then
+    # sed -i keeps the file's owner, mode and SELinux label
+    sed -i '/^[[:space:]]*\[default_session\]/,/^[[:space:]]*\[/ s|^\([[:space:]]*command[[:space:]]*=[[:space:]]*".*dms-greeter[^"]*\)"[[:space:]]*$|\1 -C '"$lua"'"|' "$cfg"
+    echo "login screen keyboard: -C $lua added back to $cfg"
+fi

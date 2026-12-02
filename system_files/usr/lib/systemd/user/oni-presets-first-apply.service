@@ -6,8 +6,8 @@
 # this never runs again. No marker (accounts made before, or "something else" picked):
 # nothing happens. Hyprland session only; never on the live USB.
 [Unit]
-# Not for the login screen: its greeter user (group gdm) runs user services too
-ConditionGroup=!gdm
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Apply the style picked in the installer (first login)
 After=graphical-session.target dms.service
 ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland

@@ -420,6 +420,66 @@ setup-android choice="":
       *) echo "Use: ujust setup-android [nogoogle|google|both|repair|remove]"; exit 1 ;;
     esac
 
+# Time zone: shows it, or sets it (ujust timezone Europe/Berlin). "list" shows every
+# zone. The clock itself stays in sync over the network (timedatectl set-ntp).
+# Time zone: show, list or set one
+timezone zone="":
+    #!/bin/bash
+    set -eu
+    case "{{zone}}" in
+      "") timedatectl status | grep -E 'Local time|Time zone|synchronized'
+          echo; echo "Change it: ujust timezone Area/City (ujust timezone list shows them all)" ;;
+      list) timedatectl list-timezones ;;
+      *) timedatectl set-timezone "{{zone}}" && echo "Time zone: {{zone}}" ;;
+    esac
+
+# System language and formats (dates, numbers): shows them, or sets one
+# (ujust locale de_DE.UTF-8; "list" shows every one). Applies at the next login.
+# DMS Settings -> Language changes DMS alone.
+# System language: show, list or set one
+locale lang="":
+    #!/bin/bash
+    set -eu
+    case "{{lang}}" in
+      "") localectl status
+          echo; echo "Change it: ujust locale de_DE.UTF-8 (ujust locale list shows them all)" ;;
+      list) localectl list-locales ;;
+      *) localectl set-locale "LANG={{lang}}" && echo "System language: {{lang}}. It applies at your next login." ;;
+    esac
+
+# Firmware (the PC's own software, from LVFS through fwupd): looks for updates and
+# installs them, then shows the PC's firmware security (HSI). Asks before installing.
+# Firmware: check for and install updates, show security
+firmware:
+    #!/bin/bash
+    set -u
+    fwupdmgr refresh >/dev/null 2>&1 || true
+    fwupdmgr get-updates || echo "No firmware updates found."
+    if fwupdmgr get-updates >/dev/null 2>&1; then
+        read -rp "Install them now? Some need a restart. [y/N] " a
+        [[ "$a" =~ ^[Yy] ]] && fwupdmgr update
+    fi
+    echo; fwupdmgr security 2>/dev/null | head -40 || true
+
+# Start the desktop over with a new account's Hyprland and DMS settings, when yours
+# stopped working. Yours move to ~/oni-blue-desktop-backup-<date> first, so nothing is
+# lost. Files, apps and passwords stay. Best run from the login screen's safe mode.
+# Desktop settings back to a new account's (yours are backed up first)
+reset-desktop:
+    #!/bin/bash
+    set -eu
+    b="$HOME/oni-blue-desktop-backup-$(date +%Y%m%d-%H%M%S)"
+    echo "This moves your Hyprland and DMS settings to $b"
+    echo "and puts a new account's settings in their place. Files, apps and passwords stay."
+    read -rp "Go ahead? [y/N] " a
+    [[ "$a" =~ ^[Yy] ]] || { echo "Nothing changed."; exit 0; }
+    for p in .config/hypr .config/dms .local/state/dms .cache/dms; do
+        if [ -e "$HOME/$p" ]; then mkdir -p "$b/${p%/*}"; mv "$HOME/$p" "$b/$p"; fi
+        if [ -e "/etc/skel/$p" ]; then mkdir -p "$HOME/${p%/*}"; cp -r "/etc/skel/$p" "$HOME/$p"; fi
+    done
+    echo "Done. Your old settings are in $b."
+    echo "Log out, then pick Oni Blue at the login screen to use the new ones."
+
 # Free up disk space: old trash, unused app runtimes and container images, old system versions
 clean-system:
     #!/bin/bash

@@ -49,8 +49,8 @@ an hour. Now:
 - **No ISO for desktop work.** `scripts/test-vm.sh` (build without the ~3 min repack,
   which only published images need; `ONI_RECHUNK=1` keeps it, then `make-disk.sh`, boot) gives a
   test disk whose layer (`scripts/vm-test-layer/`) has the oni / oni login, a serial
-  login (`scripts/vm-exec.sh`) and an automatic login to Hyprland (GDM `custom.conf` and
-  the AccountsService session file, both test-only). Build the ISO only when
+  login (`scripts/vm-exec.sh`) and an automatic login to Hyprland (greetd's
+  `[initial_session]`, test-only). Build the ISO only when
   `installer/` changes or before a USB write.
 - **Small fixes in seconds.** `scripts/vm-push.sh` copies files under `system_files/`
   into the running test VM through the shared folder: `/usr` through a temporary
@@ -65,9 +65,10 @@ an hour. Now:
   isn't ready fails in a minute instead of hanging a check. While checks run it prints
   each result as it lands and, every minute, which check is still running. Each check
   stops after 10 minutes and each screenshot after 30 s (`timeout 30 grim`).
-- **Why "in front":** GDM 51 opens its login screen on another console after the
-  automatic login and switches to it. oni's desktop keeps running but draws nothing,
-  so `grim` waits forever. `loginctl activate` brings it back (2026-12-01).
+- **Why "in front":** GDM 51 opened its login screen on another console after the
+  automatic login and switched to it. oni's desktop kept running but drew nothing,
+  so `grim` waited forever. `loginctl activate` brings it back (2026-12-01). greetd
+  (since 2026-12-01) shouldn't do this; the step stays until a VM run proves it.
 - `scripts/vm-exec.sh` types only after it sees each prompt (login:, the password
   prompt in any language, such as Passwort: on a German install, the shell) and returns when the command ends, so a slow getty can't turn the password
   into the user name. A check writes `check-<name>.txt` with lines starting `PASS` or `FAIL`.
@@ -188,7 +189,7 @@ default keep their saved value (we don't rewrite them).
   (with `.dms-copy`) and the `dank-colors.css` imports. Without it, DMS's `gtk.sh patch`
   exits 2 and never touches `gtk-theme` (ONI-167: a new account stayed dark in light mode).
 - DMS has no setting or IPC for that button. `oni-gtk-first-apply.service` (user,
-  global, Hyprland only, `ConditionGroup=!gdm`, never on the live USB) runs
+  global, Hyprland only, `ConditionUser=!greeter`, never on the live USB) runs
   `/usr/libexec/oni-blue/gtk-first-apply` at a new account's first login, while the
   `/etc/skel` marker `~/.local/state/oni-blue/gtk-apply-pending` is there. It removes
   the marker first, waits up to 3 minutes for DMS's first `dank-colors.css` (GTK 3 and
@@ -517,7 +518,7 @@ keys=mac gestures=mac scroll=mac cmdcopy=off
 - `cmdcopy`: `on` or `off` (only used with `keys=mac`).
 - Unknown words are ignored. The file is read once (4 KB at most) and deleted before
   anything is applied, so it never runs twice. All `default` → nothing applied.
-- The unit runs only under Hyprland, never for gdm, never on the live USB
+- The unit runs only under Hyprland, never for the login screen's user, never on the live USB
   (`ConditionPathExists=!/usr/libexec/oni-blue/oni-install`), and only while the marker
   exists. It waits for DMS (`dms ipc call settings get`, up to 90 s) and for the
   Gestures plugin, then runs `presets apply`. Nothing is ever applied at a later login.
@@ -1573,8 +1574,8 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   - Test-only extras, like `scripts/make-disk.sh` disks (`scripts/vm-test-layer/`), and
     only when the fw_cfg answers are there and valid: `oni-install start` adds the
     serial login (`console=ttyS0,115200n8 console=tty0`, `ttyAMA0` on ARM), and
-    `finish` writes GDM's automatic login (`/etc/gdm/custom.conf`) and the
-    AccountsService file that picks `hyprland-uwsm` for the account, then labels it.
+    `finish` adds greetd's automatic login (`[initial_session]` in
+    `/etc/greetd/config.toml`, Hyprland through uwsm) for the account, then labels it.
     `scripts/vm-exec.sh` and `scripts/vm-checks/run.sh` then work on the installed
     system (login from the answers, oni / oni in the example). A normal install never
     gets either.
@@ -1630,19 +1631,20 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     it light; the installer covers the whole screen anyway). "Try Oni Blue first"
     starts both with `systemctl --user start`, then closes the installer; the "Install
     Oni Blue" app opens it again.
-  - The live session has no GDM. tty1 logs `liveuser` in (a `getty@tty1` drop-in;
+  - The live session has no login screen: `installer/build.sh` turns greetd off (it
+    would take tty1). tty1 logs `liveuser` in (a `getty@tty1` drop-in;
     `kmsconvt@tty1` is masked, because Fedora's kmscon owns tty1 otherwise) and
     `/etc/profile.d/oni-live.sh` starts Hyprland with `uwsm start -g -1` (no
     `uwsm check may-start`: it waits for the whole boot and said no on a laptop,
     leaving a bare login prompt). The script shows "Starting Oni Blue...", starts the
     desktop again if it closes, and after three quick failures prints help (the
-    "safe graphics" menu entry) and the log path. With GDM's
-    auto-login, GDM holds the boot splash for 10 s before it counts a non-GNOME
-    session as started ("Will register display in 10 seconds"), and uwsm waits for
-    that. In the live boot GDM then opened its own login screen and Hyprland crashed
-    ("CBackend::create() failed"). Starting Hyprland before the splash quits fails
-    too (DRM "Permission denied"). Installed systems are fine: they log in at GDM's
-    login screen, after the splash.
+    "safe graphics" menu entry) and the log path. Before 2026-12-01 the image had GDM:
+    with its auto-login it held the boot splash for 10 s before it counted a
+    non-GNOME session as started, and in the live boot it then opened its own login
+    screen and Hyprland crashed ("CBackend::create() failed"). Starting Hyprland
+    before the splash quits fails too (DRM "Permission denied"). Installed systems log
+    in at greetd's login screen, after the splash (greetd starts after
+    `plymouth-quit-wait.service`).
   - At the end of the live boot the splash's last frame stays up (`plymouth quit
     --retain-splash`, a `plymouth-quit.service` drop-in) until Hyprland draws, so no
     text console shows in between. The `getty@tty1` drop-in sets `TTYReset=no` and
@@ -1723,7 +1725,8 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
   into every `/dev/fb*` once Plymouth has quit (`/usr/libexec/oni-blue/boot-backdrop`,
   Python with GdkPixbuf, about 0.1 s). It never shows while it paints: another program
   owns the screen then. A VM (virtio-gpu) never kept the old frame, so it never showed
-  there; test the backdrop by stopping GDM (`systemctl stop gdm`) from a text console.
+  there; test the backdrop by stopping the login screen (`systemctl stop greetd`) from a
+  text console.
 - **The start-up screen.** `oni-startup-screen.service` (user, Hyprland only) runs
   `qs -p /usr/share/oni-blue/startup/shell.qml` next to DMS: a night overlay with the
   mark turning (OniMark `cycle`), "Starting your desktop" (first login: "Setting up
@@ -1756,11 +1759,11 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
   `notify-send` succeeds. The welcome guide reads the same
   file (Apps chapter). Owner's laptop, 2026-11-29: first boot was offline and the
   apps were silently missing; this says why.
-- **Not on the login screen.** GDM's greeter runs as its own user (group `gdm`, a
-  dynamic uid such as 60578) with a user manager, so `systemctl --global enable` units
-  start there too. Every `oni-*` user unit with an `[Install]` section has
-  `ConditionGroup=!gdm` (the build checks it). Found 2026-11-29: the app notice showed on
-  the login screen.
+- **Not on the login screen.** The login screen runs as its own user (`greeter`, uid
+  880) with a user manager, so `systemctl --global enable` units start there too.
+  Every `oni-*` user unit with an `[Install]` section has `ConditionUser=!greeter` (the
+  build checks it). Not a group: `dms-greeter sync` adds people to the `greeter` group.
+  Found 2026-11-29 under GDM: the app notice showed on the login screen.
 - **The list of included apps.** `flatpaks.list` (Flathub) and `packages.txt` (RPM).
   When one changes, update the welcome guide's `HAVE` list in `guide.js`, the table in
   `docs/GUIDE.md` → Already on your computer, and `docs/FEATURES.md` → Apps.
@@ -1770,6 +1773,84 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
   with no internet and no notice. It still installs what's missing: a Flathub browser
   picked in the installer, an app a later OS update adds to `flatpaks.list`, and the
   ArtCraft launcher when it was picked (`/etc/oni-blue/artcraft`).
+
+## Login screen
+
+Since 2026-12-01 (ONI-126) the login screen is DMS's own greeter (`dux-greeter`, from the
+Dux COPR, same version as `dms`) under greetd (Fedora). Before, it was GDM, which is
+GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes it
+(`gdm`, `gnome-shell`, `mutter`, `gnome-session`, `gnome-control-center`, `nautilus`,
+`ptyxis` and the rest, plus what only they needed) and checks they're gone. Kept:
+`malcontent-libs` and `libtinysparql` (Flatpak and GTK need them), `accountsservice`,
+`gvfs`, `gsettings-desktop-schemas`. `oo7` (the keyring), `xdg-desktop-portal-gtk` and
+`pam_oo7` came in, because only GNOME pulled the old ones in.
+
+- **Files.** `/etc/greetd/config.toml` (ours, `/etc`, so it's the computer's own after
+  install): `vt = 1`, `user = "greeter"`, `command = "/usr/bin/dms-greeter --command
+  hyprland --cache-dir /var/cache/dms-greeter -C /etc/greetd/dms-hypr.lua"`. The build
+  enables `greetd.service` (the `display-manager.service` alias) and checks the line.
+  Never `dms-greeter enable` at build: it writes the file its own way and keeps a backup.
+- **Users.** `/etc/sysusers.d/dms-greeter.conf` and `greetd.conf` pin `greeter` to 880
+  and `greetd` to 881 (same names as the packages' own files, so ours win). Dynamic
+  ids would differ per build and leave `/var/cache/dms-greeter` with an old owner after
+  an update. `build.sh` runs `systemd-sysusers` on them before the install.
+- **Keyboard.** DMS's greeter has no layout setting; it runs its own Hyprland.
+  `oni-greeter-keyboard.service` (system, before greetd, every boot) runs
+  `/usr/libexec/oni-blue/greeter-keyboard`: once, it writes `/etc/greetd/dms-hypr.lua`
+  with the layout from `/etc/X11/xorg.conf.d/00-keyboard.conf` (`localectl`), else the
+  installer's `/etc/vconsole.conf`, else `us`. It never rewrites that file; edit it as
+  root. Every boot it adds `-C` back if `dms-greeter sync` wrote the command line
+  without it. With `-C`, the greeter's own base settings aren't loaded, so the file sets
+  `DMS_RUN_GREETER` itself. The build tests the helper on a fake folder.
+- **The look.** Out of the box the login screen looks like a new account's desktop:
+  `/usr/lib/tmpfiles.d/oni-blue-greeter.conf` links `/var/cache/dms-greeter/settings.json`
+  and `session.json` to `/etc/skel`'s DMS files, and `colors.json` to
+  `/usr/share/oni-blue/greeter/colors.json`. `build.sh` makes that file with
+  `dms matugen generate` from the default dark wallpaper (as `nobody`: matugen refuses
+  root). tmpfiles' `L` never replaces a file that's there, so the person's own sync wins.
+- **Changing it (the person's choice).** DMS Settings → Greeter and `dms-greeter sync`
+  copy one account's wallpaper, theme and settings to the login screen. Sync links that
+  account's DMS files into `/var/cache/dms-greeter`, adds the account to the `greeter`
+  group and gives that group read access (ACLs) to the home folder's path to them.
+  That's a clear action the person takes, never automatic: the login screen's user can
+  then read those settings files. `cli-policy.json` doesn't block `sync` (only `switch`
+  and `migrate`). Sync also removes `[initial_session]` when DMS's Greeter auto-login is
+  off, so test disks lose their automatic login after a sync.
+- **Sessions.** The greeter lists `/usr/share/wayland-sessions` by `Name=` and picks the
+  last one used, else the first. `build.sh` names `hyprland-uwsm.desktop` "Oni Blue",
+  hides the plain `hyprland.desktop` (`NoDisplay`; uwsm reads only `Hidden`), and
+  tmpfiles seeds `/var/cache/dms-greeter/.local/state/memory.json` with Oni Blue once.
+- **Safe mode.** "Oni Blue (safe mode)" (`oni-blue-safe.desktop`, names in every
+  language) runs `/usr/libexec/oni-blue/safe-mode`: DMS and Hyprland with `/etc/skel`'s
+  settings in a temporary folder (`XDG_CONFIG_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME`)
+  and `/usr/share/oni-blue/hypr/safe-mode.lua`, which never loads the person's
+  `hyprland.lua`. A notice says nothing is kept and points to `ujust reset-desktop`.
+  The greeter remembers the last session, so the notice also says to pick Oni Blue
+  next time. OS problems: roll back in the boot menu (greenboot does it too).
+- **Keyring and automatic login.** `pam_oo7` is in Fedora's `/usr/lib/pam.d/greetd`
+  (`-auth` and `-session`); we add no PAM file, so `dms-greeter sync --auth` keeps
+  working. At login `pam_oo7` hands the typed password to `oo7-daemon-login`; the user
+  service `oo7-daemon` takes it and opens the keyring. Fedora leaves that service off
+  (GDM's session started it), so `build.sh` enables it for every account, and its
+  drop-in skips the `greeter` user. Without it there's no Secret Service at all and
+  apps can't keep passwords (tested 2026-12-01). greetd's `[initial_session]`
+  (automatic login) runs no auth step, so there's no password: the keyring stays
+  locked and asks for it on first use. That's a greetd 0.10 limit. The person can
+  turn auto-login on themselves (the login screen's user menu, DMS Settings ->
+  Greeter); test installs use it (the fw_cfg answers, `scripts/vm-test-layer`).
+- **TPM and PIN (ONI-117).** A TPM+PIN disk unlock changes nothing here: the keyring
+  still unlocks with the password typed at the login screen. Handing the disk password
+  on (`pam_systemd_loadkey`) can't help automatic login either, because
+  `[initial_session]` runs no auth step. Recheck if greetd adds one.
+- **Greenboot.** `10-oni-blue-desktop.sh` checks `greetd` and `dms-greeter` are there,
+  greetd is enabled and `config.toml` runs `dms-greeter`. `dms-greeter uninstall`
+  turns greetd off, so greenboot then rolls back. Don't run it; switch sessions in the
+  greeter instead.
+- **Live USB.** greetd is off there (`installer/build.sh`); tty1 logs in.
+- **Updates.** Check with `oni-update-dms` (dux-greeter moves with DMS) and
+  `.claude/rules/dms.md` → The login screen. Never patch the greeter.
+- **Gaps.** No screen reader at the login screen (GDM had Orca). Switching user means
+  logging out.
 
 ## Privacy defaults
 
@@ -1969,10 +2050,13 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
   agent (DMS), one notification daemon (DMS), screenshots and color picking through
   DMS (grim, slurp and hyprpicker stay as tools, not running). GNOME parts that run
   do jobs DMS doesn't: the GTK portal (file pickers), gvfs (trash, phones, network
-  shares), accessibility, dconf, and colord (started by the login screen, about 2 MB).
-- The login screen (GDM) exits after login. Its daemon stays, at about 2 MB.
+  shares), accessibility and dconf.
+- The login screen (DMS's greeter and its own Hyprland, user `greeter`) exits after
+  login; only the small greetd daemon stays (not measured yet). GDM, before 2026-12-01,
+  kept about 2 MB and started colord.
 
-**Cut so far:** tuned (power-profiles-daemon instead), ModemManager, firewalld (our
+**Cut so far:** GDM and the GNOME desktop (2026-12-01, greetd and DMS's greeter
+instead; not measured yet), tuned (power-profiles-daemon instead), ModemManager, firewalld (our
 nftables rules instead, 2026-12-01; not measured yet), the second
 password agent (hyprpolkitagent: about 40 MB, and it blocked DMS's own prompt), DMS's
 Digital wellbeing for new accounts (`wellbeingEnabled: false`: it logged app use to
@@ -2177,8 +2261,8 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
   nothing runs without a pending choice. It also keeps what DMS had for that mode: if
   DMS has another one at the switch (picked in DMS since), DMS's choice wins and the
   pending one is dropped. DMS's `session.json` is DMS's own and never
-  written here, not even when DMS isn't running (GNOME session): then the choice is
-  saved as pending the same way, and GNOME's `picture-uri(-dark)` is set. Per-screen
+  written here, not even when DMS isn't running: then the choice is saved as pending
+  the same way. Per-screen
   wallpapers on: it says so and changes nothing.
 - The current wallpaper is kept on a real file. After a move, pause or trash, if a
   mode's wallpaper path is gone or was the picture changed, the helper sets the same

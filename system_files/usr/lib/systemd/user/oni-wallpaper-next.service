@@ -1,5 +1,5 @@
 [Unit]
-ConditionGroup=!gdm
+ConditionUser=!greeter
 # Only when the Wallpapers app saved a choice for the other mode
 ConditionPathExists=%S/oni-blue/wallpaper-next.json
 Description=Use the wallpaper picked for this mode in the Wallpapers app

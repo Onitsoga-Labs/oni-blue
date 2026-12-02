@@ -9,7 +9,7 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Fedora /
 
 | Feature | Plan | Notes |
 |---|---|---|
-| Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, login screen, boot splash and the app launcher at the left end of the DMS dock (the full mark as a white knockout, which DMS tints in your theme's main color; change the color or logo in DMS Settings → Dock). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
+| Oni Blue logo everywhere Fedora's was | 🔧 | About page, menus, boot splash and the app launcher at the left end of the DMS dock (the full mark as a white knockout, which DMS tints in your theme's main color; change the color or logo in DMS Settings → Dock). Rendered from `branding/logo` at build time, using the file `branding/BRAND.md` picks for each place |
 | Bibata-Modern-Classic cursor, size 24 | ✅ | Set once, in every place that needs it (GTK's default `cursor-theme`, which DMS's "System Default" reads, Hyprland, XCursor) |
 | Window glass (see-through windows, blur) | ✅ | DMS controls it: Settings → Hyprland → Window opacity (windows start see-through at 87%), and Theme → Surfaces → Background blur. The Window transparency button in the bar switches between solid and your opacity. The bar and DMS's panels are frosted glass. GTK 4 apps (GNOME apps, Celluloid, Bazaar, Files) get the blur too: the session keeps GTK from asking Hyprland for an empty blur area (`/etc/xdg/uwsm/env-hyprland`). Ghostty asks for blur itself (`background-blur = true`) |
 | Smooth slide animations | ✅ | |
@@ -80,8 +80,8 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Fedora /
 **Goal: a Windows user sits down and the keys just work.** `Super` is the Windows key.
 Where Windows has a standard shortcut, we use it. Where Windows has none, we use the
 Onitsoga Labs defaults. A cheatsheet is one key away (`Super+/`, DMS built-in). It reads the
-live config, so it shows the shipped shortcuts and any you changed. In Hyprland the launcher's
-**Help** opens it; the GNOME session keeps GNOME's usual Help.
+live config, so it shows the shipped shortcuts and any you changed. The launcher's
+**Help** opens it.
 
 **Editable in DMS Settings → Keybinds.** The defaults below ship as DMS's own binds file,
 so the built-in keybind editor owns them and users can change any of them without
@@ -147,8 +147,8 @@ windows (desktops move to `Super+Ctrl+arrows`), and `Super+M` shows the desktop
 (processes stay on `Ctrl+Shift+Esc`). All of it can be changed back in DMS Settings.
 
 **Quit protection** (carried over from NixOS): a frosted-glass "Quit?" dialog in your
-wallpaper colors guards the apps in `/etc/oni-blue/quit-protect.list` (Ghostty and
-Ptyxis). Everything else closes at once. The window is picked when you press the key,
+wallpaper colors guards the apps in `/etc/oni-blue/quit-protect.list` (Ghostty).
+Everything else closes at once. The window is picked when you press the key,
 so changing focus never closes the wrong one. To protect other apps, copy the list to
 `~/.config/oni-blue/quit-protect.list` and add their window class.
 
@@ -166,7 +166,7 @@ so changing focus never closes the wrong one. To protect other apps, copy the li
 | Disk usage | Disk Usage Analyzer, **QDirStat** | Flathub / RPM |
 | Gaming | **Steam**, one click in Bazaar (not preinstalled) | Flathub |
 | Disks | GNOME Disks | RPM |
-| Files | **Dux Files** (DMS's file manager: tabs, split panes, opens zip/7z/rar itself). Nautilus stays for the GNOME session. No Dolphin | RPM from the Dux COPR |
+| Files | **Dux Files** (DMS's file manager: tabs, split panes, opens zip/7z/rar itself). No Dolphin | RPM from the Dux COPR |
 | Video | **Celluloid** (default player) | Flathub |
 | Images, text, calculator | Image Viewer (Loupe), Text Editor, Calculator | Flathub |
 | Camera | **Camera** (GNOME Snapshot): photos and videos from the webcam | Flathub |
@@ -326,6 +326,8 @@ can make one for any site using an installed Chromium-family browser.
 | Shell tools: starship, zoxide, fzf, eza, bat, ripgrep, fd | 🔧 | Same tools and aliases (`ls`→eza, `cat`→bat...), now in fish. fish has autosuggestions and highlighting built in, so no zsh plugins |
 | Firewall | ✅ | Oni Blue's own rules, no program running: the same protection as Fedora Workstation's firewall, but port 22 (ssh) is closed. `ujust firewall` shows it, opens or closes a port, or goes back to firewalld. See "Your settings are yours" |
 | "Allow on my LAN only" dev-ports tool | 🔧 | A window for `ujust firewall open`/`close` |
+| Login screen | 🔧 | DMS's own greeter on greetd (GDM and the GNOME desktop are gone), in Oni Blue's wallpaper and colors, with the keyboard layout from the installer. Sessions: **Oni Blue** and **Oni Blue (safe mode)** (a clean desktop with Oni Blue's settings, yours untouched; `ujust reset-desktop` starts over). No screen reader there yet. To switch user, log out |
+| `ujust timezone`, `locale`, `firmware` | ✅ | The time zone, the system language and firmware updates from a terminal (they were in GNOME Settings) |
 | Disk health alerts (SMART) | ✅ | Generic, not tied to one drive |
 | UPS (battery backup) support | ✅ | NUT installed by default. Plug in a USB UPS and a notice asks once: "Set up" finds it, turns on safe shutdown at low battery, and shows it in the bar. Run `oni-setup-ups` any time (`--off` to undo). The plugin starts off: no UPS means no widget, no error and no checking |
 | "Something is crashing" watcher | ✅ | Failed units, restart storms, coredumps, as a desktop notification |
@@ -401,6 +403,7 @@ system, not your choices.
 | Firewall | Ports 1025-65535 open to your network, as on Fedora Workstation; port 22 (ssh) and other ports below 1025 closed. Rules in `/usr/share/oni-blue/firewall/`, updated with the OS | `ujust firewall open 22/tcp` (or any port, `close` too) writes `/etc/oni-blue/firewall.d/local.nft`, which updates never touch. `ujust firewall use-firewalld` switches to Fedora's firewalld; updates keep that too |
 | DMS Settings → Plugins list | Shows every plugin, on or off (DMS's list filter set to All in its `~/.cache/dms/cache.json`, owner 2026-11-30). DMS's own default shows only plugins that are on, so a plugin you switched off seemed to vanish | The Filter menu on that page. Your pick stays |
 | DMS plugin browser | Off: only Oni Blue's plugins | `ujust dms-plugins on` (writes `/etc/dms/cli-policy.json`, which wins over ours) |
+| Login screen look | Oni Blue's: a new account's wallpaper, colors and settings (`/usr/lib/tmpfiles.d/oni-blue-greeter.conf`), updated with the OS. Keyboard layout from the installer, written once to `/etc/greetd/dms-hypr.lua` | DMS Settings → Greeter, or `dms-greeter sync`: copies your account's look to the login screen and wins. It adds you to the `greeter` group and lets the login screen read your DMS settings files, so it's your choice, never automatic. Edit `/etc/greetd/dms-hypr.lua` as root for another layout; it's never rewritten |
 | Boot menu | Hidden on a normal start (Shift or Esc shows it); shown for 10 s after a start that didn't finish, in the Oni Blue look. Copied to `/boot/grub2/oni-blue` when you install | Edit or delete `/boot/grub2/oni-blue/menu.cfg`; updates never rewrite it |
 | Start-up screen | After you log in, the Oni Blue mark turns with "Starting your desktop" until the bar and wallpaper are up (it only appears if that takes more than about half a second). Remembers your first login in `~/.local/state/oni-blue/desktop-started` | `systemctl --user mask oni-startup-screen.service` turns it off; updates leave that alone |
 | Welcome guide at first login | A new account's first desktop login opens the welcome guide, once. `/etc/skel` gives the account `~/.local/state/oni-blue/welcome-guide-pending`; `oni-welcome-guide.service` removes it and opens the guide | Close it; it never opens by itself again. Open it any time from the launcher (Welcome to Oni Blue). Updates never add the marker to an existing account |
@@ -416,13 +419,13 @@ the Ghostty config), your copy doesn't change. You can compare it with the new o
 |---|---|
 | Polkit agent crash loops, unreliable password prompts | DMS provides the single polkit agent; nothing else ships one |
 | Portals starting too early, file picker crashes | Standard Fedora portal setup under the uwsm session |
-| Browser cookies lost (keyring) | Standard GNOME keyring + PAM from Bluefin |
+| Browser cookies lost (keyring) | Fedora's keyring (oo7), unlocked by the password you type at the login screen |
 | Nautilus taking 15-27 s to open (bloated `XDG_DATA_DIRS`) | NixOS-specific; doesn't happen on Fedora |
 | PWA / Flatpak path fixers | NixOS-specific; not needed |
 | hyprbars reload races | Every title bar rule is made in one ordered step, rebuilt on each config load |
 | hyprlock vs DMS lock | DMS lock only |
 | Missing terminal font | Font installed in the image |
-| Apps with no tray icon in the DMS tray | Flatpak apps are allowed to show tray icons (blocked by Flatpak by default), Signal's tray icon is switched on, the tray libraries are in the image, and the GNOME fallback session shows tray icons too |
+| Apps with no tray icon in the DMS tray | Flatpak apps are allowed to show tray icons (blocked by Flatpak by default), Signal's tray icon is switched on, and the tray libraries are in the image |
 
 ## Left out (machine-specific)
 
