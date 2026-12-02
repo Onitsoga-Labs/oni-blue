@@ -35,6 +35,7 @@ ShellRoot {
     }
     readonly property string url: data.url || ""
     readonly property string host: data.host || ""
+    readonly property string hostText: host.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")   // for StyledText
     readonly property bool linkMode: url !== ""
     readonly property var allBrowsers: data.all || data.browsers || []
 
@@ -410,6 +411,7 @@ ShellRoot {
                             Text {
                                 Layout.fillWidth: true
                                 text: root.url.replace(/^https?:\/\//, "")
+                                textFormat: Text.PlainText   // text from outside is never markup
                                 horizontalAlignment: Text.AlignLeft   // mirrors with the layout (right to left)
                                 elide: Text.ElideMiddle
                                 font.family: root.font; font.pixelSize: 16; font.weight: Font.Medium
@@ -418,6 +420,7 @@ ShellRoot {
                             Text {
                                 visible: !!root.data.from && root.opt("show_source", true)
                                 text: i18n.tr("from %1").arg(root.data.from)
+                                textFormat: Text.PlainText
                                 font.family: root.font; font.pixelSize: 13
                                 color: root.dim
                             }
@@ -538,7 +541,7 @@ ShellRoot {
                     text: root.linkMode
                         ? i18n.tr("<b>%1</b> pick a profile").arg(n) + " · " + i18n.tr("<b>Arrows</b> move") + " · " + i18n.tr("<b>Enter</b> open") + " · " + i18n.tr("<b>Shift</b> private")
                           + (root.browsers.length > 1 ? " · " + i18n.tr("<b>Tab</b> browser") : "")
-                          + (root.host ? " · <b>R</b> " + (root.remember ? "<font color='" + root.primary + "'>" + i18n.tr("will remember %1").arg(root.host) + "</font>" : i18n.tr("remember for %1").arg(root.host)) : "")
+                          + (root.host ? " · <b>R</b> " + (root.remember ? "<font color='" + root.primary + "'>" + i18n.tr("will remember %1").arg(root.hostText) + "</font>" : i18n.tr("remember for %1").arg(root.hostText)) : "")
                           + " · " + i18n.tr("<b>C</b> copy") + " · " + i18n.tr("<b>S</b> settings") + " · " + i18n.tr("<b>Esc</b> cancel")
                         : i18n.tr("<b>%1</b> new window").arg(n) + " · " + i18n.tr("<b>Arrows</b> move") + " · " + i18n.tr("<b>Enter</b> open") + " · " + i18n.tr("<b>Shift</b> private") + (root.browsers.length > 1 ? " · " + i18n.tr("<b>Tab</b> browser") : "") + " · " + i18n.tr("<b>S</b> settings") + " · " + i18n.tr("<b>Esc</b> close")
                 }

@@ -1,11 +1,17 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
   "packageRules": [
     {
-      "description": "Build tools are pinned for security; updates merge themselves once the build passes",
-      "matchManagers": ["github-actions"],
-      "automerge": true
+      "description": "Build tools are pinned for security; updates wait 14 days (time for a hijacked release to be caught), then merge themselves once the build passes",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "automerge": true,
+      "minimumReleaseAge": "14 days"
     }
   ]
 }

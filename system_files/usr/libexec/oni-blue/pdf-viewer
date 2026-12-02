@@ -231,8 +231,8 @@ class Window(Adw.ApplicationWindow):
             g = Gio.File.new_for_uri(uri)
             if is_pdf(g):
                 Window(self.app, g).present()
-            else:
-                open_outside(uri)
+            else:   # never run a file from a link (an .apk, a script): show it in its folder
+                Gtk.FileLauncher.new(g).open_containing_folder(self, None, None, None)
 
     def on_policy(self, _view, decision, kind):
         if kind == WebKit.PolicyDecisionType.RESPONSE:

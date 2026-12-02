@@ -435,14 +435,22 @@ cmd_finish() {
     detail "$user, administrator of this computer"
     local d var
     d="$(deployment)" || die "Couldn't find the installed system on the disk."
+    # Updates follow the system's signature policy (/etc/containers/policy.json: our key,
+    # once cosign.pub ships), not bootc's "unverified" default that skips it
+    sed -i 's|^container-image-reference=ostree-unverified-registry:|container-image-reference=ostree-image-signed:docker://|' "$d.origin"
+    grep -q '^container-image-reference=ostree-image-signed:docker://' "$d.origin"
     var="$(dirname "$(dirname "$d")")/var"   # the stateroot's /var
     mount --bind "$var" "$d/var"
     for m in proc sys dev; do mount --rbind "/$m" "$d/$m"; mount --make-rslave "$d/$m"; done
     mkdir -p "$d/var/home"
-    local hash
-    hash="$(printf '%s' "$pass" | openssl passwd -6 -stdin)"
-    chroot "$d" useradd -m -G wheel -c "$full" -p "$hash" "$user"
-    unset pass hash
+    # useradd refuses a full name with ":" or a control character, and the disk is
+    # already copied by now: drop them rather than fail here
+    full="$(printf '%s' "$full" | tr -d ':[:cntrl:]')"
+    chroot "$d" useradd -m -G wheel -c "$full" "$user"
+    # chpasswd: the password on stdin (never on a command line), hashed the way the
+    # installed system does it (yescrypt, /etc/login.defs)
+    printf '%s:%s\n' "$user" "$pass" | chroot "$d" chpasswd
+    unset pass
 
     step settings "Saving your settings"
     detail "$host · $tz · $keymap keyboard"
@@ -482,7 +490,9 @@ cmd_finish() {
 print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_hash"](sys.stdin.read()))')"
         [[ "$pinhash" == '$'* ]] || die "Couldn't save the PIN."
         install -d -m 0711 "$d/var/lib/oni-blue" "$d/var/lib/oni-blue/pin"
-        ( umask 077; jq -cn --arg h "$pinhash" '{hash: $h, hours: 72}' > "$d/var/lib/oni-blue/pin/$user" )
+        # uid and home folder: the PIN belongs to this account only (oni-pin record())
+        ( umask 077; jq -cn --arg h "$pinhash" --argjson u "$(chroot "$d" id -u "$user")" \
+            --argjson i "$(stat -c %i "$d/var/home/$user")" '{hash: $h, hours: 72, uid: $u, home: $i}' > "$d/var/lib/oni-blue/pin/$user" )
         echo "PIN login: on for $user" >> "$LOG"
     fi
     # TPM unlock (ONI-117): the one-time key, the PIN and the disk for the first start, on
@@ -788,6 +798,8 @@ cmd_wifi() {
     # A wrong password earlier leaves a saved network behind: start clean
     nmcli connection delete id "$ssid" >/dev/null 2>&1 || true
     if [ -n "$pass" ]; then
+        # shortcut: nmcli's own argv holds the password for up to 45 s, seen only in the live
+        # session (`device wifi connect` has no passwd-file); move to a connection profile if that matters
         out="$(nmcli --wait 45 device wifi connect "$ssid" password "$pass" 2>&1)" && exit 0
     else
         out="$(nmcli --wait 45 device wifi connect "$ssid" 2>&1)" && exit 0

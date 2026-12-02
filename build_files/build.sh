@@ -79,14 +79,23 @@ echo "7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8  /tmp/bib
 tar -xJf /tmp/bibata.tar.xz -C /usr/share/icons && rm -f /tmp/bibata.tar.xz
 
 # --- DMS default fonts not packaged in Fedora (Google Fonts, SIL OFL 1.1) ---
-GF=https://raw.githubusercontent.com/google/fonts/main/ofl
+# Pinned to a commit and checked: fonts are parsed by every app and the login screen
+GF=https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl
 FD=/usr/share/fonts/oni-blue
-mkdir -p "$FD" /usr/share/licenses/oni-blue-fonts
+FL=/usr/share/licenses/oni-blue-fonts
+mkdir -p "$FD" "$FL"
 curl -fsSL -o "$FD/GoogleSansFlex.ttf" "$GF/googlesansflex/GoogleSansFlex%5BROND,opsz,slnt,wdth,wght%5D.ttf"
 curl -fsSL -o "$FD/DMSerifDisplay-Regular.ttf" "$GF/dmserifdisplay/DMSerifDisplay-Regular.ttf"
 curl -fsSL -o "$FD/DMSerifDisplay-Italic.ttf" "$GF/dmserifdisplay/DMSerifDisplay-Italic.ttf"
-curl -fsSL -o /usr/share/licenses/oni-blue-fonts/GoogleSansFlex-OFL.txt "$GF/googlesansflex/OFL.txt"
-curl -fsSL -o /usr/share/licenses/oni-blue-fonts/DMSerifDisplay-OFL.txt "$GF/dmserifdisplay/OFL.txt"
+curl -fsSL -o "$FL/GoogleSansFlex-OFL.txt" "$GF/googlesansflex/OFL.txt"
+curl -fsSL -o "$FL/DMSerifDisplay-OFL.txt" "$GF/dmserifdisplay/OFL.txt"
+sha256sum -c - <<SUMS
+a9ac770798857d5e8ac593ced42b22e40a7c08cec98319f92b0eccc2783a77ba  $FD/GoogleSansFlex.ttf
+8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616  $FD/DMSerifDisplay-Regular.ttf
+df74c0ac387baeaeb0fe4f2324e1668e6a3ed8c09cd9796fe162c71753e19e45  $FD/DMSerifDisplay-Italic.ttf
+fc13d69f63e36d284b6e383d4d1463d8ad404f0aa065e57cf961252d51063137  $FL/GoogleSansFlex-OFL.txt
+a3e5cdd67d4571dd0a24fcc968de0efde7ae97ef752daf0906e4767619dd7231  $FL/DMSerifDisplay-OFL.txt
+SUMS
 fc-cache -f "$FD"
 # Brand fonts (Outfit, Plus Jakarta Sans; OFL), vendored in system_files: the wordmark's
 # faces, for any app that wants them by name.
@@ -109,19 +118,34 @@ echo "80e6f0d6fa8ce96a9933f48aaabddc592c5d2b52caf8f010a7e54a17c74084bf  /usr/sha
 curl -fsSL -o /usr/share/fonts/phosphor/LICENSE "$PH/LICENSE"
 fc-cache -f /usr/share/fonts/phosphor
 
-# --- Starship prompt (official signed release; Fedora doesn't package it) ---
-SS_ARCH="$(uname -m)-unknown-linux-musl"
-SS_URL="https://github.com/starship/starship/releases/latest/download/starship-${SS_ARCH}.tar.gz"
+# --- Starship prompt (Fedora doesn't package it). Pinned to a release with our own
+# checksums (a checksum from the same release can't catch a swapped release).
+SS_VER=v1.27.0
+case "$(uname -m)" in
+    x86_64)  SS_SUM=10c8eb4cb3b761d9bf59ea828444c2dab36c900b7d69a69e08814b286969df89 ;;
+    aarch64) SS_SUM=341f5cbf24699fa0b27ec88965ad25f862ea09e15d35a543fd6ffdff1d2aa00d ;;
+esac
+SS_URL="https://github.com/starship/starship/releases/download/$SS_VER/starship-$(uname -m)-unknown-linux-musl.tar.gz"
 SS_DIR="$(mktemp -d)"
 curl -fsSL -o "$SS_DIR/s.tar.gz" "$SS_URL"
-curl -fsSL -o "$SS_DIR/s.sha256" "$SS_URL.sha256"
-echo "$(tr -d '[:space:]' < "$SS_DIR/s.sha256")  $SS_DIR/s.tar.gz" | sha256sum -c -
+echo "$SS_SUM  $SS_DIR/s.tar.gz" | sha256sum -c -
 tar -xzf "$SS_DIR/s.tar.gz" -C /usr/bin starship
 chmod 0755 /usr/bin/starship
 rm -rf "$SS_DIR"
 
 # Ghostty cursor trail shader: vendored in system_files/usr/share/oni-blue/ghostty/shaders
 # (sahaj-b/ghostty-cursor-shaders, MIT, pinned commit). No download at build time.
+
+# --- Updates only from us: once our signing key ships (scripts/setup-signing.sh puts it
+# in system_files/etc/pki/containers/oni-blue.pub), updates from ghcr.io/onitsoga-labs
+# must carry our signature. Everything else keeps Fedora's default policy.
+if [ -s /etc/pki/containers/oni-blue.pub ]; then
+    jq '.transports.docker["ghcr.io/onitsoga-labs/oni-blue-dx"] = [{"type": "sigstoreSigned",
+          "keyPath": "/etc/pki/containers/oni-blue.pub", "signedIdentity": {"type": "matchRepository"}}]' \
+        /usr/share/containers/policy.json > /etc/containers/policy.json
+    printf 'docker:\n  ghcr.io/onitsoga-labs:\n    use-sigstore-attachments: true\n' > /etc/containers/registries.d/oni-blue.yaml
+    jq -e '.transports.docker["ghcr.io/onitsoga-labs/oni-blue-dx"][0].type == "sigstoreSigned"' /etc/containers/policy.json >/dev/null
+fi
 
 # --- Identity: the system says it is Oni Blue, built on Fedora --------------
 # ID=oni-blue with ID_LIKE=fedora, as Bluefin does (ID=bluefin). Anything that
@@ -220,6 +244,9 @@ systemctl disable rpm-ostree-countme.timer
 
 # --- System monitor extras (DMS system monitor, Ctrl+Shift+Esc) ----------
 # 1. per-app network use: nethogs gets the rights it needs to see other apps' traffic
+# Admins only (wheel): with these rights it sees every account's programs. chgrp first,
+# it clears capabilities.
+chgrp wheel "$(command -v nethogs)" && chmod 0750 "$(command -v nethogs)"
 setcap "cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace+pe" "$(command -v nethogs)"
 # 2. CPU power draw: udev rule in /usr/lib/udev/rules.d/90-oni-blue-powercap.rules (admins only)
 # 3. fans: sensors are detected on first boot (oni-sensors-detect.service)
@@ -296,6 +323,15 @@ systemctl --global enable oni-browser-default.path # links always go through the
 
 # --- Homebrew and Helium (apps update without a restart) ------------------------
 systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
+# Homebrew belongs to the first account (brew-setup gives it uid 1000). Its shell hooks
+# run brew's own files: only for that account, never for root or another account, or
+# whoever owns those files could run code as them.
+sed -i 's|-d /home/linuxbrew/.linuxbrew \&\&|-O /home/linuxbrew/.linuxbrew \&\& "$(id -u)" != 0 \&\&|' /etc/profile.d/brew.sh
+sed -i 's|if \[ -w /home/linuxbrew/.linuxbrew \]|if [ -O /home/linuxbrew/.linuxbrew ]|; s|if test -d /home/linuxbrew/.linuxbrew/etc/bash_completion.d|if [ -O /home/linuxbrew/.linuxbrew ] \&\& [ "$(id -u)" != 0 ] \&\& test -d /home/linuxbrew/.linuxbrew/etc/bash_completion.d|' /etc/profile.d/brew-bash-completion.sh
+sed -i 's|    if test -d /home/linuxbrew/.linuxbrew$|    if test -O /home/linuxbrew/.linuxbrew; and test (id -u) -ne 0|' /usr/share/fish/vendor_conf.d/ublue-brew.fish
+grep -q -- '-O /home/linuxbrew/.linuxbrew && "$(id -u)" != 0' /etc/profile.d/brew.sh
+[ "$(grep -c -- '-O /home/linuxbrew/.linuxbrew' /etc/profile.d/brew-bash-completion.sh)" = 2 ]
+grep -q 'test -O /home/linuxbrew/.linuxbrew; and test (id -u) -ne 0' /usr/share/fish/vendor_conf.d/ublue-brew.fish
 systemctl --global enable oni-browser-setup.service  # first login: the browsers picked in the installer (else Helium), links via the picker
 systemctl --global enable oni-welcome-guide.service  # a new account's first login: the welcome guide opens, once
 systemctl --global enable oni-gtk-first-apply.service  # a new account's first login: DMS's GTK colors on, once (GTK 3 follows light/dark)

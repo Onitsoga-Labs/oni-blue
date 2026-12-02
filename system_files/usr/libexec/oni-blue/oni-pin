@@ -27,6 +27,7 @@ systemd:                   serve INSTANCE | boot
 Tests:                     selftest
 """
 import ctypes
+import fcntl
 import getpass
 import hmac
 import json
@@ -39,7 +40,7 @@ import sys
 import time
 
 SOCK = "/run/greetd-oni-pin.sock"   # this name: SELinux, see oni-pin.socket
-STATE = "/var/lib/oni-blue/pin"   # <user>: {"hash", "hours"}; files root-only, folder 0711
+STATE = "/var/lib/oni-blue/pin"   # <user>: {"hash", "hours", "uid"}; files root-only, folder 0711
 RUN = "/run/oni-pin"              # <user>.json: {"until", "fails"}; root-only
 KEY = "oni-pin:"                  # root's user keyring: the password, for the window
 HANDOFF = "oni-pin"               # the login screen's session keyring, for pam_systemd_loadkey
@@ -148,10 +149,30 @@ def read_json(path):
 
 def record(user):
     r = read_json(os.path.join(STATE, user))
-    return r if r and isinstance(r.get("hash"), str) else None
+    if not r or not isinstance(r.get("hash"), str):
+        return None
+    # A PIN belongs to the account it was made for, not a later one with its name: the
+    # same uid and the same home folder (a new account gets a new folder; btrfs never
+    # reuses its numbers)
+    if "uid" in r and [r["uid"], r.get("home")] != list(account_id(user)):
+        return None
+    return r
+
+
+def account_id(user):
+    try:
+        pw = pwd.getpwnam(user)
+    except KeyError:
+        return None, None
+    try:
+        return pw.pw_uid, os.stat(pw.pw_dir).st_ino
+    except OSError:
+        return pw.pw_uid, None
 
 
 def save_record(user, rec):
+    uid, home = account_id(user)
+    rec = dict(rec, uid=uid, home=home)
     os.makedirs(STATE, exist_ok=True)
     os.chmod(STATE, 0o711)   # anyone may ask "is there a PIN for me?" (has-pin), never read one
     write_json(os.path.join(STATE, user), rec)
@@ -218,6 +239,17 @@ def answer(peer, req):
         pwd.getpwnam(user)
     except KeyError:
         return no("who")
+    # One question per account at a time: parallel guesses can't skip the wrong-PIN count
+    os.makedirs(RUN, mode=0o700, exist_ok=True)
+    lock = os.open(os.path.join(RUN, user + ".lock"), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return answer_locked(peer, user, op, req)
+    finally:
+        os.close(lock)
+
+
+def answer_locked(peer, user, op, req):
     token = req.get("token") if isinstance(req.get("token"), str) else ""
     rec = record(user)
     now = time.time()
@@ -239,6 +271,9 @@ def answer(peer, req):
         if password is None:
             return no("closed")
         if matches(token, rec["hash"]):
+            if not password_ok(user, password.decode("utf-8", "surrogateescape")):
+                close_window(user)   # the password changed or the account was locked
+                return no("closed")
             if w["fails"]:
                 save_window(user, {"until": w["until"], "fails": 0})
             r = {"ok": True}
@@ -386,7 +421,7 @@ def pam(mode):
     r = ask({"op": "pin", "user": user, "token": token})
     if r.get("ok"):
         if "password" in r:   # the login screen: hand the password to pam_systemd_loadkey
-            key_put(user, r["password"].encode("utf-8", "surrogateescape"), 15, ring="@s", desc=HANDOFF)
+            key_put(user, r["password"].encode("utf-8", "surrogateescape"), 5, ring="@s", desc=HANDOFF)
         return 0
     if PIN_RE.fullmatch(token):
         if r.get("why") == "closed":
@@ -541,6 +576,20 @@ def selftest():
     # How long it works
     assert ask_(0, op="window", user=u, password="correct horse", hours=8)["ok"]
     assert record(u)["hours"] == 8 and ask_(0, op="pin", user=u, token="2468")["ok"]
+    # A new password (or a locked account) ends the PIN until the new password is typed
+    shadow[u] = make_hash("new horse")
+    assert ask_(0, op="pin", user=u, token="2468")["why"] == "closed"
+    shadow[u] = shadow["ada"]
+    assert ask_(0, op="open", user=u, token="correct horse")["ok"]
+    assert ask_(0, op="pin", user=u, token="2468")["ok"]
+    # A PIN made for another account of the same name (deleted, made again) is no PIN
+    write_json(os.path.join(STATE, u), dict(record(u), uid=os.getuid() + 1))
+    assert record(u) is None and ask_(0, op="pin", user=u, token="2468")["why"] == "off"
+    save_record(u, {"hash": make_hash("2468"), "hours": 8})
+    write_json(os.path.join(STATE, u), dict(record(u), home=-1))   # same uid, new home folder
+    assert record(u) is None
+    save_record(u, {"hash": make_hash("2468"), "hours": 8})
+    assert ask_(0, op="pin", user=u, token="2468")["ok"]
     # A restart: nothing in the keyring, so the window is closed
     ring.clear()
     assert ask_(0, op="pin", user=u, token="2468")["why"] == "closed"

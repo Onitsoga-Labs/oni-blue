@@ -47,7 +47,7 @@ Comment[vi]=Cài tệp .apk vào Android (Waydroid)
 Comment[zh_CN]=将 .apk 文件安装到 Android (Waydroid)
 Comment[zh_TW]=將 .apk 檔案安裝到 Android (Waydroid)
 Icon=waydroid
-Exec=sh -c "t() { /usr/share/oni-blue/i18n/oni-tr --dir /usr/share/oni-blue/android/translations \\"\\$1\\" || echo \\"\\$1\\"; }; waydroid app install \\"\\$1\\" && notify-send \\"\\$(t 'Android app installed')\\" \\"\\$(t 'Find it in the launcher.')\\"" sh %f
+Exec=sh -c "t() { /usr/share/oni-blue/i18n/oni-tr --dir /usr/share/oni-blue/android/translations \\"\\$1\\" || echo \\"\\$1\\"; }; zenity --question --no-markup --text=\\"\\$(t 'Install this Android app?') \\${1##*/}\\" && waydroid app install \\"\\$1\\" && notify-send \\"\\$(t 'Android app installed')\\" \\"\\$(t 'Find it in the launcher.')\\"" sh %f
 MimeType=application/vnd.android.package-archive;
 NoDisplay=true
 Terminal=false

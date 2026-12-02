@@ -16,7 +16,8 @@ RuntimeDirectoryMode=0700
 RuntimeDirectoryPreserve=yes
 NoNewPrivileges=yes
 PrivateNetwork=yes
-ProtectHome=yes
+# stat only: a PIN belongs to its account's home folder (oni-pin record())
+ProtectHome=read-only
 ProtectSystem=strict
 
 [Install]

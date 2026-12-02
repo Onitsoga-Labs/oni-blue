@@ -1333,6 +1333,30 @@ redistribution; ONI-145).
   (`helium.completed_onboarding` in Local State) is left for the person to go through.
 - KeePassXC browser link: `NativeMessagingHosts/org.keepassxc.keepassxc_browser.json`.
 
+## Supply chain (pins and CI rights)
+
+Audit, 2026-12-02. Everything the build downloads is pinned and checked, so an upstream
+change can't slip into the OS unseen:
+
+- Homebrew layer: `ghcr.io/ublue-os/brew:latest@sha256:…` in the Containerfile (Renovate
+  raises updates). Its shell hooks (`/etc/profile.d/brew*.sh`, `ublue-brew.fish`) are
+  edited in `build_files/build.sh` to run only for the account that owns
+  `/home/linuxbrew/.linuxbrew`, never for root or another account; `helium-setup` too.
+- Starship: `SS_VER` and a sha256 per architecture in `build_files/build.sh`. To update:
+  download both `.tar.gz` files of the new release, `sha256sum` them, change all three.
+- DMS fonts: a google/fonts commit and a sha256 per file. Same steps.
+- Bibata, Phosphor, bcvk: pinned with sha256 (unchanged).
+- hyprbars: built from the tag matching Hyprland (`build-hyprbars.sh`), not a commit.
+  Known gap: a moved upstream tag would change the plugin.
+
+CI: `.github/workflows/build.yml` calls `image.yml` twice. Pull requests (Renovate's
+branches too) get `packages: read`, so no action they run can push an image; main gets
+`packages: write`. Checkout keeps no token (`persist-credentials: false`). Only the Sign
+step sees the signing key. Renovate waits 14 days before taking a new action release.
+Signing and the update policy: docs/RELEASES.md → Signing.
+
+nethogs keeps its capabilities, but only `wheel` may run it (0750).
+
 ## Image layers (rechunk)
 
 `scripts/rechunk.sh` repacks the built image with `rpm-ostree compose
@@ -1862,6 +1886,14 @@ a PIN** and **PIN at start-up** (TPM chip and PIN; only when `/sys/class/tpm/tpm
 says TPM 2.0). The PIN is 4 to 12 digits, typed twice on the same screen. Nothing
 leaves the computer, so there's no PrivacyNote.
 
+**Security rules (audit, 2026-12-02).** The PIN stops working the moment the account's
+password changes or the account is locked: every PIN login checks the password it holds
+against `/etc/shadow` again. A PIN record names its account's uid and home folder (inode), so a deleted account's PIN
+never works for a new account of that name. (A `USERDEL_CMD` hook can't do it: SELinux
+keeps `userdel` out of `/var/lib`.) Records without them (none ship) still work. Questions for one account run one at a time (`flock` on `/run/oni-pin/<user>.lock`),
+so parallel guesses can't skip the wrong-PIN count. The password handed to the login
+screen's keyring lives 5 seconds.
+
 **PIN login (like a phone).** After the full password, a PIN logs in at the login
 screen and unlocks the DMS lock screen for a window (72 hours; 8, 24 or 168 in the
 settings page, 1 to 720 with `ujust pin window`). The window opens at start-up from the
@@ -2028,7 +2060,10 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   help them. Our table allows DHCP and DNS into, and forwarding through, `virbr*`
   (libvirt), `waydroid*`, `podman*`, `cni-*`, `docker*`, `br-*` (set `bridges`),
   `tailscale0` (forward only) and `ct status dnat` (published container ports). Add a new
-  bridge name there when a new tool appears.
+  bridge name there when a new tool appears. Forwarding is out of bridges and hotspots
+  only (`iifname`): the network can't open connections into containers, Android or
+  hotspot clients by routing through this PC (audit, 2026-12-02); replies and published
+  ports still come in.
 - Hotspot (NetworkManager "shared" connections; firewalld had its `nm-shared` zone):
   `/usr/lib/NetworkManager/dispatcher.d/50-oni-blue-firewall` puts the interface in the
   set `nm_shared` on up and takes it out on down. It notes it in `/run/oni-blue/nm-shared/`,

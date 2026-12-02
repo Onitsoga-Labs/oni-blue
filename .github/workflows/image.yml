@@ -1,0 +1,114 @@
+# Oni Blue DX: build one architecture, boot-test it, and (main only) push it.
+# Called by build.yml. The caller sets the token's rights: pull requests (Renovate's
+# branches too) get a read-only token, so a hijacked action can't push an image.
+name: build-image-arch
+on:
+  workflow_call:
+    inputs:
+      publish: { type: boolean, default: false }
+
+env:
+  IMAGE_NAME: oni-blue-dx
+  BCVK_VERSION: v0.22.0
+  BCVK_SHA256: eb72198c0d36fab75bfcadbb6794a87afa6f496a4da6b1b34d27728243fa6474
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-26.04 }   # bcvk's own CI host
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    env:
+      PUBLISH: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+
+      - name: Every upstream is credited in the README
+        run: scripts/check-credits.sh
+
+      - name: Everything we make speaks every DMS language
+        run: python3 scripts/check-translations.py
+
+      - name: Make room on the runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      # x86: bootc's own runner setup (KVM access, AppArmor exception for the VM
+      # helper container, newer QEMU, more disk). Needed for the boot test below.
+      - uses: bootc-dev/actions/bootc-host-setup@4633830d94aef6d47d77fd0a56ac281354996863 # main, 2026-11
+        if: matrix.arch == 'amd64'
+        with: { libvirt: 'true' }
+
+      # Our own version label. Without it the image keeps Silverblue's
+      # org.opencontainers.image.version (e.g. 45.20261128.0), so two Oni builds on one
+      # Fedora compose look the same to rpm-ostree and DMS ("Up to date").
+      - name: Build
+        run: |
+          FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
+          podman build --format docker \
+            --label "org.opencontainers.image.version=$FV.$(date -u +%Y%m%d).$GITHUB_RUN_NUMBER" \
+            -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .
+
+      # Repack into package-sized layers: packages we removed from the base really go
+      # (about 1 GB less to install), and an update downloads only the packages that
+      # changed. The boot test below runs on the repacked image.
+      - name: Repack (rechunk)
+        run: scripts/rechunk.sh "localhost/$IMAGE_NAME:${{ matrix.arch }}"
+
+      # Boot the new image in a throwaway VM and run its own self-test (x86 runners have KVM)
+      - name: Install bcvk
+        if: matrix.arch == 'amd64'
+        run: |
+          sudo apt-get install -yq ovmf virtiofsd openssh-client
+          curl -fsSLO "https://github.com/bootc-dev/bcvk/releases/download/$BCVK_VERSION/bcvk-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$BCVK_SHA256  bcvk-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c -
+          tar -xzf bcvk-x86_64-unknown-linux-gnu.tar.gz
+          sudo install -m 0755 bcvk-x86_64-unknown-linux-gnu /usr/local/bin/bcvk
+      # Rootless, as bcvk's own CI runs it (rootful fails to set up its helper container)
+      - name: Boot test (self-test in a VM)
+        id: boottest
+        if: matrix.arch == 'amd64'
+        continue-on-error: true
+        run: |
+          mkdir -p result
+          # sshd is off on Oni Blue (a desktop) and its firewall closes port 22: start sshd
+          # and skip the firewall only in this test VM, so bcvk can get in
+          bcvk ephemeral run -d --rm -K --console --name oni-test --memory 6G --vcpus 4 \
+            --karg systemd.wants=sshd.service --karg systemd.mask=oni-firewall.service "localhost/$IMAGE_NAME:amd64"
+          # Wait up to 10 minutes for the VM to boot and answer over SSH
+          up=0
+          for i in $(seq 60); do
+            if timeout 30 bcvk ephemeral ssh oni-test true 2>/dev/null; then up=1; break; fi
+            sleep 10
+          done
+          if [ "$up" = 1 ]; then
+            echo "VM is up after about $((i * 10)) s"
+            bcvk ephemeral ssh oni-test 'sleep 45; /usr/libexec/oni-blue/self-test --ephemeral' | tee result/self-test.txt || true
+            bcvk ephemeral ssh oni-test 'journalctl -b --no-pager -u greenboot-healthcheck | tail -40; systemctl --failed --no-pager' > result/greenboot.txt 2>&1 || true
+          else
+            echo "VM never answered over SSH" | tee result/self-test.txt
+          fi
+          echo "::group::VM console (last 150 lines)"
+          podman logs oni-test 2>&1 | tail -150 | tee result/console.txt
+          echo "::endgroup::"
+          podman rm -f oni-test >/dev/null 2>&1 || true
+          grep -q '^RESULT: .* 0 failed' result/self-test.txt
+      - name: Record the boot test result
+        if: matrix.arch == 'amd64'
+        run: echo "${{ steps.boottest.outcome }}" > result/boot-test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.arch == 'amd64'
+        with: { name: boot-test, path: result/ }
+
+      - name: Publish this architecture
+        if: env.PUBLISH == 'true'
+        run: |
+          IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
+          echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          podman push "localhost/$IMAGE_NAME:${{ matrix.arch }}" "docker://$IMG:${GITHUB_SHA::12}-${{ matrix.arch }}"
+

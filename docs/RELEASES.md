@@ -30,22 +30,34 @@ New GitHub packages start private, and then PCs can't download updates. Open
 ## Signing (one-time setup, owner only)
 
 Images are signed with [cosign](https://docs.sigstore.dev/) once a key exists. The key is
-a secret, so the owner creates it on their own PC:
+a secret, so the owner makes it on their own PC, once:
 
 ```bash
-nix run nixpkgs#cosign -- generate-key-pair
+scripts/setup-signing.sh
 ```
 
-It asks for a password (you can leave it empty). Then:
+It makes the key pair (in a throwaway cosign container), saves the private key and its
+password as the `SIGNING_SECRET` and `SIGNING_PASSWORD` repository secrets (with `gh`),
+and writes the public key to `system_files/etc/pki/containers/oni-blue.pub`. Commit that
+file. The private key stays in `output/signing/` (never committed): move it to a password
+manager, then delete it.
 
-1. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
-   Name `SIGNING_SECRET`, value: the contents of `cosign.key`. If you set a password,
-   add it as `SIGNING_PASSWORD`.
-2. Commit **`cosign.pub` only** to the repo root. Never commit `cosign.key`.
-3. Keep `cosign.key` somewhere safe (a password manager), then delete the local copy.
+From the next build on:
 
-The next build signs itself. PCs will check the signature against `cosign.pub`
-(planned: the image's container policy).
+- CI signs every published image (only the Sign step sees the key).
+- The image ships `/etc/containers/policy.json`: updates from
+  `ghcr.io/onitsoga-labs/oni-blue-dx` must carry this signature (`build_files/build.sh`).
+- The installer writes the new system's origin as `ostree-image-signed:docker://…`, so
+  `bootc upgrade` and rpm-ostree follow that policy. (bootc's default,
+  `ostree-unverified-registry:`, skips it.)
+- A build with no key fails instead of publishing an unsigned image.
+
+Losing the key means PCs refuse every new update. Keep the copy safe. To change keys:
+ship an image signed with the old key that carries the new public key, then switch CI
+to the new key.
+
+Not yet: Keyless signing (GitHub's OIDC) can't be checked by `policy.json`, which
+only matches Fulcio certificates by e-mail, and GitHub's are URIs.
 
 ## Keeping build tools current
 

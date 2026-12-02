@@ -19,6 +19,8 @@ for _ in $(seq 90); do
     sleep 10
 done
 [ -x "$BREW" ] || { echo "Homebrew isn't ready yet. Try again later: ujust install-helium" >&2; exit 1; }
+# Homebrew is the first account's: another account never runs its files
+[ -O /home/linuxbrew/.linuxbrew ] || { echo "Homebrew belongs to another account here, so Helium comes from it only for that account." >&2; exit 0; }
 
 if [ ! -x "$APP" ]; then
     # No internet yet (a laptop set up without Wi-Fi): wait for it, then download

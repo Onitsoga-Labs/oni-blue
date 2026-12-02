@@ -350,6 +350,7 @@ system, not your choices.
 | What | First setup | After that |
 |---|---|---|
 | App settings: Ghostty, DMS, Hyprland, title bars | Copied into your home folder when your account is made | Yours. Updates never touch them |
+| Screen lock | Locks before the computer sleeps (lid closed too), after 10 minutes idle on power and 5 on battery: DMS keys `lockBeforeSuspend`, `acLockTimeout`, `batteryLockTimeout`, copied into your home once | DMS Settings → Power & Sleep. Your choice stays |
 | Terminal logo (fastfetch) | On, unless you turned it off in the installer. The layout is `/etc/xdg/fastfetch/config.jsonc`, updated with the OS | `ujust fastfetch off` saves your choice in `~/.config/oni-blue/fastfetch-off`. Your own `~/.config/fastfetch/config.jsonc` wins over our layout |
 | Title bars | Auto, with Oni Blue's picks for a few apps (a bar on Ghostty, Android apps (our app and each Android app) and Wallpapers; none on DMS's windows), in `/usr/share/oni-blue/hypr/hyprbars-defaults.txt`, updated with the OS | Your Show, Hide, All windows and button choices (Title bars tab, saved in `~/.config/hypr/hyprbars-*.txt`) load after ours and always win |
 | Colors | DMS's own Material palette ("dms"), from the wallpaper | DMS Settings → Theme & Colors → Material palette (2021, 2025 or dms) |

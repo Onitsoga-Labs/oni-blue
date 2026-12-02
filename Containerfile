@@ -30,7 +30,8 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}
 
 # Homebrew (Universal Blue): unpacks on first boot, updates itself, no restart needed
-COPY --from=ghcr.io/ublue-os/brew:latest /system_files /
+# Pinned by digest: it writes root files into the OS (Renovate updates the pin)
+COPY --from=ghcr.io/ublue-os/brew:latest@sha256:5f432f48d8638406765feffbbb2f2f1e20c22a3e9e6d718605f40e67af18545c /system_files /
 COPY system_files/ /
 COPY --from=icons /out/ /
 COPY --from=hyprbars /out/libhyprbars.so /usr/lib64/hyprland/plugins/libhyprbars.so

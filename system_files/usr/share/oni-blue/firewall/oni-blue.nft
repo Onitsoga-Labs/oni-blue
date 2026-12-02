@@ -82,10 +82,10 @@ table inet oni_blue {
 		ct status dnat accept
 		ct state invalid drop
 		jump local_forward
+		# Out from containers, Android and hotspot clients. Not in: the network can't open
+		# connections to them (replies and published ports are let in above)
 		iifname @bridges accept
-		oifname @bridges accept
 		iifname @nm_shared accept
-		oifname @nm_shared accept
 		# Tailscale exit node or subnet router: Tailscale decides who may use it
 		iifname "tailscale0" accept
 		oifname "tailscale0" accept

@@ -312,9 +312,9 @@ nightly build pulls the newest Fedora Silverblue, Homebrew layer and packages.
 2. **Two channels.**
    - `:testing` is every passing nightly. For the VM and brave testers.
    - `:stable` is a `:testing` build that also booted in a VM. **Your PC uses this one.**
-3. **Signed images (coming).** The build is ready to sign each image, and once the
-   signing key is in place your PC will refuse an update we didn't sign, so a hacked
-   download can't sneak in. Today images aren't signed yet (see the Roadmap).
+3. **Signed images (coming).** The build signs each image and installs set up the check:
+   once the signing key is in place, your PC refuses an update we didn't sign, so a
+   hacked download can't sneak in. Today images aren't signed yet (see the Roadmap).
 4. **Boot-menu rollback.** The previous version is always one reboot away.
 5. **Automatic rollback.** If a new version fails its health checks on 3 boots in a
    row, your PC goes back to the previous one by itself (greenboot).
@@ -429,10 +429,12 @@ downloads. Nothing on your disks changes until you click **Erase and install**.
 **Already on Bluefin, Aurora, Bazzite or another bootc system?** Switch over:
 
 ```bash
-sudo bootc switch ghcr.io/onitsoga-labs/oni-blue-dx:stable
+sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/onitsoga-labs/oni-blue-dx:stable
 ```
 
-Reboot, and you're on Oni Blue DX. Switching back works the same way.
+Reboot, and you're on Oni Blue DX. `ostree-image-signed` makes updates follow the image's
+signature policy, which checks our signature once the signing key ships. Switching back
+works the same way.
 
 ---
 
