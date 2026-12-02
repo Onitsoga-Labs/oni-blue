@@ -239,7 +239,7 @@ notchblock() { # notchblock 1|"": finish's lines on a copy of /etc/skel's DMS se
 }
 nb="$(notchblock 1)"; skelbar="$(jq -c '.barConfigs[0] | [.leftWidgets, .centerWidgets, .rightWidgets] | map(length) | add' "$repo/system_files/etc/skel/.config/dms/settings.json")"
 check "notch: only a 400 px Spacer in the middle" j '.c == [{"id": "spacer", "enabled": true, "size": 400}]' <<<"$nb"
-check "notch: monitors and music end the left side, the clock starts the right" j '.l[-3:] == ["cpuUsage", "memUsage", "music"] and .r[0] == "clock"' <<<"$nb"
+check "notch: monitors, music and the three buttons end the left side, the clock starts the right" j '.l[-6:] == ["cpuUsage", "memUsage", "music", "oniLightDark", "windowTransparency", "oniColorPicker"] and .r[0] == "clock" and .r[1] == "weather"' <<<"$nb"
 check "notch: every widget kept, on the left or the right" test "$(jq '(.l | length) + (.r | length)' <<<"$nb")" = "$skelbar"
 check "no notch: the bar stays as /etc/skel has it" test "$(notchblock '' | jq -c .c)" = "$(jq -c '.barConfigs[0].centerWidgets' "$repo/system_files/etc/skel/.config/dms/settings.json")"
 

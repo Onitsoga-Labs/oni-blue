@@ -253,7 +253,7 @@ ShellRoot {
     property string weather: "location" // starts picked, so Install works at once (owner, 2026-11-29)
     property string weatherCity: ""
     // "Find my city once": nothing is sent until the person presses "Find my city now"
-    // (owner, 2026-12-02). Install without pressing it: no lookup, the weather starts off.
+    // (owner, 2026-12-02). Install waits for it, or for another choice (owner, 2026-12-02).
     // "" not yet, looking, found (weatherPlace {lat, lon, name}), failed
     property string placeState: ""
     property var weatherPlace: null
@@ -380,6 +380,24 @@ ShellRoot {
     property var details: ({})          // step id -> latest detail line
     property string errorText: ""
     property int elapsed: 0
+    // Two clocks for the Done screen (owner, 2026-12-02): Oni Blue's work and the person's
+    // choices. Seconds on our own tick, not the wall clock, which jumps when the time syncs.
+    // -1 not yet. Choices start when the person leaves the welcome screen.
+    property int tick: 0
+    property int tChoices0: -1
+    property int tCopy0: -1
+    property int tCopyEnd: -1
+    property int tInstall: -1
+    property int tEnd: -1
+    Timer { interval: 1000; repeat: true; running: root.tChoices0 >= 0 && root.tEnd < 0; onTriggered: root.tick++ }
+    readonly property bool timesKnown: tChoices0 >= 0 && tCopy0 >= 0 && tCopyEnd >= 0 && tInstall >= 0 && tEnd >= 0
+    readonly property int tFinish0: Math.max(tInstall, tCopyEnd)          // finish waits for the copy
+    readonly property int obCopy: tCopyEnd - tCopy0
+    readonly property int obFinish: tEnd - tFinish0
+    readonly property int obTime: obCopy + obFinish                       // Oni Blue working
+    readonly property int choicesTime: tInstall - tChoices0
+    readonly property int choicesDuringCopy: Math.max(0, Math.min(tInstall, tCopyEnd) - tCopy0)
+    readonly property int waitedOnYou: Math.max(0, tInstall - tCopyEnd)  // what the choices added
 
     readonly property var startOrder: ["prepare", "format", "encrypt", "copy", "apps", "copied"]
     readonly property var finishOrder: ["wait", "password", "account", "settings", "unmount", "done"]
@@ -452,7 +470,7 @@ ShellRoot {
     readonly property bool userOk: /^[a-z_][a-z0-9_-]{0,31}$/.test(userName)
     readonly property bool hostOk: /^[A-Za-z0-9][A-Za-z0-9-]{0,62}$/.test(hostName)
     readonly property bool passOk: password.length >= 1 && password === password2
-    readonly property bool weatherOk: (weather === "location" && placeState !== "looking") || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
+    readonly property bool weatherOk: (weather === "location" && (placeState === "found" || auto !== null)) || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
     readonly property bool accountOk: fullName.trim() !== "" && userOk && passOk && hostOk
     // Oni Blue's own wallpapers ("always" in the list) always come along and aren't
     // shown; the Wallpapers screen offers only the extras.
@@ -815,7 +833,7 @@ ShellRoot {
         stderr: StdioCollector { id: startErr }
         onExited: code => {
             root.copyState = code === 0 ? "done" : "failed"
-            if (code === 0) { root.copyPct = 100; if (!root.copyTime) root.copyTime = root.elapsed }
+            if (code === 0) { root.copyPct = 100; root.tCopyEnd = root.tick; if (!root.copyTime) root.copyTime = root.elapsed }
             else {
                 if (root.errorText === "") root.errorText = startErr.text || i18n.tr("Copying stopped unexpectedly (code %1).").arg(code)
                 if (root.page !== 6) root.page = 6
@@ -829,7 +847,7 @@ ShellRoot {
         stdout: SplitParser { onRead: l => root.handle(l, "finish") }
         stderr: StdioCollector { id: finishErr }
         onExited: code => {
-            if (code === 0) { root.installed = true; return }   // the mark lands, then Done
+            if (code === 0) { root.tEnd = root.tick; root.installed = true; return }   // the mark lands, then Done
             if (root.errorText === "") root.errorText = finishErr.text || i18n.tr("The last step stopped unexpectedly (code %1).").arg(code)
             root.page = 6
         }
@@ -868,6 +886,7 @@ ShellRoot {
     }
     function confirmErase() {
         copyState = "running"
+        tCopy0 = tick; tCopyEnd = -1; tInstall = -1; tEnd = -1
         elapsed = 0; copyPct = 0; copyBytes = 0; copyTotal = 0; rateT0 = -1; rateSamples = []; copyTime = 0
         startIdx = -1; finishIdx = -1; details = ({}); errorText = ""
         startCopy.running = true
@@ -879,9 +898,7 @@ ShellRoot {
             username: userName, fullname: fullName.trim(), password: password,
             unlock: encrypt ? unlock : "password", pin: usesPin ? pin : "",
             hostname: hostName, timezone: timezone, keymap: keymap,
-            // Find my city never pressed: nothing was looked up, so no weather (finish would
-            // look it up otherwise; only a test install may)
-            weather: weather === "location" && !weatherPlace && auto === null ? "off" : weather,
+            weather: weather,   // "location" without a place: only a test install; finish looks it up
             weathercity: weather === "city" ? weatherCity.trim() : "",
             weatherplace: weather === "location" && weatherPlace ? JSON.stringify(weatherPlace) : "",
             walls: wallsKept.map(w => w.id).join(" "),
@@ -898,6 +915,7 @@ ShellRoot {
             avatar: avatar
         }))
         password = ""; password2 = ""   // the backend has it now; keep no copy in memory
+        tInstall = tick
         page = 4
         finish.running = true
     }
@@ -1003,6 +1021,7 @@ ShellRoot {
     onPageChanged: {
         focusTimer.start()
         langOpen = false
+        if (page !== 0 && tChoices0 < 0) tChoices0 = tick
         if (page === 10) browserAsked = true
         if (page === 5 && stickDisk === "") unplugWatch.running = true
     }
@@ -2189,7 +2208,7 @@ ShellRoot {
                                     }
                                     // Find my city once: nothing leaves this computer until the person
                                     // presses the button, with who gets what right next to it
-                                    // (owner, 2026-12-02). Not pressed: no lookup, weather starts off.
+                                    // (owner, 2026-12-02). Install waits until it is found or another option is picked.
                                     ColumnLayout {
                                         Layout.fillWidth: true
                                         Layout.topMargin: 14
@@ -2227,7 +2246,7 @@ ShellRoot {
                                                 Layout.fillWidth: true; wrapMode: Text.WordWrap
                                                 visible: root.placeState !== "looking"
                                                 text: root.placeState === "found" ? i18n.tr("Found: %1").arg(root.weatherPlace.name || (root.weatherPlace.lat + ", " + root.weatherPlace.lon))
-                                                    : i18n.tr("Not looked up yet. If you install now, the weather starts off.")
+                                                    : i18n.tr("Not looked up yet. Press Find my city now, or pick another option.")
                                                 color: root.placeState === "found" ? root.cream : root.muted; font.family: root.font; font.pixelSize: 14
                                             }
                                             Item { visible: root.placeState === "looking"; Layout.fillWidth: true }
@@ -2917,8 +2936,9 @@ ShellRoot {
                             }
                         }
                         Item { height: 6 }
-                        // Install time, centred
+                        // Install time, centred; on Done, the two clocks
                         Rectangle {
+                            visible: root.page === 4 || !root.timesKnown
                             Layout.alignment: Qt.AlignHCenter
                             implicitWidth: timeRow.implicitWidth + 32; implicitHeight: 34; radius: 17
                             color: "transparent"; border.color: root.line
@@ -2930,6 +2950,7 @@ ShellRoot {
                                 Text { text: root.mmss(root.elapsed); color: root.cream; font.family: root.mono; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
                             }
                         }
+                        Times { id: doneTimes; visible: root.page === 5 && root.timesKnown; Layout.alignment: Qt.AlignHCenter }
                         Item { Layout.fillHeight: true }
                     }
                 }
@@ -3050,7 +3071,7 @@ ShellRoot {
             }
             Text {
                 visible: root.page === 8 && !root.weatherOk
-                text: root.weather === "city" ? i18n.tr("Type your city for the weather") : i18n.tr("Pick an option for the weather")
+                text: root.weather === "city" ? i18n.tr("Type your city for the weather") : root.weather === "location" ? i18n.tr("Press Find my city now, or pick another option for the weather") : i18n.tr("Pick an option for the weather")
                 color: root.warn; font.family: root.font; font.pixelSize: 14
             }
             Btn {
@@ -3393,6 +3414,90 @@ ShellRoot {
         ]
     }
     // A page title; with an icon, the icon sits in a soft circle before it
+    // One part of a Times bar
+    component TimeSeg: Rectangle {
+        id: sg
+        required property Item view
+        property int from: 0
+        property int to: 0
+        property string label: ""
+        property bool outlined: false
+        visible: to > from
+        x: sg.view.segX(from, to); width: Math.max(4, sg.view.xAt(to) - sg.view.xAt(from)); height: 14; radius: 7
+        border.width: outlined ? 1 : 0; border.color: root.dim
+        opacity: hov.containsMouse || sg.view.tip === "" ? 1 : 0.55
+        Behavior on opacity { NumberAnimation { duration: 120 } }
+        MouseArea {
+            id: hov
+            anchors.fill: parent; hoverEnabled: true
+            onContainsMouseChanged: if (containsMouse) {
+                const p = sg.mapToItem(sg.view, sg.width / 2, 0)
+                sg.view.tip = sg.label; sg.view.tipX = p.x; sg.view.tipY = p.y
+            } else if (sg.view.tip === sg.label) sg.view.tip = ""
+        }
+    }
+    // Done: Oni Blue's work and the person's choices on one time line. Hover a part for
+    // its time; the line under it says what the choices added (nothing while the copy ran).
+    component Times: Item {
+        id: tm
+        implicitWidth: tcol.implicitWidth; implicitHeight: tcol.implicitHeight
+        readonly property real span: Math.max(1, root.tEnd - root.tChoices0)
+        readonly property real barW: 380
+        function xAt(t) { return (t - root.tChoices0) / span * barW }
+        function segX(from, to) { return i18n.rtl ? barW - xAt(to) : xAt(from) }   // time runs right to left too
+        property string tip: ""
+        property real tipX: 0
+        property real tipY: 0
+        ColumnLayout {
+        id: tcol
+        anchors.fill: parent
+        spacing: 8
+        GridLayout {
+            columns: 3; columnSpacing: 14; rowSpacing: 10
+            Text { text: "Oni Blue"; color: root.cream; font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold }
+            Item {
+                implicitWidth: tm.barW; implicitHeight: 14
+                Rectangle { anchors.fill: parent; radius: 7; color: root.line; opacity: 0.5 }
+                TimeSeg { view: tm; from: root.tCopy0; to: root.tCopyEnd; color: root.blue
+                      label: i18n.tr("Copy: %1").arg(root.mmss(root.obCopy)) }
+                TimeSeg { view: tm; from: root.tCopyEnd; to: root.tInstall; color: "transparent"; outlined: true
+                      label: i18n.tr("Waiting for you: %1").arg(root.mmss(root.waitedOnYou)) }
+                TimeSeg { view: tm; from: root.tFinish0; to: root.tEnd; color: Qt.lighter(root.blue, 1.35)
+                      label: i18n.tr("Finish: %1").arg(root.mmss(root.obFinish)) }
+            }
+            Text { text: root.mmss(root.obTime); color: root.cream; font.family: root.mono; font.pixelSize: 14 }
+            Text { text: i18n.tr("Your choices"); color: root.cream; font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold }
+            Item {
+                implicitWidth: tm.barW; implicitHeight: 14
+                Rectangle { anchors.fill: parent; radius: 7; color: root.line; opacity: 0.5 }
+                TimeSeg { view: tm; from: root.tChoices0; to: root.tCopy0; color: root.muted
+                      label: i18n.tr("Before the copy: %1").arg(root.mmss(root.tCopy0 - root.tChoices0)) }
+                TimeSeg { view: tm; from: root.tCopy0; to: Math.min(root.tInstall, root.tCopyEnd); color: root.cream
+                      label: i18n.tr("While Oni Blue copied: %1").arg(root.mmss(root.choicesDuringCopy)) }
+                TimeSeg { view: tm; from: root.tCopyEnd; to: root.tInstall; color: root.warn
+                      label: i18n.tr("After the copy: %1").arg(root.mmss(root.waitedOnYou)) }
+            }
+            Text { text: root.mmss(root.choicesTime); color: root.cream; font.family: root.mono; font.pixelSize: 14 }
+        }
+        Text {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.maximumWidth: 520; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+            text: (root.waitedOnYou === 0 ? i18n.tr("Your choices added no time: you finished while Oni Blue was copying.")
+                   : i18n.tr("Your choices added %1: Oni Blue waited for you after the copy.").arg(root.mmss(root.waitedOnYou)))
+                  + "\n" + i18n.tr("Start to finish: %1.").arg(root.mmss(root.tEnd - root.tChoices0))
+            color: root.muted; font.family: root.font; font.pixelSize: 13
+        }
+        }
+        // The hover tip, over the bars
+        Rectangle {
+            visible: tm.tip !== ""
+            z: 5
+            x: Math.max(0, Math.min(tm.width - width, tm.tipX - width / 2)); y: tm.tipY - height - 6
+            width: tipText.implicitWidth + 16; height: tipText.implicitHeight + 8; radius: 6
+            color: root.night; border.color: root.line
+            Text { id: tipText; anchors.centerIn: parent; text: tm.tip; color: root.cream; font.family: root.font; font.pixelSize: 13 }
+        }
+    }
     component Title: Text {
         id: tt
         property string icon: ""

@@ -620,14 +620,15 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
         chown --reference="$h" "$h/.config/hypr/hyprbars-style.txt"
     fi
     # A camera notch: DMS's bar keeps its middle free with a Spacer (DMS's own widget, its
-    # width set in DMS Settings → Bar → Widgets). System monitors and music move to the end
-    # of the left side, the clock and the rest to the start of the right. Seeded once.
+    # width set in DMS Settings → Bar → Widgets). System monitors, music and the light/dark,
+    # transparency and color picker buttons move to the end of the left side (owner,
+    # 2026-12-02); the clock and weather to the start of the right. Seeded once.
     local notch=no
     if [ "$(get notch)" = 1 ]; then
         notch=yes
         setjson "$h/.config/dms/settings.json" '.barConfigs[0] |= (
             def wid: if type == "object" then .id else . end;
-            ["cpuUsage", "memUsage", "music"] as $left
+            ["cpuUsage", "memUsage", "music", "oniLightDark", "windowTransparency", "oniColorPicker"] as $left
             | .leftWidgets += [.centerWidgets[] | select(wid as $i | $left | index($i))]
             | .rightWidgets = [.centerWidgets[] | select(wid as $i | $left | index($i) | not)] + .rightWidgets
             | .centerWidgets = [{"id": "spacer", "enabled": true, "size": 400}])'

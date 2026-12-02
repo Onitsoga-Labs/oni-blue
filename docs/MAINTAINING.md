@@ -1523,7 +1523,8 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   to Title bars' own `~/.config/hypr/hyprbars-style.txt` once (no file means right). For
   `notch`, it changes `barConfigs[0]` in DMS's `settings.json` once: `centerWidgets`
   becomes DMS's own `spacer` widget (`size` 400; its width is a stepper in DMS → Bar →
-  Widgets), `cpuUsage`, `memUsage` and `music` go to the end of `leftWidgets`, and the
+  Widgets), `cpuUsage`, `memUsage`, `music`, `oniLightDark`, `windowTransparency` and
+  `oniColorPicker` go to the end of `leftWidgets` (owner, 2026-12-02), and the
   other center widgets to the start of `rightWidgets`. If DMS renames the spacer or its
   `size` key (`BarWidgetDefaults.js`), fix the jq in `finish` and its test. It seeds DMS's own `isLightMode` in
   `~/.local/state/dms/session.json` (DMS's light/dark switch changes it later), DMS's
@@ -1593,15 +1594,16 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   picture. Leaving out every extra is fine. `finish` copies the own set and the kept
   extras from the live system into the new home folder (see Wallpapers).
 - The Privacy screen (page 8) asks about the weather (find my city once / type a city /
-  no weather). "Find my city once" starts picked, so Install works at once (owner's call,
+  no weather). "Find my city once" starts picked (owner's call,
   2026-11-29; the sharing switches stay off). Nothing is sent until the person presses
   the glowing "Find my city now" button (owner, 2026-12-02); its PrivacyNote and "Don't
   want this? Choose Type a city or No weather." sit right under it. The press runs
   `oni-install place <lang>` once: BeaconDB, then Nominatim for the name, rounded to about
   100 m. The screen shows "Found: …" with Change (to a typed city); offline or no answer,
-  it switches to typing a city. Install waits while it looks. Install without the press
-  sends `weather: off` (the screen says so: "If you install now, the weather starts
-  off"); only a test install (`root.auto`) keeps `location` for `finish` to look up. `finish` writes the answer
+  it switches to typing a city. Install stays off until the city is found or another
+  option is picked (owner, 2026-12-02; the screen says "Press Find my city now, or pick
+  another option"); only a test install (`root.auto`) may send `location` without a place,
+  for `finish` to look up. `finish` writes the answer
   into the new account's DMS files with jq: `weatherEnabled` in `settings.json`, the place
   (`weatherLocation`, `weatherCoordinates`) in `session.json`. No GeoClue agent; a test
   install without a found place looks it up in `finish`, and turns weather off if that
@@ -1740,6 +1742,16 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     goes, it restarts with sysrq (emergency sync, then reboot); the new disk is already
     synced and closed. The wizard sees the same thing in `/sys` and shows "Restarting".
     A DVD or a VM's disc prints `STICK none` and the screen keeps its Restart button.
+  - Install times (owner, 2026-12-02): the Install time pill counts only while the copy
+    runs or the finish step works, so it pauses while Oni Blue waits for the person. The
+    Done screen shows `Times`: two bars on one time line, "Oni Blue" (copy, an outlined
+    "waiting for you" gap, finish) and "Your choices" (before the copy, during it, after
+    it), each part with a hover tip. The line under it says what the choices added: only
+    the time after the copy ended (zero if Install came first), plus start to finish.
+    The clocks are seconds on the wizard's own `tick`, not `Date.now()` (the wall clock
+    jumps when the time syncs); `tChoices0` is set when the person leaves the welcome
+    screen. A failed copy and Try again start Oni Blue's times over; the choices keep
+    counting. Right to left, time runs right to left.
   - The installed system is `ostree/deploy/<stateroot>/deploy/<checksum>.<n>`. Look for
     exactly that; a loose "any folder under deploy/" also matches `<stateroot>/var/cache`.
   - `/proc`, `/sys` and `/dev` are bound into the new system with `--rbind` and then
