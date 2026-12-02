@@ -1226,35 +1226,59 @@ ShellRoot {
                             spacing: 16
                             Title { icon: "hard-drives"; text: i18n.tr("Where should Oni Blue go?") }
                             Sub { text: i18n.tr("Pick the disk inside this computer. The drive you started from isn't listed.") }
-                            Repeater {
-                                model: root.disks
-                                delegate: Rectangle {
-                                    id: dk
-                                    required property var modelData
-                                    readonly property bool picked: root.disk !== null && root.disk.path === modelData.path
-                                    Layout.fillWidth: true
-                                    height: 84; radius: 16
-                                    color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (dka.containsMouse ? root.panel2 : root.panel)
-                                    border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
-                                    border.width: 2
-                                    activeFocusOnTab: true
-                                    Keys.onReturnPressed: root.disk = dk.modelData
-                                    Keys.onSpacePressed: root.disk = dk.modelData
-                                    Behavior on color { ColorAnimation { duration: 140 } }
-                                    RowLayout {
-                                        anchors { fill: parent; leftMargin: 22; rightMargin: 22 }
-                                        spacing: 18
-                                        Badge { icon: dk.modelData.removable ? "usb" : "hard-drive"; size: 48; tint: dk.picked ? root.blue : root.muted }
-                                        ColumnLayout {
-                                            spacing: 2
-                                            Text { text: root.said(dk.modelData.model); color: root.cream; font.family: root.font; font.pixelSize: 18; font.weight: Font.DemiBold }
-                                            Text { text: root.human(dk.modelData.size) + "  ·  " + dk.modelData.path + (dk.modelData.removable ? "  ·  " + i18n.tr("external") : ""); color: root.muted; font.family: root.font; font.pixelSize: 14 }
+                            // Three disks show, then the list scrolls: a computer with many
+                            // disks never pushes the encryption choice off the screen
+                            Item {
+                                visible: root.disks.length > 0
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: Math.min(root.disks.length, 3) * 92 - 8
+                                clip: true
+                                Flickable {
+                                    id: diskFlick
+                                    anchors { fill: parent; rightMargin: diskFlick.contentHeight > diskFlick.height ? 14 : 0 }
+                                    contentHeight: diskCol.implicitHeight
+                                    boundsBehavior: Flickable.StopAtBounds
+                                    Column {
+                                        id: diskCol
+                                        width: diskFlick.width
+                                        spacing: 8
+                                        Repeater {
+                                            model: root.disks
+                                            delegate: Rectangle {
+                                                id: dk
+                                                required property var modelData
+                                                readonly property bool picked: root.disk !== null && root.disk.path === modelData.path
+                                                width: diskCol.width
+                                                height: 84; radius: 16
+                                                color: picked ? Qt.rgba(0.31, 0.55, 0.96, 0.16) : (dka.containsMouse ? root.panel2 : root.panel)
+                                                border.color: activeFocus ? root.cream : (picked ? root.blue : root.line)
+                                                border.width: 2
+                                                activeFocusOnTab: true
+                                                onActiveFocusChanged: if (activeFocus) {
+                                                    if (y < diskFlick.contentY) diskFlick.contentY = y
+                                                    else if (y + height > diskFlick.contentY + diskFlick.height) diskFlick.contentY = y + height - diskFlick.height
+                                                }
+                                                Keys.onReturnPressed: root.disk = dk.modelData
+                                                Keys.onSpacePressed: root.disk = dk.modelData
+                                                Behavior on color { ColorAnimation { duration: 140 } }
+                                                RowLayout {
+                                                    anchors { fill: parent; leftMargin: 22; rightMargin: 22 }
+                                                    spacing: 18
+                                                    Badge { icon: dk.modelData.removable ? "usb" : "hard-drive"; size: 48; tint: dk.picked ? root.blue : root.muted }
+                                                    ColumnLayout {
+                                                        spacing: 2
+                                                        Text { text: root.said(dk.modelData.model); color: root.cream; font.family: root.font; font.pixelSize: 18; font.weight: Font.DemiBold }
+                                                        Text { text: root.human(dk.modelData.size) + "  ·  " + dk.modelData.path + (dk.modelData.removable ? "  ·  " + i18n.tr("external") : ""); color: root.muted; font.family: root.font; font.pixelSize: 14 }
+                                                    }
+                                                    Item { Layout.fillWidth: true }
+                                                    Icon { visible: dk.picked; name: "check-circle"; size: 28; color: root.blue }
+                                                }
+                                                MouseArea { id: dka; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.disk = dk.modelData }
+                                            }
                                         }
-                                        Item { Layout.fillWidth: true }
-                                        Icon { visible: dk.picked; name: "check-circle"; size: 28; color: root.blue }
                                     }
-                                    MouseArea { id: dka; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.disk = dk.modelData }
                                 }
+                                ScrollTrack { flick: diskFlick }
                             }
                             Text {
                                 visible: root.disks.length === 0
@@ -1398,7 +1422,7 @@ ShellRoot {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 16
-                                Face { size: 92; Layout.alignment: Qt.AlignTop; pic: root.avatar; who: root.fullName }
+                                Face { size: 112; Layout.alignment: Qt.AlignTop; pic: root.avatar; who: root.fullName }
                                 Labeled {
                                     Layout.fillWidth: true
                                     label: i18n.tr("Your name"); icon: "user"
@@ -1430,7 +1454,7 @@ ShellRoot {
                                     }
                                 }
                             }
-                            // Account picture: a grid two rows high that scrolls; arrows or a click pick
+                            // Account picture: a grid three rows high that scrolls; arrows or a click pick
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 visible: root.avatarList.length > 0
@@ -1448,13 +1472,13 @@ ShellRoot {
                                 }
                                 Item {
                                     Layout.fillWidth: true
-                                    Layout.preferredHeight: 2 * 64
+                                    Layout.preferredHeight: 3 * 80
                                     GridView {
                                         id: avGrid
                                         anchors { fill: parent; rightMargin: avGrid.contentHeight > avGrid.height ? 14 : 0 }
                                         clip: true
-                                        cellHeight: 64
-                                        cellWidth: width / Math.max(1, Math.floor(width / 64))
+                                        cellHeight: 80
+                                        cellWidth: width / Math.max(1, Math.floor(width / 80))
                                         model: root.avatarList
                                         boundsBehavior: Flickable.StopAtBounds
                                         activeFocusOnTab: true
@@ -1485,17 +1509,17 @@ ShellRoot {
                                             Accessible.checked: picked
                                             Rectangle {
                                                 anchors.centerIn: parent
-                                                width: 60; height: 60; radius: 30
+                                                width: 76; height: 76; radius: 38
                                                 color: "transparent"
                                                 border.width: av.picked ? 3 : 2
                                                 border.color: av.picked ? (avGrid.activeFocus ? root.cream : root.blue) : (ava.containsMouse ? root.line : "transparent")
                                                 Behavior on border.color { ColorAnimation { duration: 140 } }
                                             }
-                                            Face { anchors.centerIn: parent; size: 48; pic: av.modelData.id }
+                                            Face { anchors.centerIn: parent; size: 64; pic: av.modelData.id }
                                             Rectangle {
                                                 visible: av.picked
-                                                x: parent.width / 2 + 13; y: parent.height / 2 + 13
-                                                width: 18; height: 18; radius: 9
+                                                x: parent.width / 2 + 18; y: parent.height / 2 + 18
+                                                width: 20; height: 20; radius: 10
                                                 color: root.blue; border.color: root.night; border.width: 2
                                                 Tick { anchors.centerIn: parent; font.pixelSize: 10 }
                                             }
@@ -1647,7 +1671,7 @@ ShellRoot {
                                 Cap { text: i18n.tr("Login screen") }
                                 RowLayout {
                                     spacing: 14
-                                    Face { size: 52; pic: root.avatar; who: root.fullName }
+                                    Face { size: 60; pic: root.avatar; who: root.fullName }
                                     ColumnLayout {
                                         spacing: 4
                                         Text {
@@ -3195,9 +3219,10 @@ ShellRoot {
             property real atX: 0
             property real atY: 0
             function close() { root.langOpen = false; langBtn.forceActiveFocus() }
-            width: langGrid.width + 24; height: langGrid.height + 24
+            // a small screen: as tall as fits, then it scrolls
+            width: langGrid.width + 24 + (langFlick.contentHeight > langFlick.height ? 14 : 0); height: Math.min(langGrid.height + 24, parent.height - 24)
             // Centered under the language button (above it when there's no room), like the keyboard list
-            x: Math.max(12, Math.min(parent.width - width - 12, atX - width / 2)); y: atY
+            x: Math.max(12, Math.min(parent.width - width - 12, atX - width / 2)); y: Math.max(12, Math.min(parent.height - height - 12, atY))
             radius: 14
             color: root.panel
             border.color: root.blue; border.width: 2
@@ -3208,25 +3233,37 @@ ShellRoot {
                 Qt.callLater(() => { const i = root.langs.findIndex(x => x.c === root.langNow); if (langRep.itemAt(i)) langRep.itemAt(i).forceActiveFocus() })
             }
             MouseArea { anchors.fill: parent }   // clicks inside don't close it
-            Grid {
-                id: langGrid
-                anchors.centerIn: parent
-                columns: langDrop.cols
-                spacing: 8
-                Repeater {
-                    id: langRep
-                    model: root.langs
-                    Chip {
-                        required property var modelData
-                        width: 172
-                        text: modelData.n
-                        icon: root.langNow === modelData.c ? "check-circle" : ""
-                        on: root.langNow === modelData.c
-                        onPicked: { root.setLang(modelData.c); root.langOpen = false; installBtn.forceActiveFocus() }
-                        Keys.onEscapePressed: langDrop.close()
+            Flickable {
+                id: langFlick
+                x: 12; y: 12
+                width: langGrid.width; height: parent.height - 24
+                contentHeight: langGrid.height
+                boundsBehavior: Flickable.StopAtBounds
+                clip: true
+                Grid {
+                    id: langGrid
+                    columns: langDrop.cols
+                    spacing: 8
+                    Repeater {
+                        id: langRep
+                        model: root.langs
+                        Chip {
+                            required property var modelData
+                            onActiveFocusChanged: if (activeFocus) {
+                                if (y < langFlick.contentY) langFlick.contentY = y
+                                else if (y + height > langFlick.contentY + langFlick.height) langFlick.contentY = y + height - langFlick.height
+                            }
+                            width: 172
+                            text: modelData.n
+                            icon: root.langNow === modelData.c ? "check-circle" : ""
+                            on: root.langNow === modelData.c
+                            onPicked: { root.setLang(modelData.c); root.langOpen = false; installBtn.forceActiveFocus() }
+                            Keys.onEscapePressed: langDrop.close()
+                        }
                     }
                 }
             }
+            ScrollTrack { flick: langFlick; anchors.margins: 8 }
         }
         // Keyboard list: opens under the Keyboard menu (above it when there's no room)
         MouseArea {
@@ -3242,8 +3279,9 @@ ShellRoot {
             property real atX: 0
             property real atY: 0
             function close() { root.kbOpen = false; kbBtn.forceActiveFocus() }
-            width: kbGrid.width + 24; height: kbGrid.height + 24
-            x: Math.max(12, Math.min(parent.width - width - 12, atX - width / 2)); y: atY
+            // a small screen: as tall as fits, then it scrolls
+            width: kbGrid.width + 24 + (kbFlick.contentHeight > kbFlick.height ? 14 : 0); height: Math.min(kbGrid.height + 24, parent.height - 24)
+            x: Math.max(12, Math.min(parent.width - width - 12, atX - width / 2)); y: Math.max(12, Math.min(parent.height - height - 12, atY))
             radius: 14
             color: root.panel
             border.color: root.blue; border.width: 2
@@ -3254,25 +3292,37 @@ ShellRoot {
                 Qt.callLater(() => { const i = root.keymaps.findIndex(m => m.k === root.keymap); if (kbRep.itemAt(i)) kbRep.itemAt(i).forceActiveFocus() })
             }
             MouseArea { anchors.fill: parent }   // clicks inside don't close it
-            Grid {
-                id: kbGrid
-                anchors.centerIn: parent
-                columns: win.width < 700 ? 2 : 3
-                spacing: 8
-                Repeater {
-                    id: kbRep
-                    model: root.keymaps
-                    Chip {
-                        required property var modelData
-                        width: 200
-                        text: modelData.t
-                        icon: root.keymap === modelData.k ? "check-circle" : ""
-                        on: root.keymap === modelData.k
-                        onPicked: { root.kbPicked = true; root.setKeymap(modelData.k); kbDrop.close() }
-                        Keys.onEscapePressed: kbDrop.close()
+            Flickable {
+                id: kbFlick
+                x: 12; y: 12
+                width: kbGrid.width; height: parent.height - 24
+                contentHeight: kbGrid.height
+                boundsBehavior: Flickable.StopAtBounds
+                clip: true
+                Grid {
+                    id: kbGrid
+                    columns: win.width < 700 ? 2 : 3
+                    spacing: 8
+                    Repeater {
+                        id: kbRep
+                        model: root.keymaps
+                        Chip {
+                            required property var modelData
+                            onActiveFocusChanged: if (activeFocus) {
+                                if (y < kbFlick.contentY) kbFlick.contentY = y
+                                else if (y + height > kbFlick.contentY + kbFlick.height) kbFlick.contentY = y + height - kbFlick.height
+                            }
+                            width: 200
+                            text: modelData.t
+                            icon: root.keymap === modelData.k ? "check-circle" : ""
+                            on: root.keymap === modelData.k
+                            onPicked: { root.kbPicked = true; root.setKeymap(modelData.k); kbDrop.close() }
+                            Keys.onEscapePressed: kbDrop.close()
+                        }
                     }
                 }
             }
+            ScrollTrack { flick: kbFlick; anchors.margins: 8 }
         }
     }
 
@@ -3517,20 +3567,24 @@ ShellRoot {
             Text { anchors.centerIn: parent; text: root.initials(face.who); color: root.cream; font.family: root.font; font.pixelSize: Math.round(parent.width * 0.37); font.weight: Font.Bold }
         }
         // A Canvas, not a ClippingRectangle: that needs shaders, and a computer on software
-        // drawing (safe graphics) shows nothing then
-        Canvas {
-            id: cv
-            anchors.fill: parent
-            visible: face.pic !== ""
-            readonly property string src: root.avatarUrl(face.pic)
-            onSrcChanged: if (src) { if (isImageLoaded(src)) requestPaint(); else loadImage(src) }
-            onImageLoaded: requestPaint()
-            onPaint: {
-                const c = getContext("2d")
-                c.reset()
-                if (!src || !isImageLoaded(src)) return
-                c.beginPath(); c.arc(width / 2, height / 2, width / 2, 0, 2 * Math.PI); c.closePath(); c.clip()
-                c.drawImage(src, 0, 0, width, height)
+        // drawing (safe graphics) shows nothing then. A new Canvas for each picture: one
+        // Canvas told to load another picture kept showing the first (Shuffle, a click).
+        Repeater {
+            model: face.pic !== "" ? [face.pic] : []
+            Canvas {
+                id: cv
+                required property string modelData
+                readonly property string src: root.avatarUrl(modelData)
+                width: face.size; height: face.size
+                Component.onCompleted: { loadImage(src); if (isImageLoaded(src)) requestPaint() }
+                onImageLoaded: requestPaint()
+                onPaint: {
+                    const c = getContext("2d")
+                    c.reset()
+                    if (!isImageLoaded(src)) return
+                    c.beginPath(); c.arc(width / 2, height / 2, width / 2, 0, 2 * Math.PI); c.closePath(); c.clip()
+                    c.drawImage(src, 0, 0, width, height)
+                }
             }
         }
     }

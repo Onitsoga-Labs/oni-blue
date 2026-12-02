@@ -1474,15 +1474,23 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   Internet screen needs the internet (wallpaper previews and time zones are on the
   stick). Account → Style → Wallpapers → Internet → Apps → Browser → Privacy use Next; Install is on
   the Privacy screen.
-- **Account picture** (page 3, owner 2026-12-02). A grid two rows high that scrolls
-  (`GridView`, arrows move the pick like radio buttons; a click; Shuffle), with a 92 px
+- **Lists the computer fills** (owner 2026-12-02): anything whose length depends on the
+  machine scrolls in a fixed box, so a PC with many disks or networks never pushes the
+  rest off the screen. Disks: three rows, then scroll (`diskFlick`). Wi-Fi: five rows.
+  Time zones: a list. The language and keyboard pop-ups are as tall as the screen
+  allows, then scroll. A focused row (Tab, arrows) scrolls into view. New lists: the same
+  `Flickable` + `ScrollTrack` pattern.
+- **Account picture** (page 3, owner 2026-12-02). A grid three rows high that scrolls,
+  64 px pictures (`GridView`, arrows move the pick like radio buttons; a click; Shuffle), with a 112 px
   preview next to the name fields and the same picture in "How it will look". The list
   is read at run time from `/usr/share/oni-blue/avatars/avatars.json` (`{id, family,
   name}`, in order; `build_files/render-icons.sh` renders `branding/avatars/*.svg` to
   512 px PNGs there), never written into the wizard, and each picture's accessible name
   is its `name` through `i18n.tr`. A random one starts picked each run (not with test
   answers). Pictures are drawn round with a `Canvas`, not `ClippingRectangle`: that needs
-  shaders, and software drawing (safe graphics, the offscreen test) shows nothing.
+  shaders, and software drawing (safe graphics, the offscreen test) shows nothing. `Face`
+  makes a new `Canvas` for each picture (a `Repeater` on `[pic]`): one `Canvas` told to
+  load another picture missed fast changes and kept the old one.
   `account.json` gets `avatar` (an id, or empty). `finish` (`avatar_for`) checks the id
   against the installed image's `avatars.json` and its PNG, copies it to
   `/var/lib/AccountsService/icons/<user>` (0644) and sets `Icon=` in
