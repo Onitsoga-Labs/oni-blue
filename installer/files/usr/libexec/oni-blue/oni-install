@@ -606,7 +606,8 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
     case "$scroll" in windows|mac|gnome|default) ;; *) scroll="$from" ;; esac
     if [ "$(get cmdcopy)" = 1 ] && [ "$from" = mac ]; then cmdcopy=on; fi
     if [ "$light" = 1 ]; then
-        setjson "$h/.local/state/dms/session.json" '.isLightMode = true'
+        # DMS shows wallpaperPath as is; it swaps to the light one only when the switch flips
+        setjson "$h/.local/state/dms/session.json" '.isLightMode = true | .wallpaperPath = (.wallpaperPathLight // .wallpaperPath)'
     fi
     # Touchpad and mouse wheel apart (owner, 2026-12-02), in DMS's own keys, seeded once:
     # the touchpad from the scroll style, the mouse from mousenatural. The marker's style
@@ -774,7 +775,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
         if [ -n "$dk" ]; then
             setjson "$h/.local/state/dms/session.json" \
                 --arg dk "$home/Pictures/Wallpapers/$dk" --arg lt "$home/Pictures/Wallpapers/$lt" \
-                '.wallpaperPath = $dk | .wallpaperPathDark = $dk | .wallpaperPathLight = $lt'
+                '.wallpaperPath = (if .isLightMode then $lt else $dk end) | .wallpaperPathDark = $dk | .wallpaperPathLight = $lt'
         fi
     fi
     echo "wallpapers: $n copied, dark ${dk:-none}, light ${lt:-none}" >> "$LOG"
