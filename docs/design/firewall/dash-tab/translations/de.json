@@ -1,0 +1,128 @@
+{
+  "%1 is back to the default.": {
+    "%1 is back to the default.": "%1 ist wieder auf dem Standard."
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1 ist geschlossen."
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1 ist für Ihr Netzwerk offen."
+  },
+  "Apps": {
+    "Apps": "Apps"
+  },
+  "Both": {
+    "Both": "Beide"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "Änderungen fragen nach Ihrem Passwort und bleiben nach Neustarts und Updates erhalten. In einem Terminal: ujust firewall."
+  },
+  "Close": {
+    "Close": "Schließen"
+  },
+  "Closed": {
+    "Closed": "Geschlossen"
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "Jeder Port ist für alle in Ihrem Netzwerk offen. Die Firewall bleibt aus, bis Sie sie einschalten."
+  },
+  "Firewall": {
+    "Firewall": "Firewall"
+  },
+  "Host a Minecraft world (Java Edition)": {
+    "Host a Minecraft world (Java Edition)": "Eine Minecraft-Welt hosten (Java Edition)"
+  },
+  "It decides which other computers on your network may connect to this one. Your own connections out are never blocked.": {
+    "It decides which other computers on your network may connect to this one. Your own connections out are never blocked.": "Sie legt fest, welche anderen Computer in Ihrem Netzwerk sich mit diesem verbinden dürfen. Ihre eigenen ausgehenden Verbindungen werden nie blockiert."
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "Ordner auf Ihren Geräten gleich halten"
+  },
+  "Like Fedora Workstation: ports 1025 to 65535 are open to your network, for games, file sharing and apps you run. Ports 1 to 1024 are closed, SSH (22) among them.": {
+    "Like Fedora Workstation: ports 1025 to 65535 are open to your network, for games, file sharing and apps you run. Ports 1 to 1024 are closed, SSH (22) among them.": "Wie bei Fedora Workstation: Die Ports 1025 bis 65535 sind für Ihr Netzwerk offen, für Spiele, Dateifreigabe und Apps, die Sie ausführen. Die Ports 1 bis 1024 sind geschlossen, darunter SSH (22)."
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "Ihr Handy mit diesem Computer verbinden"
+  },
+  "Log in from another computer. The SSH server must be on too.": {
+    "Log in from another computer. The SSH server must be on too.": "Von einem anderen Computer aus anmelden. Der SSH-Server muss ebenfalls laufen."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Nichts wurde geändert."
+  },
+  "On: other computers on your network can reach the app here.": {
+    "On: other computers on your network can reach the app here.": "Ein: Andere Computer in Ihrem Netzwerk können die App hier erreichen."
+  },
+  "Open": {
+    "Open": "Öffnen"
+  },
+  "Open to your network": {
+    "Open to your network": "Offen für Ihr Netzwerk"
+  },
+  "Port, like 8080 or 6000-6010": {
+    "Port, like 8080 or 6000-6010": "Port, z. B. 8080 oder 6000-6010"
+  },
+  "Ports": {
+    "Ports": "Ports"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play und Spieleübertragungen zwischen Ihren Computern"
+  },
+  "Reset": {
+    "Reset": "Zurücksetzen"
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "Dateien an Handys und Computer in der Nähe senden"
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "Eine Website von diesem Computer aus zeigen"
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "Das hat nicht geklappt. In einem Terminal zeigt ujust firewall den Grund."
+  },
+  "The firewall is off": {
+    "The firewall is off": "Die Firewall ist aus"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "Die Firewall ist aus."
+  },
+  "The firewall is on": {
+    "The firewall is on": "Die Firewall ist an"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "Die Firewall ist an."
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "Der Zustand der Firewall konnte nicht gelesen werden."
+  },
+  "Turn off": {
+    "Turn off": "Ausschalten"
+  },
+  "Turn on": {
+    "Turn on": "Einschalten"
+  },
+  "Type a port from 1 to 65535, or a range like 6000-6010.": {
+    "Type a port from 1 to 65535, or a range like 6000-6010.": "Geben Sie einen Port von 1 bis 65535 ein oder einen Bereich wie 6000-6010."
+  },
+  "Use Oni Blue's firewall": {
+    "Use Oni Blue's firewall": "Die Firewall von Oni Blue verwenden"
+  },
+  "Web server": {
+    "Web server": "Webserver"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Sie haben auch eigene Regeln in /etc/oni-blue/firewall.d. Diese Seite lässt sie unverändert."
+  },
+  "You haven't changed any port. The default above is in use.": {
+    "You haven't changed any port. The default above is in use.": "Sie haben keinen Port geändert. Der Standard oben ist in Gebrauch."
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": "Sie haben zu firewalld von Fedora gewechselt. Ändern Sie es mit firewall-cmd oder wechseln Sie zurück zur Firewall von Oni Blue."
+  },
+  "Your changes. Reset puts a port back to the default.": {
+    "Your changes. Reset puts a port back to the default.": "Ihre Änderungen. Zurücksetzen stellt einen Port wieder auf den Standard."
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "firewalld ist zuständig"
+  }
+}

@@ -22,6 +22,13 @@ between. A person can only ask about their own account; root about any.
                                    (stdin when not a terminal: password, PIN, [hours])
   oni-pin window HOURS             how long the PIN works after the password (1-720)
   oni-pin off [USER]               turn it off (another account's: as root)
+One password for the account and the disk (oni-passwd.socket):
+  oni-pin password                 change your password; the disk's too when it's the same
+  oni-pin disk [--json]            how the disk is locked: chip, recovery key, password
+  oni-pin recovery                 a new recovery key (the old one stops working)
+  oni-pin chip [--recovery]        set up the TPM chip again (new chip, or none before):
+                                   with --recovery, the recovery key opens the disk
+  oni-pin chip-reset               forget the chip's wrong tries (after too many)
 PAM (pam_exec, PAM_USER):  has-pin | pin | open     (the PIN typed is on stdin)
 systemd:                   serve INSTANCE | boot
 Tests:                     selftest
@@ -40,6 +47,7 @@ import sys
 import time
 
 SOCK = "/run/greetd-oni-pin.sock"   # this name: SELinux, see oni-pin.socket
+DISK_SOCK = "/run/oni-passwd.sock"  # the password, disk and chip (oni-passwd.socket)
 STATE = "/var/lib/oni-blue/pin"   # <user>: {"hash", "hours", "uid"}; files root-only, folder 0711
 RUN = "/run/oni-pin"              # <user>.json: {"until", "fails"}; root-only
 KEY = "oni-pin:"                  # root's user keyring: the password, for the window
@@ -206,15 +214,262 @@ def close_window(user, fails=0):
     save_window(user, {"until": 0, "fails": fails})
 
 
-def encrypted():
-    """The system disk is on LUKS: a crypt device under the root file system."""
+def luks_dev():
+    """The LUKS partition under the root file system, or None."""
     for mnt in ("/sysroot", "/"):
         r = subprocess.run(["findmnt", "-nvo", "SOURCE", mnt], capture_output=True, text=True)
         src = r.stdout.strip().splitlines()[0] if r.returncode == 0 and r.stdout.strip() else ""
         if src.startswith("/dev/"):
-            t = subprocess.run(["lsblk", "-nso", "TYPE", src], capture_output=True, text=True)
-            return "crypt" in t.stdout.split()
-    return False
+            t = subprocess.run(["lsblk", "-nslpo", "NAME,FSTYPE", src], capture_output=True, text=True)
+            for line in t.stdout.splitlines():
+                f = line.split()
+                if len(f) == 2 and f[1] == "crypto_LUKS":
+                    return f[0]
+            return None
+    return None
+
+
+def encrypted():
+    return luks_dev() is not None
+
+
+# ---- The disk: one password for the account and the disk (oni-passwd.socket) --------
+# The disk's password goes through the TPM chip (a systemd-tpm2 slot whose PIN is the
+# password, no PCRs) or, without a chip, is a plain LUKS slot. A recovery key (a
+# systemd-recovery slot) opens it too. The installer sets this up; these change it.
+LOCKOUT = "/var/lib/oni-blue/tpm/lockout"   # the chip's lockout password (installer)
+NOTOKMOD = "systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0"
+RK_RE = re.compile(r"([cbdefghijklnrtuv]{8}-){7}[cbdefghijklnrtuv]{8}")
+DISK_OPS = ("disk", "password", "recovery", "chip", "chip-reset")
+
+
+def chip_here():
+    try:
+        return open("/sys/class/tpm/tpm0/tpm_version_major").read().strip() == "2"
+    except OSError:
+        return False
+
+
+def slots(dev):
+    """{"chip", "recovery", "plain"}: lists of key slot numbers, from the LUKS header."""
+    r = subprocess.run(["cryptsetup", "luksDump", "--dump-json-metadata", dev], capture_output=True, text=True)
+    meta = json.loads(r.stdout) if r.returncode == 0 else {}
+    out, tokened = {"chip": [], "recovery": [], "plain": []}, set()
+    for t in (meta.get("tokens") or {}).values():
+        kind = {"systemd-tpm2": "chip", "systemd-recovery": "recovery"}.get(t.get("type"))
+        for k in t.get("keyslots", []):
+            tokened.add(k)
+            if kind:
+                out[kind].append(k)
+    out["plain"] = [k for k in (meta.get("keyslots") or {}) if k not in tokened]
+    return out
+
+
+def in_wheel(user):
+    import grp
+    try:
+        return user in grp.getgrnam("wheel").gr_mem or pwd.getpwnam(user).pw_gid == grp.getgrnam("wheel").gr_gid
+    except KeyError:
+        return False
+
+
+class Secret:
+    """A secret in a root-only file for cryptsetup, gone afterwards."""
+    def __init__(self, text):
+        os.makedirs(RUN, mode=0o700, exist_ok=True)
+        self.path = os.path.join(RUN, f"k{os.getpid()}-{len(text)}-{time.monotonic_ns()}")
+        fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "wb") as f:
+            f.write(text.encode("utf-8", "surrogateescape"))
+
+    def __enter__(self):
+        return self.path
+
+    def __exit__(self, *a):
+        try:
+            with open(self.path, "r+b") as f:
+                f.write(b"\0" * os.path.getsize(self.path))
+            os.remove(self.path)
+        except OSError:
+            pass
+
+
+def run(cmd, env=None, timeout=90):
+    try:
+        r = subprocess.run(cmd, env={**os.environ, **(env or {})}, stdin=subprocess.DEVNULL,
+                           capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r
+
+
+def plain_opens(dev, secret):
+    """A plain slot takes this secret (no chip, so no wrong-try count)."""
+    with Secret(secret) as f:
+        r = run(["cryptsetup", "open", "--test-passphrase", "--disable-external-tokens", "--key-file", f, dev])
+    return bool(r) and r.returncode == 0
+
+
+def enroll(dev, unlock, args, newpin=None):
+    """systemd-cryptenroll, unlocked by ("chip", PIN) or ("file", secret). True when done;
+    with --recovery-key, the new key."""
+    env = {"NEWPIN": newpin} if newpin is not None else {}
+    kind, secret = unlock
+    if kind == "chip":
+        r = run(["systemd-cryptenroll", "--unlock-tpm2-device=auto", *args, dev], dict(env, PIN=secret))
+    else:
+        with Secret(secret) as f:
+            r = run(["systemd-cryptenroll", "--unlock-key-file=" + f, *args, dev], env)
+    if not r or r.returncode != 0:
+        if r:
+            print("oni-passwd: " + (r.stderr.strip().splitlines() or ["failed"])[-1], file=sys.stderr)
+        return None
+    if "--recovery-key" in args:
+        m = RK_RE.search(r.stdout)
+        return m.group(0) if m else None
+    return True
+
+
+CHIP_ARGS = ["--tpm2-device=auto", "--tpm2-with-pin=yes", "--tpm2-pcrs="]
+
+
+def disk_unlock(dev, s, password):
+    """How this password opens the disk: ("file", pw) for a plain slot, ("chip", pw) for
+    the chip (not tried here: every wrong try counts on the chip), or None."""
+    if s["plain"] and plain_opens(dev, password):
+        return ("file", password)
+    if s["chip"] and chip_here():
+        return ("chip", password)
+    return None
+
+
+def change_disk(dev, s, old, new):
+    """The disk's password from old to new: "changed", or "other" (old doesn't open it)."""
+    if s["plain"] and plain_opens(dev, old):
+        with Secret(old) as fo, Secret(new) as fn:
+            r = run(["cryptsetup", "luksChangeKey", "--batch-mode", "--key-file", fo, dev, fn])
+        return "changed" if r and r.returncode == 0 else "failed"
+    if s["chip"] and chip_here():
+        ok = enroll(dev, ("chip", old), ["--wipe-slot=tpm2", *CHIP_ARGS], newpin=new)
+        return "changed" if ok else "other"
+    return "other"
+
+
+def chip_kargs():
+    """The kernel line and /etc/crypttab ask the chip (next start on)."""
+    cmd = open("/proc/cmdline").read().split()
+    cur = next((a.split("=", 1)[1] for a in cmd if a.startswith("rd.luks.options=")), None)
+    opts = [o for o in (cur or "").split(",") if o and o != "tpm2-device=auto"] + ["tpm2-device=auto"]
+    new = ",".join(opts)
+    if cur is None:
+        run(["rpm-ostree", "kargs", "--append=rd.luks.options=" + new], timeout=300)
+    elif cur != new:
+        run(["rpm-ostree", "kargs", f"--replace=rd.luks.options={cur}={new}"], timeout=300)
+    if NOTOKMOD not in cmd:
+        run(["rpm-ostree", "kargs", "--append=" + NOTOKMOD], timeout=300)
+    try:
+        lines = open("/etc/crypttab").read().splitlines()
+        out = []
+        for line in lines:
+            f = line.split()
+            if len(f) >= 3 and f[0].startswith("luks-") and "tpm2-device=auto" not in (f[3] if len(f) > 3 else ""):
+                f = f[:3] + [(f[3] + "," if len(f) > 3 and f[3] not in ("-", "none") else "") + "tpm2-device=auto"]
+                line = " ".join(f)
+            out.append(line)
+        open("/etc/crypttab", "w").write("\n".join(out) + "\n")
+    except OSError:
+        pass
+
+
+def chip_lockout():
+    """A random lockout password for the chip when it has none, so nobody resets its
+    wrong-try count (tpm2_dictionarylockout) without it."""
+    r = run(["tpm2_getcap", "properties-variable"])
+    if not r or not re.search(r"lockoutAuthSet:\s*0", r.stdout):
+        return
+    auth = os.urandom(24).hex()
+    # Saved first, next to its final name (same filesystem), so the chip never holds
+    # a lockout password that isn't on disk
+    os.makedirs(os.path.dirname(LOCKOUT), mode=0o700, exist_ok=True)
+    tmp = LOCKOUT + ".new"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(auth)
+        f.flush()
+        os.fsync(f.fileno())
+    r = run(["tpm2_changeauth", "-c", "lockout", auth])
+    if r and r.returncode == 0:
+        os.replace(tmp, LOCKOUT)
+    else:
+        os.remove(tmp)
+
+
+def disk_answer(peer, user, op, req):
+    password = req.get("password") if isinstance(req.get("password"), str) else ""
+    dev = luks_dev()
+    s = slots(dev) if dev else {"chip": [], "recovery": [], "plain": []}
+    admin = peer == 0 or in_wheel(user)
+    if op == "disk":
+        return {"ok": True, "encrypted": bool(dev), "chip": bool(s["chip"]), "chipHere": chip_here(),
+                "recovery": bool(s["recovery"]), "plain": bool(s["plain"]), "admin": admin,
+                "lockout": os.path.exists(LOCKOUT)}
+    if not password_ok(user, password):
+        time.sleep(2)
+        return no("password")
+    if op == "password":
+        new = req.get("new") if isinstance(req.get("new"), str) else ""
+        if not new or "\n" in new or "\0" in new:
+            return no("new")
+        disk = "none"
+        if dev and admin:
+            # The rule the installer uses: 6 with the chip, 10 without
+            least = 6 if s["chip"] and not s["plain"] else 10
+            if len(new) < least and (s["chip"] or plain_opens(dev, password)):
+                return dict(no("short"), least=least)
+            disk = change_disk(dev, s, password, new)
+            if disk == "failed":
+                return no("disk")
+        try:
+            r = subprocess.run(["chpasswd"], input=f"{user}:{new}\n", capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            r = None
+        if not r or r.returncode != 0:
+            if disk == "changed":   # back, so the disk and the account still match
+                change_disk(dev, slots(dev), new, password)
+            return no("account")
+        rec = record(user)
+        if rec:
+            open_window(user, new, rec)
+        return {"ok": True, "disk": disk}
+    if not dev:
+        return no("plain")
+    if not admin:
+        return no("admin")
+    if op == "recovery":
+        unlock = disk_unlock(dev, s, password)
+        key = enroll(dev, unlock, ["--wipe-slot=recovery", "--recovery-key"]) if unlock else None
+        return {"ok": True, "key": key} if key else no("disk")
+    if op == "chip":
+        if not chip_here():
+            return no("nochip")
+        if len(password) < 6:
+            return dict(no("short"), least=6)
+        rk = req.get("recovery") if isinstance(req.get("recovery"), str) else ""
+        unlock = ("file", rk.strip()) if rk.strip() else disk_unlock(dev, s, password)
+        if not unlock:
+            return no("disk")
+        # The password through the chip; plain password slots go (the recovery key stays)
+        if not enroll(dev, unlock, ["--wipe-slot=tpm2,password", *CHIP_ARGS], newpin=password):
+            return no("recovery" if rk.strip() else "disk")
+        chip_kargs()
+        chip_lockout()
+        return {"ok": True}
+    if op == "chip-reset":
+        if not os.path.exists(LOCKOUT):
+            return no("lockout")
+        r = run(["tpm2_dictionarylockout", "--clear-lockout", "-p", "file:" + LOCKOUT])
+        return {"ok": True} if r and r.returncode == 0 else no("lockout")
+    return no("op")
 
 
 # ---- Root's side: one question, one answer ------------------------------------------
@@ -222,8 +477,10 @@ def no(why):
     return {"ok": False, "why": why}
 
 
-def answer(peer, req):
+def answer(peer, req, disk=False):
     op = req.get("op")
+    if (op in DISK_OPS) != disk:   # each socket answers its own questions only
+        return no("op")
     user = req.get("user") or ""
     if peer != 0:   # a person asks about their own account only
         try:
@@ -244,7 +501,7 @@ def answer(peer, req):
     lock = os.open(os.path.join(RUN, user + ".lock"), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return answer_locked(peer, user, op, req)
+        return disk_answer(peer, user, op, req) if disk else answer_locked(peer, user, op, req)
     finally:
         os.close(lock)
 
@@ -327,7 +584,7 @@ def answer_locked(peer, user, op, req):
     return no("op")
 
 
-def serve(instance):
+def serve(instance, disk=False):
     """oni-pin@.service: systemd names an AF_UNIX instance after the peer (SO_PEERCRED),
     ending in its uid: <n>-<pid>-<uid> before systemd 258, <n>-<inode>-<pid>_<pidfd id>-<uid>
     in 262 (seen in the VM)."""
@@ -335,13 +592,13 @@ def serve(instance):
     req = {}
     try:
         req = json.loads(sys.stdin.buffer.readline(16384) or b"{}")
-        r = answer(int(m.group(1)), req) if m and isinstance(req, dict) else no("who")
+        r = answer(int(m.group(1)), req, disk) if m and isinstance(req, dict) else no("who")
     except (ValueError, OSError) as e:
         print(f"oni-pin: {e}", file=sys.stderr)
         r = no("error")
     sys.stdout.write(json.dumps(r) + "\n")
     sys.stdout.flush()
-    if r.get("why") not in (None, "wrong", "closed", "off"):
+    if r.get("why") not in (None, "wrong", "closed", "off", "password"):
         print(f"oni-pin: {req.get('op') if isinstance(req, dict) else '?'}: {r.get('why')}", file=sys.stderr)
 
 
@@ -351,8 +608,10 @@ def boot():
     keyring as "cryptsetup" for 150 s)."""
     if not os.path.isdir(STATE):
         return 0
-    kid = key_id("cryptsetup")
-    raw = keyctl("pipe", kid) if kid else None
+    raw = b""
+    for desc in ("cryptsetup", "tpm2-pin"):   # a plain disk password, or the chip's PIN (our password)
+        kid = key_id(desc)
+        raw += (keyctl("pipe", kid) or b"") + b"\0" if kid else b""
     if not raw:
         print("oni-pin: no disk password to start the PIN window with (TPM, or no encryption)")
         return 0
@@ -371,10 +630,11 @@ def boot():
 
 # ---- The asking side ----------------------------------------------------------------
 def ask(req):
+    disk = req.get("op") in DISK_OPS
     try:
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
-            s.settimeout(15)
-            s.connect(SOCK)
+            s.settimeout(240 if disk else 15)   # the chip, Argon2 and rpm-ostree take a while
+            s.connect(DISK_SOCK if disk else SOCK)
             s.sendall(json.dumps(req).encode() + b"\n")
             data = b""
             while not data.endswith(b"\n"):
@@ -439,6 +699,15 @@ WHY = {
     "password": "That password isn't right.",
     "hours": "Pick 1 to 720 hours.",
     "off": "There's no PIN for this account. Set one with: ujust pin set",
+    "new": "Type a new password.",
+    "short": "With this disk the password needs at least {least} characters.",
+    "disk": "That password doesn't open the disk.",
+    "recovery": "That recovery key doesn't open the disk.",
+    "account": "Couldn't change the account's password. Nothing changed.",
+    "admin": "That needs an administrator's account.",
+    "nochip": "This computer has no TPM 2.0 chip (or it's off in the firmware settings).",
+    "lockout": "The chip's lockout password isn't on this computer (/var/lib/oni-blue/tpm/lockout), or the chip refused it.",
+    "op": "Not possible.",
     "error": "The PIN service didn't answer (oni-pin.socket).",
 }
 
@@ -514,8 +783,64 @@ def cli(argv):
         else:
             print(WHY.get(r.get("why"), "Not possible."))
         return 0 if r.get("ok") else 1
+    if cmd in ("password", "recovery", "chip", "chip-reset", "disk"):
+        return disk_cli(cmd, args, as_json)
     print(__doc__.split("\n\n")[-1])
     return 2
+
+
+def why(r):
+    return WHY.get(r.get("why"), "Not possible.").format(least=r.get("least", ""))
+
+
+def disk_cli(cmd, args, as_json):
+    if cmd == "disk":
+        r = ask({"op": "disk"})
+        if as_json or not r.get("ok"):
+            print(json.dumps(r) if as_json else why(r))
+            return 0 if r.get("ok") else 1
+        if not r["encrypted"]:
+            print("The disk isn't encrypted.")
+            return 0
+        how = "your password, through the TPM chip" if r["chip"] else "your password"
+        print(f"The disk opens with {how}" + (", or the recovery key." if r["recovery"] else "."))
+        if r["chip"] and not r["chipHere"]:
+            print("The chip isn't answering: use the recovery key at start-up, then: ujust password chip --recovery")
+        elif r["chipHere"] and not r["chip"]:
+            print("This computer has a TPM chip the disk doesn't use yet: ujust password chip")
+        return 0
+    got = lines_in(3)
+    password = got[0] if got else getpass.getpass("Your password: ")
+    req = {"op": cmd, "password": password}
+    if cmd == "password":
+        if got:
+            req["new"] = got[1]
+        else:
+            req["new"] = getpass.getpass("New password: ")
+            if getpass.getpass("The new password again: ") != req["new"]:
+                print("The two passwords don't match.")
+                return 1
+    if cmd == "chip" and "--recovery" in args:
+        req["recovery"] = got[1] if got else input("Recovery key: ")
+    if cmd in ("password", "chip"):
+        print("This takes up to a minute…", file=sys.stderr)
+    r = ask(req)
+    if as_json:
+        print(json.dumps(r))
+    elif not r.get("ok"):
+        print(why(r))
+    elif cmd == "password":
+        print({"changed": "Done: your password changed, for the disk too.",
+               "other": "Done: your account's password changed. The disk keeps its own password (it was different).",
+               "none": "Done: your password changed."}.get(r.get("disk"), "Done."))
+    elif cmd == "recovery":
+        print("Your new recovery key (the old one no longer works). Write it down or take a photo:")
+        print("    " + r["key"])
+    elif cmd == "chip":
+        print("Done: your password goes through the chip from the next start.")
+    else:
+        print("Done: the chip forgot the wrong tries.")
+    return 0 if r.get("ok") else 1
 
 
 # ---- Self-test (build_files/build.sh): the rules, with a fake keyring and folders ----
@@ -599,6 +924,13 @@ def selftest():
     # Not encrypted: no PIN
     g["encrypted"] = lambda: False
     assert ask_(0, op="set", user=u, password="correct horse", pin="1234")["why"] == "plain"
+    # Each socket answers its own questions: the login screen's never touches the disk
+    for op in DISK_OPS:
+        assert ask_(0, op=op, user=u)["why"] == "op", op
+    assert answer(0, {"op": "pin", "user": u}, True)["why"] == "op"
+    g["luks_dev"] = lambda: None
+    assert answer(0, {"op": "disk", "user": u}, True)["encrypted"] is False
+    assert answer(0, {"op": "password", "user": u, "password": "nope", "new": "x"}, True)["why"] == "password"
     # Bad names never reach a path
     for bad in ("../etc", "Root", "a/b", "", "x" * 40):
         assert ask_(0, op="status", user=bad)["why"] == "who", bad
@@ -616,8 +948,8 @@ def main(argv):
         except Exception as e:   # never a crash in a login: the password path stays
             print(f"oni-pin: {e}", file=sys.stderr)
             return 1
-    if cmd == "serve":
-        serve(argv[1] if len(argv) > 1 else "")
+    if cmd in ("serve", "serve-disk"):
+        serve(argv[1] if len(argv) > 1 else "", cmd == "serve-disk")
         return 0
     if cmd == "boot":
         return boot()

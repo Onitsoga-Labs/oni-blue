@@ -63,7 +63,7 @@ new_home s1; t json; lua_state
 check "no Lua errors" ! grep -q '^ERROR' "$H/cmds.txt"
 check "one rules eval (order holds)" test "$(grep -c window_rule "$H/evals.log")" = 1
 check "Ghostty bar by default" test "$(eff 'com.mitchellh.ghostty | ~/code')" = bar
-check "Wallpapers bar by default" test "$(eff $'org.quickshell | Wallpapers')" = bar
+check "Wallpapers no bar by default (its own buttons)" test "$(eff $'org.quickshell | Wallpapers')" = nobar
 check "another Quickshell window plain Auto" test "$(eff 'org.quickshell | Browser picker')" = auto
 check "DMS Settings no bar" test "$(eff 'dev.duxlabs.shell | Settings')" = nobar
 check "Firefox plain Auto" test "$(eff 'org.mozilla.firefox | Mozilla Firefox')" = auto
@@ -200,5 +200,17 @@ check "only windows on the shown workspace" test "$(grep -c . "$H/boxes")" = 7
 check "floating windows offered first" test "$(head -1 "$H/boxes" | awk '{print $3}')" = 0x6
 : > "$FAKE_LOG"; FAKE_BOXES="$H/boxes" FAKE_PICK=cancel "$TOGGLE" pick
 check "Esc: nothing focused, tab back" test "$(grep -c address "$FAKE_LOG") $(grep -c 'dash open' "$FAKE_LOG")" = "0 1"
+
+echo "S15 Apps' own title bars follow (GNOME button-layout)"
+new_home s15; KEY="gsettings set org.gnome.desktop.wm.preferences button-layout"
+: > "$FAKE_LOG"; "$TOGGLE" side left >/dev/null
+check "left: close, maximize on the left" grep -qx "$KEY close,maximize:appmenu" "$FAKE_LOG"
+: > "$FAKE_LOG"; "$TOGGLE" button-remove maximize >/dev/null
+check "left without maximize: close only" grep -qx "$KEY close:appmenu" "$FAKE_LOG"
+: > "$FAKE_LOG"; "$TOGGLE" side right >/dev/null
+check "right, close only" grep -qx "$KEY appmenu:close" "$FAKE_LOG"
+: > "$FAKE_LOG"; "$TOGGLE" buttons close,maximize,float >/dev/null
+check "our default: the system's again (reset, not written)" grep -qx "gsettings reset org.gnome.desktop.wm.preferences button-layout" "$FAKE_LOG"
+check "the system default is that layout" grep -qx "button-layout='appmenu:maximize,close'" "$here/../../system_files/usr/share/glib-2.0/schemas/90_oni-blue.gschema.override"
 
 echo; echo "passed $pass, failed $fail"; [ "$fail" = 0 ]

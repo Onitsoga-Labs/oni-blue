@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Fingerprints and security keys for your own account, for the Password and PIN page
+# (oniPin). Runs as you; never as root.
+#   oni-auth status             {"finger":"ready|none|noreader|nosupport","fingers":N,"key":"ready|none|nosupport","keys":N}
+#   oni-auth finger-add         enrol the next free finger: progress lines, then a JSON line
+#   oni-auth finger-remove      forget every enrolled finger
+#   oni-auth key-add            register a security key (touch it when it blinks)
+#   oni-auth key-remove         forget every registered key
+# The lock and login screens use them through DMS's own settings (enableFprint, enableU2f)
+# and its PAM files; docs/MAINTAINING.md -> Fingerprint and security keys.
+set -uo pipefail
+
+user="${USER:-$(id -un)}"
+keys="${XDG_CONFIG_HOME:-$HOME/.config}/Yubico/u2f_keys"   # where pam_u2f looks by default
+fingers=(right-index-finger left-index-finger right-thumb left-thumb right-middle-finger
+         left-middle-finger right-ring-finger left-ring-finger right-little-finger left-little-finger)
+
+json() { printf '{"ok":%s,"why":"%s"}\n' "$1" "${2:-}"; }
+
+enrolled() {   # the finger names fprintd has for this user, one per line
+  fprintd-list "$user" 2>/dev/null | sed -n 's/^ *- #[0-9]*: *//p'
+}
+
+finger_state() {
+  command -v fprintd-list >/dev/null || { echo nosupport; return; }
+  local out; out="$(fprintd-list "$user" 2>&1)"
+  case "${out,,}" in
+    *"no devices"*|*"no device"*|*"list_devices failed"*) echo noreader ;;
+    *" - #"*) echo ready ;;
+    *) echo none ;;
+  esac
+}
+
+key_count() { [ -s "$keys" ] && grep -o ':' "$keys" | wc -l || echo 0; }
+
+case "${1:-}" in
+  status)
+    f="$(finger_state)"; n=0; [ "$f" = ready ] && n="$(enrolled | wc -l)"
+    if ! command -v pamu2fcfg >/dev/null; then k=nosupport; kn=0
+    else kn="$(key_count)"; [ "$kn" -gt 0 ] && k=ready || k=none; fi
+    printf '{"ok":true,"finger":"%s","fingers":%d,"key":"%s","keys":%d}\n' "$f" "$n" "$k" "$kn" ;;
+  finger-add)
+    [ "$(finger_state)" = noreader ] && { json false noreader; exit 1; }
+    have="$(enrolled)"; next=""
+    for f in "${fingers[@]}"; do grep -qx "$f" <<<"$have" || { next="$f"; break; }; done
+    [ -n "$next" ] || { json false full; exit 1; }
+    # fprintd-enroll prints "Enroll result: enroll-stage-passed" per touch, "enroll-completed" at the end
+    if fprintd-enroll -f "$next" "$user" 2>&1 | tee /dev/stderr | grep -q 'enroll-completed'; then
+      json true
+    else json false finger; exit 1; fi ;;
+  finger-remove)
+    fprintd-delete "$user" >/dev/null 2>&1; json true ;;
+  key-add)
+    command -v pamu2fcfg >/dev/null || { json false nosupport; exit 1; }
+    mkdir -p "$(dirname "$keys")"
+    # The first key makes the user's line; another key adds ":credential" to the same line
+    if [ -s "$keys" ]; then line="$(pamu2fcfg -n 2>/dev/null)" || { json false key; exit 1; }
+      [ -n "$line" ] && printf '%s%s\n' "$(tr -d '\n' < "$keys")" "$line" > "$keys.new"
+    else line="$(pamu2fcfg -u "$user" 2>/dev/null)" || { json false key; exit 1; }
+      [ -n "$line" ] && printf '%s\n' "$line" > "$keys.new"
+    fi
+    [ -s "$keys.new" ] && chmod 600 "$keys.new" && mv -f "$keys.new" "$keys" && json true || { rm -f "$keys.new"; json false key; exit 1; } ;;
+  key-remove)
+    rm -f "$keys"; json true ;;
+  selftest)   # the parsers, on canned fprintd output
+    fprintd-list() { printf 'Fingerprints for user oni on Goodix MOC (press):\n - #0: right-index-finger\n - #1: left-thumb\n'; }
+    [ "$(enrolled | wc -l)" = 2 ] && [ "$(finger_state)" = ready ] || { echo "selftest: list parse FAILED"; exit 1; }
+    fprintd-list() { echo "No devices available"; }
+    [ "$(finger_state)" = noreader ] || { echo "selftest: noreader FAILED"; exit 1; }
+    fprintd-list() { echo "User oni has no fingers enrolled for Goodix MOC."; }
+    [ "$(finger_state)" = none ] || { echo "selftest: none FAILED"; exit 1; }
+    echo "selftest: ok" ;;
+  *) echo "Use: oni-auth status|finger-add|finger-remove|key-add|key-remove" >&2; exit 2 ;;
+esac

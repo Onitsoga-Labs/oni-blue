@@ -8,11 +8,32 @@
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN 碼需要已加密的磁碟，而這個磁碟沒有加密。"
   },
-  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
-    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "每個人在這裡設定自己的 PIN 碼。管理員可以在終端機中關閉其他帳號的 PIN 碼：ujust pin off NAME。在終端機中：ujust pin。"
+  "Change password": {
+    "Change password": "變更密碼"
   },
-  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
-    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "指紋：在終端機中用 fprintd-enroll 新增，然後在 設定 → 安全性 → 鎖定螢幕 中開啟。它可以解鎖螢幕；重新啟動後，請用您的密碼登入。"
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "無法變更密碼。什麼都沒有改變。"
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "完成：晶片已清除錯誤嘗試紀錄。"
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "完成：你的帳號密碼已變更。磁碟保留它自己的密碼，那個密碼不同。"
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "完成：你的密碼已變更，磁碟的也一樣。"
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "完成：你的密碼已變更。"
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "完成：從下次啟動起，你的密碼會經過晶片。"
+  },
+  "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": {
+    "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": "每個人在這裡設定自己的密碼和 PIN 碼。管理員可以在終端機中關閉其他帳號的 PIN 碼：ujust pin off NAME。在終端機中：ujust password 和 ujust pin。"
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "清除錯誤嘗試紀錄"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "輸入密碼後，PIN 碼能用多久"
@@ -22,6 +43,27 @@
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "新的 PIN 碼，4 到 12 位數字（留空：維持不變）"
+  },
+  "New password": {
+    "New password": "新密碼"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "新密碼，至少 %1 個字元"
+  },
+  "New recovery key": {
+    "New recovery key": "新的復原金鑰"
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "一個密碼就能登入，並在啟動時透過這台電腦的安全晶片解鎖磁碟，安全晶片會阻止別人猜測。"
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "一個密碼就能登入，並在啟動時解鎖磁碟。"
+  },
+  "One password logs you in. The disk isn't encrypted.": {
+    "One password logs you in. The disk isn't encrypted.": "一個密碼就能登入。磁碟沒有加密。"
+  },
+  "PIN": {
+    "PIN": "PIN 碼"
   },
   "PIN changed. It works now.": {
     "PIN changed. It works now.": "PIN 碼已變更，現在就能使用。"
@@ -47,8 +89,14 @@
   "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
     "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN 碼：已開啟。輸入一次密碼（登入或解鎖時），PIN 碼就能使用。"
   },
+  "Password": {
+    "Password": "密碼"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "選擇 PIN 碼的有效時間。"
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "復原金鑰，僅在密碼打不開磁碟時填寫"
   },
   "Save": {
     "Save": "儲存"
@@ -56,8 +104,20 @@
   "Saved.": {
     "Saved.": "已儲存。"
   },
+  "Set up the chip again": {
+    "Set up the chip again": "重新設定晶片"
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "這需要管理員帳號。"
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "這個密碼打不開磁碟。"
+  },
   "That password isn't right.": {
     "That password isn't right.": "密碼不正確。"
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "這個復原金鑰打不開磁碟。"
   },
   "The PIN again": {
     "The PIN again": "再次輸入 PIN 碼"
@@ -68,8 +128,29 @@
   "The PIN service didn't answer. Your password still works.": {
     "The PIN service didn't answer. Your password still works.": "PIN 服務沒有回應。您的密碼仍然可用。"
   },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "晶片的鎖定密碼不在這台電腦上，或是晶片拒絕了它。"
+  },
+  "The new password again": {
+    "The new password again": "再輸入一次新密碼"
+  },
+  "The password service didn't answer. Nothing changed.": {
+    "The password service didn't answer. Nothing changed.": "密碼服務沒有回應。什麼都沒有改變。"
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "安全晶片沒有回應：啟動時請使用復原金鑰，然後在下方重新設定晶片。"
+  },
   "The two PINs don't match.": {
     "The two PINs don't match.": "兩次輸入的 PIN 碼不一致。"
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "兩次輸入的密碼不一致。"
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "這台電腦有一顆磁碟尚未使用的安全晶片。使用它後，啟動時的錯誤嘗試會被擋下，密碼也可以更短。"
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "這台電腦沒有 TPM 2.0 晶片，或是它在韌體設定中被關閉了。"
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "這台電腦的磁碟沒有加密，所以 PIN 碼已關閉。請用密碼登入。（加密是在安裝 Oni Blue 時選擇的。）"
@@ -80,7 +161,106 @@
   "Turn on PIN": {
     "Turn on PIN": "開啟 PIN 碼"
   },
+  "Type a new password.": {
+    "Type a new password.": "請輸入新密碼。"
+  },
+  "Use the security chip": {
+    "Use the security chip": "使用安全晶片"
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "使用這個磁碟時，密碼至少需要 %1 個字元。"
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "處理中。這可能需要一分鐘…"
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "你的新復原金鑰。舊的已經失效。請抄下來或拍張照片，並放在遠離這台電腦的地方："
+  },
+  "Your password now": {
+    "Your password now": "你目前的密碼"
+  },
   "Your password, to confirm it's you": {
     "Your password, to confirm it's you": "您的密碼，用於確認是您本人"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "你的復原金鑰也能打開磁碟。"
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "新增指紋"
+  },
+  "Add a security key": {
+    "Add a security key": "新增安全金鑰"
+  },
+  "Add another finger": {
+    "Add another finger": "再新增一根手指"
+  },
+  "Add another key": {
+    "Add another key": "再新增一個金鑰"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "十根手指都已新增。"
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "沒有辨識到。請再觸碰一次，用整個指尖。"
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "指紋已新增。現在它可以解鎖螢幕。"
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "指紋與安全金鑰"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "指紋：已新增 %1 個。它們可以解鎖螢幕。"
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "指紋：尚未新增。"
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "指紋已刪除。"
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "收到了。請抬起手指，再觸碰一次。"
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "找不到指紋讀取器。有些讀取器需要驅動程式，而 Oni Blue 目前還沒有。"
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "沒有金鑰回應。請插入金鑰，按下「新增安全金鑰」，然後在它閃爍時觸碰它。"
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "刪除指紋"
+  },
+  "Remove security keys": {
+    "Remove security keys": "刪除安全金鑰"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "安全金鑰已新增。現在它可以解鎖螢幕。"
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "安全金鑰：已新增 %1 個。它們可以解鎖螢幕。"
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "安全金鑰：尚未新增。"
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "此系統不支援安全金鑰。"
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "安全金鑰已刪除。"
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "發生問題。沒有任何變更。"
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "手指沒有新增成功。請再試一次，每次讀取器提示時，都要抬起手指再觸碰讀取器。"
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "它們保存在這台電腦上。登入畫面也要使用的話，請在 設定 → 歡迎畫面 中開啟。請讓 設定 → Lock screen 中的「Use system PAM authentication」保持關閉：開啟時，DMS 會略過指紋和金鑰。"
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "觸碰讀取器，抬起，再觸碰，直到完成。"
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "安全金鑰閃爍時，請觸碰它。"
   }
 }

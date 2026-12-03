@@ -8,11 +8,32 @@
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "En PIN-kod kräver en krypterad disk, och den här disken är inte krypterad."
   },
-  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
-    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "Var och en ställer in sin egen PIN-kod här. En administratör kan stänga av ett annat kontos PIN-kod i en terminal: ujust pin off NAME. I en terminal: ujust pin."
+  "Change password": {
+    "Change password": "Ändra lösenord"
   },
-  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
-    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "Fingeravtryck: lägg till ett i en terminal med fprintd-enroll och slå sedan på det i Inställningar → Säkerhet → Låsskärm. Det låser upp skärmen; efter en omstart loggar du in med ditt lösenord."
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "Det gick inte att ändra lösenordet. Inget ändrades."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Klart: chipet glömde de felaktiga försöken."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Klart: ditt kontos lösenord ändrades. Disken behåller sitt eget lösenord, som var ett annat."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Klart: ditt lösenord ändrades, även för disken."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Klart: ditt lösenord ändrades."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Klart: ditt lösenord går via chipet från nästa start."
+  },
+  "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": {
+    "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": "Var och en ställer in sitt eget lösenord och sin egen PIN-kod här. En administratör kan stänga av ett annat kontos PIN-kod i en terminal: ujust pin off NAME. I en terminal: ujust password och ujust pin."
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Glöm felaktiga försök"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Hur länge PIN-koden fungerar efter ditt lösenord"
@@ -22,6 +43,27 @@
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Ny PIN-kod, 4 till 12 siffror (tomt: behåll)"
+  },
+  "New password": {
+    "New password": "Nytt lösenord"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Nytt lösenord, minst %1 tecken"
+  },
+  "New recovery key": {
+    "New recovery key": "Ny återställningsnyckel"
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Ett lösenord loggar in dig och låser upp disken vid start, via den här datorns säkerhetschip, som hindrar gissning."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Ett lösenord loggar in dig och låser upp disken vid start."
+  },
+  "One password logs you in. The disk isn't encrypted.": {
+    "One password logs you in. The disk isn't encrypted.": "Ett lösenord loggar in dig. Disken är inte krypterad."
+  },
+  "PIN": {
+    "PIN": "PIN-kod"
   },
   "PIN changed. It works now.": {
     "PIN changed. It works now.": "PIN-koden är ändrad. Den fungerar nu."
@@ -47,8 +89,14 @@
   "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
     "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN-kod: på. Skriv ditt lösenord en gång (vid inloggning eller upplåsning), så fungerar PIN-koden."
   },
+  "Password": {
+    "Password": "Lösenord"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Välj hur länge PIN-koden fungerar."
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Återställningsnyckel, bara om ditt lösenord inte öppnar disken"
   },
   "Save": {
     "Save": "Spara"
@@ -56,8 +104,20 @@
   "Saved.": {
     "Saved.": "Sparat."
   },
+  "Set up the chip again": {
+    "Set up the chip again": "Ställ in chipet igen"
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "Det kräver ett administratörskonto."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Det lösenordet öppnar inte disken."
+  },
   "That password isn't right.": {
     "That password isn't right.": "Det lösenordet stämmer inte."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Den återställningsnyckeln öppnar inte disken."
   },
   "The PIN again": {
     "The PIN again": "PIN-koden igen"
@@ -68,8 +128,29 @@
   "The PIN service didn't answer. Your password still works.": {
     "The PIN service didn't answer. Your password still works.": "PIN-tjänsten svarade inte. Ditt lösenord fungerar fortfarande."
   },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "Chipets låslösenord finns inte på den här datorn, eller så avvisade chipet det."
+  },
+  "The new password again": {
+    "The new password again": "Det nya lösenordet igen"
+  },
+  "The password service didn't answer. Nothing changed.": {
+    "The password service didn't answer. Nothing changed.": "Lösenordstjänsten svarade inte. Inget ändrades."
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Säkerhetschipet svarar inte: använd din återställningsnyckel vid start och ställ sedan in chipet igen nedan."
+  },
   "The two PINs don't match.": {
     "The two PINs don't match.": "De två PIN-koderna stämmer inte överens."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "De två lösenorden stämmer inte överens."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Den här datorn har ett säkerhetschip som disken inte använder än. Med det stoppas felaktiga försök vid start, och lösenordet kan vara kortare."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "Den här datorn har inget TPM 2.0-chip, eller så är det avstängt i firmwareinställningarna."
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "Datorns disk är inte krypterad, så PIN-koden är av. Logga in med ditt lösenord. (Kryptering väljs när Oni Blue installeras.)"
@@ -80,7 +161,106 @@
   "Turn on PIN": {
     "Turn on PIN": "Slå på PIN-kod"
   },
+  "Type a new password.": {
+    "Type a new password.": "Skriv ett nytt lösenord."
+  },
+  "Use the security chip": {
+    "Use the security chip": "Använd säkerhetschipet"
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "Med den här disken måste lösenordet vara minst %1 tecken."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Jobbar på det. Det kan ta en minut…"
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Din nya återställningsnyckel. Den gamla fungerar inte längre. Skriv ner den eller ta ett foto, och förvara den långt från den här datorn:"
+  },
+  "Your password now": {
+    "Your password now": "Ditt nuvarande lösenord"
+  },
   "Your password, to confirm it's you": {
     "Your password, to confirm it's you": "Ditt lösenord, för att bekräfta att det är du"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "Din återställningsnyckel öppnar också disken."
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Lägg till ett fingeravtryck"
+  },
+  "Add a security key": {
+    "Add a security key": "Lägg till en säkerhetsnyckel"
+  },
+  "Add another finger": {
+    "Add another finger": "Lägg till ett finger till"
+  },
+  "Add another key": {
+    "Add another key": "Lägg till en nyckel till"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "Alla tio fingrar är tillagda."
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Det registrerades inte. Tryck igen, med hela fingertoppen."
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Fingeravtrycket är tillagt. Det låser nu upp skärmen."
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Fingeravtryck och säkerhetsnyckel"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Fingeravtryck: %1 tillagda. De låser upp skärmen."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Fingeravtryck: inga tillagda ännu."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Fingeravtrycken är borttagna."
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Uppfattat. Lyft fingret och tryck igen."
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "Ingen fingeravtrycksläsare hittades. Vissa läsare behöver en drivrutin som Oni Blue inte har ännu."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Ingen nyckel svarade. Sätt i den, tryck på ”Lägg till en säkerhetsnyckel” och rör vid den när den blinkar."
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Ta bort fingeravtryck"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Ta bort säkerhetsnycklar"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "Säkerhetsnyckeln är tillagd. Den låser nu upp skärmen."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Säkerhetsnyckel: %1 tillagda. De låser upp skärmen."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Säkerhetsnyckel: inga tillagda ännu."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "Säkerhetsnycklar stöds inte på det här systemet."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "Säkerhetsnycklarna är borttagna."
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Något gick fel. Inget ändrades."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "Fingret lades inte till. Försök igen, och lyft fingret och tryck på läsaren igen varje gång du blir ombedd."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "De finns kvar på den här datorn. Slå på dem även för inloggningsskärmen i Inställningar → Välkomstskärm. Låt ”Use system PAM authentication” i Inställningar → Lock screen vara av: när den är på lämnar DMS fingeravtryck och nycklar utanför."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Rör vid läsaren, lyft och rör igen tills det är klart."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Rör vid din säkerhetsnyckel när den blinkar."
   }
 }

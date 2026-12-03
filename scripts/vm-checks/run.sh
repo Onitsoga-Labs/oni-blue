@@ -4,18 +4,16 @@
 # make-disk.sh, or a test install through VM_AUTOINSTALL); oni logs in to the desktop by
 # itself there. Results and screenshots land in output/vmshare/.
 # Boot that VM with VM_RES=2560x1600: the title bars check needs a wide screen.
-#   scripts/vm-checks/run.sh                     all checks except browsers
+#   scripts/vm-checks/run.sh                     all checks
 #   scripts/vm-checks/run.sh gtk3 wallpapers     only these
-#   scripts/vm-checks/run.sh --all               all, browsers too (downloads ~150 MB)
-# Checks: gtk3 wallpapers titlebars launcher nightlight presets i18n browsers (check-<name>.sh here).
+# Checks: gtk3 wallpapers titlebars launcher nightlight presets i18n winbuttons (check-<name>.sh here).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 HERE=scripts/vm-checks
-ALL=(gtk3 wallpapers titlebars launcher nightlight presets i18n)
+ALL=(gtk3 wallpapers titlebars launcher nightlight presets i18n winbuttons)
 case "${1:-}" in
-    --all) NAMES=("${ALL[@]}" browsers) ;;
-    "")    NAMES=("${ALL[@]}") ;;
-    -h|--help) sed -n 2,10p "$0"; exit 0 ;;
+    ""|--all) NAMES=("${ALL[@]}") ;;
+    -h|--help) sed -n 2,9p "$0"; exit 0 ;;
     *)     NAMES=("$@") ;;
 esac
 [ -S output/serial.sock ] || { echo "No test VM running (output/serial.sock missing)." >&2; exit 1; }
@@ -29,7 +27,7 @@ for n in "${NAMES[@]}"; do
     rm -f "$V/check-$n.txt"
 done
 cp "$HERE/in-vm.sh" "$V/vm-checks.sh"
-cp "$HERE/press.py" "$V/press.py"
+cp "$HERE/press.py" "$HERE/click.py" "$V/"
 printf '%s\n' "${NAMES[@]}" > "$V/vm-checks-list"
 rm -f "$V/vm-checks-summary.txt"
 start=$(date +%s)

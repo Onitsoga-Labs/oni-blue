@@ -5,7 +5,9 @@
 #
 #   oni-install disks                  list internal disks as JSON (never the USB stick)
 #   oni-install start DISK [--encrypt [--tpm]]  erase DISK, partition, (encrypt), copy Oni
-#                                      Blue (--tpm: TPM chip and PIN at start-up, set up at first start)
+#                                      Blue (--tpm: the password goes through the TPM chip)
+#   oni-install tpm-check              TPM yes, or TPM no <why>: can the chip hold the disk
+#                                      password? (a real test on a small file in /run)
 #   oni-install finish < account.json  wait for the copy, then add the account,
 #                                      computer name, time zone and keyboard
 #   oni-install status                 the start step's state: running / done / failed
@@ -21,12 +23,12 @@
 #
 # account.json: {"username","fullname","password","hostname","timezone","keymap",
 #   "weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck",
-#   "browserasked","browsers","artcraft",
 #   "light","from","scroll","mousenatural","cmdcopy","tbside","notch","ramsaver","fastfetch",   (those nine: the Your style screen)
-#   "unlock","pin","lang","avatar"}   (unlock: password, pin or tpm; pin: 4-12 digits for pin and tpm;
+#   "unlock","pin","lang","avatar"}   (unlock: password or pin; pin: 4-12 digits for pin;
 #   avatar: an id from /usr/share/oni-blue/avatars/avatars.json, or "" for none)
 # Lines on stdout for the wizard:
 #   STEP <id> <text>          a new step
+#   RECOVERY <key>            the disk's recovery key (finish): shown once, never logged
 #   DETAIL <text>             more about the current step
 #   PROGRESS <pct> <done> <total>   the copy, in percent and bytes
 #   ERROR <text>              what went wrong (a failed command always says which)
@@ -127,13 +129,12 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
             | if . == $d or (type == "array" and all(.[]; type == "string")) then .
               else error("\($k) must be a list of ids\(if $d == null then "" else " or \"\($d)\"" end)") end;
         need(type == "object"; "the answers must be one JSON object")
-        # Only the keys below are kept: older answers with others (such as android) still work
+        # Only the keys below are kept: older answers with others (such as android, browsers or artcraft) still work
         | {disk: text("disk"; ""), encrypt: flag("encrypt"; false),
            username: text("username"; ""), fullname: text("fullname"; ""), password: text("password"; ""),
            hostname: text("hostname"; ""), timezone: text("timezone"; ""), keymap: text("keymap"; "us"),
            weather: text("weather"; "off"), weathercity: text("weathercity"; ""),
-           walls: list("walls"; "all"), browsers: list("browsers"; null),
-           artcraft: flag("artcraft"; false),
+           walls: list("walls"; "all"),
            light: flag("light"; false), from: text("from"; "default"), cmdcopy: flag("cmdcopy"; false), notch: flag("notch"; false),
            lang: text("lang"; ""), avatar: text("avatar"; ""),
            # As the wizard starts: a PIN at the login screen on an encrypted disk, given a pin
@@ -157,12 +158,43 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
         | need(.keymap | test("^[A-Za-z0-9_-]+$"); "keymap can'"'"'t be used")
         | need(.weather == "off" or .weather == "location" or (.weather == "city" and .weathercity != ""); "weather must be off, location, or city with a weathercity")
         | need(.from == "windows" or .from == "mac" or .from == "gnome" or .from == "default"; "from must be windows, mac, gnome or default")
-        | need(.unlock == "password" or .unlock == "pin" or .unlock == "tpm"; "unlock must be password, pin or tpm")
-        | need(.unlock == "password" or .encrypt; "unlock pin or tpm needs encrypt true")
+        | need(.unlock == "password" or .unlock == "pin"; "unlock must be password or pin")
+        | need(.unlock == "password" or .encrypt; "unlock pin needs encrypt true")
         | need(.unlock == "password" or (.pin | test("^[0-9]{4,12}$")); "pin must be 4 to 12 digits")
         | need(.avatar | test("^[a-z0-9-]{0,64}$"); "avatar must be an id from avatars.json, or \"\" for none")
         | need(.lang as $l | $l == "" or $l == "en" or ($langs | split(" ") | index($l)); "lang must be \"\", en or one of: \($langs)")
         | .fullname = (if .fullname == "" then .username else .fullname end)' <<<"$raw"
+}
+
+# The chip limits wrong tries, but only if nobody can reset its count: that needs the
+# chip's lockout password, empty on most PCs. Set a random one when it's empty, kept
+# root-only in FILE on the new disk. Saved before the chip takes it, so it's never lost.
+# Prints "set", or nothing when the chip had one already.
+tpm_lockout() {
+    local auth
+    tpm2_getcap properties-variable 2>/dev/null | grep -q 'lockoutAuthSet: *0' || return 0
+    auth="$(head -c 32 /dev/urandom | base64 | tr -d '=+/\n' | head -c 40)"
+    install -d -m 0700 "$(dirname "$1")"
+    ( umask 077; printf '%s' "$auth" > "$1" ) && sync "$1" || return 0
+    if tpm2_changeauth -c lockout "$auth" >/dev/null 2>&1; then echo set; else rm -f "$1"; fi
+    return 0
+}
+
+# Can this computer's chip hold the disk password? A real try: a small LUKS file in /run,
+# the chip enrolled the way finish does it, then thrown away.
+cmd_tpm_check() {
+    need_root
+    [ "$(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null)" = 2 ] || { echo "TPM no chip"; return 0; }
+    command -v tpm2_getcap >/dev/null || { echo "TPM no tools"; return 0; }
+    local t
+    t="$(mktemp -d /run/oni-tpm-check.XXXXXX)"
+    (   trap 'rm -rf "$t"' EXIT
+        truncate -s 20M "$t/disk"; head -c 32 /dev/urandom > "$t/key"
+        cryptsetup luksFormat --batch-mode --type luks2 --pbkdf-memory 32768 --key-file "$t/key" "$t/disk" >/dev/null 2>&1 \
+            || { echo "TPM no luks"; exit 0; }
+        if NEWPIN=oni-check PIN=oni-check systemd-cryptenroll --unlock-key-file="$t/key" --tpm2-device=auto \
+            --tpm2-with-pin=yes --tpm2-pcrs= "$t/disk" >/dev/null 2>&1; then echo "TPM yes"
+        else echo "TPM no enroll"; fi )
 }
 
 part() { # part DISK N -> partition device path (nvme0n1p1 vs sda1)
@@ -175,7 +207,7 @@ cmd_start() {
     [ "${2:-}" = --encrypt ] && encrypt=1
     [ "$encrypt" = 1 ] && [ "${3:-}" = --tpm ] && tpm=1
     [ "$tpm" = 0 ] || [ "$(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null)" = 2 ] \
-        || die "This computer has no TPM 2.0 chip. Pick another way to unlock the disk."
+        || die "This computer has no TPM 2.0 chip."
     [ -b "$disk" ] || die "$disk isn't a disk."
     [ "$(basename "$disk")" != "$(live_disk)" ] || die "That's the drive Oni Blue is running from."
 
@@ -223,12 +255,12 @@ EOF
         cryptsetup open --key-file "$RUN/tmpkey" --allow-discards "$root" "luks-$luks"
         rootdev="/dev/mapper/luks-$luks"
         echo "$luks" > "$RUN/luks"
-        # tpm2-device=auto: the TPM chip and PIN, once oni-tpm-enroll.service set them up at
-        # the first start (PCR 7 is measured there, not on this USB); the password until then
+        # tpm2-device=auto: the password goes through the TPM chip (finish enrols it)
         local opts=discard
         [ "$tpm" = 1 ] && opts=discard,tpm2-device=auto
         kargs+=(--karg "rd.luks.uuid=luks-$luks" --karg "rd.luks.options=$opts")
-        # systemd's own TPM2 code: a wrong PIN goes to the password (/usr/libexec/oni-blue/tpm)
+        # systemd's own TPM2 code: a wrong password goes to the recovery key prompt (the
+        # token module would only ask again and hide the recovery key)
         [ "$tpm" = 1 ] && kargs+=(--karg systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0)
     fi
     # Test installs only: the serial login, as on scripts/make-disk.sh's disks (a normal
@@ -459,16 +491,23 @@ cmd_finish() {
     [[ "$host" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,62}$ ]] || host=oni-blue
     [ -n "$tz" ] && [ -e "/usr/share/zoneinfo/$tz" ] || tz=UTC
     [[ "$keymap" =~ ^[A-Za-z0-9_-]+$ ]] || keymap=us
-    # PIN login (and TPM unlock): only on an encrypted disk, the PIN digits only
-    local unlock pin
+    # PIN login: only on an encrypted disk, the PIN digits only. The chip (start --tpm)
+    # is separate: it holds the disk password, not the PIN.
+    local unlock pin chip=0
     unlock="$(get unlock)"; pin="$(get pin)"
+    [ "$(cat "$RUN/tpm" 2>/dev/null)" = 1 ] && chip=1
     if [ "$(cat "$RUN/encrypt" 2>/dev/null)" != 1 ]; then unlock=password
-    elif [ "$(cat "$RUN/tpm" 2>/dev/null)" = 1 ]; then unlock=tpm
-    elif [ "$unlock" = pin ] || [ "$unlock" = tpm ]; then unlock=pin
+    elif [ "$unlock" = pin ]; then unlock=pin
     else unlock=password; fi
     [ "$unlock" = password ] && pin=""
     [ -z "$pin" ] || [[ "$pin" =~ ^[0-9]{4,12}$ ]] || die "The PIN must be 4 to 12 digits."
     [ "$unlock" = password ] || [ -n "$pin" ] || die "A PIN is needed."
+    # The password rule, again here (the wizard has it): it locks the disk. Test installs
+    # (fw_cfg answers) keep oni/oni.
+    if [ "$(cat "$RUN/encrypt" 2>/dev/null)" = 1 ] && ! auto_answers >/dev/null 2>&1; then
+        local min=10; [ "$chip" = 1 ] && min=6
+        [ "${#pass}" -ge "$min" ] || die "The password must have at least $min characters."
+    fi
 
     # Wait for the copy (start runs in the background)
     step wait "Finishing the copy"
@@ -477,17 +516,44 @@ cmd_finish() {
 
     local disk root
     disk="$(cat "$RUN/disk")"; root="$(part "$disk" 3)"
+    local lockout=""
     if [ "$(cat "$RUN/encrypt")" = 1 ]; then
         step password "Locking the disk with your password"
-        detail "Adding your password, then removing the temporary key"
-        local pf="$RUN/pass"
-        ( umask 077; printf '%s' "$pass" > "$pf" )
-        cryptsetup luksAddKey --batch-mode --key-file "$RUN/tmpkey" "$root" "$pf"
-        # TPM: the temporary key stays until the first start enrols the chip with it
-        # (oni-tpm-enroll.service), which then removes it
-        if [ "$unlock" = tpm ]; then mv "$RUN/tmpkey" "$RUN/tpmkey"
-        else cryptsetup luksRemoveKey --batch-mode "$root" "$RUN/tmpkey"; fi
-        shred -u "$pf" "$RUN/tmpkey" 2>/dev/null || rm -f "$pf" "$RUN/tmpkey"
+        if [ "$chip" = 1 ]; then
+            # The password goes through the TPM chip, which counts wrong tries (owner,
+            # 2026-12-02). No PCRs: updates of the firmware, Secure Boot or Oni Blue never
+            # ask for the recovery key. No plain password slot: a copied disk can't be
+            # guessed at. docs/MAINTAINING.md -> PIN and TPM.
+            detail "Your password goes through this computer's security chip"
+            if NEWPIN="$pass" PIN="$pass" systemd-cryptenroll --unlock-key-file="$RUN/tmpkey" --tpm2-device=auto \
+                --tpm2-with-pin=yes --tpm2-pcrs= "$root" >/dev/null 2>>"$LOG"; then
+                echo "tpm: enrolled" >> "$LOG"
+            else
+                # The check at start passed but this failed: a plain slot is safe enough
+                # only for a password that meets the no-chip rule
+                [ "${#pass}" -ge 10 ] || die "The security chip didn't take the password. Start the install again with a password of 10 characters or more."
+                echo "tpm: enrolment failed, plain password slot instead" >> "$LOG"
+                chip=0
+            fi
+        fi
+        if [ "$chip" != 1 ]; then
+            detail "Adding your password"
+            local pf="$RUN/pass"
+            ( umask 077; printf '%s' "$pass" > "$pf" )
+            cryptsetup luksAddKey --batch-mode --key-file "$RUN/tmpkey" "$root" "$pf"
+            shred -u "$pf" 2>/dev/null || rm -f "$pf"
+        fi
+        # The recovery key: for a forgotten password, a new motherboard or a cleared chip.
+        # Shown once in the wizard (RECOVERY), never saved or logged.
+        detail "Making your recovery key"
+        local rk
+        rk="$(systemd-cryptenroll --unlock-key-file="$RUN/tmpkey" --recovery-key "$root" 2>/dev/null \
+              | grep -oE '([cbdefghijklnrtuv]{8}-){7}[cbdefghijklnrtuv]{8}' | head -n1)"
+        [ -n "$rk" ] || die "Couldn't make the recovery key."
+        echo "RECOVERY $rk"
+        unset rk
+        cryptsetup luksRemoveKey --batch-mode "$root" "$RUN/tmpkey"
+        shred -u "$RUN/tmpkey" 2>/dev/null || rm -f "$RUN/tmpkey"
     fi
 
     # bootc leaves the new system mounted read-only when it finishes; we still write to it
@@ -541,7 +607,7 @@ cmd_finish() {
     if [ -s "$RUN/luks" ]; then
         local luks opts=discard
         luks="$(cat "$RUN/luks")"
-        [ "$unlock" = tpm ] && opts=discard,tpm2-device=auto
+        [ "$chip" = 1 ] && opts=discard,tpm2-device=auto
         echo "luks-$luks UUID=$luks none $opts" >> "$d/etc/crypttab"
     fi
     # PIN login (ONI-192): only the PIN's hash, made by the installed system's oni-pin;
@@ -557,17 +623,15 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
             --argjson i "$(stat -c %i "$d/var/home/$user")" '{hash: $h, hours: 72, uid: $u, home: $i}' > "$d/var/lib/oni-blue/pin/$user" )
         echo "PIN login: on for $user" >> "$LOG"
     fi
-    # TPM unlock (ONI-117): the one-time key, the PIN and the disk for the first start, on
-    # the encrypted disk, root-only; oni-tpm-enroll.service uses them once and deletes them
-    if [ "$unlock" = tpm ]; then
-        local st="$d/var/lib/oni-blue/tpm-enroll"
-        install -d -m 0700 "$st"
-        ( umask 077
-          mv "$RUN/tpmkey" "$st/key"
-          printf '%s' "$pin" > "$st/pin"
-          echo "/dev/disk/by-uuid/$(cat "$RUN/luks")" > "$st/device" )
-        echo "TPM unlock: set up at the first start" >> "$LOG"
+    # The chip's lockout password (tpm_lockout): root-only, on the encrypted disk, so
+    # oni-passwords can clear the wrong-try count after a real unlock
+    [ "$chip" = 1 ] && lockout="$(tpm_lockout "$d/var/lib/oni-blue/tpm/lockout")"
+    if [ -n "$lockout" ]; then
+        echo "TPM: password through the chip, lockout password set" >> "$LOG"
+    elif [ "$chip" = 1 ]; then
+        echo "TPM: password through the chip; its lockout password was already set" >> "$LOG"
     fi
+    unset lockout
     unset pin
     avatar_for "$d" "$user" "$(get avatar)"
     greeter_user "$d" "$user"
@@ -779,35 +843,8 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
         fi
     fi
     echo "wallpapers: $n copied, dark ${dk:-none}, light ${lt:-none}" >> "$LOG"
-    # Browsers picked on the Browser screen (shown only with internet): saved for first
-    # boot, which installs them (oni-flatpak-install for Flathub ones, oni-vendor-browsers-setup
-    # for the makers' own: Chrome, Edge, Vivaldi; browser-setup at first login for Helium
-    # and Thorium). Only ids from the list are kept; none at all
-    # means "I'll install my own later". Without the screen, no file: first login
-    # installs Helium.
-    if [ "$(get browserasked)" = 1 ]; then
-        local cat=/usr/share/oni-blue/browsers.json b picked=""
-        mkdir -p "$d/etc/oni-blue"
-        : > "$d/etc/oni-blue/browsers"
-        for b in $(get browsers); do
-            if [[ "$b" =~ ^[a-z0-9_-]+$ ]] && jq -e --arg b "$b" 'any(.[]; .id == $b)' "$cat" >/dev/null; then
-                echo "$b" >> "$d/etc/oni-blue/browsers"; picked+=" $b"
-            fi
-        done
-        echo "browsers:${picked:- none}" >> "$LOG"
-    else
-        echo "browsers: not asked (no internet), Helium at first login" >> "$LOG"
-    fi
-    # The ArtCraft launcher (the Apps screen; not picked to start with): a download, never
-    # on the stick. Picked, first boot installs it once online (oni-flatpak-install).
-    if [ "$(get artcraft)" = 1 ]; then
-        mkdir -p "$d/etc/oni-blue" && : > "$d/etc/oni-blue/artcraft"
-        echo "artcraft: launcher downloads at first boot" >> "$LOG"
-    else
-        echo "artcraft: not added" >> "$LOG"
-    fi
     # The Wi-Fi network joined on the Internet screen, so the new system is online at
-    # once (first boot downloads the browser and apps). Only Wi-Fi made in this live
+    # once (first boot downloads the apps). Only Wi-Fi made in this live
     # session; kept root-only, as NetworkManager wants.
     local nc n_wifi=0
     for nc in /etc/NetworkManager/system-connections/*.nmconnection; do
@@ -950,6 +987,7 @@ WATCH
 
 case "${1:-}" in
     disks) cmd_disks ;;
+    tpm-check) cmd_tpm_check ;;
     unplug-watch) cmd_unplug_watch ;;
     start) shift; cmd_start "$@" ;;
     finish) cmd_finish ;;
@@ -957,5 +995,5 @@ case "${1:-}" in
     wifi) cmd_wifi ;;
     autoinstall) cmd_autoinstall ;;
     place) night_place location "" "${2:-en}" ;;
-    *) echo "Usage: oni-install disks | start DISK [--encrypt] | finish < account.json | status | wifi < wifi.json | unplug-watch | autoinstall | place [LANG]" >&2; exit 2 ;;
+    *) echo "Usage: oni-install disks | start DISK [--encrypt] | finish < account.json | status | wifi < wifi.json | unplug-watch | autoinstall | place [LANG] | tpm-check" >&2; exit 2 ;;
 esac

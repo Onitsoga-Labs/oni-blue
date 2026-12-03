@@ -56,11 +56,14 @@ check "example: serial login, automatic login and restart on" j '.serial == true
 
 echo '{"disk":"/dev/vda","username":"oni","password":"oni"}' > "$tmp/fwcfg"
 out="$(answers)"
-check "least answers: privacy choices all off" j '.weather == "off" and .countme == false and .brewanalytics == false and .netcheck == false and .artcraft == false' <<<"$out"
-check "least answers: wizard's own picks for walls and browsers" j '.walls == "all" and .browsers == null' <<<"$out"
+check "least answers: privacy choices all off" j '.weather == "off" and .countme == false and .brewanalytics == false and .netcheck == false and has("artcraft") == false' <<<"$out"
+check "least answers: the wizard's own pick for walls" j '.walls == "all"' <<<"$out"
 check "least answers: full name from the username" j '.fullname == "oni" and .keymap == "us"' <<<"$out"
 echo '{"disk":"/dev/vda","username":"oni","password":"oni","android":"google"}' > "$tmp/fwcfg"
 check "old answers with android: accepted, android left out" j 'has("android") | not' <<<"$(answers)"
+# No Browser screen since 2026-12-02 (GNOME Web ships in the image); older answers still work
+echo '{"disk":"/dev/vda","username":"oni","password":"oni","browsers":["firefox"],"browserasked":true,"artcraft":true}' > "$tmp/fwcfg"
+check "old answers with browsers or artcraft: accepted, both left out" j 'has("browsers") or has("browserasked") or has("artcraft") | not' <<<"$(answers)"
 
 echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"weather":"city","weathercity":"Lisbon","browsers":["firefox"],"walls":[],"countme":true}' > "$tmp/fwcfg"
 out="$(answers)"
@@ -82,7 +85,7 @@ check "unlock not given: the disk password alone, no PIN" j '.unlock == "passwor
 echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"pin","pin":"2468"}' > "$tmp/fwcfg"
 check "PIN login can be asked for" j '.unlock == "pin" and .pin == "2468"' <<<"$(answers)"
 echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"tpm","pin":"2468"}' > "$tmp/fwcfg"
-check "TPM and PIN can be asked for" j '.unlock == "tpm" and .pin == "2468"' <<<"$(answers)"
+check "PIN at start-up (tpm) is no longer an answer" test -z "$(answers)"
 echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"pin":"2468"}' > "$tmp/fwcfg"
 check "encrypted with a PIN, unlock not given: PIN at the login screen (the wizard's default)" j '.unlock == "pin" and .pin == "2468"' <<<"$(answers)"
 echo '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true}' > "$tmp/fwcfg"
@@ -97,7 +100,7 @@ echo '{"disk":"/dev/vda","username":"oni","password":"oni"}' > "$tmp/fwcfg"
 check "avatar not given: none (a test install is the same each time)" j '.avatar == ""' <<<"$(answers)"
 cp "$repo/scripts/autoinstall.example.json" "$tmp/fwcfg"
 check "example: no language (English or the live system's)" j '.lang == ""' <<<"$(answers)"
-check "answers turn single things on" j '.encrypt and .weather == "city" and .weathercity == "Lisbon" and .browsers == ["firefox"] and .walls == [] and .countme' <<<"$out"
+check "answers turn single things on" j '.encrypt and .weather == "city" and .weathercity == "Lisbon" and .walls == [] and .countme' <<<"$out"
 
 bad() { # bad WHAT JSON
     printf '%s' "$2" > "$tmp/fwcfg"
@@ -120,7 +123,7 @@ bad "not JSON" 'disk=/dev/vda'
 bad "a list, not an object" '[1,2]'
 bad "a PIN without encryption" '{"disk":"/dev/vda","username":"oni","password":"oni","unlock":"pin","pin":"2468"}'
 bad "a PIN with letters" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"pin","pin":"24a8"}'
-bad "a PIN too short" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"tpm","pin":"123"}'
+bad "a PIN too short" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"pin","pin":"123"}'
 bad "an unknown unlock" '{"disk":"/dev/vda","username":"oni","password":"oni","encrypt":true,"unlock":"face","pin":"2468"}'
 check "the reason is logged" grep -q "answers not used" "$tmp/err"
 
@@ -172,16 +175,24 @@ unlockof() { # unlockof ENCRYPT TPM UNLOCK PIN: finish's choice, as "unlock pin"
     json="$(jq -n --arg u "$3" --arg p "$4" '{unlock: $u, pin: $p}')"
     ( die() { echo refused; exit 0; }
       get() { jq -r --arg k "$1" '.[$k] // ""' <<<"$json"; }
-      eval "$(sed -n '/# PIN login (and TPM unlock): only on an encrypted disk/,/|| die "A PIN is needed."/p' "$BACKEND")"
+      eval "$(sed -n '/# PIN login: only on an encrypted disk/,/|| die "A PIN is needed."/p' "$BACKEND")"
       echo "$unlock $pin" )
 }
 check "finish: a PIN on an encrypted disk" test "$(unlockof 1 0 pin 2468)" = "pin 2468"
 check "finish: no PIN on a plain disk, whatever was asked" test "$(unlockof 0 0 pin 2468)" = "password "
-check "finish: the TPM only when start set it up" test "$(unlockof 1 1 tpm 2468)" = "tpm 2468" -a "$(unlockof 1 0 tpm 2468)" = "pin 2468"
-check "finish: a PIN with letters or none is refused" test "$(unlockof 1 0 pin 24a8)" = refused -a "$(unlockof 1 1 tpm '')" = refused
+check "finish: the chip doesn't change the PIN choice" test "$(unlockof 1 1 pin 2468)" = "pin 2468" -a "$(unlockof 1 1 password 2468)" = "password "
+check "finish: a PIN with letters or none is refused" test "$(unlockof 1 0 pin 24a8)" = refused -a "$(unlockof 1 1 pin '')" = refused
+check "finish: an old \"tpm\" answer is the password alone" test "$(unlockof 1 1 tpm 2468)" = "password "
 check "finish: the password alone keeps no PIN" test "$(unlockof 1 0 password 2468)" = "password "
 check "start: --tpm only on a computer with a TPM 2.0 chip" grep -q 'tpm_version_major 2>/dev/null)" = 2 \] \\$' "$BACKEND"
-check "start: --tpm uses systemd's own TPM2 code (a wrong PIN goes to the password)" grep -q 'tpm" = 1 \] && kargs+=(--karg systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0)' "$BACKEND"
+check "start: --tpm uses systemd's own TPM2 code (a wrong password goes to the recovery key)" grep -q 'tpm" = 1 \] && kargs+=(--karg systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0)' "$BACKEND"
+
+check "finish: the chip enrolment has no PCRs (updates never ask for the recovery key)" grep -q -- '--tpm2-with-pin=yes --tpm2-pcrs= "$root"' "$BACKEND"
+check "finish: no plain password slot next to the chip (only when the chip is off or failed)" test "$(grep -c luksAddKey "$BACKEND"):$(sed -n '/if \[ "$chip" != 1 \]; then/,/^        fi$/p' "$BACKEND" | grep -c luksAddKey)" = 1:1
+check "finish: the chip gets the new PIN as NEWPIN (PIN alone waits for a prompt)" grep -q 'NEWPIN="$pass" PIN="$pass" systemd-cryptenroll' "$BACKEND"
+check "finish: a failed chip falls back to a plain slot only for 10 characters" grep -q '\[ "${#pass}" -ge 10 \] || die "The security chip' "$BACKEND"
+check "finish: the recovery key goes to the wizard only, never the log" bash -c 'grep -q "echo \"RECOVERY \$rk\"" "$0" && ! grep -q "RECOVERY.*>> *\"\$LOG\"" "$0"' "$BACKEND"
+check "finish: the password rule (10, or 6 with the chip) is checked here too" grep -q 'local min=10; \[ "$chip" = 1 \] && min=6' "$BACKEND"
 
 echo "== backend: the wizard's language is the system's language"
 langblock() { # langblock LANG [KEYMAP]: finish's lines on a fake system; prints locale.conf
@@ -331,7 +342,7 @@ esac
 EOF
     printf '#!/bin/sh\necho "systemctl $*" >> /w/out/calls.log\n' > "$w/bin/systemctl"
     printf '#!/bin/sh\n:\n' > "$w/bin/hyprctl"
-    # A cable is plugged in: the Browser screen would show
+    # A cable is plugged in
     cat > "$w/bin/nmcli" <<'EOF'
 #!/bin/sh
 case "$*" in *TYPE,STATE,CONNECTION*) echo "ethernet:connected:Wired" ;; esac
@@ -361,10 +372,9 @@ EOF
     check "wizard ran finish" test -s "$acc"
     check "account.json: oni / oni, the hostname from the answers" j '.username == "oni" and .password == "oni" and .fullname == "Oni" and .hostname == "oni-blue-test"' "$acc"
     check "account.json: time zone and keyboard" j '.timezone == "UTC" and .keymap == "us"' "$acc"
-    check "account.json: privacy choices off" j '.weather == "off" and .countme == "" and .brewanalytics == "" and .netcheck == "" and .artcraft == ""' "$acc"
-    check "account.json: online, so the Browser screen's own pick (Helium)" j '.browserasked == "1" and .browsers == "helium"' "$acc"
+    check "account.json: privacy choices off" j '.weather == "off" and .countme == "" and .brewanalytics == "" and .netcheck == ""' "$acc"
     check "account.json: every wallpaper kept, as the screen starts" j '(.walls | split(" ") | length) >= 14' "$acc"
-    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","browserasked","browsers","artcraft","light","from","scroll","mousenatural","cmdcopy","tbside","notch","ramsaver","fastfetch","unlock","pin","lang","avatar"] | sort)' "$acc"
+    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","light","from","scroll","mousenatural","cmdcopy","tbside","notch","ramsaver","fastfetch","unlock","pin","lang","avatar"] | sort)' "$acc"
     check "account.json: window buttons on the right (not coming from a Mac)" j '.tbside == "right"' "$acc"
     check "account.json: no notch, as the screen starts" j '.notch == ""' "$acc"
     check "account.json: from default, so no natural scrolling on touchpad or mouse" j '.scroll == "default" and .mousenatural == ""' "$acc"

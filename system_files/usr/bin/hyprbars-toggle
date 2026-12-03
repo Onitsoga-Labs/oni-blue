@@ -23,6 +23,10 @@
 #   buttons close,maximize,...    the whole list, from the outer edge in
 #   button-add ID | button-remove ID
 #   pick                          click a window: it gets focus, then the tab opens again
+#   sync-apps                     apps that draw their own title bar (GTK, libadwaita,
+#                                 Firefox, Chrome and other Chromium browsers) put their
+#                                 buttons on the same side, in the same order: GNOME's
+#                                 button-layout. side and the button commands do it too.
 set -euo pipefail
 
 CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -46,8 +50,41 @@ clean() {
 
 # Apply the files at once. Hyprland rebuilds every rule in order, as at login.
 apply_now() {
+    sync_apps
     [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] || return 0
     hyprctl reload >/dev/null 2>&1 || true
+}
+
+# Apps' own title bars follow ours: org.gnome.desktop.wm.preferences button-layout, read
+# live by GTK 3, GTK 4 and libadwaita (Flatpaks through the settings portal), Firefox and
+# Chromium browsers. Qt and KDE apps get our bar (they ask Hyprland for one). Only close
+# and maximize exist there (no float or full screen). Our default (buttons on the right,
+# close and maximize) is the system's (90_oni-blue.gschema.override), so it's reset to
+# that instead of written, and a later default reaches you.
+gtk_layout() {
+    local ids=() id
+    while read -r id; do
+        [[ "$id" == close || "$id" == maximize ]] && ids+=("$id")
+    done < <(button_ids)
+    local IFS=,
+    if [[ "$(button_side)" == left ]]; then
+        printf '%s:appmenu' "${ids[*]}"
+    else
+        local rev=() i
+        for ((i = ${#ids[@]} - 1; i >= 0; i--)); do rev+=("${ids[i]}"); done
+        printf 'appmenu:%s' "${rev[*]}"
+    fi
+}
+
+sync_apps() {
+    command -v gsettings >/dev/null || return 0
+    local want
+    want=$(gtk_layout)
+    if [[ "$want" == "appmenu:maximize,close" ]]; then
+        gsettings reset org.gnome.desktop.wm.preferences button-layout 2>/dev/null || true
+    else
+        gsettings set org.gnome.desktop.wm.preferences button-layout "$want" 2>/dev/null || true
+    fi
 }
 
 # ── Per-app choices ──
@@ -347,6 +384,10 @@ case "${1:-}" in
         save_buttons "${list[@]}"
         apply_now
         emit_json
+        exit 0
+        ;;
+    sync-apps)
+        sync_apps
         exit 0
         ;;
     pick)

@@ -11,6 +11,7 @@ podman run --rm --pull=never --security-opt seccomp=unconfined \
     -v "$s/usr/libexec/oni-blue/oni-pin:/usr/libexec/oni-blue/oni-pin:ro,z" \
     -v "$s/usr/lib/pam.d/oni-greetd:/usr/lib/pam.d/oni-greetd:ro,z" \
     -v "$s/etc/pam.d/dankshell:/etc/pam.d/dankshell:ro,z" \
+    -v "$s/etc/pam.d/sudo:/etc/pam.d/sudo:ro,z" \
     -v "$s/usr/share/oni-blue/i18n:/usr/share/oni-blue/i18n:ro,z" \
     -v "$repo/scripts/test-pin/run.py:/t/run.py:ro,z" \
     "$IMAGE" sh -c 'python3 -I /usr/libexec/oni-blue/oni-pin selftest && python3 -I /t/run.py'

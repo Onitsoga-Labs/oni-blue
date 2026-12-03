@@ -3,7 +3,7 @@
 How the moving parts are put together, and what to do when one of them changes
 upstream. Written for whoever updates Oni Blue next, person or agent.
 
-> **Check before you trust this page.** Hyprland, DMS, Fedora, bootc and Helium all
+> **Check before you trust this page.** Hyprland, DMS, Fedora and bootc all
 > change often. Before you follow a step, check it against the current source: the file
 > it names, the upstream code, the version in the image. If something here is wrong or
 > out of date, fix this page in the same change.
@@ -77,11 +77,37 @@ an hour. Now:
   keyboard): Hyprland 0.57 runs no binds for wtype's virtual keyboard. A check that edits
   `plugin_settings.json` restarts `dms.service`: DMS keeps plugin settings in memory.
   `check-i18n.sh` switches DMS's Language to German, then Arabic, for screenshots.
-- **Downloads retry.** `build.sh` wraps `curl` (`--retry 4 --retry-all-errors`), and
+- **Downloads retry.** `build-packages.sh` wraps `curl` (`--retry 4 --retry-all-errors`), and
   `build-hyprbars.sh` retries its `git clone`: a GitHub HTTP 618 stopped a build on
-  2026-11-30. Release downloads are pinned with a sha256 (Bibata `BIBATA_VER`, Phosphor
-  `PH_VER`, Starship's own .sha256): to update one, change the version and the sum
-  together. Google Fonts' DMS fonts still come from `main` (OFL, fonts only).
+  2026-11-30. Release downloads are pinned with a sha256 (Bibata `BIBATA_VER`, Papirus
+  `PAPIRUS_VER`, Phosphor `PH_VER`, Starship's own .sha256): to update one, change the
+  version and the sum together. Google Fonts' DMS fonts still come from `main` (OFL, fonts only).
+- **Fast rebuilds (2026-12-02).** A local rebuild reuses everything its change didn't touch.
+  Before this, every build downloaded ~630 MB and redid every step, even for one QML line.
+  - Each build step sees only its own scripts (`hyprbars-ctx`, `icons-ctx`,
+    `packages-ctx` in the Containerfile). Editing `build.sh` no longer recompiles the title
+    bars or redraws the logo.
+  - `build-packages.sh` holds the packages, the package removals and the pinned downloads
+    (Bibata, Papirus, fonts, Phosphor, Starship). It runs before `COPY system_files`, so
+    editing system files or `build.sh` reuses that layer. It sees only
+    `/etc/sysusers.d` and `/etc/greetd/config.toml` from system_files: a new file the
+    package install needs goes in the Containerfile's COPY lines above it.
+  - RPMs stay in the build cache `/var/cache/libdnf5` (`keepcache=1`), shared by all
+    stages. Never add `dnf5 clean all`: it empties that cache. The cache is never in the image.
+  - `scripts/build.sh` skips the PIN test when nothing it tests changed since it last
+    passed (`output/.test-pin-passed`: its files, the image's packages and PAM config).
+  - CI starts from an empty cache each run, so published builds still download everything.
+- **Papirus icons (2026-12-02).** From upstream's release tag, not Fedora's package
+  (`papirus-icon-theme` in Fedora 45 is 20250501, over a year behind). Papirus releases
+  every month or two with icons for new apps: check
+  [its releases](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/releases),
+  set `PAPIRUS_VER` and the sum of `archive/refs/tags/<tag>.tar.gz`. We copy
+  `Papirus`, `Papirus-Dark` and `Papirus-Light` (what upstream's `install.sh` copies),
+  build each icon cache and keep its LICENSE in `/usr/share/licenses/papirus-icon-theme/`.
+  DMS picks the mode's theme (`iconThemeDark`/`iconThemeLight` in skel `settings.json`)
+  and writes it to GTK (`icon-theme`, `settings.ini`) and Qt (`qt5ct`/`qt6ct`). If a theme
+  name changes upstream, change skel and `90_oni-blue.gschema.override` too: the build
+  checks both name themes that exist. The cursor (Bibata) is separate and stays.
 
 ## DMS (Dux Modular Shell)
 
@@ -131,7 +157,7 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 | Gestures (`oniGestures`) | Settings page for touchpad swipes and pinches | See below. Writes nothing; DMS saves its choices |
 | Web apps (`oniWebApps`) | Daemon: labels web apps in the launcher by browser and profile, or hides them | See below. Changes DMS only through `SessionData`'s own per-app functions |
 | Launcher (`oniLauncher`) | Oni Blue's launcher: the keys, the gesture and its dock button open it through `oni-launcher` | See Launcher below. Runs DMS's own launcher engine; `ujust launcher oni\|dms` |
-| Presets (`oniPresets`) | Dash tab and launcher entry: keys, gestures and scrolling like Windows, Mac or GNOME | See Presets below. All changes go through `/usr/libexec/oni-blue/presets`, which uses DMS's own CLI and IPC |
+| Your Style (`oniPresets`, once "Presets") | Dash tab and launcher entry: keys, gestures and scrolling like Windows, Mac or GNOME | See Presets below. All changes go through `/usr/libexec/oni-blue/presets`, which uses DMS's own CLI and IPC |
 
 Third-party ideas we rebuilt as our own get a credit line in README.md → Credits, and keep
 the original MIT notice next to any code we kept.
@@ -170,7 +196,7 @@ Still ours, with no DMS setting: window corner shape (`rounding_power`), dwindle
 `animations.lua`).
 
 Default browser: the picker keeps links (owner, 2026-11-30). Browsers make themselves
-the default (Helium's "Make default", Chromium's `xdg-settings`, Firefox through GIO),
+the default (a browser's "Make default", Chromium's `xdg-settings`, Firefox through GIO),
 and that showed in DMS Settings → Default apps and took links from the picker. So "Keep
 the picker as the default browser" starts on again (it was off from 2026-11-29, when DMS
 won). `oni-browser-default.path` puts the picker back and shows that browser first in
@@ -272,7 +298,7 @@ wallpaper paths with a user name, recent items).
   `debug.getinfo` levels: called through `pcall` adds one.
 - **Switch apps** (`switchApps`, sideways swipes only; the Windows preset): two
   gestures, left → `hl.dsp.window.cycle_next({ next = false })`, right → `cycle_next()`.
-- **IPC for the Presets app.** The daemon (`Gestures.qml`) answers
+- **IPC for the Your Style app.** The daemon (`Gestures.qml`) answers
   `dms ipc call oniGestures ping | get <key> | set <key> <value>`. `set` accepts only the
   keys and values the settings page offers, saves through `PluginService.savePluginData`
   (as the page does) and runs `hyprctl reload`. Keep its `allowed` table the same as
@@ -307,7 +333,7 @@ wallpaper paths with a user name, recent items).
   list (`DesktopEntries.applications`, entries whose `Exec` has `--app-id=`), and gets the
   browser and profile names from `browser-picker --web-apps-json` (one parser for the
   browsers' files). It joins them by desktop id, or by app id + profile folder.
-- **Labeled** writes an override per app: `comment` "Helium · Work", and `name`
+- **Labeled** writes an override per app: `comment` "Chrome · Work", and `name`
   "Gmail · Work" when the same name shows in 2+ profiles. **Hidden** hides the raw entry.
   The real entries stay, so grid, list, search, pins and usage history keep working.
 - It writes only through DMS's functions, never `session.json` (DMS keeps that file in
@@ -397,7 +423,7 @@ offline calculator and units (`Calc.js`), Run (`>`), a Web apps section and web 
   `PopoutService.openSettingsWithTab`; `ClipboardLauncherPreview` and `AppEditView`; and the
   `spotlight` IPC target that `oni-launcher` falls back to.
 
-### Presets
+### Presets (the "Your Style" app; name changed 2026-12-02, ids and files keep "presets")
 
 ONI-178 (2026-11-30). One app makes keys, touchpad gestures and scrolling work like
 Windows, a Mac or GNOME. Three parts, each `windows`, `mac`, `gnome` or `default`.
@@ -432,17 +458,19 @@ Windows, a Mac or GNOME. Three parts, each `windows`, `mac`, `gnome` or `default
 - **Scrolling:** `dms ipc call settings set touchpadNaturalScroll|mouseNaturalScroll true|false`.
 - After keys or gestures: `hyprctl reload`.
 
-**The keys of each style** (`presets.json` version 2, 2026-11-30). Each style adds what
+**The keys of each style** (`presets.json` version 3, 2026-12-02). Each style adds what
 people from that system reach for first. Oni Blue's own keys already follow Windows.
 - Windows: `Win+S` and `Ctrl+Esc` launcher, `Win+;` emoji, `Win+Print` whole screen,
-  `Win+Space` next keyboard layout, `Win+=`/`Win+-`/`Win+Esc` magnifier.
+  `Win+Shift+Space` next keyboard layout, `Win+=`/`Win+-`/`Win+Esc` magnifier.
 - Mac: `⌘Tab`, `⌃↑`, `⌘⇧3/4/5`, `⌃⌘Q`, plus `⌥⌘Space` Files, `⌘⇧/` shortcuts, `⌘H` show
   desktop, `⌘⇧Q` power menu, `⌃⌥Space` layout, `⌃⌥←/→/↩/⌫` snap left, right, maximize,
   restore (Rectangle's keys), `⌃⌥⌘←/→` monitor, `⌥⌘8`/`⌥⌘=`/`⌥⌘-` zoom.
-- GNOME: `Super+Space` layout, `Super+Alt+←/→` and `Ctrl+Alt+←/→` desktops,
+- GNOME: `Super+Shift+Space` layout, `Super+Alt+←/→` and `Ctrl+Alt+←/→` desktops,
   `Super+Shift+Page Up/Down` and `Ctrl+Alt+Shift+←/→` move the window, `Super+Alt+8/=/-` zoom.
 - The magnifier is `keys zoom`: `hl.config({ cursor = { zoom_factor = z } })` through
   `hyprctl eval`, ×1.25 a step, 1 to 10. It writes no file, so a config reload sets it back to 1.
+- `Super` (tap) and `Super+Space` open the launcher in every style (owner, 2026-12-02), so no
+  style takes them: layout moved to `Super+Shift+Space`, GNOME's Super-tap overview is gone.
 - Show desktop (`Win+D`, `Super+M`, `⌘H`) is `keys desktop`: from a desktop with windows
   it goes to an empty one; pressed on an empty desktop it goes back (`workspace previous`).
 - Hold-to-repeat keys (zoom, arrows, `⌘Z`, `⌫`) get DMS's `--flags e` (`repeating = true`).
@@ -619,7 +647,7 @@ setting, then the system locale. A file is found as `zh_TW`, then `zh-TW`, then 
 
 `Name[xx]=`, `GenericName[xx]=`, `Comment[xx]=` and `Keywords[xx]=` go right under the
 English line, in `LANGS` order. The codes are DMS's: `pt`, `zh_CN`, `zh_TW`. Keywords are
-the search words people type in that language, plus product words as they are (helium),
+the search words people type in that language, plus product words as they are,
 and end with `;`.
 
 ### Our apps
@@ -690,9 +718,7 @@ dangles in the repo, so the check skips it) and `installer/translations/<lang>.j
   `known` list), fixed lines through `i18n.tr(line)`. The check can't see the fixed
   lines, so their keys are added by hand: `DETAIL` and `ERROR` lines without a variable,
   the disk kinds from `oni-install disks` (Drive, Hard drive, NVMe drive, Virtual
-  disk), the wallpaper style names (`STYLES` in `installer/build.sh`) and the card words
-  from `browsers.json` (`text`, `source`, `warn`, `privacy`, `terms`, `bazaar`,
-  `bazaarWhy`). Change one of those and add the new English as a key in every file; a
+  disk), the wallpaper style names (`STYLES` in `installer/build.sh`) . Change one of those and add the new English as a key in every file; a
   missing key shows the English. Command names, paths and log lines stay as they came.
 - Not translated: keyboard layout names (each in its own language already), time zone
   ids and region headings from the system's list, app names on the Apps screen
@@ -748,6 +774,15 @@ because that build only sees `build_files/`. It fails when:
 
 ## Title bars (hyprbars)
 
+- **Apps' own title bars follow** (owner, 2026-12-02). GTK 3/4, libadwaita (Flatpaks
+  through the settings portal), Firefox and Chromium browsers read GNOME's
+  `org.gnome.desktop.wm.preferences button-layout`; Qt and KDE apps ask Hyprland for a
+  bar and get ours. `hyprbars-toggle` sets `button-layout` from the side and the buttons
+  (only close and maximize exist there) after every side or button change, and resets
+  it when it matches the system default (`appmenu:maximize,close` in
+  `90_oni-blue.gschema.override`). A new account with the installer's left pick gets it
+  once from `gtk-first-apply` (`hyprbars-toggle sync-apps`). Test: S15 in
+  `scripts/test-titlebars/run.sh`.
 - **The way in** (owner, 2026-11-30): the per-app panel is the `titleBars` plugin's dash
   tab. `Super+Shift+T` (skel `binds.lua`) and the launcher entry **Title bars**
   (`com.onitsoga.OniBlue.TitleBars.desktop`, for older accounts too) both run
@@ -793,7 +828,7 @@ because that build only sees `build_files/`. It fails when:
   2. **Button feedback:** action on release, only if still on the button
      (`m_iOniPressed`, `oniButtonAt`), and a redraw on every hover change.
   3. **Big thin glyphs, centered:** the glyph font is `Phosphor-Thin` (installed by
-     `build.sh`, sha256-checked; the title font is the fallback), drawn at 0.95 of the
+     `build-packages.sh`, sha256-checked; the title font is the fallback), drawn at 0.95 of the
      button instead of 0.62. Hyprland centers a text's line box, not the glyph, so
      `oniInkOffset` measures the glyph once with the same Pango layout and moves it.
      Links `pangocairo`.
@@ -838,7 +873,7 @@ because that build only sees `build_files/`. It fails when:
   `hyprctl eval`, in this order (Hyprland applies rules in order; a later one wins):
   1. `hyprbars-style.txt` `all=1` ("On for all"): a catch-all bar.
   2. Our defaults, `/usr/share/oni-blue/hypr/hyprbars-defaults.txt`: class regex, bar or
-     nobar, optional title regex. DMS windows none; Ghostty and Wallpapers a bar. A class with a title line there (org.quickshell) is listed per title in the tab.
+     nobar, optional title regex. DMS windows, Wallpapers and Firewall none (they draw their own buttons); Ghostty a bar. A class with a title line there (org.quickshell) is listed per title in the tab.
   3. The `floatingWindowTitleBars` rule above.
   4. The user's `hyprbars-user.txt`: `class<TAB>bar|nobar`, then lines with a third
      column (an exact title). Old two-column files work unchanged.
@@ -956,7 +991,7 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   is still needed, run one app without it: `GDK_WAYLAND_DISABLE= flatpak run
   org.gnome.Calculator`. If that one is frosted too, Hyprland now handles GTK's request:
   drop the line and its build check.
-- Qt apps (DMS) and Chromium apps (Helium) don't use this protocol.
+- Qt apps (DMS) and Chromium apps don't use this protocol.
 
 ## Default apps
 
@@ -970,7 +1005,7 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   WebKitGTK update, open a PDF in the VM and check it still shows.
 - `system_files/usr/share/applications/hyprland-mimeapps.list`. Under Hyprland,
   `XDG_CURRENT_DESKTOP=Hyprland`, so this list applies; GNOME's own list doesn't.
-  Without it, files open in whatever app claims the type (Helium claims images).
+  Without it, files open in whatever app claims the type (a Chromium browser claims images).
 - A user's choice (`~/.config/mimeapps.list`, Open with → Always use) always wins.
 - When an app in `flatpaks.list` changes, update this list to match.
 - Office documents: no office app ships, so the zip-based ones (docx, xlsx, pptx, odt,
@@ -1040,7 +1075,7 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   the default browser" is off (on by default since 2026-11-30). If
   `~/.config/mimeapps.list` already names the picker, a higher-ranked file
   (`hyprland-mimeapps.list`) decides and it does nothing, so it never loops.
-  `ujust browser-picker off` turns the setting off before it hands links to Helium.
+  `ujust browser-picker off` turns the setting off before it hands links to the default browser.
 - Keys (`Keys.onPressed` in its `shell.qml`): arrows move between profiles, their
   buttons and web apps; Enter or Space opens what's chosen; C (or the Copy button in the
   link bar) copies the link with `wl-copy` and closes. Shift+number arrives as
@@ -1050,7 +1085,7 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
 - Icons: Material Symbols from DMS's own install, except the New window, Open link
   here and private buttons: Phosphor Duotone (`app-window`, `arrow-square-out`,
   `detective`), from `/usr/share/fonts/phosphor/Phosphor-Duotone.ttf` (pinned with its
-  sha256 in build.sh, next to Phosphor-Bold). A duotone icon is two glyphs drawn on top
+  sha256 in build-packages.sh, next to Phosphor-Bold). A duotone icon is two glyphs drawn on top
   of each other: the fill at 20% opacity, then the outline (`DuoIcon` and `root.duo` in
   `shell.qml`). Phosphor has no "incognito" glyph; `detective` (hat and glasses) is the
   incognito look. To change one, take both code points from
@@ -1064,8 +1099,7 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   for the Web apps plugin (`oniWebApps`). It skips colors, photos, icons and the
   default-browser lookup, so it stays quick (about 40 ms). Keep its keys (`desktop`, `appId`,
   `browser`, `browserName`, `profile`, `profileName`, and `profiles[].apps`) when you change it.
-- `browser-picker --app ID` opens a web app. If its program is gone (a Thorium web app from
-  before 2026-11-30, see Browsers), it starts it through its browser with the same arguments.
+- `browser-picker --app ID` opens a web app. If its program is gone (a web app whose browser program moved), it starts it through its browser with the same arguments.
 
 ### Profile avatars (Chromium family)
 
@@ -1092,8 +1126,8 @@ time the picker opens. Nothing is downloaded and no profile is written.
   More than one run, or none: the journal says `browser-picker: skipped avatars in …`
   and profiles show the placeholder.
 - Where the pak is (`pak_files()`, `PAK_DIRS`): the program's own folder, the Flatpak's
-  `files/`, `/opt/...`, and the programs a launcher script names (Thorium's wrapper).
-  Helium and Thorium are AppImages (type 2): `appimage_avatars()` runs the AppImage's own
+  `files/`, `/opt/...`, and the programs a launcher script names.
+  AppImage browsers are type 2: `appimage_avatars()` runs the AppImage's own
   `--appimage-mount`, reads the pak in the folder it prints, then stops its whole process
   group, so the mount goes too. Only an AppImage owned by you or root and not writable by
   others is run, without `APPIMAGE_EXTRACT_AND_RUN` or `TARGET_APPIMAGE` (they'd start the
@@ -1145,231 +1179,39 @@ computer; nothing is downloaded (privacy rule).
 
 ## Browsers
 
-- One list, `system_files/usr/share/oni-blue/browsers.json`, for the installer's Browser
-  screen and for first boot: id (the browser picker's id), name, maker, engine, brand
-  color, icon (an address, see Installer ISO), how (`homebrew`, `flathub`, `github` or
-  `vendor`), app (cask, Flathub id, GitHub repo, or the id in `vendor-browsers.json`), the
-  card's text and source line, `pick` (starts picked), `warn`, `remove`, `arches` (shown
-  only on these processors), for Flathub ones `verified` and `bazaar` (+ `bazaarWhy`), and
-  for `vendor` ones `terms`, `termsLinks` and `privacy` (see Browsers from their makers).
-  The build checks every entry.
-- **Bazaar's rating on the cards** (owner, 2026-11-29: "verify all the browsers"):
-  `scripts/check-browsers.py` reads Flathub's public data and rates each Flathub browser
-  with Bazaar's own rules (`bz-app-permissions.c`, `bz-safety-calculator.c` in
-  bazaar-org/bazaar: highest permission level wins, open source goes down one).
-  `--write` saves it. The installer card shows "Bazaar says …, verified or not: why",
-  in the warning color for High Risk. Rerun it when you touch browsers, and when Bazaar
-  changes its rules. Firefox is in Bazaar but not on its front page: search for it.
-- **Adding and removing later.** Bazaar adds and removes the Flathub ones. Helium
-  (Homebrew), Thorium (an AppImage) and the makers' Chrome, Edge and Vivaldi aren't in
-  Bazaar, so their entries carry `remove` (`ujust remove-helium`, `ujust remove-thorium`,
-  `ujust remove-chrome`…), and the installer shows it
-  on their cards in a highlighted box (owner, 2026-11-29). The build fails if a browser
-  that isn't from Flathub has no `remove`, or names a recipe `oni-blue.just` doesn't
-  have. Removing keeps the profiles; `ujust install-helium` / `install-thorium` bring
-  them back. Nothing reinstalls a removed browser: first login runs once, and Thorium's
-  update timer only runs while the AppImage is there. Keep the text true: who packages it on Flathub
-  (`flathub::verification` in `https://flathub.org/api/v2/appstream/<id>`) and what it
-  sends home.
-- Who installs what: `oni-flatpak-install.service` installs the picked Flathub ones for
-  the whole computer, with the rest of `flatpaks.list` (remembered in
-  `/var/lib/oni-blue/flatpaks-seen`, so a browser the person removes stays removed).
-  `oni-vendor-browsers-setup.service` installs the makers' ones (Chrome, Edge, Vivaldi;
-  see Browsers from their makers), once each.
-  `oni-browser-setup.service` (user, first login, `browser-setup`) installs Helium
-  (`helium-setup`, Homebrew) and Thorium (`thorium-setup`) in the home folder, sets the
-  browser picker as the default browser once, waits for the makers' ones, and notifies when done. No
-  `/etc/oni-blue/browsers` (the installer had no internet, or an older install):
-  Helium. Done once per account: `~/.local/state/oni-blue/browsers-installed`.
-- Without internet, all of them wait (`nm-online`) and start the moment a connection
-  comes up; first login shows one "Waiting for the internet" notification
-  (`/usr/libexec/oni-blue/wait-online`). Before 2026-11-29 Helium gave up after 5
-  minutes and the Flathub apps retried every 5 minutes, so a laptop set up without
-  Wi-Fi had no browser (the owner's laptop).
-- **Thorium** isn't on Flathub or Homebrew for Linux. `thorium-setup` takes the
-  AppImage for the processor (AVX2, AVX, SSE4, SSE3) from the latest release of the
-  repo in the list, checks it against the SHA-256 GitHub lists for it (the API's
-  `digest`), and keeps it in `~/Applications/Thorium.AppImage` with a menu entry
-  (`thorium-browser.desktop`, the picker's id). `oni-thorium-update.timer` (user,
-  daily, only when Thorium is there) updates it; `ujust install-thorium` does it now.
-- **Thorium starts through `/usr/libexec/oni-blue/thorium`.** Chromium writes into each
-  web app the path in `CHROME_WRAPPER`, or else its own program file. Thorium's AppImage
-  `AppRun` (`infra/APPIMAGE/Thorium.yml` in the Thorium repo) runs `usr/bin/thorium`
-  straight and sets no `CHROME_WRAPPER`, so web apps got the temporary
-  `/tmp/.mount_…/usr/bin/thorium` and broke once Thorium closed (found 2026-11-30).
-  Helium's AppImage sets `CHROME_WRAPPER="${APPIMAGE}"`, so Helium is fine. Our launcher
-  sets `CHROME_WRAPPER` to itself and runs the AppImage; the menu entry runs the
-  launcher. `thorium-setup` (also daily, before it looks for a new version) points old
-  entries at the launcher: only an Exec line starting with `/tmp/.mount_*/usr/bin/thorium`,
-  or our own entry's AppImage path, and only its first word. If Thorium's `AppRun` ever
-  sets `CHROME_WRAPPER` to `$APPIMAGE`, the launcher can go.
-  The repo is `gz83/thorium`: since M138 (2026-02) the founder's repo
-  (`Alex313031/thorium`) publishes releases without Linux files, and its latest release
-  notes point to gz83, a project collaborator, for current builds (checked
-  2026-11-29). **Check this when you touch it:** if Alex313031's releases carry Linux
-  AppImages again, switch `app` back.
-- Adding a browser: an entry in `browsers.json`, and (for its profiles) a line in the
-  browser picker's `BROWSERS`. A new `how` needs code in `flatpak-install` or
-  `browser-setup`. One from its maker's RPM repo: see Browsers from their makers.
-- **Chromium left the installer** (owner, 2026-11-30): Flathub's copy is a community
-  build and nobody ships a maker package. It stays in Bazaar, and the picker knows it.
+Owner rule (2026-12-02): Oni Blue ships one basic browser and offers no others, like
+elementary OS. **GNOME Web (Epiphany)** is an RPM in `build_files/packages.txt`, so it
+updates with the OS. If a person wants another browser, they install it from Bazaar
+(Flathub). The installer has no Browser screen, and nothing installs a browser at first
+login or first boot.
 
-## Browsers from their makers
+- **GNOME Web's privacy settings** are a gschema override
+  (`system_files/usr/share/glib-2.0/schemas/90_oni-blue.gschema.override`): search
+  suggestions (`org.gnome.Epiphany use-search-suggestions`) are off, because they send
+  what you type to DuckDuckGo. It's a system default: the person's own setting wins.
+  `ujust privacy` lists it. Sync is off by default. Tracking protection is on. Ad-block
+  filter lists download from github.com/bnema/ublock-webkit-filters (no personal data).
+  Epiphany 51 has no Safe Browsing key, so there is no Google lookup.
+- **The picker** (below) is still the default for links, set once at first login, and
+  finds any browser the person adds, GNOME Web included.
+- **Updates.** Flathub browsers update in the daily Flatpak update. Nothing else to keep.
 
-Owner (2026-11-30): Chrome, Edge and Vivaldi come from the makers' own signed RPMs, not
-Flathub's community copies ("not verified, High Risk" in Bazaar). Never in the image:
-each PC downloads only the ones its person picked, from the maker (their terms forbid
-redistribution; ONI-145).
+### Legacy: installs made before 2026-12-02
 
-- **Files.** `/usr/libexec/oni-blue/vendor-browser` (root: `install|update|remove|setup`,
-  anyone: `status [--json]`), the list `/usr/share/oni-blue/vendor-browsers.json` (repo
-  per processor, package, `/opt` folder, menu entries, icon name, command aliases, key
-  file and its primary-key fingerprints, profile folders, the Flathub copy's id; `bin`:
-  the only command names it may put in `/usr/local/bin`; `desktopAlso`: more menu
-  entries kept when the RPM has them, such as `com.google.Chrome.desktop`), pinned
-  keys in `/usr/share/oni-blue/browser-keys/`. `vendor-browser-user` is the ujust side
-  (terms, Flathub-copy note, pkexec, one-time profile copy). State:
-  `/var/lib/oni-blue/vendor-browsers/` (`installed/<id>.json` with the files it put in
-  `/usr/local`, `status.json` with last check, last good check, last error, latest
-  version and the repo revision and timestamp seen). Downloads:
-  `/var/cache/oni-blue/vendor-browsers/`, emptied each run except `rpms/`: the package,
-  named by its SHA-256, checked or half-done, so a failed try never downloads it all
-  again (curl carries on); deleted once installed or removed.
-- **The check, in order, before anything changes:** `repomd.xml.asc` by `gpgv` with a
-  keyring that holds only the pinned key, and gpg's `VALIDSIG` must name one of the
-  list's fingerprints (an expired or revoked key fails); the repo's `<revision>` never
-  lower than the last one seen (no replay of an old, validly signed repo), and its newest
-  `<timestamp>` neither older than the last one seen nor more than 30 days old
-  (`MAX_AGE`: a mirror can't freeze a browser on an old version; the makers' repos
-  change every few days); primary.xml's
-  SHA-256 from repomd; the newest package for the processor and its SHA-256 from
-  primary; `rpmkeys --checksig` with a throwaway rpmdb that holds only the pinned key,
-  each signature `OK` by a key in that file; name, version and arch from the RPM's header
-  match primary. Never a lower version than installed. HTTPS only (`curl --proto =https`),
-  sizes and times capped (`--max-time`: 5 minutes for the index files, 10 minutes plus
-  20 s per MB for the package; slower than 10 KB/s for a minute stops). Any failure:
-  the installed browser stays, the error goes in `status.json`.
-- **Unpack, not install.** `rpm2archive` into Python's tarfile: only the RPM's `/opt`
-  tree, and `/usr/share/{applications,icons,appdata,metainfo,man}` into
-  `/usr/local/share`; `/usr/bin` links become `/usr/local/bin` links (they must point
-  into the browser's own folder). Skipped: `/etc` (cron job), every scriptlet (yum repo,
-  AppArmor, `update-alternatives`, Vivaldi's codec download), GNOME's default-apps file.
-  Every file ends up 0755 or 0644 (no setuid, setgid or sticky: Chromium then uses its
-  user-namespace sandbox, which Fedora allows). Nothing follows a link while it writes:
-  each folder is opened from the one before with `O_NOFOLLOW` (openat), files are made
-  with `O_EXCL|O_NOFOLLOW`, and a hard link must be to a plain file. A link must point
-  inside the browser's folder, checked by name as it comes and again with `realpath` on
-  the finished tree, so a chain of links can't leave it (Sentinel and Mallory, ONI-144).
-  Only names from the list reach `/usr/local`: `bin` for commands, `desktop` and
-  `desktopAlso` for menu entries, `icon`, app data named after those, man pages of the
-  commands; everything else is reported as not used. It never replaces a file there
-  that isn't this browser's (`installed/<id>.json`, or `pending-<id>.json` from a run
-  that stopped half-way). Menu entries' `Exec=/usr/bin/…` becomes `/usr/local/bin/…`. Icons come
-  from `product_logo_<size>.png` in the tree, as the makers' scripts do. The command
-  aliases (`google-chrome`, `microsoft-edge`, `vivaldi`) replace `update-alternatives`.
-  In our words for users: "unchanged, except the sandbox helper runs without setuid".
-- **Swap in place.** The new tree is unpacked in `/var/opt/.oni-vendor-browsers/stage`
-  (same filesystem as `/opt`), labelled for its final path (`setfiles -r`), then swapped
-  with the live one by `mv --exchange` (renameat2). The path never changes, which matters:
-  the makers' wrappers put `readlink -f $0` in `CHROME_WRAPPER`, and every web app stores
-  it (a versioned folder behind a link broke Thorium's web apps, ONI-141). Then
-  `restorecon -R`. The old tree moves to `/var/opt/.oni-vendor-browsers/old` and is
-  deleted on a later run, once no process has it as its program, folder, open file or
-  mapping (`/proc`). A running browser keeps working and shows its own "restart to
-  update" as with any package update.
-- **Sandbox.** `oni-vendor-browsers.service` (daily via `oni-vendor-browsers.timer`,
-  random 2 h delay, a oneshot: no idle RAM), `oni-vendor-browsers-setup.service` (first
-  boot, `Type=exec` so boot isn't held) and ujust runs (the tool re-runs itself through
-  `systemd-run` with the same properties, `SANDBOX` in the tool) all get ProtectSystem
-  strict, ProtectHome, PrivateTmp, NoNewPrivileges, RestrictSUIDSGID,
-  `SystemCallFilter=@system-service`, 4 hours at most, and write only `/var/opt`,
-  `/var/usrlocal/bin`, `/var/usrlocal/share` (made at boot by
-  `tmpfiles.d/oni-vendor-browsers.conf`) and their own state and cache folders. Root keeps
-  only `CAP_DAC_READ_SEARCH` and `CAP_SYS_PTRACE`: the in-use check reads every process's
-  `/proc` entries (one it can't read counts as in use, so the old tree stays; a zombie
-  holds no files and is skipped). It writes
-  only files it made, so it needs no other capability. `/var/opt` stays writable as a
-  whole: the swap is one rename inside it, and Vivaldi's folder (`/opt/vivaldi`) is
-  directly in it; a rename across two bind mounts fails (EXDEV or EBUSY). The build
-  checks the units and the tool's list still match.
-- **Output of a ujust run (ONI-168).** `systemd-run --pipe` hands the caller's stdin,
-  stdout and stderr to PID 1. SELinux lets `init_t` use a terminal, `/dev/null` or a
-  socket, but not the caller's file or pipe: systemd-run then fails with "Failed to set
-  unit properties: Bad message" and an AVC. So `sandboxed()` passes a terminal as it is
-  (curl's progress bar) and gives a file or a pipe a socketpair that the tool copies out
-  (`pump()`); stdin becomes `/dev/null`. The exit code still comes from `--wait`. The two
-  services log to the journal and never call systemd-run. Test with output to a file, a
-  pipe and a terminal. `--pty` works too, but merges stderr into stdout and adds `\r`.
-- **Labels in `/usr/local`.** After `put_local`, `restorecon` runs on each file and each
-  folder it made under `bin/` and `share/` (`share/man` must be `man_t`, not `usr_t`).
-- **Disk space.** About 4 × the package plus 1 GB free on `/var`, or it refuses (the
-  package, the unpacked tree and the old tree, about 600 MB for one browser).
-- **First boot.** `vendor-browser setup` installs the `vendor` ids from
-  `/etc/oni-blue/browsers`, once each (`offered`), waits for the internet
-  (`wait-online`), and writes `setup-done`. A failed try runs again after 5 minutes, then
-  waits longer each time up to 6 hours (`RestartSteps`, `RestartMaxDelaySec`), and stops
-  after 8 tries in a day (`StartLimitBurst`) until the next boot or `ujust install-<id>`.
-  `browser-setup` (first login) waits for each picked one to be in `installed/`, or for
-  `setup-done`, 2 hours at most, before "Your browsers are ready"; a missing one gets
-  its own notice.
-- **ujust.** `install-chrome|edge|vivaldi` print the maker's terms line and links and the
-  privacy line, note a Flathub copy (never touched), run the tool with pkexec, and offer
-  once to copy the Flathub profile when `~/.config/<browser>` doesn't exist yet: files
-  and folders only, no links, and never `NativeMessagingHosts` (programs extensions
-  start; outside Flatpak they would run unconfined as the user).
-  `remove-*` keeps profiles and points links back at the picker if that browser was the
-  default. `ujust browsers` = `vendor-browser status` and the next check, with a warning
-  when one had no good check for 7 days (`STALE`). Then `oni-vendor-browsers-notice.timer`
-  (each account, every 6 hours) sends a notification too, once a day at most
-  (`vendor-browser-user notice`).
-- **Terms and names (ONI-145, owner 2026-11-30).** Each card shows the maker's terms line
-  and links (`terms`, `termsLinks`), and a PrivacyNote naming the server (`privacy`).
-  The Browser screen says the three are trademarks of their owners and that Oni Blue is
-  not affiliated. The makers' logos stay on the cards (owner's call).
-- **Vivaldi's codecs.** Its RPM script runs `/opt/vivaldi/update-ffmpeg` as root; we
-  don't. Vivaldi runs it itself on first start, as the user (`--user`), into
-  `~/.local/lib/vivaldi/media-codecs-<version>/`. The script (read 2026-11-30, Vivaldi
-  8.3) downloads `libffmpeg.so` from Electron's GitHub releases
-  (`api.github.com/repos/electron/electron/releases/assets/…`, a ranged download of the
-  ffmpeg zip), or else from the Snap Store (`api.snapcraft.io`), and checks a SHA-256
-  written in the script. That's Vivaldi's own behavior, like its updater; we don't ship
-  or mirror codecs (H.264 and AAC patents). Vivaldi's PrivacyNote, the installer's
-  Privacy screen and `ujust privacy` say so.
-- **Fonts.** The makers' RPMs ask for `liberation-fonts`; the image already has Liberation
-  Sans and Serif (Arial and Times New Roman stand-ins), and the build checks `fc-match`.
-- **Keys.** Fingerprints (checked 2026-11-30): Google
-  `EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796` (signs with subkeys; FD533C07C264648F today),
-  Microsoft `BC528686B50D79E339D3721CEB3E94ADBE1229CF`, Vivaldi
-  `8D1FA52AEF58A09D889DD4221256C34716BD9233` (**expires 2027-02-07**), Brave
-  `DBF1A116C220B8C7164F98230686B78420038257`, `47D32A74E9A9E013A4B4926C68D513D36A73CD96`,
-  `B2A3DCA350E67256740DF904DE4EC67BE4B0DCA0`. Key files from `keyUrl` in the list.
-  The build fails if a key file holds other primary keys than the list pins.
-- **When a maker rotates or extends its key** (ONI-148 watches): download the new key
-  from `keyUrl` over HTTPS, compare its fingerprint with the maker's own page, replace the
-  file in `browser-keys/`, update `fingerprints`, ship it in an OS update. Until then
-  updates fail safe: the browser stays at its version and `ujust browsers` shows the
-  error. An expired key fails too, so renew Vivaldi's before 2027-02-07 (Vivaldi usually
-  extends it; re-download and check it's the same fingerprint).
-- **Adding a browser from its maker.** An entry in `vendor-browsers.json` (try it in a
-  container: `vendor-browser install <id>`; look at what the run says it didn't use),
-  its key file, an entry in `browsers.json` with `how: vendor` and the terms and privacy
-  lines, `install-<id>` and `remove-<id>` in `oni-blue.just`, a line in the browser
-  picker's `BROWSERS`, README Credits. Brave is in the list but stays on Flathub (its
-  Flathub copy is made and verified by Brave); switching is its `browsers.json` entry.
-  Brave's RPM may need a `libudev.so.0` link: untested.
-- **Testing.** A container can test downloads, signatures, replay, downgrade, update and
-  remove (fake HTTPS repo with a test key), and the unpacking against crafted tar streams
-  (`extract()`); it can't test SELinux labels, the systemd sandbox or starting the
-  browser as a user: `output/vmshare/check-browsers.sh` in the test VM does, with the
-  service's capabilities, pruning under them and the stale-update notice.
+Earlier images offered Helium, Thorium and Chrome, Edge and Vivaldi from their makers.
+The installing code is gone (`helium-setup`, `browsers.json`, `ujust install-helium`,
+`install-thorium`, `install-chrome|edge|vivaldi`, `scripts/check-browsers.py`). Only what
+an old install still needs stays, each marked `shortcut:` in its file. Delete them when
+no install made before 2026-12-02 is left in use.
 
-## Helium
-
-- First profile seeded from `system_files/etc/skel/.config/net.imput.helium/`
-  ("Personal", Compact layout, GTK colors, welcome page seen, no "set as default" bar:
-  `browser.check_default_browser = false`). Only for new accounts. Helium's own setup tab
-  (`helium.completed_onboarding` in Local State) is left for the person to go through.
-- KeePassXC browser link: `NativeMessagingHosts/org.keepassxc.keepassxc_browser.json`.
+- **Thorium** (an AppImage in `~/Applications`): `thorium-setup` and
+  `oni-thorium-update.timer` keep updating it; `/usr/libexec/oni-blue/thorium` is the
+  stable launcher its web apps start through; `ujust remove-thorium`.
+- **Chrome, Edge, Vivaldi** from their makers, in `/opt`: `vendor-browser` (update,
+  remove, status), `oni-vendor-browsers.timer` and the notice timer, the list
+  `vendor-browsers.json`; `ujust remove-chrome|edge|vivaldi`, `ujust browsers`.
+- **Helium** (Homebrew): `ujust remove-helium`. Nothing updates it but Homebrew.
+- Removing keeps the person's profiles. Nothing reinstalls a removed browser.
 
 ## Supply chain (pins and CI rights)
 
@@ -1379,8 +1221,8 @@ change can't slip into the OS unseen:
 - Homebrew layer: `ghcr.io/ublue-os/brew:latest@sha256:…` in the Containerfile (Renovate
   raises updates). Its shell hooks (`/etc/profile.d/brew*.sh`, `ublue-brew.fish`) are
   edited in `build_files/build.sh` to run only for the account that owns
-  `/home/linuxbrew/.linuxbrew`, never for root or another account; `helium-setup` too.
-- Starship: `SS_VER` and a sha256 per architecture in `build_files/build.sh`. To update:
+  `/home/linuxbrew/.linuxbrew`, never for root or another account.
+- Starship: `SS_VER` and a sha256 per architecture in `build_files/build-packages.sh`. To update:
   download both `.tar.gz` files of the new release, `sha256sum` them, change all three.
 - DMS fonts: a google/fonts commit and a sha256 per file. Same steps.
 - Bibata, Phosphor, bcvk: pinned with sha256 (unchanged).
@@ -1555,21 +1397,14 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   source, so `oni-flatpak-update.timer` and Bazaar update them. Silverblue's
   `flatpak-add-fedora-repos.service` still adds Fedora Flatpaks at first boot (the copy
   has no `.fedora-initialized`).
-- The Apps screen (page 12) lists the stick's apps and offers the ArtCraft launcher
-  (owner, 2026-11-29): off to start with, never on the stick, a download at first boot
-  (`/etc/oni-blue/artcraft`, then `flatpak-install`). Its card groups what the launcher
-  offers (`artcraftSuites`: office, photo/video/sound, design, 3D and industrial design)
-  so people know what they pick, has a PRIVACY note (getartcraft.com, GitHub, the font
-  preview server) and a line on the Privacy screen. ArtCraft's source is
-  `artcraft-oci`, `https://getartcraft.com/artcraft-oci.flatpakrepo`, an OCI registry:
-  installs and updates log in through a helper on a session bus, so `flatpak-install`
-  and `oni-flatpak-update.service` run flatpak in `dbus-run-session` (package
-  `dbus-daemon`; the system bus stays dbus-broker). When ArtCraft's list of apps
-  changes, update `artcraftSuites` and `ujust artcraft`'s comment.
+- The Apps screen (page 12) lists the stick's apps. It asks nothing else (owner,
+  2026-12-02): ArtCraft was an option here from 2026-11-29 to 2026-12-02; now its source
+  is in Bazaar from the start (Flatpak → Vendors' own sources). Old answer files with
+  `artcraft` still work; the key is ignored.
 - Words on every screen are for someone who has never installed a system: short, plain,
   say what happens and what they can change later. Keep that when you add text.
 - Every screen ends with one short "change later" line (`Later`: a sliders icon, muted
-  text) that names where to change it: Settings, the Presets app, the Wallpapers app,
+  text) that names where to change it: Settings, the Your Style app, the Wallpapers app,
   Bazaar, the bar or `ujust privacy`. A choice that can't be undone gets `Later { final:
   true }` (a lock icon, cream text) instead: the disk's encryption, and the username.
   When a place named there moves, fix the line in all languages.
@@ -1584,16 +1419,9 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   network saved in the live session (`/etc/NetworkManager/system-connections/*`,
   `type=wifi`, mode 600) into the new system, so first boot is online. Hidden and
   work (802.1X) networks aren't offered there; set them up after installing.
-- The Browser screen (page 10) is in the flow only when the installer is online (or
-  was shown once already). Each card shows the browser's own icon, loaded while the
-  screen is open from where the browser publishes it (`icon` in the list: Flathub's
-  listing, or Helium's and Thorium's code repositories), never copied into Oni Blue;
-  its letter shows until then. The Privacy screen says browsers keep their own privacy
-  settings and that Oni Blue doesn't change them (owner, 2026-11-29). It lists `/usr/share/oni-blue/browsers.json` (see Browsers)
-  with a card each, plus "I'll install my own later"; any number can be picked, Helium
-  starts picked (`"pick": true`). `finish` writes the picked ids to
-  `/etc/oni-blue/browsers` (an empty file means none). Not shown: no file, and first
-  login installs Helium.
+- There is no browser screen (removed 2026-12-02): the image ships GNOME Web and a
+  person adds others in Bazaar. The Internet screen says it's optional and that apps
+  come with the installer. The Privacy screen no longer lists a browsers choice.
 - After the account page comes the Wallpapers screen (page 7). Oni Blue's own set
   (`"always": true` in `index.json`) always comes along and isn't shown (owner,
   2026-11-29). The screen offers only the extras: every one starts picked, with
@@ -1641,7 +1469,7 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   because Quickshell only loads QML from the program's own folder ("Module path is
   outside of the config folder").
 - Icons: Phosphor Duotone, from the font the OS image already has
-  (`/usr/share/fonts/phosphor`, pinned in `build_files/build.sh`). `root.duo` in
+  (`/usr/share/fonts/phosphor`, pinned in `build_files/build-packages.sh`). `root.duo` in
   `shell.qml` maps each icon's name (as on phosphoricons.com) to its two code points: the
   soft fill (drawn at 20%) and the outline. To add one, take both from Phosphor's
   `src/duotone/style.css` at the pinned version (`:before` is the fill, `:after` the
@@ -1677,8 +1505,7 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   - Answers (`scripts/autoinstall.example.json`): `disk` (must be one the Disk screen
     lists), `encrypt`, `username`, `password` (also the disk password, as in the
     wizard), `fullname`, `hostname`, `timezone`, `keymap`, `weather` and
-    `weathercity`, `walls` (`"all"` or a list of ids), `browsers` (a list; left out:
-    the Browser screen's own pick when online), `artcraft`, `light`,
+    `weathercity`, `walls` (`"all"` or a list of ids), `light`,
     `from` (windows, mac, gnome or default), `naturalscroll` (touchpad), `mousenatural`
     (mouse wheel) and `tbleft` (left out: follow `from`),
     `cmdcopy`, `notch`, `lang` (a DMS language code, or `""`/`en` for none: the language button),
@@ -1885,11 +1712,8 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
   plugins, fonts, our screens; about 200 MB) at low disk priority from early boot, so
   the desktop opens from memory after the login screen. Add a folder there when
   something new loads at login.
-- **Helium waits for Homebrew.** `brew` exists before `brew-setup` is done (it still
-  sets the owner and turns analytics off), so `helium-setup` waits until the service
-  is no longer `activating`.
-- **Downloads wait for the internet.** The Flathub apps and the browsers wait with
-  `nm-online` instead of giving up (see Browsers).
+- **Downloads wait for the internet.** The Flathub apps wait with
+  `nm-online` instead of giving up.
 - **A notice while apps download.** `flatpak-install` writes how it's going to
   `/run/oni-blue/apps` (`waiting N`, `installing N`, `done N` or `retry N`; nothing
   when there's nothing to download). `oni-apps-status.path` (user, global) runs
@@ -1911,15 +1735,14 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
 - **Apps from the stick.** The installer copies the Flathub apps into
   `/var/lib/flatpak` (Installer ISO → Apps on the stick). `flatpak-install` counts an
   app that's already installed as done, so with all of them there it exits at once,
-  with no internet and no notice. It still installs what's missing: a Flathub browser
-  picked in the installer, an app a later OS update adds to `flatpaks.list`, and the
-  ArtCraft launcher when it was picked (`/etc/oni-blue/artcraft`).
+  with no internet and no notice. It still installs what's missing: an app a later OS update adds to
+  `flatpaks.list`.
 
 ## Login screen
 
 Since 2026-12-01 (ONI-126) the login screen is DMS's own greeter (`dux-greeter`, from the
 Dux COPR, same version as `dms`) under greetd (Fedora). Before, it was GDM, which is
-GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes it
+GNOME Shell, so the whole GNOME desktop stayed in the image. `build-packages.sh` removes it
 (`gdm`, `gnome-shell`, `mutter`, `gnome-session`, `gnome-control-center`, `nautilus`,
 `ptyxis` and the rest, plus what only they needed) and checks they're gone. Kept:
 `malcontent-libs` and `libtinysparql` (Flatpak and GTK need them), `accountsservice`,
@@ -1934,7 +1757,7 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes 
 - **Users.** `/etc/sysusers.d/dms-greeter.conf` and `greetd.conf` pin `greeter` to 880
   and `greetd` to 881 (same names as the packages' own files, so ours win). Dynamic
   ids would differ per build and leave `/var/cache/dms-greeter` with an old owner after
-  an update. `build.sh` runs `systemd-sysusers` on them before the install.
+  an update. `build-packages.sh` runs `systemd-sysusers` on them before the install.
 - **Keyboard.** DMS's greeter has no layout setting; it runs its own Hyprland.
   `oni-greeter-keyboard.service` (system, before greetd, every boot) runs
   `/usr/libexec/oni-blue/greeter-keyboard`: once, it writes `/etc/greetd/dms-hypr.lua`
@@ -2003,24 +1826,18 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build.sh` removes 
 
 ## PIN and TPM
 
-ONI-192 and ONI-117 (2026-12-01). The installer's Disk screen asks how the disk unlocks:
-**Don't encrypt**, **Password at start-up** and **Password at start-up, PIN at the login
-screen** (`pin`, the default since 2026-12-02, owner). "PIN at start-up" (TPM chip and
-PIN) left the wizard on 2026-12-02 (owner: not wanted); `oni-install start --tpm` and
-`ujust tpm` still exist and wait for the TPM-backed password (see the explainer's plan).
-Picking an encrypted choice shows the password fields right under it (`PassFields`, owner
-2026-12-02). The password is the account's too, so it must be at least 10 characters and
-`strength()` level 3 or more (`strongOk`; length, not symbols: the start-up screen types
-with the installer's keyboard layout); a test install (`root.auto`) skips the rule. Next
-waits for it. The Account screen then says the password is set, with Change (the same
-fields), and takes the PIN (4 to 12 digits, typed twice) for `pin`. Without encryption the
-Account screen asks for the password as before, and any password works. Next to the
-choices, `UnlockFlow` draws what happens when the computer is turned on: start-up screen
-(password or nothing), login screen (PIN, or password), desktop, animated when the pick
-changes. The 72-hour rule is one small line under it.
-A `final` line says encryption can't be turned on or off after the install, while the
-password and PIN can. Nothing leaves the computer, so there's no PrivacyNote. When the
-PIN behaviour changes, fix `UnlockFlow`'s words with it.
+ONI-192 and ONI-117 (2026-12-01, redone 2026-12-02). The installer's Disk screen asks
+how the disk unlocks: **Don't encrypt**, **Password at start-up** and **Password at
+start-up, PIN at the login screen** (`pin`, the default, owner). Picking an encrypted
+choice shows the password fields right under it (`PassFields`). One password opens the
+disk and the account, like a Mac. Its rule (owner, 2026-12-02): with a working TPM 2.0
+chip at least 6 characters and `strength()` level 2 (not a common one); without, at least
+10 and level 3 (`strongOk`, `minPass`; length, not symbols: the start-up screen types with
+the installer's keyboard layout). `oni-install finish` checks the same lengths; a test
+install (`root.auto`) skips the rule. The Account screen then says the password is set,
+with Change, and takes the PIN (4 to 12 digits, typed twice) for `pin`. Without encryption
+any password works. `UnlockFlow` draws start-up screen, login screen, desktop, and says a
+recovery key comes at the end. When the behaviour changes, fix `UnlockFlow`'s words with it.
 
 **Security rules (audit, 2026-12-02).** The PIN stops working the moment the account's
 password changes or the account is locked: every PIN login checks the password it holds
@@ -2070,13 +1887,34 @@ and a broken PIN service only leaves the password. Only on an encrypted disk.
   system language through `oni_i18n`) don't show: DMS's lock and greeter show their own
   "Incorrect password" (DMS 2.1.2, seen in the VM). This is a file DMS reads, not a
   change to DMS (`.claude/rules/dms.md`); if DMS stops reading it, tell the owner.
-- **Changing it.** DMS Settings → Plugins → Login and PIN (`oniPin`, on for new accounts
+- **Changing it.** DMS Settings → Plugins → Password and PIN (`oniPin`, on for new accounts
   through skel `plugin_settings.json`): on, change, how long, off. `ujust pin
   status|set|change|window HOURS|off [NAME]`. Each person sets their own PIN with their
   own password. An administrator turns off another account's PIN as root
   (`ujust pin off NAME`, `sudo oni-pin off NAME`).
-- **Fingerprint.** Not at the login screen for PIN accounts yet. It works on the lock
-  screen as DMS sets it up (`fprintd-enroll`, then Settings → Security → Lock screen).
+- **Fingerprint and security keys (2026-12-02).** DMS finds and uses them, but can't add
+  one. The Password and PIN page does: `/usr/libexec/oni-blue/oni-auth` (runs as the
+  person) adds the next free finger with `fprintd-enroll -f FINGER` (progress on
+  stderr, a JSON line on stdout) or a key with `pamu2fcfg` into
+  `~/.config/Yubico/u2f_keys` (another key adds `:credential` to the same line), and
+  removes them. After an add the page sets DMS's own `enableFprint` or `enableU2f`, as
+  the person asked by clicking. DMS's probe (`Common/settings/Processes.qml`) looks for
+  `pam_fprintd.so` and `pam_u2f.so` (packages `fprintd-pam` from the base, `pam-u2f`
+  and `pamu2fcfg` ours) and runs `fprintd-list`. DMS Settings → Lock Screen → "Use
+  system PAM authentication" must stay off: on, DMS uses only `dankshell` (password and
+  PIN) and shows "Managed by the primary PAM source" for both. The login screen: DMS
+  Settings → Greeter (`dms-greeter sync`), not for PIN accounts yet. sudo: our
+  `/etc/pam.d/sudo` tries a registered key (`pam_u2f cue`), then an enrolled finger
+  (`pam_fprintd`, 10 s), then the password; with neither added it goes straight to the
+  password (`scripts/test-pin` checks this, and that an empty password fails). Not in
+  `system-auth` (authselect `with-fingerprint`): the lock screen's password path includes
+  it and would wait for a finger. Never `nouserok` there: an account without a key would
+  pass with no password. polkit dialogs stay password only.
+  Readers libfprint doesn't drive aren't covered: Goodix `27c6:533c` (Dell XPS 13
+  9300/9310, XPS 15 9500) needs the closed `libfprint-2-tod1-goodix` driver, which
+  replaces libfprint and has no license to ship; Synaptics/Validity `06cb:009a`
+  (ThinkPads) needs python-validity with open-fprintd, which replaces fprintd. Both only
+  from personal COPRs. Face unlock (Howdy 3, IR cameras) isn't in the image yet.
 - **Tests.** `oni-pin selftest` (build); `scripts/test-pin/run.sh` runs the real PAM
   files with libpam in the image, with a stand-in for the socket (no VM, about 2 min,
   must end "failed 0"; `scripts/build.sh` runs it after every build). It includes
@@ -2084,40 +1922,70 @@ and a broken PIN service only leaves the password. Only on an encrypted disk.
   anything but success from setcred. `scripts/test-autoinstall/run.sh` checks the `unlock` and `pin`
   answers and `finish`'s choice.
 
-**TPM and PIN at start-up (ONI-117).** `systemd-cryptenroll --tpm2-device=auto
---tpm2-with-pin=yes --tpm2-pcrs=7`. PCR 7 is the Secure Boot state and keys, so OS
-updates (`bootc upgrade`, rollback) don't change it; a firmware or Secure Boot change
-does, and then the disk password works (it keeps its own key slot).
+**The password through the TPM chip (2026-12-02).** Like a Mac's Secure Enclave, as far
+as a TPM goes: the chip holds the disk's key and only gives it for the right password,
+and it counts wrong tries (dictionary-attack lockout), so a short password can't be
+guessed at start-up. A copied disk has no plain password slot to guess at offline.
 
-- **At install.** `oni-install start DISK --encrypt --tpm` adds `tpm2-device=auto` to
-  `rd.luks.options`, and `systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0`: without
-  it systemd-cryptsetup goes through libcryptsetup's token module, which asks
-  "LUKS2 token PIN" again after every wrong PIN and never offers the password (only
-  Ctrl+D on an empty PIN does). systemd's own TPM2 code asks "TPM2 PIN" once; a wrong
-  PIN goes straight to the disk password (both seen in the VM, systemd 262). `finish` keeps the temporary LUKS key instead of removing it and
-  leaves it, the PIN and the disk (`/dev/disk/by-uuid/<luks>`) in
-  `/var/lib/oni-blue/tpm-enroll/` (0700, on the encrypted disk). The same PIN is the
-  login PIN. crypttab gets `tpm2-device=auto` too.
-- **First start.** The password unlocks the disk this once (no TPM key yet: with
-  `tpm2-device=auto` and no token, systemd-cryptsetup asks for the password).
-  `oni-tpm-enroll.service` runs `/usr/libexec/oni-blue/tpm first-boot`: it enrols the
-  TPM with the one-time key (`NEWPIN=` for the PIN), then always removes that key slot
-  and shreds the folder. Enrolling here, not on the USB stick, measures PCR 7 on the
-  installed boot chain. If it fails, the password stays the way in.
-- **Later.** `ujust tpm status|on|off` (`/usr/libexec/oni-blue/tpm`, as root): `on`
-  enrols or changes the PIN (asks the disk password, then the PIN) and adds the kernel
-  arguments with `rpm-ostree kargs`; `off` wipes the TPM slot and removes them. The
-  TPM PIN is its own: changing the login PIN (Login and PIN page) doesn't change it;
-  `ujust tpm on` does.
-- **Wrong PINs.** The TPM itself counts them (dictionary-attack lockout; swtpm: 3 tries,
-  then one back every 1000 s; real chips differ, often 32). While locked out even the
-  right PIN fails, and the disk password works as always (seen in the VM).
+- **Slots.** `systemd-tpm2` (the password is its PIN: `--tpm2-with-pin=yes`, `NEWPIN=`
+  sets it, `PIN=` unlocks) **with no PCRs** (`--tpm2-pcrs=`), so firmware, Secure Boot
+  and Oni Blue updates never lock anyone out; plus a `systemd-recovery` slot (the
+  recovery key). No plain password slot. Without a chip: a plain password slot plus the
+  recovery key. systemd-cryptenroll reads the new PIN from `NEWPIN` only: with `PIN`
+  alone it waits for a prompt (hung in swtpm, 2026-12-02).
+- **Trade-off.** No PCRs means the chip doesn't check the boot chain: someone who can
+  boot their own system on this computer can ask the chip, but still only with the
+  password, and the lockout counts every try. A signed UKI with PCR 11 would close that
+  (future work; the initramfs isn't signed today).
+- **The lockout password.** Most chips ship with an empty one, and then anyone can reset
+  the wrong-try count (`tpm2_dictionarylockout --clear-lockout`). `oni-install`
+  (`tpm_lockout`) sets a random one when it's empty and saves it on the encrypted disk,
+  `/var/lib/oni-blue/tpm/lockout` (root, 0600). An already set one is left alone.
+- **Installer.** At start the wizard runs `oni-install tpm-check` (a real enrolment on a
+  20 MB LUKS file in `/run`); "TPM yes" sets `hasChip`, and `start --encrypt --tpm` adds
+  `tpm2-device=auto` to `rd.luks.options` and
+  `systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0` (libcryptsetup's token module
+  asks the PIN again and again and never offers the password; systemd's own TPM2 code
+  asks once, seen in the VM, systemd 262). `finish` enrols the chip, makes the recovery
+  key and prints `RECOVERY <key>` (never logged or saved), then removes the temporary
+  key. If enrolling fails there and the password has 10 characters, a plain slot is used
+  instead (logged); else the install stops with a message. The Done screen shows the key
+  until "I've saved it"; the stick card (and its restart on unplug) waits for that.
+- **Start-up.** Plymouth (`oni-blue.script`) shows "Please enter TPM2 PIN" as the usual
+  password prompt. A wrong password falls through to systemd's passphrase prompt, which
+  only the recovery key opens; the splash says so ("That password didn't work. Type your
+  recovery key, or restart to try again").
+- **PIN window.** `oni-pin boot` reads both `cryptsetup` (a plain disk password) and
+  `tpm2-pin` (the chip's PIN, our password) from root's keyring.
+- **Changing it: one tool.** `oni-passwd.socket` (`/run/oni-passwd.sock`) runs
+  `oni-pin serve-disk` as root per question (`oni-passwd@.service`: not sandboxed like
+  `oni-pin@`, it writes `/etc/shadow`, `/etc/crypttab`, the LUKS header, the chip and the
+  kernel line). The login screen's socket never answers these, and this one answers
+  nothing else (`DISK_OPS`). Each checks the account's password first (2 s wait when
+  wrong). Disk work needs an administrator (wheel); others change their account only.
+  - `password`: the disk first, then the account (`chpasswd`); if the account fails, the
+    disk goes back. Plain slot: `luksChangeKey`, when the old password opens it (tested
+    without the chip). Chip: one `systemd-cryptenroll --unlock-tpm2-device=auto
+    --wipe-slot=tpm2` with `PIN=old NEWPIN=new`; it fails without harm (one wrong try
+    on the chip) when the disk has another password. The PIN window gets the new one.
+  - `recovery`: a new key, the old one wiped (`--wipe-slot=recovery --recovery-key`).
+  - `chip`: enrol the chip with the password, unlocked by the password or the recovery
+    key (`--recovery`, after a new motherboard or a cleared chip), wiping old chip and
+    plain password slots in the same call (the recovery key stays); then the kernel
+    arguments and crypttab, and the lockout password if the chip has none.
+  - `chip-reset`: `tpm2_dictionarylockout --clear-lockout -p file:<lockout>`.
+  - Where: DMS Settings → Plugins → Password and PIN (`oniPin`), `ujust password
+    change|status|recovery|chip [--recovery]|chip-reset`, `oni-pin password|disk|...`.
+  - Changing the password elsewhere (`passwd`, GNOME tools) changes the account only:
+    the disk keeps the old one. The page then says "The disk keeps its own password".
+- **Tested in swtpm** (`output/tpmtest*.sh`, the installer image, 2026-12-02): enrol, new
+  PIN in one call, new recovery key (old one dead), another chip only opening after the
+  recovery key re-enrols it, plain to chip, `luksChangeKey`, lockout reset from the file.
 - **VM test.** `VM_TPM=1 scripts/run-vm.sh` adds a TPM 2.0 (swtpm, its state in
-  `output/tpm`). OVMF here boots without Secure Boot and without measured boot
-  (`ConditionSecurity=measured-os` unmet), so the PCR 7 binding isn't really put to the
-  test in the VM: a Secure Boot change breaking the TPM unlock is unproven there. Seen in
-  the VM: install, first-start enrolment, the PIN at start-up, a wrong PIN going to the
-  password, and the PIN still working on a new deployment (`rpm-ostree kargs`).
+  `output/tpm`). Check: install with the chip, start-up with the password, a wrong one
+  going to the recovery prompt, the PIN window after start-up, `ujust password`.
+- **Retired.** The PCR 7 helper `/usr/libexec/oni-blue/tpm`, `oni-tpm-enroll.service`
+  and `ujust tpm` (a separate start-up PIN, enrolled at first boot) went on 2026-12-02.
 
 ## Privacy defaults
 
@@ -2138,12 +2006,12 @@ and nothing follows them afterwards. Install without the press leaves the weathe
 | NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
 | DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
 | Launcher web search (what you typed goes to the engine you pick, on Enter only; no suggestions) | Off | `oniLauncher` plugin default (`webOn`), also `false` in `/etc/skel` plugin settings | DMS Settings → Plugins → Oni Launcher (PRIVACY tag on the row); `ujust privacy` shows it |
-| ArtCraft launcher (downloads from getartcraft.com and GitHub, font previews from ArtCraft's server) | Not added, unless switched on on the installer's Apps screen; then first boot downloads it | `oni-install` (finish) writes `/etc/oni-blue/artcraft`; `flatpak-install` | `ujust artcraft on` (`off` removes it, its apps and the source) |
-| Chrome, Edge, Vivaldi from their makers (download from dl.google.com, packages.microsoft.com, repo.vivaldi.com, then a daily update check there; Vivaldi fetches its video codecs from GitHub or the Snap Store at its first start) | Not installed, unless picked on the installer's Browser screen (only Helium starts picked); its card's PrivacyNote names the server | `oni-install` writes `/etc/oni-blue/browsers`; `oni-vendor-browsers-setup.service`, then `oni-vendor-browsers.timer` only while one is installed | `ujust install-chrome` (`remove-chrome` stops it; also `-edge`, `-vivaldi`) |
+| ArtCraft's source in Bazaar (Bazaar and the daily update ask getartcraft.com for its app list, so it sees your internet address; the launcher and apps download only when you install them) | On, owner's call (2026-12-02); nothing from it is installed | `/usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo`, which Flatpak adds once; a removed source stays removed | `ujust artcraft on` (`off` removes it, its apps and the source) |
+| GNOME Web search suggestions (what you type in the address bar goes to DuckDuckGo) | Off | `90_oni-blue.gschema.override`: `org.gnome.Epiphany use-search-suggestions=false`; a system default, the person's own setting wins | GNOME Web's Settings → Search, or `ujust privacy` |
 | Night light's place (sunset times) | Time mode, 18:00 to 06:00, unless the weather answer gives a place: then setup asks the weather's own service once (Open-Meteo for a city; for "Find my city once", the same place the wizard found) and DMS works out sunset on the computer. DMS's "Use IP Location" (ip-api.com) stays off | `oni-install` (finish, `night_place`) writes `session.json` | DMS Settings → Displays → Gamma control → Location |
 | Mail and map links (the link's address, subject and text, or the place, go to the site) | None picked: a click asks which site (Gmail, Outlook / OpenStreetMap), and nothing opens on Cancel | `hyprland-mimeapps.list` → `oni-web-ask.desktop` | DMS Settings → Default apps → Mail, Maps |
 | Computer name | `oni-blue-<random word>`, never the person's name | installer `newHostName()` | Settings, or the installer's Account screen |
-| Newer presets (Presets app: one file from raw.githubusercontent.com; GitHub sees your internet address) | Nothing downloaded; the shipped presets are used | `presets update` runs only from the app's **Check for newer presets** button (PRIVACY tag next to it) | Press the button; `ujust privacy` says whether a file was downloaded |
+| Newer presets (Your Style app: one file from raw.githubusercontent.com; GitHub sees your internet address) | Nothing downloaded; the shipped presets are used | `presets update` runs only from the app's **Check for newer presets** button (PRIVACY tag next to it) | Press the button; `ujust privacy` says whether a file was downloaded |
 
 ### Privacy in setup: always visible
 
@@ -2225,6 +2093,48 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   reaches the internet, Podman with `-p`, 8080 reachable and 22
   and 445 refused from the host, `open 22/tcp` kept after a reboot and an update, a
   broken personal file, `systemctl --failed` empty. Hotspot needs real hardware.
+
+### Firewall app (ONI-191, 2026-12-02)
+
+**Firewall** in the launcher: our own Quickshell app, like Wallpapers. A normal window
+(no float rule), so it tiles next to the app the person is testing. It runs only while
+open: closing the window quits `qs`, and nothing loads with DMS. Owner (2026-12-02): its
+own window, very complete but simple; the policy stays Fedora Workstation's, no ufw, no
+deny-all. A quick DMS dash tab version is parked, not shipped, in
+`docs/design/firewall/dash-tab/` (its README says how to ship it next to the app).
+
+| Piece | Where |
+|---|---|
+| The window | `system_files/usr/share/oni-blue/firewall-app/shell.qml` (`FloatingWindow`, title `Firewall`, class `org.quickshell`; floats in the middle by the `oni-firewall-app` rule in `hypr/rules.lua`, like Wallpapers). Words in `translations/<lang>.json` through `OniI18n.qml` (a link to `../i18n/OniI18n.qml`). Colors and font from DMS's cache (`~/.cache/dms/dms-colors.json`, `dms-typography.json`), icons from DMS's Material Symbols font |
+| Launcher | `/usr/libexec/oni-blue/firewall-app`: focuses the open window (`hyprctl clients -j`, title and class), else `exec qs -n -p …/shell.qml`. `com.onitsoga.OniBlue.Firewall.desktop` runs it, icon `security-high` |
+| Title bar | None (`org\.quickshell	nobar	Firewall` in `hypr/hyprbars-defaults.txt`): it draws its own maximize and close (`/usr/share/oni-blue/qml/OniWindowButtons.qml`), like Wallpapers |
+| Reading | Every 3 s while open, as the person (no root): `/usr/libexec/oni-blue/firewall list` → `{"state": "on"\|"firewalld"\|"off", "other": bool, "changes": [{"open": bool, "spec": "22/tcp"}]}` (`state` from `systemctl is-active`; `changes` are the `add`/`delete element` lines of `local.nft` in order; `other` is true when `firewall.d` holds other files or rules). `ss -Htulnp` for Listening now (program names only for the person's own programs; root's show as "System service"). `ip -j -4 addr show scope global` and the hostname for the addresses, without VM and container bridges |
+| Changing | `pkexec /usr/libexec/oni-blue/firewall open\|close SPEC...` (several specs in one call, so an app's ports ask once), `off` (`systemctl disable --now oni-firewall.service`: stays off after restarts) and `use-oni` (on, and back from firewalld). Polkit action `com.onitsoga.oniblue.firewall` in `/usr/share/polkit-1/actions/` (`exec.path` annotation, `auth_admin_keep` for the active session, message in all 22 languages). DMS's polkit agent asks; the window has no password field (build check). pkexec exit 126 (prompt closed) shows "Nothing changed." |
+| Port state shown | Worked out in the window: open when 1025-65535 (the default sets in `oni-blue.nft`), then each `local.nft` line that covers the port, in order. An app is on when every one of its specs is open at both ends |
+| Listening now | Programs on localhost are folded under "Only this computer can reach": the firewall plays no part there. Network basics the firewall always allows (DHCP, mDNS, NetBIOS 138) are hidden (`basics`). UDP at 32768 and above is skipped as client sockets (a `shortcut:` in the code) |
+| The app list | `apps` in `shell.qml`: product name, a translated line, specs. Ports from the apps' own docs: LocalSend 53317, KDE Connect / GSConnect 1714-1764, Syncthing 22000 + 21027/udp, Minecraft Java 25565, Steam Remote Play 27031-27036/udp + 27036-27037/tcp |
+| Reset | Runs the opposite of the person's line (`close` for an `add`, `open` for a `delete`). The helper drops the line first, then finds the port at its default, so it writes nothing |
+| Testing | `ONI_FIREWALL_CMD` swaps the helper; `ONI_FIREWALL_SHOT=<png>` saves the window and quits (`ONI_FIREWALL_SHOT_FULL=1`: the whole page). Offscreen on any machine with `qs`: `QT_QPA_PLATFORM=offscreen ONI_FIREWALL_CMD=<fake> ONI_FIREWALL_SHOT=/tmp/fw.png qs -n -p system_files/usr/share/oni-blue/firewall-app/shell.qml` |
+
+**To update it:**
+
+- The default policy changes (`oni-blue.nft` sets): change `portOpen()` (1025) and the
+  status text in the window, then every language.
+- The helper's `local.nft` line format changes: change `list` in the helper (the `el`
+  pattern) to match. The window only reads `list`'s JSON.
+- An app changes its ports, or a new app is worth a switch: edit `apps`; a new line is a
+  new string in all 22 `translations/<lang>.json` (`scripts/check-translations.py`).
+- `ss` or `ip` change their output: `parseSs()` and `addrProc` in `shell.qml`.
+- Quickshell renames `FloatingWindow`, `Process`, `StdioCollector` or `FileView`, or DMS
+  moves its cache files or icon font: follow it, as for Wallpapers.
+- Build checks in `build_files/build.sh` (after the firewall's): launcher, window,
+  `ss`/`ip`/`qs`, title bar line, `.desktop` Exec, `pkexec` setuid, the policy's
+  `exec.path`, no password field, `list` run as `nobody` on a sample `local.nft`, and
+  `OniI18n.qml` with the other apps.
+- VM test: `scripts/vm-checks/run.sh firewall` (opens the window, one window on a second
+  launch, 22 through DMS's prompt, LocalSend, off and on, nothing left after closing, no
+  QML errors). By hand: start `python3 -m http.server 8080`, it shows in Listening now;
+  flip SSH; restart, still on; Reset.
 
 ## Idle memory (RAM)
 

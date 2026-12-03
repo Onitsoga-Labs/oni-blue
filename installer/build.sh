@@ -74,7 +74,7 @@ for u in brew-setup.service oni-flatpak-install.service flatpak-add-fedora-repos
          bootloader-update.service rpm-ostreed-automatic.timer rpm-ostree-countme.timer \
          brew-update.timer brew-upgrade.timer oni-flatpak-update.timer oni-disk-guard.timer \
          fedora-atomic-desktop-mandb-update.service \
-         oni-vendor-browsers-setup.service oni-vendor-browsers.timer; do
+         oni-vendor-browsers.timer; do
   systemctl disable "$u" 2>/dev/null || true
   systemctl mask "$u" 2>/dev/null || true
 done
@@ -211,11 +211,11 @@ for t in $(jq -r '.[].thumb' /usr/share/oni-blue/wallpapers/index.json); do test
 # into a Flatpak installation of their own. oni-install start copies it to the new
 # system's /var/lib/flatpak while the person types, so the apps are there at first start,
 # with no internet. They stay linked to Flathub, so they update as usual; the OS image
-# never carries them. (The ArtCraft launcher, an option, is a download: never on here.)
+# never carries them.
 BUNDLE=/usr/share/oni-blue/flatpak
 # Built into the OS image (packages.txt, ours), shown on the Apps screen with the others
 BUILTIN_APPS="dev.duxlabs.files.desktop com.onitsoga.OniBlue.PdfViewer.desktop qdirstat.desktop
-  org.gnome.DiskUtility.desktop org.keepassxc.KeePassXC.desktop com.mitchellh.ghostty.desktop"
+  org.gnome.DiskUtility.desktop com.mitchellh.ghostty.desktop"
 for d in $BUILTIN_APPS; do test -s "/usr/share/applications/$d"; done
 mapfile -t APPS < <(sed 's/#.*//; s/[[:space:]]//g; /^$/d' /usr/share/oni-blue/flatpaks.list)
 (

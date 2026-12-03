@@ -649,7 +649,7 @@ ShellRoot {
                     ResultRow { src: "org.gnome.Calendar.svg"; title: "<b><font color='" + shell.c.primary + "'>Cal</font></b>endar"; sub: "Organize your schedule · opened 2 hours ago"; badge: "Flatpak"; selected: true; trailing: "↵" }
                     ResultRow { src: "org.gnome.Calculator.svg"; title: "<b><font color='" + shell.c.primary + "'>Cal</font></b>culator"; sub: "Perform arithmetic, scientific or financial calculations"; badge: "Flatpak" }
                     SectionTitle { label: "Web apps"; icon: "language" }
-                    ResultRow { letter: "C"; tint: "#4f8df5"; title: "Google <b><font color='" + shell.c.primary + "'>Cal</font></b>endar"; sub: "Helium · Work"; badge: "Web app" }
+                    ResultRow { letter: "C"; tint: "#4f8df5"; title: "Google <b><font color='" + shell.c.primary + "'>Cal</font></b>endar"; sub: "Chrome · Work"; badge: "Web app" }
                     SectionTitle { label: "Files"; icon: "folder" }
                     ResultRow { symbol: "picture_as_pdf"; title: "school-<b><font color='" + shell.c.primary + "'>cal</font></b>endar-2027.pdf"; sub: "~/Documents/Family · 2.1 MB · yesterday" }
                     SectionTitle { label: "Settings"; icon: "settings" }
@@ -849,9 +849,9 @@ ShellRoot {
                     Chip { label: "All"; active: true; implicitHeight: 30 }
                     Chip { label: "Work"; icon: "work"; count: "5"; implicitHeight: 30 }
                     Chip { label: "Personal"; icon: "person"; count: "4"; implicitHeight: 30 }
-                    T { text: "   Helium · each opens in its own profile"; font.pixelSize: 13; color: shell.c.outline; height: 30 }
+                    T { text: "   Chrome · each opens in its own profile"; font.pixelSize: 13; color: shell.c.outline; height: 30 }
                 }
-                SectionTitle { label: "Work"; icon: "work"; extra: "· Helium" }
+                SectionTitle { label: "Work"; icon: "work"; extra: "· Chrome" }
                 Row {
                     spacing: 8
                     Tile { letter: "G"; tint: "#d9534f"; label: "Gmail"; sub: "Work"; subDot: "#4f8df5"; selected: true }
@@ -860,7 +860,7 @@ ShellRoot {
                     Tile { letter: "F"; tint: "#e0663a"; label: "Figma"; sub: "Work"; subDot: "#4f8df5" }
                     Tile { letter: "N"; tint: "#5b5f66"; label: "Notion"; sub: "Work"; subDot: "#4f8df5" }
                 }
-                SectionTitle { label: "Personal"; icon: "person"; extra: "· Helium" }
+                SectionTitle { label: "Personal"; icon: "person"; extra: "· Chrome" }
                 Row {
                     spacing: 8
                     Tile { letter: "G"; tint: "#d9534f"; label: "Gmail"; sub: "Personal"; subDot: "#5fbf77" }

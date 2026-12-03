@@ -80,7 +80,7 @@ MYTAB=$(BU | grep -F 'my-tab')
 pr apply --keys gnome > $H/out.json
 ck "apply gnome: ok" '[ "$(j $H/out.json "d[\"ok\"]")" = True ]'
 ck "Mac-only keys are given back (Ctrl+Up, Super+Ctrl+Q gone)" '! has "\"CTRL + up\"" && ! has "SUPER + CTRL + Q"'
-ck "tap Super opens the overview, on release" 'BU | grep -F "\"SUPER + Super_L\"" | grep -q "release = true"'
+ck "tap Super and Super+Space stay the launcher's (GNOME takes neither)" '! has "\"SUPER + Super_L\"" && ! has "\"SUPER + SPACE\""'
 ck "Super+V shows notifications, clipboard moves to Super+Shift+V" 'BU | grep -F "\"SUPER + V\"" | grep -q notifications && BU | grep -F "SUPER + SHIFT + V" | grep -q clipboard'
 ck "the person's changed Super+Tab is untouched" 'BU | grep -qxF -- "$MYTAB"'
 ck "the person's Super+Shift+4 is still untouched" 'BU | grep -qxF -- "$MINE4"'
@@ -127,10 +127,10 @@ ck "keys desktop: an empty desktop, or back again from one" 'grep -q "workspace 
 echo "== H: the new keys of each style"
 newhome H
 pr apply --keys windows > $H/out.json
-ck "Windows: Win+S search, Ctrl+Esc, Win+; emoji, Win+Print, Win+Space layout" 'BU | grep -F "\"SUPER + S\"" | grep -q "oni-launcher toggle" && has "\"CTRL + Escape\"" && BU | grep -F "\"SUPER + semicolon\"" | grep -q emoji && BU | grep -F "\"SUPER + Print\"" | grep -q "screenshot full" && BU | grep -F "\"SUPER + SPACE\"" | grep -q switchxkblayout'
+ck "Windows: Win+S search, Ctrl+Esc, Win+; emoji, Win+Print, Win+Shift+Space layout" 'BU | grep -F "\"SUPER + S\"" | grep -q "oni-launcher toggle" && has "\"CTRL + Escape\"" && BU | grep -F "\"SUPER + semicolon\"" | grep -q emoji && BU | grep -F "\"SUPER + Print\"" | grep -q "screenshot full" && BU | grep -F "\"SUPER + SHIFT + SPACE\"" | grep -q switchxkblayout && ! has "\"SUPER + SPACE\""'
 ck "Windows: magnifier on Win+= and Win+- (repeat) and Win+Esc" 'BU | grep -F "\"SUPER + equal\"" | grep "zoom in" | grep -q "repeating = true" && BU | grep -F "\"SUPER + Escape\"" | grep -q "zoom reset"'
 pr apply --keys gnome > $H/out.json
-ck "GNOME: Super+Space layout, Super+Alt+←/→ and Ctrl+Alt+←/→ desktops, move with Super+Shift+Page Up" 'BU | grep -F "\"SUPER + SPACE\"" | grep -q switchxkblayout && BU | grep -F "\"SUPER + ALT + left\"" | grep -q "e-1" && BU | grep -F "\"CTRL + ALT + right\"" | grep -q "e+1" && BU | grep -F "\"SUPER + SHIFT + Page_Up\"" | grep -q "r-1"'
+ck "GNOME: Super+Shift+Space layout, Super+Alt+←/→ and Ctrl+Alt+←/→ desktops, move with Super+Shift+Page Up" 'BU | grep -F "\"SUPER + SHIFT + SPACE\"" | grep -q switchxkblayout && BU | grep -F "\"SUPER + ALT + left\"" | grep -q "e-1" && BU | grep -F "\"CTRL + ALT + right\"" | grep -q "e+1" && BU | grep -F "\"SUPER + SHIFT + Page_Up\"" | grep -q "r-1"'
 pr apply --keys mac > $H/out.json
 ck "Mac: ⌥⌘Space Files, ⌘⇧/ shortcuts, ⌃⌥Space layout, ⌃⌥←/→ snap, ⌃⌥⌘→ monitor, ⌥⌘8 zoom" 'BU | grep -F "\"SUPER + ALT + SPACE\"" | grep -q files && BU | grep -F "\"SUPER + SHIFT + slash\"" | grep -q keybinds && BU | grep -F "\"CTRL + ALT + SPACE\"" | grep -q switchxkblayout && BU | grep -F "\"CTRL + ALT + left\"" | grep -q "movewindow l\|direction = \"l\"" && BU | grep -F "\"SUPER + CTRL + ALT + right\"" | grep -q "mon:r\|monitor = \"r\"" && BU | grep -F "\"SUPER + ALT + 8\"" | grep -q "zoom toggle"'
 ck "Mac without ⌘ switch: no Ctrl+← desktops (they'd take the app's word jump)" '! has "\"CTRL + left\""'

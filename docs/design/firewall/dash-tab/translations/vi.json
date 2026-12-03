@@ -1,0 +1,128 @@
+{
+  "%1 is back to the default.": {
+    "%1 is back to the default.": "%1 đã về mặc định."
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1 đã đóng."
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1 đang mở cho mạng của bạn."
+  },
+  "Apps": {
+    "Apps": "Ứng dụng"
+  },
+  "Both": {
+    "Both": "Cả hai"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "Thay đổi sẽ hỏi mật khẩu của bạn và được giữ lại sau khi khởi động lại và cập nhật. Trong terminal: ujust firewall."
+  },
+  "Close": {
+    "Close": "Đóng"
+  },
+  "Closed": {
+    "Closed": "Đã đóng"
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "Mọi cổng đều mở cho tất cả mọi người trong mạng của bạn. Tường lửa vẫn tắt cho đến khi bạn bật."
+  },
+  "Firewall": {
+    "Firewall": "Tường lửa"
+  },
+  "Host a Minecraft world (Java Edition)": {
+    "Host a Minecraft world (Java Edition)": "Lưu trữ một thế giới Minecraft (Java Edition)"
+  },
+  "It decides which other computers on your network may connect to this one. Your own connections out are never blocked.": {
+    "It decides which other computers on your network may connect to this one. Your own connections out are never blocked.": "Quyết định máy tính nào khác trong mạng của bạn được kết nối với máy này. Các kết nối đi ra của chính bạn không bao giờ bị chặn."
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "Giữ các thư mục giống nhau trên các thiết bị của bạn"
+  },
+  "Like Fedora Workstation: ports 1025 to 65535 are open to your network, for games, file sharing and apps you run. Ports 1 to 1024 are closed, SSH (22) among them.": {
+    "Like Fedora Workstation: ports 1025 to 65535 are open to your network, for games, file sharing and apps you run. Ports 1 to 1024 are closed, SSH (22) among them.": "Giống Fedora Workstation: các cổng 1025 đến 65535 mở cho mạng của bạn, dành cho trò chơi, chia sẻ tệp và các ứng dụng bạn chạy. Các cổng 1 đến 1024 đóng, trong đó có SSH (22)."
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "Liên kết điện thoại của bạn với máy tính này"
+  },
+  "Log in from another computer. The SSH server must be on too.": {
+    "Log in from another computer. The SSH server must be on too.": "Đăng nhập từ máy tính khác. Máy chủ SSH cũng phải đang bật."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Không có gì thay đổi."
+  },
+  "On: other computers on your network can reach the app here.": {
+    "On: other computers on your network can reach the app here.": "Bật: các máy tính khác trong mạng của bạn có thể truy cập ứng dụng tại đây."
+  },
+  "Open": {
+    "Open": "Mở"
+  },
+  "Open to your network": {
+    "Open to your network": "Đang mở cho mạng của bạn"
+  },
+  "Port, like 8080 or 6000-6010": {
+    "Port, like 8080 or 6000-6010": "Cổng, như 8080 hoặc 6000-6010"
+  },
+  "Ports": {
+    "Ports": "Cổng"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play và chuyển trò chơi giữa các máy tính của bạn"
+  },
+  "Reset": {
+    "Reset": "Đặt lại"
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "Gửi tệp đến điện thoại và máy tính ở gần"
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "Hiện một trang web từ máy tính này"
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "Không được. Trong terminal, ujust firewall cho biết lý do."
+  },
+  "The firewall is off": {
+    "The firewall is off": "Tường lửa đang tắt"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "Tường lửa đã tắt."
+  },
+  "The firewall is on": {
+    "The firewall is on": "Tường lửa đang bật"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "Tường lửa đã bật."
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "Không đọc được trạng thái của tường lửa."
+  },
+  "Turn off": {
+    "Turn off": "Tắt"
+  },
+  "Turn on": {
+    "Turn on": "Bật"
+  },
+  "Type a port from 1 to 65535, or a range like 6000-6010.": {
+    "Type a port from 1 to 65535, or a range like 6000-6010.": "Nhập một cổng từ 1 đến 65535, hoặc một dải như 6000-6010."
+  },
+  "Use Oni Blue's firewall": {
+    "Use Oni Blue's firewall": "Dùng tường lửa của Oni Blue"
+  },
+  "Web server": {
+    "Web server": "Máy chủ web"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Bạn cũng có quy tắc riêng trong /etc/oni-blue/firewall.d. Trang này để nguyên chúng."
+  },
+  "You haven't changed any port. The default above is in use.": {
+    "You haven't changed any port. The default above is in use.": "Bạn chưa đổi cổng nào. Mặc định ở trên đang được dùng."
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": "Bạn đã chuyển sang firewalld của Fedora. Đổi bằng firewall-cmd, hoặc quay lại tường lửa của Oni Blue."
+  },
+  "Your changes. Reset puts a port back to the default.": {
+    "Your changes. Reset puts a port back to the default.": "Các thay đổi của bạn. Đặt lại sẽ đưa cổng về mặc định."
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "firewalld đang quản lý"
+  }
+}

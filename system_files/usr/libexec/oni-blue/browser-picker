@@ -74,8 +74,10 @@ LAUNCH = '/usr/libexec/oni-blue/launch'
 # Known browsers: menu entries (native and Flatpak), where their profiles live, brand color.
 CHROMIUM = 'chromium'
 FIREFOX = 'firefox'
+WEBKIT = 'webkit'     # GNOME Web: one profile, no profile switch on its command line
 BROWSERS = [
     # id, name, kind, color, [(desktop id, profile dir)]
+    # shortcut: Helium and Thorium kept only for installs made before 2026-12-02, delete when none are left
     ('helium', 'Helium', CHROMIUM, '#5B8CFF', [
         ('helium.desktop', '~/.config/net.imput.helium')]),
     ('thorium', 'Thorium', CHROMIUM, '#4A90E2', [
@@ -104,6 +106,9 @@ BROWSERS = [
         ('io.gitlab.librewolf-community.desktop', '~/.var/app/io.gitlab.librewolf-community/.librewolf')]),
     ('zen', 'Zen', FIREFOX, '#F76F53', [
         ('app.zen_browser.zen.desktop', '~/.var/app/app.zen_browser.zen/.zen')]),
+    # Last, so a browser someone already had stays first (and their default)
+    ('epiphany', 'GNOME Web', WEBKIT, '#3584E4', [
+        ('org.gnome.Epiphany.desktop', '~/.local/share/epiphany')]),
 ]
 
 # Friendly colors for profiles that have none of their own
@@ -659,8 +664,10 @@ def favicon_sources():
                 continue
             if kind == CHROMIUM:
                 dbs = glob.glob(os.path.join(glob.escape(root), '*', 'Favicons'))
-            else:
+            elif kind == FIREFOX:
                 dbs = [os.path.join(d, 'favicons.sqlite') for d in firefox_dirs(root)]
+            else:
+                continue
             out += [(kind, d) for d in sorted(dbs) if os.path.isfile(d)]
     return out
 
@@ -1027,8 +1034,10 @@ def installed(light=False):
                 if kind == CHROMIUM:
                     avatars = None if light else Avatars(bid, cmd, desktop_id)
                     profiles = chromium_profiles(root, light, avatars)
-                else:
+                elif kind == FIREFOX:
                     profiles = firefox_profiles(root)
+                else:
+                    profiles = []
                 if not profiles:
                     profiles = [{'id': 'Default' if kind == CHROMIUM else '', 'name': 'Default',
                                  'color': PALETTE[0], 'photo': '', 'last': True}]
@@ -1204,18 +1213,10 @@ def host_of(url):
 def launch(browsers, bid, pid, url='', private=False):
     b = next((x for x in browsers if x['id'] == bid), None) or (browsers[0] if browsers else None)
     if not b:
-        # No browser yet: still downloading at first login, or the person picked none in
-        # the installer (an empty /etc/oni-blue/browsers). Never hand the link back to
-        # xdg-open: the picker is the default, so that would loop.
-        try:
-            none_picked = os.path.getsize('/etc/oni-blue/browsers') == 0
-        except OSError:
-            none_picked = False
-        if none_picked:
-            msg = (tr('No browser installed'), tr('Get one in Bazaar, the app store: search for "browser".'))
-        else:
-            msg = (tr('No browser yet'), tr('Your browser is still installing. Try again in a minute.'))
-        subprocess.call(['notify-send', '-a', 'Browser', '-i', 'oni-browser-picker', *msg])
+        # Every browser removed (GNOME Web too). Never hand the link back to xdg-open:
+        # the picker is the default, so that would loop.
+        subprocess.call(['notify-send', '-a', 'Browser', '-i', 'oni-browser-picker', tr('No browser installed'),
+                         tr('Get one in Bazaar, the app store: search for "browser".')])
         return 1
     cmd = list(b['cmd'])
     if b['kind'] == CHROMIUM:
@@ -1223,6 +1224,11 @@ def launch(browsers, bid, pid, url='', private=False):
             cmd.append(f'--profile-directory={pid}')
         if private:
             cmd.append('--incognito')
+        elif not url:
+            cmd.append('--new-window')
+    elif b['kind'] == WEBKIT:
+        if private:
+            cmd.append('--incognito-mode')
         elif not url:
             cmd.append('--new-window')
     else:

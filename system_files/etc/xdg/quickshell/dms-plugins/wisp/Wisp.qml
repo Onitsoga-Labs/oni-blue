@@ -9,7 +9,7 @@ import qs.Widgets
 import qs.Modules.Plugins
 
 // Wisp: a small glowing note when a shortcut opens something, so a slow app
-// (Helium on an older laptop) never looks like a missed key press. It says
+// (a big browser on an older laptop) never looks like a missed key press. It says
 // "Opening <app>" and nothing else, then fades out as soon as the window shows up.
 // Its words never change while it's on screen (owner, 2026-11-29: changing text
 // is hard on the eye). A second shortcut fades the words over and eases the width.

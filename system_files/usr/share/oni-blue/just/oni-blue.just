@@ -14,11 +14,8 @@ update:
     if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then echo "Homebrew…"; /home/linuxbrew/.linuxbrew/bin/brew upgrade || true; fi
     if rpm-ostree status | grep -q staged; then echo; echo "A new system version is ready. It switches over when you restart."; fi
 
-# Install (or repair) Helium, Oni Blue's own pick of browser
-install-helium:
-    /usr/libexec/oni-blue/helium-setup
-
-# Remove Helium (it isn't in Bazaar). Your profiles stay; install-helium brings it back
+# shortcut: kept only for installs made before 2026-12-02, delete when none are left
+# Remove Helium (installed by Oni Blue before 2026-12-02). Your profiles stay
 remove-helium:
     #!/usr/bin/env bash
     set -u
@@ -36,13 +33,9 @@ remove-helium:
     fi
     echo "Helium is removed. Its updates stop, and nothing puts it back."
     echo "Your Helium profiles are still in ~/.config/net.imput.helium: delete that folder to remove them too."
-    echo "Want it back? ujust install-helium"
 
-# Install Thorium, or update it now (it checks for updates every day by itself)
-install-thorium:
-    /usr/libexec/oni-blue/thorium-setup
-
-# Remove Thorium (it isn't in Bazaar). Your profiles stay; install-thorium brings it back
+# shortcut: kept only for installs made before 2026-12-02, delete when none are left
+# Remove Thorium (installed by Oni Blue before 2026-12-02). Your profiles stay
 remove-thorium:
     #!/usr/bin/env bash
     set -u
@@ -53,37 +46,28 @@ remove-thorium:
     update-desktop-database "$D/applications" 2>/dev/null || true
     echo "Thorium is removed. Its daily update check stops, and nothing puts it back."
     echo "Your Thorium profiles are still in ~/.config/thorium: delete that folder to remove them too."
-    echo "Want it back? ujust install-thorium"
 
-# Install Google Chrome from Google's signed packages, or update it now (checked daily)
-install-chrome:
-    /usr/libexec/oni-blue/vendor-browser-user install chrome
-
-# Remove Google Chrome (it isn't in Bazaar). Your profiles stay; install-chrome brings it back
+# shortcut: kept only for installs made before 2026-12-02, delete when none are left
+# Remove Google Chrome (installed by Oni Blue before 2026-12-02). Your profiles stay
 remove-chrome:
     /usr/libexec/oni-blue/vendor-browser-user remove chrome
 
-# Install Microsoft Edge from Microsoft's signed packages (Intel/AMD only), or update it now
-install-edge:
-    /usr/libexec/oni-blue/vendor-browser-user install edge
-
-# Remove Microsoft Edge (it isn't in Bazaar). Your profiles stay; install-edge brings it back
+# shortcut: kept only for installs made before 2026-12-02, delete when none are left
+# Remove Microsoft Edge (installed by Oni Blue before 2026-12-02). Your profiles stay
 remove-edge:
     /usr/libexec/oni-blue/vendor-browser-user remove edge
 
-# Install Vivaldi from Vivaldi's signed packages, or update it now (checked daily)
-install-vivaldi:
-    /usr/libexec/oni-blue/vendor-browser-user install vivaldi
-
-# Remove Vivaldi (it isn't in Bazaar). Your profiles stay; install-vivaldi brings it back
+# shortcut: kept only for installs made before 2026-12-02, delete when none are left
+# Remove Vivaldi (installed by Oni Blue before 2026-12-02). Your profiles stay
 remove-vivaldi:
     /usr/libexec/oni-blue/vendor-browser-user remove vivaldi
 
+# shortcut: kept only for installs made before 2026-12-02, delete when none are left
 # Chrome, Edge and Vivaldi from their makers: version, last update check, last error
 browsers:
     /usr/libexec/oni-blue/vendor-browser-user status
 
-# Links: ask which browser and profile (on), or always open Helium (off).
+# Links: ask which browser and profile (on), or always open GNOME Web (off).
 # "on" also keeps the picker as the default when a browser makes itself the default;
 # "off" lets the default change (the picker's "Keep the picker as the default browser").
 browser-picker state="on":
@@ -91,7 +75,7 @@ browser-picker state="on":
     picker=/usr/libexec/oni-blue/browser-picker
     case "{{state}}" in
       on)  app=oni-browser-picker.desktop; keep=true; msg="Links now ask which browser and profile (only when there's a choice). A browser that makes itself the default goes first in the picker." ;;
-      off) app=helium.desktop; keep=false; msg="Links now open straight in Helium." ;;
+      off) app=org.gnome.Epiphany.desktop; keep=false; msg="Links now open straight in GNOME Web." ;;
       *)   echo "Use: ujust browser-picker on|off"; exit 1 ;;
     esac
     # Off: let go first, or the picker would take links straight back
@@ -194,24 +178,25 @@ privacy:
         brew=$(state test -e /etc/oni-blue/homebrew-analytics-on)
     fi
     net=$(state sh -c "busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager ConnectivityCheckEnabled | grep -q true")
-    echo "What this PC shares. Each is off unless you turned it on."
+    echo "What this PC shares. Each is off unless you turned it on, except ArtCraft's source in Bazaar."
     echo
     echo "  $loc  Location for apps (GeoClue)     ujust location on|off"
     echo "  $cnt  Fedora's weekly install count   ujust countme on|off"
     echo "  $brew  Homebrew analytics              brew analytics on|off"
     echo "  $net  Wi-Fi sign-in check             ujust connectivity-check on|off"
     if flatpak remotes --system --columns=name 2>/dev/null | grep -qx artcraft-oci; then
-        echo "  on   ArtCraft apps (getartcraft.com)  ujust artcraft on|off"
+        echo "  on   ArtCraft's source in Bazaar (getartcraft.com)  ujust artcraft off"
     else
-        echo "  off  ArtCraft apps                    ujust artcraft on|off"
+        echo "  off  ArtCraft's source in Bazaar      ujust artcraft on"
     fi
-    # Chrome, Edge, Vivaldi from their makers: each asks its maker's server daily for updates
+    # GNOME Web's search suggestions: each letter typed in its address bar goes to the search engine
+    sug=$(state sh -c "gsettings get org.gnome.Epiphany use-search-suggestions | grep -qx true")
+    echo "  $sug  GNOME Web search suggestions    GNOME Web -> Settings"
+    # shortcut: kept only for installs made before 2026-12-02, delete when none are left
+    # Chrome, Edge, Vivaldi installed by Oni Blue before: each asks its maker's server daily for updates
     vb=$(/usr/libexec/oni-blue/vendor-browser status --json 2>/dev/null | jq -r '[.[] | select(.installed) | .name] | join(", ")')
     if [ -n "$vb" ]; then
         echo "  on   Daily update check at the maker: $vb   ujust browsers"
-        case "$vb" in *Vivaldi*) echo "       Vivaldi also downloads its video codecs (GitHub or the Snap Store) at its first start" ;; esac
-    else
-        echo "  off  Browsers from their makers       ujust install-chrome|edge|vivaldi"
     fi
     # The launcher's web search: sends what you typed to the engine you picked, on Enter
     # (asked of the running plugin; off when the launcher plugin is off)
@@ -228,11 +213,11 @@ privacy:
                      *) echo "  on   $t links open with ${d%.desktop}   DMS Settings -> Default apps" ;; esac
     done
     echo
-    # Presets app: one file from GitHub, only when "Check for newer presets" is pressed
+    # Your Style app: one file from GitHub, only when "Check for newer presets" is pressed
     if [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/oni-blue/presets/presets.json" ]; then
-        echo "Presets: newer presets were downloaded from GitHub when you pressed Check for newer presets. GitHub saw your internet address then, as any website does."
+        echo "Your Style: newer presets were downloaded from GitHub when you pressed Check for newer presets. GitHub saw your internet address then, as any website does."
     else
-        echo "Presets: nothing downloaded. Check for newer presets in the Presets app asks GitHub, only when you press it."
+        echo "Your Style: nothing downloaded. Check for newer presets in the Your Style app asks GitHub, only when you press it."
     fi
     se="$HOME/.local/state/dms/session.json"
     nl() { jq -r "$1" "$se" 2>/dev/null; }
@@ -338,14 +323,15 @@ countme state="on":
 # Oni Blue's firewall: the same protection as Fedora Workstation's, but port 22 (ssh)
 # is closed. "open 8080/tcp" or "close 8080/tcp" lets your network reach a port or not;
 # it's kept in /etc/oni-blue/firewall.d/local.nft, so updates keep it. "use-firewalld"
-# goes back to Fedora's firewalld (for firewall-cmd guides); "use-oni" comes back.
-# Firewall: status, open|close PORT/tcp, use-firewalld|use-oni (your choice is kept)
+# goes back to Fedora's firewalld (for firewall-cmd guides); "use-oni" comes back (and
+# turns it on after "off"). The Firewall app in the launcher does the same with clicks.
+# Firewall: status, open|close PORT/tcp, off, use-firewalld|use-oni (your choice is kept)
 firewall action="status" port="":
     #!/usr/bin/env bash
     set -eu
     case "{{action}}" in
-      status|open|close|use-firewalld|use-oni) exec sudo /usr/libexec/oni-blue/firewall "{{action}}" "{{port}}" ;;
-      *) echo "Use: ujust firewall status|open PORT/tcp|close PORT/tcp|use-firewalld|use-oni"; exit 1 ;;
+      status|open|close|off|use-firewalld|use-oni) exec sudo /usr/libexec/oni-blue/firewall "{{action}}" "{{port}}" ;;
+      *) echo "Use: ujust firewall status|open PORT/tcp|close PORT/tcp|off|use-firewalld|use-oni"; exit 1 ;;
     esac
 
 # PIN login, like a phone: after you type your password (at start-up, a login or an
@@ -366,17 +352,22 @@ pin action="status" arg="":
       *) echo "Use: ujust pin status|set|change|window HOURS|off [NAME]"; exit 1 ;;
     esac
 
-# Unlock the disk at start-up with the computer's TPM chip and a PIN instead of the
-# disk password. The password keeps working as a backup. "on" sets it up or changes
-# the PIN (it asks the disk password first), "off" goes back to the password alone.
-# It works from the next start. A firmware or Secure Boot change asks for the password.
-# TPM unlock at start-up: status, on, off
-tpm action="status":
+# One password for your account and the disk. "change" changes it everywhere (the disk
+# too, when it's the same password, through the TPM chip if it has one); "status" says
+# how the disk is locked; "recovery" makes a new recovery key (the old one stops
+# working); "chip" sets the TPM chip up again (a new motherboard, or a computer that
+# had none; "chip --recovery" when the disk only opens with the recovery key);
+# "chip-reset" forgets the chip's wrong tries. DMS Settings -> Plugins -> Password and
+# PIN does the same.
+# Password, disk and chip: change, status, recovery, chip [--recovery], chip-reset
+password action="change" arg="":
     #!/usr/bin/env bash
     set -eu
     case "{{action}}" in
-      status|on|off) exec sudo /usr/libexec/oni-blue/tpm "{{action}}" ;;
-      *) echo "Use: ujust tpm status|on|off"; exit 1 ;;
+      change) exec /usr/libexec/oni-blue/oni-pin password ;;
+      status) exec /usr/libexec/oni-blue/oni-pin disk ;;
+      recovery|chip|chip-reset) exec /usr/libexec/oni-blue/oni-pin "{{action}}" {{ if arg != "" { quote(arg) } else { "" } }} ;;
+      *) echo "Use: ujust password change|status|recovery|chip [--recovery]|chip-reset"; exit 1 ;;
     esac
 
 # Blur and see-through windows cost memory (more on big screens and built-in graphics).
@@ -401,16 +392,17 @@ fastfetch state="status":
         *) echo "Use: ujust fastfetch on|off|status" >&2; exit 1 ;;
     esac
 
-# ArtCraft's launcher: pick office, photo, video, design and 3D apps in it (WordCraft,
-# PhotoCraft, FilmCraft, CADCraft and more). From ArtCraft's own signed source
-# (getartcraft.com, not Flathub), which sees your internet address when it checks for
-# updates. "off" removes the launcher, every app from that source, and the source.
-# ArtCraft apps: add or remove the launcher (your choice is kept)
+# ArtCraft's own signed source (getartcraft.com, not Flathub) is in Bazaar from the start
+# (/usr/share/flatpak/remotes.d), so its launcher and apps are one click away there. Bazaar
+# checks the source for new apps, so getartcraft.com sees your internet address.
+# "on" adds the source back and installs the launcher; "off" removes the launcher, every
+# app from that source, and the source (it stays gone after updates).
+# ArtCraft apps: add the launcher, or remove ArtCraft's apps and source
 artcraft state="on":
     #!/usr/bin/env bash
     set -eu
     case "{{state}}" in
-      on)  flatpak remote-add --system --if-not-exists artcraft-oci https://getartcraft.com/artcraft-oci.flatpakrepo
+      on)  flatpak remote-add --system --if-not-exists artcraft-oci /usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo
            flatpak install --system -y artcraft-oci ai.storyteller.artcraft-launcher
            echo "The ArtCraft launcher is in your apps. Open it to pick the apps you want." ;;
       off) for a in $(flatpak list --system --app --columns=application,origin | awk '$2 == "artcraft-oci" { print $1 }'); do

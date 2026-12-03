@@ -2,7 +2,8 @@
 """Offline check of the browser picker's profile avatars, on a fake home in output/:
 a pak's avatars are found next to the program, through a launcher script, and inside
 an AppImage (a fake runtime that answers --appimage-mount), and a profile with a
-picked avatar gets that picture. Run: python3 scripts/test-browser-picker/run.py"""
+picked avatar gets that picture. GNOME Web, the image's browser, is found and, as the
+only browser, opens a link straight away. Run: python3 scripts/test-browser-picker/run.py"""
 import importlib.machinery
 import json
 import os
@@ -60,18 +61,18 @@ prog = T / 'opt/browser/browser'
 prog.write_bytes(b'\x7fELF' + b'\0' * 60)
 ck('pak next to the program', bp.pak_files('x', [str(prog)], 'x.desktop') == [str(T / 'opt/browser/chrome_200_percent.pak')])
 
-# 2. A launcher script that starts an AppImage by $HOME path (Thorium's wrapper)
-app = T / 'Applications/Helium.AppImage'
+# 2. A launcher script that starts an AppImage by $HOME path (like our Thorium launcher)
+app = T / 'Applications/Browser.AppImage'
 app.parent.mkdir(parents=True)
 mnt = T / 'mnt'
-pak(mnt / 'opt/helium/chrome_200_percent.pak')
+pak(mnt / 'opt/browser/chrome_200_percent.pak')
 # The fake AppImage: ELF + "AI\2" header bytes for is_appimage, run through sh by the test
 app.write_bytes(b'\x7fELF\x02\x01\x01\x00AI\x02\n')
-wrap = T / 'bin/helium-wrapper'
+wrap = T / 'bin/browser-wrapper'
 wrap.parent.mkdir()
-wrap.write_text('#!/bin/sh\nexec "$HOME/Applications/Helium.AppImage" "$@"\n')
+wrap.write_text('#!/bin/sh\nexec "$HOME/Applications/Browser.AppImage" "$@"\n')
 wrap.chmod(0o755)
-ck('launcher script leads to the AppImage', bp.pak_files('helium', [str(wrap)], 'helium.desktop') == [str(app)])
+ck('launcher script leads to the AppImage', bp.pak_files('appbrowser', [str(wrap)], 'appbrowser.desktop') == [str(app)])
 
 # 3. Inside the AppImage: the runtime mounts it and prints the folder
 runtime = T / 'bin/fake-runtime'
@@ -100,19 +101,45 @@ except TimeoutError:
 bp.select.select = real_select
 runtime.write_text(f'#!/bin/sh\n[ "$1" = --appimage-mount ] || exit 1\necho {mnt}\nexec sleep 30\n')
 
-# 4. A Helium profile with a picked avatar gets that picture, a fresh one the person
-root = T / '.config/net.imput.helium'
+# 4. A Chromium-family profile with a picked avatar gets that picture, a fresh one the person
+root = T / '.config/appbrowser'
 root.mkdir(parents=True)
 (root / 'Local State').write_text(json.dumps({'profile': {'info_cache': {
     'Default': {'name': 'Personal', 'avatar_icon': 'chrome://theme/IDR_PROFILE_AVATAR_30'},
     'Profile 1': {'name': 'Work', 'avatar_icon': 'chrome://theme/IDR_PROFILE_AVATAR_26'}}}}))
-profs = bp.chromium_profiles(str(root), avatars=bp.Avatars('helium', [str(app)], 'helium.desktop'))
+profs = bp.chromium_profiles(str(root), avatars=bp.Avatars('appbrowser', [str(app)], 'appbrowser.desktop'))
 bp.subprocess.Popen = real_popen
 p0, p1 = profs
-ck('picked avatar shows its picture', p0['photo'].endswith('helium-30.png') and b'new30' in open(p0['photo'], 'rb').read())
+ck('picked avatar shows its picture', p0['photo'].endswith('appbrowser-30.png') and b'new30' in open(p0['photo'], 'rb').read())
 ck('placeholder avatar draws the person', p1['photo'] == '' and p1['person'])
-ck('copies are kept with the AppImage signature', (T / '.cache/oni-blue/browser-avatars/helium.sig').read_text().strip()
+ck('copies are kept with the AppImage signature', (T / '.cache/oni-blue/browser-avatars/appbrowser.sig').read_text().strip()
    == f'{app.stat().st_size}:{int(app.stat().st_mtime)}')
+
+# 5. GNOME Web (in the image): found by its menu entry, one profile, and as the only
+# browser a link opens in it straight away (when links ask only if there's a choice), a
+# new window without one, private in incognito
+apps = T / 'share/applications'
+apps.mkdir(parents=True)
+(apps / 'org.gnome.Epiphany.desktop').write_text('[Desktop Entry]\nName=Web\nExec=epiphany %U\nIcon=org.gnome.Epiphany\n')
+os.environ['XDG_DATA_DIRS'] = str(T / 'share')
+calls = []
+real_call = bp.subprocess.call
+bp.subprocess.call = lambda args, **kw: calls.append(args) or 0
+web = bp.installed(light=True)
+ck('GNOME Web is found', [(b['id'], b['name'], [p['id'] for p in b['profiles']]) for b in web]
+   == [('epiphany', 'GNOME Web', [''])])
+bp.main(['https://example.org/'])
+ck('"Always ask" (the default since 2026-11-28) still shows the picker', calls and calls[0][:2] == ['qs', '-p'])
+calls.clear()
+bp.set_setting('ask', '"choice"')
+bp.main(['https://example.org/'])
+ck('"Ask if there\'s a choice": the only browser opens a link straight away',
+   calls == [[bp.LAUNCH, 'epiphany', 'https://example.org/']])
+calls.clear()
+bp.main(['--launch', 'epiphany', '', '--private'])
+bp.main(['--launch', 'epiphany', ''])
+ck('private and new window', calls == [[bp.LAUNCH, 'epiphany', '--incognito-mode'], [bp.LAUNCH, 'epiphany', '--new-window']])
+bp.subprocess.call = real_call
 
 shutil.rmtree(T, ignore_errors=True)
 print('all passed' if not fails else f'{fails} failed')

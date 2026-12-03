@@ -34,7 +34,7 @@ family. It's **Fedora Silverblue** with Universal Blue's Homebrew underneath, an
 > **New here, or switching from Windows, a Mac or another Linux?** Read the
 > [Welcome guide](docs/GUIDE.md): what Hyprland and DMS are, what works differently, and
 > where everything is. On Oni Blue itself, the guide opens in its own window, before any
-> browser is installed: try tiling, a clickable keyboard, the launcher, Presets, the
+> browser is installed: try tiling, a clickable keyboard, the launcher, Your Style, the
 > browser picker and charge limits right there, in your desktop's language.
 
 > [!NOTE]
@@ -90,9 +90,10 @@ Two editions, built from this one repo. Same desktop, same safety, same updates.
 
 **Both editions** include the everyday essentials: archive tools (zip, 7z, rar), USB
 writer, image viewer, video player, text editor, calculator, disk tools, task manager,
-a password manager, a PDF reader (our own) and the app stores. The Flathub ones come
+a PDF reader (our own), the app stores and a **Firewall** app (on like Fedora's; open a port
+for SSH, LocalSend or a game with one switch). Pick your own password manager in Bazaar. The Flathub ones come
 with the installer, so they're there at first start, even offline, and update by
-themselves. ArtCraft's office, media and design apps are an option in the installer. Steam and the rest are one click away in Bazaar. Tailscale isn't
+themselves. ArtCraft's office, media and design apps are in Bazaar from their makers' own source. Steam and the rest are one click away in Bazaar. Tailscale isn't
 in the image; `ujust install-tailscale` adds it from Tailscale's own repository.
 
 **DX adds:** Podman and toolbox containers, virtual machines (QEMU, virt-manager and
@@ -130,7 +131,7 @@ clean desktop if your settings ever get in the way.
 
 ### 🪟 Easy to switch to
 Works with just a mouse or touchpad; shortcuts are there when you want them, familiar
-from Windows and macOS, and **Presets** makes keys, gestures and scrolling work like Windows,
+from Windows and macOS, and **Your Style** makes keys, gestures and scrolling work like Windows,
 a Mac or GNOME with one Save. Tap `Super` for our own launcher: apps, files, settings
 and a calculator in one search. A task manager on `Ctrl+Shift+Esc`, an emoji panel on `Super+.`,
 and an interactive welcome guide written for people who've never used Linux.
@@ -174,8 +175,9 @@ Oni Blue asks first. Click a link anywhere (chat, email, terminal, a PDF) and th
 its own name, color and photo. Pick one with a click or a number key. That's it: the
 link opens where it belongs, and the rest of your life stays out of the way.
 
-- **Every browser, every profile.** Helium, Chrome, Brave, Chromium, Edge, Vivaldi,
-  Firefox, LibreWolf, Zen. Native or Flatpak. Found automatically.
+- **Every browser, every profile.** GNOME Web (it comes with Oni Blue), and any browser
+  you add from Bazaar: Firefox, Chrome, Brave, Chromium and more. Native or Flatpak.
+  Found automatically.
 - **Your web apps too.** Each profile's installed web apps sit under its card. In the
   app launcher they say which profile they open, like "Gmail · Work", so the two Gmails
   don't look the same.
@@ -334,22 +336,20 @@ Updates come in two kinds:
 | Kind | What's in it | How it updates |
 |---|---|---|
 | **The OS** (image) | Kernel, drivers, Hyprland, DMS, Ghostty, system services | Downloaded in the background, applied on your next restart. Safe to roll back |
-| **Your apps** | Helium, every Flatpak app (Bazaar, Celluloid...), Chrome, Edge and Vivaldi, Homebrew tools, Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
+| **Your apps** | GNOME Web, every Flatpak app (Bazaar, Celluloid...), Homebrew tools, Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
 
 **Where each app comes from:**
 
 | App | Source | Updater |
 |---|---|---|
-| Helium browser | Homebrew (official `helium-browser` package) | Homebrew's daily upgrade, automatically |
-| Firefox, Brave, Zen and the other Flathub browsers you pick in the installer | Flathub | Our daily Flatpak update, automatically |
-| Google Chrome, Microsoft Edge (Intel and AMD only) and Vivaldi, if you pick them | Their makers' own signed packages, checked against the makers' keys that come with Oni Blue, then unpacked into `/opt` (unchanged, except the sandbox helper runs without setuid) | Our daily updater, automatically (`ujust browsers` shows the last check) |
-| Thorium (if you pick it) | Its GitHub releases, checked against GitHub's checksum | Our daily updater, automatically |
+| GNOME Web | Fedora's package, part of the OS image | Updates with the OS |
+| Firefox, Brave and any other browser you add in Bazaar | Flathub | Our daily Flatpak update, automatically |
 | Command-line tools you add (Claude Code, Codex, Aider...) | Homebrew | Homebrew's daily upgrade, automatically |
 | Bazaar, Celluloid, File Roller and every app you get in Bazaar (Steam, Zed...) | Flathub | Our daily Flatpak update, automatically |
 | Claude Desktop | Anthropic's signed package | Our daily updater, automatically |
 
-When a running app was updated (for example Helium), a notification says
-*"Helium was updated, reopen it to finish."* Your work and the computer stay as they are.
+When a running app was updated (for example Firefox), a notification says
+*"Firefox was updated, reopen it to finish."* Your work and the computer stay as they are.
 
 The browser was the main reason for this design: browser security fixes reach you
 within hours, without ever restarting your computer.
@@ -359,17 +359,16 @@ within hours, without ever restarting your computer.
 - **Offline ISO.** The whole OS is inside the ISO, so installing is mostly copying
   to disk. No waiting on downloads.
 - **Few questions.** Disk, encryption (and how it unlocks: by default your password at
-  start-up and a short PIN at the login screen, or a TPM chip plus a PIN), your account
+  start-up, through the TPM chip when there is one, and a short PIN at the login screen;
+  a recovery key at the end), your account
   and its picture (one of 72, a random one to start), your style (Windows, Mac or GNOME
   keys, and natural scrolling for the touchpad and the mouse apart), which of 53 extra wallpapers in
-  seven styles to add (Oni Blue's own always come), Wi-Fi (optional), your browser
-  (only when the installer is online: Helium, Firefox, Chrome, Brave, Zen, LibreWolf,
-  Vivaldi, Edge, Thorium, Tor Browser, or none, each described), and your
+  seven styles to add (Oni Blue's own always come), Wi-Fi (optional) and your
   privacy: whether the bar shows the weather (find your city once, only when you press
   "Find my city now"; a city you type; or none) and what, if anything, this PC shares.
   Every sharing switch starts off. That's it.
 - **No setup wizard.** You land straight in Hyprland + DMS.
-- **First-boot downloads in the background.** Your browser and a few Flatpak apps
+- **First-boot downloads in the background.** A few Flatpak apps
   (Bazaar, Gear Lever...). The Wi-Fi you joined in the installer comes along; with no
   internet they wait and start the moment you connect.
 
@@ -422,7 +421,7 @@ against on purpose.
 
 **New install:** write the ISO to a USB stick and boot it. The installer asks for your
 keyboard, the disk (encrypted by default), your account, extra wallpapers, Wi-Fi
-(optional), your browser (when it's online) and your privacy choices (all sharing starts
+(optional) and your privacy choices (all sharing starts
 off). It starts copying the moment
 you confirm, so most of the copy is done while you type your name and password. No
 downloads. Nothing on your disks changes until you click **Erase and install**.
@@ -472,7 +471,7 @@ and `scripts/test-vm.sh` skips it unless you set `ONI_RECHUNK=1`).
 
 **Check everything at once:** with the VM running and `oni` logged in to Hyprland, run
 `scripts/vm-check.sh`. It runs the image's self-test (a PASS/FAIL list for boot health,
-the splash, self-protection, Homebrew, Helium, the emoji picker and more) and saves
+the splash, self-protection, Homebrew, the emoji picker and more) and saves
 screenshots of the desktop, launcher, emoji picker and quick settings to
 `output/vm-shots/`. On any Oni Blue PC, `sudo /usr/libexec/oni-blue/self-test` runs the
 same checks.
@@ -488,7 +487,7 @@ same checks.
    the VM restarts.
 3. Run every VM check with no typing: `scripts/vm-checks/run.sh` first waits for the VM
    step by step (`scripts/vm-ready.sh`), then prints each check as it finishes and one
-   PASS/FAIL summary (`--all` adds the browser check, which downloads Chrome).
+   PASS/FAIL summary (`--all` adds the slow checks).
    `scripts/vm-stop.sh` stops the VM (forced after 15 s).
 4. One full `scripts/test-vm.sh` at the end of a batch. Build the ISO only when
    `installer/` changes, or before writing a USB stick.
@@ -528,9 +527,9 @@ Options for `run-vm.sh`, put before the command:
 | `VM_HEADLESS=1` | No window; drive the VM through its monitor socket |
 | `VM_RES=2560x1600` | The screen size the VM reports |
 | `VM_SOCKETS=output/<name>` | Its own monitor and serial sockets, so two VMs never mix up keys |
-| `VM_NONET=1` | No network, like a laptop with no Wi-Fi set up (the installer skips the Browser screen) |
+| `VM_NONET=1` | No network, like a laptop with no Wi-Fi set up |
 | `VM_AUTOINSTALL=answers.json` | A fresh test install from the ISO with no typing (example: `scripts/autoinstall.example.json`) |
-| `VM_TPM=1` | A TPM 2.0 chip (swtpm), to test "PIN at start-up" |
+| `VM_TPM=1` | A TPM 2.0 chip (swtpm), to test the password through the chip |
 
 The VM opens in virt-viewer's window. Your cursor moves in and out freely, because the
 VM gets a USB tablet as its mouse. While the window has focus, every key goes to the VM,
@@ -581,16 +580,15 @@ read-only copy of the board we work from, with every card and question.
 - [x] Fedora Silverblue base, Oni Blue DX first
 - [x] x86 and ARM builds, every night
 - [x] Hyprland + DMS working, GNOME as fallback
-- [x] Bazaar, Homebrew, Gear Lever, Helium as the default browser
-- [x] Pick your browser and join Wi-Fi in the installer
-- [x] Chrome, Edge and Vivaldi from their makers' signed packages, checked and updated every day
+- [x] Bazaar, Homebrew, Gear Lever, GNOME Web as the one browser that comes with it
+- [x] Join Wi-Fi in the installer (browsers: you add your own from Bazaar)
 - [x] Boot test before publishing, `:testing` and `:stable` channels
 - [x] Own identity: name, logo, wordmark, splash and wallpapers
 - [x] Trim GNOME: DMS's own login screen, no GNOME desktop, safe mode instead
 - [x] A short PIN to log in and unlock the screen after the disk password; the password always works
 - [ ] Image signing
 - [ ] Offline installer ISO, with install time measured
-- [x] Unlock the disk with the TPM chip plus a short PIN, offered in the installer
+- [x] One password for the disk and the account, through the TPM chip, with a recovery key
 - [ ] Convert to BlueBuild
 - [ ] Second edition: Oni Blue (no developer tools)
 - [ ] Apple M1/M2 Macs via Asahi Linux, both editions (`oni-blue-dx-asahi`, `oni-blue-asahi`)
@@ -637,6 +635,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
 | [Dux Files](https://github.com/duxlabs-dev/dux-files) | The file manager, and every app's open and save dialog, from the same COPRs |
 | [DMS Greeter](https://github.com/duxlabs-dev/dux-greeter) and [greetd](https://sr.ht/~kennylevinsen/greetd/) | The login screen: DMS's greeter (from the Dux COPR) on greetd, the login manager by Kenny Levinsen (Fedora) |
+| [pam-u2f](https://github.com/Yubico/pam-u2f) by Yubico and [fprintd](https://fprint.freedesktop.org/) | Security keys and fingerprints for the lock and login screens (Fedora) |
 | [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) | The GTK 3 theme that makes older apps (virt-manager and others) follow dark and light mode and the DMS colors |
 | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |
 | [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What DMS and our browser picker are built with, and wallpaper colors |
@@ -651,22 +650,19 @@ Hyprland desktop on an image-based system that's much harder to break.
 #### 🧰 Apps and terminal
 | | |
 |---|---|
-| [Helium](https://helium.computer/) ([source](https://github.com/imputnet/helium)) | Oni Blue's pick of browser, by imput |
-| [Firefox](https://www.mozilla.org/firefox/), [Brave](https://brave.com/), [Zen](https://zen-browser.app/), [LibreWolf](https://librewolf.net/), [Thorium](https://github.com/Alex313031/thorium) (Linux builds by [gz83](https://github.com/gz83/thorium)) and [Tor Browser](https://www.torproject.org/) | Browsers the installer offers; they download from [Flathub](https://flathub.org/) at first boot (Thorium from its GitHub releases). Brave Software is Brave's verified publisher on Flathub |
-| [Google Chrome](https://www.google.com/chrome/) | The browser Oni Blue installs from Google's signed RPM on your PC when you pick it. Chrome is a trademark of Google LLC |
-| [Microsoft Edge](https://www.microsoft.com/edge) | Installed the same way from Microsoft's signed RPM, Intel and AMD only. Edge is a trademark of Microsoft |
-| [Vivaldi](https://vivaldi.com/) | Installed the same way from Vivaldi's signed RPM. Vivaldi is a trademark of Vivaldi Technologies |
-| [Chromium](https://www.chromium.org/) | The open-source base of Helium, Chrome, Edge, Vivaldi, Brave and Thorium; the browser picker knows it too |
+| [GNOME Web (Epiphany)](https://apps.gnome.org/Epiphany/) | The one browser that comes with Oni Blue; any other browser you add yourself from Bazaar |
+| [Chromium](https://www.chromium.org/) | The open-source base of Chrome, Edge, Brave and other browsers you may add; the browser picker knows them |
 | [Ghostty](https://ghostty.org/) | The terminal. Cursor trail from [ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders) by Sahaj Bhatt |
 | [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec) | Opens your default terminal for apps that need one, by Vladimir Kudrya (Fedora package) |
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [chafa](https://hpjansson.org/chafa/) (draws the text logo at build time) | The shell and its tools, and the terminal logo |
 | [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
+| [nftables](https://netfilter.org/projects/nftables/) and [polkit](https://github.com/polkit-org/polkit) | The firewall's rules, and the password prompt the Firewall app changes them through (Fedora packages) |
+| [tpm2-tools](https://github.com/tpm2-software/tpm2-tools) | Sets and uses the TPM chip's lockout password, so nobody resets its count of wrong passwords |
 | [QEMU](https://www.qemu.org/), [libvirt](https://libvirt.org/), [virt-manager and virt-viewer](https://virt-manager.org/), [SPICE](https://www.spice-space.org/) and [swtpm](https://github.com/stefanberger/swtpm) | Virtual machines in DX, and the window our VM tests open in |
 | [Celluloid](https://celluloid-player.github.io/), GNOME's [Image Viewer](https://apps.gnome.org/Loupe/), [Text Editor](https://apps.gnome.org/TextEditor/), [Calculator](https://apps.gnome.org/Calculator/), [Camera](https://apps.gnome.org/Snapshot/), [File Roller](https://gitlab.gnome.org/GNOME/file-roller) and [Disk Usage Analyzer](https://apps.gnome.org/Baobab/), [Akizip](https://github.com/AkiZip/AkiZip), [Impression](https://gitlab.com/adhami3310/Impression), [Flatseal](https://github.com/tchx84/Flatseal), [Warehouse](https://github.com/flattool/warehouse), all from [Flathub](https://flathub.org/) | Everyday apps. The installer stick carries them, with their GNOME and Freedesktop runtimes |
 | [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, inside WebKitGTK | PDF Viewer, Oni Blue's own PDF reader |
-| [ArtCraft](https://getartcraft.com/) ([launcher source](https://github.com/storytold/craft-launcher)) by the ArtCraft team | The office, media and design apps you can add in the installer |
+| [ArtCraft](https://getartcraft.com/) ([launcher source](https://github.com/storytold/craft-launcher)) by the ArtCraft team | The office, media and design apps in Bazaar, from ArtCraft's own source |
 | [WebKitGTK](https://webkitgtk.org/) and [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita) | The welcome guide's window: Fedora's own web engine, so it opens before any browser |
-| [KeePassXC](https://keepassxc.org/) | Password manager, linked to Helium for the KeePassXC-Browser extension |
 | [Unicode emoji data](https://unicode.org/emoji/), [CLDR](https://cldr.unicode.org/) and [wtype](https://github.com/atx/wtype) | The emoji picker: every emoji, everyday search words, and typing them in |
 | [QDirStat](https://github.com/shundhammer/qdirstat), [NUT](https://networkupstools.org/), [greenboot](https://github.com/fedora-iot/greenboot) | Disk space, battery backups, boot health |
 
@@ -679,8 +675,9 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Inter](https://rsms.me/inter/), [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [Fira Code](https://github.com/tonsky/FiraCode) | Title bar glyphs and the boot menu (Inter), more code fonts |
 | [Google Sans Flex and DM Serif Display](https://github.com/google/fonts) | DMS's own default fonts, from Google Fonts (one pick away in DMS Settings) |
 | [Bibata cursors](https://github.com/ful1e5/Bibata_Cursor) | The mouse cursor, by Abdulkaiz Khatri |
+| [Papirus icons](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) | App, folder and tray icons: Papirus-Dark in dark mode, Papirus-Light in light mode, by the Papirus Development Team (GPL-3.0) |
 | [Material Symbols](https://fonts.google.com/icons) | Icons across DMS and our tools |
-| [Phosphor Icons](https://github.com/phosphor-icons/web) | The thin glyphs on the title bar buttons, and the duotone icons in the installer, the Presets app, the launcher and on the browser picker's buttons, by Helena Zhang and Tobias Fried (MIT) |
+| [Phosphor Icons](https://github.com/phosphor-icons/web) | The thin glyphs on the title bar buttons, and the duotone icons in the installer, the Your Style app, the launcher and on the browser picker's buttons, by Helena Zhang and Tobias Fried (MIT) |
 
 
 <div align="center">

@@ -1,0 +1,15 @@
+#%PAM-1.0
+# Oni Blue: sudo takes a security key or a fingerprint you added (DMS Settings -> Plugins
+# -> Password and PIN), else your password. Nothing added: straight to the password, as
+# Fedora's. Only here, not in system-auth: the lock screen's password path includes
+# system-auth and must never wait for a finger. Never `nouserok` on pam_u2f: with it, an
+# account without a key would pass with no password. Your own edits to this file win
+# over updates (/etc). docs/MAINTAINING.md -> Fingerprint and security keys.
+-auth      sufficient   pam_u2f.so cue
+-auth      sufficient   pam_fprintd.so max-tries=1 timeout=10
+auth       include      system-auth
+account    include      system-auth
+password   include      system-auth
+session    optional     pam_keyinit.so revoke
+session    required     pam_limits.so
+session    include      system-auth

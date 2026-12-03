@@ -8,11 +8,32 @@
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "Um PIN precisa de um disco criptografado, e este não está criptografado."
   },
-  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
-    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "Cada pessoa define aqui o próprio PIN. Um administrador pode desativar o PIN de outra conta em um terminal: ujust pin off NAME. Em um terminal: ujust pin."
+  "Change password": {
+    "Change password": "Alterar senha"
   },
-  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
-    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "Impressão digital: adicione uma em um terminal com fprintd-enroll e ative em Configurações → Segurança → Tela de bloqueio. Ela desbloqueia a tela; depois de reiniciar, entre com sua senha."
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "Não foi possível alterar a senha. Nada mudou."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Pronto: o chip esqueceu as tentativas erradas."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Pronto: a senha da sua conta foi alterada. O disco mantém a própria senha, que era diferente."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Pronto: sua senha foi alterada, também para o disco."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Pronto: sua senha foi alterada."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Pronto: sua senha passa pelo chip a partir da próxima inicialização."
+  },
+  "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": {
+    "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": "Cada pessoa define aqui a própria senha e o próprio PIN. Um administrador pode desativar o PIN de outra conta em um terminal: ujust pin off NAME. Em um terminal: ujust password e ujust pin."
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Esquecer tentativas erradas"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Por quanto tempo o PIN funciona depois da sua senha"
@@ -22,6 +43,27 @@
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Novo PIN, de 4 a 12 dígitos (vazio: manter)"
+  },
+  "New password": {
+    "New password": "Nova senha"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Nova senha, com pelo menos %1 caracteres"
+  },
+  "New recovery key": {
+    "New recovery key": "Nova chave de recuperação"
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Uma senha faz o seu login e desbloqueia o disco na inicialização, pelo chip de segurança deste computador, que impede tentativas de adivinhá-la."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Uma senha faz o seu login e desbloqueia o disco na inicialização."
+  },
+  "One password logs you in. The disk isn't encrypted.": {
+    "One password logs you in. The disk isn't encrypted.": "Uma senha faz o seu login. O disco não está criptografado."
+  },
+  "PIN": {
+    "PIN": "PIN"
   },
   "PIN changed. It works now.": {
     "PIN changed. It works now.": "PIN alterado. Já funciona."
@@ -47,8 +89,14 @@
   "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
     "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: ativado. Digite sua senha uma vez (ao entrar ou desbloquear) e o PIN passa a funcionar."
   },
+  "Password": {
+    "Password": "Senha"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Escolha por quanto tempo o PIN funciona."
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Chave de recuperação, só se sua senha não abrir o disco"
   },
   "Save": {
     "Save": "Salvar"
@@ -56,8 +104,20 @@
   "Saved.": {
     "Saved.": "Salvo."
   },
+  "Set up the chip again": {
+    "Set up the chip again": "Configurar o chip de novo"
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "Isso exige uma conta de administrador."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Essa senha não abre o disco."
+  },
   "That password isn't right.": {
     "That password isn't right.": "Essa senha não está correta."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Essa chave de recuperação não abre o disco."
   },
   "The PIN again": {
     "The PIN again": "O PIN de novo"
@@ -68,8 +128,29 @@
   "The PIN service didn't answer. Your password still works.": {
     "The PIN service didn't answer. Your password still works.": "O serviço de PIN não respondeu. Sua senha continua funcionando."
   },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "A senha de bloqueio do chip não está neste computador, ou o chip a recusou."
+  },
+  "The new password again": {
+    "The new password again": "A nova senha de novo"
+  },
+  "The password service didn't answer. Nothing changed.": {
+    "The password service didn't answer. Nothing changed.": "O serviço de senha não respondeu. Nada mudou."
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "O chip de segurança não está respondendo: na inicialização, use sua chave de recuperação e depois configure o chip de novo abaixo."
+  },
   "The two PINs don't match.": {
     "The two PINs don't match.": "Os dois PINs não coincidem."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "As duas senhas não coincidem."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Este computador tem um chip de segurança que o disco ainda não usa. Com ele, as tentativas erradas na inicialização são bloqueadas e a senha pode ser mais curta."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "Este computador não tem um chip TPM 2.0, ou ele está desativado nas configurações do firmware."
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "O disco deste computador não está criptografado, então o PIN está desativado. Entre com sua senha. (A criptografia é escolhida na instalação do Oni Blue.)"
@@ -80,7 +161,106 @@
   "Turn on PIN": {
     "Turn on PIN": "Ativar PIN"
   },
+  "Type a new password.": {
+    "Type a new password.": "Digite uma nova senha."
+  },
+  "Use the security chip": {
+    "Use the security chip": "Usar o chip de segurança"
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "Com este disco, a senha precisa ter pelo menos %1 caracteres."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Trabalhando nisso. Pode levar um minuto…"
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Sua nova chave de recuperação. A antiga não funciona mais. Anote ou tire uma foto, e guarde longe deste computador:"
+  },
+  "Your password now": {
+    "Your password now": "Sua senha atual"
+  },
   "Your password, to confirm it's you": {
     "Your password, to confirm it's you": "Sua senha, para confirmar que é você"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "Sua chave de recuperação também abre o disco."
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Adicionar uma impressão digital"
+  },
+  "Add a security key": {
+    "Add a security key": "Adicionar uma chave de segurança"
+  },
+  "Add another finger": {
+    "Add another finger": "Adicionar outro dedo"
+  },
+  "Add another key": {
+    "Add another key": "Adicionar outra chave"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "Os dez dedos foram adicionados."
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Não foi lido. Toque de novo, com a ponta inteira do dedo."
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Impressão digital adicionada. Agora ela desbloqueia a tela."
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Impressão digital e chave de segurança"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Impressão digital: %1 adicionada(s). Elas desbloqueiam a tela."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Impressão digital: nenhuma adicionada ainda."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Impressões digitais removidas."
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Entendi. Levante o dedo e toque de novo."
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "Nenhum leitor de impressão digital encontrado. Alguns leitores precisam de um driver que o Oni Blue ainda não tem."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Nenhuma chave respondeu. Conecte-a, clique em “Adicionar uma chave de segurança” e toque nela quando piscar."
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Remover impressões digitais"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Remover chaves de segurança"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "Chave de segurança adicionada. Agora ela desbloqueia a tela."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Chave de segurança: %1 adicionada(s). Elas desbloqueiam a tela."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Chave de segurança: nenhuma adicionada ainda."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "Chaves de segurança não são compatíveis com este sistema."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "Chaves de segurança removidas."
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Algo deu errado. Nada mudou."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "O dedo não foi adicionado. Tente de novo e, a cada pedido, levante o dedo e toque no leitor outra vez."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Elas ficam neste computador. Para a tela de login também, ative-as em Configurações → Greeter. Deixe “Usar autenticação PAM do sistema” em Configurações → Lock screen desativado: quando está ativado, o DMS deixa de fora as impressões digitais e as chaves."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Toque no leitor, levante o dedo e toque de novo até terminar."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Toque na sua chave de segurança quando ela piscar."
   }
 }

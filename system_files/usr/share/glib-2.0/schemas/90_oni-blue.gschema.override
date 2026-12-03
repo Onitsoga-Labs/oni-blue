@@ -6,6 +6,11 @@
 [org.gnome.desktop.interface]
 cursor-theme='Bibata-Modern-Classic'
 
+# Papirus icons. DMS switches between Papirus-Dark and Papirus-Light with the mode
+# (iconThemeDark/Light, seeded once in skel); this is what GTK, the GNOME session and
+# apps that start before DMS use. Your own pick in DMS Settings → Theme wins.
+icon-theme='Papirus-Dark'
+
 # Oni Blue's fonts for GTK apps (the same as DMS's Font and Monospace).
 font-name='Atkinson Hyperlegible Next 11'
 document-font-name='Atkinson Hyperlegible Next 11'
@@ -18,3 +23,15 @@ monospace-font-name='Atkinson Hyperlegible Mono 11'
 # a new account's first login does that once (oni-gtk-first-apply.service, ONI-167).
 # A gtk-theme you pick yourself is never replaced by DMS.
 gtk-theme='adw-gtk3-dark'
+
+# Apps that draw their own title bar (GTK, libadwaita, Firefox, Chromium browsers) show
+# the same buttons as our title bars: maximize and close on the right. DMS → Title bars
+# (hyprbars-toggle) changes it with the side and the buttons you pick.
+[org.gnome.desktop.wm.preferences]
+button-layout='appmenu:maximize,close'
+
+# GNOME Web (Epiphany). Privacy rule: nothing is sent to a service unless you turn it on.
+# Search suggestions send each letter typed in the address bar to the search engine;
+# your own choice in Web's settings wins. (Web 51 has no Safe Browsing to turn off.)
+[org.gnome.Epiphany]
+use-search-suggestions=false

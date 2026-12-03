@@ -3,13 +3,21 @@
 # The real build moves to BlueBuild with the Bluefin layers; this is for VM testing.
 ARG FEDORA_VERSION=45
 
-# Build scripts live in a scratch stage so they never land in the final image
+# Build scripts live in scratch stages so they never land in the final image. Each step
+# sees only the scripts it runs: a step reruns when its own files change, never because
+# another script did (docs/MAINTAINING.md -> Fast rebuilds).
 FROM scratch AS ctx
 COPY build_files /
+FROM scratch AS hyprbars-ctx
+COPY build_files/build-hyprbars.sh build_files/hyprland-pins.sh /
+FROM scratch AS icons-ctx
+COPY build_files/render-icons.sh build_files/render-plymouth.py build_files/render-grub-theme.py /
+FROM scratch AS packages-ctx
+COPY build_files/build-packages.sh build_files/packages.txt build_files/hyprland-pins.sh /
 
 # Throwaway stage: compile the hyprbars title-bar plugin (no Fedora package exists)
 FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS hyprbars
-RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+RUN --mount=type=bind,from=hyprbars-ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache/libdnf5 \
     /ctx/build-hyprbars.sh
 
@@ -21,7 +29,7 @@ COPY branding/logo /logo
 COPY branding/avatars /avatars
 COPY branding/wordmark/oni-blue-wordmark-dx-text-on-dark.svg /wordmark.svg
 COPY branding/wordmark/oni-blue-wordmark-dx-text-centered-on-dark.svg /wordmark-centered.svg
-RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+RUN --mount=type=bind,from=icons-ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache/libdnf5 \
     /ctx/render-icons.sh /logo /out && \
     dnf5 -y install python3 grub2-tools-extra rsms-inter-fonts jetbrains-mono-fonts >/dev/null && \
@@ -33,6 +41,17 @@ FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}
 # Homebrew (Universal Blue): unpacks on first boot, updates itself, no restart needed
 # Pinned by digest: it writes root files into the OS (Renovate updates the pin)
 COPY --from=ghcr.io/ublue-os/brew:latest@sha256:5f432f48d8638406765feffbbb2f2f1e20c22a3e9e6d718605f40e67af18545c /system_files /
+
+# Packages and pinned downloads first, in their own layer: an edit to system_files or
+# build.sh reuses it. The only system files the install needs: the login screen's fixed
+# user numbers and our greetd config (so the greeter's install script leaves it alone).
+COPY system_files/etc/sysusers.d/ /etc/sysusers.d/
+COPY system_files/etc/greetd/config.toml /etc/greetd/config.toml
+RUN --mount=type=bind,from=packages-ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache/libdnf5 \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/build-packages.sh
+
 COPY system_files/ /
 COPY --from=icons /out/ /
 COPY --from=hyprbars /out/libhyprbars.so /usr/lib64/hyprland/plugins/libhyprbars.so
@@ -40,7 +59,6 @@ COPY --from=hyprbars /out/hyprland-version /usr/lib64/hyprland/plugins/hyprbars.
 COPY --from=hyprbars /out/LICENSE /usr/share/licenses/hyprbars/LICENSE
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
-    --mount=type=cache,dst=/var/cache/libdnf5 \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build.sh
 

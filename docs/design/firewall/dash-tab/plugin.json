@@ -1,0 +1,14 @@
+{
+  "id": "oniFirewall",
+  "name": "Firewall",
+  "description": "See whether the firewall is on, open or close ports for apps like LocalSend or SSH, and turn it on or off.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "dash",
+  "capabilities": ["dash-tab"],
+  "component": "./FirewallTab.qml",
+  "icon": "verified_user",
+  "dash": {
+    "title": "Firewall"
+  }
+}

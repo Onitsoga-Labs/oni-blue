@@ -8,11 +8,32 @@
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "За PIN е нужен шифрован диск, а този не е шифрован."
   },
-  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
-    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "Всеки задава собствен PIN тук. Администратор може да изключи PIN на друг акаунт в терминал: ujust pin off NAME. В терминал: ujust pin."
+  "Change password": {
+    "Change password": "Смяна на паролата"
   },
-  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
-    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "Отпечатък: добавете го в терминал с fprintd-enroll, после го включете в Настройки → Сигурност → Заключен екран. Той отключва екрана; след рестартиране влезте с паролата си."
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "Паролата не можа да се смени. Нищо не е променено."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Готово: чипът забрави грешните опити."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Готово: паролата на акаунта ви е сменена. Дискът запазва собствената си парола, която беше различна."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Готово: паролата ви е сменена, и за диска."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Готово: паролата ви е сменена."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Готово: от следващото стартиране паролата ви минава през чипа."
+  },
+  "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": {
+    "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": "Всеки задава тук собствена парола и собствен PIN. Администратор може да изключи PIN на друг акаунт в терминал: ujust pin off NAME. В терминал: ujust password и ujust pin."
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Забравяне на грешните опити"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Колко дълго работи PIN след паролата ви"
@@ -22,6 +43,27 @@
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Нов PIN, от 4 до 12 цифри (празно: без промяна)"
+  },
+  "New password": {
+    "New password": "Нова парола"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Нова парола, поне %1 знака"
+  },
+  "New recovery key": {
+    "New recovery key": "Нов ключ за възстановяване"
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Една парола ви вписва и отключва диска при стартиране, през чипа за сигурност на този компютър, който не позволява налучкване."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Една парола ви вписва и отключва диска при стартиране."
+  },
+  "One password logs you in. The disk isn't encrypted.": {
+    "One password logs you in. The disk isn't encrypted.": "Една парола ви вписва. Дискът не е шифрован."
+  },
+  "PIN": {
+    "PIN": "PIN"
   },
   "PIN changed. It works now.": {
     "PIN changed. It works now.": "PIN е сменен. Работи вече."
@@ -47,8 +89,14 @@
   "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
     "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: включен. Въведете паролата си веднъж (при влизане или отключване) и PIN ще работи."
   },
+  "Password": {
+    "Password": "Парола"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Изберете колко дълго работи PIN."
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Ключ за възстановяване, само ако паролата ви не отваря диска"
   },
   "Save": {
     "Save": "Запиши"
@@ -56,8 +104,20 @@
   "Saved.": {
     "Saved.": "Записано."
   },
+  "Set up the chip again": {
+    "Set up the chip again": "Настройване на чипа отново"
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "За това е нужен администраторски акаунт."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Тази парола не отваря диска."
+  },
   "That password isn't right.": {
     "That password isn't right.": "Тази парола не е вярна."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Този ключ за възстановяване не отваря диска."
   },
   "The PIN again": {
     "The PIN again": "PIN още веднъж"
@@ -68,8 +128,29 @@
   "The PIN service didn't answer. Your password still works.": {
     "The PIN service didn't answer. Your password still works.": "Услугата за PIN не отговори. Паролата ви все още работи."
   },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "Паролата за заключване на чипа не е на този компютър или чипът я отхвърли."
+  },
+  "The new password again": {
+    "The new password again": "Новата парола отново"
+  },
+  "The password service didn't answer. Nothing changed.": {
+    "The password service didn't answer. Nothing changed.": "Услугата за пароли не отговори. Нищо не е променено."
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Чипът за сигурност не отговаря: при стартиране използвайте ключа за възстановяване, после настройте чипа отново по-долу."
+  },
   "The two PINs don't match.": {
     "The two PINs don't match.": "Двата PIN не съвпадат."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "Двете пароли не съвпадат."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Този компютър има чип за сигурност, който дискът още не използва. С него грешните опити при стартиране се спират, а паролата може да е по-кратка."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "Този компютър няма чип TPM 2.0 или той е изключен в настройките на фърмуера."
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "Дискът на този компютър не е шифрован, затова PIN е изключен. Влезте с паролата си. (Шифроването се избира при инсталирането на Oni Blue.)"
@@ -80,7 +161,106 @@
   "Turn on PIN": {
     "Turn on PIN": "Включване на PIN"
   },
+  "Type a new password.": {
+    "Type a new password.": "Въведете нова парола."
+  },
+  "Use the security chip": {
+    "Use the security chip": "Използване на чипа за сигурност"
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "С този диск паролата трябва да е поне %1 знака."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Работя по въпроса. Може да отнеме минута…"
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Вашият нов ключ за възстановяване. Старият вече не работи. Запишете го или го снимайте и го пазете далеч от този компютър:"
+  },
+  "Your password now": {
+    "Your password now": "Сегашната ви парола"
+  },
   "Your password, to confirm it's you": {
     "Your password, to confirm it's you": "Паролата ви, за да потвърдите, че сте вие"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "Вашият ключ за възстановяване също отваря диска."
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Добавяне на отпечатък"
+  },
+  "Add a security key": {
+    "Add a security key": "Добавяне на ключ за сигурност"
+  },
+  "Add another finger": {
+    "Add another finger": "Добавяне на още един пръст"
+  },
+  "Add another key": {
+    "Add another key": "Добавяне на още един ключ"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "И десетте пръста са добавени."
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Не се получи. Докоснете отново с цялата връхна част на пръста."
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Отпечатъкът е добавен. Вече отключва екрана."
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Отпечатък и ключ за сигурност"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Отпечатък: добавени %1. Отключват екрана."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Отпечатък: още няма добавен."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Отпечатъците са премахнати."
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Разбрано. Вдигнете пръста и докоснете отново."
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "Не е намерен четец за отпечатъци. Някои четци изискват драйвер, който Oni Blue още няма."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Никой ключ не отговори. Включете го, натиснете „Добавяне на ключ за сигурност“, после го докоснете, когато мига."
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Премахване на отпечатъците"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Премахване на ключовете за сигурност"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "Ключът за сигурност е добавен. Вече отключва екрана."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Ключ за сигурност: добавени %1. Отключват екрана."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Ключ за сигурност: още няма добавен."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "Ключове за сигурност не се поддържат в тази система."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "Ключовете за сигурност са премахнати."
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Нещо се обърка. Нищо не е променено."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "Пръстът не беше добавен. Опитайте отново и вдигайте и докосвайте четеца всеки път, когато ви се поиска."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Остават на този компютър. За входния екран също ги включете в Настройки → Входен екран (Greeter). Дръжте „Използване на системно PAM удостоверяване“ в Настройки → Lock screen изключено: когато е включено, DMS пропуска отпечатъците и ключовете."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Докоснете четеца, вдигнете пръста и докоснете отново, докато приключи."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Докоснете ключа за сигурност, когато мига."
   }
 }

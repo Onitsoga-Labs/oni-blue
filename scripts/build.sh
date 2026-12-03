@@ -11,6 +11,16 @@ if command -v python3 >/dev/null; then "${check[@]}"
 elif podman image exists localhost/oni-blue-dx:dev; then podman run --rm -v "$PWD:/w:ro,z" -w /w localhost/oni-blue-dx:dev "${check[@]}"
 else podman run --rm -v "$PWD:/w:ro,z" -w /w registry.fedoraproject.org/fedora:45 sh -c "dnf -yq install python3 >/dev/null && ${check[*]}"; fi
 podman build -t localhost/oni-blue-dx:dev .
-# The PIN login must never lock anyone out (real PAM files, libpam, ~2 min)
-pin="$(scripts/test-pin/run.sh 2>&1 | tail -n 3 || true)"; echo "$pin"; grep -q "failed 0$" <<<"$pin"
+# The PIN login must never lock anyone out (real PAM files, libpam, ~2 min). Skipped when
+# nothing it tests changed since it last passed: its files, what run.sh mounts, and the
+# image's packages and PAM config.
+key="$( { cat scripts/test-pin/* system_files/usr/libexec/oni-blue/oni-pin system_files/usr/lib/pam.d/oni-greetd \
+    system_files/etc/pam.d/dankshell system_files/etc/pam.d/sudo; find system_files/usr/share/oni-blue/i18n -type f | sort | xargs cat
+  podman run --rm --pull=never localhost/oni-blue-dx:dev sh -c 'rpm -qa | sort; cat /etc/pam.d/* /usr/lib/pam.d/* 2>/dev/null'
+} | sha256sum | cut -d' ' -f1)"
+if [ "$(cat output/.test-pin-passed 2>/dev/null)" = "$key" ]; then echo "PIN test: nothing it tests changed since it passed, skipped"
+else
+  pin="$(scripts/test-pin/run.sh 2>&1 | tail -n 3 || true)"; echo "$pin"; grep -q "failed 0$" <<<"$pin"
+  mkdir -p output && echo "$key" > output/.test-pin-passed
+fi
 [ "${ONI_RECHUNK:-1}" = 0 ] || scripts/rechunk.sh

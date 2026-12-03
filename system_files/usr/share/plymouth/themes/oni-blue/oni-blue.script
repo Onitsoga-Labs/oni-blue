@@ -83,6 +83,7 @@ caret_sp = Sprite(caret_img); caret_sp.SetZ(12); caret_sp.SetOpacity(0);
 MAXDOTS = 24;
 for (i = 0; i < MAXDOTS; i++) { dot_sp[i] = Sprite(bullet_img); dot_sp[i].SetZ(11); dot_sp[i].SetOpacity(0); }
 global.typing = 0;       # 1 while the password box shows
+global.asked_chip = 0;   # 1 once the disk asked for the chip's PIN (our password)
 
 # --- Helpers ----------------------------------------------------------------
 fun clamp01(v) { if (v < 0) return 0; if (v > 1) return 1; return v; }
@@ -276,9 +277,17 @@ Plymouth.SetMessageFunction(message);
 fun display_password(prompt, bullets) {
     global.attention = 1;
     global.lit_all = 1;
-    # The disk asks in system words ("Please enter passphrase for disk root (luks-…)").
-    # Say it plainly instead: it's the password chosen when Oni Blue was installed.
-    if (prompt == "" || prompt.SubString(0, 12) == "Please enter") prompt = "Type your password to unlock this computer, then press Enter";
+    # The disk asks in system words. Say it plainly: it's the password chosen when Oni
+    # Blue was installed. With the TPM chip, systemd asks "Please enter TPM2 PIN" (our
+    # password) once; a wrong one falls through to "Please enter passphrase for disk …",
+    # which only the recovery key opens (there's no plain password slot).
+    if (prompt.SubString(0, 21) == "Please enter TPM2 PIN") {
+        global.asked_chip = 1;
+        prompt = "Type your password to unlock this computer, then press Enter";
+    } else if (prompt == "" || prompt.SubString(0, 12) == "Please enter") {
+        if (global.asked_chip) prompt = "That password didn't work. Type your recovery key, or restart to try again";
+        else prompt = "Type your password to unlock this computer, then press Enter";
+    }
     show_below(prompt_sp, text_image(prompt, 1), 0);
     fx = cx - field_img.GetWidth() / 2;
     fy = cy + size / 2 + 36 + 38;

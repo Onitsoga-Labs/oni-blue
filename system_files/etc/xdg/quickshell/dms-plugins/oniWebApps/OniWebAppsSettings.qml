@@ -103,7 +103,7 @@ PluginSettings {
         label: root.t("Second line")
         description: root.t("Shown under the name in list view and in search.")
         options: [
-            { label: root.t("Browser and profile (Helium · Work)"), value: "both" },
+            { label: root.t("Browser and profile (Chrome · Work)"), value: "both" },
             { label: root.t("Profile only (Work)"), value: "profile" },
             { label: root.t("Nothing"), value: "none" }
         ]

@@ -1,5 +1,5 @@
 /* Welcome to Oni Blue: the interactive guide.
-   Plain script, no network, no modules: it runs from file:// in Helium.
+   Plain script, no network, no modules: it runs from file:// in a browser.
    Shortcuts come from /etc/skel/.config/hypr/dms/binds.lua (the shipped defaults).
    Words come from docs/GUIDE.md. Progress is kept in localStorage only. */
 (function () {
@@ -422,7 +422,7 @@
   var APPS = {
     term: { name: N('Terminal'), color: '#8E9DBF', body: 'term', quit: true },
     files: { name: N('Files'), color: '#E4EEFF', body: 'grid' },
-    helium: { name: 'Helium', color: '#4F8DF5', body: 'lines' },
+    web: { name: 'Web', color: '#4F8DF5', body: 'lines' },
     editor: { name: N('Text Editor'), color: '#F3ECE0', body: 'lines' },
     calc: { name: N('Calculator'), color: '#2B5FD0', body: 'grid' },
     bazaar: { name: 'Bazaar', color: '#4F8DF5', body: 'grid' },
@@ -817,7 +817,7 @@
 
     // Launcher apps
     var la = $('.apps', launcher);
-    ['term', 'files', 'helium', 'editor', 'calc', 'bazaar'].forEach(function (k) {
+    ['term', 'files', 'web', 'editor', 'calc', 'bazaar'].forEach(function (k) {
       var b = el('button', '', '<i style="--app:' + APPS[k].color + '"></i>' + esc(T(APPS[k].name)));
       b.type = 'button';
       b.addEventListener('click', function () { open(k); desk.focus({ preventScroll: true }); });
@@ -877,7 +877,7 @@
       all().forEach(function (id) { wins[id].el.remove(); });
       wins = {}; tree = null; focus = null; maxed = null; full = null;
       closeLauncher();
-      open('helium');
+      open('web');
       say(T('One window fills the screen. Open a second one, then drag one by its title bar.'));
     }
 
@@ -974,12 +974,12 @@
         [N('Task View / virtual desktops'), N('{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}')],
         [N('Alt+Tab, Alt+F4, Ctrl+Alt+Del'), N('The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}')],
         [N('Microsoft Store'), N('**Bazaar**')],
-        [N('Edge / Chrome'), N('The browsers you picked in the installer. **Helium** is Oni Blue\'s pick: a private Chromium browser, and Chrome extensions work')],
+        [N('Edge / Chrome'), N('**GNOME Web** comes with Oni Blue. Want Firefox, Chrome or Brave? Get it in Bazaar')],
         [N('Choosing a browser profile'), N('{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings')],
         [N('Windows Update'), N('Automatic. It never restarts your computer for you')],
         [N('System Restore'), N('Choose the previous version in the boot menu')],
         [N('PowerToys Color Picker'), N('{Super+Shift+C}')],
-        [N('Keys, touchpad and scrolling like Windows'), N('The **Presets** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it')]
+        [N('Keys, touchpad and scrolling like Windows'), N('The **Your Style** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it')]
       ],
       after: [
         [N('.exe programs don\'t run directly'), N('Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.')],
@@ -990,7 +990,7 @@
       lede: N('On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.'),
       rows: [
         [N('Spotlight (⌘+Space)'), N('{Super+Space}, or tap {Super}')],
-        [N('⌘+Tab'), N('{Alt+Tab}. With Mac keys from the Presets app: ⌘Tab')],
+        [N('⌘+Tab'), N('{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab')],
         [N('⌘+Q'), N('{Super+Q} (terminals ask first)')],
         [N('Mission Control'), N('{Super+Tab}, or swipe up with three fingers')],
         [N('Spaces'), N('Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers')],
@@ -999,16 +999,16 @@
         [N('Activity Monitor'), N('**System monitor** (built into DMS), {Ctrl+Shift+Esc}')],
         [N('System Settings'), N('{Super+I}. Quick settings: {Super+A}')],
         [N('Control Center'), N('{Super+A}')],
-        [N('Screenshot (⌘+Shift+4)'), N('{Super+Shift+S}. With Mac keys from the Presets app: ⌘⇧3, ⌘⇧4 and ⌘⇧5')],
+        [N('Screenshot (⌘+Shift+4)'), N('{Super+Shift+S}. With Mac keys from the Your Style app: ⌘⇧3, ⌘⇧4 and ⌘⇧5')],
         [N('Emoji & Symbols (Ctrl+⌘+Space)'), N('{Super+.}')],
         [N('App Store'), N('**Bazaar**')],
         [N('Dock'), N('The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}')],
         [N('The menu bar\'s app menus'), N('Each app keeps its menus in its own window')],
         [N('Time Machine'), N('Rollback covers the system only. Use a backup app for your files')],
-        [N('Keys, touchpad and scrolling like a Mac'), N('The **Presets** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar')]
+        [N('Keys, touchpad and scrolling like a Mac'), N('The **Your Style** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar')]
       ],
       after: [
-        [N('Copy and paste use Ctrl, not ⌘'), N('{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Presets app.')]
+        [N('Copy and paste use Ctrl, not ⌘'), N('{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Your Style app.')]
       ]
     }
   };
@@ -1017,7 +1017,7 @@
     [N('Updates are whole images'), N('They\'re built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you\'re running.')],
     [N('It reports itself as Oni Blue, built on Fedora'), N('`/etc/os-release` says `ID=oni-blue` and `ID_LIKE="fedora"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say "unsupported", so use its Fedora instructions or a toolbox.')],
     [N('Hyprland uses its Lua config'), N('`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.')],
-    [N('Used to GNOME?'), N('The **Presets** app has GNOME keys: tap Super for the overview, Super+A for apps, Super+V for notifications. Change any of them in DMS Settings → Keybinds.')],
+    [N('Used to GNOME?'), N('The **Your Style** app has GNOME keys: Super+A for apps, Super+V for notifications, Super+Page Up and Page Down for desktops. Change any of them in DMS Settings → Keybinds.')],
     [N('The session runs under uwsm'), N('Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.')],
     [N('The shell is fish'), N('With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.')],
     [N('The terminal is Ghostty'), N('{Super+T} opens it.')]
@@ -1137,7 +1137,7 @@
   // 2026-12-01): every hint is the plain Auto rule.
   function initTitlebars() {
     var W = [
-      { id: 'helium', name: 'Helium', own: true, def: false, body: 'lines',
+      { id: 'web', name: 'Web', own: true, def: false, body: 'lines',
         hint: N('Auto: a title bar only if the app doesn\'t draw its own.') },
       { id: 'ghostty', name: 'Ghostty', own: false, def: true, body: 'term',
         hint: N('Auto: a title bar only if the app doesn\'t draw its own.') },
@@ -1163,7 +1163,7 @@
     }
     function say(t) { live.innerHTML = t; }
 
-    // The windows on the desktop: Helium on the left, Ghostty and Wallpapers on the right
+    // The windows on the desktop: Web on the left, Ghostty and Wallpapers on the right
     W.forEach(function (w) {
       var d = el('div', 'tbw tbw-' + w.id);
       d.dataset.id = w.id;
@@ -1428,7 +1428,7 @@
     function say(h) { live.innerHTML = h; }
     function fresh() {
       ws = {}; for (var i = 1; i <= 10; i++) ws[i] = [];
-      ws[1] = [{ id: nid++, app: 'helium' }, { id: nid++, app: 'term' }];
+      ws[1] = [{ id: nid++, app: 'web' }, { id: nid++, app: 'term' }];
       ws[2] = [{ id: nid++, app: 'files' }, { id: nid++, app: 'editor' }];
       ws[3] = [{ id: nid++, app: 'video' }];
       cur = 1;
@@ -1683,7 +1683,7 @@
   var HAVE = [
     { g: N('Oni Blue\'s own'), apps: [
       { n: N('Welcome to Oni Blue'), t: N('This guide. Open it again from the launcher any time.') },
-      { n: N('Presets'), t: N('Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.') },
+      { n: N('Your Style'), t: N('Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.') },
       { n: N('Title bars'), t: N('Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.') },
       { n: N('Wallpapers'), t: N('Add your own wallpapers and sort them into Dark, Light or Both.') },
       { n: N('Browser Profiles'), t: N('Every link asks which browser and profile it opens in. {Super+B} opens it any time.') },
@@ -1704,8 +1704,7 @@
       { n: 'Celluloid', fh: 1, t: N('Plays videos and music. It opens nearly any format.') },
       { n: 'File Roller', fh: 1, t: N('Opens and makes archives: zip, 7z, tar, and opens rar too.') },
       { n: 'Akizip', fh: 1, t: N('A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.') },
-      { n: N('ArtCraft launcher'), src: N('If you added it'), t: N('Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.') },
-      { n: 'KeePassXC', t: N('A password manager. Your passwords stay in one locked file on this computer.') },
+      { n: N('ArtCraft launcher'), src: N('In Bazaar'), t: N('Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.') },
       { n: 'Ghostty', t: N('The terminal, for typed commands.') }
     ] },
     { g: N('Disks and storage'), apps: [
@@ -1982,7 +1981,7 @@
         [N('Three fingers up or down'), N('Open or close the overview of desktops and windows')],
         [N('Pinch in or spread out'), N('With your thumb and three fingers: all apps, or an empty desktop')],
         [N('Two-finger click'), N('Right-click')],
-        [N('Change the gestures'), N('One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Presets** app')]
+        [N('Change the gestures'), N('One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Your Style** app')]
       ].map(function (m) { return '<div class="note"><span class="ni"><svg class="ph" aria-hidden="true"><use href="#ph-mouse-simple"/></svg></span><div><b>' + esc(T(m[0])) + '</b><p>' + fmt(T(m[1])) + '</p></div></div>'; }).join('');
     }
     // Full list
@@ -2076,7 +2075,7 @@
     var TD = [
       ['launcher', N('Tap {Super} and open an app from the launcher')],
       ['cheats', N('Press {Super+/} and skim the shortcuts')],
-      ['presets', N('Open **Presets** from the launcher and pick the style you know: Windows, Mac or GNOME')],
+      ['presets', N('Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME')],
       ['term', N('Open a terminal with {Super+T}, then a second one to see the split')],
       ['flip', N('Flip that split with {Super+J}')],
       ['wall', N('Pick a wallpaper with {Super+W}')],
@@ -2308,8 +2307,8 @@
     var pback = null, msgs = $('#bpmsgs'), picker = $('#picker'), cards = $('#pcards'), plink = $('#plink'), live = $('#bplive'), desk = $('#bpdesk');
     // Example profiles: yours show your own names, colors and photos.
     var PROF = [
-      { n: N('Work'), b: 'Helium', c: '#4F8DF5' },
-      { n: N('Personal'), b: 'Helium', c: '#F3ECE0' },
+      { n: N('Work'), b: 'Chrome', c: '#4F8DF5' },
+      { n: N('Personal'), b: 'Chrome', c: '#F3ECE0' },
       { n: N('School'), b: 'Firefox', c: '#8E9DBF' }
     ];
     var MSG = [
@@ -2591,10 +2590,10 @@
       N('Your files sit apart: updates and going back never touch them.')] },
     { id: 'apps', name: N('Apps'), check: N('getting apps'), tk: [
       N('Bazaar is the app store. Apps from it update on their own.'),
-      N('Lots is already here: Files, a PDF viewer, a password manager and more.'),
+      N('Lots is already here: Files, a PDF viewer, a terminal and more.'),
       N('Every link asks which browser and profile it opens in.')] },
     { id: 'daily', name: N('Everyday'), check: N('everyday things'), tk: [
-      N('Everything you used before has a place here, mostly a key away. The Presets app makes keys work like the computer you know.'),
+      N('Everything you used before has a place here, mostly a key away. The Your Style app makes keys work like the computer you know.'),
       N('{Super+/} lists every shortcut any time.'),
       N('Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.')] },
     { id: 'ready', name: N('Ready') }
@@ -2684,7 +2683,7 @@
     // Apps that come with it
     'text editor': 'note-pencil', 'calculator': 'calculator', 'image viewer': 'image', 'camera': 'camera',
     'celluloid': 'film-slate', 'file roller': 'archive', 'akizip': 'file-zip', 'pdf viewer': 'file-pdf',
-    'artcraft launcher': 'palette', 'keepassxc': 'password', 'ghostty': 'terminal-window', 'bazaar': 'storefront',
+    'artcraft launcher': 'palette', 'ghostty': 'terminal-window', 'bazaar': 'storefront',
     'gear lever': 'package', 'warehouse': 'warehouse', 'flatseal': 'shield-check', 'disks': 'hard-drives',
     'disk usage analyzer': 'chart-pie-slice', 'system monitor': 'activity', 'resources': 'activity',
     // Chapters (the map, the pieces)
@@ -2740,7 +2739,7 @@
       notifications: 'alerts messages notification center',
       'charge limit': 'battery health laptop power',
       terminal: 'command line shell console cmd powershell',
-      'browser picker': 'browser profile chrome firefox helium links incognito private',
+      'browser picker': 'browser profile chrome firefox web epiphany links incognito private',
       desktops: 'workspaces virtual desktops spaces',
       'title bars': 'window buttons close minimize maximize',
       'health check': 'help problem broken fix troubleshoot slow',
@@ -3466,7 +3465,7 @@
       hypr: [N('Hyprland, at the bottom'), N('It draws the windows themselves and moves them around. You met it a moment ago.')],
       qs: [N('Quickshell, in the middle'), N('A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.')],
       dms: [N('DMS, on top'), N('The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.')],
-      plug: [N('Plugins'), N('Small add-ons for DMS. Oni Blue brings several, like its launcher, Presets, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.')]
+      plug: [N('Plugins'), N('Small add-ons for DMS. Oni Blue brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.')]
     };
     var qi = $('#qinfo'), qcur = null, qkept = 'qs';
     function q(k) {
@@ -3544,9 +3543,9 @@
       ['Media', N('Media'), 'music-notes'], ['Utilities', N('Utilities'), 'wrench'], ['Settings', N('Settings'), 'gear-six'], ['System', N('System'), 'desktop-tower']];
     var FIT = 5;   // the chips that fit in the row; the rest wait under More
     var IT = [
-      { n: 'Helium', c: 'Internet', i: 'globe-simple', s: N('Web browser') },
-      { n: 'Gmail · ' + 'Work', tn: N('Work'), c: 'webapps', i: 'globe', s: N('Web app · Helium, Work') },
-      { n: 'Calendar · ' + 'Personal', tn: N('Personal'), c: 'webapps', i: 'globe', s: N('Web app · Helium, Personal') },
+      { n: 'Web', c: 'Internet', i: 'globe-simple', s: N('Web browser') },
+      { n: 'Gmail · ' + 'Work', tn: N('Work'), c: 'webapps', i: 'globe', s: N('Web app · Chrome, Work') },
+      { n: 'Calendar · ' + 'Personal', tn: N('Personal'), c: 'webapps', i: 'globe', s: N('Web app · Chrome, Personal') },
       { n: 'Celluloid', c: 'Media', i: 'film-slate', s: N('Plays videos and music') },
       { n: N('Camera'), c: 'Media', i: 'camera', s: N('Takes photos and videos') },
       { n: N('Calculator'), c: 'Utilities', i: 'calculator', s: N('Sums and unit conversion') },
@@ -3696,8 +3695,8 @@
   function presetNote() {
     var k = (window.oniDefaults || {}).presetKeys, c = $('#s-mouse .callout p');
     if (!c || !/^(windows|mac|gnome)$/.test(k || '')) return;
-    var p = el('p', 'hint', fmt(T(k === 'mac' ? 'You picked Mac keys in Presets, so some shortcuts differ from this list. {Super+/} shows yours.' :
-      k === 'gnome' ? 'You picked GNOME keys in Presets, so some shortcuts differ from this list. {Super+/} shows yours.' : 'You picked Windows keys in Presets, which add a few shortcuts to this list. {Super+/} shows yours.')));
+    var p = el('p', 'hint', fmt(T(k === 'mac' ? 'You picked Mac keys in Your Style, so some shortcuts differ from this list. {Super+/} shows yours.' :
+      k === 'gnome' ? 'You picked GNOME keys in Your Style, so some shortcuts differ from this list. {Super+/} shows yours.' : 'You picked Windows keys in Your Style, which add a few shortcuts to this list. {Super+/} shows yours.')));
     c.parentNode.appendChild(p);
   }
 

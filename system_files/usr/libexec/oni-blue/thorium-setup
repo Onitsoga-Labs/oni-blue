@@ -1,26 +1,22 @@
 #!/bin/bash
-# Installs or updates Thorium, as an AppImage in ~/Applications, from the GitHub
-# releases named in /usr/share/oni-blue/browsers.json (gz83/thorium: the Thorium
-# project's current Linux builds, see docs/MAINTAINING.md → Browsers).
+# shortcut: kept only for installs made before 2026-12-02, delete when none are left
+# Updates a Thorium that Oni Blue installed before 2026-12-02 (an AppImage in
+# ~/Applications, from the gz83/thorium GitHub releases: the Thorium project's current
+# Linux builds). Oni Blue no longer installs Thorium; this keeps those copies safe.
 #
-#   thorium-setup            install, or update if a newer version is out
-#   thorium-setup --update   only update an installed Thorium (oni-thorium-update.timer)
+#   thorium-setup --update   update an installed Thorium (oni-thorium-update.timer)
 #
 # Picks the build for this processor (AVX2, AVX, SSE4 or SSE3), checks the download
 # against the SHA-256 GitHub lists for it, and swaps it in whole. A running Thorium
 # keeps working and uses the new version after a restart.
-#
-# The menu entry starts Thorium through /usr/libexec/oni-blue/thorium, which gives it
-# a lasting path for its web apps (see that file).
 set -u
 APP="$HOME/Applications/Thorium.AppImage"
 LAUNCHER=/usr/libexec/oni-blue/thorium
 APPS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
-ICONS="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
-REPO="$(jq -r '.[] | select(.id == "thorium") | .app' /usr/share/oni-blue/browsers.json 2>/dev/null)"
-[[ "$REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || REPO=gz83/thorium
-mkdir -p "$STATE" "$APPS" "$HOME/Applications"
+REPO=gz83/thorium
+[ -x "$APP" ] || exit 0                   # nothing to update: Thorium isn't installed
+mkdir -p "$STATE"
 
 # Before 2026-11-30 our menu entry started the AppImage straight, so Thorium wrote a
 # temporary /tmp/.mount_…/usr/bin/thorium into each web app it made, and those stopped
@@ -42,13 +38,8 @@ fix_entries() {
     return 0
 }
 
-if [ "${1:-}" = --update ]; then
-    [ -x "$APP" ] || exit 0
-    fix_entries
-    nm-online -q -t 30 || exit 0          # no internet now: the next check tries again
-else
-    /usr/libexec/oni-blue/wait-online Thorium
-fi
+fix_entries
+nm-online -q -t 30 || exit 0              # no internet now: the next check tries again
 
 flags="$(grep -m1 '^flags' /proc/cpuinfo)"
 case " $flags " in
@@ -59,7 +50,7 @@ case " $flags " in
 esac
 
 rel="$(curl -fsSL --retry 3 "https://api.github.com/repos/$REPO/releases/latest")" \
-    || { echo "Couldn't reach GitHub. Try again later: ujust install-thorium" >&2; exit 1; }
+    || { echo "Couldn't reach GitHub. The next daily check tries again." >&2; exit 1; }
 tag="$(jq -r '.tag_name // ""' <<<"$rel")"
 asset="$(jq -c --arg l "_$level.AppImage" '[.assets[] | select(.name | endswith($l))][0] // empty' <<<"$rel")"
 [ -n "$tag" ] && [ -n "$asset" ] || { echo "No Thorium $level AppImage in $REPO's latest release ($tag)" >&2; exit 1; }
@@ -68,9 +59,8 @@ sum="$(jq -r '.digest // "" | sub("^sha256:"; "")' <<<"$asset")"
 case "$url" in "https://github.com/$REPO/releases/download/"*) ;; *) echo "Unexpected download address: $url" >&2; exit 1 ;; esac
 [[ "$sum" =~ ^[0-9a-f]{64}$ ]] || { echo "GitHub lists no SHA-256 for $url" >&2; exit 1; }
 
-if [ -x "$APP" ] && [ "$(cat "$STATE/thorium-version" 2>/dev/null)" = "$tag" ]; then
-    fix_entries
-    [ "${1:-}" = --update ] || echo "Thorium $tag is up to date."
+if [ "$(cat "$STATE/thorium-version" 2>/dev/null)" = "$tag" ]; then
+    echo "Thorium $tag is up to date."
     exit 0
 fi
 
@@ -79,7 +69,7 @@ part="$APP.part"
 rm -f "$part"
 for i in 1 2 3; do
     curl -fL --retry 3 -o "$part" "$url" && break
-    [ "$i" = 3 ] && { rm -f "$part"; echo "Couldn't download Thorium. Try again later: ujust install-thorium" >&2; exit 1; }
+    [ "$i" = 3 ] && { rm -f "$part"; echo "Couldn't download Thorium. The next daily check tries again." >&2; exit 1; }
     sleep 30
 done
 echo "$sum  $part" | sha256sum -c --quiet - || { rm -f "$part"; echo "The download didn't match GitHub's checksum; nothing was changed." >&2; exit 1; }
@@ -87,47 +77,4 @@ chmod 0755 "$part"
 mv -f "$part" "$APP"
 echo "$tag" > "$STATE/thorium-version"
 
-# Menu entry and icon from inside the AppImage (the browser picker knows it as
-# thorium-browser.desktop)
-# Written once: a release never rewrites it, so your own changes to the entry stay
-if [ ! -e "$APPS/thorium-browser.desktop" ]; then
-    tmp="$(mktemp -d)"
-    ( cd "$tmp" && "$APP" --appimage-extract '*.desktop' >/dev/null 2>&1; "$APP" --appimage-extract '*.png' >/dev/null 2>&1 )
-    icon="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.png' | head -1)"
-    if [ -n "$icon" ]; then
-        mkdir -p "$ICONS/256x256/apps"
-        cp -f "$icon" "$ICONS/256x256/apps/thorium-browser.png"
-    fi
-    src="$(find "$tmp/squashfs-root" -maxdepth 1 -name '*.desktop' | head -1)"
-    if [ -n "$src" ]; then
-        sed -E "s|^Exec=[^ ]+|Exec=$LAUNCHER|; s|^TryExec=.*|TryExec=$APP|; s|^Icon=.*|Icon=thorium-browser|" "$src" > "$APPS/thorium-browser.desktop"
-    else
-        cat > "$APPS/thorium-browser.desktop" <<DESKTOP
-[Desktop Entry]
-Type=Application
-Name=Thorium
-GenericName=Web Browser
-Exec=$LAUNCHER %U
-TryExec=$APP
-Icon=thorium-browser
-Categories=Network;WebBrowser;
-MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
-StartupWMClass=Thorium-browser
-DESKTOP
-    fi
-    rm -rf "$tmp"
-fi
-update-desktop-database "$APPS" 2>/dev/null || true
-fix_entries
-
-# Starting look for a new profile only: Thorium draws its own title bar, with its own
-# close, maximize and minimize buttons ("Use system title bar and borders" off), so
-# Oni Blue's title bar doesn't add a second one. Never touches a profile that already
-# exists, so the user's own choice stays.
-#   browser.custom_chrome_frame: true = Thorium's own frame, false = the system's
-PROFILE="${XDG_CONFIG_HOME:-$HOME/.config}/thorium/Default"
-if [ ! -e "$PROFILE/Preferences" ]; then
-    mkdir -p "$PROFILE"
-    printf '%s\n' '{"browser":{"custom_chrome_frame":true}}' > "$PROFILE/Preferences"
-fi
-echo "Thorium $tag is installed."
+echo "Thorium is updated to $tag."

@@ -5,10 +5,10 @@ import qs.Common
 import qs.Services
 import qs.Modules.Plugins
 
-// Oni Blue web apps: a DMS daemon plugin. Every web app ("Install as app" in Helium or
+// Oni Blue web apps: a DMS daemon plugin. Every web app ("Install as app" in Chrome or
 // another Chromium browser) is a menu entry per profile, with the same name and icon.
 // This labels each one in DMS's own launcher with the browser and profile it opens:
-// a second line "Helium · Work", and "Gmail · Work" in the name when the same app is in
+// a second line "Chrome · Work", and "Gmail · Work" in the name when the same app is in
 // more than one profile (grid tiles show the name only). Or it hides them.
 //
 // It changes nothing in DMS's code and writes no file of its own into DMS. It only calls

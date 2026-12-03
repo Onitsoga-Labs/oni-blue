@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Oni Blue: the Firewall app (/usr/share/oni-blue/firewall-app) runs the firewall helper through
+     pkexec. An administrator's password, asked by DMS's own prompt, kept for a few
+     minutes so one visit asks once. docs/MAINTAINING.md -> Firewall app. -->
+<policyconfig>
+  <vendor>Oni Blue</vendor>
+  <vendor_url>https://github.com/Onitsoga-Labs/oni-blue</vendor_url>
+  <action id="com.onitsoga.oniblue.firewall">
+    <description>Change the firewall</description>
+    <description xml:lang="ar">تغيير الجدار الناري</description>
+    <description xml:lang="bg">Промяна на защитната стена</description>
+    <description xml:lang="de">Firewall ändern</description>
+    <description xml:lang="eo">Ŝanĝi la fajroŝirmilon</description>
+    <description xml:lang="es">Cambiar el cortafuegos</description>
+    <description xml:lang="fa">تغییر دیوار آتش</description>
+    <description xml:lang="fr">Modifier le pare-feu</description>
+    <description xml:lang="he">שינוי חומת האש</description>
+    <description xml:lang="hu">A tűzfal módosítása</description>
+    <description xml:lang="it">Modificare il firewall</description>
+    <description xml:lang="ja">ファイアウォールの変更</description>
+    <description xml:lang="ko">방화벽 변경</description>
+    <description xml:lang="nl">Firewall wijzigen</description>
+    <description xml:lang="pl">Zmiana zapory</description>
+    <description xml:lang="pt">Alterar o firewall</description>
+    <description xml:lang="ru">Изменение брандмауэра</description>
+    <description xml:lang="sv">Ändra brandväggen</description>
+    <description xml:lang="tr">Güvenlik duvarını değiştir</description>
+    <description xml:lang="uk">Зміна брандмауера</description>
+    <description xml:lang="vi">Thay đổi tường lửa</description>
+    <description xml:lang="zh_CN">更改防火墙</description>
+    <description xml:lang="zh_TW">變更防火牆</description>
+    <message>Your password is needed to change the firewall.</message>
+    <message xml:lang="ar">يلزم إدخال كلمة المرور لتغيير الجدار الناري.</message>
+    <message xml:lang="bg">Нужна е паролата ви, за да промените защитната стена.</message>
+    <message xml:lang="de">Ihr Passwort wird benötigt, um die Firewall zu ändern.</message>
+    <message xml:lang="eo">Via pasvorto necesas por ŝanĝi la fajroŝirmilon.</message>
+    <message xml:lang="es">Se necesita tu contraseña para cambiar el cortafuegos.</message>
+    <message xml:lang="fa">برای تغییر دیوار آتش، گذرواژه شما لازم است.</message>
+    <message xml:lang="fr">Votre mot de passe est nécessaire pour modifier le pare-feu.</message>
+    <message xml:lang="he">נדרשת הסיסמה שלכם כדי לשנות את חומת האש.</message>
+    <message xml:lang="hu">A tűzfal módosításához meg kell adnod a jelszavad.</message>
+    <message xml:lang="it">Serve la tua password per modificare il firewall.</message>
+    <message xml:lang="ja">ファイアウォールを変更するにはパスワードが必要です。</message>
+    <message xml:lang="ko">방화벽을 변경하려면 비밀번호가 필요합니다.</message>
+    <message xml:lang="nl">Je wachtwoord is nodig om de firewall te wijzigen.</message>
+    <message xml:lang="pl">Aby zmienić zaporę, potrzebne jest twoje hasło.</message>
+    <message xml:lang="pt">Sua senha é necessária para alterar o firewall.</message>
+    <message xml:lang="ru">Чтобы изменить брандмауэр, нужен ваш пароль.</message>
+    <message xml:lang="sv">Ditt lösenord behövs för att ändra brandväggen.</message>
+    <message xml:lang="tr">Güvenlik duvarını değiştirmek için parolanız gerekiyor.</message>
+    <message xml:lang="uk">Щоб змінити брандмауер, потрібен ваш пароль.</message>
+    <message xml:lang="vi">Cần mật khẩu của bạn để thay đổi tường lửa.</message>
+    <message xml:lang="zh_CN">需要你的密码才能更改防火墙。</message>
+    <message xml:lang="zh_TW">需要您的密碼才能變更防火牆。</message>
+    <icon_name>security-high</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-blue/firewall</annotate>
+  </action>
+</policyconfig>

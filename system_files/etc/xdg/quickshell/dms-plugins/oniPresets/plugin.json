@@ -1,14 +1,14 @@
 {
   "id": "oniPresets",
-  "name": "Presets",
+  "name": "Your Style",
   "description": "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME, each on its own, or go back to Oni Blue's defaults.",
   "version": "1.0.0",
   "author": "Onitsoga",
   "type": "dash",
   "capabilities": ["dash-tab"],
   "component": "./PresetsTab.qml",
-  "icon": "tune",
+  "icon": "palette",
   "dash": {
-    "title": "Presets"
+    "title": "Your Style"
   }
 }

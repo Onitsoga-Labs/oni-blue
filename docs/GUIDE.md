@@ -109,7 +109,7 @@ Blue comes with its own, all in **DMS Settings → Plugins**. **Wisp**: press a 
 opens an app and a glowing pill says what's opening, then fades when the window appears,
 so a slow app never feels like a missed key. Others set title bars and touchpad gestures,
 make web apps, switch window transparency or light and dark from the bar, pick a color
-from the screen, find emoji, and show a battery backup (UPS). The launcher and Presets
+from the screen, find emoji, and show a battery backup (UPS). The launcher and Your Style
 are plugins too.
 
 ### The launcher
@@ -126,9 +126,9 @@ apps, files and settings.
   chips show, and their order. Web search stays off until you turn it on there.
 - It's see-through like your windows and speaks your desktop's language.
 
-### Presets: your old habits in one click
+### Your Style: your old habits in one click
 
-Open **Presets** from the launcher. Pick **Windows**, **Mac** or **GNOME** for the keyboard
+Open **Your Style** from the launcher. Pick **Windows**, **Mac** or **GNOME** for the keyboard
 shortcuts, the touchpad gestures and the scroll direction, or keep Oni Blue's own. Nothing
 changes until you press **Save**, then it works at once. Shortcuts you set yourself are
 kept. The installer's **Your style** screen asks the same question.
@@ -157,7 +157,7 @@ You have up to 10 desktops. `Super+1` to `Super+0` jump between them.
 `Super+Shift+1` to `0` move the current window there. `Super+Tab` shows everything at once.
 On a touchpad, like on a Mac: three fingers sideways switch desktops, three fingers up show
 everything. Pinch in with your thumb and three fingers to see all apps; spread them out
-for an empty desktop. Change them in **Presets** or DMS Settings → Plugins → Gestures.
+for an empty desktop. Change them in **Your Style** or DMS Settings → Plugins → Gestures.
 
 ### The system can't break itself
 
@@ -172,6 +172,22 @@ Oni Blue is *image-based* (also called *atomic* or *immutable*):
 
 **Rolling back covers the system, not your files.** Keep backups of your own files, as on any computer.
 
+### The firewall
+
+The firewall is on from the start, set like Fedora's: apps and games you run can be
+reached from your home network (ports 1025 to 65535), and system services can't (ports
+below that, SSH among them). Your own connections out are never blocked.
+
+Open **Firewall** in the launcher to see it. Flip an app's switch (SSH, LocalSend, KDE
+Connect, Syncthing, Minecraft, Steam, a web server) to let other computers reach it or
+not, or type any port. Each change asks for your password and stays after updates.
+**Reset** puts a port back. In a terminal: `ujust firewall`.
+
+Making something people should reach, like a game server or a website? Keep
+**Firewall** open next to it. **Listening now** shows your program as soon as it starts,
+and whether other devices can reach it, with **Open** right there. The addresses at the
+top are what to type on the other device.
+
 ### Installing apps
 
 | You want… | Use |
@@ -184,8 +200,8 @@ Apps update while you use them. They never need a full restart, only a restart o
 
 ### Already on your computer
 
-Oni Blue's own apps: **Welcome to Oni Blue** (this guide), **Presets**, **Title bars**,
-**Wallpapers** (Dark, Light or Both), **Browser Profiles** and **PDF Viewer**.
+Oni Blue's own apps: **Welcome to Oni Blue** (this guide), **Your Style**, **Title bars**,
+**Wallpapers** (Dark, Light or Both), **Firewall**, **Browser Profiles** and **PDF Viewer**.
 
 Apps marked *Flathub* come with the installer and update by themselves once you're online.
 If one didn't come along, a notice says when it's waiting for the internet, downloading,
@@ -206,9 +222,8 @@ and ready. If you remove one, it stays removed.
 | **File Roller** | Opens and makes archives: zip, 7z, tar, and opens rar too | Flathub |
 | **Akizip** | A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz | Flathub |
 | **PDF Viewer** | Reads PDFs: search, zoom, print and fill in forms. Oni Blue's own | Built in |
-| **ArtCraft launcher** | Office, photo, video, design and 3D apps to pick from (WordCraft, PhotoCraft, FilmCraft, CADCraft and more). Only if you added it in the installer, or with `ujust artcraft on` | ArtCraft (getartcraft.com) |
+| **ArtCraft launcher** | Office, photo, video, design and 3D apps to pick from (WordCraft, PhotoCraft, FilmCraft, CADCraft and more). In Bazaar, from ArtCraft's own source, or `ujust artcraft on` | ArtCraft (getartcraft.com) |
 | **Tailscale** | Your own private network between your devices. Only if you added it: `ujust install-tailscale` (no restart; brings the Trayscale app; `--remove` takes it away) | Tailscale's own repository |
-| **KeePassXC** | A password manager. Your passwords stay in one locked file on this computer | Built in |
 | **Ghostty** | The terminal, for typed commands | Built in |
 | **Disk Usage Analyzer** | A picture of what fills your disk | Flathub |
 | **QDirStat** | The same in detail: find the biggest files and folders | Built in |
@@ -225,8 +240,8 @@ Run `sudo systemctl restart oni-flatpak-install.service` to try the download aga
 Work, personal, school: most of us have several browser profiles, and links land in
 whichever was open last. Oni Blue asks first.
 
-- **Every browser, every profile.** Helium, Chrome, Brave, Chromium, Edge, Vivaldi,
-  Firefox, LibreWolf and Zen, native or Flatpak, found on their own. Each profile gets a
+- **Every browser, every profile.** GNOME Web (it comes with Oni Blue), plus
+  any browser you add from Bazaar (Firefox, Chrome, Brave...), native or Flatpak, found on their own. Each profile gets a
   card with its own name, color and photo, and its web apps.
 - **Asks first, every time.** Press `R` and that site always opens in that profile. `C`
   copies the link. `Shift` with a number opens a private window. `Super+B` opens the
@@ -259,12 +274,13 @@ whichever was open last. Oni Blue asks first.
 | `Alt+Tab`, `Alt+F4`, `Ctrl+Alt+Del` | The same |
 | Microsoft Store | **Bazaar** |
 | Search | Tap `Super` and type. `=` does sums |
-| Edge / Chrome | The browsers you picked in the installer. Oni Blue's pick is **Helium**, a private Chromium browser. Chrome extensions work |
+| Edge / Chrome | **GNOME Web** comes with Oni Blue. Want another browser (Firefox, Chrome, Brave...)? Get it in **Bazaar** |
 | Choosing a browser profile | `Super+B`. Every link you click asks which browser and profile to use. The gear (or `S`) opens its settings |
 | Windows Update | Automatic. It never restarts your computer for you |
 | System Restore | Choose the previous version in the boot menu |
 | PowerToys Color Picker | `Super+Shift+C` |
-| Your Windows shortcuts and gestures | **Presets** → Windows |
+| Windows Defender Firewall | **Firewall** in the launcher |
+| Your Windows shortcuts and gestures | **Your Style** → Windows |
 
 **`.exe` programs don't run directly.** Most popular apps have a Linux version in Bazaar.
 Many others work as web apps. Steam runs most Windows games on its own.
@@ -296,7 +312,7 @@ opening apps, moving windows and switching desktops.
 | Dock | At the bottom, like the Mac dock, with the Oni Blue logo at the left end for the launcher. Switch windows with `Alt+Tab` or `Super+Tab` |
 | The menu bar's app menus | Each app keeps its menus in its own window |
 | Time Machine | Rollback covers the system only. Use a backup app for your files |
-| Mac shortcuts (`⌘+Tab`, `⌘+Shift+4`, `⌘` in apps) | **Presets** → Mac |
+| Mac shortcuts (`⌘+Tab`, `⌘+Shift+4`, `⌘` in apps) | **Your Style** → Mac |
 
 ---
 

@@ -8,11 +8,32 @@
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "A PIN-kódhoz titkosított lemez kell, ez pedig nincs titkosítva."
   },
-  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
-    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "Itt mindenki a saját PIN-kódját állítja be. A rendszergazda egy másik fiók PIN-kódját terminálban kapcsolhatja ki: ujust pin off NAME. Terminálban: ujust pin."
+  "Change password": {
+    "Change password": "Jelszó megváltoztatása"
   },
-  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
-    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "Ujjlenyomat: adj hozzá egyet terminálban az fprintd-enroll paranccsal, majd kapcsold be a Beállítások → Biztonság → Zárolási képernyő alatt. A képernyőt oldja fel; újraindítás után a jelszavaddal jelentkezz be."
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "A jelszót nem sikerült megváltoztatni. Semmi sem változott."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Kész: a chip elfelejtette a hibás próbákat."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Kész: a fiókod jelszava megváltozott. A lemez megtartja a saját jelszavát, ami más volt."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Kész: a jelszavad megváltozott, a lemezé is."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Kész: a jelszavad megváltozott."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Kész: a jelszavad a következő indítástól a chipen át megy."
+  },
+  "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": {
+    "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": "Itt mindenki a saját jelszavát és PIN-kódját állítja be. A rendszergazda egy másik fiók PIN-kódját terminálban kapcsolhatja ki: ujust pin off NAME. Terminálban: ujust password és ujust pin."
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Hibás próbák elfelejtése"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Meddig működik a PIN-kód a jelszavad után"
@@ -22,6 +43,27 @@
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Új PIN-kód, 4–12 számjegy (üres: marad a régi)"
+  },
+  "New password": {
+    "New password": "Új jelszó"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Új jelszó, legalább %1 karakter"
+  },
+  "New recovery key": {
+    "New recovery key": "Új helyreállítási kulcs"
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Egy jelszóval jelentkezel be, és induláskor ugyanez nyitja ki a lemezt is a számítógép biztonsági chipjén át, ami megakadályozza a találgatást."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Egy jelszóval jelentkezel be, és induláskor ugyanez nyitja ki a lemezt is."
+  },
+  "One password logs you in. The disk isn't encrypted.": {
+    "One password logs you in. The disk isn't encrypted.": "Egy jelszóval jelentkezel be. A lemez nincs titkosítva."
+  },
+  "PIN": {
+    "PIN": "PIN-kód"
   },
   "PIN changed. It works now.": {
     "PIN changed. It works now.": "A PIN-kód megváltozott. Már működik."
@@ -47,8 +89,14 @@
   "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
     "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN-kód: be. Írd be egyszer a jelszavadat (bejelentkezéskor vagy feloldáskor), és a PIN-kód működni fog."
   },
+  "Password": {
+    "Password": "Jelszó"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Válaszd ki, meddig működjön a PIN-kód."
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Helyreállítási kulcs, csak ha a jelszavad nem nyitja ki a lemezt"
   },
   "Save": {
     "Save": "Mentés"
@@ -56,8 +104,20 @@
   "Saved.": {
     "Saved.": "Mentve."
   },
+  "Set up the chip again": {
+    "Set up the chip again": "A chip újrabeállítása"
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "Ehhez rendszergazdai fiók kell."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Ez a jelszó nem nyitja ki a lemezt."
+  },
   "That password isn't right.": {
     "That password isn't right.": "Ez a jelszó nem helyes."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Ez a helyreállítási kulcs nem nyitja ki a lemezt."
   },
   "The PIN again": {
     "The PIN again": "A PIN-kód még egyszer"
@@ -68,8 +128,29 @@
   "The PIN service didn't answer. Your password still works.": {
     "The PIN service didn't answer. Your password still works.": "A PIN-szolgáltatás nem válaszolt. A jelszavad továbbra is működik."
   },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "A chip zárolási jelszava nincs ezen a számítógépen, vagy a chip elutasította."
+  },
+  "The new password again": {
+    "The new password again": "Az új jelszó még egyszer"
+  },
+  "The password service didn't answer. Nothing changed.": {
+    "The password service didn't answer. Nothing changed.": "A jelszószolgáltatás nem válaszolt. Semmi sem változott."
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "A biztonsági chip nem válaszol: induláskor használd a helyreállítási kulcsot, majd állítsd be újra a chipet lent."
+  },
   "The two PINs don't match.": {
     "The two PINs don't match.": "A két PIN-kód nem egyezik."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "A két jelszó nem egyezik."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Ebben a számítógépben van egy biztonsági chip, amelyet a lemez még nem használ. Vele a hibás próbálkozásokat induláskor leállítja, és a jelszó rövidebb lehet."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "Ebben a számítógépben nincs TPM 2.0 chip, vagy ki van kapcsolva a firmware beállításaiban."
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "Ennek a számítógépnek a lemeze nincs titkosítva, ezért a PIN-kód ki van kapcsolva. Jelentkezz be a jelszavaddal. (A titkosítást az Oni Blue telepítésekor lehet kiválasztani.)"
@@ -80,7 +161,106 @@
   "Turn on PIN": {
     "Turn on PIN": "PIN-kód bekapcsolása"
   },
+  "Type a new password.": {
+    "Type a new password.": "Írj be egy új jelszót."
+  },
+  "Use the security chip": {
+    "Use the security chip": "A biztonsági chip használata"
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "Ennél a lemeznél a jelszónak legalább %1 karakteresnek kell lennie."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Dolgozom rajta. Ez eltarthat egy percig…"
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Az új helyreállítási kulcsod. A régi már nem működik. Írd fel vagy fényképezd le, és tartsd távol ettől a számítógéptől:"
+  },
+  "Your password now": {
+    "Your password now": "A jelenlegi jelszavad"
+  },
   "Your password, to confirm it's you": {
     "Your password, to confirm it's you": "A jelszavad, hogy megerősítsd, te vagy az"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "A helyreállítási kulcsod is kinyitja a lemezt."
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Ujjlenyomat hozzáadása"
+  },
+  "Add a security key": {
+    "Add a security key": "Biztonsági kulcs hozzáadása"
+  },
+  "Add another finger": {
+    "Add another finger": "Másik ujj hozzáadása"
+  },
+  "Add another key": {
+    "Add another key": "Másik kulcs hozzáadása"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "Mind a tíz ujj hozzá van adva."
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Nem sikerült. Érintsd meg újra, az egész ujjbeggyel."
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Az ujjlenyomat hozzáadva. Mostantól feloldja a képernyőt."
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Ujjlenyomat és biztonsági kulcs"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Ujjlenyomat: %1 hozzáadva. Feloldják a képernyőt."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Ujjlenyomat: még egy sincs hozzáadva."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Az ujjlenyomatok eltávolítva."
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Rendben. Emeld fel az ujjad, és érintsd meg újra."
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "Nem található ujjlenyomat-olvasó. Egyes olvasókhoz olyan illesztőprogram kell, amilyen az Oni Blue-ban még nincs."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Egy kulcs sem válaszolt. Dugd be, nyomd meg a „Biztonsági kulcs hozzáadása” gombot, majd érintsd meg, amikor villog."
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Ujjlenyomatok eltávolítása"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Biztonsági kulcsok eltávolítása"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "A biztonsági kulcs hozzáadva. Mostantól feloldja a képernyőt."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Biztonsági kulcs: %1 hozzáadva. Feloldják a képernyőt."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Biztonsági kulcs: még egy sincs hozzáadva."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "A biztonsági kulcsokat ez a rendszer nem támogatja."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "A biztonsági kulcsok eltávolítva."
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Valami elromlott. Semmi sem változott."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "Az ujj nem lett hozzáadva. Próbáld újra, és minden kérésnél emeld fel az ujjad, majd érintsd meg újra az olvasót."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Ezen a számítógépen maradnak. A bejelentkezési képernyőn is használhatók, ha bekapcsolod őket itt: Beállítások → Üdvözlőképernyő. Tartsd kikapcsolva a „A rendszer PAM-hitelesítésének használata” opciót itt: Beállítások → Zárolási képernyő: ha be van kapcsolva, a DMS kihagyja az ujjlenyomatokat és a kulcsokat."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Érintsd meg az olvasót, emeld fel, és érintsd meg újra, amíg kész nem lesz."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Érintsd meg a biztonsági kulcsodat, amikor villog."
   }
 }

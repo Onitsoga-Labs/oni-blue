@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 2,
+  "version": 3,
   "styles": {
     "windows": {
       "keys": [
@@ -8,7 +8,7 @@
         { "key": "CTRL + Escape", "action": "launcher" },
         { "key": "SUPER + semicolon", "action": "emoji" },
         { "key": "SUPER + Print", "action": "screenshotFull" },
-        { "key": "SUPER + SPACE", "action": "nextLayout" },
+        { "key": "SUPER + SHIFT + SPACE", "action": "nextLayout" },
         { "key": "SUPER + equal", "action": "zoomIn", "repeat": true },
         { "key": "SUPER + minus", "action": "zoomOut", "repeat": true },
         { "key": "SUPER + Escape", "action": "zoomReset" }
@@ -66,7 +66,6 @@
     },
     "gnome": {
       "keys": [
-        { "key": "SUPER + Super_L", "action": "overview", "release": true },
         { "key": "SUPER + A", "action": "launcher" },
         { "key": "SUPER + S", "action": "quickSettings" },
         { "key": "SUPER + V", "action": "notifications" },
@@ -78,7 +77,7 @@
         { "key": "SHIFT + Print", "action": "screenshotFull" },
         { "key": "ALT + F2", "action": "run" },
         { "key": "ALT + F10", "action": "maximize" },
-        { "key": "SUPER + SPACE", "action": "nextLayout" },
+        { "key": "SUPER + SHIFT + SPACE", "action": "nextLayout" },
         { "key": "SUPER + ALT + left", "action": "desktopPrev" },
         { "key": "SUPER + ALT + right", "action": "desktopNext" },
         { "key": "CTRL + ALT + left", "action": "desktopPrev" },

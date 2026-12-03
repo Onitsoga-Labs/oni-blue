@@ -1,0 +1,22 @@
+# One answer for oni-passwd.socket (oni-pin serve-disk). Not sandboxed like oni-pin@:
+# it writes /etc/shadow (chpasswd) and /etc/crypttab, the disk's header, the chip and
+# the kernel line (rpm-ostree kargs). KeyringMode=shared: a new password refreshes
+# the PIN's window in root's keyring.
+[Unit]
+Description=Oni Blue password, disk and chip (answer)
+CollectMode=inactive-or-failed
+
+[Service]
+ExecStart=/usr/libexec/oni-blue/oni-pin serve-disk %i
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+KeyringMode=shared
+RuntimeMaxSec=280
+StateDirectory=oni-blue/pin
+StateDirectoryMode=0711
+RuntimeDirectory=oni-pin
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+PrivateTmp=yes

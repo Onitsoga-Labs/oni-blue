@@ -18,6 +18,8 @@ hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid
 
 -- The Wallpapers app (Quickshell) floats in the middle, like a settings window
 hl.window_rule({ name = "oni-wallpapers-app", match = { title = "^(Wallpapers)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
+-- The Firewall app too: a settings window, like DMS's own
+hl.window_rule({ name = "oni-firewall-app", match = { title = "^(Firewall)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
 
 -- Open and save dialogs (Dux Files' portal backend) float in the middle, like GTK's.
 -- Dux Files doesn't link its dialog to the app's window, and the dialog has the same
@@ -33,6 +35,37 @@ hl.window_rule({
     float = true,
     center = true,
 })
+
+-- A window that starts floating (opens floating, or is floated later) fits once inside
+-- the free part of its screen: the monitor minus what the DMS bar reserves, on whatever
+-- edge and at whatever size, minus a small gap, with room for its title bar. Only when it
+-- doesn't fit already; then it's centered there. After that it's the person's: drag it
+-- anywhere, make it bigger (owner, 2026-12-02; replaced a lasting max_size rule).
+-- Monitor width/height are pixels (already rotated); window and reserved are logical.
+local ONI_FIT_GAP, ONI_FIT_TITLE = 12, 30   -- title: hyprbars' bar_height in general.lua
+local function oni_fit_floating(w)
+    if not w or not w.floating or (w.fullscreen and w.fullscreen ~= 0) then return end
+    local m = w.monitor
+    if not m then return end
+    local r, s = m.reserved or {}, (m.scale and m.scale > 0) and m.scale or 1
+    local ax = m.x + (r.left or 0) + ONI_FIT_GAP
+    local ay = m.y + (r.top or 0) + ONI_FIT_GAP + ONI_FIT_TITLE
+    local aw = math.floor(m.width / s) - (r.left or 0) - (r.right or 0) - 2 * ONI_FIT_GAP
+    local ah = math.floor(m.height / s) - (r.top or 0) - (r.bottom or 0) - 2 * ONI_FIT_GAP - ONI_FIT_TITLE
+    if aw < 200 or ah < 150 then return end
+    local at, sz = w.at, w.size
+    local nw, nh = math.min(sz.x, aw), math.min(sz.y, ah)
+    if nw == sz.x and nh == sz.y and at.x >= ax and at.y >= ay
+        and at.x + nw <= ax + aw and at.y + nh <= ay + ah then return end
+    if nw ~= sz.x or nh ~= sz.y then
+        hl.dispatch(hl.dsp.window.resize({ x = nw, y = nh, window = w }))
+    end
+    hl.dispatch(hl.dsp.window.move({ x = math.floor(ax + (aw - nw) / 2), y = math.floor(ay + (ah - nh) / 2), window = w }))
+end
+hl.on("window.open", oni_fit_floating)
+hl.on("window.update_state", function(w, changes)
+    if changes and changes.float then oni_fit_floating(w) end
+end)
 
 -- Browser web apps tile like normal windows
 hl.window_rule({ match = { class = "^(chrome-.*)$" }, tile = true })

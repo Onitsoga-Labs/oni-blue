@@ -549,6 +549,19 @@ ShellRoot {
                 }
             }
 
+            // The top strip moves the window and double-click maximizes, like DMS's headers;
+            // content above it in z order keeps its own clicks.
+            MouseArea {
+                anchors { left: parent.left; right: parent.right; top: parent.top }
+                height: 52
+                // Move only once the pointer moves: a move started on press takes the pointer, so
+                // a double-click (maximize) would never arrive
+                property point p0
+                onPressed: (m) => p0 = Qt.point(m.x, m.y)
+                onPositionChanged: (m) => { if (pressed && Math.abs(m.x - p0.x) + Math.abs(m.y - p0.y) > 6) win.startSystemMove() }
+                onDoubleClicked: win.maximized = !win.maximized
+            }
+
             RowLayout {
                 anchors.fill: parent
                 spacing: 0
@@ -648,7 +661,7 @@ ShellRoot {
                     Layout.fillHeight: true
 
                     ColumnLayout {
-                        anchors { fill: parent; leftMargin: 24; rightMargin: 24; topMargin: 20 }
+                        anchors { fill: parent; leftMargin: 24; rightMargin: 24; topMargin: 52 }   // 52: room for OniWindowButtons
                         spacing: 14
 
                         // ---- now showing + add
@@ -829,6 +842,17 @@ ShellRoot {
                         }
                     }
                 }
+            }
+
+            OniWindowButtons {
+                anchors { top: parent.top; right: parent.right; topMargin: 10; rightMargin: 12 }
+                window: win
+                words: i18n
+                icons: root.icons
+                ink: root.dim
+                closeFill: root.col("secondary_container", "#3B4858")
+                closeInk: root.col("on_secondary_container", "#D7E3F7")
+                onCloseRequested: Qt.quit()
             }
 
             AddSheet { id: sheet; anchors.fill: parent; visible: root.sheetOpen }

@@ -35,10 +35,18 @@ micro
 webkitgtk6.0
 libadwaita
 python3-gobject
+# GNOME Web (Epiphany): the one browser in the image (owner, 2026-12-02). Uses the
+# WebKitGTK and libadwaita above, so it adds about 11 MiB. Any other browser: Bazaar.
+epiphany
 # dbus-run-session: Flatpak sources on an OCI registry (ArtCraft's) log in through a
 # session-bus helper, which boot-time installs and the daily update don't have otherwise.
 # The system bus stays dbus-broker.
 dbus-daemon
+# Security keys (YubiKey and other FIDO2/U2F keys) for the lock and login screens: DMS
+# finds pam_u2f; the Password and PIN page registers a key (pamu2fcfg). fprintd comes
+# from the base image. docs/MAINTAINING.md -> Fingerprint and security keys.
+pam-u2f
+pamu2fcfg
 # Desktop basics
 wl-clipboard
 grim
@@ -46,9 +54,6 @@ slurp
 brightnessctl
 # Everyday apps and tools (system packages; desktop apps come from Flathub at first boot)
 dux-files
-# Password manager. A system package (not the Flatpak) so the KeePassXC-Browser
-# extension can reach it through keepassxc-proxy; Helium is pre-linked in /etc/skel
-keepassxc
 # System monitor extras: fan and temperature sensors, per-app network use
 lm_sensors
 nethogs
@@ -104,6 +109,9 @@ libvirt-daemon-kvm
 libvirt-daemon-config-network
 swtpm
 swtpm-tools
+# The disk password through the TPM chip: oni-pin resets the chip's wrong-try count
+# and sets its lockout password (tpm2_dictionarylockout, tpm2_changeauth, tpm2_getcap)
+tpm2-tools
 # Fonts
 # Oni Blue system fonts (owner, 2026-12-01): Atkinson Hyperlegible for text and
 # terminals, IBM Plex Sans for big type and for letters Atkinson lacks

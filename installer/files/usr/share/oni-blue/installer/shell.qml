@@ -3,7 +3,7 @@
 //
 // Screens: Welcome (keyboard) -> Internet (optional) -> Disk (+ encryption) ->
 // Confirm erase -> Account (the copy already runs here) -> Wallpapers -> Internet ->
-// Apps -> Browser (only with internet) -> Privacy -> Installing -> Done.
+// Apps -> Privacy -> Installing -> Done.
 // Privacy in setup (owner, 2026-11-29): every choice that sends something off this
 // computer, uses your location or signs in to an account carries a PrivacyNote, and
 // the Privacy screen lists the ones from other screens (privacyElsewhere). Add, change
@@ -190,7 +190,7 @@ ShellRoot {
     }
 
     // ---- state --------------------------------------------------------------
-    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 13 style, 7 wallpapers, 9 internet, 12 apps, 10 browser, 8 privacy, 4 installing, 5 done, 6 error
+    property int page: 0            // 0 welcome, 1 disk, 2 confirm, 3 account, 13 style, 7 wallpapers, 9 internet, 12 apps, 8 privacy, 4 installing, 5 done, 6 error
     property var disks: []
     property var disk: null
     property bool encrypt: true
@@ -282,17 +282,10 @@ ShellRoot {
     property string wifiPick: ""        // the network whose password is being typed
     property string wifiErr: ""
     property bool wifiBusy: false
-    // Browser screen: only shown with internet. Picks from /usr/share/oni-blue/browsers.json;
-    // first login installs them. Without the screen, first login installs Helium.
-    property var browserList: []
-    property var browsers: []           // picked ids; empty: "I'll install my own later"
-    property bool browserAsked: false   // the screen was shown, so its answer counts
-    readonly property bool askBrowser: (online || browserAsked) && browserList.length > 0
     // Apps screen: the apps on this stick (installer/build.sh lists them), copied while the
-    // person types, and the ArtCraft launcher, an extra: not picked to start with. It's a
-    // download (first boot, once online), never on the stick.
+    // person types. More come from Bazaar later (ArtCraft's own source is already in it);
+    // the installer asks nothing about them (owner, 2026-12-02).
     property var stickApps: []          // app names, /usr/share/oni-blue/installer/apps.json
-    property bool artcraft: false
     // Your style (page 13, ONI-179): light or dark, and the computer the person knows.
     // Not privacy-related. finish seeds DMS's own light mode (session isLightMode) and
     // the Presets marker (~/.local/state/oni-blue/presets-pending) once; the first login
@@ -334,29 +327,9 @@ ShellRoot {
     readonly property string liveScroll: "{ natural_scroll = " + mouseNatural
         + ", touchpad = { natural_scroll = " + naturalScroll + " } }"
     onLiveScrollChanged: Quickshell.execDetached(["hyprctl", "eval", "hl.config({ input = " + liveScroll + " })"])
-    readonly property string artcraftNote: i18n.tr("The launcher and the apps you pick download from ArtCraft (getartcraft.com) and GitHub, and check there for updates. Font previews come from ArtCraft's preview server. These servers see your internet address, as any website does. ArtCraft and its apps have their own privacy settings, which you manage in each app.")
-    // What the launcher offers, grouped so the choice is clear before picking it
-    readonly property var artcraftSuites: [
-        { t: i18n.tr("Office"), apps: i18n.tr("Documents (WordCraft), spreadsheets (GridCraft), slides (DeckCraft), PDFs (PdfCraft)") },
-        { t: i18n.tr("Photo, video and sound"), apps: i18n.tr("Photo editing (PhotoCraft), photo library and raw (LightCraft), video (FilmCraft), audio (SoundCraft), animation (AniCraft), effects (EffectCraft)") },
-        { t: i18n.tr("Design"), apps: i18n.tr("Illustration (VectorCraft), page layout (DesignCraft), app and web design (FigCraft)") },
-        { t: i18n.tr("3D and industrial design"), apps: i18n.tr("CAD (CADCraft), materials (MaterialCraft), 3D texture painting (TextureCraft)") }
-    ]
-    // Picked browsers that come from their makers' servers (how: vendor in browsers.json)
-    readonly property var vendorPicked: askBrowser ? browsers.filter(id => browserList.some(b => b.id === id && b.how === "vendor")) : []
     // Privacy choices made on other screens, listed on the Privacy screen with a way back
     readonly property var privacyElsewhere: {
-        const out = [{
-            page: askBrowser ? 10 : -1, what: i18n.tr("Browser"),
-            picked: !askBrowser ? i18n.tr("Helium, at first start") : browsers.length === 0 ? i18n.tr("None for now") : browsers.map(id => browserName(id)).join(", "),
-            note: i18n.tr("Each browser has its own privacy settings: tracking, sync, sign-in and what it reports to its maker. Oni Blue leaves them to you.")
-                + (vendorPicked.length ? " " + (vendorPicked.length > 1
-                   ? i18n.tr("%1 download from their makers, and Oni Blue checks there for a new version every day.")
-                   : i18n.tr("%1 downloads from its maker, and Oni Blue checks there for a new version every day.")).arg(vendorPicked.map(id => browserName(id)).join(", ")) : "")
-                + (vendorPicked.indexOf("vivaldi") >= 0 ? " " + i18n.tr("Vivaldi downloads its video codecs from GitHub or the Snap Store when it first starts.") : "")
-        }]
-        out.push({ page: 12, what: i18n.tr("ArtCraft apps"), picked: artcraft ? i18n.tr("Launcher added") : i18n.tr("Not added"),
-                   note: artcraft ? artcraftNote : i18n.tr("Not added, so nothing asks ArtCraft's servers.") })
+        const out = []
         out.push({
             page: 3, what: i18n.tr("Computer name"), picked: hostName,
             note: i18n.tr("Other devices on your network see this name. It doesn't include your own name unless you type it in.")
@@ -466,10 +439,34 @@ ShellRoot {
     }
     readonly property bool userOk: /^[a-z_][a-z0-9_-]{0,31}$/.test(userName)
     readonly property bool hostOk: /^[A-Za-z0-9][A-Za-z0-9-]{0,62}$/.test(hostName)
-    // The password locks the disk too when it's encrypted: then at least 10 characters
-    // and not easy to guess (owner, 2026-12-02). Length, not symbols: the start-up screen
-    // types with the installer's keyboard layout. Without encryption, any password.
-    readonly property bool strongOk: (password.length >= 10 && pwLevel >= 3) || auto !== null   // test installs keep oni/oni
+    // The password locks the disk too when it's encrypted (owner, 2026-12-02): with a
+    // working TPM chip at least 6 characters, not a common one (the chip stops guessing
+    // after a few tries); without, at least 10 and hard to guess. Length, not symbols:
+    // the start-up screen types with the installer's keyboard layout. Without encryption,
+    // any password. oni-install finish checks the same lengths.
+    readonly property int minPass: hasChip ? 6 : 10
+    readonly property bool strongOk: (password.length >= minPass && pwLevel >= (hasChip ? 2 : 3)) || auto !== null   // test installs keep oni/oni
+    // The TPM chip, tried for real once at start (oni-install tpm-check): enrol a test disk
+    property bool hasChip: false
+    property bool chipChecked: false
+    Process {
+        running: true
+        command: ["sudo", "-n", root.backend, "tpm-check"]
+        stdout: SplitParser { onRead: l => { if (l === "TPM yes") root.hasChip = true } }
+        onExited: {
+            root.chipChecked = true
+            if (root.copyWaitsForChip) { root.copyWaitsForChip = false; startCopy.running = true }
+        }
+    }
+    // The copy needs the chip's answer (--tpm), so an early Erase waits for the check
+    property bool copyWaitsForChip: false
+    // The recovery key (finish prints RECOVERY <key>): shown once on Done, never kept elsewhere
+    property string recoveryKey: ""
+    property bool keySaved: false
+    onKeySavedChanged: watchStick()
+    function watchStick() {
+        if (page === 5 && stickDisk === "" && (recoveryKey === "" || keySaved)) unplugWatch.running = true
+    }
     readonly property bool passOk: password.length >= 1 && password === password2 && (!encrypt || strongOk)
     property bool passEdit: false       // Account screen: show the Disk screen's password to change it
     readonly property bool weatherOk: (weather === "location" && (placeState === "found" || auto !== null)) || weather === "off" || (weather === "city" && weatherCity.trim() !== "")
@@ -499,15 +496,6 @@ ShellRoot {
     function accountNext() {
         if (!accountOk) return
         page = 13
-    }
-    function toggleBrowser(id) {
-        const b = browsers.slice(), i = b.indexOf(id)
-        if (i >= 0) b.splice(i, 1); else b.push(id)
-        browsers = b
-    }
-    function browserName(id) {
-        for (const b of browserList) if (b.id === id) return b.name
-        return id
     }
     // nmcli -t lines: fields split at ":", with "\:" and "\\" inside a field
     function nmFields(l) {
@@ -726,24 +714,6 @@ ShellRoot {
         running: true
         stdout: StdioCollector { onStreamFinished: root.ramSaverRecommended = text.trim() === "yes" }
     }
-    Process {
-        id: listBrowsers
-        // First line: this processor (uname -m); then the list. A browser with "arches"
-        // shows only on those (Microsoft Edge: x86_64 only).
-        command: ["sh", "-c", "uname -m; cat /usr/share/oni-blue/browsers.json"]
-        running: true
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const nl = text.indexOf("\n")
-                const arch = text.slice(0, nl).trim()
-                try {
-                    root.browserList = JSON.parse(text.slice(nl + 1))
-                        .filter(b => !b.arches || b.arches.indexOf(arch) >= 0)
-                } catch (e) { root.browserList = [] }
-                root.browsers = root.browserList.filter(b => b.pick).map(b => b.id)
-            }
-        }
-    }
     Timer { interval: 15000; repeat: true; running: true; onTriggered: root.now = Date.now() }
 
     // Internet: what's connected, checked every few seconds until the install starts
@@ -837,13 +807,14 @@ ShellRoot {
             const keep = root.rateSamples.filter(x => root.elapsed - x.t <= 20)
             keep.push({ t: root.elapsed, b: root.copyBytes })
             root.rateSamples = keep
-        } else if (l.startsWith("ERROR ")) root.errorText += root.said(l.slice(6)) + "\n"
+        } else if (l.startsWith("RECOVERY ")) root.recoveryKey = l.slice(9).trim()
+        else if (l.startsWith("ERROR ")) root.errorText += root.said(l.slice(6)) + "\n"
     }
     property string lastStep: ""
 
     Process {
         id: startCopy
-        command: ["sudo", "-n", root.backend, "start", root.disk ? root.disk.path : "/dev/null"].concat(root.encrypt ? ["--encrypt"] : [])
+        command: ["sudo", "-n", root.backend, "start", root.disk ? root.disk.path : "/dev/null"].concat(root.encrypt ? ["--encrypt"].concat(root.hasChip ? ["--tpm"] : []) : [])
         stdout: SplitParser { onRead: l => root.handle(l, "start") }
         stderr: StdioCollector { id: startErr }
         onExited: code => {
@@ -898,7 +869,8 @@ ShellRoot {
         tCopy0 = tick; tCopyEnd = -1; tInstall = -1; tEnd = -1
         elapsed = 0; copyPct = 0; copyBytes = 0; copyTotal = 0; rateT0 = -1; rateSamples = []; copyTime = 0
         startIdx = -1; finishIdx = -1; details = ({}); errorText = ""
-        startCopy.running = true
+        if (chipChecked) startCopy.running = true
+        else copyWaitsForChip = true
         page = 3
     }
     function install() {
@@ -912,8 +884,6 @@ ShellRoot {
             weatherplace: weather === "location" && weatherPlace ? JSON.stringify(weatherPlace) : "",
             walls: wallsKept.map(w => w.id).join(" "),
             countme: shareCountme ? "1" : "", brewanalytics: shareBrew ? "1" : "", netcheck: netCheck ? "1" : "",
-            browserasked: browserAsked ? "1" : "", browsers: browsers.join(" "),
-            artcraft: artcraft ? "1" : "",
             light: lightMode ? "1" : "", from: comingFrom, scroll: scrollStyle, mousenatural: mouseNatural ? "1" : "",
             cmdcopy: comingFrom === "mac" && cmdCopy ? "1" : "",
             tbside: tbLeft ? "left" : "right",
@@ -973,10 +943,10 @@ ShellRoot {
         const a = auto
         autoTicks++
         if (autoStage === 0) {
-            // Wait for what the screens list (disks, wallpapers, browsers) and a few
+            // Wait for what the screens list (disks, wallpapers) and a few
             // network checks, about as long as a person takes; at most a minute
             const d = disks.filter(x => x.path === a.disk)
-            const loaded = d.length === 1 && wallList.length > 0 && browserList.length > 0
+            const loaded = d.length === 1 && wallList.length > 0
             if (autoTicks < 8 || (!loaded && autoTicks < 60)) return
             if (d.length !== 1) return autoStop("disk " + a.disk + " isn't in the list")
             setKeymap(a.keymap); kbPicked = true
@@ -992,11 +962,6 @@ ShellRoot {
                 for (const w of wallChoices) if (a.walls.indexOf(w.id) < 0) off[w.id] = true
                 wallsOff = off
             }
-            // The Browser screen shows only with internet; so here too, unless
-            // the answers say
-            browserAsked = a.browsers !== null || (online && browserList.length > 0)
-            if (a.browsers !== null) browsers = a.browsers.filter(id => browserList.some(b => b.id === id))
-            artcraft = a.artcraft
             lightMode = a.light; pickFrom(a.from); naturalPick = a.naturalscroll; mousePick = a.mousenatural; cmdCopyPick = a.cmdcopy; tbLeftPick = a.tbleft; screenNotch = a.notch
             if (a.ramsaver !== null) ramSaverPick = a.ramsaver
             fastfetch = a.fastfetch
@@ -1031,8 +996,7 @@ ShellRoot {
         focusTimer.start()
         langOpen = false
         if (page !== 0 && tChoices0 < 0) tChoices0 = tick
-        if (page === 10) browserAsked = true
-        if (page === 5 && stickDisk === "") unplugWatch.running = true
+        watchStick()
     }
     Timer {
         id: focusTimer; interval: 280
@@ -1052,7 +1016,6 @@ ShellRoot {
             else if (root.page === 13) styleNext.forceActiveFocus()
             else if (root.page === 9) netNext.forceActiveFocus()
             else if (root.page === 7) { wallFlick.contentY = 0; wallAll.forceActiveFocus() }
-            else if (root.page === 10) { browserFlick.contentY = 0; browserNext.forceActiveFocus() }
             else if (root.page === 12) appsNext.forceActiveFocus()
             else if (root.page === 8) wLoc.forceActiveFocus()
             else if (root.page === 5) restartBtn.forceActiveFocus()
@@ -1099,13 +1062,12 @@ ShellRoot {
             Item { Layout.fillWidth: true }
             Repeater {
                 id: stepsRep
-                // Each step: its name, its icon and its pages. Apps: the stick's apps, then
-                // the browser (only with internet)
+                // Each step: its name, its icon and its pages. Apps: the stick's apps
                 readonly property var steps: [
                     { t: i18n.tr("Welcome"), i: "hand-waving", p: [0] }, { t: i18n.tr("Disk"), i: "hard-drives", p: [1, 2] },
                     { t: i18n.tr("Account"), i: "user-circle", p: [3] },
                     { t: i18n.tr("Style"), i: "palette", p: [13] }, { t: i18n.tr("Wallpapers"), i: "images", p: [7] },
-                    { t: i18n.tr("Internet"), i: "wifi-high", p: [9] }, { t: i18n.tr("Apps"), i: "squares-four", p: [12, 10] },
+                    { t: i18n.tr("Internet"), i: "wifi-high", p: [9] }, { t: i18n.tr("Apps"), i: "squares-four", p: [12] },
                     { t: i18n.tr("Privacy"), i: "shield-check", p: [8] }, { t: i18n.tr("Install"), i: "download-simple", p: [4, 6] }
                 ]
                 readonly property int stepOf: {
@@ -1983,7 +1945,7 @@ ShellRoot {
                             }
                         }
                         Item { Layout.fillHeight: true }
-                        Later { text: i18n.tr("Nothing here is final. Change it later in the Presets app or in Settings.") }
+                        Later { text: i18n.tr("Nothing here is final. Change it later in the Your Style app or in Settings.") }
                     }
                 }
 
@@ -2313,7 +2275,7 @@ ShellRoot {
                         anchors.fill: parent
                         spacing: 14
                         Title { icon: "wifi-high"; text: i18n.tr("Connect to the internet") }
-                        Sub { text: i18n.tr("Optional, but handy: once you're online, you can pick your browser in a moment. No internet here? Skip this step. Your apps come with the installer, and your browser downloads the first time you connect.") }
+                        Sub { text: i18n.tr("Optional. No internet here? Skip this step: your apps come with the installer.") }
                         Rectangle {
                             Layout.fillWidth: true
                             implicitHeight: 64; radius: 14
@@ -2454,268 +2416,8 @@ ShellRoot {
                     }
                 }
 
-                // 10 — Browser: shown only with internet; first login installs the picks
-                Page {
-                    pages: [10]
-                    wide: true
-                    ColumnLayout {
-                        anchors.fill: parent
-                        spacing: 12
-                        Title { icon: "compass"; text: i18n.tr("Pick your browser") }
-                        Sub { text: i18n.tr("Pick as many as you like, or none. They download the first time you start Oni Blue and keep themselves up to date. Add or remove the Flathub ones later in Bazaar, the app store. The others aren't in Bazaar: their cards say how to remove them.") }
-                        PrivacyNote { text: i18n.tr("Browsers can report to their maker and sync with your account. Each one has its own privacy settings, which you manage in the browser. Oni Blue never changes them. Chrome, Edge and Vivaldi download from Google, Microsoft and Vivaldi, and Oni Blue checks there for a new version every day.") }
-                        Text {
-                            Layout.fillWidth: true; wrapMode: Text.WordWrap
-                            text: i18n.tr("Chrome, Edge and Vivaldi are trademarks of their owners. Oni Blue is not affiliated with them.")
-                            color: root.dim; font.family: root.font; font.pixelSize: 11
-                        }
-                        Text {
-                            text: root.browsers.length === 0 ? i18n.tr("None picked: you'll install your own later")
-                                : i18n.tr("%1 picked: %2").arg(root.browsers.length).arg(root.browsers.map(id => root.browserName(id)).join(", "))
-                            color: root.muted; font.family: root.font; font.pixelSize: 14
-                        }
-                        Item {
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
-                            clip: true
-                            Flickable {
-                                id: browserFlick
-                                anchors.fill: parent
-                                contentHeight: browserCol.implicitHeight + 8
-                                boundsBehavior: Flickable.StopAtBounds
-                                Column {
-                                id: browserCol
-                                width: browserFlick.width - 14
-                                spacing: 12
-                                // The browser picker: why several browsers and profiles are easy here
-                                Rectangle {
-                                    width: browserCol.width
-                                    height: Math.max(pkText.implicitHeight, pkDemo.implicitHeight) + 28
-                                    radius: 14
-                                    color: Qt.rgba(0.31, 0.55, 0.96, 0.08)
-                                    border.color: Qt.rgba(0.31, 0.55, 0.96, 0.45)
-                                    RowLayout {
-                                        anchors { fill: parent; margins: 14; leftMargin: 18; rightMargin: 18 }
-                                        spacing: 20
-                                        ColumnLayout {
-                                            id: pkText
-                                            Layout.fillWidth: true
-                                            spacing: 4
-                                            Cap { text: i18n.tr("Built in: the browser picker"); color: root.blue }
-                                            Label { icon: "link"; text: i18n.tr("Every link lands in the right profile"); font.pixelSize: 17 }
-                                            Text {
-                                                Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                                text: i18n.tr("Work, personal, school: click a link anywhere (chat, email, a PDF) and the picker slides up with a card for every profile in every browser you have, each with its own name, color and photo. One click or a number key, and the link opens where it belongs. Press R and a site always opens in the same profile. Super+B summons it any time. Works with every browser here, so picking several is easy.")
-                                                color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1
-                                            }
-                                        }
-                                        // A tiny picker: the picked browsers, each with a profile or two
-                                        Row {
-                                            id: pkDemo
-                                            spacing: 8
-                                            Layout.alignment: Qt.AlignVCenter
-                                            readonly property var cards: {
-                                                const ids = root.browsers.length > 0 ? root.browsers : ["helium"]
-                                                const by = {}
-                                                for (const b of root.browserList) by[b.id] = b
-                                                const names = [i18n.tr("Personal"), i18n.tr("Work"), i18n.tr("School")], colors = ["#7FA8FF", "#5ED3B5", "#F2C25B"]
-                                                const out = []
-                                                for (let i = 0; out.length < 3 && i < 6; i++) {
-                                                    const b = by[ids[i % ids.length]]
-                                                    if (!b) break
-                                                    const k = Math.floor(i / ids.length)
-                                                    if (ids.length >= 3 && k > 0) break
-                                                    out.push({ icon: b.icon || "", letter: b.name[0], color: b.color || root.blue, profile: names[k], pc: colors[k] })
-                                                }
-                                                return out
-                                            }
-                                            Repeater {
-                                                model: pkDemo.cards
-                                                Rectangle {
-                                                    required property var modelData
-                                                    width: 76; height: 84; radius: 12
-                                                    color: root.panel; border.color: root.line
-                                                    Column {
-                                                        anchors.centerIn: parent
-                                                        spacing: 6
-                                                        Item {
-                                                            width: 36; height: 36
-                                                            anchors.horizontalCenter: parent.horizontalCenter
-                                                            Rectangle {
-                                                                anchors.fill: parent; radius: 18; color: modelData.pc
-                                                                Text { anchors.centerIn: parent; text: modelData.profile[0]; color: root.night; font.family: root.font; font.pixelSize: 15; font.weight: Font.Bold }
-                                                            }
-                                                            Image {
-                                                                width: 18; height: 18
-                                                                anchors { right: parent.right; bottom: parent.bottom; rightMargin: -4; bottomMargin: -4 }
-                                                                source: modelData.icon; sourceSize.width: 36; sourceSize.height: 36
-                                                                asynchronous: true; smooth: true; mipmap: true
-                                                            }
-                                                        }
-                                                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: modelData.profile; color: root.cream; font.family: root.font; font.pixelSize: 12 }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                                Grid {
-                                    id: browserGrid
-                                    width: browserCol.width
-                                    columns: 2
-                                    spacing: 10
-                                    Repeater {
-                                        model: root.browserList.concat([{ id: "", name: i18n.tr("I'll install my own later"), maker: "", engine: "",
-                                            text: i18n.tr("No browser for now. Get one any time from Bazaar, the app store, or from the browser's own website."),
-                                            source: i18n.tr("Until then, clicking a link tells you how to get one") }])
-                                        Rectangle {
-                                            id: bc
-                                            required property var modelData
-                                            readonly property bool none: modelData.id === ""
-                                            readonly property bool on: none ? root.browsers.length === 0 : root.browsers.indexOf(modelData.id) >= 0
-                                            function toggle() { if (none) root.browsers = []; else root.toggleBrowser(modelData.id) }
-                                            width: (browserGrid.width - browserGrid.spacing) / 2
-                                            height: Math.max(bcl.implicitHeight + 28, 150)
-                                            radius: 14
-                                            color: on ? Qt.rgba(0.31, 0.55, 0.96, 0.12) : (bcm.containsMouse ? root.panel2 : root.panel)
-                                            border.color: activeFocus ? root.cream : (on ? root.blue : root.line)
-                                            border.width: activeFocus || on ? 2 : 1
-                                            activeFocusOnTab: true
-                                            Keys.onReturnPressed: toggle()
-                                            Keys.onSpacePressed: toggle()
-                                            onActiveFocusChanged: if (activeFocus) {
-                                                const y = mapToItem(browserCol, 0, 0).y
-                                                if (y < browserFlick.contentY) browserFlick.contentY = Math.max(0, y - 10)
-                                                else if (y + height > browserFlick.contentY + browserFlick.height)
-                                                    browserFlick.contentY = y + height - browserFlick.height + 10
-                                            }
-                                            Behavior on color { ColorAnimation { duration: 140 } }
-                                            MouseArea { id: bcm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bc.toggle() }
-                                            ColumnLayout {
-                                                id: bcl
-                                                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14; leftMargin: 16 }
-                                                spacing: 5
-                                                RowLayout {
-                                                    Layout.fillWidth: true
-                                                    spacing: 10
-                                                    // The browser's own icon, as it publishes it (Flathub's listing, or its
-                                                    // code repository); its letter until that loads, or without internet
-                                                    Item {
-                                                        width: 34; height: 34
-                                                        Rectangle {
-                                                            anchors.centerIn: parent
-                                                            visible: bcIcon.status !== Image.Ready
-                                                            width: 30; height: 30; radius: 15
-                                                            color: bc.none ? root.line : (bc.modelData.color || root.blue)
-                                                            Text {
-                                                                anchors.centerIn: parent
-                                                                text: bc.none ? "…" : bc.modelData.name[0]
-                                                                color: "white"; font.family: root.font; font.pixelSize: 15; font.weight: Font.Bold
-                                                            }
-                                                        }
-                                                        Image {
-                                                            id: bcIcon
-                                                            anchors.fill: parent
-                                                            source: bc.modelData.icon || ""
-                                                            sourceSize.width: 68; sourceSize.height: 68
-                                                            fillMode: Image.PreserveAspectFit
-                                                            smooth: true; mipmap: true
-                                                            asynchronous: true
-                                                            visible: status === Image.Ready
-                                                        }
-                                                    }
-                                                    ColumnLayout {
-                                                        Layout.fillWidth: true
-                                                        spacing: 0
-                                                        Label { text: bc.modelData.name; Layout.fillWidth: true; elide: Text.ElideRight }
-                                                        Text {
-                                                            visible: !bc.none
-                                                            text: bc.modelData.maker + "  ·  " + i18n.tr("%1 engine").arg(bc.modelData.engine)
-                                                            color: root.dim; font.family: root.font; font.pixelSize: 12
-                                                        }
-                                                    }
-                                                    Rectangle {
-                                                        visible: !!bc.modelData.pick
-                                                        implicitWidth: pickT.implicitWidth + 16; implicitHeight: 22; radius: 11
-                                                        color: "transparent"; border.color: root.blue
-                                                        Text { id: pickT; anchors.centerIn: parent; text: i18n.tr("Oni Blue's pick"); color: root.blue; font.family: root.font; font.pixelSize: 11; font.weight: Font.DemiBold }
-                                                    }
-                                                    Rectangle {
-                                                        width: 22; height: 22; radius: bc.none ? 11 : 6
-                                                        color: bc.on ? root.blue : "transparent"
-                                                        border.color: bc.on ? root.blue : root.line; border.width: 2
-                                                        Tick { visible: bc.on; anchors.centerIn: parent }
-                                                    }
-                                                }
-                                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: i18n.tr(bc.modelData.text); color: root.muted; font.family: root.font; font.pixelSize: 13; lineHeight: 1.1 }
-                                                Text {
-                                                    visible: !!bc.modelData.warn
-                                                    Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                                    text: i18n.tr(bc.modelData.warn || "")
-                                                    leftPadding: root.hasDuo ? 22 : 0
-                                                    Icon { name: "warning"; size: 16; color: root.warn }
-                                                    color: root.warn; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
-                                                }
-                                                // How Bazaar rates it, as Bazaar shows it (scripts/check-browsers.py saves it)
-                                                Text {
-                                                    visible: !!bc.modelData.bazaar
-                                                    Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                                    text: !bc.modelData.bazaar ? ""
-                                                        : bc.modelData.bazaarWhy
-                                                        ? (bc.modelData.verified ? i18n.tr("Bazaar says %1, verified: %2.") : i18n.tr("Bazaar says %1, not verified: %2."))
-                                                            .arg(i18n.tr(bc.modelData.bazaar)).arg(i18n.tr(bc.modelData.bazaarWhy))
-                                                        : (bc.modelData.verified ? i18n.tr("Bazaar says %1, verified.") : i18n.tr("Bazaar says %1, not verified."))
-                                                            .arg(i18n.tr(bc.modelData.bazaar))
-                                                    color: bc.modelData.bazaar === "High Risk" ? root.warn : root.muted
-                                                    font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
-                                                }
-                                                // Not from Flathub, so Bazaar can't remove it: say how, where it's easy to see
-                                                Rectangle {
-                                                    visible: !!bc.modelData.remove
-                                                    Layout.fillWidth: true
-                                                    implicitHeight: rmT.implicitHeight + 12
-                                                    radius: 8
-                                                    color: Qt.rgba(0.31, 0.55, 0.96, 0.10)
-                                                    border.color: Qt.rgba(0.31, 0.55, 0.96, 0.55)
-                                                    Text {
-                                                        id: rmT
-                                                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 10; rightMargin: 10 }
-                                                        wrapMode: Text.WordWrap
-                                                        text: i18n.tr("Not in Bazaar. To remove it, type %1 in a terminal.").arg(bc.modelData.remove || "")
-                                                        color: root.cream; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold
-                                                    }
-                                                }
-                                                // From its maker (how: vendor): who it contacts, and the maker's terms (ONI-145)
-                                                PrivacyNote { visible: !!bc.modelData.privacy; text: i18n.tr(bc.modelData.privacy || "") }
-                                                Text {
-                                                    visible: !!bc.modelData.terms
-                                                    Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                                    text: i18n.tr(bc.modelData.terms || "") + ((bc.modelData.termsLinks || []).length ? " " + bc.modelData.termsLinks.join("  ") : "")
-                                                    color: root.muted; font.family: root.font; font.pixelSize: 11
-                                                }
-                                                Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: i18n.tr(bc.modelData.source); color: root.dim; font.family: root.font; font.pixelSize: 11 }
-                                            }
-                                        }
-                                    }
-                                }
-                                }
-                            }
-                            Rectangle {
-                                visible: browserFlick.contentHeight > browserFlick.height
-                                anchors.right: parent.right
-                                width: 4; radius: 2
-                                color: root.line
-                                y: browserFlick.visibleArea.yPosition * browserFlick.height
-                                height: browserFlick.visibleArea.heightRatio * browserFlick.height
-                            }
-                        }
-                        Later { text: i18n.tr("Add or remove browsers later in Bazaar, the app store.") }
-                    }
-                }
-
                 // 12 — Apps: what comes on this stick (copied while the person types, so it's
-                // there with no internet), and the ArtCraft launcher: an extra download, not
-                // picked to start with
+                // there with no internet)
                 Page {
                     pages: [12]
                     wide: true
@@ -2737,42 +2439,6 @@ ShellRoot {
                                     Text { id: saT; anchors.centerIn: parent; text: parent.modelData; color: root.cream; font.family: root.font; font.pixelSize: 13 }
                                 }
                             }
-                        }
-                        Label { icon: "plus-circle"; text: i18n.tr("Want more?"); Layout.topMargin: 10 }
-                        ShareRow {
-                            title: i18n.tr("ArtCraft: office, media and design apps"); icon: "palette"
-                            text: i18n.tr("Adds the ArtCraft launcher. Open it to pick the apps you want; each one downloads then and keeps itself up to date. The launcher downloads the first time you're online. Free and open source. Add or remove it later: ujust artcraft on|off.")
-                            on: root.artcraft; onPicked: root.artcraft = !root.artcraft
-                        }
-                        GridLayout {
-                            Layout.fillWidth: true
-                            columns: 2
-                            columnSpacing: 10; rowSpacing: 8
-                            Repeater {
-                                model: root.artcraftSuites
-                                Rectangle {
-                                    required property var modelData
-                                    Layout.fillWidth: true
-                                    Layout.preferredWidth: 1
-                                    Layout.fillHeight: true
-                                    implicitHeight: suL.implicitHeight + 18
-                                    radius: 12
-                                    color: "transparent"; border.color: root.line
-                                    ColumnLayout {
-                                        id: suL
-                                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 9; leftMargin: 14; rightMargin: 14 }
-                                        spacing: 2
-                                        Text { text: parent.parent.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold }
-                                        Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: parent.parent.modelData.apps; color: root.muted; font.family: root.font; font.pixelSize: 12 }
-                                    }
-                                }
-                            }
-                        }
-                        PrivacyNote { text: root.artcraftNote }
-                        Text {
-                            Layout.fillWidth: true; wrapMode: Text.WordWrap
-                            text: i18n.tr("From ArtCraft (storytold on GitHub), signed by them. Young and still early: the launcher says alpha. Bazaar shows its apps as not from Flathub.")
-                            color: root.dim; font.family: root.font; font.pixelSize: 11
                         }
                         Item { Layout.fillHeight: true }
                         Later { text: i18n.tr("Add or remove apps later in Bazaar, the app store.") }
@@ -2814,11 +2480,56 @@ ShellRoot {
                             text: i18n.tr("Oni Blue is installed. One last step:")
                         }
                         Item { height: 8 }
+                        // The recovery key, shown once: the stick card (and its restart on
+                        // unplug) waits until the person says they saved it
+                        Rectangle {
+                            visible: root.page === 5 && root.recoveryKey !== "" && !root.keySaved
+                            Layout.alignment: Qt.AlignHCenter
+                            Layout.preferredWidth: 560
+                            implicitHeight: keyCol.implicitHeight + 40
+                            radius: 18
+                            color: root.panel; border.color: root.blue
+                            ColumnLayout {
+                                id: keyCol
+                                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 20 }
+                                spacing: 10
+                                Icon { Layout.alignment: Qt.AlignHCenter; name: "lock-key"; size: 34 }
+                                Text {
+                                    Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                                    text: i18n.tr("Your recovery key")
+                                    color: root.cream; font.family: root.font; font.pixelSize: 20; font.weight: Font.DemiBold
+                                }
+                                Text {
+                                    Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                                    text: i18n.tr("It opens the disk if you forget your password or the computer's security chip changes. Write it down or take a photo, and keep it away from this computer. It's shown only now.")
+                                    color: root.muted; font.family: root.font; font.pixelSize: 15
+                                }
+                                Rectangle {
+                                    Layout.alignment: Qt.AlignHCenter
+                                    implicitWidth: keyText.implicitWidth + 32; implicitHeight: keyText.implicitHeight + 20
+                                    radius: 12; color: root.night; border.color: root.line
+                                    Text {
+                                        id: keyText
+                                        anchors.centerIn: parent
+                                        LayoutMirroring.enabled: false
+                                        horizontalAlignment: Text.AlignHCenter
+                                        // 8 groups of 8, four to a line
+                                        text: { const g = root.recoveryKey.split("-"); return g.slice(0, 4).join("-") + "-\n" + g.slice(4).join("-") }
+                                        color: root.cream; font.family: root.mono; font.pixelSize: 19; lineHeight: 1.3
+                                    }
+                                }
+                                Btn {
+                                    Layout.alignment: Qt.AlignHCenter; Layout.topMargin: 4
+                                    text: i18n.tr("I've saved it"); icon: "check-circle"
+                                    onPicked: root.keySaved = true
+                                }
+                            }
+                        }
                         // Done: one message for every way in (USB stick, disc, ISO), so it never
                         // depends on what we detect (owner, 2026-11-30). A stick taken out still
                         // restarts the computer by itself (oni-install unplug-watch).
                         Rectangle {
-                            visible: root.page === 5
+                            visible: root.page === 5 && (root.recoveryKey === "" || root.keySaved)
                             Layout.alignment: Qt.AlignHCenter
                             Layout.preferredWidth: 560
                             implicitHeight: unplugCol.implicitHeight + 40
@@ -2988,7 +2699,7 @@ ShellRoot {
             }
             Btn {
                 id: backBtn
-                visible: [1, 2, 13, 7, 12, 9, 10, 8].indexOf(root.page) >= 0
+                visible: [1, 2, 13, 7, 12, 9, 8].indexOf(root.page) >= 0
                 text: i18n.tr("Back")
                 icon: "arrow-left"
                 ghost: true
@@ -2996,10 +2707,9 @@ ShellRoot {
                     : root.page === 7 ? 13
                     : root.page === 9 ? (root.wallChoices.length > 0 ? 7 : 13)
                     : root.page === 12 ? 9
-                    : root.page === 10 ? 12
-                    : root.askBrowser ? 10 : 12
+                    : 12
             }
-            CopyBar { visible: [3, 13, 7, 12, 9, 10, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
+            CopyBar { visible: [3, 13, 7, 12, 9, 8].indexOf(root.page) >= 0; Layout.fillWidth: true; Layout.maximumWidth: 520 }
             Item { Layout.fillWidth: true }
             Text {
                 visible: (root.page === 3 && !root.accountOk) || (root.page === 1 && root.encrypt && !root.passOk)
@@ -3072,13 +2782,6 @@ ShellRoot {
                 visible: root.page === 12
                 text: i18n.tr("Next")
                 iconAfter: "arrow-right"
-                onPicked: root.page = root.askBrowser ? 10 : 8
-            }
-            Btn {
-                id: browserNext
-                visible: root.page === 10
-                text: i18n.tr("Next")
-                iconAfter: "arrow-right"
                 onPicked: root.page = 8
             }
             Btn {
@@ -3098,7 +2801,7 @@ ShellRoot {
             }
             Btn {
                 id: restartBtn
-                visible: root.page === 5 || root.page === 6
+                visible: root.page === 6 || (root.page === 5 && (root.recoveryKey === "" || root.keySaved))
                 // For a disc or an ISO (a stick taken out restarts by itself)
                 text: i18n.tr("Restart")
                 icon: "arrow-clockwise"
@@ -3782,7 +3485,9 @@ ShellRoot {
                 skipped: uf.m === "none"
                 screen: uf.m === "none" ? "" : "password"
                 text: uf.m === "none" ? i18n.tr("Nothing to type: the disk isn't locked.")
-                    : i18n.tr("Your password unlocks the disk. You choose it here.")
+                    : (root.hasChip ? i18n.tr("Your password unlocks the disk, checked by this computer's security chip.")
+                        : i18n.tr("Your password unlocks the disk. You choose it here."))
+                        + " " + i18n.tr("You get a recovery key at the end, in case you forget it.")
             }
             FlowStep {
                 title: i18n.tr("Login screen")
@@ -3976,6 +3681,7 @@ ShellRoot {
                 font.family: root.font; font.pixelSize: 13
                 color: root.encrypt && root.password !== "" && !root.strongOk ? root.warn : root.pwLevel === 0 ? root.dim : root.muted
                 text: root.encrypt ? (root.strongOk ? (root.pwLevel >= 4 ? i18n.tr("Strong password.") : i18n.tr("Good password."))
+                        : root.hasChip ? i18n.tr("At least 6 characters, not a common one: it locks the disk. This computer's security chip stops anyone guessing it.")
                         : i18n.tr("At least 10 characters, hard to guess: it locks the disk. A few words with spaces are easy to remember."))
                     : ([i18n.tr("Any password works. A few words with spaces are easy to remember and hard to guess."),
                         i18n.tr("Easy to guess. A longer one, or a few words, is safer."),

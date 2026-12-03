@@ -21,8 +21,8 @@
 #   file (passed as QEMU fw_cfg opt/oni-blue/autoinstall, which only a VM has), installs,
 #   restarts into the new system, and gives it the serial login, so scripts/vm-exec.sh
 #   works there. Test only: docs/MAINTAINING.md -> Installer ISO.
-# VM_TPM=1: a TPM 2.0 chip (swtpm, from PATH or nixpkgs), for the installer's "PIN at
-#   start-up". Its state stays in <sockets>/tpm between boots, like a real chip; delete
+# VM_TPM=1: a TPM 2.0 chip (swtpm, from PATH or nixpkgs), for the password through the chip at
+#   start-up. Its state stays in <sockets>/tpm between boots, like a real chip; delete
 #   that folder with the target disk to start over.
 # Debug helpers (for troubleshooting a hung boot):
 #   output/serial.log   the boot log (kernel + systemd), written live

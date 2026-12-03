@@ -1,0 +1,128 @@
+{
+  "%1 is back to the default.": {
+    "%1 is back to the default.": "%1 已還原為預設。"
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1 已關閉。"
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1 已對你的網路開放。"
+  },
+  "Apps": {
+    "Apps": "應用程式"
+  },
+  "Both": {
+    "Both": "兩者"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "變更需要輸入你的密碼，重新啟動和更新後仍然有效。在終端機中：ujust firewall。"
+  },
+  "Close": {
+    "Close": "關閉"
+  },
+  "Closed": {
+    "Closed": "已關閉"
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "每個連接埠都對你網路中的所有人開放。防火牆會一直關著，直到你開啟它。"
+  },
+  "Firewall": {
+    "Firewall": "防火牆"
+  },
+  "Host a Minecraft world (Java Edition)": {
+    "Host a Minecraft world (Java Edition)": "代管 Minecraft 世界（Java Edition）"
+  },
+  "It decides which other computers on your network may connect to this one. Your own connections out are never blocked.": {
+    "It decides which other computers on your network may connect to this one. Your own connections out are never blocked.": "決定你網路中的哪些其他電腦可以連線到這台電腦。你自己發出的連線永遠不會被封鎖。"
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "讓各裝置上的資料夾保持一致"
+  },
+  "Like Fedora Workstation: ports 1025 to 65535 are open to your network, for games, file sharing and apps you run. Ports 1 to 1024 are closed, SSH (22) among them.": {
+    "Like Fedora Workstation: ports 1025 to 65535 are open to your network, for games, file sharing and apps you run. Ports 1 to 1024 are closed, SSH (22) among them.": "和 Fedora Workstation 一樣：連接埠 1025 到 65535 對你的網路開放，用於遊戲、檔案分享和你執行的應用程式。連接埠 1 到 1024 已關閉，包括 SSH（22）。"
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "將你的手機與這台電腦連結"
+  },
+  "Log in from another computer. The SSH server must be on too.": {
+    "Log in from another computer. The SSH server must be on too.": "從另一台電腦登入。SSH 伺服器也必須已開啟。"
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "沒有任何變更。"
+  },
+  "On: other computers on your network can reach the app here.": {
+    "On: other computers on your network can reach the app here.": "開啟：你網路中的其他電腦可以存取這裡的應用程式。"
+  },
+  "Open": {
+    "Open": "開放"
+  },
+  "Open to your network": {
+    "Open to your network": "對您的網路開放"
+  },
+  "Port, like 8080 or 6000-6010": {
+    "Port, like 8080 or 6000-6010": "連接埠，例如 8080 或 6000-6010"
+  },
+  "Ports": {
+    "Ports": "連接埠"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play 以及電腦之間的遊戲傳輸"
+  },
+  "Reset": {
+    "Reset": "重設"
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "向附近的手機和電腦傳送檔案"
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "從這台電腦展示一個網站"
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "沒成功。在終端機中，ujust firewall 會顯示原因。"
+  },
+  "The firewall is off": {
+    "The firewall is off": "防火牆已關閉"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "防火牆已關閉。"
+  },
+  "The firewall is on": {
+    "The firewall is on": "防火牆已開啟"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "防火牆已開啟。"
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "無法讀取防火牆的狀態。"
+  },
+  "Turn off": {
+    "Turn off": "停用"
+  },
+  "Turn on": {
+    "Turn on": "啟用"
+  },
+  "Type a port from 1 to 65535, or a range like 6000-6010.": {
+    "Type a port from 1 to 65535, or a range like 6000-6010.": "輸入 1 到 65535 的連接埠，或像 6000-6010 這樣的範圍。"
+  },
+  "Use Oni Blue's firewall": {
+    "Use Oni Blue's firewall": "使用 Oni Blue 的防火牆"
+  },
+  "Web server": {
+    "Web server": "網頁伺服器"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "你在 /etc/oni-blue/firewall.d 裡還有自己的規則。此頁面不會改動它們。"
+  },
+  "You haven't changed any port. The default above is in use.": {
+    "You haven't changed any port. The default above is in use.": "你沒有變更任何連接埠。正在使用上面的預設值。"
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": "你已切換到 Fedora 的 firewalld。請用 firewall-cmd 變更，或切換回 Oni Blue 的防火牆。"
+  },
+  "Your changes. Reset puts a port back to the default.": {
+    "Your changes. Reset puts a port back to the default.": "你的變更。「重設」會把連接埠還原為預設值。"
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "由 firewalld 負責"
+  }
+}

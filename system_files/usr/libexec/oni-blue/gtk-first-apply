@@ -14,6 +14,11 @@ GTK_SH=/usr/share/quickshell/dms/scripts/gtk.sh
 KEY="org.gnome.desktop.interface gtk-theme"
 
 rm -f "$MARK"
+# The installer's "window buttons on the left" (Title bars' own file): apps' own title
+# bars follow, once (hyprbars-toggle keeps them in step after that)
+if [ -f "$CFG/hypr/hyprbars-style.txt" ] || [ -f "$CFG/hypr/hyprbars-buttons.txt" ]; then
+    hyprbars-toggle sync-apps || true
+fi
 [ -f "$GTK_SH" ] || exit 0
 # Set up already (by the person or DMS), or another GTK theme picked: leave it alone
 grep -qs 'dank-colors\.css' "$CFG/gtk-3.0/gtk.css" "$CFG/gtk-4.0/gtk.css" && exit 0

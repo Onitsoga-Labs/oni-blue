@@ -1003,11 +1003,11 @@ svg.ph.eb { width: 1.35em; height: 1.35em; margin-right: .5em; vertical-align: -
 .tbsteps li.done b { color: var(--text); }
 @keyframes tbpulse { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); } }
 
-/* The desktop: Helium on the left, Ghostty and Wallpapers on the right */
+/* The desktop: Web on the left, Ghostty and Wallpapers on the right */
 .tbdesk .tbwins { position: absolute; inset: 0; }
 /* windows stay as they are behind the dash: our DMS does not darken behind popouts */
 .tbw { position: absolute; transition: transform .32s var(--ease), opacity .32s var(--ease); }
-.tbw-helium { left: 1.6%; top: 8.5%; width: 55.4%; bottom: 14%; }
+.tbw-web { left: 1.6%; top: 8.5%; width: 55.4%; bottom: 14%; }
 .tbw-ghostty { left: 58.6%; top: 8.5%; right: 1.6%; height: 37.2%; }
 .tbw-walls { left: 58.6%; top: 47.3%; right: 1.6%; bottom: 14%; }
 .tbdesk .tb-win { aspect-ratio: auto; height: 100%; border-radius: 1.2cqi; box-shadow: 0 1cqi 3cqi -1cqi rgba(0, 0, 0, .5); }

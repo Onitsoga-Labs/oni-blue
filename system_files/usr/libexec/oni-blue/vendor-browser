@@ -1,10 +1,12 @@
 #!/usr/bin/python3 -I
-"""Install and update browsers from their makers' own signed RPM repositories.
+"""Update browsers installed from their makers' own signed RPM repositories.
 
-  vendor-browser install ID...   install (or update) these browsers           (root)
+shortcut: kept only for installs made before 2026-12-02, delete when none are left.
+Oni Blue no longer installs these browsers; it keeps the ones it installed before safe
+and removable. On a computer with none installed it does nothing.
+
   vendor-browser update [ID...]  update the installed ones (daily timer)      (root)
   vendor-browser remove ID...    remove them; profiles in home folders stay   (root)
-  vendor-browser setup           first boot: the ones picked in the installer (root)
   vendor-browser status [ID] [--json]   what's installed, last check, last error
 
 Browsers and their makers' repos, keys and paths: /usr/share/oni-blue/vendor-browsers.json.
@@ -59,13 +61,9 @@ import xml.etree.ElementTree as ET
 
 CATALOG = '/usr/share/oni-blue/vendor-browsers.json'
 KEYS = '/usr/share/oni-blue/browser-keys'
-PICKS = '/etc/oni-blue/browsers'                   # the installer's Browser screen
-BROWSERS = '/usr/share/oni-blue/browsers.json'      # what the installer offers
 LIB = '/var/lib/oni-blue/vendor-browsers'
 INSTALLED = LIB + '/installed'                      # <id>.json per installed browser
 STATUS = LIB + '/status.json'                       # last check, last error (readable by all)
-OFFERED = LIB + '/offered'                          # ids first boot already installed once
-SETUP_DONE = LIB + '/setup-done'
 CACHE = '/var/cache/oni-blue/vendor-browsers'       # downloads, deleted after each run…
 KEEP = CACHE + '/rpms'                              # …but packages: kept (or resumed) for the next try
 WORK = '/var/opt/.oni-vendor-browsers'              # staging and old trees: same filesystem as /opt
@@ -1076,44 +1074,12 @@ def do_remove(cat, bid):
     say('%s is removed. Profiles in home folders stay.' % e['name'])
 
 
-# --- First boot ---------------------------------------------------------------
-def setup(cat):
-    """Install the vendor browsers picked in the installer, once each."""
-    if not os.path.exists(PICKS):
-        return 0
-    with open(PICKS, encoding='utf-8') as f:
-        picks = [l.strip() for l in f if re.match(r'^[a-z0-9_-]+$', l.strip())]
-    vendor = {b['id'] for b in read_json(BROWSERS, []) if isinstance(b, dict) and b.get('how') == 'vendor'}
-    arch = os.uname().machine
-    offered = set()
-    if os.path.exists(OFFERED):
-        with open(OFFERED) as f:
-            offered = {l.strip() for l in f if l.strip()}
-    todo = [b for b in picks if b in vendor and b in cat and b not in offered
-            and arch in (cat[b].get('repos') or {})]
-    if not todo:
-        open(SETUP_DONE, 'a').close()
-        return 0
-    subprocess.run(['/usr/libexec/oni-blue/wait-online', ' and '.join(cat[b]['name'] for b in todo)])
-    rc = 0
-    for bid in todo:
-        if run_install(cat, [bid]) == 0:
-            with open(OFFERED, 'a') as f:
-                f.write(bid + '\n')
-        else:
-            rc = 1
-    if rc == 0:
-        open(SETUP_DONE, 'a').close()
-    return rc
-
-
 # --- Status ------------------------------------------------------------------
 def status(cat, ids, as_json):
     arch = os.uname().machine
     out = {}
-    if not ids:                                      # the ones offered here, and any installed
-        offer = {b.get('app') for b in read_json(BROWSERS, []) if isinstance(b, dict) and b.get('how') == 'vendor'}
-        ids = sorted(b for b in cat if b in offer or installed(b))
+    if not ids:                                      # the installed ones
+        ids = sorted(b for b in cat if installed(b))
     for bid in ids:
         if bid not in cat:
             raise Fail('Unknown browser "%s".' % bid)
@@ -1234,11 +1200,11 @@ def main(argv):
     cat = catalog()
     if cmd == 'status':
         return status(cat, args, as_json)
-    if cmd not in ('install', 'update', 'remove', 'setup'):
-        raise Fail('Unknown command %r. Use install, update, remove, setup or status.' % cmd)
+    if cmd not in ('update', 'remove'):
+        raise Fail('Unknown command %r. Use update, remove or status.' % cmd)
     if os.geteuid() != 0:
         raise Fail('This needs administrator rights: run it with pkexec or sudo.')
-    if cmd in ('install', 'remove') and not args:
+    if cmd == 'remove' and not args:
         raise Fail('Name a browser: %s' % ', '.join(sorted(cat)))
     rc = sandboxed(argv)
     if rc is not None:
@@ -1254,17 +1220,14 @@ def main(argv):
             for d in os.listdir(CACHE):
                 if os.path.join(CACHE, d) != KEEP:
                     shutil.rmtree(os.path.join(CACHE, d), ignore_errors=True)
-        if cmd == 'install':
-            rc = run_install(cat, args)
-        elif cmd == 'update':
-            ids = args or sorted(b for b in cat if installed(b))
+        if cmd == 'update':
+            # Only ones already installed: an id that isn't is never installed here
+            ids = [b for b in (args or sorted(cat)) if installed(b)]
             rc = run_install(cat, ids, quiet_uptodate=not args and not sys.stdout.isatty())
-        elif cmd == 'remove':
+        else:
             rc = 0
             for bid in args:
                 do_remove(cat, bid)
-        else:
-            rc = setup(cat)
         prune_old()
         return rc
     finally:

@@ -8,11 +8,32 @@
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PİN için şifrelenmiş bir disk gerekir ve bu disk şifrelenmemiş."
   },
-  "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": {
-    "Each person sets their own PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust pin.": "Herkes kendi PİN'ini burada belirler. Bir yönetici başka bir hesabın PİN'ini terminalde kapatabilir: ujust pin off NAME. Terminalde: ujust pin."
+  "Change password": {
+    "Change password": "Parolayı değiştir"
   },
-  "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": {
-    "Fingerprint: add one in a terminal with fprintd-enroll, then turn it on in Settings → Security → Lock screen. It unlocks the screen; after a restart, log in with your password.": "Parmak izi: terminalde fprintd-enroll ile bir tane ekleyin, sonra Ayarlar → Güvenlik → Kilit ekranı bölümünden açın. Ekranın kilidini açar; yeniden başlatmadan sonra parolanızla giriş yapın."
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "Parola değiştirilemedi. Hiçbir şey değişmedi."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Bitti: çip yanlış denemeleri unuttu."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Bitti: hesabınızın parolası değişti. Disk, farklı olan kendi parolasını koruyor."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Bitti: parolanız değişti, disk için de."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Bitti: parolanız değişti."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Bitti: parolanız bir sonraki açılıştan itibaren çipten geçecek."
+  },
+  "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": {
+    "Each person sets their own password and PIN here. An administrator can turn off another account's PIN in a terminal: ujust pin off NAME. In a terminal: ujust password and ujust pin.": "Herkes kendi parolasını ve PİN'ini burada belirler. Bir yönetici başka bir hesabın PİN'ini terminalde kapatabilir: ujust pin off NAME. Terminalde: ujust password ve ujust pin."
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Yanlış denemeleri unut"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "PİN, parolanızdan sonra ne kadar süre çalışır"
@@ -22,6 +43,27 @@
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Yeni PİN, 4 ila 12 rakam (boş: olduğu gibi kalsın)"
+  },
+  "New password": {
+    "New password": "Yeni parola"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Yeni parola, en az %1 karakter"
+  },
+  "New recovery key": {
+    "New recovery key": "Yeni kurtarma anahtarı"
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Tek bir parola oturumunuzu açar ve açılışta diskin kilidini, tahmin yürütmeyi engelleyen bu bilgisayarın güvenlik çipi üzerinden açar."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Tek bir parola oturumunuzu açar ve açılışta diskin kilidini açar."
+  },
+  "One password logs you in. The disk isn't encrypted.": {
+    "One password logs you in. The disk isn't encrypted.": "Tek bir parola oturumunuzu açar. Disk şifrelenmemiş."
+  },
+  "PIN": {
+    "PIN": "PİN"
   },
   "PIN changed. It works now.": {
     "PIN changed. It works now.": "PİN değiştirildi. Şimdi çalışıyor."
@@ -47,8 +89,14 @@
   "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
     "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PİN: açık. Parolanızı bir kez yazın (giriş yaparken ya da kilidi açarken), sonra PİN çalışır."
   },
+  "Password": {
+    "Password": "Parola"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "PİN'in ne kadar süre çalışacağını seçin."
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Kurtarma anahtarı, yalnızca parolanız diski açmıyorsa"
   },
   "Save": {
     "Save": "Kaydet"
@@ -56,8 +104,20 @@
   "Saved.": {
     "Saved.": "Kaydedildi."
   },
+  "Set up the chip again": {
+    "Set up the chip again": "Çipi yeniden kur"
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "Bunun için bir yönetici hesabı gerekir."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Bu parola diski açmıyor."
+  },
   "That password isn't right.": {
     "That password isn't right.": "Bu parola doğru değil."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Bu kurtarma anahtarı diski açmıyor."
   },
   "The PIN again": {
     "The PIN again": "PİN'i tekrar yazın"
@@ -68,8 +128,29 @@
   "The PIN service didn't answer. Your password still works.": {
     "The PIN service didn't answer. Your password still works.": "PİN hizmeti yanıt vermedi. Parolanız hâlâ çalışıyor."
   },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "Çipin kilitleme parolası bu bilgisayarda yok ya da çip onu reddetti."
+  },
+  "The new password again": {
+    "The new password again": "Yeni parola yeniden"
+  },
+  "The password service didn't answer. Nothing changed.": {
+    "The password service didn't answer. Nothing changed.": "Parola hizmeti yanıt vermedi. Hiçbir şey değişmedi."
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Güvenlik çipi yanıt vermiyor: açılışta kurtarma anahtarınızı kullanın, sonra çipi aşağıdan yeniden kurun."
+  },
   "The two PINs don't match.": {
     "The two PINs don't match.": "İki PİN eşleşmiyor."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "İki parola eşleşmiyor."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Bu bilgisayarda diskin henüz kullanmadığı bir güvenlik çipi var. Onunla açılıştaki yanlış denemeler durdurulur ve parola daha kısa olabilir."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "Bu bilgisayarda TPM 2.0 çipi yok ya da çip, bellenim ayarlarında kapalı."
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "Bu bilgisayarın diski şifrelenmemiş, bu yüzden PİN kapalı. Parolanızla giriş yapın. (Şifreleme, Oni Blue kurulurken seçilir.)"
@@ -80,7 +161,106 @@
   "Turn on PIN": {
     "Turn on PIN": "PİN'i aç"
   },
+  "Type a new password.": {
+    "Type a new password.": "Yeni bir parola yazın."
+  },
+  "Use the security chip": {
+    "Use the security chip": "Güvenlik çipini kullan"
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "Bu diskle parola en az %1 karakter olmalı."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Üzerinde çalışılıyor. Bu bir dakika sürebilir…"
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Yeni kurtarma anahtarınız. Eskisi artık çalışmaz. Yazın ya da fotoğrafını çekin ve bu bilgisayardan uzak tutun:"
+  },
+  "Your password now": {
+    "Your password now": "Şimdiki parolanız"
+  },
   "Your password, to confirm it's you": {
     "Your password, to confirm it's you": "Parolanız, sizin olduğunuzu doğrulamak için"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "Kurtarma anahtarınız da diski açar."
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Parmak izi ekle"
+  },
+  "Add a security key": {
+    "Add a security key": "Güvenlik anahtarı ekle"
+  },
+  "Add another finger": {
+    "Add another finger": "Başka bir parmak ekle"
+  },
+  "Add another key": {
+    "Add another key": "Başka bir anahtar ekle"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "On parmağın hepsi eklendi."
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Okunamadı. Parmak ucunun tamamıyla yeniden dokunun."
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Parmak izi eklendi. Artık ekranın kilidini açıyor."
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Parmak izi ve güvenlik anahtarı"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Parmak izi: %1 eklendi. Ekranın kilidini açarlar."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Parmak izi: henüz eklenmedi."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Parmak izleri kaldırıldı."
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Anlaşıldı. Parmağınızı kaldırın ve yeniden dokunun."
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "Parmak izi okuyucusu bulunamadı. Bazı okuyucular, Oni Blue'da henüz bulunmayan bir sürücü gerektirir."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Hiçbir anahtar yanıt vermedi. Anahtarı takın, “Güvenlik anahtarı ekle” düğmesine basın, sonra yanıp sönerken dokunun."
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Parmak izlerini kaldır"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Güvenlik anahtarlarını kaldır"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "Güvenlik anahtarı eklendi. Artık ekranın kilidini açıyor."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Güvenlik anahtarı: %1 eklendi. Ekranın kilidini açarlar."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Güvenlik anahtarı: henüz eklenmedi."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "Güvenlik anahtarları bu sistemde desteklenmiyor."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "Güvenlik anahtarları kaldırıldı."
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Bir şeyler ters gitti. Hiçbir şey değişmedi."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "Parmak eklenmedi. Yeniden deneyin ve istendiği her seferde parmağınızı kaldırıp okuyucuya yeniden dokunun."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Bu bilgisayarda kalırlar. Giriş ekranı için de Ayarlar → Karşılayıcı bölümünden açın. Ayarlar → Lock screen bölümündeki “Use system PAM authentication” seçeneğini kapalı tutun: açıkken DMS parmak izlerini ve anahtarları dışarıda bırakır."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Okuyucuya dokunun, kaldırın ve işlem bitene kadar yeniden dokunun."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Güvenlik anahtarınız yanıp sönerken ona dokunun."
   }
 }

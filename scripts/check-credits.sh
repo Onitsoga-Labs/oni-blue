@@ -19,7 +19,7 @@ done < <(grep -rhoE "(raw\.githubusercontent\.com|github\.com)/[A-Za-z0-9_.-]+/[
 # Fedora COPRs
 while read -r copr; do
   grep -qF "copr.fedorainfracloud.org/coprs/$copr" "$README" || missing+=("COPR $copr")
-done < <(sed -n '/^COPRS=(/,/^)/p' build_files/build.sh | grep -oE '^\s+[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' | tr -d ' ')
+done < <(sed -n '/^COPRS=(/,/^)/p' build_files/build-packages.sh | grep -oE '^\s+[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' | tr -d ' ')
 
 # Base images
 while read -r img; do

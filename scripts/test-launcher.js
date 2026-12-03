@@ -143,7 +143,7 @@ eq("lost selection goes first", M.move(secs, rows, { s: 5, i: 5 }, "down"), { s:
 eq("power confirm", M.needsConfirm({ data: { action: "power:reboot" } }), true);
 eq("power lock runs", M.needsConfirm({ data: { action: "power:lock" } }), false);
 eq("remember", M.remember(["b", "a", "c"], "a", 3), ["a", "b", "c"]);
-eq("web app", M.isWebApp({ data: { execString: "helium --profile-directory=Default --app-id=abc" } }), true);
+eq("web app", M.isWebApp({ data: { execString: "chromium-browser --profile-directory=Default --app-id=abc" } }), true);
 
 // Chips: order and hidden from settings, "all" always first (ONI-174)
 const keys = ["all", "webapps", "Media", "Games", "Office"];

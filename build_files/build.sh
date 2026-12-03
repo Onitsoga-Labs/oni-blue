@@ -1,59 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# A failed check names its line, so a silent `test`/`grep -q` failure is findable in the log
+trap 'echo "FAIL: build.sh line $LINENO: $BASH_COMMAND" >&2' ERR
 
-# Every download tries again on a passing server error (2026-11-30: a GitHub HTTP 618
-# stopped a build that worked a minute later). Checksums below still check each file.
-curl() { command curl --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 20 "$@"; }
-
-# Slow mirrors (COPR's pulp server): wait and retry instead of failing the build
-# (2026-12-02: CI and a local build failed on "All mirrors were tried"). Build only.
-mkdir -p /etc/dnf/libdnf5.conf.d
-printf '[main]\nretries=10\ntimeout=120\nminrate=100\nkeepcache=1\n' > /etc/dnf/libdnf5.conf.d/90-oni-build.conf
-# A whole install tries 3 times, a minute apart; downloaded packages are kept between tries
-dnf_install() { local i; for i in 1 2 3; do dnf5 -y install "$@" && return 0; echo "dnf install failed (try $i of 3), waiting 60 s"; sleep 60; done; return 1; }
-
-COPRS=(
-  nett00n/hyprland   # Hyprland, uwsm (not in official Fedora repos)
-  duxlabs/dms        # Dux Modular Shell (DMS)
-  duxlabs/dux-repo   # Quickshell >= 0.3, Ghostty, Dux Files, matugen
-)
-
-# --- Repos -------------------------------------------------------------
-for c in "${COPRS[@]}"; do dnf5 -y copr enable "$c"; done
-
-# --- Packages ----------------------------------------------------------
-mapfile -t PKGS < <(grep -vE '^\s*(#|$)' /ctx/packages.txt)
-# VM tools for this PC's own architecture (x86 and ARM builds come from one list)
-case "$(uname -m)" in
-  x86_64)  PKGS+=(qemu-system-x86-core qemu-device-display-virtio-vga-gl edk2-ovmf) ;;
-  aarch64) PKGS+=(qemu-system-aarch64-core qemu-device-display-virtio-gpu-gl edk2-aarch64) ;;
-esac
-# Hyprland at the exact versions the title bars are built for (pinned, owner 2026-12-02)
-source /ctx/hyprland-pins.sh
-hypr_pins_available "${HYPR_RPMS[@]}"
-PKGS+=("${HYPR_RPMS[@]}")
-# The login screen's users get fixed numbers (/etc/sysusers.d), made before their
-# packages would make them with whatever number is free
-systemd-sysusers /etc/sysusers.d/dms-greeter.conf /etc/sysusers.d/greetd.conf
-dnf_install "${PKGS[@]}"
-rpm -q "${HYPR_RPMS[@]}"   # exactly the pins, nothing newer
-
-# --- Login screen: greetd with DMS's greeter; the GNOME desktop goes (owner, 2026-12-01) ---
-# GDM was GNOME Shell, so the login screen kept the whole GNOME desktop in the image. A
-# broken update is undone by booting the previous version; settings that break the desktop,
-# by the login screen's safe mode. docs/MAINTAINING.md -> Login screen.
-# This set takes nothing else with it (dnf5 remove --assumeno, 2026-12-01). GNOME Software
-# goes here, not with the replaced apps below: it holds gnome-app-list.
-dnf5 -y remove gnome-software gdm gnome-shell mutter gnome-session gnome-session-wayland-session gnome-classic-session \
-  gnome-control-center nautilus ptyxis gnome-initial-setup yelp malcontent-control gnome-user-share \
-  gnome-remote-desktop xdg-desktop-portal-gnome gnome-settings-daemon gnome-online-accounts gvfs-goa \
-  localsearch evolution-data-server gnome-browser-connector
-# What only those held. rpm -e stops the build if anything still needs one (dnf would
-# remove that too). Never libtinysparql (it takes DMS and Dux Files) or malcontent-libs (Flatpak).
-mapfile -t ORPH < <(rpm -q --qf '%{NAME}\n' gnome-shell-common mutter-common gnome-control-center-filesystem \
-  gnome-online-accounts-libs msgraph gnome-bluetooth gnome-bluetooth-libs gjs mozjs140 tinysparql gnome-autoar \
-  desktop-backgrounds-gnome gnome-app-list xorg-x11-xinit malcontent | grep -v ' ')
-[ "${#ORPH[@]}" -eq 0 ] || rpm -e "${ORPH[@]}"
 # Ours: config.toml (system_files) names the greeter, so dux-greeter's install script left
 # it alone; greetd's own copy lands as .rpmnew. Enabled by hand, never `dms-greeter enable`
 # (it asks questions and edits more than this).
@@ -61,9 +10,9 @@ rm -f /etc/greetd/config.toml.rpmnew /etc/greetd/config.toml.backup-*
 systemctl enable greetd.service oni-greeter-keyboard.service
 chmod 0755 /usr/libexec/oni-blue/greeter-keyboard /usr/libexec/oni-blue/safe-mode /usr/libexec/oni-blue/safe-mode-note
 # PIN login (ONI-192): a socket, no daemon; the start-up step only runs once an account
-# has a PIN, and the TPM enrolment once after an install that asked for it
-systemctl enable oni-pin.socket oni-pin-boot.service oni-tpm-enroll.service
-chmod 0755 /usr/libexec/oni-blue/oni-pin /usr/libexec/oni-blue/tpm
+# has a PIN. oni-passwd: the password, disk and chip (ujust password), also a socket.
+systemctl enable oni-pin.socket oni-pin-boot.service oni-passwd.socket
+chmod 0755 /usr/libexec/oni-blue/oni-pin
 # The greeter's Oni Blue look until someone syncs their own (tmpfiles oni-blue-greeter.conf):
 # the colors DMS makes from a new account's wallpaper, made here the same way, as nobody
 mkdir -p /usr/share/oni-blue/greeter /tmp/greeter-colors/cfg
@@ -80,73 +29,12 @@ f=/usr/share/wayland-sessions/hyprland.desktop
 grep -q '^NoDisplay=true' "$f" || sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$f"
 sed -i -e 's/^Name=.*/Name=Oni Blue/' -e '/^Name\[/d' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 
-# --- Cursor not packaged in Fedora (fetched from the upstream release) ---
-# (No Nerd Font download: Ghostty has JetBrains Mono and Nerd Font icons built in,
-#  and Fedora's jetbrains-mono-fonts covers other apps. Saves 233 MB.)
-mkdir -p /usr/share/icons
-# Pinned to a release and checked, like the fonts below (Renovate doesn't watch this one)
-BIBATA_VER=v2.0.7
-curl -fsSL -o /tmp/bibata.tar.xz "https://github.com/ful1e5/Bibata_Cursor/releases/download/$BIBATA_VER/Bibata-Modern-Classic.tar.xz"
-echo "7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8  /tmp/bibata.tar.xz" | sha256sum -c -
-tar -xJf /tmp/bibata.tar.xz -C /usr/share/icons && rm -f /tmp/bibata.tar.xz
+# Ghostty cursor trail shader: vendored in system_files/usr/share/oni-blue/ghostty/shaders
+# (sahaj-b/ghostty-cursor-shaders, MIT, pinned commit). No download at build time.
 
-# --- DMS default fonts not packaged in Fedora (Google Fonts, SIL OFL 1.1) ---
-# Pinned to a commit and checked: fonts are parsed by every app and the login screen
-GF=https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl
-FD=/usr/share/fonts/oni-blue
-FL=/usr/share/licenses/oni-blue-fonts
-mkdir -p "$FD" "$FL"
-curl -fsSL -o "$FD/GoogleSansFlex.ttf" "$GF/googlesansflex/GoogleSansFlex%5BROND,opsz,slnt,wdth,wght%5D.ttf"
-curl -fsSL -o "$FD/DMSerifDisplay-Regular.ttf" "$GF/dmserifdisplay/DMSerifDisplay-Regular.ttf"
-curl -fsSL -o "$FD/DMSerifDisplay-Italic.ttf" "$GF/dmserifdisplay/DMSerifDisplay-Italic.ttf"
-curl -fsSL -o "$FL/GoogleSansFlex-OFL.txt" "$GF/googlesansflex/OFL.txt"
-curl -fsSL -o "$FL/DMSerifDisplay-OFL.txt" "$GF/dmserifdisplay/OFL.txt"
-sha256sum -c - <<SUMS
-a9ac770798857d5e8ac593ced42b22e40a7c08cec98319f92b0eccc2783a77ba  $FD/GoogleSansFlex.ttf
-8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616  $FD/DMSerifDisplay-Regular.ttf
-df74c0ac387baeaeb0fe4f2324e1668e6a3ed8c09cd9796fe162c71753e19e45  $FD/DMSerifDisplay-Italic.ttf
-fc13d69f63e36d284b6e383d4d1463d8ad404f0aa065e57cf961252d51063137  $FL/GoogleSansFlex-OFL.txt
-a3e5cdd67d4571dd0a24fcc968de0efde7ae97ef752daf0906e4767619dd7231  $FL/DMSerifDisplay-OFL.txt
-SUMS
-fc-cache -f "$FD"
 # Brand fonts (Outfit, Plus Jakarta Sans; OFL), vendored in system_files: the wordmark's
 # faces, for any app that wants them by name.
 fc-cache -f /usr/share/fonts/oni-blue-brand
-
-# --- Phosphor icons (MIT, phosphor-icons/web). Thin: the title bar buttons' glyphs
-# (hyprbars, build-hyprbars.sh patch 3). Bold: the installer's small ticks. Duotone: the
-# installer's icons (it runs on this image) and the browser picker's New window and
-# private buttons. Pinned to a tag and checked, so a glyph never moves under us. The
-# fonts' license sits next to them.
-PH_VER=2.1.2
-PH=https://raw.githubusercontent.com/phosphor-icons/web/v$PH_VER
-mkdir -p /usr/share/fonts/phosphor
-curl -fsSL -o /usr/share/fonts/phosphor/Phosphor-Bold.ttf "$PH/src/bold/Phosphor-Bold.ttf"
-echo "10a0a1cb4f8156a420f9f84cf34c4e9871e58ed2ddea1f6a8079ad07243a7fb2  /usr/share/fonts/phosphor/Phosphor-Bold.ttf" | sha256sum -c -
-curl -fsSL -o /usr/share/fonts/phosphor/Phosphor-Thin.ttf "$PH/src/thin/Phosphor-Thin.ttf"
-echo "f40473506b4ab4fcfd2b5c32fb235f9e22def891e58e01da866e1e18974e79f2  /usr/share/fonts/phosphor/Phosphor-Thin.ttf" | sha256sum -c -
-curl -fsSL -o /usr/share/fonts/phosphor/Phosphor-Duotone.ttf "$PH/src/duotone/Phosphor-Duotone.ttf"
-echo "80e6f0d6fa8ce96a9933f48aaabddc592c5d2b52caf8f010a7e54a17c74084bf  /usr/share/fonts/phosphor/Phosphor-Duotone.ttf" | sha256sum -c -
-curl -fsSL -o /usr/share/fonts/phosphor/LICENSE "$PH/LICENSE"
-fc-cache -f /usr/share/fonts/phosphor
-
-# --- Starship prompt (Fedora doesn't package it). Pinned to a release with our own
-# checksums (a checksum from the same release can't catch a swapped release).
-SS_VER=v1.27.0
-case "$(uname -m)" in
-    x86_64)  SS_SUM=10c8eb4cb3b761d9bf59ea828444c2dab36c900b7d69a69e08814b286969df89 ;;
-    aarch64) SS_SUM=341f5cbf24699fa0b27ec88965ad25f862ea09e15d35a543fd6ffdff1d2aa00d ;;
-esac
-SS_URL="https://github.com/starship/starship/releases/download/$SS_VER/starship-$(uname -m)-unknown-linux-musl.tar.gz"
-SS_DIR="$(mktemp -d)"
-curl -fsSL -o "$SS_DIR/s.tar.gz" "$SS_URL"
-echo "$SS_SUM  $SS_DIR/s.tar.gz" | sha256sum -c -
-tar -xzf "$SS_DIR/s.tar.gz" -C /usr/bin starship
-chmod 0755 /usr/bin/starship
-rm -rf "$SS_DIR"
-
-# Ghostty cursor trail shader: vendored in system_files/usr/share/oni-blue/ghostty/shaders
-# (sahaj-b/ghostty-cursor-shaders, MIT, pinned commit). No download at build time.
 
 # --- Updates only from us: once our signing key ships (scripts/setup-signing.sh puts it
 # in system_files/etc/pki/containers/oni-blue.pub), updates from ghcr.io/onitsoga-labs
@@ -200,10 +88,7 @@ for csv in /usr/lib/efi/shim/*/EFI/fedora/BOOT*.CSV; do
 done
 
 # --- Low RAM: lighter replacements and fewer always-on services -------------
-# power-profiles-daemon does the same job as tuned + tuned-ppd (DMS's power-mode
-# toggle uses the same D-Bus API) at a fraction of the memory. Saves ~75 MB.
-dnf5 -y swap tuned-ppd power-profiles-daemon
-dnf5 -y remove tuned
+# power-profiles-daemon replaced tuned + tuned-ppd in build-packages.sh
 systemctl enable power-profiles-daemon.service
 # Password prompts come from DMS itself (its polkit agent, themed like the shell).
 # No second agent: hyprpolkitagent took the session first, so DMS's prompt never
@@ -240,6 +125,30 @@ else
   # shortcut: no user namespaces in this builder, so nft can't check; local builds do
   echo "WARN: firewall rules not checked with nft (no network namespace here)" >&2
 fi
+# Firewall app: its own Quickshell window (runs only while open) and launcher entry. It
+# reads `firewall list`, ss and ip as you (no root); every change runs the helper through
+# pkexec, so DMS's password prompt asks, never a field of ours (MAINTAINING → Firewall app)
+test -x /usr/libexec/oni-blue/firewall-app && bash -n /usr/libexec/oni-blue/firewall-app
+test -s /usr/share/oni-blue/firewall-app/shell.qml
+command -v ss ip qs >/dev/null
+# Wallpapers and Firewall draw their own maximize and close (shared OniWindowButtons.qml),
+# so our title bar stays off them
+for t in Wallpapers Firewall; do grep -qP "^org\\\\.quickshell\tnobar\t$t\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
+for a in wallpapers-app firewall-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
+# Both float in the middle, like DMS's settings windows
+grep -q 'name = "oni-wallpapers-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
+grep -q 'name = "oni-firewall-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
+grep -qx 'Exec=/usr/libexec/oni-blue/firewall-app' /usr/share/applications/com.onitsoga.OniBlue.Firewall.desktop
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Firewall.desktop
+test -u /usr/bin/pkexec
+grep -q '<annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-blue/firewall</annotate>' \
+    /usr/share/polkit-1/actions/com.onitsoga.oniblue.firewall.policy
+python3 -c "import xml.dom.minidom as m; m.parse('/usr/share/polkit-1/actions/com.onitsoga.oniblue.firewall.policy')"
+( ! grep -q 'echoMode' /usr/share/oni-blue/firewall-app/shell.qml )
+mkdir -p /tmp/fwl && echo 'add element inet oni_blue open_tcp { 22 }' > /tmp/fwl/local.nft
+ONI_FW_DIR=/tmp/fwl setpriv --reuid=65534 --regid=65534 --clear-groups /usr/libexec/oni-blue/firewall list \
+    | jq -e '.changes == [{"open": true, "spec": "22/tcp"}] and .other == false' >/dev/null
+rm -rf /tmp/fwl
 # Location is the person's choice: GeoClue answers no app unless its agent runs, and the
 # agent starts only for accounts that chose "Use my location" in the installer (it writes
 # ~/.config/autostart/geoclue-demo-agent.desktop; `ujust location on|off` changes it later).
@@ -263,25 +172,7 @@ setcap "cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace+pe" "$(comm
 # 2. CPU power draw: udev rule in /usr/lib/udev/rules.d/90-oni-blue-powercap.rules (admins only)
 # 3. fans: sensors are detected on first boot (oni-sensors-detect.service)
 systemctl enable oni-sensors-detect.service lm_sensors.service
-# One task manager: the DMS system monitor (GNOME System Monitor would be a second one)
-dnf5 -y remove gnome-system-monitor
 
-# --- A smaller image: less to copy at install and to download in updates -----
-# (Removing only hides a base package; scripts/rechunk.sh, run after the build, is what
-# leaves it out of the published image.)
-# Leaf packages from the Silverblue base that nothing here needs (~230 MB): the AWS
-# SDK (only an optional upload target of the sos report tool), GNOME's help pages and
-# GNOME's own wallpapers (DMS points at ours everywhere).
-for p in python3-boto3 python3-botocore python3-s3transfer gnome-user-docs gnome-backgrounds; do
-  if rpm -q "$p" >/dev/null; then dnf5 -y remove "$p"; fi
-done
-
-# --- App launcher cleanup ----------------------------------------------------
-# Remove apps we replace: Rygel (TV media sharing, unused network service),
-# GNOME Software (Bazaar replaces it), GNOME Tour (not our tour), Firefox RPM (apps must update without
-# a restart). Helium is the browser; anyone can add Firefox from Bazaar. fedora-chromium-config-gnome
-# makes Chrome and Chromium install the GNOME Shell extension; there's no GNOME here.
-for p in rygel gnome-software firefox firefox-langpacks gnome-tour fedora-chromium-config-gnome; do rpm -q "$p" >/dev/null && dnf5 -y remove "$p"; done
 # Hide rofi's own launcher entries everywhere (rofi is only for the quit dialog)
 for f in /usr/share/applications/rofi.desktop /usr/share/applications/rofi-theme-selector.desktop; do
   sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$f"
@@ -300,8 +191,8 @@ hide /usr/share/applications/org.gnome.ColorProfileViewer.desktop
 # --- Services --------------------------------------------------------------
 systemctl enable oni-flatpak-tray.service   # tray icons for Flatpak apps
 systemctl enable oni-flatpak-install.service  # desktop apps from Flathub (first boot, then new ones)
-systemctl enable oni-vendor-browsers-setup.service oni-vendor-browsers.timer  # Chrome, Edge, Vivaldi from their makers: first boot, then daily
-systemctl --global enable oni-vendor-browsers-notice.timer  # a notification when one of them stops getting updates
+systemctl enable oni-vendor-browsers.timer  # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily update of Chrome, Edge, Vivaldi from their makers)
+systemctl --global enable oni-vendor-browsers-notice.timer  # same shortcut: a notification when one of them stops getting updates
 systemctl --global enable oni-apps-status.service oni-apps-status.path  # a notice while they download
 chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status /usr/libexec/oni-blue/pdf-viewer
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
@@ -330,7 +221,7 @@ systemctl --global enable oni-housekeeping.timer   # weekly tidy-up: old trash, 
 systemctl --global mask grub-boot-success.timer grub-boot-success.service
 systemctl --global enable oni-browser-default.path # links always go through the browser picker (its own setting)
 
-# --- Homebrew and Helium (apps update without a restart) ------------------------
+# --- Homebrew (apps update without a restart) ------------------------------------
 systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
 # Homebrew belongs to the first account (brew-setup gives it uid 1000). Its shell hooks
 # run brew's own files: only for that account, never for root or another account, or
@@ -341,11 +232,11 @@ sed -i 's|    if test -d /home/linuxbrew/.linuxbrew$|    if test -O /home/linuxb
 grep -q -- '-O /home/linuxbrew/.linuxbrew && "$(id -u)" != 0' /etc/profile.d/brew.sh
 [ "$(grep -c -- '-O /home/linuxbrew/.linuxbrew' /etc/profile.d/brew-bash-completion.sh)" = 2 ]
 grep -q 'test -O /home/linuxbrew/.linuxbrew; and test (id -u) -ne 0' /usr/share/fish/vendor_conf.d/ublue-brew.fish
-systemctl --global enable oni-browser-setup.service  # first login: the browsers picked in the installer (else Helium), links via the picker
+systemctl --global enable oni-browser-setup.service  # first login: links go through the browser picker, once
 systemctl --global enable oni-welcome-guide.service  # a new account's first login: the welcome guide opens, once
 systemctl --global enable oni-gtk-first-apply.service  # a new account's first login: DMS's GTK colors on, once (GTK 3 follows light/dark)
 systemctl --global enable oni-presets-first-apply.service  # a new account's first login: the installer's Windows/Mac/GNOME pick, once (only with its marker)
-systemctl --global enable oni-thorium-update.timer   # daily Thorium update, only once installed (it can't update itself)
+systemctl --global enable oni-thorium-update.timer   # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily Thorium update)
 systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
 
 # --- First boot and login: the screen always shows something ---------------------
@@ -522,15 +413,15 @@ grep -q 'pam_systemd_loadkey.so keyname=oni-pin$' /usr/lib/pam.d/oni-greetd
 grep -q '^auth  *substack  *system-auth$' /etc/pam.d/dankshell
 ( ! grep -q 'BEGIN DMS' /etc/pam.d/dankshell )   # ours, so `dms auth sync` leaves it alone
 for m in pam_exec pam_systemd_loadkey pam_unix pam_faildelay pam_oo7; do test -f "/usr/lib64/security/$m.so"; done
-command -v keyctl systemd-cryptenroll findmnt lsblk >/dev/null
-systemctl -q is-enabled oni-pin.socket oni-pin-boot.service oni-tpm-enroll.service
+command -v keyctl systemd-cryptenroll findmnt lsblk chpasswd cryptsetup tpm2_getcap tpm2_changeauth tpm2_dictionarylockout >/dev/null
+systemctl -q is-enabled oni-pin.socket oni-pin-boot.service oni-passwd.socket
 # The login screen (greetd, xdm_t) may only write a socket labelled xdm_var_run_t: Fedora's
 # policy gives /run/greetd*.sock that label. Else its PIN quietly fails (seen in the VM).
 grep -qx 'ListenStream=/run/greetd-oni-pin.sock' /usr/lib/systemd/system/oni-pin.socket
 matchpathcon -m sock_file /run/greetd-oni-pin.sock | grep -q ':xdm_var_run_t:'
 ( ! grep -qs '^Wants=.*tpm2.target' /usr/lib/systemd/system/oni-*.service )   # no TPM wait at every start
 test ! -e /var/lib/oni-blue/pin   # nobody has a PIN in the image
-bash -n /usr/libexec/oni-blue/tpm
+test ! -e /usr/libexec/oni-blue/tpm && test ! -e /usr/lib/systemd/system/oni-tpm-enroll.service   # retired 2026-12-02
 test -f /etc/xdg/quickshell/dms-plugins/oniPin/plugin.json
 test -f /etc/xdg/quickshell/dms-plugins/oniPin/OniPinSettings.qml
 jq -e '.oniPin.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
@@ -602,7 +493,11 @@ grep -q 'ANY_COLOR, ANY_BRIGHT = 65, (0.22, 0.58)' /usr/libexec/oni-blue/wallpap
 )
 test -L /etc/systemd/system/timers.target.wants/oni-flatpak-update.timer
 ( ! grep -qx com.valvesoftware.Steam /usr/share/oni-blue/flatpaks.list )   # Steam is offered, not forced
-( ! grep -qx org.mozilla.firefox /usr/share/oni-blue/flatpaks.list )   # No Firefox: Helium is the browser; Firefox is one click in Bazaar
+( ! grep -qx org.mozilla.firefox /usr/share/oni-blue/flatpaks.list )   # No Firefox: GNOME Web is the browser; Firefox is one click in Bazaar
+# Vendors' own Flatpak sources are in Bazaar from the start (seeded once by Flatpak; a removed one stays removed), never installed
+grep -qx 'Url=oci+https://getartcraft.com' /usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo
+for r in /usr/share/flatpak/remotes.d/*.flatpakrepo; do grep -q '^GPGKey=' "$r"; done
+( ! grep -q artcraft /usr/libexec/oni-blue/flatpak-install )
 # Keyboard shortcuts ship as DMS's own binds file
 grep -q 'cycle_next' /etc/skel/.config/hypr/dms/binds.lua
 # Dux Files asks for its own blur; it ships off, so turn it on (or it shows glass with no blur)
@@ -641,28 +536,27 @@ test -s /usr/share/homebrew.tar.zst
 test -L /etc/systemd/system/multi-user.target.wants/brew-setup.service
 test -L /etc/systemd/system/timers.target.wants/brew-upgrade.timer
 test -L /etc/systemd/user/graphical-session.target.wants/oni-browser-setup.service
+# shortcut: kept only for installs made before 2026-12-02, delete when none are left
 test -L /etc/systemd/user/timers.target.wants/oni-thorium-update.timer
-# The installer's Browser screen and first login read one list: every entry complete,
-# Flathub ones by app id, ids the browser picker knows
-jq -e 'length >= 2 and all(.[]; (.id | test("^[a-z0-9_-]+$")) and .name and .text and .source
-       and (.how | IN("homebrew", "flathub", "github", "vendor")) and .app) and any(.[]; .pick)' /usr/share/oni-blue/browsers.json >/dev/null
-# Bazaar adds and removes the Flathub ones. Every other browser's card names the ujust
-# command that removes it, and that command exists (owner, 2026-11-29)
-jq -e 'all(.[]; .how == "flathub" or (.remove // "" | test("^ujust [a-z0-9-]+$")))' /usr/share/oni-blue/browsers.json >/dev/null
-# Each Flathub browser carries Bazaar's rating and Flathub's verified flag for its card
-# (scripts/check-browsers.py --write refreshes them)
-jq -e 'all(.[]; .how != "flathub" or ((.bazaar | IN("Safe", "Low Risk", "Medium Risk", "High Risk")) and (.verified | type == "boolean")))' /usr/share/oni-blue/browsers.json >/dev/null
-for r in $(jq -r '.[] | .remove // empty | sub("^ujust "; "")' /usr/share/oni-blue/browsers.json); do
-  grep -q "^$r:" /usr/share/oni-blue/just/oni-blue.just
-done
-for x in browser-setup thorium-setup wait-online helium-setup flatpak-install; do test -x "/usr/libexec/oni-blue/$x"; bash -n "/usr/libexec/oni-blue/$x"; done
+# Retired 2026-12-02 (owner): GNOME Web is the one browser; any other comes from Bazaar.
+# No browser list, no first-login or first-boot installs, no install-* recipes for them.
+test ! -e /usr/share/oni-blue/browsers.json
+test ! -e /usr/libexec/oni-blue/helium-setup
+test ! -e /usr/libexec/oni-blue/wait-online
+test ! -e /etc/skel/.config/net.imput.helium
+test ! -e /usr/lib/systemd/system/oni-vendor-browsers-setup.service
+test ! -e /etc/systemd/system/multi-user.target.wants/oni-vendor-browsers-setup.service
+( ! grep -qE '^install-(helium|thorium|chrome|edge|vivaldi):' /usr/share/oni-blue/just/oni-blue.just )
+( ! grep -qE 'helium-setup|wait-online|oni-blue/browsers\.json' /usr/libexec/oni-blue/browser-setup /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/thorium-setup /usr/libexec/oni-blue/vendor-browser )
+for x in browser-setup thorium-setup flatpak-install; do test -x "/usr/libexec/oni-blue/$x"; bash -n "/usr/libexec/oni-blue/$x"; done
+# Browsers installed through Oni Blue before 2026-12-02 keep their updates and stay removable
+# (shortcut: kept only for installs made before 2026-12-02, delete when none are left).
 # Thorium starts through our launcher, which gives its web apps a lasting path
 test -x /usr/libexec/oni-blue/thorium; sh -n /usr/libexec/oni-blue/thorium
 grep -q 'CHROME_WRAPPER=/usr/libexec/oni-blue/thorium' /usr/libexec/oni-blue/thorium
-grep -q 'Exec=$LAUNCHER' /usr/libexec/oni-blue/thorium-setup
-# Browsers from their makers' signed RPMs (docs/MAINTAINING.md -> Browsers from their
-# makers): never in the image, downloaded on the PC. The tool, its list, the pinned keys
-# (each file holds exactly the keys the list pins), the units and their sandbox.
+# The makers' browsers (docs/MAINTAINING.md -> Browsers from their makers): never in the
+# image, only updated or removed where one was installed. The tool, its list, the pinned
+# keys (each file holds exactly the keys the list pins), the units and their sandbox.
 VBC=/usr/share/oni-blue/vendor-browsers.json
 test -x /usr/libexec/oni-blue/vendor-browser
 python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/vendor-browser').read())"
@@ -686,18 +580,12 @@ for id in $(jq -r '.browsers | keys[]' "$VBC"); do
   [ "$got" = "$want" ] || { echo "FAIL: $key holds [$got], $VBC pins [$want]" >&2; exit 1; }
 done
 rm -rf "$vb_gnupg"
-/usr/libexec/oni-blue/vendor-browser status --json | jq -e 'has("chrome") and has("edge") and has("vivaldi")' >/dev/null
-# The installer's makers' browsers: in the list, for the processors it has repos for,
-# with the maker's terms line and a privacy note (ONI-145), and their ujust recipes
-jq -e --slurpfile c "$VBC" '[.[] | select(.how == "vendor")] | length > 0 and all(.[]; . as $b
-       | $c[0].browsers[$b.app] as $e | $e != null and $b.id == $b.app and ($b.arches | length > 0)
-       and all($b.arches[]; . as $a | $e.repos | has($a)) and ($b.terms | length > 0)
-       and ($b.termsLinks | length > 0) and ($b.privacy | length > 0))' /usr/share/oni-blue/browsers.json >/dev/null
-( ! jq -e 'any(.[]; .id == "chromium")' /usr/share/oni-blue/browsers.json >/dev/null )   # owner: unverified, no maker package
-for r in $(jq -r '.[] | select(.how == "vendor") | "install-" + .id' /usr/share/oni-blue/browsers.json) browsers; do
+[ "$(/usr/libexec/oni-blue/vendor-browser status --json | jq -c .)" = "{}" ]   # none installed: it does nothing
+( ! /usr/libexec/oni-blue/vendor-browser install chrome 2>/dev/null )         # and never installs one
+for r in remove-helium remove-thorium remove-chrome remove-edge remove-vivaldi browsers; do
   grep -q "^$r:" /usr/share/oni-blue/just/oni-blue.just
 done
-for u in oni-vendor-browsers.service oni-vendor-browsers-setup.service; do
+for u in oni-vendor-browsers.service; do
   f=/usr/lib/systemd/system/$u
   for l in ProtectSystem=strict ProtectHome=yes PrivateTmp=yes NoNewPrivileges=yes RestrictSUIDSGID=yes \
            'ReadWritePaths=/var/opt /var/usrlocal/bin /var/usrlocal/share' StateDirectory=oni-blue/vendor-browsers \
@@ -708,16 +596,11 @@ for u in oni-vendor-browsers.service oni-vendor-browsers-setup.service; do
     case "$l" in Environment=*) ;; *) grep -qF "'$l'" /usr/libexec/oni-blue/vendor-browser || { echo "FAIL: vendor-browser's SANDBOX lacks $l" >&2; exit 1; } ;; esac
   done
 done
-grep -q '^Type=exec$' /usr/lib/systemd/system/oni-vendor-browsers-setup.service   # never holds boot
 grep -q '^Type=oneshot$' /usr/lib/systemd/system/oni-vendor-browsers.service       # nothing stays running
 test -L /etc/systemd/system/timers.target.wants/oni-vendor-browsers.timer
-test -L /etc/systemd/system/multi-user.target.wants/oni-vendor-browsers-setup.service
-# Its two /usr/local folders exist before it runs; first boot backs off and stops
+# Its two /usr/local folders exist before it runs
 grep -qx 'd /var/usrlocal/bin 0755 root root -' /usr/lib/tmpfiles.d/oni-vendor-browsers.conf
 grep -qx 'd /var/usrlocal/share 0755 root root -' /usr/lib/tmpfiles.d/oni-vendor-browsers.conf
-for l in RestartSteps=6 RestartMaxDelaySec=6h StartLimitBurst=8 RuntimeMaxSec=4h; do
-  grep -qx "$l" /usr/lib/systemd/system/oni-vendor-browsers-setup.service
-done
 grep -qx 'TimeoutStartSec=4h' /usr/lib/systemd/system/oni-vendor-browsers.service
 grep -qF "'RuntimeMaxSec=4h'" /usr/libexec/oni-blue/vendor-browser
 test -L /etc/systemd/user/timers.target.wants/oni-vendor-browsers-notice.timer
@@ -904,7 +787,7 @@ test -s /usr/share/oni-blue/startup/shell.qml && test -s /usr/share/oni-blue/mar
 chmod 0755 /usr/share/oni-blue/i18n/oni_i18n.py
 test -s /usr/share/oni-blue/i18n/OniI18n.qml
 test -x /usr/share/oni-blue/i18n/oni-tr
-for a in startup wallpapers-app browser-picker; do
+for a in startup wallpapers-app browser-picker firewall-app; do
     test -f "/usr/share/oni-blue/$a/OniI18n.qml"
     test -s "/usr/share/oni-blue/$a/translations/de.json"
 done
@@ -987,8 +870,19 @@ test -d /usr/share/icons/Bibata-Modern-Classic
 glib-compile-schemas /usr/share/glib-2.0/schemas 2>&1 | grep -v "are deprecated" || true
 [ "$(gsettings get org.gnome.desktop.interface cursor-theme 2>/dev/null)" = "'Bibata-Modern-Classic'" ] \
   || { echo "FAIL: cursor-theme default is not Bibata" >&2; exit 1; }
+# Papirus icons: GTK's default, and DMS's per-mode pair in skel (each theme must exist)
+[ "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null)" = "'Papirus-Dark'" ] \
+  || { echo "FAIL: icon-theme default is not Papirus-Dark" >&2; exit 1; }
+for t in Papirus Papirus-Dark Papirus-Light; do test -s "/usr/share/icons/$t/icon-theme.cache"; done
+for t in $(jq -r '.iconThemeDark, .iconThemeLight' /etc/skel/.config/dms/settings.json); do test -f "/usr/share/icons/$t/index.theme"; done
+test -s /usr/share/licenses/papirus-icon-theme/LICENSE
 [ "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null)" = "'adw-gtk3-dark'" ] \
   || { echo "FAIL: gtk-theme default is not adw-gtk3-dark" >&2; exit 1; }
+# GNOME Web is the image's browser; nothing privacy-related on by default (owner, 2026-12-02)
+rpm -q epiphany >/dev/null
+test -f /usr/share/applications/org.gnome.Epiphany.desktop
+[ "$(gsettings get org.gnome.Epiphany use-search-suggestions 2>/dev/null)" = false ] \
+  || { echo "FAIL: GNOME Web search suggestions are on by default" >&2; exit 1; }
 test -d /usr/share/themes/adw-gtk3-dark/gtk-3.0
 test -s /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl
 test -s /usr/share/oni-blue/starship.toml
@@ -1010,6 +904,12 @@ grep -q '^default=hyprland;gtk' /usr/share/xdg-desktop-portal/hyprland-portals.c
     || { echo "FAIL: Hyprland's own portals.conf changed; check /etc/xdg/xdg-desktop-portal/hyprland-portals.conf still matches it" >&2; exit 1; }
 desktop-file-validate /usr/share/applications/oni-browser-picker.desktop
 test -s /usr/share/icons/hicolor/scalable/apps/oni-browser-picker.svg
+test -s /usr/share/icons/hicolor/scalable/apps/oni-your-style.svg
+# Fingerprint and security keys: DMS's probe looks for both PAM modules; oni-auth adds them
+test -f /usr/lib64/security/pam_fprintd.so && test -f /usr/lib64/security/pam_u2f.so
+command -v fprintd-enroll pamu2fcfg >/dev/null
+grep -q '^-auth .*pam_u2f.so' /etc/pam.d/sudo && ( ! grep -v '^#' /etc/pam.d/sudo | grep -q nouserok )   # sudo: key or finger, never a free pass
+test -x /usr/libexec/oni-blue/oni-auth && /usr/libexec/oni-blue/oni-auth selftest
 # Mail and Maps in DMS Default apps (ONI-155): web mail and OpenStreetMap entries
 chmod 0755 /usr/libexec/oni-blue/web-handler
 desktop-file-validate /usr/share/applications/oni-webmail-gmail.desktop /usr/share/applications/oni-webmail-outlook.desktop /usr/share/applications/oni-webmaps-osm.desktop /usr/share/applications/oni-web-ask.desktop
@@ -1017,17 +917,12 @@ desktop-file-validate /usr/share/applications/oni-webmail-gmail.desktop /usr/sha
 grep -qx 'x-scheme-handler/mailto=oni-web-ask.desktop' /usr/share/applications/hyprland-mimeapps.list
 grep -qx 'x-scheme-handler/geo=oni-web-ask.desktop' /usr/share/applications/hyprland-mimeapps.list
 test "$(/usr/libexec/oni-blue/web-handler --print osm geo:1,2)" = 'https://www.openstreetmap.org/?mlat=1&mlon=2#map=15/1/2'
-# KeePassXC: the browser extension reaches it through this helper (Helium link in /etc/skel)
-test -x /usr/bin/keepassxc-proxy
-test -s /etc/skel/.config/net.imput.helium/NativeMessagingHosts/org.keepassxc.keepassxc_browser.json
+# No password manager in the image (owner, 2026-12-02): people pick their own (Bazaar, or rpm-ostree)
+( ! rpm -q keepassxc >/dev/null )
 STARSHIP_CONFIG=/usr/share/oni-blue/starship.toml starship print-config >/dev/null
 # Title-bar plugin must be built for this exact Hyprland, or it won't load
 test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%{VERSION}' hyprland)"
 
-# --- Cleanup: keep COPRs disabled in the shipped image -----------------
-for c in "${COPRS[@]}"; do dnf5 -y copr disable "$c" || true; done
-dnf5 clean all
-rm -f /etc/dnf/libdnf5.conf.d/90-oni-build.conf   # build-only download retries
 # Build logs stay out of the shipped image (they hold nothing personal,
 # but a clean /var keeps every install identical)
 rm -f /var/log/dnf5.log* /var/lib/dnf/system-repo.lock
@@ -1053,10 +948,9 @@ done
 ( ! grep -rq '^ExecStart' /usr/lib/systemd/user/dms.service.d )
 [ "$(rpm -qf --qf '%{NAME}' /usr/share/quickshell/dms/shell.qml)" = dms ]
 [ "$(sed 's/^v//' /usr/share/quickshell/dms/VERSION)" = "$(rpm -q --qf '%{VERSION}' dms)" ]
-# Title bars: Auto by default; our picks (Ghostty and our Quickshell windows a bar) are a
-# system default the user's hyprbars-user.txt overrides (ONI-163)
+# Title bars: Auto by default; our picks (Ghostty a bar; Wallpapers and Firewall none, they
+# draw their own, checked above) are a system default the user's hyprbars-user.txt overrides (ONI-163)
 grep -qP '^com\\\.mitchellh\\\.ghostty\tbar$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt
-grep -qP '^org\\\.quickshell\tbar\tWallpapers$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt
 grep -q 'hyprbars-defaults.txt' /usr/share/oni-blue/hypr/general.lua
 ( ! grep -qvP '^#' /etc/skel/.config/hypr/hyprbars-user.txt )
 test -x /usr/bin/hyprbars-toggle && bash -n /usr/bin/hyprbars-toggle

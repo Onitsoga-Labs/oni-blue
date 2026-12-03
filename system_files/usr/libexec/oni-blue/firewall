@@ -1,6 +1,7 @@
 #!/bin/bash
-# Oni Blue's firewall: oni-firewall.service and `ujust firewall`. Runs as root.
-#   load | unload | status | open PORT/PROTO | close PORT/PROTO | use-firewalld | use-oni
+# Oni Blue's firewall: oni-firewall.service, `ujust firewall` and the Firewall app
+# (/usr/share/oni-blue/firewall-app, through pkexec). Runs as root, except `list`.
+#   load | unload | status | list | open PORT/PROTO... | close PORT/PROTO... | off | use-firewalld | use-oni
 # Our rules: /usr/share/oni-blue/firewall/oni-blue.nft (updates with the OS).
 # Yours: /etc/oni-blue/firewall.d/*.nft. The image never ships a file there, so updates
 # keep them. open/close write local.nft. Only our table is ever touched (never
@@ -65,8 +66,32 @@ ports() {
         | if . == "" then "none" else . end'
 }
 
+# Several ports in one call: the Firewall app opens an app's ports with one password
+if [[ ${1:-} == open || ${1:-} == close ]] && (( $# > 2 )); then
+    op=$1; shift
+    for s in "$@"; do "$0" "$op" "$s"; done
+    exit 0
+fi
+
 case "${1:-}" in
   load)   load ;;
+  list)
+    # For the Firewall app, as you (no root): on|firewalld|off, your open/close lines in
+    # local.nft, and whether you have other rules of your own
+    state=off
+    if systemctl -q is-active oni-firewall.service; then state=on
+    elif systemctl -q is-active firewalld.service; then state=firewalld; fi
+    el='^\(add\|delete\) element inet oni_blue open_\(tcp\|udp\) { \([0-9-]*\) }$'
+    other=false
+    [ -n "$(ls "$DIR"/*.nft 2>/dev/null | grep -vxF "$LOCAL"
+            grep -sv -e '^\s*#' -e '^\s*$' -e "$el" "$LOCAL")" ] && other=true
+    { sed -n "s/$el/\\1 \\3\\/\\2/p" "$LOCAL" 2>/dev/null || true; } |
+        jq -cRn --arg state "$state" --argjson other "$other" \
+            '{state: $state, other: $other, changes: [inputs | split(" ") | {open: (.[0] == "add"), spec: .[1]}]}' ;;
+  off)
+    systemctl disable --now oni-firewall.service
+    echo "The firewall is off: every port is open to your network. It stays off after restarts."
+    echo "Turn it on: ujust firewall use-oni" ;;
   unload) nft delete table inet oni_blue 2>/dev/null || true ;;
   open)
     spec "${2:-}"; ours_active; forget
@@ -114,5 +139,5 @@ case "${1:-}" in
     systemctl disable --now firewalld.service
     systemctl enable --now oni-firewall.service
     echo "Oni Blue's firewall is in charge now. It stays after updates." ;;
-  *) echo "Use: $0 load|unload|status|open PORT/PROTO|close PORT/PROTO|use-firewalld|use-oni" >&2; exit 2 ;;
+  *) echo "Use: $0 load|unload|status|list|open PORT/PROTO...|close PORT/PROTO...|off|use-firewalld|use-oni" >&2; exit 2 ;;
 esac

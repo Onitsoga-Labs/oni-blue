@@ -197,6 +197,16 @@ def main():
         os.rename("/run/greetd-oni-pin.sock.off", "/run/greetd-oni-pin.sock")
         tool["close_window"](USER)
 
+    # sudo (ours): a key or fingerprint first, then the password. Nothing added here
+    # (no u2f_keys, no fprintd): it must go straight to the password, quickly
+    print("== sudo: no key, no fingerprint")
+    t = time.time()
+    r, p, i, _ = login("sudo", PASSWORD)
+    check("the password works", r == 0)
+    check("...without waiting for a finger or key", time.time() - t < 8)
+    check("a wrong password doesn't", login("sudo", "wrong")[0] != 0)
+    check("an empty one doesn't (no key is no free pass)", login("sudo", "")[0] != 0)
+
     print(f"passed {passed}, failed {failed}")
     return 1 if failed else 0
 

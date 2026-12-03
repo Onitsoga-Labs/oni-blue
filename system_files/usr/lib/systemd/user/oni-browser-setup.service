@@ -1,16 +1,14 @@
-# First login: the browsers picked in the installer (Helium if it didn't ask), and links
-# through the browser picker. Once per account; waits for the internet if there's none.
+# First login: links go through the browser picker. Once per account.
 [Unit]
 # Not for the login screen: its user (greeter) runs user services too
 ConditionUser=!greeter
-Description=Set up your browser
-After=graphical-session.target network-online.target
+Description=Send links to the browser picker
+After=graphical-session.target
 ConditionPathExists=!%h/.local/state/oni-blue/browsers-installed
 
 [Service]
-Type=exec
+Type=oneshot
 ExecStart=/usr/libexec/oni-blue/browser-setup
-Nice=10
 
 [Install]
 WantedBy=graphical-session.target
