@@ -119,7 +119,7 @@ shot 1-auto 1
 echo "== S1 Auto (new account): who gets a bar"
 ok "Ghostty: bar (our default)"           "has_bar $GH"
 ok "GTK4 window: none, draws its own"    "! has_bar $NA"
-ok "Wallpapers: bar (our default)"        "has_bar $WP"
+ok "Wallpapers: none, its own buttons (our default)" "! has_bar $WP"
 [ -n "$ZX" ] && ok "X11 GTK dialog: none (asks for none)" "! has_bar $ZX"
 [ -n "$XA" ] && ok "X11 $X11APP: bar"     "has_bar $XA"
 
@@ -143,13 +143,13 @@ shot 4-files-two-bars 0.3
 tb set zenity auto "GTK4 test"
 ok "Auto: its own bar only"            "! has_bar $NA"
 
-echo "== S5 Shared class: hide Wallpapers only"
-tb set org.quickshell nobar Wallpapers
-ok "Wallpapers: none"                     "! has_bar $WP"
-ok "saved with its title"                 "grep -qP '^org\.quickshell\tnobar\tWallpapers$' $HY/hyprbars-user.txt"
+echo "== S5 Shared class: a bar on Wallpapers only"
+tb set org.quickshell bar Wallpapers
+ok "Wallpapers: bar"                      "has_bar $WP"
+ok "saved with its title"                 "grep -qP '^org\.quickshell\tbar\tWallpapers$' $HY/hyprbars-user.txt"
 focus $WP; as dms ipc call dash open plugin_titleBars; shot 5-tab-wallpapers 2; as dms ipc call dash close
 tb set org.quickshell auto Wallpapers
-ok "back: Wallpapers bar"                 "has_bar $WP"
+ok "back: Wallpapers none (our default)"  "! has_bar $WP"
 
 echo "== S6 Old file (two columns, as people have now)"
 printf '%s\n' '# class<TAB>bar or nobar. Missing line = Auto (a bar only if the app draws none).' \
@@ -161,7 +161,7 @@ ok "old Ghostty line: bar"                "has_bar $GH"
 tb set org.quickshell bar Wallpapers
 ok "a title line beats the old app line"  "has_bar $WP"
 tb reset
-ok "reset: back to our defaults"          "has_bar $WP && has_bar $GH"
+ok "reset: back to our defaults"          "! has_bar $WP && has_bar $GH"
 
 echo "== S7 All windows: Off, On for all, Auto"
 tb set zenity nobar "GTK4 test"
