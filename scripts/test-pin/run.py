@@ -197,6 +197,80 @@ def main():
         os.rename("/run/greetd-oni-pin.sock.off", "/run/greetd-oni-pin.sock")
         tool["close_window"](USER)
 
+    # The login screen's fingerprint (ONI-203). A copy of the real file with a stand-in for
+    # pam_fprintd (no reader here): /run/finger-result says match (0) or not (1), and
+    # /run/finger-calls counts the tries. Its pam_oo7 line writes down what pam_oo7 gets.
+    print("== oni-greetd: fingerprint")
+    with open("/usr/lib/pam.d/oni-greetd") as f:
+        real = f.read()
+    FP = "pam_fprintd.so max-tries=2 timeout=10"
+    OO7 = "-auth    optional                    pam_oo7.so"
+    assert real.count(FP) == 1 and real.count(OO7) == 1
+    dump = "auth optional pam_exec.so expose_authtok /run/dump-authtok"
+    with open("/run/fake-finger", "w") as f:
+        f.write("#!/bin/sh\necho try >> /run/finger-calls\nexit $(cat /run/finger-result)\n")
+    os.chmod("/run/fake-finger", 0o755)
+    for name, line in (("oni-greetd-fp", "pam_exec.so quiet /run/fake-finger"), ("oni-greetd-nofp", "pam_not_there.so")):
+        with open(f"/etc/pam.d/{name}", "w") as f:
+            f.write(real.replace(FP, line).replace(OO7, dump))
+
+    def finger(result):
+        with open("/run/finger-result", "w") as f:
+            f.write(str(result))
+        open("/run/finger-calls", "w").close()
+
+    def tries():
+        return len(open("/run/finger-calls").read().split())
+
+    def got():
+        try:
+            with open("/run/authtok", "rb") as f:
+                return f.read().rstrip(b"\0").decode()
+        finally:
+            os.remove("/run/authtok") if os.path.exists("/run/authtok") else None
+
+    def switch(on):   # DMS Settings -> Greeter -> fingerprint
+        with open("/usr/lib/pam.d/greetd") as f:
+            fedora = f.read()
+        with open("/etc/pam.d/greetd", "w") as f:
+            f.write(("auth sufficient pam_fprintd.so max-tries=2 timeout=10\n" if on else "") + fedora)
+
+    login("oni-greetd", PASSWORD)   # the PIN works now
+    switch(False)
+    finger(0)
+    r, p, i, _ = login("oni-greetd-fp", PIN)
+    check("switch off: no finger asked, the PIN logs in", r == 0 and len(p) == 1 and tries() == 0)
+    switch(True)
+    finger(0)
+    r, p, i, _ = login("oni-greetd-fp", "")
+    check("switch on: a right finger logs in, no box", r == 0 and len(p) == 0 and tries() == 1)
+    check("...and the password store gets the real password", got() == PASSWORD)
+    finger(1)
+    r, p, i, _ = login("oni-greetd-fp", PIN)
+    check("a wrong finger: the PIN box, and the PIN logs in", r == 0 and len(p) == 1)
+    r, p, i, _ = login("oni-greetd-fp", "")
+    check("a wrong finger and nothing typed: no login", r != 0)
+    r, p, i, _ = login("oni-greetd-nofp", "")
+    check("pam_fprintd missing: no login without the PIN", r != 0)
+    r, p, i, _ = login("oni-greetd-nofp", PIN)
+    check("pam_fprintd missing: the PIN still logs in", r == 0)
+    t = time.time()
+    r, p, i, _ = login("oni-greetd", PIN)
+    check("the real file, no fingerprint service: the PIN logs in", r == 0 and len(p) == 1 and time.time() - t < 15)
+    tool["close_window"](USER)
+    finger(0)
+    r, p, i, _ = login("oni-greetd-fp", "")
+    check("window closed: a finger isn't asked and doesn't log in", r != 0 and tries() == 0)
+    r, p, i, _ = login("oni-greetd-fp", PASSWORD)
+    check("window closed: the password logs in", r == 0)
+    asker = subprocess.run(["runuser", "-u", USER, "--", "python3", "-I", "-c",
+                            "import json,socket; s=socket.socket(socket.AF_UNIX); s.connect('/run/greetd-oni-pin.sock');"
+                            "s.sendall(json.dumps({'op': 'finger', 'user': '" + USER + "'}).encode() + b'\\n');"
+                            "print(s.recv(65536).decode())"], capture_output=True, text=True)
+    check("a person can't ask for the password with 'finger'", '"ok": false' in asker.stdout and "password" not in asker.stdout)
+    os.remove("/etc/pam.d/greetd")
+    tool["close_window"](USER)
+
     # sudo (ours): a key or fingerprint first, then the password. Nothing added here
     # (no u2f_keys, no fprintd): it must go straight to the password, quickly
     print("== sudo: no key, no fingerprint")

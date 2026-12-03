@@ -30,6 +30,7 @@ One password for the account and the disk (oni-passwd.socket):
                                    with --recovery, the recovery key opens the disk
   oni-pin chip-reset               forget the chip's wrong tries (after too many)
 PAM (pam_exec, PAM_USER):  has-pin | pin | open     (the PIN typed is on stdin)
+                           finger-ready | finger     (the login screen's fingerprint)
 systemd:                   serve INSTANCE | boot
 Tests:                     selftest
 """
@@ -52,6 +53,7 @@ STATE = "/var/lib/oni-blue/pin"   # <user>: {"hash", "hours", "uid"}; files root
 RUN = "/run/oni-pin"              # <user>.json: {"until", "fails"}; root-only
 KEY = "oni-pin:"                  # root's user keyring: the password, for the window
 HANDOFF = "oni-pin"               # the login screen's session keyring, for pam_systemd_loadkey
+GREETD_PAM = "/etc/pam.d/greetd"  # DMS's greeter fingerprint switch writes pam_fprintd here
 MAX_FAILS = 5
 HOURS = 72
 PIN_RE = re.compile(r"[0-9]{4,12}")
@@ -546,6 +548,20 @@ def answer_locked(peer, user, op, req):
         save_window(user, {"until": w["until"], "fails": fails})
         return no("wrong")
 
+    if op == "finger":   # the login screen, right after pam_fprintd matched a finger
+        if peer != 0:   # only the login screen (root) may ask without a secret
+            return no("who")
+        if not rec:
+            return no("off")
+        w = window(user)
+        password = key_read(user) if w["until"] > now and w["fails"] < MAX_FAILS else None
+        if password is None:
+            return no("closed")
+        if not password_ok(user, password.decode("utf-8", "surrogateescape")):
+            close_window(user)
+            return no("closed")
+        return {"ok": True, "password": password.decode("utf-8", "surrogateescape")}
+
     if op == "open":   # a login or unlock with the full password
         if not rec:
             return no("off")
@@ -669,12 +685,30 @@ def say(text):
     print(text, flush=True)
 
 
+def greeter_fprint_on():
+    """DMS Settings -> Greeter -> fingerprint (dms-greeter sync) puts pam_fprintd in greetd's file."""
+    try:
+        with open(GREETD_PAM, encoding="utf-8") as f:
+            return any(re.match(r"-?auth\s.*\bpam_fprintd\.so\b", line.split("#")[0].strip()) for line in f)
+    except OSError:
+        return False
+
+
 def pam(mode):
     user = os.environ.get("PAM_USER", "")
     if not USER_RE.fullmatch(user):
         return 1
     if mode == "has-pin":
         return 0 if os.path.exists(os.path.join(STATE, user)) else 1
+    if mode == "finger-ready":   # try a finger first only if the person turned it on
+        fprint = any(os.path.exists(d + "/pam_fprintd.so") for d in ("/usr/lib64/security", "/usr/lib/security"))
+        return 0 if fprint and greeter_fprint_on() and ask({"op": "status", "user": user}).get("open") else 1
+    if mode == "finger":
+        r = ask({"op": "finger", "user": user})
+        if not r.get("ok"):
+            return 1
+        key_put(user, r["password"].encode("utf-8", "surrogateescape"), 5, ring="@s", desc=HANDOFF)
+        return 0
     token = pam_token()
     if mode == "open":
         return 0 if ask({"op": "open", "user": user, "token": token}).get("ok") else 1
@@ -915,12 +949,27 @@ def selftest():
     assert record(u) is None
     save_record(u, {"hash": make_hash("2468"), "hours": 8})
     assert ask_(0, op="pin", user=u, token="2468")["ok"]
+    # The login screen's fingerprint: root only, only while the window is open
+    assert ask_(0, op="finger", user=u) == {"ok": True, "password": "correct horse"}
+    if os.getuid() != 0:
+        assert ask_(os.getuid(), op="finger", user=u)["why"] == "who"
+    assert ask_(0, op="finger", user="ada" if u != "ada" else "root")["why"] in ("off", "who")
     # A restart: nothing in the keyring, so the window is closed
     ring.clear()
+    assert ask_(0, op="finger", user=u)["why"] == "closed"
     assert ask_(0, op="pin", user=u, token="2468")["why"] == "closed"
     # Off: no PIN at all; the file is gone
     assert ask_(0, op="off", user=u)["ok"] and not os.path.exists(os.path.join(STATE, u))
     assert ask_(0, op="pin", user=u, token="2468")["why"] == "off"
+    assert ask_(0, op="finger", user=u)["why"] == "off"
+    # The greeter's fingerprint switch: an active pam_fprintd line in greetd's file
+    global GREETD_PAM
+    GREETD_PAM = t + "/greetd"
+    assert not greeter_fprint_on()
+    open(GREETD_PAM, "w").write("auth substack system-auth\n# auth sufficient pam_fprintd.so\n")
+    assert not greeter_fprint_on()
+    open(GREETD_PAM, "w").write("auth   sufficient   pam_fprintd.so max-tries=2 timeout=10\n")
+    assert greeter_fprint_on()
     # Not encrypted: no PIN
     g["encrypted"] = lambda: False
     assert ask_(0, op="set", user=u, password="correct horse", pin="1234")["why"] == "plain"
@@ -942,7 +991,7 @@ def main(argv):
     if not argv:
         return cli([])
     cmd = argv[0]
-    if cmd in ("has-pin", "pin", "open"):
+    if cmd in ("has-pin", "pin", "open", "finger-ready", "finger"):
         try:
             return pam(cmd)
         except Exception as e:   # never a crash in a login: the password path stays
