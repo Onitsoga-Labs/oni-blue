@@ -136,7 +136,9 @@ from Windows and macOS, and **Your Style** makes keys, gestures and scrolling wo
 a Mac or GNOME with one Save. Press `Super+Space` for our own launcher: apps, files, settings
 and a calculator in one search. Quick settings (`Super+A`) has one sound tile: volume, mute, and
 every speaker and microphone a click away. A task manager on `Ctrl+Shift+Esc`, an emoji panel on `Super+.`,
-and an interactive welcome guide written for people who've never used Linux.
+and an interactive welcome guide written for people who've never used Linux. The bar's
+microphone and camera icons mute every microphone or turn the camera off (apps see black
+and keep running).
 
 </td>
 </tr>

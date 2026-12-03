@@ -23,4 +23,15 @@ else
   pin="$(scripts/test-pin/run.sh 2>&1 | tail -n 3 || true)"; echo "$pin"; grep -q "failed 0$" <<<"$pin"
   mkdir -p output && echo "$key" > output/.test-pin-passed
 fi
+# Camera off must move apps to black and back without stopping them (~20 s). Skipped
+# like the PIN test when nothing it tests changed since it passed.
+key="$( { cat scripts/test-camera-off/* system_files/usr/libexec/oni-blue/camera-black \
+    system_files/usr/share/wireplumber/scripts/oni/* system_files/usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf
+  podman run --rm --pull=never localhost/oni-blue-dx:dev rpm -q pipewire wireplumber pipewire-gstreamer gstreamer1-plugins-base
+} | sha256sum | cut -d' ' -f1)"
+if [ "$(cat output/.test-camera-off-passed 2>/dev/null)" = "$key" ]; then echo "Camera off test: nothing it tests changed since it passed, skipped"
+else
+  cam="$(scripts/test-camera-off/run.sh 2>&1 | grep -E '^(PASS|FAIL|passed)' || true)"; echo "$cam"; grep -q "failed 0$" <<<"$cam"
+  mkdir -p output && echo "$key" > output/.test-camera-off-passed
+fi
 [ "${ONI_RECHUNK:-1}" = 0 ] || scripts/rechunk.sh

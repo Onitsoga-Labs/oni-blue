@@ -6,11 +6,11 @@
 # Boot that VM with VM_RES=2560x1600: the title bars check needs a wide screen.
 #   scripts/vm-checks/run.sh                     all checks
 #   scripts/vm-checks/run.sh gtk3 wallpapers     only these
-# Checks: gtk3 wallpapers titlebars launcher nightlight presets i18n winbuttons fingerprint touchpad tray bigpicture audio-widget (check-<name>.sh here).
+# Checks: gtk3 wallpapers titlebars launcher nightlight presets i18n winbuttons fingerprint touchpad tray bigpicture audio-widget privacy (check-<name>.sh here).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 HERE=scripts/vm-checks
-ALL=(gtk3 wallpapers titlebars launcher nightlight presets i18n winbuttons fingerprint touchpad tray bigpicture greetersync trayorder pickerfocus audio-widget)
+ALL=(gtk3 wallpapers titlebars launcher nightlight presets i18n winbuttons fingerprint touchpad tray bigpicture greetersync trayorder pickerfocus audio-widget privacy)
 case "${1:-}" in
     ""|--all) NAMES=("${ALL[@]}") ;;
     -h|--help) sed -n 2,9p "$0"; exit 0 ;;

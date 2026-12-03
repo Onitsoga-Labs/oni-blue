@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Oni Blue: Camera off in the bar's Privacy controls runs the camera helper through
+     pkexec. The person at the computer needs no password (it's their camera, like a
+     shutter); a remote or inactive session needs an administrator. The helper does
+     only off and on through pkexec. docs/MAINTAINING.md -> Privacy controls. -->
+<policyconfig>
+  <vendor>Oni Blue</vendor>
+  <vendor_url>https://github.com/Onitsoga-Labs/oni-blue</vendor_url>
+  <action id="com.onitsoga.oniblue.camera">
+    <description>Switch the camera off or on</description>
+    <description xml:lang="ar">إيقاف الكاميرا أو تشغيلها</description>
+    <description xml:lang="bg">Изключване или включване на камерата</description>
+    <description xml:lang="de">Kamera aus- oder einschalten</description>
+    <description xml:lang="eo">Malŝalti aŭ ŝalti la kameraon</description>
+    <description xml:lang="es">Apagar o encender la cámara</description>
+    <description xml:lang="fa">خاموش یا روشن کردن دوربین</description>
+    <description xml:lang="fr">Couper ou rallumer la caméra</description>
+    <description xml:lang="he">כיבוי או הפעלה של המצלמה</description>
+    <description xml:lang="hu">A kamera ki- vagy bekapcsolása</description>
+    <description xml:lang="it">Spegnere o accendere la fotocamera</description>
+    <description xml:lang="ja">カメラのオフ・オン</description>
+    <description xml:lang="ko">카메라 끄기 또는 켜기</description>
+    <description xml:lang="nl">Camera uit- of aanzetten</description>
+    <description xml:lang="pl">Wyłączanie lub włączanie kamery</description>
+    <description xml:lang="pt">Desligar ou ligar a câmera</description>
+    <description xml:lang="ru">Выключение или включение камеры</description>
+    <description xml:lang="sv">Stäng av eller slå på kameran</description>
+    <description xml:lang="tr">Kamerayı kapat veya aç</description>
+    <description xml:lang="uk">Вимкнення або ввімкнення камери</description>
+    <description xml:lang="vi">Tắt hoặc bật camera</description>
+    <description xml:lang="zh_CN">关闭或打开摄像头</description>
+    <description xml:lang="zh_TW">關閉或開啟相機</description>
+    <message>Your password is needed to switch the camera off or on.</message>
+    <message xml:lang="ar">يلزم إدخال كلمة المرور لإيقاف الكاميرا أو تشغيلها.</message>
+    <message xml:lang="bg">Нужна е паролата ви, за да изключите или включите камерата.</message>
+    <message xml:lang="de">Ihr Passwort wird benötigt, um die Kamera aus- oder einzuschalten.</message>
+    <message xml:lang="eo">Via pasvorto necesas por malŝalti aŭ ŝalti la kameraon.</message>
+    <message xml:lang="es">Se necesita tu contraseña para apagar o encender la cámara.</message>
+    <message xml:lang="fa">برای خاموش یا روشن کردن دوربین، گذرواژه شما لازم است.</message>
+    <message xml:lang="fr">Votre mot de passe est nécessaire pour couper ou rallumer la caméra.</message>
+    <message xml:lang="he">נדרשת הסיסמה שלכם כדי לכבות או להפעיל את המצלמה.</message>
+    <message xml:lang="hu">A kamera ki- vagy bekapcsolásához meg kell adnod a jelszavad.</message>
+    <message xml:lang="it">Serve la tua password per spegnere o accendere la fotocamera.</message>
+    <message xml:lang="ja">カメラをオフまたはオンにするにはパスワードが必要です。</message>
+    <message xml:lang="ko">카메라를 끄거나 켜려면 비밀번호가 필요합니다.</message>
+    <message xml:lang="nl">Je wachtwoord is nodig om de camera uit of aan te zetten.</message>
+    <message xml:lang="pl">Aby wyłączyć lub włączyć kamerę, potrzebne jest twoje hasło.</message>
+    <message xml:lang="pt">Sua senha é necessária para desligar ou ligar a câmera.</message>
+    <message xml:lang="ru">Чтобы выключить или включить камеру, нужен ваш пароль.</message>
+    <message xml:lang="sv">Ditt lösenord behövs för att stänga av eller slå på kameran.</message>
+    <message xml:lang="tr">Kamerayı kapatmak veya açmak için parolanız gerekiyor.</message>
+    <message xml:lang="uk">Щоб вимкнути або ввімкнути камеру, потрібен ваш пароль.</message>
+    <message xml:lang="vi">Cần mật khẩu của bạn để tắt hoặc bật camera.</message>
+    <message xml:lang="zh_CN">需要你的密码才能关闭或打开摄像头。</message>
+    <message xml:lang="zh_TW">需要您的密碼才能關閉或開啟相機。</message>
+    <icon_name>camera-web</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-blue/camera</annotate>
+  </action>
+</policyconfig>

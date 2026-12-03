@@ -1,0 +1,17 @@
+{
+  "id": "oniPrivacy",
+  "name": "Privacy controls",
+  "description": "Shows when an app uses your microphone, camera or screen, and lets you turn them off: mute every microphone, switch the camera off (apps see a black picture) and stop a screen share. Click it to open.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "composite",
+  "capabilities": ["daemon", "dankbar-widget"],
+  "components": {
+    "daemon": "./PrivacyDaemon.qml",
+    "widget": "./PrivacyWidget.qml"
+  },
+  "settings": "./PrivacySettings.qml",
+  "icon": "privacy_tip",
+  "requires_dms": ">=1.7.0",
+  "permissions": ["settings_read", "settings_write"]
+}

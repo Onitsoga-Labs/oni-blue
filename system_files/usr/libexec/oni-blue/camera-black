@@ -1,0 +1,27 @@
+#!/bin/sh
+# Oni Blue: oni-camera-off.service. The black picture apps get while the camera is
+# off, and the key (oni.camera-off in PipeWire's "default" metadata) that tells
+# WirePlumber (scripts/oni/camera-off.lua) to give it to them.
+#   camera-black           the picture (the service's main process)
+#   camera-black --ready   wait for it, then set the key: apps move to black
+#   camera-black --stop    drop the key: apps move back to their camera, then it ends
+# docs/MAINTAINING.md -> Privacy controls.
+case "${1:-}" in
+--ready)
+    i=0
+    until pw-cli ls Node 2>/dev/null | grep -q 'node.name = "oni-camera-off"'; do
+        i=$((i + 1)); [ $i -gt 50 ] && exit 1; sleep 0.1
+    done
+    exec pw-metadata -n default 0 oni.camera-off 1 >/dev/null ;;
+--stop)
+    pw-metadata -n default -d 0 oni.camera-off >/dev/null 2>&1
+    sleep 1; exit 0 ;;
+esac
+# Apps list it as a camera by this name, in your language
+name=$(/usr/share/oni-blue/i18n/oni-tr --dir /etc/xdg/quickshell/dms-plugins/oniPrivacy/translations "Camera off" 2>/dev/null)
+name=$(printf %s "${name:-Camera off}" | tr -d '"\\')
+# No fixed size or format: PipeWire asks for what the app already had from its
+# camera, and the black picture takes that, so the app never has to renegotiate
+exec gst-launch-1.0 -q videotestsrc pattern=black is-live=true ! videoconvert \
+    ! pipewiresink mode=provide client-name=oni-camera-off \
+      "stream-properties=\"props,media.class=(string)Video/Source,node.name=(string)oni-camera-off,node.description=(string)\\\"$name\\\",media.role=(string)Camera,priority.session=(int)0\""

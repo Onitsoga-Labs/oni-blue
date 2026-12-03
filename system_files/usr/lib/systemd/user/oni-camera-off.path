@@ -1,0 +1,12 @@
+# Camera off stays off: when it's off (the file exists), every session starts the
+# black picture at login, and when another account switches it off.
+[Unit]
+ConditionUser=!greeter
+Description=Camera off: start the black picture when the camera is off
+
+[Path]
+PathExists=/var/lib/oni-blue/camera-off
+Unit=oni-camera-off.service
+
+[Install]
+WantedBy=default.target

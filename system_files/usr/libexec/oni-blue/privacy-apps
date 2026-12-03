@@ -1,0 +1,39 @@
+#!/bin/bash
+# Oni Blue: Privacy controls in the bar (oniPrivacy). Your own apps only; never root.
+#   privacy-apps users      JSON [{"pid", "name"}]: apps holding a camera open
+#                           directly (/dev/video*), not through PipeWire
+#   privacy-apps close PID  close the app PID belongs to (its main process, politely)
+# docs/MAINTAINING.md -> Privacy controls.
+set -euo pipefail
+[ "$(id -u)" != 0 ] || { echo "privacy-apps: not as root" >&2; exit 2; }
+
+# The app's main process: climb while the parent runs the same program
+main_pid() {
+    local top=$1 exe pp
+    exe=$(readlink "/proc/$top/exe" 2>/dev/null) || { echo "$top"; return; }
+    while pp=$(awk '/^PPid:/ {print $2}' "/proc/$top/status" 2>/dev/null) && [ "${pp:-0}" -gt 1 ] &&
+          [ "$(readlink "/proc/$pp/exe" 2>/dev/null)" = "$exe" ]; do
+        top=$pp
+    done
+    echo "$top"
+}
+
+case "${1:-}" in
+users)
+    # PipeWire's own processes and the Intel camera relay don't count
+    find /proc/[0-9]*/fd -maxdepth 1 -lname '/dev/video*' 2>/dev/null | cut -d/ -f3 | sort -un |
+    while read -r p; do
+        comm=$(cat "/proc/$p/comm" 2>/dev/null) || continue
+        case "$comm" in pipewire*|wireplumber|v4l2-relayd) continue ;; esac
+        top=$(main_pid "$p")
+        app=$(sed -n 's/^name=//p' "/proc/$top/root/.flatpak-info" 2>/dev/null | head -1 || true)
+        printf '%s\t%s\n' "$top" "${app:-$(cat "/proc/$top/comm" 2>/dev/null)}"
+    done | jq -Rn '[inputs | split("\t") | {pid: (.[0] | tonumber), name: .[1]}] | unique_by(.pid)'
+    ;;
+close)
+    [[ ${2:-} =~ ^[0-9]+$ ]] && [ "$2" -gt 1 ] || exit 2
+    kill -TERM "$(main_pid "$2")"
+    ;;
+*)
+    sed -n '2,6p' "$0" >&2; exit 2 ;;
+esac

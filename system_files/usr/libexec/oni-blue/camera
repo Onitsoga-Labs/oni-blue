@@ -1,0 +1,92 @@
+#!/bin/bash
+# Oni Blue: Camera off, the hardware half (Privacy controls in the bar, oniPrivacy).
+# Runs as root through pkexec (no password for the person at the computer), except
+# `status`. Through pkexec it does only off and on. Apps that use the camera, and
+# closing them: privacy-apps (never root). The PipeWire half (a black picture for apps) is the user
+# service oni-camera-off.service; camera-switch runs both in the right order.
+#   off        remember it and detach USB cameras from their driver, so apps that
+#              open the camera directly (Chrome, Zoom) see none. Stays off after a
+#              restart: 70-oni-camera-off.rules detaches a camera as soon as it's found.
+#   on         forget it and attach them again. Prints how many came back.
+#   status     JSON: {"off": bool, "detached": [names], "kept": [names]}. "kept" are
+#              cameras this can't detach (not USB, like some MIPI laptop cameras);
+#              apps that use them through PipeWire still see black.
+#   detach IF  udev only: detach one USB interface
+# docs/MAINTAINING.md -> Privacy controls.
+set -euo pipefail
+STATE=${ONI_CAMERA_STATE:-/var/lib/oni-blue/camera-off}
+SYS=${ONI_CAMERA_SYS:-/sys}
+DRV=$SYS/bus/usb/drivers/uvcvideo
+
+# USB video control interfaces (class 0e, subclass 01): one per USB camera
+uvc_ifaces() {
+    local i
+    for i in "$SYS"/bus/usb/devices/*:*; do
+        [ "$(cat "$i/bInterfaceClass" 2>/dev/null)" = 0e ] &&
+            [ "$(cat "$i/bInterfaceSubClass" 2>/dev/null)" = 01 ] && echo "${i##*/}"
+    done
+    return 0
+}
+usb_name() { cat "$SYS/bus/usb/devices/${1%%:*}/product" 2>/dev/null || echo "USB camera"; }
+bound() { [ -e "$DRV/$1" ]; }
+detach() { bound "$1" && printf %s "$1" > "$DRV/unbind"; return 0; }
+
+# Video devices this can't detach: not uvcvideo. Leaves out a camera chip's raw
+# nodes (IPU, CSI): only libcamera opens those, through PipeWire, so they get black.
+kept() {
+    local d drv name
+    for d in "$SYS"/class/video4linux/video*; do
+        [ -e "$d" ] || continue
+        drv=$(basename "$(readlink -f "$d/device/driver" 2>/dev/null)" 2>/dev/null || true)
+        name=$(cat "$d/name" 2>/dev/null || true)
+        [ "$drv" = uvcvideo ] && continue
+        [[ ${drv,,} =~ ipu|isys|cio2|camss|rkisp|unicam|sun6i|imx ]] && continue
+        [[ ${name,,} =~ obs ]] && continue   # OBS's virtual camera shows what OBS shows
+        echo "$name"
+    done | sort -u
+}
+
+# Through pkexec (no password): only off and on, nothing else
+if [ -n "${PKEXEC_UID:-}" ] && [ "${1:-}" != off ] && [ "${1:-}" != on ]; then
+    echo "oni-camera: only off and on through pkexec" >&2; exit 2
+fi
+
+json_list() { jq -Rn '[inputs | select(length > 0)]'; }
+
+case "${1:-}" in
+off)
+    mkdir -p "${STATE%/*}"
+    echo off > "$STATE"
+    for i in $(uvc_ifaces); do detach "$i"; done
+    ;;
+on)
+    rm -f "$STATE"
+    n=0
+    for i in $(uvc_ifaces); do
+        bound "$i" && continue
+        [ -d "$DRV" ] || modprobe uvcvideo 2>/dev/null || true
+        printf %s "$i" > "$SYS/bus/usb/drivers_probe" 2>/dev/null || true
+        n=$((n + 1))
+    done
+    # wait (up to 3 s) until the cameras have their /dev/video again
+    for _ in $(seq 30); do
+        missing=0
+        for i in $(uvc_ifaces); do bound "$i" || missing=1; done
+        [ $missing = 0 ] && break
+        sleep 0.1
+    done
+    echo "$n"
+    ;;
+status)
+    off=false; [ -e "$STATE" ] && off=true
+    det=$(for i in $(uvc_ifaces); do bound "$i" || usb_name "$i"; done | json_list)
+    kep=$(kept | json_list)
+    jq -cn --argjson off $off --argjson d "$det" --argjson k "$kep" '{off: $off, detached: $d, kept: $k}'
+    ;;
+detach)
+    [[ ${2:-} =~ ^[0-9]+-[0-9.]+:[0-9]+\.[0-9]+$ ]] || exit 2
+    [ -e "$STATE" ] && detach "$2"
+    ;;
+*)
+    sed -n '2,16p' "$0" >&2; exit 2 ;;
+esac
