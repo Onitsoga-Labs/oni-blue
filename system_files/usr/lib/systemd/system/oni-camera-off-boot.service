@@ -1,0 +1,14 @@
+# Camera off stays off after a restart: detach USB cameras found before the udev
+# rule (70-oni-camera-off.rules) could see /var. Only when the camera is off.
+[Unit]
+Description=Camera off: keep the camera off after a restart
+ConditionPathExists=/var/lib/oni-blue/camera-off
+After=systemd-udev-trigger.service local-fs.target
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/camera off
+
+[Install]
+WantedBy=multi-user.target

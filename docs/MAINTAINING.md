@@ -168,6 +168,7 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 | Gestures (`oniGestures`) | Settings page for touchpad swipes and pinches | See below. Writes nothing; DMS saves its choices |
 | Web apps (`oniWebApps`) | Daemon: labels web apps in the launcher by browser and profile, or hides them | See below. Changes DMS only through `SessionData`'s own per-app functions |
 | Launcher (`oniLauncher`) | Oni Blue's launcher: the keys, the gesture and its dock button open it through `oni-launcher` | See Launcher below. Runs DMS's own launcher engine; `ujust launcher oni\|dms` |
+| Privacy controls (`oniPrivacy`) | Bar: microphone, camera and screen share, a popout to mute, turn the camera off, stop a share | In the bar instead of DMS's `privacyIndicator` for new accounts. Reads DMS's `PrivacyService` and Quickshell's PipeWire; see Privacy controls below |
 | Your Style (`oniPresets`, once "Presets") | Dash tab and launcher entry: keys, gestures and scrolling like Windows, Mac or GNOME | See Presets below. All changes go through `/usr/libexec/oni-blue/presets`, which uses DMS's own CLI and IPC |
 
 Third-party ideas we rebuilt as our own get a credit line in README.md → Credits, and keep
@@ -684,6 +685,8 @@ outside DMS, so `I18n` isn't there. They share one helper in `/usr/share/oni-blu
   Without `--dir` it uses `/usr/share/oni-blue/i18n/translations` (notices from
   `apps-status`, `disk-watch`, `ups-check`, `wait-online`, `claude-desktop-update`, and the
   PDF Viewer). The browser helpers use the Browser picker's folder.
+  `camera-black` names the black picture with `"Camera off"` from the Privacy controls
+  plugin's folder; the check can't see that key there, so it's kept by hand.
 - Never translate what a window or script parses: JSON keys and values, status words, the
   Wallpapers window title
   (`raise_window()` finds it by name). Terminal output, logs and `--help` stay English.
@@ -2058,6 +2061,81 @@ After updates, check:
   A new one that sends data is off by default, or a question for the owner.
 - dnf's own countme isn't used: `dnf-makecache` never runs on an image system
   (`ConditionPathExists=!/run/ostree-booted`).
+
+## Privacy controls (bar, ONI-209, 2026-12-03)
+
+Oni Blue's `oniPrivacy` plugin replaces DMS's `privacyIndicator` in the bar for new
+accounts (`/etc/skel`; older accounts add it in DMS Settings → Bar → Widgets). DMS's
+widget only shows icons. Owner's calls (2026-12-03): any click opens the popout (no
+left/right difference, nothing toggles from the bar); every microphone is muted; Camera
+off gives apps a black picture so they keep running *and* detaches USB cameras for apps
+that open the device themselves; it stays off after a restart; where a camera can't be
+detached, tell the person rather than break anything. Nothing starts muted or off.
+The plugin's README has the person-facing side.
+
+**Microphones.** `node.audio.muted` on every Audio/Source node (Quickshell's PipeWire,
+the same property DMS's audio panel sets), so apps get silence and keep their stream.
+The choice is saved in plugin state (`micsMuted`); while it holds, a microphone that
+appears is muted too. Unmuting any one elsewhere ends it.
+
+**Camera off, in order:**
+
+1. `camera-switch off` (runs as the person, from DMS) starts `oni-camera-off.service`
+   (user): `camera-black` runs `gst-launch-1.0 videotestsrc pattern=black ! videoconvert !
+   pipewiresink mode=provide`, a Video/Source named `oni-camera-off`, "Camera off" in the
+   person's language. Its caps are left open, so it takes each app's format and size
+   (fixed caps made apps fail to negotiate). About 22 MB, only while off.
+2. `camera-black --ready` waits for the node, then sets PipeWire metadata `default`
+   `oni.camera-off` = 1.
+3. WirePlumber's hook `scripts/oni/camera-off.lua` (a `select-target` hook after
+   `linking/find-best-target`) sends every camera stream to the black node while that key
+   is set, and rescans when it changes. Streams whose target isn't a camera (screen
+   shares) are left alone. Streams with `node.dont-reconnect` (GStreamer's `pipewiresrc`)
+   have their old link removed first, or they end up linked to both. If the black node is
+   missing, the stream gets nothing: privacy first.
+4. `pkexec /usr/libexec/oni-blue/camera off` writes `/var/lib/oni-blue/camera-off` and
+   unbinds every uvcvideo control interface (class 0e, subclass 01). If that fails, the
+   service is stopped again and the switch reports an error.
+
+On is the reverse: `camera on` removes the file and probes the interfaces back, then
+`camera-switch` waits (3 s at most) for PipeWire to list a v4l2 or libcamera source and
+only then stops the black picture, whose `ExecStop` clears the metadata key, so each
+app's stream goes back to a camera.
+
+**Staying off:** `oni-camera-off-boot.service` (system, early) detaches at start-up when
+the file exists; `70-oni-camera-off.rules` detaches a uvc camera bound later (plugged
+in, or a driver reload) via `camera detach IF`; `oni-camera-off.path` (user, enabled
+globally) starts the black picture at login. The WirePlumber config loads the script
+through a virtual `custom.oni-privacy` (required) that only *wants* it, so a script error
+never stops WirePlumber and sound.
+
+**Edge cases:**
+- Cameras uvcvideo doesn't drive (Intel IPU6/IPU7 and other MIPI cameras behind
+  libcamera, virtual cameras): not detached. `camera status` lists them as `kept`
+  (minus the ISP plumbing and OBS's virtual camera), and the popout says apps that open
+  the device themselves can still see them.
+- An app holding `/dev/video*` while off: `privacy-apps users` (never root) finds it in
+  `/proc/*/fd`; the popout names it with Close (`SIGTERM` to its main process).
+- Root helper safety: through pkexec (`PKEXEC_UID` set) it only takes `off` and `on`;
+  `detach` checks the interface name and does nothing unless the file exists.
+  `com.onitsoga.oniblue.camera.policy` is `allow_active yes` for that exact path only.
+- Which source feeds each app: Quickshell's `Pipewire.links` stays empty for video and
+  its `isStream` is false for video streams (Quickshell 0.3.2), so the daemon finds apps
+  by `media.class` (`Stream/Input/Video`, as DMS's PrivacyService does) and asks
+  `pw-dump | jq` for links every 2 s, only while an app reads video.
+- Screen shares: a video stream fed by a source that isn't a camera
+  (xdg-desktop-portal-hyprland's); Stop is `pw-cli destroy` on the source node.
+
+**Tests:** `scripts/test-camera-off/run.sh` runs PipeWire, WirePlumber and the hook in
+the image with two fake cameras, a screen share and four apps (17 checks; `scripts/build.sh`
+runs it when one of its files or the PipeWire packages changed).
+`scripts/vm-checks/run.sh privacy` checks the plugin in the VM: mute and unmute, a mic
+plugged in while muted, Camera off and on through pkexec with an app moving to black and
+back, a screen share listed and stopped, and DMS's log. The VM has no USB camera, so the
+detach itself is only tested against a fake sysfs (`ONI_CAMERA_SYS`). Test microphones: a
+null sink with `media.class=Audio/Source` has no output ports, and while one exists
+WirePlumber links nothing at all; the check uses GStreamer's `audiotestsrc ! pipewiresink
+mode=provide` instead (`snd-dummy` works too).
 
 ## Firewall
 

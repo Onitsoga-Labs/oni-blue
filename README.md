@@ -134,7 +134,9 @@ Works with just a mouse or touchpad; shortcuts are there when you want them, fam
 from Windows and macOS, and **Your Style** makes keys, gestures and scrolling work like Windows,
 a Mac or GNOME with one Save. Tap `Super` for our own launcher: apps, files, settings
 and a calculator in one search. A task manager on `Ctrl+Shift+Esc`, an emoji panel on `Super+.`,
-and an interactive welcome guide written for people who've never used Linux.
+and an interactive welcome guide written for people who've never used Linux. The bar's
+microphone and camera icons mute every microphone or turn the camera off (apps see black
+and keep running).
 
 </td>
 </tr>

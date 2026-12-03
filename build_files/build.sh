@@ -206,6 +206,10 @@ chmod 0755 /usr/libexec/oni-blue/wallpapers
 systemctl --global enable oni-wallpaper-next.path  # a wallpaper picked for the other mode (Wallpapers app) is used on the switch
 test -f /usr/lib/systemd/user/oni-wallpaper-any.service
 systemctl enable oni-flatpak-update.timer          # Flathub apps update daily on their own
+# Privacy controls (oniPrivacy): Camera off stays off at start-up and at login
+chmod 0755 /usr/libexec/oni-blue/camera /usr/libexec/oni-blue/camera-switch /usr/libexec/oni-blue/camera-black /usr/libexec/oni-blue/privacy-apps
+systemctl enable oni-camera-off-boot.service       # does nothing unless the camera is off
+systemctl --global enable oni-camera-off.path      # the black picture for apps while it's off
 
 # --- Self-protection (README section 7) ----------------------------------------
 systemctl enable smartd.service                    # disk health (SMART); skips itself in a VM
@@ -743,6 +747,25 @@ grep -q __oni_wisp /usr/share/oni-blue/hypr/general.lua
 test -f /etc/xdg/quickshell/dms-plugins/oniColorPicker/plugin.json
 jq -e .oniColorPicker.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
 grep -q 'oni-color-picker pick' /etc/skel/.config/hypr/dms/binds.lua
+# Privacy controls (ONI-209): in the bar instead of DMS's privacy indicator, for new
+# accounts. Camera off: WirePlumber hook ("wanted", so it can never stop sound), the
+# black picture, a root helper only through polkit at its exact path, and the udev rule.
+test -f /etc/xdg/quickshell/dms-plugins/oniPrivacy/plugin.json
+jq -e .oniPrivacy.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
+jq -e '[.barConfigs[0] | .leftWidgets, .centerWidgets, .rightWidgets | .[]? | if type == "object" then .id else . end]
+       | index("oniPrivacy") != null and index("privacyIndicator") == null' /etc/skel/.config/dms/settings.json >/dev/null
+test -f /usr/share/wireplumber/scripts/oni/camera-off.lua
+grep -q 'custom.oni-privacy = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf
+( ! grep -q 'custom.oni-camera-off = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf )
+gst-inspect-1.0 pipewiresink >/dev/null && gst-inspect-1.0 videotestsrc >/dev/null
+grep -q '<annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-blue/camera</annotate>' \
+    /usr/share/polkit-1/actions/com.onitsoga.oniblue.camera.policy
+python3 -c "import xml.dom.minidom as m; m.parse('/usr/share/polkit-1/actions/com.onitsoga.oniblue.camera.policy')"
+udevadm verify --resolve-names=never /usr/lib/udev/rules.d/70-oni-camera-off.rules
+/usr/libexec/oni-blue/camera status | jq -e '.off == false' >/dev/null
+( ! PKEXEC_UID=1000 /usr/libexec/oni-blue/camera status 2>/dev/null )
+( ! PKEXEC_UID=1000 /usr/libexec/oni-blue/camera detach 1-1:1.0 2>/dev/null )
+test -f /usr/lib/systemd/user/oni-camera-off.service
 # Web apps: labeled by browser and profile in the launcher (oniWebApps), on for new
 # accounts. It reads the browser picker's scan, so that flag must be there.
 test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/plugin.json

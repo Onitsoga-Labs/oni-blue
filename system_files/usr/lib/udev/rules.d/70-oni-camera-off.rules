@@ -1,0 +1,5 @@
+# Oni Blue: Camera off stays off (Privacy controls in the bar). While
+# /var/lib/oni-blue/camera-off exists, a USB camera is detached from its driver as
+# soon as it's found, at start-up or when it's plugged in.
+# docs/MAINTAINING.md -> Privacy controls.
+ACTION=="bind", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", DRIVER=="uvcvideo", ATTR{bInterfaceClass}=="0e", ATTR{bInterfaceSubClass}=="01", TEST=="/var/lib/oni-blue/camera-off", RUN+="/usr/libexec/oni-blue/camera detach %k"

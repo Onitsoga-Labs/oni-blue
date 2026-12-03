@@ -112,6 +112,14 @@ make web apps, switch window transparency or light and dark from the bar, pick a
 from the screen, find emoji, and show a battery backup (UPS). The launcher and Your Style
 are plugins too.
 
+### Microphone, camera and screen sharing
+
+The microphone, camera and screen icons in the top bar change color while an
+app uses them. Click one to see which apps, and to switch: **mute every microphone** (apps
+hear silence), **turn the camera off** (apps see a black picture and keep running; it stays
+off after a restart until you turn it on), or **Stop** a screen share. Nothing switches
+from the bar itself, so a stray click never cuts a call.
+
 ### The launcher
 
 Tap `Super`, press `Super+Space` or click the logo in the dock. Type to find apps, web
@@ -280,6 +288,7 @@ whichever was open last. Oni Blue asks first.
 | System Restore | Choose the previous version in the boot menu |
 | PowerToys Color Picker | `Super+Shift+C` |
 | Windows Defender Firewall | **Firewall** in the launcher |
+| Camera and microphone privacy settings | Click the microphone or camera icon in the top bar: mute every microphone, turn the camera off |
 | Your Windows shortcuts and gestures | **Your Style** → Windows |
 
 **`.exe` programs don't run directly.** Most popular apps have a Linux version in Bazaar.

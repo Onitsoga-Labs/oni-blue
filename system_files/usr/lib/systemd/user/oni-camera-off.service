@@ -1,0 +1,15 @@
+# Camera off (Privacy controls in the bar): the black picture apps get instead of
+# the camera. Started by camera-switch, or by oni-camera-off.path when the camera is
+# already off at login. Restarts with WirePlumber, which forgets the key.
+[Unit]
+Description=Camera off: a black picture for apps
+ConditionUser=!greeter
+After=pipewire.service wireplumber.service
+PartOf=wireplumber.service
+
+[Service]
+ExecStart=/usr/libexec/oni-blue/camera-black
+ExecStartPost=/usr/libexec/oni-blue/camera-black --ready
+ExecStop=/usr/libexec/oni-blue/camera-black --stop
+Restart=on-failure
+RestartSec=2
