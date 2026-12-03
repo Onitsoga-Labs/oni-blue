@@ -1,6 +1,9 @@
 # Desktop apps Oni Blue installs from Flathub (system-wide, update live).
 # Installed at first boot, and again after an OS update adds new ones.
 # Apps you remove yourself are never reinstalled.
+# GNOME Web, the browser that comes with Oni Blue: a Flatpak so you can uninstall it
+# (owner, 2026-12-03). Its privacy default is seeded in /etc/skel/.var/app.
+org.gnome.Epiphany
 org.gnome.baobab
 org.gnome.Calculator
 io.github.celluloid_player.Celluloid

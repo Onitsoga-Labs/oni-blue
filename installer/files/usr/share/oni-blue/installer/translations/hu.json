@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "Internet"
   },
-  "Apps": {
-    "Apps": "Alkalmazások"
-  },
   "Privacy": {
     "Privacy": "Adatvédelem"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "Időzóna"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "Válaszd azt, amelynek az órája egyezik a tiéddel."
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "A hálózatod többi eszköze (otthoni, munkahelyi vagy kávézói Wi-Fi) látja a számítógéped nevét. Az Oni Blue véletlenszerű nevet választ, így a neved csak akkor van benne, ha beírod."
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "Bejelentkezési képernyő"
   },
-  "Text console": {
-    "Text console": "Szöveges konzol"
-  },
   "you": {
     "you": "te"
-  },
-  "Your files": {
-    "Your files": "A fájljaid"
-  },
-  "Clock": {
-    "Clock": "Óra"
   },
   "Your style": {
     "Your style": "A stílusod"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "Csatlakozás"
-  },
-  "Your apps": {
-    "Your apps": "Az alkalmazásaid"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "Ezek az Oni Blue-val érkeznek, közvetlenül a telepítőben, így az első indításkor már készen állnak. Nem kell hozzá internet. Ha online vagy, maguktól frissülnek, és a Bazaarban, az alkalmazásboltban még több ezer vár."
   },
   "All set, %1.": {
     "All set, %1.": "Minden kész, %1."
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Pixel élénk"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "Gombok bal oldalon"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "A bezárás és a teljes méret gomb minden címsor bal szélén van, mint Macen. Kikapcsolva: a jobb szélén, mint Windowson."
-  },
   "My screen has a notch": {
     "My screen has a notch": "A kijelzőmön van notch"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "Szabadon hagyja a felső sáv közepét a kamera notchnak, mint az újabb MacBookokon. Az óra és a többi a szélekre kerül."
-  },
-  "Password:": {
-    "Password:": "Jelszó:"
   },
   "RAM saver": {
     "RAM saver": "RAM-takarékos mód"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "További háttérképeket bármikor hozzáadhatsz a Háttérképek alkalmazásban."
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "Alkalmazásokat később a Bazaarban, az alkalmazásboltban adhatsz hozzá vagy távolíthatsz el."
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Bármit módosíthatsz később: Beállítások → Időjárás, vagy írd be egy terminálba: ujust privacy."
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "Amikor bekapcsolod"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "A nyelvet és a billentyűzetet később a Beállításokban módosíthatod."
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "A PIN-kódod és a gép biztonsági chipje oldja fel a lemezt. A legelső indítás egyszer kéri a jelszavad."
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "Az Ön döntései"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "Másolás előtt: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Amíg az Oni Blue másolt: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "A döntései %1 időt adtak hozzá: az Oni Blue a másolás után Önre várt."
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "Az elejétől a végéig: %1."
+  "Start to finish": {
+    "Start to finish": "Az elejétől a végéig"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "Nem kötelező. Nincs itt internet? Hagyd ki ezt a lépést: az alkalmazásaid a telepítővel érkeznek."
+  },
+  "Language": {
+    "Language": "Nyelv"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "Ehhez a telepítőhöz, és az Oni Blue-hoz a telepítés után."
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "Hogyan írnak a billentyűid, itt és az Oni Blue-ban. Próbáld ki a mezőben."
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "Beállítja az órát. Válaszd azt, amelynek az órája egyezik a tiéddel."
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "A nyelvet, a billentyűzetet és az időzónát később a Beállításokban módosíthatod."
+  },
+  "Camera": {
+    "Camera": "Kamera"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Wi-Fi QR-kód beolvasására használva"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "A kamera csak a beolvasás alatt volt bekapcsolva. A kép ezen a számítógépen maradt, és nem lett elmentve."
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Wi-Fi QR-kód beolvasása"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "QR-kód beolvasása"
+  },
+  "Back to the list": {
+    "Back to the list": "Vissza a listához"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Tartsd a Wi-Fi QR-kódot a kamera elé: a routereden lévőt, vagy amit egy telefon mutat, amikor megosztja a Wi-Fi-jét."
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "Ez nem Wi-Fi-kód. Próbálj egy másikat."
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "A kamera csak addig van bekapcsolva, amíg ez nyitva van. A kép ezen a számítógépen marad, és nem lesz elmentve."
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "A kamera nem használható. Válaszd ki inkább a hálózatodat a listából."
   }
 }

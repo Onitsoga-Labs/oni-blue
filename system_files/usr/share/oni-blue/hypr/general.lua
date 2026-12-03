@@ -123,7 +123,7 @@ end
 -- Who gets a bar, in this order (Hyprland applies rules in order; a later one wins):
 --   1. All windows → "On for all" (hyprbars-style.txt all=1): a bar on every window.
 --   2. Our defaults, /usr/share/oni-blue/hypr/hyprbars-defaults.txt: DMS's own windows
---      and our Quickshell windows (Wallpapers, Firewall: their own buttons) none, Ghostty a bar.
+--      and our Quickshell windows (Wallpapers, Security: their own buttons) none, Ghostty a bar.
 --   3. DMS Settings → Theme → Title bars off: DMS leaves its own windows (Settings and
 --      the like) to the compositor, so they get ours. Read from DMS, never written.
 --   4. Your choices, ~/.config/hypr/hyprbars-user.txt: per app, then per window title.
@@ -164,7 +164,6 @@ local function _hb_style_get(key, def)
     return v or def
 end
 local _hb_enabled = _hb_style_get("enabled", "1") ~= "0"
-local _hb_side = (_hb_style_get("side", "right") == "left") and "left" or "right"
 local _hb_rules = {}
 local function _hb_rule(name, class_re, title_re, bar)
     local match = string.format("class = %q", class_re)
@@ -201,8 +200,9 @@ end
 
 -- Bar style: 30px, Inter 14, opaque, in DMS's colors (above). Height is bumped twice so
 -- title text redraws. Unfocused windows' buttons take DMS's outline color, as their borders do.
--- Off for all windows (hyprbars-style.txt enabled=0) and the button side are yours too.
-hl.exec_cmd([[hyprctl eval 'hl.config({ plugin = { hyprbars = { enabled = ]] .. tostring(_hb_enabled) .. [[, bar_height = 31, bar_color = "rgb(]] .. _hb_bar .. [[)", bar_blur = false, bar_text_font = "Inter", bar_text_size = 14, bar_text_align = "left", bar_title_enabled = true, bar_buttons_alignment = "]] .. _hb_side .. [[", bar_precedence_over_border = false, bar_part_of_window = true, bar_padding = 14, bar_button_padding = 6, icon_on_hover = false, ["col.text"] = "rgb(]] .. _hb_text .. [[)" } } })']])
+-- Off for all windows (hyprbars-style.txt enabled=0) is yours too. Buttons always sit on
+-- the right (owner, 2026-12-03); an old side=left line in that file is ignored.
+hl.exec_cmd([[hyprctl eval 'hl.config({ plugin = { hyprbars = { enabled = ]] .. tostring(_hb_enabled) .. [[, bar_height = 31, bar_color = "rgb(]] .. _hb_bar .. [[)", bar_blur = false, bar_text_font = "Inter", bar_text_size = 14, bar_text_align = "left", bar_title_enabled = true, bar_buttons_alignment = "right", bar_precedence_over_border = false, bar_part_of_window = true, bar_padding = 14, bar_button_padding = 6, icon_on_hover = false, ["col.text"] = "rgb(]] .. _hb_text .. [[)" } } })']])
 hl.exec_cmd([[hyprctl eval 'hl.config({ plugin = { hyprbars = { bar_height = 30 } } })']])
 
 -- ── Wisp: tell the Wisp DMS plugin when a shortcut runs a command ──

@@ -108,7 +108,9 @@ BROWSERS = [
         ('app.zen_browser.zen.desktop', '~/.var/app/app.zen_browser.zen/.zen')]),
     # Last, so a browser someone already had stays first (and their default)
     ('epiphany', 'GNOME Web', WEBKIT, '#3584E4', [
-        ('org.gnome.Epiphany.desktop', '~/.local/share/epiphany')]),
+        # One entry for the Flatpak (since 2026-12-03) and the old RPM: same menu id, and
+        # GNOME Web has one profile, so its folder isn't read
+        ('org.gnome.Epiphany.desktop', '~/.var/app/org.gnome.Epiphany/data/epiphany')]),
 ]
 
 # Friendly colors for profiles that have none of their own

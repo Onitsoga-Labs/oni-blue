@@ -130,13 +130,14 @@ check "old 'on' = auto" test "$(jq -r .global "$H/last.json")" = auto
 printf 'enabled=0\n' > "$H/.config/hypr/hyprbars-style.txt"; t json; lua_state
 check "old style file (enabled=0) read" test "$(jq -r .global "$H/last.json") $(style_line)" = 'off enabled = false bar_buttons_alignment = "right"'
 
-echo "S7 Buttons: order, side, old float line"
+echo "S7 Buttons: order, always on the right, old float line"
 new_home s7; t buttons fullscreen,close; lua_state
 check "order saved" test "$(grep -v '^#' "$H/.config/hypr/hyprbars-buttons.txt" | cut -f2 | paste -sd,)" = fullscreen,close
 check "Lua adds them in order" test "$(btns)" = fullscreen,close
-t side left; lua_state
-check "side left" test "$(style_line)" = 'enabled = true bar_buttons_alignment = "left"'
-check "side kept after global change" bash -c "'$TOGGLE' global all >/dev/null; grep -qx side=left '$H/.config/hypr/hyprbars-style.txt'"
+printf 'side=left\n' > "$H/.config/hypr/hyprbars-style.txt"; lua_state
+check "an old side=left is ignored: right" test "$(style_line)" = 'enabled = true bar_buttons_alignment = "right"'
+check "no side command" bash -c "! '$TOGGLE' side left >/dev/null 2>&1"
+check "no side in the tab's JSON" test "$(jq 'has("side")' "$H/last.json")" = false
 t button-remove fullscreen; t button-add maximize
 check "remove then add" test "$(jq -r '.buttons | join(",")' "$H/last.json")" = close,maximize
 t buttons ""; lua_state
@@ -162,9 +163,9 @@ t set org.gimp.GIMP auto
 check "Reset removes it" test "$(jq '.saved | length' "$H/last.json")" = 0
 
 echo "S10 XDG_CONFIG_HOME"
-new_home s10; mkdir -p "$H/xdg/hypr"; export XDG_CONFIG_HOME="$H/xdg"; t set XTerm nobar; t side left; lua_state
+new_home s10; mkdir -p "$H/xdg/hypr"; export XDG_CONFIG_HOME="$H/xdg"; t set XTerm nobar; lua_state
 check "files in XDG_CONFIG_HOME" test -s "$H/xdg/hypr/hyprbars-user.txt"
-check "Lua reads them there" test "$(eff 'XTerm | xterm') $(style_line)" = 'nobar enabled = true bar_buttons_alignment = "left"'
+check "Lua reads them there" test "$(eff 'XTerm | xterm') $(style_line)" = 'nobar enabled = true bar_buttons_alignment = "right"'
 export XDG_CONFIG_HOME=""; t set XTerm bar
 check "empty XDG_CONFIG_HOME = ~/.config" grep -qP '^XTerm\tbar$' "$H/.config/hypr/hyprbars-user.txt"
 unset XDG_CONFIG_HOME
@@ -203,11 +204,10 @@ check "Esc: nothing focused, tab back" test "$(grep -c address "$FAKE_LOG") $(gr
 
 echo "S15 Apps' own title bars follow (GNOME button-layout)"
 new_home s15; KEY="gsettings set org.gnome.desktop.wm.preferences button-layout"
-: > "$FAKE_LOG"; "$TOGGLE" side left >/dev/null
-check "left: close, maximize on the left" grep -qx "$KEY close,maximize:appmenu" "$FAKE_LOG"
+printf 'side=left\n' > "$H/.config/hypr/hyprbars-style.txt"
+: > "$FAKE_LOG"; "$TOGGLE" buttons fullscreen,maximize,close >/dev/null
+check "always right, even with an old side=left" grep -qx "$KEY appmenu:close,maximize" "$FAKE_LOG"
 : > "$FAKE_LOG"; "$TOGGLE" button-remove maximize >/dev/null
-check "left without maximize: close only" grep -qx "$KEY close:appmenu" "$FAKE_LOG"
-: > "$FAKE_LOG"; "$TOGGLE" side right >/dev/null
 check "right, close only" grep -qx "$KEY appmenu:close" "$FAKE_LOG"
 : > "$FAKE_LOG"; "$TOGGLE" buttons close,maximize,float >/dev/null
 check "our default: the system's again (reset, not written)" grep -qx "gsettings reset org.gnome.desktop.wm.preferences button-layout" "$FAKE_LOG"

@@ -40,8 +40,7 @@ DashTabComponent {
             gestures: "default",
             scroll: "default",
             cmdCopy: false,
-            swapAltWin: false,
-            buttonsLeft: false
+            swapAltWin: false
         })
     property var draft: null
     readonly property var view: draft || cur
@@ -102,7 +101,7 @@ DashTabComponent {
     }
 
     function sameChoice(a, b) {
-        return a.keys === b.keys && a.gestures === b.gestures && a.scroll === b.scroll && cmdOf(a) === cmdOf(b) && swapOf(a) === swapOf(b) && !!a.buttonsLeft === !!b.buttonsLeft;
+        return a.keys === b.keys && a.gestures === b.gestures && a.scroll === b.scroll && cmdOf(a) === cmdOf(b) && swapOf(a) === swapOf(b);
     }
 
     function choiceOf(c) {
@@ -112,25 +111,18 @@ DashTabComponent {
             scroll: c.scroll,
             cmdCopy: cmdOf(c),
             swapAltWin: c.swapAltWin === true,
-            buttonsLeft: c.buttonsLeft === true,
             all: c.all === true
         };
     }
 
-    // part: keys, gestures, scroll, cmd, swap or buttons
+    // part: keys, gestures, scroll, cmd or swap
     function pick(part, value) {
         const d = choiceOf(view);
         if (part === "cmd") {
             d.cmdCopy = value;
         } else if (part === "swap") {
             d.swapAltWin = value;
-        } else if (part === "buttons") {
-            d.buttonsLeft = value;
         } else {
-            // Window buttons follow the keys: on the left with Mac, else on the right.
-            // The switch below still flips them before Save.
-            if (part === "keys" && d.keys !== value)
-                d.buttonsLeft = value === "mac";
             // Picking the style in use again after newer presets came: Save applies them
             if (draft === null && cur[part] === value && updateResult === "updated")
                 d.all = true;
@@ -151,7 +143,6 @@ DashTabComponent {
             scroll: "default",
             cmdCopy: false,
             swapAltWin: false,
-            buttonsLeft: false,
             all: true
         };
     }
@@ -175,8 +166,6 @@ DashTabComponent {
         // Only when it changes: the person may have set it in DMS Settings → Keyboard
         if (swapOf(d) !== swapOf(cur))
             args.push("--swap-alt-win", swapOf(d) ? "on" : "off");
-        if (!!d.buttonsLeft !== !!cur.buttonsLeft)
-            args.push("--buttons", d.buttonsLeft ? "left" : "right");
         message = "";
         saving = true;
         run(args, "apply");
@@ -198,8 +187,6 @@ DashTabComponent {
             out.push(t("Use ⌘ in apps, like a Mac") + ": " + (cmdOf(draft) ? t("On") : t("Off")));
         if (swapOf(draft) !== swapOf(cur))
             out.push(t("Put ⌘ next to the space bar") + ": " + (swapOf(draft) ? t("On") : t("Off")));
-        if (!!draft.buttonsLeft !== !!cur.buttonsLeft)
-            out.push(t("Window buttons") + ": " + (draft.buttonsLeft ? t("On the left") : t("On the right")));
         return out.join("  ·  ");
     }
 
@@ -1136,22 +1123,6 @@ DashTabComponent {
                 }
                 Note {
                     text: root.t("Natural: the page moves with your fingers, like on a phone.")
-                }
-            }
-
-            // ── Window buttons: our title bars and apps' own (hyprbars-toggle side) ──
-            Card {
-                CardHead {
-                    icon: "app-window"
-                    text: root.t("Window buttons")
-                }
-                DToggle {
-                    width: parent.width
-                    enabled: !root.busy
-                    checked: root.view.buttonsLeft === true
-                    text: root.t("Buttons on the left, like a Mac")
-                    description: root.t("Close and maximize move to the left of title bars, in apps too. Picking Mac keys turns it on. DMS → Title bars has more.")
-                    onToggled: on => root.pick("buttons", on)
                 }
             }
 

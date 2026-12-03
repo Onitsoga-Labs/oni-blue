@@ -18,8 +18,9 @@
 -- Defaults match GesturesSettings.qml and a Mac trackpad: 3 fingers sideways
 -- switch desktops (Spaces), up opens the overview (Mission Control), down closes
 -- it; thumb + 3 fingers pinch in shows all apps (Launchpad), spread out shows an
--- empty desktop (as Super+D). The Presets app can set a whole style at once (Windows:
--- three fingers sideways switch apps, down shows the desktop; four sideways: desktops).
+-- empty desktop (as Super+D), or closes the overview when it's open. The Presets app can
+-- set a whole style at once (Windows: three fingers sideways switch desktops, down shows
+-- the desktop or leaves the overview; four sideways switch apps, owner 2026-12-03).
 
 if type(hl) ~= "table" or type(hl.gesture) ~= "function" then return end
 
@@ -72,7 +73,9 @@ local ACTIONS = {
     overview      = run("dms ipc call hypr openOverview"),
     closeOverview = run("dms ipc call hypr closeOverview"),
     launcher      = run("oni-launcher open"),
-    desktop       = function() hl.dispatch(hl.dsp.focus({ workspace = "empty" })) end,
+    -- An empty desktop; with DMS's overview open, close it instead (as Windows does:
+    -- three fingers down leave Task View). The overview is its layer while it's open.
+    desktop       = run([[if hyprctl layers -j | grep -q '"dms:workspace-overview"'; then dms ipc call hypr closeOverview; else hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = "empty" }))'; fi]]),
     fullscreen    = "fullscreen",
     -- Like Windows: three fingers left or right switch apps, as Alt+Tab does
     switchApps    = "switchApps",

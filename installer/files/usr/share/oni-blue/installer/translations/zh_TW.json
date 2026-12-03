@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "網際網路"
   },
-  "Apps": {
-    "Apps": "應用程式"
-  },
   "Privacy": {
     "Privacy": "隱私"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "時區"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "請選擇與您的時間相符的時區。"
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "您網路上的其他裝置（家裡、公司或咖啡廳的 Wi-Fi）會看到您的電腦名稱。Oni Blue 會隨機挑一個，所以除非您自己輸入，否則不會包含您的名字。"
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "登入畫面"
   },
-  "Text console": {
-    "Text console": "文字主控台"
-  },
   "you": {
     "you": "you"
-  },
-  "Your files": {
-    "Your files": "您的檔案"
-  },
-  "Clock": {
-    "Clock": "時鐘"
   },
   "Your style": {
     "Your style": "您的風格"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "加入"
-  },
-  "Your apps": {
-    "Your apps": "您的應用程式"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "這些應用程式隨 Oni Blue 一起包含在安裝程式中，第一次啟動就能使用。不需連網。連上網路後它們會自動保持最新，應用程式商店 Bazaar 還有數千款可選。"
   },
   "All set, %1.": {
     "All set, %1.": "一切就緒，%1。"
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "像素繽紛"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "按鈕在左側"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "關閉與最大化按鈕位於每個標題列的左端，與 Mac 相同。關閉時：位於右端，與 Windows 相同。"
-  },
   "My screen has a notch": {
     "My screen has a notch": "我的螢幕有瀏海"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "像較新的 MacBook 一樣，把頂端列中間留給相機瀏海。時鐘等內容移到兩側。"
-  },
-  "Password:": {
-    "Password:": "密碼："
   },
   "RAM saver": {
     "RAM saver": "RAM 節省"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "隨時可以在「桌布」應用程式中加入更多桌布。"
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "之後可在應用程式商店 Bazaar 中加入或移除應用程式。"
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "之後可以變更：設定 → 天氣，或在終端機中輸入 ujust privacy。"
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "開機時"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "之後可在設定中變更語言和鍵盤。"
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN 碼和這台電腦的安全晶片會解鎖磁碟。第一次開機時會要求輸入一次密碼。"
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "你的選擇"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "複製前：%1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Oni Blue 複製期間：%1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "你的選擇增加了 %1：複製完成後 Oni Blue 在等你。"
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "從頭到尾：%1。"
+  "Start to finish": {
+    "Start to finish": "從頭到尾"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "選用。這裡沒有網路？跳過這一步：你的應用程式隨安裝程式一起提供。"
+  },
+  "Language": {
+    "Language": "語言"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "用於本安裝程式，以及安裝後的 Oni Blue。"
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "按鍵輸入的方式，在這裡和 Oni Blue 中都一樣。請在框中試試。"
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "設定時鐘。請選擇與您的時間相符的時區。"
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "之後可在設定中變更語言、鍵盤和時區。"
+  },
+  "Camera": {
+    "Camera": "相機"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "用於讀取 Wi-Fi QR 碼"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "相機只在掃描開啟時運作。畫面留在這台電腦上，沒有儲存。"
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "掃描 Wi-Fi QR 碼"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "掃描 QR 碼"
+  },
+  "Back to the list": {
+    "Back to the list": "返回清單"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "將 Wi-Fi QR 碼對準相機：路由器上的 QR 碼，或手機分享 Wi-Fi 時顯示的 QR 碼。"
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "這不是 Wi-Fi QR 碼。請換一個試試。"
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "相機只在此畫面開啟時運作。畫面留在這台電腦上，不會儲存。"
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "無法使用相機。請改從清單中選擇你的網路。"
   }
 }

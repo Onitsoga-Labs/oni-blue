@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stand-in for /usr/libexec/oni-blue/oni-pin: the main account on a chip-locked disk.
+# FAKE_ROLE=other: a second admin; FAKE_ROLE=standard: no admin.
+cat >/dev/null 2>&1 &
+main=true admin=true
+[ "${FAKE_ROLE:-main}" = other ] && main=false
+[ "${FAKE_ROLE:-main}" = standard ] && main=false admin=false
+case "$1" in
+disk) echo "{\"ok\":true,\"encrypted\":true,\"chip\":true,\"chipHere\":true,\"recovery\":true,\"plain\":false,\"admin\":$admin,\"main\":$main,\"mainName\":\"ada\",\"lockout\":true}" ;;
+status) echo '{"ok":true,"on":true,"hours":72,"open":true,"until":1893456000,"locked":false,"encrypted":true,"max":5}' ;;
+*) echo '{"ok":true,"disk":"changed"}' ;;
+esac

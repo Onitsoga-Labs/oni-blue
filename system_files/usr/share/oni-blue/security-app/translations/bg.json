@@ -1,0 +1,551 @@
+{
+  "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": {
+    "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": "%1 получава нова парола. Файловете остават. ПИН кодът се изключва, а запазените пароли (ключодържателят) започват празни: старите се пазят настрана, но не могат да се отворят. Кажете му новата парола; може да я смени тук."
+  },
+  "%1 hours": {
+    "%1 hours": "%1 часа"
+  },
+  "%1 is back to the default.": {
+    "%1 is back to the default.": "%1: върнато към стандартното."
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1: затворено."
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1: отворено за вашата мрежа."
+  },
+  "1 week": {
+    "1 week": "1 седмица"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "За PIN е нужен шифрован диск, а този не е шифрован."
+  },
+  "Accounts": {
+    "Accounts": "Акаунти"
+  },
+  "Accounts on this computer": {
+    "Accounts on this computer": "Акаунти на този компютър"
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Добавяне на отпечатък"
+  },
+  "Add a security key": {
+    "Add a security key": "Добавяне на ключ за сигурност"
+  },
+  "Add another finger": {
+    "Add another finger": "Добавяне на още един пръст"
+  },
+  "Add another key": {
+    "Add another key": "Добавяне на още един ключ"
+  },
+  "Add or remove accounts": {
+    "Add or remove accounts": "Добавяне или премахване на акаунти"
+  },
+  "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": {
+    "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": "Добавянето и премахването на акаунти и изборът кой е администратор са в Настройки на DMS → Потребители. Новите акаунти никога не отварят диска."
+  },
+  "Administrator": {
+    "Administrator": "Администратор"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "И десетте пръста са добавени."
+  },
+  "Apps": {
+    "Apps": "Приложения"
+  },
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "При стартиране въвеждате паролата на диска и отивате направо на работния плот, като телефон след ПИН. Заключеният екран пак иска паролата или ПИН кода ви. Запазените пароли (ключодържателят) остават заключени, докато приложение не поиска такава: тогава въведете паролата си веднъж."
+  },
+  "Auto-login": {
+    "Auto-login": "Автоматичен вход"
+  },
+  "Blocked by the firewall.": {
+    "Blocked by the firewall.": "Блокирано от защитната стена."
+  },
+  "Both": {
+    "Both": "И двете"
+  },
+  "Cancel": {
+    "Cancel": "Отказ"
+  },
+  "Change password": {
+    "Change password": "Смяна на паролата"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "Промените искат вашата парола и остават след рестартирания и актуализации. В терминал: ujust firewall."
+  },
+  "Close": {
+    "Close": "Затваряне"
+  },
+  "Closed": {
+    "Closed": "Затворен"
+  },
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "Паролата не можа да се смени. Нищо не е променено."
+  },
+  "DMS didn't take the change. Try it in DMS Settings.": {
+    "DMS didn't take the change. Try it in DMS Settings.": "DMS не прие промяната. Опитайте в Настройки на DMS."
+  },
+  "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": {
+    "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": "DMS довършва това: натиснете Приложи промените в Настройки → Входен екран (Greeter). Ще поиска паролата ви веднъж."
+  },
+  "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
+    "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS не отговаря. Автоматичният вход е в Настройки на DMS → Входен екран (Greeter)."
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Не се получи. Докоснете отново с цялата връхна част на пръста."
+  },
+  "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
+    "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Готово: паролата на %1 е сменена. ПИН кодът е изключен, а запазените пароли започват празни."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Готово: чипът забрави грешните опити."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Готово: паролата на акаунта ви е сменена. Дискът запазва собствената си парола, която беше различна."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Готово: паролата ви е сменена, и за диска."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Готово: паролата ви е сменена."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Готово: от следващото стартиране паролата ви минава през чипа."
+  },
+  "Each person sets their own PIN here. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. In a terminal: ujust pin.": "Всеки задава своя ПИН тук. В терминал: ujust pin."
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "Всеки порт е отворен за всички във вашата мрежа. Защитната стена остава изключена, докато не я включите."
+  },
+  "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": {
+    "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": "Всеки има своя парола, ПИН и файлове. Само паролата на основния акаунт отваря диска."
+  },
+  "Fingerprint": {
+    "Fingerprint": "Отпечатък"
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Отпечатъкът е добавен. Вече отключва екрана."
+  },
+  "Fingerprint and keys": {
+    "Fingerprint and keys": "Отпечатък и ключове"
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Отпечатък и ключ за сигурност"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Отпечатък: добавени %1. Отключват екрана."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Отпечатък: още няма добавен."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Отпечатъците са премахнати."
+  },
+  "Firewall": {
+    "Firewall": "Защитна стена"
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Забравяне на грешните опити"
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Разбрано. Вдигнете пръста и докоснете отново."
+  },
+  "Host a Minecraft world (Java Edition)": {
+    "Host a Minecraft world (Java Edition)": "Хостване на свят в Minecraft (Java Edition)"
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "Колко дълго работи PIN след паролата ви"
+  },
+  "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": {
+    "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": "Ако някога загубите паролата си, ключът за възстановяване отваря диска при стартиране. Нов ключ замества стария."
+  },
+  "In a terminal: ujust password.": {
+    "In a terminal: ujust password.": "В терминал: ujust password."
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "Едни и същи папки на вашите устройства"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Като на телефон: след като въведете паролата си, кратък PIN ви вписва и отключва екрана. Паролата ви все пак е нужна след рестартиране и на всеки 72 часа, или за времето, което изберете по-долу. След 5 грешни PIN – отново паролата. Паролата ви работи винаги."
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "Свързване на телефона с този компютър"
+  },
+  "Listening now": {
+    "Listening now": "Слушат сега"
+  },
+  "Log in automatically": {
+    "Log in automatically": "Влизане автоматично"
+  },
+  "Log in from another computer. The SSH server must be on too.": {
+    "Log in from another computer. The SSH server must be on too.": "Влизане от друг компютър. SSH сървърът също трябва да е включен."
+  },
+  "Main account: opens the disk": {
+    "Main account: opens the disk": "Основен акаунт: отваря диска"
+  },
+  "Main account: your password opens the disk": {
+    "Main account: your password opens the disk": "Основен акаунт: паролата ви отваря диска"
+  },
+  "Maximize": {
+    "Maximize": "Увеличаване"
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "Нов PIN, от 4 до 12 цифри (празно: без промяна)"
+  },
+  "New password": {
+    "New password": "Нова парола"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Нова парола, поне %1 знака"
+  },
+  "New recovery key": {
+    "New recovery key": "Нов ключ за възстановяване"
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "Не е намерен четец за отпечатъци. Някои четци изискват драйвер, който Oni Blue още няма."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Никой ключ не отговори. Включете го, натиснете „Добавяне на ключ за сигурност“, после го докоснете, когато мига."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Нищо не е променено."
+  },
+  "Nothing is listening right now.": {
+    "Nothing is listening right now.": "В момента нищо не слуша."
+  },
+  "Off: the login screen asks for your password or PIN.": {
+    "Off: the login screen asks for your password or PIN.": "Изкл.: екранът за вход иска паролата или ПИН кода ви."
+  },
+  "On: from the next start, you go straight to your desktop.": {
+    "On: from the next start, you go straight to your desktop.": "Вкл.: от следващото стартиране отивате направо на работния плот."
+  },
+  "On: other computers on your network can reach the app here.": {
+    "On: other computers on your network can reach the app here.": "Вкл.: други компютри във вашата мрежа могат да достъпват приложението тук."
+  },
+  "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
+    "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Още една стъпка: DMS я прилага. В Настройки на DMS → Входен екран (Greeter) натиснете Приложи промените. Ще поиска паролата ви веднъж."
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Една парола ви вписва и отключва диска при стартиране, през чипа за сигурност на този компютър, който не позволява налучкване."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Една парола ви вписва и отключва диска при стартиране."
+  },
+  "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": {
+    "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": "Само основният акаунт (%1) може да влиза автоматично: паролата му отваря диска при стартиране, така че нищо не се прескача."
+  },
+  "Only the main account, whose password opens the disk, can do that.": {
+    "Only the main account, whose password opens the disk, can do that.": "Само основният акаунт, чиято парола отваря диска, може да го направи."
+  },
+  "Only this computer can reach (%1)": {
+    "Only this computer can reach (%1)": "Само този компютър има достъп (%1)"
+  },
+  "Open": {
+    "Open": "Отваряне"
+  },
+  "Open DMS Settings → Greeter": {
+    "Open DMS Settings → Greeter": "Отваряне на Настройки на DMS → Входен екран (Greeter)"
+  },
+  "Open DMS Settings → Users": {
+    "Open DMS Settings → Users": "Отваряне на Настройки на DMS → Потребители"
+  },
+  "Open to your network": {
+    "Open to your network": "Отворен за мрежата ви"
+  },
+  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
+    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Другите компютри във вашата мрежа имат достъп до портове от 1025 до 65535, за игри, споделяне на файлове и приложения, които стартирате, както във Fedora Workstation. Портове от 1 до 1024 са затворени, включително SSH (22). Вашите собствени изходящи връзки никога не се блокират."
+  },
+  "Other devices on your network can reach it.": {
+    "Other devices on your network can reach it.": "Другите устройства във вашата мрежа имат достъп до него."
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PIN е сменен. Работи вече."
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "PIN е изключен. Влизате и отключвате с паролата си."
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "PIN е включен. Работи вече."
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN, от 4 до 12 цифри"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN: изключен. Влизате и отключвате с паролата си."
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN: включен. Работи вече, до %1."
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN: включен. Твърде много грешни PIN: въведете паролата си веднъж и PIN отново ще работи."
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: включен. Въведете паролата си веднъж (при влизане или отключване) и PIN ще работи."
+  },
+  "Password": {
+    "Password": "Парола"
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "Изберете колко дълго работи PIN."
+  },
+  "Port, like 8080 or 6000-6010": {
+    "Port, like 8080 or 6000-6010": "Порт, например 8080 или 6000-6010"
+  },
+  "Ports": {
+    "Ports": "Портове"
+  },
+  "Programs on this computer waiting for connections. Start a server and it shows up here.": {
+    "Programs on this computer waiting for connections. Start a server and it shows up here.": "Програми на този компютър, които чакат връзки. Стартирайте сървър и той ще се появи тук."
+  },
+  "Recovery key": {
+    "Recovery key": "Ключ за възстановяване"
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Ключ за възстановяване, само ако паролата ви не отваря диска"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play и прехвърляне на игри между вашите компютри"
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Премахване на отпечатъците"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Премахване на ключовете за сигурност"
+  },
+  "Reset": {
+    "Reset": "Възстановяване"
+  },
+  "Reset password": {
+    "Reset password": "Нулиране на паролата"
+  },
+  "Restore": {
+    "Restore": "Възстановяване"
+  },
+  "Save": {
+    "Save": "Запиши"
+  },
+  "Saved.": {
+    "Saved.": "Записано."
+  },
+  "Security": {
+    "Security": "Сигурност"
+  },
+  "Security chip": {
+    "Security chip": "Чип за сигурност"
+  },
+  "Security key": {
+    "Security key": "Ключ за сигурност"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "Ключът за сигурност е добавен. Вече отключва екрана."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Ключ за сигурност: добавени %1. Отключват екрана."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Ключ за сигурност: още няма добавен."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "Ключове за сигурност не се поддържат в тази система."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "Ключовете за сигурност са премахнати."
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "Изпращане на файлове към телефони и компютри наблизо"
+  },
+  "Set up the chip again": {
+    "Set up the chip again": "Настройване на чипа отново"
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "Показване на уебсайт от този компютър"
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Нещо се обърка. Нищо не е променено."
+  },
+  "Standard account": {
+    "Standard account": "Стандартен акаунт"
+  },
+  "System service": {
+    "System service": "Системна услуга"
+  },
+  "That account's password can't be reset here.": {
+    "That account's password can't be reset here.": "Паролата на този акаунт не може да се нулира тук."
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "Не се получи. В терминал ujust firewall показва защо."
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "За това е нужен администраторски акаунт."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Тази парола не отваря диска."
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "Тази парола не е вярна."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Този ключ за възстановяване не отваря диска."
+  },
+  "The PIN again": {
+    "The PIN again": "PIN още веднъж"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PIN трябва да е от 4 до 12 цифри."
+  },
+  "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
+    "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "Чипът позволява само на вашата парола да отваря диска и спира налучкването ѝ. След нова дънна платка или ако чипът е нулиран, настройте го отново."
+  },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "Паролата за заключване на чипа не е на този компютър или чипът я отхвърли."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "Пръстът не беше добавен. Опитайте отново и вдигайте и докосвайте четеца всеки път, когато ви се поиска."
+  },
+  "The firewall is off": {
+    "The firewall is off": "Защитната стена е изключена"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "Защитната стена е изключена."
+  },
+  "The firewall is on": {
+    "The firewall is on": "Защитната стена е включена"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "Защитната стена е включена."
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "Състоянието на защитната стена не можа да се прочете."
+  },
+  "The new password again": {
+    "The new password again": "Новата парола отново"
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Чипът за сигурност не отговаря: при стартиране използвайте ключа за възстановяване, после настройте чипа отново по-долу."
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "Двата PIN не съвпадат."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "Двете пароли не съвпадат."
+  },
+  "Their new password": {
+    "Their new password": "Новата му парола"
+  },
+  "Their new password again": {
+    "Their new password again": "Новата му парола отново"
+  },
+  "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
+    "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Те слушат на localhost, така че другите устройства нямат достъп до тях, със или без защитна стена. За да тествате някоя от друго устройство, стартирайте я на 0.0.0.0."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Остават на този компютър. За входния екран също ги включете в Настройки → Входен екран (Greeter). Дръжте „Използване на системно PAM удостоверяване“ в Настройки → Lock screen изключено: когато е включено, DMS пропуска отпечатъците и ключовете."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Този компютър има чип за сигурност, който дискът още не използва. С него грешните опити при стартиране се спират, а паролата може да е по-кратка."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "Този компютър няма чип TPM 2.0 или той е изключен в настройките на фърмуера."
+  },
+  "This computer on your network": {
+    "This computer on your network": "Този компютър във вашата мрежа"
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "Дискът на този компютър не е шифрован, затова PIN е изключен. Влезте с паролата си. (Шифроването се избира при инсталирането на Oni Blue.)"
+  },
+  "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
+    "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Този диск не е шифрован: всеки, който включи компютъра, получава достъп до работния ви плот."
+  },
+  "To test from another device on the same network, use one of these addresses with the port, like %1.": {
+    "To test from another device on the same network, use one of these addresses with the port, like %1.": "За тест от друго устройство в същата мрежа използвайте един от тези адреси с порта, например %1."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Докоснете четеца, вдигнете пръста и докоснете отново, докато приключи."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Докоснете ключа за сигурност, когато мига."
+  },
+  "Turn off": {
+    "Turn off": "Изключване"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "Изключване на PIN"
+  },
+  "Turn on": {
+    "Turn on": "Включване"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "Включване на PIN"
+  },
+  "Type a new password.": {
+    "Type a new password.": "Въведете нова парола."
+  },
+  "Type a port from 1 to 65535, or a range like 6000-6010.": {
+    "Type a port from 1 to 65535, or a range like 6000-6010.": "Въведете порт от 1 до 65535 или диапазон като 6000-6010."
+  },
+  "Type your password in the window that opened.": {
+    "Type your password in the window that opened.": "Въведете паролата си в отворения прозорец."
+  },
+  "Use Oni Blue's firewall": {
+    "Use Oni Blue's firewall": "Използване на защитната стена на Oni Blue"
+  },
+  "Use the security chip": {
+    "Use the security chip": "Използване на чипа за сигурност"
+  },
+  "Web server": {
+    "Web server": "Уеб сървър"
+  },
+  "Who on your network may connect to this computer.": {
+    "Who on your network may connect to this computer.": "Кой във вашата мрежа може да се свързва с този компютър."
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "С този диск паролата трябва да е поне %1 знака."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Работя по въпроса. Може да отнеме минута…"
+  },
+  "You": {
+    "You": "Вие"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Имате и собствени правила в /etc/oni-blue/firewall.d. Тази страница ги оставя както са."
+  },
+  "You haven't changed any port. The default above is in use.": {
+    "You haven't changed any port. The default above is in use.": "Не сте променяли нито един порт. Използва се стандартното отгоре."
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": "Преминахте към firewalld на Fedora. Променете го с firewall-cmd или се върнете към защитната стена на Oni Blue."
+  },
+  "Your changes. Reset puts a port back to the default.": {
+    "Your changes. Reset puts a port back to the default.": "Вашите промени. „Възстановяване“ връща порт към стандартното."
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Вашият нов ключ за възстановяване. Старият вече не работи. Запишете го или го снимайте и го пазете далеч от този компютър:"
+  },
+  "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
+    "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Паролата ви ви вписва. Тя никога не променя диска: при стартиране дискът се отваря с паролата на основния акаунт (%1)."
+  },
+  "Your password logs you in. The disk isn't encrypted.": {
+    "Your password logs you in. The disk isn't encrypted.": "Паролата ви ви вписва. Дискът не е шифрован."
+  },
+  "Your password now": {
+    "Your password now": "Сегашната ви парола"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "Паролата ви, за да потвърдите, че сте вие"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "Вашият ключ за възстановяване също отваря диска."
+  },
+  "firewalld decides.": {
+    "firewalld decides.": "Решава firewalld."
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "firewalld е отговорен"
+  }
+}

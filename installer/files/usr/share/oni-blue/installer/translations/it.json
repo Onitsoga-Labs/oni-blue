@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "Internet"
   },
-  "Apps": {
-    "Apps": "App"
-  },
   "Privacy": {
     "Privacy": "Privacy"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "Fuso orario"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "Scegli quello il cui orario corrisponde al tuo."
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "Gli altri dispositivi della tua rete (Wi-Fi a casa, al lavoro o in un bar) vedono il nome del tuo computer. Oni Blue ne sceglie uno a caso, quindi non contiene il tuo nome, a meno che tu non lo scriva."
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "Schermata di accesso"
   },
-  "Text console": {
-    "Text console": "Console di testo"
-  },
   "you": {
     "you": "tu"
-  },
-  "Your files": {
-    "Your files": "I tuoi file"
-  },
-  "Clock": {
-    "Clock": "Orologio"
   },
   "Your style": {
     "Your style": "Il tuo stile"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "Connetti"
-  },
-  "Your apps": {
-    "Your apps": "Le tue app"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "Arrivano con Oni Blue, direttamente nell'installer, quindi sono pronte al primo avvio. Non serve internet. Una volta online si aggiornano da sole, e Bazaar, lo store di app, ne ha migliaia di altre."
   },
   "All set, %1.": {
     "All set, %1.": "Tutto pronto, %1."
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Pixel vivido"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "Pulsanti a sinistra"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "Chiudi e Ingrandisci stanno a sinistra di ogni barra del titolo, come su un Mac. Disattivato: a destra, come su Windows."
-  },
   "My screen has a notch": {
     "My screen has a notch": "Il mio schermo ha un notch"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "Lascia libero il centro della barra in alto per il notch della fotocamera, come sui MacBook più recenti. L’orologio e il resto vanno ai lati."
-  },
-  "Password:": {
-    "Password:": "Password:"
   },
   "RAM saver": {
     "RAM saver": "Risparmio RAM"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "Aggiungi altri sfondi quando vuoi nell'app Sfondi."
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "Aggiungi o rimuovi app più tardi in Bazaar, lo store di app."
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Cambia tutto più tardi: Impostazioni → Meteo, oppure scrivi ujust privacy in un terminale."
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "Quando lo accendi"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "Puoi cambiare lingua e tastiera più tardi in Impostazioni."
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "Il tuo PIN e il chip di sicurezza del computer sbloccano il disco. Il primissimo avvio chiede la password una volta."
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "Le tue scelte"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "Prima della copia: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Mentre Oni Blue copiava: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "Le tue scelte hanno aggiunto %1: Oni Blue ti ha aspettato dopo la copia."
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "Dall'inizio alla fine: %1."
+  "Start to finish": {
+    "Start to finish": "Dall'inizio alla fine"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "Facoltativo. Niente internet qui? Salta questo passaggio: le tue app arrivano con il programma di installazione."
+  },
+  "Language": {
+    "Language": "Lingua"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "Per questo programma di installazione e per Oni Blue una volta installato."
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "Come scrivono i tuoi tasti, qui e in Oni Blue. Provali nella casella."
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "Imposta l'orologio. Scegli quello il cui orario corrisponde al tuo."
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "Puoi cambiare lingua, tastiera e fuso orario più tardi in Impostazioni."
+  },
+  "Camera": {
+    "Camera": "Fotocamera"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Usata per leggere un codice QR Wi-Fi"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "La fotocamera è rimasta accesa solo mentre la scansione era aperta. L'immagine è rimasta su questo computer e non è stata salvata."
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Scansiona un codice QR Wi-Fi"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "Scansiona un codice QR"
+  },
+  "Back to the list": {
+    "Back to the list": "Torna all'elenco"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Mostra il codice QR del Wi-Fi alla fotocamera: quello sul router, o quello che un telefono mostra quando condivide il suo Wi-Fi."
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "Questo non è un codice Wi-Fi. Provane un altro."
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "La fotocamera è accesa solo finché questo è aperto. L'immagine resta su questo computer e non viene salvata."
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "Impossibile usare la fotocamera. Scegli invece la tua rete dall'elenco."
   }
 }

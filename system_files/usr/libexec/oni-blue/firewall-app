@@ -1,8 +1,0 @@
-#!/bin/bash
-# Oni Blue: open the Firewall app (one window). Already open: bring it to the front.
-# The window is a Quickshell app (/usr/share/oni-blue/firewall-app/shell.qml) that runs
-# only while it's open. docs/MAINTAINING.md → Firewall app.
-addr=$(hyprctl clients -j 2>/dev/null |
-    jq -r 'first(.[] | select(.title == "Firewall" and (.class | ascii_downcase | contains("quickshell"))) | .address) // empty' 2>/dev/null)
-[ -n "$addr" ] && exec hyprctl dispatch focuswindow "address:$addr" >/dev/null
-exec qs -n -p /usr/share/oni-blue/firewall-app/shell.qml

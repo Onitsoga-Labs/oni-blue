@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "Internet"
   },
-  "Apps": {
-    "Apps": "Appar"
-  },
   "Privacy": {
     "Privacy": "Integritet"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "Tidszon"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "Välj den vars klocka stämmer med din."
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "Andra enheter i ditt nätverk (wifi hemma, på jobbet eller på ett kafé) ser ditt datornamn. Oni Blue väljer ett slumpmässigt, så ditt namn finns inte med om du inte skriver in det."
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "Inloggningsskärm"
   },
-  "Text console": {
-    "Text console": "Textkonsol"
-  },
   "you": {
     "you": "du"
-  },
-  "Your files": {
-    "Your files": "Dina filer"
-  },
-  "Clock": {
-    "Clock": "Klocka"
   },
   "Your style": {
     "Your style": "Din stil"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "Anslut"
-  },
-  "Your apps": {
-    "Your apps": "Dina appar"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "De här följer med Oni Blue, direkt i installationsprogrammet, så de är redo första gången du startar. Inget internet behövs. När du är online håller de sig uppdaterade, och Bazaar, appbutiken, har tusentals till."
   },
   "All set, %1.": {
     "All set, %1.": "Allt klart, %1."
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Pixel Livfull"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "Knappar till vänster"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "Stäng och maximera sitter till vänster i varje namnlist, som på en Mac. Av: till höger, som i Windows."
-  },
   "My screen has a notch": {
     "My screen has a notch": "Min skärm har en notch"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "Håller mitten av den övre raden fri för kamerans notch, som på nyare MacBook. Klockan och resten flyttar till sidorna."
-  },
-  "Password:": {
-    "Password:": "Lösenord:"
   },
   "RAM saver": {
     "RAM saver": "RAM-sparläge"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "Lägg till fler bakgrundsbilder när du vill i appen Bakgrundsbilder."
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "Lägg till eller ta bort appar senare i Bazaar, appbutiken."
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Ändra något av detta senare: Inställningar → Väder, eller skriv ujust privacy i en terminal."
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "När du slår på den"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "Du kan ändra språk och tangentbord senare i Inställningar."
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "Din PIN-kod och datorns säkerhetschip låser upp disken. Allra första starten ber om ditt lösenord en gång."
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "Dina val"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "Före kopieringen: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Medan Oni Blue kopierade: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "Dina val lade till %1: Oni Blue väntade på dig efter kopieringen."
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "Från start till mål: %1."
+  "Start to finish": {
+    "Start to finish": "Från start till mål"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "Valfritt. Inget internet här? Hoppa över det här steget: dina appar följer med installationsprogrammet."
+  },
+  "Language": {
+    "Language": "Språk"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "För det här installationsprogrammet, och för Oni Blue när det är installerat."
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "Hur dina tangenter skriver, här och i Oni Blue. Prova i rutan."
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "Ställer klockan. Välj den vars klocka stämmer med din."
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "Du kan ändra språk, tangentbord och tidszon senare i Inställningar."
+  },
+  "Camera": {
+    "Camera": "Kamera"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Användes för att läsa en wifi-QR-kod"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "Kameran var bara på medan skanningen var öppen. Bilden stannade på den här datorn och sparades inte."
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Skanna en wifi-QR-kod"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "Skanna en QR-kod"
+  },
+  "Back to the list": {
+    "Back to the list": "Tillbaka till listan"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Håll upp wifi-QR-koden mot kameran: den på din router, eller den en telefon visar när den delar sitt wifi."
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "Det är ingen wifi-kod. Prova en annan."
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "Kameran är bara på medan det här är öppet. Bilden stannar på den här datorn och sparas inte."
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "Kameran gick inte att använda. Välj ditt nätverk i listan i stället."
   }
 }

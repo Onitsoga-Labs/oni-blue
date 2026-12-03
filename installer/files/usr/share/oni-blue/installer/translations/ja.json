@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "インターネット"
   },
-  "Apps": {
-    "Apps": "アプリ"
-  },
   "Privacy": {
     "Privacy": "プライバシー"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "タイムゾーン"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "自分の時計と合うものを選んでください。"
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "ネットワーク上の他のデバイス (自宅、職場、カフェの Wi-Fi) には、コンピューター名が見えます。Oni Blue はランダムな名前を付けるので、自分で入力しない限りあなたの名前は含まれません。"
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "ログイン画面"
   },
-  "Text console": {
-    "Text console": "テキストコンソール"
-  },
   "you": {
     "you": "you"
-  },
-  "Your files": {
-    "Your files": "あなたのファイル"
-  },
-  "Clock": {
-    "Clock": "時計"
   },
   "Your style": {
     "Your style": "スタイル"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "接続"
-  },
-  "Your apps": {
-    "Your apps": "あなたのアプリ"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "これらは Oni Blue のインストーラーに入っているので、初回起動からすぐ使えます。インターネットは不要です。オンラインになると自動で最新に保たれ、アプリストアの Bazaar にはさらに何千ものアプリがあります。"
   },
   "All set, %1.": {
     "All set, %1.": "準備ができました、%1 さん。"
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Pixel ビビッド"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "ボタンを左に"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "閉じるボタンと最大化ボタンが各タイトルバーの左端に並びます（Mac と同じ）。オフ: 右端（Windows と同じ）。"
-  },
   "My screen has a notch": {
     "My screen has a notch": "画面にノッチがある"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "新しい MacBook のように、上部バーの中央をカメラのノッチのために空けます。時計などは左右に移ります。"
-  },
-  "Password:": {
-    "Password:": "パスワード:"
   },
   "RAM saver": {
     "RAM saver": "RAM 節約"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "壁紙はいつでも「壁紙」アプリで追加できます。"
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "アプリの追加や削除は、後からアプリストアの Bazaar でできます。"
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "後から変更できます: 設定 → 天気、またはターミナルで ujust privacy と入力します。"
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "電源を入れたとき"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "言語とキーボードは後から設定で変更できます。"
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN とこのコンピューターのセキュリティチップでディスクを解除します。最初の起動時だけ、パスワードを一度求めます。"
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "あなたの選択"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "コピー前: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Oni Blue のコピー中: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "あなたの選択で %1 増えました。コピー後、Oni Blue があなたを待ちました。"
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "最初から最後まで: %1。"
+  "Start to finish": {
+    "Start to finish": "最初から最後まで"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "任意です。ここでインターネットが使えませんか？この手順はスキップしてください。アプリはインストーラーに含まれています。"
+  },
+  "Language": {
+    "Language": "言語"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "このインストーラーと、インストール後の Oni Blue で使います。"
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "キーで入力される文字の並びです。ここでも Oni Blue でも同じです。ボックスで試せます。"
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "時計を合わせます。自分の時計と合うものを選んでください。"
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "言語、キーボード、タイムゾーンは後から設定で変更できます。"
+  },
+  "Camera": {
+    "Camera": "カメラ"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Wi-Fi の QR コードの読み取りに使用"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "カメラはスキャン画面を開いている間だけ動いていました。画像はこのコンピューターに残り、保存されていません。"
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Wi-Fi の QR コードをスキャン"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "QR コードをスキャン"
+  },
+  "Back to the list": {
+    "Back to the list": "一覧に戻る"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Wi-Fi の QR コードをカメラにかざしてください。ルーターに貼られたものや、スマートフォンが Wi-Fi を共有するときに表示するものです。"
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "これは Wi-Fi のコードではありません。別のコードを試してください。"
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "カメラはこれを開いている間だけ動きます。画像はこのコンピューターに残り、保存されません。"
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "カメラを使えませんでした。代わりに一覧からネットワークを選んでください。"
   }
 }

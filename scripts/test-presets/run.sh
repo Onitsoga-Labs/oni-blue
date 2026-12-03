@@ -80,7 +80,7 @@ MYTAB=$(BU | grep -F 'my-tab')
 pr apply --keys gnome > $H/out.json
 ck "apply gnome: ok" '[ "$(j $H/out.json "d[\"ok\"]")" = True ]'
 ck "Mac-only keys are given back (Ctrl+Up, Super+Ctrl+Q gone)" '! has "\"CTRL + up\"" && ! has "SUPER + CTRL + Q"'
-ck "tap Super and Super+Space stay the launcher's (GNOME takes neither)" '! has "\"SUPER + Super_L\"" && ! has "\"SUPER + SPACE\""'
+ck "no style binds Super alone or takes Super+Space (the launcher's)" '! has "\"SUPER + Super_L\"" && ! has "\"SUPER + SPACE\""'
 ck "Super+V shows notifications, clipboard moves to Super+Shift+V" 'BU | grep -F "\"SUPER + V\"" | grep -q notifications && BU | grep -F "SUPER + SHIFT + V" | grep -q clipboard'
 ck "the person's changed Super+Tab is untouched" 'BU | grep -qxF -- "$MYTAB"'
 ck "the person's Super+Shift+4 is still untouched" 'BU | grep -qxF -- "$MINE4"'

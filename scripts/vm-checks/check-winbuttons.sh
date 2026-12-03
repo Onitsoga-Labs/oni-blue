@@ -16,9 +16,9 @@ click() { python3 $O/click.py "$1" "$2" "$SW" "$SH" "${@:3}"; sleep 1.2; }
 win() { as hyprctl clients -j | jq -c --arg t "$1" '[.[] | select(.title == $t and .class == "org.quickshell")][0] // empty'; }
 geo() { G=$(win "$1"); X=$(jq '.at[0]' <<<"$G"); Y=$(jq '.at[1]' <<<"$G"); WW=$(jq '.size[0]' <<<"$G"); WH=$(jq '.size[1]' <<<"$G"); }
 
-for app in Wallpapers Firewall; do
+for app in Wallpapers Security; do
     k=$(tr A-Z a-z <<<"$app")
-    case $app in Wallpapers) cmd=/usr/libexec/oni-blue/wallpapers ;; Firewall) cmd=/usr/libexec/oni-blue/firewall-app ;; esac
+    case $app in Wallpapers) cmd=/usr/libexec/oni-blue/wallpapers ;; Security) cmd=/usr/libexec/oni-blue/security-app ;; esac
     as systemd-run --user --collect --quiet "$cmd"
     for _ in $(seq 30); do [ -n "$(win $app)" ] && break; sleep 0.5; done
     ok "$app: window opens" "[ -n \"\$(win $app)\" ]"

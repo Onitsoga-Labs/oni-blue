@@ -1,0 +1,179 @@
+#!/usr/bin/python3
+"""Read a Wi-Fi QR code with the camera, for the installer's Internet screen.
+
+  oni-qr-scan check      CAMERA yes | CAMERA no
+  oni-qr-scan scan       FRAME <jpeg> lines for the preview, NOTWIFI for another kind
+                         of code, then WIFI {"ssid","password","hidden"} and it stops
+  oni-qr-scan selftest   checks the Wi-Fi code reader
+
+Runs as the live user, never root. The camera comes through PipeWire, so plain USB
+cameras and the ones that need libcamera (Intel IPU) both work. Preview frames are
+small JPEGs in $XDG_RUNTIME_DIR (RAM), deleted when it stops. Nothing leaves the computer.
+"""
+import glob, json, os, shutil, signal, subprocess, sys, tempfile
+
+
+def parse_wifi(text):
+    """WIFI:T:WPA;S:name;P:pass;H:true;; -> {ssid, password, hidden}, or None.
+    Fields in any order; backslash escapes \\ ; , : and "."""
+    if not text.upper().startswith("WIFI:"):
+        return None
+    f, key, cur, s, i = {}, None, "", text[5:], 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\" and i + 1 < len(s):
+            cur += s[i + 1]; i += 2; continue
+        if key is None and c == ":":
+            key, cur = cur.strip().upper(), ""
+        elif c == ";":
+            if key is not None:
+                f.setdefault(key, cur)
+            key, cur = None, ""
+        else:
+            cur += c
+        i += 1
+    if key is not None:
+        f.setdefault(key, cur)
+    unq = lambda v: v[1:-1] if len(v) >= 2 and v[0] == v[-1] == '"' else v
+    ssid = unq(f.get("S", ""))
+    if not ssid:
+        return None
+    nopass = f.get("T", "").lower() == "nopass"
+    return {"ssid": ssid, "password": "" if nopass else unq(f.get("P", "")),
+            "hidden": f.get("H", "").lower() == "true"}
+
+
+def selftest():
+    p = parse_wifi
+    assert p("WIFI:T:WPA;S:Home;P:secret;;") == {"ssid": "Home", "password": "secret", "hidden": False}
+    assert p("WIFI:S:Café 5G;T:SAE;P:a\\;b\\:c\\\\d;H:true;;") == {"ssid": "Café 5G", "password": "a;b:c\\d", "hidden": True}
+    assert p("WIFI:T:nopass;S:Guest;;") == {"ssid": "Guest", "password": "", "hidden": False}
+    assert p("WIFI:S:\"quoted\";P:x:y;") == {"ssid": "quoted", "password": "x:y", "hidden": False}
+    assert p("wifi:S:lower;P:p") == {"ssid": "lower", "password": "p", "hidden": False}
+    assert p("WIFI:T:WPA;P:nossid;;") is None
+    assert p("https://example.com") is None
+    print("oni-qr-scan selftest: OK")
+
+
+def camera():
+    """The camera to open: a PipeWire Video/Source node (WirePlumber makes them), the one
+    WirePlumber ranks first, so a laptop's infrared face camera (lower) isn't picked.
+    pipewiresrc needs it named: on its own it finds no target ("target not found")."""
+    try:
+        nodes = json.loads(subprocess.run(["pw-dump"], capture_output=True, text=True, timeout=10).stdout or "[]")
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        nodes = []
+    cams = [p for p in (((n.get("info") or {}).get("props") or {}) for n in nodes)
+            if p.get("media.class") == "Video/Source" and p.get("node.name")]
+    cams.sort(key=lambda p: (" ir " in f' {p.get("node.description", "").lower()} ', -int(p.get("priority.session") or 0)))
+    return cams[0]["node.name"] if cams else ""
+
+
+def check():
+    print("CAMERA yes" if camera() or v4l2_cameras() else "CAMERA no", flush=True)
+
+
+def v4l2_cameras():
+    """Plain camera devices, for when PipeWire won't link (first node of each camera,
+    not its metadata nodes; an infrared one last)."""
+    out = []
+    for d in glob.glob("/sys/class/video4linux/video*"):
+        try:
+            name, index = (open(f"{d}/{f}").read().strip() for f in ("name", "index"))
+        except OSError:
+            continue
+        if index == "0":
+            out.append((" ir " in f" {name.lower()} ", int(d.rsplit("video", 1)[1]), "/dev/" + os.path.basename(d)))
+    return [dev for *_, dev in sorted(out)]
+
+
+def sources():
+    if os.environ.get("ONI_QR_SOURCE"):   # tests feed a picture instead
+        return [os.environ["ONI_QR_SOURCE"]]
+    cam = camera()
+    pw = [f'pipewiresrc target-object="{cam}"'] if cam else []
+    return pw + [f"v4l2src device={d}" for d in v4l2_cameras()]
+
+
+def scan():
+    import gi
+    gi.require_version("Gst", "1.0")
+    from gi.repository import GLib, Gst
+    Gst.init(None)
+    out = tempfile.mkdtemp(prefix="oni-qr-", dir=os.environ.get("XDG_RUNTIME_DIR") or None)
+    seen, state = set(), {"rc": 1, "frames": 0, "quit": False}
+    loop = GLib.MainLoop()
+
+    def stop(code, why=None):
+        state["rc"] = code
+        state["quit"] = state["quit"] or why == "signal"
+        loop.quit()
+        return GLib.SOURCE_REMOVE
+
+    def on_msg(_bus, m):
+        if m.type == Gst.MessageType.ELEMENT:
+            st = m.get_structure()
+            if st.get_name() == "GstMultiFileSink":
+                state["frames"] += 1
+                print("FRAME", st.get_string("filename"), flush=True)
+            elif st.get_name() == "barcode":
+                sym = st.get_string("symbol") or ""
+                w = parse_wifi(sym)
+                if w:
+                    print("WIFI", json.dumps(w), flush=True)
+                    stop(0)
+                elif sym not in seen:
+                    seen.add(sym)
+                    print("NOTWIFI", flush=True)
+        elif m.type == Gst.MessageType.ERROR:
+            print("oni-qr-scan:", m.parse_error()[0].message, file=sys.stderr, flush=True)
+            stop(1)
+        elif m.type == Gst.MessageType.EOS:
+            stop(1)
+
+    try:
+        from gi.repository import GLibUnix
+        on_signal = GLibUnix.signal_add
+    except ImportError:
+        on_signal = GLib.unix_signal_add
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        on_signal(GLib.PRIORITY_DEFAULT, sig, stop, 0, "signal")
+    try:
+        # PipeWire first (cameras that need libcamera, such as Intel IPU, only work there);
+        # the camera device itself when PipeWire fails before the first picture
+        for src in sources():
+            pipe = Gst.parse_launch(
+                f"{src} ! queue leaky=downstream max-size-buffers=2 ! decodebin ! videoconvert ! videoscale"
+                " ! video/x-raw,width=960,pixel-aspect-ratio=1/1 ! tee name=t"
+                " t. ! queue leaky=downstream max-size-buffers=1 ! videoconvert ! zbar ! fakesink sync=false"
+                " t. ! queue leaky=downstream max-size-buffers=1 ! videorate max-rate=12 ! videoscale"
+                " ! video/x-raw,width=640 ! jpegenc quality=75"
+                f" ! multifilesink location={out}/f%06d.jpg max-files=4 post-messages=true")
+            bus = pipe.get_bus()
+            bus.add_signal_watch()
+            bus.connect("message", on_msg)
+            state["rc"] = 1
+            if pipe.set_state(Gst.State.PLAYING) != Gst.StateChangeReturn.FAILURE:
+                loop.run()
+            bus.remove_signal_watch()
+            pipe.set_state(Gst.State.NULL)
+            if state["rc"] == 0 or state["frames"] or state["quit"]:
+                break
+            print(f"oni-qr-scan: no picture from {src.split()[0]}, trying the next", file=sys.stderr, flush=True)
+        else:
+            print("ERROR camera", flush=True)
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+    return state["rc"]
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "check":
+        check()
+    elif cmd == "scan":
+        sys.exit(scan())
+    elif cmd == "selftest":
+        selftest()
+    else:
+        sys.exit("Usage: oni-qr-scan check | scan | selftest")

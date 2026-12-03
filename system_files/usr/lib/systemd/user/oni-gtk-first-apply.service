@@ -1,11 +1,11 @@
-# A new account's first desktop login: turn on DMS's GTK colors once, the same as
+# A new account's first desktop login: DMS applies its icon theme once, and turns on its GTK colors once, the same as
 # "Apply GTK colors" in DMS Settings → Wallpaper & colors → App theming (ONI-167). /etc/skel gives every new
 # account the marker; the script removes it first, so this never runs again. Accounts
 # made before an update have no marker and are left as they are. Never on the live USB.
 [Unit]
 # Not for the login screen: its user (greeter) runs user services too
 ConditionUser=!greeter
-Description=Turn on DMS's GTK colors (first login)
+Description=Turn on DMS's GTK colors and icon theme (first login)
 After=graphical-session.target dms.service
 ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
 ConditionPathExists=%h/.local/state/oni-blue/gtk-apply-pending
@@ -14,7 +14,7 @@ ConditionPathExists=!/usr/libexec/oni-blue/oni-install
 [Service]
 Type=oneshot
 ExecStart=/usr/libexec/oni-blue/gtk-first-apply
-TimeoutStartSec=300
+TimeoutStartSec=420
 
 [Install]
 WantedBy=graphical-session.target

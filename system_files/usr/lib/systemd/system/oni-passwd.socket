@@ -1,5 +1,5 @@
-# Oni Blue: one password for your account and the disk, the recovery key and the TPM
-# chip (ujust password, DMS Settings -> Plugins -> Password and PIN). Each question
+# Oni Blue: one password for the main account and the disk, the recovery key, the TPM
+# chip and an admin's reset of another account (ujust password, the Security app). Each question
 # starts one oni-passwd@.service as root, which knows who asks; a person can only
 # change their own account. Not reachable from the login screen (oni-pin.socket is).
 # docs/MAINTAINING.md -> PIN and TPM.

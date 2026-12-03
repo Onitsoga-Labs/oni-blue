@@ -4,7 +4,8 @@ shell_app_class = shell_app_class or "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.
 
 -- Window opacity and blur are DMS's (Settings → Hyprland → Window opacity, and
 -- Theme → Surfaces → Background blur). No rule here changes a window's opacity or
--- blur, so DMS's settings always take effect. The old frosted-glass rules are in
+-- blur, so DMS's settings always take effect; the one exception is games (oni-games,
+-- below), which are always solid. The old frosted-glass rules are in
 -- docs/MAINTAINING.md → "Frosted glass (handed to DMS)".
 
 -- Windows games and apps (Proton, Wine): tiled
@@ -18,8 +19,8 @@ hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid
 
 -- The Wallpapers app (Quickshell) floats in the middle, like a settings window
 hl.window_rule({ name = "oni-wallpapers-app", match = { title = "^(Wallpapers)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
--- The Firewall app too: a settings window, like DMS's own
-hl.window_rule({ name = "oni-firewall-app", match = { title = "^(Firewall)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
+-- The Security app too: a settings window, like DMS's own
+hl.window_rule({ name = "oni-security-app", match = { title = "^(Security)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
 
 -- Open and save dialogs (Dux Files' portal backend) float in the middle, like GTK's.
 -- Dux Files doesn't link its dialog to the app's window, and the dialog has the same
@@ -65,6 +66,32 @@ end
 hl.on("window.open", oni_fit_floating)
 hl.on("window.update_state", function(w, changes)
     if changes and changes.float then oni_fit_floating(w) end
+end)
+
+-- Games from Steam (Proton's steam_app_<id>, and gamescope's window): always solid, the one
+-- exception to DMS's window opacity, since a see-through game is never wanted
+-- (2026-12-03); full screen keeps the screen awake, for games that don't ask themselves
+-- (a gamepad isn't keyboard or mouse, so the idle timer would run while you play).
+hl.window_rule({ name = "oni-games", match = { class = "^(steam_app_\\d+|gamescope)$" }, opaque = true, idle_inhibit = "fullscreen" })
+
+-- Steam's Big Picture opens full screen. A game it starts opens on the same desktop, and
+-- Hyprland then takes Big Picture out of full screen (on_focus_under_fullscreen); when
+-- the last other window there closes (the game quits), Big Picture goes back to full
+-- screen. It never takes full screen from a window that's still open (owner, 2026-12-03).
+hl.window_rule({ name = "oni-steam-big-picture", match = { class = "^(steam)$", title = "^(Steam Big Picture Mode)$" }, fullscreen = true })
+hl.on("window.close", function(closing)
+    local ws = closing and closing.workspace
+    if not ws then return end
+    local bpm, others = nil, 0
+    for _, w in ipairs(hl.get_workspace_windows(ws) or {}) do
+        if w.address ~= closing.address then
+            if w.class == "steam" and w.title == "Steam Big Picture Mode" then bpm = w
+            else others = others + 1 end
+        end
+    end
+    if bpm and others == 0 and (bpm.fullscreen or 0) == 0 then
+        hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle", window = bpm }))
+    end
 end)
 
 -- Browser web apps tile like normal windows

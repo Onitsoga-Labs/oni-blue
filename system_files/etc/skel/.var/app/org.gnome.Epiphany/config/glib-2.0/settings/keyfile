@@ -1,0 +1,5 @@
+# GNOME Web (the Flatpak) keeps its settings here, not in the system's. Seeded once for a
+# new account. Privacy rule: search suggestions send each letter you type in the address
+# bar to the search engine, so they start off; GNOME Web -> Settings turns them on.
+[org/gnome/epiphany]
+use-search-suggestions=false

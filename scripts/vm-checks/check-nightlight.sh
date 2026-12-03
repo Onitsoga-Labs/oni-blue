@@ -53,7 +53,7 @@ for d in /dev/i2c-*; do
   cls=$(cat "$p/../class" "$p/../../class" 2>/dev/null | head -1)
   echo "  $d $(cat /sys/class/i2c-dev/$n/name 2>/dev/null) class=${cls:-?} tags=$(udevadm info -q property -n $d | sed -n 's/^CURRENT_TAGS=//p') acl=$(getfacl -p $d 2>/dev/null | grep -c '^user:oni:rw')"
 done
-ok "skel: brightness slider right after volume" "jq -e '[.controlCenterWidgets[].id] | index(\"brightnessSlider\") == index(\"volumeSlider\") + 1' /etc/skel/.config/dms/settings.json"
+ok "skel: brightness slider right after the audio tile" "jq -e '[.controlCenterWidgets[].id] | index(\"brightnessSlider\") == index(\"plugin_oniAudio\") + 1' /etc/skel/.config/dms/settings.json"
 ok "skel: night light on, DMS's temperature" "jq -e '.nightModeEnabled and .nightModeAutoEnabled and (has(\"nightModeTemperature\") | not)' /etc/skel/.local/state/dms/session.json"
 
 echo; echo "== 2. oni before (made before ONI-162)"

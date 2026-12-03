@@ -116,7 +116,15 @@ an hour. Now:
   `Papirus`, `Papirus-Dark` and `Papirus-Light` (what upstream's `install.sh` copies),
   build each icon cache and keep its LICENSE in `/usr/share/licenses/papirus-icon-theme/`.
   DMS picks the mode's theme (`iconThemeDark`/`iconThemeLight` in skel `settings.json`)
-  and writes it to GTK (`icon-theme`, `settings.ini`) and Qt (`qt5ct`/`qt6ct`). If a theme
+  and writes it to GTK (`icon-theme`, `settings.ini`), Qt (`qt5ct`/`qt6ct`) and the
+  portal, but only when the setting is set (its `onChange`), never for a seeded value: at
+  startup it only checks drift once it has applied something (`lastAppliedIconTheme`).
+  So `gtk-first-apply` (first login) sets `iconThemePerMode` to the value it already has
+  through `dms ipc call settings set`, and DMS applies the person's own choice once
+  (2026-12-03: before this, Qt apps showed plain icons and light mode kept Papirus-Dark).
+  Qt apps read GTK's theme through `QT_QPA_PLATFORMTHEME=gtk3` (`/etc/xdg/uwsm/env-hyprland`,
+  the value DMS's own setup uses; qt6ct isn't installed). The DMS launcher and bar don't
+  need either: DMS's `IconThemeService` reads its setting directly. If a theme
   name changes upstream, change skel and `90_oni-blue.gschema.override` too: the build
   checks both name themes that exist. The cursor (Bibata) is separate and stays.
 
@@ -159,6 +167,7 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 | Plugin (id) | What it does | Notes |
 |---|---|---|
 | Window transparency (`windowTransparency`) | Bar button: solid windows, or DMS's Window opacity | Only sets DMS's `hyprlandWindowOpacity` (100, or the value it remembers in its plugin data). Never Hyprland itself |
+| Audio (`oniAudio`) | Quick settings tile: volume, mute, and a cog menu to pick the output and input | See Audio tile below |
 | Light or Dark (`oniLightDark`) | Bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
 | Title bars (`titleBars`) | Dash tab for hyprbars: Auto / Show / Hide per window, All windows, buttons, Undo | Runs `hyprbars-toggle`, which writes `~/.config/hypr/hyprbars-*.txt` and runs `hyprctl reload`. See Title bars below |
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
@@ -246,7 +255,8 @@ default keep their saved value (we don't rewrite them).
 Owner, 2026-11-30: brightness in quick settings, right of the volume slider, and night
 light on, timed by the place from setup. All DMS keys (looked up in DMS 2.1.2):
 
-- Quick settings: `brightnessSlider` (w 4, h 1) right after `volumeSlider` in skel
+- Quick settings: `brightnessSlider` (w 4, h 1) right after `plugin_oniAudio` (our audio
+  tile, 4 by 2, which took `volumeSlider`'s place on 2026-12-03) in skel
   `controlCenterWidgets` (an 8-column grid, so it sits to the right). DMS's own default
   puts it first. `build.sh` checks the order.
 - Night light, skel `session.json` (`Common/settings/SessionSpec.js`):
@@ -272,6 +282,40 @@ light on, timed by the place from setup. All DMS keys (looked up in DMS 2.1.2):
   changes (`dnf download ddcutil`, `/usr/lib/udev/rules.d/60-ddcutil-i2c.rules`).
 - Accounts made before 2026-11-30 keep their own quick settings and night light (seeded
   once). DMS's quick settings Edit adds the slider; Gamma control sets the rest.
+
+### Audio tile (`oniAudio`, ONI-210)
+
+Owner, 2026-12-03: one quick settings tile for sound in place of DMS's volume slider and
+its output and input tiles, which split the job and hide the devices behind a click.
+
+- How: a `control-center` plugin (`PluginComponent`'s `cc*` properties, DMS 2.1.2
+  `PLUGINS/README.md`). DMS draws the tile (`Modules/ControlCenter/Widgets/PluginTile.qml`
+  → `CcTile`): the header is the volume icon, the output's name and its volume; a click
+  there calls `ccWidgetToggled`, which mutes. `ccExpandedContent` holds DMS's `DSlider`
+  and a cog (`DActionButton`) that opens DMS's `CcMenu` with outputs, then inputs.
+- Audio goes through DMS's `AudioService`, like its own `AudioSliderRow` and
+  `CcAudioDevices`: `AudioService.sink.audio.volume` / `.muted`,
+  `setDefaultSinkByName` / `setDefaultSourceByName`, the device filter (`node.audio`, not
+  a stream, not in `SessionData.hidden*DeviceNames`) and `displayName`.
+- The menu passes `PopoutService.controlCenterPopout.transientSurfaceTracker` so a click
+  in it doesn't close quick settings (what DMS's details pass to their `CcMenu`).
+- A plugin can't replace the tile body (`PluginTile` sets no `bodyContent`), and
+  `ccExpandedContent` shows only when the tile has room: 2 rows tall and at least 3
+  columns wide (`CcTile.expanded`). A smaller tile keeps the header (mute) only.
+- New accounts: skel `controlCenterWidgets` has `plugin_oniAudio` (w 4, h 2) where
+  `volumeSlider` was, no `audioOutput` or `audioInput`, and `"oniAudio": {"enabled": true}`
+  in skel `plugin_settings.json`. `build.sh` checks both. Older accounts keep their layout:
+  turn the plugin on in DMS Settings → Plugins, then add it with quick settings' Edit.
+- Words: all from DMS's own translations, except "Input" where DMS has none, and
+  "Output" in ru and zh_CN, where DMS's word means a monitor.
+- Test: `scripts/vm-push.sh system_files/etc/xdg/quickshell/dms-plugins/oniAudio`, then
+  `scripts/vm-checks/run.sh audio-widget`. It makes two null sinks and two null sources,
+  clicks the real tile (mute, slider, cog menu) and reads the result back with `pactl`.
+  It changes only oni's `controlCenterWidgets` and puts that key back after.
+- Update: after a DMS update, check that these still exist: `PluginTile`'s `cc*` names,
+  `CcTileContent`, `CcMenu` (`items`, `openAt`, `transientSurfaceTracker`), `DSlider`
+  (`valueOverride`, `isDragging`, `sliderValueChanged`), the `AudioService` names above,
+  and `PopoutService.controlCenterPopout`. Then run the VM check.
 
 ### Moving DMS settings to another computer
 
@@ -307,8 +351,14 @@ wallpaper paths with a user name, recent items).
   the image, with a test `HOME` and a `test.lua` that wraps `hl.gesture` to log calls,
   then `dofile`s `general.lua`, `dms/binds.lua` and `binds-user.lua`. Note
   `debug.getinfo` levels: called through `pcall` adds one.
-- **Switch apps** (`switchApps`, sideways swipes only; the Windows preset): two
-  gestures, left → `hl.dsp.window.cycle_next({ next = false })`, right → `cycle_next()`.
+- **Switch apps** (`switchApps`, sideways swipes only; the Windows preset's four
+  fingers since 2026-12-03, three switch desktops): two gestures, left →
+  `hl.dsp.window.cycle_next({ next = false })`, right → `cycle_next()`.
+- **Show the desktop** (`desktop`) closes DMS's overview instead when it's open (its
+  layer `dms:workspace-overview` is in `hyprctl layers -j` only while open; DMS's IPC
+  has no getter). So three fingers down in the Windows preset leave the overview, as
+  in Windows. Check the namespace in `Modules/WorkspaceOverlays/HyprlandOverview.qml`
+  after a DMS update.
 - **IPC for the Your Style app.** The daemon (`Gestures.qml`) answers
   `dms ipc call oniGestures ping | get <key> | set <key> <value>`. `set` accepts only the
   keys and values the settings page offers, saves through `PluginService.savePluginData`
@@ -378,7 +428,7 @@ offline calculator and units (`Calc.js`), Run (`>`), a Web apps section and web 
 - **How it opens.** `/usr/bin/oni-launcher` calls `dms ipc call oniLauncher …`. Any answer
   that doesn't start with `ONI_LAUNCHER_OK` (plugin off, "Open this launcher" off, DMS
   restarting) opens DMS's launcher instead (`dms ipc call spotlight …`). The seeded
-  `binds.lua` (Super tap, Super+Space, Super+R, Super+.) and `gestures.lua` (`launcher`)
+  `binds.lua` (Super+Space, Super+R, Super+.) and `gestures.lua` (`launcher`)
   call `oni-launcher`. Super+V stays DMS's clipboard.
 - **Dock.** New accounts get our dock widget (`widgetId` `oniLauncher`) and DMS's own
   `launcherEnabled: false`, from `/etc/skel`. Existing accounts switch with
@@ -480,8 +530,10 @@ people from that system reach for first. Oni Blue's own keys already follow Wind
   `Super+Shift+Page Up/Down` and `Ctrl+Alt+Shift+←/→` move the window, `Super+Alt+8/=/-` zoom.
 - The magnifier is `keys zoom`: `hl.config({ cursor = { zoom_factor = z } })` through
   `hyprctl eval`, ×1.25 a step, 1 to 10. It writes no file, so a config reload sets it back to 1.
-- `Super` (tap) and `Super+Space` open the launcher in every style (owner, 2026-12-02), so no
-  style takes them: layout moved to `Super+Shift+Space`, GNOME's Super-tap overview is gone.
+- `Super+Space` opens the launcher in every style (owner, 2026-12-02), so no style takes it:
+  layout moved to `Super+Shift+Space`. `Super` alone does nothing (owner, 2026-12-03: it opened
+  the launcher by accident); accounts made before keep their tap bind until they remove it in
+  DMS Settings → Keybinds. `ujust launcher` still switches that line where it exists.
 - Show desktop (`Win+D`, `Super+M`, `⌘H`) is `keys desktop`: from a desktop with windows
   it goes to an empty one; pressed on an empty desktop it goes back (`workspace previous`).
 - Hold-to-repeat keys (zoom, arrows, `⌘Z`, `⌫`) get DMS's `--flags e` (`repeating = true`).
@@ -715,6 +767,10 @@ dangles in the repo, so the check skips it) and `installer/translations/<lang>.j
   locale the target lacks falls back to `en_US`. DMS's own Language setting stays empty,
   so DMS follows the system. When DMS adds a language, add it to `root.langs`, `LANGS`
   and the locale map in `oni-install` too (`scripts/test-autoinstall/run.sh` tests it).
+- The welcome screen holds language, keyboard and time zone, each labeled with what it
+  sets (owner, 2026-12-03): the language is the installer's and the installed system's,
+  the keyboard is how the person's keys type, the time zone sets the clock. The time
+  zone list (`tzDrop`) drops down from its button there (it was on Account).
 - The keyboard is a menu on the welcome screen, under the language, next to a field to
   try it. Until the person picks
   a layout, a language change also picks its layout (`langKeymap`: `de` → `de`, `sv` →
@@ -722,6 +778,11 @@ dangles in the repo, so the check skips it) and `installer/translations/<lang>.j
 - Right to left (ar, fa, he): `LayoutMirroring` on the header, pages, footer and the two
   drop-down lists. `Title` and `Label` put their icon on the right, the switch's knob
   starts on the right, and `root.flip()` turns the Next and Back arrows.
+- Pages are laid out on a stage 1040 wide and 700 to 820 tall. With room to spare (a big
+  screen at scale 1) the stage grows up to 1.4 times (`root.zoom`, owner 2026-12-03: easier
+  to see and hit); the header and footer keep their size. The time zone, language and
+  keyboard lists grow with it (`scale: root.zoom` from their top left corner, so their
+  placing multiplies the button's height and their own size by it).
 - A page that doesn't fit (a long language on a small screen) is laid out at the height
   it needs and scaled down to fit (`Page.fit`), so nothing runs into the buttons.
 - Words the backend prints stay English in `oni-install` (the wizard parses them).
@@ -732,10 +793,7 @@ dangles in the repo, so the check skips it) and `installer/translations/<lang>.j
   disk), the wallpaper style names (`STYLES` in `installer/build.sh`) . Change one of those and add the new English as a key in every file; a
   missing key shows the English. Command names, paths and log lines stay as they came.
 - Not translated: keyboard layout names (each in its own language already), time zone
-  ids and region headings from the system's list, app names on the Apps screen
-  (`apps.json`, from Flathub), product names, and the text console preview's `login:` and
-  `Password:`. The real console says `login:` in English but asks for the password in the
-  system language (`Passwort:` in German, seen 2026-12-01).
+  ids and region headings from the system's list, and product names.
 - Look at it: `scripts/test-autoinstall/run.sh` mounts the translations and the helper
   into the installer image. For pictures, see Installer ISO → "Test the wizard's look";
   call `root.setLang("de")` before the grab.
@@ -788,12 +846,15 @@ because that build only sees `build_files/`. It fails when:
 - **Apps' own title bars follow** (owner, 2026-12-02). GTK 3/4, libadwaita (Flatpaks
   through the settings portal), Firefox and Chromium browsers read GNOME's
   `org.gnome.desktop.wm.preferences button-layout`; Qt and KDE apps ask Hyprland for a
-  bar and get ours. `hyprbars-toggle` sets `button-layout` from the side and the buttons
-  (only close and maximize exist there) after every side or button change, and resets
+  bar and get ours. `hyprbars-toggle` sets `button-layout` from the buttons (only close
+  and maximize exist there, always on the right) after every button change, and resets
   it when it matches the system default (`appmenu:maximize,close` in
-  `90_oni-blue.gschema.override`). A new account with the installer's left pick gets it
-  once from `gtk-first-apply` (`hyprbars-toggle sync-apps`). Test: S15 in
-  `scripts/test-titlebars/run.sh`.
+  `90_oni-blue.gschema.override`). Test: S15 in `scripts/test-titlebars/run.sh`.
+- **Buttons always on the right** (owner, 2026-12-03: "It doesn't seem to be
+  consistent, and we can't really control that."). No left option anywhere: not in
+  Title bars, Your Style or `hyprbars-toggle` (no `side` command, no `side` in its
+  JSON). `general.lua` always sets `bar_buttons_alignment = "right"` and ignores an old
+  `side=left` line in a user's `hyprbars-style.txt`; nothing rewrites that file for it.
 - **The way in** (owner, 2026-11-30): the per-app panel is the `titleBars` plugin's dash
   tab. `Super+Shift+T` (skel `binds.lua`) and the launcher entry **Title bars**
   (`com.onitsoga.OniBlue.TitleBars.desktop`, for older accounts too) both run
@@ -858,8 +919,7 @@ because that build only sees `build_files/`. It fails when:
   under the DMS bar, out of reach (why it was left out from 2026-11-29). They're
   the `_hb_add` lines in `general.lua` and the defaults in `/usr/bin/hyprbars-toggle`;
   keep the two the same. A user's own `hyprbars-buttons.txt` wins over both. It lists
-  actions from the outer edge in, so close stays in the corner when `side=left`
-  (`hyprbars-style.txt`) flips them.
+  actions from the outer edge in (close first = close in the corner).
 - Colors come from DMS's theme, like GTK apps' own header bars: `general.lua` reads
   (never writes) `~/.cache/dms/dms-colors.json`, the whole palette DMS writes about
   40 ms before `~/.config/hypr/dms/colors.lua`. Hyprland reloads on colors.lua, so the
@@ -952,7 +1012,10 @@ so DMS's settings always work. Where each part lives now:
   seeded once in `/etc/skel`): DMS's `layout.lua` always writes `resize_on_border`, so ours
   in `general.lua` never took effect.
 - Build checks: `general.lua` has no opacity or blur, `rules.lua` has no opacity, opaque or
-  blur rule (Rofi's dialog layer excepted), the plugin never runs `hyprctl`.
+  blur rule (Rofi's dialog layer and `oni-games` excepted), the plugin never runs `hyprctl`.
+- One exception (2026-12-03): games from Steam are always solid (`oni-games`, see "Steam:
+  Big Picture full screen"). A see-through game is never wanted, and games are full screen,
+  where DMS's opacity doesn't apply anyway; this covers windowed games.
 - Still ours, on purpose: Rofi's layer blur (the quit dialog, not a window), Ghostty's
   `background-blur = true` and Dux Files' own blur (each app's own setting, seeded once),
   and the GTK fix below.
@@ -995,6 +1058,12 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   fallback session doesn't read it.
 - Yours wins: uwsm loads `/etc/xdg/uwsm/` first and `~/.config/uwsm/env-hyprland` last
   (`/usr/libexec/uwsm/prepare-env.sh`).
+- The same file sets two DMS-related defaults (2026-12-03): `QT_QPA_PLATFORMTHEME=gtk3`
+  (Qt apps take the icon theme DMS sets; see Papirus icons) and `DMS_PRIVESC=sudo`.
+  Fedora has sudo and run0, so `dms`/`dms-greeter` asked "Multiple privilege escalation
+  tools detected" when applying auto-login; `DMS_PRIVESC` is DMS's own choice of tool.
+  sudo takes the fingerprint or key from `pam.d/sudo`. Check the name still works after
+  a DMS update (`strings /usr/bin/dms-greeter | grep DMS_PRIVESC`).
 - **When GTK or Hyprland updates:** set DMS's Window opacity under 100, then open a GTK
   app over a busy wallpaper (Calculator, Bazaar, Files). Sharp detail behind it means no
   blur. Check the variable is set:
@@ -1035,12 +1104,15 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
 - Mail and Maps (ONI-155): DMS Settings → Default apps reads `x-scheme-handler/mailto`
   and `x-scheme-handler/geo` (`DefaultAppsTab.qml`) and lists the visible apps that claim
   them. Oni Blue ships no mail or maps app, so `/usr/libexec/oni-blue/web-handler` and
-  three menu entries offer websites: `oni-webmail-gmail.desktop`,
+  three hidden entries offer websites: `oni-webmail-gmail.desktop`,
   `oni-webmail-outlook.desktop`, `oni-webmaps-osm.desktop` (they open in the default
-  browser through `xdg-open`). None is picked (privacy rule): `hyprland-mimeapps.list`
+  browser through `xdg-open`). They're `NoDisplay=true` (owner, 2026-12-03: "I didn't
+  ask for that"; they were in the launcher, and built-in entries can't be uninstalled),
+  so DMS's Default apps no longer lists them either (it lists visible apps); the ask
+  dialog below still offers them. None is picked (privacy rule): `hyprland-mimeapps.list`
   points both at the hidden `oni-web-ask.desktop` (`web-handler --ask`), a zenity list
   that says what goes to the site, stores nothing, and opens nothing on Cancel. A new
-  provider goes in `CHOICES` and `web_address` in `web-handler`, in its own visible
+  provider goes in `CHOICES` and `web_address` in `web-handler`, in its own hidden
   `.desktop` (22 languages), and in `scripts/test-web-handler/run.sh`. The dialog's words
   are in `/usr/share/oni-blue/i18n/translations`. Not checked yet: what DMS shows while
   the hidden ask entry is the default (probably nothing picked).
@@ -1092,6 +1164,14 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   link bar) copies the link with `wl-copy` and closes. Shift+number arrives as
   `!@#…`: match it only when the key typed one character, since `indexOf("")` is 0
   (arrows and Shift once opened profile 1 in a private window, 2026-11-29).
+- **Keyboard focus** (owner, 2026-12-03): the keys go to the picker the moment it opens,
+  wherever the mouse is. The owner's Super+B picker once let the app under the mouse take
+  the keys (it had exclusive layer focus plus a focus grab). Now it does what DMS's
+  launcher does on Hyprland: no keyboard until mapped, then `OnDemand` with
+  `HyprlandFocusGrab` (`Exclusive` only when "Close on a click outside" is off, so
+  there's no grab), and `forceActiveFocus()` on the panel. The VM couldn't reproduce the
+  owner's case; `run.sh pickerfocus` covers Super+B, xdg-open, Enter, a real mouse move,
+  a click outside and two screens.
 - Its glass is DMS's (see Window glass): no Glass setting of its own.
 - Icons: Material Symbols from DMS's own install, except the New window, Open link
   here and private buttons: Phosphor Duotone (`app-window`, `arrow-square-out`,
@@ -1191,21 +1271,113 @@ computer; nothing is downloaded (privacy rule).
 ## Browsers
 
 Owner rule (2026-12-02): Oni Blue ships one basic browser and offers no others, like
-elementary OS. **GNOME Web (Epiphany)** is an RPM in `build_files/packages.txt`, so it
-updates with the OS. If a person wants another browser, they install it from Bazaar
-(Flathub). The installer has no Browser screen, and nothing installs a browser at first
-login or first boot.
+elementary OS. **GNOME Web (Epiphany)** is a Flatpak (`org.gnome.Epiphany`, first in
+`system_files/usr/share/oni-blue/flatpaks.list`) since 2026-12-03, so a person can
+uninstall it like any app (owner). The installer carries it with the other bundled
+apps; a removed one is remembered in `/var/lib/oni-blue/flatpaks-seen` and never comes
+back. If a person wants another browser, they install it from Bazaar (Flathub). The
+installer has no Browser screen.
 
-- **GNOME Web's privacy settings** are a gschema override
-  (`system_files/usr/share/glib-2.0/schemas/90_oni-blue.gschema.override`): search
-  suggestions (`org.gnome.Epiphany use-search-suggestions`) are off, because they send
-  what you type to DuckDuckGo. It's a system default: the person's own setting wins.
-  `ujust privacy` lists it. Sync is off by default. Tracking protection is on. Ad-block
-  filter lists download from github.com/bnema/ublock-webkit-filters (no personal data).
-  Epiphany 51 has no Safe Browsing key, so there is no Google lookup.
+- **GNOME Web's privacy settings.** The Flatpak can't read dconf, so GSettings live in
+  its own keyfile: `/etc/skel/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile`,
+  seeded once per account, sets `use-search-suggestions=false` (suggestions send what
+  you type to DuckDuckGo). The person's change in GNOME Web's Settings writes the same
+  file and wins. Accounts made before the Flatpak get the same file from
+  `oni-web-settings-seed.service` (user), which copies it only while there is none.
+  `ujust privacy` reads it. Sync is off by default. Tracking protection
+  is on. Ad-block filter lists download from github.com/bnema/ublock-webkit-filters (no
+  personal data). Epiphany 51 has no Safe Browsing key, so there is no Google lookup.
+  The build checks the RPM is gone, the list entry and the keyfile.
 - **The picker** (below) is still the default for links, set once at first login, and
-  finds any browser the person adds, GNOME Web included.
-- **Updates.** Flathub browsers update in the daily Flatpak update. Nothing else to keep.
+  finds any browser the person adds, GNOME Web included (its profile is
+  `~/.var/app/org.gnome.Epiphany/data/epiphany`).
+- **Updates.** GNOME Web and Flathub browsers update in the daily Flatpak update.
+
+## Power
+
+power-profiles-daemon replaces Fedora's tuned + tuned-ppd (`build-packages.sh`); DMS's
+battery menu and power modal use it. DMS checks once, when it connects, whether
+`org.freedesktop.UPower.PowerProfiles` is running, and keeps that answer all session.
+Upstream's unit starts after the login screen (`After=multi-user.target
+display-manager.target`), so with auto-login DMS could ask first and say
+"power-profiles-daemon not available" (owner saw it, 2026-12-03).
+
+- **Fix:** `dms.service.d/20-oni-wait-power.conf` (user) has DMS wait for the daemon on
+  the system bus before it starts: at most 15 s, only while the daemon is enabled, and it
+  never fails DMS. A DMS drop-in that says when it starts (`.claude/rules/dms.md`).
+- **Not this:** a drop-in on the daemon can't move it earlier. `After=` (a dependency)
+  can't be reset in a drop-in, so `Before=systemd-user-sessions.service` made an ordering
+  cycle; systemd broke it by dropping `systemd-user-sessions`, and nobody could log in
+  ("System is booting up"). Caught in the VM on 2026-12-03, before the USB. The build
+  now fails on any ordering cycle (`systemd-analyze verify default.target`).
+- The rest of DMS's backend doesn't have this problem: network retries for 5 minutes,
+  Bluetooth waits for an adapter, location, CUPS and updates start on first use (DMS
+  2.1.2, `core/internal/server/server.go`).
+- Check after a restart: `dms ipc call powerprofile status`.
+
+## Steam: Big Picture full screen
+
+Hyprland takes a full-screen window out of full screen when another window opens on
+its desktop (`misc.on_focus_under_fullscreen`), so a game started from Big Picture left
+Big Picture as a window after it quit. `hypr/rules.lua` (owner, 2026-12-03):
+
+- The rule `oni-steam-big-picture` (class `steam`, title `Steam Big Picture Mode`) opens it
+  full screen. A DMS window rule of the person's loads later and wins.
+- A `window.close` hook: when the last other window on Big Picture's desktop closes, Big
+  Picture goes full screen again. It never takes full screen from a window still open (a
+  game whose launcher closes keeps the screen), and touches no other app.
+- Check: `scripts/vm-checks/run.sh bigpicture` (stand-in GTK windows with Steam's class and
+  title). If Steam renames the window, `hyprctl clients` shows the new title.
+- The rule `oni-games` (class `steam_app_<id>` from Proton, or `gamescope`): `opaque`, the one
+  exception to DMS's window opacity, and `idle_inhibit = "fullscreen"`, because a gamepad
+  isn't keyboard or mouse and DMS's idle timer would dim or lock the screen mid-game. The
+  same check covers it (`inhibitingIdle`). Native Linux games use their own class and
+  aren't matched; most ask for idle inhibit themselves (SDL does).
+- Steam's own windows draw their frame and ask for no title bar (Motif hint), which our
+  title bar patch reads, so there's no double bar.
+
+## Game controllers (steam-devices)
+
+Steam from Flathub can't add udev rules, and without them it warns "missing permissions
+for input devices" and Steam Input can't make its virtual gamepad. The image ships
+Fedora's `steam-devices` (Valve's rules, MIT, `packages.txt`, owner 2026-12-03):
+`60-steam-input.rules` (gamepads, `/dev/uinput`) and `60-steam-vr.rules`, with `uaccess`,
+so only the person at the computer gets them. The trade-off: a program that person runs
+with device access can make a virtual keyboard. Bazzite and Bluefin ship the same rules.
+It updates with Fedora; the build checks the input rules exist.
+
+## Tray for old X11 apps
+
+- **Apps that start at login wait for the tray** (2026-12-03). uwsm runs XDG autostart
+  through systemd (`app-<name>@autostart.service`), in parallel with `dms.service`.
+  Electron apps on Wayland (1Password, Discord) look for the tray watcher once, at start,
+  and never show their icon if it isn't there yet (the owner's 1Password on hardware).
+  `/usr/lib/systemd/user/app-.service.d/50-oni-after-tray.conf` orders every `app-*`
+  unit `After=dms.service`, and DMS says it's ready only once its tray watcher and host
+  are registered (`core/internal/systemd/notify.go`). Apps started later don't wait: an
+  app may start any time after DMS and put itself in the tray, and its icon comes back
+  after DMS restarts. Checks: `run.sh tray` (a test StatusNotifierItem app, `sni.py`,
+  started long after DMS) and `run.sh trayorder` after a reboot.
+
+DMS's tray speaks StatusNotifierItem (D-Bus). Old X11 apps (Wine, Java, some GTK 2/3
+status icons) use the XEmbed tray instead and say "no system tray" without a bridge.
+KDE's **xembedsniproxy** is that bridge: it takes XEmbed icons in XWayland and shows
+them as StatusNotifierItems.
+
+- Fedora ships it only inside all of plasma-workspace, so `build_files/build-xembedsniproxy.sh`
+  builds just its folder in a throwaway Containerfile stage (`xembedsniproxy`) and the
+  image gets `/usr/bin/xembedsniproxy` plus its licenses in
+  `/usr/share/licenses/xembedsniproxy/`. Its libraries (kf6-kcoreaddons, kcrash,
+  kdbusaddons, kwindowsystem, about 3 MiB) are in `packages.txt`.
+- **Updating:** set `PLASMA_TAG` to Fedora's plasma-workspace version and
+  `PLASMA_COMMIT` to what that tag points at
+  (`git ls-remote https://invent.kde.org/plasma/plasma-workspace.git refs/tags/vX.Y.Z`).
+  If the build breaks, check what `xembed-sni-proxy/CMakeLists.txt` now takes from the
+  top of Plasma's tree (today `c_ptr.h` and `config-workspace.h`).
+- **Runs as** `oni-xembed-tray.service` (user, enabled globally, only in the Hyprland
+  session, not for the greeter), after DMS. Check: `systemctl --user status oni-xembed-tray`.
+- Flatpak apps already reach DMS's tray: `oni-flatpak-tray.service` lets every Flatpak
+  talk to `org.kde.StatusNotifierWatcher`.
 
 ### Legacy: installs made before 2026-12-02
 
@@ -1340,9 +1512,12 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   without Windows) and up to three partition `labels` people gave (not EFI, root and the
   like). The card shows "NVMe SSD · 1.0 TB · /dev/nvme0n1" and tags: "Has Windows" in
   amber, labels in quotes, or Empty. Tests: `scripts/test-autoinstall/run.sh` (disks:).
-- **Account picture** (page 3, owner 2026-12-02). A grid three rows high that scrolls,
-  64 px pictures (`GridView`, arrows move the pick like radio buttons; a click; Shuffle), with a 112 px
-  preview next to the name fields and the same picture in "How it will look". The list
+- **Account** (page 3) has two columns (owner, 2026-12-03, so it never shrinks): name,
+  username, password, PIN and computer name on the left; on the right "How it will look"
+  (the login screen) and the picture grid under it.
+- **Account picture** (page 3, owner 2026-12-02). A grid four rows high, four across,
+  that scrolls, 64 px pictures (`GridView`, arrows move the pick like radio buttons; a
+  click; Shuffle), and the same picture in "How it will look". The list
   is read at run time from `/usr/share/oni-blue/avatars/avatars.json` (`{id, family,
   name}`, in order; `build_files/render-icons.sh` renders `branding/avatars/*.svg` to
   512 px PNGs there), never written into the wizard, and each picture's accessible name
@@ -1360,14 +1535,13 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   install. Not privacy-related: nothing leaves the computer.
 - **Your style** (page 13, ONI-179, owner 2026-11-30; reworked 2026-12-02), right after
   Account. Two columns. Left: "Where are you coming from?" (Windows, Mac, GNOME, or
-  Something else, which starts picked and changes nothing), then a blue group "Comes with
+  Something else, which changes nothing; Windows starts picked, owner 2026-12-03), then a blue group "Comes with
   your pick" with the switches a preset sets (`OptRow`). Each row shows pills for the
   presets that turn it on; the pill of the current pick lights up.
   - Touchpad natural scrolling (`naturalPick`): on with Windows, Mac and GNOME.
   - Mouse wheel natural scrolling (`mousePick`): on with Mac only.
   - "Use ⌘ in apps, like a Mac" (`cmdCopyPick`): always shown, on with Mac, greyed out
     with the other picks (it needs the Mac keys).
-  - "Buttons on the left" (title bars, hyprbars, `tbLeftPick`): on with Mac.
   Each switch follows the pick until the person flips it; a flip is kept across later
   picks. Both scroll switches apply live in the installer session (`hyprctl eval`,
   `input.natural_scroll` and `input.touchpad.natural_scroll`). Right: Light or dark (two
@@ -1379,9 +1553,8 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   tallest MacBook notch (about 74 px at 1x), so the wizard needs no question of its own.
   `account.json` gets `light`, `from`, `scroll` (a Presets scroll style from the touchpad
   switch: off gives `default`; on gives `mac` with the mouse switch on, else `gnome` for
-  GNOME and `windows` for the rest), `mousenatural` (`1` or empty), `cmdcopy`, `tbside` (`left` or `right`) and `notch` (`1` or empty). For `left`, `finish` writes `side=left`
-  to Title bars' own `~/.config/hypr/hyprbars-style.txt` once (no file means right). For
-  `notch`, it changes `barConfigs[0]` in DMS's `settings.json` once: `centerWidgets`
+  GNOME and `windows` for the rest), `mousenatural` (`1` or empty), `cmdcopy` and `notch` (`1` or empty). Window buttons are always on the right (owner,
+  2026-12-03: no left option anywhere, it wasn't consistent across apps). For `notch`, it changes `barConfigs[0]` in DMS's `settings.json` once: `centerWidgets`
   becomes DMS's own `spacer` widget (`size` 400; its width is a stepper in DMS → Bar →
   Widgets), `cpuUsage`, `memUsage`, `music`, `oniLightDark`, `windowTransparency` and
   `oniColorPicker` go to the end of `leftWidgets` (owner, 2026-12-02), and the
@@ -1397,20 +1570,19 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   keys change, update its short line in `fromChoices`.
 - **Apps on the stick** (owner, 2026-11-29, ONI-125). `installer/build.sh` installs
   `flatpaks.list` from Flathub into a Flatpak installation of its own,
-  `/usr/share/oni-blue/flatpak` (`FLATPAK_SYSTEM_DIR`), on the installer image only. It
-  writes the names for the Apps screen to `installer/apps.json` and fails if an app is
-  missing. About 5 GB installed, about 1.7 GB more on the ISO: the apps use several
+  `/usr/share/oni-blue/flatpak` (`FLATPAK_SYSTEM_DIR`), on the installer image only, and
+  fails if an app is missing. About 5 GB installed, about 1.7 GB more on the ISO: the apps use several
   GNOME runtime versions, each with its Mesa (GL) extensions. `oni-install start`
   copies it (`cp -a`, hard links kept) to the stateroot's `var/lib/flatpak` after bootc
-  (step `apps`, "Add your apps"); a failed copy only logs, and first boot downloads
+  (step `apps`, shown as part of "Copy Oni Blue" since 2026-12-03); a failed copy only logs, and first boot downloads
   instead. Right after the copy it labels them for SELinux (`setfiles -r` on the
   stateroot; the stick's copy has no labels, about 6 s). The apps keep Flathub as their
   source, so `oni-flatpak-update.timer` and Bazaar update them. Silverblue's
   `flatpak-add-fedora-repos.service` still adds Fedora Flatpaks at first boot (the copy
   has no `.fedora-initialized`).
-- The Apps screen (page 12) lists the stick's apps. It asks nothing else (owner,
-  2026-12-02): ArtCraft was an option here from 2026-11-29 to 2026-12-02; now its source
-  is in Bazaar from the start (Flatpak → Vendors' own sources). Old answer files with
+- No Apps screen (owner, 2026-12-03): it only listed the stick's apps, which are copied
+  either way. ArtCraft was an option there from 2026-11-29 to 2026-12-02; its source is in
+  Bazaar from the start (Flatpak → Vendors' own sources). Old answer files with
   `artcraft` still work; the key is ignored.
 - Words on every screen are for someone who has never installed a system: short, plain,
   say what happens and what they can change later. Keep that when you add text.
@@ -1428,8 +1600,26 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   is never on sudo's command line or in the journal; the backend runs `nmcli device
   wifi connect` and turns its errors into plain words. `finish` copies every Wi-Fi
   network saved in the live session (`/etc/NetworkManager/system-connections/*`,
-  `type=wifi`, mode 600) into the new system, so first boot is online. Hidden and
-  work (802.1X) networks aren't offered there; set them up after installing.
+  `type=wifi`, mode 600) into the new system, so first boot is online. Work (802.1X)
+  networks aren't offered there; set them up after installing. A hidden network can be
+  joined only from a QR code (`H:true`; `oni-install wifi` adds `hidden yes`).
+- Wi-Fi QR scan (owner, 2026-12-03): "Scan a QR code" shows next to "Look again" when
+  `oni-qr-scan check` finds a PipeWire `Video/Source` node or a `/dev/video*` camera
+  (checked each time the page opens). The scan takes the list's place: the camera's
+  picture (mirrored) and a hint. `oni-qr-scan scan` runs as the live user, never root.
+  It's one GStreamer pipeline. First `pipewiresrc target-object=<node>`, the camera
+  WirePlumber ranks first (an IR face camera ranks lower), so libcamera cameras (Intel
+  IPU) work. It must name the node: without it PipeWire says "target not found" and the
+  camera never opens (the 2026-12-03 USB test). If PipeWire gives no picture, it falls
+  back to `v4l2src` on each camera's first `/dev/video*` node (UVC cameras). zbar's element reads codes; 640 px JPEG frames go to a folder in
+  `$XDG_RUNTIME_DIR`, at most 12 a second and 4 at a time, deleted when it stops. A
+  `WIFI:` code fills in the network and its password and joins at once. Another kind of
+  code says "isn't a Wi-Fi code". Leaving the scan or the page stops the camera. The
+  parser handles `\` escapes, quotes and any field order. `oni-qr-scan selftest` checks
+  it, and `installer/build.sh` runs it, with `gst-inspect-1.0 zbar` and `pipewiresrc`.
+  The zbar element comes from `gstreamer1-plugins-bad-free-zbar`, installed only on the
+  live USB. To try it without a camera, set
+  `ONI_QR_SOURCE="filesrc location=code.png ! pngdec ! imagefreeze"`.
 - There is no browser screen (removed 2026-12-02): the image ships GNOME Web and a
   person adds others in Bazaar. The Internet screen says it's optional and that apps
   come with the installer. The Privacy screen no longer lists a browsers choice.
@@ -1439,8 +1629,11 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   switches for all, the dark ones, the light ones and each style, and a tile per
   picture. Leaving out every extra is fine. `finish` copies the own set and the kept
   extras from the live system into the new home folder (see Wallpapers).
-- The Privacy screen (page 8) asks about the weather (find my city once / type a city /
-  no weather). "Find my city once" starts picked (owner's call,
+- The Privacy screen (page 8) has two columns (owner, 2026-12-03): the weather on the
+  left, the sharing switches on the right. "Also in setup" is one row under both, its
+  cards two across, in line with the columns (owner, 2026-12-03); a lone card takes
+  the whole row. It asks about the weather
+  (find my city once / type a city / no weather). "Find my city once" starts picked (owner's call,
   2026-11-29; the sharing switches stay off). Nothing is sent until the person presses
   the glowing "Find my city now" button (owner, 2026-12-02); its PrivacyNote and "Don't
   want this? Choose Type a city or No weather." sit right under it. The press runs
@@ -1517,8 +1710,8 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     lists), `encrypt`, `username`, `password` (also the disk password, as in the
     wizard), `fullname`, `hostname`, `timezone`, `keymap`, `weather` and
     `weathercity`, `walls` (`"all"` or a list of ids), `light`,
-    `from` (windows, mac, gnome or default), `naturalscroll` (touchpad), `mousenatural`
-    (mouse wheel) and `tbleft` (left out: follow `from`),
+    `from` (windows, mac, gnome or default), `naturalscroll` (touchpad) and `mousenatural`
+    (mouse wheel) (left out: follow `from`; an old `tbleft` is ignored),
     `cmdcopy`, `notch`, `lang` (a DMS language code, or `""`/`en` for none: the language button),
     `avatar` (an id from `avatars.json`; left out: no picture, so a test install is the
     same every time),
@@ -1589,10 +1782,14 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     A DVD or a VM's disc prints `STICK none` and the screen keeps its Restart button.
   - Install times (owner, 2026-12-02): the Install time pill counts only while the copy
     runs or the finish step works, so it pauses while Oni Blue waits for the person. The
-    Done screen shows `Times`: two bars on one time line, "Oni Blue" (copy, an outlined
-    "waiting for you" gap, finish) and "Your choices" (before the copy, during it, after
-    it), each part with a hover tip. The line under it says what the choices added: only
-    the time after the copy ended (zero if Install came first), plus start to finish.
+    Done screen puts the recovery key, then the stick, on the left and `Times` in a card
+    on the right, with a smaller mark (owner, 2026-12-03). `Times`: start to finish in
+    large type on its own, then two bars on
+    one time line, "Oni Blue" (copy, an outlined "waiting for you" gap, finish) and "Your
+    choices" (during the copy, after it), each part with a hover tip. The line under it
+    says what the choices added: only the time after the copy ended (zero if Install came
+    first). Everything counts from the copy's start (`tCopy0`; owner 2026-12-03): before
+    it nothing runs, so the disk screens aren't counted.
     The clocks are seconds on the wizard's own `tick`, not `Date.now()` (the wall clock
     jumps when the time syncs); `tChoices0` is set when the person leaves the welcome
     screen. A failed copy and Try again start Oni Blue's times over; the choices keep
@@ -1822,6 +2019,23 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build-packages.sh`
   locked and asks for it on first use. That's a greetd 0.10 limit. The person can
   turn auto-login on themselves (the login screen's user menu, DMS Settings ->
   Greeter); test installs use it (the fw_cfg answers, `scripts/vm-test-layer`).
+- **Auto-login from the login screen (2026-12-03).** Ticking it there only leaves a note,
+  `/var/cache/dms-greeter/.local/state/auto-login-sync-pending`. After login the
+  account's DMS reads and deletes it, turns `greeterAutoLogin` on and runs
+  `dms-greeter sync --autologin`. Without passwordless sudo it shows "Auto-login change
+  needs a sync": Apply changes in Settings -> Greeter asks for the password, then the
+  next start skips the login screen. `/var/cache/dms-greeter` is `0750 greeter`, so the
+  account must be in the `greeter` group (as DMS's sync does): `oni-install` adds it, and
+  `.local/state` is `0775` (tmpfiles and `oni-install`) so the note can be deleted.
+  Before this, a fresh install's tick did nothing at all. Installs from before it: turn
+  auto-login on in Settings -> Greeter once (the sync adds the group).
+- **Per-account Sync (2026-12-03).** DMS's Sync button and auto-login run
+  `dms-greeter sync --profile`, which writes `/var/cache/dms-greeter/users/<name>/`. It
+  needs that folder, writable by the `greeter` group; only an administrator's full sync
+  makes it, so without it DMS said "Not linked" and "Profile sync failed: you must be in
+  the greeter group with write access". tmpfiles makes it the same way (`2770
+  greeter:greeter`). An account made before `oni-install` added the group needs it once:
+  `sudo usermod -aG greeter <name>`, then log out and in (or a full sync, which adds it).
 - **PIN login and TPM (ONI-192, ONI-117).** See PIN and TPM below. Automatic login
   still gets no password (`[initial_session]` runs no auth step), so neither the PIN
   window nor the keyring opens there. Recheck if greetd adds one.
@@ -1898,13 +2112,13 @@ and a broken PIN service only leaves the password. Only on an encrypted disk.
   system language through `oni_i18n`) don't show: DMS's lock and greeter show their own
   "Incorrect password" (DMS 2.1.2, seen in the VM). This is a file DMS reads, not a
   change to DMS (`.claude/rules/dms.md`); if DMS stops reading it, tell the owner.
-- **Changing it.** DMS Settings → Plugins → Password and PIN (`oniPin`, on for new accounts
-  through skel `plugin_settings.json`): on, change, how long, off. `ujust pin
+- **Changing it.** The Security app → PIN (DMS Settings → Plugins → Password and PIN,
+  `oniPin`, is only a button that opens it): on, change, how long, off. `ujust pin
   status|set|change|window HOURS|off [NAME]`. Each person sets their own PIN with their
   own password. An administrator turns off another account's PIN as root
   (`ujust pin off NAME`, `sudo oni-pin off NAME`).
 - **Fingerprint and security keys (2026-12-02).** DMS finds and uses them, but can't add
-  one. The Password and PIN page does: `/usr/libexec/oni-blue/oni-auth` (runs as the
+  one. The Security app does (Fingerprint and keys): `/usr/libexec/oni-blue/oni-auth` (runs as the
   person) adds the next free finger with `fprintd-enroll -f FINGER` (progress on
   stderr, a JSON line on stdout) or a key with `pamu2fcfg` into
   `~/.config/Yubico/u2f_keys` (another key adds `:credential` to the same line), and
@@ -1978,7 +2192,8 @@ guessed at start-up. A copied disk has no plain password slot to guess at offlin
   `oni-pin@`, it writes `/etc/shadow`, `/etc/crypttab`, the LUKS header, the chip and the
   kernel line). The login screen's socket never answers these, and this one answers
   nothing else (`DISK_OPS`). Each checks the account's password first (2 s wait when
-  wrong). Disk work needs an administrator (wheel); others change their account only.
+  wrong). Disk work needs the main account (`/etc/oni-blue/main-account`, see Security
+  app); everyone else changes their account only, and the disk is never tried for them.
   - `password`: the disk first, then the account (`chpasswd`); if the account fails, the
     disk goes back. Plain slot: `luksChangeKey`, when the old password opens it (tested
     without the chip). Chip: one `systemd-cryptenroll --unlock-tpm2-device=auto
@@ -1989,14 +2204,23 @@ guessed at start-up. A copied disk has no plain password slot to guess at offlin
     key (`--recovery`, after a new motherboard or a cleared chip), wiping old chip and
     plain password slots in the same call (the recovery key stays); then the kernel
     arguments and crypttab, and the lockout password if the chip has none.
-  - `chip-reset`: `tpm2_dictionarylockout --clear-lockout -p file:<lockout>`.
-  - Where: DMS Settings → Plugins → Password and PIN (`oniPin`), `ujust password
-    change|status|recovery|chip [--recovery]|chip-reset`, `oni-pin password|disk|...`.
+  - `chip-reset`: `tpm2_dictionarylockout --clear-lockout -p file:<lockout>` (any admin).
+  - `reset NAME`: an admin sets another account's password (`chpasswd`), never their own
+    or the main account's. That account's PIN goes off and its keyring is kept aside.
+  - Where: the Security app (Password, Accounts), `ujust password
+    change|status|recovery|chip [--recovery]|chip-reset`, `oni-pin password|disk|reset|...`.
+  - One account opens the disk (owner, 2026-12-03). Several TPM PINs for several
+    accounts were considered and dropped: systemd-cryptsetup's own TPM path stops at the
+    first wrong PIN, and every wrong try counts on the chip's lockout. Other accounts log
+    in at the login screen after the main password opened the disk, like an Android
+    phone's other users.
   - Changing the password elsewhere (`passwd`, GNOME tools) changes the account only:
     the disk keeps the old one. The page then says "The disk keeps its own password".
 - **Tested in swtpm** (`output/tpmtest*.sh`, the installer image, 2026-12-02): enrol, new
   PIN in one call, new recovery key (old one dead), another chip only opening after the
   recovery key re-enrols it, plain to chip, `luksChangeKey`, lockout reset from the file.
+- **On real hardware** (owner's laptop, USB install, 2026-12-03): `systemd-cryptenroll`
+  lists `tpm2` and `recovery`, and the password opens the disk at start-up through the chip.
 - **VM test.** `VM_TPM=1 scripts/run-vm.sh` adds a TPM 2.0 (swtpm, its state in
   `output/tpm`). Check: install with the chip, start-up with the password, a wrong one
   going to the recovery prompt, the PIN window after start-up, `ujust password`.
@@ -2021,9 +2245,10 @@ and nothing follows them afterwards. Install without the press leaves the weathe
 | Homebrew analytics | Off, unless switched on in the installer; set once | `brew-setup.service.d/10-oni-blue.conf`: `homebrew.analyticsdisabled` in Homebrew's own git config, skipped when `/etc/oni-blue/homebrew-analytics-on` exists | `brew analytics on` |
 | NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
 | DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
+| Camera (the installer's Wi-Fi QR scan) | Off. On only while the scan the person opened is showing. Frames stay in RAM and are deleted. Nothing is sent | `oni-qr-scan`, `shell.qml` (`qrOn`) | "Scan a QR code" on the Internet screen |
 | Launcher web search (what you typed goes to the engine you pick, on Enter only; no suggestions) | Off | `oniLauncher` plugin default (`webOn`), also `false` in `/etc/skel` plugin settings | DMS Settings → Plugins → Oni Launcher (PRIVACY tag on the row); `ujust privacy` shows it |
 | ArtCraft's source in Bazaar (Bazaar and the daily update ask getartcraft.com for its app list, so it sees your internet address; the launcher and apps download only when you install them) | On, owner's call (2026-12-02); nothing from it is installed | `/usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo`, which Flatpak adds once; a removed source stays removed | `ujust artcraft on` (`off` removes it, its apps and the source) |
-| GNOME Web search suggestions (what you type in the address bar goes to DuckDuckGo) | Off | `90_oni-blue.gschema.override`: `org.gnome.Epiphany use-search-suggestions=false`; a system default, the person's own setting wins | GNOME Web's Settings → Search, or `ujust privacy` |
+| GNOME Web search suggestions (what you type in the address bar goes to DuckDuckGo) | Off | The Flatpak's GSettings keyfile in `/etc/skel/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile` (`use-search-suggestions=false`), seeded once; the person's own setting wins | GNOME Web's Settings → Search, or `ujust privacy` |
 | Night light's place (sunset times) | Time mode, 18:00 to 06:00, unless the weather answer gives a place: then setup asks the weather's own service once (Open-Meteo for a city; for "Find my city once", the same place the wizard found) and DMS works out sunset on the computer. DMS's "Use IP Location" (ip-api.com) stays off | `oni-install` (finish, `night_place`) writes `session.json` | DMS Settings → Displays → Gamma control → Location |
 | Mail and map links (the link's address, subject and text, or the place, go to the site) | None picked: a click asks which site (Gmail, Outlook / OpenStreetMap), and nothing opens on Cancel | `hyprland-mimeapps.list` → `oni-web-ask.desktop` | DMS Settings → Default apps → Mail, Maps |
 | Computer name | `oni-blue-<random word>`, never the person's name | installer `newHostName()` | Settings, or the installer's Account screen |
@@ -2036,10 +2261,12 @@ setup screen.
 
 - A choice that sends something off the computer, uses location, signs in to an account
   or is seen by others on the network shows a `PrivacyNote` next to it (blue PRIVACY
-  tag plus one line: who gets what). Today: Account (computer name), Browser (and each
-  card from its maker: Chrome, Edge, Vivaldi), and the Privacy screen itself (weather, sharing).
-- The Privacy screen's "Also in setup" column lists the choices from the other screens,
-  with what was picked and a Change button (`privacyElsewhere` in `shell.qml`).
+  tag plus one line: who gets what). Today: Account (computer name), Internet (the
+  camera, in the Wi-Fi QR scan), and the Privacy screen itself (weather, sharing).
+- The Privacy screen's "Also in setup" row lists the choices from the other screens,
+  with what was picked and a Change button (`privacyElsewhere` in `shell.qml`). The
+  camera is listed only once a scan was opened (`qrUsed`). It leaves nothing behind on
+  the installed system, so `ujust privacy` doesn't list it.
 - `installer/build.sh` fails when a screen has a `PrivacyNote` but no `page:` entry in
   `privacyElsewhere`.
 - Adding, changing or removing such a choice: update its note, `privacyElsewhere`,
@@ -2110,30 +2337,68 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   and 445 refused from the host, `open 22/tcp` kept after a reboot and an update, a
   broken personal file, `systemctl --failed` empty. Hotspot needs real hardware.
 
-### Firewall app (ONI-191, 2026-12-02)
+### Security app (2026-12-03; was the Firewall app, ONI-191, 2026-12-02)
 
-**Firewall** in the launcher: our own Quickshell app, like Wallpapers. A normal window
-(no float rule), so it tiles next to the app the person is testing. It runs only while
-open: closing the window quits `qs`, and nothing loads with DMS. Owner (2026-12-02): its
-own window, very complete but simple; the policy stays Fedora Workstation's, no ufw, no
-deny-all. A quick DMS dash tab version is parked, not shipped, in
-`docs/design/firewall/dash-tab/` (its README says how to ship it next to the app).
+**Security** in the launcher: our own Quickshell app, like Wallpapers, with a menu on the
+left. One place for everything about getting in and keeping others out. Owner (2026-12-03):
+its own window and button, working with DMS (DMS's settings change only through `dms ipc`),
+intuitive, nothing left to guessing. It runs only while open: closing the window quits
+`qs`, nothing loads with DMS. The DMS plugin page Settings → Plugins → Password and PIN
+(`oniPin`) is now only a button that opens it.
+
+| Page | What it does | Who sees what |
+|---|---|---|
+| Password | Change your password (`oni-pin password`). Main account: also the disk's, plus the recovery key and the security chip (set up again, forget wrong tries) | Everyone; the disk cards only for the main account |
+| PIN | Turn on, change, how long it works, off (`oni-pin set\|window\|off`) | Everyone, own account |
+| Fingerprint and keys | Add or remove (`oni-auth`); after an add, DMS's `enableFprint` / `enableU2f` through `dms ipc call settings set` | Everyone, own account |
+| Auto-login | One switch: DMS's own `greeterAutoLogin` (`dms ipc call settings set`). DMS then applies it its own way (`dms-greeter sync --autologin`, which needs the administrator's password: DMS's toast and Settings → Greeter → Apply changes). The page reads `/etc/greetd/config.toml` and shows "One more step" with a button to that DMS page until `[initial_session]` names the person | The main account only; others read why |
+| Accounts | Every account (uid 1000+, a real shell): you, the main account, admins. An admin resets another account's password (`oni-pin reset NAME`); adding, removing and admin rights stay in DMS Settings → Users (a button) | Admins (wheel) |
+| Firewall | The firewall page, as below | Everyone (changes ask through pkexec) |
+
+**Who may do what** (oni-pin decides; the window only hides what doesn't apply):
+
+- **The main account** is the installer's, named in `/etc/oni-blue/main-account`
+  (`oni-install`). Older installs: the first admin by uid (it made the disk). Only its
+  password opens the disk, so only it changes the disk's password, the recovery key and the
+  chip (`main` in `oni-pin disk --json`; `no("main")` otherwise), and only it may log in
+  automatically. Owner (2026-12-03): one password for the main account and the disk, like
+  an Android phone's owner; other accounts never touch the disk.
+- **Other accounts** change their own password and PIN; the disk is never tried (a second
+  admin's change used to try the chip and cost a wrong try).
+- **Admins** reset another account's password, never their own (change it as usual) and
+  never the main account's (the disk would no longer match). Their PIN goes off, and their
+  keyring (`~/.local/share/keyrings/login.keyring` and `v1/login.keyring`) is renamed
+  `*.before-reset-<date>`: it can't open with the new password, and nothing is deleted.
+  The next login starts an empty one. The window says so before the button.
 
 | Piece | Where |
 |---|---|
-| The window | `system_files/usr/share/oni-blue/firewall-app/shell.qml` (`FloatingWindow`, title `Firewall`, class `org.quickshell`; floats in the middle by the `oni-firewall-app` rule in `hypr/rules.lua`, like Wallpapers). Words in `translations/<lang>.json` through `OniI18n.qml` (a link to `../i18n/OniI18n.qml`). Colors and font from DMS's cache (`~/.cache/dms/dms-colors.json`, `dms-typography.json`), icons from DMS's Material Symbols font |
-| Launcher | `/usr/libexec/oni-blue/firewall-app`: focuses the open window (`hyprctl clients -j`, title and class), else `exec qs -n -p …/shell.qml`. `com.onitsoga.OniBlue.Firewall.desktop` runs it, icon `security-high` |
-| Title bar | None (`org\.quickshell	nobar	Firewall` in `hypr/hyprbars-defaults.txt`): it draws its own maximize and close (`/usr/share/oni-blue/qml/OniWindowButtons.qml`), like Wallpapers |
-| Reading | Every 3 s while open, as the person (no root): `/usr/libexec/oni-blue/firewall list` → `{"state": "on"\|"firewalld"\|"off", "other": bool, "changes": [{"open": bool, "spec": "22/tcp"}]}` (`state` from `systemctl is-active`; `changes` are the `add`/`delete element` lines of `local.nft` in order; `other` is true when `firewall.d` holds other files or rules). `ss -Htulnp` for Listening now (program names only for the person's own programs; root's show as "System service"). `ip -j -4 addr show scope global` and the hostname for the addresses, without VM and container bridges |
-| Changing | `pkexec /usr/libexec/oni-blue/firewall open\|close SPEC...` (several specs in one call, so an app's ports ask once), `off` (`systemctl disable --now oni-firewall.service`: stays off after restarts) and `use-oni` (on, and back from firewalld). Polkit action `com.onitsoga.oniblue.firewall` in `/usr/share/polkit-1/actions/` (`exec.path` annotation, `auth_admin_keep` for the active session, message in all 22 languages). DMS's polkit agent asks; the window has no password field (build check). pkexec exit 126 (prompt closed) shows "Nothing changed." |
+| The window | `system_files/usr/share/oni-blue/security-app/shell.qml` (`FloatingWindow`, title `Security`, class `org.quickshell`; floats in the middle by the `oni-security-app` rule in `hypr/rules.lua`, like Wallpapers). Pages are `Page` items shown by `root.view`; the menu is `SideItem`s, like Wallpapers' sidebar. Words in `translations/<lang>.json` through `OniI18n.qml` (a link to `../i18n/OniI18n.qml`). Colors and font from DMS's cache (`~/.cache/dms/dms-colors.json`, `dms-typography.json`), icons from DMS's Material Symbols font |
+| Launcher | `/usr/libexec/oni-blue/security-app [page]` (`password`, `pin`, `finger`, `autologin`, `accounts`, `firewall`): focuses the open window (`hyprctl clients -j`, title and class), else `ONI_SECURITY_PAGE=page exec qs -n -p …/shell.qml`. `com.onitsoga.OniBlue.Security.desktop` runs it, icon `security-high`, keywords for firewall, password, PIN and the rest. `firewall-app` is gone (build check) |
+| Title bar | None (`org\.quickshell	nobar	Security` in `hypr/hyprbars-defaults.txt`): it draws its own maximize and close (`/usr/share/oni-blue/qml/OniWindowButtons.qml`), like Wallpapers |
+| Passwords | Typed into the window (like DMS's own forms), sent on `oni-pin`'s stdin, one per line, never on a command line. One change at a time (`job()`); the answer shows as a note at the bottom (`why` maps `oni-pin`'s and `oni-auth`'s reasons) |
+| Testing | `scripts/test-security/run.sh [OUT]`: every page for the main account, a second admin and a standard account, offscreen with stand-in helpers (`bin/`), no QML errors, pictures in OUT. `ONI_PIN_CMD`, `ONI_AUTH_CMD`, `ONI_DMS_CMD`, `ONI_FIREWALL_CMD` swap the helpers, `ONI_GREETD_CONFIG` the login screen's file, `ONI_SECURITY_PAGE` the page, `ONI_SECURITY_SHOT=<png>` saves the window and quits |
+
+**The Firewall page** (the policy stays Fedora Workstation's, no ufw, no deny-all; a quick
+DMS dash tab version is parked, not shipped, in `docs/design/firewall/dash-tab/`):
+
+| Piece | Where |
+|---|---|
+| Reading | Every 3 s while that page is open, as the person (no root): `/usr/libexec/oni-blue/firewall list` → `{"state": "on"\|"firewalld"\|"off", "other": bool, "changes": [{"open": bool, "spec": "22/tcp"}]}` (`state` from `systemctl is-active`; `changes` are the `add`/`delete element` lines of `local.nft` in order; `other` is true when `firewall.d` holds other files or rules). `ss -Htulnp` for Listening now (program names only for the person's own programs; root's show as "System service"). `ip -j -4 addr show scope global` and the hostname for the addresses, without VM and container bridges |
+| Changing | `pkexec /usr/libexec/oni-blue/firewall open\|close SPEC...` (several specs in one call, so an app's ports ask once), `off` (`systemctl disable --now oni-firewall.service`: stays off after restarts) and `use-oni` (on, and back from firewalld). Polkit action `com.onitsoga.oniblue.firewall` in `/usr/share/polkit-1/actions/` (`exec.path` annotation, `auth_admin_keep` for the active session, message in all 22 languages). DMS's polkit agent asks; firewall changes never take a password typed into the window (build check: pkexec). pkexec exit 126 (prompt closed) shows "Nothing changed." |
 | Port state shown | Worked out in the window: open when 1025-65535 (the default sets in `oni-blue.nft`), then each `local.nft` line that covers the port, in order. An app is on when every one of its specs is open at both ends |
 | Listening now | Programs on localhost are folded under "Only this computer can reach": the firewall plays no part there. Network basics the firewall always allows (DHCP, mDNS, NetBIOS 138) are hidden (`basics`). UDP at 32768 and above is skipped as client sockets (a `shortcut:` in the code) |
 | The app list | `apps` in `shell.qml`: product name, a translated line, specs. Ports from the apps' own docs: LocalSend 53317, KDE Connect / GSConnect 1714-1764, Syncthing 22000 + 21027/udp, Minecraft Java 25565, Steam Remote Play 27031-27036/udp + 27036-27037/tcp |
 | Reset | Runs the opposite of the person's line (`close` for an `add`, `open` for a `delete`). The helper drops the line first, then finds the port at its default, so it writes nothing |
-| Testing | `ONI_FIREWALL_CMD` swaps the helper; `ONI_FIREWALL_SHOT=<png>` saves the window and quits (`ONI_FIREWALL_SHOT_FULL=1`: the whole page). Offscreen on any machine with `qs`: `QT_QPA_PLATFORM=offscreen ONI_FIREWALL_CMD=<fake> ONI_FIREWALL_SHOT=/tmp/fw.png qs -n -p system_files/usr/share/oni-blue/firewall-app/shell.qml` |
 
 **To update it:**
 
+- `oni-pin` gains or changes a reason (`why`): add it to `why` in `shell.qml` and every
+  language. A new page: an entry in `pages`, a `Page` with that key, a stand-in in
+  `scripts/test-security/bin/` if it calls a new helper, and the launcher's page list.
+- DMS renames `greeterAutoLogin`, `enableFprint`, `enableU2f`, the `settings` IPC
+  (`get`, `set`, `openWith`) or the `greeter` and `users` tabs: follow it here
+  (`oni-update-dms`). DMS's sync writes `[initial_session]`; the page only reads it.
 - The default policy changes (`oni-blue.nft` sets): change `portOpen()` (1025) and the
   status text in the window, then every language.
 - The helper's `local.nft` line format changes: change `list` in the helper (the `el`
@@ -2143,14 +2408,16 @@ deny-all. A quick DMS dash tab version is parked, not shipped, in
 - `ss` or `ip` change their output: `parseSs()` and `addrProc` in `shell.qml`.
 - Quickshell renames `FloatingWindow`, `Process`, `StdioCollector` or `FileView`, or DMS
   moves its cache files or icon font: follow it, as for Wallpapers.
-- Build checks in `build_files/build.sh` (after the firewall's): launcher, window,
-  `ss`/`ip`/`qs`, title bar line, `.desktop` Exec, `pkexec` setuid, the policy's
-  `exec.path`, no password field, `list` run as `nobody` on a sample `local.nft`, and
-  `OniI18n.qml` with the other apps.
-- VM test: `scripts/vm-checks/run.sh firewall` (opens the window, one window on a second
-  launch, 22 through DMS's prompt, LocalSend, off and on, nothing left after closing, no
-  QML errors). By hand: start `python3 -m http.server 8080`, it shows in Listening now;
-  flip SSH; restart, still on; Reset.
+- Build checks in `build_files/build.sh` (after the firewall's): launcher, window, no
+  `firewall-app`, `ss`/`ip`/`qs`, title bar line, `.desktop` Exec, `pkexec` setuid, the
+  policy's `exec.path`, firewall changes through pkexec, `list` run as `nobody` on a sample
+  `local.nft`, and `OniI18n.qml` with the other apps. `oni-pin selftest` covers reset and
+  the main account.
+- VM test: `scripts/vm-checks/run.sh firewall` (opens the window on the Firewall page, one
+  window on a second launch, 22 through DMS's prompt, LocalSend, off and on, nothing left
+  after closing, no QML errors). By hand: change the password as the main account (the
+  disk too: restart), as a second account (the disk stays), reset a second account's
+  password as an admin, turn the PIN on, flip Auto-login and press Apply changes in DMS.
 
 ## Idle memory (RAM)
 
@@ -2377,8 +2644,8 @@ installer) turns off DMS's `frameEnabled`, `frameBlurEnabled` and `blurEnabled`,
   count (seven of each look).
 - New wallpapers go on the installer only: drop them in the inspired folder with a
   style prefix (add a new prefix to `STYLES`, or it shows under its first word). They're
-  on the ISO, never in an update. A way for installed PCs to add new ones on request
-  (for example a `ujust` download) isn't built yet (board card ONI-109).
+  on the ISO, never in an update. Installed PCs don't get new ones; a download on
+  request was scrapped (owner, 2026-12-03, ONI-109).
 
 ## Wallpapers app
 
@@ -2576,6 +2843,13 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   kitty-protocol image keeps its pixel size on zoom and doesn't move on resize, so it
   overlapped the text (owner, 2026-12-02). `ujust fastfetch on|off|status`; the installer's switch
   writes the same file.
+- Width (owner, 2026-12-03): fastfetch cuts lines at the window's width when it prints
+  (`disableLinewrap`, on by default), but Ghostty rewraps them when the window gets
+  narrower later, which tears the logo. Every line stays under 80 columns: key width 9,
+  short formats (CPU without its clock, GPU without "[Integrated]", disk without the
+  filesystem, packages as system / Flatpak / brew). Under 80 columns the fish hook passes
+  `--logo-position top`. A window made narrower than its lines after printing still
+  rewraps; every fetch tool does that.
 - `build.sh` checks both logo files and that fastfetch prints "Oni Blue" with our layout.
 - After a fastfetch update: run `fastfetch` in Ghostty and in a console (Ctrl+Alt+F3).
   Both must show our logo, never Fedora's. Check the module names still exist

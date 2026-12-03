@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 3,
+  "version": 4,
   "styles": {
     "windows": {
       "keys": [
@@ -14,10 +14,10 @@
         { "key": "SUPER + Escape", "action": "zoomReset" }
       ],
       "gestures": {
-        "swipe3h": "switchApps",
+        "swipe3h": "desktops",
         "swipe3up": "overview",
         "swipe3down": "desktop",
-        "swipe4h": "desktops",
+        "swipe4h": "switchApps",
         "swipe4up": "overview",
         "swipe4down": "desktop",
         "pinchIn": "launcher",

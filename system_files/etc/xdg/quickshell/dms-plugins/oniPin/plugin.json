@@ -1,14 +1,19 @@
 {
   "id": "oniPin",
   "name": "Password and PIN",
-  "description": "One password for your account and the disk, your recovery key and the security chip. And a short PIN to log in and unlock, like a phone.",
+  "description": "Opens the Security app: your password (one for the main account and the disk), PIN, fingerprints and security keys, auto-login, accounts and the firewall.",
   "version": "1.0.0",
   "author": "Onitsoga",
   "type": "daemon",
-  "capabilities": ["login"],
+  "capabilities": [
+    "login"
+  ],
   "component": "./OniPin.qml",
-  "icon": "pin",
+  "icon": "security",
   "settings": "./OniPinSettings.qml",
   "requires_dms": ">=2.1.0",
-  "permissions": ["settings_read", "settings_write"]
+  "permissions": [
+    "settings_read",
+    "settings_write"
+  ]
 }

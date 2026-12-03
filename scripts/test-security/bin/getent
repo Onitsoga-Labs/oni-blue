@@ -1,0 +1,5 @@
+#!/bin/sh
+case "$1" in
+passwd) printf '%s\n' 'ada:x:1000:1000:Ada Lovelace:/home/ada:/bin/bash' 'sam:x:1001:1001:Sam:/home/sam:/bin/bash' 'kid:x:1002:1002::/home/kid:/bin/fish' 'nobody:x:65534:65534::/:/sbin/nologin' ;;
+group) echo 'wheel:x:10:ada,sam' ;;
+esac

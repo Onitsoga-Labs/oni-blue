@@ -1,7 +1,7 @@
 #!/bin/bash
 # Test VM only (account oni/oni). Fingerprints without a reader: libfprint's built-in
 # virtual reader (FP_VIRTUAL_DEVICE), switched on for fprintd by a drop-in in /run (gone
-# at the next restart). Adds a finger the way the Password and PIN page does
+# at the next restart). Adds a finger the way the Security app does
 # (oni-auth finger-add, from the user's services like DMS), then unlocks DMS's lock screen
 # and sudo with it, and checks a wrong finger fails. Run by scripts/vm-checks/run.sh fingerprint.
 # SELinux stays enforcing except for fprintd itself (permissive while the check runs), which

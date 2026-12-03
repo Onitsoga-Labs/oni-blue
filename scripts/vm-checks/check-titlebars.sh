@@ -88,7 +88,7 @@ cat $HY/hyprbars-user.txt 2>/dev/null
 OPA=$(jq -r '.hyprlandWindowOpacity // empty' $H/.config/dms/settings.json)
 as sh -c "tmp=\$(mktemp); jq '.hyprlandWindowOpacity = 100' $H/.config/dms/settings.json > \$tmp && cat \$tmp > $H/.config/dms/settings.json && rm \$tmp"
 sleep 3
-tb reset; tb global auto; tb side right; tb buttons close,maximize
+tb reset; tb global auto; tb buttons close,maximize
 
 echo "== Open the test windows"
 OLD=$(as hyprctl clients -j | jq -r '[.[].address] | join(" ")')
@@ -177,11 +177,10 @@ shot 7-all-on 0.3
 tb global auto
 ok "Auto again: GTK4 window none, Ghostty bar"  "! has_bar $NA && has_bar $GH"
 
-echo "== S8 Buttons: left side, full screen added, order"
-tb side left; tb buttons close,maximize,fullscreen
-focus $GH; as timeout 30 grim -g "40,40 760 100" $O/tb-8-buttons-left.png
-ok "side saved"                           "grep -qx side=left $HY/hyprbars-style.txt"
-tb side right; tb buttons close,maximize
+echo "== S8 Buttons: always on the right, full screen added, order"
+tb buttons close,maximize,fullscreen
+focus $GH; as timeout 30 grim -g "40,40 760 100" $O/tb-8-buttons-full.png
+tb buttons close,maximize
 focus $GH; as timeout 30 grim -g "40,40 760 100" $O/tb-8-buttons-right.png
 
 echo "== S9 Survives a reload (a login runs the same file)"

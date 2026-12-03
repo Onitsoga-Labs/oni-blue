@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "Интернет"
   },
-  "Apps": {
-    "Apps": "Приложения"
-  },
   "Privacy": {
     "Privacy": "Поверителност"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "Часова зона"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "Изберете тази, чийто час съвпада с вашия."
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "Другите устройства в мрежата ви (Wi-Fi у дома, в офиса или в кафене) виждат името на компютъра ви. Oni Blue избира случайно име, затова то не съдържа вашето име, освен ако не го въведете."
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "Екран за вход"
   },
-  "Text console": {
-    "Text console": "Текстова конзола"
-  },
   "you": {
     "you": "you"
-  },
-  "Your files": {
-    "Your files": "Вашите файлове"
-  },
-  "Clock": {
-    "Clock": "Часовник"
   },
   "Your style": {
     "Your style": "Вашият стил"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "Свързване"
-  },
-  "Your apps": {
-    "Your apps": "Вашите приложения"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "Те идват с Oni Blue, направо в инсталатора, така че са готови от първото стартиране. Не е нужен интернет. Щом сте онлайн, се обновяват сами, а в Bazaar, магазина за приложения, има още хиляди."
   },
   "All set, %1.": {
     "All set, %1.": "Всичко е готово, %1."
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Ярък пиксел"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "Бутони отляво"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "Бутоните за затваряне и максимизиране са вляво на всяка заглавна лента, както на Mac. Изключено: вдясно, както в Windows."
-  },
   "My screen has a notch": {
     "My screen has a notch": "Екранът ми има изрез"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "Оставя средата на горната лента свободна за изреза на камерата, както при по-новите MacBook. Часовникът и останалото се местят встрани."
-  },
-  "Password:": {
-    "Password:": "Парола:"
   },
   "RAM saver": {
     "RAM saver": "Пестене на RAM"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "Добавяйте още тапети по всяко време в приложението Тапети."
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "Добавяйте или премахвайте приложения по-късно от Bazaar, магазина за приложения."
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Променете всичко това по-късно: Настройки → Времето, или въведете ujust privacy в терминал."
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "Когато го включите"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "Можете да смените езика и клавиатурата по-късно в Настройки."
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN кодът ви и защитният чип на компютъра отключват диска. Най-първото стартиране иска паролата ви веднъж."
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "Вашите избори"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "Преди копирането: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Докато Oni Blue копираше: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "Изборите ви добавиха %1: Oni Blue ви изчака след копирането."
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "От началото до края: %1."
+  "Start to finish": {
+    "Start to finish": "От началото до края"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "По избор. Няма интернет тук? Пропуснете тази стъпка: приложенията ви идват с инсталатора."
+  },
+  "Language": {
+    "Language": "Език"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "За този инсталатор и за Oni Blue след инсталирането."
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "Как пишат клавишите ви, тук и в Oni Blue. Опитайте в полето."
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "Задава часовника. Изберете тази, чийто час съвпада с вашия."
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "Можете да смените езика, клавиатурата и часовата зона по-късно в Настройки."
+  },
+  "Camera": {
+    "Camera": "Камера"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Използвана за четене на QR код за Wi-Fi"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "Камерата беше включена само докато сканирането беше отворено. Картината остана на този компютър и не беше запазена."
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Сканирай QR код за Wi-Fi"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "Сканирай QR код"
+  },
+  "Back to the list": {
+    "Back to the list": "Обратно към списъка"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Покажи QR кода за Wi-Fi на камерата: този на рутера или този, който телефон показва, когато споделя своя Wi-Fi."
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "Този код не е за Wi-Fi. Опитай друг."
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "Камерата е включена само докато това е отворено. Картината остава на този компютър и не се запазва."
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "Камерата не може да се използва. Избери мрежата си от списъка."
   }
 }

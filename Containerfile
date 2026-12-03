@@ -12,6 +12,8 @@ FROM scratch AS hyprbars-ctx
 COPY build_files/build-hyprbars.sh build_files/hyprland-pins.sh /
 FROM scratch AS icons-ctx
 COPY build_files/render-icons.sh build_files/render-plymouth.py build_files/render-grub-theme.py /
+FROM scratch AS xembed-ctx
+COPY build_files/build-xembedsniproxy.sh /
 FROM scratch AS packages-ctx
 COPY build_files/build-packages.sh build_files/packages.txt build_files/hyprland-pins.sh /
 
@@ -20,6 +22,13 @@ FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS hyprbars
 RUN --mount=type=bind,from=hyprbars-ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache/libdnf5 \
     /ctx/build-hyprbars.sh
+
+# Throwaway stage: KDE's xembedsniproxy, so old X11 apps' tray icons show in DMS's tray
+# (Fedora has it only inside all of plasma-workspace)
+FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS xembedsniproxy
+RUN --mount=type=bind,from=xembed-ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache/libdnf5 \
+    /ctx/build-xembedsniproxy.sh
 
 # Throwaway stage: render the Oni Blue logo into every place Fedora puts its own,
 # the boot splash pieces and the boot menu theme. (The welcome guide is hand-built static files in
@@ -57,6 +66,8 @@ COPY --from=icons /out/ /
 COPY --from=hyprbars /out/libhyprbars.so /usr/lib64/hyprland/plugins/libhyprbars.so
 COPY --from=hyprbars /out/hyprland-version /usr/lib64/hyprland/plugins/hyprbars.built-for
 COPY --from=hyprbars /out/LICENSE /usr/share/licenses/hyprbars/LICENSE
+COPY --from=xembedsniproxy /out/xembedsniproxy /usr/bin/xembedsniproxy
+COPY --from=xembedsniproxy /out/licenses/ /usr/share/licenses/xembedsniproxy/
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/tmp \

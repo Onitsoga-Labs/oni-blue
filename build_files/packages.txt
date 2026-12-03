@@ -35,18 +35,27 @@ micro
 webkitgtk6.0
 libadwaita
 python3-gobject
-# GNOME Web (Epiphany): the one browser in the image (owner, 2026-12-02). Uses the
-# WebKitGTK and libadwaita above, so it adds about 11 MiB. Any other browser: Bazaar.
-epiphany
+# Old X11 apps' tray icons (XEmbed) in DMS's tray: the libraries KDE's xembedsniproxy
+# needs (we build only the proxy: build-xembedsniproxy.sh). About 3 MiB.
+kf6-kcoreaddons
+kf6-kcrash
+kf6-kdbusaddons
+kf6-kwindowsystem
+# GNOME Web isn't here: it's a Flatpak (flatpaks.list), so it can be uninstalled
+# (owner, 2026-12-03). Any other browser: Bazaar.
 # dbus-run-session: Flatpak sources on an OCI registry (ArtCraft's) log in through a
 # session-bus helper, which boot-time installs and the daily update don't have otherwise.
 # The system bus stays dbus-broker.
 dbus-daemon
 # Security keys (YubiKey and other FIDO2/U2F keys) for the lock and login screens: DMS
-# finds pam_u2f; the Password and PIN page registers a key (pamu2fcfg). fprintd comes
+# finds pam_u2f; the Security app registers a key (pamu2fcfg). fprintd comes
 # from the base image. docs/MAINTAINING.md -> Fingerprint and security keys.
 pam-u2f
 pamu2fcfg
+# Game controllers and VR headsets for Steam (Flatpak), and any app: Valve's udev rules
+# (Fedora, MIT). They let the person at the computer use gamepads and /dev/uinput, which
+# Steam Input needs for its virtual gamepad; a Flatpak can't add udev rules (owner, 2026-12-03)
+steam-devices
 # Desktop basics
 wl-clipboard
 grim

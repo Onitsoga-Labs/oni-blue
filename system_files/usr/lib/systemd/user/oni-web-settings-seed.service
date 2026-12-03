@@ -1,0 +1,14 @@
+# GNOME Web (Flatpak) starts with search suggestions off, also for accounts made before
+# it was a Flatpak (2026-12-03): /etc/skel covers only new ones. Copies our keyfile only
+# while GNOME Web has none, so the person's own settings are never touched.
+[Unit]
+ConditionUser=!greeter
+Description=GNOME Web: search suggestions off (once)
+ConditionPathExists=!%h/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/install -D -m 0644 /etc/skel/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile %h/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile
+
+[Install]
+WantedBy=graphical-session.target

@@ -190,8 +190,11 @@ privacy:
         echo "  off  ArtCraft's source in Bazaar      ujust artcraft on"
     fi
     # GNOME Web's search suggestions: each letter typed in its address bar goes to the search engine
-    sug=$(state sh -c "gsettings get org.gnome.Epiphany use-search-suggestions | grep -qx true")
-    echo "  $sug  GNOME Web search suggestions    GNOME Web -> Settings"
+    # (the Flatpak's own settings file; no line there means its default, on)
+    if flatpak info org.gnome.Epiphany >/dev/null 2>&1; then
+        sug=$(state sh -c "! grep -qx 'use-search-suggestions=false' ~/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile 2>/dev/null")
+        echo "  $sug  GNOME Web search suggestions    GNOME Web -> Settings"
+    fi
     # shortcut: kept only for installs made before 2026-12-02, delete when none are left
     # Chrome, Edge, Vivaldi installed by Oni Blue before: each asks its maker's server daily for updates
     vb=$(/usr/libexec/oni-blue/vendor-browser status --json 2>/dev/null | jq -r '[.[] | select(.installed) | .name] | join(", ")')
@@ -324,7 +327,7 @@ countme state="on":
 # is closed. "open 8080/tcp" or "close 8080/tcp" lets your network reach a port or not;
 # it's kept in /etc/oni-blue/firewall.d/local.nft, so updates keep it. "use-firewalld"
 # goes back to Fedora's firewalld (for firewall-cmd guides); "use-oni" comes back (and
-# turns it on after "off"). The Firewall app in the launcher does the same with clicks.
+# turns it on after "off"). Security → Firewall in the launcher does the same with clicks.
 # Firewall: status, open|close PORT/tcp, off, use-firewalld|use-oni (your choice is kept)
 firewall action="status" port="":
     #!/usr/bin/env bash
@@ -352,22 +355,22 @@ pin action="status" arg="":
       *) echo "Use: ujust pin status|set|change|window HOURS|off [NAME]"; exit 1 ;;
     esac
 
-# One password for your account and the disk. "change" changes it everywhere (the disk
-# too, when it's the same password, through the TPM chip if it has one); "status" says
-# how the disk is locked; "recovery" makes a new recovery key (the old one stops
-# working); "chip" sets the TPM chip up again (a new motherboard, or a computer that
-# had none; "chip --recovery" when the disk only opens with the recovery key);
-# "chip-reset" forgets the chip's wrong tries. DMS Settings -> Plugins -> Password and
-# PIN does the same.
-# Password, disk and chip: change, status, recovery, chip [--recovery], chip-reset
+# One password for the main account and the disk. "change" changes yours (the disk's too
+# for the main account, through the TPM chip if it has one; other accounts never touch
+# the disk); "status" says how the disk is locked; "recovery" makes a new recovery key
+# (the old one stops working); "chip" sets the TPM chip up again (a new motherboard, or a
+# computer that had none; "chip --recovery" when the disk only opens with the recovery
+# key); "chip-reset" forgets the chip's wrong tries; "reset NAME" (an admin) sets another
+# account's password. The Security app does the same.
+# Password, disk and chip: change, status, recovery, chip [--recovery], chip-reset, reset NAME
 password action="change" arg="":
     #!/usr/bin/env bash
     set -eu
     case "{{action}}" in
       change) exec /usr/libexec/oni-blue/oni-pin password ;;
       status) exec /usr/libexec/oni-blue/oni-pin disk ;;
-      recovery|chip|chip-reset) exec /usr/libexec/oni-blue/oni-pin "{{action}}" {{ if arg != "" { quote(arg) } else { "" } }} ;;
-      *) echo "Use: ujust password change|status|recovery|chip [--recovery]|chip-reset"; exit 1 ;;
+      recovery|chip|chip-reset|reset) exec /usr/libexec/oni-blue/oni-pin "{{action}}" {{ if arg != "" { quote(arg) } else { "" } }} ;;
+      *) echo "Use: ujust password change|status|recovery|chip [--recovery]|chip-reset|reset NAME"; exit 1 ;;
     esac
 
 # Blur and see-through windows cost memory (more on big screens and built-in graphics).

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Oni Blue's firewall: oni-firewall.service, `ujust firewall` and the Firewall app
-# (/usr/share/oni-blue/firewall-app, through pkexec). Runs as root, except `list`.
+# Oni Blue's firewall: oni-firewall.service, `ujust firewall` and the Security app
+# (its Firewall page, /usr/share/oni-blue/security-app, through pkexec). Runs as root, except `list`.
 #   load | unload | status | list | open PORT/PROTO... | close PORT/PROTO... | off | use-firewalld | use-oni
 # Our rules: /usr/share/oni-blue/firewall/oni-blue.nft (updates with the OS).
 # Yours: /etc/oni-blue/firewall.d/*.nft. The image never ships a file there, so updates
@@ -66,7 +66,7 @@ ports() {
         | if . == "" then "none" else . end'
 }
 
-# Several ports in one call: the Firewall app opens an app's ports with one password
+# Several ports in one call: the Security app opens an app's ports with one password
 if [[ ${1:-} == open || ${1:-} == close ]] && (( $# > 2 )); then
     op=$1; shift
     for s in "$@"; do "$0" "$op" "$s"; done
@@ -76,7 +76,7 @@ fi
 case "${1:-}" in
   load)   load ;;
   list)
-    # For the Firewall app, as you (no root): on|firewalld|off, your open/close lines in
+    # For the Security app, as you (no root): on|firewalld|off, your open/close lines in
     # local.nft, and whether you have other rules of your own
     state=off
     if systemctl -q is-active oni-firewall.service; then state=on

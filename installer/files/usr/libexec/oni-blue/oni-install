@@ -12,7 +12,8 @@
 #                                      computer name, time zone and keyboard
 #   oni-install status                 the start step's state: running / done / failed
 #   oni-install wifi < wifi.json       join a Wi-Fi network in the live session:
-#                                      {"ssid","password"} (password "" for an open one)
+#                                      {"ssid","password","hidden"} (password "" for an
+#                                      open one; hidden from a QR code's H:true)
 #   oni-install unplug-watch           after the install: restart once the stick is out
 #                                      (prints STICK <disk> usb|other, or STICK none)
 #   oni-install autoinstall            test installs only: the answers a VM passed in
@@ -23,7 +24,7 @@
 #
 # account.json: {"username","fullname","password","hostname","timezone","keymap",
 #   "weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck",
-#   "light","from","scroll","mousenatural","cmdcopy","tbside","notch","ramsaver","fastfetch",   (those nine: the Your style screen)
+#   "light","from","scroll","mousenatural","cmdcopy","notch","ramsaver","fastfetch",   (those eight: the Your style screen)
 #   "unlock","pin","lang","avatar"}   (unlock: password or pin; pin: 4-12 digits for pin;
 #   avatar: an id from /usr/share/oni-blue/avatars/avatars.json, or "" for none)
 # Lines on stdout for the wizard:
@@ -143,8 +144,6 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
                | if . == null or type == "boolean" then . else error("naturalscroll must be true or false") end),
            mousenatural: ((if has("mousenatural") then .mousenatural else null end)
                | if . == null or type == "boolean" then . else error("mousenatural must be true or false") end),
-           tbleft: ((if has("tbleft") then .tbleft else null end)
-               | if . == null or type == "boolean" then . else error("tbleft must be true or false") end),
            ramsaver: ((if has("ramsaver") then .ramsaver else null end)
                | if . == null or type == "boolean" then . else error("ramsaver must be true or false") end),
            fastfetch: flag("fastfetch"; true),
@@ -470,7 +469,8 @@ greeter_user() ( # greeter_user ROOT USER
     trap - ERR; set +eE
     local m="$1/var/cache/dms-greeter/.local/state"
     install -d -m 0750 -o 880 -g 880 "$1/var/cache/dms-greeter" \
-        && install -d -m 0755 -o 880 -g 880 "$1/var/cache/dms-greeter/.local" "$m" || exit 0
+        && install -d -m 0755 -o 880 -g 880 "$1/var/cache/dms-greeter/.local" \
+        && install -d -m 0775 -o 880 -g 880 "$m" || exit 0
     jq -n --arg u "$2" '{lastSessionId: "/usr/share/wayland-sessions/hyprland-uwsm.desktop",
         lastSessionDesktopId: "hyprland-uwsm.desktop", lastSuccessfulUser: $u}' > "$m/memory.json" \
         && chown 880:880 "$m/memory.json" && chmod 0644 "$m/memory.json" \
@@ -575,6 +575,13 @@ cmd_finish() {
     # already copied by now: drop them rather than fail here
     full="$(printf '%s' "$full" | tr -d ':[:cntrl:]')"
     chroot "$d" useradd -m -G wheel -c "$full" "$user"
+    # The login screen's group, as DMS's own Greeter sync adds: the account then reads the
+    # note the login screen leaves when "auto-login" is ticked there, and DMS turns it on
+    # after this login (Settings -> Greeter asks for the password). Not fatal.
+    chroot "$d" usermod -aG greeter "$user" >> "$LOG" 2>&1 || echo "greeter group: not added" >> "$LOG"
+    # The main account: its password opens the disk, so only it changes the disk's
+    # (oni-pin, the Security app). Other accounts made later never touch the disk.
+    mkdir -p "$d/etc/oni-blue" && printf '%s\n' "$user" > "$d/etc/oni-blue/main-account"
     # chpasswd: the password on stdin (never on a command line), hashed the way the
     # installed system does it (yescrypt, /etc/login.defs)
     printf '%s:%s\n' "$user" "$pass" | chroot "$d" chpasswd
@@ -693,14 +700,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
             > "$h/.local/state/oni-blue/presets-pending"
         chown -R --reference="$h" "$h/.local/state/oni-blue"
     fi
-    # Window buttons: on the left when picked (Mac starts there), in Title bars' own file,
-    # seeded once like /etc/skel. DMS → Title bars changes it later; no file means right.
-    local tbside=right
-    if [ "$(get tbside)" = left ]; then
-        tbside=left
-        printf 'side=left\n' > "$h/.config/hypr/hyprbars-style.txt"
-        chown --reference="$h" "$h/.config/hypr/hyprbars-style.txt"
-    fi
+    # Window buttons are always on the right (owner, 2026-12-03): no choice to seed
     # A camera notch: DMS's bar keeps its middle free with a Spacer (DMS's own widget, its
     # width set in DMS Settings → Bar → Widgets). System monitors, music and the light/dark,
     # transparency and color picker buttons move to the end of the left side (owner,
@@ -730,7 +730,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
         : > "$h/.config/oni-blue/fastfetch-off"
         chown -R --reference="$h" "$h/.config/oni-blue"
     fi
-    echo "style: $([ "$light" = 1 ] && echo light || echo dark), from $from, scroll $scroll, touchpad natural $tnat, mouse natural $mnat, cmd keys $cmdcopy, window buttons $tbside, notch $notch, RAM saver $ramsaver, terminal logo $fastfetch" >> "$LOG"
+    echo "style: $([ "$light" = 1 ] && echo light || echo dark), from $from, scroll $scroll, touchpad natural $tnat, mouse natural $mnat, cmd keys $cmdcopy, notch $notch, RAM saver $ramsaver, terminal logo $fastfetch" >> "$LOG"
     case "$weather" in
         location)
             # DMS's own place keys, as for a typed city; with the name too, DMS asks no
@@ -895,9 +895,10 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
 # network in /etc/NetworkManager/system-connections; finish copies it to the new system.
 cmd_wifi() {
     need_root
-    local json ssid pass out
+    local json ssid pass out hid=()
     json="$(cat)"
     ssid="$(jq -r '.ssid // ""' <<<"$json")"; pass="$(jq -r '.password // ""' <<<"$json")"
+    [ "$(jq -r '.hidden // false' <<<"$json")" = true ] && hid=(hidden yes)
     unset json
     [ -n "$ssid" ] || { echo "ERROR No network name."; exit 1; }
     # A wrong password earlier leaves a saved network behind: start clean
@@ -905,9 +906,9 @@ cmd_wifi() {
     if [ -n "$pass" ]; then
         # shortcut: nmcli's own argv holds the password for up to 45 s, seen only in the live
         # session (`device wifi connect` has no passwd-file); move to a connection profile if that matters
-        out="$(nmcli --wait 45 device wifi connect "$ssid" password "$pass" 2>&1)" && exit 0
+        out="$(nmcli --wait 45 device wifi connect "$ssid" password "$pass" "${hid[@]}" 2>&1)" && exit 0
     else
-        out="$(nmcli --wait 45 device wifi connect "$ssid" 2>&1)" && exit 0
+        out="$(nmcli --wait 45 device wifi connect "$ssid" "${hid[@]}" 2>&1)" && exit 0
     fi
     unset pass
     nmcli connection delete id "$ssid" >/dev/null 2>&1 || true

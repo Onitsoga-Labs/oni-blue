@@ -90,6 +90,10 @@ done
 # --- Low RAM: lighter replacements and fewer always-on services -------------
 # power-profiles-daemon replaced tuned + tuned-ppd in build-packages.sh
 systemctl enable power-profiles-daemon.service
+grep -q 'org.freedesktop.UPower.PowerProfiles' /usr/lib/systemd/user/dms.service.d/20-oni-wait-power.conf   # DMS waits for power profiles
+# No ordering cycle at boot: systemd breaks one by dropping a job, which once stopped all logins
+( ! systemd-analyze verify --man=no default.target 2>&1 | grep -i 'ordering cycle' )
+grep -qx 'After=dms.service' /usr/lib/systemd/user/app-.service.d/50-oni-after-tray.conf   # login apps wait for the tray
 # Password prompts come from DMS itself (its polkit agent, themed like the shell).
 # No second agent: hyprpolkitagent took the session first, so DMS's prompt never
 # showed, and it cost ~40 MB at every login.
@@ -125,26 +129,30 @@ else
   # shortcut: no user namespaces in this builder, so nft can't check; local builds do
   echo "WARN: firewall rules not checked with nft (no network namespace here)" >&2
 fi
-# Firewall app: its own Quickshell window (runs only while open) and launcher entry. It
-# reads `firewall list`, ss and ip as you (no root); every change runs the helper through
-# pkexec, so DMS's password prompt asks, never a field of ours (MAINTAINING → Firewall app)
-test -x /usr/libexec/oni-blue/firewall-app && bash -n /usr/libexec/oni-blue/firewall-app
-test -s /usr/share/oni-blue/firewall-app/shell.qml
+# Security app (password, PIN, fingerprints, auto-login, accounts, firewall): its own
+# Quickshell window (runs only while open) and launcher entry. The firewall page reads
+# `firewall list`, ss and ip as you (no root); its changes run the helper through pkexec,
+# so DMS's password prompt asks (MAINTAINING → Security app)
+test -x /usr/libexec/oni-blue/security-app && bash -n /usr/libexec/oni-blue/security-app
+test -s /usr/share/oni-blue/security-app/shell.qml
+test ! -e /usr/libexec/oni-blue/firewall-app   # merged into Security (2026-12-03)
 command -v ss ip qs >/dev/null
-# Wallpapers and Firewall draw their own maximize and close (shared OniWindowButtons.qml),
+# Wallpapers and Security draw their own maximize and close (shared OniWindowButtons.qml),
 # so our title bar stays off them
-for t in Wallpapers Firewall; do grep -qP "^org\\\\.quickshell\tnobar\t$t\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
-for a in wallpapers-app firewall-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
+for t in Wallpapers Security; do grep -qP "^org\\\\.quickshell\tnobar\t$t\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
+for a in wallpapers-app security-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
 # Both float in the middle, like DMS's settings windows
 grep -q 'name = "oni-wallpapers-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
-grep -q 'name = "oni-firewall-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
-grep -qx 'Exec=/usr/libexec/oni-blue/firewall-app' /usr/share/applications/com.onitsoga.OniBlue.Firewall.desktop
-desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Firewall.desktop
+grep -q 'name = "oni-security-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
+grep -qx 'Exec=/usr/libexec/oni-blue/security-app' /usr/share/applications/com.onitsoga.OniBlue.Security.desktop
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Security.desktop
+test ! -e /usr/share/applications/com.onitsoga.OniBlue.Firewall.desktop
 test -u /usr/bin/pkexec
 grep -q '<annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-blue/firewall</annotate>' \
     /usr/share/polkit-1/actions/com.onitsoga.oniblue.firewall.policy
 python3 -c "import xml.dom.minidom as m; m.parse('/usr/share/polkit-1/actions/com.onitsoga.oniblue.firewall.policy')"
-( ! grep -q 'echoMode' /usr/share/oni-blue/firewall-app/shell.qml )
+# Its firewall changes go through pkexec only, never a password typed into the window
+grep -q '\["pkexec", helper\]' /usr/share/oni-blue/security-app/shell.qml
 mkdir -p /tmp/fwl && echo 'add element inet oni_blue open_tcp { 22 }' > /tmp/fwl/local.nft
 ONI_FW_DIR=/tmp/fwl setpriv --reuid=65534 --regid=65534 --clear-groups /usr/libexec/oni-blue/firewall list \
     | jq -e '.changes == [{"open": true, "spec": "22/tcp"}] and .other == false' >/dev/null
@@ -198,6 +206,7 @@ chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-stat
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
 systemctl --global enable oo7-daemon.service  # the password store; takes the login password from pam_oo7 (its drop-in skips the greeter)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
+systemctl --global enable oni-xembed-tray.service   # old X11 apps' tray icons in DMS's tray
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
 chmod 0755 /usr/bin/oni-launcher
 chmod 0755 /usr/libexec/oni-blue/wallpaper-any
@@ -233,6 +242,7 @@ grep -q -- '-O /home/linuxbrew/.linuxbrew && "$(id -u)" != 0' /etc/profile.d/bre
 [ "$(grep -c -- '-O /home/linuxbrew/.linuxbrew' /etc/profile.d/brew-bash-completion.sh)" = 2 ]
 grep -q 'test -O /home/linuxbrew/.linuxbrew; and test (id -u) -ne 0' /usr/share/fish/vendor_conf.d/ublue-brew.fish
 systemctl --global enable oni-browser-setup.service  # first login: links go through the browser picker, once
+systemctl --global enable oni-web-settings-seed.service   # GNOME Web: suggestions off for accounts older than its Flatpak
 systemctl --global enable oni-welcome-guide.service  # a new account's first login: the welcome guide opens, once
 systemctl --global enable oni-gtk-first-apply.service  # a new account's first login: DMS's GTK colors on, once (GTK 3 follows light/dark)
 systemctl --global enable oni-presets-first-apply.service  # a new account's first login: the installer's Windows/Mac/GNOME pick, once (only with its marker)
@@ -428,6 +438,7 @@ jq -e '.oniPin.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev
 # The greeter's default look: links where DMS looks, to a new account's files and colors
 jq -e '.colors.dark.primary | test("^#[0-9a-f]{6}$")' /usr/share/oni-blue/greeter/colors.json >/dev/null
 for l in $(awk '$1 == "L" {print $7}' /usr/lib/tmpfiles.d/oni-blue-greeter.conf); do test -s "$l"; done
+grep -q "^d /var/cache/dms-greeter/users 2770 greeter greeter" /usr/lib/tmpfiles.d/oni-blue-greeter.conf   # per-account greeter Sync
 grep -q '^d /var/cache/dms-greeter ' /usr/lib/tmpfiles.d/dms-greeter.conf   # dux-greeter still makes the folder
 # Sessions at the login screen: Oni Blue and its safe mode
 grep -q '^NoDisplay=true' /usr/share/wayland-sessions/hyprland.desktop
@@ -508,14 +519,22 @@ test -f /usr/lib/udev/rules.d/90-oni-blue-powercap.rules
 # Brightness: DMS reaches desktop monitors over DDC/CI (/dev/i2c-N, for the active session)
 test -f /usr/lib/modules-load.d/oni-blue-i2c-dev.conf
 udevadm verify --resolve-names=never /usr/lib/udev/rules.d/60-oni-blue-ddc.rules >/dev/null
-# New accounts: the brightness slider right after the volume slider; night light on
-jq -e '[.controlCenterWidgets[].id] | index("brightnessSlider") == index("volumeSlider") + 1' \
+# New accounts: one audio tile (oniAudio, 2 rows) with the brightness slider right after
+# it, in place of DMS's volume slider and output and input tiles; night light on
+jq -e '[.controlCenterWidgets[].id] | index("brightnessSlider") == index("plugin_oniAudio") + 1
+       and (index("volumeSlider") == null) and (index("audioOutput") == null) and (index("audioInput") == null)' \
   /etc/skel/.config/dms/settings.json
+test -f /etc/xdg/quickshell/dms-plugins/oniAudio/AudioWidget.qml
+jq -e '.oniAudio.enabled == true and (.oniAudio | keys == ["enabled"])' /etc/skel/.config/dms/plugin_settings.json >/dev/null
 jq -e '.nightModeEnabled and .nightModeAutoEnabled and (has("nightModeTemperature") | not)' \
   /etc/skel/.local/state/dms/session.json
 # One password prompt: DMS's own (a second agent would take the session first)
 ( ! rpm -q hyprpolkitagent >/dev/null )
 test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
+# Old X11 apps' tray (XEmbed -> DMS's tray): the proxy, its libraries and its service
+test -x /usr/bin/xembedsniproxy && ! ldd /usr/bin/xembedsniproxy | grep -q 'not found'
+test -s /usr/share/licenses/xembedsniproxy/LGPL-2.1-or-later.txt
+test -L /etc/systemd/user/graphical-session.target.wants/oni-xembed-tray.service
 # UPS plugin starts off (no upsc polling without a UPS); its bar entry stays on, so
 # oni-setup-ups only has to enable the plugin through DMS's IPC
 jq -e '.oniUps.enabled == false' /etc/skel/.config/dms/plugin_settings.json
@@ -536,6 +555,9 @@ test -s /usr/share/homebrew.tar.zst
 test -L /etc/systemd/system/multi-user.target.wants/brew-setup.service
 test -L /etc/systemd/system/timers.target.wants/brew-upgrade.timer
 test -L /etc/systemd/user/graphical-session.target.wants/oni-browser-setup.service
+test -L /etc/systemd/user/graphical-session.target.wants/oni-web-settings-seed.service
+# Game controllers for Steam's Flatpak (steam-devices)
+test -f /usr/lib/udev/rules.d/60-steam-input.rules
 # shortcut: kept only for installs made before 2026-12-02, delete when none are left
 test -L /etc/systemd/user/timers.target.wants/oni-thorium-update.timer
 # Retired 2026-12-02 (owner): GNOME Web is the one browser; any other comes from Bazaar.
@@ -641,14 +663,15 @@ test -f /etc/xdg/quickshell/dms-plugins/windowTransparency/plugin.json
 # not set them, or DMS's slider stops working (owner, 2026-11-29). The bar button only
 # sets DMS's own key; docs/MAINTAINING.md → "Frosted glass (handed to DMS)".
 ( ! grep -Eq 'active_opacity|inactive_opacity|blur *= *\{' /usr/share/oni-blue/hypr/general.lua )
-[ -z "$(grep -E 'opacity *=|opaque *=|no_blur|blur *= *true' /usr/share/oni-blue/hypr/rules.lua | grep -v 'namespace = "rofi"' || true)" ]
+[ -z "$(grep -E 'opacity *=|opaque *=|no_blur|blur *= *true' /usr/share/oni-blue/hypr/rules.lua | grep -v 'namespace = "rofi"' | grep -v 'name = "oni-games"' || true)" ]
 ( ! grep -q 'toggle-window-opacity\|hyprctl' /etc/xdg/quickshell/dms-plugins/windowTransparency/WindowTransparencyWidget.qml )
 test ! -e /usr/bin/toggle-window-opacity
-# Light or dark button: in the bar right after weather, before window transparency
+# Light or dark button: last in the bar's middle, after the color picker (away from the
+# weather's sun and moon, owner 2026-12-03)
 test -f /etc/xdg/quickshell/dms-plugins/oniLightDark/plugin.json
 jq -e '.oniLightDark.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
 jq -e '[.barConfigs[0].centerWidgets[] | if type == "object" then .id else . end]
-       | (index("weather") + 1) == index("oniLightDark") and (index("oniLightDark") + 1) == index("windowTransparency")' \
+       | (index("oniColorPicker") + 1) == index("oniLightDark") and .[-1] == "oniLightDark"' \
    /etc/skel/.config/dms/settings.json >/dev/null
 # Resize on any window edge: DMS's own setting (its layout.lua would undo ours)
 jq -e '.hyprlandResizeOnBorder == true' /etc/skel/.config/dms/settings.json >/dev/null
@@ -787,7 +810,7 @@ test -s /usr/share/oni-blue/startup/shell.qml && test -s /usr/share/oni-blue/mar
 chmod 0755 /usr/share/oni-blue/i18n/oni_i18n.py
 test -s /usr/share/oni-blue/i18n/OniI18n.qml
 test -x /usr/share/oni-blue/i18n/oni-tr
-for a in startup wallpapers-app browser-picker firewall-app; do
+for a in startup wallpapers-app browser-picker security-app; do
     test -f "/usr/share/oni-blue/$a/OniI18n.qml"
     test -s "/usr/share/oni-blue/$a/translations/de.json"
 done
@@ -840,7 +863,9 @@ done
 jq -e '.dockConfigs[0].launcherEnabled == false and any(.dockConfigs[0].widgets[]; .widgetId == "oniLauncher" and .enabled == true)' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.oniLauncher.enabled == true and .oniLauncher.webOn == false' /etc/skel/.config/dms/plugin_settings.json >/dev/null
 test -x /usr/bin/oni-launcher && bash -n /usr/bin/oni-launcher
-for k in '"SUPER + Super_L", hl.dsp.exec_cmd("oni-launcher toggle")' '"SUPER + SPACE", hl.dsp.exec_cmd("oni-launcher toggle")' '"SUPER + R", hl.dsp.exec_cmd("oni-launcher run")'; do
+# Super alone opens nothing (owner, 2026-12-03): Super+Space is the launcher
+( ! grep -q 'Super_L' /etc/skel/.config/hypr/dms/binds.lua )
+for k in '"SUPER + SPACE", hl.dsp.exec_cmd("oni-launcher toggle")' '"SUPER + R", hl.dsp.exec_cmd("oni-launcher run")'; do
     grep -qF "$k" /etc/skel/.config/hypr/dms/binds.lua || { echo "FAIL: launcher key not seeded: $k" >&2; exit 1; }
 done
 ( ! grep -q 'spotlight' /etc/skel/.config/hypr/dms/binds.lua )
@@ -878,11 +903,11 @@ for t in $(jq -r '.iconThemeDark, .iconThemeLight' /etc/skel/.config/dms/setting
 test -s /usr/share/licenses/papirus-icon-theme/LICENSE
 [ "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null)" = "'adw-gtk3-dark'" ] \
   || { echo "FAIL: gtk-theme default is not adw-gtk3-dark" >&2; exit 1; }
-# GNOME Web is the image's browser; nothing privacy-related on by default (owner, 2026-12-02)
-rpm -q epiphany >/dev/null
-test -f /usr/share/applications/org.gnome.Epiphany.desktop
-[ "$(gsettings get org.gnome.Epiphany use-search-suggestions 2>/dev/null)" = false ] \
-  || { echo "FAIL: GNOME Web search suggestions are on by default" >&2; exit 1; }
+# GNOME Web is a Flatpak, so it can be uninstalled (owner, 2026-12-03); nothing
+# privacy-related on by default: its own settings file in skel turns suggestions off
+! rpm -q epiphany >/dev/null
+grep -qx org.gnome.Epiphany /usr/share/oni-blue/flatpaks.list
+grep -qx 'use-search-suggestions=false' /etc/skel/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile
 test -d /usr/share/themes/adw-gtk3-dark/gtk-3.0
 test -s /usr/share/oni-blue/ghostty/shaders/cursor_tail.glsl
 test -s /usr/share/oni-blue/starship.toml
@@ -945,10 +970,10 @@ done
 # folder, owned by the package, unchanged (rpm -V above), same version as the program,
 # and nothing else points DMS elsewhere (no other DMS_SHELL_DIR, no ExecStart with -c).
 [ "$(grep -rh DMS_SHELL_DIR /usr/lib/systemd/user/dms.service.d)" = 'Environment=DMS_SHELL_DIR=/usr/share/quickshell/dms' ]
-( ! grep -rq '^ExecStart' /usr/lib/systemd/user/dms.service.d )
+( ! grep -rq '^ExecStart=' /usr/lib/systemd/user/dms.service.d )   # ExecStartPre (waits) is fine
 [ "$(rpm -qf --qf '%{NAME}' /usr/share/quickshell/dms/shell.qml)" = dms ]
 [ "$(sed 's/^v//' /usr/share/quickshell/dms/VERSION)" = "$(rpm -q --qf '%{VERSION}' dms)" ]
-# Title bars: Auto by default; our picks (Ghostty a bar; Wallpapers and Firewall none, they
+# Title bars: Auto by default; our picks (Ghostty a bar; Wallpapers and Security none, they
 # draw their own, checked above) are a system default the user's hyprbars-user.txt overrides (ONI-163)
 grep -qP '^com\\\.mitchellh\\\.ghostty\tbar$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt
 grep -q 'hyprbars-defaults.txt' /usr/share/oni-blue/hypr/general.lua

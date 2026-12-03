@@ -10,6 +10,8 @@ case "$ARCH" in
 esac
 # image-builder uses this image as its toolbox while it writes the ISO
 dnf5 -y install squashfs-tools xorriso isomd5sum dosfstools mtools erofs-utils
+# The Internet screen's Wi-Fi QR scan: zbar's GStreamer element (oni-qr-scan)
+dnf5 -y install gstreamer1-plugins-bad-free-zbar
 # GRUB reads this whole file from the stick before anything else shows (a minute at
 # 5 MB/s when it was 264 MB). Graphics drivers and their firmware (NVIDIA's alone was
 # 107 MB) load from the live system right after; until then the splash uses the
@@ -213,10 +215,6 @@ for t in $(jq -r '.[].thumb' /usr/share/oni-blue/wallpapers/index.json); do test
 # with no internet. They stay linked to Flathub, so they update as usual; the OS image
 # never carries them.
 BUNDLE=/usr/share/oni-blue/flatpak
-# Built into the OS image (packages.txt, ours), shown on the Apps screen with the others
-BUILTIN_APPS="dev.duxlabs.files.desktop com.onitsoga.OniBlue.PdfViewer.desktop qdirstat.desktop
-  org.gnome.DiskUtility.desktop com.mitchellh.ghostty.desktop"
-for d in $BUILTIN_APPS; do test -s "/usr/share/applications/$d"; done
 mapfile -t APPS < <(sed 's/#.*//; s/[[:space:]]//g; /^$/d' /usr/share/oni-blue/flatpaks.list)
 (
   export FLATPAK_SYSTEM_DIR="$BUNDLE"
@@ -225,13 +223,7 @@ mapfile -t APPS < <(sed 's/#.*//; s/[[:space:]]//g; /^$/d' /usr/share/oni-blue/f
   for a in "${APPS[@]}"; do
     flatpak info --system "$a" >/dev/null || { echo "$a is missing from the stick's apps"; exit 1; }
   done
-  # The Apps screen lists them by name, with the desktop apps built into the OS image
-  # (their menu names, so the list says what the launcher will)
-  { flatpak list --system --app --columns=name
-    for d in $BUILTIN_APPS; do grep -m1 '^Name=' "/usr/share/applications/$d" | cut -d= -f2-; done
-  } | sort -fu | jq -R . | jq -s . > /usr/share/oni-blue/installer/apps.json
 )
-jq -e --argjson n "$(( ${#APPS[@]} + $(wc -w <<<"$BUILTIN_APPS") ))" 'length == $n' /usr/share/oni-blue/installer/apps.json >/dev/null
 rm -rf "$BUNDLE/repo/tmp/"* "$BUNDLE/.changed" 2>/dev/null || true
 echo "apps on the stick: ${#APPS[@]}, $(du -sh "$BUNDLE" | cut -f1)"
 
@@ -240,6 +232,8 @@ echo "ghcr.io/onitsoga-labs/oni-blue-dx:stable" > /usr/share/oni-blue/installer/
 
 # Checks
 test -x /usr/libexec/oni-blue/oni-install
+/usr/libexec/oni-blue/oni-qr-scan selftest
+gst-inspect-1.0 zbar >/dev/null && gst-inspect-1.0 pipewiresrc >/dev/null
 if systemctl -q is-enabled greetd.service; then echo 'greetd is still on'; exit 1; fi   # tty1 logs in, not greetd
 test ! -e /etc/systemd/system/display-manager.service
 systemctl -q is-enabled getty@tty1.service

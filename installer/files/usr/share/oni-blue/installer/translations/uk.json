@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "Інтернет"
   },
-  "Apps": {
-    "Apps": "Програми"
-  },
   "Privacy": {
     "Privacy": "Приватність"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "Часовий пояс"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "Виберіть той, де час збігається з вашим."
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "Інші пристрої у вашій мережі (Wi-Fi вдома, на роботі чи в кав'ярні) бачать ім'я вашого комп'ютера. Oni Blue вибирає випадкове ім'я, тож ваше ім'я потрапить у нього, лише якщо ви самі його введете."
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "Екран входу"
   },
-  "Text console": {
-    "Text console": "Текстова консоль"
-  },
   "you": {
     "you": "you"
-  },
-  "Your files": {
-    "Your files": "Ваші файли"
-  },
-  "Clock": {
-    "Clock": "Годинник"
   },
   "Your style": {
     "Your style": "Ваш стиль"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "Під'єднатися"
-  },
-  "Your apps": {
-    "Your apps": "Ваші програми"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "Вони йдуть з Oni Blue просто в інсталяторі, тож готові з першого запуску. Інтернет не потрібен. Коли ви в мережі, вони оновлюються самі, а в Bazaar, магазині програм, є ще тисячі."
   },
   "All set, %1.": {
     "All set, %1.": "Усе готово, %1."
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Яскравий піксель"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "Кнопки ліворуч"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "Кнопки закриття й розгортання ліворуч у кожному рядку заголовка, як на Mac. Вимкнено: праворуч, як у Windows."
-  },
   "My screen has a notch": {
     "My screen has a notch": "На моєму екрані є виріз"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "Залишає середину верхньої панелі вільною для вирізу камери, як на новіших MacBook. Годинник і решта переходять по боках."
-  },
-  "Password:": {
-    "Password:": "Пароль:"
   },
   "RAM saver": {
     "RAM saver": "Економія ОЗП"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "Додати шпалери можна будь-коли в програмі «Шпалери»."
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "Додавати й вилучати програми можна пізніше в Bazaar, магазині програм."
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Усе це можна змінити пізніше: Налаштування → Погода або команда ujust privacy у терміналі."
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "Коли ви його вмикаєте"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "Мову й клавіатуру можна змінити пізніше в Налаштуваннях."
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN-код і чип безпеки комп'ютера розблоковують диск. Найперший запуск один раз попросить пароль."
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "Ваш вибір"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "До копіювання: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Поки Oni Blue копіював: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "Ваш вибір додав %1: після копіювання Oni Blue чекав на вас."
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "Від початку до кінця: %1."
+  "Start to finish": {
+    "Start to finish": "Від початку до кінця"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "Необов'язково. Тут немає інтернету? Пропустіть цей крок: ваші застосунки вже є в інсталяторі."
+  },
+  "Language": {
+    "Language": "Мова"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "Для цього інсталятора і для Oni Blue після встановлення."
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "Як друкують ваші клавіші, тут і в Oni Blue. Спробуйте в полі."
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "Налаштовує годинник. Виберіть той, де час збігається з вашим."
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "Мову, клавіатуру й часовий пояс можна змінити пізніше в Налаштуваннях."
+  },
+  "Camera": {
+    "Camera": "Камера"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Використано, щоб прочитати QR-код Wi-Fi"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "Камера була увімкнена лише поки було відкрите сканування. Зображення залишилося на цьому комп'ютері й не зберігалося."
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Сканувати QR-код Wi-Fi"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "Сканувати QR-код"
+  },
+  "Back to the list": {
+    "Back to the list": "Назад до списку"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Піднесіть QR-код Wi-Fi до камери: код з роутера або код, який показує телефон, коли ділиться своїм Wi-Fi."
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "Це не код Wi-Fi. Спробуйте інший."
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "Камера увімкнена, лише поки це відкрито. Зображення залишається на цьому комп'ютері й не зберігається."
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "Не вдалося використати камеру. Виберіть мережу зі списку."
   }
 }

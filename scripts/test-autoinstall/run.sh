@@ -214,17 +214,8 @@ check "a locale the image lacks: English" test "$(langblock ko)" = "LANG=en_US.U
 check "a language the wizard doesn't have: English" test "$(langblock 'x"; rm -rf /')" = "LANG=en_US.UTF-8"
 check "DMS's own Language is left alone (DMS follows the system)" bash -c "! grep -q '\.locale = ' '$BACKEND'"
 
-echo "== backend: finish seeds the window buttons' side once, only for left"
-tbblock() { # tbblock SIDE: finish's lines on a fake home; prints Title bars' style file
-    local h="$tmp/tb-$1" LOG="$tmp/tb.log" json
-    json="$(jq -n --arg s "$1" '{tbside: $s}')"
-    mkdir -p "$h/.config/hypr"
-    get() { jq -r --arg k "$1" '.[$k] // ""' <<<"$json"; }
-    eval "$(sed -n '/^    local tbside=right$/,/^    fi$/p' "$BACKEND")"
-    cat "$h/.config/hypr/hyprbars-style.txt" 2>/dev/null || echo none
-}
-check "tbside left: Title bars' file says side=left" test "$(tbblock left)" = side=left
-check "tbside right or none: no file (right is Title bars' default)" test "$(tbblock right)" = none -a "$(tbblock '')" = none
+echo "== backend: no window-button side is seeded (always right, owner 2026-12-03)"
+check "finish writes no hyprbars-style.txt" bash -c "! grep -q 'hyprbars-style' '$BACKEND'"
 
 echo "== backend: finish gives the account its picture, where AccountsService reads it"
 avblock() { # avblock ID [USERFILE]: avatar_for on a fake root; prints the icon's size and the user file
@@ -374,8 +365,7 @@ EOF
     check "account.json: time zone and keyboard" j '.timezone == "UTC" and .keymap == "us"' "$acc"
     check "account.json: privacy choices off" j '.weather == "off" and .countme == "" and .brewanalytics == "" and .netcheck == ""' "$acc"
     check "account.json: every wallpaper kept, as the screen starts" j '(.walls | split(" ") | length) >= 14' "$acc"
-    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","light","from","scroll","mousenatural","cmdcopy","tbside","notch","ramsaver","fastfetch","unlock","pin","lang","avatar"] | sort)' "$acc"
-    check "account.json: window buttons on the right (not coming from a Mac)" j '.tbside == "right"' "$acc"
+    check "account.json: the same keys the wizard always sends" j 'keys == (["username","fullname","password","hostname","timezone","keymap","weather","weathercity","weatherplace","walls","countme","brewanalytics","netcheck","light","from","scroll","mousenatural","cmdcopy","notch","ramsaver","fastfetch","unlock","pin","lang","avatar"] | sort)' "$acc"
     check "account.json: no notch, as the screen starts" j '.notch == ""' "$acc"
     check "account.json: from default, so no natural scrolling on touchpad or mouse" j '.scroll == "default" and .mousenatural == ""' "$acc"
     check "account.json: the avatar from the answers (no random pick)" j '.avatar == "oni-grin"' "$acc"

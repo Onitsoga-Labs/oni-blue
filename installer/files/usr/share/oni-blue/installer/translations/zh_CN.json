@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "互联网"
   },
-  "Apps": {
-    "Apps": "应用"
-  },
   "Privacy": {
     "Privacy": "隐私"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "时区"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "选择与你的时间一致的时区。"
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "你网络中的其他设备（家里、公司或咖啡馆的 Wi-Fi）能看到你的电脑名称。Oni Blue 会随机选一个，所以除非你自己输入，否则不会包含你的名字。"
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "登录界面"
   },
-  "Text console": {
-    "Text console": "文本控制台"
-  },
   "you": {
     "you": "you"
-  },
-  "Your files": {
-    "Your files": "你的文件"
-  },
-  "Clock": {
-    "Clock": "时钟"
   },
   "Your style": {
     "Your style": "你的风格"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "加入"
-  },
-  "Your apps": {
-    "Your apps": "你的应用"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "这些应用随 Oni Blue 一起，直接包含在安装程序中，第一次启动就能用。无需联网。联网后它们会自动保持更新，应用商店 Bazaar 中还有数千款应用。"
   },
   "All set, %1.": {
     "All set, %1.": "一切就绪，%1。"
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "像素缤纷"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "按钮在左侧"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "关闭和最大化按钮位于每个标题栏的左端，与 Mac 相同。关闭时：位于右端，与 Windows 相同。"
-  },
   "My screen has a notch": {
     "My screen has a notch": "我的屏幕有刘海"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "像较新的 MacBook 一样，把顶栏中间留给摄像头刘海。时钟等内容移到两侧。"
-  },
-  "Password:": {
-    "Password:": "密码："
   },
   "RAM saver": {
     "RAM saver": "RAM 节省"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "随时可以在“壁纸”应用中添加更多壁纸。"
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "之后可在应用商店 Bazaar 中添加或移除应用。"
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "之后可以更改：设置 → 天气，或在终端中输入 ujust privacy。"
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "开机时"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "之后可在设置中更改语言和键盘。"
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN 码和这台电脑的安全芯片会解锁磁盘。第一次启动时会要求输入一次密码。"
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "你的选择"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "复制前：%1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Oni Blue 复制期间：%1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "你的选择增加了 %1：复制完成后 Oni Blue 在等你。"
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "从头到尾：%1。"
+  "Start to finish": {
+    "Start to finish": "从头到尾"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "可选。这里没有网络？跳过这一步：你的应用随安装程序一起提供。"
+  },
+  "Language": {
+    "Language": "语言"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "用于本安装程序，以及安装后的 Oni Blue。"
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "按键输入的方式，在这里和 Oni Blue 中都一样。在框里试试。"
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "设置时钟。选择与你的时间一致的时区。"
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "之后可在设置中更改语言、键盘和时区。"
+  },
+  "Camera": {
+    "Camera": "摄像头"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "用于读取 Wi-Fi 二维码"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "摄像头只在扫描打开时开启。画面留在这台电脑上，没有保存。"
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "扫描 Wi-Fi 二维码"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "扫描二维码"
+  },
+  "Back to the list": {
+    "Back to the list": "返回列表"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "把 Wi-Fi 二维码对准摄像头：路由器上的二维码，或手机分享 Wi-Fi 时显示的二维码。"
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "这不是 Wi-Fi 二维码。请换一个试试。"
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "摄像头只在此界面打开时开启。画面留在这台电脑上，不会保存。"
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "无法使用摄像头。请改为从列表中选择你的网络。"
   }
 }

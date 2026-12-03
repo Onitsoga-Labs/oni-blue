@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stand-in for DMS's IPC: greeterAutoLogin is on, waiting for Apply changes
+case "$*" in *" get "*) echo true ;; *) echo SETTINGS_SET_SUCCESS ;; esac

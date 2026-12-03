@@ -30,8 +30,3 @@ gtk-theme='adw-gtk3-dark'
 [org.gnome.desktop.wm.preferences]
 button-layout='appmenu:maximize,close'
 
-# GNOME Web (Epiphany). Privacy rule: nothing is sent to a service unless you turn it on.
-# Search suggestions send each letter typed in the address bar to the search engine;
-# your own choice in Web's settings wins. (Web 51 has no Safe Browsing to turn off.)
-[org.gnome.Epiphany]
-use-search-suggestions=false

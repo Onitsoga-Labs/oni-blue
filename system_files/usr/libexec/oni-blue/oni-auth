@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Fingerprints and security keys for your own account, for the Password and PIN page
-# (oniPin). Runs as you; never as root.
+# Fingerprints and security keys for your own account, for the Security app
+# (Fingerprint and keys). Runs as you; never as root.
 #   oni-auth status             {"finger":"ready|none|noreader|nosupport","fingers":N,"key":"ready|none|nosupport","keys":N}
 #   oni-auth finger-add         enrol the next free finger: progress lines, then a JSON line
 #   oni-auth finger-remove      forget every enrolled finger

@@ -1,4 +1,4 @@
-// Maximize and close for our own Quickshell windows (Wallpapers, Firewall), at the top
+// Maximize and close for our own Quickshell windows (Wallpapers, Security), at the top
 // right like DMS's own windows (DCommon/Widgets/DWindowHeader.qml: no left side for Mac
 // mode there either). Right-to-left languages mirror it through the parent's
 // LayoutMirroring. Each app links this file into its folder, like OniI18n.qml. The drag

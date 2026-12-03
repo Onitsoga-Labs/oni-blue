@@ -72,6 +72,7 @@ Comment[zh_TW]=在瀏覽器中用 Outlook 寫信和讀信
 Exec=/usr/libexec/oni-blue/web-handler outlook %u
 Icon=mail-message-new
 Terminal=false
+NoDisplay=true
 Categories=Network;Email;
 MimeType=x-scheme-handler/mailto;
 StartupNotify=false

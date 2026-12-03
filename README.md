@@ -90,8 +90,9 @@ Two editions, built from this one repo. Same desktop, same safety, same updates.
 
 **Both editions** include the everyday essentials: archive tools (zip, 7z, rar), USB
 writer, image viewer, video player, text editor, calculator, disk tools, task manager,
-a PDF reader (our own), the app stores and a **Firewall** app (on like Fedora's; open a port
-for SSH, LocalSend or a game with one switch). Pick your own password manager in Bazaar. The Flathub ones come
+a PDF reader (our own), the app stores and a **Security** app: your password, PIN,
+fingerprints and security keys, auto-login, the accounts on this computer, and the
+firewall (on like Fedora's; open a port for SSH, LocalSend or a game with one switch). Pick your own password manager in Bazaar. The Flathub ones come
 with the installer, so they're there at first start, even offline, and update by
 themselves. ArtCraft's office, media and design apps are in Bazaar from their makers' own source. Steam and the rest are one click away in Bazaar. Tailscale isn't
 in the image; `ujust install-tailscale` adds it from Tailscale's own repository.
@@ -132,8 +133,9 @@ clean desktop if your settings ever get in the way.
 ### 🪟 Easy to switch to
 Works with just a mouse or touchpad; shortcuts are there when you want them, familiar
 from Windows and macOS, and **Your Style** makes keys, gestures and scrolling work like Windows,
-a Mac or GNOME with one Save. Tap `Super` for our own launcher: apps, files, settings
-and a calculator in one search. A task manager on `Ctrl+Shift+Esc`, an emoji panel on `Super+.`,
+a Mac or GNOME with one Save. Press `Super+Space` for our own launcher: apps, files, settings
+and a calculator in one search. Quick settings (`Super+A`) has one sound tile: volume, mute, and
+every speaker and microphone a click away. A task manager on `Ctrl+Shift+Esc`, an emoji panel on `Super+.`,
 and an interactive welcome guide written for people who've never used Linux.
 
 </td>
@@ -336,14 +338,13 @@ Updates come in two kinds:
 | Kind | What's in it | How it updates |
 |---|---|---|
 | **The OS** (image) | Kernel, drivers, Hyprland, DMS, Ghostty, system services | Downloaded in the background, applied on your next restart. Safe to roll back |
-| **Your apps** | GNOME Web, every Flatpak app (Bazaar, Celluloid...), Homebrew tools, Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
+| **Your apps** | Every Flatpak app (GNOME Web, Bazaar, Celluloid...), Homebrew tools, Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
 
 **Where each app comes from:**
 
 | App | Source | Updater |
 |---|---|---|
-| GNOME Web | Fedora's package, part of the OS image | Updates with the OS |
-| Firefox, Brave and any other browser you add in Bazaar | Flathub | Our daily Flatpak update, automatically |
+| GNOME Web, Firefox, Brave and any other browser you add in Bazaar | Flathub | Our daily Flatpak update, automatically |
 | Command-line tools you add (Claude Code, Codex, Aider...) | Homebrew | Homebrew's daily upgrade, automatically |
 | Bazaar, Celluloid, File Roller and every app you get in Bazaar (Steam, Zed...) | Flathub | Our daily Flatpak update, automatically |
 | Claude Desktop | Anthropic's signed package | Our daily updater, automatically |
@@ -642,6 +643,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Dux Files](https://github.com/duxlabs-dev/dux-files) | The file manager, and every app's open and save dialog, from the same COPRs |
 | [DMS Greeter](https://github.com/duxlabs-dev/dux-greeter) and [greetd](https://sr.ht/~kennylevinsen/greetd/) | The login screen: DMS's greeter (from the Dux COPR) on greetd, the login manager by Kenny Levinsen (Fedora) |
 | [pam-u2f](https://github.com/Yubico/pam-u2f) by Yubico and [fprintd](https://fprint.freedesktop.org/) | Security keys and fingerprints for the lock and login screens (Fedora) |
+| [xembedsniproxy](https://invent.kde.org/plasma/plasma-workspace/-/tree/master/xembed-sni-proxy) from KDE Plasma | Shows old X11 apps' tray icons (Wine, Java) in the DMS tray; we build just this part of plasma-workspace (GPL-2.0-or-later and LGPL-2.1-or-later) |
 | [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) | The GTK 3 theme that makes older apps (virt-manager and others) follow dark and light mode and the DMS colors |
 | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |
 | [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What DMS and our browser picker are built with, and wallpaper colors |
@@ -656,13 +658,15 @@ Hyprland desktop on an image-based system that's much harder to break.
 #### 🧰 Apps and terminal
 | | |
 |---|---|
-| [GNOME Web (Epiphany)](https://apps.gnome.org/Epiphany/) | The one browser that comes with Oni Blue; any other browser you add yourself from Bazaar |
+| [GNOME Web (Epiphany)](https://apps.gnome.org/Epiphany/) | The one browser that comes with Oni Blue (from Flathub, so you can uninstall it); any other browser you add yourself from Bazaar |
 | [Chromium](https://www.chromium.org/) | The open-source base of Chrome, Edge, Brave and other browsers you may add; the browser picker knows them |
 | [Ghostty](https://ghostty.org/) | The terminal. Cursor trail from [ghostty-cursor-shaders](https://github.com/sahaj-b/ghostty-cursor-shaders) by Sahaj Bhatt |
 | [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec) | Opens your default terminal for apps that need one, by Vladimir Kudrya (Fedora package) |
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [chafa](https://hpjansson.org/chafa/) (draws the text logo at build time) | The shell and its tools, and the terminal logo |
 | [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
-| [nftables](https://netfilter.org/projects/nftables/) and [polkit](https://github.com/polkit-org/polkit) | The firewall's rules, and the password prompt the Firewall app changes them through (Fedora packages) |
+| [steam-devices](https://github.com/ValveSoftware/steam-devices) by Valve | The rules that let Steam (from Bazaar) use game controllers and VR headsets (Fedora package, MIT) |
+| [nftables](https://netfilter.org/projects/nftables/) and [polkit](https://github.com/polkit-org/polkit) | The firewall's rules, and the password prompt the Security app's Firewall page changes them through (Fedora packages) |
+| [ZBar](https://github.com/mchehab/zbar), [GStreamer](https://gstreamer.freedesktop.org/) and [PipeWire](https://pipewire.org/) | The installer's Wi-Fi QR scan: PipeWire and GStreamer bring the camera's picture, and ZBar reads the code (Fedora packages, LGPL) |
 | [tpm2-tools](https://github.com/tpm2-software/tpm2-tools) | Sets and uses the TPM chip's lockout password, so nobody resets its count of wrong passwords |
 | [QEMU](https://www.qemu.org/), [libvirt](https://libvirt.org/), [virt-manager and virt-viewer](https://virt-manager.org/), [SPICE](https://www.spice-space.org/) and [swtpm](https://github.com/stefanberger/swtpm) | Virtual machines in DX, and the window our VM tests open in |
 | [Celluloid](https://celluloid-player.github.io/), GNOME's [Image Viewer](https://apps.gnome.org/Loupe/), [Text Editor](https://apps.gnome.org/TextEditor/), [Calculator](https://apps.gnome.org/Calculator/), [Camera](https://apps.gnome.org/Snapshot/), [File Roller](https://gitlab.gnome.org/GNOME/file-roller) and [Disk Usage Analyzer](https://apps.gnome.org/Baobab/), [Akizip](https://github.com/AkiZip/AkiZip), [Impression](https://gitlab.com/adhami3310/Impression), [Flatseal](https://github.com/tchx84/Flatseal), [Warehouse](https://github.com/flattool/warehouse), all from [Flathub](https://flathub.org/) | Everyday apps. The installer stick carries them, with their GNOME and Freedesktop runtimes |

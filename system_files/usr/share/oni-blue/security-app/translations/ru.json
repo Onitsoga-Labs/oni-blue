@@ -1,0 +1,551 @@
+{
+  "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": {
+    "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": "У %1 будет новый пароль. Файлы останутся. PIN отключится, а сохранённые пароли (связка ключей) станут пустыми: старые сохранятся, но открыть их будет нельзя. Сообщите новый пароль: человек сможет сменить его здесь."
+  },
+  "%1 hours": {
+    "%1 hours": "%1 ч"
+  },
+  "%1 is back to the default.": {
+    "%1 is back to the default.": "%1: снова по умолчанию."
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1: закрыто."
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1: открыто для вашей сети."
+  },
+  "1 week": {
+    "1 week": "1 неделя"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "Для PIN-кода нужен зашифрованный диск, а этот диск не зашифрован."
+  },
+  "Accounts": {
+    "Accounts": "Учётные записи"
+  },
+  "Accounts on this computer": {
+    "Accounts on this computer": "Учётные записи на этом компьютере"
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Добавить отпечаток пальца"
+  },
+  "Add a security key": {
+    "Add a security key": "Добавить ключ безопасности"
+  },
+  "Add another finger": {
+    "Add another finger": "Добавить ещё один палец"
+  },
+  "Add another key": {
+    "Add another key": "Добавить ещё один ключ"
+  },
+  "Add or remove accounts": {
+    "Add or remove accounts": "Добавить или удалить учётные записи"
+  },
+  "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": {
+    "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": "Добавление и удаление учётных записей и выбор администраторов находятся в Настройки DMS → Пользователи. Новые учётные записи не открывают диск."
+  },
+  "Administrator": {
+    "Administrator": "Администратор"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "Все десять пальцев добавлены."
+  },
+  "Apps": {
+    "Apps": "Приложения"
+  },
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "При запуске вы вводите пароль диска и сразу попадаете на рабочий стол, как в телефоне после PIN. Экран блокировки по-прежнему спрашивает пароль или PIN. Сохранённые пароли (связка ключей) остаются закрытыми, пока они не понадобятся приложению: тогда один раз введите свой пароль."
+  },
+  "Auto-login": {
+    "Auto-login": "Автовход"
+  },
+  "Blocked by the firewall.": {
+    "Blocked by the firewall.": "Заблокировано брандмауэром."
+  },
+  "Both": {
+    "Both": "Вместе"
+  },
+  "Cancel": {
+    "Cancel": "Отмена"
+  },
+  "Change password": {
+    "Change password": "Сменить пароль"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "Изменения запрашивают ваш пароль и сохраняются после перезагрузок и обновлений. В терминале: ujust firewall."
+  },
+  "Close": {
+    "Close": "Закрыть"
+  },
+  "Closed": {
+    "Closed": "Закрыт"
+  },
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "Не удалось сменить пароль. Ничего не изменилось."
+  },
+  "DMS didn't take the change. Try it in DMS Settings.": {
+    "DMS didn't take the change. Try it in DMS Settings.": "DMS не принял изменение. Попробуйте в Настройках DMS."
+  },
+  "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": {
+    "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": "DMS завершит это: нажмите «Применить изменения» в Настройки → Экран входа. Он один раз спросит пароль."
+  },
+  "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
+    "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS не отвечает. Автовход находится в Настройки DMS → Экран входа."
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Не считался. Приложите снова всей подушечкой пальца."
+  },
+  "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
+    "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Готово: пароль пользователя %1 изменён. PIN отключён, сохранённые пароли пусты."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Готово: чип забыл неверные попытки."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Готово: пароль вашей учётной записи изменён. У диска остался свой пароль, он был другим."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Готово: ваш пароль изменён, в том числе для диска."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Готово: ваш пароль изменён."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Готово: со следующего запуска ваш пароль проходит через чип."
+  },
+  "Each person sets their own PIN here. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. In a terminal: ujust pin.": "Каждый задаёт свой PIN здесь. В терминале: ujust pin."
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "Все порты открыты для всех в вашей сети. Брандмауэр остаётся выключенным, пока вы его не включите."
+  },
+  "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": {
+    "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": "У каждого свои пароль, PIN и файлы. Диск открывает только пароль основной учётной записи."
+  },
+  "Fingerprint": {
+    "Fingerprint": "Отпечаток пальца"
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Отпечаток добавлен. Теперь он разблокирует экран."
+  },
+  "Fingerprint and keys": {
+    "Fingerprint and keys": "Отпечатки и ключи"
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Отпечаток пальца и ключ безопасности"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Отпечаток пальца: добавлено %1. Они разблокируют экран."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Отпечаток пальца: пока ничего не добавлено."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Отпечатки удалены."
+  },
+  "Firewall": {
+    "Firewall": "Брандмауэр"
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Забыть неверные попытки"
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Принято. Уберите палец и приложите снова."
+  },
+  "Host a Minecraft world (Java Edition)": {
+    "Host a Minecraft world (Java Edition)": "Запустить сервер с миром Minecraft (Java Edition)"
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "Как долго PIN-код работает после ввода пароля"
+  },
+  "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": {
+    "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": "Если вы потеряете пароль, диск при запуске откроет ключ восстановления. Новый ключ заменяет старый."
+  },
+  "In a terminal: ujust password.": {
+    "In a terminal: ujust password.": "В терминале: ujust password."
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "Одинаковые папки на ваших устройствах"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Как на телефоне: после ввода пароля короткий PIN-код выполняет вход и разблокирует экран. Пароль всё равно нужен после перезагрузки и каждые 72 часа, или через время, которое вы выберете ниже. После 5 неверных PIN-кодов снова нужен пароль. Ваш пароль работает всегда."
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "Связать телефон с этим компьютером"
+  },
+  "Listening now": {
+    "Listening now": "Слушают сейчас"
+  },
+  "Log in automatically": {
+    "Log in automatically": "Входить автоматически"
+  },
+  "Log in from another computer. The SSH server must be on too.": {
+    "Log in from another computer. The SSH server must be on too.": "Входить с другого компьютера. SSH-сервер тоже должен быть включён."
+  },
+  "Main account: opens the disk": {
+    "Main account: opens the disk": "Основная учётная запись: открывает диск"
+  },
+  "Main account: your password opens the disk": {
+    "Main account: your password opens the disk": "Основная учётная запись: ваш пароль открывает диск"
+  },
+  "Maximize": {
+    "Maximize": "Развернуть"
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "Новый PIN-код, от 4 до 12 цифр (пусто: оставить)"
+  },
+  "New password": {
+    "New password": "Новый пароль"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Новый пароль, не короче %1 символов"
+  },
+  "New recovery key": {
+    "New recovery key": "Новый ключ восстановления"
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "Считыватель отпечатков не найден. Некоторым считывателям нужен драйвер, которого в Oni Blue пока нет."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Ни один ключ не ответил. Вставьте его, нажмите «Добавить ключ безопасности», затем коснитесь его, когда он мигает."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Ничего не изменилось."
+  },
+  "Nothing is listening right now.": {
+    "Nothing is listening right now.": "Сейчас ничто не слушает."
+  },
+  "Off: the login screen asks for your password or PIN.": {
+    "Off: the login screen asks for your password or PIN.": "Выкл.: экран входа спрашивает пароль или PIN."
+  },
+  "On: from the next start, you go straight to your desktop.": {
+    "On: from the next start, you go straight to your desktop.": "Вкл.: со следующего запуска вы сразу попадаете на рабочий стол."
+  },
+  "On: other computers on your network can reach the app here.": {
+    "On: other computers on your network can reach the app here.": "Вкл: другие компьютеры в вашей сети могут подключаться к приложению здесь."
+  },
+  "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
+    "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Остался один шаг: его применяет DMS. В Настройки DMS → Экран входа нажмите «Применить изменения». Он один раз спросит пароль."
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Один пароль входит в систему и разблокирует диск при запуске через чип безопасности этого компьютера, который не даёт подбирать пароль."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Один пароль входит в систему и разблокирует диск при запуске."
+  },
+  "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": {
+    "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": "Автоматически входить может только основная учётная запись (%1): её пароль открывает диск при запуске, поэтому ничего не пропускается."
+  },
+  "Only the main account, whose password opens the disk, can do that.": {
+    "Only the main account, whose password opens the disk, can do that.": "Это может только основная учётная запись, пароль которой открывает диск."
+  },
+  "Only this computer can reach (%1)": {
+    "Only this computer can reach (%1)": "Только этот компьютер имеет доступ (%1)"
+  },
+  "Open": {
+    "Open": "Открыть"
+  },
+  "Open DMS Settings → Greeter": {
+    "Open DMS Settings → Greeter": "Открыть Настройки DMS → Экран входа"
+  },
+  "Open DMS Settings → Users": {
+    "Open DMS Settings → Users": "Открыть Настройки DMS → Пользователи"
+  },
+  "Open to your network": {
+    "Open to your network": "Открыт для вашей сети"
+  },
+  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
+    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Другие компьютеры в вашей сети могут обращаться к портам с 1025 по 65535, для игр, обмена файлами и запускаемых вами приложений, как в Fedora Workstation. Порты с 1 по 1024 закрыты, включая SSH (22). Ваши собственные исходящие соединения никогда не блокируются."
+  },
+  "Other devices on your network can reach it.": {
+    "Other devices on your network can reach it.": "Другие устройства в вашей сети имеют к нему доступ."
+  },
+  "PIN": {
+    "PIN": "PIN-код"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PIN-код изменён. Он уже работает."
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "PIN-код выключен. Вы входите и разблокируете экран паролем."
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "PIN-код включён. Он уже работает."
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN-код, от 4 до 12 цифр"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN-код: выключен. Вы входите и разблокируете экран паролем."
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN-код: включён. Он работает до %1."
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN-код: включён. Слишком много неверных PIN-кодов: введите пароль один раз, и PIN-код снова заработает."
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN-код: включён. Введите пароль один раз (при входе или разблокировке), и PIN-код заработает."
+  },
+  "Password": {
+    "Password": "Пароль"
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "Выберите, как долго работает PIN-код."
+  },
+  "Port, like 8080 or 6000-6010": {
+    "Port, like 8080 or 6000-6010": "Порт, например 8080 или 6000-6010"
+  },
+  "Ports": {
+    "Ports": "Порты"
+  },
+  "Programs on this computer waiting for connections. Start a server and it shows up here.": {
+    "Programs on this computer waiting for connections. Start a server and it shows up here.": "Программы на этом компьютере, ожидающие подключений. Запустите сервер, и он появится здесь."
+  },
+  "Recovery key": {
+    "Recovery key": "Ключ восстановления"
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Ключ восстановления, только если пароль не открывает диск"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play и передача игр между вашими компьютерами"
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Удалить отпечатки"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Удалить ключи безопасности"
+  },
+  "Reset": {
+    "Reset": "Сбросить"
+  },
+  "Reset password": {
+    "Reset password": "Сбросить пароль"
+  },
+  "Restore": {
+    "Restore": "Восстановить"
+  },
+  "Save": {
+    "Save": "Сохранить"
+  },
+  "Saved.": {
+    "Saved.": "Сохранено."
+  },
+  "Security": {
+    "Security": "Безопасность"
+  },
+  "Security chip": {
+    "Security chip": "Чип безопасности"
+  },
+  "Security key": {
+    "Security key": "Ключ безопасности"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "Ключ безопасности добавлен. Теперь он разблокирует экран."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Ключ безопасности: добавлено %1. Они разблокируют экран."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Ключ безопасности: пока ничего не добавлено."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "Ключи безопасности в этой системе не поддерживаются."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "Ключи безопасности удалены."
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "Отправлять файлы на ближайшие телефоны и компьютеры"
+  },
+  "Set up the chip again": {
+    "Set up the chip again": "Настроить чип заново"
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "Показать сайт с этого компьютера"
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Что-то пошло не так. Ничего не изменилось."
+  },
+  "Standard account": {
+    "Standard account": "Обычная учётная запись"
+  },
+  "System service": {
+    "System service": "Системная служба"
+  },
+  "That account's password can't be reset here.": {
+    "That account's password can't be reset here.": "Пароль этой учётной записи нельзя сбросить здесь."
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "Не получилось. В терминале ujust firewall покажет причину."
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "Для этого нужна учётная запись администратора."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Этот пароль не открывает диск."
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "Этот пароль неверный."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Этот ключ восстановления не открывает диск."
+  },
+  "The PIN again": {
+    "The PIN again": "PIN-код ещё раз"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PIN-код должен состоять из 4–12 цифр."
+  },
+  "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
+    "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "Чип позволяет открыть диск только вашему паролю и не даёт его подбирать. После замены материнской платы или сброса чипа настройте его снова."
+  },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "Пароля блокировки чипа нет на этом компьютере, или чип его отклонил."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "Палец не добавлен. Попробуйте ещё раз и каждый раз, когда считыватель попросит, убирайте палец и прикладывайте снова."
+  },
+  "The firewall is off": {
+    "The firewall is off": "Брандмауэр выключен"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "Брандмауэр выключен."
+  },
+  "The firewall is on": {
+    "The firewall is on": "Брандмауэр включён"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "Брандмауэр включён."
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "Не удалось прочитать состояние брандмауэра."
+  },
+  "The new password again": {
+    "The new password again": "Новый пароль ещё раз"
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Чип безопасности не отвечает: при запуске используйте ключ восстановления, а затем настройте чип заново ниже."
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "Два PIN-кода не совпадают."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "Два пароля не совпадают."
+  },
+  "Their new password": {
+    "Their new password": "Новый пароль"
+  },
+  "Their new password again": {
+    "Their new password again": "Новый пароль ещё раз"
+  },
+  "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
+    "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Они слушают на localhost, поэтому другие устройства к ним не подключатся, с брандмауэром или без. Чтобы проверить один из них с другого устройства, запустите его на 0.0.0.0."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Они хранятся на этом компьютере. Чтобы использовать их и на экране входа, включите их в Настройки → Экран входа. Оставьте «Использовать системную аутентификацию PAM» в Настройки → Экран блокировки выключенным: когда оно включено, DMS не использует отпечатки и ключи."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "В этом компьютере есть чип безопасности, который диск пока не использует. С ним неверные попытки при запуске блокируются, а пароль может быть короче."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "В этом компьютере нет чипа TPM 2.0, или он выключен в настройках прошивки."
+  },
+  "This computer on your network": {
+    "This computer on your network": "Этот компьютер в вашей сети"
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "Диск этого компьютера не зашифрован, поэтому PIN-код выключен. Входите с паролем. (Шифрование выбирают при установке Oni Blue.)"
+  },
+  "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
+    "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Этот диск не зашифрован: любой, кто включит компьютер, увидит ваш рабочий стол."
+  },
+  "To test from another device on the same network, use one of these addresses with the port, like %1.": {
+    "To test from another device on the same network, use one of these addresses with the port, like %1.": "Чтобы проверить с другого устройства в той же сети, используйте один из этих адресов с портом, например %1."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Коснитесь считывателя, уберите палец и коснитесь снова, пока всё не закончится."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Коснитесь ключа безопасности, когда он мигает."
+  },
+  "Turn off": {
+    "Turn off": "Выключить"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "Выключить PIN-код"
+  },
+  "Turn on": {
+    "Turn on": "Включить"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "Включить PIN-код"
+  },
+  "Type a new password.": {
+    "Type a new password.": "Введите новый пароль."
+  },
+  "Type a port from 1 to 65535, or a range like 6000-6010.": {
+    "Type a port from 1 to 65535, or a range like 6000-6010.": "Введите порт от 1 до 65535 или диапазон, например 6000-6010."
+  },
+  "Type your password in the window that opened.": {
+    "Type your password in the window that opened.": "Введите пароль в открывшемся окне."
+  },
+  "Use Oni Blue's firewall": {
+    "Use Oni Blue's firewall": "Использовать брандмауэр Oni Blue"
+  },
+  "Use the security chip": {
+    "Use the security chip": "Использовать чип безопасности"
+  },
+  "Web server": {
+    "Web server": "Веб-сервер"
+  },
+  "Who on your network may connect to this computer.": {
+    "Who on your network may connect to this computer.": "Кто в вашей сети может подключаться к этому компьютеру."
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "С этим диском пароль должен быть не короче %1 символов."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Работаю. Это может занять минуту…"
+  },
+  "You": {
+    "You": "Вы"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "У вас есть и собственные правила в /etc/oni-blue/firewall.d. Эта страница их не трогает."
+  },
+  "You haven't changed any port. The default above is in use.": {
+    "You haven't changed any port. The default above is in use.": "Вы не меняли ни один порт. Используется значение по умолчанию выше."
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": "Вы перешли на firewalld из Fedora. Измените это командой firewall-cmd или вернитесь к брандмауэру Oni Blue."
+  },
+  "Your changes. Reset puts a port back to the default.": {
+    "Your changes. Reset puts a port back to the default.": "Ваши изменения. «Сбросить» возвращает порт к значению по умолчанию."
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Ваш новый ключ восстановления. Старый больше не работает. Запишите его или сфотографируйте и храните вдали от этого компьютера:"
+  },
+  "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
+    "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Пароль нужен для входа. Он не меняет диск: при запуске диск открывается паролем основной учётной записи (%1)."
+  },
+  "Your password logs you in. The disk isn't encrypted.": {
+    "Your password logs you in. The disk isn't encrypted.": "Пароль нужен для входа. Диск не зашифрован."
+  },
+  "Your password now": {
+    "Your password now": "Ваш текущий пароль"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "Ваш пароль, чтобы подтвердить, что это вы"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "Ваш ключ восстановления тоже открывает диск."
+  },
+  "firewalld decides.": {
+    "firewalld decides.": "Решает firewalld."
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "Управляет firewalld"
+  }
+}

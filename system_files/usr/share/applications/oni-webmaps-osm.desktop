@@ -72,6 +72,7 @@ Comment[zh_TW]=在瀏覽器中用 OpenStreetMap 查看地點
 Exec=/usr/libexec/oni-blue/web-handler osm %u
 Icon=mark-location
 Terminal=false
+NoDisplay=true
 Categories=Utility;Maps;
 MimeType=x-scheme-handler/geo;
 StartupNotify=false

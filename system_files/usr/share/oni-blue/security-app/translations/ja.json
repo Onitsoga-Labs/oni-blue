@@ -1,0 +1,551 @@
+{
+  "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": {
+    "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": "%1 に新しいパスワードを設定します。ファイルはそのまま残ります。PIN はオフになり、保存したパスワード(キーリング)は空の状態になります。古いものは別に保管されますが、開くことはできません。新しいパスワードを本人に伝えてください。本人はここで変更できます。"
+  },
+  "%1 hours": {
+    "%1 hours": "%1 時間"
+  },
+  "%1 is back to the default.": {
+    "%1 is back to the default.": "%1 は初期設定に戻りました。"
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1 は閉じています。"
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1 はネットワークに開放されています。"
+  },
+  "1 week": {
+    "1 week": "1 週間"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "PINには暗号化されたディスクが必要ですが、このディスクは暗号化されていません。"
+  },
+  "Accounts": {
+    "Accounts": "アカウント"
+  },
+  "Accounts on this computer": {
+    "Accounts on this computer": "このコンピューターのアカウント"
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "指紋を追加"
+  },
+  "Add a security key": {
+    "Add a security key": "セキュリティキーを追加"
+  },
+  "Add another finger": {
+    "Add another finger": "別の指を追加"
+  },
+  "Add another key": {
+    "Add another key": "別のキーを追加"
+  },
+  "Add or remove accounts": {
+    "Add or remove accounts": "アカウントの追加または削除"
+  },
+  "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": {
+    "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": "アカウントの追加と削除、管理者の選択は DMS 設定 → ユーザー で行います。新しいアカウントがディスクを開くことはありません。"
+  },
+  "Administrator": {
+    "Administrator": "管理者"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "10本の指がすべて追加されました。"
+  },
+  "Apps": {
+    "Apps": "アプリ"
+  },
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "起動時にディスクのパスワードを入力すると、そのままデスクトップに進みます。スマートフォンの PIN の後のようにです。ロック画面ではパスワードまたは PIN を求められます。保存したパスワード(キーリング)は、アプリが必要とするまでロックされたままです。そのときに一度パスワードを入力してください。"
+  },
+  "Auto-login": {
+    "Auto-login": "自動ログイン"
+  },
+  "Blocked by the firewall.": {
+    "Blocked by the firewall.": "ファイアウォールがブロックしています。"
+  },
+  "Both": {
+    "Both": "両方"
+  },
+  "Cancel": {
+    "Cancel": "キャンセル"
+  },
+  "Change password": {
+    "Change password": "パスワードを変更"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "変更にはパスワードが必要で、再起動や更新のあとも残ります。ターミナルでは ujust firewall を使います。"
+  },
+  "Close": {
+    "Close": "閉じる"
+  },
+  "Closed": {
+    "Closed": "閉じています"
+  },
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "パスワードを変更できませんでした。何も変わっていません。"
+  },
+  "DMS didn't take the change. Try it in DMS Settings.": {
+    "DMS didn't take the change. Try it in DMS Settings.": "DMS が変更を受け付けませんでした。DMS 設定で試してください。"
+  },
+  "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": {
+    "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": "残りは DMS が行います。設定 → Greeter で「変更を適用」を押してください。パスワードを一度求められます。"
+  },
+  "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
+    "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS が応答しません。自動ログインは DMS 設定 → Greeter にあります。"
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "読み取れませんでした。指先全体でもう一度触れてください。"
+  },
+  "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
+    "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "完了: %1 のパスワードを変更しました。PIN はオフで、保存したパスワードは空の状態になります。"
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "完了: チップが間違いの記録を消しました。"
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "完了: アカウントのパスワードを変更しました。ディスクは別のパスワードのままです。"
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "完了: パスワードを変更しました。ディスクも同じです。"
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "完了: パスワードを変更しました。"
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "完了: 次回の起動から、パスワードはチップを通ります。"
+  },
+  "Each person sets their own PIN here. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. In a terminal: ujust pin.": "PIN は各自がここで設定します。ターミナルでは ujust pin。"
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "すべてのポートがネットワーク上の全員に開いています。オンにするまで、ファイアウォールはオフのままです。"
+  },
+  "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": {
+    "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": "パスワード、PIN、ファイルは一人ひとり別々です。ディスクを開けるのはメインアカウントのパスワードだけです。"
+  },
+  "Fingerprint": {
+    "Fingerprint": "指紋"
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "指紋を追加しました。これで画面のロックを解除できます。"
+  },
+  "Fingerprint and keys": {
+    "Fingerprint and keys": "指紋とキー"
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "指紋とセキュリティキー"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "指紋: %1 件追加済み。画面のロックを解除できます。"
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "指紋: まだ追加されていません。"
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "指紋を削除しました。"
+  },
+  "Firewall": {
+    "Firewall": "ファイアウォール"
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "間違いの記録を消す"
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "読み取りました。指を離して、もう一度触れてください。"
+  },
+  "Host a Minecraft world (Java Edition)": {
+    "Host a Minecraft world (Java Edition)": "Minecraft のワールドをホストする (Java Edition)"
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "パスワードのあと、PINが使える期間"
+  },
+  "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": {
+    "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": "パスワードを忘れた場合は、回復キーで起動時にディスクを開けます。新しいキーを作ると古いキーは置き換わります。"
+  },
+  "In a terminal: ujust password.": {
+    "In a terminal: ujust password.": "ターミナルでは ujust password。"
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "デバイス間でフォルダーを同じ状態に保つ"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "スマートフォンと同じです。パスワードを入力すると、短いPINでログインと画面のロック解除ができます。再起動後と、72時間ごと(または下で選んだ期間ごと)に、またパスワードが必要です。PINを5回間違えると、またパスワードが必要です。パスワードはいつでも使えます。"
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "スマートフォンをこのコンピューターにリンクする"
+  },
+  "Listening now": {
+    "Listening now": "待ち受け中"
+  },
+  "Log in automatically": {
+    "Log in automatically": "自動的にログイン"
+  },
+  "Log in from another computer. The SSH server must be on too.": {
+    "Log in from another computer. The SSH server must be on too.": "別のコンピューターからログインします。SSH サーバーもオンにしておく必要があります。"
+  },
+  "Main account: opens the disk": {
+    "Main account: opens the disk": "メインアカウント: ディスクを開く"
+  },
+  "Main account: your password opens the disk": {
+    "Main account: your password opens the disk": "メインアカウント: あなたのパスワードでディスクを開く"
+  },
+  "Maximize": {
+    "Maximize": "最大化"
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "新しいPIN、4〜12桁(空欄: そのまま)"
+  },
+  "New password": {
+    "New password": "新しいパスワード"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "新しいパスワード（%1文字以上）"
+  },
+  "New recovery key": {
+    "New recovery key": "新しい回復キー"
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "指紋リーダーが見つかりません。リーダーによっては、Oni Blue にまだないドライバーが必要です。"
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "キーが応答しませんでした。キーを差し込み、「セキュリティキーを追加」を押して、点滅したら触れてください。"
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "変更はありません。"
+  },
+  "Nothing is listening right now.": {
+    "Nothing is listening right now.": "いま待ち受けているものはありません。"
+  },
+  "Off: the login screen asks for your password or PIN.": {
+    "Off: the login screen asks for your password or PIN.": "オフ: ログイン画面でパスワードまたは PIN を求めます。"
+  },
+  "On: from the next start, you go straight to your desktop.": {
+    "On: from the next start, you go straight to your desktop.": "オン: 次回の起動から、そのままデスクトップに進みます。"
+  },
+  "On: other computers on your network can reach the app here.": {
+    "On: other computers on your network can reach the app here.": "オン: ネットワーク上の他のコンピューターから、ここのアプリにアクセスできます。"
+  },
+  "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
+    "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "もう一歩: DMS が適用します。DMS 設定 → Greeter で「変更を適用」を押してください。パスワードを一度求められます。"
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "パスワード1つでログインでき、起動時にこのコンピューターのセキュリティチップを通してディスクも開きます。チップが推測を防ぎます。"
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "パスワード1つでログインでき、起動時にディスクも開きます。"
+  },
+  "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": {
+    "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": "自動ログインできるのはメインアカウント(%1)だけです。起動時にそのパスワードでディスクが開くので、何も省かれません。"
+  },
+  "Only the main account, whose password opens the disk, can do that.": {
+    "Only the main account, whose password opens the disk, can do that.": "これができるのは、パスワードでディスクを開くメインアカウントだけです。"
+  },
+  "Only this computer can reach (%1)": {
+    "Only this computer can reach (%1)": "このコンピューターだけがアクセスできます (%1)"
+  },
+  "Open": {
+    "Open": "開放"
+  },
+  "Open DMS Settings → Greeter": {
+    "Open DMS Settings → Greeter": "DMS 設定 → Greeter を開く"
+  },
+  "Open DMS Settings → Users": {
+    "Open DMS Settings → Users": "DMS 設定 → ユーザー を開く"
+  },
+  "Open to your network": {
+    "Open to your network": "ネットワークに公開中"
+  },
+  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
+    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "ネットワーク上の他のコンピューターは、ゲーム、ファイル共有、実行中のアプリのために、ポート 1025 から 65535 にアクセスできます。Fedora Workstation と同じです。ポート 1 から 1024 は、SSH (22) を含めて閉じています。こちらから外へ出る接続はブロックされません。"
+  },
+  "Other devices on your network can reach it.": {
+    "Other devices on your network can reach it.": "ネットワーク上の他のデバイスからアクセスできます。"
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PINを変更しました。すぐに使えます。"
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "PINはオフです。ログインとロック解除はパスワードで行います。"
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "PINはオンです。すぐに使えます。"
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN、4〜12桁"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN: オフ。ログインとロック解除はパスワードで行います。"
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN: オン。%1 まで使えます。"
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN: オン。PINの間違いが多すぎます。パスワードを一度入力すると、またPINが使えます。"
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: オン。パスワードを一度入力する(ログインまたはロック解除)と、PINが使えます。"
+  },
+  "Password": {
+    "Password": "パスワード"
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "PINが使える期間を選んでください。"
+  },
+  "Port, like 8080 or 6000-6010": {
+    "Port, like 8080 or 6000-6010": "ポート (例: 8080 や 6000-6010)"
+  },
+  "Ports": {
+    "Ports": "ポート"
+  },
+  "Programs on this computer waiting for connections. Start a server and it shows up here.": {
+    "Programs on this computer waiting for connections. Start a server and it shows up here.": "接続を待っているこのコンピューター上のプログラムです。サーバーを起動すると、ここに表示されます。"
+  },
+  "Recovery key": {
+    "Recovery key": "回復キー"
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "回復キー（パスワードでディスクを開けないときだけ）"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play と、コンピューター間のゲーム転送"
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "指紋を削除"
+  },
+  "Remove security keys": {
+    "Remove security keys": "セキュリティキーを削除"
+  },
+  "Reset": {
+    "Reset": "リセット"
+  },
+  "Reset password": {
+    "Reset password": "パスワードをリセット"
+  },
+  "Restore": {
+    "Restore": "元のサイズに戻す"
+  },
+  "Save": {
+    "Save": "保存"
+  },
+  "Saved.": {
+    "Saved.": "保存しました。"
+  },
+  "Security": {
+    "Security": "セキュリティ"
+  },
+  "Security chip": {
+    "Security chip": "セキュリティチップ"
+  },
+  "Security key": {
+    "Security key": "セキュリティキー"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "セキュリティキーを追加しました。これで画面のロックを解除できます。"
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "セキュリティキー: %1 件追加済み。画面のロックを解除できます。"
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "セキュリティキー: まだ追加されていません。"
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "このシステムではセキュリティキーはサポートされていません。"
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "セキュリティキーを削除しました。"
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "近くのスマートフォンやコンピューターにファイルを送る"
+  },
+  "Set up the chip again": {
+    "Set up the chip again": "チップを設定し直す"
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "このコンピューターからウェブサイトを表示する"
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "問題が発生しました。何も変更されていません。"
+  },
+  "Standard account": {
+    "Standard account": "標準アカウント"
+  },
+  "System service": {
+    "System service": "システムサービス"
+  },
+  "That account's password can't be reset here.": {
+    "That account's password can't be reset here.": "このアカウントのパスワードはここではリセットできません。"
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "うまくいきませんでした。ターミナルで ujust firewall を実行すると理由がわかります。"
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "これには管理者のアカウントが必要です。"
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "そのパスワードではディスクを開けません。"
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "パスワードが正しくありません。"
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "その回復キーではディスクを開けません。"
+  },
+  "The PIN again": {
+    "The PIN again": "もう一度PIN"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PINは4〜12桁にしてください。"
+  },
+  "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
+    "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "チップは、あなたのパスワードだけでディスクを開けるようにし、推測も防ぎます。マザーボードを交換した後や、チップがリセットされた場合は、もう一度設定してください。"
+  },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "チップのロックアウトパスワードがこのコンピューターにないか、チップに拒否されました。"
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "指が追加されませんでした。もう一度試し、指示されるたびにリーダーから指を離して触れ直してください。"
+  },
+  "The firewall is off": {
+    "The firewall is off": "ファイアウォールはオフです"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "ファイアウォールをオフにしました。"
+  },
+  "The firewall is on": {
+    "The firewall is on": "ファイアウォールはオンです"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "ファイアウォールをオンにしました。"
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "ファイアウォールの状態を読み取れませんでした。"
+  },
+  "The new password again": {
+    "The new password again": "新しいパスワードをもう一度"
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "セキュリティチップが応答しません。起動時は回復キーを使い、そのあと下でチップを設定し直してください。"
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "2つのPINが一致しません。"
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "2つのパスワードが一致しません。"
+  },
+  "Their new password": {
+    "Their new password": "新しいパスワード"
+  },
+  "Their new password again": {
+    "Their new password again": "新しいパスワード(確認)"
+  },
+  "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
+    "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "これらは localhost で待ち受けているため、ファイアウォールの有無にかかわらず他のデバイスからはアクセスできません。別のデバイスから試すには、0.0.0.0 で起動してください。"
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "指紋とキーはこのコンピューターに保存されます。ログイン画面でも使うには、設定 → Greeter でオンにしてください。設定 → Lock screen の「Use system PAM authentication」はオフのままにしてください。オンだと、DMS は指紋とキーを使いません。"
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "このコンピューターにはセキュリティチップがありますが、ディスクはまだ使っていません。チップを使うと、起動時の間違った入力が止められ、パスワードを短くできます。"
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "このコンピューターにはTPM 2.0チップがないか、ファームウェアの設定でオフになっています。"
+  },
+  "This computer on your network": {
+    "This computer on your network": "ネットワーク上のこのコンピューター"
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "このコンピューターのディスクは暗号化されていないため、PINはオフです。パスワードでログインしてください。(暗号化はOni Blueのインストール時に選びます。)"
+  },
+  "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
+    "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "このディスクは暗号化されていません。このコンピューターの電源を入れた人は誰でもあなたのデスクトップを見られます。"
+  },
+  "To test from another device on the same network, use one of these addresses with the port, like %1.": {
+    "To test from another device on the same network, use one of these addresses with the port, like %1.": "同じネットワークの別のデバイスから試すには、次のアドレスのどれかにポートを付けて使います。例: %1。"
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "リーダーに触れ、指を離し、完了するまでもう一度触れてください。"
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "キーが点滅したら、セキュリティキーに触れてください。"
+  },
+  "Turn off": {
+    "Turn off": "オフにする"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "PINをオフにする"
+  },
+  "Turn on": {
+    "Turn on": "オンにする"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "PINをオンにする"
+  },
+  "Type a new password.": {
+    "Type a new password.": "新しいパスワードを入力してください。"
+  },
+  "Type a port from 1 to 65535, or a range like 6000-6010.": {
+    "Type a port from 1 to 65535, or a range like 6000-6010.": "1 から 65535 のポート、または 6000-6010 のような範囲を入力してください。"
+  },
+  "Type your password in the window that opened.": {
+    "Type your password in the window that opened.": "開いたウィンドウにパスワードを入力してください。"
+  },
+  "Use Oni Blue's firewall": {
+    "Use Oni Blue's firewall": "Oni Blue のファイアウォールを使う"
+  },
+  "Use the security chip": {
+    "Use the security chip": "セキュリティチップを使う"
+  },
+  "Web server": {
+    "Web server": "ウェブサーバー"
+  },
+  "Who on your network may connect to this computer.": {
+    "Who on your network may connect to this computer.": "ネットワーク上で、このコンピューターに接続できる人。"
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "このディスクでは、パスワードは%1文字以上必要です。"
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "処理中です。1分ほどかかることがあります…"
+  },
+  "You": {
+    "You": "あなた"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "/etc/oni-blue/firewall.d に独自のルールもあります。このページはそれらに手を加えません。"
+  },
+  "You haven't changed any port. The default above is in use.": {
+    "You haven't changed any port. The default above is in use.": "ポートは変更していません。上の初期設定が使われています。"
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": "Fedora の firewalld に切り替えました。firewall-cmd で変更するか、Oni Blue のファイアウォールに戻してください。"
+  },
+  "Your changes. Reset puts a port back to the default.": {
+    "Your changes. Reset puts a port back to the default.": "変更したポートの一覧です。「リセット」でポートを初期設定に戻します。"
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "新しい回復キーです。古いキーは使えなくなります。書き留めるか写真に撮って、このコンピューターから離して保管してください:"
+  },
+  "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
+    "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "パスワードでログインします。ディスクは変更されません。起動時には、メインアカウント(%1)のパスワードでディスクが開きます。"
+  },
+  "Your password logs you in. The disk isn't encrypted.": {
+    "Your password logs you in. The disk isn't encrypted.": "パスワードでログインします。ディスクは暗号化されていません。"
+  },
+  "Your password now": {
+    "Your password now": "現在のパスワード"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "本人確認のため、パスワードを入力"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "回復キーでもディスクを開けます。"
+  },
+  "firewalld decides.": {
+    "firewalld decides.": "firewalld が決めます。"
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "firewalld が管理しています"
+  }
+}

@@ -25,7 +25,6 @@ DashTabComponent {
 
     property var st: ({
             global: "auto",
-            side: "right",
             buttons: [],
             catalog: [],
             windows: [],
@@ -230,16 +229,14 @@ DashTabComponent {
         });
     }
 
-    // Buttons as you see them, left to right. The file lists them from the corner in,
-    // so close stays in the corner when you switch sides.
+    // Buttons as you see them, left to right. They always sit on the right (owner,
+    // 2026-12-03) and the file lists them from the corner in.
     function visualButtons() {
-        const b = (st.buttons || []).slice();
-        return st.side === "left" ? b : b.reverse();
+        return (st.buttons || []).slice().reverse();
     }
 
     function saveVisual(list) {
-        const fileOrder = st.side === "left" ? list : list.slice().reverse();
-        run(["buttons", fileOrder.join(",")], {
+        run(["buttons", list.slice().reverse().join(",")], {
             text: t("Buttons changed"),
             args: ["buttons", (st.buttons || []).join(",")]
         });
@@ -254,15 +251,6 @@ DashTabComponent {
         v[i] = v[j];
         v[j] = t;
         saveVisual(v);
-    }
-
-    function setSide(side) {
-        if (side === st.side)
-            return;
-        run(["side", side], {
-            text: side === "left" ? t("Buttons on the left") : t("Buttons on the right"),
-            args: ["side", st.side]
-        });
     }
 
     function labelOfButton(id) {
@@ -811,9 +799,7 @@ DashTabComponent {
                         Row {
                             id: previewButtons
                             anchors.verticalCenter: parent.verticalCenter
-                            anchors.right: root.st.side === "left" ? undefined : parent.right
-                            anchors.left: root.st.side === "left" ? parent.left : undefined
-                            anchors.leftMargin: 16
+                            anchors.right: parent.right
                             anchors.rightMargin: 16
                             spacing: 10
                             Repeater {
@@ -835,38 +821,14 @@ DashTabComponent {
                         }
                         StyledText {
                             anchors.verticalCenter: parent.verticalCenter
-                            anchors.left: root.st.side === "left" ? previewButtons.right : parent.left
-                            anchors.leftMargin: root.st.side === "left" && buttonsCard.visual.length > 0 ? 16 : 16
-                            anchors.right: root.st.side === "left" ? parent.right : previewButtons.left
+                            anchors.left: parent.left
+                            anchors.leftMargin: 16
+                            anchors.right: previewButtons.left
                             anchors.rightMargin: 16
                             elide: Text.ElideRight
                             text: thisCard.visible ? thisCard.name : root.t("Window title")
                             color: Theme.surfaceText
                             font.pixelSize: Theme.fontSizeMedium
-                        }
-                    }
-                }
-
-                Item {
-                    width: parent.width
-                    height: sideGroup.height
-
-                    StyledText {
-                        anchors.left: parent.left
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: root.t("Side")
-                        color: Theme.surfaceText
-                        font.pixelSize: Theme.fontSizeMedium
-                    }
-                    DButtonGroup {
-                        id: sideGroup
-                        anchors.right: parent.right
-                        arrowKeysSelect: false
-                        model: [root.t("Left"), root.t("Right")]
-                        currentIndex: root.st.side === "left" ? 0 : 1
-                        onSelectionChanged: (index, selected) => {
-                            if (selected)
-                                root.setSide(index === 0 ? "left" : "right");
                         }
                     }
                 }
@@ -935,19 +897,15 @@ DashTabComponent {
                             iconName: "add"
                             text: root.t(modelData.label)
                             onClicked: {
-                                const v = buttonsCard.visual.slice();
                                 // A new button goes next to the others, away from the corner
-                                if (root.st.side === "left")
-                                    v.push(modelData.id);
-                                else
-                                    v.unshift(modelData.id);
-                                root.saveVisual(v);
+                                root.saveVisual([modelData.id].concat(buttonsCard.visual));
                             }
                         }
                     }
                 }
                 Note {
-                    text: buttonsCard.visual.length === 0 ? root.t("No buttons. Close a window with Alt+F4 or Super+Q.") : root.t("Close sits in the corner. People coming from Windows usually keep the buttons on the right.")
+                    visible: buttonsCard.visual.length === 0
+                    text: root.t("No buttons. Close a window with Alt+F4 or Super+Q.")
                 }
             }
         }

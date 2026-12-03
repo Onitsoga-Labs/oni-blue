@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "Интернет"
   },
-  "Apps": {
-    "Apps": "Приложения"
-  },
   "Privacy": {
     "Privacy": "Приватность"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "Часовой пояс"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "Выберите тот, где время совпадает с вашим."
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "Другие устройства в вашей сети (Wi-Fi дома, на работе или в кафе) видят имя вашего компьютера. Oni Blue выбирает случайное имя, поэтому ваше имя попадёт в него, только если вы сами его введёте."
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "Экран входа"
   },
-  "Text console": {
-    "Text console": "Текстовая консоль"
-  },
   "you": {
     "you": "you"
-  },
-  "Your files": {
-    "Your files": "Ваши файлы"
-  },
-  "Clock": {
-    "Clock": "Часы"
   },
   "Your style": {
     "Your style": "Ваш стиль"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "Подключиться"
-  },
-  "Your apps": {
-    "Your apps": "Ваши приложения"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "Они идут с Oni Blue прямо в установщике, так что готовы с первого запуска. Интернет не нужен. Когда вы в сети, они обновляются сами, а в Bazaar, магазине приложений, есть ещё тысячи."
   },
   "All set, %1.": {
     "All set, %1.": "Всё готово, %1."
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Яркий пиксель"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "Кнопки слева"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "Кнопки закрытия и разворачивания слева в каждой строке заголовка, как на Mac. Выкл.: справа, как в Windows."
-  },
   "My screen has a notch": {
     "My screen has a notch": "На моём экране есть вырез"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "Оставляет середину верхней панели свободной для выреза камеры, как на новых MacBook. Часы и остальное переходят по краям."
-  },
-  "Password:": {
-    "Password:": "Пароль:"
   },
   "RAM saver": {
     "RAM saver": "Экономия ОЗУ"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "Добавить обои можно в любой момент в приложении «Обои»."
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "Добавлять и удалять приложения можно позже в Bazaar, магазине приложений."
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Всё это можно изменить позже: Настройки → Погода или команда ujust privacy в терминале."
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "Когда вы его включаете"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "Язык и клавиатуру можно сменить позже в Настройках."
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN-код и чип безопасности компьютера разблокируют диск. Самый первый запуск один раз попросит пароль."
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "Ваш выбор"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "До копирования: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Пока Oni Blue копировал: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "Ваш выбор добавил %1: после копирования Oni Blue ждал вас."
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "От начала до конца: %1."
+  "Start to finish": {
+    "Start to finish": "От начала до конца"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "Необязательно. Здесь нет интернета? Пропустите этот шаг: ваши приложения уже есть в установщике."
+  },
+  "Language": {
+    "Language": "Язык"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "Для этого установщика и для Oni Blue после установки."
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "Как печатают ваши клавиши, здесь и в Oni Blue. Попробуйте в поле."
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "Настраивает часы. Выберите тот, где время совпадает с вашим."
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "Язык, клавиатуру и часовой пояс можно сменить позже в Настройках."
+  },
+  "Camera": {
+    "Camera": "Камера"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Использовалась, чтобы прочитать QR-код Wi-Fi"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "Камера была включена только пока было открыто сканирование. Изображение осталось на этом компьютере и не сохранялось."
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Сканировать QR-код Wi-Fi"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "Сканировать QR-код"
+  },
+  "Back to the list": {
+    "Back to the list": "Назад к списку"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Поднесите QR-код Wi-Fi к камере: код с роутера или код, который показывает телефон, когда делится своим Wi-Fi."
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "Это не код Wi-Fi. Попробуйте другой."
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "Камера включена, только пока это открыто. Изображение остаётся на этом компьютере и не сохраняется."
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "Не удалось использовать камеру. Выберите сеть из списка."
   }
 }

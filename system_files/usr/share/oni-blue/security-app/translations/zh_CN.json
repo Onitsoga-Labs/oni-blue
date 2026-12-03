@@ -1,0 +1,551 @@
+{
+  "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": {
+    "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": "%1 将获得新密码。其文件会保留。其 PIN 码会关闭，已保存的密码（密钥环）会重新变空：旧密码会被另外保存，但无法打开。请把新密码告诉对方；对方可以在这里修改。"
+  },
+  "%1 hours": {
+    "%1 hours": "%1 小时"
+  },
+  "%1 is back to the default.": {
+    "%1 is back to the default.": "%1 已恢复默认。"
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1 已关闭。"
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1 已对你的网络开放。"
+  },
+  "1 week": {
+    "1 week": "1 周"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN 码需要加密的磁盘，而这块磁盘没有加密。"
+  },
+  "Accounts": {
+    "Accounts": "账户"
+  },
+  "Accounts on this computer": {
+    "Accounts on this computer": "这台电脑上的账户"
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "添加指纹"
+  },
+  "Add a security key": {
+    "Add a security key": "添加安全密钥"
+  },
+  "Add another finger": {
+    "Add another finger": "再添加一根手指"
+  },
+  "Add another key": {
+    "Add another key": "再添加一个密钥"
+  },
+  "Add or remove accounts": {
+    "Add or remove accounts": "添加或删除账户"
+  },
+  "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": {
+    "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": "添加和删除账户以及选择谁是管理员，请在 DMS 设置 → 用户 中进行。新账户永远无法打开磁盘。"
+  },
+  "Administrator": {
+    "Administrator": "管理员"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "十根手指都已添加。"
+  },
+  "Apps": {
+    "Apps": "应用"
+  },
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "启动时你输入磁盘密码，然后直接进入桌面，就像手机输入 PIN 码后一样。锁屏仍会询问你的密码或 PIN 码。已保存的密码（密钥环）会保持锁定，直到某个应用需要：届时请输入一次你的密码。"
+  },
+  "Auto-login": {
+    "Auto-login": "自动登录"
+  },
+  "Blocked by the firewall.": {
+    "Blocked by the firewall.": "已被防火墙拦截。"
+  },
+  "Both": {
+    "Both": "两者"
+  },
+  "Cancel": {
+    "Cancel": "取消"
+  },
+  "Change password": {
+    "Change password": "更改密码"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "更改需要输入你的密码，重启和更新后仍然有效。在终端中：ujust firewall。"
+  },
+  "Close": {
+    "Close": "关闭"
+  },
+  "Closed": {
+    "Closed": "已关闭"
+  },
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "无法更改密码。什么都没有改变。"
+  },
+  "DMS didn't take the change. Try it in DMS Settings.": {
+    "DMS didn't take the change. Try it in DMS Settings.": "DMS 没有接受这项更改。请在 DMS 设置中尝试。"
+  },
+  "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": {
+    "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": "DMS 会完成这一步：在 设置 → 登录界面 中点击“应用更改”。它会询问一次你的密码。"
+  },
+  "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
+    "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS 没有响应。自动登录在 DMS 设置 → 登录界面 中。"
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "没有识别到。请再触摸一次，用整个指尖。"
+  },
+  "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
+    "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "完成：%1 的密码已更改。其 PIN 码已关闭，已保存的密码已清空。"
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "完成：芯片已清除错误尝试记录。"
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "完成：你的账户密码已更改。磁盘保留它自己的密码，那个密码不同。"
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "完成：你的密码已更改，磁盘的也一样。"
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "完成：你的密码已更改。"
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "完成：从下次启动起，你的密码会经过芯片。"
+  },
+  "Each person sets their own PIN here. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. In a terminal: ujust pin.": "每个人在这里设置自己的 PIN 码。在终端中：ujust pin。"
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "每个端口都对你网络中的所有人开放。防火墙会一直关着，直到你打开它。"
+  },
+  "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": {
+    "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": "每个人都有自己的密码、PIN 码和文件。只有主账户的密码能打开磁盘。"
+  },
+  "Fingerprint": {
+    "Fingerprint": "指纹"
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "指纹已添加。现在它可以解锁屏幕。"
+  },
+  "Fingerprint and keys": {
+    "Fingerprint and keys": "指纹和密钥"
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "指纹和安全密钥"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "指纹：已添加 %1 个。它们可以解锁屏幕。"
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "指纹：还没有添加。"
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "指纹已移除。"
+  },
+  "Firewall": {
+    "Firewall": "防火墙"
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "清除错误尝试记录"
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "收到了。请抬起手指，再触摸一次。"
+  },
+  "Host a Minecraft world (Java Edition)": {
+    "Host a Minecraft world (Java Edition)": "托管 Minecraft 世界（Java Edition）"
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "输入密码后，PIN 码能用多久"
+  },
+  "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": {
+    "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": "如果你丢失了密码，恢复密钥可在启动时打开磁盘。新密钥会取代旧密钥。"
+  },
+  "In a terminal: ujust password.": {
+    "In a terminal: ujust password.": "在终端中：ujust password。"
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "让各设备上的文件夹保持一致"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "像手机一样：输入密码后，用一个简短的 PIN 码即可登录并解锁屏幕。重启后以及每过 72 小时（或你在下面选的时间），仍需要输入密码。输错 5 次 PIN 码后，需要再次输入密码。密码始终可用。"
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "将你的手机与这台电脑关联"
+  },
+  "Listening now": {
+    "Listening now": "正在监听"
+  },
+  "Log in automatically": {
+    "Log in automatically": "自动登录"
+  },
+  "Log in from another computer. The SSH server must be on too.": {
+    "Log in from another computer. The SSH server must be on too.": "从另一台电脑登录。SSH 服务器也必须已打开。"
+  },
+  "Main account: opens the disk": {
+    "Main account: opens the disk": "主账户：打开磁盘"
+  },
+  "Main account: your password opens the disk": {
+    "Main account: your password opens the disk": "主账户：你的密码可打开磁盘"
+  },
+  "Maximize": {
+    "Maximize": "最大化"
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "新 PIN 码，4 到 12 位数字（留空：保持不变）"
+  },
+  "New password": {
+    "New password": "新密码"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "新密码，至少 %1 个字符"
+  },
+  "New recovery key": {
+    "New recovery key": "新的恢复密钥"
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "没有找到指纹读取器。有些读取器需要驱动程序，而 Oni Blue 目前还没有。"
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "没有密钥响应。请插入密钥，点击“添加安全密钥”，然后在它闪烁时触摸它。"
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "没有任何更改。"
+  },
+  "Nothing is listening right now.": {
+    "Nothing is listening right now.": "目前没有程序在监听。"
+  },
+  "Off: the login screen asks for your password or PIN.": {
+    "Off: the login screen asks for your password or PIN.": "关闭：登录界面会询问你的密码或 PIN 码。"
+  },
+  "On: from the next start, you go straight to your desktop.": {
+    "On: from the next start, you go straight to your desktop.": "开启：从下次启动起，你将直接进入桌面。"
+  },
+  "On: other computers on your network can reach the app here.": {
+    "On: other computers on your network can reach the app here.": "开启：你网络中的其他电脑可以访问这里的应用。"
+  },
+  "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
+    "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "还差一步：由 DMS 应用。在 DMS 设置 → 登录界面 中点击“应用更改”。它会询问一次你的密码。"
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "一个密码即可登录，并在启动时通过这台电脑的安全芯片解锁磁盘，安全芯片会阻止别人猜测。"
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "一个密码即可登录，并在启动时解锁磁盘。"
+  },
+  "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": {
+    "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": "只有主账户（%1）可以自动登录：它的密码在启动时打开磁盘，因此不会跳过任何步骤。"
+  },
+  "Only the main account, whose password opens the disk, can do that.": {
+    "Only the main account, whose password opens the disk, can do that.": "只有密码可打开磁盘的主账户才能这样做。"
+  },
+  "Only this computer can reach (%1)": {
+    "Only this computer can reach (%1)": "只有这台电脑能访问 (%1)"
+  },
+  "Open": {
+    "Open": "开放"
+  },
+  "Open DMS Settings → Greeter": {
+    "Open DMS Settings → Greeter": "打开 DMS 设置 → 登录界面"
+  },
+  "Open DMS Settings → Users": {
+    "Open DMS Settings → Users": "打开 DMS 设置 → 用户"
+  },
+  "Open to your network": {
+    "Open to your network": "对你的网络开放"
+  },
+  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
+    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "你网络中的其他电脑可以访问 1025 到 65535 端口，用于游戏、文件共享和你运行的应用，和 Fedora Workstation 一样。1 到 1024 端口已关闭，包括 SSH (22)。你自己向外的连接不会被拦截。"
+  },
+  "Other devices on your network can reach it.": {
+    "Other devices on your network can reach it.": "你网络中的其他设备可以访问。"
+  },
+  "PIN": {
+    "PIN": "PIN 码"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PIN 码已更改，现在就能用。"
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "PIN 码已关闭。你用密码登录和解锁。"
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "PIN 码已开启，现在就能用。"
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN 码，4 到 12 位数字"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN 码：已关闭。你用密码登录和解锁。"
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN 码：已开启。现在就能用，直到 %1。"
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN 码：已开启。PIN 码输错次数太多：输入一次密码，PIN 码就能再次使用。"
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN 码：已开启。输入一次密码（登录或解锁时），PIN 码就能使用。"
+  },
+  "Password": {
+    "Password": "密码"
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "选择 PIN 码的有效时间。"
+  },
+  "Port, like 8080 or 6000-6010": {
+    "Port, like 8080 or 6000-6010": "端口，例如 8080 或 6000-6010"
+  },
+  "Ports": {
+    "Ports": "端口"
+  },
+  "Programs on this computer waiting for connections. Start a server and it shows up here.": {
+    "Programs on this computer waiting for connections. Start a server and it shows up here.": "这台电脑上正在等待连接的程序。启动一个服务器，它就会显示在这里。"
+  },
+  "Recovery key": {
+    "Recovery key": "恢复密钥"
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "恢复密钥，仅在密码打不开磁盘时填写"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play 以及电脑之间的游戏传输"
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "移除指纹"
+  },
+  "Remove security keys": {
+    "Remove security keys": "移除安全密钥"
+  },
+  "Reset": {
+    "Reset": "重置"
+  },
+  "Reset password": {
+    "Reset password": "重置密码"
+  },
+  "Restore": {
+    "Restore": "还原"
+  },
+  "Save": {
+    "Save": "保存"
+  },
+  "Saved.": {
+    "Saved.": "已保存。"
+  },
+  "Security": {
+    "Security": "安全性"
+  },
+  "Security chip": {
+    "Security chip": "安全芯片"
+  },
+  "Security key": {
+    "Security key": "安全密钥"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "安全密钥已添加。现在它可以解锁屏幕。"
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "安全密钥：已添加 %1 个。它们可以解锁屏幕。"
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "安全密钥：还没有添加。"
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "此系统不支持安全密钥。"
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "安全密钥已移除。"
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "向附近的手机和电脑发送文件"
+  },
+  "Set up the chip again": {
+    "Set up the chip again": "重新设置芯片"
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "从这台电脑展示一个网站"
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "出了点问题。没有任何改动。"
+  },
+  "Standard account": {
+    "Standard account": "标准账户"
+  },
+  "System service": {
+    "System service": "系统服务"
+  },
+  "That account's password can't be reset here.": {
+    "That account's password can't be reset here.": "无法在这里重置该账户的密码。"
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "没成功。在终端中，ujust firewall 会显示原因。"
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "这需要管理员账户。"
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "这个密码打不开磁盘。"
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "密码不正确。"
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "这个恢复密钥打不开磁盘。"
+  },
+  "The PIN again": {
+    "The PIN again": "再次输入 PIN 码"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PIN 码必须是 4 到 12 位数字。"
+  },
+  "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
+    "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "芯片只允许你的密码打开磁盘，并阻止他人猜测密码。更换主板后，或芯片被重置后，请重新设置。"
+  },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "芯片的锁定密码不在这台电脑上，或者芯片拒绝了它。"
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "手指没有添加成功。请再试一次，每次读取器提示时，都要抬起手指再触摸读取器。"
+  },
+  "The firewall is off": {
+    "The firewall is off": "防火墙已关闭"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "防火墙已关闭。"
+  },
+  "The firewall is on": {
+    "The firewall is on": "防火墙已开启"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "防火墙已开启。"
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "无法读取防火墙的状态。"
+  },
+  "The new password again": {
+    "The new password again": "再输入一次新密码"
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "安全芯片没有响应：启动时请使用恢复密钥，然后在下面重新设置芯片。"
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "两次输入的 PIN 码不一致。"
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "两次输入的密码不一致。"
+  },
+  "Their new password": {
+    "Their new password": "对方的新密码"
+  },
+  "Their new password again": {
+    "Their new password again": "再次输入对方的新密码"
+  },
+  "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
+    "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "这些程序监听的是 localhost，所以无论有没有防火墙，其他设备都访问不到。要从其他设备测试，请让它监听 0.0.0.0。"
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "它们保存在这台电脑上。登录界面也要用的话，请在 设置 → 登录界面 中打开。请让 设置 → 锁屏 中的“使用系统 PAM 认证”保持关闭：打开时，DMS 会忽略指纹和密钥。"
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "这台电脑有一块磁盘尚未使用的安全芯片。使用它后，启动时的错误尝试会被拦下，密码也可以更短。"
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "这台电脑没有 TPM 2.0 芯片，或者它在固件设置里被关闭了。"
+  },
+  "This computer on your network": {
+    "This computer on your network": "你网络中的这台电脑"
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "这台电脑的磁盘没有加密，所以 PIN 码已关闭。请用密码登录。（加密是在安装 Oni Blue 时选择的。）"
+  },
+  "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
+    "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "此磁盘未加密：任何人开机都能看到你的桌面。"
+  },
+  "To test from another device on the same network, use one of these addresses with the port, like %1.": {
+    "To test from another device on the same network, use one of these addresses with the port, like %1.": "要从同一网络中的其他设备测试，请使用这些地址之一加上端口，例如 %1。"
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "触摸读取器，抬起，再触摸，直到完成。"
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "安全密钥闪烁时，请触摸它。"
+  },
+  "Turn off": {
+    "Turn off": "停用"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "关闭 PIN 码"
+  },
+  "Turn on": {
+    "Turn on": "启用"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "开启 PIN 码"
+  },
+  "Type a new password.": {
+    "Type a new password.": "请输入新密码。"
+  },
+  "Type a port from 1 to 65535, or a range like 6000-6010.": {
+    "Type a port from 1 to 65535, or a range like 6000-6010.": "输入 1 到 65535 的端口，或 6000-6010 这样的范围。"
+  },
+  "Type your password in the window that opened.": {
+    "Type your password in the window that opened.": "请在打开的窗口中输入密码。"
+  },
+  "Use Oni Blue's firewall": {
+    "Use Oni Blue's firewall": "使用 Oni Blue 的防火墙"
+  },
+  "Use the security chip": {
+    "Use the security chip": "使用安全芯片"
+  },
+  "Web server": {
+    "Web server": "Web 服务器"
+  },
+  "Who on your network may connect to this computer.": {
+    "Who on your network may connect to this computer.": "你网络中的哪些人可以连接到这台电脑。"
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "使用这块磁盘时，密码至少需要 %1 个字符。"
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "正在处理。这可能需要一分钟…"
+  },
+  "You": {
+    "You": "你"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "你在 /etc/oni-blue/firewall.d 里还有自己的规则。此页面不会改动它们。"
+  },
+  "You haven't changed any port. The default above is in use.": {
+    "You haven't changed any port. The default above is in use.": "你没有更改任何端口。正在使用上面的默认设置。"
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": "你已切换到 Fedora 的 firewalld。请用 firewall-cmd 更改，或切换回 Oni Blue 的防火墙。"
+  },
+  "Your changes. Reset puts a port back to the default.": {
+    "Your changes. Reset puts a port back to the default.": "你的更改。“重置”会把端口恢复为默认。"
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "你的新恢复密钥。旧的已经失效。请抄下来或拍张照片，并放在远离这台电脑的地方："
+  },
+  "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
+    "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "你的密码用于登录。它不会更改磁盘：启动时，磁盘由主账户（%1）的密码打开。"
+  },
+  "Your password logs you in. The disk isn't encrypted.": {
+    "Your password logs you in. The disk isn't encrypted.": "你的密码用于登录。磁盘未加密。"
+  },
+  "Your password now": {
+    "Your password now": "你现在的密码"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "你的密码，用于确认是你本人"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "你的恢复密钥也能打开磁盘。"
+  },
+  "firewalld decides.": {
+    "firewalld decides.": "由 firewalld 决定。"
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "由 firewalld 负责"
+  }
+}

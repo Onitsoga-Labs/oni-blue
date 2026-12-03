@@ -1,0 +1,12 @@
+{
+  "id": "oniAudio",
+  "name": "Audio",
+  "description": "One quick settings tile for sound: volume, mute, and a cog to pick the output and input.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "widget",
+  "capabilities": ["control-center"],
+  "component": "./AudioWidget.qml",
+  "icon": "volume_up",
+  "permissions": ["settings_read"]
+}

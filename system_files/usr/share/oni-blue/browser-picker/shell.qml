@@ -287,7 +287,13 @@ ShellRoot {
         color: "transparent"
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+        // The keys go to the picker at once, wherever the mouse is (owner, 2026-12-03). As
+        // DMS's own launcher does on Hyprland: no keyboard until it's on screen, then
+        // on-demand focus with Hyprland's focus grab (exclusive only without the grab).
+        property bool shown: false
+        WlrLayershell.keyboardFocus: !shown ? WlrKeyboardFocus.None
+            : grab.active ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive
+        Component.onCompleted: Qt.callLater(() => { shown = true; Qt.callLater(() => panel.forceActiveFocus()) })
         WlrLayershell.namespace: "oni-browser-picker"
 
         // Blur behind the panel only, and only when DMS's Background blur is on
@@ -302,7 +308,8 @@ ShellRoot {
 
         // A click anywhere outside the panel closes it
         HyprlandFocusGrab {
-            active: root.opt("close_on_outside", true)
+            id: grab
+            active: win.shown && root.opt("close_on_outside", true)
             windows: [win]
             onCleared: root.close()
         }

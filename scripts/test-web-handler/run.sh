@@ -30,7 +30,7 @@ for f in gmail:oni-webmail-gmail:mailto outlook:oni-webmail-outlook:mailto osm:o
     IFS=: read -r svc id scheme <<< "$f"
     if grep -qx "Exec=/usr/libexec/oni-blue/web-handler $svc %u" "$D/$id.desktop" \
        && grep -qx "MimeType=x-scheme-handler/$scheme;" "$D/$id.desktop" \
-       && ! grep -q '^NoDisplay=true' "$D/$id.desktop"; then
+       && grep -qx 'NoDisplay=true' "$D/$id.desktop"; then   # not in the launcher (owner, 2026-12-03)
         echo "PASS  $id.desktop"; pass=$((pass + 1))
     else echo "FAIL  $id.desktop"; fail=$((fail + 1)); fi
 done

@@ -63,8 +63,7 @@ Global (Hyprland, seeded `binds.lua`, changeable in DMS Settings → Keybinds):
 
 | Key | Does | Today |
 |---|---|---|
-| Super (tap) | Open or close the launcher | DMS `spotlight toggle` |
-| Super+Space | Same | same |
+| Super+Space | Open or close the launcher | DMS `spotlight toggle` |
 | Super+R | Open in Run mode (`>`) | DMS launcher, no run mode |
 | Super+. | Open in Emoji mode (`:`) | DMS launcher with `:` |
 | Super+V | DMS's clipboard manager (unchanged, see decision 4) | same |

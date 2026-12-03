@@ -33,10 +33,10 @@
       "small": true
     },
     {
-      "id": "volumeSlider",
+      "id": "plugin_oniAudio",
       "enabled": true,
       "w": 4,
-      "h": 1
+      "h": 2
     },
     {
       "id": "brightnessSlider",
@@ -52,18 +52,6 @@
     },
     {
       "id": "bluetooth",
-      "enabled": true,
-      "w": 4,
-      "h": 1
-    },
-    {
-      "id": "audioOutput",
-      "enabled": true,
-      "w": 4,
-      "h": 1
-    },
-    {
-      "id": "audioInput",
       "enabled": true,
       "w": 4,
       "h": 1
@@ -216,15 +204,15 @@
           "enabled": true
         },
         {
-          "id": "oniLightDark",
-          "enabled": true
-        },
-        {
           "id": "windowTransparency",
           "enabled": true
         },
         {
           "id": "oniColorPicker",
+          "enabled": true
+        },
+        {
+          "id": "oniLightDark",
           "enabled": true
         }
       ],

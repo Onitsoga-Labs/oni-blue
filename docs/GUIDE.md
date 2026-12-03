@@ -25,7 +25,7 @@ show both, with a slash between them).
 
 **In 30 seconds:**
 
-- Click the Oni Blue logo in the dock to open your apps, or tap `Super` (the Windows key, or `⌘` on a Mac keyboard).
+- Click the Oni Blue logo in the dock to open your apps, or press `Super+Space` (`Super` is the Windows key, or `⌘` on a Mac keyboard).
 - Shortcuts are optional. Everything works with a mouse, touchpad or touch screen: the dock, the bar's menus, Settings and the title bar buttons. When you want to go faster, `Super+/` lists every shortcut.
 - Get apps from **Bazaar**, the app store. They update on their own.
 - The system updates itself at night and switches over on your next restart.
@@ -99,8 +99,8 @@ follows. Light and dark mode each have their own wallpapers, the colorful ones i
 Pictures → Wallpapers → Any show in both, and the wallpaper changes every 15 minutes. Windows start see-through,
 at 87%. Change how much in **Window opacity** in DMS Settings → Hyprland; **Background blur** in
 Theme → Surfaces frosts what shows through. The **Window transparency** button in the top
-bar switches between solid and your setting, and the sun and moon button next to the
-weather switches light and dark.
+bar switches between solid and your setting, and the sun and moon button after the color
+picker switches light and dark.
 
 ### Plugins add the little things
 
@@ -114,7 +114,7 @@ are plugins too.
 
 ### The launcher
 
-Tap `Super`, press `Super+Space` or click the logo in the dock. Type to find apps, web
+Press `Super+Space` or click the logo in the dock. Type to find apps, web
 apps, files and settings.
 
 - Type `=` for sums and unit conversions. `Super+R` runs a command, `Super+.` finds an emoji.
@@ -178,13 +178,13 @@ The firewall is on from the start, set like Fedora's: apps and games you run can
 reached from your home network (ports 1025 to 65535), and system services can't (ports
 below that, SSH among them). Your own connections out are never blocked.
 
-Open **Firewall** in the launcher to see it. Flip an app's switch (SSH, LocalSend, KDE
+Open **Security** in the launcher, then **Firewall**, to see it. Flip an app's switch (SSH, LocalSend, KDE
 Connect, Syncthing, Minecraft, Steam, a web server) to let other computers reach it or
 not, or type any port. Each change asks for your password and stays after updates.
 **Reset** puts a port back. In a terminal: `ujust firewall`.
 
 Making something people should reach, like a game server or a website? Keep
-**Firewall** open next to it. **Listening now** shows your program as soon as it starts,
+**Security → Firewall** open next to it. **Listening now** shows your program as soon as it starts,
 and whether other devices can reach it, with **Open** right there. The addresses at the
 top are what to type on the other device.
 
@@ -201,7 +201,8 @@ Apps update while you use them. They never need a full restart, only a restart o
 ### Already on your computer
 
 Oni Blue's own apps: **Welcome to Oni Blue** (this guide), **Your Style**, **Title bars**,
-**Wallpapers** (Dark, Light or Both), **Firewall**, **Browser Profiles** and **PDF Viewer**.
+**Wallpapers** (Dark, Light or Both), **Security** (password, PIN, fingerprints, accounts and
+the firewall), **Browser Profiles** and **PDF Viewer**.
 
 Apps marked *Flathub* come with the installer and update by themselves once you're online.
 If one didn't come along, a notice says when it's waiting for the internet, downloading,
@@ -273,13 +274,14 @@ whichever was open last. Oni Blue asks first.
 | Task View / virtual desktops | `Super+Tab`, and `Super+Ctrl+Left/Right` |
 | `Alt+Tab`, `Alt+F4`, `Ctrl+Alt+Del` | The same |
 | Microsoft Store | **Bazaar** |
-| Search | Tap `Super` and type. `=` does sums |
+| Search | `Super+Space` and type. `=` does sums |
 | Edge / Chrome | **GNOME Web** comes with Oni Blue. Want another browser (Firefox, Chrome, Brave...)? Get it in **Bazaar** |
 | Choosing a browser profile | `Super+B`. Every link you click asks which browser and profile to use. The gear (or `S`) opens its settings |
 | Windows Update | Automatic. It never restarts your computer for you |
 | System Restore | Choose the previous version in the boot menu |
 | PowerToys Color Picker | `Super+Shift+C` |
-| Windows Defender Firewall | **Firewall** in the launcher |
+| Windows Defender Firewall | **Security** → Firewall in the launcher |
+| Settings → Accounts → Sign-in options | **Security** in the launcher: password, PIN, fingerprint |
 | Your Windows shortcuts and gestures | **Your Style** → Windows |
 
 **`.exe` programs don't run directly.** Most popular apps have a Linux version in Bazaar.
@@ -297,7 +299,7 @@ opening apps, moving windows and switching desktops.
 
 | On a Mac | On Oni Blue |
 |---|---|
-| Spotlight (`⌘+Space`) | `Super+Space`, or tap `Super` |
+| Spotlight (`⌘+Space`) | `Super+Space` |
 | `⌘+Tab` | `Alt+Tab` |
 | `⌘+Q` | `Super+Q` (terminals ask first) |
 | Mission Control | `Super+Tab` |

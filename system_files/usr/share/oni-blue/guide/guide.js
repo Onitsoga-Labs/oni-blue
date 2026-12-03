@@ -250,8 +250,7 @@
   /* -------------------------------------------- the shortcuts (binds.lua) */
   // [group, combo, what it does, quiz prompt (optional)]
   var SC = [
-    [N('Apps'), 'Super', N('Open the launcher (tap and release)'), N('Open the launcher, like the Start menu')],
-    [N('Apps'), 'Super+Space', N('Open the launcher')],
+    [N('Apps'), 'Super+Space', N('Open the launcher'), N('Open the launcher, like the Start menu')],
     [N('Apps'), 'Super+R', N('Run a command (launcher)')],
     [N('Apps'), 'Super+E', N('Files'), N('Open Files')],
     [N('Apps'), 'Super+T', N('Terminal (Ghostty)'), N('Open a terminal')],
@@ -699,7 +698,7 @@
       launcher.classList.add('open');
       var b = $('.apps button', launcher);
       if (b) b.focus({ preventScroll: true });
-      say(fmt(T('The launcher. Tap {Super} on your desktop to get the real one. Pick an app.')));
+      say(fmt(T('The launcher. Press {Super+Space} on your desktop to get the real one. Pick an app.')));
     }
     function closeLauncher() { launcher.classList.remove('open'); }
 
@@ -826,7 +825,7 @@
     $('#tdock').addEventListener('click', function () { launcher.classList.contains('open') ? closeLauncher() : openLauncher(); });
 
     var CTL = [
-      ['Super', N('Launcher'), function () { launcher.classList.contains('open') ? closeLauncher() : openLauncher(); }],
+      ['Super+Space', N('Launcher'), function () { launcher.classList.contains('open') ? closeLauncher() : openLauncher(); }],
       ['Super+T', N('Terminal'), function () { wisp('term', 'Super+T'); later(function () { open('term'); }, 350); }],
       ['Super+E', N('Files'), function () { wisp('files', 'Super+E'); later(function () { open('files'); }, 350); }],
       ['Super+Q', N('Close'), function () { close(focus); }],
@@ -868,7 +867,7 @@
       else if (e.key === 'ArrowRight') snap('r');
       else if (e.key === 'ArrowUp') maximize(true);
       else if (e.key === 'ArrowDown') maximize(false);
-      else if (e.key === ' ' || e.key === 'Enter' || k === 'meta' || k === 'os') openLauncher();
+      else if (e.key === ' ' || e.key === 'Enter') openLauncher();
       else handled = false;
       if (handled) { e.preventDefault(); if (k !== 'q') cancelQuit(); }
     });
@@ -955,7 +954,7 @@
       lede: N('Most Windows keys work here too. Search for the thing you reach for.'),
       rows: [
         [N('Start menu'), N('Press and release {Super}, or click the Oni Blue logo at the left end of the dock')],
-        [N('Search (Win+S)'), N('Tap {Super} and type. The launcher finds apps, files, settings and more')],
+        [N('Search (Win+S)'), N('Press {Super+Space} and type. The launcher finds apps, files, settings and more')],
         [N('Taskbar'), N('The bar at the top of the screen')],
         [N('System tray (clock, Wi-Fi, volume)'), N('The top bar: the clock in the middle, Wi-Fi and volume on the right')],
         [N('Action Center / quick settings'), N('{Super+A}')],
@@ -989,7 +988,7 @@
     mac: {
       lede: N('On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.'),
       rows: [
-        [N('Spotlight (⌘+Space)'), N('{Super+Space}, or tap {Super}')],
+        [N('Spotlight (⌘+Space)'), N('{Super+Space}')],
         [N('⌘+Tab'), N('{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab')],
         [N('⌘+Q'), N('{Super+Q} (terminals ask first)')],
         [N('Mission Control'), N('{Super+Tab}, or swipe up with three fingers')],
@@ -1825,14 +1824,13 @@
         return;
       }
       var n = Object.keys(lit).length;
-      var extra = (h.length === 1 && h[0] === 'Super') ? T('Click Super again to let go: a tap of Super alone opens the launcher.') : T('Click a held key again to let go.');
+      var extra = T('Click a held key again to let go.');
       out.innerHTML = '<div class="rc">' + comboHTML(canon(h, null)) + '<span class="plus"> + …</span></div><div><div class="ra">' + (n === 1 ? T('1 key does something now') : n ? T('%1 keys do something now', n) : T('Nothing on this mix yet')) + '</div><div class="rs">' + (n ? T('They\'re lit. Click one.') : T('Add or drop a key.')) + ' ' + extra + '</div></div>';
     }
     function toggleMod(m) {
       var i = latched.indexOf(m);
       if (i >= 0) {
         latched.splice(i, 1);
-        if (m === 'Super' && !keysUsed && !latched.length) { press([], null, true); return; }
       } else {
         latched.push(m);
         if (latched.length === 1) keysUsed = false;
@@ -1845,15 +1843,14 @@
         if (b.dataset.k === k) { b.classList.add('down'); setTimeout(function () { b.classList.remove('down'); }, 180); }
       });
     }
-    function press(mods, key, superTap) {
+    function press(mods, key) {
       keysUsed = true;
-      var c = superTap ? 'Super' : canon(mods, key);
+      var c = canon(mods, key);
       if (key) flash(key); else flash('Super');
       if (mode === 'quiz') { answer(c); return; }
       var hit = BYCOMBO[c];
       out.dataset.locked = '1';
       out.classList.toggle('hit', !!hit);
-      var shown = superTap ? 'Super' : c;
       if (hit) {
         out.innerHTML = '<div class="rc">' + comboHTML(shown) + '</div><div><div class="ra">' + esc(T(hit.act, hit.arg)) + '</div><div class="rs">' + (hit.sys ? T('A desktop shortcut. Change it in DMS Settings → Keybinds.') : T('An app shortcut: it works inside apps.')) + '</div></div>';
       } else {
@@ -1897,7 +1894,7 @@
     }
     // One strip: the question on the left, the score and Show me on the right, the
     // answer under it. The keyboard below stays full size.
-    var QHELP = N('Click the keys: hold-keys first, then the key. A tap of Super is Super twice.');
+    var QHELP = N('Click the keys: hold-keys first, then the key.');
     function askQ() {
       var q = quiz.qs[quiz.i];
       quizBox.className = 'quiz';
@@ -2073,7 +2070,7 @@
   /* --------------------------------------------------------- first steps */
   function initTodo() {
     var TD = [
-      ['launcher', N('Tap {Super} and open an app from the launcher')],
+      ['launcher', N('Press {Super+Space} and open an app from the launcher')],
       ['cheats', N('Press {Super+/} and skim the shortcuts')],
       ['presets', N('Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME')],
       ['term', N('Open a terminal with {Super+T}, then a second one to see the split')],
@@ -2120,7 +2117,7 @@
     var desk = $('#ddesk'), box = $('#dparts'), live = $('#dlive');
     var PARTS = [
       ['bar', N('Bar'), null, N('The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.')],
-      ['launcher', N('Launcher'), 'Super', N('Tap {Super} or press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.')],
+      ['launcher', N('Launcher'), 'Super', N('Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.')],
       ['dock', N('Dock'), null, N('The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.')],
       ['notif', N('Notifications'), 'Super+N', N('{Super+N} shows your notifications.')],
       ['cc', N('Control center'), 'Super+A', N('{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.')],
@@ -2207,7 +2204,7 @@
         var c = el('article', 'plug');
         var pv = '';
         if (x[2] === 'glass') pv = '<span class="blob"></span><span class="blob"></span><button type="button" class="glasswin" aria-label="' + esc(T('Switch between frosted and solid')) + '"></button>';
-        else if (x[2] === 'light') pv = '<span class="ups"><svg class="ph" width="22" height="22" aria-hidden="true"><use href="#ph-sun"/></svg>' + T('Next to the weather') + '</span>';
+        else if (x[2] === 'light') pv = '<span class="ups"><svg class="ph" width="22" height="22" aria-hidden="true"><use href="#ph-sun"/></svg>' + T('After the color picker') + '</span>';
         else if (x[2] === 'bars') pv = '<a class="ctl" href="#titlebars">' + T('See title bars') + ' →</a>';
         else if (x[2] === 'gest') pv = '<span class="ups"><svg class="ph" width="22" height="22" aria-hidden="true"><use href="#ph-hand-swipe-right"/></svg>' + T('DMS Settings → Plugins') + '</span>';
         else if (x[2] === 'web') pv = '<span class="ups"><svg class="ph" width="22" height="22" aria-hidden="true"><use href="#ph-browsers"/></svg>Gmail · ' + T('Work') + '</span>';
@@ -2531,7 +2528,7 @@
     });
     big.addEventListener('click', function () {
       big.classList.remove('tap'); void big.offsetWidth; big.classList.add('tap');
-      live.innerHTML = fmt(T('That\'s a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.'));
+      live.innerHTML = fmt(T('That\'s Super. Hold it and press another key for a shortcut: {Super+T} opens a terminal, {Super+Space} the launcher.'));
     });
     draw();
     return draw;
@@ -2582,7 +2579,7 @@
       N('You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.')] },
     { id: 'dms', name: 'DMS', check: 'DMS', tk: [
       N('DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.'),
-      N('Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.'),
+      N('Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.'),
       N('Colors come from your wallpaper. Plugins like Wisp add the little things.')] },
     { id: 'safe', name: 'Silverblue', check: N('updates and Fedora Silverblue'), tk: [
       N('The system updates itself overnight and switches over when you restart.'),

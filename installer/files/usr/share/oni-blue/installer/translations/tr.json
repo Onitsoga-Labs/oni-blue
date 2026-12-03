@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "İnternet"
   },
-  "Apps": {
-    "Apps": "Uygulamalar"
-  },
   "Privacy": {
     "Privacy": "Gizlilik"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "Saat dilimi"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "Saati sizinkiyle aynı olanı seçin."
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "Ağınızdaki diğer cihazlar (evde, işte veya bir kafedeki Wi-Fi) bilgisayarınızın adını görür. Oni Blue rastgele bir ad seçer, böylece siz yazmadıkça adınızı içermez."
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "Giriş ekranı"
   },
-  "Text console": {
-    "Text console": "Metin konsolu"
-  },
   "you": {
     "you": "sen"
-  },
-  "Your files": {
-    "Your files": "Dosyalarınız"
-  },
-  "Clock": {
-    "Clock": "Saat"
   },
   "Your style": {
     "Your style": "Stiliniz"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "Bağlan"
-  },
-  "Your apps": {
-    "Your apps": "Uygulamalarınız"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "Bunlar Oni Blue ile, doğrudan yükleyicide gelir; böylece ilk açılışta hazırdır. İnternet gerekmez. Çevrimiçi olduğunuzda kendilerini güncel tutarlar, uygulama mağazası Bazaar'da ise binlercesi daha var."
   },
   "All set, %1.": {
     "All set, %1.": "Her şey hazır, %1."
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Pixel Canlı"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "Düğmeler solda"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "Kapat ve büyüt düğmeleri her başlık çubuğunun solunda durur, Mac'teki gibi. Kapalı: sağda, Windows'taki gibi."
-  },
   "My screen has a notch": {
     "My screen has a notch": "Ekranımda çentik var"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "Yeni MacBook'larda olduğu gibi üst çubuğun ortasını kamera çentiği için boş bırakır. Saat ve diğerleri yanlara geçer."
-  },
-  "Password:": {
-    "Password:": "Parola:"
   },
   "RAM saver": {
     "RAM saver": "RAM tasarrufu"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "Duvar Kağıtları uygulamasında istediğiniz zaman daha fazla duvar kağıdı ekleyebilirsiniz."
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "Uygulamaları daha sonra uygulama mağazası Bazaar'dan ekleyip kaldırabilirsiniz."
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Bunları daha sonra değiştirin: Ayarlar → Hava Durumu ya da terminalde ujust privacy yazın."
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "Açtığınızda"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "Dili ve klavyeyi daha sonra Ayarlar'dan değiştirebilirsiniz."
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PİN'iniz ve bu bilgisayarın güvenlik çipi diskin kilidini açar. İlk açılış parolanızı bir kez sorar."
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "Seçimleriniz"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "Kopyalamadan önce: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Oni Blue kopyalarken: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "Seçimleriniz %1 ekledi: Oni Blue kopyalamadan sonra sizi bekledi."
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "Baştan sona: %1."
+  "Start to finish": {
+    "Start to finish": "Baştan sona"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "İsteğe bağlı. Burada internet yok mu? Bu adımı atlayın: uygulamalarınız yükleyiciyle birlikte gelir."
+  },
+  "Language": {
+    "Language": "Dil"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "Bu kurulum programı ve kurulduktan sonra Oni Blue için."
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "Tuşlarınızın nasıl yazdığı, burada ve Oni Blue'da. Kutuda deneyin."
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "Saati ayarlar. Saati sizinkiyle aynı olanı seçin."
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "Dili, klavyeyi ve saat dilimini daha sonra Ayarlar'dan değiştirebilirsiniz."
+  },
+  "Camera": {
+    "Camera": "Kamera"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Wi-Fi QR kodunu okumak için kullanıldı"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "Kamera yalnızca tarama açıkken açıktı. Görüntü bu bilgisayarda kaldı ve kaydedilmedi."
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Wi-Fi QR kodunu tara"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "QR kodu tara"
+  },
+  "Back to the list": {
+    "Back to the list": "Listeye dön"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Wi-Fi QR kodunu kameraya tutun: modeminizin üzerindekini ya da bir telefonun Wi-Fi'sini paylaşırken gösterdiğini."
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "Bu bir Wi-Fi kodu değil. Başka birini deneyin."
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "Kamera yalnızca bu açıkken açıktır. Görüntü bu bilgisayarda kalır ve kaydedilmez."
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "Kamera kullanılamadı. Bunun yerine ağınızı listeden seçin."
   }
 }

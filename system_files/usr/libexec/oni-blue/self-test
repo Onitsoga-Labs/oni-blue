@@ -67,7 +67,7 @@ else
     t "Super+. bound to the emoji picker"          grep -qE 'SUPER \+ period.*(oni-launcher emoji|spotlight toggleQuery)' "$H/.config/hypr/dms/binds.lua"
     t "Disk warnings on (oni-disk-watch.timer)"    uctl is-active --quiet oni-disk-watch.timer
     t "Weekly tidy-up on (oni-housekeeping.timer)" uctl is-active --quiet oni-housekeeping.timer
-    t "GNOME Web installed"                        test -f /usr/share/applications/org.gnome.Epiphany.desktop
+    t "GNOME Web installed"                        flatpak info org.gnome.Epiphany
     if [ -e "$H/.local/state/oni-blue/browsers-installed" ]; then
         t "Links open through the browser picker or a browser" sudo -u "$U" XDG_RUNTIME_DIR="/run/user/$UID_" sh -c 'xdg-settings get default-web-browser | grep -q .'
     elif uctl is-active --quiet oni-browser-setup.service; then

@@ -3,7 +3,6 @@
 -- which loads after this file and wins). Super+/ shows them all.
 
 -- === Same as Windows ===
-hl.bind("SUPER + Super_L", hl.dsp.exec_cmd("oni-launcher toggle"), { release = true, description = "Launcher (tap Super, like Start)" })
 hl.bind("SUPER + E", hl.dsp.exec_cmd("uwsm app -- dev.duxlabs.files.desktop"), { description = "Files" })
 hl.bind("SUPER + L", hl.dsp.exec_cmd("dms ipc call lock lock"), { description = "Lock" })
 hl.bind("SUPER + D", hl.dsp.exec_cmd("/usr/libexec/oni-blue/keys desktop"), { description = "Show desktop (again: back)" })

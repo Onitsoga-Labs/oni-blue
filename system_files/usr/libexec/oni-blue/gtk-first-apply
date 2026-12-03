@@ -14,11 +14,17 @@ GTK_SH=/usr/share/quickshell/dms/scripts/gtk.sh
 KEY="org.gnome.desktop.interface gtk-theme"
 
 rm -f "$MARK"
-# The installer's "window buttons on the left" (Title bars' own file): apps' own title
-# bars follow, once (hyprbars-toggle keeps them in step after that)
-if [ -f "$CFG/hypr/hyprbars-style.txt" ] || [ -f "$CFG/hypr/hyprbars-buttons.txt" ]; then
-    hyprbars-toggle sync-apps || true
-fi
+
+# Icons: DMS pushes its icon theme to GTK, Qt and the portal only when it's set, never
+# for the value a new account starts with. Set it to what it already is, through DMS
+# (its IPC), so DMS applies the person's own choice once. Nothing is changed.
+for _ in $(seq 1 60); do
+    v=$(dms ipc call settings get iconThemePerMode 2>/dev/null) && case "$v" in
+        true|false) dms ipc call settings set iconThemePerMode "$v" >/dev/null; break ;;
+    esac
+    sleep 2
+done
+
 [ -f "$GTK_SH" ] || exit 0
 # Set up already (by the person or DMS), or another GTK theme picked: leave it alone
 grep -qs 'dank-colors\.css' "$CFG/gtk-3.0/gtk.css" "$CFG/gtk-4.0/gtk.css" && exit 0

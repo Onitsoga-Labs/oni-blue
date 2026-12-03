@@ -13,3 +13,10 @@ export XDG_DATA_DIRS="/usr/share/oni-blue/hyprland:${XDG_DATA_DIRS}"
 # Yours wins: ~/.config/uwsm/env-hyprland loads after this file, so
 # `export GDK_WAYLAND_DISABLE=` there gives GTK the protocol back.
 export GDK_WAYLAND_DISABLE="${GDK_WAYLAND_DISABLE:-ext_background_effect_manager_v1}"
+# Qt apps take GTK's icon theme, which DMS sets (Settings → Theme → Icon theme). DMS's
+# own setup sets this too; without it Qt apps show plain icons and DMS warns when you
+# pick a theme. Yours wins (~/.config/uwsm/env-hyprland).
+export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-gtk3}"
+# DMS asks "sudo or run0?" when both are there (Fedora has both), for example when it
+# applies auto-login. sudo: your password, fingerprint or key in the terminal (pam.d/sudo).
+export DMS_PRIVESC="${DMS_PRIVESC:-sudo}"

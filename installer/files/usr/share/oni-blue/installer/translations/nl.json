@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "Internet"
   },
-  "Apps": {
-    "Apps": "Apps"
-  },
   "Privacy": {
     "Privacy": "Privacy"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "Tijdzone"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "Kies die waarvan de klok gelijkloopt met de jouwe."
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "Andere apparaten op je netwerk (wifi thuis, op het werk of in een café) zien je computernaam. Oni Blue kiest een willekeurige, dus je naam staat er niet in, tenzij je die intypt."
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "Aanmeldscherm"
   },
-  "Text console": {
-    "Text console": "Tekstconsole"
-  },
   "you": {
     "you": "jij"
-  },
-  "Your files": {
-    "Your files": "Je bestanden"
-  },
-  "Clock": {
-    "Clock": "Klok"
   },
   "Your style": {
     "Your style": "Jouw stijl"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "Verbinden"
-  },
-  "Your apps": {
-    "Your apps": "Je apps"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "Deze komen mee met Oni Blue, rechtstreeks in het installatieprogramma, dus ze zijn klaar als je voor het eerst start. Geen internet nodig. Zodra je online bent, houden ze zichzelf bij, en Bazaar, de appwinkel, heeft er nog duizenden meer."
   },
   "All set, %1.": {
     "All set, %1.": "Alles klaar, %1."
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Pixel Levendig"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "Knoppen links"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "Sluiten en maximaliseren staan links in elke titelbalk, zoals op een Mac. Uit: rechts, zoals op Windows."
-  },
   "My screen has a notch": {
     "My screen has a notch": "Mijn scherm heeft een notch"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "Houdt het midden van de bovenbalk vrij voor de cameranotch, zoals op nieuwere MacBooks. De klok en de rest gaan naar de zijkanten."
-  },
-  "Password:": {
-    "Password:": "Wachtwoord:"
   },
   "RAM saver": {
     "RAM saver": "RAM-besparing"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "Voeg altijd meer achtergronden toe in de app Achtergronden."
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "Voeg later apps toe of verwijder ze in Bazaar, de appwinkel."
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "Wijzig dit later: Instellingen → Weer, of typ ujust privacy in een terminal."
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "Als je hem aanzet"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "Je kunt de taal en het toetsenbord later wijzigen in Instellingen."
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "Je PIN en de beveiligingschip van deze computer ontgrendelen de schijf. De allereerste start vraagt één keer om je wachtwoord."
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "Jouw keuzes"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "Voor het kopiëren: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Terwijl Oni Blue kopieerde: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "Je keuzes voegden %1 toe: Oni Blue wachtte na het kopiëren op jou."
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "Van begin tot eind: %1."
+  "Start to finish": {
+    "Start to finish": "Van begin tot eind"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "Optioneel. Hier geen internet? Sla deze stap over: je apps komen mee met het installatieprogramma."
+  },
+  "Language": {
+    "Language": "Taal"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "Voor dit installatieprogramma, en voor Oni Blue na de installatie."
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "Hoe je toetsen typen, hier en in Oni Blue. Probeer het in het vak."
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "Stelt de klok in. Kies die waarvan de klok gelijkloopt met de jouwe."
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "Je kunt de taal, het toetsenbord en de tijdzone later wijzigen in Instellingen."
+  },
+  "Camera": {
+    "Camera": "Camera"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Gebruikt om een wifi-QR-code te lezen"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "De camera stond alleen aan terwijl het scannen open was. Het beeld bleef op deze computer en is niet bewaard."
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Wifi-QR-code scannen"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "QR-code scannen"
+  },
+  "Back to the list": {
+    "Back to the list": "Terug naar de lijst"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Houd de wifi-QR-code voor de camera: die op je router, of die een telefoon toont als hij zijn wifi deelt."
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "Dat is geen wifi-code. Probeer een andere."
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "De camera staat alleen aan zolang dit open is. Het beeld blijft op deze computer en wordt niet bewaard."
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "De camera kon niet worden gebruikt. Kies je netwerk liever uit de lijst."
   }
 }

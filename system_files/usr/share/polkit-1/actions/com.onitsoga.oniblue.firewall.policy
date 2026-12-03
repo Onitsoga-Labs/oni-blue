@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
-<!-- Oni Blue: the Firewall app (/usr/share/oni-blue/firewall-app) runs the firewall helper through
+<!-- Oni Blue: the Security app's Firewall page (/usr/share/oni-blue/security-app) runs the firewall helper through
      pkexec. An administrator's password, asked by DMS's own prompt, kept for a few
-     minutes so one visit asks once. docs/MAINTAINING.md -> Firewall app. -->
+     minutes so one visit asks once. docs/MAINTAINING.md -> Security app. -->
 <policyconfig>
   <vendor>Oni Blue</vendor>
   <vendor_url>https://github.com/Onitsoga-Labs/oni-blue</vendor_url>

@@ -197,9 +197,6 @@
   "Internet": {
     "Internet": "인터넷"
   },
-  "Apps": {
-    "Apps": "앱"
-  },
   "Privacy": {
     "Privacy": "개인정보"
   },
@@ -323,9 +320,6 @@
   "Time zone": {
     "Time zone": "시간대"
   },
-  "Pick the one whose clock matches yours.": {
-    "Pick the one whose clock matches yours.": "내 시계와 맞는 것을 고르세요."
-  },
   "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": {
     "Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.": "네트워크의 다른 기기(집, 회사, 카페의 Wi-Fi)에는 컴퓨터 이름이 보입니다. Oni Blue가 무작위 이름을 정하므로, 직접 입력하지 않는 한 내 이름은 들어가지 않습니다."
   },
@@ -335,17 +329,8 @@
   "Login screen": {
     "Login screen": "로그인 화면"
   },
-  "Text console": {
-    "Text console": "텍스트 콘솔"
-  },
   "you": {
     "you": "you"
-  },
-  "Your files": {
-    "Your files": "내 파일"
-  },
-  "Clock": {
-    "Clock": "시계"
   },
   "Your style": {
     "Your style": "내 스타일"
@@ -496,12 +481,6 @@
   },
   "Join": {
     "Join": "연결"
-  },
-  "Your apps": {
-    "Your apps": "내 앱"
-  },
-  "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": {
-    "These come with Oni Blue, right in the installer, so they're ready the first time you start. No internet needed. Once you're online they keep themselves up to date, and Bazaar, the app store, has thousands more.": "이 앱들은 설치 프로그램에 들어 있어 Oni Blue를 처음 시작할 때 바로 쓸 수 있습니다. 인터넷은 필요 없습니다. 온라인이 되면 스스로 최신 상태를 유지하며, 앱 스토어 Bazaar에는 수천 개가 더 있습니다."
   },
   "All set, %1.": {
     "All set, %1.": "모두 준비됐어요, %1 님."
@@ -704,20 +683,11 @@
   "Pixel Vivid": {
     "Pixel Vivid": "Pixel 비비드"
   },
-  "Buttons on the left": {
-    "Buttons on the left": "왼쪽 버튼"
-  },
-  "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": {
-    "Close and maximize sit at the left end of each title bar, as on a Mac. Off: at the right end, as on Windows.": "닫기와 최대화 버튼이 각 제목 표시줄의 왼쪽 끝에 있습니다(Mac처럼). 끄면 오른쪽 끝에 있습니다(Windows처럼)."
-  },
   "My screen has a notch": {
     "My screen has a notch": "화면에 노치가 있어요"
   },
   "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": {
     "Keeps the middle of the top bar free for the camera notch, as on newer MacBooks. The clock and the rest move to the sides.": "최신 MacBook처럼 상단 바의 가운데를 카메라 노치를 위해 비워 둡니다. 시계와 나머지는 양옆으로 옮겨집니다."
-  },
-  "Password:": {
-    "Password:": "비밀번호:"
   },
   "RAM saver": {
     "RAM saver": "RAM 절약"
@@ -797,9 +767,6 @@
   "Add more wallpapers any time in the Wallpapers app.": {
     "Add more wallpapers any time in the Wallpapers app.": "배경화면 앱에서 언제든 배경화면을 더 추가할 수 있습니다."
   },
-  "Add or remove apps later in Bazaar, the app store.": {
-    "Add or remove apps later in Bazaar, the app store.": "앱은 나중에 앱 스토어 Bazaar에서 추가하거나 지울 수 있습니다."
-  },
   "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": {
     "Change any of this later: Settings → Weather, or type ujust privacy in a terminal.": "나중에 바꿀 수 있습니다: 설정 → 날씨, 또는 터미널에 ujust privacy 를 입력하세요."
   },
@@ -871,9 +838,6 @@
   },
   "When you turn it on": {
     "When you turn it on": "켤 때"
-  },
-  "You can change the language and keyboard later in Settings.": {
-    "You can change the language and keyboard later in Settings.": "언어와 키보드는 나중에 설정에서 바꿀 수 있습니다."
   },
   "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": {
     "Your PIN and this computer's security chip unlock the disk. The very first start asks for your password once.": "PIN과 이 컴퓨터의 보안 칩이 디스크를 엽니다. 맨 처음 시작할 때만 비밀번호를 한 번 묻습니다."
@@ -1142,9 +1106,6 @@
   "Your choices": {
     "Your choices": "내 선택"
   },
-  "Before the copy: %1": {
-    "Before the copy: %1": "복사 전: %1"
-  },
   "While Oni Blue copied: %1": {
     "While Oni Blue copied: %1": "Oni Blue 복사 중: %1"
   },
@@ -1157,8 +1118,8 @@
   "Your choices added %1: Oni Blue waited for you after the copy.": {
     "Your choices added %1: Oni Blue waited for you after the copy.": "선택으로 %1이 늘었습니다. 복사 후 Oni Blue가 기다렸습니다."
   },
-  "Start to finish: %1.": {
-    "Start to finish: %1.": "처음부터 끝까지: %1."
+  "Start to finish": {
+    "Start to finish": "처음부터 끝까지"
   },
   "NVMe SSD": {
     "NVMe SSD": "NVMe SSD"
@@ -1222,5 +1183,50 @@
   },
   "Optional. No internet here? Skip this step: your apps come with the installer.": {
     "Optional. No internet here? Skip this step: your apps come with the installer.": "선택 사항입니다. 여기에 인터넷이 없나요? 이 단계를 건너뛰세요. 앱은 설치 프로그램에 들어 있습니다."
+  },
+  "Language": {
+    "Language": "언어"
+  },
+  "For this installer, and for Oni Blue once it's installed.": {
+    "For this installer, and for Oni Blue once it's installed.": "이 설치 프로그램과 설치된 뒤의 Oni Blue에 쓰입니다."
+  },
+  "How your keys type, here and in Oni Blue. Try it in the box.": {
+    "How your keys type, here and in Oni Blue. Try it in the box.": "키를 눌렀을 때 입력되는 방식입니다. 여기와 Oni Blue에서 같습니다. 상자에서 시험해 보세요."
+  },
+  "Sets the clock. Pick the one whose time matches yours.": {
+    "Sets the clock. Pick the one whose time matches yours.": "시계를 맞춥니다. 내 시계와 맞는 것을 고르세요."
+  },
+  "You can change the language, keyboard and time zone later in Settings.": {
+    "You can change the language, keyboard and time zone later in Settings.": "언어, 키보드, 시간대는 나중에 설정에서 바꿀 수 있습니다."
+  },
+  "Camera": {
+    "Camera": "카메라"
+  },
+  "Used to read a Wi-Fi QR code": {
+    "Used to read a Wi-Fi QR code": "Wi-Fi QR 코드를 읽는 데 사용됨"
+  },
+  "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": {
+    "The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.": "카메라는 스캔 화면이 열려 있는 동안에만 켜져 있었습니다. 영상은 이 컴퓨터에만 있었고 저장되지 않았습니다."
+  },
+  "Scan a Wi-Fi QR code": {
+    "Scan a Wi-Fi QR code": "Wi-Fi QR 코드 스캔"
+  },
+  "Scan a QR code": {
+    "Scan a QR code": "QR 코드 스캔"
+  },
+  "Back to the list": {
+    "Back to the list": "목록으로 돌아가기"
+  },
+  "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": {
+    "Hold the Wi-Fi QR code up to the camera: the one on your router, or one a phone shows when it shares its Wi-Fi.": "Wi-Fi QR 코드를 카메라에 비춰 주세요. 공유기에 붙은 코드나, 휴대폰이 Wi-Fi를 공유할 때 보여 주는 코드입니다."
+  },
+  "That code isn't a Wi-Fi code. Try another one.": {
+    "That code isn't a Wi-Fi code. Try another one.": "Wi-Fi 코드가 아닙니다. 다른 코드를 시도해 보세요."
+  },
+  "The camera is on only while this is open. The picture stays on this computer and isn't saved.": {
+    "The camera is on only while this is open. The picture stays on this computer and isn't saved.": "카메라는 이 화면이 열려 있는 동안에만 켜집니다. 영상은 이 컴퓨터에만 있고 저장되지 않습니다."
+  },
+  "Couldn't use the camera. Pick your network from the list instead.": {
+    "Couldn't use the camera. Pick your network from the list instead.": "카메라를 사용할 수 없습니다. 대신 목록에서 네트워크를 고르세요."
   }
 }

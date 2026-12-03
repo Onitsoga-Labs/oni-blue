@@ -6,7 +6,8 @@
 #   hyprbars-user.txt     one line per choice: class<TAB>bar|nobar[<TAB>exact window title]
 #                         No line means Auto. Old two-column lines work as before.
 #   hyprbars-style.txt    enabled=0 (no bars anywhere), all=1 (a bar on every window;
-#                         your app choices still win), side=left|right (the buttons)
+#                         your app choices still win). Buttons are always on the right
+#                         (owner, 2026-12-03); an old side=left line is ignored.
 #   hyprbars-buttons.txt  icon<TAB>action, from the outer edge in (close first = close
 #                         in the corner). No file: close, maximize, float.
 # Our defaults (what Auto means for a few apps): /usr/share/oni-blue/hypr/hyprbars-defaults.txt
@@ -14,19 +15,16 @@
 # runs `hyprctl reload`, so what you see at once is what you get after a restart.
 #
 # Commands (each prints the new state as JSON):
-#   json                          the state: windows, saved choices, buttons, side
+#   json                          the state: windows, saved choices, buttons
 #   set CLASS MODE [TITLE]        MODE auto|bar|nobar. TITLE: only windows with that title
 #   set-many CLASS MODE TITLE ... several at once (TITLE "" = every window of the app)
 #   reset                         every app back to Auto
 #   global auto|all|off           (on = auto, for older callers)
-#   side left|right
 #   buttons close,maximize,...    the whole list, from the outer edge in
 #   button-add ID | button-remove ID
 #   pick                          click a window: it gets focus, then the tab opens again
-#   sync-apps                     apps that draw their own title bar (GTK, libadwaita,
-#                                 Firefox, Chrome and other Chromium browsers) put their
-#                                 buttons on the same side, in the same order: GNOME's
-#                                 button-layout. side and the button commands do it too.
+# The button commands also set apps' own title bars (GTK, libadwaita, Firefox, Chrome and
+# other Chromium browsers) to the same buttons, in the same order: GNOME's button-layout.
 set -euo pipefail
 
 CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -66,14 +64,9 @@ gtk_layout() {
     while read -r id; do
         [[ "$id" == close || "$id" == maximize ]] && ids+=("$id")
     done < <(button_ids)
-    local IFS=,
-    if [[ "$(button_side)" == left ]]; then
-        printf '%s:appmenu' "${ids[*]}"
-    else
-        local rev=() i
-        for ((i = ${#ids[@]} - 1; i >= 0; i--)); do rev+=("${ids[i]}"); done
-        printf 'appmenu:%s' "${rev[*]}"
-    fi
+    local IFS=, rev=() i
+    for ((i = ${#ids[@]} - 1; i >= 0; i--)); do rev+=("${ids[i]}"); done
+    printf 'appmenu:%s' "${rev[*]}"
 }
 
 sync_apps() {
@@ -131,7 +124,7 @@ reset_rows() {
     mv "$tmp" "$FILE"
 }
 
-# ── All windows and the button side ──
+# ── All windows ──
 
 style_get() {
     local v=""
@@ -143,8 +136,8 @@ style_write() {
     local tmp
     tmp=$(mktemp "$STYLE.XXXXXX")
     {
-        printf '%s\n' '# Title bars for every window (DMS → Title bars). enabled=0: none. all=1: on every window, your app choices still win. side: where the buttons go.'
-        printf 'enabled=%s\nall=%s\nside=%s\n' "$1" "$2" "$3"
+        printf '%s\n' '# Title bars for every window (DMS → Title bars). enabled=0: none. all=1: on every window, your app choices still win.'
+        printf 'enabled=%s\nall=%s\n' "$1" "$2"
     } > "$tmp"
     mv "$tmp" "$STYLE"
 }
@@ -159,27 +152,13 @@ global_mode() {
     fi
 }
 
-button_side() {
-    [[ "$(style_get side right)" == left ]] && printf 'left' || printf 'right'
-}
-
 set_global() {
-    local side
-    side=$(button_side)
     case "$1" in
-        auto|on) style_write 1 0 "$side" ;;
-        all) style_write 1 1 "$side" ;;
-        off) style_write 0 "$(style_get all 0)" "$side" ;;
+        auto|on) style_write 1 0 ;;
+        all) style_write 1 1 ;;
+        off) style_write 0 "$(style_get all 0)" ;;
         *) return 2 ;;
     esac
-}
-
-set_side() {
-    case "$1" in
-        left|right) ;;
-        *) return 2 ;;
-    esac
-    style_write "$(style_get enabled 1)" "$(style_get all 0)" "$1"
 }
 
 # ── Buttons ──
@@ -246,7 +225,6 @@ emit_json() {
     btn=$(button_ids | jq -Rsc 'split("\n") | map(select(length > 0))')
     jq -nc \
         --arg global "$(global_mode)" \
-        --arg side "$(button_side)" \
         --argjson buttons "$btn" \
         --argjson catalog "$(button_catalog | jq -Rsc 'split("\n") | map(select(length > 0) | split("\t") | {id: .[0], label: .[2]})')" \
         --argjson user "$(user_rows | rows_json)" \
@@ -288,7 +266,6 @@ emit_json() {
                 })) as $windows
         | {
             global: $global,
-            side: $side,
             buttons: $buttons,
             catalog: $catalog,
             windows: $windows,
@@ -359,12 +336,6 @@ case "${1:-}" in
         emit_json
         exit 0
         ;;
-    side)
-        set_side "${2:-}" || exit 2
-        apply_now
-        emit_json
-        exit 0
-        ;;
     buttons)
         IFS=',' read -r -a list <<<"${2:-}"
         save_buttons "${list[@]}"
@@ -384,10 +355,6 @@ case "${1:-}" in
         save_buttons "${list[@]}"
         apply_now
         emit_json
-        exit 0
-        ;;
-    sync-apps)
-        sync_apps
         exit 0
         ;;
     pick)

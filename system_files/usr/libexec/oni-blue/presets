@@ -20,8 +20,6 @@ Nothing here runs at login or reload; only on a click (or once, at the first log
                 S = windows | mac | gnome | default
                 --cmd-copy: "Use ⌘ in apps, like a Mac" (Mac keys only)
                 --swap-alt-win: DMS's keyboardOptions gets altwin:swap_alt_win
-                [--buttons left|right]   window buttons, through hyprbars-toggle (title
-                bars and apps' own title bars)
   presets reset                    everything back to Oni Blue's defaults
   presets update                   download newer presets from GitHub (only when asked)
   presets validate FILE            check a presets file against the allowlist
@@ -612,10 +610,10 @@ def lock():
 
 # ── Commands ──
 
-def cmd_apply(keys=None, gestures=None, scroll=None, cmd_copy=None, swap=None, buttons=None):
+def cmd_apply(keys=None, gestures=None, scroll=None, cmd_copy=None, swap=None):
     presets, _ = load_presets()
     state = load_state()
-    result = {"ok": True, "kept": [], "keys": None, "gestures": None, "scroll": None, "swap": None, "buttons": None}
+    result = {"ok": True, "kept": [], "keys": None, "gestures": None, "scroll": None, "swap": None}
     k = keys or state.get("keys", "default")
     c = state.get("cmdCopy", False) if cmd_copy is None else cmd_copy
     if k != "mac":
@@ -646,37 +644,13 @@ def cmd_apply(keys=None, gestures=None, scroll=None, cmd_copy=None, swap=None, b
         r = apply_swap(swap)
         result["swap"] = r
         result["ok"] = result["ok"] and r == "ok"
-    if buttons is not None:
-        r = apply_buttons(buttons)
-        result["buttons"] = r
-        result["ok"] = result["ok"] and r == "ok"
     save_state(state)
     if result["keys"] or result["gestures"]:
         time.sleep(0.5)  # DMS saves the gesture choices a moment after the call
         hypr_reload()
     result["state"] = public_state(state)
     result["state"]["swapAltWin"] = swap_on()
-    result["state"]["buttonsLeft"] = buttons_left()
     return result
-
-
-def buttons_left():
-    """The window buttons' side: Title bars' own file is the truth (hyprbars-toggle)."""
-    path = os.path.join(_home_dir("XDG_CONFIG_HOME", ".config"), "hypr", "hyprbars-style.txt")
-    try:
-        with open(path, encoding="utf-8") as f:
-            return any(line.strip() == "side=left" for line in f)
-    except OSError:
-        return False
-
-
-def apply_buttons(left):
-    try:
-        r = subprocess.run(["hyprbars-toggle", "side", "left" if left else "right"],
-                           capture_output=True, timeout=30)
-        return "ok" if r.returncode == 0 else "failed"
-    except (OSError, subprocess.TimeoutExpired):
-        return "failed"
 
 
 def swap_on():
@@ -697,7 +671,6 @@ def cmd_status():
     pub = public_state(state)
     # Read from DMS each time: DMS's setting is the truth, not a copy of ours
     pub["swapAltWin"] = swap_on()
-    pub["buttonsLeft"] = buttons_left()
     return {
         "state": pub,
         "source": source,
@@ -807,12 +780,10 @@ def main(argv):
             it = iter(rest)
             for a in it:
                 name = {"--keys": "keys", "--gestures": "gestures", "--scroll": "scroll",
-                        "--cmd-copy": "cmd_copy", "--swap-alt-win": "swap", "--buttons": "buttons"}.get(a)
+                        "--cmd-copy": "cmd_copy", "--swap-alt-win": "swap"}.get(a)
                 val = next(it, "")
                 if name in ("cmd_copy", "swap") and val in ("on", "off"):
                     opts[name] = val == "on"
-                elif name == "buttons" and val in ("left", "right"):
-                    opts[name] = val == "left"
                 elif name and val in CHOICES:
                     opts[name] = val
                 else:

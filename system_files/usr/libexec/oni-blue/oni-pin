@@ -22,8 +22,11 @@ between. A person can only ask about their own account; root about any.
                                    (stdin when not a terminal: password, PIN, [hours])
   oni-pin window HOURS             how long the PIN works after the password (1-720)
   oni-pin off [USER]               turn it off (another account's: as root)
-One password for the account and the disk (oni-passwd.socket):
-  oni-pin password                 change your password; the disk's too when it's the same
+One password for the main account and the disk (oni-passwd.socket):
+  oni-pin password                 change your password; the disk's too for the main account
+  oni-pin reset USER               an admin sets another account's password (not the main
+                                   one's): your password, then theirs. Their PIN goes off and
+                                   their saved passwords (keyring) start empty, kept aside
   oni-pin disk [--json]            how the disk is locked: chip, recovery key, password
   oni-pin recovery                 a new recovery key (the old one stops working)
   oni-pin chip [--recovery]        set up the TPM chip again (new chip, or none before):
@@ -240,7 +243,8 @@ def encrypted():
 LOCKOUT = "/var/lib/oni-blue/tpm/lockout"   # the chip's lockout password (installer)
 NOTOKMOD = "systemd.setenv=SYSTEMD_CRYPTSETUP_USE_TOKEN_MODULE=0"
 RK_RE = re.compile(r"([cbdefghijklnrtuv]{8}-){7}[cbdefghijklnrtuv]{8}")
-DISK_OPS = ("disk", "password", "recovery", "chip", "chip-reset")
+DISK_OPS = ("disk", "password", "recovery", "chip", "chip-reset", "reset")
+MAIN = "/etc/oni-blue/main-account"   # the account whose password opens the disk (installer)
 
 
 def chip_here():
@@ -271,6 +275,36 @@ def in_wheel(user):
         return user in grp.getgrnam("wheel").gr_mem or pwd.getpwnam(user).pw_gid == grp.getgrnam("wheel").gr_gid
     except KeyError:
         return False
+
+
+def people():
+    """Accounts people log in to: uid 1000 and up, with a real shell."""
+    return [p for p in pwd.getpwall() if 1000 <= p.pw_uid < 60000
+            and not p.pw_shell.endswith(("nologin", "/false"))]
+
+
+def main_account():
+    """The main account: only its password opens the disk, so only it changes the disk.
+    The installer names it in MAIN; older installs: the first admin (it made the disk)."""
+    try:
+        name = open(MAIN).read().strip()
+        pwd.getpwnam(name)
+        return name
+    except (OSError, KeyError):
+        pass
+    admins = sorted((p.pw_uid, p.pw_name) for p in people() if in_wheel(p.pw_name))
+    return admins[0][1] if admins else ""
+
+
+def keyring_aside(user):
+    """After a reset the old keyring can't open (its password is gone): keep it aside, so
+    the next login starts an empty one with the new password. Nothing is deleted."""
+    home = pwd.getpwnam(user).pw_dir
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    for rel in (".local/share/keyrings/login.keyring", ".local/share/keyrings/v1/login.keyring"):
+        p = os.path.join(home, rel)
+        if os.path.realpath(p) == p and os.path.isfile(p):   # no links followed in their home
+            os.rename(p, f"{p}.before-reset-{stamp}")
 
 
 class Secret:
@@ -409,10 +443,12 @@ def disk_answer(peer, user, op, req):
     dev = luks_dev()
     s = slots(dev) if dev else {"chip": [], "recovery": [], "plain": []}
     admin = peer == 0 or in_wheel(user)
+    main_name = main_account()
+    main = user == main_name
     if op == "disk":
         return {"ok": True, "encrypted": bool(dev), "chip": bool(s["chip"]), "chipHere": chip_here(),
                 "recovery": bool(s["recovery"]), "plain": bool(s["plain"]), "admin": admin,
-                "lockout": os.path.exists(LOCKOUT)}
+                "main": main, "mainName": main_name, "lockout": os.path.exists(LOCKOUT)}
     if not password_ok(user, password):
         time.sleep(2)
         return no("password")
@@ -421,7 +457,7 @@ def disk_answer(peer, user, op, req):
         if not new or "\n" in new or "\0" in new:
             return no("new")
         disk = "none"
-        if dev and admin:
+        if dev and main:   # other accounts' passwords never touch the disk
             # The rule the installer uses: 6 with the chip, 10 without
             least = 6 if s["chip"] and not s["plain"] else 10
             if len(new) < least and (s["chip"] or plain_opens(dev, password)):
@@ -441,8 +477,36 @@ def disk_answer(peer, user, op, req):
         if rec:
             open_window(user, new, rec)
         return {"ok": True, "disk": disk}
+    if op == "reset":
+        target = req.get("target") if isinstance(req.get("target"), str) else ""
+        new = req.get("new") if isinstance(req.get("new"), str) else ""
+        if not admin:
+            return no("admin")
+        # The main account's password is the disk's too: only it changes it, so they match
+        if target in (user, main_name) or target not in [p.pw_name for p in people()]:
+            return no("target")
+        if not new or "\n" in new or "\0" in new:
+            return no("new")
+        try:
+            r = subprocess.run(["chpasswd"], input=f"{target}:{new}\n", capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            r = None
+        if not r or r.returncode != 0:
+            return no("account")
+        try:   # their PIN opened with the old password: off, like a new account
+            os.remove(os.path.join(STATE, target))
+        except FileNotFoundError:
+            pass
+        close_window(target)
+        try:
+            keyring_aside(target)
+        except OSError as e:
+            print(f"oni-passwd: keyring of {target}: {e}", file=sys.stderr)
+        return {"ok": True}
     if not dev:
         return no("plain")
+    if op in ("recovery", "chip") and not main:
+        return no("main")
     if not admin:
         return no("admin")
     if op == "recovery":
@@ -705,6 +769,8 @@ WHY = {
     "recovery": "That recovery key doesn't open the disk.",
     "account": "Couldn't change the account's password. Nothing changed.",
     "admin": "That needs an administrator's account.",
+    "main": "Only the main account, whose password opens the disk, can do that.",
+    "target": "That account's password can't be reset here: not your own (change it as usual), and not the main account's.",
     "nochip": "This computer has no TPM 2.0 chip (or it's off in the firmware settings).",
     "lockout": "The chip's lockout password isn't on this computer (/var/lib/oni-blue/tpm/lockout), or the chip refused it.",
     "op": "Not possible.",
@@ -783,7 +849,7 @@ def cli(argv):
         else:
             print(WHY.get(r.get("why"), "Not possible."))
         return 0 if r.get("ok") else 1
-    if cmd in ("password", "recovery", "chip", "chip-reset", "disk"):
+    if cmd in ("password", "recovery", "chip", "chip-reset", "disk", "reset"):
         return disk_cli(cmd, args, as_json)
     print(__doc__.split("\n\n")[-1])
     return 2
@@ -812,6 +878,18 @@ def disk_cli(cmd, args, as_json):
     got = lines_in(3)
     password = got[0] if got else getpass.getpass("Your password: ")
     req = {"op": cmd, "password": password}
+    if cmd == "reset":
+        if not args:
+            print("Use: oni-pin reset USER")
+            return 2
+        req["target"] = args[0]
+        if got:
+            req["new"] = got[1]
+        else:
+            req["new"] = getpass.getpass(f"New password for {args[0]}: ")
+            if getpass.getpass("Again: ") != req["new"]:
+                print("The two passwords don't match.")
+                return 1
     if cmd == "password":
         if got:
             req["new"] = got[1]
@@ -838,6 +916,8 @@ def disk_cli(cmd, args, as_json):
         print("    " + r["key"])
     elif cmd == "chip":
         print("Done: your password goes through the chip from the next start.")
+    elif cmd == "reset":
+        print(f"Done: {args[0]}'s password changed. Their PIN is off and their saved passwords start empty.")
     else:
         print("Done: the chip forgot the wrong tries.")
     return 0 if r.get("ok") else 1
@@ -931,6 +1011,19 @@ def selftest():
     g["luks_dev"] = lambda: None
     assert answer(0, {"op": "disk", "user": u}, True)["encrypted"] is False
     assert answer(0, {"op": "password", "user": u, "password": "nope", "new": "x"}, True)["why"] == "password"
+    # Reset: admins only, never your own or the main account's; the disk stays out
+    g["password_ok"] = lambda user, p: True
+    g["in_wheel"] = lambda user: user == u
+    g["main_account"] = lambda: "main-one"
+    reset = lambda target: answer(0, {"op": "reset", "user": u, "target": target, "new": "n"}, True)
+    assert reset(u)["why"] == "target" and reset("main-one")["why"] == "target"
+    assert reset("nobody-here")["why"] == "target"
+    g["in_wheel"] = lambda user: False
+    if os.getuid() != 0:   # root (the build) is always an admin
+        assert answer(os.getuid(), {"op": "reset", "user": u, "target": "x", "new": "n"}, True)["why"] == "admin"
+    assert answer(0, {"op": "disk", "user": u}, True)["main"] is False
+    g["main_account"] = lambda: u
+    assert answer(0, {"op": "disk", "user": u}, True)["main"] is True
     # Bad names never reach a path
     for bad in ("../etc", "Root", "a/b", "", "x" * 40):
         assert ask_(0, op="status", user=bad)["why"] == "who", bad

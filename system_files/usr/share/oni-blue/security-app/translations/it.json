@@ -1,0 +1,551 @@
+{
+  "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": {
+    "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": "%1 riceve una nuova password. I suoi file restano. Il suo PIN si disattiva e le sue password salvate (il portachiavi) ripartono vuote: le vecchie vengono messe da parte ma non si possono aprire. Comunica la nuova password; potrà cambiarla da qui."
+  },
+  "%1 hours": {
+    "%1 hours": "%1 ore"
+  },
+  "%1 is back to the default.": {
+    "%1 is back to the default.": "%1 è tornato al valore predefinito."
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1 è chiuso."
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1 è aperto alla tua rete."
+  },
+  "1 week": {
+    "1 week": "1 settimana"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "Un PIN richiede un disco cifrato, e questo non lo è."
+  },
+  "Accounts": {
+    "Accounts": "Account"
+  },
+  "Accounts on this computer": {
+    "Accounts on this computer": "Account su questo computer"
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Aggiungi un'impronta digitale"
+  },
+  "Add a security key": {
+    "Add a security key": "Aggiungi una chiave di sicurezza"
+  },
+  "Add another finger": {
+    "Add another finger": "Aggiungi un altro dito"
+  },
+  "Add another key": {
+    "Add another key": "Aggiungi un'altra chiave"
+  },
+  "Add or remove accounts": {
+    "Add or remove accounts": "Aggiungi o rimuovi account"
+  },
+  "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": {
+    "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": "Aggiungere e rimuovere account e scegliere chi è amministratore si fa in Impostazioni DMS → Utenti. I nuovi account non aprono mai il disco."
+  },
+  "Administrator": {
+    "Administrator": "Amministratore"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "Tutte e dieci le dita sono state aggiunte."
+  },
+  "Apps": {
+    "Apps": "App"
+  },
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "All'avvio digiti la password del disco, poi vai dritto al desktop, come un telefono dopo il PIN. La schermata di blocco chiede ancora la password o il PIN. Le password salvate (il portachiavi) restano bloccate finché un'app non ne ha bisogno: allora digita la password una volta."
+  },
+  "Auto-login": {
+    "Auto-login": "Accesso automatico"
+  },
+  "Blocked by the firewall.": {
+    "Blocked by the firewall.": "Bloccato dal firewall."
+  },
+  "Both": {
+    "Both": "Entrambi"
+  },
+  "Cancel": {
+    "Cancel": "Annulla"
+  },
+  "Change password": {
+    "Change password": "Cambia password"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "Le modifiche chiedono la tua password e restano dopo riavvii e aggiornamenti. In un terminale: ujust firewall."
+  },
+  "Close": {
+    "Close": "Chiudi"
+  },
+  "Closed": {
+    "Closed": "Chiusa"
+  },
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "Impossibile cambiare la password. Non è cambiato nulla."
+  },
+  "DMS didn't take the change. Try it in DMS Settings.": {
+    "DMS didn't take the change. Try it in DMS Settings.": "DMS non ha accettato la modifica. Prova in Impostazioni DMS."
+  },
+  "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": {
+    "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": "DMS completa l'operazione: premi Applica modifiche in Impostazioni → Greeter. Ti chiede la password una volta."
+  },
+  "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
+    "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS non risponde. L'accesso automatico è in Impostazioni DMS → Greeter."
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Non rilevato. Tocca di nuovo, con tutto il polpastrello."
+  },
+  "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
+    "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Fatto: la password di %1 è cambiata. Il suo PIN è disattivato e le sue password salvate ripartono vuote."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Fatto: il chip ha dimenticato i tentativi sbagliati."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Fatto: la password del tuo account è cambiata. Il disco mantiene la sua password, che era diversa."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Fatto: la tua password è cambiata, anche per il disco."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Fatto: la tua password è cambiata."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Fatto: dal prossimo avvio la tua password passa dal chip."
+  },
+  "Each person sets their own PIN here. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. In a terminal: ujust pin.": "Ognuno imposta qui il proprio PIN. In un terminale: ujust pin."
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "Ogni porta è aperta a tutti nella tua rete. Il firewall resta spento finché non lo accendi."
+  },
+  "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": {
+    "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": "Ognuno ha la propria password, il proprio PIN e i propri file. Solo la password dell'account principale apre il disco."
+  },
+  "Fingerprint": {
+    "Fingerprint": "Impronta digitale"
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Impronta aggiunta. Ora sblocca lo schermo."
+  },
+  "Fingerprint and keys": {
+    "Fingerprint and keys": "Impronte e chiavi"
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Impronta digitale e chiave di sicurezza"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Impronta digitale: %1 aggiunte. Sbloccano lo schermo."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Impronta digitale: nessuna aggiunta per ora."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Impronte rimosse."
+  },
+  "Firewall": {
+    "Firewall": "Firewall"
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Dimentica i tentativi sbagliati"
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Ricevuto. Solleva il dito e tocca di nuovo."
+  },
+  "Host a Minecraft world (Java Edition)": {
+    "Host a Minecraft world (Java Edition)": "Ospita un mondo Minecraft (Java Edition)"
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "Per quanto tempo il PIN funziona dopo la tua password"
+  },
+  "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": {
+    "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": "Se perdi la password, la chiave di recupero apre il disco all'avvio. Una nuova sostituisce la vecchia."
+  },
+  "In a terminal: ujust password.": {
+    "In a terminal: ujust password.": "In un terminale: ujust password."
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "Mantieni le stesse cartelle sui tuoi dispositivi"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Come su un telefono: dopo aver digitato la tua password, un PIN breve ti fa accedere e sblocca lo schermo. La tua password serve ancora dopo un riavvio e ogni 72 ore, o per il tempo che scegli qui sotto. Dopo 5 PIN sbagliati, di nuovo la password. La tua password funziona sempre."
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "Collega il tuo telefono a questo computer"
+  },
+  "Listening now": {
+    "Listening now": "In ascolto ora"
+  },
+  "Log in automatically": {
+    "Log in automatically": "Accedi automaticamente"
+  },
+  "Log in from another computer. The SSH server must be on too.": {
+    "Log in from another computer. The SSH server must be on too.": "Accedi da un altro computer. Anche il server SSH deve essere attivo."
+  },
+  "Main account: opens the disk": {
+    "Main account: opens the disk": "Account principale: apre il disco"
+  },
+  "Main account: your password opens the disk": {
+    "Main account: your password opens the disk": "Account principale: la tua password apre il disco"
+  },
+  "Maximize": {
+    "Maximize": "Ingrandisci"
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "Nuovo PIN, da 4 a 12 cifre (vuoto: mantieni quello attuale)"
+  },
+  "New password": {
+    "New password": "Nuova password"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Nuova password, almeno %1 caratteri"
+  },
+  "New recovery key": {
+    "New recovery key": "Nuova chiave di ripristino"
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "Nessun lettore di impronte trovato. Alcuni lettori richiedono un driver che Oni Blue non ha ancora."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Nessuna chiave ha risposto. Collegala, premi «Aggiungi una chiave di sicurezza», poi toccala quando lampeggia."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Non è cambiato nulla."
+  },
+  "Nothing is listening right now.": {
+    "Nothing is listening right now.": "Al momento nessuno è in ascolto."
+  },
+  "Off: the login screen asks for your password or PIN.": {
+    "Off: the login screen asks for your password or PIN.": "No: la schermata di accesso chiede la password o il PIN."
+  },
+  "On: from the next start, you go straight to your desktop.": {
+    "On: from the next start, you go straight to your desktop.": "Sì: dal prossimo avvio vai dritto al desktop."
+  },
+  "On: other computers on your network can reach the app here.": {
+    "On: other computers on your network can reach the app here.": "Attivo: gli altri computer della tua rete possono raggiungere qui l'app."
+  },
+  "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
+    "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Ancora un passaggio: lo applica DMS. In Impostazioni DMS → Greeter, premi Applica modifiche. Ti chiede la password una volta."
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Una sola password ti fa accedere e sblocca il disco all'avvio, tramite il chip di sicurezza di questo computer, che impedisce di indovinarla."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Una sola password ti fa accedere e sblocca il disco all'avvio."
+  },
+  "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": {
+    "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": "Solo l'account principale (%1) può accedere automaticamente: la sua password apre il disco all'avvio, quindi nulla viene saltato."
+  },
+  "Only the main account, whose password opens the disk, can do that.": {
+    "Only the main account, whose password opens the disk, can do that.": "Solo l'account principale, la cui password apre il disco, può farlo."
+  },
+  "Only this computer can reach (%1)": {
+    "Only this computer can reach (%1)": "Solo questo computer può raggiungerli (%1)"
+  },
+  "Open": {
+    "Open": "Apri"
+  },
+  "Open DMS Settings → Greeter": {
+    "Open DMS Settings → Greeter": "Apri Impostazioni DMS → Greeter"
+  },
+  "Open DMS Settings → Users": {
+    "Open DMS Settings → Users": "Apri Impostazioni DMS → Utenti"
+  },
+  "Open to your network": {
+    "Open to your network": "Aperta alla tua rete"
+  },
+  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
+    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Gli altri computer della tua rete possono raggiungere le porte da 1025 a 65535, per giochi, condivisione di file e app che avvii, come su Fedora Workstation. Le porte da 1 a 1024 sono chiuse, SSH (22) compreso. Le tue connessioni in uscita non sono mai bloccate."
+  },
+  "Other devices on your network can reach it.": {
+    "Other devices on your network can reach it.": "Gli altri dispositivi della tua rete possono raggiungerlo."
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PIN cambiato. Ora funziona."
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "Il PIN è disattivato. Accedi e sblocchi con la tua password."
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "Il PIN è attivo. Ora funziona."
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN, da 4 a 12 cifre"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN: disattivato. Accedi e sblocchi con la tua password."
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN: attivo. Ora funziona, fino a %1."
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN: attivo. Troppi PIN sbagliati: digita la tua password una volta, poi il PIN funziona di nuovo."
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: attivo. Digita la tua password una volta (accesso o sblocco), poi il PIN funziona."
+  },
+  "Password": {
+    "Password": "Password"
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "Scegli per quanto tempo funziona il PIN."
+  },
+  "Port, like 8080 or 6000-6010": {
+    "Port, like 8080 or 6000-6010": "Porta, come 8080 o 6000-6010"
+  },
+  "Ports": {
+    "Ports": "Porte"
+  },
+  "Programs on this computer waiting for connections. Start a server and it shows up here.": {
+    "Programs on this computer waiting for connections. Start a server and it shows up here.": "Programmi su questo computer in attesa di connessioni. Avvia un server e comparirà qui."
+  },
+  "Recovery key": {
+    "Recovery key": "Chiave di recupero"
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Chiave di ripristino, solo se la tua password non apre il disco"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play e trasferimenti di giochi tra i tuoi computer"
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Rimuovi impronte digitali"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Rimuovi chiavi di sicurezza"
+  },
+  "Reset": {
+    "Reset": "Reimposta"
+  },
+  "Reset password": {
+    "Reset password": "Reimposta password"
+  },
+  "Restore": {
+    "Restore": "Ripristina"
+  },
+  "Save": {
+    "Save": "Salva"
+  },
+  "Saved.": {
+    "Saved.": "Salvato."
+  },
+  "Security": {
+    "Security": "Sicurezza"
+  },
+  "Security chip": {
+    "Security chip": "Chip di sicurezza"
+  },
+  "Security key": {
+    "Security key": "Chiave di sicurezza"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "Chiave di sicurezza aggiunta. Ora sblocca lo schermo."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Chiave di sicurezza: %1 aggiunte. Sbloccano lo schermo."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Chiave di sicurezza: nessuna aggiunta per ora."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "Le chiavi di sicurezza non sono supportate su questo sistema."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "Chiavi di sicurezza rimosse."
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "Invia file a telefoni e computer vicini"
+  },
+  "Set up the chip again": {
+    "Set up the chip again": "Configura di nuovo il chip"
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "Mostra un sito web da questo computer"
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Qualcosa è andato storto. Non è cambiato nulla."
+  },
+  "Standard account": {
+    "Standard account": "Account standard"
+  },
+  "System service": {
+    "System service": "Servizio di sistema"
+  },
+  "That account's password can't be reset here.": {
+    "That account's password can't be reset here.": "La password di questo account non può essere reimpostata qui."
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "Non ha funzionato. In un terminale, ujust firewall ne mostra il motivo."
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "Serve un account amministratore."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Quella password non apre il disco."
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "Quella password non è corretta."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Quella chiave di ripristino non apre il disco."
+  },
+  "The PIN again": {
+    "The PIN again": "Di nuovo il PIN"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "Il PIN deve avere da 4 a 12 cifre."
+  },
+  "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
+    "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "Il chip fa aprire il disco solo con la tua password e impedisce di indovinarla. Dopo una nuova scheda madre, o se il chip è stato reimpostato, configuralo di nuovo."
+  },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "La password di blocco del chip non è su questo computer, oppure il chip l'ha rifiutata."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "Il dito non è stato aggiunto. Riprova e, a ogni richiesta, solleva il dito e tocca di nuovo il lettore."
+  },
+  "The firewall is off": {
+    "The firewall is off": "Il firewall è spento"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "Il firewall è spento."
+  },
+  "The firewall is on": {
+    "The firewall is on": "Il firewall è acceso"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "Il firewall è acceso."
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "Non è stato possibile leggere lo stato del firewall."
+  },
+  "The new password again": {
+    "The new password again": "La nuova password ancora una volta"
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Il chip di sicurezza non risponde: all'avvio usa la tua chiave di ripristino, poi configura di nuovo il chip qui sotto."
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "I due PIN non corrispondono."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "Le due password non corrispondono."
+  },
+  "Their new password": {
+    "Their new password": "La sua nuova password"
+  },
+  "Their new password again": {
+    "Their new password again": "La sua nuova password, di nuovo"
+  },
+  "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
+    "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Questi ascoltano su localhost, quindi gli altri dispositivi non possono raggiungerli, con o senza firewall. Per provarne uno da un altro dispositivo, avvialo su 0.0.0.0."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Restano su questo computer. Per la schermata di accesso, attivale anche in Impostazioni → Greeter. Tieni disattivata «Usa l'autenticazione PAM di sistema» in Impostazioni → Schermata di blocco: quando è attiva, DMS esclude impronte e chiavi."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Questo computer ha un chip di sicurezza che il disco non usa ancora. Con il chip, i tentativi sbagliati all'avvio vengono bloccati e la password può essere più corta."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "Questo computer non ha un chip TPM 2.0, oppure è disattivato nelle impostazioni del firmware."
+  },
+  "This computer on your network": {
+    "This computer on your network": "Questo computer sulla tua rete"
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "Il disco di questo computer non è cifrato, quindi il PIN è disattivato. Accedi con la tua password. (La cifratura si sceglie quando si installa Oni Blue.)"
+  },
+  "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
+    "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Questo disco non è cifrato: chiunque accenda questo computer ottiene il tuo desktop."
+  },
+  "To test from another device on the same network, use one of these addresses with the port, like %1.": {
+    "To test from another device on the same network, use one of these addresses with the port, like %1.": "Per provare da un altro dispositivo sulla stessa rete, usa uno di questi indirizzi con la porta, ad esempio %1."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Tocca il lettore, solleva il dito e tocca di nuovo finché non ha finito."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Tocca la tua chiave di sicurezza quando lampeggia."
+  },
+  "Turn off": {
+    "Turn off": "Spegni"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "Disattiva PIN"
+  },
+  "Turn on": {
+    "Turn on": "Accendi"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "Attiva PIN"
+  },
+  "Type a new password.": {
+    "Type a new password.": "Scrivi una nuova password."
+  },
+  "Type a port from 1 to 65535, or a range like 6000-6010.": {
+    "Type a port from 1 to 65535, or a range like 6000-6010.": "Scrivi una porta da 1 a 65535, o un intervallo come 6000-6010."
+  },
+  "Type your password in the window that opened.": {
+    "Type your password in the window that opened.": "Scrivi la password nella finestra che si è aperta."
+  },
+  "Use Oni Blue's firewall": {
+    "Use Oni Blue's firewall": "Usa il firewall di Oni Blue"
+  },
+  "Use the security chip": {
+    "Use the security chip": "Usa il chip di sicurezza"
+  },
+  "Web server": {
+    "Web server": "Server web"
+  },
+  "Who on your network may connect to this computer.": {
+    "Who on your network may connect to this computer.": "Chi sulla tua rete può connettersi a questo computer."
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "Con questo disco la password deve avere almeno %1 caratteri."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Ci sto lavorando. Può volerci un minuto…"
+  },
+  "You": {
+    "You": "Tu"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Hai anche regole tue in /etc/oni-blue/firewall.d. Questa pagina le lascia come sono."
+  },
+  "You haven't changed any port. The default above is in use.": {
+    "You haven't changed any port. The default above is in use.": "Non hai cambiato nessuna porta. Si usa l'impostazione predefinita qui sopra."
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": "Hai scelto firewalld di Fedora. Cambialo con firewall-cmd, o torna al firewall di Oni Blue."
+  },
+  "Your changes. Reset puts a port back to the default.": {
+    "Your changes. Reset puts a port back to the default.": "Le tue modifiche. Reimposta riporta una porta al valore predefinito."
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "La tua nuova chiave di ripristino. La vecchia non funziona più. Scrivila o fotografala, e tienila lontana da questo computer:"
+  },
+  "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
+    "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "La tua password ti fa accedere. Non cambia mai il disco: all'avvio il disco si apre con la password dell'account principale (%1)."
+  },
+  "Your password logs you in. The disk isn't encrypted.": {
+    "Your password logs you in. The disk isn't encrypted.": "La tua password ti fa accedere. Il disco non è cifrato."
+  },
+  "Your password now": {
+    "Your password now": "La tua password attuale"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "La tua password, per confermare che sei tu"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "Anche la tua chiave di ripristino apre il disco."
+  },
+  "firewalld decides.": {
+    "firewalld decides.": "Decide firewalld."
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "firewalld ha il controllo"
+  }
+}

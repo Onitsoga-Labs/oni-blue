@@ -1,0 +1,551 @@
+{
+  "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": {
+    "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": "%1 krijgt een nieuw wachtwoord. De bestanden blijven bewaard. De pincode gaat uit en de opgeslagen wachtwoorden (de sleutelhanger) beginnen leeg: de oude worden apart gehouden maar kunnen niet geopend worden. Geef het nieuwe wachtwoord door; die persoon kan het hier wijzigen."
+  },
+  "%1 hours": {
+    "%1 hours": "%1 uur"
+  },
+  "%1 is back to the default.": {
+    "%1 is back to the default.": "%1 staat weer op de standaard."
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1 is gesloten."
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1 is open voor je netwerk."
+  },
+  "1 week": {
+    "1 week": "1 week"
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "Een PIN heeft een versleutelde schijf nodig, en deze is niet versleuteld."
+  },
+  "Accounts": {
+    "Accounts": "Accounts"
+  },
+  "Accounts on this computer": {
+    "Accounts on this computer": "Accounts op deze computer"
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Een vingerafdruk toevoegen"
+  },
+  "Add a security key": {
+    "Add a security key": "Een beveiligingssleutel toevoegen"
+  },
+  "Add another finger": {
+    "Add another finger": "Nog een vinger toevoegen"
+  },
+  "Add another key": {
+    "Add another key": "Nog een sleutel toevoegen"
+  },
+  "Add or remove accounts": {
+    "Add or remove accounts": "Accounts toevoegen of verwijderen"
+  },
+  "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": {
+    "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": "Accounts toevoegen en verwijderen en kiezen wie beheerder is, doe je in DMS Instellingen → Gebruikers. Nieuwe accounts openen de schijf nooit."
+  },
+  "Administrator": {
+    "Administrator": "Beheerder"
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "Alle tien de vingers zijn toegevoegd."
+  },
+  "Apps": {
+    "Apps": "Apps"
+  },
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "Bij het opstarten typ je het wachtwoord van de schijf en ga je meteen naar je bureaublad, zoals een telefoon na de pincode. Het vergrendelscherm vraagt nog steeds om je wachtwoord of pincode. Opgeslagen wachtwoorden (de sleutelhanger) blijven vergrendeld tot een app er een nodig heeft: typ dan één keer je wachtwoord."
+  },
+  "Auto-login": {
+    "Auto-login": "Automatisch inloggen"
+  },
+  "Blocked by the firewall.": {
+    "Blocked by the firewall.": "Geblokkeerd door de firewall."
+  },
+  "Both": {
+    "Both": "Beide"
+  },
+  "Cancel": {
+    "Cancel": "Annuleren"
+  },
+  "Change password": {
+    "Change password": "Wachtwoord wijzigen"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "Wijzigingen vragen om je wachtwoord en blijven na herstarts en updates. In een terminal: ujust firewall."
+  },
+  "Close": {
+    "Close": "Sluiten"
+  },
+  "Closed": {
+    "Closed": "Gesloten"
+  },
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "Het wachtwoord kon niet worden gewijzigd. Er is niets veranderd."
+  },
+  "DMS didn't take the change. Try it in DMS Settings.": {
+    "DMS didn't take the change. Try it in DMS Settings.": "DMS nam de wijziging niet aan. Probeer het in DMS Instellingen."
+  },
+  "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": {
+    "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": "DMS rondt dit af: druk op Wijzigingen toepassen in Instellingen → Greeter. Het vraagt één keer om je wachtwoord."
+  },
+  "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
+    "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS reageert niet. Automatisch inloggen staat in DMS Instellingen → Greeter."
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Niet herkend. Raak opnieuw aan, met de hele vingertop."
+  },
+  "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
+    "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Klaar: het wachtwoord van %1 is gewijzigd. De pincode staat uit en de opgeslagen wachtwoorden beginnen leeg."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Klaar: de chip is de foute pogingen vergeten."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Klaar: het wachtwoord van je account is gewijzigd. De schijf houdt zijn eigen wachtwoord, dat anders was."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Klaar: je wachtwoord is gewijzigd, ook voor de schijf."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Klaar: je wachtwoord is gewijzigd."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Klaar: je wachtwoord loopt vanaf de volgende start via de chip."
+  },
+  "Each person sets their own PIN here. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. In a terminal: ujust pin.": "Iedereen stelt hier zijn eigen pincode in. In een terminal: ujust pin."
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "Elke poort is open voor iedereen op je netwerk. De firewall blijft uit tot je hem aanzet."
+  },
+  "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": {
+    "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": "Iedereen heeft een eigen wachtwoord, pincode en eigen bestanden. Alleen het wachtwoord van het hoofdaccount opent de schijf."
+  },
+  "Fingerprint": {
+    "Fingerprint": "Vingerafdruk"
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Vingerafdruk toegevoegd. Hij ontgrendelt nu het scherm."
+  },
+  "Fingerprint and keys": {
+    "Fingerprint and keys": "Vingerafdruk en sleutels"
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Vingerafdruk en beveiligingssleutel"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Vingerafdruk: %1 toegevoegd. Ze ontgrendelen het scherm."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Vingerafdruk: nog geen toegevoegd."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Vingerafdrukken verwijderd."
+  },
+  "Firewall": {
+    "Firewall": "Firewall"
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Foute pogingen vergeten"
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Begrepen. Til je vinger op en raak opnieuw aan."
+  },
+  "Host a Minecraft world (Java Edition)": {
+    "Host a Minecraft world (Java Edition)": "Een Minecraft-wereld hosten (Java Edition)"
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "Hoe lang de PIN werkt na je wachtwoord"
+  },
+  "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": {
+    "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": "Als je je wachtwoord kwijtraakt, opent de herstelsleutel de schijf bij het opstarten. Een nieuwe vervangt de oude."
+  },
+  "In a terminal: ujust password.": {
+    "In a terminal: ujust password.": "In een terminal: ujust password."
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "Mappen gelijk houden op je apparaten"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Zoals op een telefoon: nadat je je wachtwoord hebt getypt, logt een korte PIN je in en ontgrendelt het scherm. Je wachtwoord is nog steeds nodig na een herstart en elke 72 uur, of de tijd die je hieronder kiest. Na 5 keer een foute PIN weer het wachtwoord. Je wachtwoord werkt altijd."
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "Je telefoon koppelen aan deze computer"
+  },
+  "Listening now": {
+    "Listening now": "Luistert nu"
+  },
+  "Log in automatically": {
+    "Log in automatically": "Automatisch inloggen"
+  },
+  "Log in from another computer. The SSH server must be on too.": {
+    "Log in from another computer. The SSH server must be on too.": "Inloggen vanaf een andere computer. De SSH-server moet ook aan staan."
+  },
+  "Main account: opens the disk": {
+    "Main account: opens the disk": "Hoofdaccount: opent de schijf"
+  },
+  "Main account: your password opens the disk": {
+    "Main account: your password opens the disk": "Hoofdaccount: je wachtwoord opent de schijf"
+  },
+  "Maximize": {
+    "Maximize": "Maximaliseren"
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "Nieuwe PIN, 4 tot 12 cijfers (leeg: behouden)"
+  },
+  "New password": {
+    "New password": "Nieuw wachtwoord"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Nieuw wachtwoord, minstens %1 tekens"
+  },
+  "New recovery key": {
+    "New recovery key": "Nieuwe herstelsleutel"
+  },
+  "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet.": "Geen vingerafdruklezer gevonden. Sommige lezers hebben een stuurprogramma nodig dat Oni Blue nog niet heeft."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Geen sleutel reageerde. Steek hem erin, druk op 'Een beveiligingssleutel toevoegen' en raak hem aan als hij knippert."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Er is niets gewijzigd."
+  },
+  "Nothing is listening right now.": {
+    "Nothing is listening right now.": "Er luistert nu niets."
+  },
+  "Off: the login screen asks for your password or PIN.": {
+    "Off: the login screen asks for your password or PIN.": "Uit: het inlogscherm vraagt om je wachtwoord of pincode."
+  },
+  "On: from the next start, you go straight to your desktop.": {
+    "On: from the next start, you go straight to your desktop.": "Aan: vanaf de volgende start ga je meteen naar je bureaublad."
+  },
+  "On: other computers on your network can reach the app here.": {
+    "On: other computers on your network can reach the app here.": "Aan: andere computers op je netwerk kunnen de app hier bereiken."
+  },
+  "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
+    "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Nog één stap: DMS voert het uit. Druk in DMS Instellingen → Greeter op Wijzigingen toepassen. Het vraagt één keer om je wachtwoord."
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Eén wachtwoord logt je in en ontgrendelt de schijf bij het opstarten, via de beveiligingschip van deze computer, die gokken tegenhoudt."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Eén wachtwoord logt je in en ontgrendelt de schijf bij het opstarten."
+  },
+  "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": {
+    "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": "Alleen het hoofdaccount (%1) kan automatisch inloggen: het wachtwoord opent de schijf bij het opstarten, dus er wordt niets overgeslagen."
+  },
+  "Only the main account, whose password opens the disk, can do that.": {
+    "Only the main account, whose password opens the disk, can do that.": "Alleen het hoofdaccount, waarvan het wachtwoord de schijf opent, kan dat."
+  },
+  "Only this computer can reach (%1)": {
+    "Only this computer can reach (%1)": "Alleen deze computer kan erbij (%1)"
+  },
+  "Open": {
+    "Open": "Open"
+  },
+  "Open DMS Settings → Greeter": {
+    "Open DMS Settings → Greeter": "DMS Instellingen → Greeter openen"
+  },
+  "Open DMS Settings → Users": {
+    "Open DMS Settings → Users": "DMS Instellingen → Gebruikers openen"
+  },
+  "Open to your network": {
+    "Open to your network": "Open voor je netwerk"
+  },
+  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
+    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Andere computers op je netwerk kunnen poort 1025 tot 65535 bereiken, voor games, bestanden delen en apps die je zelf draait, zoals op Fedora Workstation. Poort 1 tot 1024 zijn gesloten, SSH (22) inbegrepen. Je eigen uitgaande verbindingen worden nooit geblokkeerd."
+  },
+  "Other devices on your network can reach it.": {
+    "Other devices on your network can reach it.": "Andere apparaten op je netwerk kunnen erbij."
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PIN gewijzigd. Hij werkt nu."
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "PIN staat uit. Je logt in en ontgrendelt met je wachtwoord."
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "PIN staat aan. Hij werkt nu."
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN, 4 tot 12 cijfers"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN: uit. Je logt in en ontgrendelt met je wachtwoord."
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN: aan. Hij werkt nu, tot %1."
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN: aan. Te vaak een foute PIN: typ je wachtwoord één keer, dan werkt de PIN weer."
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: aan. Typ je wachtwoord één keer (inloggen of ontgrendelen), dan werkt de PIN."
+  },
+  "Password": {
+    "Password": "Wachtwoord"
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "Kies hoe lang de PIN werkt."
+  },
+  "Port, like 8080 or 6000-6010": {
+    "Port, like 8080 or 6000-6010": "Poort, zoals 8080 of 6000-6010"
+  },
+  "Ports": {
+    "Ports": "Poorten"
+  },
+  "Programs on this computer waiting for connections. Start a server and it shows up here.": {
+    "Programs on this computer waiting for connections. Start a server and it shows up here.": "Programma's op deze computer die op verbindingen wachten. Start een server en hij verschijnt hier."
+  },
+  "Recovery key": {
+    "Recovery key": "Herstelsleutel"
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Herstelsleutel, alleen als je wachtwoord de schijf niet opent"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play en gameoverdrachten tussen je computers"
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Vingerafdrukken verwijderen"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Beveiligingssleutels verwijderen"
+  },
+  "Reset": {
+    "Reset": "Herstellen"
+  },
+  "Reset password": {
+    "Reset password": "Wachtwoord opnieuw instellen"
+  },
+  "Restore": {
+    "Restore": "Herstellen"
+  },
+  "Save": {
+    "Save": "Opslaan"
+  },
+  "Saved.": {
+    "Saved.": "Opgeslagen."
+  },
+  "Security": {
+    "Security": "Beveiliging"
+  },
+  "Security chip": {
+    "Security chip": "Beveiligingschip"
+  },
+  "Security key": {
+    "Security key": "Beveiligingssleutel"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "Beveiligingssleutel toegevoegd. Hij ontgrendelt nu het scherm."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Beveiligingssleutel: %1 toegevoegd. Ze ontgrendelen het scherm."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Beveiligingssleutel: nog geen toegevoegd."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "Beveiligingssleutels worden op dit systeem niet ondersteund."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "Beveiligingssleutels verwijderd."
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "Bestanden sturen naar telefoons en computers in de buurt"
+  },
+  "Set up the chip again": {
+    "Set up the chip again": "Chip opnieuw instellen"
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "Een website tonen vanaf deze computer"
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Er ging iets mis. Er is niets veranderd."
+  },
+  "Standard account": {
+    "Standard account": "Standaardaccount"
+  },
+  "System service": {
+    "System service": "Systeemservice"
+  },
+  "That account's password can't be reset here.": {
+    "That account's password can't be reset here.": "Het wachtwoord van dat account kan hier niet opnieuw worden ingesteld."
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "Dat is niet gelukt. In een terminal laat ujust firewall zien waarom."
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "Daarvoor is een beheerdersaccount nodig."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Dat wachtwoord opent de schijf niet."
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "Dat wachtwoord klopt niet."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Die herstelsleutel opent de schijf niet."
+  },
+  "The PIN again": {
+    "The PIN again": "De PIN nogmaals"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "De PIN moet 4 tot 12 cijfers hebben."
+  },
+  "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
+    "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "De chip laat alleen jouw wachtwoord de schijf openen en voorkomt dat iemand het raadt. Stel hem opnieuw in na een nieuw moederbord, of als de chip is gereset."
+  },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "Het vergrendelwachtwoord van de chip staat niet op deze computer, of de chip weigerde het."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "De vinger is niet toegevoegd. Probeer het opnieuw en til je vinger op en raak de lezer weer aan telkens als erom gevraagd wordt."
+  },
+  "The firewall is off": {
+    "The firewall is off": "De firewall is uit"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "De firewall is uit."
+  },
+  "The firewall is on": {
+    "The firewall is on": "De firewall is aan"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "De firewall is aan."
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "De status van de firewall kon niet worden gelezen."
+  },
+  "The new password again": {
+    "The new password again": "Het nieuwe wachtwoord nog eens"
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "De beveiligingschip reageert niet: gebruik bij het opstarten je herstelsleutel en stel de chip hieronder opnieuw in."
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "De twee PIN's komen niet overeen."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "De twee wachtwoorden komen niet overeen."
+  },
+  "Their new password": {
+    "Their new password": "Hun nieuwe wachtwoord"
+  },
+  "Their new password again": {
+    "Their new password again": "Hun nieuwe wachtwoord nogmaals"
+  },
+  "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
+    "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Deze luisteren op localhost, dus andere apparaten kunnen er niet bij, met of zonder firewall. Om er een vanaf een ander apparaat te testen, start je hem op 0.0.0.0."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Ze blijven op deze computer. Zet ze voor het inlogscherm ook aan bij Instellingen → Greeter. Laat 'Systeem-PAM-authenticatie gebruiken' bij Instellingen → Vergrendelscherm uit staan: als het aan staat, laat DMS vingerafdrukken en sleutels weg."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Deze computer heeft een beveiligingschip die de schijf nog niet gebruikt. Daarmee worden foute pogingen bij het opstarten tegengehouden en mag het wachtwoord korter zijn."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "Deze computer heeft geen TPM 2.0-chip, of die staat uit in de firmware-instellingen."
+  },
+  "This computer on your network": {
+    "This computer on your network": "Deze computer op je netwerk"
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)": "De schijf van deze computer is niet versleuteld, dus de PIN staat uit. Log in met je wachtwoord. (Versleuteling kies je bij de installatie van Oni Blue.)"
+  },
+  "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
+    "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Deze schijf is niet versleuteld: iedereen die deze computer aanzet, krijgt je bureaublad."
+  },
+  "To test from another device on the same network, use one of these addresses with the port, like %1.": {
+    "To test from another device on the same network, use one of these addresses with the port, like %1.": "Om vanaf een ander apparaat op hetzelfde netwerk te testen, gebruik je een van deze adressen met de poort, zoals %1."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Raak de lezer aan, til op en raak opnieuw aan tot het klaar is."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Raak je beveiligingssleutel aan als hij knippert."
+  },
+  "Turn off": {
+    "Turn off": "Uitzetten"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "PIN uitzetten"
+  },
+  "Turn on": {
+    "Turn on": "Aanzetten"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "PIN aanzetten"
+  },
+  "Type a new password.": {
+    "Type a new password.": "Typ een nieuw wachtwoord."
+  },
+  "Type a port from 1 to 65535, or a range like 6000-6010.": {
+    "Type a port from 1 to 65535, or a range like 6000-6010.": "Typ een poort van 1 tot 65535, of een bereik zoals 6000-6010."
+  },
+  "Type your password in the window that opened.": {
+    "Type your password in the window that opened.": "Typ je wachtwoord in het venster dat is geopend."
+  },
+  "Use Oni Blue's firewall": {
+    "Use Oni Blue's firewall": "De firewall van Oni Blue gebruiken"
+  },
+  "Use the security chip": {
+    "Use the security chip": "De beveiligingschip gebruiken"
+  },
+  "Web server": {
+    "Web server": "Webserver"
+  },
+  "Who on your network may connect to this computer.": {
+    "Who on your network may connect to this computer.": "Wie op je netwerk verbinding met deze computer mag maken."
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "Bij deze schijf moet het wachtwoord minstens %1 tekens hebben."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Bezig. Dit kan een minuut duren…"
+  },
+  "You": {
+    "You": "Jij"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Je hebt ook eigen regels in /etc/oni-blue/firewall.d. Deze pagina laat ze met rust."
+  },
+  "You haven't changed any port. The default above is in use.": {
+    "You haven't changed any port. The default above is in use.": "Je hebt geen poort gewijzigd. De standaard hierboven is in gebruik."
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall.": "Je bent overgestapt op firewalld van Fedora. Wijzig het met firewall-cmd, of ga terug naar de firewall van Oni Blue."
+  },
+  "Your changes. Reset puts a port back to the default.": {
+    "Your changes. Reset puts a port back to the default.": "Je wijzigingen. Herstellen zet een poort terug op de standaard."
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Je nieuwe herstelsleutel. De oude werkt niet meer. Schrijf hem op of maak een foto, en bewaar hem buiten deze computer:"
+  },
+  "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
+    "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Met je wachtwoord log je in. Het verandert nooit iets aan de schijf: bij het opstarten opent de schijf met het wachtwoord van het hoofdaccount (%1)."
+  },
+  "Your password logs you in. The disk isn't encrypted.": {
+    "Your password logs you in. The disk isn't encrypted.": "Met je wachtwoord log je in. De schijf is niet versleuteld."
+  },
+  "Your password now": {
+    "Your password now": "Je huidige wachtwoord"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "Je wachtwoord, om te bevestigen dat jij het bent"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "Je herstelsleutel opent de schijf ook."
+  },
+  "firewalld decides.": {
+    "firewalld decides.": "firewalld beslist."
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "firewalld is verantwoordelijk"
+  }
+}
