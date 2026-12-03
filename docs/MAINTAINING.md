@@ -1908,7 +1908,8 @@ and a broken PIN service only leaves the password. Only on an encrypted disk.
   person) adds the next free finger with `fprintd-enroll -f FINGER` (progress on
   stderr, a JSON line on stdout) or a key with `pamu2fcfg` into
   `~/.config/Yubico/u2f_keys` (another key adds `:credential` to the same line), and
-  removes them. After an add the page sets DMS's own `enableFprint` or `enableU2f`, as
+  removes them. fprintd asks for the person's password before it adds or removes a finger
+  (polkit `auth_self_keep`, in DMS's own dialog). After an add the page sets DMS's own `enableFprint` or `enableU2f`, as
   the person asked by clicking. DMS's probe (`Common/settings/Processes.qml`) looks for
   `pam_fprintd.so` and `pam_u2f.so` (packages `fprintd-pam` from the base, `pam-u2f`
   and `pamu2fcfg` ours) and runs `fprintd-list`. DMS Settings → Lock Screen → "Use
@@ -1926,6 +1927,10 @@ and a broken PIN service only leaves the password. Only on an encrypted disk.
   replaces libfprint and has no license to ship; Synaptics/Validity `06cb:009a`
   (ThinkPads) needs python-validity with open-fprintd, which replaces fprintd. Both only
   from personal COPRs. Face unlock (Howdy 3, IR cameras) isn't in the image yet.
+  Test without a reader: `scripts/vm-checks/run.sh fingerprint` switches fprintd to
+  libfprint's virtual reader (`FP_VIRTUAL_DEVICE`, a drop-in in `/run`, fprintd alone
+  permissive in SELinux while it runs), adds a finger through `oni-auth` with the password
+  typed into DMS's dialog, then unlocks the lock screen and sudo with it.
 - **Tests.** `oni-pin selftest` (build); `scripts/test-pin/run.sh` runs the real PAM
   files with libpam in the image, with a stand-in for the socket (no VM, about 2 min,
   must end "failed 0"; `scripts/build.sh` runs it after every build). It includes
