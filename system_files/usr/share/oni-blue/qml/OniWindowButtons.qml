@@ -1,7 +1,8 @@
 // Maximize and close for our own Quickshell windows (Wallpapers, Firewall), at the top
 // right like DMS's own windows (DCommon/Widgets/DWindowHeader.qml: no left side for Mac
 // mode there either). Right-to-left languages mirror it through the parent's
-// LayoutMirroring. Each app links this file into its folder, like OniI18n.qml.
+// LayoutMirroring. Each app links this file into its folder, like OniI18n.qml. The drag
+// strip under it (move once the pointer moves, double-click to maximize) lives in each app's shell.qml.
 //
 //   OniWindowButtons { window: win; words: i18n; icons: root.icons; ink: root.dim; ... }
 import QtQuick

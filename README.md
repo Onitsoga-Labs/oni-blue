@@ -489,9 +489,15 @@ same checks.
    step by step (`scripts/vm-ready.sh`), then prints each check as it finishes and one
    PASS/FAIL summary (`--all` adds the slow checks).
    `scripts/vm-stop.sh` stops the VM (forced after 15 s).
-4. One full `scripts/test-vm.sh` at the end of a batch. Build the ISO only when
-   `installer/` changes, or before writing a USB stick.
-5. A fresh install with no typing, for installer work:
+4. After a rebuild, update the running VM instead of making a new disk:
+   `ONI_RECHUNK=0 scripts/build.sh && scripts/vm-update.sh`. The VM reads only the
+   layers that changed and restarts into them, keeping the account and its settings:
+   about 3½ minutes from a one-line change to the desktop, where a new disk takes
+   about 9 minutes before it even boots.
+5. A new disk (`scripts/test-vm.sh`) when you test a first boot or first login, and at
+   the end of a batch. Build the ISO only when `installer/` changes, or before writing
+   a USB stick.
+6. A fresh install with no typing, for installer work:
    `VM_NOGL=1 VM_AUTOINSTALL=scripts/autoinstall.example.json scripts/run-vm.sh`. The
    wizard clicks through with those answers, and the installed test system logs `oni`
    in by itself. Only a VM can pass the answers (QEMU's firmware config), so a real

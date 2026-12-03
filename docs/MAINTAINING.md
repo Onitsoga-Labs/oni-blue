@@ -57,6 +57,17 @@ an hour. Now:
   overlay (`rpm-ostree usroverlay`, gone at the next restart), `/etc` as is, labels
   restored, `daemon-reload`; `--restart dms|hypr|all` reloads. `/etc/skel` only reaches
   new accounts.
+- **A rebuild into the running VM (2026-12-02).** `scripts/vm-update.sh` exports
+  `localhost/oni-blue-dx:vmtest` (the test layer on the new build) as an OCI folder in
+  the shared folder (`output/vmshare/oci`), then runs `bootc switch --transport oci`
+  (first time) or `bootc upgrade` in the VM and restarts it. The VM reads only new
+  layers: after a one-line change, 9 of 271 (253 MB, mostly the initramfs that
+  `build.sh` remakes). Times: export ~40 s (podman checks every layer), VM update
+  ~75 s, restart to the desktop ~40 s. The first switch after a new disk reads all
+  layers once (~2½ min): the export's gzip layers have other ids than the disk's.
+  Unused layers are deleted from the folder after each export. The VM keeps its
+  account and settings, like a real update, so first boot and first login still need
+  a new disk (`make-disk.sh`, ~9 min).
 - **All checks, no typing.** `scripts/vm-checks/run.sh` copies `check-<name>.sh` into
   `output/vmshare`, starts `in-vm.sh` as a system unit in the VM over the serial login,
   and waits for `vm-checks-summary.txt` (pass and fail counts per check, then every
