@@ -1,0 +1,13 @@
+#!/bin/bash
+# README screenshots only: the installer wizard's `sudo -n oni-install ...`, answered with
+# a stand-in disk and nothing else. Never runs the real backend or anything as root.
+[ "${1:-}" = -n ] && shift
+[ "${1:-}" = /usr/libexec/oni-blue/oni-install ] || exit 1
+case "${2:-}" in
+    disks) echo '[{"name":"nvme0n1","path":"/dev/nvme0n1","size":1024209543168,"model":"Samsung SSD 990 PRO 1TB","kind":"SSD","removable":false,"transport":"nvme"}]' ;;
+    tpm-check) echo "TPM yes" ;;
+    unplug-watch) exec sleep 3600 ;;
+    start) echo "STEP prepare Getting the disk ready"; echo "STEP copy Copying Oni Blue"
+           echo "PROGRESS 46 2576980378 5600000000"; exec sleep 3600 ;;   # stays mid-copy
+    *) exit 0 ;;
+esac

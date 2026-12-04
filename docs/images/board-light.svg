@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="The Oni Blue board: what just landed, what is in progress and what is next. Click to open the live board.">
+  <title>Oni Blue board: just landed, in progress, up next</title>
+  <defs>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F8DF5" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#4F8DF5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0.5" y="0.5" width="959" height="419" rx="18" fill="#F3ECE0" stroke="#DCD1BE"/>
+    <rect x="0.5" y="0.5" width="959" height="419" rx="18" fill="url(#glow)"/>
+
+    <circle cx="44" cy="44" r="9" fill="none" stroke="#4F8DF5" stroke-width="3"/>
+    <circle cx="56" cy="36" r="3.5" fill="#4F8DF5"/>
+    <text x="66" y="51" font-size="22" font-weight="700" fill="#0A1020">Built in the open</text>
+    <text x="32" y="80" font-size="14" fill="#5E6880">Every card, question and decision on one public board.</text>
+
+    <rect x="708" y="26" width="220" height="40" rx="20" fill="#4F8DF5"/>
+    <text x="818" y="51" font-size="15" font-weight="700" fill="#0A1020" text-anchor="middle">Open the live board →</text>
+
+    <!-- Just landed -->
+    <circle cx="40" cy="117" r="6" fill="#4F8DF5"/>
+    <path d="M37 117 l2.2 2.2 l4 -4.4" fill="none" stroke="#0A1020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="54" y="122" font-size="13" font-weight="700" fill="#0A1020" letter-spacing="0.6">JUST LANDED</text>
+    <g>
+      <rect x="32" y="136" width="288" height="76" rx="12" fill="#FBF7F0" stroke="#DCD1BE"/>
+      <text x="48" y="159" font-size="11" font-weight="700" fill="#4F8DF5">ONI-207</text>
+      <text x="48" y="180" font-size="14" fill="#0A1020">Security app: password, PIN,</text>
+      <text x="48" y="198" font-size="14" fill="#0A1020">fingerprints, accounts, firewall</text>
+      <rect x="32" y="224" width="288" height="76" rx="12" fill="#FBF7F0" stroke="#DCD1BE"/>
+      <text x="48" y="247" font-size="11" font-weight="700" fill="#4F8DF5">ONI-209</text>
+      <text x="48" y="268" font-size="14" fill="#0A1020">Privacy controls in the bar:</text>
+      <text x="48" y="286" font-size="14" fill="#0A1020">mic mute, camera, screen share</text>
+      <rect x="32" y="312" width="288" height="76" rx="12" fill="#FBF7F0" stroke="#DCD1BE"/>
+      <text x="48" y="335" font-size="11" font-weight="700" fill="#4F8DF5">ONI-216</text>
+      <text x="48" y="356" font-size="14" fill="#0A1020">Touchscreens and tablets get</text>
+      <text x="48" y="374" font-size="14" fill="#0A1020">the touchpad's gestures</text>
+    </g>
+
+    <!-- In progress -->
+    <circle cx="344" cy="117" r="5.5" fill="none" stroke="#4F8DF5" stroke-width="2.4"/>
+    <path d="M344 111.5 a5.5 5.5 0 0 1 0 11 z" fill="#4F8DF5"/>
+    <text x="358" y="122" font-size="13" font-weight="700" fill="#0A1020" letter-spacing="0.6">IN PROGRESS</text>
+    <g>
+      <rect x="336" y="136" width="288" height="76" rx="12" fill="#FBF7F0" stroke="#4F8DF5" stroke-opacity="0.7"/>
+      <text x="352" y="159" font-size="11" font-weight="700" fill="#4F8DF5">ONI-210</text>
+      <text x="352" y="180" font-size="14" fill="#0A1020">One audio widget in quick</text>
+      <text x="352" y="198" font-size="14" fill="#0A1020">settings: volume, mute, devices</text>
+      <rect x="512" y="153" width="96" height="6" rx="3" fill="#DCD1BE"/>
+      <rect x="512" y="153" width="80" height="6" rx="3" fill="#4F8DF5"/>
+      <rect x="336" y="224" width="288" height="76" rx="12" fill="#FBF7F0" stroke="#4F8DF5" stroke-opacity="0.7"/>
+      <text x="352" y="247" font-size="11" font-weight="700" fill="#4F8DF5">ONI-205</text>
+      <text x="352" y="268" font-size="14" fill="#0A1020">Installer: join Wi-Fi by</text>
+      <text x="352" y="286" font-size="14" fill="#0A1020">scanning its QR code</text>
+      <rect x="336" y="312" width="288" height="76" rx="12" fill="#FBF7F0" stroke="#4F8DF5" stroke-opacity="0.7"/>
+      <text x="352" y="335" font-size="11" font-weight="700" fill="#4F8DF5">ONI-215</text>
+      <text x="352" y="356" font-size="14" fill="#0A1020">README showcase, retaken by</text>
+      <text x="352" y="374" font-size="14" fill="#0A1020">one script from the test VM</text>
+    </g>
+
+    <!-- Up next -->
+    <circle cx="648" cy="117" r="5.5" fill="none" stroke="#5E6880" stroke-width="2"/>
+    <text x="662" y="122" font-size="13" font-weight="700" fill="#0A1020" letter-spacing="0.6">UP NEXT</text>
+    <g>
+      <rect x="640" y="136" width="288" height="76" rx="12" fill="#FBF7F0" stroke="#DCD1BE" stroke-dasharray="5 4"/>
+      <text x="656" y="159" font-size="11" font-weight="700" fill="#5E6880">ONI-117</text>
+      <text x="656" y="180" font-size="14" fill="#0A1020">Unlock the disk with the</text>
+      <text x="656" y="198" font-size="14" fill="#0A1020">TPM plus a PIN</text>
+      <rect x="640" y="224" width="288" height="76" rx="12" fill="#FBF7F0" stroke="#DCD1BE" stroke-dasharray="5 4"/>
+      <text x="656" y="247" font-size="11" font-weight="700" fill="#5E6880">ONI-196</text>
+      <text x="656" y="268" font-size="14" fill="#0A1020">Face unlock with IR cameras</text>
+      <text x="656" y="286" font-size="14" fill="#0A1020">(Howdy 3)</text>
+      <rect x="640" y="312" width="288" height="76" rx="12" fill="#FBF7F0" stroke="#DCD1BE" stroke-dasharray="5 4"/>
+      <text x="656" y="335" font-size="11" font-weight="700" fill="#5E6880">ONI-144</text>
+      <text x="656" y="356" font-size="14" fill="#0A1020">Browsers straight from their</text>
+      <text x="656" y="374" font-size="14" fill="#0A1020">makers' signed packages</text>
+    </g>
+
+    <text x="480" y="408" font-size="12" fill="#7A8299" text-anchor="middle">A snapshot from December 2026. The live board on kanbanmcp.com is always current.</text>
+  </g>
+</svg>

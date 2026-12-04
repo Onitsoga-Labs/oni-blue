@@ -20,7 +20,7 @@ Hyprland&nbsp;·&nbsp;DMS&nbsp;·&nbsp;Fedora&nbsp;Silverblue&nbsp;&nbsp;—&nbs
 
 <br>
 
-<img alt="The Oni Blue desktop: the night wallpaper, the DMS bar on top and the dock with the Oni Blue launcher" src="docs/images/desktop.png" width="900">
+<img alt="The Oni Blue desktop: Files and a terminal side by side, frosted glass over a colorful space wallpaper, the DMS bar on top and the dock below" src="docs/images/showcase/desktop.webp" width="900">
 
 </div>
 
@@ -44,16 +44,72 @@ family. It's **Fedora Silverblue** with Universal Blue's Homebrew underneath, an
 > switch to Oni Blue from another bootc system. See the [Roadmap](#roadmap), or follow the
 > work as it happens on the [public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide).
 
+## A look around
+
+Real pictures from our test VM: frosted glass, colors that follow the wallpaper, light and
+dark mode. One script takes them all again after a change (`scripts/readme-shots/run.sh`).
+
 <table>
 <tr>
-<td width="50%"><img alt="App launcher" src="docs/images/launcher.png"></td>
-<td width="50%"><img alt="Quick settings" src="docs/images/quick-settings.png"></td>
+<td width="50%" valign="top"><img alt="The launcher in light mode over a pixel-art cherry blossom canal" src="docs/images/showcase/launcher.webp"><br><sub><b>Launcher.</b> Apps, files and settings in one search. Its colors come from your wallpaper.</sub></td>
+<td width="50%" valign="top"><img alt="Quick settings in dark mode over a glowing mushroom grotto" src="docs/images/showcase/quick-settings.webp"><br><sub><b>Quick settings.</b> Network, sound, see-through windows and light or dark, one click each.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img alt="Terminal with the Oni Blue prompt" src="docs/images/terminal.png"></td>
-<td width="50%"><img alt="Emoji picker" src="docs/images/emoji.png"></td>
+<td width="50%" valign="top"><img alt="The Your Style page over an anime coastal lookout" src="docs/images/showcase/your-style.webp"><br><sub><b>Your Style.</b> Shortcuts, gestures and scrolling like Windows, a Mac or GNOME.</sub></td>
+<td width="50%" valign="top"><img alt="The dashboard with clock, calendar and notifications over a red cliffside teahouse" src="docs/images/showcase/dash.webp"><br><sub><b>Dashboard.</b> Clock, calendar, weather, media and notifications.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img alt="The browser picker asking where to open a GitHub link" src="docs/images/showcase/browser-picker.webp"><br><sub><b>Browser picker.</b> Every link asks which browser and profile, or goes where you told it to.</sub></td>
+<td width="50%" valign="top"><img alt="The welcome guide on the Oni Blue procession wallpaper" src="docs/images/showcase/welcome-guide.webp"><br><sub><b>Welcome guide.</b> A hands-on tour for Windows and Mac switchers, on the desktop itself.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img alt="The Wallpapers app over a cosmic supernova lake" src="docs/images/showcase/wallpapers.webp"><br><sub><b>Wallpapers.</b> Dark, light and both-mode pictures that rotate on their own.</sub></td>
+<td width="50%" valign="top"><img alt="The Security app over a neon vinyl shop" src="docs/images/showcase/security.webp"><br><sub><b>Security.</b> Password, PIN, fingerprints, accounts and the firewall in one app.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img alt="DMS Settings, Theme and colors, on the Oni Blue moonrise light wallpaper" src="docs/images/showcase/settings.webp"><br><sub><b>Settings.</b> DMS Settings: the theme follows your wallpaper, or pick your own.</sub></td>
+<td width="50%" valign="top"><img alt="The lock screen on the Oni Blue city wallpaper" src="docs/images/showcase/lock-screen.webp"><br><sub><b>Lock screen.</b> PIN or fingerprint, over your wallpaper.</sub></td>
 </tr>
 </table>
+
+### The installer
+
+Eight short pages, every one in your language. The copy starts as soon as you pick the disk.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img alt="The installer's disk page with encryption choices" src="docs/images/showcase/installer-disk.webp"><br><sub><b>Pick a disk.</b> Encrypted by default, with a PIN for every day.</sub></td>
+<td width="50%" valign="top"><img alt="The installer's Your style page" src="docs/images/showcase/installer-style.webp"><br><sub><b>Your style.</b> Windows, Mac or GNOME habits, light or dark, set before the first login.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img alt="The installer's wallpaper picker" src="docs/images/showcase/installer-wallpapers.webp"><br><sub><b>Wallpapers.</b> 53 extras to keep or leave out, while Oni Blue copies in the background.</sub></td>
+<td width="50%" valign="top"><img alt="The installer's privacy page, everything off" src="docs/images/showcase/installer-privacy.webp"><br><sub><b>Your privacy.</b> Nothing that shares data starts on. Every such choice in one list.</sub></td>
+</tr>
+</table>
+
+## Built in the open
+
+Every card, question and decision behind Oni Blue lives on one public board, run on
+[KanbanMCP](https://kanbanmcp.com). People and AI agents work the same cards, and you can
+watch it happen.
+
+<a href="https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/board-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/board-light.svg">
+  <img alt="The Oni Blue board: what just landed, what's in progress and what's next. Click to open the live board." src="docs/images/board-dark.svg" width="900">
+</picture>
+</a>
+
+- **Just landed:** a Security app for your password, PIN, fingerprints, accounts and
+  firewall; privacy controls in the bar (mute the mic, see and stop camera and screen
+  sharing); and touchscreens and tablets that follow your touchpad gestures.
+- **In progress:** one audio widget in quick settings, joining Wi-Fi in the installer by
+  scanning its QR code, and these README pictures, retaken by one script.
+- **Up next:** unlocking the disk with the TPM plus a PIN, face unlock with IR cameras,
+  and browsers straight from their makers' signed packages.
+
+**[Open the live board →](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide)**
 
 ---
 
@@ -479,6 +535,9 @@ screenshots of the desktop, launcher, emoji picker and quick settings to
 `output/vm-shots/`. On any Oni Blue PC, `sudo /usr/libexec/oni-blue/self-test` runs the
 same checks.
 
+**README pictures:** `scripts/readme-shots/run.sh` retakes every picture in
+`docs/images/showcase/` from the test VM at 2560 × 1600 (docs/MAINTAINING.md → README pictures).
+
 **The quick loop.** Most changes never need the installer ISO:
 
 1. Test what you can offline first, in seconds: `scripts/test-gtk/run.sh`,
@@ -641,6 +700,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | | |
 |---|---|
 | [Hyprland](https://hyprland.org/) | The window manager, packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/). Title bars: hyprbars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins), which we build with four small patches |
+| [hyprgrass](https://github.com/horriblename/hyprgrass) by Ching Pei Yang, with [wf-touch](https://github.com/WayfireWM/wf-touch) | Touchscreen gestures: three and four fingers on the screen do what they do on the touchpad. We build it for our Hyprland (BSD-3-Clause; wf-touch MIT; parts Apache-2.0 from AOSP) |
 | [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
 | [Dux Files](https://github.com/duxlabs-dev/dux-files) | The file manager, and every app's open and save dialog, from the same COPRs |
 | [DMS Greeter](https://github.com/duxlabs-dev/dux-greeter) and [greetd](https://sr.ht/~kennylevinsen/greetd/) | The login screen: DMS's greeter (from the Dux COPR) on greetd, the login manager by Kenny Levinsen (Fedora) |

@@ -128,6 +128,45 @@ an hour. Now:
   name changes upstream, change skel and `90_oni-blue.gschema.override` too: the build
   checks both name themes that exist. The cursor (Bibata) is separate and stays.
 
+### README pictures (`scripts/readme-shots`, 2026-12-04)
+
+The README showcase (`docs/images/showcase/*.webp`) comes from the test VM, never a real
+machine. Retake it after a visible change: `scripts/readme-shots/run.sh` (all scenes) or
+`scripts/readme-shots/run.sh launcher lock` (some).
+
+- `run.sh` (host) uses the running test VM, or boots one headless at 2560 × 1600 and stops
+  it afterwards. It stages `scenes.sh`, the stand-in backend, the colorful wallpapers the
+  scenes use and the installer wizard into `output/vmshare/shots`, runs the scenes as root
+  in the VM, and saves full-size WebP pictures (ImageMagick on the host).
+- `scenes.sh` (VM): one shell function per picture. Each sets dark or light and a
+  wallpaper (mostly the colorful inspired set, a few Oni Blue ones), opens what it shows
+  and takes the picture with `grim`. Add a scene: a function, its name in `ALL`, a line in
+  the README.
+- Size: DMS's saved monitor layout (`~/.config/hypr/dms/outputs.lua`) comes back at every
+  Hyprland reload, and a theme change reloads. So `shot` sets 2560 × 1600 at scale 1.6
+  (and hides the pointer) again whenever the size changed, and skips a picture that still
+  isn't full size.
+- Light or dark first, then the wallpaper: with a wallpaper per mode, a wallpaper set
+  before the mode switches lands on the other mode.
+- Installer pages: the real wizard on the desktop, with `fakebin/sudo` answering
+  `sudo -n oni-install` with a stand-in disk and a copy stuck at 46 %. It never runs the
+  real backend. The wallpaper list and thumbnails come from the local installer image
+  (`localhost/oni-blue-installer:dev`, made by `scripts/make-iso.sh`); without it that page
+  is empty. The welcome page isn't shot: it opens with its language list showing.
+- Lock screen: a real lock (`lock lock`, then `lock unlock`). DMS's `lock demo` shows its
+  edit bar and stays up until DMS restarts; IPC can't close it.
+- Steam: installed from Flathub on first run and shown at its sign-in window, never signed
+  in. While Flathub fails, the scene skips with a note in `scenes.log`.
+- The test VM should be a plain install: apps added while testing show in the launcher.
+- No overview picture: in the VM, Hyprland's window capture (`hyprland_toplevel_export`)
+  fails ("Ending recording due to screencopy failure" in DMS's log), so the overview shows
+  only app icons. Shoot it on real hardware, or add a scene once the VM captures windows.
+- Blur: Hyprland's blur radius counts screen pixels, so at scale 1.6 the glass would blur
+  less than on a normal screen and look blotchy. `screen` sets DMS's radius times the scale
+  (8 → 13) for the pictures and puts it back at the end.
+- The board picture (`docs/images/board-{dark,light}.svg`) is drawn by hand from the
+  board: update its cards with the README's "Built in the open" list.
+
 ## DMS (Dux Modular Shell)
 
 **Rule: DMS is never modified.** We change what it reads, never its code
@@ -393,6 +432,27 @@ wallpaper paths with a user name, recent items).
   has no getter). So three fingers down in the Windows preset leave the overview, as
   in Windows. Check the namespace in `Modules/WorkspaceOverlays/HyprlandOverview.qml`
   after a DMS update.
+- **Touchscreens and tablets mirror the touchpad** (owner, 2026-12-04). Hyprland has
+  no touchscreen gestures of its own (only `workspace_swipe_touch`, an edge swipe), so
+  the image builds [hyprgrass](https://github.com/horriblename/hyprgrass)
+  (`build_files/build-hyprgrass.sh`, in the hyprbars stage, pinned in
+  `hyprland-pins.sh`). The top of `gestures.lua` loads it and adds, for 3 and 4 fingers,
+  a swipe (any direction) and a pinch with the `emulate_touchpad` action. In Lua that
+  action replays the touch as a touchpad gesture with the same fingers, so the screen
+  does whatever the touchpad does and nothing is set twice. It runs before the early
+  return, so older accounts' `dms/binds.lua` gestures are mirrored too. One and two
+  fingers stay the app's. hyprgrass also holds touches for 40 ms
+  (`hold_touches`), and three fingers or more never reach the app.
+  - Our one patch (`build-hyprgrass.sh`, guarded): `emulate_touchpad` passed a pinch's
+    movement but not its `scale` or `rotation`, so Hyprland never saw a pinch. If the
+    guard fails after an update, check whether upstream fixed it, then drop or port it.
+  - One screen width of finger travel is one `workspace_swipe_distance`: the desktop
+    follows the finger 1:1, and less than half a screen (the cancel ratio) springs back.
+  - No touchscreen in the test VM: `output/vmshare/touch.py` makes a uinput
+    touchscreen (`INPUT_PROP_DIRECT`, multitouch slots) and swipes with N fingers.
+  - Not checked on real hardware yet (2026-12-04): how far a finger moves for one
+    desktop. `workspace_swipe_distance` is the touchpad's; hyprgrass's `sensitivity` or
+    the gesture's `scale` tune the screen if it feels off.
 - **IPC for the Your Style app.** The daemon (`Gestures.qml`) answers
   `dms ipc call oniGestures ping | get <key> | set <key> <value>`. `set` accepts only the
   keys and values the settings page offers, saves through `PluginService.savePluginData`
@@ -633,7 +693,9 @@ keys=mac gestures=mac scroll=mac cmdcopy=off
 ```
 
 - `keys`, `gestures`, `scroll`: `windows`, `mac`, `gnome` or `default`. A missing word
-  means `default`. "Something else / not sure" → write no marker at all.
+  means `default`. The wizard no longer offers "Something else" (owner, 2026-12-04), so
+  `keys` and `gestures` are always a style; `scroll=default` still comes from the touchpad
+  switch turned off. Answers files without `from` (or with `default`) still write no marker.
 - `cmdcopy`: `on` or `off` (only used with `keys=mac`).
 - Unknown words are ignored. The file is read once (4 KB at most) and deleted before
   anything is applied, so it never runs twice. All `default` → nothing applied.
@@ -650,6 +712,14 @@ key strings matching `KEY_RE`, action names from `ACTIONS`, gesture values from
 `GESTURES`, booleans for scrolling; nothing else). It is saved to
 `~/.local/share/oni-blue/presets/presets.json` and used only while its `version` is
 higher than the shipped one. **When you change the shipped presets, raise `version`.**
+
+**Everything at once** (owner, 2026-12-04). The first card has three tiles, Windows, Mac
+and GNOME (no Default: the per-part pickers have none either). A tile is `pick("all", id)`:
+the same draft as picking that style in Keys, Gestures (only while the Gestures plugin is
+on) and Scrolling, saved by the same `presets apply`. It shows picked only when every part
+is that style (`allOf`); a mix, or an older account still on `default`, shows none picked.
+Nothing is rewritten for such an account: `default` stays valid in the helper and its state,
+and "Back to Oni Blue's defaults" (`presets reset`) still sets it.
 
 **Nothing applies until Save** (owner, 2026-11-30). A tile, the ⌘ switches or "Back to
 Oni Blue's defaults" only changes a draft in the tab, which the lists show as a preview.
@@ -1017,7 +1087,9 @@ because that build only sees `build_files/`. It fails when:
      podman run --rm -v ./build_files:/ctx:ro,z registry.fedoraproject.org/fedora:45 bash /ctx/build-hyprbars.sh
      ```
 
-     Look for `Built target hyprbars`. If a guard fails, read the new `barDeco.cpp` and
+     Look for `Built target hyprbars`. hyprgrass: take the commit for the new Hyprland
+     from the `commit_pins` in its `hyprpm.toml` (`HYPRGRASS_COMMIT`, `HYPRGRASS_FOR`), and
+     run `build-hyprgrass.sh` after `build-hyprbars.sh` in the same container. If a guard fails, read the new `barDeco.cpp` and
      move the patch to the matching code (skill `oni-update-hyprbars`).
   4. `scripts/test-titlebars/run.sh` (`failed 0`), a full build, then the VM checks in
      the skill. Close the issue.
@@ -1202,13 +1274,18 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   `!@#…`: match it only when the key typed one character, since `indexOf("")` is 0
   (arrows and Shift once opened profile 1 in a private window, 2026-11-29).
 - **Keyboard focus** (owner, 2026-12-03): the keys go to the picker the moment it opens,
-  wherever the mouse is. The owner's Super+B picker once let the app under the mouse take
-  the keys (it had exclusive layer focus plus a focus grab). Now it does what DMS's
-  launcher does on Hyprland: no keyboard until mapped, then `OnDemand` with
-  `HyprlandFocusGrab` (`Exclusive` only when "Close on a click outside" is off, so
-  there's no grab), and `forceActiveFocus()` on the panel. The VM couldn't reproduce the
-  owner's case; `run.sh pickerfocus` covers Super+B, xdg-open, Enter, a real mouse move,
-  a click outside and two screens.
+  wherever the mouse is. On hardware the window under it kept or took back the keys,
+  with exclusive focus + grab (2026-12-03) and with DMS's launcher's way, `OnDemand` +
+  grab (2026-12-04). Logging in the VM showed why: the picker got the keyboard, then
+  Hyprland gave it to the window below about 0.4 s later (1 open in 4), and a focus
+  request for that window took it too. Now (2026-12-04): `Exclusive` once mapped, the
+  `HyprlandFocusGrab` always on, and when the panel's window goes inactive while the
+  picker is up (`Window.onActiveChanged`), it restarts the grab for 50 ms, which puts
+  the keyboard back on the picker (at most 20 times per picker). The grab's `onCleared`
+  closes it only when "Close on a click outside" is on. Don't re-ask by switching
+  `keyboardFocus` to None and back: the grab sees the picker let go and closes it.
+  `run.sh pickerfocus` covers Super+B, xdg-open, Enter, a real mouse move, a focus
+  request for the window below, a click outside and two screens (14 checks).
 - Its glass is DMS's (see Window glass): no Glass setting of its own.
 - Icons: Material Symbols from DMS's own install, except the New window, Open link
   here and private buttons: Phosphor Duotone (`app-window`, `arrow-square-out`,
@@ -1410,9 +1487,22 @@ It updates with Fedora; the build checks the input rules exist.
   dot sat in the middle of the screen. `rules.lua` → `oni-xembed-container` makes it
   invisible and unfocusable. It must stay mapped, or the icon stops drawing.
 - **Java apps** (JDownloader). On Hyprland a Java window stays empty and grey unless
-  `_JAVA_AWT_WM_NONREPARENTING=1` (set in `/etc/xdg/uwsm/env-hyprland`). Their tray icon
-  shows through the proxy, but clicks on it don't reach Java: a known upstream bug
-  (KDE 355504, 498824). Opening the app again from the launcher brings its window back.
+  `_JAVA_AWT_WM_NONREPARENTING=1` (set in `/etc/xdg/uwsm/env-hyprland`).
+- **Clicks on Java tray icons** (2026-12-04). Upstream, the proxy sends a click (Direct
+  mode) to the icon's top window, but Java listens on a child window inside it (the
+  TrayIcon canvas), and a sent X event doesn't reach children: nothing happened (KDE
+  498824, unfixed). `build-xembedsniproxy.sh` patches `sniproxy.cpp` to send the press
+  and release to the deepest child under the click point, with the button held in the
+  release's state. Its `rep()` guards stop the build when upstream changes those lines:
+  port the patch, don't loosen them. Verified in the VM with JDownloader: right click
+  opens its tray menu, double click brings the hidden window back (JDownloader restores
+  on a double click; DMS sends one Activate per click). Without the patch, nothing.
+- **JDownloader's tray menu** is a plain window, so Hyprland tiled it across the
+  screen: `rules.lua` → `oni-jdownloader-tray-menu` floats it (app-specific: nothing
+  else marks it as a menu).
+- **JDownloader from the launcher while hidden** stays hidden: Flathub's `jd-wrapper`
+  passes `--`, the running JDownloader gets it and logs "Invalid Command", and doesn't
+  show itself. JDownloader's behavior, not ours. Use the tray icon (double click).
 
 DMS's tray speaks StatusNotifierItem (D-Bus). Old X11 apps (Wine, Java, some GTK 2/3
 status icons) use the XEmbed tray instead and say "no system tray" without a bridge.
@@ -1589,8 +1679,9 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   folder (`accountsd_var_lib_t`). An unknown id gives no picture and never stops the
   install. Not privacy-related: nothing leaves the computer.
 - **Your style** (page 13, ONI-179, owner 2026-11-30; reworked 2026-12-02), right after
-  Account. Two columns. Left: "Where are you coming from?" (Windows, Mac, GNOME, or
-  Something else, which changes nothing; Windows starts picked, owner 2026-12-03), then a blue group "Comes with
+  Account. Two columns. Left: "Where are you coming from?" (Windows, Mac or GNOME in one
+  row; Windows starts picked, owner 2026-12-03; "Something else" was removed, owner
+  2026-12-04), then a blue group "Comes with
   your pick" with the switches a preset sets (`OptRow`). Each row shows pills for the
   presets that turn it on; the pill of the current pick lights up.
   - Touchpad natural scrolling (`naturalPick`): on with Windows, Mac and GNOME.
@@ -1673,7 +1764,20 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   parser handles `\` escapes, quotes and any field order. `oni-qr-scan selftest` checks
   it, and `installer/build.sh` runs it, with `gst-inspect-1.0 zbar` and `pipewiresrc`.
   The zbar element comes from `gstreamer1-plugins-bad-free-zbar`, installed only on the
-  live USB. To try it without a camera, set
+  live USB.
+  - **Fast start (owner, 2026-12-04):** the wizard runs `check` as soon as it opens, not
+    only on the Internet page. With a camera, `check` also runs the scan's pipeline once
+    on a test picture, so GStreamer's plugin list and every part the scan uses are read
+    off the slow USB stick before anyone clicks. The camera stays off: turning it on
+    early would light it without the person asking (privacy rules). The camera's own
+    wake-up still takes what it takes. `scan` writes "opening … after N s" and "first
+    picture after N s" to the wizard's journal (`journalctl --user -u oni-installer`),
+    so a slow camera shows where the time goes.
+  - **Preview shape:** both resizes set `pixel-aspect-ratio=1/1`. With only a width,
+    videoscale keeps the height and changes the pixel shape, and JPEG drops that, so a
+    1280×720 camera gave 640×540 previews and faces looked squeezed (2026-12-04).
+    `selftest` checks that a 16:9 test picture comes out 640×360.
+  - To try it without a camera, set
   `ONI_QR_SOURCE="filesrc location=code.png ! pngdec ! imagefreeze"`.
 - There is no browser screen (removed 2026-12-02): the image ships GNOME Web and a
   person adds others in Bazaar. The Internet screen says it's optional and that apps
@@ -2317,7 +2421,6 @@ and nothing follows them afterwards. Install without the press leaves the weathe
 | Homebrew analytics | Off, unless switched on in the installer; set once | `brew-setup.service.d/10-oni-blue.conf`: `homebrew.analyticsdisabled` in Homebrew's own git config, skipped when `/etc/oni-blue/homebrew-analytics-on` exists | `brew analytics on` |
 | NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
 | DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
-| Camera (the installer's Wi-Fi QR scan) | Off. On only while the scan the person opened is showing. Frames stay in RAM and are deleted. Nothing is sent | `oni-qr-scan`, `shell.qml` (`qrOn`) | "Scan a QR code" on the Internet screen |
 | Launcher web search (what you typed goes to the engine you pick, on Enter only; no suggestions) | Off | `oniLauncher` plugin default (`webOn`), also `false` in `/etc/skel` plugin settings | DMS Settings → Plugins → Oni Launcher (PRIVACY tag on the row); `ujust privacy` shows it |
 | ArtCraft's source in Bazaar (Bazaar and the daily update ask getartcraft.com for its app list, so it sees your internet address; the launcher and apps download only when you install them) | On, owner's call (2026-12-02); nothing from it is installed | `/usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo`, which Flatpak adds once; a removed source stays removed | `ujust artcraft on` (`off` removes it, its apps and the source) |
 | GNOME Web search suggestions (what you type in the address bar goes to DuckDuckGo) | Off | The Flatpak's GSettings keyfile in `/etc/skel/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile` (`use-search-suggestions=false`), seeded once; the person's own setting wins | GNOME Web's Settings → Search, or `ujust privacy` |
@@ -2333,12 +2436,14 @@ setup screen.
 
 - A choice that sends something off the computer, uses location, signs in to an account
   or is seen by others on the network shows a `PrivacyNote` next to it (blue PRIVACY
-  tag plus one line: who gets what). Today: Account (computer name), Internet (the
-  camera, in the Wi-Fi QR scan), and the Privacy screen itself (weather, sharing).
+  tag plus one line: who gets what). Today: Account (computer name) and the Privacy
+  screen itself (weather, sharing).
+- Using a device on the computer, with nothing leaving it, isn't a privacy item (owner,
+  2026-12-04): the installer's Wi-Fi QR scan turns the camera on only while it's open
+  and keeps the picture in RAM, so it has no `PrivacyNote` and isn't on the Privacy
+  screen.
 - The Privacy screen's "Also in setup" row lists the choices from the other screens,
-  with what was picked and a Change button (`privacyElsewhere` in `shell.qml`). The
-  camera is listed only once a scan was opened (`qrUsed`). It leaves nothing behind on
-  the installed system, so `ujust privacy` doesn't list it.
+  with what was picked and a Change button (`privacyElsewhere` in `shell.qml`).
 - `installer/build.sh` fails when a screen has a `PrivacyNote` but no `page:` entry in
   `privacyElsewhere`.
 - Adding, changing or removing such a choice: update its note, `privacyElsewhere`,
