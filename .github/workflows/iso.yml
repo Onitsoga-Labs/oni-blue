@@ -1,0 +1,72 @@
+# Oni Blue DX: build the installer ISO from a published image and put it in the download
+# bucket (Cloudflare R2, folder images/). build.yml calls it after a main build passed its
+# boot test, so only ready builds are offered. A pull request that changes the installer
+# builds the ISO too, but uploads nothing. x86 only: the builder needs KVM, and GitHub's
+# ARM runners have none.
+# Actions are pinned by commit; Renovate updates the pins (renovate.json).
+name: build-iso
+on:
+  workflow_call:
+    inputs:
+      image: { type: string, required: true }   # what the ISO installs
+    secrets:
+      R2_ACCESS_KEY_ID: { required: false }
+      R2_SECRET_ACCESS_KEY: { required: false }
+  workflow_dispatch:
+    inputs:
+      image: { type: string, default: 'ghcr.io/onitsoga-labs/oni-blue-dx:stable' }
+  pull_request:
+    paths: [installer/**, disk_config/**, scripts/make-iso.sh, scripts/upload-iso.sh, .github/workflows/iso.yml]
+
+permissions: {}
+
+jobs:
+  iso:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 150
+    permissions: { contents: read, packages: read }
+    env:
+      IMAGE: ${{ inputs.image || 'ghcr.io/onitsoga-labs/oni-blue-dx:stable' }}
+      UPLOAD: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+
+      - name: Make room on the runner
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      # KVM access and the AppArmor exception for the builder VM, as for the boot test
+      - uses: bootc-dev/actions/bootc-host-setup@4633830d94aef6d47d77fd0a56ac281354996863 # main, 2026-11
+        with: { libvirt: 'true' }
+
+      - name: Get the image
+        run: |
+          for i in 1 2 3; do podman pull "$IMAGE" && break; [ $i = 3 ] && exit 1; sleep 30; done
+          podman tag "$IMAGE" localhost/oni-blue-dx:dev
+          echo "VERSION=$(podman image inspect --format '{{ index .Labels "org.opencontainers.image.version" }}' localhost/oni-blue-dx:dev)" >> "$GITHUB_ENV"
+          df -h /
+
+      - name: Build the ISO
+        run: scripts/make-iso.sh
+
+      - name: Install rclone
+        if: env.UPLOAD == 'true'
+        run: sudo apt-get install -yq rclone
+
+      # Only this step sees the bucket keys
+      - name: Upload to the download bucket, keep 7 days
+        if: env.UPLOAD == 'true'
+        env:
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -z "$R2_ACCESS_KEY_ID" ] || [ -z "$R2_SECRET_ACCESS_KEY" ]; then
+            echo "::warning::ISO built but not uploaded: no bucket keys yet. Run scripts/setup-r2.sh once (docs/WEBSITE.md)."
+            exit 0
+          fi
+          scripts/upload-iso.sh output/iso/install.iso "$VERSION"
+
+      - name: Builder VM console, if it failed
+        if: failure()
+        run: tail -150 output/iso/logs/console.txt 2>/dev/null || true

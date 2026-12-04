@@ -1,0 +1,17 @@
+---
+// The Oni Blue mark from branding/logo, drifting (BRAND.md → Motion: only the fire moves,
+// clockwise, 24 s a turn, swelling three times). Still when the visitor asks for less motion.
+import svg from '../../../branding/logo/oni-blue-mark-on-dark.svg?raw';
+
+const fire = /<path fill="#(?:2B5FD0|4F8DF5|E4EEFF)"[^>]*\/>/g;
+const comets = svg.match(fire);
+if (!comets) throw new Error('branding/logo/oni-blue-mark-on-dark.svg changed: no comet paths found');
+const mark = svg
+  .replace(fire, '')
+  .replace(/ width="\d+" height="\d+"/, ' class="mark" role="img" aria-label="Oni Blue logo"')
+  .replace(/<title>[^<]*<\/title>/, '')
+  .replace('<circle class="center"', `<g class="comets">${comets.join('')}</g><g class="core"><circle class="center"`)
+  .replace('</svg>', '</g></svg>');
+---
+
+<Fragment set:html={mark} />

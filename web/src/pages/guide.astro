@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { fullGuide } from '../lib/guide.js';
+import { breadcrumbs, organization } from '../lib/site.js';
+
+const { html, sections } = fullGuide();
+const title = 'Welcome guide: Hyprland for Windows and Mac switchers';
+const description = 'A plain-language guide to Oni Blue: what Hyprland and DMS are, how tiling and updates work, where everything is if you come from Windows, a Mac or another Linux.';
+const schema = [
+  breadcrumbs(Astro.site, [['Welcome guide', '/guide/']]),
+  { '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description, author: organization, publisher: organization },
+];
+---
+
+<Base title={`${title} | Oni Blue`} description={description} schema={schema} type="article">
+  <div class="wrap page columns">
+    <nav class="toc" aria-label="On this page">
+      <ul>{sections.map((s) => <li><a href={`#${s.id}`} set:html={s.title} /></li>)}</ul>
+    </nav>
+    <article class="prose">
+      <h1>Welcome to Oni Blue</h1>
+      <Fragment set:html={html} />
+    </article>
+  </div>
+</Base>

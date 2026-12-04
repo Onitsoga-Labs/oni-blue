@@ -20,6 +20,10 @@ Every push to `main`, and every night at 06:00 UTC, GitHub builds Oni Blue DX fo
 If the boot test fails, `:testing` still updates but `:stable` stays on the last good
 build. GitHub emails the repo owner when a run fails.
 
+Every `:stable` build on `main` also gets an installer ISO on the
+[download page](https://oniblue.onitsoga.com/download/), kept 7 days
+([WEBSITE.md](WEBSITE.md)).
+
 ## Make the image public (one-time, owner only)
 
 New GitHub packages start private, and then PCs can't download updates. Open

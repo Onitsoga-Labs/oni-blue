@@ -11,10 +11,12 @@
 # read-only token. Images are signed with the SIGNING_SECRET key; once its public half
 # is in system_files/etc/pki/containers/oni-blue.pub, PCs refuse unsigned updates and a
 # build without the key fails (docs/RELEASES.md).
+# Every :stable build also gets an installer ISO in the download bucket (iso.yml).
+# The website (web/) deploys through Cloudflare, so changes only there build no OS.
 name: build-image
 on:
-  push: { branches: [main] }
-  pull_request:
+  push: { branches: [main], paths-ignore: [web/**] }
+  pull_request: { paths-ignore: [web/**] }
   schedule: [{ cron: '0 6 * * *' }]   # nightly, so Fedora and app updates flow in
   workflow_dispatch:
 
@@ -44,6 +46,9 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions: { contents: read, packages: write, id-token: write }
+    outputs:
+      ref: ${{ steps.tags.outputs.ref }}
+      stable: ${{ steps.tags.outputs.stable }}
     env:
       HAS_KEY: ${{ secrets.SIGNING_SECRET != '' }}
     steps:
@@ -58,7 +63,7 @@ jobs:
           podman manifest create oni
           for a in amd64 arm64; do podman manifest add oni "docker://$IMG:$SHA-$a"; done
           TAGS="$SHA testing testing-$DATE latest"
-          if [ "$(cat result/boot-test)" = success ]; then TAGS="$TAGS stable stable-$DATE"
+          if [ "$(cat result/boot-test)" = success ]; then TAGS="$TAGS stable stable-$DATE"; echo "stable=true" >> "$GITHUB_OUTPUT"
           else echo "::warning::Boot test failed: published :testing only, :stable stays on the last good build"; fi
           # GHCR answers 503 now and then; try each push 3 times
           push() { for i in 1 2 3; do podman manifest push --all "$@" && return 0; echo "push failed, try $i of 3"; sleep 30; done; return 1; }
@@ -93,3 +98,14 @@ jobs:
         run: |
           if [ -s system_files/etc/pki/containers/oni-blue.pub ]; then echo "::error::Not signed, but PCs only accept signed updates. Add the SIGNING_SECRET secret (docs/RELEASES.md)."; exit 1; fi
           echo "::warning::Not signed. Run scripts/setup-signing.sh once (docs/RELEASES.md) to sign images."
+
+  # An installer ISO of every :stable build, offered on the website for 7 days
+  iso:
+    needs: publish
+    if: needs.publish.outputs.stable == 'true'
+    permissions: { contents: read, packages: read }
+    uses: ./.github/workflows/iso.yml
+    with: { image: "${{ needs.publish.outputs.ref }}" }
+    secrets:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
