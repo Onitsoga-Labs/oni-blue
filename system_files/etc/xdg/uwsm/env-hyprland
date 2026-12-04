@@ -17,6 +17,10 @@ export GDK_WAYLAND_DISABLE="${GDK_WAYLAND_DISABLE:-ext_background_effect_manager
 # own setup sets this too; without it Qt apps show plain icons and DMS warns when you
 # pick a theme. Yours wins (~/.config/uwsm/env-hyprland).
 export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-gtk3}"
+# Java apps (JDownloader, IntelliJ, Minecraft's launcher) draw an empty grey window on a
+# compositor that doesn't reparent windows, like Hyprland. This is Java's own switch for
+# that. Yours wins (~/.config/uwsm/env-hyprland).
+export _JAVA_AWT_WM_NONREPARENTING="${_JAVA_AWT_WM_NONREPARENTING:-1}"
 # DMS asks "sudo or run0?" when both are there (Fedora has both), for example when it
 # applies auto-login. sudo: your password, fingerprint or key in the terminal (pam.d/sudo).
 export DMS_PRIVESC="${DMS_PRIVESC:-sudo}"

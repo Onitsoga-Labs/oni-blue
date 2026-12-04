@@ -94,6 +94,11 @@ hl.on("window.close", function(closing)
     end
 end)
 
+-- The tray proxy for old X11 apps (oni-xembed-tray.service) keeps one 32 px box per icon.
+-- It asks to be see-through (an X11 opacity hint), which Hyprland ignores, so the box
+-- showed as a black dot in the middle of the screen. Invisible and never focused.
+hl.window_rule({ name = "oni-xembed-container", match = { class = "^(xembedsniproxy)$" }, opacity = "0.0 override", no_blur = true, no_shadow = true, border_size = 0, rounding = 0, no_focus = true, no_anim = true })
+
 -- Browser web apps tile like normal windows
 hl.window_rule({ match = { class = "^(chrome-.*)$" }, tile = true })
 

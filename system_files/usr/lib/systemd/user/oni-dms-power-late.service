@@ -1,0 +1,19 @@
+# DMS's power profiles come from Quickshell, which asks for power-profiles-daemon once, at
+# start. On a slow boot (the first one, after setup) the daemon starts after DMS's 15 s wait
+# (dms.service.d/20-oni-wait-power.conf), Quickshell gives up, and the battery menu shows no
+# power profiles until the next login. This restarts DMS once, only in that case, as soon as
+# the daemon is up. docs/MAINTAINING.md -> Power.
+[Unit]
+ConditionUser=!greeter
+Description=Restart DMS once if it started before power-profiles-daemon
+PartOf=graphical-session.target
+After=graphical-session.target dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=exec
+ExecStart=/bin/sh -c 'systemctl -q is-enabled power-profiles-daemon.service || exit 0; timeout 600 sh -c "until busctl --system status org.freedesktop.UPower.PowerProfiles >/dev/null 2>&1; do sleep 2; done" || exit 0; sleep 3; t="$$(systemctl --user show -p ExecMainStartTimestamp --value dms.service)"; [ -n "$$t" ] || exit 0; journalctl --user -u dms.service --since "$$t" -q -g "Could not start PowerProfilesDaemon" -n 1 >/dev/null || exit 0; exec systemctl --user --no-block restart dms.service'
+Slice=background.slice
+
+[Install]
+WantedBy=graphical-session.target

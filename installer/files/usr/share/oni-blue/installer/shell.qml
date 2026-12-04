@@ -2374,10 +2374,26 @@ ShellRoot {
                                         mirror: true
                                         cache: false; asynchronous: true; retainWhileLoading: true
                                     }
-                                    Icon {
+                                    // Some cameras take seconds to give a first picture: say so (owner, 2026-12-03)
+                                    Column {
                                         visible: root.qrFrame === ""
                                         anchors.centerIn: parent
-                                        name: "camera"; size: 48; color: root.dim
+                                        spacing: 10
+                                        Icon {
+                                            anchors.horizontalCenter: parent.horizontalCenter
+                                            name: "camera"; size: 48; color: root.dim
+                                            SequentialAnimation on opacity {
+                                                running: root.qrOn && root.qrFrame === ""
+                                                loops: Animation.Infinite
+                                                NumberAnimation { to: 0.35; duration: 700; easing.type: Easing.InOutSine }
+                                                NumberAnimation { to: 1; duration: 700; easing.type: Easing.InOutSine }
+                                            }
+                                        }
+                                        Text {
+                                            anchors.horizontalCenter: parent.horizontalCenter
+                                            text: i18n.tr("Starting the camera…")
+                                            color: root.muted; font.family: root.font; font.pixelSize: 14
+                                        }
                                     }
                                 }
                                 ColumnLayout {

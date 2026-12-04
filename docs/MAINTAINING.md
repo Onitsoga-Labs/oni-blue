@@ -196,6 +196,29 @@ the user runs it) and `self-test` (reads). Adding one means adding it to that ch
 purpose, and it must never run by itself. A new default goes in `/etc/skel` and reaches
 new accounts only.
 
+### Known DMS and Dux Files bugs (not ours to patch)
+
+- **Super+E jumps to another workspace** (Dux Files 2.1.2). Opening a new Files window
+  on an empty workspace can switch to the workspace of a Files window that's already
+  open. In 2.1.2, `quickshell/shell.qml` → `onOpenRequested` focuses after every open. If
+  the new window isn't matched to its toplevel yet, `focusWindow` falls back to
+  `unclaimedToplevel()` and activates another Files window. A race: the owner saw it on
+  real hardware (2026-12-03), the VM didn't. Fixed upstream in
+  https://github.com/duxlabs-dev/dux-files/pull/118 (2026-11-23), not in a release yet.
+  Owner's call (2026-12-03): wait for 2.1.3, don't switch to `dux-files-git`. When 2.1.3
+  lands, check Super+E on a new workspace, then delete this bullet.
+
+- **Overview previews turn into icons** (DMS 2.1.2, still on dux-shell `master` on
+  2026-12-03; reported as https://github.com/duxlabs-dev/dux-shell/issues/4514). Clicking a window or a workspace in the Hyprland
+  overview runs `root.overviewOpen = false` in `Modules/WorkspaceOverlays/OverviewWidget.qml`
+  (lines 352 and 485). That sets the widget's own copy and cuts its binding to
+  `overviewScope.overviewOpen` in `HyprlandOverview.qml`. If the overview stays on screen,
+  every preview's `captureSource: overviewOpen ? … : null` is null, so only the icons show.
+  The overview fully closing and opening again brings them back. Nothing is logged.
+  Reproduce: two windows on two workspaces, open the overview, drag one to another
+  workspace, click it, open the overview again at once. The fix is upstream's: close
+  through the scope (a signal), not the widget's property. Check on each DMS update.
+
 ### Where DMS has a setting, the default goes in DMS's setting
 
 If we set a Hyprland key ourselves that DMS also has a setting for, DMS Settings shows
@@ -1319,6 +1342,14 @@ display-manager.target`), so with auto-login DMS could ask first and say
 - **Fix:** `dms.service.d/20-oni-wait-power.conf` (user) has DMS wait for the daemon on
   the system bus before it starts: at most 15 s, only while the daemon is enabled, and it
   never fails DMS. A DMS drop-in that says when it starts (`.claude/rules/dms.md`).
+- **Slow boots (the first one, after setup):** `multi-user.target` can take longer than
+  that wait (it waits on `greenboot-healthcheck` and other first-boot jobs). Quickshell
+  then logs "Could not start PowerProfilesDaemon. The PowerProfiles service will not
+  work." and never asks again (owner saw it on 2026-12-03; a reboot fixed it). The user
+  unit `oni-dms-power-late.service` waits for the daemon (up to 10 min) and restarts DMS
+  once, only when this DMS run logged that line. On a normal boot it exits at once.
+  Reported upstream as https://github.com/quickshell-mirror/quickshell/issues/1590; once
+  Quickshell retries by itself, drop this unit (and its two lines in `build.sh`).
 - **Not this:** a drop-in on the daemon can't move it earlier. `After=` (a dependency)
   can't be reset in a drop-in, so `Before=systemd-user-sessions.service` made an ordering
   cycle; systemd broke it by dropping `systemd-user-sessions`, and nobody could log in
@@ -1327,7 +1358,9 @@ display-manager.target`), so with auto-login DMS could ask first and say
 - The rest of DMS's backend doesn't have this problem: network retries for 5 minutes,
   Bluetooth waits for an adapter, location, CUPS and updates start on first use (DMS
   2.1.2, `core/internal/server/server.go`).
-- Check after a restart: `dms ipc call powerprofile status`.
+- Check after a restart: `dms ipc call powerprofile set power-saver`, then
+  `powerprofilesctl get`. `status` isn't enough: it says "balanced" even when Quickshell
+  gave up.
 
 ## Steam: Big Picture full screen
 
@@ -1372,6 +1405,14 @@ It updates with Fedora; the build checks the input rules exist.
   app may start any time after DMS and put itself in the tray, and its icon comes back
   after DMS restarts. Checks: `run.sh tray` (a test StatusNotifierItem app, `sni.py`,
   started long after DMS) and `run.sh trayorder` after a reboot.
+- **The proxy's box** (2026-12-03). xembedsniproxy keeps a 32 px X11 window per icon and
+  asks for opacity 0 through `_NET_WM_WINDOW_OPACITY`, which Hyprland ignores: a black
+  dot sat in the middle of the screen. `rules.lua` → `oni-xembed-container` makes it
+  invisible and unfocusable. It must stay mapped, or the icon stops drawing.
+- **Java apps** (JDownloader). On Hyprland a Java window stays empty and grey unless
+  `_JAVA_AWT_WM_NONREPARENTING=1` (set in `/etc/xdg/uwsm/env-hyprland`). Their tray icon
+  shows through the proxy, but clicks on it don't reach Java: a known upstream bug
+  (KDE 355504, 498824). Opening the app again from the launcher brings its window back.
 
 DMS's tray speaks StatusNotifierItem (D-Bus). Old X11 apps (Wine, Java, some GTK 2/3
 status icons) use the XEmbed tray instead and say "no system tray" without a bridge.
@@ -1904,6 +1945,12 @@ frozen for about a minute, then Hyprland showed no bar for a long time.
   `/usr/share/wayland-sessions/hyprland-uwsm.desktop` (the build checks it). When
   Hyprland's package changes that line, the `sed` stops matching and the build fails:
   fix the pattern.
+- **No text flash at shutdown.** The same `sed` starts uwsm through
+  `systemd-cat -t uwsm`. uwsm prints "Selected compositor ID" and "Created unit…"
+  lines; on the login screen's console they showed for a moment at every shutdown,
+  between the desktop closing and the shutdown animation. They are in the journal now
+  (`journalctl -t uwsm`). The test-only auto-login (`oni-install`, `vm-test-layer`)
+  uses the same command.
 - **The half-built mark.** Plymouth draws its first frames on simpledrm (the
   firmware's framebuffer) until the real graphics driver loads (Fedora's
   `UseSimpledrmNoLuks=1`; with disk encryption only after `DeviceTimeout`, 8 s).

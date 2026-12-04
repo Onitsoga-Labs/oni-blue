@@ -207,6 +207,7 @@ systemctl --global enable dms.service       # DMS shell for every user (Hyprland
 systemctl --global enable oo7-daemon.service  # the password store; takes the login password from pam_oo7 (its drop-in skips the greeter)
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 systemctl --global enable oni-xembed-tray.service   # old X11 apps' tray icons in DMS's tray
+systemctl --global enable oni-dms-power-late.service   # power profiles after a slow first boot
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
 chmod 0755 /usr/bin/oni-launcher
 chmod 0755 /usr/libexec/oni-blue/wallpaper-any
@@ -258,9 +259,12 @@ systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Deskto
 # Hyprland. On a first boot, Homebrew's unpacking, the man page index and the
 # Flathub apps' wait for the network all hold the boot open, so the login sat on a
 # frozen screen for a minute. -g -1: start the desktop as soon as you log in.
+# systemd-cat: uwsm's text ("Selected compositor ID", "Created unit…") goes to the
+# journal, not the login screen's console, which shows for a moment at shutdown when
+# the desktop closes before the shutdown animation (owner, 2026-12-03).
 f=/usr/share/wayland-sessions/hyprland-uwsm.desktop
-sed -i 's|^Exec=uwsm start -e |Exec=uwsm start -g -1 -e |' "$f"
-grep -q '^Exec=uwsm start -g -1 -e ' "$f"
+sed -i 's|^Exec=uwsm start -e |Exec=systemd-cat -t uwsm uwsm start -g -1 -e |' "$f"
+grep -q '^Exec=systemd-cat -t uwsm uwsm start -g -1 -e ' "$f"
 systemctl --global enable oni-startup-screen.service  # the moving mark until DMS is up
 systemctl enable oni-boot-backdrop.service   # the splash's last frame behind the desktop
 systemctl enable oni-splash-finish.service   # the shutdown motion finishes on screen
@@ -539,6 +543,9 @@ test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
 test -x /usr/bin/xembedsniproxy && ! ldd /usr/bin/xembedsniproxy | grep -q 'not found'
 test -s /usr/share/licenses/xembedsniproxy/LGPL-2.1-or-later.txt
 test -L /etc/systemd/user/graphical-session.target.wants/oni-xembed-tray.service
+test -L /etc/systemd/user/graphical-session.target.wants/oni-dms-power-late.service
+grep -q 'name = "oni-xembed-container"' /usr/share/oni-blue/hypr/rules.lua   # its box stays invisible
+grep -q '^export _JAVA_AWT_WM_NONREPARENTING=' /etc/xdg/uwsm/env-hyprland   # Java windows draw
 # UPS plugin starts off (no upsc polling without a UPS); its bar entry stays on, so
 # oni-setup-ups only has to enable the plugin through DMS's IPC
 jq -e '.oniUps.enabled == false' /etc/skel/.config/dms/plugin_settings.json
@@ -665,9 +672,10 @@ test -f /etc/xdg/quickshell/dms-plugins/titleBars/plugin.json
 test -f /etc/xdg/quickshell/dms-plugins/windowTransparency/plugin.json
 # Window opacity and blur are DMS's (Settings → Hyprland, Theme → Surfaces). Ours must
 # not set them, or DMS's slider stops working (owner, 2026-11-29). The bar button only
-# sets DMS's own key; docs/MAINTAINING.md → "Frosted glass (handed to DMS)".
+# sets DMS's own key; docs/MAINTAINING.md → "Frosted glass (handed to DMS)". Exceptions:
+# games (always solid) and the tray proxy's box (never seen, not a window you use).
 ( ! grep -Eq 'active_opacity|inactive_opacity|blur *= *\{' /usr/share/oni-blue/hypr/general.lua )
-[ -z "$(grep -E 'opacity *=|opaque *=|no_blur|blur *= *true' /usr/share/oni-blue/hypr/rules.lua | grep -v 'namespace = "rofi"' | grep -v 'name = "oni-games"' || true)" ]
+[ -z "$(grep -E 'opacity *=|opaque *=|no_blur|blur *= *true' /usr/share/oni-blue/hypr/rules.lua | grep -v 'namespace = "rofi"' | grep -v 'name = "oni-games"' | grep -v 'name = "oni-xembed-container"' || true)" ]
 ( ! grep -q 'toggle-window-opacity\|hyprctl' /etc/xdg/quickshell/dms-plugins/windowTransparency/WindowTransparencyWidget.qml )
 test ! -e /usr/bin/toggle-window-opacity
 # Light or dark and Window transparency: tiles in quick settings (owner's layout, 2026-12-03)
@@ -827,7 +835,7 @@ command -v dbus-run-session >/dev/null && systemctl -q is-enabled dbus-broker.se
 grep -q "dbus-run-session" /usr/lib/systemd/system/oni-flatpak-update.service
 test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # the Oni Blue session (greeter memory, tmpfiles oni-blue-greeter.conf)
 # First boot and login: no wait for the whole boot, start-up screen, splash backdrop
-grep -q '^Exec=uwsm start -g -1 ' /usr/share/wayland-sessions/hyprland-uwsm.desktop
+grep -q '^Exec=systemd-cat -t uwsm uwsm start -g -1 ' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 test -L /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.service
 test -s /usr/share/oni-blue/startup/shell.qml && test -s /usr/share/oni-blue/mark/OniMark.qml
 # Our apps and helper text speak the person's language (docs/MAINTAINING.md → Translations → Our apps)

@@ -860,7 +860,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
     local answers
     if answers="$(auto_answers 2>/dev/null)" && [ "$(jq -r .autologin <<<"$answers")" = true ] \
         && [ "$(jq -r .username <<<"$answers")" = "$user" ]; then
-        printf '\n[initial_session]\nuser = "%s"\ncommand = "uwsm start -g -1 -e -D Hyprland hyprland.desktop"\n' \
+        printf '\n[initial_session]\nuser = "%s"\ncommand = "systemd-cat -t uwsm uwsm start -g -1 -e -D Hyprland hyprland.desktop"\n' \
             "$user" >> "$d/etc/greetd/config.toml"
         echo "test install: $user logs in by itself" >> "$LOG"
     fi

@@ -9,5 +9,5 @@ COPY oni-test-user.conf /usr/lib/tmpfiles.d/oni-test-user.conf
 # Test VM only: oni goes straight to the desktop at boot (no typing), so
 # scripts/vm-checks/run.sh can run unattended. Log out to see the login screen.
 # greetd's initial_session: once per boot, as the installer's test installs do.
-RUN printf '\n[initial_session]\nuser = "oni"\ncommand = "uwsm start -g -1 -e -D Hyprland hyprland.desktop"\n' >> /etc/greetd/config.toml \
+RUN printf '\n[initial_session]\nuser = "oni"\ncommand = "systemd-cat -t uwsm uwsm start -g -1 -e -D Hyprland hyprland.desktop"\n' >> /etc/greetd/config.toml \
  && grep -q '^user = "oni"' /etc/greetd/config.toml

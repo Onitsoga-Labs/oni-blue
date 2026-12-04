@@ -160,7 +160,7 @@ autologin() { # autologin ROOT: finish's block, with and without answers
 check "test install: greetd logs oni in by itself" \
     sh -c "grep -qx '\[initial_session\]' '$tmp/sys1/etc/greetd/config.toml' && grep -qx 'user = \"oni\"' '$tmp/sys1/etc/greetd/config.toml'"
 check "test install: ...into Hyprland, login screen kept" \
-    sh -c "grep -q '^command = \"uwsm start -g -1 -e -D Hyprland hyprland.desktop\"' '$tmp/sys1/etc/greetd/config.toml' && grep -q dms-greeter '$tmp/sys1/etc/greetd/config.toml'"
+    sh -c "grep -q '^command = \"systemd-cat -t uwsm uwsm start -g -1 -e -D Hyprland hyprland.desktop\"' '$tmp/sys1/etc/greetd/config.toml' && grep -q dms-greeter '$tmp/sys1/etc/greetd/config.toml'"
 check "normal install: no automatic login" cmp -s "$tmp/sys2/etc/greetd/config.toml" "$repo/system_files/etc/greetd/config.toml"
 # start's console= arguments sit behind auto_answers (the fw_cfg answers), nowhere else
 check "console= sits behind the fw_cfg answers" grep -q 'if auto="$(auto_answers 2>/dev/null)" && \[ "$(jq -r .serial <<<"$auto")" = true \]' "$BACKEND"
