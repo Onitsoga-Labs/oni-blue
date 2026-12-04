@@ -318,18 +318,19 @@ things differ there: x86 apps and Steam run through a translation layer.
   feel polished, in one maintained package.
 - We use the **stable** DMS release channel, not the bleeding-edge `-git` one.
 
-### 3. Build tool: BlueBuild
+### 3. Build tool: a plain Containerfile
 
 | Option | What it is | Verdict |
 |---|---|---|
-| Plain Containerfile | Write every build step yourself | ❌ More control, more to maintain |
-| **[BlueBuild](https://blue-build.org/)** | Describe the OS in a simple `recipe.yml` | ✅ **Chosen** |
+| **Plain Containerfile** | Write every build step yourself | ✅ **Chosen** |
+| [BlueBuild](https://blue-build.org/) | Describe the OS in a simple `recipe.yml` | ❌ Dropped (2026-12-04) |
 
-BlueBuild has ready-made modules for exactly what we need: adding repos and packages,
-Flatpaks, image signing and ISO creation. Less code means less to break.
-
-**Known downsides:** error messages can be harder to trace, BlueBuild is a smaller
-project, and unusual changes need a small script. All manageable.
+We started with BlueBuild in mind. As Oni Blue grew, most of the build became things
+no ready-made module does: compiling Hyprland plugins for the title bars and
+touchscreen gestures, our own checks, the live installer image and its ISO.
+BlueBuild would still cover the easy parts (packages, repos, files, signing), which
+already work. So we kept one plain `Containerfile` with small scripts in
+`build_files/`: one tool fewer to break, and errors point straight at our own lines.
 
 ### 4. Apps and app stores
 
@@ -362,7 +363,7 @@ nightly build pulls the newest Fedora Silverblue, Homebrew layer and packages.
 
 | Piece | Why lock it |
 |---|---|
-| Build tools (GitHub Actions, BlueBuild) | Locking them is a *security* practice. It stops a hijacked tool from sneaking into our build. A bot (Renovate) updates them automatically. |
+| Build tools (GitHub Actions, the base layers we copy in) | Locking them is a *security* practice. It stops a hijacked tool from sneaking into our build. A bot (Renovate) updates them automatically. |
 | Fedora major version (e.g. 45 → 46) | Big jumps happen on purpose, in their own tested change |
 
 **How we keep broken builds away from you:**
@@ -657,7 +658,6 @@ read-only copy of the board we work from, with every card and question.
 - [ ] Image signing
 - [ ] Offline installer ISO, with install time measured
 - [x] One password for the disk and the account, through the TPM chip, with a recovery key
-- [ ] Convert to BlueBuild
 - [ ] Second edition: Oni Blue (no developer tools)
 - [ ] Apple M1/M2 Macs via Asahi Linux, both editions (`oni-blue-dx-asahi`, `oni-blue-asahi`)
 

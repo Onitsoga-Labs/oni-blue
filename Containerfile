@@ -1,6 +1,5 @@
-# Oni Blue DX: VM test prototype.
+# Oni Blue DX: the image CI publishes (.github/workflows/build.yml) and scripts/build.sh builds.
 # Fedora Silverblue (GNOME, x86 + ARM) + Hyprland + Dux Modular Shell (DMS).
-# The real build moves to BlueBuild with the Bluefin layers; this is for VM testing.
 ARG FEDORA_VERSION=45
 
 # Build scripts live in scratch stages so they never land in the final image. Each step
