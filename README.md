@@ -16,7 +16,7 @@ Hyprland&nbsp;·&nbsp;DMS&nbsp;·&nbsp;Fedora&nbsp;Silverblue&nbsp;&nbsp;—&nbs
 ![Desktop](https://img.shields.io/badge/desktop-Hyprland%20%2B%20DMS-4F8DF5?style=flat-square&labelColor=0A1020)
 ![Image](https://img.shields.io/badge/ghcr.io-oni--blue--dx-4F8DF5?style=flat-square&labelColor=0A1020&logo=github&logoColor=F3ECE0)
 
-**[Welcome guide](docs/GUIDE.md)** &nbsp;·&nbsp; **[Every feature](docs/FEATURES.md)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Try it in a VM](#testing-in-a-virtual-machine)** &nbsp;·&nbsp; **[Public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide)**
+**[Website](https://oniblue.onitsoga.com)** &nbsp;·&nbsp; **[Download](https://oniblue.onitsoga.com/download/)** &nbsp;·&nbsp; **[Welcome guide](docs/GUIDE.md)** &nbsp;·&nbsp; **[Every feature](docs/FEATURES.md)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[Try it in a VM](#testing-in-a-virtual-machine)** &nbsp;·&nbsp; **[Public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide)**
 
 <br>
 
@@ -39,8 +39,8 @@ family. It's **Fedora Silverblue** with Universal Blue's Homebrew underneath, an
 
 > [!NOTE]
 > **Status: early, and working.** Nightly x86 and ARM images build and pass a boot test
-> before they're published. The installer ISO is new: you can build it yourself
-> (`scripts/make-iso.sh`) while it's tested, and it's not on Releases yet. Until then,
+> before they're published. The installer ISO is new: every build that passes gets one
+> (x86), on the [download page](https://oniblue.onitsoga.com/download/) for 7 days. Or
 > switch to Oni Blue from another bootc system. See the [Roadmap](#roadmap), or follow the
 > work as it happens on the [public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide).
 
@@ -374,9 +374,8 @@ nightly build pulls the newest Fedora Silverblue, Homebrew layer and packages.
 2. **Two channels.**
    - `:testing` is every passing nightly. For the VM and brave testers.
    - `:stable` is a `:testing` build that also booted in a VM. **Your PC uses this one.**
-3. **Signed images (coming).** The build signs each image and installs set up the check:
-   once the signing key is in place, your PC refuses an update we didn't sign, so a
-   hacked download can't sneak in. Today images aren't signed yet (see the Roadmap).
+3. **Signed images.** The build signs each image and installs set up the check: your PC
+   refuses an update we didn't sign, so a hacked download can't sneak in.
 4. **Boot-menu rollback.** The previous version is always one reboot away.
 5. **Automatic rollback.** If a new version fails its health checks on 3 boots in a
    row, your PC goes back to the previous one by itself (greenboot).
@@ -477,9 +476,11 @@ against on purpose.
 
 ## Install
 
-> Early. The ISO isn't on Releases yet; build it with `scripts/make-iso.sh`.
+> Early: the installer is new.
 
-**New install:** write the ISO to a USB stick and boot it. The installer asks for your
+**New install:** get the ISO from the [download page](https://oniblue.onitsoga.com/download/)
+(x86; every build of the last 7 days, with checksums), or build it with
+`scripts/make-iso.sh`. Write the ISO to a USB stick and boot it. The installer asks for your
 keyboard, the disk (encrypted by default), your account, extra wallpapers, Wi-Fi
 (optional) and your privacy choices (all sharing starts
 off). It starts copying the moment
@@ -493,7 +494,7 @@ sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/onitsoga-labs/oni-bl
 ```
 
 Reboot, and you're on Oni Blue DX. `ostree-image-signed` makes updates follow the image's
-signature policy, which checks our signature once the signing key ships. Switching back
+signature policy, which checks our signature. Switching back
 works the same way.
 
 ---
@@ -635,7 +636,8 @@ files. Use `scripts/test-vm.sh` when you want to see the desktop.
 | `system_files/` | Files copied straight into the OS, like the default Hyprland config |
 | `disk_config/` | bootc-image-builder settings (for ISO and disk builds) |
 | `scripts/` | Build, disk and VM test scripts |
-| `.github/workflows/` | Nightly build automation |
+| `web/` | The website, [oniblue.onitsoga.com](https://oniblue.onitsoga.com) (docs/WEBSITE.md) |
+| `.github/workflows/` | Nightly build automation and the installer ISO upload |
 
 ---
 
@@ -744,6 +746,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Outfit](https://github.com/Outfitio/Outfit-Fonts) by the Outfit Project Authors and [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) by the Plus Jakarta Sans Project Authors | The wordmark: Outfit for the name, Plus Jakarta Sans for the tag (OFL) |
 | [Atkinson Hyperlegible Next and Mono](https://www.brailleinstitute.org/freefont/) by the Braille Institute of America | The desktop's text, code and terminal fonts, and the welcome guide's, made for easy reading (OFL) |
 | [IBM Plex Sans](https://github.com/IBM/plex) by IBM | Display text such as the clock and the welcome guide's headings, in its Light weight (OFL) |
+| [Astro](https://astro.build) and [marked](https://github.com/markedjs/marked) | The website is built with them (MIT) |
 | [Inter](https://rsms.me/inter/), [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [Fira Code](https://github.com/tonsky/FiraCode) | Title bar glyphs and the boot menu (Inter), more code fonts |
 | [Google Sans Flex and DM Serif Display](https://github.com/google/fonts) | DMS's own default fonts, from Google Fonts (one pick away in DMS Settings) |
 | [Bibata cursors](https://github.com/ful1e5/Bibata_Cursor) | The mouse cursor, by Abdulkaiz Khatri |

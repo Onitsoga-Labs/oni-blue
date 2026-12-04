@@ -1,0 +1,221 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import Command from '../components/Command.astro';
+import { GITHUB, REBASE, BOARD, organization } from '../lib/site.js';
+import procession from '../../../branding/wallpapers/oni-blue-procession-dark.svg?url';
+import desktop from '../../../docs/images/showcase/desktop.webp';
+import yourStyle from '../../../docs/images/showcase/your-style.webp';
+import launcher from '../../../docs/images/showcase/launcher.webp';
+import picker from '../../../docs/images/showcase/browser-picker.webp';
+import security from '../../../docs/images/showcase/security.webp';
+import wallpapers from '../../../docs/images/showcase/wallpapers.webp';
+import privacy from '../../../docs/images/showcase/installer-privacy.webp';
+import welcome from '../../../docs/images/showcase/welcome-guide.webp';
+
+const wide = { widths: [640, 960, 1440, 2280], sizes: '(max-width: 1220px) 100vw, 1140px' };
+const half = { widths: [480, 720, 1080, 1440], sizes: '(max-width: 860px) 100vw, 720px' };
+const formats = ['avif'];
+
+const description = 'Oni Blue is a free atomic Linux desktop: Fedora Silverblue with Hyprland and Dux Modular Shell. Updates apply on restart, and the last version is always there to go back to.';
+
+const principles = [
+  ['Easy to use', 'Things work out of the box, without a terminal or a wiki. Photos, videos, PDFs and documents show previews where you expect them.'],
+  ['Easy coming from Windows', 'Familiar shortcuts and familiar ways of doing things.'],
+  ['Super stable', 'Updates can’t break your computer, and problems fix themselves.'],
+  ['Fast and light', 'Fast to install, boot and use. Low memory use after login, so your apps get the RAM.'],
+  ['Secure', 'Signed updates, fast security patches and safe defaults.'],
+  ['AI-forward', 'AI built into the desktop, working with the AI you choose, using memory only while you use it.'],
+  ['Modern', 'Wayland, the latest Fedora and today’s best tools. Apps that stop being maintained get replaced.'],
+  ['Beautiful', 'It looks good from the first boot: a frosted-glass bar, one theme across every app, our own wallpapers.'],
+  ['Calm', 'Quiet by default. Few pop-ups, no nagging. It asks once, only when it must.'],
+];
+
+const faq = [
+  ['What is Oni Blue?', 'An atomic Linux desktop in the Universal Blue family. Fedora Silverblue and Universal Blue’s Homebrew underneath, with a Hyprland desktop powered by Dux Modular Shell (DMS) on top.'],
+  ['Is this a new Linux distro?', 'Sort of. It’s Fedora Silverblue underneath. We change the desktop and defaults, and Fedora and Universal Blue do the heavy lifting.'],
+  ['Can I install normal Linux apps?', 'Yes. Flatpaks through the Bazaar app store, command-line tools through Homebrew, AppImages through Gear Lever, and anything else in a Distrobox container.'],
+  ['What if an update breaks something?', 'Restart, hold Shift to see the boot menu, and pick the previous version. If a new version can’t start properly, your PC goes back by itself. Your files are never touched.'],
+  ['How is this different from other Hyprland setups?', 'Most are install scripts on a traditional distro that updates package by package. Oni Blue is a whole Hyprland desktop on an image-based system that’s much harder to break.'],
+  ['Does it run on ARM?', 'The system is built every night for x86_64 and ARM. The installer image is x86_64 for now; on ARM, switch from another bootc system. Support for ARM laptops still depends on the model.'],
+  ['What does it share about me?', 'Nothing that shares data starts on. The installer lists every privacy choice, and the command “ujust privacy” shows them again later.'],
+  ['Is it ready for everyday use?', 'It’s early, and working. Nightly builds boot in a test machine and pass its checks before they reach you. The installer is new, so keep a backup of anything you care about.'],
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Oni Blue DX',
+    alternateName: 'Oni Blue',
+    description,
+    applicationCategory: 'OperatingSystem',
+    operatingSystem: 'Linux',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    downloadUrl: new URL('/download/', Astro.site).href,
+    screenshot: new URL(desktop.src, Astro.site).href,
+    author: organization,
+    sameAs: GITHUB,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+---
+
+<Base title="Oni Blue: a calm, beautiful atomic Linux desktop with Hyprland" description={description} schema={schema}>
+  <div class="wrap hero">
+    <div>
+      <h1>A calm, beautiful Linux that just works.</h1>
+      <p class="lead">
+        Oni Blue is an atomic desktop: Fedora Silverblue underneath, Hyprland and Dux Modular
+        Shell on top. Updates arrive in the background, apply when you restart, and can
+        always be undone.
+      </p>
+      <p class="actions">
+        <a class="button" href="/download/">Download Oni Blue DX</a>
+        <a href="/guide/">Read the welcome guide</a>
+      </p>
+      <p class="quiet">Free. Built in the open. Early, and working.</p>
+    </div>
+    <Mark />
+  </div>
+
+  <figure class="frame wrap">
+    <Picture src={desktop} {...wide} formats={formats} fallbackFormat="webp" loading="eager" fetchpriority="high"
+      alt="The Oni Blue desktop: Files and a terminal tiled side by side, with the bar on top and the dock below" />
+  </figure>
+
+  <section class="band" aria-labelledby="versions">
+    <div class="wrap">
+      <h2 id="versions">Three versions, so an update can’t strand you.</h2>
+      <p class="lead">
+        Most systems change files while you use them. Oni Blue swaps in a complete, tested
+        copy of the system when you restart. The three comets in our mark are those versions.
+      </p>
+    </div>
+    <figure class="sky">
+      <img src={procession} alt="Three blue comets crossing a night sky above a forest" width="3840" height="2160" loading="lazy" decoding="async" />
+    </figure>
+    <ul class="versions wrap">
+      <li>
+        <h3>Next</h3>
+        <p>Every night a fresh copy of the whole system is built. It reaches you only after it boots in a test machine and passes its checks. Your PC downloads it while you work, and accepts only updates we signed.</p>
+      </li>
+      <li>
+        <h3>Now</h3>
+        <p>The version you’re running never changes under your feet. Your next restart switches to the new one. Apps update on their own, without restarting the computer.</p>
+      </li>
+      <li>
+        <h3>Before</h3>
+        <p>The version you came from stays in the boot menu. If a new one can’t start properly, your PC goes back by itself. Your files are never touched.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="band panel" aria-labelledby="switching">
+    <div class="wrap">
+      <h2 id="switching">Coming from Windows or a Mac?</h2>
+      <p class="lead">
+        <strong>Your Style</strong> makes keys, gestures and scrolling work like Windows, a Mac or
+        GNOME. Shortcuts are optional: everything also works with a mouse, a touchpad or a touch screen.
+      </p>
+      <p class="actions">
+        <a href="/switch/windows/">Where everything is, coming from Windows</a>
+        <a href="/switch/mac/">From a Mac</a>
+        <a href="/switch/linux/">From another Linux</a>
+      </p>
+      <figure class="frame">
+        <Picture src={yourStyle} {...wide} formats={formats} fallbackFormat="webp" alt="The Your Style app: pick shortcuts, gestures and scrolling like Windows, a Mac or GNOME" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="tour">
+    <div class="wrap">
+      <h2 id="tour">A desktop with the details done.</h2>
+      <p class="lead">Colors follow your wallpaper, in light and dark. Every picture here is the real system.</p>
+
+      <div class="row">
+        <figure class="frame"><Picture src={launcher} {...half} formats={formats} fallbackFormat="webp" alt="The Oni Blue launcher in light mode, listing apps over a pixel art wallpaper" /></figure>
+        <div>
+          <h3>One search for everything</h3>
+          <p>Press <code>Super+Space</code> for apps, files, settings and a calculator. <code>Super</code> is the Windows key, or <code>⌘</code> on a Mac keyboard.</p>
+        </div>
+      </div>
+
+      <div class="row flip">
+        <figure class="frame"><Picture src={picker} {...half} formats={formats} fallbackFormat="webp" alt="The browser picker asking which browser and profile should open a link" /></figure>
+        <div>
+          <h3>Links open where they belong</h3>
+          <p>Work, personal, a side project: click a link anywhere and pick the browser and profile. It remembers a site when you want it to.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <figure class="frame"><Picture src={security} {...half} formats={formats} fallbackFormat="webp" alt="The Security app with password, PIN, fingerprint, account and firewall settings" /></figure>
+        <div>
+          <h3>Security in one place</h3>
+          <p>Password, PIN, fingerprints and security keys, the accounts on this computer and the firewall. The disk is encrypted by default.</p>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div>
+          <figure class="frame"><Picture src={privacy} {...half} formats={formats} fallbackFormat="webp" alt="The installer’s privacy page with every sharing switch off" /></figure>
+          <h3>A short installer, with sharing off</h3>
+          <p>A few short pages in your language. The copy starts as soon as you pick the disk. Nothing that shares data starts on.</p>
+        </div>
+        <div>
+          <figure class="frame"><Picture src={welcome} {...half} formats={formats} fallbackFormat="webp" alt="The interactive welcome guide open on the desktop" /></figure>
+          <h3>A welcome that teaches</h3>
+          <p>A hands-on guide for people new to Linux: try tiling, the keyboard and the launcher right there, before you need them.</p>
+        </div>
+        <div>
+          <figure class="frame"><Picture src={wallpapers} {...half} formats={formats} fallbackFormat="webp" alt="The Wallpapers app showing wallpapers sorted for light and dark mode" /></figure>
+          <h3>Wallpapers that follow the day</h3>
+          <p>Our own set in light and dark, extras to pick in the installer, and an app that sorts your pictures into both.</p>
+        </div>
+        <div>
+          <h3>Ready for developers</h3>
+          <p>The DX edition adds Podman and toolbox containers, virtual machines with virt-manager, and Homebrew for command-line tools, with Ghostty and fish set up properly.</p>
+          <p>Claude Code, Gemini CLI and other AI tools install with Homebrew and run on your system.</p>
+          <p><a href="/features/">See every feature</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band panel" aria-labelledby="principles">
+    <div class="wrap">
+      <h2 id="principles">What every decision is checked against.</h2>
+      <dl class="principles">
+        {principles.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="try">
+    <div class="wrap prose">
+      <h2 id="try">Try it.</h2>
+      <p>Write the installer to a USB stick and boot it. The whole system is inside, so installing is mostly copying to disk.</p>
+      <p class="actions"><a class="button" href="/download/">Go to downloads</a></p>
+      <h3>Already on Bluefin, Aurora, Bazzite or another bootc system?</h3>
+      <p>Switch with one command, then restart. Switching back works the same way.</p>
+      <Command code={REBASE} />
+    </div>
+  </section>
+
+  <section class="band panel" aria-labelledby="faq">
+    <div class="wrap">
+      <h2 id="faq">Questions people ask.</h2>
+      <div class="faq">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+      <p class="quiet">Follow the work as it happens on the <a href={BOARD}>public board</a>.</p>
+    </div>
+  </section>
+</Base>

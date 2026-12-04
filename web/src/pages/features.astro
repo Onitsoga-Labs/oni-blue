@@ -1,0 +1,95 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { GITHUB, breadcrumbs } from '../lib/site.js';
+import quick from '../../../docs/images/showcase/quick-settings.webp';
+import settings from '../../../docs/images/showcase/settings.webp';
+import dash from '../../../docs/images/showcase/dash.webp';
+import lock from '../../../docs/images/showcase/lock-screen.webp';
+
+const wide = { widths: [640, 960, 1440, 2280], sizes: '(max-width: 1220px) 100vw, 1140px', formats: ['avif'], fallbackFormat: 'webp' };
+const description = 'What comes with Oni Blue: a Hyprland and DMS desktop, updates that can be undone, disk and memory protection, apps that update live, developer tools and AI tools.';
+---
+
+<Base title="Features: Hyprland desktop on an atomic Fedora base | Oni Blue" description={description} schema={[breadcrumbs(Astro.site, [['Features', '/features/']])]}>
+  <div class="wrap page">
+    <div class="prose">
+      <h1>What comes with Oni Blue</h1>
+      <p class="lead">Ready on the first start. No setup wizard after installing, and nothing to wire together yourself.</p>
+    </div>
+
+    <h2 id="desktop">The desktop</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Hyprland</strong> arranges your windows, with title bars where an app has none.</li>
+        <li><strong>Dux Modular Shell</strong> draws the bar, dock, launcher, notifications, quick settings, lock screen and settings.</li>
+        <li>Colors follow your wallpaper, in light and dark. Wallpapers rotate every 15 minutes.</li>
+        <li>Touchpad swipes you can change, and <strong>Your Style</strong> for Windows, Mac or GNOME habits.</li>
+        <li>A browser picker for every link, a task manager on <code>Ctrl+Shift+Esc</code> and an emoji panel on <code>Super+.</code></li>
+      </ul>
+    </div>
+    <figure class="frame"><Picture src={quick} {...wide} alt="Quick settings open in dark mode: network, sound, see-through windows and light or dark" /></figure>
+
+    <h2 id="safety">It can’t easily break</h2>
+    <div class="prose">
+      <ul>
+        <li>The system is a read-only image. An update is prepared on the side and switched in all at once.</li>
+        <li>The last version stays in the boot menu. If a new one fails its health checks on 3 starts in a row, your PC goes back by itself.</li>
+        <li>Safe mode at the login screen starts a clean desktop if your own settings get in the way.</li>
+        <li>A nearly full disk is caught early: reserved space, warnings and safe cleanups. An update only downloads if there’s room for it.</li>
+        <li>Memory runaway protection, a monthly disk checkup and warnings from a failing drive.</li>
+        <li><code>ujust check-health</code> looks at updates, disks, space and services.</li>
+      </ul>
+    </div>
+    <figure class="frame"><Picture src={dash} {...wide} alt="The dashboard with clock, calendar, weather, media and notifications" /></figure>
+
+    <h2 id="security">Security and privacy</h2>
+    <div class="prose">
+      <ul>
+        <li>Updates are signed, and your PC refuses one we didn’t sign.</li>
+        <li>Disk encryption by default, unlocked through the TPM chip where there is one, with a recovery key.</li>
+        <li>A short PIN for every day. The password always works.</li>
+        <li>The Security app: password, PIN, fingerprints, security keys, accounts and the firewall.</li>
+        <li>Nothing that shares data starts on. The bar’s microphone and camera icons mute or turn them off.</li>
+      </ul>
+    </div>
+    <figure class="frame"><Picture src={lock} {...wide} alt="The lock screen with PIN or fingerprint over the wallpaper" /></figure>
+
+    <h2 id="apps">Apps</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Bazaar</strong> for Flatpak apps, <strong>Gear Lever</strong> for AppImages, <strong>Homebrew</strong> for command-line tools.</li>
+        <li>Apps update while you work. At most, you reopen the app.</li>
+        <li>Included: archive tools, a USB writer, image viewer, video player, text editor, calculator, disk tools, a PDF reader and GNOME Web. Add any other browser from Bazaar.</li>
+      </ul>
+    </div>
+    <figure class="frame"><Picture src={settings} {...wide} alt="DMS Settings on the theme and colors page" /></figure>
+
+    <h2 id="developers">Developers and AI (DX)</h2>
+    <div class="prose">
+      <ul>
+        <li>Podman, toolbox and distrobox containers.</li>
+        <li>Virtual machines with QEMU, virt-manager and virt-viewer.</li>
+        <li>Ghostty with fish, starship, zoxide and eza.</li>
+        <li>Claude Code, Gemini CLI and other AI tools install with Homebrew and run on your system.</li>
+        <li>One system for x86_64 and ARM, built every night.</li>
+      </ul>
+    </div>
+
+    <h2 id="editions">Two editions</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">Edition</th><th scope="col">For</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Oni Blue DX</strong></td><td>Developers and power users: the full desktop plus developer tools</td><td>Available, early</td></tr>
+          <tr><td><strong>Oni Blue</strong></td><td>Everyone, especially people coming from Windows</td><td>Planned</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="actions">
+      <a class="button" href="/download/">Download Oni Blue DX</a>
+      <a href={`${GITHUB}/blob/main/docs/FEATURES.md`}>Every feature in detail, on GitHub</a>
+    </p>
+  </div>
+</Base>

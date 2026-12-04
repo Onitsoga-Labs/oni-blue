@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Command from '../components/Command.astro';
+import { GITHUB, REBASE, breadcrumbs, organization } from '../lib/site.js';
+
+const description = 'Download the Oni Blue DX installer ISO for x86_64 PCs. Fresh builds that passed a boot test, every one from the last 7 days, with SHA-256 checksums.';
+const schema = [
+  breadcrumbs(Astro.site, [['Download', '/download/']]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Oni Blue DX',
+    applicationCategory: 'OperatingSystem',
+    operatingSystem: 'Linux (x86_64)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    downloadUrl: new URL('/download/latest', Astro.site).href,
+    author: organization,
+  },
+];
+---
+
+<Base title="Download Oni Blue DX: Linux installer ISO | Oni Blue" description={description} schema={schema}>
+  <div class="wrap page">
+    <div class="prose">
+      <h1>Download Oni Blue DX</h1>
+      <p class="lead">A live Oni Blue with a short install wizard, with the whole system on it. For x86_64 PCs.</p>
+      <p class="quiet">Early: the installer is new. Keep a backup of anything you care about.</p>
+    </div>
+
+    <!-- The Worker (web/worker) replaces this block with what is in the download bucket -->
+    <div id="builds">
+      <div class="latest">
+        <h2>Newest build</h2>
+        <p>The list of builds didn’t load. <a href="/download/latest">Download the newest build</a>, or reload this page in a minute.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2 id="usb">Put it on a USB stick</h2>
+      <ol>
+        <li>Download the ISO and its SHA-256 file into the same folder. Use a stick of 8 GB or more.</li>
+        <li>Check the download. On Linux, run <code>sha256sum -c *.iso.sha256</code> in that folder. On a Mac, <code>shasum -a 256 -c *.iso.sha256</code>. On Windows, <code>Get-FileHash file.iso</code> in PowerShell and compare.</li>
+        <li>Write it with a tool that copies the image as it is, such as Fedora Media Writer or balenaEtcher.</li>
+        <li>Restart the PC and choose the stick in its boot menu (often F12, F10 or Esc).</li>
+      </ol>
+      <p>
+        The installer asks for your keyboard, the disk (encrypted by default), your account,
+        wallpapers, Wi-Fi and your privacy choices. It takes a whole disk. Nothing on your
+        disks changes until you click <strong>Erase and install</strong>.
+      </p>
+
+      <h2 id="switch">Already on another bootc system? Or on ARM?</h2>
+      <p>
+        Installer images are x86_64 only for now. On ARM, or on Bluefin, Aurora, Bazzite or
+        another bootc system, switch with one command and restart. Switching back works the same way.
+      </p>
+      <Command code={REBASE} />
+
+      <h2 id="updates">After you install</h2>
+      <p>
+        You don’t need a new ISO again. The system updates itself and switches over when you
+        restart, and the last version stays in the boot menu. How builds are made and tested is
+        in <a href={`${GITHUB}/blob/main/docs/RELEASES.md`}>the release notes on GitHub</a>.
+        New here? Start with the <a href="/guide/">welcome guide</a>.
+      </p>
+    </div>
+  </div>
+</Base>
