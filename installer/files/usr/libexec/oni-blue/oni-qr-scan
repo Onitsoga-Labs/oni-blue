@@ -1,16 +1,17 @@
 #!/usr/bin/python3
 """Read a Wi-Fi QR code with the camera, for the installer's Internet screen.
 
-  oni-qr-scan check      CAMERA yes | CAMERA no
+  oni-qr-scan check      CAMERA yes | CAMERA no, then loads GStreamer and its parts with a
+                         test picture (never the camera), so the scan starts fast later
   oni-qr-scan scan       FRAME <jpeg> lines for the preview, NOTWIFI for another kind
                          of code, then WIFI {"ssid","password","hidden"} and it stops
-  oni-qr-scan selftest   checks the Wi-Fi code reader
+  oni-qr-scan selftest   checks the Wi-Fi code reader and the preview's shape
 
 Runs as the live user, never root. The camera comes through PipeWire, so plain USB
 cameras and the ones that need libcamera (Intel IPU) both work. Preview frames are
 small JPEGs in $XDG_RUNTIME_DIR (RAM), deleted when it stops. Nothing leaves the computer.
 """
-import glob, json, os, shutil, signal, subprocess, sys, tempfile
+import glob, json, os, shutil, signal, subprocess, sys, tempfile, time
 
 
 def parse_wifi(text):
@@ -52,6 +53,7 @@ def selftest():
     assert p("wifi:S:lower;P:p") == {"ssid": "lower", "password": "p", "hidden": False}
     assert p("WIFI:T:WPA;P:nossid;;") is None
     assert p("https://example.com") is None
+    assert warm() == (640, 360), warm()   # a 16:9 camera keeps 16:9: faces don't stretch
     print("oni-qr-scan selftest: OK")
 
 
@@ -70,7 +72,51 @@ def camera():
 
 
 def check():
-    print("CAMERA yes" if camera() or v4l2_cameras() else "CAMERA no", flush=True)
+    found = bool(camera() or v4l2_cameras())
+    print("CAMERA yes" if found else "CAMERA no", flush=True)
+    if found:
+        warm()
+
+
+def pipeline(Gst, src, out):
+    """Camera (or test picture) -> zbar, and small square-pixel JPEGs for the preview.
+    pixel-aspect-ratio=1/1 on both sizes: with only a width, videoscale keeps the height
+    and changes the pixel shape, and the JPEG drops that, so a face looked squeezed."""
+    return Gst.parse_launch(
+        f"{src} ! queue leaky=downstream max-size-buffers=2 ! decodebin ! videoconvert ! videoscale"
+        " ! video/x-raw,width=960,pixel-aspect-ratio=1/1 ! tee name=t"
+        " t. ! queue leaky=downstream max-size-buffers=1 ! videoconvert ! zbar ! fakesink sync=false"
+        " t. ! queue leaky=downstream max-size-buffers=1 ! videorate max-rate=12 ! videoscale"
+        " ! video/x-raw,width=640,pixel-aspect-ratio=1/1 ! jpegenc quality=75"
+        f" ! multifilesink location={out}/f%06d.jpg max-files=4 post-messages=true")
+
+
+def warm():
+    """Run the scan's pipeline once on a 1280x720 test picture (MJPEG, like most cameras):
+    GStreamer's plugin list and every part the scan uses get read from the USB stick now,
+    not when the person clicks. The camera stays off. Returns the preview's size."""
+    import gi
+    gi.require_version("Gst", "1.0")
+    from gi.repository import Gst
+    Gst.init(None)
+    for name in ("pipewiresrc", "v4l2src"):
+        if (f := Gst.ElementFactory.find(name)):
+            f.load()
+    out = tempfile.mkdtemp(prefix="oni-qr-warm-", dir=os.environ.get("XDG_RUNTIME_DIR") or None)
+    try:
+        pipe = pipeline(Gst, "videotestsrc num-buffers=2 ! video/x-raw,width=1280,height=720 ! jpegenc", out)
+        pipe.set_state(Gst.State.PLAYING)
+        pipe.get_bus().timed_pop_filtered(20 * Gst.SECOND, Gst.MessageType.EOS | Gst.MessageType.ERROR)
+        pipe.set_state(Gst.State.NULL)
+        import struct
+        d = open(sorted(glob.glob(f"{out}/*.jpg"))[-1], "rb").read()
+        i = d.find(b"\xff\xc0")
+        h, w = struct.unpack(">HH", d[i + 5:i + 9])
+        return w, h
+    except (IndexError, OSError):
+        return None
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
 
 
 def v4l2_cameras():
@@ -101,7 +147,7 @@ def scan():
     from gi.repository import GLib, Gst
     Gst.init(None)
     out = tempfile.mkdtemp(prefix="oni-qr-", dir=os.environ.get("XDG_RUNTIME_DIR") or None)
-    seen, state = set(), {"rc": 1, "frames": 0, "quit": False}
+    seen, state = set(), {"rc": 1, "frames": 0, "quit": False, "t0": time.monotonic()}
     loop = GLib.MainLoop()
 
     def stop(code, why=None):
@@ -115,6 +161,8 @@ def scan():
             st = m.get_structure()
             if st.get_name() == "GstMultiFileSink":
                 state["frames"] += 1
+                if state["frames"] == 1:   # in the wizard's journal: where a slow start goes
+                    print(f"oni-qr-scan: first picture after {time.monotonic() - state['t0']:.1f} s", file=sys.stderr, flush=True)
                 print("FRAME", st.get_string("filename"), flush=True)
             elif st.get_name() == "barcode":
                 sym = st.get_string("symbol") or ""
@@ -142,13 +190,8 @@ def scan():
         # PipeWire first (cameras that need libcamera, such as Intel IPU, only work there);
         # the camera device itself when PipeWire fails before the first picture
         for src in sources():
-            pipe = Gst.parse_launch(
-                f"{src} ! queue leaky=downstream max-size-buffers=2 ! decodebin ! videoconvert ! videoscale"
-                " ! video/x-raw,width=960,pixel-aspect-ratio=1/1 ! tee name=t"
-                " t. ! queue leaky=downstream max-size-buffers=1 ! videoconvert ! zbar ! fakesink sync=false"
-                " t. ! queue leaky=downstream max-size-buffers=1 ! videorate max-rate=12 ! videoscale"
-                " ! video/x-raw,width=640 ! jpegenc quality=75"
-                f" ! multifilesink location={out}/f%06d.jpg max-files=4 post-messages=true")
+            print(f"oni-qr-scan: opening {src.split()[0]} after {time.monotonic() - state['t0']:.1f} s", file=sys.stderr, flush=True)
+            pipe = pipeline(Gst, src, out)
             bus = pipe.get_bus()
             bus.add_signal_watch()
             bus.connect("message", on_msg)

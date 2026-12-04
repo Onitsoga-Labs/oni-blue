@@ -287,13 +287,24 @@ ShellRoot {
         color: "transparent"
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
-        // The keys go to the picker at once, wherever the mouse is (owner, 2026-12-03). As
-        // DMS's own launcher does on Hyprland: no keyboard until it's on screen, then
-        // on-demand focus with Hyprland's focus grab (exclusive only without the grab).
+        // The keys go to the picker at once, wherever the mouse is, every time (owner,
+        // 2026-12-03, again 2026-12-04). Exclusive while it's up. Even so, Hyprland can
+        // hand the keyboard to the window under it a moment after it opens (seen in the
+        // VM about 1 time in 4, and on hardware), so whenever the picker loses the
+        // keyboard while it's still up, it asks again by restarting Hyprland's focus grab,
+        // which puts the keyboard back on the picker. (Dropping the keyboard mode for a
+        // moment instead made the grab close the picker.) A click outside still closes it.
         property bool shown: false
-        WlrLayershell.keyboardFocus: !shown ? WlrKeyboardFocus.None
-            : grab.active ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive
+        property bool reasking: false
+        property int asks: 0
+        WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         Component.onCompleted: Qt.callLater(() => { shown = true; Qt.callLater(() => panel.forceActiveFocus()) })
+        Timer { id: reask; interval: 50; onTriggered: { win.reasking = false; Qt.callLater(() => panel.forceActiveFocus()) } }
+        function keyboardLost() {
+            // shortcut: 20 asks per picker, so it never fights a window forever
+            if (!shown || root.closing || reasking || asks >= 20) return
+            asks++; reasking = true; reask.restart()
+        }
         WlrLayershell.namespace: "oni-browser-picker"
 
         // Blur behind the panel only, and only when DMS's Background blur is on
@@ -306,12 +317,13 @@ ShellRoot {
             radius: panel.radius
         }
 
-        // A click anywhere outside the panel closes it
+        // Keeps the keyboard on the picker; a click outside clears it, which closes the
+        // picker (its setting, on by default)
         HyprlandFocusGrab {
             id: grab
-            active: win.shown && root.opt("close_on_outside", true)
+            active: win.shown && !win.reasking
             windows: [win]
-            onCleared: root.close()
+            onCleared: if (root.opt("close_on_outside", true)) root.close()
         }
 
         SequentialAnimation {
@@ -342,6 +354,7 @@ ShellRoot {
             LayoutMirroring.childrenInherit: true
 
             focus: true
+            Window.onActiveChanged: if (!Window.active) win.keyboardLost()
             Keys.onPressed: e => {
                 if (root.showSettings) {
                     if (e.key === Qt.Key_Escape) { root.showSettings = false; e.accepted = true }

@@ -98,6 +98,9 @@ end)
 -- It asks to be see-through (an X11 opacity hint), which Hyprland ignores, so the box
 -- showed as a black dot in the middle of the screen. Invisible and never focused.
 hl.window_rule({ name = "oni-xembed-container", match = { class = "^(xembedsniproxy)$" }, opacity = "0.0 override", no_blur = true, no_shadow = true, border_size = 0, rounding = 0, no_focus = true, no_anim = true })
+-- JDownloader draws its tray menu as a plain window (not a Java popup), so it was tiled
+-- across the screen, grey. App-specific, because nothing else marks it as a menu.
+hl.window_rule({ name = "oni-jdownloader-tray-menu", match = { class = "^(org-jdownloader-.*)$", title = "^(JDownloader)$" }, float = true })
 
 -- Browser web apps tile like normal windows
 hl.window_rule({ match = { class = "^(chrome-.*)$" }, tile = true })

@@ -24,6 +24,21 @@
 
 if type(hl) ~= "table" or type(hl.gesture) ~= "function" then return end
 
+-- Touchscreens and tablets mirror the touchpad (owner, 2026-12-04). hyprgrass (built into
+-- the image for this Hyprland) turns a 3- or 4-finger swipe or pinch on the screen into the
+-- same touchpad gesture, so the screen does whatever the touchpad does: this file's
+-- choices, Your Style, or your own hl.gesture lines. One and two fingers stay the app's
+-- (tap, scroll, zoom). Your own hl.plugin.hyprgrass.gesture lines in hyprland.lua load
+-- later and win (action = "unset" turns one off).
+pcall(hl.plugin.load, "/usr/lib64/hyprland/plugins/libhyprgrass.so")
+local hg = hl.plugin and hl.plugin.hyprgrass
+if hg and hg.gesture then
+    for _, n in ipairs({ 3, 4 }) do
+        pcall(hg.gesture, { pattern = { kind = "swipe", fingers = n, direction = "swipe" }, action = "emulate_touchpad" })
+        pcall(hg.gesture, { pattern = { kind = "pinch", fingers = n, direction = "pinch" }, action = "emulate_touchpad" })
+    end
+end
+
 local DEFAULTS = {
     swipe3h = "desktops", swipe3up = "overview", swipe3down = "closeOverview",
     pinchIn = "launcher", pinchOut = "desktop",

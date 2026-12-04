@@ -979,6 +979,9 @@ test "$(/usr/libexec/oni-blue/web-handler --print osm geo:1,2)" = 'https://www.o
 STARSHIP_CONFIG=/usr/share/oni-blue/starship.toml starship print-config >/dev/null
 # Title-bar plugin must be built for this exact Hyprland, or it won't load
 test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%{VERSION}' hyprland)"
+# Touchscreen gestures (hyprgrass, built in the same stage, so for the same Hyprland)
+test -f /usr/lib64/hyprland/plugins/libhyprgrass.so && test -f /usr/share/licenses/hyprgrass/LICENSE.wf-touch
+grep -q 'libhyprgrass.so' /usr/share/oni-blue/hypr/gestures.lua
 
 # Build logs stay out of the shipped image (they hold nothing personal,
 # but a clean /var keeps every install identical)

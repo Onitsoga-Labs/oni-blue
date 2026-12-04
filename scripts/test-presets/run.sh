@@ -157,7 +157,7 @@ ck "keys untouched by the swap switch" '! grep -q keybinds $H/fake-dms/calls.log
 echo "== C: gestures and scrolling through DMS IPC"
 newhome C
 pr apply --gestures windows --scroll mac > $H/out.json
-ck "gestures ok: 3 fingers sideways switch apps, down shows the desktop" '[ "$(fake gestures.json "d[\"swipe3h\"], d[\"swipe3down\"], d[\"swipe4h\"]")" = "('"'"'switchApps'"'"', '"'"'desktop'"'"', '"'"'desktops'"'"')" ]'
+ck "gestures ok: 3 fingers sideways switch desktops, 4 switch apps, down shows the desktop" '[ "$(fake gestures.json "d[\"swipe3h\"], d[\"swipe3down\"], d[\"swipe4h\"]")" = "('"'"'desktops'"'"', '"'"'desktop'"'"', '"'"'switchApps'"'"')" ]'
 ck "scrolling: natural on touchpad and mouse" '[ "$(fake settings.json "d[\"touchpadNaturalScroll\"], d[\"mouseNaturalScroll\"]")" = "(True, True)" ]'
 ck "keys untouched by a gestures-only change" '! BU | grep -q "^hl\." && ! grep -q keybinds $H/fake-dms/calls.log'
 pr apply --gestures default --scroll default > /dev/null

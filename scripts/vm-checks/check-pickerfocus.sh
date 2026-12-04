@@ -45,6 +45,17 @@ python3 /mnt/oniout/press.py esc; sleep 1.5
 ok "Escape reaches it after Super+B (it closed)" "! picker"
 pkill -f "[b]rowser-picker/shell.qml"; sleep 0.5
 
+# Something asks Hyprland to focus the window below while the picker is up (what happened
+# on hardware, 2026-12-04): the picker keeps the keyboard
+python3 /mnt/oniout/press.py super+b
+for i in $(seq 1 20); do picker && break; sleep 0.3; done; sleep 1.5
+ok "the picker opened (focus taken away)" "picker"
+as hyprctl eval 'hl.dispatch(hl.dsp.focus({ window = "class:org.oniblue.pickerfocus" }))' >/dev/null; sleep 0.5
+echo "focused after the request: $(as hyprctl activewindow -j | jq -r .class)"
+python3 /mnt/oniout/press.py esc; sleep 1.5
+ok "Escape reaches it after a focus request for the window below (it closed)" "! picker"
+pkill -f "[b]rowser-picker/shell.qml"; sleep 0.5
+
 # A click outside the picker still closes it (its setting, on by default)
 as sh -c 'xdg-open https://example.org >/tmp/pf-picker.log 2>&1 &'
 for i in $(seq 1 20); do picker && break; sleep 0.3; done; sleep 1.5

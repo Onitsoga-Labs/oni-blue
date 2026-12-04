@@ -22,7 +22,7 @@ DashTabComponent {
     LayoutMirroring.childrenInherit: true
 
     readonly property string helper: "/usr/libexec/oni-blue/presets"
-    readonly property var styleIds: ["windows", "mac", "gnome", "default"]
+    readonly property var styleIds: ["windows", "mac", "gnome"]
 
     property var st: null
     property bool failed: false
@@ -115,7 +115,12 @@ DashTabComponent {
         };
     }
 
-    // part: keys, gestures, scroll, cmd or swap
+    // The one style all three parts share, or "" when they differ (old accounts: "default")
+    function allOf(c) {
+        return c.keys === c.scroll && (c.gestures === c.keys || !gesturesOn) && styleIds.indexOf(c.keys) >= 0 ? c.keys : "";
+    }
+
+    // part: keys, gestures, scroll, all (the three at once), cmd or swap
     function pick(part, value) {
         const d = choiceOf(view);
         if (part === "cmd") {
@@ -123,12 +128,15 @@ DashTabComponent {
         } else if (part === "swap") {
             d.swapAltWin = value;
         } else {
-            // Picking the style in use again after newer presets came: Save applies them
-            if (draft === null && cur[part] === value && updateResult === "updated")
-                d.all = true;
-            if (part === "keys" && d.keys !== value)
-                d.cmdCopy = value === "mac" && cur.keys === "mac" ? cur.cmdCopy : false;
-            d[part] = value;
+            const parts = part !== "all" ? [part] : gesturesOn ? ["keys", "gestures", "scroll"] : ["keys", "scroll"];
+            for (const p of parts) {
+                // Picking the style in use again after newer presets came: Save applies them
+                if (draft === null && cur[p] === value && updateResult === "updated")
+                    d.all = true;
+                if (p === "keys" && d.keys !== value)
+                    d.cmdCopy = value === "mac" && cur.keys === "mac" ? cur.cmdCopy : false;
+                d[p] = value;
+            }
         }
         message = "";
         draft = (!d.all && sameChoice(d, cur)) ? null : d;
@@ -458,8 +466,7 @@ DashTabComponent {
     readonly property var styleIcons: ({
             "windows": "windows-logo",
             "mac": "apple-logo",
-            "gnome": "footprints",
-            "default": "sparkle"
+            "gnome": "footprints"
         })
     readonly property var gestureIcons: ({
             "swipe3h": "hand-swipe-right",
@@ -614,7 +621,7 @@ DashTabComponent {
         font.pixelSize: Theme.fontSizeSmall
     }
 
-    // Four tiles: Windows, Mac, GNOME, Default. The picked one is filled: ticked when
+    // Three tiles: Windows, Mac, GNOME. The picked one is filled: ticked when
     // it's in use, a pencil while it isn't saved yet. Then the one in use says so.
     component StylePicker: Row {
         id: sp
@@ -635,7 +642,7 @@ DashTabComponent {
                 readonly property bool on: sp.current === modelData
                 readonly property bool inUse: sp.applied === modelData
                 readonly property bool unsaved: on && (!inUse || (root.draft !== null && root.draft.all === true))
-                width: (sp.width - sp.spacing * 3) / 4
+                width: (sp.width - sp.spacing * (root.styleIds.length - 1)) / root.styleIds.length
                 height: 96
                 radius: Theme.cornerRadiusL
                 color: on ? Theme.primaryContainer : (tileMouse.containsMouse && sp.usable ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh)
@@ -849,6 +856,22 @@ DashTabComponent {
                         text: root.t("Make shortcuts, touchpad gestures and scrolling work like the computer you know. Pick each one on its own and change it any time.")
                         font.pixelSize: Theme.fontSizeMedium
                     }
+                }
+            }
+
+            // ── All three at once (owner, 2026-12-04). Picked only when every part matches ──
+            Card {
+                CardHead {
+                    icon: "sparkle"
+                    text: root.t("Everything at once")
+                }
+                Note {
+                    text: root.t("Shortcuts, touchpad gestures and scrolling all work like one system. You can still change each one below.")
+                }
+                StylePicker {
+                    part: "all"
+                    current: root.allOf(root.view)
+                    applied: root.allOf(root.cur)
                 }
             }
 

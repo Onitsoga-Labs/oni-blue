@@ -56,6 +56,56 @@ file(WRITE \${CMAKE_BINARY_DIR}/config-workspace.h "#define WORKSPACE_VERSION_ST
 include_directories(\${CMAKE_BINARY_DIR})
 add_subdirectory(xembed-sni-proxy)
 EOF
+# Oni Blue patch (2026-12-04): a click on a Java tray icon (JDownloader and every other
+# Java app) did nothing. In Direct mode the proxy sends the press and release to the
+# icon's top window, but Java listens on a child window inside it (the TrayIcon canvas),
+# and a sent X event doesn't reach children. Send it to the deepest child under the click
+# point instead, with coordinates in that window, and the button held in the release's
+# state, as a real click has. Icons with no child window get it exactly as before.
+# Same idea as KDE bug 498824 (Java tray icons ignore clicks), unfixed upstream.
+python3 - "$B/xembed-sni-proxy/sniproxy.cpp" <<'PY'
+import sys
+p = sys.argv[1]; s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    if s.count(a) != n:
+        sys.exit(f"xembedsniproxy patch: upstream changed, port it ({a[:60]!r} x{s.count(a)})")
+    s = s.replace(a, b)
+rep("""    // mouse down
+    if (m_injectMode == Direct) {""", """    // Oni Blue: the deepest child window under the click point gets the click (Java listens
+    // on a child of the icon window; a sent event doesn't reach children)
+    xcb_window_t target = m_windowId;
+    int16_t targetX = static_cast<int16_t>(clickPoint.x()), targetY = static_cast<int16_t>(clickPoint.y());
+    for (int depth = 0; m_injectMode == Direct && depth < 8; ++depth) {
+        UniqueCPointer<xcb_translate_coordinates_reply_t> here(
+            xcb_translate_coordinates_reply(c, xcb_translate_coordinates(c, target, target, targetX, targetY), nullptr));
+        if (!here || here->child == XCB_NONE) {
+            break;
+        }
+        UniqueCPointer<xcb_translate_coordinates_reply_t> inChild(
+            xcb_translate_coordinates_reply(c, xcb_translate_coordinates(c, target, here->child, targetX, targetY), nullptr));
+        if (!inChild) {
+            break;
+        }
+        target = here->child;
+        targetX = inChild->dst_x;
+        targetY = inChild->dst_y;
+    }
+
+    // mouse down
+    if (m_injectMode == Direct) {""")
+rep("""        event->event = m_windowId;""", """        event->event = target;""", 2)
+rep("""        event->event_x = static_cast<int16_t>(clickPoint.x());
+        event->event_y = static_cast<int16_t>(clickPoint.y());""", """        event->event_x = targetX;
+        event->event_y = targetY;""", 2)
+rep("""        xcb_send_event(c, false, m_windowId, XCB_EVENT_MASK_BUTTON_PRESS, (char *)event);""",
+    """        xcb_send_event(c, false, target, XCB_EVENT_MASK_BUTTON_PRESS, (char *)event);""")
+rep("""        xcb_send_event(c, false, m_windowId, XCB_EVENT_MASK_BUTTON_RELEASE, (char *)event);""",
+    """        event->state = mouseButton <= 5 ? static_cast<uint16_t>(1 << (7 + mouseButton)) : 0; // the button is down until this release
+        xcb_send_event(c, false, target, XCB_EVENT_MASK_BUTTON_RELEASE, (char *)event);""")
+open(p, "w").write(s)
+print("xembedsniproxy: Java click patch applied")
+PY
 cmake -S "$B" -B "$B/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
 ninja -C "$B/build"
 

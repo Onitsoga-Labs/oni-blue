@@ -286,18 +286,18 @@ ShellRoot {
     property string wifiErr: ""
     property bool wifiBusy: false
     // A Wi-Fi QR code (router sticker, a phone sharing its Wi-Fi), read by oni-qr-scan.
-    // The camera is on only while the scan is open; frames stay in RAM, never sent.
+    // The camera is on only while the scan is open; frames stay in RAM, never sent. Not a
+    // privacy item: nothing leaves the computer (owner, 2026-12-04), so no PrivacyNote.
     property bool camOk: false          // a camera is there (PipeWire): the scan button shows
     property bool qrOn: false
     property string qrFrame: ""         // the newest preview frame
     property bool qrNotWifi: false      // it read a code, but not a Wi-Fi one
-    property bool qrUsed: false         // for the Privacy screen
     // Your style (page 13, ONI-179): light or dark, and the computer the person knows.
     // Not privacy-related. finish seeds DMS's own light mode (session isLightMode) and
     // the Presets marker (~/.local/state/oni-blue/presets-pending) once; the first login
     // applies the marker through DMS. The Presets app changes all of it later.
     property bool lightMode: false            // dark to start with (owner, ONI-179)
-    property string comingFrom: "windows"     // windows (starts picked, owner 2026-12-03), mac, gnome, or default (not sure)
+    property string comingFrom: "windows"     // windows (starts picked, owner 2026-12-03), mac or gnome; "default" only from an answers file without from (no "Something else" tile: owner, 2026-12-04)
     // The switches that come with the pick: each follows comingFrom until the person flips
     // it; then it keeps their choice, whatever they pick next (owner, 2026-12-02)
     property var naturalPick: null            // touchpad; null: follows comingFrom (on for Windows, Mac, GNOME)
@@ -321,8 +321,7 @@ ShellRoot {
     readonly property var fromChoices: [
         { id: "windows", t: "Windows", i: "windows-logo", d: i18n.tr("Win for Start, Alt+Tab, Win+D, Win+Shift+S") },
         { id: "mac", t: "Mac", i: "apple-logo", d: i18n.tr("⌘Space, ⌘Tab, ⌘⇧4 and natural scrolling") },
-        { id: "gnome", t: "GNOME", i: "footprints", d: i18n.tr("Super for Activities, Super+A for apps") },
-        { id: "default", t: i18n.tr("Something else"), i: "sparkle", d: i18n.tr("Or not sure. Oni Blue's own, close to Windows") }
+        { id: "gnome", t: "GNOME", i: "footprints", d: i18n.tr("Super for Activities, Super+A for apps") }
     ]
     function pickFrom(id) { comingFrom = id }
     // Natural scrolling works at once in this live session, so the installer scrolls the
@@ -337,10 +336,6 @@ ShellRoot {
         out.push({
             page: 3, what: i18n.tr("Computer name"), picked: hostName,
             note: i18n.tr("Other devices on your network see this name. It doesn't include your own name unless you type it in.")
-        })
-        if (qrUsed) out.push({
-            page: 9, what: i18n.tr("Camera"), picked: i18n.tr("Used to read a Wi-Fi QR code"),
-            note: i18n.tr("The camera was on only while the scan was open. The picture stayed on this computer and wasn't saved.")
         })
         return out
     }
@@ -793,12 +788,16 @@ ShellRoot {
     Process {
         id: camCheck
         command: [root.qrScanner, "check"]
+        // From the start: it also loads the scan's parts off the USB stick (camera stays
+        // off), so "Scan a QR code" opens fast later (owner, 2026-12-04). Again on page 9.
+        running: true
         stdout: SplitParser { onRead: l => root.camOk = l === "CAMERA yes" }
     }
     Process {
         id: qrScan
         command: [root.qrScanner, "scan"]
         running: root.qrOn && root.page === 9
+        stderr: SplitParser { onRead: l => console.warn(l) }   // timings and errors, in the journal
         stdout: SplitParser {
             onRead: l => {
                 if (l.startsWith("FRAME ")) root.qrFrame = "file://" + l.slice(6)
@@ -818,7 +817,7 @@ ShellRoot {
         }
     }
     function startQr() {
-        wifiErr = ""; qrNotWifi = false; qrFrame = ""; qrUsed = true; qrOn = true
+        wifiErr = ""; qrNotWifi = false; qrFrame = ""; qrOn = true
     }
 
     function handle(l, proc) {
@@ -1739,7 +1738,7 @@ ShellRoot {
                                 Label { icon: "keyboard"; text: i18n.tr("Where are you coming from?") }
                                 GridLayout {
                                     Layout.fillWidth: true
-                                    columns: 2; rowSpacing: 10; columnSpacing: 10
+                                    columns: 3; rowSpacing: 10; columnSpacing: 10
                                     Repeater {
                                         model: root.fromChoices
                                         delegate: Rectangle {
@@ -2411,7 +2410,6 @@ ShellRoot {
                                         text: i18n.tr("That code isn't a Wi-Fi code. Try another one.")
                                         color: root.warn; font.family: root.font; font.pixelSize: 14
                                     }
-                                    PrivacyNote { text: i18n.tr("The camera is on only while this is open. The picture stays on this computer and isn't saved.") }
                                 }
                             }
                             Flickable {

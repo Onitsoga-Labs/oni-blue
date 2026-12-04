@@ -20,6 +20,11 @@ HYPR_RPMS=(
 HYPR_PLUGINS_TAG=v0.57.0
 HYPR_PLUGINS_COMMIT=d2427d4d15b36df40468f5a58bbd67cdba19835d
 
+# hyprgrass (touchscreen gestures): the commit its hyprpm.toml pins for this Hyprland
+# (the "# v0.57.2" line in commit_pins), and the version it must say it was made for.
+HYPRGRASS_COMMIT=50e166017adc294c0c780c123022deebe99a4b05
+HYPRGRASS_FOR=0.57.2
+
 # Stops the build with what to do when the COPR no longer has a pin (it prunes old builds)
 hypr_pins_available() {
   local p
