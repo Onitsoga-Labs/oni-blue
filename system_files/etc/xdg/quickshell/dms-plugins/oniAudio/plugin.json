@@ -1,12 +1,18 @@
 {
   "id": "oniAudio",
-  "name": "Audio",
-  "description": "One quick settings tile for sound: volume, mute, and a cog to pick the output and input.",
+  "name": "Oni Audio",
+  "description": "One quick settings row for sound: the speaker and the volume slider. Click the speaker for every output and input, right-click to mute (or the other way round).",
   "version": "1.0.0",
   "author": "Onitsoga",
   "type": "widget",
-  "capabilities": ["control-center"],
+  "capabilities": [
+    "control-center"
+  ],
   "component": "./AudioWidget.qml",
   "icon": "volume_up",
-  "permissions": ["settings_read"]
+  "permissions": [
+    "settings_read",
+    "settings_write"
+  ],
+  "settings": "./AudioSettings.qml"
 }

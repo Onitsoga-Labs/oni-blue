@@ -48,8 +48,47 @@ PluginComponent {
     // would switch on hover. This one switches on a real click or the CC toggle only.
     function triggerHoverPopout(widgetHostId) {}
 
+    // Right-click, in the bar or quick settings: DMS Settings at Window opacity (owner, 2026-12-03)
+    function openOpacitySetting() {
+        PopoutService.closeControlCenter()
+        PopoutService.openSettingsWithTab("compositor_layout")
+        SettingsSearchService.navigateToSection("hyprlandWindowOpacity")
+    }
+
+    // In quick settings DMS makes this instance inside our tile (PluginInstanceHost in
+    // PluginTile). A tile has no right-click of its own, so we add one; left clicks pass
+    // through. Check after a DMS update: PluginInstanceHost's parent, CcTile.
+    // Set once, not a binding: filling the tile's slot would make a binding loop
+    property Item ccTile: null
+    function findTile() {
+        const t = parent?.parent
+        return t && ("bodyContent" in t) && ("expandClicked" in t) ? t : null
+    }
+    property Item rightClickArea: null
+    function attach() {
+        const t = findTile()
+        if (!t || t === ccTile)
+            return
+        ccTile = t
+        rightClickArea?.destroy()
+        rightClickArea = rightClick.createObject(t)
+    }
+    onParentChanged: attach()
+    Component.onCompleted: attach()
+    Component.onDestruction: rightClickArea?.destroy()
+
+    Component {
+        id: rightClick
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onClicked: root.openOpacitySetting()
+        }
+    }
+
     onCcWidgetToggled: runToggle()
     pillClickAction: runToggle
+    pillRightClickAction: openOpacitySetting
 
     horizontalBarPill: Component {
         DIcon {

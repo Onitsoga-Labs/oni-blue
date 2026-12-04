@@ -7,15 +7,15 @@
 # Push the plugin first if the image doesn't have it yet:
 #   scripts/vm-push.sh system_files/etc/xdg/quickshell/dms-plugins/oniAudio
 # It makes two null sinks and two null sources, gives oni the new-account quick settings
-# layout, then clicks the real tile through a real pointer (click.py): the header (mute),
-# the slider (volume) and the cog menu (default output and input). pactl reads back what
+# layout, then clicks the real row through a real pointer (click.py): a right-click on the
+# speaker (mute), the slider (volume) and the speaker's device panel (default output and input). pactl reads back what
 # happened. At the end it puts back oni's controlCenterWidgets (only that key, so other
 # changes to settings.json survive), the plugin's on/off, the default devices and their
 # volume, and unloads the test devices.
 #
-# Where to click: the tile's place inside quick settings and the menu rows are offsets in
+# Where to click: the row's place inside quick settings and the panel rows are offsets in
 # pixels, measured on the test VM (scale 1, DMS's default density). If DMS changes its
-# quick settings metrics, take audio-widget-1-open.png and audio-widget-4-menu.png and
+# quick settings metrics, take audio-widget-1-open.png and audio-widget-4-panel.png and
 # measure again.
 O=/mnt/oniout
 exec > $O/check-audio-widget.txt 2>&1
@@ -31,7 +31,7 @@ P=0; F=0
 ok() { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; P=$((P+1)); else echo "FAIL  $1   ($2)"; F=$((F+1)); fi; }
 # Logical size: click.py maps a point onto the whole screen, so logical points work at any scale
 read -r SW SH < <(as hyprctl monitors -j | jq -r '.[0] | "\(.width / .scale | floor) \(.height / .scale | floor)"')
-click() { python3 $O/click.py "$1" "$2" "$SW" "$SH"; sleep 1.2; }
+click() { python3 $O/click.py "$1" "$2" "$SW" "$SH" ${3:-}; sleep 1.2; }
 layer() { as hyprctl layers -j | jq -r --arg n "$1" '[.[] | .levels[] | .[] | select(.namespace == $n)][0] // empty | "\(.x) \(.y) \(.w) \(.h)"'; }
 vol() { as pactl get-sink-volume "$1" | grep -o '[0-9]*%' | head -1 | tr -d %; }
 muted() { as pactl get-sink-mute "$1" | grep -q yes; }
@@ -44,10 +44,10 @@ rpm -q dms quickshell
 ok "DMS unchanged (no S, 5 or M in rpm -V)" "! rpm -V dms quickshell | grep -qE '^(S|.{2}5|.M)'"
 ok "plugin in the image (or pushed)" "test -f /etc/xdg/quickshell/dms-plugins/oniAudio/AudioWidget.qml"
 ok "skel: plugin on" "jq -e '.oniAudio.enabled == true' /etc/skel/.config/dms/plugin_settings.json"
-ok "skel: audio tile 4x2, brightness after it, DMS's audio widgets gone" \
-  "jq -e '.controlCenterWidgets as \$w | [\$w[].id] | index(\"brightnessSlider\") == index(\"plugin_oniAudio\") + 1
+ok "skel: one sound row, DMS's audio widgets gone" \
+  "jq -e '.controlCenterWidgets as \$w | [\$w[].id] | index(\"plugin_oniAudio\") != null
      and index(\"volumeSlider\") == null and index(\"audioOutput\") == null and index(\"audioInput\") == null
-     and (\$w[] | select(.id == \"plugin_oniAudio\") | .w == 4 and .h == 2)' /etc/skel/.config/dms/settings.json"
+     and (\$w[] | select(.id == \"plugin_oniAudio\") | .h == 1)' /etc/skel/.config/dms/settings.json"
 
 # What to put back (read before the test devices appear: PipeWire may make them the default)
 SINK0=$(dsink); SOURCE0=$(dsource); PLUG0=$(ipc plugins status oniAudio)
@@ -102,19 +102,20 @@ echo "quick settings layer: $(layer dms:control-center), screen ${SW}x$SH (logic
 shot 1-open
 ok "quick settings open" "[ \"\$(ipc control-center status)\" = visible ]"
 
-# Quick settings opens at the top right (its layer covers the whole screen). The tile sits
-# under the user row, in the left half of the panel. Measured on the test VM, 2026-12-03:
-# x from the screen's right edge, y from its top (see the top of this file).
-HX=$((SW - 460)); HY=155                 # the output's name in the header
-SL=$((SW - 574)); SR=$((SW - 375)); SY=226   # the slider's track, ends included
-GX=$((SW - 343)); GY=226                 # the cog
-MENU_ROW_DX=70; MENU_TOP_DY=31; MENU_ROW_H=42   # menu rows: left of the cog, below it
+# Quick settings opens at the top right (its layer covers the whole screen). The row sits
+# under the first row of tiles, at the left of the panel (the owner's layout, 7 columns).
+# Measured on the test VM (1280x800, scale 1), 2026-12-04: x from the screen's right edge,
+# y from its top. Device panel rows: the first output's middle, then one row each, with
+# the Input label between outputs and inputs.
+PX=$((SW - 490)); PY=207                     # the speaker
+SL=$((SW - 455)); SR=$((SW - 273)); SY=207   # the slider's track, ends included
+ROW_X=$((SW - 300)); ROW0_Y=346; ROW_H=58; LABEL_H=37
 
-echo; echo "== Mute: click the header"
-click $HX $HY; shot 2-muted 0.3
-ok "header click mutes" "muted oni_test_out_a"
-click $HX $HY
-ok "second click unmutes" "! muted oni_test_out_a"
+echo; echo "== Mute: right-click the speaker"
+click $PX $PY right; shot 2-muted 0.3
+ok "right-click mutes" "muted oni_test_out_a"
+click $PX $PY right
+ok "second right-click unmutes" "! muted oni_test_out_a"
 
 echo; echo "== Volume: click the slider"
 click $((SL + (SR - SL) * 80 / 100)) $SY
@@ -127,27 +128,26 @@ as pactl set-sink-mute oni_test_out_a 1; sleep 0.5
 click $((SL + (SR - SL) * 60 / 100)) $SY
 ok "moving the slider unmutes" "! muted oni_test_out_a"
 
-echo; echo "== Devices: the cog menu"
-# The menu lists outputs, then inputs, each under a header row, in PipeWire's order.
+echo; echo "== Devices: click the speaker"
+# The panel lists outputs, then inputs, in PipeWire's order, each under its label.
 outs=$(as pactl -f json list sinks | jq -r '.[].name')
 ins=$(as pactl -f json list sources | jq -r '.[] | select(.name | endswith(".monitor") | not) | .name')
+nouts=$(echo "$outs" | grep -c .)
 echo "outputs: $(echo $outs)"; echo "inputs: $(echo $ins)"
-row_of() { # row_of NAME: the menu row (0 = "Output" header) that lists NAME
-  local i=1 n; for n in $outs; do [ "$n" = "$1" ] && { echo $i; return; }; i=$((i + 1)); done
-  i=$((i + 1)); for n in $ins; do [ "$n" = "$1" ] && { echo $i; return; }; i=$((i + 1)); done; }
-pick() { # pick NAME: open the menu with the cog and click NAME's row
-  click $GX $GY
-  local m; m=$(layer dms:control-center-menu)
-  [ -n "$m" ] || { echo "  no menu after the cog click"; return 1; }
+y_of() { # y_of NAME: the middle of NAME's row in the panel
+  local i=0 n; for n in $outs; do [ "$n" = "$1" ] && { echo $((ROW0_Y + ROW_H * i)); return; }; i=$((i + 1)); done
+  i=0; for n in $ins; do [ "$n" = "$1" ] && { echo $((ROW0_Y + ROW_H * (nouts + i) + LABEL_H)); return; }; i=$((i + 1)); done; }
+pick() { # pick NAME [SHOT]: open the panel with the speaker, click NAME's row, close the panel
+  click $PX $PY
   [ "${2:-}" ] && shot "$2" 0.2
-  local r; r=$(row_of "$1")
-  click $((GX - MENU_ROW_DX)) $((GY + MENU_TOP_DY + MENU_ROW_H * r + MENU_ROW_H / 2))
+  click $ROW_X "$(y_of "$1")"
+  click $PX $PY
 }
-pick oni_test_out_b 4-menu
-ok "menu sets the default output" "[ \"\$(dsink)\" = oni_test_out_b ]"
-ok "quick settings stays open after a pick" "[ -n \"\$(layer dms:control-center)\" ]"
+pick oni_test_out_b 4-panel
+ok "the panel sets the default output" "[ \"\$(dsink)\" = oni_test_out_b ]"
+ok "quick settings stays open after a pick" "[ \"\$(ipc control-center status)\" = visible ]"
 pick oni_test_in_b
-ok "menu sets the default input" "[ \"\$(dsink)\" = oni_test_out_b ] && [ \"\$(dsource)\" = oni_test_in_b ]"
+ok "the panel sets the default input" "[ \"\$(dsink)\" = oni_test_out_b ] && [ \"\$(dsource)\" = oni_test_in_b ]"
 pick oni_test_out_a
 ok "and back to the first output" "[ \"\$(dsink)\" = oni_test_out_a ]"
 shot 5-after 0.5

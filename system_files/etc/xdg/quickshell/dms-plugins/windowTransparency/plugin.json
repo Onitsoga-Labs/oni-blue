@@ -1,12 +1,18 @@
 {
   "id": "windowTransparency",
   "name": "Window Transparency",
-  "description": "One click between solid windows and your DMS Window opacity (Settings → Hyprland).",
+  "description": "One click between solid windows and your DMS Window opacity (Settings → Hyprland). Right-click opens that setting.",
   "version": "2.0.0",
   "author": "Onitsoga",
   "type": "widget",
-  "capabilities": ["dankbar-widget", "control-center"],
+  "capabilities": [
+    "dankbar-widget",
+    "control-center"
+  ],
   "component": "./WindowTransparencyWidget.qml",
   "icon": "blur_on",
-  "permissions": ["settings_read", "settings_write"]
+  "permissions": [
+    "settings_read",
+    "settings_write"
+  ]
 }

@@ -523,9 +523,9 @@ test -f /usr/lib/udev/rules.d/90-oni-blue-powercap.rules
 # Brightness: DMS reaches desktop monitors over DDC/CI (/dev/i2c-N, for the active session)
 test -f /usr/lib/modules-load.d/oni-blue-i2c-dev.conf
 udevadm verify --resolve-names=never /usr/lib/udev/rules.d/60-oni-blue-ddc.rules >/dev/null
-# New accounts: one audio tile (oniAudio, 2 rows) with the brightness slider right after
-# it, in place of DMS's volume slider and output and input tiles; night light on
-jq -e '[.controlCenterWidgets[].id] | index("brightnessSlider") == index("plugin_oniAudio") + 1
+# New accounts: the Oni Audio row and Brightness, in place of DMS's volume slider and
+# output and input tiles (owner's layout, 2026-12-03); night light on
+jq -e '[.controlCenterWidgets[].id] | index("brightnessSlider") != null and index("plugin_oniAudio") != null
        and (index("volumeSlider") == null) and (index("audioOutput") == null) and (index("audioInput") == null)' \
   /etc/skel/.config/dms/settings.json
 test -f /etc/xdg/quickshell/dms-plugins/oniAudio/AudioWidget.qml
@@ -670,12 +670,10 @@ test -f /etc/xdg/quickshell/dms-plugins/windowTransparency/plugin.json
 [ -z "$(grep -E 'opacity *=|opaque *=|no_blur|blur *= *true' /usr/share/oni-blue/hypr/rules.lua | grep -v 'namespace = "rofi"' | grep -v 'name = "oni-games"' || true)" ]
 ( ! grep -q 'toggle-window-opacity\|hyprctl' /etc/xdg/quickshell/dms-plugins/windowTransparency/WindowTransparencyWidget.qml )
 test ! -e /usr/bin/toggle-window-opacity
-# Light or dark button: last in the bar's middle, after the color picker (away from the
-# weather's sun and moon, owner 2026-12-03)
+# Light or dark and Window transparency: tiles in quick settings (owner's layout, 2026-12-03)
 test -f /etc/xdg/quickshell/dms-plugins/oniLightDark/plugin.json
 jq -e '.oniLightDark.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
-jq -e '[.barConfigs[0].centerWidgets[] | if type == "object" then .id else . end]
-       | (index("oniColorPicker") + 1) == index("oniLightDark") and .[-1] == "oniLightDark"' \
+jq -e '[.controlCenterWidgets[].id] | index("plugin_oniLightDark") != null and index("plugin_windowTransparency") != null' \
    /etc/skel/.config/dms/settings.json >/dev/null
 # Resize on any window edge: DMS's own setting (its layout.lua would undo ours)
 jq -e '.hyprlandResizeOnBorder == true' /etc/skel/.config/dms/settings.json >/dev/null
@@ -776,7 +774,10 @@ grep -q 'oni-color-picker pick' /etc/skel/.config/hypr/dms/binds.lua
 test -f /etc/xdg/quickshell/dms-plugins/oniPrivacy/plugin.json
 jq -e .oniPrivacy.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
 jq -e '[.barConfigs[0] | .leftWidgets, .centerWidgets, .rightWidgets | .[]? | if type == "object" then .id else . end]
-       | index("oniPrivacy") != null and index("privacyIndicator") == null' /etc/skel/.config/dms/settings.json >/dev/null
+       | index("oniPrivacy") != null' /etc/skel/.config/dms/settings.json >/dev/null
+# DMS's privacy indicator stays in the list but off (owner's layout), so it's one switch away
+jq -e '[.barConfigs[0] | .leftWidgets, .centerWidgets, .rightWidgets | .[]? | objects | select(.id == "privacyIndicator") | .enabled] | all(. == false)' \
+   /etc/skel/.config/dms/settings.json >/dev/null
 test -f /usr/share/wireplumber/scripts/oni/camera-off.lua
 grep -q 'custom.oni-privacy = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf
 ( ! grep -q 'custom.oni-camera-off = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf )

@@ -54,7 +54,7 @@ check "rpm -V dms quickshell: nothing but timestamps" sh -c "! printf '%s\n' \"\
 for f in plugin.json PrivacyDaemon.qml PrivacyWidget.qml PrivacySettings.qml; do
     check "plugin file $f" test -f /etc/xdg/quickshell/dms-plugins/oniPrivacy/$f
 done
-check "skel: in the bar instead of DMS's privacy indicator" jq -e '[.barConfigs[0].rightWidgets[] | if type == "object" then .id else . end] | index("oniPrivacy") != null and index("privacyIndicator") == null' /etc/skel/.config/dms/settings.json
+check "skel: in the bar, DMS's privacy indicator off" jq -e '.barConfigs[0].rightWidgets | ([.[] | if type == "object" then .id else . end] | index("oniPrivacy") != null) and ([.[] | objects | select(.id == "privacyIndicator") | .enabled] | all(. == false))' /etc/skel/.config/dms/settings.json
 check "skel: plugin on" jq -e '.oniPrivacy.enabled == true' /etc/skel/.config/dms/plugin_settings.json
 check "Camera off is off (no state file)" test ! -e /var/lib/oni-blue/camera-off
 check "boot service enabled" systemctl is-enabled oni-camera-off-boot.service

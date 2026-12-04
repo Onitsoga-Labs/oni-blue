@@ -4,6 +4,7 @@ click reaches a window the way a person's does. An absolute pointer, like QEMU's
 the point maps onto the whole screen, with no pointer acceleration in the way. Run as root:
     python3 click.py X Y W H            left click at X,Y on a W x H screen
     python3 click.py X Y W H double     double click
+    python3 click.py X Y W H right      right click
     python3 click.py X Y W H drag DX DY press at X,Y, move by DX,DY, release
 """
 import fcntl
@@ -15,7 +16,7 @@ import time
 UI_SET_EVBIT, UI_SET_KEYBIT, UI_SET_ABSBIT = 0x40045564, 0x40045565, 0x40045567
 UI_DEV_CREATE, UI_DEV_DESTROY = 0x5501, 0x5502
 EV_SYN, EV_KEY, EV_ABS = 0, 1, 3
-BTN_LEFT, ABS_X, ABS_Y, MAX = 0x110, 0, 1, 32767
+BTN_LEFT, BTN_RIGHT, ABS_X, ABS_Y, MAX = 0x110, 0x111, 0, 1, 32767
 
 
 def main(a):
@@ -26,6 +27,7 @@ def main(a):
     fd = os.open("/dev/uinput", os.O_WRONLY | os.O_NONBLOCK)
     fcntl.ioctl(fd, UI_SET_EVBIT, EV_KEY)
     fcntl.ioctl(fd, UI_SET_KEYBIT, BTN_LEFT)
+    fcntl.ioctl(fd, UI_SET_KEYBIT, BTN_RIGHT)
     fcntl.ioctl(fd, UI_SET_EVBIT, EV_ABS)
     fcntl.ioctl(fd, UI_SET_ABSBIT, ABS_X)
     fcntl.ioctl(fd, UI_SET_ABSBIT, ABS_Y)
@@ -49,7 +51,7 @@ def main(a):
         time.sleep(0.15)
 
     def press(v):
-        ev(EV_KEY, BTN_LEFT, v)
+        ev(EV_KEY, BTN_RIGHT if mode == "right" else BTN_LEFT, v)
         time.sleep(0.08)
 
     move(x, y)

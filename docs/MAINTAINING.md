@@ -166,9 +166,9 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 
 | Plugin (id) | What it does | Notes |
 |---|---|---|
-| Window transparency (`windowTransparency`) | Bar button: solid windows, or DMS's Window opacity | Only sets DMS's `hyprlandWindowOpacity` (100, or the value it remembers in its plugin data). Never Hyprland itself |
-| Audio (`oniAudio`) | Quick settings tile: volume, mute, and a cog menu to pick the output and input | See Audio tile below |
-| Light or Dark (`oniLightDark`) | Bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
+| Window transparency (`windowTransparency`) | Quick settings tile and bar button: solid windows, or DMS's Window opacity. Right-click opens DMS Settings at Window opacity | Only sets DMS's `hyprlandWindowOpacity` (100, or the value it remembers in its plugin data). Never Hyprland itself. The tile's right-click: see Oni Audio below (same `PluginInstanceHost` parent); it opens `compositor_layout` and `SettingsSearchService.navigateToSection("hyprlandWindowOpacity")` |
+| Oni Audio (`oniAudio`) | Quick settings row: speaker and volume slider; click for outputs and inputs, right-click to mute | See Oni Audio below |
+| Light or Dark (`oniLightDark`) | Quick settings tile and bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
 | Title bars (`titleBars`) | Dash tab for hyprbars: Auto / Show / Hide per window, All windows, buttons, Undo | Runs `hyprbars-toggle`, which writes `~/.config/hypr/hyprbars-*.txt` and runs `hyprctl reload`. See Title bars below |
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
@@ -256,10 +256,9 @@ default keep their saved value (we don't rewrite them).
 Owner, 2026-11-30: brightness in quick settings, right of the volume slider, and night
 light on, timed by the place from setup. All DMS keys (looked up in DMS 2.1.2):
 
-- Quick settings: `brightnessSlider` (w 4, h 1) right after `plugin_oniAudio` (our audio
-  tile, 4 by 2, which took `volumeSlider`'s place on 2026-12-03) in skel
-  `controlCenterWidgets` (an 8-column grid, so it sits to the right). DMS's own default
-  puts it first. `build.sh` checks the order.
+- Quick settings: `brightnessSlider` next to `plugin_oniAudio` (our sound row, which took
+  `volumeSlider`'s place on 2026-12-03) in skel `controlCenterWidgets`, the owner's
+  layout (7 columns, `controlCenterColumns`). `build.sh` checks both are there.
 - Night light, skel `session.json` (`Common/settings/SessionSpec.js`):
   `nightModeEnabled` and `nightModeAutoEnabled` true; temperature, hours and transition
   left to DMS (4500 K at night, 6500 K by day, 18:00 to 06:00, 60 minutes, starting at
@@ -284,39 +283,50 @@ light on, timed by the place from setup. All DMS keys (looked up in DMS 2.1.2):
 - Accounts made before 2026-11-30 keep their own quick settings and night light (seeded
   once). DMS's quick settings Edit adds the slider; Gamma control sets the rest.
 
-### Audio tile (`oniAudio`, ONI-210)
+### Oni Audio (`oniAudio`, ONI-210)
 
-Owner, 2026-12-03: one quick settings tile for sound in place of DMS's volume slider and
-its output and input tiles, which split the job and hide the devices behind a click.
+Owner, 2026-12-03: one quick settings row for sound in place of DMS's volume slider and
+its output and input tiles, which split the job and hide the devices behind a click. The
+owner chose one widget in one row: the speaker and the slider. Click the speaker for the
+devices, right-click to mute; the plugin's settings swap the two (`click`: `devices` or
+`mute`). Named Oni Audio so it reads apart from DMS's own audio widgets.
 
 - How: a `control-center` plugin (`PluginComponent`'s `cc*` properties, DMS 2.1.2
-  `PLUGINS/README.md`). DMS draws the tile (`Modules/ControlCenter/Widgets/PluginTile.qml`
-  → `CcTile`): the header is the volume icon, the output's name and its volume; a click
-  there calls `ccWidgetToggled`, which mutes. `ccExpandedContent` holds DMS's `DSlider`
-  and a cog (`DActionButton`) that opens DMS's `CcMenu` with outputs, then inputs.
+  `PLUGINS/README.md`). DMS draws the tile (`PluginTile` → `CcTile`). A plugin tile only
+  shows its own content (`ccExpandedContent`) under a header, so one row needs more:
+  DMS makes the plugin's instance inside the tile (`PluginInstanceHost.create()` →
+  `createObject(root)`, and the host is a child of `PluginTile`). So `parent.parent` is
+  the tile, and the plugin fills its `bodyContent` slot ("Replaces the icon and labels
+  inside the body; the chrome, focus and activation stay") with the row, and sets `bare`
+  (no pill behind it, like DMS's own slider). Found once, not as a binding (that loops).
+  No DMS file changes.
+- The devices: `ccDetailContent` (a list of outputs, then inputs, in DMS's `CcListRow`).
+  The speaker calls the tile's `clicked()`; with `ccWidgetIsToggle: false` and a detail,
+  `PluginTile` opens DMS's detail band under the row. A click on the slider sets the
+  volume (and unmutes).
 - Audio goes through DMS's `AudioService`, like its own `AudioSliderRow` and
   `CcAudioDevices`: `AudioService.sink.audio.volume` / `.muted`,
   `setDefaultSinkByName` / `setDefaultSourceByName`, the device filter (`node.audio`, not
-  a stream, not in `SessionData.hidden*DeviceNames`) and `displayName`.
-- The menu passes `PopoutService.controlCenterPopout.transientSurfaceTracker` so a click
-  in it doesn't close quick settings (what DMS's details pass to their `CcMenu`).
-- A plugin can't replace the tile body (`PluginTile` sets no `bodyContent`), and
-  `ccExpandedContent` shows only when the tile has room: 2 rows tall and at least 3
-  columns wide (`CcTile.expanded`). A smaller tile keeps the header (mute) only.
-- New accounts: skel `controlCenterWidgets` has `plugin_oniAudio` (w 4, h 2) where
-  `volumeSlider` was, no `audioOutput` or `audioInput`, and `"oniAudio": {"enabled": true}`
-  in skel `plugin_settings.json`. `build.sh` checks both. Older accounts keep their layout:
-  turn the plugin on in DMS Settings → Plugins, then add it with quick settings' Edit.
-- Words: all from DMS's own translations, except "Input" where DMS has none, and
-  "Output" in ru and zh_CN, where DMS's word means a monitor.
+  a stream, not in `SessionData.hidden*DeviceNames`), `displayName`, `volumeIconName`.
+- Window transparency's tile uses the same parent to add a right-click (`MouseArea`,
+  right button only, so left clicks reach the tile).
+- New accounts: the owner's layout in skel `controlCenterWidgets` (`plugin_oniAudio` w
+  3.5, h 1, where `volumeSlider` was), no `volumeSlider`, `audioOutput` or `audioInput`,
+  and `"oniAudio": {"enabled": true}` in skel `plugin_settings.json`. `build.sh` checks
+  both. Older accounts keep their layout: turn the plugin on in DMS Settings → Plugins,
+  then add it with quick settings' Edit.
+- Words: all from DMS's own translations, except "Input" where DMS has none, "Output" in
+  ru and zh_CN (DMS's word means a monitor), and the settings page's four lines.
 - Test: `scripts/vm-push.sh system_files/etc/xdg/quickshell/dms-plugins/oniAudio`, then
   `scripts/vm-checks/run.sh audio-widget`. It makes two null sinks and two null sources,
-  clicks the real tile (mute, slider, cog menu) and reads the result back with `pactl`.
-  It changes only oni's `controlCenterWidgets` and puts that key back after.
-- Update: after a DMS update, check that these still exist: `PluginTile`'s `cc*` names,
-  `CcTileContent`, `CcMenu` (`items`, `openAt`, `transientSurfaceTracker`), `DSlider`
-  (`valueOverride`, `isDragging`, `sliderValueChanged`), the `AudioService` names above,
-  and `PopoutService.controlCenterPopout`. Then run the VM check.
+  clicks the real row (right-click mute, slider, the speaker's device list) and reads the
+  result back with `pactl`. It changes only oni's `controlCenterWidgets` and puts that
+  key back after.
+- Update: after a DMS update, check that these still exist: `PluginInstanceHost` making
+  the instance with the host as parent, inside `PluginTile`; `CcTile.bodyContent`, `.bare`,
+  `.clicked`, `.expandClicked`; `PluginTile`'s `cc*` names and its click → detail rule;
+  `CcListRow`, `CcGroup`, `CcSectionLabel`, `DSlider` (`valueOverride`, `isDragging`,
+  `sliderValueChanged`) and the `AudioService` names above. Then run the VM check.
 
 ### Moving DMS settings to another computer
 
@@ -1003,7 +1013,8 @@ so DMS's settings always work. Where each part lives now:
 - **Blur:** DMS Settings → Theme → Surfaces → Background blur (`blurEnabled`,
   `blurStrength`). DMS writes `decoration.blur` size and passes in the same file, only
   when they differ from Hyprland's defaults (8 and 1). Same reason: we set no blur.
-- **The bar button** (`windowTransparency` plugin) sets DMS's own key, nothing else:
+- **The Window transparency tile and bar button** (`windowTransparency` plugin; right-click
+  opens the setting) set DMS's own key, nothing else:
   see-through → 100 (remembering the old value in its plugin data), solid → that value
   (85 the first time). `SettingsData.set` saves it and DMS rewrites `layout.lua`.
 - **Our Quickshell surfaces** (browser picker, Wisp, color picker) look like DMS's popups:
@@ -1559,9 +1570,9 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   GNOME and `windows` for the rest), `mousenatural` (`1` or empty), `cmdcopy` and `notch` (`1` or empty). Window buttons are always on the right (owner,
   2026-12-03: no left option anywhere, it wasn't consistent across apps). For `notch`, it changes `barConfigs[0]` in DMS's `settings.json` once: `centerWidgets`
   becomes DMS's own `spacer` widget (`size` 400; its width is a stepper in DMS → Bar →
-  Widgets), `cpuUsage`, `memUsage`, `music`, `oniLightDark`, `windowTransparency` and
-  `oniColorPicker` go to the end of `leftWidgets` (owner, 2026-12-02), and the
-  other center widgets to the start of `rightWidgets`. If DMS renames the spacer or its
+  Widgets), `clock` and `weather` go to the start of `leftWidgets` (before the desktops),
+  and the other center widgets (PC stats, music) to the start of `rightWidgets` (owner,
+  2026-12-03). If DMS renames the spacer or its
   `size` key (`BarWidgetDefaults.js`), fix the jq in `finish` and its test. It seeds DMS's own `isLightMode` in
   `~/.local/state/dms/session.json` (DMS's light/dark switch changes it later), DMS's
   `touchpadNaturalScroll` and `mouseNaturalScroll` in `settings.json` (once, so a mix no
