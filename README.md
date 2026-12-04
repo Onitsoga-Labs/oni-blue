@@ -655,7 +655,7 @@ read-only copy of the board we work from, with every card and question.
 - [x] Own identity: name, logo, wordmark, splash and wallpapers
 - [x] Trim GNOME: DMS's own login screen, no GNOME desktop, safe mode instead
 - [x] A short PIN to log in and unlock the screen after the disk password; the password always works
-- [ ] Image signing
+- [x] Image signing
 - [ ] Offline installer ISO, with install time measured
 - [x] One password for the disk and the account, through the TPM chip, with a recovery key
 - [ ] Second edition: Oni Blue (no developer tools)
