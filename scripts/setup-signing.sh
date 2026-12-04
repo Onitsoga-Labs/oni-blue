@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # One-time: make the image signing key (docs/RELEASES.md -> Signing). Owner only.
 # Needs podman and gh (logged in, admin on the repo). Run it on the host.
 set -euo pipefail
