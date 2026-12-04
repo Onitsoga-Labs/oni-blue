@@ -2116,7 +2116,17 @@ and a broken PIN service only leaves the password. Only on an encrypted disk.
   (`oni-pin` key), `pam_systemd_loadkey keyname=oni-pin` makes it the authtok and
   `pam_oo7` gets it. Else `pam_unix use_first_pass` checks the typed text as the
   password, and `pam_exec oni-pin open` opens the window. Then `substack greetd`
-  (account, session and DMS's sync block stay Fedora's). `oni-greeter-keyboard` puts
+  (account, session and DMS's sync block stay Fedora's). The fingerprint for a PIN account
+  (ONI-203): when greetd's file has DMS's `pam_fprintd` line (Settings → Greeter) and the
+  PIN works now, `oni-pin finger-ready` lets `pam_fprintd` (10 s, like DMS's own line)
+  try first; a match runs `oni-pin finger`, which asks the socket for the kept password
+  (root only, window open, like a right PIN) and hands it on the same way. Anything
+  else goes on to the PIN box. Like DMS's own line, a PIN typed before the finger's 10 s
+  are up waits for them. Only a match on the `pam_fprintd` line jumps (to `finger`);
+  anything else is ignored and a `pam_permit` line skips `finger`. A jump on failure
+  would fail setcred (it replays the same lines), so a missing or broken module would
+  block the login; a plain `auth` line with a missing module does too. `scripts/test-pin`
+  checks: no login without a secret, the PIN still works. `oni-greeter-keyboard` puts
   `service` back if a sync wrote `config.toml` without any (a file naming another
   service, say `"greetd"`, is kept: that turns the PIN login off at the login screen).
 - **Lock screen.** DMS uses `/etc/pam.d/dankshell` when it exists (`Modules/Lock/Pam.qml`)
@@ -2143,7 +2153,8 @@ and a broken PIN service only leaves the password. Only on an encrypted disk.
   and `pamu2fcfg` ours) and runs `fprintd-list`. DMS Settings → Lock Screen → "Use
   system PAM authentication" must stay off: on, DMS uses only `dankshell` (password and
   PIN) and shows "Managed by the primary PAM source" for both. The login screen: DMS
-  Settings → Greeter (`dms-greeter sync`), not for PIN accounts yet. sudo: our
+  Settings → Greeter (`dms-greeter sync`); for PIN accounts too (ONI-203, next to Login
+  screen above). sudo: our
   `/etc/pam.d/sudo` tries a registered key (`pam_u2f cue`), then an enrolled finger
   (`pam_fprintd`, 10 s), then the password; with neither added it goes straight to the
   password (`scripts/test-pin` checks this, and that an empty password fails). Not in
