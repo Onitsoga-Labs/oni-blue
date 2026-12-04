@@ -45,8 +45,10 @@ manager, then delete it.
 From the next build on:
 
 - CI signs every published image (only the Sign step sees the key).
-- The image ships `/etc/containers/policy.json`: updates from
-  `ghcr.io/onitsoga-labs/oni-blue-dx` must carry this signature (`build_files/build.sh`).
+- The image ships `/etc/containers/policy.json`: every image under
+  `ghcr.io/onitsoga-labs` must carry this signature (`build_files/build.sh`). One key signs
+  every edition (DX, the base edition, the Asahi ones), so a new edition needs no new key:
+  its workflow signs with the same `SIGNING_SECRET`.
 - The installer writes the new system's origin as `ostree-image-signed:docker://…`, so
   `bootc upgrade` and rpm-ostree follow that policy. (bootc's default,
   `ostree-unverified-registry:`, skips it.)

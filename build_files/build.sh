@@ -38,13 +38,14 @@ fc-cache -f /usr/share/fonts/oni-blue-brand
 
 # --- Updates only from us: once our signing key ships (scripts/setup-signing.sh puts it
 # in system_files/etc/pki/containers/oni-blue.pub), updates from ghcr.io/onitsoga-labs
-# must carry our signature. Everything else keeps Fedora's default policy.
+# must carry our signature: every edition (DX, base, Asahi), one key. Everything else
+# keeps Fedora's default policy.
 if [ -s /etc/pki/containers/oni-blue.pub ]; then
-    jq '.transports.docker["ghcr.io/onitsoga-labs/oni-blue-dx"] = [{"type": "sigstoreSigned",
+    jq '.transports.docker["ghcr.io/onitsoga-labs"] = [{"type": "sigstoreSigned",
           "keyPath": "/etc/pki/containers/oni-blue.pub", "signedIdentity": {"type": "matchRepository"}}]' \
         /usr/share/containers/policy.json > /etc/containers/policy.json
     printf 'docker:\n  ghcr.io/onitsoga-labs:\n    use-sigstore-attachments: true\n' > /etc/containers/registries.d/oni-blue.yaml
-    jq -e '.transports.docker["ghcr.io/onitsoga-labs/oni-blue-dx"][0].type == "sigstoreSigned"' /etc/containers/policy.json >/dev/null
+    jq -e '.transports.docker["ghcr.io/onitsoga-labs"][0].type == "sigstoreSigned"' /etc/containers/policy.json >/dev/null
 fi
 
 # --- Identity: the system says it is Oni Blue, built on Fedora --------------
