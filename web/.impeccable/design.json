@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:00:00Z",
+  "title": "Design System: Oni Blue website",
+  "extensions": {
+    "tokenSource": {
+      "tokens": "../system_files/usr/share/oni-blue/guide/guide.css",
+      "generated": [
+        "src/styles/os-tokens.css",
+        "public/os-fonts/"
+      ],
+      "generator": "scripts/pull-from-os.mjs",
+      "note": "Tokens are owned by the OS welcome guide. Change them there, never in web/. Dark values are the default; light values apply under prefers-color-scheme: light."
+    },
+    "colorMeta": {
+      "onibi": {
+        "role": "primary",
+        "displayName": "Onibi Blue",
+        "canonical": "oklch(65.3% 0.168 260.1)",
+        "cssVar": "--onibi / --accent (dark)",
+        "tonalRamp": [
+          "#000332",
+          "#001867",
+          "#003596",
+          "#1B57BA",
+          "#3C79DF",
+          "#639DFE",
+          "#9BC5FF",
+          "#E1EFFF"
+        ]
+      },
+      "ao": {
+        "role": "primary",
+        "displayName": "Ao Blue",
+        "canonical": "oklch(51.8% 0.184 263.0)",
+        "cssVar": "--ao / --accent (light)",
+        "tonalRamp": [
+          "#000035",
+          "#00116D",
+          "#012F9E",
+          "#2053C3",
+          "#3F76E9",
+          "#649AFF",
+          "#9BC4FF",
+          "#E1EFFF"
+        ]
+      },
+      "core": {
+        "role": "primary",
+        "displayName": "Core Blue",
+        "canonical": "oklch(94.7% 0.025 261.1)",
+        "cssVar": "--core"
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Yoru Night",
+        "canonical": "oklch(17.6% 0.035 267.3)",
+        "cssVar": "--night / --bg (dark)",
+        "tonalRamp": [
+          "#0A1020",
+          "#0D1527",
+          "#14203B",
+          "#1B2948",
+          "#233356",
+          "#4A5468",
+          "#8E9DBF",
+          "#E4EEFF"
+        ]
+      },
+      "night-tint": {
+        "role": "neutral",
+        "displayName": "Night Tint",
+        "cssVar": "--bg-2 (dark)"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Night Panel",
+        "canonical": "oklch(24.8% 0.054 264.7)",
+        "cssVar": "--panel (dark)"
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "Night Panel 2",
+        "cssVar": "--panel-2 (dark)"
+      },
+      "panel-3": {
+        "role": "neutral",
+        "displayName": "Night Panel 3",
+        "cssVar": "--panel-3 (dark)"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Night Line",
+        "cssVar": "--line (dark)"
+      },
+      "accent-soft": {
+        "role": "neutral",
+        "displayName": "Soft Blue",
+        "canonical": "oklch(31.5% 0.084 264.1)",
+        "cssVar": "--accent-soft (dark)"
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Washi Cream",
+        "canonical": "oklch(94.5% 0.018 81.3)",
+        "cssVar": "--cream / --text (dark) / --bg (light)",
+        "tonalRamp": [
+          "#BFB097",
+          "#E0D7C7",
+          "#E4DAC8",
+          "#ECE3D4",
+          "#EFE8DB",
+          "#F3ECE0",
+          "#F7F2EA",
+          "#FCF9F4"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(69.6% 0.053 266.3)",
+        "cssVar": "--mist / --muted (dark)"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(22.4% 0.046 261.7)",
+        "cssVar": "--ink / --mark-ring (light)"
+      },
+      "key-face": {
+        "role": "neutral",
+        "displayName": "Key Face",
+        "cssVar": "--key-face (dark)"
+      },
+      "key-edge": {
+        "role": "neutral",
+        "displayName": "Key Edge",
+        "cssVar": "--key-edge (dark)"
+      },
+      "washi-tint": {
+        "role": "neutral",
+        "displayName": "Washi Tint",
+        "cssVar": "--bg-2 (light)"
+      },
+      "paper-panel": {
+        "role": "neutral",
+        "displayName": "Paper Panel",
+        "canonical": "oklch(98.3% 0.007 80.7)",
+        "cssVar": "--panel (light)"
+      },
+      "paper-panel-2": {
+        "role": "neutral",
+        "displayName": "Paper Panel 2",
+        "cssVar": "--panel-2 (light)"
+      },
+      "paper-panel-3": {
+        "role": "neutral",
+        "displayName": "Paper Panel 3",
+        "cssVar": "--panel-3 (light)"
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Paper Line",
+        "cssVar": "--line (light)"
+      },
+      "paper-muted": {
+        "role": "neutral",
+        "displayName": "Paper Muted",
+        "canonical": "oklch(44.5% 0.035 264.1)",
+        "cssVar": "--muted (light)"
+      },
+      "paper-accent-soft": {
+        "role": "neutral",
+        "displayName": "Paper Soft Blue",
+        "canonical": "oklch(89.4% 0.023 266.9)",
+        "cssVar": "--accent-soft (light)"
+      },
+      "paper-key-face": {
+        "role": "neutral",
+        "displayName": "Paper Key Face",
+        "cssVar": "--key-face (light)"
+      },
+      "paper-key-edge": {
+        "role": "neutral",
+        "displayName": "Paper Key Edge",
+        "cssVar": "--key-edge (light)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home h1. One per page. Inner pages use clamp(2.6rem, 6vw, 4.6rem)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2. Inner pages use clamp(1.8rem, 3.2vw, 2.6rem)."
+      },
+      "feature-title": {
+        "displayName": "Feature title",
+        "purpose": "Titles beside big screenshots; also principles terms, version labels and the footer motto."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3, step titles, spot-card titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The paragraph under a headline, muted, max 40em."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text. Prose caps at 70ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, chips, segmented controls. Nav links use 600 at 0.95rem."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Commands, code and kbd."
+      }
+    },
+    "shadows": [
+      {
+        "name": "e1",
+        "value": "0 1px 3px rgb(2 6 16 / .38), 0 1px 8px 1px rgb(2 6 16 / .2)",
+        "light": "0 1px 2px rgb(58 48 32 / .12), 0 1px 8px 1px rgb(58 48 32 / .07)",
+        "cssVar": "--e1",
+        "purpose": "Resting primary buttons, command bars, notices."
+      },
+      {
+        "name": "e2",
+        "value": "0 4px 8px rgb(2 6 16 / .42), 0 4px 16px 1px rgb(2 6 16 / .24)",
+        "light": "0 4px 8px rgb(58 48 32 / .11), 0 4px 16px 1px rgb(58 48 32 / .08)",
+        "cssVar": "--e2",
+        "purpose": "Button hover, the floating nav bar, lightbox buttons."
+      },
+      {
+        "name": "e3",
+        "value": "0 6px 12px rgb(2 6 16 / .46), 0 10px 28px 1px rgb(2 6 16 / .3)",
+        "light": "0 6px 12px rgb(58 48 32 / .13), 0 10px 28px 1px rgb(58 48 32 / .1)",
+        "cssVar": "--e3",
+        "purpose": "Pictures, hotspots, spot cards, the board frame."
+      },
+      {
+        "name": "e4",
+        "value": "0 8px 16px rgb(2 6 16 / .5), 0 16px 44px 2px rgb(2 6 16 / .36)",
+        "light": "0 8px 16px rgb(58 48 32 / .15), 0 16px 44px 2px rgb(58 48 32 / .13)",
+        "cssVar": "--e4",
+        "purpose": "The hero desktop screenshot and the guide frame only."
+      },
+      {
+        "name": "frosted",
+        "value": "backdrop-filter: blur(22px) saturate(1.5); box-shadow: var(--e2), inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent)",
+        "purpose": "Floating surfaces: nav bar, spot cards, zoom badge, lightbox backdrop."
+      },
+      {
+        "name": "stage-glow",
+        "value": "accent at 16% opacity, filter: blur(90px), behind the element",
+        "purpose": "The one ambient glow, behind the hero screenshot only."
+      }
+    ],
+    "stateLayers": [
+      {
+        "name": "hover",
+        "value": "color-mix(in srgb, var(--panel) 92%, var(--text))",
+        "light": "color-mix(in srgb, var(--panel) 94%, var(--text))",
+        "cssVar": "--hover"
+      },
+      {
+        "name": "press",
+        "value": "color-mix(in srgb, var(--panel) 88%, var(--text))",
+        "light": "color-mix(in srgb, var(--panel) 90%, var(--text))",
+        "cssVar": "--press"
+      },
+      {
+        "name": "picked",
+        "value": "color-mix(in srgb, var(--panel) 80%, var(--accent))",
+        "light": "color-mix(in srgb, var(--panel) 86%, var(--accent))",
+        "cssVar": "--picked"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2, 0, 0, 1)",
+        "cssVar": "--ease",
+        "purpose": "DMS standard curve for state changes."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.05, .7, .1, 1)",
+        "cssVar": "--ease-out",
+        "purpose": "Emphasized decelerate for things arriving."
+      },
+      {
+        "name": "back-out",
+        "value": "cubic-bezier(.38, 1.21, .22, 1)",
+        "cssVar": "--back-out",
+        "purpose": "Spring for pill squish, hover scale, popovers."
+      },
+      {
+        "name": "spring-fast",
+        "value": "cubic-bezier(.42, 1.67, .21, .9)",
+        "cssVar": "--spring-fast",
+        "purpose": "Expressive fast spring."
+      },
+      {
+        "name": "fx",
+        "value": "cubic-bezier(.34, .8, .34, 1)",
+        "cssVar": "--fx",
+        "purpose": "Fades and the hotspot ping."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity .9s, translate 1.1s, filter .9s on --ease-out; stagger 90ms",
+        "purpose": "Each section arrives once. Only under prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "980px"
+      },
+      {
+        "name": "nav-fold",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action. A pill that lifts on hover and squares up while pressed.",
+      "html": "<a class=\"ds-button\" href=\"#\">Download</a>",
+      "css": ".ds-button { display: inline-flex; align-items: center; gap: .55rem; font: 700 1rem/1 var(--font, 'Atkinson Hyperlegible Next', system-ui, sans-serif); text-decoration: none; padding: .95rem 1.6rem; border-radius: 999px; background: var(--accent, #4F8DF5); color: var(--accent-ink, #0A1020); box-shadow: var(--e1); transition: border-radius .22s var(--back-out, cubic-bezier(.38,1.21,.22,1)), background-color .2s var(--ease, cubic-bezier(.2,0,0,1)), box-shadow .25s var(--ease, cubic-bezier(.2,0,0,1)), transform .25s var(--back-out, cubic-bezier(.38,1.21,.22,1)); } .ds-button:hover { background: color-mix(in srgb, var(--accent, #4F8DF5) 88%, var(--text, #F3ECE0)); box-shadow: var(--e2); transform: translateY(-1px); } .ds-button:active { border-radius: 12px; transform: none; } .ds-button:focus-visible { outline: 2px solid var(--accent, #4F8DF5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The second action beside a primary one.",
+      "html": "<a class=\"ds-ghost\" href=\"#\">Take the tour</a>",
+      "css": ".ds-ghost { display: inline-flex; align-items: center; font: 700 1rem/1 var(--font, 'Atkinson Hyperlegible Next', system-ui, sans-serif); text-decoration: none; padding: .95rem 1.6rem; border-radius: 999px; background: var(--panel-2, #1B2948); color: var(--text, #F3ECE0); transition: border-radius .22s var(--back-out, cubic-bezier(.38,1.21,.22,1)), background-color .2s var(--ease, cubic-bezier(.2,0,0,1)); } .ds-ghost:hover { background: var(--hover, color-mix(in srgb, #14203B 92%, #F3ECE0)); } .ds-ghost:active { border-radius: 12px; } .ds-ghost:focus-visible { outline: 2px solid var(--accent, #4F8DF5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Toggle pills, for example the parts of the desktop under the hero screenshot.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">The bar</button><button class=\"ds-chip\" aria-pressed=\"false\">The dock</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: .5rem; } .ds-chip { font: 600 .95rem/1 var(--font, 'Atkinson Hyperlegible Next', system-ui, sans-serif); color: var(--text, #F3ECE0); background: var(--panel-2, #1B2948); border: 0; border-radius: 999px; padding: .65rem 1rem; cursor: pointer; transition: background-color .2s var(--ease, cubic-bezier(.2,0,0,1)), border-radius .22s var(--back-out, cubic-bezier(.38,1.21,.22,1)); } .ds-chip:hover { background: var(--hover, color-mix(in srgb, #14203B 92%, #F3ECE0)); } .ds-chip:active { border-radius: 9px; } .ds-chip[aria-pressed='true'] { background: var(--accent, #4F8DF5); color: var(--accent-ink, #0A1020); } .ds-chip:focus-visible { outline: 2px solid var(--accent, #4F8DF5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "chip-selected",
+      "description": "Joined buttons; the picked one becomes a full accent pill.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">Windows</button><button aria-pressed=\"false\">Mac</button></div>",
+      "css": ".ds-seg { display: inline-flex; gap: 2px; } .ds-seg button { font: 700 1rem/1 var(--font, 'Atkinson Hyperlegible Next', system-ui, sans-serif); color: var(--text, #F3ECE0); background: var(--panel-2, #1B2948); border: 0; padding: .85rem 1.3rem; border-radius: 6px; cursor: pointer; transition: background-color .2s var(--ease, cubic-bezier(.2,0,0,1)), border-radius .25s var(--back-out, cubic-bezier(.38,1.21,.22,1)); } .ds-seg button:first-child { border-radius: 999px 6px 6px 999px; } .ds-seg button:last-child { border-radius: 6px 999px 999px 6px; } .ds-seg button:hover { background: var(--hover, color-mix(in srgb, #14203B 92%, #F3ECE0)); } .ds-seg button[aria-pressed='true'] { background: var(--accent, #4F8DF5); color: var(--accent-ink, #0A1020); border-radius: 999px; } .ds-seg button:focus-visible { outline: 2px solid var(--accent, #4F8DF5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "A pill field with a muted search icon inside.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M229.7 218.3 179.6 168.2a88.1 88.1 0 1 0-11.3 11.3l50 50.1a8 8 0 0 0 11.4-11.3ZM40 112a72 72 0 1 1 72 72 72.1 72.1 0 0 1-72-72Z\"/></svg><input type=\"search\" placeholder=\"Search, like Task Manager\"></label>",
+      "css": ".ds-search { position: relative; display: block; max-width: 26rem; } .ds-search input { width: 100%; font: 400 1rem var(--font, 'Atkinson Hyperlegible Next', system-ui, sans-serif); color: var(--text, #F3ECE0); background: var(--panel, #14203B); border: 0; border-radius: 999px; padding: .85rem 1.2rem .85rem 2.8rem; box-shadow: inset 0 0 0 1px var(--line, #1F2D4D); } .ds-search input::placeholder { color: var(--muted, #8E9DBF); opacity: 1; } .ds-search input:focus { outline: 2px solid var(--accent, #4F8DF5); outline-offset: 2px; } .ds-search svg { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; width: 1.1rem; height: 1.1rem; color: var(--muted, #8E9DBF); }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "A sticky frosted pill bar. The current page carries the picked layer; Download is a primary button.",
+      "html": "<nav class=\"ds-bar\"><b class=\"ds-brand\">Oni Blue</b><span class=\"ds-links\"><a href=\"#\" aria-current=\"page\">Features</a><a href=\"#\">Welcome guide</a><a class=\"ds-cta\" href=\"#\">Download</a></span></nav>",
+      "css": ".ds-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .45rem .45rem .45rem 1rem; border-radius: 999px; background: color-mix(in srgb, var(--panel, #14203B) 76%, transparent); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); box-shadow: var(--e2), inset 0 0 0 1px color-mix(in srgb, var(--text, #F3ECE0) 9%, transparent); } .ds-brand { font: 700 1.05rem/1 var(--font, 'Atkinson Hyperlegible Next', system-ui, sans-serif); color: var(--text, #F3ECE0); letter-spacing: .02em; } .ds-links { display: flex; align-items: center; gap: .15rem; } .ds-links a { color: var(--text, #F3ECE0); text-decoration: none; font: 600 .95rem/1 var(--font, 'Atkinson Hyperlegible Next', system-ui, sans-serif); padding: .55rem .9rem; border-radius: 999px; transition: background-color .2s var(--ease, cubic-bezier(.2,0,0,1)); } .ds-links a:hover { background: var(--hover, color-mix(in srgb, #14203B 92%, #F3ECE0)); } .ds-links a[aria-current='page'] { background: var(--picked, color-mix(in srgb, #14203B 80%, #4F8DF5)); } .ds-links a.ds-cta { background: var(--accent, #4F8DF5); color: var(--accent-ink, #0A1020); font-weight: 700; padding: .6rem 1.15rem; margin-left: .35rem; } .ds-links a.ds-cta:hover { background: color-mix(in srgb, var(--accent, #4F8DF5) 88%, var(--text, #F3ECE0)); } .ds-links a:focus-visible { outline: 2px solid var(--accent, #4F8DF5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Command",
+      "kind": "custom",
+      "refersTo": "command",
+      "description": "One terminal command in a pill, with a Copy pill at the end.",
+      "html": "<div class=\"ds-command\"><pre><code>ujust reset-desktop</code></pre><button type=\"button\">Copy</button></div>",
+      "css": ".ds-command { display: flex; align-items: center; gap: .75rem; background: var(--panel, #14203B); border-radius: 999px; padding: .45rem .45rem .45rem 1.3rem; box-shadow: var(--e1); } .ds-command pre { flex: 1; min-width: 0; margin: 0; padding-block: .55rem; overflow-x: auto; font: .92rem var(--mono, 'Atkinson Hyperlegible Mono', ui-monospace, monospace); color: var(--text, #F3ECE0); } .ds-command button { flex: none; font: 700 .92rem/1 var(--font, 'Atkinson Hyperlegible Next', system-ui, sans-serif); color: var(--accent-ink, #0A1020); background: var(--accent, #4F8DF5); border: 0; border-radius: 999px; padding: .75rem 1.1rem; cursor: pointer; transition: border-radius .22s var(--back-out, cubic-bezier(.38,1.21,.22,1)), background-color .2s var(--ease, cubic-bezier(.2,0,0,1)); } .ds-command button:hover { background: color-mix(in srgb, var(--accent, #4F8DF5) 88%, var(--text, #F3ECE0)); } .ds-command button:active { border-radius: 9px; } .ds-command button:focus-visible { outline: 2px solid var(--accent, #4F8DF5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Seam List",
+      "kind": "card",
+      "refersTo": "seam-list-row",
+      "description": "Related rows as panels 2px apart inside one 21px clip. Used for FAQ, principles, steps and the where-is-it map.",
+      "html": "<dl class=\"ds-seams\"><div><dt>Calm</dt><dd>Quiet by default. Few pop-ups, no nagging.</dd></div><div><dt>Secure</dt><dd>Signed updates and safe defaults.</dd></div></dl>",
+      "css": ".ds-seams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; border-radius: 21px; overflow: hidden; margin: 0; } .ds-seams div { padding: 1.5rem 1.4rem; background: var(--panel, #14203B); transition: background-color .25s var(--ease, cubic-bezier(.2,0,0,1)); } .ds-seams div:hover { background: var(--hover, color-mix(in srgb, #14203B 92%, #F3ECE0)); } .ds-seams dt { font: 300 1.55rem/1.1 var(--display, 'IBM Plex Sans', sans-serif); letter-spacing: -.02em; color: var(--text, #F3ECE0); margin-bottom: .35rem; } .ds-seams dd { margin: 0; color: var(--muted, #8E9DBF); font-size: .98rem; }"
+    },
+    {
+      "name": "Hotspot and Spot Card",
+      "kind": "custom",
+      "refersTo": "hotspot",
+      "description": "A numbered accent circle on a real screenshot that opens a frosted card explaining that part.",
+      "html": "<div class=\"ds-spot\"><button class=\"ds-hot\" aria-expanded=\"true\">2</button><div class=\"ds-card\"><b>The bar</b><p>Dux Modular Shell draws it. Its colors come from your wallpaper.</p></div></div>",
+      "css": ".ds-spot { display: flex; align-items: flex-start; gap: 1rem; } .ds-hot { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent, #4F8DF5); color: var(--accent-ink, #0A1020); box-shadow: var(--e3); display: grid; place-items: center; font: 700 1.1rem/1 var(--font, 'Atkinson Hyperlegible Next', system-ui, sans-serif); transition: scale .3s var(--back-out, cubic-bezier(.38,1.21,.22,1)), background-color .2s var(--ease, cubic-bezier(.2,0,0,1)); } .ds-hot:hover, .ds-hot[aria-expanded='true'] { scale: 1.18; } .ds-hot[aria-expanded='true'] { background: var(--text, #F3ECE0); color: var(--bg, #0A1020); } .ds-hot:focus-visible { outline: 2px solid var(--accent, #4F8DF5); outline-offset: 3px; } .ds-card { width: min(320px, 80%); padding: 1rem 1.15rem; border-radius: 21px; background: color-mix(in srgb, var(--panel-2, #1B2948) 82%, transparent); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); box-shadow: var(--e3), inset 0 0 0 1px color-mix(in srgb, var(--text, #F3ECE0) 10%, transparent); font-size: .98rem; line-height: 1.5; color: var(--text, #F3ECE0); } .ds-card b { display: block; font-size: 1.1rem; margin-bottom: .3rem; } .ds-card p { margin: 0; color: var(--muted, #8E9DBF); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Desktop, On the Web",
+    "overview": "The site is the Oni Blue desktop shown in a browser. It uses the same colors, fonts, shapes, shadows and motion curves as the desktop's welcome guide, which is DMS 2.0's look on Oni Blue. A visitor who installs Oni Blue should feel they have already been there.\n\nThe website does not own its tokens. scripts/pull-from-os.mjs runs before every build. It copies the :root blocks from the OS guide's stylesheet, system_files/usr/share/oni-blue/guide/guide.css, into src/styles/os-tokens.css. The dark values are the default. The guide's light values are placed under prefers-color-scheme: light. The same script copies the desktop's fonts from fontsource into public/os-fonts/. Both outputs are generated and gitignored. To change a color, radius, shadow, font or curve, change guide.css in the OS. Never set a token in web/. src/styles/site.css only arranges those tokens into the site's components.\n\nThe pages are big and calm. One idea per screen, large light headlines, real screenshots in framed windows, and a lot of room between bands. Surfaces are tonal panels one step up from the ground. The only accent is blue. Things you can press are pills that square up while pressed, like DMS.",
+    "keyCharacteristics": [
+      "Tokens come from the OS guide.css. The site follows the desktop and never forks it.",
+      "Dark (Yoru night) and light (Washi cream) follow the visitor's system setting.",
+      "One accent: Onibi blue in dark, Ao blue in light.",
+      "Tonal panels and DMS elevation shadows. No borders on cards.",
+      "Pills everywhere you can press. They square up while pressed.",
+      "IBM Plex Sans Light for display, Atkinson Hyperlegible Next for everything you read, Atkinson Hyperlegible Mono for commands.",
+      "Motion on DMS curves, all of it off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Tokens Rule",
+        "body": "Every color, radius, shadow, font and curve comes from the OS guide.css through os-tokens.css. If the site needs a new token, add it to the guide first. Never redefine one in site.css.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue is the only accent. The guide also defines a gold (--later) and a violet (--spy) for its own demos. The site does not use them.",
+        "section": "colors"
+      },
+      {
+        "name": "The State Layer Rule",
+        "body": "Hover, pressed and selected surfaces mix the text color or the accent into the panel, as DMS does: --hover and --press mix text into panel (8% and 12% in dark, 6% and 10% in light), --picked mixes the accent in. Use these variables. Don't invent new hover colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Display Rule",
+        "body": "Plex Sans Light is for large type only, about 1.5rem and up. Everything under that is Atkinson Hyperlegible Next.",
+        "section": "typography"
+      },
+      {
+        "name": "The Accent Word Rule",
+        "body": "A headline may color one phrase with the accent, using em set upright. One phrase per headline at most.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift-on-Hover Rule",
+        "body": "Elements move up one level on hover (e1 to e2) and settle back when pressed. Nothing gains a shadow it did not have at rest.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat Mark Rule",
+        "body": "The mark itself never gets a shadow, glow or gradient (branding/BRAND.md).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Squish Rule",
+        "body": "Pills square up while pressed: buttons to l (12px), chips and the Copy button to m (9px), on the --back-out spring. The selected segment of a segmented control turns into a full pill.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Seam Rule",
+        "body": "Group related rows (FAQ, principles, steps, the version list, the where-is-it map) as panels 2px apart inside one xl clip. Don't draw a border around each one.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do change tokens in system_files/usr/share/oni-blue/guide/guide.css and rebuild. The site picks them up through pull-from-os.mjs.",
+      "Do use the role variables (--bg, --panel, --text, --muted, --accent, --accent-ink) so each component works in light and dark.",
+      "Do make anything you can press a pill that squares up while pressed (12px for buttons, 9px for chips).",
+      "Do group related rows with 2px seams inside one 21px clip.",
+      "Do use e1 to e4 by size and importance: e4 only for the biggest windows.",
+      "Do frost floating surfaces with a blurred translucent panel and a hairline inset edge.",
+      "Do put every animation behind prefers-reduced-motion: no-preference.",
+      "Do show real screenshots in framed windows that open in the lightbox."
+    ],
+    "donts": [
+      "Don't define colors, radii, shadows, fonts or curves in web/. os-tokens.css and public/os-fonts/ are generated.",
+      "Don't add a second accent hue. The guide's gold and violet are for its demos only.",
+      "Don't put borders around cards or list rows. Use tonal panels and seams.",
+      "Don't set Plex Sans Light below about 1.5rem.",
+      "Don't add a shadow, glow or gradient to the mark.",
+      "Don't hide content until JavaScript runs."
+    ]
+  }
+}

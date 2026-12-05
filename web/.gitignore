@@ -2,3 +2,11 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+
+# Taken from the OS at build time (scripts/pull-from-os.mjs)
+public/guide-app/
+public/os-fonts/
+src/styles/os-tokens.css
+
+# impeccable review captures (local only)
+.impeccable/review/

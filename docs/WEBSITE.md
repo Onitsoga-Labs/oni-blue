@@ -76,7 +76,10 @@ Cloudflare builds and deploys it by itself (Workers Builds, set on the Worker un
 | Root directory | `web` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
-| Build watch paths | `web/*`, `docs/*`, `branding/*`, `README.md` |
+| Build watch paths | `web/*`, `docs/*`, `branding/*`, `README.md`, `system_files/usr/share/oni-blue/guide/*` |
+
+The last watch path is new (2026-12-05): add it in the dashboard, or a change to the welcome
+guide alone won't reach the site until something else in `web/` changes.
 
 A push that changes only `web/` builds no OS image (`build.yml` skips it).
 
@@ -92,7 +95,22 @@ cd web && npm ci && npm run dev
 | `npm run preview` | Runs it as Cloudflare does, with an empty local bucket (add test files with `wrangler r2 object put … --local`) |
 | `CLOUDFLARE_ACCOUNT_ID=… npm run deploy` | Deploys by hand |
 
-The site reads the repo, so it doesn't drift: the welcome guide and the switching pages
+The site reads the repo, so it doesn't drift. Before every build and dev run,
+`web/scripts/pull-from-os.mjs` takes three things from the OS (all gitignored in `web/`):
+
+- The welcome guide app (`system_files/usr/share/oni-blue/guide/`), served at
+  `/guide-app/` and framed on `/guide/`. Its inline theme script moves to `theme.js`,
+  since the site allows no inline scripts.
+- The guide's design tokens (DMS 2.0's colors, shapes, motion) into
+  `web/src/styles/os-tokens.css`. Light mode follows the visitor's system.
+- The desktop's fonts (Atkinson Hyperlegible Next and Mono, IBM Plex Sans Light) into
+  `web/public/os-fonts/`.
+
+Change the guide, its tokens or the fonts in the OS, never in `web/`. If the guide's
+structure changes so the script can't find what it needs, the build fails with a message
+saying what moved.
+
+The text guide on `/guide/` and the switching pages
 come from [`GUIDE.md`](GUIDE.md) (renaming a "Coming from …" heading fails the build),
 screenshots from `images/showcase/`, the logo and sky from `branding/`, and the public
 board link from the README. The home and features pages are written by hand in

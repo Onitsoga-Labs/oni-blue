@@ -1,17 +1,32 @@
 ---
-// The Oni Blue mark from branding/logo, drifting (BRAND.md → Motion: only the fire moves,
-// clockwise, 24 s a turn, swelling three times). Still when the visitor asks for less motion.
-import svg from '../../../branding/logo/oni-blue-mark-on-dark.svg?raw';
+// The Oni Blue mark, from the generated files in branding/logo (never redrawn here).
+// BRAND.md: the full mark from 40 px up, the small mark below that. The parts are only
+// grouped so they can move (BRAND.md → Motion): ring, dots, the comets (turn) inside an
+// orbit (draws in and out), and the open center (breathes, pulses). Colors stay the
+// file's: the fire keeps its own blues, and the ring, dots and center take the mode's
+// ink or cream from site.css, the same two colors as the on-dark and on-light files.
+import full from '../../../branding/logo/oni-blue-mark-on-dark.svg?raw';
+import small from '../../../branding/logo/oni-blue-small-on-dark.svg?raw';
 
-const fire = /<path fill="#(?:2B5FD0|4F8DF5|E4EEFF)"[^>]*\/>/g;
-const comets = svg.match(fire);
-if (!comets) throw new Error('branding/logo/oni-blue-mark-on-dark.svg changed: no comet paths found');
-const mark = svg
-  .replace(fire, '')
-  .replace(/ width="\d+" height="\d+"/, ' class="mark" role="img" aria-label="Oni Blue logo"')
-  .replace(/<title>[^<]*<\/title>/, '')
-  .replace('<circle class="center"', `<g class="comets">${comets.join('')}</g><g class="core"><circle class="center"`)
-  .replace('</svg>', '</g></svg>');
+interface Props { small?: boolean; class?: string; style?: string; label?: string }
+const { small: isSmall = false, class: extra = '', style, label = 'Oni Blue logo' } = Astro.props;
+
+const svg = isSmall ? small : full;
+const parts = (re: RegExp) => svg.match(re) ?? [];
+const rings = parts(/<path class="ring"[^>]*\/>/g).map((p) => p.replace('<path', '<path pathLength="1"'));
+const dots = parts(/<circle class="dot"[^>]*\/>/g);
+const centers = parts(/<circle class="center"[^>]*\/>/g);
+let fire = parts(/<path fill="#(?:2B5FD0|4F8DF5|E4EEFF)"[^>]*\/>/g);
+const want = isSmall ? [4, 0, 1, 3] : [4, 4, 2, 9];
+if ([rings.length, dots.length, centers.length, fire.length].join() !== want.join()) {
+  throw new Error(`branding/logo mark changed shape (rings, dots, centers, fire = ${[rings.length, dots.length, centers.length, fire.length]}); update Mark.astro`);
+}
+// The small mark's single-band fire is #4F8DF5 on dark and #2B5FD0 on light
+if (isSmall) fire = fire.map((p) => p.replace(/fill="#4F8DF5"/, 'class="fire"'));
+const viewBox = svg.match(/viewBox="([^"]+)"/)![1];
+const html = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" class="mark${isSmall ? ' small' : ''} ${extra}"${style ? ` style="${style}"` : ''}${label ? ` role="img" aria-label="${label}"` : ' aria-hidden="true"'}>`
+  + `<g class="ringg">${rings.join('')}</g><g class="dots">${dots.join('')}</g>`
+  + `<g class="orbit"><g class="comets">${fire.join('')}</g></g><g class="core">${centers.join('')}</g></svg>`;
 ---
 
-<Fragment set:html={mark} />
+<Fragment set:html={html} />
