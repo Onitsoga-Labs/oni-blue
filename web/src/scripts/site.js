@@ -31,16 +31,18 @@ function burst(from) {
 
 // --- Copy buttons ------------------------------------------------------------------
 for (const button of document.querySelectorAll('[data-copy]')) {
+  const text = button.querySelector('span') ?? button;
   button.addEventListener('click', async () => {
-    const label = button.textContent;
+    const label = text.textContent;
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
-      button.textContent = 'Copied';
+      text.textContent = 'Copied';
+      button.classList.add('copied');
       burst(button);
     } catch {
-      button.textContent = 'Select and copy';
+      text.textContent = 'Select and copy';
     }
-    setTimeout(() => (button.textContent = label), 2000);
+    setTimeout(() => { text.textContent = label; button.classList.remove('copied'); }, 2000);
   });
 }
 
@@ -417,4 +419,74 @@ for (const play of document.querySelectorAll('[data-play]')) {
   modes.forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; paint(); }));
   range.addEventListener('input', () => { play.style.setProperty('--m-alpha', `${range.value}%`); out.textContent = `${range.value}%`; });
   paint();
+}
+
+// --- Download: pick your computer and edition, see the right file -------------------------
+for (const picker of document.querySelectorAll('[data-picker]')) {
+  const choices = JSON.parse(picker.dataset.choices);
+  const sets = [...document.querySelectorAll('.build-set')];
+  const notYet = [...document.querySelectorAll('[data-not-yet]')];
+  const editions = picker.querySelector('[data-editions]');
+  const guessLine = picker.querySelector('[data-guess]');
+  const has = (c) => sets.some((s) => s.dataset.image === c.image && s.dataset.arch === c.arch);
+  const value = (name) => picker.querySelector(`input[name="${name}"]:checked`).value;
+  const badge = (input, text, ok) => {
+    const b = input.closest('.option').querySelector('[data-badge]');
+    b.textContent = text;
+    b.classList.toggle('ok', ok);
+  };
+  const show = () => {
+    const machine = value('machine');
+    const edition = value('edition');
+    // What each choice has today, from what the bucket holds right now
+    for (const input of picker.querySelectorAll('input[name="machine"]')) {
+      if (input.value === 'bootc') { badge(input, 'Works today', true); continue; }
+      const ready = choices.some((c) => c.machine === input.value && has(c));
+      badge(input, ready ? 'Installer ready' : input.value === 'mac' ? 'Planned' : 'No installer yet', ready);
+    }
+    for (const input of picker.querySelectorAll('input[name="edition"]')) {
+      const ready = choices.some((c) => c.edition === input.value && has(c));
+      badge(input, ready ? 'Available' : 'Planned', ready);
+    }
+    editions.hidden = machine === 'bootc';
+    const pick = choices.find((c) => c.machine === machine && c.edition === edition);
+    const match = pick && sets.find((s) => s.dataset.image === pick.image && s.dataset.arch === pick.arch);
+    // With no list at all (the Worker didn't run), leave its fallback text alone
+    if (sets.length) sets.forEach((s) => { s.hidden = s !== match; });
+    let reason = null;
+    if (machine === 'bootc') reason = 'bootc';
+    else if (!match && sets.length) {
+      if (machine === 'mac') reason = 'mac';
+      else if (!choices.some((c) => c.edition === edition && has(c))) reason = 'edition';
+      else reason = 'arm';
+    }
+    notYet.forEach((n) => { n.hidden = n.dataset.notYet !== reason; });
+    if (match && !calm.matches) match.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'cubic-bezier(.33,1,.68,1)' });
+  };
+  picker.addEventListener('change', show);
+  document.querySelectorAll('[data-pick-edition]').forEach((b) => b.addEventListener('click', () => {
+    picker.querySelector(`input[name="edition"][value="${b.dataset.pickEdition}"]`).checked = true;
+    show();
+  }));
+
+  // A first guess at this computer, worked out in the browser; nothing is sent anywhere
+  (async () => {
+    const ua = navigator.userAgent;
+    let machine = null;
+    let why;
+    if (/iPhone|iPad|Android/i.test(ua)) why = 'You’re on a phone or tablet. Pick the computer you’ll install on.';
+    else if (/Macintosh|Mac OS X/.test(ua)) { machine = 'mac'; why = 'This looks like a Mac. Not sure which chip it has? Apple menu → About This Mac.'; }
+    else {
+      const hints = await navigator.userAgentData?.getHighEntropyValues?.(['architecture']).catch(() => null);
+      if (hints?.architecture === 'arm' || /aarch64|arm64/i.test(ua)) { machine = 'arm'; why = 'This looks like an ARM computer.'; }
+      else if (/Windows|Linux|X11|CrOS/.test(ua)) { machine = 'pc'; why = 'This looks like a PC with Intel or AMD.'; }
+    }
+    if (machine) picker.querySelector(`input[name="machine"][value="${machine}"]`).checked = true;
+    if (why) {
+      guessLine.textContent = `${why} Your browser worked this out; nothing was sent anywhere.`;
+      guessLine.hidden = false;
+    }
+    show();
+  })();
+  show();
 }

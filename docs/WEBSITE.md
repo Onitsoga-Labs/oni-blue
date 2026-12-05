@@ -28,8 +28,11 @@ npx wrangler r2 object put oni-blue/media/name.webp --file name.webp --remote
 1. `build.yml` publishes an image, every night at 06:00 UTC and when run by hand (not on
    a push). Only if it passed the boot test (`:stable`) does it call `iso.yml`.
 2. `iso.yml` builds the installer with `scripts/make-iso.sh` (x86_64 only).
-3. `scripts/upload-iso.sh` uploads `images/oni-blue-dx-<version>-x86_64.iso` and its
-   checksum, then deletes everything in `images/` older than 7 days.
+3. `scripts/upload-iso.sh` uploads `images/<image>-<version>-<arch>.iso` and its
+   checksum, then deletes everything in `images/` older than 7 days. `IMAGE` (default
+   `oni-blue-dx`) and `ARCH` (default `x86_64`) set the name. The image is an edition
+   (`oni-blue-dx`, later `oni-blue`) with `-asahi` added for Apple Silicon Macs, and the
+   arch is `x86_64` or `aarch64`.
 
 Many builds in one day are all kept. The cleanup runs only after a good upload, so if
 builds fail for a week, the last good ISOs stay on the download page. (An R2 lifecycle
@@ -117,7 +120,12 @@ board link from the README. The home and features pages are written by hand in
 `web/src/pages/`; update them when a feature changes.
 
 The download page is filled from the bucket on each visit (`web/worker/`), so a new ISO
-shows up with no deploy. `/download/latest` always points at the newest.
+shows up with no deploy. The Worker groups the files by image and arch, and the picker
+on the page (which computer, which edition) shows the group that matches. The editions
+and computers it knows are in `web/src/lib/editions.js`: a new edition or architecture
+appears as soon as its first file lands, and only a new kind of computer needs a change
+there. `/download/latest` points at the newest Oni Blue DX for x86_64;
+`/download/latest?image=oni-blue&arch=aarch64` picks another group.
 
 ## Search engines
 

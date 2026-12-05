@@ -1,0 +1,7 @@
+---
+// Icons as <symbol id="i-NAME"> for HTML made elsewhere (the Worker's build list).
+import { iconBody } from '../lib/icons.js';
+interface Props { names: string[] }
+const html = Astro.props.names.map((n) => `<symbol id="i-${n}" viewBox="0 0 256 256">${iconBody(n)}</symbol>`).join('');
+---
+<Fragment set:html={`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${html}</svg>`} />

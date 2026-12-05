@@ -284,6 +284,12 @@ Cards have no borders. A grouped list is one rounded xl clip with rows set 2px a
 - **Style:** panel background, full pill, 1px inset line, a muted search icon inside on the left.
 - **Focus:** 2px accent outline 2px out.
 
+### Icons
+- Phosphor duotone, the desktop's own icon family, read from `@phosphor-icons/core` at build time (`Icon.astro`; `IconSprite.astro` for HTML the Worker makes). The light layer sits at 25%. In text and buttons they are 1.2em in `currentColor`; on option cards, knob tiles and steps they are larger and accent blue. Every button that does something gets one; body text does not. Arch and edition tags always pair an icon with the word, never an icon alone.
+
+### Option cards (download picker)
+- Radio choices as panel cards (xl radius, e1, 1px inset line): a large accent icon, a status badge on the right (accent-soft when ready, panel-3 when planned), the name, one plain line, then the technical name (`x86_64`, `aarch64`) in mono. The picked card takes the accent-soft fill and a 2px accent ring. Hover lifts 2px and tilts the icon.
+
 ### Command
 - A pill-shaped panel holding one line of mono text and an accent Copy pill at the right end. Copy squares up when pressed, says "Copied", and sets off a small burst of blue dots. Below 560px it wraps and the Copy button goes full width.
 
