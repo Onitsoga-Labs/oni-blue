@@ -1414,3 +1414,11 @@ html.instant *, html.instant *::before, html.instant *::after { transition: none
 .prsave b { color: var(--text); }
 .prpanel.dirty .prsave { color: var(--text); }
 .prsave .controls { margin: 0; flex: none; }
+
+/* Frosted glass: anything see-through blurs what's behind it, like the desktop does.
+   (Hyprland blurs behind the guide's window, not inside it, so the page does its own.) */
+.langbtn, .pip, .plane, .wi, .dbar, .dbar .clock, .launcher, .tblaunch, .dms-desk .dp, .dms-desk .dp-notif > div,
+.qp, .qp .grid3 i, .qp .bricks i, .cp, .bp-desk .chat, .bp-desk .picker, .card.quiz, .lx-list li.on,
+.wbody.page i, .vpic i::after, .vpic.win::before {
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+}

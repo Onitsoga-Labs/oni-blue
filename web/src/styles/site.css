@@ -8,6 +8,8 @@
   --wide: 1240px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --body-size: clamp(1.0625rem, 0.4vw + 0.95rem, 1.1875rem);
+  /* Frosted glass, the desktop's: anything see-through blurs what's behind it (DESIGN.md) */
+  --frost: blur(24px) saturate(1.6);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -72,8 +74,8 @@ a:hover { text-decoration-thickness: 2px; }
   pointer-events: auto; width: min(var(--wide), 100%); margin-inline: auto;
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem;
   padding: 0.45rem 0.45rem 0.45rem 1rem; border-radius: 999px;
-  background: color-mix(in srgb, var(--panel) 76%, transparent);
-  backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  background: color-mix(in srgb, var(--panel) 68%, transparent);
+  backdrop-filter: var(--frost);
   box-shadow: var(--e2), inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent);
 }
 .brand { display: flex; align-items: center; gap: 0.6rem; color: var(--text); text-decoration: none; font: 700 1.05rem/1 var(--font); letter-spacing: 0.02em; }
@@ -115,7 +117,7 @@ a:hover { text-decoration-thickness: 2px; }
 .spot-card {
   position: absolute; z-index: 5; width: min(320px, 80%); padding: 1rem 1.15rem; border-radius: var(--r-xl);
   background: color-mix(in srgb, var(--panel-2) 82%, transparent);
-  backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: var(--frost);
   box-shadow: var(--e3), inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
   text-align: left; font-size: 0.98rem; line-height: 1.5;
   opacity: 0; scale: 0.94; visibility: hidden; transition: opacity 0.2s var(--fx), scale 0.3s var(--back-out), visibility 0s 0.3s;
@@ -193,7 +195,7 @@ a:hover { text-decoration-thickness: 2px; }
   content: ''; position: absolute; right: 0.9rem; bottom: 0.9rem; width: 40px; height: 40px; border-radius: 50%;
   background: color-mix(in srgb, var(--panel-2) 80%, transparent) center / 18px no-repeat;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%238E9DBF'%3E%3Cpath d='M216 48v48a8 8 0 0 1-16 0V67.3l-42.3 42.4a8 8 0 0 1-11.4-11.4L188.7 56H160a8 8 0 0 1 0-16h48a8 8 0 0 1 8 8ZM98.3 146.3 56 188.7V160a8 8 0 0 0-16 0v48a8 8 0 0 0 8 8h48a8 8 0 0 0 0-16H67.3l42.4-42.3a8 8 0 0 0-11.4-11.4Z'/%3E%3C/svg%3E");
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: var(--frost);
   opacity: 0; scale: 0.8; transition: opacity 0.25s var(--fx), scale 0.3s var(--back-out);
 }
 .zoom:hover::after, .zoom:focus-visible::after { opacity: 1; scale: 1; }
@@ -207,9 +209,10 @@ a:hover { text-decoration-thickness: 2px; }
 .tile figcaption b { display: block; color: var(--text); font-size: 1.08rem; margin-bottom: 0.15rem; }
 
 .lightbox { border: 0; padding: 0; margin: auto; max-width: none; max-height: none; width: 100vw; height: 100dvh; background: transparent; color: var(--text); overflow: hidden; }
-.lightbox::backdrop { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.lightbox::backdrop { background: color-mix(in srgb, var(--bg) 62%, transparent); backdrop-filter: var(--frost); }
 .lightbox figure { margin: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 6vw, 6rem) 1.5rem; }
-.lightbox img { width: 100%; height: 100%; object-fit: contain; border-radius: var(--r-l); }
+.lightbox img { place-self: center; width: auto; height: auto; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; object-fit: contain; border-radius: var(--r-l); box-shadow: var(--e4); cursor: default; }
+.lightbox { cursor: zoom-out; }
 .lightbox figcaption { text-align: center; max-width: 60ch; margin-inline: auto; color: var(--muted); }
 .lightbox figcaption b { color: var(--text); }
 .lightbox button { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; background: var(--panel-2); color: var(--text); box-shadow: var(--e2); display: grid; place-items: center; transition: background-color 0.2s var(--ease), scale 0.25s var(--back-out); }
@@ -241,7 +244,7 @@ a:hover { text-decoration-thickness: 2px; }
 .mock { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-xl); overflow: hidden; container-type: inline-size; box-shadow: var(--e4); background: var(--m-surface); color: var(--m-text); }
 .mock *, .play .swatch { transition: background-color 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease); }
 .mock .wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.m-bar, .m-dock, .m-win { position: absolute; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+.m-bar, .m-dock, .m-win { position: absolute; backdrop-filter: var(--frost); }
 .m-bar { inset: 1.6cqi 1.6cqi auto; height: 4.4cqi; border-radius: 1.4cqi; padding: 0 1.4cqi; display: flex; align-items: center; justify-content: space-between;
   background: color-mix(in srgb, var(--m-container) 80%, transparent); font: 600 1.5cqi/1 var(--font); }
 .m-ws, .m-dots { display: flex; gap: 0.7cqi; align-items: center; }
@@ -575,3 +578,6 @@ html:not(.js) .picker { display: none; }
 .command button.copied .icon { animation: pop 0.4s var(--back-out); }
 @keyframes pop { 50% { transform: scale(1.3); } }
 @media (prefers-reduced-motion: reduce) { .option, .option > .icon, .knobs li > .icon { transition: none; } .option:hover, .option:hover > .icon, .knobs li:hover > .icon { transform: none; } .command button.copied .icon { animation: none; } }
+
+/* The mock desktop's small see-through marks get the frost too */
+.m-ws i, .m-dots i, .m-side span::before { backdrop-filter: var(--frost); }
