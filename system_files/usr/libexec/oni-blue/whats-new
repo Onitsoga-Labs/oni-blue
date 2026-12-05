@@ -6,10 +6,13 @@ build time: scripts/release-notes.sh), so nothing is downloaded. An update that 
 a restart brings its own file, read from its deployment on disk.
 
     whats-new login    at login: after an update, a notification with what changed
+    whats-new ready    an update waits for a restart: a notification that says so, once
+                       per update (oni-update-ready.path runs it when one is staged)
     whats-new show     open the What's new window (DMS plugin oniWhatsNew)
     whats-new print    the same in the terminal (ujust whats-new)
 
-What you've seen is kept in ~/.local/state/oni-blue/whats-new.json. The window reads
+What you've seen is kept in ~/.local/state/oni-blue/whats-new.json, the last update said
+to be ready in ~/.local/state/oni-blue/update-ready.json. The window reads
 ~/.cache/oni-blue/whats-new.json, which this writes. docs/RELEASES.md → Release notes.
 """
 import json
@@ -30,7 +33,9 @@ except Exception:  # noqa: BLE001 - English still works
 
 NOTES = "/usr/share/oni-blue/release-notes.json"
 HOME = os.path.expanduser("~")
-STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state", "oni-blue", "whats-new.json")
+STATE_DIR = os.path.join(os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state", "oni-blue")
+STATE = os.path.join(STATE_DIR, "whats-new.json")
+READY = os.path.join(STATE_DIR, "update-ready.json")
 VIEW = os.path.join(os.environ.get("XDG_CACHE_HOME") or HOME + "/.cache", "oni-blue", "whats-new.json")
 EARLIER = 40          # older notes the window lists below the new ones
 SHOWN = 3             # notes the notification names before "and N more"
@@ -121,20 +126,32 @@ def open_window():
     return False
 
 
-def notify(fresh, version):
-    """DMS's notification; its What's new button opens the window. Waits for an answer."""
-    lines = [f"• {n['text']}" for n in fresh[:SHOWN]]
-    if len(fresh) > SHOWN:
-        lines.append(tr("and %1 more", len(fresh) - SHOWN))
-    summary = tr("ONI BLUE updated to %1", version) if version else tr("ONI BLUE updated")
+def bullets(notes):
+    """Up to SHOWN notes as a list, then how many more there are."""
+    lines = [f"• {n['text']}" for n in notes[:SHOWN]]
+    if len(notes) > SHOWN:
+        lines.append(tr("and %1 more", len(notes) - SHOWN))
+    return lines
+
+
+def notify(summary, lines, actions):
+    """DMS's notification with buttons (name, label). Waits for an answer, up to a day,
+    and returns the name of the button pressed: "" when it was closed unanswered, None
+    when DMS didn't show it. -p prints the notification's id first, so a notification
+    that was shown counts as shown even when DMS stops before it is answered (log out)."""
+    cmd = ["dms", "notify", "-p", "-a", "ONI BLUE", "-n", "oni-blue-logo"]
+    for name, label in actions:
+        cmd += ["-A", f"{name}={label}"]
     try:
-        r = subprocess.run(["dms", "notify", "-a", "ONI BLUE", "-n", "oni-blue-logo",
-                            "-A", "show=" + tr("What’s new"), summary, "\n".join(lines)],
-                           capture_output=True, text=True, timeout=86400)
-    except (OSError, subprocess.TimeoutExpired):
-        return
-    if r.stdout.strip() == "show":
-        show()
+        out = subprocess.run(cmd + [summary, "\n".join(lines)], capture_output=True, text=True,
+                             timeout=86400).stdout.split()
+    except subprocess.TimeoutExpired:
+        return ""
+    except OSError:
+        return None
+    if not out or not out[0].isdigit():
+        return None
+    return out[1] if len(out) > 1 else ""
 
 
 def login():
@@ -154,7 +171,49 @@ def login():
     fresh = newer_than(notes, seen)
     if fresh:
         booted, _ = deployments()
-        notify(fresh, (booted or {}).get("version", ""))
+        version = (booted or {}).get("version", "")
+        summary = tr("ONI BLUE updated to %1", version) if version else tr("ONI BLUE updated")
+        if notify(summary, bullets(fresh), [("show", tr("What’s new"))]) == "show":
+            show()
+    return 0
+
+
+def image_of(d):
+    """What tells two versions of the system apart: the image, else the version label."""
+    return d.get("container-image-reference-digest") or d.get("version") or d.get("checksum")
+
+
+def ready():
+    """Say once that an update waits for a restart, with what it brings. DMS's own
+    Software updates page says "Up to date" once an update is staged, and never asks for
+    a restart. A deployment that only changes packages or boot options on the same image
+    (rpm-ostree install, kargs) isn't an update: the command that made it said to restart."""
+    booted, staged = deployments()
+    if not staged or not staged.get("checksum"):
+        return 0
+    if booted and image_of(staged) == image_of(booted):
+        return 0
+    if (read_json(READY) or {}).get("checksum") == staged["checksum"]:
+        return 0
+    write_json(READY, {"checksum": staged["checksum"], "version": staged.get("version", "")})
+    # Its notes past the newest one this version has; none when that one isn't there
+    # (an older image, or a version from before the notes)
+    notes = notes_of(NOTES)
+    later = staged_notes(staged)
+    ids = [n["id"] for n in later]
+    fresh = later[:ids.index(notes[0]["id"])] if notes and notes[0]["id"] in ids else []
+    version = staged.get("version", "")
+    lines = [tr("ONI BLUE %1 installs the next time you restart.", version) if version
+             else tr("It installs the next time you restart.")] + bullets(fresh)
+    # Restart… opens DMS's power menu: nothing restarts until the person picks Reboot there
+    answer = notify(tr("Update ready: restart to finish"), lines,
+                    [("show", tr("What’s new")), ("restart", tr("Restart…"))])
+    if answer is None:  # DMS wasn't there: say it next time
+        os.remove(READY)
+    elif answer == "show":
+        show()
+    elif answer == "restart":
+        ipc("powermenu", "open")
     return 0
 
 
@@ -182,4 +241,4 @@ def print_notes():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "show"
-    sys.exit({"login": login, "show": show, "print": print_notes}.get(cmd, show)())
+    sys.exit({"login": login, "ready": ready, "show": show, "print": print_notes}.get(cmd, show)())

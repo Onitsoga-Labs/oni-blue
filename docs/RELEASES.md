@@ -45,6 +45,18 @@ downloads nothing extra.
   login. When the newest note differs from the last one the account saw, DMS shows a
   notification with up to 3 new notes and a **What's new** button, which opens the
   window (our DMS plugin `oniWhatsNew`). A new account gets no notification.
+- **An update that waits for a restart** gets its own notification, once:
+  "Update ready: restart to finish", the new version, up to 3 of its notes, and
+  **What's new** and **Restart…** buttons. **Restart…** opens DMS's power menu, so
+  nothing restarts until the person picks Reboot there. ostree writes
+  `/run/ostree/staged-deployment` whenever something stages an update: the nightly
+  `rpm-ostreed-automatic.timer`, DMS's Software updates → **Install**, `rpm-ostree
+  upgrade` or `bootc upgrade`. `oni-update-ready.path` sees that and starts
+  `oni-update-ready.service` (`whats-new ready`), which also runs at login. The last
+  update it announced is in `~/.local/state/oni-blue/update-ready.json`. A deployment on
+  the same image (`rpm-ostree install`, boot options) gets no notification. While a
+  notification waits for an answer, a newer update gets none: the open one already says
+  to restart, and its **What's new** button reads the newest notes.
 - The window shows notes from an update that waits for a restart (read from that
   deployment on disk), then the notes new in this version, then the 40 before them. The
   launcher's **What's new** entry and `ujust whats-new` show the same list.

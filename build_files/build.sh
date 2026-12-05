@@ -259,6 +259,7 @@ systemctl --global enable oni-web-settings-seed.service   # GNOME Web: suggestio
 systemctl --global enable oni-welcome-guide.service  # a new account's first login: the welcome guide opens, once
 systemctl --global enable oni-gtk-first-apply.service  # a new account's first login: DMS's GTK colors on, once (GTK 3 follows light/dark)
 systemctl --global enable oni-whats-new.service       # after an update: what changed, from the image's own notes
+systemctl --global enable oni-update-ready.service oni-update-ready.path  # an update waits for a restart: say so, once
 systemctl --global enable oni-container-apps.timer    # toolbox and distrobox apps in the launcher and dock
 systemctl --global enable oni-presets-first-apply.service  # a new account's first login: the installer's Windows/Mac/GNOME pick, once (only with its marker)
 systemctl --global enable oni-thorium-update.timer   # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily Thorium update)
@@ -1023,6 +1024,10 @@ jq -e '.notes | length > 0 and all(.[]; .id and .date and .text)' /usr/share/oni
 test -f /etc/xdg/quickshell/dms-plugins/oniWhatsNew/plugin.json
 jq -e '.oniWhatsNew.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
 test -L /etc/systemd/user/graphical-session.target.wants/oni-whats-new.service
+test -L /etc/systemd/user/graphical-session.target.wants/oni-update-ready.service
+test -L /etc/systemd/user/graphical-session.target.wants/oni-update-ready.path
+# Its Restart… button opens DMS's power menu over IPC
+grep -q 'target: "powermenu"' /usr/share/quickshell/dms/DMSShellIPC.qml
 test -x /usr/libexec/oni-blue/whats-new
 HOME="$(mktemp -d)" /usr/libexec/oni-blue/whats-new print | grep -q .
 grep -q 'oni-blue/whats-new show' /usr/share/applications/com.onitsoga.OniBlue.WhatsNew.desktop
