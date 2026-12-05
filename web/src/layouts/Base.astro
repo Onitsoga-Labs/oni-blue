@@ -1,10 +1,8 @@
 ---
-import '@fontsource-variable/outfit';
-import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/jetbrains-mono';
+import '../styles/os-tokens.css';
 import '../styles/site.css';
+import Mark from '../components/Mark.astro';
 import favicon from '../../../branding/logo/oni-blue-app-icon-small.svg?url';
-import wordmark from '../../../branding/wordmark/oni-blue-wordmark-on-dark.svg?url';
 import social from '../../../branding/wordmark/oni-blue-social-preview.png?url';
 import { GITHUB, organization } from '../lib/site.js';
 
@@ -32,8 +30,12 @@ const here = (path) => (Astro.url.pathname === path ? 'page' : undefined);
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#0A1020" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0A1020" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F3ECE0" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="preload" href="/os-fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/os-fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/os-fonts/fonts.css" />
     <link rel="icon" type="image/svg+xml" href={favicon} />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -56,13 +58,14 @@ const here = (path) => (Astro.url.pathname === path ? 'page' : undefined);
       Try it at your own risk, on a spare PC or with a backup. <a href="/download/#experimental">What that means</a>
     </p>
     <header class="top">
-      <a class="brand" href="/" aria-label="Oni Blue home">
-        <img src={wordmark} alt="Oni Blue" width="112" height="36" />
-      </a>
-      <nav aria-label="Main">
-        {nav.map(([name, path]) => <a href={path} aria-current={here(path)}>{name}</a>)}
-        <a class="button small" href="/download/" aria-current={here('/download/')}>Download</a>
-      </nav>
+      <div class="bar">
+        <a class="brand" href="/" aria-label="Oni Blue home"><Mark small label="" />Oni Blue</a>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav" aria-label="Main">
+          {nav.map(([name, path]) => <a href={path} aria-current={here(path)}>{name}</a>)}
+          <a class="button" href="/download/" aria-current={here('/download/')}>Download</a>
+        </nav>
+      </div>
     </header>
     <main id="main">
       <slot />
@@ -89,18 +92,7 @@ const here = (path) => (Astro.url.pathname === path ? 'page' : undefined);
       </div>
     </footer>
     <script>
-      for (const button of document.querySelectorAll('[data-copy]')) {
-        button.addEventListener('click', async () => {
-          const label = button.textContent;
-          try {
-            await navigator.clipboard.writeText(button.dataset.copy);
-            button.textContent = 'Copied';
-          } catch {
-            button.textContent = 'Select and copy';
-          }
-          setTimeout(() => (button.textContent = label), 2000);
-        });
-      }
+      import '../scripts/site.js';
     </script>
   </body>
 </html>

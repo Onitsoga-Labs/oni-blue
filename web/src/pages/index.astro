@@ -1,10 +1,10 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import Command from '../components/Command.astro';
+import { pairs, section } from '../lib/guide.js';
 import { GITHUB, REBASE, organization } from '../lib/site.js';
-import procession from '../../../branding/wallpapers/oni-blue-procession-dark.svg?url';
 import desktop from '../../../docs/images/showcase/desktop.webp';
 import yourStyle from '../../../docs/images/showcase/your-style.webp';
 import launcher from '../../../docs/images/showcase/launcher.webp';
@@ -13,17 +13,25 @@ import security from '../../../docs/images/showcase/security.webp';
 import wallpapers from '../../../docs/images/showcase/wallpapers.webp';
 import privacy from '../../../docs/images/showcase/installer-privacy.webp';
 import welcome from '../../../docs/images/showcase/welcome-guide.webp';
+import quick from '../../../docs/images/showcase/quick-settings.webp';
+import dash from '../../../docs/images/showcase/dash.webp';
+import lock from '../../../docs/images/showcase/lock-screen.webp';
+import settings from '../../../docs/images/showcase/settings.webp';
+import installerWalls from '../../../docs/images/showcase/installer-wallpapers.webp';
 
-const wide = { widths: [640, 960, 1440, 2280], sizes: '(max-width: 1220px) 100vw, 1140px' };
-const half = { widths: [480, 720, 1080, 1440], sizes: '(max-width: 860px) 100vw, 720px' };
 const formats = ['avif'];
+const wide = { widths: [640, 960, 1440, 2280], sizes: '(max-width: 1440px) 100vw, 1400px', formats, fallbackFormat: 'webp' };
+const half = { widths: [480, 720, 1080, 1440], sizes: '(max-width: 980px) 100vw, 760px', formats, fallbackFormat: 'webp' };
+const small = { widths: [360, 540, 820], sizes: '(max-width: 560px) 100vw, (max-width: 980px) 50vw, 400px', formats, fallbackFormat: 'webp' };
+// The big picture a lightbox opens: the real screenshot, re-encoded once
+const full = async (img) => (await getImage({ src: img, width: 2560, format: 'webp' })).src;
 
 const description = 'Oni Blue is a free atomic Linux desktop: Fedora Silverblue with Hyprland and Dux Modular Shell. Updates apply on restart, and the last version is always there to go back to.';
 
 const principles = [
   ['Easy to use', 'Things work out of the box, without a terminal or a wiki. Photos, videos, PDFs and documents show previews where you expect them.'],
   ['Easy coming from Windows', 'Familiar shortcuts and familiar ways of doing things.'],
-  ['Super stable', 'Updates can’t break your computer, and problems fix themselves.'],
+  ['Super stable', 'Updates can’t break the system, and problems fix themselves.'],
   ['Fast and light', 'Fast to install, boot and use. Low memory use after login, so your apps get the RAM.'],
   ['Secure', 'Signed updates, fast security patches and safe defaults.'],
   ['AI-forward', 'AI built into the desktop, working with the AI you choose, using memory only while you use it.'],
@@ -37,11 +45,80 @@ const faq = [
   ['Is this a new Linux distro?', 'Sort of. It’s Fedora Silverblue underneath. We change the desktop and defaults, and Fedora and Universal Blue do the heavy lifting.'],
   ['Can I install normal Linux apps?', 'Yes. Flatpaks through the Bazaar app store, command-line tools through Homebrew, AppImages through Gear Lever, and anything else in a Distrobox container.'],
   ['What if an update breaks something?', 'Restart, hold Shift to see the boot menu, and pick the previous version. If a new version can’t start properly, your PC goes back by itself. Your files are never touched.'],
+  ['What if my desktop settings break something?', 'Rolling back covers the system, not your own settings. Pick “Oni Blue (safe mode)” at the login screen for a clean desktop with your settings untouched, then run ujust reset-desktop to start your settings over. It keeps a backup.'],
   ['How is this different from other Hyprland setups?', 'Most are install scripts on a traditional distro that updates package by package. Oni Blue is a whole Hyprland desktop on an image-based system that’s much harder to break.'],
   ['Does it run on ARM?', 'The system is built every night for x86_64 and ARM. The installer image is x86_64 for now; on ARM, switch from another bootc system. Support for ARM laptops still depends on the model.'],
   ['What does it share about me?', 'Nothing that shares data starts on. The installer lists every privacy choice, and the command “ujust privacy” shows them again later.'],
   ['Is it ready for everyday use?', 'Not yet. Oni Blue is very experimental: it changes every day, and things will break, sometimes badly. Nightly builds boot in a test machine before they reach you, but that catches only some problems. Try it on a spare PC or in a virtual machine, at your own risk, and keep a backup of anything you care about.'],
 ];
+
+// "What does this do?": spots on the real desktop screenshot (x, y in percent)
+const spots = [
+  ['desktops', 'Desktops', 4.2, 2.3, 'Up to ten. <kbd>Super+1</kbd> to <kbd>Super+0</kbd> jump between them, and three fingers sideways on a touchpad switch, like on a Mac.'],
+  ['bar', 'The bar', 50, 2.3, 'Dux Modular Shell draws it: clock, CPU, memory and weather. Its colors come from your wallpaper, in light and dark.'],
+  ['privacy', 'Microphone and camera lights', 88.5, 2.3, 'They change color while an app uses them. Click one to mute every microphone or turn the camera off. A stray click never cuts a call.'],
+  ['tiling', 'Windows arrange themselves', 26, 42, 'Open a second window and the screen splits in two. Nothing piles up. <kbd>Super+Shift+F</kbd> floats one when you want it.'],
+  ['glass', 'Frosted glass', 50.4, 52, 'Windows start see-through, with the wallpaper frosted behind them. One button in the bar makes them solid.'],
+  ['bars', 'Title bars only where needed', 96.4, 5.8, 'Apps that draw their own buttons get no second bar. The rest get a slim one. <kbd>Super+Shift+T</kbd> changes it per app.'],
+  ['terminal', 'A terminal that matches', 74, 66, 'Ghostty with fish, colored by your wallpaper too. <kbd>Super+T</kbd> opens it.'],
+  ['dock', 'The dock', 45, 95.5, 'Click the Oni Blue logo for every app, or press <kbd>Super+Space</kbd> and type. <kbd>=</kbd> does sums.'],
+];
+
+const versions = [
+  ['Next', 'Built every night, booted in a test machine, signed, then downloaded while you work.'],
+  ['Now', 'The version you’re running. It never changes under your feet.'],
+  ['Before', 'The one you came from, waiting in the boot menu. If a new one can’t start, your PC goes back by itself.'],
+];
+
+// "Make it yours": Oni Blue's own wallpapers, each in a dark and a light version
+// (branding/wallpapers), and where each part of the look is changed (docs/FEATURES.md).
+const wallFiles = import.meta.glob('../../../branding/wallpapers/oni-blue-*-*.svg', { query: '?url', import: 'default', eager: true });
+const walls = {};
+for (const [path, url] of Object.entries(wallFiles)) {
+  const [, name, mode] = path.match(/oni-blue-(.+)-(dark|light)\.svg$/);
+  (walls[name] ??= {})[mode] = url;
+}
+// Four of Oni Blue's own, then four of the colorful extras the installer offers (they
+// suit both modes), taken from the welcome guide in the OS
+const extraFiles = import.meta.glob('../../../system_files/usr/share/oni-blue/guide/walls/*.webp', { query: '?url', import: 'default', eager: true });
+const extras = ['anime-crimson-peaks', 'pixel-vivid-sakura-teaboat', 'painterly-minimal-aurora-peaks', 'pixel-vivid-bioluminescent-grotto'];
+for (const extra of extras) {
+  const url = Object.entries(extraFiles).find(([path]) => path.endsWith(`/${extra}.webp`))?.[1];
+  if (url) walls[extra] = { dark: url, light: url };
+}
+const wallOrder = ['procession', 'city', 'forest', 'moonrise', ...extras.filter((n) => walls[n])];
+if (wallOrder.some((n) => !walls[n]?.dark || !walls[n]?.light)) throw new Error('branding/wallpapers: every wallpaper needs a dark and a light file');
+const wallName = (n) => n.replace(/^(anime|pixel-vivid|painterly-minimal)-/, '').replace(/-/g, ' ');
+const knobs = [
+  ['Wallpaper and colors', 'Pick a wallpaper and the bar, menus, buttons and many apps take their colors from it.', 'Super+W, or the Wallpapers app'],
+  ['Light or dark', 'One click. Each mode has its own wallpapers, and they change every 15 minutes.', 'Quick settings → sun and moon'],
+  ['See-through windows', 'Windows start at 87%, with the wallpaper frosted behind them. One button makes them solid.', 'DMS Settings → Hyprland → Window opacity'],
+  ['How much frost', 'The blur behind the bar, panels and see-through windows.', 'DMS Settings → Theme → Surfaces'],
+  ['The bar', 'Add, remove and reorder what sits in it.', 'DMS Settings → Bar → Widgets'],
+  ['The dock', 'Its border, magnification, and the logo button’s color.', 'DMS Settings → Dock'],
+  ['Every shortcut', 'Change any key or add your own. Keys you set yourself are never overwritten.', 'DMS Settings → Keybinds'],
+  ['Your old habits', 'Keys, gestures and scrolling like Windows, a Mac or GNOME, in one pick.', 'Your Style, in the launcher'],
+  ['Touchpad gestures', 'What each swipe and pinch does, four-finger swipes, three-finger drag.', 'DMS Settings → Plugins → Gestures'],
+  ['Fonts', 'Text, code and the big clock each have their own.', 'DMS Settings: Font, Monospace, Display'],
+  ['Title bars', 'Auto, always or never, for each app.', 'Super+Shift+T'],
+  ['Plugins', 'Shortcut feedback, a color picker, emoji, web apps. Each one switches on or off.', 'DMS Settings → Plugins'],
+];
+
+const windows = pairs('Coming from Windows');
+const mac = pairs('Coming from a Mac');
+const linux = section('Coming from another Linux');
+
+const gallery = [
+  [launcher, 'big', 'One search for everything', 'Press Super+Space for apps, web apps, files, settings and sums. Chips sort your apps; the gear sets which ones show.', 'The Oni Blue launcher in light mode, listing apps over a pixel art wallpaper'],
+  [quick, '', 'Quick settings', 'Wi-Fi, Bluetooth, sound and brightness, one click from the bar.', 'Quick settings open from the bar'],
+  [security, '', 'Security in one place', 'Password, PIN, fingerprints, accounts and the firewall.', 'The Security app with password, PIN, fingerprint, account and firewall settings'],
+  [dash, '', 'The dash', 'Calendar, media, weather and a system monitor, from the clock.', 'The DMS dash with calendar, media and weather'],
+  [lock, '', 'A lock screen worth seeing', 'Your wallpaper, the time, and a PIN or fingerprint to get back in.', 'The Oni Blue lock screen'],
+  [settings, '', 'Settings that explain themselves', 'DMS Settings: themes, bar, dock, plugins and every shortcut.', 'DMS Settings open on the theme page'],
+  [wallpapers, 'half', 'Wallpapers that follow the day', 'Sort your pictures into Dark, Light or Both, and the desktop takes turns through them.', 'The Wallpapers app showing wallpapers sorted for light and dark mode'],
+  [installerWalls, 'half', 'Pick them while you install', 'The installer offers extra wallpaper sets before you ever see the desktop.', 'The installer’s wallpaper page'],
+];
+const galleryFull = await Promise.all(gallery.map(([img]) => full(img)));
 
 const schema = [
   {
@@ -64,158 +141,319 @@ const schema = [
     mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
 ];
+const ic = {
+  download: 'M224 144v64a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-64a8 8 0 0 1 16 0v56h160v-56a8 8 0 0 1 16 0Zm-101.7 5.7a8 8 0 0 0 11.4 0l40-40a8 8 0 0 0-11.4-11.4L136 124.7V32a8 8 0 0 0-16 0v92.7L93.7 98.3a8 8 0 0 0-11.4 11.4Z',
+  play: 'M232.4 114.5 88.3 26.4a16 16 0 0 0-24.3 13.6v176a16 16 0 0 0 24.3 13.6l144.1-88.1a15.9 15.9 0 0 0 0-27Z',
+  search: 'M229.7 218.3 179.6 168.2a88.1 88.1 0 1 0-11.3 11.3l50 50.1a8 8 0 0 0 11.4-11.3ZM40 112a72 72 0 1 1 72 72 72.1 72.1 0 0 1-72-72Z',
+};
 ---
 
 <Base title="Oni Blue: a calm, beautiful atomic Linux desktop with Hyprland" description={description} schema={schema}>
-  <div class="wrap hero">
-    <div>
-      <h1>A calm, beautiful Linux that just works.</h1>
-      <p class="lead">
-        Oni Blue is an atomic desktop: Fedora Silverblue underneath, Hyprland and Dux Modular
-        Shell on top. Updates arrive in the background, apply when you restart, and can
-        always be undone.
-      </p>
-      <p class="actions">
-        <a class="button" href="/download/">Download Oni Blue DX</a>
-        <a href="/guide/">Read the welcome guide</a>
-      </p>
-      <p class="quiet">Free. Built in the open. Very experimental for now.</p>
-    </div>
-    <Mark />
-  </div>
-
-  <figure class="frame wrap">
-    <Picture src={desktop} {...wide} formats={formats} fallbackFormat="webp" loading="eager" fetchpriority="high"
-      alt="The Oni Blue desktop: Files and a terminal tiled side by side, with the bar on top and the dock below" />
-  </figure>
-
-  <section class="band" aria-labelledby="versions">
-    <div class="wrap">
-      <h2 id="versions">Three versions, so an update can’t strand you.</h2>
-      <p class="lead">
-        Most systems change files while you use them. Oni Blue swaps in a complete, tested
-        copy of the system when you restart. The three comets in our mark are those versions.
-      </p>
-    </div>
-    <figure class="sky">
-      <img src={procession} alt="Three blue comets crossing a night sky above a forest" width="3840" height="2160" loading="lazy" decoding="async" />
-    </figure>
-    <ul class="versions wrap">
-      <li>
-        <h3>Next</h3>
-        <p>Every night a fresh copy of the whole system is built. It reaches you only after it boots in a test machine and passes its checks. Your PC downloads it while you work, and accepts only updates we signed.</p>
-      </li>
-      <li>
-        <h3>Now</h3>
-        <p>The version you’re running never changes under your feet. Your next restart switches to the new one. Apps update on their own, without restarting the computer.</p>
-      </li>
-      <li>
-        <h3>Before</h3>
-        <p>The version you came from stays in the boot menu. If a new one can’t start properly, your PC goes back by itself. Your files are never touched.</p>
-      </li>
-    </ul>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <Mark class="boot" style="--i: 0" />
+    <h1 id="hero-title" style="--i: 1">A calm, beautiful Linux that <em>just works.</em></h1>
+    <p class="lead" style="--i: 2">
+      A whole desktop, finished: Hyprland and Dux Modular Shell on Fedora Silverblue.
+      Updates arrive whole, apply when you restart, and can always be undone.
+    </p>
+    <p class="actions center" style="--i: 3">
+      <a class="button" href="/download/"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d={ic.download} /></svg>Download Oni Blue DX</a>
+      <a class="ghost" href="/guide/"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d={ic.play} /></svg>Take the tour</a>
+    </p>
+    <p class="quiet" style="--i: 4">Free and open source. Very experimental for now: try it in a VM or on a spare PC.</p>
   </section>
 
-  <section class="band panel" aria-labelledby="switching">
+  <section class="stage" id="desktop" data-spots aria-label="The Oni Blue desktop. Press a numbered spot to see what each part does.">
+    <div class="screen">
+      <Picture src={desktop} {...wide} loading="eager" fetchpriority="high"
+        alt="The Oni Blue desktop: Files and a terminal tiled side by side, the bar on top and the dock below" />
+      {spots.map(([id, title, x, y], i) => (
+        <button class="hot" type="button" data-spot={id} aria-expanded="false" style={`--x: ${x}%; --y: ${y}%`} aria-label={`What does this do: ${title}`}>{i + 1}</button>
+      ))}
+      <div class="spot-card" role="status" aria-live="polite"></div>
+    </div>
+    {spots.map(([id, title, , , text]) => (
+      <template data-spot={id}><h3>{title}</h3><p set:html={text} /></template>
+    ))}
+  </section>
+  <p class="hint wrap">What does this do? Press a number, or pick a part:</p>
+  <ul class="chips wrap" data-for-stage="desktop">
+    {spots.map(([id, title]) => <li><button type="button" data-spot={id} aria-pressed="false">{title}</button></li>)}
+  </ul>
+
+  <section class="band tint" aria-labelledby="yours-title">
     <div class="wrap">
-      <h2 id="switching">Coming from Windows or a Mac?</h2>
-      <p class="lead">
-        <strong>Your Style</strong> makes keys, gestures and scrolling work like Windows, a Mac or
-        GNOME. Shortcuts are optional: everything also works with a mouse, a touchpad or a touch screen.
-      </p>
-      <p class="actions">
-        <a href="/switch/windows/">Where everything is, coming from Windows</a>
-        <a href="/switch/mac/">From a Mac</a>
-        <a href="/switch/linux/">From another Linux</a>
-      </p>
-      <figure class="frame">
-        <Picture src={yourStyle} {...wide} formats={formats} fallbackFormat="webp" alt="The Your Style app: pick shortcuts, gestures and scrolling like Windows, a Mac or GNOME" />
-      </figure>
+      <div class="intro">
+        <h2 id="yours-title" class="reveal">Make it <em>yours,</em> without a config file.</h2>
+        <p class="lead reveal" style="--i: 1">
+          Colors, glass, the bar, the dock, every shortcut and gesture: each is a switch, a slider
+          or a list in DMS Settings (<kbd>Super+I</kbd>). Try the three that change it most:
+        </p>
+      </div>
+      <div class="play reveal lift" style="--i: 2" data-play>
+        <div class="mock" data-mode="dark" aria-hidden="true">
+          <img class="wall" src={walls.procession.dark} alt="" />
+          <div class="m-bar"><span class="m-ws"><i class="on"></i><i></i><i></i><i></i></span><span class="m-clock">Fri 4 · 10:24</span><span class="m-dots"><i></i><i></i><i></i></span></div>
+          <div class="m-win m-files">
+            <div class="m-side"><span class="on">Home</span><span>Documents</span><span>Downloads</span><span>Pictures</span><span>Music</span></div>
+            <div class="m-grid">{['Desktop', 'Documents', 'Downloads', 'Music', 'Pictures', 'Projects', 'Videos', 'Wallpapers'].map((f) => <span>{f}</span>)}</div>
+          </div>
+          <div class="m-win m-term"><b>~</b> <span>❯</span> ujust update<br /><i>Already on the newest version.</i><br /><b>~</b> <span>❯</span> <u></u></div>
+          <div class="m-dock"><i class="m-logo"></i><i class="m-files-i"></i><i class="m-web"></i><i class="m-term-i"></i><i class="m-pics"></i></div>
+        </div>
+        <div class="controls">
+          <div>
+            <p class="label" id="wall-label">Wallpaper</p>
+            <div class="walls" role="group" aria-labelledby="wall-label">
+              {wallOrder.map((name, i) => (
+                <button type="button" data-wall={name} data-dark={walls[name].dark} data-light={walls[name].light} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={wallName(name)}>
+                  <img src={walls[name].dark} alt="" loading="lazy" width="96" height="54" />
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p class="label" id="mode-label">Mode</p>
+            <div class="seg" role="group" aria-labelledby="mode-label">
+              <button type="button" data-mode="light" aria-pressed="false">Light</button>
+              <button type="button" data-mode="dark" aria-pressed="true">Dark</button>
+            </div>
+          </div>
+          <label class="slider">
+            <span class="label">Window opacity <output data-opacity-out>87%</output></span>
+            <input type="range" min="50" max="100" value="87" data-opacity />
+          </label>
+          <p class="quiet picked" data-play-status aria-live="polite">Colors from the wallpaper: <span class="swatch"></span><span data-hex></span></p>
+        </div>
+      </div>
+      <ul class="knobs reveal cascade">
+        {knobs.map(([name, text, where]) => <li><h3>{name}</h3><p>{text}</p><span class="where">{where}</span></li>)}
+      </ul>
+      <button class="ghost knobs-more" type="button" data-knobs-more>Show all {knobs.length}</button>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="tour">
+  <section class="band" aria-labelledby="versions-title">
+    <div class="wrap versions">
+      <div class="dial" data-dial>
+        <Mark label="Oni Blue logo: the three comets are the three versions" />
+      </div>
+      <div>
+        <h2 id="versions-title" class="reveal">Three versions, so an update <em>can’t strand you.</em></h2>
+        <p class="lead reveal" style="--i: 1">
+          Most systems change files while you use them. Oni Blue swaps in a complete, tested copy
+          when you restart. The three comets in the logo are those versions. Try it:
+        </p>
+        <p class="actions">
+          <button class="button" type="button" data-update>Install an update</button>
+          <button class="ghost" type="button" data-rollback>Roll back</button>
+        </p>
+        <p class="quiet" data-dial-status aria-live="polite">Your files sit in the open center. Updates move around them and never touch them.</p>
+        <ul class="dial-labels">
+          {versions.map(([name, text]) => <li class={name === 'Now' ? 'now' : undefined}><b>{name}</b><span>{text}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" aria-labelledby="finder-title">
     <div class="wrap">
-      <h2 id="tour">A desktop with the details done.</h2>
-      <p class="lead">Colors follow your wallpaper, in light and dark. Every picture here is the real system.</p>
+      <div class="intro">
+        <h2 id="finder-title" class="reveal">Where did everything go?</h2>
+        <p class="lead reveal" style="--i: 1">Pick where you’re coming from, then search for what you used there. Straight from the welcome guide.</p>
+      </div>
+      <div class="finder reveal cascade" style="--i: 2" data-finder>
+        <div class="finder-head">
+          <div class="seg" role="group" aria-label="Coming from">
+            <button type="button" data-pane="windows" aria-pressed="true">Windows</button>
+            <button type="button" data-pane="mac" aria-pressed="false">Mac</button>
+            <button type="button" data-pane="linux" aria-pressed="false">Another Linux</button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d={ic.search} /></svg>
+            <input type="search" placeholder="Try “task manager” or “screenshot”" aria-label="Search what you used before" />
+          </label>
+        </div>
+        <ul class="map" data-pane="windows">
+          {windows.map(([from, to]) => <li><span class="from" set:html={from} /><span class="to" set:html={to} /></li>)}
+        </ul>
+        <ul class="map" data-pane="mac" hidden>
+          {mac.map(([from, to]) => <li><span class="from" set:html={from} /><span class="to" set:html={to} /></li>)}
+        </ul>
+        <div class="linux" data-pane="linux" hidden set:html={linux} />
+        <button class="ghost more" type="button" data-more hidden>Show all</button>
+        <p class="map-empty" hidden>Nothing by that name. Press <kbd>Super+/</kbd> on Oni Blue for every shortcut, or read the <a href="/guide/">welcome guide</a>.</p>
+      </div>
+    </div>
+  </section>
 
-      <div class="row">
-        <figure class="frame"><Picture src={launcher} {...half} formats={formats} fallbackFormat="webp" alt="The Oni Blue launcher in light mode, listing apps over a pixel art wallpaper" /></figure>
-        <div>
-          <h3>One search for everything</h3>
-          <p>Press <code>Super+Space</code> for apps, files, settings and a calculator. <code>Super</code> is the Windows key, or <code>⌘</code> on a Mac keyboard.</p>
+  <section class="band" aria-labelledby="habits-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="habits-title" class="reveal">Your old habits, one click away.</h2>
+        <p class="lead reveal" style="--i: 1">Shortcuts are optional. Everything also works with a mouse, a touchpad or a touch screen.</p>
+      </div>
+      <div class="feature">
+        <a class="zoom reveal" href={await full(yourStyle)} data-group="habits" data-caption="<b>Your Style.</b> Windows, Mac or GNOME habits for keys, gestures and scrolling.">
+          <Picture src={yourStyle} {...half} alt="The Your Style app: pick shortcuts, gestures and scrolling like Windows, a Mac or GNOME" />
+        </a>
+        <div class="reveal" style="--i: 1">
+          <h3>Your Style</h3>
+          <p>Pick Windows, Mac or GNOME for keyboard shortcuts, touchpad gestures and scroll direction. Nothing changes until you press Save, and shortcuts you set yourself are kept.</p>
+          <ul class="facts">
+            <li><kbd>Alt+Tab</kbd>, <kbd>Alt+F4</kbd> and <kbd>Ctrl+Alt+Del</kbd> work as you expect</li>
+            <li>Task manager on <kbd>Ctrl+Shift+Esc</kbd>, emoji on <kbd>Super+.</kbd></li>
+          </ul>
         </div>
       </div>
-
-      <div class="row flip">
-        <figure class="frame"><Picture src={picker} {...half} formats={formats} fallbackFormat="webp" alt="The browser picker asking which browser and profile should open a link" /></figure>
-        <div>
-          <h3>Links open where they belong</h3>
-          <p>Work, personal, a side project: click a link anywhere and pick the browser and profile. It remembers a site when you want it to.</p>
+      <div class="feature flip">
+        <a class="zoom reveal" href={await full(picker)} data-group="habits" data-caption="<b>The browser picker.</b> Every link asks which browser and profile it belongs in.">
+          <Picture src={picker} {...half} alt="The browser picker asking which browser and profile should open a link" />
+        </a>
+        <div class="reveal" style="--i: 1">
+          <h3>Every link asks where it belongs</h3>
+          <p>Work, personal, school: click a link anywhere and pick the browser and profile. Press <kbd>R</kbd> and that site always opens there. Want no question at all? Choose Never ask.</p>
         </div>
       </div>
-
-      <div class="row">
-        <figure class="frame"><Picture src={security} {...half} formats={formats} fallbackFormat="webp" alt="The Security app with password, PIN, fingerprint, account and firewall settings" /></figure>
-        <div>
-          <h3>Security in one place</h3>
-          <p>Password, PIN, fingerprints and security keys, the accounts on this computer and the firewall. The disk is encrypted by default.</p>
-        </div>
-      </div>
-
-      <div class="pair">
-        <div>
-          <figure class="frame"><Picture src={privacy} {...half} formats={formats} fallbackFormat="webp" alt="The installer’s privacy page with every sharing switch off" /></figure>
+      <div class="feature">
+        <a class="zoom reveal" href={await full(privacy)} data-group="habits" data-caption="<b>The installer’s privacy page.</b> Every switch that shares data starts off.">
+          <Picture src={privacy} {...half} alt="The installer’s privacy page with every sharing switch off" />
+        </a>
+        <div class="reveal" style="--i: 1">
           <h3>A short installer, with sharing off</h3>
-          <p>A few short pages in your language. The copy starts as soon as you pick the disk. Nothing that shares data starts on.</p>
-        </div>
-        <div>
-          <figure class="frame"><Picture src={welcome} {...half} formats={formats} fallbackFormat="webp" alt="The interactive welcome guide open on the desktop" /></figure>
-          <h3>A welcome that teaches</h3>
-          <p>A hands-on guide for people new to Linux: try tiling, the keyboard and the launcher right there, before you need them.</p>
-        </div>
-        <div>
-          <figure class="frame"><Picture src={wallpapers} {...half} formats={formats} fallbackFormat="webp" alt="The Wallpapers app showing wallpapers sorted for light and dark mode" /></figure>
-          <h3>Wallpapers that follow the day</h3>
-          <p>Our own set in light and dark, extras to pick in the installer, and an app that sorts your pictures into both.</p>
-        </div>
-        <div>
-          <h3>Ready for developers</h3>
-          <p>The DX edition adds Podman and toolbox containers, virtual machines with virt-manager, and Homebrew for command-line tools, with Ghostty and fish set up properly.</p>
-          <p>Claude Code, Gemini CLI and other AI tools install with Homebrew and run on your system.</p>
-          <p><a href="/features/">See every feature</a></p>
+          <p>A few pages in your language: keyboard, disk (encrypted by default), account, wallpapers, Wi-Fi and privacy. The copy starts as soon as you pick the disk, and nothing that shares data starts on.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band panel" aria-labelledby="principles">
+  <section class="band tint" aria-labelledby="gallery-title">
     <div class="wrap">
-      <h2 id="principles">What every decision is checked against.</h2>
-      <dl class="principles">
+      <div class="intro">
+        <h2 id="gallery-title" class="reveal">A desktop with the details done.</h2>
+        <p class="lead reveal" style="--i: 1">Every picture here is the real system. Open any of them.</p>
+      </div>
+      <div class="bento">
+        {gallery.map(([img, size, title, text, alt], i) => (
+          <figure class={`tile reveal lift ${size}`} style={`--i: ${i % 3}`}>
+            <a class="zoom" href={galleryFull[i]} data-group="gallery" data-caption={`<b>${title}.</b> ${text}`}>
+              <Picture src={img} {...(size === 'big' ? half : small)} alt={alt} />
+            </a>
+            <figcaption><b>{title}</b>{text}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="fix-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="fix-title" class="reveal">If something breaks, here’s the way back.</h2>
+        <p class="lead reveal" style="--i: 1">
+          Rolling back covers the system, not your own settings. Hyprland and DMS settings live in
+          your home folder, and a bad one can upset the desktop. Each has its own way back.
+        </p>
+      </div>
+      <ol class="steps reveal draw">
+        <li>
+          <h3>An update went wrong</h3>
+          <p>Restart and hold Shift to see the boot menu, then pick the previous version. If a new version can’t start, your PC goes back by itself.</p>
+        </li>
+        <li>
+          <h3>Your desktop settings broke something</h3>
+          <p>At the login screen, pick <strong>Oni Blue (safe mode)</strong>: a clean desktop with Oni Blue’s settings. Yours stay untouched.</p>
+        </li>
+        <li>
+          <h3>Start your settings over</h3>
+          <p>Moves your Hyprland and DMS settings to a dated backup and puts a new account’s in their place. Files, apps and passwords stay.</p>
+          <Command code="ujust reset-desktop" />
+        </li>
+      </ol>
+      <div class="health reveal" data-health>
+        <Mark class="repair" label="Oni Blue logo, checking itself: each dot lights as a check passes" />
+        <div>
+          <h3>Not sure what’s wrong?</h3>
+          <p>One command looks at the four usual causes. Each dot in the logo stands for one of them.</p>
+          <Command code="ujust check-health" />
+          <ol class="checks">
+            {['Updates', 'Disks', 'Free space', 'Services'].map((c) => <li>{c}</li>)}
+          </ol>
+          <p class="actions"><button class="ghost" type="button" data-health-play>Watch it check</button></p>
+          <p class="quiet" data-health-status aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" aria-labelledby="tour-title">
+    <div class="wrap tour">
+      <div>
+        <h2 id="tour-title" class="reveal">A welcome that teaches.</h2>
+        <p class="lead reveal" style="--i: 1">
+          The guide opens by itself at your first login. It asks where you’re coming from, lets
+          you try tiling, the keyboard and the launcher right there, and skips what you already know.
+        </p>
+        <p class="actions reveal" style="--i: 2"><a class="button" href="/guide/">Try it in your browser</a></p>
+      </div>
+      <a class="zoom reveal" style="--i: 1" href={await full(welcome)} data-caption="<b>Welcome to Oni Blue.</b> The interactive guide, open on the desktop.">
+        <Picture src={welcome} {...half} alt="The interactive welcome guide open on the desktop" />
+      </a>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="principles-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="principles-title" class="reveal">What every decision is checked against.</h2>
+      </div>
+      <dl class="principles reveal cascade">
         {principles.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
       </dl>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="try">
-    <div class="wrap prose">
-      <h2 id="try">Try it.</h2>
-      <p>Write the installer to a USB stick and boot it. The whole system is inside, so installing is mostly copying to disk.</p>
-      <p class="actions"><a class="button" href="/download/">Go to downloads</a></p>
-      <h3>Already on Bluefin, Aurora, Bazzite or another bootc system?</h3>
-      <p>Switch with one command, then restart. Switching back works the same way.</p>
-      <Command code={REBASE} />
+  <section class="band tint" aria-labelledby="nerds-title">
+    <div class="wrap feature">
+      <div class="reveal">
+        <h2 id="nerds-title">Already on a bootc system?</h2>
+        <p class="lead">On Bluefin, Aurora, Bazzite or another bootc system, switch with one command, then restart. Switching back works the same way.</p>
+        <Command code={REBASE} />
+        <p class="quiet"><a href={GITHUB}>Read the source on GitHub</a> or follow the work on the <a href="/board/">public board</a>.</p>
+      </div>
+      <div class="reveal" style="--i: 1">
+        <h3>Under the hood</h3>
+        <ul class="facts">
+          <li>Fedora Silverblue 45 with Universal Blue’s Homebrew, built as a bootc image every night for x86_64 and arm64</li>
+          <li>Every image is signed; PCs refuse an update we didn’t sign</li>
+          <li>A build reaches <code>:stable</code> only after it boots in a test VM</li>
+          <li>Apps live outside the image (Flatpak, Homebrew), so they update without a restart</li>
+          <li>The DX edition adds Podman, toolbox, virt-manager, Ghostty and fish, set up properly</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="band panel" aria-labelledby="faq">
+  <section class="band" aria-labelledby="faq-title">
     <div class="wrap">
-      <h2 id="faq">Questions people ask.</h2>
+      <div class="intro center">
+        <h2 id="faq-title" class="reveal center">Questions people ask.</h2>
+      </div>
       <div class="faq">
         {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
-      <p class="quiet">Follow the work as it happens on the <a href="/board/">public board</a>.</p>
+    </div>
+  </section>
+
+  <section class="band tint close-cta" aria-labelledby="try-title">
+    <div class="wrap">
+      <Mark class="spinup" />
+      <h2 id="try-title" class="reveal">Try it. <em>Carefully.</em></h2>
+      <p class="lead center reveal" style="--i: 1">Write the installer to a USB stick and boot a spare PC, or run it in a virtual machine. The whole system is inside, so installing is mostly copying.</p>
+      <p class="actions center reveal" style="--i: 2">
+        <a class="button" href="/download/">Go to downloads</a>
+        <a class="ghost" href="/download/#experimental">What “very experimental” means</a>
+      </p>
     </div>
   </section>
 </Base>

@@ -45,3 +45,22 @@ export function section(title) {
   const end = rest.search(/^## /m);
   return render(end < 0 ? rest : rest.slice(0, end));
 }
+
+/** The first table of a "## heading" section as [left, right] HTML pairs, for the
+ *  "where did everything go" tool on the home page. Fails the build if it moved. */
+export function pairs(title) {
+  const start = guide.indexOf(`\n## ${title}\n`);
+  if (start < 0) throw new Error(`docs/GUIDE.md has no "## ${title}" section any more`);
+  const table = marked.lexer(guide.slice(start)).find((t) => t.type === 'table');
+  if (!table) throw new Error(`docs/GUIDE.md "## ${title}" has no table any more`);
+  const cell = (c) => marked.parseInline(c.text);
+  return table.rows.map((r) => [cell(r[0]), cell(r[1])]);
+}
+
+/** One paragraph's worth of a "### heading" subsection, as plain inline HTML. */
+export function lead(title) {
+  const start = guide.indexOf(`\n### ${title}\n`);
+  if (start < 0) throw new Error(`docs/GUIDE.md has no "### ${title}" section any more`);
+  const para = marked.lexer(guide.slice(start + title.length + 6)).find((t) => t.type === 'paragraph');
+  return marked.parseInline(para.text.replace(/\n/g, ' '));
+}
