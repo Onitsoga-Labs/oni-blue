@@ -26,7 +26,7 @@ load() {
     batch yours | nft -f - && return 0
     # One of your files has an error: ours alone, so the firewall is never down
     batch | nft -f -
-    echo "oni-firewall: a file in $DIR has an error (above). Oni Blue's rules are on, yours are not." >&2
+    echo "oni-firewall: a file in $DIR has an error (above). ONI BLUE's rules are on, yours are not." >&2
     return 1
 }
 
@@ -43,7 +43,7 @@ spec() {
 
 ours_active() {
     systemctl -q is-active oni-firewall.service && return 0
-    echo "Oni Blue's firewall is off, firewalld is in charge. Use firewall-cmd, or go back: ujust firewall use-oni" >&2
+    echo "ONI BLUE's firewall is off, firewalld is in charge. Use firewall-cmd, or go back: ujust firewall use-oni" >&2
     exit 1
 }
 
@@ -96,7 +96,7 @@ case "${1:-}" in
   open)
     spec "${2:-}"; ours_active; forget
     if nft get element inet oni_blue "$set" "{ $port }" >/dev/null 2>&1; then
-        echo "$2 is open (Oni Blue's default)."
+        echo "$2 is open (ONI BLUE's default)."
     else
         echo "add element inet oni_blue $set { $port }" >> "$LOCAL"; load
         echo "$2 is open to your network. It stays open after updates."
@@ -110,17 +110,17 @@ case "${1:-}" in
         echo "delete element inet oni_blue $set { $port }" >> "$LOCAL"; load
         echo "$2 is closed. It stays closed after updates."
     else
-        echo "$2 is closed (Oni Blue's default)."
+        echo "$2 is closed (ONI BLUE's default)."
     fi ;;
   status)
     if systemctl -q is-active oni-firewall.service && nft list table inet oni_blue >/dev/null 2>&1; then
-        echo "Firewall: on, Oni Blue's rules (oni-firewall.service)"
+        echo "Firewall: on, ONI BLUE's rules (oni-firewall.service)"
         echo "  Open to your network, TCP: $(ports open_tcp)"
         echo "  Open to your network, UDP: $(ports open_udp)"
         echo "  Always allowed: replies to your own connections, ping, network discovery (mDNS),"
         echo "  and DHCP and DNS for your VMs, containers and Wi-Fi hotspot."
     elif systemctl -q is-active firewalld.service; then
-        echo "Firewall: on, firewalld (zone $(firewall-cmd --get-default-zone 2>/dev/null)). Back to Oni Blue's: ujust firewall use-oni"
+        echo "Firewall: on, firewalld (zone $(firewall-cmd --get-default-zone 2>/dev/null)). Back to ONI BLUE's: ujust firewall use-oni"
     else
         echo "Firewall: OFF. Turn it on: ujust firewall use-oni"
     fi
@@ -129,15 +129,15 @@ case "${1:-}" in
     echo "Your rules ($DIR):"
     grep -hv '^\s*\(#\|$\)' "$DIR"/*.nft | sed 's/^/  /' || echo "  none"
     if batch yours | nft -c -f - >/dev/null; then echo "  They load fine."
-    else echo "  They have an error (above): Oni Blue's rules are on, yours are not."; fi ;;
+    else echo "  They have an error (above): ONI BLUE's rules are on, yours are not."; fi ;;
   use-firewalld)
     systemctl disable --now oni-firewall.service
     systemctl enable --now firewalld.service
     echo "firewalld is in charge now (zone $(firewall-cmd --get-default-zone)). It stays after updates."
-    echo "Back to Oni Blue's firewall: ujust firewall use-oni" ;;
+    echo "Back to ONI BLUE's firewall: ujust firewall use-oni" ;;
   use-oni)
     systemctl disable --now firewalld.service
     systemctl enable --now oni-firewall.service
-    echo "Oni Blue's firewall is in charge now. It stays after updates." ;;
+    echo "ONI BLUE's firewall is in charge now. It stays after updates." ;;
   *) echo "Use: $0 load|unload|status|list|open PORT/PROTO...|close PORT/PROTO...|off|use-firewalld|use-oni" >&2; exit 2 ;;
 esac

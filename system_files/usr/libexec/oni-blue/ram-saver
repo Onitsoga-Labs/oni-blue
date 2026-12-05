@@ -83,7 +83,7 @@ def cmd_on():
         print("RAM saver is already on.")
         return 0
     if not dms_running():
-        print("DMS isn't running, so nothing was changed. Run this in your Oni Blue desktop.")
+        print("DMS isn't running, so nothing was changed. Run this in your ONI BLUE desktop.")
         return 1
     saved, done = {}, []
     try:
@@ -115,7 +115,7 @@ def cmd_off():
         print("RAM saver is already off.")
         return 0
     if not dms_running():
-        print("DMS isn't running, so nothing was changed. Run this in your Oni Blue desktop.")
+        print("DMS isn't running, so nothing was changed. Run this in your ONI BLUE desktop.")
         return 1
     saved = state.get("saved")
     if saved is None:
@@ -125,7 +125,7 @@ def cmd_off():
         except (OSError, ValueError):
             skel = {}
         saved = {k: skel[k] for k in KEYS if k in skel}
-        print("No record of what RAM saver changed: using Oni Blue's starting look.")
+        print("No record of what RAM saver changed: using ONI BLUE's starting look.")
     kept = []
     try:
         for k, v in KEYS.items():

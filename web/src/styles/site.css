@@ -14,7 +14,7 @@
   --frost: 24px;
   --frost-light: 12px;
   /* The name Oni Blue, set as the installer sets it */
-  --name: 'Inter', var(--font);
+  --name: 'Outfit Name', var(--font);
   --glass: blur(var(--frost)) saturate(1.5);
   /* Windows: the panel at the OS's window opacity, with Hyprland's 1 px border */
   --win: color-mix(in srgb, var(--panel) var(--win-alpha, 87%), transparent);
@@ -120,10 +120,10 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--shell); box-shadow: var(--e2), inset 0 0 0 1px var(--edge);
 }
 /* The name as the installer sets it: Inter, semibold */
-.brand { display: flex; align-items: center; gap: 0.55rem; color: var(--text); text-decoration: none; font: 600 1.02rem/1 var(--name); letter-spacing: 0.045em; flex: none; }
-.name { font-family: var(--name); font-weight: 600; font-style: normal; letter-spacing: -0.015em; }
+.brand { display: flex; align-items: center; gap: 0.55rem; color: var(--text); text-decoration: none; font: 800 1.08rem/1 var(--name); letter-spacing: 0.02em; flex: none; }
+.name { font-family: var(--name); font-weight: 800; font-style: normal; letter-spacing: 0.02em; }
 .brand .mark { width: 28px; height: 28px; }
-em.name { letter-spacing: 0.025em; }
+em.name { letter-spacing: 0.02em; }
 .left { justify-self: start; display: flex; align-items: center; gap: 0.5rem; min-width: 0; max-width: 100%; overflow: clip; overflow-clip-margin: 4px; }
 .spaces { display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; background: var(--tint-2); flex: none; }
 .spaces a {

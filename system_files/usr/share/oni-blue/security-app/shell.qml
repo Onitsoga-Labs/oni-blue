@@ -130,7 +130,7 @@ ShellRoot {
         "plain": t("A PIN needs an encrypted disk, and this one isn't encrypted."),
         "pin": t("The PIN must be 4 to 12 digits."),
         "hours": t("Pick how long the PIN works."),
-        "noreader": t("No fingerprint reader found. Some readers need a driver Oni Blue doesn't have yet."),
+        "noreader": t("No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet."),
         "full": t("All ten fingers are added."),
         "finger": t("The finger wasn't added. Try again, and lift and touch the reader each time it asks."),
         "nosupport": t("Security keys aren't supported on this system."),
@@ -626,7 +626,7 @@ ShellRoot {
                                 const s = root.pinSt
                                 if (s.ok === undefined) return ""
                                 if (!s.ok) return root.why.error
-                                if (!s.encrypted && !s.on) return root.t("This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when Oni Blue is installed.)")
+                                if (!s.encrypted && !s.on) return root.t("This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)")
                                 if (!s.on) return root.t("PIN: off. You log in and unlock with your password.")
                                 if (s.open) return root.t("PIN: on. It works now, until %1.").arg(new Date(s.until * 1000).toLocaleString(Qt.locale(), Locale.ShortFormat))
                                 if (s.locked) return root.t("PIN: on. Too many wrong PINs: type your password once, then the PIN works again.")
@@ -874,7 +874,7 @@ ShellRoot {
                                 Text {
                                     Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
                                     text: ({ on: root.t("Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked."),
-                                             firewalld: root.t("You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to Oni Blue's firewall."),
+                                             firewalld: root.t("You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall."),
                                              off: root.t("Every port is open to everyone on your network. It stays off until you turn it on.") })[root.st.state] || ""
                                     font.family: root.font; font.pixelSize: 14; color: hero.inkHere; opacity: 0.9
                                 }
@@ -884,7 +884,7 @@ ShellRoot {
                                 visible: ["on", "off", "firewalld"].includes(root.st.state)
                                 kind: root.isOn ? "plain" : "primary"
                                 icon: root.isOn ? "power_settings_new" : "shield"
-                                text: root.isOn ? root.t("Turn off") : root.st.state === "off" ? root.t("Turn on") : root.t("Use Oni Blue's firewall")
+                                text: root.isOn ? root.t("Turn off") : root.st.state === "off" ? root.t("Turn on") : root.t("Use ONI BLUE's firewall")
                                 enabled: !change.running
                                 onClicked: root.isOn ? root.run(["off"], root.t("The firewall is off.")) : root.run(["use-oni"], root.t("The firewall is on."))
                             }

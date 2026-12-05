@@ -110,7 +110,7 @@ The site reads the repo, so it doesn't drift. Before every build and dev run,
   since the site allows no inline scripts.
 - The guide's design tokens (DMS 2.0's colors, shapes, motion) into
   `web/src/styles/os-tokens.css`. Light mode follows the visitor's system.
-- The desktop's fonts (Atkinson Hyperlegible Next and Mono, IBM Plex Sans Light), and the installer's Inter for the name, into
+- The desktop's fonts (Atkinson Hyperlegible Next and Mono, IBM Plex Sans Light), and Outfit, the boot screen's face, for the name, into
   `web/public/os-fonts/`.
 - The wallpapers (`branding/wallpapers/`), rendered to WebP at three widths, and the
   colorful ones the site uses from the installer's set
@@ -138,8 +138,8 @@ Change the guide, its tokens, the fonts, the wallpapers or any of those files in
 never in `web/`. If something moved so a script can't find it, the build fails with a
 message saying what.
 
-After every build, `web/scripts/caps.mjs` writes the name in capitals (ONI BLUE) on the
-built pages. Then two checks run, and either one stops the deploy:
+After every build, `web/scripts/caps.mjs` writes the name in capitals (ONI BLUE), in the
+boot screen's font, on the built pages. Then two checks run, and either one stops the deploy:
 
 - `web/scripts/check-sync.mjs`: every link into the repo on GitHub points at a file that
   exists; every shortcut the site shows is bound in `binds.lua`; every `ujust` command it

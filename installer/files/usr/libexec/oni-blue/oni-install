@@ -208,7 +208,7 @@ cmd_start() {
     [ "$tpm" = 0 ] || [ "$(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null)" = 2 ] \
         || die "This computer has no TPM 2.0 chip."
     [ -b "$disk" ] || die "$disk isn't a disk."
-    [ "$(basename "$disk")" != "$(live_disk)" ] || die "That's the drive Oni Blue is running from."
+    [ "$(basename "$disk")" != "$(live_disk)" ] || die "That's the drive ONI BLUE is running from."
 
     logto
     echo running > "$RUN/state"
@@ -238,7 +238,7 @@ EOF
     local esp boot root rootdev
     esp="$(part "$disk" 1)"; boot="$(part "$disk" 2)"; root="$(part "$disk" 3)"
 
-    detail "Three parts: start-up (1 GB), boot (2 GB) and Oni Blue (the rest)"
+    detail "Three parts: start-up (1 GB), boot (2 GB) and ONI BLUE (the rest)"
     step format "Formatting"
     mkfs.fat -F 32 -n EFI-SYSTEM "$esp" >/dev/null
     mkfs.ext4 -q -F -L boot "$boot"
@@ -286,7 +286,7 @@ EOF
         || echo "selinux: couldn't label /boot/efi (SELinux off in the live system?)" >> "$LOG"
     mount "$esp" "$TARGET/boot/efi"
 
-    step copy "Copying Oni Blue to the disk"
+    step copy "Copying ONI BLUE to the disk"
     local start=$SECONDS total
     total="$(podman image inspect --format '{{.Size}}' "$IMAGE" 2>/dev/null || echo 0)"
     detail "From the installer, no internet needed"
@@ -304,14 +304,14 @@ EOF
         --root-mount-spec "UUID=$(blkid -s UUID -o value "$rootdev")" \
         --boot-mount-spec "UUID=$(blkid -s UUID -o value "$boot")" \
         "${kargs[@]}" \
-        "$TARGET" > "$RUN/bootc.log" 2>&1 || { kill "$watch" 2>/dev/null; tail -5 "$RUN/bootc.log" | sed 's/^/ERROR /'; die "Copying Oni Blue failed."; }
+        "$TARGET" > "$RUN/bootc.log" 2>&1 || { kill "$watch" 2>/dev/null; tail -5 "$RUN/bootc.log" | sed 's/^/ERROR /'; die "Copying ONI BLUE failed."; }
     kill "$watch" 2>/dev/null || true
     echo "copy: $(df -B1 --output=used "$TARGET" | tail -n 1) bytes on disk, image $total" >> "$LOG"
     echo $((SECONDS - start)) > "$RUN/copy-seconds"
     boot_setup "$disk" "$esp"
     apps_copy
     echo done > "$RUN/state"
-    step copied "Oni Blue is on the disk"
+    step copied "ONI BLUE is on the disk"
 }
 
 # The boot menu's theme and rules (/boot/grub2/oni-blue, sourced by 05_oni-blue.cfg in
@@ -340,8 +340,8 @@ boot_setup() {
               fi
           done
       done
-      efibootmgr -q --create --disk "$disk" --part 1 --loader "\\EFI\\fedora\\$shim" --label "Oni Blue" \
-          && echo "boot entry: Oni Blue -> EFI/fedora/$shim on $disk" >> "$LOG"
+      efibootmgr -q --create --disk "$disk" --part 1 --loader "\\EFI\\fedora\\$shim" --label "ONI BLUE" \
+          && echo "boot entry: ONI BLUE -> EFI/fedora/$shim on $disk" >> "$LOG"
     )
 }
 
@@ -512,7 +512,7 @@ cmd_finish() {
     # Wait for the copy (start runs in the background)
     step wait "Finishing the copy"
     while [ "$(cat "$RUN/state" 2>/dev/null)" = running ]; do sleep 1; done
-    [ "$(cat "$RUN/state" 2>/dev/null)" = done ] || die "Copying Oni Blue didn't finish."
+    [ "$(cat "$RUN/state" 2>/dev/null)" = done ] || die "Copying ONI BLUE didn't finish."
 
     local disk root
     disk="$(cat "$RUN/disk")"; root="$(part "$disk" 3)"
@@ -887,7 +887,7 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
     umount -R "$TARGET" 2>/dev/null || umount -R -l "$TARGET" || true
     if [ -s "$RUN/luks" ]; then cryptsetup close "luks-$(cat "$RUN/luks")" || true; fi
     echo finished > "$RUN/state"
-    step done "Oni Blue is installed"
+    step done "ONI BLUE is installed"
 }
 
 # Join a Wi-Fi network (the wizard's Internet screen). The password comes on stdin, in

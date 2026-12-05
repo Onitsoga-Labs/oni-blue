@@ -3,7 +3,7 @@
 # deletes that table, never the whole ruleset, so VMs and containers keep their rules.
 # Your rules: /etc/oni-blue/firewall.d/*.nft. `ujust firewall` shows and changes it.
 [Unit]
-Description=Oni Blue firewall (nftables)
+Description=ONI BLUE firewall (nftables)
 Documentation=file:/usr/share/oni-blue/firewall/oni-blue.nft
 Wants=network-pre.target
 Before=network-pre.target

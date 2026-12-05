@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds every Oni Blue logo SVG in this folder. No dependencies beyond Python 3.
+"""Builds every ONI BLUE logo SVG in this folder. No dependencies beyond Python 3.
 
     python3 branding/logo/build_logo.py            # writes into branding/logo/
     python3 branding/logo/build_logo.py OUT_DIR    # writes somewhere else
@@ -137,7 +137,7 @@ def mono(ink):
     return f'<defs>{m}</defs>' + fr + f'<rect width="400" height="400" fill="{ink}" mask="url(#fire)"/>' + ce
 
 def write(name, inner, vb="0 0 400 400"):
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="400" height="400"><title>Oni Blue</title>{inner}</svg>\n'
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="400" height="400"><title>ONI BLUE</title>{inner}</svg>\n'
     open(os.path.join(OUT, name), "w").write(svg)
 
 # marks on a transparent background, cropped to the ring (its outer edge is at 168)

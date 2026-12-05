@@ -147,7 +147,7 @@ VM=("${QEMU[@]}" -smp 6 -m 8G
 "${VM[@]}" & QPID=$!
 for _ in $(seq 100); do [[ -S "$SOCK/spice.sock" ]] && break; kill -0 "$QPID" 2>/dev/null || break; sleep 0.1; done
 [[ -S "$SOCK/spice.sock" ]] || { wait "$QPID"; exit 1; }
-remote-viewer --title "Oni Blue VM" "spice+unix://$SOCK_ABS/spice.sock" & VPID=$!
+remote-viewer --title "ONI BLUE VM" "spice+unix://$SOCK_ABS/spice.sock" & VPID=$!
 wait -n "$QPID" "$VPID" || true
 kill "$VPID" 2>/dev/null || true
 kill "$QPID" 2>/dev/null || true

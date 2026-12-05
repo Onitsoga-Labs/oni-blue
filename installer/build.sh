@@ -45,10 +45,10 @@ label: "$LABEL"
 grub2:
   timeout: 3
   entries:
-    - name: "Install Oni Blue"
+    - name: "Install ONI BLUE"
       linux: "/images/pxeboot/vmlinuz quiet rhgb splash root=live:CDLABEL=$LABEL rd.live.image enforcing=0"
       initrd: "/images/pxeboot/initrd.img"
-    - name: "Install Oni Blue (safe graphics)"
+    - name: "Install ONI BLUE (safe graphics)"
       linux: "/images/pxeboot/vmlinuz quiet rhgb splash root=live:CDLABEL=$LABEL rd.live.image enforcing=0 nomodeset"
       initrd: "/images/pxeboot/initrd.img"
 YAML
@@ -170,10 +170,10 @@ def entry(path, style, tone=None, always=False):
 out = []
 own = "/usr/share/backgrounds/oni-blue"
 for dark in sorted(glob.glob(own + "/dark/*.png")):
-    out.append(entry(dark, "Oni Blue", "dark", always=True))
+    out.append(entry(dark, "ONI BLUE", "dark", always=True))
     light = own + "/light/" + os.path.basename(dark).replace("-dark.", "-light.")
     if os.path.isfile(light):
-        out.append(entry(light, "Oni Blue", "light", always=True))
+        out.append(entry(light, "ONI BLUE", "light", always=True))
 order = list(STYLES.values())
 # groups.json: {"file.webp": {"tone": "dark" | "light" | "any", "style": "Name"}}, either key
 # optional; keys starting with "_" are notes. A name that isn't in inspired/ fails the

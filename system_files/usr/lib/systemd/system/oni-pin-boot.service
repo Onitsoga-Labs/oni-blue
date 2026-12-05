@@ -2,7 +2,7 @@
 # time for the account whose password it is. systemd-cryptsetup keeps it in root's
 # keyring ("cryptsetup") for 150 s. Only when an account has a PIN.
 [Unit]
-Description=Oni Blue PIN login: start the PIN's time with the disk password
+Description=ONI BLUE PIN login: start the PIN's time with the disk password
 After=cryptsetup.target local-fs.target
 Before=display-manager.service systemd-user-sessions.service
 ConditionDirectoryNotEmpty=/var/lib/oni-blue/pin

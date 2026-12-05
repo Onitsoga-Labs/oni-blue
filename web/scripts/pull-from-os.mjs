@@ -23,8 +23,6 @@ const fonts = [
   ['@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css', 'Atkinson Hyperlegible Next'],
   ['@fontsource-variable/atkinson-hyperlegible-mono/index.css', 'Atkinson Hyperlegible Mono'],
   ['@fontsource/ibm-plex-sans/300.css', 'IBM Plex Sans'],
-  // The installer's face (installer/.../shell.qml), for the name Oni Blue
-  ['@fontsource-variable/inter/index.css', 'Inter'],
 ];
 const fontsOut = join(web, 'public/os-fonts');
 rmSync(fontsOut, { recursive: true, force: true });
@@ -40,6 +38,11 @@ for (const [pkg, family] of fonts) {
     });
   fontCss += css + '\n';
 }
+// The name, in the boot screen's own font: Outfit ExtraBold, cut as "Outfit Name"
+// (branding/logo/build_name_font.py), the same file the installer uses. scripts/caps.mjs wraps every ONI BLUE in <oni-name>.
+cpSync(join(web, '../system_files/usr/share/fonts/oni-blue-brand/OutfitName.ttf'), join(fontsOut, 'OutfitName.ttf'));
+fontCss += `\n@font-face { font-family: 'Outfit Name'; font-weight: 100 900; font-display: swap; src: url(/os-fonts/OutfitName.ttf) format('truetype'); }
+oni-name { font-family: 'Outfit Name', sans-serif; font-style: normal; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }\n`;
 writeFileSync(join(fontsOut, 'fonts.css'), fontCss);
 
 // --- Tokens: the guide's :root blocks, light mode following the visitor (or the site's

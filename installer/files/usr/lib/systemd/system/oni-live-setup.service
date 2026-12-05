@@ -1,6 +1,6 @@
 # Live installer only: make the throwaway live account before tty1 logs it in.
 [Unit]
-Description=Set up the Oni Blue live session
+Description=Set up the ONI BLUE live session
 Before=systemd-user-sessions.service getty@tty1.service
 After=systemd-sysusers.service
 

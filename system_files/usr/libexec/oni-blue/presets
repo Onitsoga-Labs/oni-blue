@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Oni Blue presets: keys, touchpad gestures and scrolling like Windows, Mac or GNOME.
+"""ONI BLUE presets: keys, touchpad gestures and scrolling like Windows, Mac or GNOME.
 
 One helper for the Presets app (the oniPresets DMS plugin), the first-login step and
 the tests. Every change goes through DMS's own ways in, never its files:
@@ -20,7 +20,7 @@ Nothing here runs at login or reload; only on a click (or once, at the first log
                 S = windows | mac | gnome | default
                 --cmd-copy: "Use ⌘ in apps, like a Mac" (Mac keys only)
                 --swap-alt-win: DMS's keyboardOptions gets altwin:swap_alt_win
-  presets reset                    everything back to Oni Blue's defaults
+  presets reset                    everything back to ONI BLUE's defaults
   presets update                   download newer presets from GitHub (only when asked)
   presets validate FILE            check a presets file against the allowlist
   presets first-login              apply the installer's pick once (oni-presets-first-apply)

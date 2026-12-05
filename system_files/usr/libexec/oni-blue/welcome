@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Welcome to Oni Blue: the getting-started guide in its own window.
+"""Welcome to ONI BLUE: the getting-started guide in its own window.
 
 The guide is a local web page (/usr/share/oni-blue/guide). This shows it with
 WebKitGTK, the system's own web engine: the same engine family as Safari, kept
@@ -196,21 +196,21 @@ class Welcome(Adw.Application):
         view.connect("close", lambda *_: self.win and self.win.close())   # window.close()
         self.view = view
 
-        title = Adw.WindowTitle(title="Welcome to Oni Blue")
+        title = Adw.WindowTitle(title="Welcome to ONI BLUE")
         self.title = title
         header = Adw.HeaderBar(title_widget=title)
         bar = Adw.ToolbarView(content=view)
         bar.add_top_bar(header)
         self.bar = bar
 
-        win = Adw.ApplicationWindow(application=self, title="Welcome to Oni Blue",
+        win = Adw.ApplicationWindow(application=self, title="Welcome to ONI BLUE",
                                     default_width=1200, default_height=840, content=bar)
         win.connect("close-request", self.on_close)
         win.connect("notify::fullscreened", self.on_fullscreened)
         self.win = win
 
     def on_title(self, view, _pspec):
-        t = view.get_title() or "Welcome to Oni Blue"
+        t = view.get_title() or "Welcome to ONI BLUE"
         self.title.set_title(t)
         self.win.set_title(t)
 

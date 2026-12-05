@@ -36,6 +36,13 @@ ShellRoot {
     readonly property color blue: "#4F8DF5"
     readonly property color warn: "#F5B44F"
     readonly property string font: "Inter"
+    // The name ONI BLUE is set in the boot and disk-unlock screens' face, Outfit ExtraBold
+    // ("Outfit Name", cut by branding/logo/build_name_font.py; the OS ships it). named()
+    // marks it inside a shown sentence, and a Text showing one takes textFormat: fmt(text)
+    FontLoader { id: nameFont; source: "file:///usr/share/fonts/oni-blue-brand/OutfitName.ttf" }
+    readonly property string nameFamily: nameFont.status === FontLoader.Ready ? nameFont.name : font
+    function named(s) { return String(s).replace(/ONI BLUE/g, '<span style="font-family:\'' + nameFamily + '\'">ONI&nbsp;BLUE</span>') }
+    function fmt(s) { return s.indexOf("<span ") >= 0 ? Text.RichText : Text.AutoText }
     // Phosphor icons (MIT, by Helena Zhang and Tobias Fried; the fonts come with the OS
     // image, pinned in build_files/build.sh). Duotone: each icon is two glyphs, a soft
     // fill at 20% and the outline on top. Bold: the small ticks. Names as on
@@ -595,7 +602,7 @@ ShellRoot {
         { key: "disk", proc: "start", ids: ["prepare", "format"], t: i18n.tr("Get the disk ready") },
         { key: "encrypt", proc: "start", ids: ["encrypt"], t: i18n.tr("Encrypt the disk"), only: "encrypt" },
         // The apps from the stick are part of the copy (owner, 2026-12-03): one step, not two
-        { key: "copy", proc: "start", ids: ["copy", "apps", "copied"], t: i18n.tr("Copy Oni Blue") },
+        { key: "copy", proc: "start", ids: ["copy", "apps", "copied"], t: i18n.tr("Copy ONI BLUE") },
         { key: "password", proc: "finish", ids: ["password"], t: i18n.tr("Lock the disk with your password"), only: "encrypt" },
         { key: "account", proc: "finish", ids: ["account"], t: i18n.tr("Create your account") },
         { key: "settings", proc: "finish", ids: ["settings"], t: i18n.tr("Save your settings") },
@@ -1091,7 +1098,7 @@ ShellRoot {
                 sourceSize.width: 40; sourceSize.height: 40
                 Layout.preferredWidth: 40; Layout.preferredHeight: 40
             }
-            Text { visible: !header.tight; text: "Oni Blue"; color: root.cream; font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold }
+            Text { visible: !header.tight; text: "ONI BLUE"; color: root.cream; font.family: root.nameFamily; font.pixelSize: 22; font.letterSpacing: 0.44 }
             Item { Layout.fillWidth: true }
             Repeater {
                 id: stepsRep
@@ -1154,7 +1161,7 @@ ShellRoot {
                             anchors { top: parent.bottom; topMargin: 10; horizontalCenter: parent.horizontalCenter }
                             width: tipT.implicitWidth + 20; height: 26; radius: 13
                             color: root.panel2; border.color: root.line
-                            Text { id: tipT; anchors.centerIn: parent; text: st.modelData.t; color: root.cream; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold }
+                            Text { id: tipT; anchors.centerIn: parent; text: root.named(st.modelData.t); textFormat: root.fmt(text); color: root.cream; font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold }
                         }
                     }
                     Text {
@@ -1200,7 +1207,7 @@ ShellRoot {
                             Layout.preferredWidth: 112; Layout.preferredHeight: 112
                             mode: "boot"
                         }
-                        Title { text: i18n.tr("Welcome to Oni Blue"); Layout.alignment: Qt.AlignHCenter }
+                        Title { text: root.named(i18n.tr("Welcome to ONI BLUE")); Layout.alignment: Qt.AlignHCenter }
                         Sub { text: i18n.tr("A calm, fast desktop that looks after itself. Installing takes a few minutes and needs no internet."); Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560 }
                         Item { height: 4 }
                         // Where in the world: language, keyboard and time zone together, each
@@ -1214,7 +1221,7 @@ ShellRoot {
                             Labeled {
                                 Layout.fillWidth: true
                                 label: i18n.tr("Language"); icon: "globe"
-                                hint: i18n.tr("For this installer, and for Oni Blue once it's installed.")
+                                hint: root.named(i18n.tr("For this installer, and for ONI BLUE once it's installed."))
                                 Btn {
                                     id: langBtn
                                     Layout.fillWidth: true
@@ -1229,7 +1236,7 @@ ShellRoot {
                             Labeled {
                                 Layout.fillWidth: true
                                 label: i18n.tr("Keyboard"); icon: "keyboard"
-                                hint: i18n.tr("How your keys type, here and in Oni Blue. Try it in the box.")
+                                hint: root.named(i18n.tr("How your keys type, here and in ONI BLUE. Try it in the box."))
                                 RowLayout {
                                     Layout.fillWidth: true
                                     spacing: 10
@@ -1295,7 +1302,7 @@ ShellRoot {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             spacing: 16
-                            Title { icon: "hard-drives"; text: i18n.tr("Where should Oni Blue go?") }
+                            Title { icon: "hard-drives"; text: root.named(i18n.tr("Where should ONI BLUE go?")) }
                             Sub { text: i18n.tr("Pick the disk inside this computer. The drive you started from isn't listed.") }
                             // Three disks show, then the list scrolls: a computer with many
                             // disks never pushes the encryption choice off the screen
@@ -1367,7 +1374,8 @@ ShellRoot {
                             }
                             Text {
                                 visible: root.disks.length === 0
-                                text: listDisks.running ? i18n.tr("Looking for disks…") : i18n.tr("No disk big enough was found. Oni Blue needs one of at least 30 GB.")
+                                textFormat: root.fmt(text)
+                                text: root.named(listDisks.running ? i18n.tr("Looking for disks…") : i18n.tr("No disk big enough was found. ONI BLUE needs one of at least 30 GB."))
                                 color: root.muted; font.family: root.font; font.pixelSize: 16
                             }
                             Item { height: 4 }
@@ -1579,7 +1587,7 @@ ShellRoot {
                                     }
                                 }
                             }
-                            PrivacyNote { Layout.topMargin: 6; text: i18n.tr("Other devices on your network (Wi-Fi at home, work or a café) see your computer name. Oni Blue picks a random one, so it doesn't include your name unless you type it in.") }
+                            PrivacyNote { Layout.topMargin: 6; text: root.named(i18n.tr("Other devices on your network (Wi-Fi at home, work or a café) see your computer name. ONI BLUE picks a random one, so it doesn't include your name unless you type it in.")) }
                             Item { Layout.fillHeight: true }
                             Later { final: true; text: i18n.tr("Your username can't be changed after the install. The rest can, any time.") }
                         }
@@ -1957,7 +1965,7 @@ ShellRoot {
                                         }
                                         OptRow {
                                             title: i18n.tr("Show the logo in the terminal"); icon: "sparkle"
-                                            text: i18n.tr("The Oni Blue logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off")
+                                            text: root.named(i18n.tr("The ONI BLUE logo and system info when you open a terminal. Turn it off any time: ujust fastfetch off"))
                                             on: root.fastfetch; onPicked: root.fastfetch = !root.fastfetch
                                         }
                                     }
@@ -1978,7 +1986,7 @@ ShellRoot {
                         spacing: 12
                         Title { icon: "images"; text: i18n.tr("Pick extra wallpapers") }
                         Sub {
-                            text: i18n.tr("Oni Blue's own wallpapers always come along, and all of these extras are picked too. Leave out any you don't want: the dark or light ones, a whole style, or one at a time.")
+                            text: root.named(i18n.tr("ONI BLUE's own wallpapers always come along, and all of these extras are picked too. Leave out any you don't want: the dark or light ones, a whole style, or one at a time."))
                                 + " " + i18n.tr("Dark ones show in dark mode, light ones in light mode and the colorful ones (◐) in both, with a new one every 15 minutes.")
                                 + " " + i18n.tr("They go in your Pictures → Wallpapers folder, yours to keep or delete. Updates never add more.")
                         }
@@ -2319,9 +2327,10 @@ ShellRoot {
                                     Label { text: root.cable ? i18n.tr("Connected by cable") : root.wifiNow !== "" ? i18n.tr("Connected to %1").arg(root.wifiNow) : i18n.tr("Not connected") }
                                     Text {
                                         Layout.fillWidth: true; wrapMode: Text.WordWrap
-                                        text: root.online ? (root.cable ? i18n.tr("You're online. Nothing to set up here.") : i18n.tr("You're online. Oni Blue remembers this Wi-Fi, so you'll be connected after you install too."))
+                                        textFormat: root.fmt(text)
+                                        text: root.named(root.online ? (root.cable ? i18n.tr("You're online. Nothing to set up here.") : i18n.tr("You're online. ONI BLUE remembers this Wi-Fi, so you'll be connected after you install too."))
                                             : root.hasWifi ? i18n.tr("Plug in a cable, or pick a Wi-Fi network below.")
-                                            : i18n.tr("This computer has no Wi-Fi. Plug in a network cable, or skip this step.")
+                                            : i18n.tr("This computer has no Wi-Fi. Plug in a network cable, or skip this step."))
                                         color: root.muted; font.family: root.font; font.pixelSize: 13
                                     }
                                 }
@@ -2536,7 +2545,7 @@ ShellRoot {
                         Item { height: 6 }
                         Title {
                             Layout.alignment: Qt.AlignHCenter
-                            text: root.page === 5 ? i18n.tr("All set, %1.").arg(root.fullName.trim().split(" ")[0] || i18n.tr("friend")) : root.installed ? i18n.tr("Done") : i18n.tr("Installing Oni Blue")
+                            text: root.named(root.page === 5 ? i18n.tr("All set, %1.").arg(root.fullName.trim().split(" ")[0] || i18n.tr("friend")) : root.installed ? i18n.tr("Done") : i18n.tr("Installing ONI BLUE"))
                         }
                         Text {
                             Layout.alignment: Qt.AlignHCenter
@@ -2547,7 +2556,7 @@ ShellRoot {
                         Sub {
                             visible: root.page === 5
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; Layout.maximumWidth: 560
-                            text: i18n.tr("Oni Blue is installed. One last step:")
+                            text: root.named(i18n.tr("ONI BLUE is installed. One last step:"))
                         }
                         Item { height: 8 }
                         // Done: what to do now (the recovery key, then the stick) on the left, the
@@ -2624,8 +2633,9 @@ ShellRoot {
                                     }
                                     Text {
                                         Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-                                        text: root.unplugged ? i18n.tr("Oni Blue starts in a moment.") + (root.encrypt ? " " + i18n.tr("Type your password to unlock the disk.") : "") + ""
-                                            : i18n.tr("Your computer then restarts into Oni Blue by itself. Not using a USB stick? Eject the disc or unmount the ISO, then press Restart.")
+                                        textFormat: root.fmt(text)
+                                        text: root.named(root.unplugged ? i18n.tr("ONI BLUE starts in a moment.") + (root.encrypt ? " " + i18n.tr("Type your password to unlock the disk.") : "") + ""
+                                            : i18n.tr("Your computer then restarts into ONI BLUE by itself. Not using a USB stick? Eject the disc or unmount the ISO, then press Restart."))
                                               + (root.encrypt ? " " + i18n.tr("Then type your password to unlock the disk.") : "") + ""
                                         color: root.muted; font.family: root.font; font.pixelSize: 15
                                     }
@@ -2767,7 +2777,7 @@ ShellRoot {
             LayoutMirroring.enabled: i18n.rtl; LayoutMirroring.childrenInherit: true
             Btn {
                 visible: root.page === 0
-                text: i18n.tr("Try Oni Blue first")
+                text: root.named(i18n.tr("Try ONI BLUE first"))
                 icon: "play-circle"
                 ghost: true
                 // The live session starts without DMS (lighter). Start it and the
@@ -2802,7 +2812,7 @@ ShellRoot {
             Btn {
                 id: installBtn
                 visible: root.page === 0
-                text: i18n.tr("Install Oni Blue")
+                text: root.named(i18n.tr("Install ONI BLUE"))
                 iconAfter: "arrow-right"
                 onPicked: root.page = 1
             }
@@ -3222,7 +3232,7 @@ ShellRoot {
         Item { implicitHeight: 14 }
         GridLayout {
             columns: 3; columnSpacing: 14; rowSpacing: 10
-            Text { text: "Oni Blue"; color: root.cream; font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold }
+            Text { text: "ONI BLUE"; color: root.cream; font.family: root.nameFamily; font.pixelSize: 14; font.letterSpacing: 0.28 }
             Item {
                 implicitWidth: tm.barW; implicitHeight: 14
                 Rectangle { anchors.fill: parent; radius: 7; color: root.line; opacity: 0.5 }
@@ -3239,7 +3249,7 @@ ShellRoot {
                 implicitWidth: tm.barW; implicitHeight: 14
                 Rectangle { anchors.fill: parent; radius: 7; color: root.line; opacity: 0.5 }
                 TimeSeg { view: tm; from: root.tCopy0; to: Math.min(root.tInstall, root.tCopyEnd); color: root.cream
-                      label: i18n.tr("While Oni Blue copied: %1").arg(root.mmss(root.choicesDuringCopy)) }
+                      label: root.named(i18n.tr("While ONI BLUE copied: %1").arg(root.mmss(root.choicesDuringCopy))) }
                 TimeSeg { view: tm; from: root.tCopyEnd; to: root.tInstall; color: root.warn
                       label: i18n.tr("After the copy: %1").arg(root.mmss(root.waitedOnYou)) }
             }
@@ -3248,8 +3258,8 @@ ShellRoot {
         Text {
             Layout.alignment: Qt.AlignHCenter
             Layout.maximumWidth: 520; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-            text: (root.waitedOnYou === 0 ? i18n.tr("Your choices added no time: you finished while Oni Blue was copying.")
-                   : i18n.tr("Your choices added %1: Oni Blue waited for you after the copy.").arg(root.mmss(root.waitedOnYou)))
+            text: (root.waitedOnYou === 0 ? i18n.tr("Your choices added no time: you finished while ONI BLUE was copying.")
+                   : i18n.tr("Your choices added %1: ONI BLUE waited for you after the copy.").arg(root.mmss(root.waitedOnYou)))
             color: root.muted; font.family: root.font; font.pixelSize: 13
         }
         }
@@ -3260,11 +3270,12 @@ ShellRoot {
             x: Math.max(0, Math.min(tm.width - width, tm.tipX - width / 2)); y: tm.tipY - height - 6
             width: tipText.implicitWidth + 16; height: tipText.implicitHeight + 8; radius: 6
             color: root.night; border.color: root.line
-            Text { id: tipText; anchors.centerIn: parent; text: tm.tip; color: root.cream; font.family: root.font; font.pixelSize: 13 }
+            Text { id: tipText; anchors.centerIn: parent; text: tm.tip; textFormat: root.fmt(text); color: root.cream; font.family: root.font; font.pixelSize: 13 }
         }
     }
     component Title: Text {
         id: tt
+        textFormat: root.fmt(text)
         property string icon: ""
         color: root.cream; font.family: root.font; font.pixelSize: 34; font.weight: Font.Bold
         wrapMode: Text.WordWrap
@@ -3278,6 +3289,7 @@ ShellRoot {
         }
     }
     component Sub: Text {
+        textFormat: root.fmt(text)
         color: root.muted; font.family: root.font; font.pixelSize: 16; wrapMode: Text.WordWrap
         Layout.fillWidth: true
     }
@@ -3313,6 +3325,7 @@ ShellRoot {
             Layout.fillWidth: true
             visible: lb.hint !== ""
             text: lb.hint
+            textFormat: root.fmt(text)
             wrapMode: Text.WordWrap
             color: lb.hintWarn ? root.warn : root.dim
             font.family: root.font; font.pixelSize: 13
@@ -3342,7 +3355,7 @@ ShellRoot {
             anchors.centerIn: parent
             spacing: 8
             Icon { name: root.flip(b.icon); size: 20; color: b.ghost ? root.blue : root.night; anchors.verticalCenter: parent.verticalCenter }
-            Text { text: b.text; color: b.ghost ? root.cream : root.night; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: b.text; textFormat: root.fmt(text); color: b.ghost ? root.cream : root.night; font.family: root.font; font.pixelSize: 16; font.weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter }
             Icon { name: root.flip(b.iconAfter); size: 20; color: b.ghost ? root.blue : root.night; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: ba; anchors.fill: parent; hoverEnabled: true; enabled: b.enabled; cursorShape: Qt.PointingHandCursor; onClicked: b.picked() }
@@ -3416,7 +3429,7 @@ ShellRoot {
             anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 10; rightMargin: 10 }
             spacing: 10
             PrivacyTag { Layout.alignment: Qt.AlignTop }
-            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: pn.text; color: root.cream; font.family: root.font; font.pixelSize: 12 }
+            Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: pn.text; textFormat: root.fmt(text); color: root.cream; font.family: root.font; font.pixelSize: 12 }
         }
     }
     // A round account picture (an avatar id), or the initials when there's none
@@ -3547,7 +3560,7 @@ ShellRoot {
                         }
                     }
                 }
-                Text { Layout.fillWidth: true; text: orow.text; wrapMode: Text.WordWrap; color: root.muted; font.family: root.font; font.pixelSize: 12 }
+                Text { Layout.fillWidth: true; text: orow.text; textFormat: root.fmt(text); wrapMode: Text.WordWrap; color: root.muted; font.family: root.font; font.pixelSize: 12 }
             }
             Toggle { on: orow.on; enabled: orow.enabled; activeFocusOnTab: orow.enabled; onPicked: if (orow.enabled) orow.picked() }
         }
@@ -3887,8 +3900,8 @@ ShellRoot {
                 Layout.fillWidth: true
                 spacing: 0
                 Text {
-                    text: root.copyState === "done" ? i18n.tr("Oni Blue is on the disk")
-                        : root.startIdx >= root.startOrder.indexOf("apps") ? i18n.tr("Adding your apps in the background") : i18n.tr("Copying Oni Blue in the background")
+                    text: root.copyState === "done" ? i18n.tr("ONI BLUE is on the disk")
+                        : root.startIdx >= root.startOrder.indexOf("apps") ? i18n.tr("Adding your apps in the background") : i18n.tr("Copying ONI BLUE in the background")
                     color: root.cream; font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold
                 }
                 Text {

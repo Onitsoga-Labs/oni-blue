@@ -6,7 +6,7 @@
   web-handler --ask LINK                   ask which site (nothing is stored); Cancel does nothing
   web-handler --print SERVICE [LINK]       print the web address instead of opening it
 
-Oni Blue ships no mail or maps app, so DMS Settings -> Default apps had nothing to offer
+ONI BLUE ships no mail or maps app, so DMS Settings -> Default apps had nothing to offer
 for Mail and Maps. These menu entries are what it lists. Until the person picks one
 there, the system default is oni-web-ask.desktop (hyprland-mimeapps.list): a click on a
 link asks, and the link goes nowhere without a choice (owner's privacy rule). The site

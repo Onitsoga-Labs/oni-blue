@@ -4,7 +4,7 @@
 # change their own account. Not reachable from the login screen (oni-pin.socket is).
 # docs/MAINTAINING.md -> PIN and TPM.
 [Unit]
-Description=Oni Blue password, disk and chip
+Description=ONI BLUE password, disk and chip
 
 [Socket]
 ListenStream=/run/oni-passwd.sock

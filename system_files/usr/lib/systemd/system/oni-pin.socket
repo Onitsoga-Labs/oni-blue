@@ -2,7 +2,7 @@
 # PIN page ask here; each question starts one short oni-pin@.service as root, which
 # knows who asks. Nothing runs in between. docs/MAINTAINING.md -> PIN and TPM.
 [Unit]
-Description=Oni Blue PIN login
+Description=ONI BLUE PIN login
 
 [Socket]
 # The name is for SELinux: Fedora's policy labels /run/greetd*.sock xdm_var_run_t, which

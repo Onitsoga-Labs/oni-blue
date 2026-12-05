@@ -12,7 +12,7 @@ upower -e 2>/dev/null | grep -q '/ups_' || exit 0
 mkdir -p "${ASKED%/*}"
 # The person's language (DMS's Language setting, then the system locale); %1 is $2
 T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
-choice="$(notify-send --app-name="Oni Blue" --icon=battery-good \
+choice="$(notify-send --app-name="ONI BLUE" --icon=battery-good \
   --action=setup="$(T "Set up")" --action=later="$(T "Not now")" --wait \
   "$(T "Battery backup found")" "$(T "Show it in the bar and shut down safely when its battery runs low?")")"
 case "$choice" in

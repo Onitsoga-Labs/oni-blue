@@ -8,7 +8,7 @@ vec3 sRGBToLinear(vec3 c) {
 
 // --- CONFIGURATION ---
 vec4 TRAIL_COLOR = vec4(sRGBToLinear(iCurrentCursorColor.rgb), iCurrentCursorColor.a); // for custom color: vec4(0.2, 0.6, 1.0, 0.5); (wrap in sRGBToLinear for correct brightness)
-const float DURATION = 0.22; // in seconds (Oni Blue: upstream 0.09, longer so the comet shows)
+const float DURATION = 0.22; // in seconds (ONI BLUE: upstream 0.09, longer so the comet shows)
 const float MAX_TRAIL_LENGTH = 0.45; // Oni Blue: upstream 0.2
 const float THRESHOLD_MIN_DISTANCE = 1.5; // min distance to show trail (units of cursor width)
 const float BLUR = 2.0; // blur size in pixels (for antialiasing)

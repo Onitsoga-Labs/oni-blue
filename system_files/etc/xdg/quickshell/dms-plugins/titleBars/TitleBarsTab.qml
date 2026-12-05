@@ -183,7 +183,7 @@ DashTabComponent {
         if (w.inherited)
             return t("Set for every %1 window: %2.").arg(prettyClass(w.class)).arg(modeWord(w.inherited));
         if (w.default === "bar")
-            return t("Auto: Oni Blue gives this app a title bar.");
+            return t("Auto: ONI BLUE gives this app a title bar.");
         if (w.default === "nobar")
             return t("Auto: no title bar, because this app draws its own.");
         if (root.st.global === "all")

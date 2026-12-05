@@ -779,7 +779,7 @@ ShellRoot {
                                 Btn {
                                     Layout.alignment: Qt.AlignHCenter
                                     visible: root.pics.length === 0 && root.st.builtin === true
-                                    icon: "auto_awesome"; text: i18n.tr("Add Oni Blue's own wallpapers")
+                                    icon: "auto_awesome"; text: i18n.tr("Add ONI BLUE's own wallpapers")
                                     onClicked: root.act(["add-builtin"])
                                 }
                             }
@@ -1099,7 +1099,7 @@ ShellRoot {
                 Text {
                     Layout.fillWidth: true
                     visible: !nc.pic && nc.path !== "" && !nc.pending
-                    text: nc.missing ? i18n.tr("The file is gone") : nc.path.startsWith("/usr/") ? i18n.tr("Oni Blue's own (not in your folder)") : i18n.tr("Not in your Wallpapers folder")
+                    text: nc.missing ? i18n.tr("The file is gone") : nc.path.startsWith("/usr/") ? i18n.tr("ONI BLUE's own (not in your folder)") : i18n.tr("Not in your Wallpapers folder")
                     elide: Text.ElideRight
                     font.family: root.font; font.pixelSize: 11; color: root.dim
                 }

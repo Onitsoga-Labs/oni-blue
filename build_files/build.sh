@@ -27,7 +27,7 @@ rm -rf /tmp/greeter-colors
 # hidden, and the uwsm session is called Oni Blue
 f=/usr/share/wayland-sessions/hyprland.desktop
 grep -q '^NoDisplay=true' "$f" || sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$f"
-sed -i -e 's/^Name=.*/Name=Oni Blue/' -e '/^Name\[/d' /usr/share/wayland-sessions/hyprland-uwsm.desktop
+sed -i -e 's/^Name=.*/Name=ONI BLUE/' -e '/^Name\[/d' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 
 # Ghostty cursor trail shader: vendored in system_files/usr/share/oni-blue/ghostty/shaders
 # (sahaj-b/ghostty-cursor-shaders, MIT, pinned commit). No download at build time.
@@ -35,6 +35,7 @@ sed -i -e 's/^Name=.*/Name=Oni Blue/' -e '/^Name\[/d' /usr/share/wayland-session
 # Brand fonts (Outfit, Plus Jakarta Sans; OFL), vendored in system_files: the wordmark's
 # faces, for any app that wants them by name.
 fc-cache -f /usr/share/fonts/oni-blue-brand
+test -f /usr/share/fonts/oni-blue-brand/OutfitName.ttf   # the name's font (installer, website)
 
 # --- Updates only from us: once our signing key ships (scripts/setup-signing.sh puts it
 # in system_files/etc/pki/containers/oni-blue.pub), updates from ghcr.io/onitsoga-labs
@@ -67,8 +68,8 @@ sed -i -e '/^ID=/d;/^ID_LIKE=/d;/^NAME=/d;/^PRETTY_NAME=/d;/^LOGO=/d;/^VARIANT=/
 cat >>$OSR <<EOF
 ID=oni-blue
 ID_LIKE="fedora"
-NAME="Oni Blue DX"
-PRETTY_NAME="Oni Blue DX (Fedora ${FEDORA_VER})"
+NAME="ONI BLUE DX"
+PRETTY_NAME="ONI BLUE DX (Fedora ${FEDORA_VER})"
 VARIANT="DX"
 VARIANT_ID=oni-blue-dx
 LOGO=oni-blue-logo
@@ -91,8 +92,8 @@ fi
 for csv in /usr/lib/efi/shim/*/EFI/fedora/BOOT*.CSV; do
     [ -f "$csv" ] || continue
     loader="$(iconv -f UTF-16 -t UTF-8 "$csv" | cut -d, -f1)"
-    printf '%s,Oni Blue,,This is the boot entry for Oni Blue\n' "$loader" | iconv -f UTF-8 -t UTF-16 > "$csv"
-    iconv -f UTF-16 -t UTF-8 "$csv" | grep -q ',Oni Blue,,'
+    printf '%s,ONI BLUE,,This is the boot entry for ONI BLUE\n' "$loader" | iconv -f UTF-8 -t UTF-16 > "$csv"
+    iconv -f UTF-16 -t UTF-8 "$csv" | grep -q ',ONI BLUE,,'
 done
 
 # --- Low RAM: lighter replacements and fewer always-on services -------------
@@ -309,7 +310,7 @@ find "$WP/all" -maxdepth 1 -type f ! -name README.md -exec cp -t "$WP/dark" {} +
 # exists. Only the new-user template gets it; later DMS releases still show theirs.
 DMS_LINE="$(rpm -q --qf '%{VERSION}' dms | grep -oE '^[0-9]+\.[0-9]+')"
 # (Not empty: no two files in /etc/skel may be the same, see the check further down)
-echo "Oni Blue: new accounts skip DMS $DMS_LINE's What's New" > "/etc/skel/.config/dms/.changelog-$DMS_LINE"
+echo "ONI BLUE: new accounts skip DMS $DMS_LINE's What's New" > "/etc/skel/.config/dms/.changelog-$DMS_LINE"
 
 # --- Oni Blue logo instead of Fedora's (files from the icons stage) ----------
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
@@ -388,7 +389,7 @@ test -s /usr/share/oni-blue/fastfetch/logo.png
 test "$(ls /usr/share/oni-blue/avatars/*.png | wc -l)" -eq "$(jq length /usr/share/oni-blue/avatars/avatars.json)"
 test -s /usr/share/oni-blue/fastfetch/logo.txt
 ff="$(fastfetch --config /etc/xdg/fastfetch/config.jsonc --pipe false -s os 2>&1)"
-grep -q "Oni Blue" <<<"$ff" || { echo "fastfetch doesn't show Oni Blue:"; echo "$ff"; exit 1; }
+grep -q "ONI BLUE" <<<"$ff" || { echo "fastfetch doesn't show ONI BLUE:"; echo "$ff"; exit 1; }
 # Login screen (docs/MAINTAINING.md -> Login screen): GNOME's desktop and GDM are gone;
 # greetd runs DMS's greeter on Hyprland; the keyring unlocks at login (pam_oo7)
 ( ! rpm -q gdm gnome-shell mutter gnome-session gnome-control-center nautilus ptyxis gnome-online-accounts >/dev/null )
@@ -458,7 +459,7 @@ grep -q "^d /var/cache/dms-greeter/users 2770 greeter greeter" /usr/lib/tmpfiles
 grep -q '^d /var/cache/dms-greeter ' /usr/lib/tmpfiles.d/dms-greeter.conf   # dux-greeter still makes the folder
 # Sessions at the login screen: Oni Blue and its safe mode
 grep -q '^NoDisplay=true' /usr/share/wayland-sessions/hyprland.desktop
-grep -qx 'Name=Oni Blue' /usr/share/wayland-sessions/hyprland-uwsm.desktop
+grep -qx 'Name=ONI BLUE' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 grep -qx 'Exec=/usr/libexec/oni-blue/safe-mode' /usr/share/wayland-sessions/oni-blue-safe.desktop   # a session file: DesktopNames fails desktop-file-validate
 [ "$(LC_ALL=C ls /usr/share/wayland-sessions)" = "$(printf 'hyprland-uwsm.desktop\nhyprland.desktop\noni-blue-safe.desktop')" ]
 test -x /usr/libexec/oni-blue/safe-mode && sh -n /usr/libexec/oni-blue/safe-mode && sh -n /usr/libexec/oni-blue/safe-mode-note
@@ -841,7 +842,7 @@ test -f /usr/share/applications/com.onitsoga.OniBlue.PdfViewer.desktop
 # Installs and updates from ArtCraft's OCI source need a session bus of their own
 command -v dbus-run-session >/dev/null && systemctl -q is-enabled dbus-broker.service
 grep -q "dbus-run-session" /usr/lib/systemd/system/oni-flatpak-update.service
-test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # the Oni Blue session (greeter memory, tmpfiles oni-blue-greeter.conf)
+test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # the ONI BLUE session (greeter memory, tmpfiles oni-blue-greeter.conf)
 # First boot and login: no wait for the whole boot, start-up screen, splash backdrop
 grep -q '^Exec=systemd-cat -t uwsm uwsm start -g -1 ' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 test -L /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.service
@@ -859,7 +860,7 @@ for u in oni-boot-backdrop oni-splash-finish oni-preload; do systemctl -q is-ena
 test "$(wc -l < /usr/share/oni-blue/preload.list)" -gt 500
 python3 -c 'import gi; gi.require_version("GdkPixbuf", "2.0"); from gi.repository import GdkPixbuf'   # boot-backdrop
 grep -q 'SetBootProgressFunction' /usr/share/plymouth/themes/oni-blue/oni-blue.script   # real-time splash
-grep -q '^NAME="Oni Blue DX"' /usr/lib/os-release
+grep -q '^NAME="ONI BLUE DX"' /usr/lib/os-release
 grep -q '^ID=oni-blue$' /usr/lib/os-release && grep -q '^ID_LIKE="fedora"$' /usr/lib/os-release
 grep -q '^LOGO=oni-blue-logo$' /usr/lib/os-release
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue-logo.svg
@@ -917,8 +918,8 @@ jq -e '.dockConfigs[0] | .borderEnabled == true and .borderColor == "primary" an
 jq -e '(.useAutoLocation // false) == false' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.weatherLocation == "" and .weatherCoordinates == ""' /etc/skel/.local/state/dms/session.json >/dev/null
 # Fedora's logo files now hold our mark (the SVG title says so)
-grep -q '<title>Oni Blue' /usr/share/fedora-logos/fedora_logo.svg
-grep -q '<title>Oni Blue' /usr/share/icons/hicolor/scalable/places/start-here.svg
+grep -q '<title>ONI BLUE' /usr/share/fedora-logos/fedora_logo.svg
+grep -q '<title>ONI BLUE' /usr/share/icons/hicolor/scalable/places/start-here.svg
 LSI="$(lsinitrd "/usr/lib/modules/$KVER/initramfs.img")"
 for f in oni-blue.script center.png comets.png ring-23.png tick-3-on.png wordmark.png; do
     grep "plymouth/themes/oni-blue/$f" <<<"$LSI" >/dev/null

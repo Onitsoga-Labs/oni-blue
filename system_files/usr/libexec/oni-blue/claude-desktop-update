@@ -81,5 +81,5 @@ ls -1 "$ROOT" | grep -v -e '^current$' -e '\.new$' | sort -V | head -n -2 | whil
 echo "Claude Desktop $ver is installed."
 if pgrep -u "$(id -u)" -f "$ROOT/" >/dev/null && command -v notify-send >/dev/null; then
     T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }   # the person's language
-    notify-send --app-name="Oni Blue" -i claude-desktop "$(T "Claude Desktop updated")" "$(T "Restart Claude to use version %1." "$ver")" || true
+    notify-send --app-name="ONI BLUE" -i claude-desktop "$(T "Claude Desktop updated")" "$(T "Restart Claude to use version %1." "$ver")" || true
 fi

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the default Oni Blue wallpapers. No dependencies beyond Python 3.
+"""Builds the default ONI BLUE wallpapers. No dependencies beyond Python 3.
 
     python3 branding/wallpapers/build_wallpapers.py
 
@@ -344,7 +344,7 @@ DESIGNS = [("procession", procession), ("moonrise", moonrise), ("mark", mark_cen
 
 def write(name, inner, t):
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
-           f'<title>Oni Blue · {name}</title>'
+           f'<title>ONI BLUE · {name}</title>'
            f'<rect width="{W}" height="{H}" fill="{t["ground"]}"/>{inner}</svg>\n')
     path = os.path.join(HERE, f"{name}.svg")
     open(path, "w").write(svg)

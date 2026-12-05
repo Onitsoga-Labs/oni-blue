@@ -2,7 +2,7 @@
 # SO_PEERCRED): a person may only ask about their own account. KeyringMode=shared
 # links root's user keyring, where the password waits for the PIN's time.
 [Unit]
-Description=Oni Blue PIN login (answer)
+Description=ONI BLUE PIN login (answer)
 CollectMode=inactive-or-failed
 
 [Service]
