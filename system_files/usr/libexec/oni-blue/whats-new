@@ -202,9 +202,10 @@ def ready():
     later = staged_notes(staged)
     ids = [n["id"] for n in later]
     fresh = later[:ids.index(notes[0]["id"])] if notes and notes[0]["id"] in ids else []
+    # The notes first: a popup shows only the first two lines of the text
     version = staged.get("version", "")
-    lines = [tr("ONI BLUE %1 installs the next time you restart.", version) if version
-             else tr("It installs the next time you restart.")] + bullets(fresh)
+    lines = bullets(fresh) + [tr("ONI BLUE %1 installs the next time you restart.", version) if version
+                              else tr("It installs the next time you restart.")]
     # Restart… opens DMS's power menu: nothing restarts until the person picks Reboot there
     answer = notify(tr("Update ready: restart to finish"), lines,
                     [("show", tr("What’s new")), ("restart", tr("Restart…"))])
