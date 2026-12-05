@@ -3349,6 +3349,7 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   update, with **What's new** and **Restart…** (`dms ipc call powermenu open`, so the
   person still picks Reboot). It runs `dms notify -p -A`, which prints the notification's
   id first. No id means DMS didn't show it, and the next login tries again.
+  The notes come before the version line: a DMS popup shows only two lines of text.
   The build checks the units and DMS's `powermenu` IPC. Offline test:
   `scripts/test-whats-new/run.sh` (fake `rpm-ostree` and `dms` in the built image).
   [RELEASES.md](RELEASES.md) → Release notes.
