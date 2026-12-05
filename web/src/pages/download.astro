@@ -31,14 +31,23 @@ const usb = [
 ];
 ---
 
-<Base title="Download Oni Blue: Linux installer ISO for your PC | Oni Blue" description={description} schema={schema}>
+<Base
+  title="Download Oni Blue: Linux installer ISO for your PC | Oni Blue"
+  description={description}
+  schema={schema}
+  spaces={[['pick', 'Pick'], ['usb', 'USB stick'], ['switch', 'Switch']]}
+>
   <IconSprite names={['download-simple', 'clock-counter-clockwise', 'desktop-tower', 'cpu', 'code', 'desktop']} />
-  <div class="wrap page">
-    <div class="prose">
-      <h1>Download Oni Blue</h1>
-      <p class="lead">Tell the page what you’ll install it on, and it picks the right file. Every installer is a live Oni Blue with a short install wizard.</p>
-      <div class="notice" id="experimental">
-        <h2>Very experimental: try it at your own risk</h2>
+  <header class="page-head">
+    <h1>Download <em>Oni Blue</em></h1>
+    <p class="lead">Tell the page what you’ll install it on, and it picks the right file. Every installer is a live Oni Blue with a short install wizard.</p>
+  </header>
+
+  <div class="tiles">
+    <section class="win warn span-12" id="experimental" aria-labelledby="experimental-title">
+      <Icon name="flask" class="warn-icon" />
+      <div>
+        <h2 id="experimental-title">Very experimental: try it at your own risk</h2>
         <p>
           Oni Blue changes every day. Things will break, an update can stop working, and
           you may need to reinstall. Install it on a spare PC or in a virtual machine, not on
@@ -46,9 +55,9 @@ const usb = [
           you care about first.
         </p>
       </div>
-    </div>
+    </section>
 
-    <form class="picker" data-picker data-choices={JSON.stringify(choices)} aria-label="Find your download">
+    <form class="win picker span-12" id="pick" data-picker data-choices={JSON.stringify(choices)} aria-label="Find your download">
       <fieldset>
         <legend><span class="step">1</span>What will you install it on?</legend>
         <div class="options machines">
@@ -82,8 +91,9 @@ const usb = [
     </form>
 
     <!-- The Worker (web/worker) fills this with one section per edition and architecture
-         in the download bucket. The picker shows the one that matches. -->
-    <div id="builds">
+         in the download bucket. The picker shows the one that matches; with none showing,
+         the window hides (site.css). -->
+    <div class="win builds span-12" id="builds" aria-live="polite">
       <div class="latest">
         <h2>Newest build</h2>
         <p>The list of builds didn’t load. <a href="/download/latest">Download the newest Oni Blue DX for Intel or AMD PCs</a>, or reload this page in a minute.</p>
@@ -91,7 +101,7 @@ const usb = [
     </div>
 
     <!-- What the picker says when a choice has no installer (yet) -->
-    <div class="not-yet" data-not-yet="mac" hidden>
+    <div class="win not-yet span-12" data-not-yet="mac" hidden>
       <p class="tags"><span class="tag"><Icon name="apple-logo" />Asahi, aarch64</span><span class="tag"><Icon name="hourglass-medium" />Planned</span></p>
       <h2>Macs with Apple M1 or M2: planned</h2>
       <p>
@@ -102,7 +112,7 @@ const usb = [
       </p>
       <p>Until then, try Oni Blue in a virtual machine on another PC, or follow the work on the <a href="/board/">public board</a>.</p>
     </div>
-    <div class="not-yet" data-not-yet="arm" hidden>
+    <div class="win not-yet span-12" data-not-yet="arm" hidden>
       <p class="tags"><span class="tag"><Icon name="cpu" />aarch64</span><span class="tag"><Icon name="hourglass-medium" />No installer yet</span></p>
       <h2>ARM PCs: switch from another bootc system for now</h2>
       <p>
@@ -113,13 +123,13 @@ const usb = [
       </p>
       <Command code={rebase('oni-blue-dx')} />
     </div>
-    <div class="not-yet" data-not-yet="edition" hidden>
+    <div class="win not-yet span-12" data-not-yet="edition" hidden>
       <p class="tags"><span class="tag"><Icon name="desktop" />No dev tools</span><span class="tag"><Icon name="hourglass-medium" />Planned</span></p>
       <h2>Oni Blue without developer tools: planned</h2>
       <p>The edition without Podman, toolbox and the rest is planned. For now, take Oni Blue DX: it’s the same desktop, with those tools added.</p>
       <p><button class="ghost" type="button" data-pick-edition="dx"><Icon name="code" />Show Oni Blue DX</button></p>
     </div>
-    <div class="not-yet" data-not-yet="bootc" hidden>
+    <div class="win not-yet span-12" data-not-yet="bootc" hidden>
       <p class="tags"><span class="tag"><Icon name="terminal-window" />Any bootc system</span><span class="tag"><Icon name="check-circle" />Works today</span></p>
       <h2>Switch with one command</h2>
       <p>
@@ -128,32 +138,38 @@ const usb = [
       </p>
       <Command code={REBASE} />
     </div>
+  </div>
 
-    <div class="prose">
-      <h2 id="usb">Put it on a USB stick</h2>
-      <ol class="icon-steps">
+  <div class="tiles after">
+    <section class="win span-12" id="usb" aria-labelledby="usb-title">
+      <h2 id="usb-title">Put it on a <em>USB stick</em></h2>
+      <ol class="icon-steps pairs">
         {usb.map(([icon, text]) => <li><Icon name={icon} /><span set:html={text} /></li>)}
       </ol>
-      <p>
+      <p class="quiet">
         The installer asks for your keyboard, the disk (encrypted by default), your account,
         wallpapers, Wi-Fi and your privacy choices. It takes a whole disk. Nothing on your
         disks changes until you click <strong>Erase and install</strong>.
       </p>
+    </section>
 
-      <h2 id="switch">Already on another bootc system?</h2>
+    <section class="win span-7" id="switch" aria-labelledby="switch-title">
+      <h2 id="switch-title">Already on <em>bootc</em>?</h2>
       <p>
         On Bluefin, Aurora, Bazzite or another bootc system, on x86_64 or ARM, switch with one
         command and restart. Switching back works the same way.
       </p>
       <Command code={REBASE} />
+    </section>
 
-      <h2 id="updates">After you install</h2>
+    <section class="win span-5" id="updates" aria-labelledby="updates-title">
+      <h2 id="updates-title">After you <em>install</em></h2>
       <p>
         You don’t need a new ISO again. The system updates itself and switches over when you
         restart, and the last version stays in the boot menu. How each build is made and tested is
         in <a href={`${GITHUB}/blob/main/docs/RELEASES.md`}>How Oni Blue is released</a>, on GitHub.
         New here? Start with the <a href="/guide/">welcome guide</a>.
       </p>
-    </div>
+    </section>
   </div>
 </Base>

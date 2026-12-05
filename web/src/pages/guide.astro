@@ -14,29 +14,29 @@ const schema = [
 ];
 ---
 
-<Base title={`${title} | Oni Blue`} description={description} schema={schema} type="article">
-  <div class="wrap page">
-    <div class="prose">
-      <h1>Welcome to <em>Oni Blue</em></h1>
-      <p class="lead">
-        This is the same guide that opens at your first login, running in your browser. Tell it
-        where you’re coming from, then click around: the demos work here too.
-      </p>
-    </div>
+<Base title={`${title} | Oni Blue`} description={description} schema={schema} type="article" app="Welcome guide">
+  <header class="page-head">
+    <h1>Welcome to <em>Oni Blue</em></h1>
+    <p class="lead">
+      This is the same guide that opens at your first login, running in your browser. Tell it
+      where you’re coming from, then click around: the demos work here too.
+    </p>
+  </header>
+  <div class="win app-win">
     <div class="guide-frame" data-loading>
       <Mark small class="cycle" label="" />
       <iframe src="/guide-app/" title="Welcome to Oni Blue, the interactive guide" loading="lazy"></iframe>
     </div>
-    <div class="guide-actions">
+    <div class="app-foot">
       <p class="quiet">Arrow keys move between slides. Press <kbd>/</kbd> to search.</p>
       <a class="ghost" href="/guide-app/"><Icon name="arrows-out" />Open it full screen</a>
     </div>
   </div>
-  <div class="wrap page columns">
-    <nav class="toc" aria-label="On this page">
+  <div class="columns">
+    <nav class="win toc" aria-label="On this page">
       <ul>{sections.map((s) => <li><a href={`#${s.id}`} set:html={s.title} /></li>)}</ul>
     </nav>
-    <article class="prose">
+    <article class="win read">
       <h2>The guide as text</h2>
       <Fragment set:html={html} />
     </article>

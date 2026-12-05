@@ -2,26 +2,27 @@
 version: 1
 slug: "src-pages-index-astro"
 primary_target: "src/pages/index.astro"
-related_targets: ["src/pages/features.astro","src/pages/download.astro","src/pages/guide.astro","src/layouts/Base.astro"]
+related_targets: ["src/pages/features.astro","src/pages/download.astro","src/pages/guide.astro","src/pages/board.astro","src/pages/404.astro","src/pages/switch/[from].astro","src/layouts/Base.astro"]
 ---
 
-# Surface: the Oni Blue website (home first; every page shares the system)
+# Surface: the Oni Blue website (every page shares one desktop shell)
 
-Mode: Persuade (home, features, download, switching); Read (guide); Operate (board frame).
+Mode: Persuade (home, features, download, switching); Read (guide, switching text); Operate (board frame, download picker).
 Audience: newcomers and Linux nerds, equally (PRODUCT.md). Job: understand Oni Blue, get curious, try it safely.
-Owner's ask (2026-12-05): "ultra beautiful kinda feel like a mac site - but even better - big, beautiful hero unit, animations everywhere, delight moments everywhere, interactivity everywhere, clicking on a photo should open light boxes ... oh, I want to try this and that. And what does this do?" Guide stays on the OS side and is pulled in at build.
-Constraints: very-experimental notice stays; no invented numbers; the mark per BRAND.md; light and dark follow the visitor.
+Owner's asks: 2026-12-05 "ultra beautiful ... mac site but better ... animations, delight, interactivity everywhere ... lightboxes"; 2026-12-05 later "ultra makeover ... insanely beautiful ... really feel inspired from the os and its components and elements ... awe inspiring", and "always keep things in sync (images, docs, references) between the site and the builds".
+Round answers (2026-12-05): free rein on content (claims stay true, experimental warning stays); lean on all four: bar/dock/quick settings, frosted windows on the wallpapers, the launcher, the logo's motion; avoid: slow or heavy on phones, too much at once, fake-looking OS, generic distro page; every page this round.
+Constraints: no invented numbers; the mark per BRAND.md (no transparency, glow or recolor; now on top at rest; small mark under 40px); light and dark follow the visitor; transparent means frosted; facts that live in the OS come from the OS at build (web/src/lib/os.js, scripts/check-sync.mjs).
 
 ## Direction contract
 
-THESIS: The website is the Oni Blue desktop, on the web. It refuses the generic Linux-distro page (logo, three feature cards, screenshot, download button) and the dark-neon "developer OS" look; it stages the real desktop the way Apple stages a product, one big idea per screen.
+THESIS: The site is an Oni Blue desktop, and the logo is its map. The mark's three comets (Now, Next, Before: the three versions an atomic system keeps) are the home page's three chapters; the update step and rollback carry you between them. It refuses the generic distro page (logo, three cards, screenshot, button) and a painted fake desktop: every bar, dock, launcher and quick-settings part on the page works.
 
-OWN-WORLD: The in-OS guide's DMS 2.0 tokens, imported from the OS at build: Yoru night / Washi cream grounds, tonal panels one step up, Onibi and Ao blues as the only accent, DMS elevation shadows, 8/12% state layers, radius strength 38, pills that square up when pressed, blurred floating surfaces with a hairline edge. Atkinson Hyperlegible Next text, IBM Plex Sans Light display, Atkinson Mono for commands. Material 3 Expressive springs.
+OWN-WORLD: The OS's DMS 2.0 tokens from os-tokens.css on the Oni Blue wallpapers, rendered from branding at build and chosen like the OS does (light or dark, a new one every 15 minutes). Frosted DMS surfaces with a hairline edge: a floating bar, a dock with magnification and a "you are here" dot, a quick-settings panel, a launcher, windows with squircle corners and an accent border on the focused one. Plex Sans Light display, Atkinson text and mono, Phosphor duotone icons.
 
-STORY: See the desktop, believe it is finished and calm, poke at it ("what does this do?"), learn it rolls back, see how to recover settings, then try it in a VM, on a spare PC or by rebase.
+STORY: Land on a desktop whose mark boots. Read the promise, see the three comets labelled as the way through. Now: the real desktop, its parts explained, quick settings that restyle this very site, habits, details. Next: how an update arrives whole, signed and boot-tested. Before: roll back, safe mode, reset, check-health. Then try it: download picker, or one command on bootc.
 
-FIRST VIEWPORT: Full-bleed: huge Plex Light headline "A calm, beautiful Linux that just works." under the mark, which boots and then drifts (BRAND.md Motion; never a faded backdrop: BRAND.md bars transparency on the mark); below it the real desktop screenshot rises into a large framed window that scales up on scroll. Download and "Take the tour" pills under the headline; experimental line above the nav.
+FIRST VIEWPORT: Full-bleed wallpaper. Frosted bar on top: mark and name, page workspaces, live clock, Search (/), quick settings. Centre: the full mark at about 44vh booting, three frosted comet chips (Now, Next, Before) linking to the chapters. Under it the Plex Light headline "A calm, beautiful Linux that just works.", one line, Download (primary) and Take the tour. Dock floating at the bottom: launcher logo, guide, download, terminal (rebase command), source.
 
-FORM: seed: none (pinned) — "feel like a mac site - but even better", "based on Dux DMS and material expressive design", "stay in sync with the os". Signature interaction: hotspots on the real screenshots that light a part and explain it, plus a lightbox for every photo. Motion grammar: one orchestrated reveal per section on DMS curves, the mark's drift in the hero, comet burst on copy; all off with reduced motion.
+FORM: The mark is the map, position 7 of 7 on the ordered list; seed:97ac421e300373cd. Signature interaction: the chapter openers play the mark's own scenarios (unlock, update step, rollback, spin-up finish) as they arrive, with the bar's small mark turning to match; quick settings change the whole site's wallpaper, mode, window opacity and frost. Motion grammar: one moment per screen, DMS curves, all still with reduced motion.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
