@@ -762,6 +762,14 @@ html:not(.js) .picker { display: none; }
   .option:hover, .option:hover > .icon, .knobs li:hover > .icon { transform: none; translate: none; }
 }
 
+/* Phones, upright or turned, don't get the interactive welcome guide: it isn't made for
+   them (owner, 2026-12-05). .desk-only hides every invitation to try it */
+.phone-only { display: none; }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .desk-only.desk-only { display: none; }
+  .phone-only.phone-only { display: block; }
+}
+
 /* --- Smaller screens -------------------------------------------------------------------- */
 @media (max-width: 1340px) {
   .wide { display: none; }

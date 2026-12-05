@@ -29,7 +29,7 @@ export const PLACES = [
   ['Put it on a USB stick', '/download/#usb', 'Check the download, write it, boot from it'],
   ['Switch from another bootc system', '/download/#switch', 'One command on Bluefin, Aurora or Bazzite'],
   ['After you install', '/download/#updates', 'Updates, and how each build is made'],
-  ['Welcome guide', '/guide/', 'The guide from the OS, running in your browser'],
+  ['Welcome guide', '/guide/', 'What Oni Blue is and how to use it'],
   ['Switching from Windows', '/switch/windows/', 'Start menu, taskbar, File Explorer, Task Manager'],
   ['Switching from a Mac', '/switch/mac/', 'Spotlight, Mission Control, Finder, the Dock'],
   ['Coming from another Linux', '/switch/linux/', 'Image-based updates, Flatpak and Homebrew, Hyprland’s Lua config'],

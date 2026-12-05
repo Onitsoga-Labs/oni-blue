@@ -128,7 +128,7 @@ const spaces = [['top', 'Start'], ['now', 'Desktop'], ['next', 'Updates'], ['bef
     <p class="lead">A finished Hyprland desktop on Fedora Silverblue. Every update can be rolled back.</p>
     <p class="actions">
       <a class="button big" href="/download/"><Icon name="download-simple" />Download Oni Blue DX</a>
-      <a class="ghost big" href="/guide/"><Icon name="play" />Take the tour</a>
+      <a class="ghost big desk-only" href="/guide/"><Icon name="play" />Take the tour</a>
     </p>
   </section>
 
@@ -268,7 +268,7 @@ const spaces = [['top', 'Start'], ['now', 'Desktop'], ['next', 'Updates'], ['bef
             The guide opens by itself at your first login. It asks where you’re coming from, lets
             you try tiling, the keyboard and the launcher right there, and skips what you already know.
           </p>
-          <p class="actions"><a class="button" href="/guide/"><Icon name="cursor-click" />Try it in your browser</a></p>
+          <p class="actions desk-only"><a class="button" href="/guide/"><Icon name="cursor-click" />Try it in your browser</a></p>
         </div>
         <a class="zoom" href={await full(welcome)} data-caption="<b>Welcome to Oni Blue.</b> The interactive guide, open on the desktop.">
           <Picture src={welcome} {...half} alt="The interactive welcome guide open on the desktop" />
