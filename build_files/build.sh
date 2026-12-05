@@ -242,6 +242,10 @@ systemctl --global enable oni-housekeeping.timer   # weekly tidy-up: old trash, 
 # Fedora's grub-boot-success timer writes a flag to /boot, which is read-only on an image
 # system: it failed on every login and set nothing. bootc and greenboot track boot health.
 systemctl --global mask grub-boot-success.timer grub-boot-success.service
+# Toolbox and distrobox keep files owned by the account's subuids in its home. A tmpfiles Z
+# (chown everything, at every boot) on a home gives them to the account, and toolbox stops
+# starting after a restart (ONI-230: the test VM's login layer had one).
+( ! grep -rqsE '^Z[-!=~^+]*[[:space:]]+(/var)?/home' /usr/lib/tmpfiles.d /etc/tmpfiles.d )
 systemctl --global enable oni-browser-default.path # links always go through the browser picker (its own setting)
 
 # --- Homebrew (apps update without a restart) ------------------------------------
