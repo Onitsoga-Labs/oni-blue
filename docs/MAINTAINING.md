@@ -544,13 +544,10 @@ login, then every 2 minutes) copies those entries into `~/.local/share/applicati
 - Checked in the VM (2026-12-05): an app in a toolbox shows in the launcher and the dock
   with its icon, its dock menu has its actions, Pin to Dock works, and the pin starts it
   again.
-- **Known problem, not in our files (ONI-230):** after a restart, toolbox containers stop
-  starting ("failed to bind /etc/machine-id … must be superuser to use mount"), new ones
-  too. Toolbox uses `--userns keep-id`; after the restart those containers see the image's
-  files owned by uid 1000 instead of root, so the setuid `mount` runs as a normal user.
-  A fresh disk works until its first restart; fresh podman storage works again. Seen on
-  the published 45.20261205.88 with stock Fedora 45 podman 6.2.1 and containers-common
-  0.70. Our image ships no storage or containers config.
+- **Test disks only (ONI-230, fixed):** on test VM disks, toolbox containers stopped
+  starting after a restart ("must be superuser to use mount"). The test login layer
+  chowned the whole home at every boot; real installs never had that rule. See Toolbox
+  after a restart (ONI-230).
 
 ### Launcher
 
