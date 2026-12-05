@@ -14,5 +14,5 @@ if [ "${1:-}" != "--boot" ]; then
 fi
 
 test -s output/qcow2/disk.qcow2 || { echo "No VM disk found in output/qcow2/" >&2; exit 1; }
-echo "=== Starting the Oni Blue VM (login: oni / oni) ==="
+echo "=== Starting the ONI BLUE VM (login: oni / oni) ==="
 exec scripts/run-vm.sh

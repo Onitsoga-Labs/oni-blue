@@ -1,6 +1,6 @@
 # Live installer only: open the installer when the live session starts.
 [Unit]
-Description=Oni Blue installer
+Description=ONI BLUE installer
 After=graphical-session.target
 PartOf=graphical-session.target
 

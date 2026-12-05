@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Oni Blue's translations for helper text (notifications, dialogs, window messages).
+"""ONI BLUE's translations for helper text (notifications, dialogs, window messages).
 
 Same language order and files as OniI18n.qml: DMS's Language setting, then the system
 locale (LC_ALL, LC_MESSAGES, LANG), then English. Strings live in

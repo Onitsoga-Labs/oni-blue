@@ -12,17 +12,17 @@ seen="${XDG_RUNTIME_DIR:-/tmp}/oni-apps-status"
 T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
 case "$state" in
     waiting)    t="$(T "Waiting for the internet")"
-                if [ "$n" = 1 ]; then b="$(T "Connect to Wi-Fi or a cable. Then Oni Blue downloads 1 app from Flathub: the app store, video player and more.")"
-                else b="$(T "Connect to Wi-Fi or a cable. Then Oni Blue downloads %1 apps from Flathub: the app store, video player and more." "$n")"; fi ;;
+                if [ "$n" = 1 ]; then b="$(T "Connect to Wi-Fi or a cable. Then ONI BLUE downloads 1 app from Flathub: the app store, video player and more.")"
+                else b="$(T "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more." "$n")"; fi ;;
     installing) t="$(T "Getting your apps")"
                 if [ "$n" = 1 ]; then b="$(T "Downloading 1 app. It shows up in the launcher when it finishes.")"
                 else b="$(T "Downloading %1 apps. Each one shows up in the launcher as it finishes." "$n")"; fi ;;
     done)       t="$(T "Your apps are ready")"; b="$(T "Find them in the launcher. Bazaar, the app store, has more.")" ;;
-    retry)      t="$(T "Some apps didn't download")"; b="$(T "Oni Blue tries again in 5 minutes. They show up in the launcher once they're in.")" ;;
+    retry)      t="$(T "Some apps didn't download")"; b="$(T "ONI BLUE tries again in 5 minutes. They show up in the launcher once they're in.")" ;;
     *) exit 0 ;;
 esac
 # At login this runs before the desktop can show notices: wait for it (DMS, or GNOME),
 # and count a state as shown only once a notice really went out.
 gdbus wait --session --timeout 60 org.freedesktop.Notifications 2>/dev/null || true
-notify-send -a "Oni Blue" -i oni-blue "$t" "$b" 2>/dev/null && echo "$state $n" > "$seen"
+notify-send -a "ONI BLUE" -i oni-blue "$t" "$b" 2>/dev/null && echo "$state $n" > "$seen"
 exit 0

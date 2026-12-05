@@ -49,7 +49,7 @@ for path in sys.argv[1:]:
     c = re.sub(r"\n# Oni Blue: the menu's look.*?\nfi\n", "\n", c, flags=re.S)
     c = re.sub(r"^\t(oni_starting|if \[ -f \$oni_theme/starting\.cfg \].*)\n", "", c, flags=re.M)
     c = re.sub(r"(^search .* -l 'Oni-Blue-Installer'\n)", lambda m: m.group(1) + BLOCK, c, count=1, flags=re.M)
-    for name, cls in (("Install Oni Blue", "oni-install"), ("Install Oni Blue (safe graphics)", "oni-safe")):
+    for name, cls in (("Install ONI BLUE", "oni-install"), ("Install ONI BLUE (safe graphics)", "oni-safe")):
         head = re.escape(f"menuentry '{name}' ") + r"(--class " + cls + r" )?--class fedora (.*)\{\n"
         c, n = re.subn("^" + head, lambda m: f"menuentry '{name}' --class {cls} --class fedora {m.group(2)}{{\n{CALL}", c, flags=re.M)
         assert n == 1, (path, name, n)

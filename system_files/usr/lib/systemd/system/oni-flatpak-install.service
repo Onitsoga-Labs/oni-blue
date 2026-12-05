@@ -2,7 +2,7 @@
 # boot but only installs apps it hasn't offered before, so it's quick. Without internet it waits and starts once connected;
 # a failed download is tried again 5 minutes later.
 [Unit]
-Description=Install Oni Blue apps from Flathub
+Description=Install ONI BLUE apps from Flathub
 Wants=network-online.target
 After=network-online.target oni-flatpak-tray.service
 

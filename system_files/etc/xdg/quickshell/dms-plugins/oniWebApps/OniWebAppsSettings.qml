@@ -156,7 +156,7 @@ PluginSettings {
                 parts.push(root.t("Hidden: %1.").arg(root.webApps(s.hidden)));
             let line = parts.length ? parts.join(" ") : (s.found > 0 ? root.t("Nothing changed: web apps look as the browser made them.") : "");
             if (s.yours > 0)
-                line += (line ? " " : "") + root.t("You changed %1 yourself, so Oni Blue leaves those alone.").arg(root.webApps(s.yours));
+                line += (line ? " " : "") + root.t("You changed %1 yourself, so ONI BLUE leaves those alone.").arg(root.webApps(s.yours));
             return line;
         }
         font.pixelSize: Theme.fontSizeSmall
@@ -166,7 +166,7 @@ PluginSettings {
 
     StyledText {
         width: parent.width
-        text: root.t("Your own changes always win. Rename a web app (right-click → Edit) or show a hidden one (Settings → Launcher → Hidden apps), and Oni Blue leaves that app alone. New web apps are labeled within seconds, and removed ones go away by themselves.")
+        text: root.t("Your own changes always win. Rename a web app (right-click → Edit) or show a hidden one (Settings → Launcher → Hidden apps), and ONI BLUE leaves that app alone. New web apps are labeled within seconds, and removed ones go away by themselves.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap
@@ -185,7 +185,7 @@ PluginSettings {
 
     StyledText {
         width: parent.width
-        text: root.t("Removes every name Oni Blue added and shows every web app it hid. Switching this plugin off does the same.")
+        text: root.t("Removes every name ONI BLUE added and shows every web app it hid. Switching this plugin off does the same.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap

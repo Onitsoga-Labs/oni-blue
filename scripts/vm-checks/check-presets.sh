@@ -54,7 +54,7 @@ ok "no PresetsTab errors"            "! as journalctl --user -u dms --since '-5m
 as dms ipc call dash close >/dev/null 2>&1
 
 echo "== Keys: a shortcut of the person's own, then Mac, GNOME and back"
-pr apply --keys default --cmd-copy off >/dev/null; sleep 1   # start from Oni Blue's keys (an install may have picked Mac)
+pr apply --keys default --cmd-copy off >/dev/null; sleep 1   # start from ONI BLUE's keys (an install may have picked Mac)
 as dms keybinds set hyprland "SUPER + SHIFT + 4" "exec true" --desc "Mine" >/dev/null
 MINE=$(grep -F '"SUPER + SHIFT + 4"' $BU | grep -F 'Mine')
 pr apply --keys mac > $B/out.json; cat $B/out.json; sleep 1

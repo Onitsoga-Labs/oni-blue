@@ -940,12 +940,12 @@ DashTabComponent {
                 }
                 Note {
                     visible: !keysCard.hasKeys
-                    text: root.t("Oni Blue's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.")
+                    text: root.t("ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.")
                     font.pixelSize: Theme.fontSizeMedium
                 }
                 Note {
                     visible: keysCard.hasKeys
-                    text: keysCard.sel === "windows" ? root.t("Oni Blue already works like Windows: tap Win, Alt+Tab, Win+Tab, Win+Shift+S and more. Windows keys add these. All others stay as they are.") : root.t("These shortcuts change. All others stay as they are.")
+                    text: keysCard.sel === "windows" ? root.t("ONI BLUE already works like Windows: tap Win, Alt+Tab, Win+Tab, Win+Shift+S and more. Windows keys add these. All others stay as they are.") : root.t("These shortcuts change. All others stay as they are.")
                 }
                 Column {
                     width: parent.width
@@ -1007,7 +1007,7 @@ DashTabComponent {
                                     { caps: ["⌘", "⇧", "Z"], does: root.t("With ⇧, as Ctrl+Shift: ⌘⇧Z redoes, ⌘⇧T opens the closed tab again.") },
                                     { caps: ["⌥", "←"], does: root.t("Text: ⌘← and ⌘→ go to the start or end of the line, ⌥← and ⌥→ by word, ⌘↑ and ⌘↓ to the top or bottom. ⌥⌫ deletes a word.") },
                                     { caps: ["⌘", "["], does: root.t("Browsers: ⌘[ and ⌘] go back and forward, ⌘Y shows history. Terminals: ⌘K clears.") },
-                                    { caps: ["⌃", "⌘", "V"], does: root.t("Oni Blue's own keys move to ⌃⌘: ⌃⌘V clipboard history, ⌃⌘A quick settings, ⌃⌘N notifications, ⌃⌘, Settings.") },
+                                    { caps: ["⌃", "⌘", "V"], does: root.t("ONI BLUE's own keys move to ⌃⌘: ⌃⌘V clipboard history, ⌃⌘A quick settings, ⌃⌘N notifications, ⌃⌘, Settings.") },
                                     { caps: ["⌃", "→"], does: root.t("Desktops: ⌃← and ⌃→, or ⌃1 to ⌃9. ⌃⇧1 to ⌃⇧9 moves the window there.") }
                                 ]
                                 delegate: Row2 {
@@ -1170,7 +1170,7 @@ DashTabComponent {
                         wrapMode: Text.WordWrap
                         color: Theme.surfaceTextMedium
                         font.pixelSize: Theme.fontSizeSmall
-                        text: root.t("Shortcuts, gestures and scrolling go back to how Oni Blue starts. Shortcuts you set yourself stay.")
+                        text: root.t("Shortcuts, gestures and scrolling go back to how ONI BLUE starts. Shortcuts you set yourself stay.")
                     }
                     DButton {
                         id: resetButton
@@ -1178,7 +1178,7 @@ DashTabComponent {
                         anchors.verticalCenter: parent.verticalCenter
                         variant: "outlined"
                         enabled: !root.busy
-                        text: root.t("Back to Oni Blue's defaults")
+                        text: root.t("Back to ONI BLUE's defaults")
                         onClicked: root.pickDefaults()
                     }
                 }

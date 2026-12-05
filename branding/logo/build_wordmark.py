@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Oni Blue wordmark lockups (owner's pick: D2, "BLUE" in Onibi fire).
+"""Build the ONI BLUE wordmark lockups (owner's pick: D2, "BLUE" in Onibi fire).
 
 Horizontal lockup: the full mark, then ONI BLUE in Outfit ExtraBold, with the
 edition tag (• DX •) under it in Plus Jakarta Sans SemiBold. The gap between mark
@@ -112,7 +112,7 @@ def lockup(mark_svg, name_c, fire_c, tag_c, tag='DX', scale=1.0, ox=0.0, oy=0.0)
     return g, width, H
 
 
-def svg(w, h, body, bg=None, title='Oni Blue'):
+def svg(w, h, body, bg=None, title='ONI BLUE'):
     r = f'<rect width="{w:.0f}" height="{h:.0f}" fill="{bg}"/>' if bg else ''
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.2f} {h:.2f}" '
             f'width="{w:.0f}" height="{h:.0f}"><title>{title}</title>{r}{body}</svg>\n')
@@ -133,14 +133,14 @@ def main():
         for tag in ('DX', ''):
             body, w, h = lockup(mark(mfile, name, recolor), nc, fc, tc, tag=tag)
             fn = f'oni-blue-wordmark{"-dx" if tag else ""}-{name}.svg'
-            open(os.path.join(OUT, fn), 'w').write(svg(w, h, body, title='Oni Blue DX' if tag else 'Oni Blue'))
+            open(os.path.join(OUT, fn), 'w').write(svg(w, h, body, title='ONI BLUE DX' if tag else 'ONI BLUE'))
             print(fn, f'{w:.0f}x{h:.0f}')
 
     # Words only, for the boot splash (it draws the mark itself and slides it aside).
     # Same scale as the mark: 344 units tall, words start at x = 0.
     body, w, h = lockup('', CREAM, FIRE, MIST, tag='DX', ox=-(H + GAP))
     open(os.path.join(OUT, 'oni-blue-wordmark-dx-text-on-dark.svg'), 'w').write(
-        svg(w - H - GAP, h, body, title='Oni Blue DX'))
+        svg(w - H - GAP, h, body, title='ONI BLUE DX'))
     print('oni-blue-wordmark-dx-text-on-dark.svg')
 
     # Words only, stacked and centered: for places that put the words under the mark
@@ -157,7 +157,7 @@ def main():
     name, _ = text_paths(OUTFIT, [('ONI ', CREAM), ('BLUE', FIRE)], NAME_SIZE, NAME_TRACK, (w - nw) / 2, name_base)
     tag, _ = text_paths(JAKARTA, [('• DX •', MIST)], TAG_SIZE, TAG_TRACK, (w - tw) / 2, tag_base)
     open(os.path.join(OUT, 'oni-blue-wordmark-dx-text-centered-on-dark.svg'), 'w').write(
-        svg(w, H, name + tag, title='Oni Blue DX'))
+        svg(w, H, name + tag, title='ONI BLUE DX'))
     print('oni-blue-wordmark-dx-text-centered-on-dark.svg', f'{w:.0f}x{H:.0f}')
 
     # GitHub social preview: D2 on night, with the one-line pitch under it
@@ -177,7 +177,7 @@ def main():
     glow = (f'<defs><radialGradient id="glow"><stop offset="0" stop-color="{FIRE}" stop-opacity=".22"/>'
             f'<stop offset="1" stop-color="{FIRE}" stop-opacity="0"/></radialGradient></defs>'
             f'<circle cx="{(W - w * sc) / 2 + H * sc / 2:.1f}" cy="{oy + H * sc / 2:.1f}" r="260" fill="url(#glow)"/>')
-    open(os.path.join(OUT, 'oni-blue-social-preview.svg'), 'w').write(svg(W, Hs, glow + g + p, bg=NIGHT, title='Oni Blue DX'))
+    open(os.path.join(OUT, 'oni-blue-social-preview.svg'), 'w').write(svg(W, Hs, glow + g + p, bg=NIGHT, title='ONI BLUE DX'))
     print('oni-blue-social-preview.svg 1280x640')
 
 

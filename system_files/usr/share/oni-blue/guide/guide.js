@@ -1,4 +1,4 @@
-/* Welcome to Oni Blue: the interactive guide.
+/* Welcome to ONI BLUE: the interactive guide.
    Plain script, no network, no modules: it runs from file:// in a browser.
    Shortcuts come from /etc/skel/.config/hypr/dms/binds.lua (the shipped defaults).
    Words come from docs/GUIDE.md. Progress is kept in localStorage only. */
@@ -702,7 +702,7 @@
     }
     function closeLauncher() { launcher.classList.remove('open'); }
 
-    // Oni Blue's title bar buttons (hyprbars): maximize, then close at the far right.
+    // ONI BLUE's title bar buttons (hyprbars): maximize, then close at the far right.
     // Their glyphs show while the pointer is on the bar.
     function addBarButtons(e, id) {
       var b = el('span', 'tbtns', '<button type="button" class="tbtn max" tabindex="-1" aria-label="' + esc(T('Maximize')) + '">+</button><button type="button" class="tbtn cls" tabindex="-1" aria-label="' + esc(T('Close')) + '">×</button>');
@@ -886,11 +886,11 @@
   /* ---------------------------------------------------------- the pieces */
   // like: what each piece compares to, for where you come from. go: the slide that explains it.
   var PIECES = [
-    { id: 'oni', ico: 'planet', name: 'Oni Blue', sub: N('The whole thing'), go: 'what', what: N('The whole operating system: everything below, set up to work together.'),
+    { id: 'oni', ico: 'planet', name: 'ONI BLUE', sub: N('The whole thing'), go: 'what', what: N('The whole operating system: everything below, set up to work together.'),
       like: { windows: N('Windows as a whole'), mac: N('macOS as a whole'), linux: N('A distro: Fedora Silverblue with Hyprland and DMS, set up for you'), 'new': N('iOS or Android on a phone') } },
     { id: 'hyprland', ico: 'squares-four', name: 'Hyprland', sub: N('Places your windows'), go: 'hypr', what: N('It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.'),
       like: { windows: N('The part of Windows that moves and snaps windows'), mac: N('The part of macOS that moves windows, plus Spaces'), linux: N('A tiling Wayland compositor, like sway, with animations'), 'new': N('Split-screen on a tablet, done for you') } },
-    { id: 'dms', ico: 'app-window', name: 'DMS', sub: N('Everything around your windows'), go: 'dms', what: N('Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like Oni Blue\'s launcher.'),
+    { id: 'dms', ico: 'app-window', name: 'DMS', sub: N('Everything around your windows'), go: 'dms', what: N('Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like ONI BLUE\'s launcher.'),
       like: { windows: N('The taskbar, Start menu, Action Center and lock screen together'), mac: N('The menu bar, Dock, Spotlight and Control Center together'), linux: N('A full shell in one: bar, launcher, notifications and settings, written for Quickshell'), 'new': N('The home screen, the status bar and the pull-down settings on a phone') } },
     { id: 'fedora', ico: 'shield-check', name: 'Fedora Silverblue', sub: N('The foundation'), go: 'silverblue', what: N('The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.'),
       like: { windows: N('The part of Windows you never see, with System Restore built in'), mac: N('The part of macOS you never see, sealed so apps can\'t change it'), linux: N('Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest'), 'new': N('The engine under the hood') } }
@@ -953,7 +953,7 @@
     windows: {
       lede: N('Most Windows keys work here too. Search for the thing you reach for.'),
       rows: [
-        [N('Start menu'), N('Press and release {Super}, or click the Oni Blue logo at the left end of the dock')],
+        [N('Start menu'), N('Press and release {Super}, or click the ONI BLUE logo at the left end of the dock')],
         [N('Search (Win+S)'), N('Press {Super+Space} and type. The launcher finds apps, files, settings and more')],
         [N('Taskbar'), N('The bar at the top of the screen')],
         [N('System tray (clock, Wi-Fi, volume)'), N('The top bar: the clock in the middle, Wi-Fi and volume on the right')],
@@ -973,7 +973,7 @@
         [N('Task View / virtual desktops'), N('{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}')],
         [N('Alt+Tab, Alt+F4, Ctrl+Alt+Del'), N('The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}')],
         [N('Microsoft Store'), N('**Bazaar**')],
-        [N('Edge / Chrome'), N('**GNOME Web** comes with Oni Blue. Want Firefox, Chrome or Brave? Get it in Bazaar')],
+        [N('Edge / Chrome'), N('**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar')],
         [N('Choosing a browser profile'), N('{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings')],
         [N('Windows Update'), N('Automatic. It never restarts your computer for you')],
         [N('System Restore'), N('Choose the previous version in the boot menu')],
@@ -1001,7 +1001,7 @@
         [N('Screenshot (⌘+Shift+4)'), N('{Super+Shift+S}. With Mac keys from the Your Style app: ⌘⇧3, ⌘⇧4 and ⌘⇧5')],
         [N('Emoji & Symbols (Ctrl+⌘+Space)'), N('{Super+.}')],
         [N('App Store'), N('**Bazaar**')],
-        [N('Dock'), N('The dock at the bottom of the screen. The Oni Blue logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}')],
+        [N('Dock'), N('The dock at the bottom of the screen. The ONI BLUE logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}')],
         [N('The menu bar\'s app menus'), N('Each app keeps its menus in its own window')],
         [N('Time Machine'), N('Rollback covers the system only. Use a backup app for your files')],
         [N('Keys, touchpad and scrolling like a Mac'), N('The **Your Style** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar')]
@@ -1014,7 +1014,7 @@
   var LINUX = [
     [N('No `sudo dnf install` on the system'), N('The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.')],
     [N('Updates are whole images'), N('They\'re built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you\'re running.')],
-    [N('It reports itself as Oni Blue, built on Fedora'), N('`/etc/os-release` says `ID=oni-blue` and `ID_LIKE="fedora"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say "unsupported", so use its Fedora instructions or a toolbox.')],
+    [N('It reports itself as ONI BLUE, built on Fedora'), N('`/etc/os-release` says `ID=oni-blue` and `ID_LIKE="fedora"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say "unsupported", so use its Fedora instructions or a toolbox.')],
     [N('Hyprland uses its Lua config'), N('`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.')],
     [N('Used to GNOME?'), N('The **Your Style** app has GNOME keys: Super+A for apps, Super+V for notifications, Super+Page Up and Page Down for desktops. Change any of them in DMS Settings → Keybinds.')],
     [N('The session runs under uwsm'), N('Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.')],
@@ -1037,7 +1037,7 @@
     [/^ujust check-health/, [N('# Checks updates, disks, space and services.')]],
     [/^ujust clean-system/, [N('# Frees up space safely.')]],
     [/^ujust privacy/, [N('# Shows what this computer shares, and how to change each one.'), N('# Nothing is shared unless you chose it.')]],
-    [/^ujust\b/, [N('# Oni Blue\'s helper commands. Try ujust check-health.')]],
+    [/^ujust\b/, [N('# ONI BLUE\'s helper commands. Try ujust check-health.')]],
     [/^uwsm app/, [N('# Starts the app as a systemd unit. Use this form in your binds.')]],
     [/^uwsm stop/, [N('# Logs you out.')]],
     [/^(ls|ll|lt)\b/, [N('# ls, ll and lt run eza here.')]],
@@ -1612,8 +1612,8 @@
           });
         } else if (n === 3) {
           menu.classList.add('open');
-          $('#bootnow').textContent = 'Oni Blue (' + T('Version %1', st.now) + ')';
-          $('#bootbefore').textContent = 'Oni Blue (' + T('Version %1, previous', st.before) + ')';
+          $('#bootnow').textContent = 'ONI BLUE (' + T('Version %1', st.now) + ')';
+          $('#bootbefore').textContent = 'ONI BLUE (' + T('Version %1, previous', st.before) + ')';
           $('#bootbefore').focus();
           status.innerHTML = T('Restart and hold Shift: the boot menu lists both versions. Pick the previous one.');
         }
@@ -1677,11 +1677,11 @@
     initHave();
   }
 
-  /* What comes with Oni Blue. fh: downloads from Flathub at first start (flatpaks.list);
+  /* What comes with ONI BLUE. fh: downloads from Flathub at first start (flatpaks.list);
      the rest are in the image. Keep in step with flatpaks.list and packages.txt. */
   var HAVE = [
-    { g: N('Oni Blue\'s own'), apps: [
-      { n: N('Welcome to Oni Blue'), t: N('This guide. Open it again from the launcher any time.') },
+    { g: N('ONI BLUE\'s own'), apps: [
+      { n: N('Welcome to ONI BLUE'), t: N('This guide. Open it again from the launcher any time.') },
       { n: N('Your Style'), t: N('Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.') },
       { n: N('Title bars'), t: N('Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.') },
       { n: N('Wallpapers'), t: N('Add your own wallpapers and sort them into Dark, Light or Both.') },
@@ -1744,9 +1744,9 @@
     // The welcome app passes on how the first-start download is going (/run/oni-blue/apps)
     var st = String((window.oniDefaults || {}).apps || '').split(' '), n = st[1] || '';
     var apps = n === '1' ? '1 app' : n + ' apps';
-    var msg = { waiting: 'Waiting for the internet. Connect, and Oni Blue downloads ' + apps + ' from Flathub.',
+    var msg = { waiting: 'Waiting for the internet. Connect, and ONI BLUE downloads ' + apps + ' from Flathub.',
                 installing: 'Downloading ' + apps + ' now. Each one shows up in the launcher as it finishes.',
-                retry: 'Some apps didn\'t download. Oni Blue tries again in 5 minutes.' }[st[0]];
+                retry: 'Some apps didn\'t download. ONI BLUE tries again in 5 minutes.' }[st[0]];
     if (msg) { var p = $('#havenow'); p.textContent = msg; p.hidden = false; }
   }
 
@@ -2099,7 +2099,7 @@
       var n = TD.filter(function (t) { return S.todo[t[0]]; }).length;
       ring.style.strokeDashoffset = String(527.8 * (1 - n / TD.length));
       count.textContent = T('%1 of %2', n, TD.length);
-      msg.textContent = n === TD.length ? T('All done. Enjoy Oni Blue.') : n ? T('Keep going.') : T('Take your time.');
+      msg.textContent = n === TD.length ? T('All done. Enjoy ONI BLUE.') : n ? T('Keep going.') : T('Take your time.');
       if (cheer && n === TD.length && !calm()) {
         // The spin-up finish from BRAND.md: ramp up, then land with "now" on top.
         mark.classList.remove('spinup'); void mark.getBoundingClientRect(); mark.classList.add('spinup');
@@ -2118,7 +2118,7 @@
     var PARTS = [
       ['bar', N('Bar'), null, N('The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.')],
       ['launcher', N('Launcher'), 'Super', N('Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.')],
-      ['dock', N('Dock'), null, N('The dock at the bottom. The Oni Blue logo at its left end opens the launcher too.')],
+      ['dock', N('Dock'), null, N('The dock at the bottom. The ONI BLUE logo at its left end opens the launcher too.')],
       ['notif', N('Notifications'), 'Super+N', N('{Super+N} shows your notifications.')],
       ['cc', N('Control center'), 'Super+A', N('{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.')],
       ['lock', N('Lock screen'), 'Super+L', N('{Super+L} locks the screen.')],
@@ -2150,7 +2150,7 @@
         b.addEventListener('click', function () { show(p[0]); });
         box.appendChild(b);
         if (i > 5) return; // the list on the left keeps to the six you meet first
-        var d = el('div', '', '<span><small>' + esc(where) + '</small>' + esc(T(lk[p[0]])) + '</span><svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg><span><small>' + T('On Oni Blue') + '</small><b>' + esc(T(p[1])) + '</b></span>');
+        var d = el('div', '', '<span><small>' + esc(where) + '</small>' + esc(T(lk[p[0]])) + '</span><svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg><span><small>' + T('On ONI BLUE') + '</small><b>' + esc(T(p[1])) + '</b></span>');
         d.dataset.id = p[0]; d.tabIndex = 0; d.setAttribute('role', 'button');
         d.addEventListener('click', function () { show(p[0]); });
         d.addEventListener('mouseenter', function () { show(p[0]); });
@@ -2192,7 +2192,7 @@
       [N('Web apps'), N('Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.'), 'web'],
       [N('Window transparency'), N('Solid windows, or see-through at your DMS Window opacity, from a button in the bar.'), 'glass'],
       [N('Light or dark'), N('Switches DMS between light and dark mode, from a button in the bar.'), 'light'],
-      ['Wisp', N('Says what\'s opening when you press a shortcut. Oni Blue\'s own.'), 'wisp'],
+      ['Wisp', N('Says what\'s opening when you press a shortcut. ONI BLUE\'s own.'), 'wisp'],
       [N('Color picker'), N('Pick any color on the screen with {Super+Shift+C}, like PowerToys.'), 'color'],
       [N('Emoji'), N('Press {Super+.}, search by name, and Enter types it and copies it.'), 'emoji'],
       [N('Battery backup'), N('Shows a battery backup (UPS) in the bar. Hidden until one is set up.'), 'ups']
@@ -2390,7 +2390,7 @@
               pdf: 'file-pdf', link: 'link', folder: 'folder-open' };
     function ic(k) { return ph(I[k]); }
     // The welcome app tells the page what this computer really uses (window.oniDefaults).
-    // On the web, or before it knows, the examples name Oni Blue's own apps and no browser.
+    // On the web, or before it knows, the examples name ONI BLUE's own apps and no browser.
     var D = window.oniDefaults || {};
     function app(k, ours) { return D[k] || ours; }
     var browsers = D.browsers || [];
@@ -2569,7 +2569,7 @@
   /* ------------------------------------------------------ the chapter checks */
   var CHAPTERS = [
     { id: 'hello', name: N('Welcome') },
-    { id: 'oni', name: 'Oni Blue', check: 'Oni Blue', tk: [
+    { id: 'oni', name: 'ONI BLUE', check: 'ONI BLUE', tk: [
       null,
       N('It\'s made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.'),
       N('You don\'t need the names to use it. They help when you search for help.')] },
@@ -2596,8 +2596,8 @@
     { id: 'ready', name: N('Ready') }
   ];
   // The first takeaway names what you come from, as one whole sentence each
-  var OSLINE = { windows: N('Oni Blue is the operating system: it runs your computer, like Windows did.'), mac: N('Oni Blue is the operating system: it runs your computer, like macOS did.'),
-    linux: N('Oni Blue is the operating system: it runs your computer, like your last distro did.'), 'new': N('Oni Blue is the operating system: it runs your computer, like iOS or Android does on a phone.') };
+  var OSLINE = { windows: N('ONI BLUE is the operating system: it runs your computer, like Windows did.'), mac: N('ONI BLUE is the operating system: it runs your computer, like macOS did.'),
+    linux: N('ONI BLUE is the operating system: it runs your computer, like your last distro did.'), 'new': N('ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.') };
   function chName(id) { return CHAPTERS.filter(function (c) { return c.id === id; })[0]; }
   var CHECKICON = '<svg class="ph" aria-hidden="true"><use href="#ph-check"/></svg>';
   function drawChecks() {
@@ -3345,7 +3345,7 @@
       if (i) S.slide = name;   // opening on the first slide keeps the place to pick up at
       S.seen[name] = 1; save();
       try { history.replaceState(null, '', '#' + name); } catch (e) { /* file:// in some engines */ }
-      document.title = (i ? s.getAttribute('data-title') + ' · ' : '') + T('Welcome to Oni Blue');
+      document.title = (i ? s.getAttribute('data-title') + ' · ' : '') + T('Welcome to ONI BLUE');
       paintBar();
       $('#count').textContent = (i + 1) + ' / ' + slides.length;
       $('#prevbtn').disabled = i === 0;
@@ -3462,7 +3462,7 @@
       hypr: [N('Hyprland, at the bottom'), N('It draws the windows themselves and moves them around. You met it a moment ago.')],
       qs: [N('Quickshell, in the middle'), N('A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.')],
       dms: [N('DMS, on top'), N('The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.')],
-      plug: [N('Plugins'), N('Small add-ons for DMS. Oni Blue brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.')]
+      plug: [N('Plugins'), N('Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.')]
     };
     var qi = $('#qinfo'), qcur = null, qkept = 'qs';
     function q(k) {
@@ -3531,7 +3531,7 @@
   }
 
   /* -------------------------------------------------------------- launcher */
-  // Oni Blue's launcher (the oniLauncher plugin), drawn small: chips with More ▾, the
+  // ONI BLUE's launcher (the oniLauncher plugin), drawn small: chips with More ▾, the
   // wheel and Ctrl+Tab between chips, Ctrl+1–9, = for sums, the gear.
   function initLauncher() {
     var q = $('#lxq'), chipsBox = $('#lxchips'), more = $('#lxmore'), list = $('#lxlist'), live = $('#lxlive'), gear = $('#lxgear');
@@ -3666,7 +3666,7 @@
     function draw() {
       seg('#prkeys', 'keys'); seg('#prgest', 'gest'); seg('#prscroll', 'scroll');
       var h = '', ks = KEYS[pick.keys];
-      h += '<p class="crumb">' + esc(ks ? T('These shortcuts change. All others stay as they are.') : T('Oni Blue\'s own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.')) + '</p>';
+      h += '<p class="crumb">' + esc(ks ? T('These shortcuts change. All others stay as they are.') : T('ONI BLUE\'s own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.')) + '</p>';
       if (ks) h += ks.map(function (k) { return '<div class="prchg">' + comboHTML(k[0]) + '<span>' + esc(T(k[1])) + '</span></div>'; }).join('');
       var g = GEST[pick.gest], sc = SCROLL[pick.scroll];
       h += '<div class="prchg"><span class="prk">' + esc(T(g[0])) + '</span><span>' + esc(T(g[1])) + '</span></div>';
@@ -3688,7 +3688,7 @@
     draw();
   }
 
-  // Presets changed some keys on this computer: the lists here show Oni Blue's own
+  // Presets changed some keys on this computer: the lists here show ONI BLUE's own
   function presetNote() {
     var k = (window.oniDefaults || {}).presetKeys, c = $('#s-mouse .callout p');
     if (!c || !/^(windows|mac|gnome)$/.test(k || '')) return;

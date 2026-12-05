@@ -55,7 +55,7 @@ if [ "$cmd" = notice ]; then
         | select(.installed and .stale)
         | [.name, (if .daysSinceOk >= 0 then "\(.daysSinceOk)" else "" end)]')
     [ -z "$msg" ] && exit 0
-    notify-send -a "Oni Blue" -i dialog-warning "$(tr "A browser isn't getting its updates")" \
+    notify-send -a "ONI BLUE" -i dialog-warning "$(tr "A browser isn't getting its updates")" \
         "$(tr "%1 Type ujust browsers in a terminal to see more." "$msg")" 2>/dev/null || true
     echo "$today" > "$state/vendor-browsers-notice"
     exit 0

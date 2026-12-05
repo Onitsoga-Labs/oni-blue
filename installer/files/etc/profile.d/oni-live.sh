@@ -9,7 +9,7 @@ if [ "$(id -un)" = liveuser ] && [ "$(tty)" = /dev/tty1 ] && [ -z "${WAYLAND_DIS
     oni_fails=0
     while [ "$oni_fails" -lt 3 ]; do
         clear
-        printf '\n\n\n      Starting Oni Blue...\n'
+        printf '\n\n\n      Starting ONI BLUE...\n'
         oni_t0=$(date +%s)
         uwsm start -g -1 -e -D Hyprland hyprland.desktop >>"$oni_log" 2>&1
         # A desktop that ran a while was closed on purpose: start it again.
@@ -20,10 +20,10 @@ if [ "$(id -un)" = liveuser ] && [ "$(tty)" = /dev/tty1 ] && [ -z "${WAYLAND_DIS
     cat <<'EOF'
 
 
-      Oni Blue's desktop couldn't start on this computer.
+      ONI BLUE's desktop couldn't start on this computer.
 
       Restart, and in the menu on the USB stick choose
-      "Install Oni Blue (safe graphics)".
+      "Install ONI BLUE (safe graphics)".
 
       What went wrong is written in /run/user/1000/oni-live-session.log
       (type: less /run/user/1000/oni-live-session.log)

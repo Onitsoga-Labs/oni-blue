@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the Oni Blue boot menu theme (GRUB gfxmenu).
+"""Render the ONI BLUE boot menu theme (GRUB gfxmenu).
 
 Usage: render-grub-theme.py <mark-on-dark.svg> <wordmark-text-centered-on-dark.svg> <fonts dir> <out dir>
 (also needs JetBrains Mono, jetbrains-mono-fonts, for GRUB's text window)
@@ -88,7 +88,7 @@ HINT_W, HINT_H = 520, 24
 text_png("hint", HINT_W, HINT_H, "↑ ↓  choose      ·      Enter  start", 16, 400, MUTED, "middle")
 LABEL_W = MENU_W - 2 * (PAD + 20)
 os.makedirs(os.path.join(out, "icons"), exist_ok=True)
-for cls, label in [("oni-install", "Install Oni Blue"), ("oni-safe", "Install Oni Blue (safe graphics)")]:
+for cls, label in [("oni-install", "Install ONI BLUE"), ("oni-safe", "Install ONI BLUE (safe graphics)")]:
     text_png(f"icons/{cls}", LABEL_W, ITEM_H, label, 22, 500, CREAM)
 
 
@@ -212,7 +212,7 @@ lines += [f'echo "{centred("Starting the installer...")}"', 'echo " "',
 open(os.path.join(out, "starting.cfg"), "w").write("\n".join(lines) + "\n")
 open(os.path.join(out, "theme-usb.txt"), "w").write(usb)
 
-cfg = """# Turn on the Oni Blue boot menu theme. Set $oni_theme to this folder first.
+cfg = """# Turn on the ONI BLUE boot menu theme. Set $oni_theme to this folder first.
 # Made by build_files/render-grub-theme.py.
 insmod gfxterm
 insmod gfxmenu

@@ -2,6 +2,6 @@
 # Live installer only (oni-live-setup.service): the liveuser account, with no
 # password. tty1 logs it in and starts Hyprland (getty@tty1 drop-in, profile.d).
 set -eu
-id liveuser >/dev/null 2>&1 || useradd -m -c "Oni Blue" -G wheel liveuser
+id liveuser >/dev/null 2>&1 || useradd -m -c "ONI BLUE" -G wheel liveuser
 passwd -d liveuser >/dev/null
 chown -R liveuser: /var/home/liveuser

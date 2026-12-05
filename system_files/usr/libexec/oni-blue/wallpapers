@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Wallpapers: Oni Blue's app to add, sort, group and pick your own wallpapers.
+"""Wallpapers: ONI BLUE's app to add, sort, group and pick your own wallpapers.
 
     wallpapers [FILE...]        open the window (with files: ready to add them)
     wallpapers list             print everything the window shows (JSON)
@@ -7,7 +7,7 @@
     wallpapers analyze PATH...  look at pictures (or folders) before adding: one JSON line each
     wallpapers pick [--folder]  ask the desktop's file dialog for pictures (or a folder)
     wallpapers add [FILE]       add pictures: JSON (FILE or stdin) {"items": [{"src", "look", "group"}], "group"}
-    wallpapers add-builtin      copy Oni Blue's own set into the folders
+    wallpapers add-builtin      copy ONI BLUE's own set into the folders
     wallpapers look LOOK ID...  dark, light or any ("Both"): show the pictures in that mode
     wallpapers pause ID... | resume ID...    out of rotation and back (nothing deleted)
     wallpapers group-set NAME ID...          only this group for the pictures ("" for none)
@@ -589,7 +589,7 @@ NEXT_PICK = 'next'   # in wallpaper-next.json: let DMS pick its next one at the 
 
 
 def builtin_default(mode):
-    """Oni Blue's own picture for a mode, in /usr (always there): only when a mode has none."""
+    """ONI BLUE's own picture for a mode, in /usr (always there): only when a mode has none."""
     for f in (f'oni-blue-procession-{mode}.png',):
         if os.path.isfile(os.path.join(BUILTIN, mode, f)):
             return os.path.join(BUILTIN, mode, f)
@@ -667,7 +667,7 @@ def fix_wallpapers(before, after, dms, moved, touched):
     for m in modes:
         p = dms[m]
         if not p or not p.startswith(base + '/'):
-            continue        # not one of ours (Oni Blue's set in /usr, or elsewhere): left alone
+            continue        # not one of ours (ONI BLUE's set in /usr, or elsewhere): left alone
         old = find_pic(before, p)
         gone = not os.path.exists(p) or p in after['bridges']
         if not gone and not (old and old['id'] in touched):
@@ -749,7 +749,7 @@ def missing(path):
 
 def make_bridges(before, dms, moved):
     """Right after a change, before anything else: each path DMS still uses whose file
-    just moved gets a link to the picture's new place (Oni Blue's own if it was trashed)."""
+    just moved gets a link to the picture's new place (ONI BLUE's own if it was trashed)."""
     b = read_bridges()
     made = []
     base = before['base']
@@ -1769,7 +1769,7 @@ def cmd_add_builtin():
         except OSError:
             pass
     if not items:
-        raise Fail(tr("Oni Blue's own wallpapers aren't on this computer."))
+        raise Fail(tr("ONI BLUE's own wallpapers aren't on this computer."))
     # Skip the ones already here (same content)
     for i in items:
         i['size'] = os.path.getsize(i['src'])
@@ -1778,8 +1778,8 @@ def cmd_add_builtin():
     have = {(p['size'], full_hash(p['real'])) for p in scan(base_dir())['pics'] if p['size'] in sizes}
     items = [i for i in items if (i['size'], full_hash(i['src'])) not in have]
     if not items:
-        return {'ok': True, 'message': tr("Oni Blue's own wallpapers are all here already.")}
-    return cmd_add({'items': items, 'group': 'Oni Blue'})
+        return {'ok': True, 'message': tr("ONI BLUE's own wallpapers are all here already.")}
+    return cmd_add({'items': items, 'group': 'ONI BLUE'})
 
 
 # ---------------------------------------------------------------- reading

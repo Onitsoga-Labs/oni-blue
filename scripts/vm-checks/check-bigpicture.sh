@@ -31,7 +31,7 @@ quit() { pkill -f "bp-win.py $1 " ; sleep 2; }
 pkill -f bp-win.py; sleep 1
 
 echo "config errors: $(as hyprctl configerrors 2>&1 | tr '\n' ' ')"
-ok "Hyprland takes Oni Blue's rules with no error" "! as hyprctl configerrors 2>&1 | grep -q 'rules.lua'"
+ok "Hyprland takes ONI BLUE's rules with no error" "! as hyprctl configerrors 2>&1 | grep -q 'rules.lua'"
 ws0=$(as hyprctl activeworkspace -j | jq .id)
 as hyprctl dispatch workspace empty >/dev/null 2>&1 || as hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = "empty" }))' >/dev/null
 sleep 1

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that everything Oni Blue makes speaks every DMS language (.claude/rules/i18n.md).
+"""Check that everything ONI BLUE makes speaks every DMS language (.claude/rules/i18n.md).
 
 Runs before every image build (scripts/build.sh, and CI next to check-credits.sh) and alone:
     python3 scripts/check-translations.py [repo root]

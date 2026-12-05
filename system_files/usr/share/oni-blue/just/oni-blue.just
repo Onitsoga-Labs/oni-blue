@@ -3,7 +3,7 @@ set shell := ["bash", "-cu"]
 
 # Show every command
 default:
-    @/usr/bin/just --justfile {{justfile()}} --list --list-heading $'Oni Blue commands (run: ujust <name>):\n'
+    @/usr/bin/just --justfile {{justfile()}} --list --list-heading $'ONI BLUE commands (run: ujust <name>):\n'
 
 # Update everything now: the system (applies on restart), apps and Homebrew tools
 update:
@@ -93,7 +93,7 @@ dms-plugins state="on":
     set -eu
     case "{{state}}" in
       on)  v=false; msg="The DMS plugin browser is on. Plugins you add go in ~/.config/dms/plugins." ;;
-      off) v=true;  msg="Only Oni Blue's own plugins load now." ;;
+      off) v=true;  msg="Only ONI BLUE's own plugins load now." ;;
       *)   echo "Use: ujust dms-plugins on|off"; exit 1 ;;
     esac
     # /etc/dms/cli-policy.json wins over our default in /usr/share/dms/cli-policy.json
@@ -152,7 +152,7 @@ launcher state="oni":
             sleep 0.25
         done
         dms ipc call oniLauncher dock oni >/dev/null
-        msg="Oni Blue's launcher is on: the keys and the dock button open it."
+        msg="ONI BLUE's launcher is on: the keys and the dock button open it."
     else
         dms ipc call oniLauncher dock dms >/dev/null 2>&1 || true
         dms ipc call plugins disable oniLauncher >/dev/null
@@ -529,7 +529,7 @@ reset-desktop:
         if [ -e "/etc/skel/$p" ]; then mkdir -p "$HOME/${p%/*}"; cp -r "/etc/skel/$p" "$HOME/$p"; fi
     done
     echo "Done. Your old settings are in $b."
-    echo "Log out, then pick Oni Blue at the login screen to use the new ones."
+    echo "Log out, then pick ONI BLUE at the login screen to use the new ones."
 
 # Free up disk space: old trash, unused app runtimes and container images, old system versions
 clean-system:

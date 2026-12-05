@@ -134,7 +134,7 @@ PluginSettings {
     }
 
     Note {
-        text: root.t("Oni Blue's launcher. It searches the same apps, files, settings and plugins as DMS's launcher, and adds a calculator, unit conversion, Run and web apps. Super, Super+Space, Super+R, Super+. and the dock button open it.")
+        text: root.t("ONI BLUE's launcher. It searches the same apps, files, settings and plugins as DMS's launcher, and adds a calculator, unit conversion, Run and web apps. Super, Super+Space, Super+R, Super+. and the dock button open it.")
     }
 
     // ── Opening ──

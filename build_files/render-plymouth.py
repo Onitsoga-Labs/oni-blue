@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the pieces of the Oni Blue boot splash (Plymouth theme "oni-blue").
+"""Render the pieces of the ONI BLUE boot splash (Plymouth theme "oni-blue").
 
 Usage: render-plymouth.py <oni-blue-mark-on-dark.svg> <theme dir>
 
