@@ -50,6 +50,10 @@ const here = (path) => (Astro.url.pathname === path ? 'page' : undefined);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <p class="caution">
+      <strong>Very experimental.</strong> Oni Blue changes every day and things will break.
+      Try it at your own risk, on a spare PC or with a backup. <a href="/download/#experimental">What that means</a>
+    </p>
     <header class="top">
       <a class="brand" href="/" aria-label="Oni Blue home">
         <img src={wordmark} alt="Oni Blue" width="112" height="36" />

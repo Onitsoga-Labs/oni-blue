@@ -187,3 +187,10 @@ th { color: var(--cream); font-weight: 650; }
   95.83% { transform: rotate(346.9deg); }
   100% { transform: rotate(360deg); }
 }
+
+/* Site-wide "very experimental" line, and the fuller notice on the download page */
+.caution { margin: 0; padding: 0.6rem var(--gutter); background: var(--indigo); border-bottom: 1px solid var(--line); color: var(--text); font-size: 0.92rem; text-align: center; text-wrap: balance; }
+.caution strong { color: var(--cream); }
+.notice { border: 1px solid var(--cream); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 1.75rem); margin: 1.5rem 0 0; scroll-margin-top: 1.5rem; }
+.page .notice h2 { margin: 0 0 0.6rem; font-size: 1.35rem; }
+.notice p:last-child { margin-bottom: 0; }

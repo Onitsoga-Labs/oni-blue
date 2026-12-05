@@ -7,7 +7,7 @@ export const GET = ({ site }) => {
 
 > A free atomic Linux desktop from Onitsoga Labs: Fedora Silverblue with Universal Blue's
 > Homebrew, Hyprland and Dux Modular Shell. Image-based updates that can be rolled back.
-> The DX edition (developer tools) is available and early; nightly x86_64 and ARM builds.
+> The DX edition (developer tools) is available and very experimental (expect breakage; use a spare PC or VM); nightly x86_64 and ARM builds.
 
 ## Pages
 - [Home](${url('/')}): what Oni Blue is
