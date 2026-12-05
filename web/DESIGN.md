@@ -238,9 +238,9 @@ Depth comes from tonal panels plus DMS's four elevation levels. Shadows are lit 
 - **e3** (`--e3`): pictures, hotspots, spot cards, the board frame.
 - **e4** (`--e4`): the hero desktop screenshot and the guide frame. The biggest windows only.
 
-Floating surfaces (the nav bar, spot cards, the zoom badge, the lightbox backdrop) are frosted: a translucent panel with `backdrop-filter: blur(18px to 22px) saturate(1.4 to 1.5)` and a 1px inset hairline of the text color at 9 to 10%. This matches the desktop's frosted bar.
+Floating surfaces (the nav bar, spot cards, the zoom badge, the lightbox backdrop) are frosted: a translucent panel with `backdrop-filter: var(--frost)` (`blur(24px) saturate(1.6)`) and a 1px inset hairline of the text color at 9 to 10%. This matches the desktop's frosted bar.
 
-**The Frost Rule (owner, 2026-12-05).** Anything see-through gets a backdrop blur. No translucent surface without one: the nav bar, spot cards, the zoom badge, the lightbox backdrop, and the bar, windows and dock in the Make it yours miniature. There are no ambient glows or blurred color pools.
+**The Frost Rule (owner, 2026-12-05).** Anything see-through gets a backdrop blur. No translucent surface without one: the nav bar, spot cards, the zoom badge, the lightbox backdrop, and the bar, windows and dock in the Make it yours miniature, and every see-through part of the welcome guide (its own rule at the end of `deck.css`). Write only the standard `backdrop-filter` in site.css: given both, the build's minifier keeps just the `-webkit-` one, which Chrome and Firefox ignore. There are no ambient glows or blurred color pools.
 
 ### Named Rules
 **The Lift-on-Hover Rule.** Elements move up one level on hover (e1 to e2) and settle back when pressed. Nothing gains a shadow it did not have at rest.
@@ -300,7 +300,7 @@ Cards have no borders. A grouped list is one rounded xl clip with rows set 2px a
 - Numbered accent circles (34px, 28px on small screens) placed on the real desktop screenshot. A ring pings around each one. Pressing one grows it, inverts it to text-on-ground, and opens a frosted spot card (xl radius, e3) that names the part and explains it. Chips under the screenshot open the same cards.
 
 ### Pictures and lightbox (signature)
-- Every screenshot sits in an xl frame with e3 and opens in a full-screen lightbox. On hover the picture scales up 2.5% and a frosted round expand badge appears. The lightbox has a blurred backdrop, round previous, next and close buttons, and walks through the group.
+- Every screenshot sits in an xl frame with e3 and opens in a full-screen lightbox. On hover the picture scales up 2.5% and a frosted round expand badge appears. The lightbox has a frosted backdrop, round previous, next and close buttons, and walks through the group. A click anywhere but the picture or a button closes it.
 
 ### Motion
 - Curves come from guide.css: `--ease` for state changes, `--ease-out` for things arriving, `--back-out` and `--spring-fast` for springs, `--fx` for fades.

@@ -212,7 +212,8 @@ if (zooms.length) {
   box.querySelector('.close').addEventListener('click', () => box.close());
   box.querySelector('.prev').addEventListener('click', () => show(at - 1));
   box.querySelector('.next').addEventListener('click', () => show(at + 1));
-  box.addEventListener('click', (e) => { if (e.target === box || e.target.tagName === 'FIGURE') box.close(); });
+  // A click anywhere but the picture itself, a button or a link closes it
+  box.addEventListener('click', (e) => { if (!e.target.closest('img, button, a')) box.close(); });
   box.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' && group.length > 1) show(at - 1);
     if (e.key === 'ArrowRight' && group.length > 1) show(at + 1);
