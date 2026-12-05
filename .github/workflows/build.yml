@@ -14,8 +14,9 @@
 # Every :stable build also gets an installer ISO in the download bucket (iso.yml).
 # The website (web/) deploys through Cloudflare, so changes only there build no OS.
 name: build-image
+# Publishes once a day and when run by hand (Actions → build-image → Run workflow), not on
+# every push to main: changes on main reach PCs with the next nightly.
 on:
-  push: { branches: [main], paths-ignore: [web/**] }
   pull_request: { paths-ignore: [web/**] }
   schedule: [{ cron: '0 6 * * *' }]   # nightly, so Fedora and app updates flow in
   workflow_dispatch:
