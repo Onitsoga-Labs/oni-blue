@@ -58,6 +58,23 @@ From the next build on:
   `ostree-unverified-registry:`, skips it.)
 - A build with no key fails instead of publishing an unsigned image.
 
+Two traps, both found 2026-12-04 when every update failed with "rpm-ostree: exit status 1"
+in DMS:
+
+- **The policy's top-level `default` must not be `insecureAcceptAnything`.** rpm-ostree and
+  bootc refuse a signed origin then ("containers-policy.json specifies a default of
+  `insecureAcceptAnything`; refusing usage"). Ours is `reject`, and each transport allows
+  everything else through its `""` scope, so podman, toolbox and distrobox work as before.
+- **Sign in cosign's classic format** (`--new-bundle-format=false
+  --use-signing-config=false`). cosign 3 otherwise stores the signature as an OCI referrer:
+  `cosign verify` passes, but PCs only read `sha256-<digest>.sig` tags and report "A
+  signature was required, but no signature exists". The Sign step fails if a `.sig` tag is
+  missing.
+
+A PC installed before both fixes can't update itself (its update path refuses). Once a fixed
+image is on `:stable`, run once: `sudo bootc switch ghcr.io/onitsoga-labs/oni-blue-dx:stable`,
+restart, then `sudo bootc switch --enforce-container-sigpolicy ghcr.io/onitsoga-labs/oni-blue-dx:stable`.
+
 Losing the key means PCs refuse every new update. Keep the copy safe. To change keys:
 ship an image signed with the old key that carries the new public key, then switch CI
 to the new key.

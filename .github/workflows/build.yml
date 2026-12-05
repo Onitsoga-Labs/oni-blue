@@ -88,7 +88,15 @@ jobs:
           COSIGN_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | cosign login ghcr.io -u "${{ github.actor }}" --password-stdin
-          cosign sign --yes --recursive --key env://COSIGN_PRIVATE_KEY "${{ steps.tags.outputs.ref }}"
+          # Classic .sig tags: PCs (rpm-ostree, bootc, podman) read only those. cosign 3's
+          # default (OCI referrers) passes `cosign verify` but PCs find no signature.
+          cosign sign --yes --recursive --new-bundle-format=false --use-signing-config=false \
+            --key env://COSIGN_PRIVATE_KEY "${{ steps.tags.outputs.ref }}"
+          REF="${{ steps.tags.outputs.ref }}"
+          for d in $(skopeo inspect --raw "docker://$REF" | jq -r '.manifests[].digest'); do
+            skopeo inspect --raw "docker://${REF%@*}:${d/:/-}.sig" >/dev/null || {
+              echo "::error::No .sig tag for $d: PCs would refuse this update."; exit 1; }
+          done
       # Once PCs check signatures (oni-blue.pub in the image), an unsigned build is an error
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.HAS_KEY != 'true'
