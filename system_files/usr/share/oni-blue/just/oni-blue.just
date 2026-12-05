@@ -14,6 +14,10 @@ update:
     if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then echo "Homebrew…"; /home/linuxbrew/.linuxbrew/bin/brew upgrade || true; fi
     if rpm-ostree status | grep -q staged; then echo; echo "A new system version is ready. It switches over when you restart."; fi
 
+# What changed in Oni Blue: this version, and an update waiting for a restart
+whats-new:
+    @/usr/libexec/oni-blue/whats-new print
+
 # shortcut: kept only for installs made before 2026-12-02, delete when none are left
 # Remove Helium (installed by Oni Blue before 2026-12-02). Your profiles stay
 remove-helium:

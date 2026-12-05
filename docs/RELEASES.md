@@ -26,6 +26,43 @@ Every `:stable` build on `main` also gets an installer ISO on the
 [download page](https://oniblue.onitsoga.com/download/), kept 7 days
 ([WEBSITE.md](WEBSITE.md)).
 
+## Release notes
+
+After an update, a PC says what changed. The notes come with the image, so the PC
+downloads nothing extra.
+
+- **A commit subject is a release note.** Write it for the person at the PC, as
+  "Area: what changed" ("Dock: toolbox apps can be pinned"). Subjects that start with
+  `Build:`, `Test VM:`, `CI:`, `README:`, `Installer:` or `Docs:` stay out, and so do
+  merges and `WIP`. Only commits that change `system_files/`, `build_files/` or
+  `Containerfile` count, since nothing else reaches a PC.
+- `scripts/release-notes.sh` writes the newest 300 to
+  `system_files/usr/share/oni-blue/release-notes.json` (gitignored). `scripts/build.sh`
+  runs it before every local build and CI's "Release notes" step before every image
+  build. CI checks out the full history (`fetch-depth: 0`); a shallow clone would give
+  one note. `scripts/release-notes.sh -` prints them.
+- On the PC, `oni-whats-new.service` runs `/usr/libexec/oni-blue/whats-new login` at
+  login. When the newest note differs from the last one the account saw, DMS shows a
+  notification with up to 3 new notes and a **What's new** button, which opens the
+  window (our DMS plugin `oniWhatsNew`). A new account gets no notification.
+- **An update that waits for a restart** gets its own notification, once:
+  "Update ready: restart to finish", the new version, up to 3 of its notes, and
+  **What's new** and **Restart…** buttons. **Restart…** opens DMS's power menu, so
+  nothing restarts until the person picks Reboot there. ostree writes
+  `/run/ostree/staged-deployment` whenever something stages an update: the nightly
+  `rpm-ostreed-automatic.timer`, DMS's Software updates → **Install**, `rpm-ostree
+  upgrade` or `bootc upgrade`. `oni-update-ready.path` sees that and starts
+  `oni-update-ready.service` (`whats-new ready`), which also runs at login. The last
+  update it announced is in `~/.local/state/oni-blue/update-ready.json`. A deployment on
+  the same image (`rpm-ostree install`, boot options) gets no notification. While a
+  notification waits for an answer, a newer update gets none: the open one already says
+  to restart, and its **What's new** button reads the newest notes.
+- The window shows notes from an update that waits for a restart (read from that
+  deployment on disk), then the notes new in this version, then the 40 before them. The
+  launcher's **What's new** entry and `ujust whats-new` show the same list.
+- The notes stay in English; the window says so when the PC uses another language. Its
+  headings are translated.
+
 ## Make the image public (one-time, owner only)
 
 New GitHub packages start private, and then PCs can't download updates. Open

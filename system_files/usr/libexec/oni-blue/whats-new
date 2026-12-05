@@ -1,0 +1,244 @@
+#!/usr/bin/python3 -I
+"""What's new in Oni Blue: the release notes for the version you run.
+
+The notes are the image's own file, /usr/share/oni-blue/release-notes.json (from git, at
+build time: scripts/release-notes.sh), so nothing is downloaded. An update that waits for
+a restart brings its own file, read from its deployment on disk.
+
+    whats-new login    at login: after an update, a notification with what changed
+    whats-new ready    an update waits for a restart: a notification that says so, once
+                       per update (oni-update-ready.path runs it when one is staged)
+    whats-new show     open the What's new window (DMS plugin oniWhatsNew)
+    whats-new print    the same in the terminal (ujust whats-new)
+
+What you've seen is kept in ~/.local/state/oni-blue/whats-new.json, the last update said
+to be ready in ~/.local/state/oni-blue/update-ready.json. The window reads
+~/.cache/oni-blue/whats-new.json, which this writes. docs/RELEASES.md → Release notes.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, "/usr/share/oni-blue/i18n")
+try:
+    from oni_i18n import load_tr
+    tr = load_tr()
+except Exception:  # noqa: BLE001 - English still works
+    def tr(s, *args):
+        for i, a in enumerate(args, 1):
+            s = s.replace(f"%{i}", str(a))
+        return s
+
+NOTES = "/usr/share/oni-blue/release-notes.json"
+HOME = os.path.expanduser("~")
+STATE_DIR = os.path.join(os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state", "oni-blue")
+STATE = os.path.join(STATE_DIR, "whats-new.json")
+READY = os.path.join(STATE_DIR, "update-ready.json")
+VIEW = os.path.join(os.environ.get("XDG_CACHE_HOME") or HOME + "/.cache", "oni-blue", "whats-new.json")
+EARLIER = 40          # older notes the window lists below the new ones
+SHOWN = 3             # notes the notification names before "and N more"
+
+
+def read_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def write_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def notes_of(path):
+    data = read_json(path) or {}
+    notes = data.get("notes")
+    return [n for n in notes if isinstance(n, dict) and n.get("id") and n.get("text")] if isinstance(notes, list) else []
+
+
+def newer_than(notes, seen):
+    """The notes above `seen`; all of them when it isn't in the list (a long time away)."""
+    ids = [n["id"] for n in notes]
+    return notes[:ids.index(seen)] if seen in ids else notes
+
+
+def deployments():
+    """(booted, staged) from rpm-ostree, as dicts; None where there's none."""
+    try:
+        out = subprocess.run(["rpm-ostree", "status", "--json"], capture_output=True, text=True, timeout=20).stdout
+        deps = json.loads(out).get("deployments", [])
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None, None
+    booted = next((d for d in deps if d.get("booted")), None)
+    staged = next((d for d in deps if d.get("staged")), None)
+    return booted, staged
+
+
+def staged_notes(staged):
+    """The notes an update waiting for a restart brings, from its deployment on disk."""
+    if not staged or not staged.get("checksum"):
+        return []
+    root = f"/ostree/deploy/{staged.get('osname', 'default')}/deploy/{staged['checksum']}.{staged.get('serial', 0)}"
+    return notes_of(root + NOTES)
+
+
+def view(state):
+    """What the window shows: waiting for a restart, new in this version, earlier."""
+    notes = notes_of(NOTES)
+    booted, staged = deployments()
+    top = notes[0]["id"] if notes else ""
+    fresh = newer_than(notes, state.get("since", "")) if state.get("since") else []
+    later = staged_notes(staged)
+    return {
+        "version": (booted or {}).get("version", ""),
+        "staged": {"version": staged.get("version", ""), "notes": newer_than(later, top)} if staged else None,
+        "fresh": fresh,
+        "earlier": notes[len(fresh):len(fresh) + EARLIER],
+    }
+
+
+def ipc(*args):
+    try:
+        return subprocess.run(["dms", "ipc", "call", *args], capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def open_window():
+    """Ask DMS's What's new plugin to open; False when DMS isn't running. Only a click gets
+    here, so when the plugin is off (an account older than it) DMS switches it on: the
+    window is what the person asked for, and the plugin does nothing until opened."""
+    if ipc("oniWhatsNew", "open") == "WHATS_NEW_OPEN":
+        return True
+    if not ipc("plugins", "enable", "oniWhatsNew").startswith("PLUGIN_ENABLE_SUCCESS"):
+        return False
+    for _ in range(10):
+        time.sleep(0.5)
+        if ipc("oniWhatsNew", "open") == "WHATS_NEW_OPEN":
+            return True
+    return False
+
+
+def bullets(notes):
+    """Up to SHOWN notes as a list, then how many more there are."""
+    lines = [f"• {n['text']}" for n in notes[:SHOWN]]
+    if len(notes) > SHOWN:
+        lines.append(tr("and %1 more", len(notes) - SHOWN))
+    return lines
+
+
+def notify(summary, lines, actions):
+    """DMS's notification with buttons (name, label). Waits for an answer, up to a day,
+    and returns the name of the button pressed: "" when it was closed unanswered, None
+    when DMS didn't show it. -p prints the notification's id first, so a notification
+    that was shown counts as shown even when DMS stops before it is answered (log out)."""
+    cmd = ["dms", "notify", "-p", "-a", "ONI BLUE", "-n", "oni-blue-logo"]
+    for name, label in actions:
+        cmd += ["-A", f"{name}={label}"]
+    try:
+        out = subprocess.run(cmd + [summary, "\n".join(lines)], capture_output=True, text=True,
+                             timeout=86400).stdout.split()
+    except subprocess.TimeoutExpired:
+        return ""
+    except OSError:
+        return None
+    if not out or not out[0].isdigit():
+        return None
+    return out[1] if len(out) > 1 else ""
+
+
+def login():
+    notes = notes_of(NOTES)
+    if not notes:
+        return 0
+    top = notes[0]["id"]
+    state = read_json(STATE) or {}
+    seen = state.get("seen")
+    if seen == top:
+        return 0
+    # The first login (a new account, or the first version with notes): nothing to say
+    state = {"seen": top, "since": seen or top}
+    write_json(STATE, state)
+    if not seen:
+        return 0
+    fresh = newer_than(notes, seen)
+    if fresh:
+        booted, _ = deployments()
+        version = (booted or {}).get("version", "")
+        summary = tr("ONI BLUE updated to %1", version) if version else tr("ONI BLUE updated")
+        if notify(summary, bullets(fresh), [("show", tr("What’s new"))]) == "show":
+            show()
+    return 0
+
+
+def image_of(d):
+    """What tells two versions of the system apart: the image, else the version label."""
+    return d.get("container-image-reference-digest") or d.get("version") or d.get("checksum")
+
+
+def ready():
+    """Say once that an update waits for a restart, with what it brings. DMS's own
+    Software updates page says "Up to date" once an update is staged, and never asks for
+    a restart. A deployment that only changes packages or boot options on the same image
+    (rpm-ostree install, kargs) isn't an update: the command that made it said to restart."""
+    booted, staged = deployments()
+    if not staged or not staged.get("checksum"):
+        return 0
+    if booted and image_of(staged) == image_of(booted):
+        return 0
+    if (read_json(READY) or {}).get("checksum") == staged["checksum"]:
+        return 0
+    write_json(READY, {"checksum": staged["checksum"], "version": staged.get("version", "")})
+    # Its notes past the newest one this version has; none when that one isn't there
+    # (an older image, or a version from before the notes)
+    notes = notes_of(NOTES)
+    later = staged_notes(staged)
+    ids = [n["id"] for n in later]
+    fresh = later[:ids.index(notes[0]["id"])] if notes and notes[0]["id"] in ids else []
+    version = staged.get("version", "")
+    lines = [tr("ONI BLUE %1 installs the next time you restart.", version) if version
+             else tr("It installs the next time you restart.")] + bullets(fresh)
+    # Restart… opens DMS's power menu: nothing restarts until the person picks Reboot there
+    answer = notify(tr("Update ready: restart to finish"), lines,
+                    [("show", tr("What’s new")), ("restart", tr("Restart…"))])
+    if answer is None:  # DMS wasn't there: say it next time
+        os.remove(READY)
+    elif answer == "show":
+        show()
+    elif answer == "restart":
+        ipc("powermenu", "open")
+    return 0
+
+
+def show():
+    write_json(VIEW, view(read_json(STATE) or {}))
+    if open_window():
+        return 0
+    return print_notes()
+
+
+def print_notes():
+    v = view(read_json(STATE) or {})
+    out = []
+    if v["version"]:
+        out.append(tr("ONI BLUE %1", v["version"]))
+    for title, notes in ((tr("Waiting for a restart"), (v["staged"] or {}).get("notes", [])),
+                         (tr("New in this version"), v["fresh"]), (tr("Earlier"), v["earlier"])):
+        if notes:
+            out.append("")
+            out.append(title)
+            out += [f"  {n['date']}  {n['text']}" for n in notes]
+    print("\n".join(out) if out else tr("No release notes in this version."))
+    return 0
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "show"
+    sys.exit({"login": login, "ready": ready, "show": show, "print": print_notes}.get(cmd, show)())

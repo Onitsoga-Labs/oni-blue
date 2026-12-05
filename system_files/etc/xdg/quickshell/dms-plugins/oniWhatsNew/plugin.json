@@ -1,0 +1,17 @@
+{
+  "id": "oniWhatsNew",
+  "name": "What’s new",
+  "description": "After an ONI BLUE update, a notification lists what changed, and its What’s new button opens the full list. The notes come with the system, so nothing is downloaded.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "daemon",
+  "capabilities": ["notifications"],
+  "component": "./WhatsNew.qml",
+  "icon": "new_releases",
+  "settings": "./WhatsNewSettings.qml",
+  "requires_dms": ">=2.1.0",
+  "permissions": [
+    "settings_read",
+    "settings_write"
+  ]
+}

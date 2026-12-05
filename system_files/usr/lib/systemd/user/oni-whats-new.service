@@ -1,0 +1,22 @@
+# After an update: a notification with what changed in Oni Blue, once per version.
+# The notes come with the image (/usr/share/oni-blue/release-notes.json); nothing is
+# downloaded. Never on the live USB.
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Say what's new after an Oni Blue update
+PartOf=graphical-session.target
+After=graphical-session.target dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+ConditionPathExists=/usr/share/oni-blue/release-notes.json
+ConditionPathExists=!/usr/libexec/oni-blue/oni-install
+
+[Service]
+# Waits on the notification (its What's new button), up to a day
+Type=exec
+ExecStartPre=/usr/bin/sleep 8
+ExecStart=/usr/libexec/oni-blue/whats-new login
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical-session.target
