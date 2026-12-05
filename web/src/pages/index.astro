@@ -3,6 +3,7 @@ import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import Command from '../components/Command.astro';
+import Icon from '../components/Icon.astro';
 import { pairs, section } from '../lib/guide.js';
 import { GITHUB, REBASE, organization } from '../lib/site.js';
 import desktop from '../../../docs/images/showcase/desktop.webp';
@@ -90,18 +91,18 @@ const wallOrder = ['procession', 'city', 'forest', 'moonrise', ...extras.filter(
 if (wallOrder.some((n) => !walls[n]?.dark || !walls[n]?.light)) throw new Error('branding/wallpapers: every wallpaper needs a dark and a light file');
 const wallName = (n) => n.replace(/^(anime|pixel-vivid|painterly-minimal)-/, '').replace(/-/g, ' ');
 const knobs = [
-  ['Wallpaper and colors', 'Pick a wallpaper and the bar, menus, buttons and many apps take their colors from it.', 'Super+W, or the Wallpapers app'],
-  ['Light or dark', 'One click. Each mode has its own wallpapers, and they change every 15 minutes.', 'Quick settings → sun and moon'],
-  ['See-through windows', 'Windows start at 87%, with the wallpaper frosted behind them. One button makes them solid.', 'DMS Settings → Hyprland → Window opacity'],
-  ['How much frost', 'The blur behind the bar, panels and see-through windows.', 'DMS Settings → Theme → Surfaces'],
-  ['The bar', 'Add, remove and reorder what sits in it.', 'DMS Settings → Bar → Widgets'],
-  ['The dock', 'Its border, magnification, and the logo button’s color.', 'DMS Settings → Dock'],
-  ['Every shortcut', 'Change any key or add your own. Keys you set yourself are never overwritten.', 'DMS Settings → Keybinds'],
-  ['Your old habits', 'Keys, gestures and scrolling like Windows, a Mac or GNOME, in one pick.', 'Your Style, in the launcher'],
-  ['Touchpad gestures', 'What each swipe and pinch does, four-finger swipes, three-finger drag.', 'DMS Settings → Plugins → Gestures'],
-  ['Fonts', 'Text, code and the big clock each have their own.', 'DMS Settings: Font, Monospace, Display'],
-  ['Title bars', 'Auto, always or never, for each app.', 'Super+Shift+T'],
-  ['Plugins', 'Shortcut feedback, a color picker, emoji, web apps. Each one switches on or off.', 'DMS Settings → Plugins'],
+  ['image', 'Wallpaper and colors', 'Pick a wallpaper and the bar, menus, buttons and many apps take their colors from it.', 'Super+W, or the Wallpapers app'],
+  ['circle-half', 'Light or dark', 'One click. Each mode has its own wallpapers, and they change every 15 minutes.', 'Quick settings → sun and moon'],
+  ['app-window', 'See-through windows', 'Windows start at 87%, with the wallpaper frosted behind them. One button makes them solid.', 'DMS Settings → Hyprland → Window opacity'],
+  ['drop-half', 'How much frost', 'The blur behind the bar, panels and see-through windows.', 'DMS Settings → Theme → Surfaces'],
+  ['rows', 'The bar', 'Add, remove and reorder what sits in it.', 'DMS Settings → Bar → Widgets'],
+  ['dots-three-outline', 'The dock', 'Its border, magnification, and the logo button’s color.', 'DMS Settings → Dock'],
+  ['keyboard', 'Every shortcut', 'Change any key or add your own. Keys you set yourself are never overwritten.', 'DMS Settings → Keybinds'],
+  ['user-switch', 'Your old habits', 'Keys, gestures and scrolling like Windows, a Mac or GNOME, in one pick.', 'Your Style, in the launcher'],
+  ['hand-swipe-right', 'Touchpad gestures', 'What each swipe and pinch does, four-finger swipes, three-finger drag.', 'DMS Settings → Plugins → Gestures'],
+  ['text-aa', 'Fonts', 'Text, code and the big clock each have their own.', 'DMS Settings: Font, Monospace, Display'],
+  ['browser', 'Title bars', 'Auto, always or never, for each app.', 'Super+Shift+T'],
+  ['puzzle-piece', 'Plugins', 'Shortcut feedback, a color picker, emoji, web apps. Each one switches on or off.', 'DMS Settings → Plugins'],
 ];
 
 const windows = pairs('Coming from Windows');
@@ -141,11 +142,6 @@ const schema = [
     mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
 ];
-const ic = {
-  download: 'M224 144v64a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-64a8 8 0 0 1 16 0v56h160v-56a8 8 0 0 1 16 0Zm-101.7 5.7a8 8 0 0 0 11.4 0l40-40a8 8 0 0 0-11.4-11.4L136 124.7V32a8 8 0 0 0-16 0v92.7L93.7 98.3a8 8 0 0 0-11.4 11.4Z',
-  play: 'M232.4 114.5 88.3 26.4a16 16 0 0 0-24.3 13.6v176a16 16 0 0 0 24.3 13.6l144.1-88.1a15.9 15.9 0 0 0 0-27Z',
-  search: 'M229.7 218.3 179.6 168.2a88.1 88.1 0 1 0-11.3 11.3l50 50.1a8 8 0 0 0 11.4-11.3ZM40 112a72 72 0 1 1 72 72 72.1 72.1 0 0 1-72-72Z',
-};
 ---
 
 <Base title="Oni Blue: a calm, beautiful atomic Linux desktop with Hyprland" description={description} schema={schema}>
@@ -157,8 +153,8 @@ const ic = {
       Updates arrive whole, apply when you restart, and can be rolled back from the boot menu.
     </p>
     <p class="actions center" style="--i: 3">
-      <a class="button" href="/download/"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d={ic.download} /></svg>Download Oni Blue DX</a>
-      <a class="ghost" href="/guide/"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d={ic.play} /></svg>Take the tour</a>
+      <a class="button" href="/download/"><Icon name="download-simple" />Download Oni Blue DX</a>
+      <a class="ghost" href="/guide/"><Icon name="play" />Take the tour</a>
     </p>
     <p class="quiet" style="--i: 4">Free, with the source on GitHub. Very experimental for now: try it in a virtual machine or on a spare PC.</p>
   </section>
@@ -234,9 +230,9 @@ const ic = {
         </div>
       </div>
       <ul class="knobs reveal cascade">
-        {knobs.map(([name, text, where]) => <li><h3>{name}</h3><p>{text}</p><span class="where">{where}</span></li>)}
+        {knobs.map(([icon, name, text, where]) => <li><Icon name={icon} /><h3>{name}</h3><p>{text}</p><span class="where">{where}</span></li>)}
       </ul>
-      <button class="ghost knobs-more" type="button" data-knobs-more>Show all {knobs.length}</button>
+      <button class="ghost knobs-more" type="button" data-knobs-more><Icon name="caret-down" />Show all {knobs.length}</button>
     </div>
   </section>
 
@@ -252,8 +248,8 @@ const ic = {
           when you restart. The three comets in the logo are those versions. Try it:
         </p>
         <p class="actions">
-          <button class="button" type="button" data-update>Install an update</button>
-          <button class="ghost" type="button" data-rollback>Roll back</button>
+          <button class="button" type="button" data-update><Icon name="arrows-clockwise" />Install an update</button>
+          <button class="ghost" type="button" data-rollback><Icon name="arrow-counter-clockwise" />Roll back</button>
         </p>
         <p class="quiet" data-dial-status aria-live="polite">Your files sit in the open center. Updates move around them and never touch them.</p>
         <ul class="dial-labels">
@@ -272,12 +268,12 @@ const ic = {
       <div class="finder reveal cascade" style="--i: 2" data-finder>
         <div class="finder-head">
           <div class="seg" role="group" aria-label="Coming from">
-            <button type="button" data-pane="windows" aria-pressed="true">Windows</button>
-            <button type="button" data-pane="mac" aria-pressed="false">Mac</button>
-            <button type="button" data-pane="linux" aria-pressed="false">Another Linux</button>
+            <button type="button" data-pane="windows" aria-pressed="true"><Icon name="windows-logo" />Windows</button>
+            <button type="button" data-pane="mac" aria-pressed="false"><Icon name="apple-logo" />Mac</button>
+            <button type="button" data-pane="linux" aria-pressed="false"><Icon name="linux-logo" />Another Linux</button>
           </div>
           <label class="search">
-            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d={ic.search} /></svg>
+            <Icon name="magnifying-glass" />
             <input type="search" placeholder="Try “task manager” or “screenshot”" aria-label="Search what you used before" />
           </label>
         </div>
@@ -384,9 +380,9 @@ const ic = {
           <p>One command looks at the four usual causes. Each dot in the logo stands for one of them.</p>
           <Command code="ujust check-health" />
           <ol class="checks">
-            {['Updates', 'Disks', 'Free space', 'Services'].map((c) => <li>{c}</li>)}
+            {[['download-simple', 'Updates'], ['hard-drives', 'Disks'], ['chart-pie-slice', 'Free space'], ['gear-six', 'Services']].map(([icon, c]) => <li><Icon name={icon} />{c}</li>)}
           </ol>
-          <p class="actions"><button class="ghost" type="button" data-health-play>Watch it check</button></p>
+          <p class="actions"><button class="ghost" type="button" data-health-play><Icon name="stethoscope" />Watch it check</button></p>
           <p class="quiet" data-health-status aria-live="polite"></p>
         </div>
       </div>
@@ -401,7 +397,7 @@ const ic = {
           The guide opens by itself at your first login. It asks where you’re coming from, lets
           you try tiling, the keyboard and the launcher right there, and skips what you already know.
         </p>
-        <p class="actions reveal" style="--i: 2"><a class="button" href="/guide/">Try it in your browser</a></p>
+        <p class="actions reveal" style="--i: 2"><a class="button" href="/guide/"><Icon name="cursor-click" />Try it in your browser</a></p>
       </div>
       <a class="zoom reveal" style="--i: 1" href={await full(welcome)} data-caption="<b>Welcome to Oni Blue.</b> The interactive guide, open on the desktop.">
         <Picture src={welcome} {...half} alt="The interactive welcome guide open on the desktop" />
@@ -458,8 +454,8 @@ const ic = {
       <h2 id="try-title" class="reveal">Try it. <em>Carefully.</em></h2>
       <p class="lead center reveal" style="--i: 1">Write the installer to a USB stick and boot a spare PC, or run it in a virtual machine. The whole system is inside, so installing is mostly copying.</p>
       <p class="actions center reveal" style="--i: 2">
-        <a class="button" href="/download/">Go to downloads</a>
-        <a class="ghost" href="/download/#experimental">What “very experimental” means</a>
+        <a class="button" href="/download/"><Icon name="download-simple" />Go to downloads</a>
+        <a class="ghost" href="/download/#experimental"><Icon name="flask" />What “very experimental” means</a>
       </p>
     </div>
   </section>

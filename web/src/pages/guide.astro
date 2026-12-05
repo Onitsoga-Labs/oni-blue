@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import { fullGuide } from '../lib/guide.js';
 import { breadcrumbs, organization } from '../lib/site.js';
@@ -28,7 +29,7 @@ const schema = [
     </div>
     <div class="guide-actions">
       <p class="quiet">Arrow keys move between slides. Press <kbd>/</kbd> to search.</p>
-      <a class="ghost" href="/guide-app/">Open it full screen</a>
+      <a class="ghost" href="/guide-app/"><Icon name="arrows-out" />Open it full screen</a>
     </div>
   </div>
   <div class="wrap page columns">

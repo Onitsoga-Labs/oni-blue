@@ -2,6 +2,10 @@
 # Put an installer ISO in the download bucket, then drop builds older than 7 days.
 #
 #   scripts/upload-iso.sh output/iso/install.iso 45.20261204.123
+#   IMAGE=oni-blue ARCH=aarch64 scripts/upload-iso.sh …   (another edition or architecture)
+#
+# The name is images/<image>-<version>-<arch>.iso. The download page reads the edition and
+# architecture from it (web/src/lib/editions.js), so a new one needs no website change.
 #
 # Needs rclone and R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (an R2 API
 # token, Object Read & Write on the bucket). CI runs it (.github/workflows/iso.yml).
@@ -11,7 +15,11 @@ ISO="${1:?usage: upload-iso.sh <iso> <version>}"
 VERSION="${2:?usage: upload-iso.sh <iso> <version>}"
 BUCKET="${R2_BUCKET:-oni-blue}"
 KEEP_DAYS=7
-NAME="oni-blue-dx-$VERSION-x86_64.iso"
+IMAGE="${IMAGE:-oni-blue-dx}"
+ARCH="${ARCH:-x86_64}"
+[[ "$IMAGE" =~ ^oni-blue(-dx)?(-asahi)?$ ]] || { echo "Unknown image: '$IMAGE'" >&2; exit 1; }
+[[ "$ARCH" == x86_64 || "$ARCH" == aarch64 ]] || { echo "Unknown architecture: '$ARCH'" >&2; exit 1; }
+NAME="$IMAGE-$VERSION-$ARCH.iso"
 : "${R2_ACCOUNT_ID:?}" "${R2_ACCESS_KEY_ID:?}" "${R2_SECRET_ACCESS_KEY:?}"
 [[ "$VERSION" =~ ^[0-9][0-9A-Za-z.]*$ ]] || { echo "Odd version: '$VERSION'" >&2; exit 1; }
 

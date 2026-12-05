@@ -381,6 +381,66 @@ th { font-weight: 700; background: var(--panel-2); }
 .latest p:last-child, .notice p:last-child { margin-bottom: 0; }
 .sha { font-size: 0.92rem; color: var(--muted); }
 
+/* Icons: Phosphor duotone, the desktop's icon family (Icon.astro). The light layer is the tone. */
+.icon { width: 1.2em; height: 1.2em; flex: none; fill: currentColor; vertical-align: -0.22em; }
+.icon .tone { opacity: 0.25; }
+.button .icon, .ghost .icon { width: 1.25em; height: 1.25em; }
+
+/* Download: the picker */
+.picker { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); margin: 3rem 0 0; }
+.picker fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.picker fieldset[hidden] { display: none; }
+.picker legend { display: flex; align-items: center; gap: 0.7rem; padding: 0; margin-bottom: 1rem; font: 700 clamp(1.25rem, 1.6vw, 1.5rem)/1.2 var(--font); letter-spacing: -0.01em; }
+.step { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 1rem; }
+.options { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.machines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.editions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 68rem) { .machines { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .machines, .editions { grid-template-columns: 1fr; } }
+.option {
+  position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'icon badge' 'name name' 'text text' 'tech tech';
+  align-items: start; gap: 0.35rem 0.75rem; padding: 1.1rem 1.15rem 1.15rem; border-radius: var(--r-xl);
+  background: var(--panel); box-shadow: var(--e1), inset 0 0 0 1px var(--line); cursor: pointer;
+  transition: background-color 0.2s var(--ease), box-shadow 0.25s var(--ease), border-radius 0.25s var(--back-out), transform 0.25s var(--back-out);
+}
+.option:hover { background: var(--panel-2); transform: translateY(-2px); box-shadow: var(--e2), inset 0 0 0 1px var(--line); }
+.option:active { border-radius: var(--r-l); transform: none; }
+.option input { position: absolute; opacity: 0; pointer-events: none; }
+.option > .icon { grid-area: icon; width: 2.4rem; height: 2.4rem; color: var(--accent); transition: transform 0.35s var(--back-out); }
+.option:hover > .icon { transform: rotate(-6deg) scale(1.06); }
+.option .name { grid-area: name; font-weight: 700; font-size: 1.08rem; line-height: 1.3; margin-top: 0.35rem; }
+.option .text { grid-area: text; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.option .tech { grid-area: tech; font: 0.85rem/1.3 var(--mono, monospace); color: var(--muted); }
+.option .badge { grid-area: badge; justify-self: end; font-size: 0.8rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--panel-3); color: var(--muted); }
+.option .badge:empty { display: none; }
+.option .badge.ok { background: var(--accent-soft); color: var(--text); }
+.option:has(input:checked) { background: var(--accent-soft); box-shadow: var(--e2), inset 0 0 0 2px var(--accent); }
+.option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.guess { margin: 1rem 0 0; display: flex; gap: 0.5rem; align-items: baseline; }
+
+/* Download: what the picker shows */
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.tag { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--panel-2); font-size: 0.88rem; font-weight: 700; }
+.tag .icon { color: var(--accent); }
+.build-set { margin-top: 2rem; }
+.build-set[hidden], .not-yet[hidden] { display: none; }
+.build-set .latest { margin-top: 0; }
+.build-set h2, .not-yet h2 { margin-top: 0; }
+.all-builds { margin-top: 0.75rem; border-radius: var(--r-xl); background: var(--panel); overflow: hidden; }
+.all-builds summary { display: flex; align-items: center; gap: 0.6rem; padding: 1rem 1.4rem; cursor: pointer; font-weight: 700; list-style: none; }
+.all-builds summary::-webkit-details-marker { display: none; }
+.all-builds summary:hover { background: var(--hover); }
+.all-builds[open] summary .icon { color: var(--accent); }
+.all-builds > p, .all-builds .table { margin: 0 1.4rem 1.25rem; }
+.all-builds > p { color: var(--muted); }
+.not-yet { margin-top: 2rem; background: var(--panel); border-radius: var(--r-xl); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: var(--e1); }
+.not-yet p:last-child, .not-yet .command:last-child { margin-bottom: 0; }
+
+/* Numbered steps with an icon each */
+.icon-steps { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 0.75rem; counter-reset: s; }
+.icon-steps li { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.2rem; background: var(--panel); border-radius: var(--r-l); }
+.icon-steps li > .icon { width: 1.8rem; height: 1.8rem; color: var(--accent); margin-top: 0.05rem; }
+
 .board { display: block; width: 100%; height: min(85vh, 960px); min-height: 520px; margin-top: 2.5rem; border: 0; border-radius: var(--r-xl); background: var(--panel); box-shadow: var(--e3); }
 
 /* --- Footer ----------------------------------------------------------------------- */
@@ -504,3 +564,14 @@ th { font-weight: 700; background: var(--panel-2); }
   .command { border-radius: var(--r-xl); flex-wrap: wrap; padding: 0.75rem; }
   .command button { width: 100%; justify-content: center; }
 }
+html:not(.js) .picker { display: none; }
+
+/* Icons inside existing controls */
+.knobs li > .icon { width: 1.9rem; height: 1.9rem; color: var(--accent); margin-bottom: 0.2rem; transition: transform 0.35s var(--back-out); }
+.knobs li:hover > .icon { transform: rotate(-8deg) scale(1.08); }
+.seg button { display: inline-flex; align-items: center; gap: 0.45rem; }
+.checks li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.command button { display: inline-flex; align-items: center; gap: 0.4rem; }
+.command button.copied .icon { animation: pop 0.4s var(--back-out); }
+@keyframes pop { 50% { transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .option, .option > .icon, .knobs li > .icon { transition: none; } .option:hover, .option:hover > .icon, .knobs li:hover > .icon { transform: none; } .command button.copied .icon { animation: none; } }

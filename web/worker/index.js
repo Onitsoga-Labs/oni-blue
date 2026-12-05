@@ -1,14 +1,17 @@
 // Runs only for /download… (wrangler.jsonc): fills the download page with what is in the
 // bucket, so a new build shows up without a new deploy. Everything else is a plain file.
-import { checksum, fileUrl, listBuilds, renderBuilds } from './builds.js';
+import { checksum, fileUrl, groupBuilds, listBuilds, renderBuilds } from './builds.js';
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // A link that always points at the newest installer
+    // A link that always points at the newest installer: Oni Blue DX for x86_64 unless
+    // ?image= and ?arch= ask for another (oni-blue, oni-blue-dx-asahi, aarch64…)
     if (url.pathname === '/download/latest') {
-      const [latest] = await listBuilds(env.FILES);
+      const image = url.searchParams.get('image') ?? 'oni-blue-dx';
+      const arch = url.searchParams.get('arch') ?? 'x86_64';
+      const [latest] = (await listBuilds(env.FILES)).filter((b) => b.image === image && b.arch === arch);
       const to = latest ? fileUrl(env.FILES_URL, latest.key) : new URL('/download/', url).href;
       return new Response(null, { status: 302, headers: { location: to, 'cache-control': 'no-store' } });
     }
@@ -21,8 +24,9 @@ export default {
     let block;
     try {
       const builds = await listBuilds(env.FILES);
-      const sha = builds.length ? await checksum(env.FILES, builds[0]) : null;
-      block = renderBuilds(builds, sha, env.FILES_URL);
+      const shas = {};
+      for (const g of groupBuilds(builds)) shas[g.builds[0].key] = await checksum(env.FILES, g.builds[0]);
+      block = renderBuilds(builds, shas, env.FILES_URL);
     } catch (error) {
       console.error('download list failed', error);
       return page; // the page's own fallback text

@@ -1,0 +1,8 @@
+---
+// A Phosphor duotone icon, inline. Decorative unless it gets a label.
+import { iconBody } from '../lib/icons.js';
+interface Props { name: string; class?: string; label?: string }
+const { name, class: cls, label } = Astro.props;
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+---
+<Fragment set:html={`<svg viewBox="0 0 256 256" fill="currentColor" class="icon${cls ? ` ${cls}` : ''}" ${a11y}>${iconBody(name)}</svg>`} />
