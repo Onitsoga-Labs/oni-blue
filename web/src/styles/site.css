@@ -111,11 +111,11 @@ a:hover { text-decoration-thickness: 2px; }
 .text-button { display: inline-flex; align-items: center; gap: 0.45rem; font: 700 0.92rem/1 var(--font); color: var(--accent); background: none; border: 0; padding: 0.55rem 0.7rem; border-radius: 999px; cursor: pointer; }
 .text-button:hover { background: var(--tint-2); }
 
-/* --- The bar: DMS's, floating, with workspaces, a clock and the tray ----------------- */
+/* --- The bar: DMS's, floating, with workspaces and the tray ----------------------- */
 .topbar { position: sticky; top: 0; z-index: 40; padding: 10px var(--gutter) 0; pointer-events: none; }
 .bar {
   pointer-events: auto; width: min(var(--wide), 100%); margin-inline: auto; min-height: 50px;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.75rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem;
   padding: 5px 6px 5px 12px; border-radius: var(--r-xl);
   background: var(--shell); box-shadow: var(--e2), inset 0 0 0 1px var(--edge);
 }
@@ -139,23 +139,15 @@ a:hover { text-decoration-thickness: 2px; }
   border: 0; border-radius: 999px; background: none; color: var(--text); font: 600 0.92rem/1 var(--font); white-space: nowrap;
 }
 .focus-title span { overflow: hidden; text-overflow: ellipsis; }
-/* Shown whole while the bar has room; site.js lets go of other things first */
-.bar:not([data-fit~='phone']) .focus-title { flex: none; }
-button.focus-title { cursor: pointer; transition: background-color 0.2s var(--ease); }
-button.focus-title:hover, button.focus-title:has(+ :popover-open) { background: var(--tint-2); }
-.focus-title .icon { width: 0.95rem; height: 0.95rem; flex: none; color: var(--muted); }
-/* Short of room (site.js measures), the bar lets go of these in turn */
-.bar[data-fit~='no-icons'] .spaces .icon { display: none; }
-.bar[data-fit~='no-clock'] .clock { display: none; }
-.bar[data-fit~='no-name'] .brand .name { display: none; }
-.bar[data-fit~='phone'] .spaces, .bar[data-fit~='phone'] .clock { display: none; }
+/* The bar is the same on every page: only the screen's width changes it (Smaller screens).
+   The section title gives way first, with an ellipsis. */
+.focus-title { flex: 0 1 auto; }
 .sections { width: min(280px, 100vw - 16px); padding: 0.5rem; display: none; transform-origin: top left; }
 .sections:popover-open { display: grid; gap: 2px; }
 .sections-head { margin: 0.35rem 0.75rem 0.45rem; font: 700 0.8rem/1.2 var(--font); color: var(--muted); }
 .sections a { padding: 0.7rem 0.8rem; border-radius: var(--r-m); color: var(--text); text-decoration: none; font-weight: 600; }
 .sections a:hover { background: var(--hover); }
 .sections a.on { background: var(--accent); color: var(--accent-ink); }
-.clock { margin: 0 0.4rem; justify-self: end; font: 700 0.95rem/1 var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
 .tray { justify-self: end; display: flex; align-items: center; gap: 4px; }
 .tray-button {
   display: inline-flex; align-items: center; gap: 0.45rem; height: 38px; padding: 0 12px; border: 0; border-radius: 999px; cursor: pointer;
@@ -172,7 +164,7 @@ button.focus-title:hover, button.focus-title:has(+ :popover-open) { background: 
 .toast {
   display: flex; gap: 0.75rem; align-items: flex-start;
   width: fit-content; max-width: min(var(--wide), 100% - 2 * var(--gutter)); margin: 10px auto 0;
-  padding: 0.6rem 1rem 0.6rem 0.8rem; border-radius: var(--r-xl);
+  position: relative; z-index: 2; padding: 0.6rem 1rem 0.6rem 0.8rem; border-radius: var(--r-xl);
   background: var(--shell); box-shadow: var(--e1), inset 0 0 0 1px var(--edge);
   font-size: 0.88rem; line-height: 1.45;
 }
@@ -230,11 +222,21 @@ main { width: min(var(--wide), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .comet[aria-current] span { color: color-mix(in srgb, var(--accent-ink) 78%, var(--accent)); }
 
 /* --- Home: the first screen is the desktop, the mark at its center ----------------- */
-.hero { min-height: calc(100svh - 8.5rem - var(--dock-h)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: 0.5rem clamp(1.5rem, 4vh, 3rem); }
+.hero { position: relative; isolation: isolate; min-height: calc(100svh - 8.5rem - var(--dock-h)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: 1.5rem clamp(1.5rem, 4vh, 3rem); }
+/* The hero is its own unit: a solid stage from the top of the page, edge to edge, with a
+   soft accent glow behind the logo. No wallpaper behind it (its comets clashed with the logo);
+   the wallpapers start below. Its bottom corners round off into the page. */
+.hero::before {
+  content: ''; position: absolute; z-index: -1; inset: -40vh calc(50% - 50vw) 0;
+  border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  background: radial-gradient(70% 60% at 50% 62%, color-mix(in srgb, var(--accent) 16%, var(--bg)) 0%, var(--bg) 72%);
+  box-shadow: 0 1px 0 var(--line), 0 24px 60px -30px rgb(0 0 0 / 0.35);
+}
+.hero .lead { color: var(--muted); }
 .hero-map { --size: clamp(180px, 31vh, 360px); margin-top: calc(var(--size) * 0.14 + 0.75rem); }
 .hero h1 { font-size: clamp(2.4rem, 1rem + 4vw, 4.4rem); max-width: 16em; }
 .hero h1 em { color: var(--accent); }
-.hero .lead { margin: 1rem auto 0; color: var(--on-wall); }
+.hero .lead { margin: 1rem auto 0; }
 .hero .actions { justify-content: center; margin-top: 1.6rem; }
 
 /* Chapters open on the mark, the chapter's comet lit */
@@ -713,6 +715,10 @@ html:not(.js) .picker { display: none; }
   .js .hero .comet[data-at='next'] { animation-delay: 1.2s; }
   .js .hero .comet[data-at='before'] { animation-delay: 1.3s; }
   .js .hero .pointers { animation: rise 0.8s var(--ease-out) 1.3s both; }
+  /* Arriving from another page: the first screen comes in with the page itself, so nothing
+     in it pops in after the transition. site.js marks what's below it .wait */
+  .js.arrived .reveal:not(.wait), .js.arrived .cascade:not(.wait) > :is(li, div) { opacity: 1; scale: none; translate: none; transition: none; }
+  .js.arrived .hero > *, .js.arrived .hero .comet, .js.arrived .hero .pointers { animation: none; }
   .js:not(.arrived) .dock { animation: dock-in 0.8s var(--back-out) 0.3s both; }
   .js:not(.arrived) .bar { animation: bar-in 0.7s var(--ease-out) both; }
 }
@@ -751,8 +757,16 @@ html:not(.js) .picker { display: none; }
 }
 
 /* --- Smaller screens -------------------------------------------------------------------- */
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .wide { display: none; }
+}
+@media (max-width: 960px) {
+  .brand .name { display: none; }
+}
+@media (max-width: 880px) {
+  /* Other pages by icon only (named on hover and to screen readers); the one you're on keeps its name */
+  .spaces a:not([aria-current]) { padding: 0 9px; }
+  .spaces a:not([aria-current]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 980px) {
   .span-7, .span-5, .tile, .tile.half, .flip > .feat, .flip > .frame { grid-column: 1 / -1; }
@@ -770,10 +784,10 @@ html:not(.js) .picker { display: none; }
 }
 @media (max-width: 760px) {
   :root { --frost: 14px; --dock-h: 66px; }
-  .clock { display: none; }
   .bar { grid-template-columns: minmax(0, 1fr) auto; padding-left: 10px; gap: 0.4rem; }
   .left { gap: 0.3rem; }
   .spaces { display: none; }
+  .brand .name { display: inline; }
   .hero-map .comet[data-at='next'], .hero-map .comet[data-at='before'] { --r: 68%; }
   .tray-button { padding: 0 10px; }
   .toast { font-size: 0.84rem; }

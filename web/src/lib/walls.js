@@ -29,8 +29,10 @@ for (const name of COLORFUL) {
 // The logo wallpaper would sit behind the home page's own logo.
 const own = ['procession', ...WALLS.filter((n) => n !== 'procession' && n !== 'mark')].map((n) => `oni-blue-${n}`);
 export const SEQUENCE = own.flatMap((name, i) => [name, COLORFUL[i % COLORFUL.length]]);
-/** One wallpaper per section of a page, starting on one of Oni Blue's own. Each page starts elsewhere. */
+/** One wallpaper per section of a page, starting on one of Oni Blue's own. Each page starts
+ *  elsewhere. The home page's hero has its own background, so its first is a colorful one:
+ *  procession's comets would sit right under the logo's. */
 export function wallsFor(path, count) {
-  const start = path === '/' ? 0 : ([...path].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % own.length) * 2;
+  const start = path === '/' ? 1 : ([...path].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % own.length) * 2;
   return Array.from({ length: Math.max(1, count) }, (_, i) => SEQUENCE[(start + i) % SEQUENCE.length]);
 }

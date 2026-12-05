@@ -91,7 +91,7 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
           <a class="brand" href="/" aria-label="Oni Blue home"><Mark small label="" /><span class="name">Oni Blue</span></a>
           <nav class="spaces" aria-label="Pages">
             {pages.map(([icon, label, href]) => (
-              <a href={href} aria-current={here(href) ? 'page' : undefined}><Icon name={icon} /><span>{label}</span></a>
+              <a href={href} title={label} aria-current={here(href) ? 'page' : undefined}><Icon name={icon} /><span>{label}</span></a>
             ))}
           </nav>
           {/* The focused window's title: the section you're in. It opens the list of sections */}
@@ -101,7 +101,6 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
             </button>
           ) : app && <p class="focus-title"><span>{app}</span></p>}
         </div>
-        <p class="clock" aria-hidden="true"><time data-clock></time></p>
         <div class="tray">
           <button class="tray-button needs-js" type="button" data-launcher aria-label="Search everything" aria-keyshortcuts="/">
             <Icon name="magnifying-glass" /><span class="wide">Search</span><kbd class="wide">/</kbd>
