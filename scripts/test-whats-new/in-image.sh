@@ -50,8 +50,8 @@ status sha256:a sha256:b c1; run
 ok "an update staged: one notification" '[ "$(notifies)" = 1 ]'
 n=$(grep '^\["notify"' "$T/calls")
 ok "  it says to restart" 'jq -e ".[-2] == \"Update ready: restart to finish\"" <<<"$n" >/dev/null'
-ok "  with the version" 'jq -e ".[-1] | startswith(\"ONI BLUE 45.20261206.1 installs the next time you restart.\")" <<<"$n" >/dev/null'
-ok "  and the staged version's new notes, newest first" 'jq -e ".[-1] | split(\"\n\")[1:] == [\"• Second new note\", \"• First new note\"]" <<<"$n" >/dev/null'
+ok "  with the staged version's new notes first, newest first" 'jq -e ".[-1] | split(\"\n\")[:2] == [\"• Second new note\", \"• First new note\"]" <<<"$n" >/dev/null'
+ok "  then the version" 'jq -e ".[-1] | split(\"\n\")[-1] == \"ONI BLUE 45.20261206.1 installs the next time you restart.\"" <<<"$n" >/dev/null'
 ok "  What's new and Restart buttons" 'jq -e "index(\"show=What’s new\") and index(\"restart=Restart…\")" <<<"$n" >/dev/null'
 ok "  remembered" 'jq -e ".checksum == \"c1\"" "$HOME/.local/state/oni-blue/update-ready.json" >/dev/null'
 
