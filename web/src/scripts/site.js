@@ -220,12 +220,15 @@ if (zooms.length) {
 // --- "What does this do?": spots on the real desktop, and chips that light them --------
 for (const stage of document.querySelectorAll('[data-spots]')) {
   const card = stage.querySelector('.spot-card');
+  const body = card.querySelector('.spot-body');
+  const idle = body.firstElementChild.cloneNode(true);
   const spots = [...stage.querySelectorAll('.hot')];
   const chips = [...document.querySelectorAll(`[data-for-stage="${stage.id}"] button`)];
   let open = null;
   const close = () => {
     open = null;
     card.classList.remove('open');
+    body.replaceChildren(idle.cloneNode(true));
     spots.forEach((s) => s.setAttribute('aria-expanded', 'false'));
     chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
   };
@@ -234,7 +237,7 @@ for (const stage of document.querySelectorAll('[data-spots]')) {
     open = id;
     const spot = spots.find((s) => s.dataset.spot === id);
     const tpl = stage.querySelector(`template[data-spot="${id}"]`);
-    card.replaceChildren(tpl.content.cloneNode(true));
+    body.replaceChildren(tpl.content.cloneNode(true));
     spots.forEach((s) => s.setAttribute('aria-expanded', String(s === spot)));
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.spot === id)));
     // Beside the spot, kept inside the picture
@@ -248,7 +251,7 @@ for (const stage of document.querySelectorAll('[data-spots]')) {
   };
   spots.forEach((s) => s.addEventListener('click', (e) => { e.stopPropagation(); pick(s.dataset.spot); }));
   chips.forEach((c) => c.addEventListener('click', (e) => { e.stopPropagation(); pick(c.dataset.spot); }));
-  document.addEventListener('click', (e) => { if (open && !card.contains(e.target)) close(); });
+  document.addEventListener('click', (e) => { if (open && !e.target.closest?.('.chips')) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) close(); });
 }
 

@@ -59,7 +59,7 @@ const spots = [
   ['privacy', 'Microphone and camera lights', 88.5, 2.3, 'They change color while an app uses them. Click one to mute every microphone or turn the camera off. A stray click never cuts a call.'],
   ['tiling', 'Windows arrange themselves', 26, 42, 'Open a second window and the screen splits in two. Nothing piles up. <kbd>Super+Shift+F</kbd> floats one when you want it.'],
   ['glass', 'Frosted glass', 50.4, 52, 'Windows start see-through, with the wallpaper frosted behind them. One button in the bar makes them solid.'],
-  ['bars', 'Title bars only where needed', 96.4, 5.8, 'Apps that draw their own buttons get no second bar. The rest get a slim one. <kbd>Super+Shift+T</kbd> changes it per app.'],
+  ['bars', 'Title bars only where needed', 76, 5.8, 'Apps that draw their own buttons get no second bar. The rest get a slim one. <kbd>Super+Shift+T</kbd> changes it per app.'],
   ['terminal', 'A terminal that matches', 74, 66, 'Ghostty with fish, colored by your wallpaper too. <kbd>Super+T</kbd> opens it.'],
   ['dock', 'The dock', 45, 95.5, 'Click the Oni Blue logo for every app, or press <kbd>Super+Space</kbd> and type. <kbd>=</kbd> does sums.'],
 ];
@@ -170,7 +170,14 @@ const ic = {
       {spots.map(([id, title, x, y], i) => (
         <button class="hot" type="button" data-spot={id} aria-expanded="false" style={`--x: ${x}%; --y: ${y}%`} aria-label={`What does this do: ${title}`}>{i + 1}</button>
       ))}
-      <div class="spot-card" role="status" aria-live="polite"></div>
+    </div>
+    <!-- Floats over the picture on wide screens. On narrow ones it sits below, as tall as
+         the longest text (the hidden sizer), so opening a part never moves the page. -->
+    <div class="spot-card">
+      <div class="spot-sizer" aria-hidden="true">
+        {spots.map(([, title, , , text]) => <div><h3>{title}</h3><p set:html={text} /></div>)}
+      </div>
+      <div class="spot-body" role="status" aria-live="polite"><p class="spot-idle">Press a number, or pick a part below.</p></div>
     </div>
     {spots.map(([id, title, , , text]) => (
       <template data-spot={id}><h3>{title}</h3><p set:html={text} /></template>
