@@ -10,7 +10,12 @@ check=(python3 scripts/check-translations.py)
 if command -v python3 >/dev/null; then "${check[@]}"
 elif podman image exists localhost/oni-blue-dx:dev; then podman run --rm -v "$PWD:/w:ro,z" -w /w localhost/oni-blue-dx:dev "${check[@]}"
 else podman run --rm -v "$PWD:/w:ro,z" -w /w registry.fedoraproject.org/fedora:45 sh -c "dnf -yq install python3 >/dev/null && ${check[*]}"; fi
-podman build -t localhost/oni-blue-dx:dev .
+# Release notes from git into the image (What's new after an update), and a version of
+# our own like CI's: with Silverblue's, two builds look the same to rpm-ostree and DMS
+scripts/release-notes.sh
+FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
+podman build --label "org.opencontainers.image.version=$FV.$(date -u +%Y%m%d).dev$(date -u +%H%M)" \
+    -t localhost/oni-blue-dx:dev .
 # The PIN login must never lock anyone out (real PAM files, libpam, ~2 min). Skipped when
 # nothing it tests changed since it last passed: its files, what run.sh mounts, and the
 # image's packages and PAM config.

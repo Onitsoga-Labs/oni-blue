@@ -1,0 +1,263 @@
+#!/usr/bin/python3 -I
+"""Apps you install in a toolbox or distrobox show in the launcher and can be pinned to the dock.
+
+Each container's own app list (/usr/share/applications inside it, only what was added
+after it was made) gets a copy in ~/.local/share/applications that starts the app
+through `toolbox run` or `distrobox-enter`. The copy keeps the app's own name (its
+window's app id), so the dock matches the window to it; when that name is already taken
+on this PC, the copy gets the container's name in front and a StartupWMClass instead.
+Removing the app or the container removes its copy. Your own files are never touched:
+the copies carry X-Oni-Container. A user timer runs this every 2 minutes; it only reads
+a container's files when its app folder changed.
+
+    container-apps          sync now
+    container-apps --list   what is exported, from which container
+"""
+import configparser
+import glob
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tarfile
+
+HOME = os.path.expanduser("~")
+DATA = os.environ.get("XDG_DATA_HOME") or HOME + "/.local/share"
+APPS = DATA + "/applications"
+ICONS = DATA + "/oni-blue/container-apps/icons"
+STATE = (os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state") + "/oni-blue/container-apps.json"
+MARK = "X-Oni-Container"
+# Where the PC's own apps are (a copy must not take one of their names)
+SYSTEM_APPS = ["/usr/share/applications", "/usr/local/share/applications",
+               "/var/lib/flatpak/exports/share/applications", DATA + "/flatpak/exports/share/applications"]
+
+
+def run(argv, **kw):
+    return subprocess.run(argv, capture_output=True, timeout=60, **kw)
+
+
+def containers():
+    """[(id, name, kind, upper dir)] for every toolbox and distrobox container."""
+    r = run(["podman", "ps", "-a", "--format", "json"], text=True)
+    try:
+        listed = json.loads(r.stdout or "[]")
+    except ValueError:
+        return []
+    found = []
+    for c in listed:
+        labels = c.get("Labels") or {}
+        kind = "toolbox" if labels.get("com.github.containers.toolbox") == "true" else \
+            "distrobox" if labels.get("manager") == "distrobox" else None
+        names = c.get("Names") or []
+        if kind and names:
+            found.append([c["Id"], names[0], kind])
+    if not found:
+        return []
+    r = run(["podman", "inspect", "--format", "{{.Id}} {{.GraphDriver.Data.UpperDir}}", *[c[0] for c in found]], text=True)
+    upper = dict(line.split(" ", 1) for line in r.stdout.splitlines() if " " in line)
+    return [(i, n, k, upper[i]) for i, n, k in found if upper.get(i)]
+
+
+def stamps(uppers):
+    """The time each container's app folder last changed (0: none), read as the containers' root."""
+    script = 'for d; do stat -c %Y "$d/usr/share/applications" 2>/dev/null || echo 0; done'
+    r = run(["podman", "unshare", "sh", "-c", script, "sh", *uppers], text=True)
+    out = r.stdout.split()
+    return out if len(out) == len(uppers) else ["?"] * len(uppers)
+
+
+def read_files(upper):
+    """{path: bytes} of the container's app entries and icons."""
+    r = run(["podman", "unshare", "tar", "-C", upper, "-cf", "-", "--ignore-failed-read",
+             "usr/share/applications", "usr/share/icons", "usr/share/pixmaps"])
+    files = {}
+    try:
+        with tarfile.open(fileobj=io.BytesIO(r.stdout)) as t:
+            for m in t.getmembers():
+                if m.isfile() and m.size < 4 * 1024 * 1024:
+                    files[m.name] = t.extractfile(m).read()
+    except tarfile.TarError:
+        pass
+    return files
+
+
+def parse(data):
+    cp = configparser.RawConfigParser(strict=False, interpolation=None, delimiters=("=",))
+    cp.optionxform = str
+    try:
+        cp.read_string(data.decode("utf-8", "replace"))
+    except configparser.Error:
+        return None
+    return cp if cp.has_section("Desktop Entry") else None
+
+
+def shown(cp):
+    e = cp["Desktop Entry"]
+    return (e.get("Type", "Application") == "Application" and e.get("Exec")
+            and e.get("NoDisplay", "false").lower() != "true" and e.get("Hidden", "false").lower() != "true"
+            and e.get("Terminal", "false").lower() != "true" and not e.get("OnlyShowIn"))
+
+
+def best_icon(files, name):
+    """The largest picture of the icon `name` in the container, or None."""
+    if not name or "/" in name:
+        return None
+    cands = [p for p in files if re.search(rf"/{re.escape(name)}\.(svg|png)$", p)
+             and (p.startswith("usr/share/icons/hicolor/") or p.startswith("usr/share/pixmaps/"))]
+
+    def size(p):
+        if p.endswith(".svg"):
+            return 10 ** 6
+        m = re.search(r"/(\d+)x\d+/", p)
+        return int(m.group(1)) if m else 1
+    return max(cands, key=size) if cands else None
+
+
+def taken_ids():
+    ids = set()
+    for d in SYSTEM_APPS:
+        ids.update(os.path.basename(p) for p in glob.glob(d + "/*.desktop"))
+    for p in glob.glob(APPS + "/*.desktop"):
+        if not owned(p):
+            ids.add(os.path.basename(p))
+    return ids
+
+
+def owned(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return any(line.startswith(MARK + "=") for line in f)
+    except OSError:
+        return False
+
+
+def through(kind, name, exec_line):
+    if kind == "toolbox":
+        return f"toolbox run -c {name} {exec_line}"
+    return f"distrobox-enter -n {name} -- {exec_line}"
+
+
+def export(cp, kind, cname, icon_path):
+    """The host's copy of one app entry, as text."""
+    out = io.StringIO()
+    for sec in cp.sections():
+        if sec != "Desktop Entry" and not sec.startswith("Desktop Action "):
+            continue
+        out.write(f"[{sec}]\n")
+        for k, v in cp[sec].items():
+            if k in ("TryExec", "DBusActivatable") or k.startswith("X-Flatpak") or k.startswith("X-SnapInstanceName"):
+                continue
+            if k == "Exec":
+                v = through(kind, cname, v)
+            elif k == "Icon" and icon_path:
+                v = icon_path
+            out.write(f"{k}={v}\n")
+        if sec == "Desktop Entry":
+            out.write(f"{MARK}={cname}\n")
+        out.write("\n")
+    return out.getvalue()
+
+
+def sync():
+    state = {}
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            state = json.load(f)
+    except (OSError, ValueError):
+        pass
+    found = containers()
+    names = {n for _, n, _, _ in found}
+    marks = stamps([u for _, _, _, u in found]) if found else []
+    exported = state.get("exported", {})        # container name -> [desktop file names]
+    changed = False
+    taken = taken_ids()
+
+    for (cid, cname, kind, upper), mark in zip(found, marks):
+        key = f"{cid}:{mark}"
+        if state.get("seen", {}).get(cname) == key:
+            continue
+        files = read_files(upper)
+        wrote = []
+        for path, data in sorted(files.items()):
+            if not (path.startswith("usr/share/applications/") and path.endswith(".desktop")):
+                continue
+            cp = parse(data)
+            if not cp or not shown(cp):
+                continue
+            base = os.path.basename(path)
+            target = base if base not in taken else f"{cname}-{base}"
+            e = cp["Desktop Entry"]
+            if target != base:
+                e.setdefault("StartupWMClass", base[:-len(".desktop")])
+                e["Name"] = f"{e.get('Name', base)} ({cname})"
+            icon = best_icon(files, e.get("Icon", ""))
+            if not icon and e.get("Icon", "").startswith("/"):
+                # A picture by its path inside the container (apps in /opt)
+                icon = e["Icon"].lstrip("/")
+                files.setdefault(icon, run(["podman", "unshare", "cat", f"{upper}/{icon}"]).stdout)
+                if not files[icon]:
+                    icon = None
+            icon_path = None
+            if icon:
+                ext = os.path.splitext(icon)[1]
+                icon_path = f"{ICONS}/{cname}/{os.path.basename(icon)[:-len(ext)]}{ext}"
+                os.makedirs(os.path.dirname(icon_path), exist_ok=True)
+                with open(icon_path, "wb") as f:
+                    f.write(files[icon])
+            text = export(cp, kind, cname, icon_path)
+            dest = f"{APPS}/{target}"
+            os.makedirs(APPS, exist_ok=True)
+            old = None
+            try:
+                with open(dest, encoding="utf-8") as f:
+                    old = f.read()
+            except OSError:
+                pass
+            if old != text:
+                with open(dest + ".tmp", "w", encoding="utf-8") as f:
+                    f.write(text)
+                os.replace(dest + ".tmp", dest)
+                changed = True
+            wrote.append(target)
+        for gone in set(exported.get(cname, [])) - set(wrote):
+            if owned(f"{APPS}/{gone}"):
+                os.remove(f"{APPS}/{gone}")
+                changed = True
+        exported[cname] = wrote
+        state.setdefault("seen", {})[cname] = key
+
+    # Containers that are gone take their apps and icons with them
+    for cname in list(exported):
+        if cname not in names:
+            for gone in exported.pop(cname):
+                if owned(f"{APPS}/{gone}"):
+                    os.remove(f"{APPS}/{gone}")
+                    changed = True
+            state.get("seen", {}).pop(cname, None)
+            for p in glob.glob(f"{ICONS}/{glob.escape(cname)}/*"):
+                os.remove(p)
+    state["exported"] = exported
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(state, f)
+    if changed:
+        run(["update-desktop-database", APPS])
+    return 0
+
+
+def listing():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            exported = json.load(f).get("exported", {})
+    except (OSError, ValueError):
+        exported = {}
+    for cname, apps in sorted(exported.items()):
+        for a in apps:
+            print(f"{cname}\t{a}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(listing() if sys.argv[1:] == ["--list"] else sync())

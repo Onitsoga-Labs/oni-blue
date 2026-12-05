@@ -1,0 +1,10 @@
+# Apps installed in a toolbox or distrobox: in the launcher and pinnable to the dock
+[Unit]
+ConditionUser=!greeter
+Description=Show toolbox and distrobox apps in the launcher
+ConditionPathExists=%h/.local/share/containers/storage/overlay-containers/containers.json
+
+[Service]
+Type=oneshot
+Nice=10
+ExecStart=/usr/libexec/oni-blue/container-apps
