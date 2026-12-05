@@ -3340,5 +3340,15 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
 - DMS fetches its own release feed (notes for DMS, from DMS's site) only while
   Settings → Software updates is open, never at the startup check. Oni Blue's own notes
   are in the image: [RELEASES.md](RELEASES.md) → Release notes.
-- DMS can't show rpm-ostree's error text or offer a reboot for an image update; that
-  would need a DMS change. Use `rpm-ostree upgrade --check` in a terminal to see the error.
+- DMS can't show rpm-ostree's error text; that would need a DMS change. Use
+  `rpm-ostree upgrade --check` in a terminal to see the error.
+- **Restart to finish (2026-12-05).** After **Install**, DMS says "Up to date" and never
+  asks for a restart, and the nightly timer stages updates without a word. So
+  `oni-update-ready.path` watches `/run/ostree/staged-deployment` (ostree writes it for
+  every staged update, from any tool) and `whats-new ready` sends one notification per
+  update, with **What's new** and **Restart…** (`dms ipc call powermenu open`, so the
+  person still picks Reboot). It runs `dms notify -p -A`, which prints the notification's
+  id first. No id means DMS didn't show it, and the next login tries again.
+  The build checks the units and DMS's `powermenu` IPC. Offline test:
+  `scripts/test-whats-new/run.sh` (fake `rpm-ostree` and `dms` in the built image).
+  [RELEASES.md](RELEASES.md) → Release notes.

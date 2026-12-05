@@ -1,0 +1,15 @@
+# ostree writes this file when an update is staged: the nightly rpm-ostreed-automatic
+# timer, DMS's Software updates → Install, rpm-ostree upgrade or bootc upgrade. It goes
+# away when the PC restarts into the update.
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Watch for an ONI BLUE update that waits for a restart
+ConditionPathExists=!/usr/libexec/oni-blue/oni-install
+
+[Path]
+PathChanged=/run/ostree/staged-deployment
+Unit=oni-update-ready.service
+
+[Install]
+WantedBy=graphical-session.target

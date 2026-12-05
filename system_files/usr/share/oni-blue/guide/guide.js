@@ -2582,7 +2582,7 @@
       N('Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.'),
       N('Colors come from your wallpaper. Plugins like Wisp add the little things.')] },
     { id: 'safe', name: 'Silverblue', check: N('updates and Fedora Silverblue'), tk: [
-      N('The system updates itself overnight and switches over when you restart. Then a notification shows what changed.'),
+      N('The system updates itself overnight. A notification says when a restart will finish the update. After the restart, another shows what changed.'),
       N('The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).'),
       N('Your files sit apart: updates and going back never touch them.')] },
     { id: 'apps', name: N('Apps'), check: N('getting apps'), tk: [
