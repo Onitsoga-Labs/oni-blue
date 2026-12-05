@@ -512,6 +512,36 @@ wallpaper paths with a user name, recent items).
   `Services/AppSearchService.qml`); that DMS still doesn't reload `session.json` from disk;
   and that `PluginService.disablePlugin` still saves `enabled: false` before unloading.
 
+### Toolbox after a restart (ONI-230)
+
+Fixed 2026-12-05. On test VM disks, toolbox and distrobox containers stopped starting after
+the first restart ("must be superuser to use mount", "failed to bind /etc/machine-id"), new
+ones too. Real installs don't have the rule that caused it.
+
+- **Cause:** the test login layer (`scripts/vm-test-layer/oni-test-user.conf`) had
+  `Z /var/home/oni - oni oni -`, which gave every file in the home to oni at each boot.
+  Rootless podman keeps container files owned by the account's subuids. For
+  `--userns keep-id` (toolbox, distrobox) it makes a shifted copy of the image's top layer
+  (`overlay/<id>/diff1`), where root's files belong to the first subuid. After the chown
+  they belonged to oni, which keep-id shows as uid 1000 inside the container, so the
+  setuid `mount` ran as a normal user.
+- **Fix:** `C /var/home/oni 0700 oni oni - /etc/skel` copies `/etc/skel` as oni, and only
+  while the home is missing or empty. `build.sh` fails on any tmpfiles `Z` rule under
+  `/home` or `/var/home`.
+- **Not upstream:** stock Fedora 45 (podman 6.2.1, toolbox 0.4) has no such rule, and
+  `oni-install` makes the home once with `useradd -m`.
+  [containers/toolbox#1512](https://github.com/containers/toolbox/issues/1512) shows the
+  same error from another cause (fuse-overlayfs missing, 2024).
+- **Checked in the VM (2026-12-05):** on fresh storage, `toolbox create` and
+  `toolbox run true` work before and after a restart, and the shifted copy keeps its
+  owners (`podman unshare stat` on `diff1/usr/bin/mount` gives 1:1). Running the old rule
+  by hand (`systemd-tmpfiles --create` with the `Z` line) brings the error back.
+- **Older test disks** get the new layer with the next `vm-update.sh` or `make-disk.sh`,
+  but their podman storage stays broken: run `podman system reset` (it deletes every
+  container and image), then `toolbox create`.
+- Over the serial console (`scripts/vm-exec.sh`), give toolbox `</dev/null`. With a
+  terminal, `podman exec --tty` hangs there and holds the console until you kill it.
+
 ### Launcher
 
 Oni Blue's own launcher (card ONI-128, design in `docs/design/launcher.md`) is the system
