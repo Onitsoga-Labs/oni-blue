@@ -25,8 +25,8 @@ npx wrangler r2 object put oni-blue/media/name.webp --file name.webp --remote
 
 ## How ISOs get there
 
-1. `build.yml` publishes an image. Only if it passed the boot test (`:stable`) does it
-   call `iso.yml`.
+1. `build.yml` publishes an image, every night at 06:00 UTC and when run by hand (not on
+   a push). Only if it passed the boot test (`:stable`) does it call `iso.yml`.
 2. `iso.yml` builds the installer with `scripts/make-iso.sh` (x86_64 only).
 3. `scripts/upload-iso.sh` uploads `images/oni-blue-dx-<version>-x86_64.iso` and its
    checksum, then deletes everything in `images/` older than 7 days.
@@ -81,7 +81,7 @@ Cloudflare builds and deploys it by itself (Workers Builds, set on the Worker un
 The last watch path is new (2026-12-05): add it in the dashboard, or a change to the welcome
 guide alone won't reach the site until something else in `web/` changes.
 
-A push that changes only `web/` builds no OS image (`build.yml` skips it).
+A push to `main` builds no OS image; that waits for the nightly build or a manual run.
 
 ## Working on the site
 

@@ -1,7 +1,9 @@
 # How Oni Blue is released
 
-Every push to `main`, and every night at 06:00 UTC, GitHub builds Oni Blue DX for
-**x86 and ARM** (`.github/workflows/build.yml`):
+Every night at 06:00 UTC, and when run by hand (GitHub → Actions → **build-image** →
+Run workflow, on `main`), GitHub builds Oni Blue DX for **x86 and ARM**
+(`.github/workflows/build.yml`). A push to `main` doesn't start a build; pull requests
+are built and tested but publish nothing.
 
 1. **Build.** Both architectures build natively on GitHub's own x86 and ARM machines.
    The build runs its checks (packages, services, the splash, `bootc container lint`).
