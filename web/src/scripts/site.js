@@ -117,19 +117,6 @@ if (firstScreen) {
   frost();
 }
 
-// --- The bar's clock ------------------------------------------------------------------
-const clock = document.querySelector('[data-clock]');
-if (clock) {
-  const day = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
-  const time = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
-  const tick = () => {
-    const now = new Date();
-    clock.textContent = `${day.format(now)} · ${time.format(now)}`;
-    clock.dateTime = now.toISOString();
-    setTimeout(tick, 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
-  };
-  tick();
-}
 
 // --- Where you are: the page in the bar, the section in its title ------------------------
 function spy(links, idOf, onChange) {
@@ -157,10 +144,29 @@ const sectionTitle = document.querySelector('[data-section]');
 let spaceAt = -1;
 spy(sectionLinks, (a) => a.dataset.space, (i) => { spaceAt = i; });
 const sectionsPop = document.getElementById('sections');
+// Short sections share a wallpaper: a new one starts only once the ones before it have
+// filled a screen and a half, so a quick scroll never flickers through them
+let wallOf = [];
+const mapWalls = () => {
+  let n = 0, since = 0;
+  wallOf = sectionLinks.map((a, i) => {
+    const el = document.getElementById(a.dataset.space);
+    if (i > 0 && since >= innerHeight * 1.5) { n += 1; since = 0; }
+    since += el?.offsetHeight ?? 0;
+    return n;
+  });
+};
+mapWalls();
+addEventListener('resize', frame(mapWalls));
+// The wallpaper changes once you stop scrolling, not while you fly past
+let settle = 0;
+addEventListener('scroll', () => {
+  clearTimeout(settle);
+  settle = setTimeout(() => wallFor(wallOf[Math.max(0, spaceAt)] ?? 0), 250);
+}, { passive: true });
 addEventListener('scroll', frame(() => {
-  wallFor(Math.max(0, spaceAt));
   const label = sectionLinks[Math.max(0, spaceAt)]?.textContent;
-  if (sectionTitle && label && sectionTitle.textContent !== label) { sectionTitle.textContent = label; fitBar?.(); }
+  if (sectionTitle && label && sectionTitle.textContent !== label) { sectionTitle.textContent = label; }
 }), { passive: true });
 wallFor(0);
 if (sectionsPop) {
@@ -175,30 +181,6 @@ if (sectionsPop) {
   sectionLinks.forEach((a) => a.addEventListener('click', () => sectionsPop.hidePopover()));
 }
 
-// The bar: the pages by name with their dock icons when there's room. Short of room, it
-// lets go of, in turn: the icons, the clock and the name Oni Blue. On phones the dock
-// holds the pages, so the bar keeps the name and the section you're in.
-const bar = document.querySelector('.bar');
-const barLeft = bar?.querySelector('.left');
-var fitBar = null;
-if (bar && barLeft) {
-  const fits = () => barLeft.scrollWidth <= barLeft.clientWidth + 1 && bar.scrollWidth <= bar.clientWidth + 1;
-  const steps = ['no-clock', 'no-icons', 'no-name'];
-  fitBar = frame(() => {
-    if (innerWidth <= 760) { bar.dataset.fit = 'phone'; return; }
-    const on = [];
-    bar.dataset.fit = '';
-    for (const step of steps) {
-      if (fits()) return;
-      on.push(step);
-      bar.dataset.fit = on.join(' ');
-    }
-    if (!fits()) bar.dataset.fit = 'phone';
-  });
-  addEventListener('resize', fitBar);
-  document.fonts?.ready.then(fitBar);
-  fitBar();
-}
 spy([...document.querySelectorAll('.toc a')], (a) => decodeURIComponent(a.hash.slice(1)));
 
 // --- Focus follows the mouse, as in Hyprland; on touch, the window in the middle -------
@@ -417,7 +399,11 @@ if (launcher) {
 const seen = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
 }, { rootMargin: '0px 0px -8% 0px' });
+// Arriving from another page, the first screen came in with the page (site.css → Moving
+// between pages) and stays put; only what's further down waits to arrive as you reach it
+const arrived = root.classList.contains('arrived');
 document.querySelectorAll('.reveal').forEach((el) => {
+  if (arrived && el.getBoundingClientRect().top > innerHeight) el.classList.add('wait');
   if (el.matches('.cascade, .draw')) el.querySelectorAll(':scope > li, :scope > div').forEach((c, i) => c.style.setProperty('--n', Math.min(i, 14)));
   seen.observe(el);
 });
@@ -554,6 +540,41 @@ else {
   }, { threshold: 0.6 });
   document.querySelectorAll('.mark.spinup').forEach((m) => once.observe(m));
 }
+
+// Now, Next and Before fling you to their part of the site: the comets spin a full turn
+// while the page sweeps there, fast in the middle and settling at the end
+let flinging = 0;
+function fling(to) {
+  const from = scrollY;
+  // Measured again each frame: pictures loading on the way can move the target
+  const destOf = () => Math.min(to.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(to).scrollMarginTop || 0), document.documentElement.scrollHeight - innerHeight);
+  const span = destOf() - from, ms = Math.min(1500, Math.max(700, Math.abs(span) * 0.3)), start = performance.now();
+  const job = ++flinging;
+  const stop = () => { flinging += 1; };
+  addEventListener('wheel', stop, { once: true, passive: true });
+  addEventListener('touchstart', stop, { once: true, passive: true });
+  const step = (now) => {
+    if (job !== flinging) return;
+    const t = Math.min(1, (now - start) / ms);
+    const e = t < 0.5 ? 16 * t ** 5 : 1 - (-2 * t + 2) ** 5 / 2;
+    scrollTo({ top: from + (destOf() - from) * e, behavior: 'instant' });
+    if (t < 1) requestAnimationFrame(step);
+    else { removeEventListener('wheel', stop); removeEventListener('touchstart', stop); }
+  };
+  requestAnimationFrame(step);
+  return ms;
+}
+document.querySelectorAll('.map .comet').forEach((a) => a.addEventListener('click', (e) => {
+  const url = new URL(a.href);
+  const to = url.pathname === location.pathname && document.getElementById(url.hash.slice(1));
+  if (!to || calm.matches) return;
+  e.preventDefault();
+  history.pushState(null, '', url.hash);
+  const ms = fling(to);
+  a.closest('.map')?.querySelector('.mark .comets')
+    ?.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: ms, easing: EASE.inout, composite: 'add' });
+  echo(360, ms);
+}));
 
 // The map's labels point at their comets and follow them as they turn. The three comets
 // are alike, so a label points at whichever comet is nearest its place: past halfway to
