@@ -110,10 +110,12 @@ The site reads the repo, so it doesn't drift. Before every build and dev run,
   since the site allows no inline scripts.
 - The guide's design tokens (DMS 2.0's colors, shapes, motion) into
   `web/src/styles/os-tokens.css`. Light mode follows the visitor's system.
-- The desktop's fonts (Atkinson Hyperlegible Next and Mono, IBM Plex Sans Light) into
+- The desktop's fonts (Atkinson Hyperlegible Next and Mono, IBM Plex Sans Light), and the installer's Inter for the name, into
   `web/public/os-fonts/`.
-- The wallpapers (`branding/wallpapers/`), rendered to WebP at three widths into
-  `web/public/os-walls/`. The site's desktop and its quick settings use the same set.
+- The wallpapers (`branding/wallpapers/`), rendered to WebP at three widths, and the
+  colorful ones the site uses from the installer's set
+  (`installer/files/usr/share/oni-blue/wallpapers/inspired/`, listed in
+  `web/src/lib/walls.js`), into `web/public/os-walls/`. Each section of a page shows one.
 
 While it builds, `web/src/lib/os.js` reads facts from the OS's own files, so no page types
 them by hand:

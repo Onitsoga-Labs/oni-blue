@@ -1,38 +1,31 @@
-// Runs before the page paints: this visit's look, chosen the way the desktop chooses it.
-// The wallpaper follows light or dark and changes every few minutes (<html data-minutes>,
-// read from the OS's own setting at build). Quick settings in the bar can pin a wallpaper,
-// a mode, the windows' opacity and the frost. Those choices stay in this browser
-// (localStorage); nothing is sent anywhere. site.js calls window.oniLook to change them.
+// Runs before the page paints: light or dark (the visitor's system, or the one picked in
+// the bar's quick settings, kept in this browser only) and the first section's wallpaper.
+// <html data-walls> lists one wallpaper per section (lib/walls.js); site.js changes it as
+// you scroll. window.oniLook changes the mode, window.oniWall names a wallpaper's file.
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
   const KEY = 'oni-blue-look';
   const light = matchMedia('(prefers-color-scheme: light)');
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const width = () => (Math.max(innerWidth, innerHeight * 16 / 9) * (devicePixelRatio || 1) > 1500 ? 2560 : 1440);
+  /** Oni Blue's own wallpapers come in a dark and a light version; the colorful ones suit both */
+  window.oniWall = (name, mode) => (name.startsWith('oni-blue-') ? `/os-walls/${name}-${mode}-${width()}.webp` : `/os-walls/${name}-${width()}.webp`);
   /** The look with `change` merged in. `dry` only works it out, without saving or showing it. */
   window.oniLook = (change, dry) => {
-    let saved = read();
-    if (change) {
-      saved = { ...saved, ...change };
-      for (const k of Object.keys(saved)) if (saved[k] == null) delete saved[k];
-    }
-    const walls = root.dataset.walls.split(' ');
+    const saved = change === undefined || change === null ? read() : { mode: change.mode ?? null };
+    if (!saved.mode) delete saved.mode;
     const mode = saved.mode || (light.matches ? 'light' : 'dark');
-    const wall = saved.wall || walls[Math.floor(Date.now() / 60000 / (Number(root.dataset.minutes) || 15)) % walls.length];
-    const width = Math.max(innerWidth, innerHeight * 16 / 9) * (devicePixelRatio || 1) > 1500 ? 2560 : 1440;
-    const look = {
-      mode, wall, url: `/os-walls/oni-blue-${wall}-${mode}-${width}.webp`,
-      pinnedMode: saved.mode ?? null, pinnedWall: saved.wall ?? null,
-      alpha: Number(saved.alpha ?? root.dataset.alpha), frost: saved.frost ?? null,
-    };
+    const look = { mode, pinnedMode: saved.mode ?? null };
     if (dry) return look;
     if (change) { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* private window */ } }
     if (saved.mode) root.dataset.theme = saved.mode; else delete root.dataset.theme;
     root.dataset.mode = mode;
-    root.style.setProperty('--wall', `url(${look.url})`);
-    root.style.setProperty('--win-alpha', `${look.alpha}%`);
-    if (look.frost != null) root.style.setProperty('--frost', `${look.frost}px`); else root.style.removeProperty('--frost');
     return look;
   };
-  window.oniLook();
+  // Arriving from another page of the site: the bar and dock were already there, so
+  // they don't fly in again (site.css → Moving between pages)
+  try { if (new URL(document.referrer).origin === location.origin) root.classList.add('arrived'); } catch { /* no referrer */ }
+  const look = window.oniLook();
+  root.style.setProperty('--wall', `url(${window.oniWall(root.dataset.walls.split(' ')[0], look.mode)})`);
 })();

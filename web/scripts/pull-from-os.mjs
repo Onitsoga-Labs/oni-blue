@@ -2,7 +2,8 @@
 //   - The welcome guide (system_files/usr/share/oni-blue/guide/) -> public/guide-app/
 //   - The guide's design tokens (DMS 2.0's look)                 -> src/styles/os-tokens.css
 //   - The desktop's fonts, as web fonts                          -> public/os-fonts/
-//   - Oni Blue's wallpapers (branding/wallpapers), as sized WebP  -> public/os-walls/
+//   - Oni Blue's wallpapers (branding/wallpapers) and a few colorful
+//     ones from the installer's set, as sized WebP                -> public/os-walls/
 // All four outputs are generated and gitignored. Change the guide or its tokens in the
 // OS, never here.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
-import { WALL_WIDTHS } from '../src/lib/walls.js';
+import { COLORFUL, INSPIRED, WALL_WIDTHS } from '../src/lib/walls.js';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const guideSrc = join(web, '../system_files/usr/share/oni-blue/guide');
@@ -22,6 +23,8 @@ const fonts = [
   ['@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css', 'Atkinson Hyperlegible Next'],
   ['@fontsource-variable/atkinson-hyperlegible-mono/index.css', 'Atkinson Hyperlegible Mono'],
   ['@fontsource/ibm-plex-sans/300.css', 'IBM Plex Sans'],
+  // The installer's face (installer/.../shell.qml), for the name Oni Blue
+  ['@fontsource-variable/inter/index.css', 'Inter'],
 ];
 const fontsOut = join(web, 'public/os-fonts');
 rmSync(fontsOut, { recursive: true, force: true });
@@ -117,8 +120,17 @@ await Promise.all(svgs.map(async (file) => {
     if (stale(to)) await sharp(from, { density: 72 * (w / 3840) * 2 }).resize(w).webp({ quality: w > 1000 ? 80 : 70 }).toFile(to);
   }
 }));
+// The colorful ones: the installer's own pictures (3840 x 2400 WebP), one file for both modes
+await Promise.all(COLORFUL.map(async (name) => {
+  const from = join(INSPIRED, `${name}.webp`);
+  for (const w of WALL_WIDTHS.filter((w) => w > 1000)) {
+    const to = join(wallOut, `${name}-${w}.webp`);
+    if (!existsSync(to) || statSync(to).mtimeMs < statSync(from).mtimeMs) await sharp(from).resize(w).webp({ quality: 78 }).toFile(to);
+  }
+}));
 for (const f of readdirSync(wallOut)) {
-  if (!svgs.some((s) => f.startsWith(s.replace('.svg', '-')))) rmSync(join(wallOut, f));
+  const ours = svgs.some((s) => f.startsWith(s.replace('.svg', '-'))) || COLORFUL.some((n) => f.startsWith(`${n}-`));
+  if (!ours) rmSync(join(wallOut, f));
 }
 
 console.log('pull-from-os: guide, tokens, fonts and wallpapers taken from the OS');

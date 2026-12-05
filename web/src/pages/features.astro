@@ -17,7 +17,7 @@ const description = 'What comes with Oni Blue: a Hyprland and DMS desktop, updat
 // Each part of the OS beside the real screen. `flip` puts the picture on the left.
 const parts = [
   {
-    id: 'desktop', title: 'The <em>desktop</em>', icon: 'app-window', img: quick,
+    id: 'desktop', label: 'Desktop', title: 'The <em>desktop</em>', icon: 'app-window', img: quick,
     alt: 'Quick settings open in dark mode: network, sound, see-through windows and light or dark',
     caption: '<b>Quick settings.</b> Network, sound, see-through windows, light or dark.',
     items: [
@@ -29,7 +29,7 @@ const parts = [
     ],
   },
   {
-    id: 'safety', title: 'Built to be <em>hard to break</em>', icon: 'shield-check', img: dash, flip: true,
+    id: 'safety', label: 'Safety', title: 'Built to be <em>hard to break</em>', icon: 'shield-check', img: dash, flip: true,
     alt: 'The dashboard with clock, calendar, weather, media and notifications',
     caption: '<b>The dashboard.</b> Clock, calendar, weather, media and notifications.',
     items: [
@@ -42,7 +42,7 @@ const parts = [
     ],
   },
   {
-    id: 'security', title: 'Security and <em>privacy</em>', icon: 'lock-key', img: lock,
+    id: 'security', label: 'Security', title: 'Security and <em>privacy</em>', icon: 'lock-key', img: lock,
     alt: 'The lock screen with PIN or fingerprint over the wallpaper',
     caption: '<b>The lock screen.</b> A PIN or a fingerprint, over your wallpaper.',
     items: [
@@ -54,7 +54,7 @@ const parts = [
     ],
   },
   {
-    id: 'apps', title: '<em>Apps</em>', icon: 'squares-four', img: settings, flip: true,
+    id: 'apps', label: 'Apps', title: '<em>Apps</em>', icon: 'squares-four', img: settings, flip: true,
     alt: 'DMS Settings on the theme and colors page',
     caption: '<b>DMS Settings.</b> Theme and colors, from your wallpaper or your own.',
     items: [
@@ -82,14 +82,14 @@ const developers = [
   spaces={[['desktop', 'Desktop'], ['safety', 'Safety'], ['security', 'Security'], ['apps', 'Apps'], ['developers', 'DX'], ['editions', 'Editions']]}
 >
   <header class="page-head">
-    <h1>What comes with <em>Oni Blue</em></h1>
+    <h1>What comes with <em class="name">Oni Blue</em></h1>
     <p class="lead">All of this is set up on the first start. There’s nothing to wire together yourself.</p>
   </header>
 
   {parts.map((p) => (
     <section class={`tiles feat-row${p.flip ? ' flip' : ''}`} id={p.id} aria-labelledby={`${p.id}-title`}>
       <div class="win feat span-5 reveal">
-        <Icon name={p.icon} class="feat-icon" />
+        <p class="win-head"><Icon name={p.icon} />{p.label}</p>
         <h2 id={`${p.id}-title`} set:html={p.title} />
         <ul>{p.items.map((item) => <li set:html={item} />)}</ul>
       </div>
@@ -103,7 +103,7 @@ const developers = [
 
   <section class="tiles feat-row" id="developers" aria-labelledby="developers-title">
     <div class="win feat span-12 reveal">
-      <Icon name="code" class="feat-icon" />
+      <p class="win-head"><Icon name="code" />Developers</p>
       <h2 id="developers-title">Developers and <em>AI</em> (DX)</h2>
       <ul class="two">{developers.map((item) => <li set:html={item} />)}</ul>
     </div>

@@ -1,15 +1,16 @@
 ---
-// A chapter of the home page opens on the mark, with this chapter's comet marked. The
-// comets turn as it arrives: unlock for Now, an update step for Next, a rollback for
-// Before (BRAND.md → Motion), and the small mark in the bar turns with them.
+// A chapter of the home page. With a scenario, it opens on the mark with this chapter's
+// comet marked, and the comets play it as it arrives (BRAND.md → Motion); the small mark
+// in the bar turns with them. Now, Next and Before show in two places only (owner,
+// 2026-12-05): the hero and the update dial, so the other chapters open on words alone.
 import MarkMap from './MarkMap.astro';
 
 interface Props { id: 'now' | 'next' | 'before'; scenario?: string; title: string }
 const { id, scenario, title } = Astro.props;
 ---
 
-<header class="opener">
-  <MarkMap current={id} scenario={scenario} />
+<header class={scenario ? 'opener' : 'opener plain'}>
+  {scenario && <MarkMap current={id} scenario={scenario} />}
   <div class="opener-text">
     <h2 id={`${id}-title`} set:html={title} />
     <slot />

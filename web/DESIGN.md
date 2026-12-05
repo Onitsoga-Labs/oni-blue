@@ -202,6 +202,7 @@ The hex values in the frontmatter are the dark-mode values unless the key starts
 **Display Font:** IBM Plex Sans Light, 300 (with Atkinson Hyperlegible Next)
 **Body Font:** Atkinson Hyperlegible Next (with Noto Sans, system-ui)
 **Label/Mono Font:** Atkinson Hyperlegible Mono (with Noto Sans Mono, ui-monospace)
+**Name Font:** Inter 600, the installer's face, for the name Oni Blue only: the bar's brand and the h1s that end in the name (`.name`, `--name`)
 
 **Character:** A thin, wide display face for the big lines, and a face built for legibility for everything people read. These are the desktop's own fonts.
 
@@ -239,6 +240,8 @@ Depth comes from tonal panels plus DMS's four elevation levels. Shadows are lit 
 - **e4** (`--e4`): the hero desktop screenshot and the guide frame. The biggest windows only.
 
 Floating surfaces (the nav bar, spot cards, the zoom badge, the lightbox backdrop) are frosted: a translucent panel with `backdrop-filter: var(--frost)` (`blur(24px) saturate(1.6)`) and a 1px inset hairline of the text color at 9 to 10%. This matches the desktop's frosted bar.
+
+**The wallpaper (owner, 2026-12-05).** Each section of a page has its own wallpaper, crossfaded as you scroll into it (`lib/walls.js`, `html[data-walls]`): Oni Blue's own in the current mode, taking turns with colorful ones from the installer's set. Nothing rotates on a timer, and quick settings only switch light or dark. Past the first screen a light frost (`.wall-frost`, `--frost-light`, a 34% wash of the page color) sits over the wallpaper, so text set straight on it reads.
 
 **The Frost Rule (owner, 2026-12-05).** On this site, see-through means frosted glass, never plain transparency. Anything you can see through blurs what is behind it: windows, the bar, the dock, popups, the launcher and its backdrop, comet labels, spot cards, ghost buttons, the lightbox. They are the glass list in `site.css` (`backdrop-filter: var(--glass)`). A see-through layer that sits only on one of them (a row in a window, a button in the bar) uses a `--tint` token, because what shows through it is already frosted. Nothing rests half-faded: text on the wallpaper uses the solid `--on-wall` mix, with a halo in the page color so a moon or a sunrise behind it can't wash it out. The one exception is the light layer of a Phosphor duotone icon. `scripts/check-glass.mjs` runs after every build. It fails the build on a see-through background without a blur, on a resting opacity, and on a blur the minifier dropped, so none of those deploy. Write only the standard `backdrop-filter`: given both, the build's minifier keeps just the `-webkit-` one, which Chrome and Firefox ignore. The welcome guide has its own rule at the end of `deck.css`.
 
@@ -288,30 +291,33 @@ Cards have no borders. A grouped list is one rounded xl clip with rows set 2px a
 - Phosphor duotone, the desktop's own icon family, read from `@phosphor-icons/core` at build time (`Icon.astro`; `IconSprite.astro` for HTML the Worker makes). The light layer sits at 25%. In text and buttons they are 1.2em in `currentColor`; on option cards, knob tiles and steps they are larger and accent blue. Every button that does something gets one; body text does not. Arch and edition tags always pair an icon with the word, never an icon alone.
 
 ### Option cards (download picker)
-- Radio choices as panel cards (xl radius, e1, 1px inset line): a large accent icon, a status badge on the right (accent-soft when ready, panel-3 when planned), the name, one plain line, then the technical name (`x86_64`, `aarch64`) in mono. The picked card takes the accent-soft fill and a 2px accent ring. Hover lifts 2px and tilts the icon.
+- Radio choices as panel cards (xl radius, e1, 1px inset line): the accent icon in an accent-soft square leads the name, a status badge sits under the name (accent-soft when ready, panel-3 when planned), then one plain line and the technical name (`x86_64`, `aarch64`). One column below 560px. The picked card takes the accent-soft fill and a 2px accent ring. Hover lifts 2px and tilts the icon.
 
 ### Command
 - A pill-shaped panel holding one line of mono text and an accent Copy pill at the right end. Copy squares up when pressed, says "Copied", and sets off a small burst of blue dots. Below 560px it wraps and the Copy button goes full width.
 
 ### Navigation
-- A sticky frosted pill bar at the top, floating 0.75rem below the very-experimental line. Brand mark and name on the left, links as pills on the right, Download as a primary button. The current page gets the `--picked` layer. Below 860px the links fold behind a Menu pill and stack full width.
+- **One bar on every page (owner, 2026-12-05):** sticky and frosted, like DMS's. On the left the mark and the name (Inter), then the site's pages as workspace pills (Home, Features, Guide, Switching, Progress), each with its dock icon, the one you're on filled accent. Beside them the section you're in, like a focused window's title; on pages with sections it opens a frosted "On this page" list to jump between them. Then Search, quick settings (light or dark only) and Download on the right, and a clock when there's room. `site.js` measures and lets go of things in this order: the clock, the page icons, the name Oni Blue. On phones the pills leave the bar (the dock holds them) and the name and section title stay.
+- **The dock:** the same pages, same order and icons as the bar's pills, then Download, the terminal and GitHub. Always on screen, 76px tall (66px on phones, where it spans the width and its icons share it). It magnifies under a mouse. On a phone, sliding a finger along it shows each icon's name 38px above the finger; letting go on one opens it, a plain tap works as usual. Content keeps clear of it with body padding.
+- **Between pages:** a cross-document view transition. The bar, dock, wallpaper and toast hold still (named transitions); the page lifts away and the next settles in. Links prefetch on hover (astro.config). Arriving from another page, the bar and dock don't replay their entrance (`html.arrived`). Name the bar itself, never its wrapper: a named element is a backdrop root, so the bar's frost would stop at the wrapper.
+- **Icons are never widowed:** an icon never sits alone on a line at the top of its container. It leads a line (a window's title line: icon and name; a settings row; a picker card's name) or sits beside its text.
 
 ### Hotspots and spot cards (signature)
 - Numbered accent circles (34px, 28px on small screens) placed on the real desktop screenshot. A ring pings around each one. Pressing one grows it, inverts it to text-on-ground, and opens a frosted spot card (xl radius, e3) that names the part and explains it. Chips under the screenshot open the same cards.
 
 ### Pictures and lightbox (signature)
-- Every screenshot sits in an xl frame with e3 and opens in a full-screen lightbox. On hover the picture scales up 2.5% and a frosted round expand badge appears. The lightbox has a frosted backdrop, round previous, next and close buttons, and walks through the group. A click anywhere but the picture or a button closes it.
+- Every screenshot sits in an xl frame with e3 and opens in a full-screen lightbox. On hover the picture scales up 2.5% and a frosted round expand badge appears. The lightbox has a frosted backdrop and round previous, next and close buttons (`.lb-close`: never `.close`, the closing section's class). It walks through every picture on the page in order, and behind it the page scrolls smoothly to each one, so the wallpaper changes with the sections. On close, the last picture glows accent twice and goes out. A click anywhere but the picture or a button closes it.
 
 ### Motion
 - Curves come from guide.css: `--ease` for state changes, `--ease-out` for things arriving, `--back-out` and `--spring-fast` for springs, `--fx` for fades.
 - Each section arrives once as you reach it, in a way that suits its content: headings and leads rise and clear; lists (finder rows, settings tiles, principles) cascade 45ms apart; pictures and the playground lift from 94%; the recovery steps arrive in order and draw an accent rule. The hero rises in on load. The hero screenshot grows from 86% as it scrolls into view where scroll timelines exist.
 - The mark moves only in BRAND.md's scenarios, played by `site.js` on the parts `Mark.astro` groups (ring, dots, orbit, comets, core):
-  - **Boot, then Drift:** the hero mark, on load.
+  - **Boot, then Drift:** the hero mark, on load. Its Now, Next and Before labels each point at a comet with a thin accent line that follows the comets as they turn; past halfway, a pointer moves to the comet arriving, and when the comets lock into place every pointer stands straight. Labels arrive at 1.1s.
   - **Hover flick:** the nav mark, 120° with back-out.
-  - **Update step and Rollback:** the versions dial, with a 5° settle, the top-right dot lit and one center pulse. The dial arrives with one update step.
+  - **Update step and Rollback:** the versions dial, with a 5° settle, the top-right dot lit and one center pulse. The dial arrives with one update step; its labels point the same way as the hero's.
+  - **Now, Next and Before appear in two places only (owner, 2026-12-05):** the hero and the update dial. The other chapters open on words alone, and the bar names the home sections Desktop, Updates and Way back.
   - **Self-repair:** the health check. Each dot lights as one of its four checks passes.
   - **Cycle:** the small mark while the lightbox picture or the guide frame loads.
-  - **Spin-up finish, then Drift:** the closing mark, once it is in view.
   - Not used on the site: AI thinking, Progress, Unlock, Sleep and Shutdown. None of them has a moment on the site that means the same thing.
 - The back-out overshoot is the brand's own hover and landing curve, so the detector's bounce-easing advisory is expected. The Make it yours miniature sizes and rounds in `cqi` so it scales with its frame; those values sit off the type and radius scales on purpose.
 - Everything decorative runs only under `prefers-reduced-motion: no-preference`. Without JavaScript nothing is hidden.

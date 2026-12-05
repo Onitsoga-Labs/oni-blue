@@ -8,17 +8,17 @@ import Mark from '../components/Mark.astro';
 import Icon from '../components/Icon.astro';
 import IconSprite from '../components/IconSprite.astro';
 import Command from '../components/Command.astro';
-import favicon from '../../../branding/logo/oni-blue-app-icon-small.svg?url';
+import iconSvg from '../../../branding/logo/oni-blue-app-icon-small.svg?raw';
 import social from '../../../branding/wordmark/oni-blue-social-preview.png?url';
 import { GITHUB, REBASE, organization } from '../lib/site.js';
-import { WALLPAPER_MINUTES, WINDOW_OPACITY } from '../lib/os.js';
-import { ROTATION, WALLS, wallName, wallUrl } from '../lib/walls.js';
+import { WINDOW_OPACITY } from '../lib/os.js';
+import { wallsFor } from '../lib/walls.js';
 
 interface Props {
   title: string; description: string; schema?: object[]; type?: string; noindex?: boolean;
-  /** Places on this page, shown as the bar's workspaces: [id, label] */
+  /** Sections of this page, [id, label]: the bar names the one you're in, and lists them all */
   spaces?: [string, string][];
-  /** Without spaces, the bar shows this as the focused window's title */
+  /** Without sections, the bar shows this as the focused window's title */
   app?: string;
 }
 const { title, description, schema = [], type = 'website', noindex = false, spaces = [], app } = Astro.props;
@@ -28,19 +28,27 @@ const graph = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Oni Blue', url: Astro.site.href, publisher: organization },
   ...schema,
 ];
+// The tab icon: the app icon's tile and comets without the ring, a little bigger (owner, 2026-12-05)
+const ringless = iconSvg.replace(/<path class="ring"[^>]*\/>/g, '').replace('scale(0.86)', 'scale(1.1)');
+if (ringless === iconSvg || /class="ring"/.test(ringless)) throw new Error('branding/logo/oni-blue-app-icon-small.svg changed shape; update the favicon in Base.astro');
+const favicon = `data:image/svg+xml,${encodeURIComponent(ringless)}`;
 const path = Astro.url.pathname;
-const dock = [
+// The site's pages, the same everywhere and in the same order: the bar's workspaces and
+// the dock's icons (DESIGN.md → Navigation). Download is the bar's button and the dock's last.
+const pages = [
   ['house', 'Home', '/'],
   ['squares-four', 'Features', '/features/'],
-  ['book-open-text', 'Welcome guide', '/guide/'],
+  ['book-open-text', 'Guide', '/guide/'],
   ['user-switch', 'Switching', '/switch/windows/'],
   ['kanban', 'Progress', '/board/'],
 ];
+// One wallpaper per section, in the bar's order (site.js changes it as you scroll)
+const walls = wallsFor(path, spaces.length);
 const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.replace(/windows\/$/, '')));
 ---
 
 <!doctype html>
-<html lang="en" data-walls={ROTATION.join(' ')} data-minutes={WALLPAPER_MINUTES} data-alpha={WINDOW_OPACITY} style={`--win-alpha: ${WINDOW_OPACITY}%`}>
+<html lang="en" data-walls={walls.join(' ')} style={`--win-alpha: ${WINDOW_OPACITY}%`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -72,25 +80,34 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
   <body>
     <IconSprite names={['file-text', 'keyboard', 'terminal', 'question', 'equals', 'book-open-text', 'arrow-right', 'copy', 'check']} />
     <div class="wall" aria-hidden="true"></div>
+    <div class="wall wall-next" aria-hidden="true"></div>
+    <!-- Past the first screen, a light frost over the wallpaper keeps text on it readable -->
+    <div class="wall-frost" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="topbar">
       <div class="bar">
         <div class="left">
-          <a class="brand" href="/" aria-label="Oni Blue home"><Mark small label="" /><span>Oni Blue</span></a>
+          <a class="brand" href="/" aria-label="Oni Blue home"><Mark small label="" /><span class="name">Oni Blue</span></a>
+          <nav class="spaces" aria-label="Pages">
+            {pages.map(([icon, label, href]) => (
+              <a href={href} aria-current={here(href) ? 'page' : undefined}><Icon name={icon} /><span>{label}</span></a>
+            ))}
+          </nav>
+          {/* The focused window's title: the section you're in. It opens the list of sections */}
           {spaces.length > 0 ? (
-            <nav class="spaces" aria-label="On this page">
-              {spaces.map(([id, label], i) => <a href={`#${id}`} data-space={id}><b>{i + 1}</b><span>{label}</span></a>)}
-            </nav>
-          ) : app && <p class="app-title">{app}</p>}
+            <button class="focus-title" type="button" popovertarget="sections" aria-label="Sections of this page">
+              <span data-section>{spaces[0][1]}</span><Icon name="caret-down" />
+            </button>
+          ) : app && <p class="focus-title"><span>{app}</span></p>}
         </div>
         <p class="clock" aria-hidden="true"><time data-clock></time></p>
         <div class="tray">
           <button class="tray-button needs-js" type="button" data-launcher aria-label="Search everything" aria-keyshortcuts="/">
             <Icon name="magnifying-glass" /><span class="wide">Search</span><kbd class="wide">/</kbd>
           </button>
-          <button class="tray-button needs-js" type="button" popovertarget="qs" aria-label="Quick settings: wallpaper, light or dark, window opacity and frost">
-            <Icon name="circle-half" /><Icon name="image" /><Icon name="drop-half" />
+          <button class="tray-button needs-js" type="button" popovertarget="qs" aria-label="Quick settings: light or dark">
+            <Icon name="circle-half" />
           </button>
           <a class="button small wide" href="/download/" aria-current={here('/download/') ? 'page' : undefined}><Icon name="download-simple" />Download</a>
         </div>
@@ -128,7 +145,7 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
 
     <nav class="dock" aria-label="Main">
       <button class="dock-item launch needs-js" type="button" data-launcher aria-label="Search everything"><Mark small label="" /><span class="tip" aria-hidden="true">Search everything</span></button>
-      {dock.map(([icon, label, href]) => (
+      {pages.map(([icon, label, href]) => (
         <a class="dock-item" href={href} aria-label={label} aria-current={here(href) ? 'page' : undefined}><Icon name={icon} /><span class="tip" aria-hidden="true">{label}</span></a>
       ))}
       <span class="dock-sep" aria-hidden="true"></span>
@@ -137,7 +154,7 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
       <a class="dock-item extra" href={GITHUB} aria-label="Source on GitHub"><Icon name="github-logo" /><span class="tip" aria-hidden="true">Source on GitHub</span></a>
     </nav>
 
-    <!-- Quick settings: the site's own, with the same four the desktop's bar and DMS Settings change -->
+    <!-- Quick settings: light or dark, like the desktop bar's button -->
     <div id="qs" class="qs pop" popover role="dialog" aria-labelledby="qs-title">
       <div class="qs-head">
         <Mark small label="" />
@@ -151,29 +168,14 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
           ))}
         </div>
       </fieldset>
-      <fieldset class="qs-walls">
-        <legend>Wallpaper</legend>
-        <div class="thumbs">
-          <label class="auto"><input type="radio" name="qs-wall" value="" checked /><Icon name="clock-counter-clockwise" /><span>A new one every {WALLPAPER_MINUTES} minutes</span></label>
-          {WALLS.map((name) => (
-            <label style={`--dark: url(${wallUrl(name, 'dark', 480)}); --light: url(${wallUrl(name, 'light', 480)})`}>
-              <input type="radio" name="qs-wall" value={name} /><span class="sr">{wallName(name)}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <label class="qs-slider">
-        <span class="qs-row"><Icon name="app-window" />Window opacity<output data-out="alpha">{WINDOW_OPACITY}%</output></span>
-        <input type="range" min="60" max="100" step="1" value={WINDOW_OPACITY} data-look="alpha" />
-        <span class="where">On Oni Blue: DMS Settings → Hyprland → Window opacity</span>
-      </label>
-      <label class="qs-slider">
-        <span class="qs-row"><Icon name="drop-half" />Frost<output data-out="frost">24</output></span>
-        <input type="range" min="0" max="40" step="1" value="24" data-look="frost" />
-        <span class="where">On Oni Blue: DMS Settings → Theme → Surfaces</span>
-      </label>
-      <button class="text-button" type="button" data-look-reset><Icon name="arrow-counter-clockwise" />Back to Oni Blue’s defaults</button>
     </div>
+
+    {spaces.length > 0 && (
+      <div id="sections" class="sections pop" popover role="dialog" aria-labelledby="sections-title">
+        <p class="sections-head" id="sections-title">On this page</p>
+        {spaces.map(([id, label]) => <a href={`#${id}`} data-space={id}>{label}</a>)}
+      </div>
+    )}
 
     <!-- The dock's terminal: the one command for people already on bootc -->
     <div id="term" class="term pop" popover role="dialog" aria-labelledby="term-title">

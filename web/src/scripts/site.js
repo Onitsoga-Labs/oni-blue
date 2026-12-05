@@ -49,56 +49,73 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   });
 }
 
-// --- The look: wallpaper, light or dark, window opacity and frost (quick settings) ----
+// --- The look: light or dark (quick settings), and a wallpaper per section ------------
 let look = window.oniLook?.(null, true);
 const qs = document.getElementById('qs');
-const fill = (range) => range.style.setProperty('--fill', `${((range.value - range.min) / (range.max - range.min)) * 100}%`);
-function syncQs() {
-  if (!qs || !look) return;
-  const pick = (name, value) => { const input = qs.querySelector(`input[name="${name}"][value="${value}"]`); if (input) input.checked = true; };
-  pick('qs-mode', look.pinnedMode ?? 'auto');
-  pick('qs-wall', look.pinnedWall ?? '');
-  for (const range of qs.querySelectorAll('[data-look]')) {
-    const alpha = range.dataset.look === 'alpha';
-    range.value = alpha ? look.alpha : (look.frost ?? 24);
-    qs.querySelector(`[data-out="${range.dataset.look}"]`).textContent = alpha ? `${range.value}%` : range.value;
-    fill(range);
-  }
+const walls = (root.dataset.walls || '').split(' ').filter(Boolean);
+let wallAt = 0;
+const [wall, wallNext] = document.querySelectorAll('.wall');
+const wallUrl = (i) => window.oniWall?.(walls[i], look?.mode ?? 'dark');
+// The next picture fades in over the current one once it's ready, then takes its place
+let wallJob = 0;
+async function showWall(i, instant) {
+  if (!window.oniWall || !wall) return;
+  const job = ++wallJob;
+  const url = wallUrl(i);
+  const img = new Image();
+  img.src = url;
+  await img.decode().catch(() => {});
+  if (job !== wallJob) return;
+  if (instant || calm.matches || !wallNext) { root.style.setProperty('--wall', `url(${url})`); return; }
+  wallNext.style.backgroundImage = `url(${url})`;
+  const fade = wallNext.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.33,1,.68,1)' });
+  await fade.finished.catch(() => {});
+  if (job !== wallJob) return;
+  root.style.setProperty('--wall', `url(${url})`);
+  wallNext.style.backgroundImage = '';
 }
-// A new wallpaper or mode fades in once its picture is ready, the whole page at once
+function wallFor(i) {
+  i = Math.min(Math.max(0, i), walls.length - 1);
+  if (i === wallAt) return;
+  wallAt = i;
+  showWall(i);
+  // The one after it loads quietly, so it's ready when you get there
+  if (walls[i + 1]) { const pre = new Image(); pre.src = wallUrl(i + 1); }
+}
+function syncQs() {
+  const input = qs?.querySelector(`input[name="qs-mode"][value="${look?.pinnedMode ?? 'auto'}"]`);
+  if (input) input.checked = true;
+}
+// A new mode fades in once its picture is ready, the whole page at once
 async function setLook(change) {
   if (!window.oniLook) return;
   const next = window.oniLook(change, true);
-  if (next.url !== look?.url) {
-    const img = new Image();
-    img.src = next.url;
-    await img.decode().catch(() => {});
-  }
-  const changed = next.url !== look?.url || next.mode !== look?.mode;
-  const apply = () => { look = window.oniLook(change); syncQs(); };
-  if (changed && document.startViewTransition && !calm.matches) document.startViewTransition(apply);
+  if (next.mode === look?.mode) { look = window.oniLook(change); syncQs(); return; }
+  const img = new Image();
+  img.src = window.oniWall(walls[wallAt], next.mode);
+  await img.decode().catch(() => {});
+  const apply = () => { look = window.oniLook(change); root.style.setProperty('--wall', `url(${img.src})`); syncQs(); };
+  if (document.startViewTransition && !calm.matches) document.startViewTransition(apply);
   else apply();
 }
 if (qs) {
   qs.addEventListener('change', (e) => {
-    const t = e.target;
-    if (t.name === 'qs-mode') setLook({ mode: t.value === 'auto' ? null : t.value });
-    if (t.name === 'qs-wall') setLook({ wall: t.value || null });
+    if (e.target.name === 'qs-mode') setLook({ mode: e.target.value === 'auto' ? null : e.target.value });
   });
-  qs.addEventListener('input', (e) => {
-    const t = e.target;
-    if (!t.dataset.look) return;
-    const value = Number(t.value);
-    const isDefault = t.dataset.look === 'alpha' ? value === Number(root.dataset.alpha) : value === 24;
-    look = window.oniLook({ [t.dataset.look]: isDefault ? null : value });
-    syncQs();
-  });
-  qs.querySelector('[data-look-reset]').addEventListener('click', () => setLook({ mode: null, wall: null, alpha: null, frost: null }));
   syncQs();
 }
-// Like the desktop: the system's light or dark, and the next wallpaper when its time comes
+// Like the desktop: the system's light or dark
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => setLook());
-setInterval(() => { if (window.oniLook && window.oniLook(null, true).url !== look?.url) setLook(); }, 60_000);
+
+// Past the first screen (the hero, or a page's heading), a light frost goes over the
+// wallpaper, so text set straight on it stays readable
+const firstScreen = document.querySelector('main > .hero, main > .page-head');
+if (firstScreen) {
+  const frost = frame(() => root.classList.toggle('frosted', firstScreen.getBoundingClientRect().bottom < innerHeight * 0.55));
+  addEventListener('scroll', frost, { passive: true });
+  addEventListener('resize', frost);
+  frost();
+}
 
 // --- The bar's clock ------------------------------------------------------------------
 const clock = document.querySelector('[data-clock]');
@@ -114,14 +131,15 @@ if (clock) {
   tick();
 }
 
-// --- Workspaces: the bar shows where on the page you are --------------------------------
-function spy(links, idOf) {
+// --- Where you are: the page in the bar, the section in its title ------------------------
+function spy(links, idOf, onChange) {
   const targets = links.map((a) => document.getElementById(idOf(a))).filter(Boolean);
   if (!targets.length) return;
   const update = () => {
-    const line = innerHeight * 0.38;
+    const line = innerHeight * 0.5;
     let current = targets[0].id;
-    for (const t of targets) if (t.getBoundingClientRect().top <= line) current = t.id;
+    targets.forEach((t, i) => { if (t.getBoundingClientRect().top <= line) { current = t.id; onChange?.(i); } });
+    if (targets[0].getBoundingClientRect().top > line) onChange?.(0);
     for (const a of links) {
       const on = idOf(a) === current;
       a.classList.toggle('on', on);
@@ -132,7 +150,55 @@ function spy(links, idOf) {
   addEventListener('resize', frame(update));
   update();
 }
-spy([...document.querySelectorAll('.spaces a')], (a) => a.dataset.space);
+// The sections of this page: the bar's title names the one you're in, its list marks it,
+// and each has its own wallpaper (one past the last one, it stays)
+const sectionLinks = [...document.querySelectorAll('.sections a')];
+const sectionTitle = document.querySelector('[data-section]');
+let spaceAt = -1;
+spy(sectionLinks, (a) => a.dataset.space, (i) => { spaceAt = i; });
+const sectionsPop = document.getElementById('sections');
+addEventListener('scroll', frame(() => {
+  wallFor(Math.max(0, spaceAt));
+  const label = sectionLinks[Math.max(0, spaceAt)]?.textContent;
+  if (sectionTitle && label && sectionTitle.textContent !== label) { sectionTitle.textContent = label; fitBar?.(); }
+}), { passive: true });
+wallFor(0);
+if (sectionsPop) {
+  // The list opens under the title, like a window menu
+  const opener = document.querySelector('.focus-title[popovertarget]');
+  sectionsPop.addEventListener('beforetoggle', (e) => {
+    if (e.newState !== 'open' || !opener) return;
+    const r = opener.getBoundingClientRect();
+    sectionsPop.style.left = `${Math.max(8, Math.min(r.left, innerWidth - sectionsPop.offsetWidth - 8, innerWidth - 288))}px`;
+    sectionsPop.style.top = `${r.bottom + 10}px`;
+  });
+  sectionLinks.forEach((a) => a.addEventListener('click', () => sectionsPop.hidePopover()));
+}
+
+// The bar: the pages by name with their dock icons when there's room. Short of room, it
+// lets go of, in turn: the icons, the clock and the name Oni Blue. On phones the dock
+// holds the pages, so the bar keeps the name and the section you're in.
+const bar = document.querySelector('.bar');
+const barLeft = bar?.querySelector('.left');
+var fitBar = null;
+if (bar && barLeft) {
+  const fits = () => barLeft.scrollWidth <= barLeft.clientWidth + 1 && bar.scrollWidth <= bar.clientWidth + 1;
+  const steps = ['no-clock', 'no-icons', 'no-name'];
+  fitBar = frame(() => {
+    if (innerWidth <= 760) { bar.dataset.fit = 'phone'; return; }
+    const on = [];
+    bar.dataset.fit = '';
+    for (const step of steps) {
+      if (fits()) return;
+      on.push(step);
+      bar.dataset.fit = on.join(' ');
+    }
+    if (!fits()) bar.dataset.fit = 'phone';
+  });
+  addEventListener('resize', fitBar);
+  document.fonts?.ready.then(fitBar);
+  fitBar();
+}
 spy([...document.querySelectorAll('.toc a')], (a) => decodeURIComponent(a.hash.slice(1)));
 
 // --- Focus follows the mouse, as in Hyprland; on touch, the window in the middle -------
@@ -153,7 +219,7 @@ if (hover.matches) {
   update();
 }
 
-// --- The dock: magnifies under the pointer, steps aside while you read -----------------
+// --- The dock: always there, and it magnifies under the pointer -----------------------
 const dock = document.querySelector('.dock');
 if (dock) {
   const items = [...dock.querySelectorAll('.dock-item')];
@@ -170,17 +236,32 @@ if (dock) {
     });
     dock.addEventListener('pointerleave', () => items.forEach((item) => item.style.setProperty('--s', 1)));
   }
-  let lastY = scrollY;
-  const away = frame(() => {
-    const y = scrollY;
-    const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 160;
-    const busy = dock.matches(':focus-within, :hover') || document.querySelector('.pop:popover-open');
-    if (busy || nearEnd || y < 240 || y < lastY - 6) dock.classList.remove('away');
-    else if (y > lastY + 6) dock.classList.add('away');
-    lastY = y;
+}
+
+// Phones: slide a finger along the dock to see each icon's name above it; let go on one
+// to open it, or slide off the dock to change your mind. A plain tap works as before.
+if (dock && !hover.matches) {
+  let current = null, slid = false;
+  const under = (t) => document.elementFromPoint(t.clientX, t.clientY)?.closest('.dock-item') ?? null;
+  const touch = (item) => {
+    if (item === current) return;
+    current?.classList.remove('touched');
+    current = item;
+    current?.classList.add('touched');
+  };
+  dock.addEventListener('touchstart', (e) => { slid = false; touch(under(e.touches[0])); }, { passive: true });
+  dock.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    const item = under(e.touches[0]);
+    if (item !== current) slid = true;
+    touch(item);
+  }, { passive: false });
+  dock.addEventListener('touchend', (e) => {
+    const item = current;
+    touch(null);
+    if (slid) { e.preventDefault(); item?.click(); }
   });
-  addEventListener('scroll', away, { passive: true });
-  dock.addEventListener('focusin', () => dock.classList.remove('away'));
+  dock.addEventListener('touchcancel', () => touch(null));
 }
 
 // --- The launcher: one search for pages, answers, shortcuts, commands and sums ---------
@@ -474,6 +555,58 @@ else {
   document.querySelectorAll('.mark.spinup').forEach((m) => once.observe(m));
 }
 
+// The map's labels point at their comets and follow them as they turn. The three comets
+// are alike, so a label points at whichever comet is nearest its place: past halfway to
+// the next place, the pointer moves to the comet arriving, and when the comets lock into
+// place again every pointer stands straight
+const angleOf = (el) => {
+  const t = getComputedStyle(el).transform;
+  if (!t || t === 'none') return 0;
+  const m = new DOMMatrixReadOnly(t);
+  return Math.atan2(m.b, m.a) * 180 / Math.PI;
+};
+for (const map of document.querySelectorAll('.map')) {
+  const comets = map.querySelector('.mark .comets');
+  const svg = map.querySelector('.pointers');
+  if (!comets || !svg) continue;
+  const chips = [...map.querySelectorAll('.comet')];
+  const marks = [...svg.querySelectorAll('g')].map((g) => [g.querySelector('line'), g.querySelector('circle')]);
+  let visible = false;
+  const draw = () => {
+    if (!visible) return;
+    const box = map.getBoundingClientRect();
+    const size = box.width, c = size / 2;
+    svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+    let spin = ((angleOf(comets) % 120) + 120) % 120;
+    if (spin > 60) spin -= 120;
+    chips.forEach((chip, i) => {
+      const r = chip.getBoundingClientRect();
+      const cx = r.left + r.width / 2 - box.left, cy = r.top + r.height / 2 - box.top;
+      const a = (parseFloat(chip.style.getPropertyValue('--a')) + spin) * Math.PI / 180;
+      // The comet's head sits 23% of the mark from its center
+      const hx = c + Math.sin(a) * size * 0.2325, hy = c - Math.cos(a) * size * 0.2325;
+      let ux = hx - cx, uy = hy - cy;
+      const d = Math.hypot(ux, uy) || 1;
+      ux /= d; uy /= d;
+      const out = Math.min(r.width / 2 / (Math.abs(ux) || 1e-6), r.height / 2 / (Math.abs(uy) || 1e-6)) + 3;
+      const gap = size * 0.095;
+      const [line, dot] = marks[i];
+      const ex = hx - ux * gap, ey = hy - uy * gap;
+      line.setAttribute('x1', cx + ux * out); line.setAttribute('y1', cy + uy * out);
+      line.setAttribute('x2', ex); line.setAttribute('y2', ey);
+      dot.setAttribute('cx', ex); dot.setAttribute('cy', ey);
+      line.style.visibility = dot.style.visibility = d - out - gap > 4 ? '' : 'hidden';
+    });
+    if (!calm.matches) requestAnimationFrame(draw);
+  };
+  new IntersectionObserver(([e]) => {
+    const was = visible;
+    visible = e.isIntersecting;
+    if (visible && !was) requestAnimationFrame(draw);
+  }).observe(map);
+  if (calm.matches) addEventListener('resize', frame(() => { if (visible) draw(); }));
+}
+
 // Cycle while something loads: the guide's frame
 for (const box of document.querySelectorAll('.guide-frame[data-loading]')) {
   box.querySelector('iframe').addEventListener('load', () => box.removeAttribute('data-loading'));
@@ -503,14 +636,16 @@ for (const chapter of document.querySelectorAll('[data-dial]')) {
   });
 }
 
-// --- Lightbox: every .zoom picture opens big; arrows walk its group --------------------
+// --- Lightbox: every .zoom picture opens big; arrows walk all of them, in page order. ---
+// Behind it, the page scrolls to the picture shown (and its section's wallpaper comes with
+// it); on close, the last one glows for a moment so you see where you are
 const zooms = [...document.querySelectorAll('a.zoom')];
 if (zooms.length) {
   const box = document.createElement('dialog');
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Picture');
   box.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure>
-    <button type="button" class="close" aria-label="Close">${X}</button>
+    <button type="button" class="lb-close" aria-label="Close">${X}</button>
     <button type="button" class="prev" aria-label="Previous picture">${LEFT}</button>
     <button type="button" class="next" aria-label="Next picture">${RIGHT}</button>
     <span class="lb-spin" aria-hidden="true"></span>`;
@@ -531,6 +666,7 @@ if (zooms.length) {
     img.src = a.href;
     img.alt = a.querySelector('img')?.alt ?? '';
     cap.innerHTML = a.dataset.caption ?? '';
+    a.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'center' });
     const shown = img.src;
     img.decode().catch(() => {}).then(() => {
       if (img.src !== shown) return;
@@ -541,13 +677,22 @@ if (zooms.length) {
   for (const a of zooms) {
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      group = a.dataset.group ? zooms.filter((z) => z.dataset.group === a.dataset.group) : [a];
+      group = zooms;
       box.toggleAttribute('data-single', group.length < 2);
       show(group.indexOf(a));
       box.showModal();
     });
   }
-  box.querySelector('.close').addEventListener('click', () => box.close());
+  box.querySelector('.lb-close').addEventListener('click', () => box.close());
+  box.addEventListener('close', () => {
+    const last = group[at];
+    if (!last) return;
+    last.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'center' });
+    last.classList.remove('glow');
+    void last.offsetWidth;
+    last.classList.add('glow');
+    last.addEventListener('animationend', () => last.classList.remove('glow'), { once: true });
+  });
   box.querySelector('.prev').addEventListener('click', () => show(at - 1));
   box.querySelector('.next').addEventListener('click', () => show(at + 1));
   // A click anywhere but the picture itself, a button or a link closes it
