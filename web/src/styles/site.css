@@ -105,7 +105,7 @@ a:hover { text-decoration-thickness: 2px; }
   position: absolute; left: clamp(18px, var(--x), calc(100% - 18px)); top: clamp(18px, var(--y), calc(100% - 18px)); translate: -50% -50%;
   width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
   background: var(--accent); color: var(--accent-ink); box-shadow: var(--e3);
-  display: grid; place-items: center; font: 700 1.1rem/1 var(--font);
+  display: grid; place-items: center; font: 700 1.1rem/1 var(--font); z-index: 6;
   transition: scale 0.3s var(--back-out), background-color 0.2s var(--ease);
 }
 .hot::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
@@ -119,7 +119,9 @@ a:hover { text-decoration-thickness: 2px; }
   box-shadow: var(--e3), inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
   text-align: left; font-size: 0.98rem; line-height: 1.5;
   opacity: 0; scale: 0.94; visibility: hidden; transition: opacity 0.2s var(--fx), scale 0.3s var(--back-out), visibility 0s 0.3s;
+  pointer-events: none;
 }
+.spot-sizer { display: none; }
 .spot-card.open { opacity: 1; scale: 1; visibility: visible; transition: opacity 0.2s var(--fx), scale 0.35s var(--back-out); }
 .spot-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
 .spot-card p { margin: 0; color: var(--muted); }
@@ -481,8 +483,14 @@ th { font-weight: 700; background: var(--panel-2); }
   .bar nav .button { margin: 0.25rem 0 0; justify-content: center; }
   .hot { width: 28px; height: 28px; font-size: 0.95rem; }
   .hero .quiet { display: none; }
-  .spot-card { position: static; width: auto; margin-top: 1rem; display: none; }
-  .spot-card.open { display: block; }
+  /* Below the picture, always there and always as tall as the longest text, so nothing moves */
+  .spot-card, .spot-card.open { position: static; width: auto; margin-top: 1rem; display: grid; opacity: 1; scale: none; visibility: visible; transition: none; }
+  .spot-card > .spot-sizer, .spot-card > .spot-body { grid-area: 1 / 1; }
+  .spot-sizer { display: grid; visibility: hidden; }
+  .spot-sizer > div { grid-area: 1 / 1; }
+  .spot-idle { color: var(--muted); align-self: center; }
+  .stage + .hint { display: none; }
+  .hot::before { inset: -5px; }
 }
 @media (max-width: 560px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
