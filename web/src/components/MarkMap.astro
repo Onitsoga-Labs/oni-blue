@@ -16,6 +16,8 @@ const comets = [
 
 <div class={`map ${cls}`} data-scenario={scenario}>
   <Mark label={label} class={scenario === 'boot' ? 'boot' : ''} />
+  <!-- Each label points at its comet and follows it as the comets turn (site.js) -->
+  <svg class="pointers" aria-hidden="true">{comets.map(() => <g><line /><circle r="2.6" /></g>)}</svg>
   {comets.map((c) => (
     <a class="comet" href={`/#${c.id}`} style={`--a: ${c.angle}deg`} data-at={c.id} aria-current={current === c.id ? 'step' : undefined}>
       <b>{c.name}</b><span>{c.text}</span>

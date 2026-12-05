@@ -118,7 +118,7 @@ const schema = [
     mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
 ];
-const spaces = [['top', 'Start'], ['now', 'Now'], ['next', 'Next'], ['before', 'Before'], ['faq', 'Questions']];
+const spaces = [['top', 'Start'], ['now', 'Desktop'], ['next', 'Updates'], ['before', 'Way back'], ['faq', 'Questions']];
 ---
 
 <Base title="Oni Blue: a calm, beautiful atomic Linux desktop with Hyprland" description={description} schema={schema} spaces={spaces}>
@@ -134,7 +134,7 @@ const spaces = [['top', 'Start'], ['now', 'Now'], ['next', 'Next'], ['before', '
 
   <!-- Now: the desktop you get -->
   <section class="chapter" id="now" aria-labelledby="now-title">
-    <Chapter id="now" scenario="unlock" title="The desktop, <em>finished.</em>">
+    <Chapter id="now" title="The desktop, <em>finished.</em>">
       <p class="lead">
         Hyprland arranges your windows. Dux Modular Shell draws the bar, dock, launcher, quick
         settings and lock screen. All of it is set up on the first start, and every picture on
@@ -178,9 +178,9 @@ const spaces = [['top', 'Start'], ['now', 'Now'], ['next', 'Next'], ['before', '
           <div>
             <p class="lead">
               Colors, glass, the bar, the dock, every shortcut and gesture: each is a switch, a slider
-              or a list in DMS Settings (<kbd>{key('Super+I')}</kbd>). This site has quick settings too.
+              or a list in DMS Settings (<kbd>{key('Super+I')}</kbd>). This site switches between light and dark in its quick settings.
             </p>
-            <p class="actions needs-js"><button class="button" type="button" popovertarget="qs"><Icon name="sliders-horizontal" />Open quick settings</button></p>
+            <p class="actions needs-js"><button class="button" type="button" popovertarget="qs"><Icon name="circle-half" />Light or dark</button></p>
           </div>
         </div>
         <ul class="knobs cascade reveal">
@@ -306,7 +306,7 @@ const spaces = [['top', 'Start'], ['now', 'Now'], ['next', 'Next'], ['before', '
 
   <!-- Before: the ways back -->
   <section class="chapter" id="before" aria-labelledby="before-title">
-    <Chapter id="before" scenario="rollback" title="There’s always <em>a way back.</em>">
+    <Chapter id="before" title="There’s always <em>a way back.</em>">
       <p class="lead">
         The version you came from waits in the boot menu, and if a new one can’t start, your PC
         goes back by itself. Your own desktop settings have ways back of their own.
@@ -361,7 +361,6 @@ const spaces = [['top', 'Start'], ['now', 'Now'], ['next', 'Next'], ['before', '
   </section>
 
   <section class="close" id="try" aria-labelledby="try-title">
-    <Mark class="spinup" />
     <h2 id="try-title">Try it. <em>Carefully.</em></h2>
     <p class="lead">Write the installer to a USB stick and boot a spare PC, or run it in a virtual machine. The whole system is inside, so installing is mostly copying.</p>
     <p class="actions">

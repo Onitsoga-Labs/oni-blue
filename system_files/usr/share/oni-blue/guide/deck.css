@@ -78,7 +78,7 @@ body { background: var(--bg); font-size: 17px; }
 .chap .cl b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; }
 .chap .st {
   flex: none; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center;
-  border: 1.5px solid currentColor; opacity: .55; font-size: 10px; line-height: 1;
+  border: 1.5px solid currentColor; color: color-mix(in srgb, currentColor 55%, var(--bg)); font-size: 10px; line-height: 1;
   transition: all .4s var(--back-out);
 }
 .chap .st svg { width: 10px; height: 10px; }
@@ -175,7 +175,7 @@ body { background: var(--bg); font-size: 17px; }
 }
 .navb svg { width: 22px; height: 22px; }
 .navb.next { width: auto; padding: 0 20px 0 22px; border-radius: 999px; gap: 8px; display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 750; font-size: 15px; }
-.navb[disabled] { opacity: .3; pointer-events: none; }
+.navb[disabled] { color: color-mix(in srgb, var(--text) 30%, var(--bg)); border-color: color-mix(in srgb, var(--line) 50%, var(--bg)); pointer-events: none; }
 .keyhint { position: absolute; left: 72px; bottom: 26px; z-index: 30; color: var(--muted); font-size: 14px; display: flex; gap: 8px; align-items: center; transition: opacity .5s; }
 .keyhint.gone { opacity: 0; pointer-events: none; }
 
@@ -414,7 +414,10 @@ body { background: var(--bg); font-size: 17px; }
 /* ---------- Fixes after looking at every slide on the 1600 x 900 stage ---------- */
 .slide { padding-bottom: 84px; }
 .sh { margin-bottom: 18px; }
-.ghost { opacity: .05; }
+/* The background mark: a solid color close to the page's, never a faded one (Frost Rule,
+   below). Only its ring turns; the blue comets would show too strongly */
+.ghost { opacity: 1; --mark-ring: color-mix(in srgb, var(--text) 6%, var(--bg)); }
+.ghost .flick { display: none; }
 /* Pieces: a smaller stack, pulled further apart */
 .layer-info { margin-top: 12px; padding: 18px 22px; }
 /* Piles vs tiles: smaller screens, and still pictures when motion is off */
@@ -540,7 +543,7 @@ body { background: var(--bg); font-size: 17px; }
 #nextbtn:disabled { opacity: 0; pointer-events: none; }
 
 /* Light: the background mark is a hint, never a smudge */
-:root[data-theme="light"] .ghost { opacity: .035; }
+:root[data-theme="light"] .ghost { --mark-ring: color-mix(in srgb, var(--text) 4%, var(--bg)); }
 
 /* Phosphor icons (duotone): sized by their box, colored by the text around them */
 svg.ph { width: 1.25em; height: 1.25em; flex: none; fill: currentColor; stroke: none; vertical-align: -0.22em; }
@@ -1349,7 +1352,7 @@ html.instant *, html.instant *::before, html.instant *::after { transition: none
 .langbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
   background: color-mix(in srgb, var(--panel) 75%, transparent); color: var(--text); font: 600 15px var(--font); }
 .langbtn svg.ph { width: 18px; height: 18px; }
-.langbtn .chev { width: 12px; height: 12px; opacity: .6; }
+.langbtn .chev { width: 12px; height: 12px; color: var(--muted); }
 .langbtn:hover { border-color: var(--accent); }
 .langlist { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); width: 290px; max-height: 560px; overflow: auto; margin: 0; padding: 6px; list-style: none;
   border-radius: var(--r-xl); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 20px 50px -16px rgb(0 0 0 / .55); }
