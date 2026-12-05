@@ -1,0 +1,23 @@
+# An update waits for a restart: one notification says so, with what it brings and a
+# What's new button. Once per staged update (~/.local/state/oni-blue/update-ready.json).
+# Runs at login and when oni-update-ready.path sees an update staged. Never on the live USB.
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Say when an ONI BLUE update waits for a restart
+PartOf=graphical-session.target
+After=graphical-session.target dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+ConditionPathExists=/run/ostree/staged-deployment
+ConditionPathExists=!/usr/libexec/oni-blue/oni-install
+
+[Service]
+# Waits on the notification (its buttons), up to a day. While it waits, a newer update
+# staged on top doesn't start it again: the notification already says to restart.
+Type=exec
+ExecStartPre=/usr/bin/sleep 8
+ExecStart=/usr/libexec/oni-blue/whats-new ready
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,3 +1,5 @@
 output/
 .claude/worktrees/
 __pycache__/
+# Written by scripts/release-notes.sh before each image build
+system_files/usr/share/oni-blue/release-notes.json

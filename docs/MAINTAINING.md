@@ -217,6 +217,7 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 | Web apps (`oniWebApps`) | Daemon: labels web apps in the launcher by browser and profile, or hides them | See below. Changes DMS only through `SessionData`'s own per-app functions |
 | Launcher (`oniLauncher`) | Oni Blue's launcher: the keys, the gesture and its dock button open it through `oni-launcher` | See Launcher below. Runs DMS's own launcher engine; `ujust launcher oni\|dms` |
 | Privacy controls (`oniPrivacy`) | Bar: microphone, camera and screen share, a popout to mute, turn the camera off, stop a share | In the bar instead of DMS's `privacyIndicator` for new accounts. Reads DMS's `PrivacyService` and Quickshell's PipeWire; see Privacy controls below |
+| What's new (`oniWhatsNew`) | Window with the release notes: waiting for a restart, new in this version, earlier | Opened only through its IPC (`dms ipc call oniWhatsNew open`) by `/usr/libexec/oni-blue/whats-new show`: the notification's button, the launcher entry, the plugin's settings page. It reads `~/.cache/oni-blue/whats-new.json`, which `whats-new` writes. When it's off (accounts older than it), a click switches it on through DMS's `plugins enable` IPC. [RELEASES.md](RELEASES.md) → Release notes |
 | Your Style (`oniPresets`, once "Presets") | Dash tab and launcher entry: keys, gestures and scrolling like Windows, Mac or GNOME | See Presets below. All changes go through `/usr/libexec/oni-blue/presets`, which uses DMS's own CLI and IPC |
 
 Third-party ideas we rebuilt as our own get a credit line in README.md → Credits, and keep
@@ -511,6 +512,45 @@ wallpaper paths with a user name, recent items).
   `Modals/DLauncherV2/ItemTransformers.js`, `applyAppOverride` and the search index in
   `Services/AppSearchService.qml`); that DMS still doesn't reload `session.json` from disk;
   and that `PluginService.disablePlugin` still saves `enabled: false` before unloading.
+
+### Toolbox and distrobox apps (2026-12-05)
+
+An app installed with `dnf` inside a toolbox lands in the container's own
+`/usr/share/applications`, which the launcher never sees. So the launcher didn't list it,
+and a dock pin had no entry to match the window to.
+`/usr/libexec/oni-blue/container-apps` (user timer `oni-container-apps.timer`, 30 s after
+login, then every 2 minutes) copies those entries into `~/.local/share/applications`:
+
+- Containers: `podman ps -a` with the label `com.github.containers.toolbox=true` or
+  `manager=distrobox`. Only the container's upper dir (what was added after it was made)
+  counts, so the base image's own entries never show up. The upper dir belongs to a
+  subuid with mode 0700, so it reads it through `podman unshare`. It reads a container's
+  files only when its app folder's time changed (state in
+  `~/.local/state/oni-blue/container-apps.json`).
+- A copy keeps the entry's own file name, which is the app id its window reports, so
+  the dock (Quickshell's `DesktopEntries.heuristicLookup`: id, then `StartupWMClass`)
+  matches the window and the pin. When that name is taken (a system app, a Flatpak, a file
+  of your own), it becomes `<container>-<name>.desktop` with a `StartupWMClass` and
+  " (container)" after the name.
+- `Exec` goes through `toolbox run -c <name>` or `distrobox-enter -n <name> --`, desktop
+  actions too. `TryExec`, `DBusActivatable` and `X-Flatpak*` are dropped. Icons are copied
+  to `~/.local/share/oni-blue/container-apps/icons/<container>/` and named by path.
+- Copies carry `X-Oni-Container=<name>`; only those are ever changed or removed. Hidden,
+  terminal and `OnlyShowIn` entries are skipped.
+- No default toolbox (owner question, 2026-12-05): `toolbox create` downloads about
+  390 MB (`fedora-toolbox:45`, x86, 2026-12-05) and most people never need one. Desktop apps
+  come from Bazaar; Helium and other browsers that ship for Fedora can go in a toolbox and
+  now show up like any app.
+- Checked in the VM (2026-12-05): an app in a toolbox shows in the launcher and the dock
+  with its icon, its dock menu has its actions, Pin to Dock works, and the pin starts it
+  again.
+- **Known problem, not in our files (ONI-230):** after a restart, toolbox containers stop
+  starting ("failed to bind /etc/machine-id … must be superuser to use mount"), new ones
+  too. Toolbox uses `--userns keep-id`; after the restart those containers see the image's
+  files owned by uid 1000 instead of root, so the setuid `mount` runs as a normal user.
+  A fresh disk works until its first restart; fresh podman storage works again. Seen on
+  the published 45.20261205.88 with stock Fedora 45 podman 6.2.1 and containers-common
+  0.70. Our image ships no storage or containers config.
 
 ### Launcher
 
@@ -3286,5 +3326,29 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   "Anyone can pull the image" step fails loudly when that happens.
 - **Version label:** CI sets `org.opencontainers.image.version` to
   `<fedora>.<date>.<run>`. Without it two builds look the same and DMS says "Up to date".
-- DMS can't show rpm-ostree's error text or offer a reboot for an image update; that
-  would need a DMS change. Use `rpm-ostree upgrade --check` in a terminal to see the error.
+  `scripts/build.sh` sets `<fedora>.<date>.devHHMM`, so a test VM sees each local build
+  as a new version.
+- **On by default (owner, 2026-12-05):** "Check on startup" (`updaterCheckOnStart`) and
+  "Notify me on new updates" (`updaterNotify`), in `/etc/skel` only. DMS checks at
+  startup only while it polls, and it polls only for its bar widget or `updaterNotify`
+  (`pollWanted` in `Services/SystemUpdateService.qml`); the build checks both keys and
+  that line. Accounts made earlier keep what they had (Updates never rewrite DMS
+  settings): they turn both on in DMS Settings → Software updates.
+- **No password.** The image's polkit rule
+  (`/usr/share/polkit-1/rules.d/org.projectatomic.rpmostree1.rules`) lets the person at
+  the PC check and update. DMS starts the transaction with no prompt (VM, 2026-12-05).
+- DMS fetches its own release feed (notes for DMS, from DMS's site) only while
+  Settings → Software updates is open, never at the startup check. Oni Blue's own notes
+  are in the image: [RELEASES.md](RELEASES.md) → Release notes.
+- DMS can't show rpm-ostree's error text; that would need a DMS change. Use
+  `rpm-ostree upgrade --check` in a terminal to see the error.
+- **Restart to finish (2026-12-05).** After **Install**, DMS says "Up to date" and never
+  asks for a restart, and the nightly timer stages updates without a word. So
+  `oni-update-ready.path` watches `/run/ostree/staged-deployment` (ostree writes it for
+  every staged update, from any tool) and `whats-new ready` sends one notification per
+  update, with **What's new** and **Restart…** (`dms ipc call powermenu open`, so the
+  person still picks Reboot). It runs `dms notify -p -A`, which prints the notification's
+  id first. No id means DMS didn't show it, and the next login tries again.
+  The build checks the units and DMS's `powermenu` IPC. Offline test:
+  `scripts/test-whats-new/run.sh` (fake `rpm-ostree` and `dms` in the built image).
+  [RELEASES.md](RELEASES.md) → Release notes.

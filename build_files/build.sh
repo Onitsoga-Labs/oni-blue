@@ -259,6 +259,9 @@ systemctl --global enable oni-browser-setup.service  # first login: links go thr
 systemctl --global enable oni-web-settings-seed.service   # GNOME Web: suggestions off for accounts older than its Flatpak
 systemctl --global enable oni-welcome-guide.service  # a new account's first login: the welcome guide opens, once
 systemctl --global enable oni-gtk-first-apply.service  # a new account's first login: DMS's GTK colors on, once (GTK 3 follows light/dark)
+systemctl --global enable oni-whats-new.service       # after an update: what changed, from the image's own notes
+systemctl --global enable oni-update-ready.service oni-update-ready.path  # an update waits for a restart: say so, once
+systemctl --global enable oni-container-apps.timer    # toolbox and distrobox apps in the launcher and dock
 systemctl --global enable oni-presets-first-apply.service  # a new account's first login: the installer's Windows/Mac/GNOME pick, once (only with its marker)
 systemctl --global enable oni-thorium-update.timer   # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily Thorium update)
 systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
@@ -1009,6 +1012,30 @@ for k in frameEnabled frameBlurEnabled blurEnabled hyprlandWindowOpacity; do
     grep -q "^    $k: {" /usr/share/quickshell/dms/Common/settings/SettingsSpec.js
 done
 /usr/libexec/oni-blue/ram-saver recommend >/dev/null
+# Software updates: check on startup and notify, on by default (owner, 2026-12-05). DMS
+# checks at startup only while it polls, and it polls for the bar widget or updaterNotify
+for k in updaterCheckOnStart updaterNotify; do
+    grep -q "^    $k: {" /usr/share/quickshell/dms/Common/settings/SettingsSpec.js
+    jq -e --arg k "$k" '.[$k] == true' /etc/skel/.config/dms/settings.json >/dev/null
+done
+grep -q 'pollWanted: refCount > 0 || SettingsData.updaterNotify' /usr/share/quickshell/dms/Services/SystemUpdateService.qml
+# What's new after an update: the notes are in the image (scripts/release-notes.sh, run by
+# scripts/build.sh and CI before the build), shown by our DMS plugin
+jq -e '.notes | length > 0 and all(.[]; .id and .date and .text)' /usr/share/oni-blue/release-notes.json >/dev/null
+test -f /etc/xdg/quickshell/dms-plugins/oniWhatsNew/plugin.json
+jq -e '.oniWhatsNew.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
+test -L /etc/systemd/user/graphical-session.target.wants/oni-whats-new.service
+test -L /etc/systemd/user/graphical-session.target.wants/oni-update-ready.service
+test -L /etc/systemd/user/graphical-session.target.wants/oni-update-ready.path
+# Its Restart… button opens DMS's power menu over IPC
+grep -q 'target: "powermenu"' /usr/share/quickshell/dms/DMSShellIPC.qml
+test -x /usr/libexec/oni-blue/whats-new
+HOME="$(mktemp -d)" /usr/libexec/oni-blue/whats-new print | grep -q .
+grep -q 'oni-blue/whats-new show' /usr/share/applications/com.onitsoga.OniBlue.WhatsNew.desktop
+# Toolbox and distrobox apps: copies in ~/.local/share/applications (container-apps)
+test -L /etc/systemd/user/timers.target.wants/oni-container-apps.timer
+test -x /usr/libexec/oni-blue/container-apps
+python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/container-apps
 # DMS reads its shell from the dms package's own folder on disk (48 MB less RAM per user
 # than unpacking it into /run/user, see dms.service.d/10-oni-blue.conf). Only that one
 # folder, owned by the package, unchanged (rpm -V above), same version as the program,

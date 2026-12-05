@@ -1,0 +1,14 @@
+# Every 2 minutes while you're logged in: a few podman calls, and a container's files
+# are read only when its app folder changed (/usr/libexec/oni-blue/container-apps)
+[Unit]
+Description=Show toolbox and distrobox apps in the launcher
+ConditionUser=!greeter
+ConditionPathExists=%h/.local/share/containers/storage/overlay-containers/containers.json
+
+[Timer]
+OnStartupSec=30s
+OnUnitActiveSec=2min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

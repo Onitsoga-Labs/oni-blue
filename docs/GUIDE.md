@@ -28,7 +28,7 @@ show both, with a slash between them).
 - Click the Oni Blue logo in the dock to open your apps, or press `Super+Space` (`Super` is the Windows key, or `⌘` on a Mac keyboard).
 - Shortcuts are optional. Everything works with a mouse, touchpad or touch screen: the dock, the bar's menus, Settings and the title bar buttons. When you want to go faster, `Super+/` lists every shortcut.
 - Get apps from **Bazaar**, the app store. They update on their own.
-- The system updates itself at night and switches over on your next restart.
+- The system updates itself at night. A notification says when a restart will finish the update. After the restart, another shows what changed; **What's new** in the launcher shows it again.
 - If an update ever goes wrong, pick the previous version in the boot menu (hold Shift while the PC starts to see it). If it can't start properly, your PC goes back by itself. Your files are never touched.
 
 ---
@@ -202,7 +202,7 @@ top are what to type on the other device.
 |---|---|
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
-| Command-line and developer tools | **Homebrew**: `brew install <name>`. Or a *toolbox* container (`toolbox create`, then `toolbox enter`) |
+| Command-line and developer tools | **Homebrew**: `brew install <name>`. Or a *toolbox* container (`toolbox create`, then `toolbox enter`). Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
 
