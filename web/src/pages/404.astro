@@ -1,16 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
 ---
 
-<Base title="Page not found | Oni Blue" description="This page isn’t here." noindex>
-  <div class="wrap page prose">
-    <h1>This page isn’t here.</h1>
-    <p class="lead">It may have moved. Try one of these.</p>
+<Base title="Page not found | Oni Blue" description="This page isn’t here." noindex app="Not found">
+  <div class="win lost">
+    <Mark class="lost-mark" label="" />
+    <h1>This page <em>isn’t here.</em></h1>
+    <p class="lead">It may have moved. Try one of these, or press <kbd>/</kbd> to search the site.</p>
     <p class="actions">
       <a class="button" href="/"><Icon name="house" />Home</a>
-      <a href="/download/">Downloads</a>
-      <a href="/guide/">Welcome guide</a>
+      <a class="ghost" href="/download/">Downloads</a>
+      <a class="ghost" href="/guide/">Welcome guide</a>
     </p>
   </div>
 </Base>

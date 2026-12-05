@@ -5,19 +5,19 @@ import { BOARD, BOARD_EMBED, GITHUB, breadcrumbs } from '../lib/site.js';
 const description = 'What the Oni Blue team is working on right now: the live public board, with every card from idea to done.';
 ---
 
-<Base title="Progress: the Oni Blue public board | Oni Blue" description={description} schema={[breadcrumbs(Astro.site, [['Progress', '/board/']])]}>
-  <div class="wrap page">
-    <div class="prose">
-      <h1>What we’re working on</h1>
-      <p class="lead">Every change to Oni Blue starts as a card on this board, live as it happens.</p>
-      <p class="quiet">
-        <a href={BOARD}>Open the board in its own tab</a>, or read the code and its history <a href={GITHUB}>on GitHub</a>.
-      </p>
-    </div>
+<Base title="Progress: the Oni Blue public board | Oni Blue" description={description} schema={[breadcrumbs(Astro.site, [['Progress', '/board/']])]} app="Progress">
+  <header class="page-head">
+    <h1>What we’re <em>working on</em></h1>
+    <p class="lead">Every change to Oni Blue starts as a card on this board, live as it happens.</p>
+  </header>
+  <div class="win app-win">
     {BOARD_EMBED && (
       <iframe class="board" src={BOARD_EMBED} title="The Oni Blue public board" loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
         sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
     )}
+    <div class="app-foot">
+      <p class="quiet"><a href={BOARD}>Open the board in its own tab</a>, or read the code and its history <a href={GITHUB}>on GitHub</a>.</p>
+    </div>
   </div>
 </Base>

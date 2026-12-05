@@ -79,10 +79,12 @@ Cloudflare builds and deploys it by itself (Workers Builds, set on the Worker un
 | Root directory | `web` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
-| Build watch paths | `web/*`, `docs/*`, `branding/*`, `README.md`, `system_files/usr/share/oni-blue/guide/*` |
+| Build watch paths | `web/*`, `docs/*`, `branding/*`, `README.md`, `Containerfile`, `system_files/*` |
 
-The last watch path is new (2026-12-05): add it in the dashboard, or a change to the welcome
-guide alone won't reach the site until something else in `web/` changes.
+`Containerfile` and `system_files/*` are new (2026-12-05; `system_files/*` replaces
+`system_files/usr/share/oni-blue/guide/*`): change them in the dashboard. The site reads
+shortcuts, defaults and commands from there (see Staying in sync), so without them a change
+on the OS side alone won't reach the site until something in `web/` changes.
 
 A push to `main` builds no OS image; that waits for the nightly build or a manual run.
 
@@ -98,8 +100,10 @@ cd web && npm ci && npm run dev
 | `npm run preview` | Runs it as Cloudflare does, with an empty local bucket (add test files with `wrangler r2 object put … --local`) |
 | `CLOUDFLARE_ACCOUNT_ID=… npm run deploy` | Deploys by hand |
 
+### Staying in sync
+
 The site reads the repo, so it doesn't drift. Before every build and dev run,
-`web/scripts/pull-from-os.mjs` takes three things from the OS (all gitignored in `web/`):
+`web/scripts/pull-from-os.mjs` takes four things from the OS (all gitignored in `web/`):
 
 - The welcome guide app (`system_files/usr/share/oni-blue/guide/`), served at
   `/guide-app/` and framed on `/guide/`. Its inline theme script moves to `theme.js`,
@@ -108,16 +112,39 @@ The site reads the repo, so it doesn't drift. Before every build and dev run,
   `web/src/styles/os-tokens.css`. Light mode follows the visitor's system.
 - The desktop's fonts (Atkinson Hyperlegible Next and Mono, IBM Plex Sans Light) into
   `web/public/os-fonts/`.
+- The wallpapers (`branding/wallpapers/`), rendered to WebP at three widths into
+  `web/public/os-walls/`. The site's desktop and its quick settings use the same set.
 
-Change the guide, its tokens or the fonts in the OS, never in `web/`. If the guide's
-structure changes so the script can't find what it needs, the build fails with a message
-saying what moved.
+While it builds, `web/src/lib/os.js` reads facts from the OS's own files, so no page types
+them by hand:
 
-The text guide on `/guide/` and the switching pages
+| What | From |
+|---|---|
+| Fedora version | `Containerfile` (`ARG FEDORA_VERSION`) |
+| Window opacity | `system_files/etc/skel/.config/dms/settings.json` (`hyprlandWindowOpacity`) |
+| Wallpaper interval | `system_files/etc/skel/.local/state/dms/session.json` (`wallpaperCyclingInterval`) |
+| Every keyboard shortcut | `system_files/etc/skel/.config/hypr/dms/binds.lua` |
+| Every `ujust` command | `system_files/usr/share/oni-blue/just/oni-blue.just` |
+
+The text guide on `/guide/`, the switching pages and the home page's questions
 come from [`GUIDE.md`](GUIDE.md) (renaming a "Coming from …" heading fails the build),
-screenshots from `images/showcase/`, the logo and sky from `branding/`, and the public
-board link from the README. The home and features pages are written by hand in
+screenshots from `images/showcase/`, the logo from `branding/`, and the public
+board link from the README. The home and features pages are otherwise written by hand in
 `web/src/pages/`; update them when a feature changes.
+
+Change the guide, its tokens, the fonts, the wallpapers or any of those files in the OS,
+never in `web/`. If something moved so a script can't find it, the build fails with a
+message saying what.
+
+After every build, two checks run, and either one stops the deploy:
+
+- `web/scripts/check-sync.mjs`: every link into the repo on GitHub points at a file that
+  exists; every shortcut the site shows is bound in `binds.lua`; every `ujust` command it
+  shows is a recipe; every link to the site from the OS, the docs or the README reaches a
+  page; the editions match the README's Editions table; every result in the site's
+  launcher (`/search.json`) opens a page and a section that exist.
+- `web/scripts/check-glass.mjs`: the Frost Rule in `web/DESIGN.md`. Anything see-through
+  is frosted glass, never plain transparency, and the blur survives the build.
 
 The download page is filled from the bucket on each visit (`web/worker/`), so a new ISO
 shows up with no deploy. The Worker groups the files by image and arch, and the picker

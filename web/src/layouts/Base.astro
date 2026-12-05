@@ -1,33 +1,51 @@
 ---
+// Every page is an Oni Blue desktop: the OS's own wallpapers behind frosted windows, the
+// bar on top, the dock below, a launcher and quick settings. Each of them works here the
+// way it works on the OS (DESIGN.md). Facts about the OS come from lib/os.js at build.
 import '../styles/os-tokens.css';
 import '../styles/site.css';
 import Mark from '../components/Mark.astro';
+import Icon from '../components/Icon.astro';
+import IconSprite from '../components/IconSprite.astro';
+import Command from '../components/Command.astro';
 import favicon from '../../../branding/logo/oni-blue-app-icon-small.svg?url';
 import social from '../../../branding/wordmark/oni-blue-social-preview.png?url';
-import { GITHUB, organization } from '../lib/site.js';
+import { GITHUB, REBASE, organization } from '../lib/site.js';
+import { WALLPAPER_MINUTES, WINDOW_OPACITY } from '../lib/os.js';
+import { ROTATION, WALLS, wallName, wallUrl } from '../lib/walls.js';
 
-const { title, description, schema = [], type = 'website', noindex = false } = Astro.props;
+interface Props {
+  title: string; description: string; schema?: object[]; type?: string; noindex?: boolean;
+  /** Places on this page, shown as the bar's workspaces: [id, label] */
+  spaces?: [string, string][];
+  /** Without spaces, the bar shows this as the focused window's title */
+  app?: string;
+}
+const { title, description, schema = [], type = 'website', noindex = false, spaces = [], app } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL(social, Astro.site).href;
 const graph = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Oni Blue', url: Astro.site.href, publisher: organization },
   ...schema,
 ];
-const nav = [
-  ['Features', '/features/'],
-  ['Welcome guide', '/guide/'],
-  ['Switching', '/switch/windows/'],
-  ['Progress', '/board/'],
+const path = Astro.url.pathname;
+const dock = [
+  ['house', 'Home', '/'],
+  ['squares-four', 'Features', '/features/'],
+  ['book-open-text', 'Welcome guide', '/guide/'],
+  ['user-switch', 'Switching', '/switch/windows/'],
+  ['kanban', 'Progress', '/board/'],
 ];
-const here = (path) => (Astro.url.pathname === path ? 'page' : undefined);
+const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.replace(/windows\/$/, '')));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-walls={ROTATION.join(' ')} data-minutes={WALLPAPER_MINUTES} data-alpha={WINDOW_OPACITY} style={`--win-alpha: ${WINDOW_OPACITY}%`}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
+    <script is:inline src="/boot.js"></script>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#0A1020" media="(prefers-color-scheme: dark)" />
@@ -52,45 +70,134 @@ const here = (path) => (Astro.url.pathname === path ? 'page' : undefined);
     {graph.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
+    <IconSprite names={['file-text', 'keyboard', 'terminal', 'question', 'equals', 'book-open-text', 'arrow-right', 'copy', 'check']} />
+    <div class="wall" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
-    <p class="caution">
-      <strong>Very experimental.</strong> Oni Blue changes every day and things will break.
-      Try it at your own risk, on a spare PC or in a virtual machine. <a href="/download/#experimental">What that means</a>
-    </p>
-    <header class="top">
+
+    <header class="topbar">
       <div class="bar">
-        <a class="brand" href="/" aria-label="Oni Blue home"><Mark small label="" />Oni Blue</a>
-        <button class="menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-        <nav id="main-nav" aria-label="Main">
-          {nav.map(([name, path]) => <a href={path} aria-current={here(path)}>{name}</a>)}
-          <a class="button" href="/download/" aria-current={here('/download/')}>Download</a>
-        </nav>
+        <div class="left">
+          <a class="brand" href="/" aria-label="Oni Blue home"><Mark small label="" /><span>Oni Blue</span></a>
+          {spaces.length > 0 ? (
+            <nav class="spaces" aria-label="On this page">
+              {spaces.map(([id, label], i) => <a href={`#${id}`} data-space={id}><b>{i + 1}</b><span>{label}</span></a>)}
+            </nav>
+          ) : app && <p class="app-title">{app}</p>}
+        </div>
+        <p class="clock" aria-hidden="true"><time data-clock></time></p>
+        <div class="tray">
+          <button class="tray-button needs-js" type="button" data-launcher aria-label="Search everything" aria-keyshortcuts="/">
+            <Icon name="magnifying-glass" /><span class="wide">Search</span><kbd class="wide">/</kbd>
+          </button>
+          <button class="tray-button needs-js" type="button" popovertarget="qs" aria-label="Quick settings: wallpaper, light or dark, window opacity and frost">
+            <Icon name="circle-half" /><Icon name="image" /><Icon name="drop-half" />
+          </button>
+          <a class="button small wide" href="/download/" aria-current={here('/download/') ? 'page' : undefined}><Icon name="download-simple" />Download</a>
+        </div>
       </div>
     </header>
+
+    <aside class="toast" aria-label="Very experimental">
+      <Icon name="flask" />
+      <p><strong>Very experimental.</strong> Oni Blue changes every day and things will break. Try it at your own risk, on a spare PC or in a virtual machine. <a href="/download/#experimental">What that means</a></p>
+    </aside>
+
     <main id="main">
       <slot />
     </main>
-    <footer class="bottom">
-      <div class="wrap">
-        <p class="motto">Burns cool. Never goes out.</p>
-        <nav aria-label="Footer">
-          <a href="/download/">Download</a>
-          <a href="/features/">Features</a>
-          <a href="/guide/">Welcome guide</a>
-          <a href="/switch/windows/">From Windows</a>
-          <a href="/switch/mac/">From a Mac</a>
-          <a href="/switch/linux/">From another Linux</a>
-          <a href={GITHUB}>Source on GitHub</a>
-          <a href="/board/">Public board</a>
-          <a href="https://onitsoga.com">Onitsoga Labs</a>
-        </nav>
-        <p class="fine">
-          Oni Blue is made by Onitsoga Labs. It is built on Fedora Silverblue and is not
-          affiliated with or endorsed by the Fedora Project. Fedora is a trademark of Red Hat, Inc.
-          This site sets no cookies and runs no analytics.
-        </p>
-      </div>
+
+    <footer class="foot win">
+      <div class="foot-mark"><Mark small label="" /><p class="motto">Burns cool. Never goes out.</p></div>
+      <nav aria-label="Footer">
+        <a href="/download/">Download</a>
+        <a href="/features/">Features</a>
+        <a href="/guide/">Welcome guide</a>
+        <a href="/switch/windows/">From Windows</a>
+        <a href="/switch/mac/">From a Mac</a>
+        <a href="/switch/linux/">From another Linux</a>
+        <a href={GITHUB}>Source on GitHub</a>
+        <a href="/board/">Public board</a>
+        <a href="https://onitsoga.com">Onitsoga Labs</a>
+      </nav>
+      <p class="fine">
+        Oni Blue is made by Onitsoga Labs. It is built on Fedora Silverblue and is not
+        affiliated with or endorsed by the Fedora Project. Fedora is a trademark of Red Hat, Inc.
+        This site sets no cookies and runs no analytics. Quick settings are kept in your browser only.
+      </p>
     </footer>
+
+    <nav class="dock" aria-label="Main">
+      <button class="dock-item launch needs-js" type="button" data-launcher aria-label="Search everything"><Mark small label="" /><span class="tip" aria-hidden="true">Search everything</span></button>
+      {dock.map(([icon, label, href]) => (
+        <a class="dock-item" href={href} aria-label={label} aria-current={here(href) ? 'page' : undefined}><Icon name={icon} /><span class="tip" aria-hidden="true">{label}</span></a>
+      ))}
+      <span class="dock-sep" aria-hidden="true"></span>
+      <a class="dock-item get" href="/download/" aria-label="Download" aria-current={here('/download/') ? 'page' : undefined}><Icon name="download-simple" /><span class="tip" aria-hidden="true">Download</span></a>
+      <button class="dock-item extra" type="button" popovertarget="term" aria-label="Switch from another bootc system"><Icon name="terminal-window" /><span class="tip" aria-hidden="true">One command, on bootc</span></button>
+      <a class="dock-item extra" href={GITHUB} aria-label="Source on GitHub"><Icon name="github-logo" /><span class="tip" aria-hidden="true">Source on GitHub</span></a>
+    </nav>
+
+    <!-- Quick settings: the site's own, with the same four the desktop's bar and DMS Settings change -->
+    <div id="qs" class="qs pop" popover role="dialog" aria-labelledby="qs-title">
+      <div class="qs-head">
+        <Mark small label="" />
+        <p><b id="qs-title">Quick settings</b><span>For this site, kept in this browser only.</span></p>
+      </div>
+      <fieldset class="qs-mode">
+        <legend>Light or dark</legend>
+        <div class="seg">
+          {[['auto', 'Auto', 'circle-half'], ['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']].map(([value, label, icon]) => (
+            <label><input type="radio" name="qs-mode" value={value} checked={value === 'auto'} /><Icon name={icon} />{label}</label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="qs-walls">
+        <legend>Wallpaper</legend>
+        <div class="thumbs">
+          <label class="auto"><input type="radio" name="qs-wall" value="" checked /><Icon name="clock-counter-clockwise" /><span>A new one every {WALLPAPER_MINUTES} minutes</span></label>
+          {WALLS.map((name) => (
+            <label style={`--dark: url(${wallUrl(name, 'dark', 480)}); --light: url(${wallUrl(name, 'light', 480)})`}>
+              <input type="radio" name="qs-wall" value={name} /><span class="sr">{wallName(name)}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="qs-slider">
+        <span class="qs-row"><Icon name="app-window" />Window opacity<output data-out="alpha">{WINDOW_OPACITY}%</output></span>
+        <input type="range" min="60" max="100" step="1" value={WINDOW_OPACITY} data-look="alpha" />
+        <span class="where">On Oni Blue: DMS Settings → Hyprland → Window opacity</span>
+      </label>
+      <label class="qs-slider">
+        <span class="qs-row"><Icon name="drop-half" />Frost<output data-out="frost">24</output></span>
+        <input type="range" min="0" max="40" step="1" value="24" data-look="frost" />
+        <span class="where">On Oni Blue: DMS Settings → Theme → Surfaces</span>
+      </label>
+      <button class="text-button" type="button" data-look-reset><Icon name="arrow-counter-clockwise" />Back to Oni Blue’s defaults</button>
+    </div>
+
+    <!-- The dock's terminal: the one command for people already on bootc -->
+    <div id="term" class="term pop" popover role="dialog" aria-labelledby="term-title">
+      <h2 id="term-title">Already on a bootc system?</h2>
+      <p>On Bluefin, Aurora, Bazzite or another bootc system, switch with one command, then restart. Switching back works the same way.</p>
+      <Command code={REBASE} />
+    </div>
+
+    <!-- The launcher: pages, answers, every shortcut and ujust command on the OS, and sums -->
+    <dialog class="launcher" aria-label="Search everything">
+      <div class="l-field">
+        <Icon name="magnifying-glass" />
+        <input type="text" role="combobox" aria-expanded="true" aria-controls="l-results" aria-autocomplete="list" autocomplete="off" spellcheck="false"
+          placeholder="Pages, shortcuts, commands, answers, or = for sums" aria-label="Search everything" />
+      </div>
+      <div class="l-chips" role="group" aria-label="Show">
+        {[['', 'All'], ['page', 'Pages'], ['key', 'Shortcuts'], ['cmd', 'Commands'], ['faq', 'Answers']].map(([kind, label]) => (
+          <button type="button" data-kind={kind} aria-pressed={kind === '' ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+      <ul id="l-results" class="l-results" role="listbox" aria-label="Results"></ul>
+      <p class="l-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open or copy</span><span><kbd>=</kbd> sums, like the OS launcher</span><span><kbd>Esc</kbd> close</span></p>
+    </dialog>
+
     <script>
       import '../scripts/site.js';
     </script>

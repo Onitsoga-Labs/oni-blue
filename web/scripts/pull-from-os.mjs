@@ -2,12 +2,15 @@
 //   - The welcome guide (system_files/usr/share/oni-blue/guide/) -> public/guide-app/
 //   - The guide's design tokens (DMS 2.0's look)                 -> src/styles/os-tokens.css
 //   - The desktop's fonts, as web fonts                          -> public/os-fonts/
-// All three outputs are generated and gitignored. Change the guide or its tokens in the
+//   - Oni Blue's wallpapers (branding/wallpapers), as sized WebP  -> public/os-walls/
+// All four outputs are generated and gitignored. Change the guide or its tokens in the
 // OS, never here.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import sharp from 'sharp';
+import { WALL_WIDTHS } from '../src/lib/walls.js';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const guideSrc = join(web, '../system_files/usr/share/oni-blue/guide');
@@ -36,7 +39,8 @@ for (const [pkg, family] of fonts) {
 }
 writeFileSync(join(fontsOut, 'fonts.css'), fontCss);
 
-// --- Tokens: the guide's :root blocks, light mode following the visitor ----------
+// --- Tokens: the guide's :root blocks, light mode following the visitor (or the site's
+// quick settings, which set data-theme on <html>) ---------------------------------------
 const guideCss = readFileSync(join(guideSrc, 'guide.css'), 'utf8');
 const block = (selector) => {
   const start = guideCss.indexOf(`${selector} {`);
@@ -50,8 +54,10 @@ ${props.join('\n')}
 :root {${block(':root')}
 }
 @media (prefers-color-scheme: light) {
-  :root {${block(':root[data-theme="light"]')}
+  :root:not([data-theme="dark"]) {${block(':root[data-theme="light"]')}
   }
+}
+:root[data-theme="light"] {${block(':root[data-theme="light"]')}
 }
 `);
 
@@ -96,4 +102,23 @@ swap('guide.js', "'../../backgrounds/oni-blue/' + mode + '/oni-blue-' + w.id + '
 swap('deck.css', '../../backgrounds/oni-blue/dark/oni-blue-procession-dark.png', 'os-walls/oni-blue-procession-dark.svg');
 swap('deck.css', '../../backgrounds/oni-blue/light/oni-blue-procession-light.png', 'os-walls/oni-blue-procession-light.svg');
 
-console.log('pull-from-os: guide, tokens and fonts taken from the OS');
+// --- Wallpapers: the site's stage, the same pictures the desktop ships -------------
+// Rendered from branding/wallpapers' SVGs (3840 x 2160) at three widths. Only redone when
+// the SVG is newer than its WebP, since a full render takes a while.
+const wallSrc = join(web, '../branding/wallpapers');
+const wallOut = join(web, 'public/os-walls');
+mkdirSync(wallOut, { recursive: true });
+const svgs = readdirSync(wallSrc).filter((f) => /^oni-blue-.+-(dark|light)\.svg$/.test(f));
+await Promise.all(svgs.map(async (file) => {
+  const from = join(wallSrc, file);
+  const stale = (to) => !existsSync(to) || statSync(to).mtimeMs < statSync(from).mtimeMs;
+  for (const w of WALL_WIDTHS) {
+    const to = join(wallOut, file.replace('.svg', `-${w}.webp`));
+    if (stale(to)) await sharp(from, { density: 72 * (w / 3840) * 2 }).resize(w).webp({ quality: w > 1000 ? 80 : 70 }).toFile(to);
+  }
+}));
+for (const f of readdirSync(wallOut)) {
+  if (!svgs.some((s) => f.startsWith(s.replace('.svg', '-')))) rmSync(join(wallOut, f));
+}
+
+console.log('pull-from-os: guide, tokens, fonts and wallpapers taken from the OS');

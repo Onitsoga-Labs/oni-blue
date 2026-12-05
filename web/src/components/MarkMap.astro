@@ -1,0 +1,24 @@
+---
+// The mark as the site's map (DESIGN.md → The mark is the map). The logo's three comets
+// are the three versions of the system, and each label sits beside its comet and links
+// to its chapter on the home page: Now at the top, Next trailing at 8 o'clock, Before
+// ahead at 4 o'clock (branding/BRAND.md → Motion). site.js plays `scenario` on arrival.
+import Mark from './Mark.astro';
+
+interface Props { current?: 'now' | 'next' | 'before'; scenario?: string; class?: string; label?: string }
+const { current, scenario, class: cls = '', label = 'The Oni Blue logo. Its three comets are the three versions of the system: now, next and before.' } = Astro.props;
+const comets = [
+  { id: 'now', name: 'Now', text: 'What you run', angle: 0 },
+  { id: 'next', name: 'Next', text: 'Built, tested, signed', angle: 240 },
+  { id: 'before', name: 'Before', text: 'One restart away', angle: 120 },
+];
+---
+
+<div class={`map ${cls}`} data-scenario={scenario}>
+  <Mark label={label} class={scenario === 'boot' ? 'boot' : ''} />
+  {comets.map((c) => (
+    <a class="comet" href={`/#${c.id}`} style={`--a: ${c.angle}deg`} data-at={c.id} aria-current={current === c.id ? 'step' : undefined}>
+      <b>{c.name}</b><span>{c.text}</span>
+    </a>
+  ))}
+</div>

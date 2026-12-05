@@ -48,17 +48,19 @@ const schema = [
 ];
 ---
 
-<Base title={`${heading} | Oni Blue`} description={description} schema={schema} type="article">
-  <div class="wrap page">
-    <article class="prose">
-      <h1>{heading}</h1>
-      <p class="lead">{lead}</p>
-      <Fragment set:html={section(Astro.props.section)} />
-      <p class="actions">
-        <a class="button" href="/download/">Download Oni Blue DX</a>
-        <a href="/guide/">Read the whole welcome guide</a>
-      </p>
-      <p class="quiet">{others.map(([k, label], i) => <>{i > 0 && ' · '}<a href={`/switch/${k}/`}>{label}</a></>)}</p>
-    </article>
-  </div>
+<Base title={`${heading} | Oni Blue`} description={description} schema={schema} type="article" app={name}>
+  <header class="page-head">
+    <h1>{heading}</h1>
+    <p class="lead">{lead}</p>
+  </header>
+  <article class="win read switch">
+    <Fragment set:html={section(Astro.props.section)} />
+    <p class="actions">
+      <a class="button" href="/download/">Download Oni Blue DX</a>
+      <a href="/guide/">Read the whole welcome guide</a>
+    </p>
+  </article>
+  <nav class="others" aria-label="Coming from somewhere else">
+    {others.map(([k, label]) => <a class="ghost" href={`/switch/${k}/`}>{label}</a>)}
+  </nav>
 </Base>
