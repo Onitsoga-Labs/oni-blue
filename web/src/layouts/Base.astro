@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 // Every page is an Oni Blue desktop: the OS's own wallpapers behind frosted windows, the
 // bar on top, the dock below, a launcher and quick settings. Each of them works here the
 // way it works on the OS (DESIGN.md). Facts about the OS come from lib/os.js at build.
@@ -48,12 +49,13 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
 ---
 
 <!doctype html>
-<html lang="en" data-walls={walls.join(' ')} style={`--win-alpha: ${WINDOW_OPACITY}%`}>
+<html lang="en" class={path === '/' ? undefined : 'frosted'} data-walls={walls.join(' ')} style={`--win-alpha: ${WINDOW_OPACITY}%`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <script is:inline src="/boot.js"></script>
+    <ClientRouter />
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#0A1020" media="(prefers-color-scheme: dark)" />
@@ -91,7 +93,7 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
           <a class="brand" href="/" aria-label="Oni Blue home"><Mark small label="" /><span class="name">Oni Blue</span></a>
           <nav class="spaces" aria-label="Pages">
             {pages.map(([icon, label, href]) => (
-              <a href={href} title={label} aria-current={here(href) ? 'page' : undefined}><Icon name={icon} /><span>{label}</span></a>
+              <a href={href} title={label} data-wall={wallsFor(href, 1)[0]} aria-current={here(href) ? 'page' : undefined}><Icon name={icon} /><span>{label}</span></a>
             ))}
           </nav>
           {/* The focused window's title: the section you're in. It opens the list of sections */}

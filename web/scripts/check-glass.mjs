@@ -15,6 +15,8 @@ const FILE = 'web/src/styles/site.css';
 const css = readFileSync(join(ROOT, FILE), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 // Faded on purpose, and not a surface: the light layer of a Phosphor duotone icon
 const FADED_OK = new Set(['.icon .tone']);
+// A wash over the element's own picture, on an opaque base: nothing behind it shows through
+const WASH_OK = new Set(['.hero::before']);
 
 // Every style rule, with its selector and declarations (skipping @keyframes)
 const rules = [];
@@ -62,7 +64,7 @@ for (const rule of rules) {
   for (const [prop, value] of decls(rule.body)) {
     if (/^background(-color|-image)?$/.test(prop) && seeThrough(value) && !blurs(rule.body)) {
       const bare = rule.selectors.filter((s) => !frosted.has(s));
-      if (bare.length) problems.push(`${bare.join(', ')}: see-through background (${value}) without a backdrop blur. Add it to the glass list, or use a --tint token if it only sits on a frosted surface`);
+      if (bare.length && !bare.every((s) => WASH_OK.has(s))) problems.push(`${bare.join(', ')}: see-through background (${value}) without a backdrop blur. Add it to the glass list, or use a --tint token if it only sits on a frosted surface`);
     }
     if (prop === 'opacity' && Number(value) > 0 && Number(value) < 1 && !rule.selectors.every((s) => FADED_OK.has(s))) {
       problems.push(`${rule.selectors.join(', ')}: opacity ${value} at rest. Use a solid color mix (like --on-wall) or frosted glass instead`);

@@ -138,7 +138,8 @@ Change the guide, its tokens, the fonts, the wallpapers or any of those files in
 never in `web/`. If something moved so a script can't find it, the build fails with a
 message saying what.
 
-After every build, two checks run, and either one stops the deploy:
+After every build, `web/scripts/caps.mjs` writes the name in capitals (ONI BLUE) on the
+built pages. Then two checks run, and either one stops the deploy:
 
 - `web/scripts/check-sync.mjs`: every link into the repo on GitHub points at a file that
   exists; every shortcut the site shows is bound in `binds.lua`; every `ujust` command it

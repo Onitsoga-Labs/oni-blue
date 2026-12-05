@@ -48,7 +48,7 @@ const schema = [
 ];
 ---
 
-<Base title={`${heading} | Oni Blue`} description={description} schema={schema} type="article" app={name}>
+<Base title={`${heading} | Oni Blue`} description={description} schema={schema} type="article" app={name.replace(/^From (a )?/, '')}>
   <header class="page-head">
     <h1>{heading}</h1>
     <p class="lead">{lead}</p>
