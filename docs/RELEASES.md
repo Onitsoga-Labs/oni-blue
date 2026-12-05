@@ -26,6 +26,31 @@ Every `:stable` build on `main` also gets an installer ISO on the
 [download page](https://oniblue.onitsoga.com/download/), kept 7 days
 ([WEBSITE.md](WEBSITE.md)).
 
+## Release notes
+
+After an update, a PC says what changed. The notes come with the image, so the PC
+downloads nothing extra.
+
+- **A commit subject is a release note.** Write it for the person at the PC, as
+  "Area: what changed" ("Dock: toolbox apps can be pinned"). Subjects that start with
+  `Build:`, `Test VM:`, `CI:`, `README:`, `Installer:` or `Docs:` stay out, and so do
+  merges and `WIP`. Only commits that change `system_files/`, `build_files/` or
+  `Containerfile` count, since nothing else reaches a PC.
+- `scripts/release-notes.sh` writes the newest 300 to
+  `system_files/usr/share/oni-blue/release-notes.json` (gitignored). `scripts/build.sh`
+  runs it before every local build and CI's "Release notes" step before every image
+  build. CI checks out the full history (`fetch-depth: 0`); a shallow clone would give
+  one note. `scripts/release-notes.sh -` prints them.
+- On the PC, `oni-whats-new.service` runs `/usr/libexec/oni-blue/whats-new login` at
+  login. When the newest note differs from the last one the account saw, DMS shows a
+  notification with up to 3 new notes and a **What's new** button, which opens the
+  window (our DMS plugin `oniWhatsNew`). A new account gets no notification.
+- The window shows notes from an update that waits for a restart (read from that
+  deployment on disk), then the notes new in this version, then the 40 before them. The
+  launcher's **What's new** entry and `ujust whats-new` show the same list.
+- The notes stay in English; the window says so when the PC uses another language. Its
+  headings are translated.
+
 ## Make the image public (one-time, owner only)
 
 New GitHub packages start private, and then PCs can't download updates. Open

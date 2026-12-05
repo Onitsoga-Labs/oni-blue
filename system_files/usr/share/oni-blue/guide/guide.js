@@ -1660,7 +1660,7 @@
     var A = [
       { k: 'desktop', icon: 'store', q: N('Desktop apps'), sub: N('Browsers, chat, office, games, creative apps'), a: 'Bazaar', t: N('The app store. Apps come from Flathub and update daily on their own.') },
       { k: 'appimage', icon: 'box', q: N('An AppImage'), sub: N('An app that\'s only offered as an AppImage'), a: 'Gear Lever', t: N('It installs and updates AppImages.') },
-      { k: 'cli', icon: 'term', q: N('Command-line and developer tools'), sub: N('brew, containers'), a: N('Homebrew or a toolbox'), t: N('Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`.') }
+      { k: 'cli', icon: 'term', q: N('Command-line and developer tools'), sub: N('brew, containers'), a: N('Homebrew or a toolbox'), t: N('Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.') }
     ];
     var box = $('#want'), ans = $('#wantans');
     function pick(x) {
@@ -2582,7 +2582,7 @@
       N('Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.'),
       N('Colors come from your wallpaper. Plugins like Wisp add the little things.')] },
     { id: 'safe', name: 'Silverblue', check: N('updates and Fedora Silverblue'), tk: [
-      N('The system updates itself overnight and switches over when you restart.'),
+      N('The system updates itself overnight and switches over when you restart. Then a notification shows what changed.'),
       N('The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).'),
       N('Your files sit apart: updates and going back never touch them.')] },
     { id: 'apps', name: N('Apps'), check: N('getting apps'), tk: [
