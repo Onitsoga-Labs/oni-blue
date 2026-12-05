@@ -6,7 +6,7 @@ import '../styles/site.css';
 import favicon from '../../../branding/logo/oni-blue-app-icon-small.svg?url';
 import wordmark from '../../../branding/wordmark/oni-blue-wordmark-on-dark.svg?url';
 import social from '../../../branding/wordmark/oni-blue-social-preview.png?url';
-import { BOARD, GITHUB, organization } from '../lib/site.js';
+import { GITHUB, organization } from '../lib/site.js';
 
 const { title, description, schema = [], type = 'website', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -19,6 +19,7 @@ const nav = [
   ['Features', '/features/'],
   ['Welcome guide', '/guide/'],
   ['Switching', '/switch/windows/'],
+  ['Progress', '/board/'],
 ];
 const here = (path) => (Astro.url.pathname === path ? 'page' : undefined);
 ---
@@ -77,7 +78,7 @@ const here = (path) => (Astro.url.pathname === path ? 'page' : undefined);
           <a href="/switch/mac/">From a Mac</a>
           <a href="/switch/linux/">From another Linux</a>
           <a href={GITHUB}>Source on GitHub</a>
-          <a href={BOARD}>Public board</a>
+          <a href="/board/">Public board</a>
           <a href="https://onitsoga.com">Onitsoga Labs</a>
         </nav>
         <p class="fine">

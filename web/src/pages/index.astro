@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import Command from '../components/Command.astro';
-import { GITHUB, REBASE, BOARD, organization } from '../lib/site.js';
+import { GITHUB, REBASE, organization } from '../lib/site.js';
 import procession from '../../../branding/wallpapers/oni-blue-procession-dark.svg?url';
 import desktop from '../../../docs/images/showcase/desktop.webp';
 import yourStyle from '../../../docs/images/showcase/your-style.webp';
@@ -215,7 +215,7 @@ const schema = [
       <div class="faq">
         {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
-      <p class="quiet">Follow the work as it happens on the <a href={BOARD}>public board</a>.</p>
+      <p class="quiet">Follow the work as it happens on the <a href="/board/">public board</a>.</p>
     </div>
   </section>
 </Base>

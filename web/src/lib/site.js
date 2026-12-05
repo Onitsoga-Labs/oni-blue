@@ -3,6 +3,8 @@ import readme from '../../../README.md?raw';
 export const GITHUB = 'https://github.com/Onitsoga-Labs/oni-blue';
 // The public board's link lives in the README; the site reads it from there
 export const BOARD = readme.match(/\[public board\]\((https:\/\/kanbanmcp\.com\/p\/[^)]+)\)/)?.[1] ?? GITHUB;
+// The same board in its frameable form, for /board/
+export const BOARD_EMBED = BOARD.startsWith('https://kanbanmcp.com/p/') ? BOARD.replace('/p/', '/embed/') : null;
 export const REBASE = 'sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/onitsoga-labs/oni-blue-dx:stable';
 
 export const organization = {
