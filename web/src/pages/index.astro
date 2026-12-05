@@ -31,10 +31,10 @@ const description = 'Oni Blue is a free atomic Linux desktop: Fedora Silverblue 
 const principles = [
   ['Easy to use', 'Things work out of the box, without a terminal or a wiki. Photos, videos, PDFs and documents show previews where you expect them.'],
   ['Easy coming from Windows', 'Familiar shortcuts and familiar ways of doing things.'],
-  ['Super stable', 'Updates can’t break the system, and problems fix themselves.'],
+  ['Super stable', 'An update never leaves you without a working system: the last version waits in the boot menu, and common problems fix themselves.'],
   ['Fast and light', 'Fast to install, boot and use. Low memory use after login, so your apps get the RAM.'],
-  ['Secure', 'Signed updates, fast security patches and safe defaults.'],
-  ['AI-forward', 'AI built into the desktop, working with the AI you choose, using memory only while you use it.'],
+  ['Secure', 'Signed updates, Fedora’s security fixes in the next nightly build, and safe defaults.'],
+  ['AI-forward', 'Claude Code, Gemini CLI and Claude Desktop are one command away. Nothing is preinstalled, so no AI uses memory until you choose one.'],
   ['Modern', 'Wayland, the latest Fedora and today’s best tools. Apps that stop being maintained get replaced.'],
   ['Beautiful', 'It looks good from the first boot: a frosted-glass bar, one theme across every app, our own wallpapers.'],
   ['Calm', 'Quiet by default. Few pop-ups, no nagging. It asks once, only when it must.'],
@@ -48,7 +48,7 @@ const faq = [
   ['What if my desktop settings break something?', 'Rolling back covers the system, not your own settings. Pick “Oni Blue (safe mode)” at the login screen for a clean desktop with your settings untouched, then run ujust reset-desktop to start your settings over. It keeps a backup.'],
   ['How is this different from other Hyprland setups?', 'Most are install scripts on a traditional distro that updates package by package. Oni Blue is a whole Hyprland desktop on an image-based system that’s much harder to break.'],
   ['Does it run on ARM?', 'The system is built every night for x86_64 and ARM. The installer image is x86_64 for now; on ARM, switch from another bootc system. Support for ARM laptops still depends on the model.'],
-  ['What does it share about me?', 'Nothing that shares data starts on. The installer lists every privacy choice, and the command “ujust privacy” shows them again later.'],
+  ['What does it share about me?', 'Nothing, unless you say so. Everything that shares data starts off. The installer lists every privacy choice, and the command “ujust privacy” shows them again later.'],
   ['Is it ready for everyday use?', 'Not yet. Oni Blue is very experimental: it changes every day, and things will break, sometimes badly. Nightly builds boot in a test machine before they reach you, but that catches only some problems. Try it on a spare PC or in a virtual machine, at your own risk, and keep a backup of anything you care about.'],
 ];
 
@@ -154,13 +154,13 @@ const ic = {
     <h1 id="hero-title" style="--i: 1">A calm, beautiful Linux that <em>just works.</em></h1>
     <p class="lead" style="--i: 2">
       A whole desktop, finished: Hyprland and Dux Modular Shell on Fedora Silverblue.
-      Updates arrive whole, apply when you restart, and can always be undone.
+      Updates arrive whole, apply when you restart, and can be rolled back from the boot menu.
     </p>
     <p class="actions center" style="--i: 3">
       <a class="button" href="/download/"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d={ic.download} /></svg>Download Oni Blue DX</a>
       <a class="ghost" href="/guide/"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d={ic.play} /></svg>Take the tour</a>
     </p>
-    <p class="quiet" style="--i: 4">Free and open source. Very experimental for now: try it in a VM or on a spare PC.</p>
+    <p class="quiet" style="--i: 4">Free, with the source on GitHub. Very experimental for now: try it in a virtual machine or on a spare PC.</p>
   </section>
 
   <section class="stage" id="desktop" data-spots aria-label="The Oni Blue desktop. Press a numbered spot to see what each part does.">
@@ -321,7 +321,7 @@ const ic = {
         </a>
         <div class="reveal" style="--i: 1">
           <h3>A short installer, with sharing off</h3>
-          <p>A few pages in your language: keyboard, disk (encrypted by default), account, wallpapers, Wi-Fi and privacy. The copy starts as soon as you pick the disk, and nothing that shares data starts on.</p>
+          <p>A few pages in your language: keyboard, disk (encrypted by default), account, wallpapers, Wi-Fi and privacy. Copying starts when you confirm the disk, so most of it is done while you fill in the rest. Everything that shares data starts off.</p>
         </div>
       </div>
     </div>

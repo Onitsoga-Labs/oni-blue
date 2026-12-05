@@ -23,7 +23,7 @@ const schema = [
   <div class="wrap page">
     <div class="prose">
       <h1>Download Oni Blue DX</h1>
-      <p class="lead">A live Oni Blue with a short install wizard, with the whole system on it. For x86_64 PCs.</p>
+      <p class="lead">The installer for x86_64 PCs. It starts a live Oni Blue with a short install wizard, and the whole system is on the stick.</p>
       <div class="notice" id="experimental">
         <h2>Very experimental: try it at your own risk</h2>
         <p>
@@ -47,7 +47,7 @@ const schema = [
       <h2 id="usb">Put it on a USB stick</h2>
       <ol>
         <li>Download the ISO and its SHA-256 file into the same folder. Use a stick of 8 GB or more.</li>
-        <li>Check the download. On Linux, run <code>sha256sum -c *.iso.sha256</code> in that folder. On a Mac, <code>shasum -a 256 -c *.iso.sha256</code>. On Windows, <code>Get-FileHash file.iso</code> in PowerShell and compare.</li>
+        <li>Check the download. On Linux, run <code>sha256sum -c *.iso.sha256</code> in that folder. On a Mac, <code>shasum -a 256 -c *.iso.sha256</code>. On Windows, <code>Get-FileHash file.iso</code> in PowerShell and compare it with the SHA-256 above.</li>
         <li>Write it with a tool that copies the image as it is, such as Fedora Media Writer or balenaEtcher.</li>
         <li>Restart the PC and choose the stick in its boot menu (often F12, F10 or Esc).</li>
       </ol>
@@ -67,8 +67,8 @@ const schema = [
       <h2 id="updates">After you install</h2>
       <p>
         You don’t need a new ISO again. The system updates itself and switches over when you
-        restart, and the last version stays in the boot menu. How builds are made and tested is
-        in <a href={`${GITHUB}/blob/main/docs/RELEASES.md`}>the release notes on GitHub</a>.
+        restart, and the last version stays in the boot menu. How each build is made and tested is
+        in <a href={`${GITHUB}/blob/main/docs/RELEASES.md`}>How Oni Blue is released</a>, on GitHub.
         New here? Start with the <a href="/guide/">welcome guide</a>.
       </p>
     </div>
