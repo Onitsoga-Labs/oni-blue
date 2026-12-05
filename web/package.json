@@ -10,7 +10,7 @@
     "predev": "node scripts/pull-from-os.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/check-sync.mjs && node scripts/check-glass.mjs",
+    "postbuild": "node scripts/caps.mjs && node scripts/check-sync.mjs && node scripts/check-glass.mjs",
     "preview": "npm run build && wrangler dev",
     "check": "npm run build && node --test test/*.test.js",
     "deploy": "npm run build && wrangler deploy"

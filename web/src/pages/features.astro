@@ -86,7 +86,7 @@ const developers = [
     <p class="lead">All of this is set up on the first start. There’s nothing to wire together yourself.</p>
   </header>
 
-  {parts.map((p) => (
+  {parts.map((p, i) => (
     <section class={`tiles feat-row${p.flip ? ' flip' : ''}`} id={p.id} aria-labelledby={`${p.id}-title`}>
       <div class="win feat span-5 reveal">
         <p class="win-head"><Icon name={p.icon} />{p.label}</p>
@@ -95,7 +95,7 @@ const developers = [
       </div>
       <figure class="win frame span-7 reveal">
         <a class="zoom" href={p.full} data-group="features" data-caption={p.caption}>
-          <Picture src={p.img} {...shot} alt={p.alt} />
+          <Picture src={p.img} {...shot} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding={i === 0 ? 'sync' : 'async'} />
         </a>
       </figure>
     </section>

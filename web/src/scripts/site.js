@@ -1,9 +1,19 @@
 // Everything on the site you can press. Each part does nothing on pages without it.
 // public/boot.js runs first, in <head>: it sets the look (window.oniLook) and html.js.
+// The site is one document: moving between pages swaps the page inside it (Astro's
+// client router), so page() sets up each page as it lands and `ctl` takes down the last.
+import { navigate } from 'astro:transitions/client';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const hover = matchMedia('(hover: hover) and (pointer: fine)');
 const root = document.documentElement;
 root.classList.add('js');
+
+function page(ctl) {
+// Window and document listeners belong to this page and go when it does
+const listen = (target) => (type, fn, opts) => target.addEventListener(type, fn, { ...opts, signal: ctl.signal });
+const addEventListener = listen(window);
+const onDoc = listen(document);
+const whenLoaded = (fn) => (document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true }));
 
 const svg = (d) => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
 const X = svg('M205.7 194.3a8 8 0 0 1-11.4 11.4L128 139.3l-66.3 66.4a8 8 0 0 1-11.4-11.4l66.4-66.3-66.4-66.3a8 8 0 0 1 11.4-11.4l66.3 66.4 66.3-66.4a8 8 0 0 1 11.4 11.4L139.3 128Z');
@@ -65,12 +75,12 @@ async function showWall(i, instant) {
   const img = new Image();
   img.src = url;
   await img.decode().catch(() => {});
-  if (job !== wallJob) return;
+  if (job !== wallJob || ctl.signal.aborted) return;
   if (instant || calm.matches || !wallNext) { root.style.setProperty('--wall', `url(${url})`); return; }
   wallNext.style.backgroundImage = `url(${url})`;
   const fade = wallNext.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.33,1,.68,1)' });
   await fade.finished.catch(() => {});
-  if (job !== wallJob) return;
+  if (job !== wallJob || ctl.signal.aborted) return;
   root.style.setProperty('--wall', `url(${url})`);
   wallNext.style.backgroundImage = '';
 }
@@ -95,26 +105,37 @@ async function setLook(change) {
   img.src = window.oniWall(walls[wallAt], next.mode);
   await img.decode().catch(() => {});
   const apply = () => { look = window.oniLook(change); root.style.setProperty('--wall', `url(${img.src})`); syncQs(); };
-  if (document.startViewTransition && !calm.matches) document.startViewTransition(apply);
-  else apply();
+  if (!document.startViewTransition || calm.matches) { apply(); return; }
+  // One slow crossfade of the finished new look. Elements' own color transitions are off
+  // meanwhile, or they'd still be changing after it and flash a second time
+  root.classList.add('mode-turning');
+  document.startViewTransition(apply).finished.finally(() => root.classList.remove('mode-turning'));
 }
 if (qs) {
+  // The other mode's picture loads as the settings open, so the switch starts at once
+  qs.addEventListener('toggle', () => decodeOther(), { once: true });
+  const decodeOther = () => { new Image().src = window.oniWall(walls[wallAt], look?.mode === 'dark' ? 'light' : 'dark'); };
   qs.addEventListener('change', (e) => {
     if (e.target.name === 'qs-mode') setLook({ mode: e.target.value === 'auto' ? null : e.target.value });
   });
   syncQs();
 }
 // Like the desktop: the system's light or dark
-matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => setLook());
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => setLook(), { signal: ctl.signal });
 
 // Past the first screen (the hero, or a page's heading), a light frost goes over the
 // wallpaper, so text set straight on it stays readable
 const firstScreen = document.querySelector('main > .hero, main > .page-head');
 if (firstScreen) {
-  const frost = frame(() => root.classList.toggle('frosted', firstScreen.getBoundingClientRect().bottom < innerHeight * 0.55));
+  const check = () => root.classList.toggle('frosted', firstScreen.getBoundingClientRect().bottom < innerHeight * 0.55);
+  const frost = frame(check);
   addEventListener('scroll', frost, { passive: true });
   addEventListener('resize', frost);
-  frost();
+  // On arrival it's simply there, never fading in over a page that has already landed
+  const veil = document.querySelector('.wall-frost');
+  if (veil) veil.style.transition = 'none';
+  check();
+  requestAnimationFrame(() => requestAnimationFrame(() => veil && (veil.style.transition = '')));
 }
 
 
@@ -137,6 +158,29 @@ function spy(links, idOf, onChange) {
   addEventListener('resize', frame(update));
   update();
 }
+// The hero fills the screen until you start scrolling, then draws up into its card.
+// --spill is how far below its own box the screen's bottom edge is
+const hero = document.querySelector('main > .hero');
+if (hero) {
+  const measure = () => hero.style.setProperty('--spill', `${Math.max(0, innerHeight - (hero.offsetTop + hero.offsetHeight))}px`);
+  const mark = () => root.classList.toggle('scrolled', scrollY > 8);
+  measure();
+  mark();
+  addEventListener('resize', frame(measure));
+  whenLoaded(measure);
+  document.fonts?.ready.then(measure);
+  addEventListener('scroll', frame(mark), { passive: true });
+}
+
+// The other pages' first wallpapers load once this one is done, so a page change never
+// waits on its picture
+whenLoaded(() => setTimeout(() => {
+  if (navigator.connection?.saveData) return;
+  document.querySelectorAll('.spaces a[data-wall]').forEach((a) => { if (window.oniWall) new Image().src = window.oniWall(a.dataset.wall, look?.mode ?? 'dark'); });
+  // The home hero's own picture, the size its CSS asks for
+  new Image().src = `/os-walls/anime-sunrise-gorge-${devicePixelRatio > 1 ? 2560 : 1440}.webp`;
+}, 600));
+
 // The sections of this page: the bar's title names the one you're in, its list marks it,
 // and each has its own wallpaper (one past the last one, it stays)
 const sectionLinks = [...document.querySelectorAll('.sections a')];
@@ -162,7 +206,7 @@ addEventListener('resize', frame(mapWalls));
 let settle = 0;
 addEventListener('scroll', () => {
   clearTimeout(settle);
-  settle = setTimeout(() => wallFor(wallOf[Math.max(0, spaceAt)] ?? 0), 250);
+  settle = setTimeout(() => { if (!ctl.signal.aborted) wallFor(wallOf[Math.max(0, spaceAt)] ?? 0); }, 250);
 }, { passive: true });
 addEventListener('scroll', frame(() => {
   const label = sectionLinks[Math.max(0, spaceAt)]?.textContent;
@@ -189,8 +233,8 @@ const focus = (win) => {
   win?.classList.add('focused');
 };
 if (hover.matches) {
-  document.addEventListener('pointerover', (e) => focus(e.target.closest?.('.win')));
-  document.addEventListener('focusin', (e) => focus(e.target.closest?.('.win')));
+  onDoc('pointerover', (e) => focus(e.target.closest?.('.win')));
+  onDoc('focusin', (e) => focus(e.target.closest?.('.win')));
 } else {
   const wins = [...document.querySelectorAll('main .win')];
   const update = () => {
@@ -361,7 +405,7 @@ if (launcher) {
     if (!item) return;
     if (item.url) {
       launcher.close();
-      location.href = item.url;
+      navigate(item.url);
       return;
     }
     const side = list.children[i]?.querySelector('.l-side');
@@ -375,7 +419,7 @@ if (launcher) {
     render();
   };
   document.querySelectorAll('[data-launcher]').forEach((b) => b.addEventListener('click', open));
-  document.addEventListener('keydown', (e) => {
+  onDoc('keydown', (e) => {
     const typing = e.target.closest?.('input, textarea, select, [contenteditable]');
     const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey;
     if (slash || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); open(); }
@@ -525,7 +569,9 @@ const SCENES = { unlock, step: (m) => step(m, 120), rollback: (m) => step(m, -12
 const maps = [...document.querySelectorAll('.map[data-scenario]')];
 if (calm.matches) maps.forEach((map) => map.classList.add('played'));
 else {
-  document.querySelectorAll('.map[data-scenario="boot"] .mark').forEach(boot);
+  // Arriving from another page the logo is already built and drifting: building it again
+  // would pop it in piece by piece after the page has landed
+  document.querySelectorAll('.map[data-scenario="boot"] .mark').forEach((m) => (arrived ? m.classList.add('booted') : boot(m)));
   const arrive = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
@@ -594,7 +640,7 @@ for (const map of document.querySelectorAll('.map')) {
   const marks = [...svg.querySelectorAll('g')].map((g) => [g.querySelector('line'), g.querySelector('circle')]);
   let visible = false;
   const draw = () => {
-    if (!visible) return;
+    if (!visible || !map.isConnected) return;
     const box = map.getBoundingClientRect();
     const size = box.width, c = size / 2;
     svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
@@ -680,44 +726,73 @@ if (zooms.length) {
   const img = box.querySelector('img');
   const cap = box.querySelector('figcaption');
   let group = [], at = 0;
-  const show = (i) => {
+  const show = (i, opened) => {
     at = (i + group.length) % group.length;
     const a = group[at];
     box.setAttribute('data-loading', '');
     img.src = a.href;
     img.alt = a.querySelector('img')?.alt ?? '';
     cap.innerHTML = a.dataset.caption ?? '';
-    a.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'center' });
+    if (!opened) a.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'center' });
     const shown = img.src;
     img.decode().catch(() => {}).then(() => {
       if (img.src !== shown) return;
       box.removeAttribute('data-loading');
-      if (!calm.matches) img.animate([{ opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1 }], { duration: 380, easing: 'cubic-bezier(.05,.7,.1,1)' });
+      if (!calm.matches && !opened) img.animate([{ opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1 }], { duration: 380, easing: 'cubic-bezier(.05,.7,.1,1)' });
     });
   };
+  // The picture grows out of its frame into the big view, and shrinks back into the last
+  // one on close, while the backdrop fades with it (a view transition)
+  const morph = async (from, to, update) => {
+    if (!document.startViewTransition || calm.matches) { update(); return; }
+    root.classList.add('zooming');
+    if (from) from.style.viewTransitionName = 'photo';
+    const turn = document.startViewTransition(() => {
+      if (from) from.style.viewTransitionName = '';
+      update();
+      const end = to();
+      if (end) end.style.viewTransitionName = 'photo';
+    });
+    await turn.finished.catch(() => {});
+    const end = to();
+    if (end) end.style.viewTransitionName = '';
+    root.classList.remove('zooming');
+  };
+  let opening = false;
+  const ready = (a) => { const full = new Image(); full.src = a.href; return full.decode().catch(() => {}); };
   for (const a of zooms) {
-    a.addEventListener('click', (e) => {
+    a.addEventListener('pointerenter', () => ready(a), { once: true });
+    a.addEventListener('click', async (e) => {
       e.preventDefault();
+      if (opening || box.open) return;
+      opening = true;
       group = zooms;
       box.toggleAttribute('data-single', group.length < 2);
-      show(group.indexOf(a));
-      box.showModal();
+      await Promise.race([ready(a), new Promise((done) => setTimeout(done, 1500))]);
+      await morph(a.querySelector('img'), () => img, () => { show(group.indexOf(a), true); box.showModal(); });
+      opening = false;
     });
   }
-  box.querySelector('.lb-close').addEventListener('click', () => box.close());
-  box.addEventListener('close', () => {
+  const shut = async () => {
     const last = group[at];
-    if (!last) return;
-    last.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'center' });
+    if (!box.open || !last) return;
+    await morph(img, () => last.querySelector('img'), () => {
+      box.close();
+      last.scrollIntoView({ behavior: 'instant', block: 'center' });
+      // Shown at once, so the picture has somewhere to land
+      last.closest('.reveal')?.classList.add('in');
+    });
     last.classList.remove('glow');
     void last.offsetWidth;
     last.classList.add('glow');
     last.addEventListener('animationend', () => last.classList.remove('glow'), { once: true });
-  });
+  };
+  box.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+  box.querySelector('.lb-close').addEventListener('click', shut);
   box.querySelector('.prev').addEventListener('click', () => show(at - 1));
   box.querySelector('.next').addEventListener('click', () => show(at + 1));
   // A click anywhere but the picture itself, a button or a link closes it
-  box.addEventListener('click', (e) => { if (!e.target.closest('img, button, a')) box.close(); });
+  box.addEventListener('click', (e) => { if (!e.target.closest('img, button, a')) shut(); });
   box.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' && group.length > 1) show(at - 1);
     if (e.key === 'ArrowRight' && group.length > 1) show(at + 1);
@@ -758,8 +833,8 @@ for (const stage of document.querySelectorAll('[data-spots]')) {
   };
   spots.forEach((s) => s.addEventListener('click', (e) => { e.stopPropagation(); pick(s.dataset.spot); }));
   chips.forEach((c) => c.addEventListener('click', (e) => { e.stopPropagation(); pick(c.dataset.spot); }));
-  document.addEventListener('click', (e) => { if (open && !e.target.closest?.('.chips')) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) close(); });
+  onDoc('click', (e) => { if (open && !e.target.closest?.('.chips')) close(); });
+  onDoc('keydown', (e) => { if (e.key === 'Escape' && open) close(); });
 }
 
 // --- Where did everything go: pick where you come from, then search ---------------------
@@ -823,7 +898,7 @@ document.querySelectorAll('[data-knobs-more]').forEach((b) => b.addEventListener
 
 // A question linked from the launcher opens
 const openAnswer = () => {
-  const d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const d = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   if (d?.matches('details')) d.open = true;
 };
 addEventListener('hashchange', openAnswer);
@@ -898,3 +973,33 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
   })();
   show();
 }
+}
+
+// --- Moving between pages: the same document, a new page in it ----------------------------
+let ctl = new AbortController();
+page(ctl);
+const decoded = (url) => { const img = new Image(); img.src = url; return img.decode().catch(() => {}); };
+const firstWall = (doc) => window.oniWall?.(doc.documentElement.dataset.walls.split(' ')[0], root.dataset.mode);
+// The next page's pictures are ready before it takes the screen, so nothing arrives late
+document.addEventListener('astro:before-preparation', (e) => {
+  const load = e.loader;
+  e.loader = async () => {
+    await load();
+    const waits = [decoded(firstWall(e.newDocument))];
+    if (e.newDocument.querySelector('main > .hero')) waits.push(decoded(`/os-walls/anime-sunrise-gorge-${devicePixelRatio > 1 ? 2560 : 1440}.webp`));
+    const shot = e.newDocument.querySelector('main img[loading="eager"]');
+    if (shot) { const img = new Image(); img.sizes = shot.sizes; img.srcset = shot.srcset; img.src = shot.getAttribute('src'); waits.push(img.decode().catch(() => {})); }
+    await Promise.race([Promise.all(waits), new Promise((done) => setTimeout(done, 1500))]);
+  };
+});
+// The new page keeps the look: light or dark, and its wallpaper and frost from the first frame
+document.addEventListener('astro:before-swap', (e) => {
+  ctl.abort();
+  const next = e.newDocument.documentElement;
+  next.classList.add('js', 'arrived', 'swapping');
+  if (root.dataset.theme) next.dataset.theme = root.dataset.theme;
+  next.dataset.mode = root.dataset.mode;
+  next.style.setProperty('--wall', `url(${firstWall(e.newDocument)})`);
+});
+document.addEventListener('astro:after-swap', () => { ctl = new AbortController(); page(ctl); });
+document.addEventListener('astro:page-load', () => requestAnimationFrame(() => root.classList.remove('swapping')));
