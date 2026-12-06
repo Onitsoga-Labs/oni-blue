@@ -28,7 +28,7 @@ show both, with a slash between them).
 - Click the Oni Blue logo in the dock to open your apps, or press `Super+Space` (`Super` is the Windows key, or `⌘` on a Mac keyboard).
 - Shortcuts are optional. Everything works with a mouse, touchpad or touch screen: the dock, the bar's menus, Settings and the title bar buttons. When you want to go faster, `Super+/` lists every shortcut.
 - Get apps from **Bazaar**, the app store. They update on their own.
-- The system updates itself at night. A notification says when a restart will finish the update. After the restart, another shows what changed; **What's new** in the launcher shows it again.
+- The system updates itself at night. A notification says when a restart will finish the update. After the restart, another shows what changed; **What's new** in the launcher shows it again, with your version number under its title.
 - If an update ever goes wrong, pick the previous version in the boot menu (hold Shift while the PC starts to see it). If it can't start properly, your PC goes back by itself. Your files are never touched.
 
 ---
