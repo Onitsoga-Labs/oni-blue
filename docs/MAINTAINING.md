@@ -642,6 +642,16 @@ So Oni Blue keeps sudo as it is and answers at the moment it matters:
   then `brew services start tailscale` (offers it again), `sudo brew services start
   tailscale` (leave out sudo), and as another account `brew --version` (the sentence).
 
+Homebrew's owner: `brew-setup.service` gives `/home/linuxbrew` to UID 1000, the first
+account, and `brew-update`/`brew-upgrade.service` run as `User=1000`. Other accounts
+can run the tools Homebrew installed but not `brew` (the sentence above), and `ujust
+update` skips Homebrew for them with a line that says who owns it. `ujust homebrew-owner
+NAME` (an admin) hands it over: `chown -R`, plus a `User=NAME` drop-in
+(`/etc/systemd/system/brew-{update,upgrade}.service.d/50-oni-blue-owner.conf`). Use it
+before removing the owner's account. A removed owner shows as its number. `ujust
+check-health` says when the owner is gone, or when a file isn't the owner's (after `sudo
+ONI_BREW_GUARD=0 brew ...`), and the fix: `ujust homebrew-owner` with the owner's name.
+
 ### Toolbox app
 
 `com.onitsoga.OniBlue.Toolbox.desktop` runs `/usr/libexec/oni-blue/toolbox-open`, which
@@ -649,6 +659,10 @@ opens Ghostty with `--class=com.onitsoga.OniBlue.Toolbox`, so the window's app i
 desktop id and the dock groups it with its pin. Inside:
 - No toolbox: explains what one is, says it downloads about 400 MB, and asks (numbers,
   not y/n, so every language answers the same way). Yes runs `toolbox create -y`.
+- If that fails, toolbox's error stays on screen with one line of ours: check the
+  internet connection and free disk space. Toolbox says the same "failed to pull image"
+  for both, and suggests `podman login`. Nothing is left half made (tested in the VM
+  with the network off and with 150 MB free).
 - One toolbox: opens it, whatever its name (made by hand or by the app).
 - Several: asks once which one this app opens and remembers it in
   `~/.local/state/oni-blue/toolbox-last`. The app's "Pick a toolbox" action (right-click
@@ -673,25 +687,168 @@ The owner saw a pinned app, after an update, open the old version or nothing at 
 
 The fix, without touching DMS:
 - `oni-apps-rescan.path` (user, `graphical-session.target`) watches
-  `~/.local/share/applications` and the user Flatpak folder with `PathChanged`, which fires
-  when a file there is closed after writing. `oni-apps-rescan.service` waits a second,
-  then makes and removes `~/.local/share/.oni-apps-rescan`; Quickshell watches that folder
-  as a parent, so it rescans. The path unit doesn't watch while the service runs, so a
-  burst of writes gives one rescan, and the marker sits outside the watched folders.
+  `~/.local/share/applications`, the user and system Flatpak folders and
+  `~/.local/state/dms/session.json` (where DMS keeps pins) with `PathChanged`, which
+  fires when a file there is closed after writing. It starts `oni-apps-rescan.service`,
+  which also runs at login and runs `/usr/libexec/oni-blue/dock-pins`:
+  1. Waits a second, so an updater finishes writing. systemd doesn't watch while it
+     runs, so a burst of changes is one run.
+  2. Keeps every pin working. A pin is a text that must stay as it is: windows join
+     their pin when their app id equals it. So instead of changing a pin it writes a
+     hidden alias `~/.local/share/applications/<pin>.desktop` (`NoDisplay=true`, marked
+     `X-Oni-Pin-Alias=true`). Quickshell finds it by exact id first; DMS's launcher
+     doesn't list it. It writes one when a pin:
+     - finds an entry whose program is gone (TryExec, else Exec's program);
+     - finds nothing because its file was renamed (Gear Lever's "keep both versions"):
+       the entry with the same id, `StartupWMClass` or Name as before, remembered in
+       `~/.local/state/oni-blue/dock-pins.json` while the pin worked;
+     - matches by window class and several entries share that class (an old version
+       next to a new one, or one app from two sources), where Quickshell would pick
+       one in hash order.
+     The alias opens the best match among entries whose program is there: the same kind
+     of install as before (Flatpak, AppImage or other), then the same class, the same
+     name, the newest file, your own folders, the highest version in the id. Not the
+     program name: every Flatpak starts `flatpak`. No match (the app was removed):
+     nothing. Aliases no pin needs are removed. It never writes over a file it didn't
+     make, and never changes a pin or a DMS setting. If `session.json` can't be read
+     (missing, or caught half-written), it changes nothing.
+  3. Makes and removes `~/.local/share/.oni-apps-rescan` when an app file changed (or an
+     alias did): Quickshell watches that folder as a parent, so it rereads everything.
+     A change to `session.json` alone doesn't cause a reread.
+
+Every case, and what the pin does:
+
+| Situation | The pin |
+|---|---|
+| The app rewrites its entry in place | Opens the new version (the reread) |
+| Renamed: new file name, old one gone | Alias to the entry with the remembered id, class or name |
+| Old and new version side by side, pinned by window class | Alias to the newest file that runs |
+| Old and new side by side, pinned by the old entry's own id | Opens that entry while it works: you pinned it |
+| An entry whose program is gone | Skipped; alias to a working match |
+| One app from two sources (Flatpak and a package), same class | Pinned by id: unaffected. By class: the kind it opened before |
+| A Flatpak moved between "just me" and "everyone" | Same id, works |
+| Uninstalled, nothing like it | Stays and does nothing (DMS) until it's back or you unpin it |
+| Uninstalled, another app with the same name | Opens that one (name match). Unpin if that's wrong |
+| The app changes its window class | Opens the app, but its window gets its own dock icon until you pin it again. Merging them would mean changing the pin, a setting |
+| Your own `.desktop` file with the pin's name | Never touched |
+| Pinned, then updated before the next login | Remembered when you pinned (the `session.json` watch) |
+| Docks on several screens, bar pins | All read |
+| The login screen's account (`greeter`) | Skipped |
+| dock-pins fails | Error in the journal; the reread still happens |
+| An app that comes with the image | Changes after the restart; dock-pins runs at login |
 - `claude-desktop-update` writes its entry next to the old one and renames it over.
 - Already safe: system Flatpak updates replace the export link with a rename;
   `container-apps` writes atomically; Gear Lever and `claude-desktop-update` run
   `update-desktop-database`, which renames `mimeinfo.cache` into place.
 
-Not fixed: a pin saved from a window matches by `StartupWMClass` when the id doesn't
-match, and Quickshell picks the first match in hash order. Two entries with the same
-`StartupWMClass` (an old version left next to a new one) can open the wrong one. A pin
-whose file was renamed (Gear Lever's "keep both versions") finds nothing. If that turns
-out to be common, oniLauncher's `DmsBridge.qml` could repair such pins.
-
 To check in the VM: pin an app, rewrite its `.desktop` file in place with a new `Exec`
 (`cat > file`), click the pin: the new command runs.
 `journalctl --user -u oni-apps-rescan` shows one run per change.
+Rename a pinned app's file, or add a second entry with the same `StartupWMClass` and a
+newer file: `ls ~/.local/share/applications` shows the `<pin>.desktop` alias, and the
+pin opens the new one.
+
+### Who can update (owner, 2026-12-05)
+
+Fedora's rules, unchanged. The owner first asked for admin-only system updates; the
+source showed why that doesn't work:
+- `rpm-ostree upgrade --check`, which DMS's Software updates runs at startup, calls
+  `AutomaticUpdateTrigger`, and rpm-ostree asks polkit for
+  `org.projectatomic.rpmostree1.upgrade` for that and for an install alike
+  (`src/daemon/rpmostreed-os.cxx`, `os_authorize_method`: "unite these for now"). A
+  rule can't tell a check from an install, so admin-only installs would give every
+  standard account an admin password prompt at each check, from login on.
+- It would protect nothing: `AutomaticUpdatePolicy=stage` (`/etc/rpm-ostreed.conf`) has
+  `rpm-ostreed-automatic.timer` (root, 1 h after boot, then daily) prepare the same
+  signed update for the whole PC, and any restart applies it.
+
+| What | Who |
+|---|---|
+| Check for updates | Everyone, no prompt |
+| Prepare the update overnight | The PC (root), for all accounts |
+| Get tonight's update now (Software updates → Install, `ujust update`) | Anyone signed in at the PC (`org.projectatomic.rpmostree1.rules`) |
+| Restart to apply it | Anyone; an admin's password if another account is signed in (logind) |
+| Roll back, switch image or channel, an older version, add packages, boot options, clean up | Admin |
+| Install or remove apps for everyone (system Flatpaks) | Admin; "just for me" installs need no admin |
+| Update apps (Flatpak) | Everyone |
+| Firmware | Admin (`org.freedesktop.fwupd.rules`) |
+| Homebrew | The account that owns it (see Homebrew and root) |
+
+Rejected: "admins decide when" (no nightly staging, installs locked, DMS's system check
+off for standard accounts). Security fixes would wait for an admin to sign in, and it
+needs per-account DMS settings.
+
+Settings are never changed for accounts that exist: defaults go to `/etc/skel` only, so
+new accounts get them. An existing account gets them with `ujust reset-desktop`, or by
+turning the setting on. The build lists every file that may name DMS's settings files.
+
+Apps update without anyone asking: `oni-flatpak-update.timer` (root, daily) for apps
+installed for everyone, and `oni-flatpak-update-user.timer` (each account, daily, only
+when `~/.local/share/flatpak/repo` exists) for apps installed "just for me". Homebrew
+updates as its owner (`brew-update.timer` every 6 h, `brew-upgrade.timer` every 8 h).
+
+### Accounts (owner, 2026-12-06)
+
+The installer makes one admin (`oni-install`: `useradd -m -G wheel`, plus `greeter`) and
+records it in `/etc/oni-blue/main-account`: only that account's password opens the disk.
+DMS makes the others: **DMS Settings → Users & accounts** (the picture at the top of its
+menu) → **Add user**, with switches for admin (`wheel`) and the login screen (`greeter`,
+for auto-login and Sync). The same page sets passwords, makes or removes admins and
+deletes accounts (`userdel -r`, home folder included). Everything goes through `pkexec`,
+so it asks for an admin's password (DMS's `Services/UsersService.qml`, 2.1.2). There's
+no `ujust` command for it: the owner's rule puts settings in DMS where DMS has them. The Security app's
+Accounts page (admins) resets another account's password.
+- Toolbox needs container ids: DMS runs `useradd -m`, which adds them (`SUB_UID_COUNT`
+  in `/etc/login.defs`; the build checks it).
+- A new account gets `/etc/skel` as it is in today's image, the welcome guide at its
+  first login, and every privacy choice off. Never the disk password.
+- Before deleting the account that owns Homebrew, run `ujust homebrew-owner OTHER`.
+  `useradd` reuses the lowest free id, so after the first account (1000) is gone the
+  next account made gets 1000, and with it Homebrew, unless someone else owns it by
+  then.
+
+Restarting with another account still signed in asks for an admin's password (logind's
+`reboot-multiple-sessions`).
+
+### ujust install commands
+
+For anything that runs as root and has no good Flatpak (Where software comes from, 4).
+Every `install-NAME` command follows `install-tailscale`:
+- one `pkexec`, so one admin password; exit 126/127 says "Nothing changed";
+- `rpm-ostree install --idempotent --apply-live`, else without `--apply-live` (an
+  update already waiting): exit 3 says to restart and run it again to finish;
+- only repositories with no Fedora version in their path, or Fedora's own packages. A
+  versioned third-party repo holds back the next major Fedora upgrade until its vendor
+  publishes one;
+- a repo file goes only after the package (a layered package without its repo stops
+  updates), and when the install itself failed;
+- `--remove` undoes it; the user's data stays;
+- `brew install NAME` offers `ujust install-NAME` by name (brew-guard), with no other
+  change;
+- the build checks the recipe is there and the package isn't in the image.
+
+| Command | Packages | Notes |
+|---|---|---|
+| `install-tailscale` | `tailscale` (Tailscale's repo), Trayscale (Flathub) | See FEATURES |
+| `install-docker` | `moby-engine docker-compose docker-buildx` (Fedora) | Adds the account to `docker`, which is as good as root: an admin's password lets a standard account in too. The group line is copied from `/usr/lib/group` to `/etc/group` first, since `usermod` reads only `/etc/group`. `docker.socket`. `/var/lib/docker` stays after `--remove`. Recheck the package names after a Fedora upgrade (`dnf repoquery`) |
+| `install-vscode` | `code` (`packages.microsoft.com/yumrepos/vscode`) | Updates with the system. Settings stay in `~/.config/Code` |
+| `install-claude-desktop` | Anthropic's repo, in the home folder | No root, updates daily |
+
+Two more commands change how the system is set up:
+- `ujust channel [stable|testing]`: `pkexec rpm-ostree rebase` to the same image with the
+  other tag, only when the PC follows `ghcr.io/onitsoga-labs/oni-blue*:stable` or
+  `:testing`. Both tags are the same signed digests, so the signature check stays.
+  Going back to stable can mean an older version until stable catches up: rebase allows
+  that, and what's new stays quiet (docs/RELEASES.md).
+- `ujust ssh on|off|status`: `sshd` stays off and port 22 closed by default (owner,
+  2026-12-01; the build checks sshd isn't enabled). `on` enables sshd and runs `firewall
+  open 22/tcp` (`/etc/oni-blue/firewall.d/local.nft`); `off` undoes both. With firewalld
+  in charge the firewall step says to use `firewall-cmd`.
+
+Later, when someone asks: Mullvad VPN, 1Password (browser and SSH agent), Cloudflare
+WARP, ZeroTier, OpenRGB's rules, Sunshine. Not offered: VirtualBox (kernel modules,
+Secure Boot), Waydroid, and anything that works well from Flathub.
+
 
 ### Launcher
 

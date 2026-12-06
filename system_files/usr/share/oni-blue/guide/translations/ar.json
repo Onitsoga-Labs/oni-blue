@@ -3508,5 +3508,23 @@
   },
   "# Things that need root come from the system: ujust or rpm-ostree.": {
     "# Things that need root come from the system: ujust or rpm-ostree.": "# ما يحتاج إلى root يأتي من النظام: ujust أو rpm-ostree."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "حاويات بطريقة Docker. يضيف `ujust install-docker` إصدار Docker الخاص بـ Fedora؛ سجّل الخروج ثم الدخول مرة واحدة بعدها. ويزيله `ujust install-docker --remove`."
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "محرّر الشيفرة من Microsoft، مع وصول كامل إلى أدواتك. يضيفه `ujust install-vscode`، ويتحدّث مع النظام. ويزيله `ujust install-vscode --remove`."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "شخص آخر يريد استخدام هذا الحاسوب"
+  },
+  "Give them their own account": {
+    "Give them their own account": "امنحه حسابًا خاصًا به"
+  },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "الحساب العادي يستخدم التطبيقات ويتلقى التحديثات. تغييرات النظام تطلب كلمة مرور مسؤول."
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "افتح إعدادات DMS ← المستخدمون والحسابات (صورتك أعلى القائمة)، ثم انقر «إضافة مستخدم»."
   }
 }

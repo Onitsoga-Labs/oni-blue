@@ -234,6 +234,8 @@ and ready. If you remove one, it stays removed.
 | **PDF Viewer** | Reads PDFs: search, zoom, print and fill in forms. Oni Blue's own | Built in |
 | **ArtCraft launcher** | Office, photo, video, design and 3D apps to pick from (WordCraft, PhotoCraft, FilmCraft, CADCraft and more). In Bazaar, from ArtCraft's own source, or `ujust artcraft on` | ArtCraft (getartcraft.com) |
 | **Tailscale** | Your own private network between your devices. Only if you added it: `ujust install-tailscale` (no restart; brings the Trayscale app; `--remove` takes it away) | Tailscale's own repository |
+| **Docker** | Containers with Docker. Only if you added it: `ujust install-docker` (log out and back in once afterwards; `--remove` takes it away) | Fedora |
+| **VS Code** | Microsoft's code editor, with full access to your tools. Only if you added it: `ujust install-vscode` (updates with the system; `--remove` takes it away) | Microsoft's own repository |
 | **Ghostty** | The terminal, for typed commands | Built in |
 | **Disk Usage Analyzer** | A picture of what fills your disk | Flathub |
 | **QDirStat** | The same in detail: find the biggest files and folders | Built in |
@@ -369,4 +371,5 @@ The full default list is in [FEATURES.md](FEATURES.md#keybindings).
 2. **What does this computer share?** Run `ujust privacy`. It lists every privacy choice and how to change it.
 3. **An app misbehaves:** close it and open it again. Apps update separately from the system.
 4. **Something broke after an update:** restart and choose the previous version in the boot menu.
-5. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).
+5. **Someone else wants to use this PC:** give them their own account. Open **DMS Settings → Users & accounts** (your picture at the top of its menu), then click **Add user**. A standard account uses apps and gets updates. Changes to the system ask for an admin's password.
+6. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).

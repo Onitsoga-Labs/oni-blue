@@ -1718,7 +1718,9 @@
       { n: N('Archive tools'), t: N('`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.') },
       { n: 'Homebrew', t: N('Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.') },
       { n: 'Toolbox', t: N('A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.') },
-      { n: 'Tailscale', src: N('If you added it'), t: N('A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.') }
+      { n: 'Tailscale', src: N('If you added it'), t: N('A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.') },
+      { n: 'Docker', src: N('If you added it'), t: N('Containers with Docker. `ujust install-docker` adds Fedora\'s own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.') },
+      { n: 'VS Code', src: N('If you added it'), t: N('Microsoft\'s code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.') }
     ] }
   ];
   function initHave() {
@@ -2030,6 +2032,7 @@
       { q: N('I\'m not sure what\'s wrong'), t: N('Run a health check'), p: [N('Open a terminal with {Super+T} and run:')], cmds: ['ujust check-health'], p2: N('It checks updates, disks, space and services. To free up space safely:'), cmds2: ['ujust clean-system'] },
       { q: N('An app misbehaves'), t: N('Close it and open it again'), p: [N('Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.')] },
       { q: N('Something broke after an update'), t: N('Go back one version'), p: [N('Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.')], link: ['#safe', N('See how it works')] },
+      { q: N('Someone else wants to use this PC'), t: N('Give them their own account'), p: [N('Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.'), N('A standard account uses apps and gets updates. Changes to the system ask for an admin\'s password.')] },
       { q: N('What does this computer share?'), t: N('See every privacy choice'), p: [N('Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:')], cmds: ['ujust privacy'] },
       { q: N('I\'m still stuck'), t: N('Ask for help'), p: [N('Open an issue and say what you see. Include what you tried.')], ext: ['https://github.com/Onitsoga-Labs/oni-blue/issues', 'github.com/Onitsoga-Labs/oni-blue/issues'] }
     ];

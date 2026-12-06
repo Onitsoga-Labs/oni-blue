@@ -3508,5 +3508,23 @@
   },
   "# Things that need root come from the system: ujust or rpm-ostree.": {
     "# Things that need root come from the system: ujust or rpm-ostree.": "# 需要 root 的东西来自系统：ujust 或 rpm-ostree。"
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "用 Docker 运行容器。`ujust install-docker` 会添加 Fedora 自己构建的 Docker；之后注销并重新登录一次。`ujust install-docker --remove` 可将其移除。"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft 的代码编辑器，可以完整使用你的工具。`ujust install-vscode` 会添加它，并随系统一起更新。`ujust install-vscode --remove` 可将其移除。"
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "其他人也想用这台电脑"
+  },
+  "Give them their own account": {
+    "Give them their own account": "给对方一个自己的账户"
+  },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "标准账户可以使用应用并获得更新。更改系统时需要管理员的密码。"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "打开 DMS 设置 → 用户和账户（菜单顶部你的头像），然后点击“添加用户”。"
   }
 }
