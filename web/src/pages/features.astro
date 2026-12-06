@@ -58,7 +58,8 @@ const parts = [
     alt: 'DMS Settings on the theme and colors page',
     caption: '<b>DMS Settings.</b> Theme and colors, from your wallpaper or your own.',
     items: [
-      '<strong>Bazaar</strong> for Flatpak apps, <strong>Gear Lever</strong> for AppImages, <strong>Homebrew</strong> for command-line tools.',
+      '<strong>Bazaar</strong> for Flatpak apps, <strong>Gear Lever</strong> for AppImages, <strong>Homebrew</strong> for command-line tools, the <strong>Toolbox</strong> app for Fedora packages.',
+      'What runs as root, like a VPN, comes from the system. Homebrew tells you so and shows the way.',
       'Apps update while you work. At most, you reopen the app.',
       'Included: archive tools, a USB writer, image viewer, video player, text editor, calculator, disk tools, a PDF reader and GNOME Web. Add any other browser from Bazaar.',
     ],
@@ -67,7 +68,7 @@ const parts = [
 for (const p of parts) p.full = await full(p.img);
 
 const developers = [
-  'Podman, toolbox and distrobox containers.',
+  'Podman and toolbox containers. The Toolbox app opens yours, or makes one.',
   'Virtual machines with QEMU, virt-manager and virt-viewer.',
   'Ghostty with fish, starship, zoxide and eza.',
   'Claude Code, Gemini CLI and other AI tools install with Homebrew and run on your system.',
