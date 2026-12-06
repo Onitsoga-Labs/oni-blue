@@ -1,0 +1,29 @@
+#!/bin/bash
+# ONI BLUE's front door to Homebrew. Everything goes straight to Homebrew, except:
+#  - root (sudo brew ...), and brew services start/run/restart, install and reinstall go
+#    through brew-guard, which explains what needs root and offers the system way;
+#  - an account that doesn't own Homebrew gets a sentence instead of running its files.
+# System folders come first in PATH (ublue's brew.sh), so this wins over Homebrew's own
+# bin/brew, for sudo too. ONI_BREW_GUARD=0 skips the guard.
+# docs/MAINTAINING.md -> Homebrew and root.
+REAL=/home/linuxbrew/.linuxbrew/bin/brew
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
+
+if [ "${ONI_BREW_GUARD-}" != 0 ]; then
+    if [ "$EUID" = 0 ]; then
+        exec /usr/libexec/oni-blue/brew-guard "$@"
+    fi
+    case "${1-} ${2-}" in
+        "services start"|"services run"|"services restart"|install\ *|reinstall\ *)
+            [ -O /home/linuxbrew/.linuxbrew ] && exec /usr/libexec/oni-blue/brew-guard "$@" ;;
+    esac
+fi
+if [ ! -x "$REAL" ]; then
+    T "Homebrew is still being set up. Try again in a minute." >&2
+    exit 1
+fi
+if [ ! -O /home/linuxbrew/.linuxbrew ] && [ "$EUID" != 0 ]; then
+    T "Homebrew on this PC belongs to the account %1, and it runs only there." "$(stat -c %U /home/linuxbrew/.linuxbrew)" >&2
+    exit 1
+fi
+exec "$REAL" "$@"

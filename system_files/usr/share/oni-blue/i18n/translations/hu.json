@@ -157,5 +157,92 @@
   },
   "Restart…": {
     "Restart…": "Újraindítás…"
+  },
+  "Homebrew is still being set up. Try again in a minute.": {
+    "Homebrew is still being set up. Try again in a minute.": "A Homebrew beállítása még tart. Próbáld újra egy perc múlva."
+  },
+  "Homebrew on this PC belongs to the account %1, and it runs only there.": {
+    "Homebrew on this PC belongs to the account %1, and it runs only there.": "Ezen a gépen a Homebrew a(z) %1 fiókhoz tartozik, és csak ott fut."
+  },
+  "Choose [%1]: ": {
+    "Choose [%1]: ": "Választás [%1]: "
+  },
+  "ONI BLUE sets %1 up as part of the system:": {
+    "ONI BLUE sets %1 up as part of the system:": "Az ONI BLUE a rendszer részeként állítja be a(z) %1 programot:"
+  },
+  "To add it to the system, install its Fedora package (the name can differ):": {
+    "To add it to the system, install its Fedora package (the name can differ):": "Ha a rendszerhez akarod adni, telepítsd a Fedora-csomagját (a neve eltérhet):"
+  },
+  "It works after a restart, and each added package makes updates a little slower.": {
+    "It works after a restart, and each added package makes updates a little slower.": "Újraindítás után működik, és minden hozzáadott csomag kicsit lassítja a frissítéseket."
+  },
+  "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
+    "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Melyik szoftver honnan jön: Üdv az ONI BLUE-ban, Alkalmazások beszerzése."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Nem változott semmi."
+  },
+  "Homebrew runs as you, not as root, so leave out sudo:": {
+    "Homebrew runs as you, not as root, so leave out sudo:": "A Homebrew a saját fiókoddal fut, nem rootként, ezért ne használd a sudo parancsot:"
+  },
+  "%1's background service needs root.": {
+    "%1's background service needs root.": "A(z) %1 háttérszolgáltatásához root kell."
+  },
+  "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": {
+    "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": "A Homebrew a fiókod számára telepít programokat, ezért itt nem futtathatja őket rootként. Ami rootot igényel, az inkább a rendszerből jön."
+  },
+  "Start Homebrew's copy as you anyway (it may not work)": {
+    "Start Homebrew's copy as you anyway (it may not work)": "A Homebrew-féle példány indítása mégis a saját fiókoddal (lehet, hogy nem működik)"
+  },
+  "Set it up as part of the system now (recommended)": {
+    "Set it up as part of the system now (recommended)": "Beállítás most a rendszer részeként (ajánlott)"
+  },
+  "Cancel": {
+    "Cancel": "Mégse"
+  },
+  "Removing Homebrew's copy of %1, so only one is left…": {
+    "Removing Homebrew's copy of %1, so only one is left…": "A(z) %1 Homebrew-féle példányának eltávolítása, hogy csak egy maradjon…"
+  },
+  "ONI BLUE has its own setup for %1:": {
+    "ONI BLUE has its own setup for %1:": "Az ONI BLUE-nak saját beállítása van a(z) %1 számára:"
+  },
+  "It adds %1 to the system with its background service, and it updates with ONI BLUE.": {
+    "It adds %1 to the system with its background service, and it updates with ONI BLUE.": "Hozzáadja a(z) %1 programot a rendszerhez a háttérszolgáltatásával együtt, és az ONI BLUE-val együtt frissül."
+  },
+  "Use ONI BLUE's setup (recommended)": {
+    "Use ONI BLUE's setup (recommended)": "Az ONI BLUE beállításának használata (ajánlott)"
+  },
+  "Install Homebrew's copy anyway": {
+    "Install Homebrew's copy anyway": "A Homebrew-féle példány telepítése mégis"
+  },
+  "%1 comes with a background service that needs root, which Homebrew can't run here.": {
+    "%1 comes with a background service that needs root, which Homebrew can't run here.": "A(z) %1 olyan háttérszolgáltatással jön, amelyhez root kell, és ezt a Homebrew itt nem tudja futtatni."
+  },
+  "Press Enter to close.": {
+    "Press Enter to close.": "A bezáráshoz nyomj Entert."
+  },
+  "You don't have a toolbox yet.": {
+    "You don't have a toolbox yet.": "Még nincs toolboxod."
+  },
+  "A toolbox is a Fedora container that shares your home folder.": {
+    "A toolbox is a Fedora container that shares your home folder.": "A toolbox egy Fedora-konténer, amely osztozik a saját mappádon."
+  },
+  "Inside it, dnf install works as on any Fedora, and the system stays as it is.": {
+    "Inside it, dnf install works as on any Fedora, and the system stays as it is.": "Benne a dnf install úgy működik, mint bármely Fedorán, a rendszer pedig változatlan marad."
+  },
+  "Apps you install there show up in the launcher.": {
+    "Apps you install there show up in the launcher.": "Az ott telepített alkalmazások megjelennek az indítóban."
+  },
+  "Making one downloads about 400 MB, once.": {
+    "Making one downloads about 400 MB, once.": "Létrehozása egyszer kb. 400 MB letöltésével jár."
+  },
+  "Make my toolbox now": {
+    "Make my toolbox now": "Saját toolbox létrehozása most"
+  },
+  "Which toolbox should this app open?": {
+    "Which toolbox should this app open?": "Melyik toolboxot nyissa meg ez az alkalmazás?"
+  },
+  "To pick another one later, right-click Toolbox and choose Pick a toolbox.": {
+    "To pick another one later, right-click Toolbox and choose Pick a toolbox.": "Ha később másikat választanál, kattints jobb gombbal a Toolbox ikonjára, és válaszd a „Toolbox választása” lehetőséget."
   }
 }

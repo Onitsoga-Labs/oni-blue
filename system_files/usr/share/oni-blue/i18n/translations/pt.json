@@ -157,5 +157,92 @@
   },
   "Restart…": {
     "Restart…": "Reiniciar…"
+  },
+  "Homebrew is still being set up. Try again in a minute.": {
+    "Homebrew is still being set up. Try again in a minute.": "O Homebrew ainda está sendo configurado. Tente de novo daqui a um minuto."
+  },
+  "Homebrew on this PC belongs to the account %1, and it runs only there.": {
+    "Homebrew on this PC belongs to the account %1, and it runs only there.": "O Homebrew neste PC pertence à conta %1 e só funciona nela."
+  },
+  "Choose [%1]: ": {
+    "Choose [%1]: ": "Escolha [%1]: "
+  },
+  "ONI BLUE sets %1 up as part of the system:": {
+    "ONI BLUE sets %1 up as part of the system:": "O ONI BLUE configura %1 como parte do sistema:"
+  },
+  "To add it to the system, install its Fedora package (the name can differ):": {
+    "To add it to the system, install its Fedora package (the name can differ):": "Para adicioná-lo ao sistema, instale o pacote do Fedora dele (o nome pode ser diferente):"
+  },
+  "It works after a restart, and each added package makes updates a little slower.": {
+    "It works after a restart, and each added package makes updates a little slower.": "Ele funciona depois de reiniciar, e cada pacote adicionado deixa as atualizações um pouco mais lentas."
+  },
+  "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
+    "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "De onde vem cada tipo de software: Boas-vindas ao ONI BLUE, Obtendo apps."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Nada foi alterado."
+  },
+  "Homebrew runs as you, not as root, so leave out sudo:": {
+    "Homebrew runs as you, not as root, so leave out sudo:": "O Homebrew roda com o seu usuário, não como root, então deixe o sudo de fora:"
+  },
+  "%1's background service needs root.": {
+    "%1's background service needs root.": "O serviço em segundo plano de %1 precisa de root."
+  },
+  "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": {
+    "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": "O Homebrew instala programas para a sua conta, então não pode executá-los como root aqui. O que precisa de root vem do sistema."
+  },
+  "Start Homebrew's copy as you anyway (it may not work)": {
+    "Start Homebrew's copy as you anyway (it may not work)": "Iniciar a cópia do Homebrew com o seu usuário mesmo assim (pode não funcionar)"
+  },
+  "Set it up as part of the system now (recommended)": {
+    "Set it up as part of the system now (recommended)": "Configurar agora como parte do sistema (recomendado)"
+  },
+  "Cancel": {
+    "Cancel": "Cancelar"
+  },
+  "Removing Homebrew's copy of %1, so only one is left…": {
+    "Removing Homebrew's copy of %1, so only one is left…": "Removendo a cópia de %1 do Homebrew, para ficar só uma…"
+  },
+  "ONI BLUE has its own setup for %1:": {
+    "ONI BLUE has its own setup for %1:": "O ONI BLUE tem a própria configuração para %1:"
+  },
+  "It adds %1 to the system with its background service, and it updates with ONI BLUE.": {
+    "It adds %1 to the system with its background service, and it updates with ONI BLUE.": "Ela adiciona %1 ao sistema com o seu serviço em segundo plano, e ele é atualizado junto com o ONI BLUE."
+  },
+  "Use ONI BLUE's setup (recommended)": {
+    "Use ONI BLUE's setup (recommended)": "Usar a configuração do ONI BLUE (recomendado)"
+  },
+  "Install Homebrew's copy anyway": {
+    "Install Homebrew's copy anyway": "Instalar a cópia do Homebrew mesmo assim"
+  },
+  "%1 comes with a background service that needs root, which Homebrew can't run here.": {
+    "%1 comes with a background service that needs root, which Homebrew can't run here.": "%1 vem com um serviço em segundo plano que precisa de root, e o Homebrew não pode executá-lo aqui."
+  },
+  "Press Enter to close.": {
+    "Press Enter to close.": "Pressione Enter para fechar."
+  },
+  "You don't have a toolbox yet.": {
+    "You don't have a toolbox yet.": "Você ainda não tem uma toolbox."
+  },
+  "A toolbox is a Fedora container that shares your home folder.": {
+    "A toolbox is a Fedora container that shares your home folder.": "Uma toolbox é um contêiner Fedora que compartilha a sua pasta pessoal."
+  },
+  "Inside it, dnf install works as on any Fedora, and the system stays as it is.": {
+    "Inside it, dnf install works as on any Fedora, and the system stays as it is.": "Dentro dela, dnf install funciona como em qualquer Fedora, e o sistema fica como está."
+  },
+  "Apps you install there show up in the launcher.": {
+    "Apps you install there show up in the launcher.": "Os apps que você instala nela aparecem no lançador."
+  },
+  "Making one downloads about 400 MB, once.": {
+    "Making one downloads about 400 MB, once.": "Criar uma baixa cerca de 400 MB, uma única vez."
+  },
+  "Make my toolbox now": {
+    "Make my toolbox now": "Criar minha toolbox agora"
+  },
+  "Which toolbox should this app open?": {
+    "Which toolbox should this app open?": "Qual toolbox este app deve abrir?"
+  },
+  "To pick another one later, right-click Toolbox and choose Pick a toolbox.": {
+    "To pick another one later, right-click Toolbox and choose Pick a toolbox.": "Para escolher outra depois, clique com o botão direito em Toolbox e escolha \"Escolher uma toolbox\"."
   }
 }

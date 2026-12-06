@@ -157,5 +157,92 @@
   },
   "Restart…": {
     "Restart…": "再起動…"
+  },
+  "Homebrew is still being set up. Try again in a minute.": {
+    "Homebrew is still being set up. Try again in a minute.": "Homebrew はまだ準備中です。1 分ほどしてからもう一度お試しください。"
+  },
+  "Homebrew on this PC belongs to the account %1, and it runs only there.": {
+    "Homebrew on this PC belongs to the account %1, and it runs only there.": "この PC の Homebrew はアカウント %1 のもので、そこでしか動きません。"
+  },
+  "Choose [%1]: ": {
+    "Choose [%1]: ": "選択 [%1]: "
+  },
+  "ONI BLUE sets %1 up as part of the system:": {
+    "ONI BLUE sets %1 up as part of the system:": "ONI BLUE は %1 をシステムの一部として設定します:"
+  },
+  "To add it to the system, install its Fedora package (the name can differ):": {
+    "To add it to the system, install its Fedora package (the name can differ):": "システムに追加するには、Fedora のパッケージをインストールします (名前が異なることがあります):"
+  },
+  "It works after a restart, and each added package makes updates a little slower.": {
+    "It works after a restart, and each added package makes updates a little slower.": "再起動後に使えるようになり、追加したパッケージごとに更新が少し遅くなります。"
+  },
+  "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
+    "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "ソフトウェアの種類ごとの入手先: ONI BLUE へようこそ、アプリの入手。"
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "何も変更していません。"
+  },
+  "Homebrew runs as you, not as root, so leave out sudo:": {
+    "Homebrew runs as you, not as root, so leave out sudo:": "Homebrew は root ではなく自分のアカウントで動くので、sudo は付けません:"
+  },
+  "%1's background service needs root.": {
+    "%1's background service needs root.": "%1 のバックグラウンドサービスには root が必要です。"
+  },
+  "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": {
+    "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": "Homebrew はあなたのアカウント用にプログラムを入れるので、ここでは root で動かせません。root が必要なものはシステムから入れます。"
+  },
+  "Start Homebrew's copy as you anyway (it may not work)": {
+    "Start Homebrew's copy as you anyway (it may not work)": "それでも Homebrew 版を自分のアカウントで起動する (動かないかもしれません)"
+  },
+  "Set it up as part of the system now (recommended)": {
+    "Set it up as part of the system now (recommended)": "今すぐシステムの一部として設定する (おすすめ)"
+  },
+  "Cancel": {
+    "Cancel": "キャンセル"
+  },
+  "Removing Homebrew's copy of %1, so only one is left…": {
+    "Removing Homebrew's copy of %1, so only one is left…": "1 つだけ残すため、Homebrew 版の %1 を削除しています…"
+  },
+  "ONI BLUE has its own setup for %1:": {
+    "ONI BLUE has its own setup for %1:": "ONI BLUE には %1 用の独自のセットアップがあります:"
+  },
+  "It adds %1 to the system with its background service, and it updates with ONI BLUE.": {
+    "It adds %1 to the system with its background service, and it updates with ONI BLUE.": "%1 をバックグラウンドサービスごとシステムに追加し、ONI BLUE と一緒に更新されます。"
+  },
+  "Use ONI BLUE's setup (recommended)": {
+    "Use ONI BLUE's setup (recommended)": "ONI BLUE のセットアップを使う (おすすめ)"
+  },
+  "Install Homebrew's copy anyway": {
+    "Install Homebrew's copy anyway": "それでも Homebrew 版をインストールする"
+  },
+  "%1 comes with a background service that needs root, which Homebrew can't run here.": {
+    "%1 comes with a background service that needs root, which Homebrew can't run here.": "%1 には root が必要なバックグラウンドサービスが付いていますが、ここでは Homebrew で動かせません。"
+  },
+  "Press Enter to close.": {
+    "Press Enter to close.": "Enter キーを押すと閉じます。"
+  },
+  "You don't have a toolbox yet.": {
+    "You don't have a toolbox yet.": "まだ toolbox がありません。"
+  },
+  "A toolbox is a Fedora container that shares your home folder.": {
+    "A toolbox is a Fedora container that shares your home folder.": "toolbox は、ホームフォルダーを共有する Fedora コンテナです。"
+  },
+  "Inside it, dnf install works as on any Fedora, and the system stays as it is.": {
+    "Inside it, dnf install works as on any Fedora, and the system stays as it is.": "中では dnf install がふつうの Fedora と同じように使え、システムはそのまま変わりません。"
+  },
+  "Apps you install there show up in the launcher.": {
+    "Apps you install there show up in the launcher.": "そこでインストールしたアプリはランチャーに表示されます。"
+  },
+  "Making one downloads about 400 MB, once.": {
+    "Making one downloads about 400 MB, once.": "作成時に一度だけ約 400 MB をダウンロードします。"
+  },
+  "Make my toolbox now": {
+    "Make my toolbox now": "今すぐ toolbox を作る"
+  },
+  "Which toolbox should this app open?": {
+    "Which toolbox should this app open?": "このアプリで開く toolbox はどれですか？"
+  },
+  "To pick another one later, right-click Toolbox and choose Pick a toolbox.": {
+    "To pick another one later, right-click Toolbox and choose Pick a toolbox.": "あとで別のものを選ぶには、Toolbox を右クリックして「toolbox を選ぶ」を選んでください。"
   }
 }
