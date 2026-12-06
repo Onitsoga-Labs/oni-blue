@@ -16,6 +16,8 @@ VERSION="${2:?usage: upload-iso.sh <iso> <version>}"
 BUCKET="${R2_BUCKET:-oni-blue}"
 KEEP_DAYS=7
 IMAGE="${IMAGE:-oni-blue-dx}"
+# CI's IMAGE is the full reference (ghcr.io/onitsoga-labs/oni-blue-dx@sha256:…): its name
+IMAGE="${IMAGE##*/}"; IMAGE="${IMAGE%%[@:]*}"
 ARCH="${ARCH:-x86_64}"
 [[ "$IMAGE" =~ ^oni-blue(-dx)?(-asahi)?$ ]] || { echo "Unknown image: '$IMAGE'" >&2; exit 1; }
 [[ "$ARCH" == x86_64 || "$ARCH" == aarch64 ]] || { echo "Unknown architecture: '$ARCH'" >&2; exit 1; }
