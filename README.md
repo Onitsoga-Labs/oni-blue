@@ -337,13 +337,20 @@ already work. So we kept one plain `Containerfile` with small scripts in
 | Tool | For | Included? | Why |
 |---|---|---|---|
 | **Bazaar** | Flatpak apps | ✅ | Light, modern store. Bluefin's choice. |
-| **Homebrew** | CLI and AI tools | ✅ | Runs Claude Code, Gemini CLI etc. on the host |
+| **Homebrew** | CLI and AI tools that run as you | ✅ | Runs Claude Code, Gemini CLI etc. on the host |
+| **Toolbox** app | Fedora packages and `dnf` | ✅ (DX) | A Fedora container that shares your home; apps in it show in the launcher |
 | **Gear Lever** | `.AppImage` files | ✅ | Double-click AppImage downloads to install them |
 | GNOME Software | Everything, incl. `.rpm` | ❌ | Heavy, and installing `.rpm` files on an atomic system is discouraged |
 
 **Which kind of app is safest?** Flatpaks run in a sandbox, so they're the safest.
 Homebrew tools and AppImages run like normal programs. Layered `.rpm` packages are
 the riskiest on this kind of system, so we avoid them.
+
+**What needs root comes from the system.** VPNs, drivers and other system services
+run as root, so they come from a `ujust` command (`ujust install-tailscale`) or, if
+there isn't one, `rpm-ostree install`. Homebrew runs as you: when a formula's service
+needs root, `brew` says so and offers the system way, and `sudo brew` explains why it
+stops. You can still do it your way; Oni Blue just tells you the safer one first.
 
 ### 5. Updates: fresh *and* safe
 
@@ -670,8 +677,10 @@ read-only copy of the board we work from, with every card and question.
 **Is this a new distro?** Sort of. It's Fedora Silverblue underneath. We change
 the desktop and defaults, and Fedora and Universal Blue do the heavy lifting.
 
-**Can I install normal Linux apps?** Yes. Flatpaks through Bazaar, CLI tools through
-Homebrew, AppImages through Gear Lever, and anything else in a Distrobox container.
+**Can I install normal Linux apps?** Yes. Flatpaks through Bazaar, AppImages through
+Gear Lever, CLI tools through Homebrew, and Fedora packages in a toolbox container (the
+Toolbox app). Things that need root, like a VPN, come from a `ujust` command or
+`rpm-ostree install`.
 
 **What if an update breaks something?** Reboot, hold Shift to see the boot menu, and
 pick the previous version. Then tell us in Issues.
