@@ -55,8 +55,9 @@ jobs:
       - name: Build
         run: |
           FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
+          V="$FV.$(date -u +%Y%m%d).$GITHUB_RUN_NUMBER"
           podman build --format docker \
-            --label "org.opencontainers.image.version=$FV.$(date -u +%Y%m%d).$GITHUB_RUN_NUMBER" \
+            --label "org.opencontainers.image.version=$V" --build-arg "IMAGE_VERSION=$V" \
             -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .
 
       # Repack into package-sized layers: packages we removed from the base really go

@@ -14,7 +14,8 @@ else podman run --rm -v "$PWD:/w:ro,z" -w /w registry.fedoraproject.org/fedora:4
 # our own like CI's: with Silverblue's, two builds look the same to rpm-ostree and DMS
 scripts/release-notes.sh
 FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
-podman build --label "org.opencontainers.image.version=$FV.$(date -u +%Y%m%d).dev$(date -u +%H%M)" \
+V="$FV.$(date -u +%Y%m%d).dev$(date -u +%H%M)"
+podman build --label "org.opencontainers.image.version=$V" --build-arg "IMAGE_VERSION=$V" \
     -t localhost/oni-blue-dx:dev .
 # The PIN login must never lock anyone out (real PAM files, libpam, ~2 min). Skipped when
 # nothing it tests changed since it last passed: its files, what run.sh mounts, and the

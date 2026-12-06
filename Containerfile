@@ -75,4 +75,13 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build.sh
 
+# The build number (45.YYYYMMDD.N, the same as the image's version label that
+# rpm-ostree shows) in /usr/lib/os-release, for fastfetch and anything else that asks.
+# Last and on its own: it changes every build, so nothing above reruns for it.
+ARG IMAGE_VERSION=
+RUN if [ -n "$IMAGE_VERSION" ]; then \
+      sed -i "s/^VERSION=.*/VERSION=\"$IMAGE_VERSION\"/" /usr/lib/os-release && \
+      printf 'IMAGE_ID=oni-blue-dx\nIMAGE_VERSION=%s\nOSTREE_VERSION=%s\n' "$IMAGE_VERSION" "$IMAGE_VERSION" >> /usr/lib/os-release && \
+      grep -qx "IMAGE_VERSION=$IMAGE_VERSION" /usr/lib/os-release; fi
+
 RUN bootc container lint
