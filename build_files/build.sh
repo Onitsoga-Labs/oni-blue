@@ -271,6 +271,7 @@ systemctl --global enable oni-apps-rescan.path oni-apps-rescan.service  # dock p
 systemctl --global enable oni-presets-first-apply.service  # a new account's first login: the installer's Windows/Mac/GNOME pick, once (only with its marker)
 systemctl --global enable oni-thorium-update.timer   # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily Thorium update)
 systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
+systemctl --global enable oni-flatpak-update-user.timer    # daily update of apps installed "just for me" (--user)
 
 # --- First boot and login: the screen always shows something ---------------------
 # uwsm waits up to 65 s for the whole boot (graphical.target) before it starts
@@ -667,6 +668,8 @@ grep -q '^install-tailscale' /usr/share/oni-blue/just/oni-blue.just
 ( ! rpm -q tailscale )
 test -x /usr/libexec/oni-blue/self-test && bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
 test -L /etc/systemd/user/timers.target.wants/oni-claude-desktop-update.timer
+test -L /etc/systemd/user/timers.target.wants/oni-flatpak-update-user.timer
+grep -q -- '--user' /usr/lib/systemd/user/oni-flatpak-update-user.service
 # Accounts (DMS Settings -> Users & accounts) and Homebrew's owner (docs/MAINTAINING.md -> Accounts)
 grep -q '^homebrew-owner ' /usr/share/oni-blue/just/oni-blue.just
 grep -q '^SUB_UID_COUNT' /etc/login.defs   # DMS's useradd gives new accounts toolbox's container ids
