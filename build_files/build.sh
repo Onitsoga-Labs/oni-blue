@@ -267,7 +267,7 @@ systemctl --global enable oni-whats-new.service       # after an update: what ch
 systemctl --global enable oni-update-ready.service oni-update-ready.path  # an update waits for a restart: say so, once
 systemctl --global enable oni-container-apps.timer    # toolbox and distrobox apps in the launcher and dock
 systemctl --global enable oni-container-apps.path     # ...and from the first container made during a session
-systemctl --global enable oni-apps-rescan.path        # dock pins follow apps updated in place
+systemctl --global enable oni-apps-rescan.path oni-apps-rescan.service  # dock pins follow app updates
 systemctl --global enable oni-presets-first-apply.service  # a new account's first login: the installer's Windows/Mac/GNOME pick, once (only with its marker)
 systemctl --global enable oni-thorium-update.timer   # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily Thorium update)
 systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
@@ -710,13 +710,15 @@ jq -e '.hyprlandResizeOnBorder == true' /etc/skel/.config/dms/settings.json >/de
 # mode switch; never writes), hyprbars-toggle (reads floatingWindowTitleBars) and
 # oni-blue.just (`ujust privacy` reads the night light keys), ram-saver (reads /etc/skel's
 # values; writes a new account's files only from the installer, before DMS ever runs;
-# otherwise only DMS's IPC). A new one must be added
+# otherwise only DMS's IPC), dock-pins (reads the pins in session.json; writes only its
+# own hidden entries in ~/.local/share/applications) and oni-apps-rescan.path (watches
+# session.json so dock-pins sees a new pin; never writes). A new one must be added
 # here on purpose. Only our
 # own files count: one a package owns (DMS's own /usr/bin/dms) is skipped.
 dms_touch=$(grep -rlE 'dms/(settings|plugin_settings|session)\.json' /usr/bin /usr/libexec/oni-blue \
     /usr/lib/systemd /etc/profile.d /etc/xdg/autostart /usr/share/oni-blue/just 2>/dev/null \
     | while read -r f; do rpm -qf "$f" >/dev/null 2>&1 || echo "$f"; done | sort | tr '\n' ' ')
-[ "$dms_touch" = "/usr/bin/hyprbars-toggle /usr/bin/oni-setup-ups /usr/lib/systemd/user/oni-wallpaper-next.path /usr/libexec/oni-blue/ram-saver /usr/libexec/oni-blue/self-test /usr/share/oni-blue/just/oni-blue.just " ] \
+[ "$dms_touch" = "/usr/bin/hyprbars-toggle /usr/bin/oni-setup-ups /usr/lib/systemd/user/oni-apps-rescan.path /usr/lib/systemd/user/oni-wallpaper-next.path /usr/libexec/oni-blue/dock-pins /usr/libexec/oni-blue/ram-saver /usr/libexec/oni-blue/self-test /usr/share/oni-blue/just/oni-blue.just " ] \
     || { echo "FAIL: unexpected file names DMS's settings files: $dms_touch" >&2; exit 1; }
 jq -e '.disable_user_plugins == true and .disable_registries == true' /usr/share/dms/cli-policy.json >/dev/null
 test ! -e /etc/dms/cli-policy.json   # the user's override; never shipped
@@ -1042,6 +1044,8 @@ grep -q 'oni-blue/whats-new show' /usr/share/applications/com.onitsoga.OniBlue.W
 test -L /etc/systemd/user/timers.target.wants/oni-container-apps.timer
 test -L /etc/systemd/user/default.target.wants/oni-container-apps.path
 test -L /etc/systemd/user/graphical-session.target.wants/oni-apps-rescan.path
+test -L /etc/systemd/user/graphical-session.target.wants/oni-apps-rescan.service
+test -x /usr/libexec/oni-blue/dock-pins && python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/dock-pins
 test -x /usr/libexec/oni-blue/container-apps
 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/container-apps
 # Toolbox app (docs/MAINTAINING.md -> Toolbox app); toolbox create must still take -y
