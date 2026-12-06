@@ -311,9 +311,6 @@
   "A battery that lasts <em>years</em> longer": {
     "A battery that lasts <em>years</em> longer": "סוללה שמחזיקה <em>שנים</em> יותר"
   },
-  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
-    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "קונטיינר עם מנהל חבילות משלו: `toolbox create`, ואז `toolbox enter`."
-  },
   "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
     "A desktop shortcut. Change it in DMS Settings → Keybinds.": "קיצור של שולחן העבודה. אפשר לשנות אותו בהגדרות DMS ← קיצורי מקלדת."
   },
@@ -782,9 +779,6 @@
   "Command-line and developer tools": {
     "Command-line and developer tools": "כלי שורת פקודה ופיתוח"
   },
-  "Command-line tools: `brew install <name>`.": {
-    "Command-line tools: `brew install <name>`.": "כלי שורת פקודה: `brew install <name>`."
-  },
   "Control Center": {
     "Control Center": "מרכז הבקרה"
   },
@@ -1198,9 +1192,6 @@
   },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew או toolbox"
-  },
-  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew: `brew install <name>`. או קונטיינר toolbox: `toolbox create`, ואז `toolbox enter`. אפליקציות שמתקינים ב-toolbox מופיעות במשגר, ואפשר להצמיד אותן ל-Dock."
   },
   "Homework is up:": {
     "Homework is up:": "שיעורי הבית עלו:"
@@ -3490,5 +3481,32 @@
   },
   "After the color picker": {
     "After the color picker": "אחרי בוחר הצבעים"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, לכלים שרצים תחת המשתמש שלך: `brew install <name>`. לחבילות Fedora ול-`dnf`, פותחים את האפליקציה Toolbox. אפליקציות שמתקינים ב-toolbox מופיעות במשגר, ואפשר להצמיד אותן ל-Dock."
+  },
+  "System services and drivers": {
+    "System services and drivers": "שירותי מערכת ומנהלי התקנים"
+  },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "רשתות VPN כמו Tailscale, מנהלי התקנים, כל דבר שרץ כ-root"
+  },
+  "Part of the system": {
+    "Part of the system": "חלק מהמערכת"
+  },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "דברים שרצים כ-root מגיעים מהמערכת, לא מ-Homebrew. קודם מחפשים פקודת ujust, כמו `ujust install-tailscale`. אם אין, `rpm-ostree install <name>` מוסיף חבילת Fedora. היא עובדת אחרי הפעלה מחדש, וכל חבילה שמוסיפים מאטה מעט את העדכונים."
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "כלי שורת פקודה שרצים תחת המשתמש שלך: `brew install <name>`. כשמשהו צריך root, `brew` מסביר מה הדרך של המערכת."
+  },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "קונטיינר Fedora שבו `dnf` עובד, בנפרד מהמערכת. פותחים את האפליקציה Toolbox, או מקלידים `toolbox enter`."
+  },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew רץ תחת המשתמש שלך, אז בלי sudo."
+  },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# דברים שצריכים root מגיעים מהמערכת: ujust או rpm-ostree."
   }
 }

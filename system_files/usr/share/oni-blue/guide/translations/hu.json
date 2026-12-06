@@ -311,9 +311,6 @@
   "A battery that lasts <em>years</em> longer": {
     "A battery that lasts <em>years</em> longer": "Akkumulátor, amely <em>évekkel</em> tovább bírja"
   },
-  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
-    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Konténer saját csomagkezelővel: `toolbox create`, aztán `toolbox enter`."
-  },
   "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
     "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Asztali billentyűkombináció. Módosítsd itt: DMS beállítások → Billentyűkombinációk."
   },
@@ -782,9 +779,6 @@
   "Command-line and developer tools": {
     "Command-line and developer tools": "Parancssori és fejlesztőeszközök"
   },
-  "Command-line tools: `brew install <name>`.": {
-    "Command-line tools: `brew install <name>`.": "Parancssori eszközök: `brew install <name>`."
-  },
   "Control Center": {
     "Control Center": "Vezérlőközpont"
   },
@@ -1198,9 +1192,6 @@
   },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew vagy toolbox"
-  },
-  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew: `brew install <name>`. Vagy egy toolbox-konténer: `toolbox create`, aztán `toolbox enter`. A toolbox-konténerbe telepített alkalmazások megjelennek az indítóban, és a dokkra is kitűzhetők."
   },
   "Homework is up:": {
     "Homework is up:": "Kint van a házi feladat:"
@@ -3490,5 +3481,32 @@
   },
   "After the color picker": {
     "After the color picker": "A színválasztó után"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, a saját fiókoddal futó eszközökhöz: `brew install <name>`. Fedora-csomagokhoz és a `dnf`-hez nyisd meg a Toolbox alkalmazást. A toolbox-konténerbe telepített alkalmazások megjelennek az indítóban, és a dokkra is kitűzhetők."
+  },
+  "System services and drivers": {
+    "System services and drivers": "Rendszerszolgáltatások és illesztőprogramok"
+  },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "VPN-ek, például a Tailscale, illesztőprogramok, bármi, ami rootként fut"
+  },
+  "Part of the system": {
+    "Part of the system": "A rendszer része"
+  },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Ami rootként fut, az a rendszerből jön, nem a Homebrew-ból. Először keress egy ujust parancsot, például `ujust install-tailscale`. Ha nincs ilyen, az `rpm-ostree install <name>` hozzáad egy Fedora-csomagot. Újraindítás után működik, és minden hozzáadott csomag kicsit lassítja a frissítéseket."
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Parancssori eszközök, amelyek a saját fiókoddal futnak: `brew install <name>`. Ha valami rootot igényel, a `brew` megmondja, hogyan megy ez a rendszeren keresztül."
+  },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Fedora-konténer, amelyben a `dnf` működik, a rendszertől elkülönítve. Nyisd meg a Toolbox alkalmazást, vagy írd be: `toolbox enter`."
+  },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# A Homebrew a saját fiókoddal fut, ezért ne használd a sudo parancsot."
+  },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Ami rootot igényel, az a rendszerből jön: ujust vagy rpm-ostree."
   }
 }

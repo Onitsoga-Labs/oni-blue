@@ -311,9 +311,6 @@
   "A battery that lasts <em>years</em> longer": {
     "A battery that lasts <em>years</em> longer": "Батерия, която издържа <em>години</em> повече"
   },
-  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
-    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Контейнер със собствен мениджър на пакети: `toolbox create`, после `toolbox enter`."
-  },
   "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
     "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Клавишна комбинация на работния плот. Променете я в DMS Настройки → Клавишни комбинации."
   },
@@ -782,9 +779,6 @@
   "Command-line and developer tools": {
     "Command-line and developer tools": "Инструменти за командния ред и за разработчици"
   },
-  "Command-line tools: `brew install <name>`.": {
-    "Command-line tools: `brew install <name>`.": "Инструменти за командния ред: `brew install <name>`."
-  },
   "Control Center": {
     "Control Center": "Контролен център"
   },
@@ -1198,9 +1192,6 @@
   },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew или toolbox"
-  },
-  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew: `brew install <name>`. Или toolbox контейнер: `toolbox create`, после `toolbox enter`. Приложенията, които инсталирате в toolbox, се появяват в стартера и можете да ги закачите на дока."
   },
   "Homework is up:": {
     "Homework is up:": "Домашното е качено:"
@@ -3490,5 +3481,32 @@
   },
   "After the color picker": {
     "After the color picker": "След избора на цвят"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, за инструменти, които работят от ваше име: `brew install <name>`. За пакети на Fedora и `dnf` отворете приложението Toolbox. Приложенията, които инсталирате в toolbox, се появяват в стартера и можете да ги закачите на дока."
+  },
+  "System services and drivers": {
+    "System services and drivers": "Системни услуги и драйвери"
+  },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "VPN като Tailscale, драйвери, всичко, което работи като root"
+  },
+  "Part of the system": {
+    "Part of the system": "Част от системата"
+  },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Нещата, които работят като root, идват от системата, не от Homebrew. Първо потърсете команда на ujust, например `ujust install-tailscale`. Ако няма такава, `rpm-ostree install <name>` добавя пакет на Fedora. Той работи след рестарт и всеки добавен пакет прави обновленията малко по-бавни."
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Инструменти за командния ред, които работят от ваше име: `brew install <name>`. Когато нещо изисква root, `brew` ви казва как става през системата."
+  },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Контейнер с Fedora, в който `dnf` работи, отделно от системата. Отворете приложението Toolbox или въведете `toolbox enter`."
+  },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew работи от ваше име, така че пропуснете sudo."
+  },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Нещата, които изискват root, идват от системата: ujust или rpm-ostree."
   }
 }

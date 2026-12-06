@@ -1028,6 +1028,7 @@
     [/^rpm-ostree status/, [N('# Shows the system version you\'re running, the previous one kept'), N('# in the boot menu, and an update waiting for your next restart.')]],
     [/^(sudo )?rpm-ostree (install|update)/, [N('# rpm-ostree install layers an RPM onto the image. It works, but it'), N('# slows updates, so it\'s the last resort. Updates come on their own.')]],
     [/^(sudo )?(dnf|yum)\b/, [N('# Not on the base system: it\'s a read-only image.'), N('# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,'), N('# where dnf works as usual.')]],
+    [/^sudo brew\b/, [N('# Homebrew runs as you, so leave out sudo.'), N('# Things that need root come from the system: ujust or rpm-ostree.')]],
     [/^brew\b/, [N('# Homebrew: the place for command-line tools. No restart needed.')]],
     [/^toolbox create/, [N('# Makes a Fedora container that matches this release.')]],
     [/^toolbox enter/, [N('# Steps inside your toolbox container.')]],
@@ -1655,12 +1656,13 @@
 
   /* ---------------------------------------------------------------- apps */
   function initApps() {
-    var IC = { store: 'storefront', box: 'package', term: 'terminal-window' };
+    var IC = { store: 'storefront', box: 'package', term: 'terminal-window', sys: 'shield-check' };
     function ic(k) { return ph(IC[k]); }
     var A = [
       { k: 'desktop', icon: 'store', q: N('Desktop apps'), sub: N('Browsers, chat, office, games, creative apps'), a: 'Bazaar', t: N('The app store. Apps come from Flathub and update daily on their own.') },
       { k: 'appimage', icon: 'box', q: N('An AppImage'), sub: N('An app that\'s only offered as an AppImage'), a: 'Gear Lever', t: N('It installs and updates AppImages.') },
-      { k: 'cli', icon: 'term', q: N('Command-line and developer tools'), sub: N('brew, containers'), a: N('Homebrew or a toolbox'), t: N('Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.') }
+      { k: 'cli', icon: 'term', q: N('Command-line and developer tools'), sub: N('brew, containers'), a: N('Homebrew or a toolbox'), t: N('Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.') },
+      { k: 'root', icon: 'sys', q: N('System services and drivers'), sub: N('VPNs like Tailscale, drivers, anything that runs as root'), a: N('Part of the system'), t: N('Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn\'t one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.') }
     ];
     var box = $('#want'), ans = $('#wantans');
     function pick(x) {
@@ -1714,8 +1716,8 @@
     ] },
     { g: N('In the terminal'), apps: [
       { n: N('Archive tools'), t: N('`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.') },
-      { n: 'Homebrew', t: N('Command-line tools: `brew install <name>`.') },
-      { n: 'Toolbox', t: N('A container with its own package manager: `toolbox create`, then `toolbox enter`.') },
+      { n: 'Homebrew', t: N('Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.') },
+      { n: 'Toolbox', t: N('A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.') },
       { n: 'Tailscale', src: N('If you added it'), t: N('A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.') }
     ] }
   ];

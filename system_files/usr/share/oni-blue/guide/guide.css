@@ -577,7 +577,7 @@ main { display: block; }
 @keyframes bump { 40% { transform: translateY(-4px); } }
 
 /* ---------- Apps chooser ---------- */
-.want { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.want { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .want button {
   display: grid; gap: 8px; justify-items: start; text-align: left;
   padding: 16px; border-radius: 16px; background: var(--panel); border: 1.5px solid var(--line);

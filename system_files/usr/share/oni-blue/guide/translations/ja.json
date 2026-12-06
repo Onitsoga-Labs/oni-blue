@@ -311,9 +311,6 @@
   "A battery that lasts <em>years</em> longer": {
     "A battery that lasts <em>years</em> longer": "バッテリーが<em>何年も</em>長持ち"
   },
-  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
-    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "独自のパッケージマネージャーを持つコンテナです: `toolbox create` のあと `toolbox enter`。"
-  },
   "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
     "A desktop shortcut. Change it in DMS Settings → Keybinds.": "デスクトップのショートカットです。DMS 設定 → キーバインド で変更できます。"
   },
@@ -782,9 +779,6 @@
   "Command-line and developer tools": {
     "Command-line and developer tools": "コマンドラインと開発者向けツール"
   },
-  "Command-line tools: `brew install <name>`.": {
-    "Command-line tools: `brew install <name>`.": "コマンドラインツール: `brew install <name>`。"
-  },
   "Control Center": {
     "Control Center": "コントロールセンター"
   },
@@ -1198,9 +1192,6 @@
   },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew か toolbox"
-  },
-  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew: `brew install <name>`。または toolbox コンテナ: `toolbox create` のあと `toolbox enter`。toolbox にインストールしたアプリはランチャーに表示され、ドックにピン留めできます。"
   },
   "Homework is up:": {
     "Homework is up:": "宿題が出たよ:"
@@ -3490,5 +3481,32 @@
   },
   "After the color picker": {
     "After the color picker": "カラーピッカーの右"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew は自分のアカウントで動くツール向けです: `brew install <name>`。Fedora のパッケージや `dnf` には Toolbox アプリを開きます。toolbox にインストールしたアプリはランチャーに表示され、ドックにピン留めできます。"
+  },
+  "System services and drivers": {
+    "System services and drivers": "システムサービスとドライバー"
+  },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "Tailscale などの VPN、ドライバー、root で動くものすべて"
+  },
+  "Part of the system": {
+    "Part of the system": "システムの一部"
+  },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "root で動くものは Homebrew ではなくシステムから入れます。まず `ujust install-tailscale` のような ujust コマンドを探してください。なければ `rpm-ostree install <name>` で Fedora のパッケージを追加できます。再起動後に使えるようになり、追加したパッケージごとに更新が少し遅くなります。"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "自分のアカウントで動くコマンドラインツール: `brew install <name>`。root が必要なものは、`brew` がシステムでの入れ方を教えてくれます。"
+  },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "`dnf` が使える Fedora コンテナで、システムとは切り離されています。Toolbox アプリを開くか、`toolbox enter` と入力します。"
+  },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew は自分のアカウントで動くので、sudo は付けません。"
+  },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# root が必要なものはシステムから: ujust か rpm-ostree。"
   }
 }

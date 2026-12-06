@@ -581,6 +581,23 @@ ones too. Real installs don't have the rule that caused it.
 - Over the serial console (`scripts/vm-exec.sh`), give toolbox `</dev/null`. With a
   terminal, `podman exec --tty` hangs there and holds the console until you kill it.
 
+### Where software comes from (owner, 2026-12-05)
+
+One order for any software, the same in the guide, the docs, the website and the
+messages below. The owner's rule: people may do anything that doesn't break the
+system, and the system explains the better way at the moment it matters.
+
+1. Desktop apps: Bazaar (Flatpak). AppImages: Gear Lever.
+2. Command-line tools and services that run as you: Homebrew.
+3. Fedora packages and `dnf`: the Toolbox app (a toolbox container).
+4. Anything that runs as root (VPNs, drivers, system services): the system. A `ujust`
+   command when there is one, otherwise `rpm-ostree install`.
+
+Where it's written: the guide's "What do you want to install?" (four answers), its app
+list and demo terminal (`guide.js`: `initApps`, `HAVE`, `CMDS`), docs/GUIDE.md, README
+(Getting apps, FAQ), docs/FEATURES.md, and the website (`web/src/lib/faq.js`,
+`web/src/pages/features.astro`). Change them together.
+
 ### Homebrew and root
 
 The owner installed Tailscale with Homebrew, then `brew services start tailscale` said

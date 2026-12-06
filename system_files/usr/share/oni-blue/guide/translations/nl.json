@@ -311,9 +311,6 @@
   "A battery that lasts <em>years</em> longer": {
     "A battery that lasts <em>years</em> longer": "Een batterij die <em>jaren</em> langer meegaat"
   },
-  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
-    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Een container met een eigen pakketbeheerder: `toolbox create`, daarna `toolbox enter`."
-  },
   "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
     "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Een sneltoets van het bureaublad. Wijzig hem in DMS-instellingen → Sneltoetsen."
   },
@@ -782,9 +779,6 @@
   "Command-line and developer tools": {
     "Command-line and developer tools": "Command-line- en ontwikkeltools"
   },
-  "Command-line tools: `brew install <name>`.": {
-    "Command-line tools: `brew install <name>`.": "Command-line-tools: `brew install <name>`."
-  },
   "Control Center": {
     "Control Center": "Bedieningspaneel"
   },
@@ -1198,9 +1192,6 @@
   },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew of een toolbox"
-  },
-  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew: `brew install <name>`. Of een toolbox-container: `toolbox create`, daarna `toolbox enter`. Apps die je in een toolbox installeert, verschijnen in de starter en je kunt ze aan het dock vastzetten."
   },
   "Homework is up:": {
     "Homework is up:": "Het huiswerk staat online:"
@@ -3490,5 +3481,32 @@
   },
   "After the color picker": {
     "After the color picker": "Na de kleurkiezer"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, voor tools die onder je eigen account draaien: `brew install <name>`. Voor Fedora-pakketten en `dnf` open je de app Toolbox. Apps die je in een toolbox installeert, verschijnen in de starter en je kunt ze aan het dock vastzetten."
+  },
+  "System services and drivers": {
+    "System services and drivers": "Systeemdiensten en drivers"
+  },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "VPN's zoals Tailscale, drivers, alles wat als root draait"
+  },
+  "Part of the system": {
+    "Part of the system": "Deel van het systeem"
+  },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Wat als root draait, komt van het systeem, niet van Homebrew. Zoek eerst een ujust-opdracht, zoals `ujust install-tailscale`. Is die er niet, dan voegt `rpm-ostree install <name>` een Fedora-pakket toe. Het werkt na een herstart, en elk pakket dat je toevoegt maakt updates iets trager."
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Command-line-tools die onder je eigen account draaien: `brew install <name>`. Als iets root nodig heeft, vertelt `brew` je de weg via het systeem."
+  },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Een Fedora-container waarin `dnf` werkt, los van het systeem. Open de app Toolbox of typ `toolbox enter`."
+  },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew draait onder je eigen account, dus laat sudo weg."
+  },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Wat root nodig heeft, komt van het systeem: ujust of rpm-ostree."
   }
 }
