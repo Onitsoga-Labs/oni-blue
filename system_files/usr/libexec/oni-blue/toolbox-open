@@ -1,0 +1,57 @@
+#!/bin/bash
+# The Toolbox app: a terminal inside your toolbox, the Fedora container where dnf works.
+#   One toolbox: opens it. Several: the one picked last time (asks once; the app's
+#   "Pick a toolbox" action, or --choose, asks again).
+#   None: says what a toolbox is and offers to make one. Nothing downloads without a yes.
+# Opens its own Ghostty window whose app id is this app's, so the dock groups it.
+# docs/MAINTAINING.md -> Toolbox app.
+set -u
+APP=com.onitsoga.OniBlue.Toolbox
+if [ "${ONI_TOOLBOX_WINDOW-}" != 1 ] && [ ! -t 0 ]; then
+    exec ghostty --class="$APP" --title=Toolbox -e env ONI_TOOLBOX_WINDOW=1 "$0" "$@"
+fi
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
+B=$'\e[1m' O=$'\e[0m'
+LAST="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue/toolbox-last"
+[ "${1-}" = --choose ] && rm -f "$LAST"
+
+stay() {   # an error stays on screen until Enter
+    echo; read -rp "$(T "Press Enter to close.")" _; exit 1
+}
+pick() {   # pick FIRST-OPTION SECOND-OPTION...: prints the number chosen (1 when Enter)
+    local i=1 a
+    for o in "$@"; do printf '  %s%d%s  %s\n' "$B" "$i" "$O" "$o" >&2; i=$((i + 1)); done
+    read -rp "$(T "Choose [%1]: " 1)" a
+    [[ "$a" =~ ^[0-9]+$ ]] && [ "$a" -ge 1 ] && [ "$a" -le "$#" ] && echo "$a" || echo 1
+}
+list() { podman ps -a --filter label=com.github.containers.toolbox=true --format '{{.Names}}' 2>/dev/null | sort; }
+
+mapfile -t boxes < <(list)
+if [ "${#boxes[@]}" = 0 ]; then
+    printf '%s\n\n' "$B$(T "You don't have a toolbox yet.")$O"
+    T "A toolbox is a Fedora container that shares your home folder."
+    T "Inside it, dnf install works as on any Fedora, and the system stays as it is."
+    T "Apps you install there show up in the launcher."
+    echo
+    T "Making one downloads about 400 MB, once."
+    echo
+    [ "$(pick "$(T "Make my toolbox now")" "$(T "Not now")")" = 1 ] || exit 0
+    toolbox create -y || stay
+    mapfile -t boxes < <(list)
+    [ "${#boxes[@]}" -gt 0 ] || stay
+fi
+
+box="${boxes[0]}"
+if [ "${#boxes[@]}" -gt 1 ]; then
+    last="$(cat "$LAST" 2>/dev/null)"
+    if printf '%s\n' "${boxes[@]}" | grep -qxF -- "$last"; then
+        box="$last"
+    else
+        printf '%s\n' "$B$(T "Which toolbox should this app open?")$O"
+        box="${boxes[$(($(pick "${boxes[@]}") - 1))]}"
+        mkdir -p "$(dirname "$LAST")" && printf '%s\n' "$box" > "$LAST"
+        T "To pick another one later, right-click Toolbox and choose Pick a toolbox."
+        echo
+    fi
+fi
+toolbox enter "$box" || stay

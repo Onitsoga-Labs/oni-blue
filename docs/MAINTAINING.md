@@ -537,10 +537,11 @@ login, then every 2 minutes) copies those entries into `~/.local/share/applicati
   to `~/.local/share/oni-blue/container-apps/icons/<container>/` and named by path.
 - Copies carry `X-Oni-Container=<name>`; only those are ever changed or removed. Hidden,
   terminal and `OnlyShowIn` entries are skipped.
-- No default toolbox (owner question, 2026-12-05): `toolbox create` downloads about
-  390 MB (`fedora-toolbox:45`, x86, 2026-12-05) and most people never need one. Desktop apps
-  come from Bazaar; Helium and other browsers that ship for Fedora can go in a toolbox and
-  now show up like any app.
+- No toolbox made ahead of time (owner, 2026-12-05): `toolbox create` downloads about
+  390 MB (`fedora-toolbox:45`, x86, 2026-12-05) and most people never need one. The
+  Toolbox app (below) opens the one you have, or offers to make one. Desktop apps come
+  from Bazaar; Helium and other browsers that ship for Fedora can go in a toolbox and
+  show up like any app.
 - Checked in the VM (2026-12-05): an app in a toolbox shows in the launcher and the dock
   with its icon, its dock menu has its actions, Pin to Dock works, and the pin starts it
   again.
@@ -620,6 +621,20 @@ So Oni Blue keeps sudo as it is and answers at the moment it matters:
 - To check: `brew install tailscale` (offers `ujust install-tailscale`), then pick 2,
   then `brew services start tailscale` (offers it again), `sudo brew services start
   tailscale` (leave out sudo), and as another account `brew --version` (the sentence).
+
+### Toolbox app
+
+`com.onitsoga.OniBlue.Toolbox.desktop` runs `/usr/libexec/oni-blue/toolbox-open`, which
+opens Ghostty with `--class=com.onitsoga.OniBlue.Toolbox`, so the window's app id is the
+desktop id and the dock groups it with its pin. Inside:
+- No toolbox: explains what one is, says it downloads about 400 MB, and asks (numbers,
+  not y/n, so every language answers the same way). Yes runs `toolbox create -y`.
+- One toolbox: opens it, whatever its name (made by hand or by the app).
+- Several: asks once which one this app opens and remembers it in
+  `~/.local/state/oni-blue/toolbox-last`. The app's "Pick a toolbox" action (right-click
+  in the launcher or dock) runs `toolbox-open --choose` and asks again.
+- No toolbox is made at install or login: most people never need the download.
+- Typed in a terminal, `toolbox-open` runs in that terminal instead of a new window.
 
 ### Launcher
 
