@@ -1040,6 +1040,10 @@ grep -q 'oni-blue/whats-new show' /usr/share/applications/com.onitsoga.OniBlue.W
 test -L /etc/systemd/user/timers.target.wants/oni-container-apps.timer
 test -x /usr/libexec/oni-blue/container-apps
 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/container-apps
+# Toolbox app (docs/MAINTAINING.md -> Toolbox app); toolbox create must still take -y
+test -x /usr/libexec/oni-blue/toolbox-open && bash -n /usr/libexec/oni-blue/toolbox-open
+grep -q 'toolbox-open --choose' /usr/share/applications/com.onitsoga.OniBlue.Toolbox.desktop
+grep -aq 'assumeyes' /usr/bin/toolbox
 # Homebrew and root (docs/MAINTAINING.md): /usr/bin/brew must come before Homebrew's own
 # bin in every PATH, which holds while ublue's hooks append Homebrew after the system folders
 test -x /usr/bin/brew && bash -n /usr/bin/brew && test -x /usr/libexec/oni-blue/brew-guard
