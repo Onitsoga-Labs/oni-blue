@@ -311,9 +311,6 @@
   "A battery that lasts <em>years</em> longer": {
     "A battery that lasts <em>years</em> longer": "電池壽命延長<em>好幾年</em>"
   },
-  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
-    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "自帶套件管理員的容器：先 `toolbox create`，再 `toolbox enter`。"
-  },
   "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
     "A desktop shortcut. Change it in DMS Settings → Keybinds.": "桌面快速鍵。在 DMS 設定 → 按鍵綁定中更改。"
   },
@@ -782,9 +779,6 @@
   "Command-line and developer tools": {
     "Command-line and developer tools": "命令列和開發者工具"
   },
-  "Command-line tools: `brew install <name>`.": {
-    "Command-line tools: `brew install <name>`.": "命令列工具：`brew install <name>`。"
-  },
   "Control Center": {
     "Control Center": "控制台"
   },
@@ -1198,9 +1192,6 @@
   },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew 或 toolbox"
-  },
-  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew：`brew install <name>`。或 toolbox 容器：先 `toolbox create`，再 `toolbox enter`。在 toolbox 中安裝的應用程式會出現在啟動器裡，也可以釘選到 Dock。"
   },
   "Homework is up:": {
     "Homework is up:": "作業出來了："
@@ -3490,5 +3481,32 @@
   },
   "After the color picker": {
     "After the color picker": "在取色器之後"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew 用於以你的身分執行的工具：`brew install <name>`。Fedora 套件和 `dnf` 請開啟 Toolbox 應用程式。在 toolbox 中安裝的應用程式會出現在啟動器裡，也可以釘選到 Dock。"
+  },
+  "System services and drivers": {
+    "System services and drivers": "系統服務和驅動程式"
+  },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "Tailscale 等 VPN、驅動程式，以及任何以 root 身分執行的東西"
+  },
+  "Part of the system": {
+    "Part of the system": "系統的一部分"
+  },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "以 root 身分執行的東西來自系統，而不是 Homebrew。先找找有沒有 ujust 指令，例如 `ujust install-tailscale`。如果沒有，`rpm-ostree install <name>` 可以加入 Fedora 套件。它在重新開機後生效，而且每加入一個套件，更新都會稍慢一點。"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "以你的身分執行的命令列工具：`brew install <name>`。需要 root 的東西，`brew` 會告訴你系統的做法。"
+  },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "可以使用 `dnf` 的 Fedora 容器，與系統分開。開啟 Toolbox 應用程式，或輸入 `toolbox enter`。"
+  },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew 以你的身分執行，所以不要加 sudo。"
+  },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# 需要 root 的東西來自系統：ujust 或 rpm-ostree。"
   }
 }

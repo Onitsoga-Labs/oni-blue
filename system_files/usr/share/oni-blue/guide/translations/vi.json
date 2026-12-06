@@ -311,9 +311,6 @@
   "A battery that lasts <em>years</em> longer": {
     "A battery that lasts <em>years</em> longer": "Pin bền thêm nhiều <em>năm</em>"
   },
-  "A container with its own package manager: `toolbox create`, then `toolbox enter`.": {
-    "A container with its own package manager: `toolbox create`, then `toolbox enter`.": "Một container có trình quản lý gói riêng: `toolbox create`, rồi `toolbox enter`."
-  },
   "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
     "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Một phím tắt desktop. Đổi nó trong Cài đặt DMS → Phím tắt."
   },
@@ -782,9 +779,6 @@
   "Command-line and developer tools": {
     "Command-line and developer tools": "Công cụ dòng lệnh và lập trình"
   },
-  "Command-line tools: `brew install <name>`.": {
-    "Command-line tools: `brew install <name>`.": "Công cụ dòng lệnh: `brew install <name>`."
-  },
   "Control Center": {
     "Control Center": "Trung tâm điều khiển"
   },
@@ -1198,9 +1192,6 @@
   },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew hoặc toolbox"
-  },
-  "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew: `brew install <name>`. Or a toolbox container: `toolbox create`, then `toolbox enter`. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew: `brew install <name>`. Hoặc một container toolbox: `toolbox create`, rồi `toolbox enter`. Ứng dụng bạn cài trong toolbox hiện trong trình khởi chạy và bạn có thể ghim chúng vào Dock."
   },
   "Homework is up:": {
     "Homework is up:": "Bài tập về nhà đây:"
@@ -3490,5 +3481,32 @@
   },
   "After the color picker": {
     "After the color picker": "Sau công cụ chọn màu"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, cho các công cụ chạy dưới tài khoản của bạn: `brew install <name>`. Với gói Fedora và `dnf`, hãy mở ứng dụng Toolbox. Ứng dụng bạn cài trong toolbox hiện trong trình khởi chạy và bạn có thể ghim chúng vào Dock."
+  },
+  "System services and drivers": {
+    "System services and drivers": "Dịch vụ hệ thống và trình điều khiển"
+  },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "VPN như Tailscale, trình điều khiển, mọi thứ chạy với quyền root"
+  },
+  "Part of the system": {
+    "Part of the system": "Một phần của hệ thống"
+  },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Những thứ chạy với quyền root đến từ hệ thống, không phải Homebrew. Trước hết hãy tìm một lệnh ujust, như `ujust install-tailscale`. Nếu không có, `rpm-ostree install <name>` sẽ thêm một gói Fedora. Gói hoạt động sau khi khởi động lại, và mỗi gói bạn thêm làm cập nhật chậm hơn một chút."
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Công cụ dòng lệnh chạy dưới tài khoản của bạn: `brew install <name>`. Khi thứ gì đó cần root, `brew` sẽ chỉ bạn cách làm qua hệ thống."
+  },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Một container Fedora nơi `dnf` hoạt động, tách biệt với hệ thống. Mở ứng dụng Toolbox, hoặc gõ `toolbox enter`."
+  },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew chạy dưới tài khoản của bạn, nên đừng dùng sudo."
+  },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Những thứ cần root đến từ hệ thống: ujust hoặc rpm-ostree."
   }
 }

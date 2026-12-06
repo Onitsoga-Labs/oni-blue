@@ -202,7 +202,8 @@ top are what to type on the other device.
 |---|---|
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
-| Command-line and developer tools | **Homebrew**: `brew install <name>`. Or a *toolbox* container (`toolbox create`, then `toolbox enter`). Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
+| Command-line and developer tools | **Homebrew**, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the **Toolbox** app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
+| System services and drivers (VPNs like Tailscale, anything that runs as root) | **Part of the system**, not Homebrew. Look for a `ujust` command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
 
@@ -339,7 +340,10 @@ The parts that work differently from a classic distro:
 - **It reports itself as Oni Blue, built on Fedora.** `/etc/os-release` says `ID=oni-blue` and
   `ID_LIKE="fedora"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`; one that
   checks only `ID=fedora` may say "unsupported", so use its Fedora instructions or a toolbox.
-  `toolbox create` makes a Fedora container matching this release.
+  `toolbox create` makes a Fedora container matching this release; the **Toolbox** app opens it.
+- **Homebrew runs as you, never as root.** `sudo brew` stops and says so. When a formula's service
+  needs root (`brew services start tailscale`), `brew` explains and offers the system way: a `ujust`
+  command, or `rpm-ostree install`. You can still start Homebrew's copy as yourself.
 - **Hyprland uses its Lua config** (`~/.config/hypr/hyprland.lua`), not the old `.conf` format.
   DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit
   those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in
