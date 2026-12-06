@@ -1,0 +1,224 @@
+#!/usr/bin/python3 -I
+"""Homebrew, with a word from ONI BLUE when something needs root.
+
+/usr/bin/brew sends these here; everything else goes straight to Homebrew:
+  sudo brew ...                          Homebrew runs as you: says so and stops.
+  brew services start|run|restart NAME   NAME's service needs root: explains, offers the system way.
+  brew install|reinstall NAME...         ONI BLUE has `ujust install-NAME`: offers it first.
+                                         Afterwards: a note when NAME brought a root service.
+
+Why: Homebrew lives in /home/linuxbrew and belongs to the first account. A root service
+can't run from there. sudo doesn't look in Homebrew's folder, Homebrew would write the
+unit into /usr (read-only here) and hand some of its own files to root, and root would
+run files that any program in your account can change. So root things come from the
+system: a ujust command, or a Fedora package (`rpm-ostree install`).
+
+The user always has the last word: "anyway" starts Homebrew's copy as they asked.
+With no terminal to ask in, it prints the advice and lets Homebrew carry on.
+ONI_BREW_GUARD=0 skips all of it. docs/MAINTAINING.md -> Homebrew and root.
+"""
+import glob
+import json
+import os
+import re
+import shlex
+import signal
+import subprocess
+import sys
+
+BREW = "/home/linuxbrew/.linuxbrew/bin/brew"
+PREFIX = "/home/linuxbrew/.linuxbrew"
+JUSTFILE = "/usr/share/oni-blue/just/oni-blue.just"
+
+sys.path.insert(0, "/usr/share/oni-blue/i18n")
+try:
+    from oni_i18n import load_tr
+    tr = load_tr()
+except Exception:  # English, if the helper is missing
+    def tr(text, *args):
+        return re.sub(r"%(\d+)", lambda m: str(args[int(m.group(1)) - 1]), text)
+
+TTY = sys.stdin.isatty() and sys.stderr.isatty()
+BOLD, BLUE, DIM, OFF = ("\033[1m", "\033[1;34m", "\033[2m", "\033[0m") if sys.stderr.isatty() else ("",) * 4
+
+
+def say(*lines):
+    print("\n".join(lines), file=sys.stderr)
+
+
+def heading(text):
+    say("", f"{BLUE}==>{OFF} {BOLD}{text}{OFF}")
+
+
+def command(text):
+    return f"  {BOLD}{text}{OFF}"
+
+
+def brew(args):
+    """Run Homebrew and return its exit code. Ctrl+C goes to Homebrew, not to us."""
+    old = signal.signal(signal.SIGINT, signal.SIG_IGN)
+    try:
+        return subprocess.call([BREW, *args])
+    finally:
+        signal.signal(signal.SIGINT, old)
+
+
+def short(name):
+    return name.rsplit("/", 1)[-1]   # user/tap/name -> name
+
+
+def recipe(name):
+    """`install-NAME` when ONI BLUE's ujust has it, else None."""
+    try:
+        with open(JUSTFILE, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return None
+    r = "install-" + short(name)
+    return r if re.search(rf"^{re.escape(r)}[ :]", text, re.M) else None
+
+
+def needs_root(name):
+    """True when an installed formula's service runs as root (Homebrew's require_root).
+    Reads the formula Homebrew keeps in the keg (opt/NAME/.brew/NAME.rb), so it works for
+    root too and costs no Homebrew run; asks `brew info` only when that file is missing."""
+    opt = f"{PREFIX}/opt/{short(name)}"
+    if not glob.glob(opt + "/*.service"):       # sh.brew.NAME.service (homebrew.NAME.service before)
+        return False
+    for rb in glob.glob(opt + "/.brew/*.rb"):
+        try:
+            with open(rb, encoding="utf-8") as f:
+                return re.search(r"^\s*require_root\s+true\b", f.read(), re.M) is not None
+        except OSError:
+            pass
+    if os.geteuid() == 0:
+        return False
+    r = subprocess.run([BREW, "info", "--json=v2", name], capture_output=True, text=True, timeout=120)
+    try:
+        f = json.loads(r.stdout)["formulae"][0]
+    except (ValueError, KeyError, IndexError):
+        return False
+    return bool((f.get("service") or {}).get("require_root"))
+
+
+def choose(options, default):
+    """Numbered choice in the terminal; None when there's no one to ask."""
+    if not TTY:
+        return None
+    say("")
+    for i, o in enumerate(options, 1):
+        say(f"  {BOLD}{i}{OFF}  {o}")
+    while True:
+        print(tr("Choose [%1]: ", default), end="", file=sys.stderr, flush=True)
+        try:
+            a = input().strip()
+        except (EOFError, KeyboardInterrupt):
+            say("")
+            return len(options)          # the last option is always Cancel
+        if not a:
+            return default
+        if a.isdigit() and 1 <= int(a) <= len(options):
+            return int(a)
+
+
+def system_way(name):
+    """Where a root service comes from on ONI BLUE."""
+    r = recipe(name)
+    if r:
+        say(tr("ONI BLUE sets %1 up as part of the system:", short(name)), command("ujust " + r))
+    else:
+        say(tr("To add it to the system, install its Fedora package (the name can differ):"),
+            command("rpm-ostree install " + short(name)),
+            tr("It works after a restart, and each added package makes updates a little slower."))
+    say(f"{DIM}{tr('Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.')}{OFF}")
+    return r
+
+
+def cancel():
+    say(tr("Nothing changed."))
+    sys.exit(1)
+
+
+def as_root(args):
+    starts = args[:2] in (["services", "start"], ["services", "run"], ["services", "restart"])
+    name = next((a for a in args[2:] if not a.startswith("-")), None) if starts else None
+    if name and needs_root(name):
+        heading(tr("%1's background service needs root.", short(name)))
+        say(tr("Homebrew installs programs for your account, so it can't run them as root here. "
+               "Things that need root come from the system instead."))
+        system_way(name)
+    else:
+        heading(tr("Homebrew runs as you, not as root, so leave out sudo:"))
+        say(command("brew " + shlex.join(args)))
+    sys.exit(1)
+
+
+def services(args):
+    name = next((a for a in args[2:] if not a.startswith("-")), None)
+    if not name or "--all" in args or not needs_root(name):
+        os.execv(BREW, [BREW, *args])
+    heading(tr("%1's background service needs root.", short(name)))
+    say(tr("Homebrew installs programs for your account, so it can't run them as root here. "
+           "Things that need root come from the system instead."))
+    r = system_way(name)
+    anyway = tr("Start Homebrew's copy as you anyway (it may not work)")
+    if r:
+        c = choose([tr("Set it up as part of the system now (recommended)"), anyway, tr("Cancel")], 1)
+        if c == 1:
+            rc = subprocess.call(["/usr/bin/ujust", r])
+            if rc == 0:
+                say(tr("Removing Homebrew's copy of %1, so only one is left…", short(name)))
+                brew(["services", "stop", name])
+                rc = brew(["uninstall", name])
+            sys.exit(rc)
+        if c == 3:
+            cancel()
+    else:
+        c = choose([anyway, tr("Cancel")], 2)
+        if c == 2:
+            cancel()
+    os.execv(BREW, [BREW, *args])    # chose "anyway", or no terminal: Homebrew warns on its own
+
+
+def install(args):
+    names = [a for a in args[1:] if not a.startswith("-")]
+    keep = list(args)
+    for n in names:
+        r = recipe(n)
+        if not r or not TTY:
+            continue
+        heading(tr("ONI BLUE has its own setup for %1:", short(n)) + " ujust " + r)
+        say(tr("It adds %1 to the system with its background service, and it updates with ONI BLUE.", short(n)))
+        c = choose([tr("Use ONI BLUE's setup (recommended)"), tr("Install Homebrew's copy anyway"), tr("Cancel")], 1)
+        if c == 3:
+            cancel()
+        if c == 1:
+            rc = subprocess.call(["/usr/bin/ujust", r])
+            if rc:
+                sys.exit(rc)
+            keep.remove(n)
+    left = [a for a in keep[1:] if not a.startswith("-")]
+    if names and not left:
+        sys.exit(0)
+    rc = brew(keep)
+    if rc == 0:
+        for n in left:
+            if needs_root(n):
+                heading(tr("%1 comes with a background service that needs root, which Homebrew can't run here.", short(n)))
+                system_way(n)
+    sys.exit(rc)
+
+
+def main():
+    args = sys.argv[1:]
+    if os.geteuid() == 0:
+        as_root(args)
+    if args[:1] == ["services"]:
+        services(args)
+    if args[:1] in (["install"], ["reinstall"]):
+        install(args)
+    os.execv(BREW, [BREW, *args])
+
+
+if __name__ == "__main__":
+    main()

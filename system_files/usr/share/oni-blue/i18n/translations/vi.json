@@ -157,5 +157,92 @@
   },
   "Restart…": {
     "Restart…": "Khởi động lại…"
+  },
+  "Homebrew is still being set up. Try again in a minute.": {
+    "Homebrew is still being set up. Try again in a minute.": "Homebrew vẫn đang được thiết lập. Hãy thử lại sau một phút."
+  },
+  "Homebrew on this PC belongs to the account %1, and it runs only there.": {
+    "Homebrew on this PC belongs to the account %1, and it runs only there.": "Homebrew trên máy này thuộc về tài khoản %1 và chỉ chạy ở đó."
+  },
+  "Choose [%1]: ": {
+    "Choose [%1]: ": "Chọn [%1]: "
+  },
+  "ONI BLUE sets %1 up as part of the system:": {
+    "ONI BLUE sets %1 up as part of the system:": "ONI BLUE thiết lập %1 như một phần của hệ thống:"
+  },
+  "To add it to the system, install its Fedora package (the name can differ):": {
+    "To add it to the system, install its Fedora package (the name can differ):": "Để thêm vào hệ thống, hãy cài gói Fedora của nó (tên có thể khác):"
+  },
+  "It works after a restart, and each added package makes updates a little slower.": {
+    "It works after a restart, and each added package makes updates a little slower.": "Gói hoạt động sau khi khởi động lại, và mỗi gói thêm vào làm cập nhật chậm hơn một chút."
+  },
+  "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
+    "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Mỗi loại phần mềm đến từ đâu: Chào mừng tới ONI BLUE, Lấy ứng dụng."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Không có gì thay đổi."
+  },
+  "Homebrew runs as you, not as root, so leave out sudo:": {
+    "Homebrew runs as you, not as root, so leave out sudo:": "Homebrew chạy dưới tài khoản của bạn, không phải root, nên đừng dùng sudo:"
+  },
+  "%1's background service needs root.": {
+    "%1's background service needs root.": "Dịch vụ nền của %1 cần quyền root."
+  },
+  "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": {
+    "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": "Homebrew cài chương trình cho tài khoản của bạn, nên ở đây nó không thể chạy chúng với quyền root. Những thứ cần root đến từ hệ thống thay vì vậy."
+  },
+  "Start Homebrew's copy as you anyway (it may not work)": {
+    "Start Homebrew's copy as you anyway (it may not work)": "Vẫn khởi động bản của Homebrew dưới tài khoản của bạn (có thể không chạy được)"
+  },
+  "Set it up as part of the system now (recommended)": {
+    "Set it up as part of the system now (recommended)": "Thiết lập ngay như một phần của hệ thống (khuyên dùng)"
+  },
+  "Cancel": {
+    "Cancel": "Hủy"
+  },
+  "Removing Homebrew's copy of %1, so only one is left…": {
+    "Removing Homebrew's copy of %1, so only one is left…": "Đang gỡ bản %1 của Homebrew để chỉ còn lại một bản…"
+  },
+  "ONI BLUE has its own setup for %1:": {
+    "ONI BLUE has its own setup for %1:": "ONI BLUE có cách thiết lập riêng cho %1:"
+  },
+  "It adds %1 to the system with its background service, and it updates with ONI BLUE.": {
+    "It adds %1 to the system with its background service, and it updates with ONI BLUE.": "Nó thêm %1 vào hệ thống cùng dịch vụ nền, và được cập nhật cùng ONI BLUE."
+  },
+  "Use ONI BLUE's setup (recommended)": {
+    "Use ONI BLUE's setup (recommended)": "Dùng cách thiết lập của ONI BLUE (khuyên dùng)"
+  },
+  "Install Homebrew's copy anyway": {
+    "Install Homebrew's copy anyway": "Vẫn cài bản của Homebrew"
+  },
+  "%1 comes with a background service that needs root, which Homebrew can't run here.": {
+    "%1 comes with a background service that needs root, which Homebrew can't run here.": "%1 đi kèm một dịch vụ nền cần quyền root, mà Homebrew không thể chạy ở đây."
+  },
+  "Press Enter to close.": {
+    "Press Enter to close.": "Nhấn Enter để đóng."
+  },
+  "You don't have a toolbox yet.": {
+    "You don't have a toolbox yet.": "Bạn chưa có toolbox nào."
+  },
+  "A toolbox is a Fedora container that shares your home folder.": {
+    "A toolbox is a Fedora container that shares your home folder.": "Toolbox là một container Fedora dùng chung thư mục home của bạn."
+  },
+  "Inside it, dnf install works as on any Fedora, and the system stays as it is.": {
+    "Inside it, dnf install works as on any Fedora, and the system stays as it is.": "Bên trong, dnf install hoạt động như trên mọi Fedora, và hệ thống vẫn giữ nguyên."
+  },
+  "Apps you install there show up in the launcher.": {
+    "Apps you install there show up in the launcher.": "Ứng dụng bạn cài ở đó sẽ hiện trong trình khởi chạy."
+  },
+  "Making one downloads about 400 MB, once.": {
+    "Making one downloads about 400 MB, once.": "Tạo một toolbox sẽ tải khoảng 400 MB, chỉ một lần."
+  },
+  "Make my toolbox now": {
+    "Make my toolbox now": "Tạo toolbox của tôi ngay"
+  },
+  "Which toolbox should this app open?": {
+    "Which toolbox should this app open?": "Ứng dụng này nên mở toolbox nào?"
+  },
+  "To pick another one later, right-click Toolbox and choose Pick a toolbox.": {
+    "To pick another one later, right-click Toolbox and choose Pick a toolbox.": "Để chọn toolbox khác sau này, nhấp chuột phải vào Toolbox và chọn \"Chọn toolbox\"."
   }
 }

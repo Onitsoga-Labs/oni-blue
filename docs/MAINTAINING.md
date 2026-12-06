@@ -577,6 +577,50 @@ ones too. Real installs don't have the rule that caused it.
 - Over the serial console (`scripts/vm-exec.sh`), give toolbox `</dev/null`. With a
   terminal, `podman exec --tty` hangs there and holds the console until you kill it.
 
+### Homebrew and root
+
+The owner installed Tailscale with Homebrew, then `brew services start tailscale` said
+it needs root, and `sudo brew ...` said "command not found". Nothing explained why or
+what to do instead. No other atomic distro we found detects this (2026-12-05 research:
+Bluefin, Aurora and Bazzite preinstall Tailscale; Aurora adds Homebrew to sudo's path).
+
+Why Homebrew can't run root services here:
+- sudo's `secure_path` doesn't include `/home/linuxbrew/.linuxbrew/bin`.
+- `sudo brew services start` writes the unit to `/usr/lib/systemd/system`
+  (`Library/Homebrew/services/system.rb`, `boot_path`), which is read-only on bootc.
+- As root, Homebrew hands the formula's files to root (`take_root_ownership` in
+  `services/cli.rb`), so later upgrades and `brew-upgrade.timer` need `sudo rm`.
+- Root would run files any program in the owner's account can change.
+
+So Oni Blue keeps sudo as it is and answers at the moment it matters:
+- `/usr/bin/brew` (bash) is the front door. ublue's hooks add Homebrew's `bin` after the
+  system folders (`/etc/profile.d/brew.sh`, `ublue-brew.fish`, `--append`), so it wins for
+  the owner and for sudo. Everything else `exec`s Homebrew at once. An account that
+  doesn't own `/home/linuxbrew/.linuxbrew` gets one sentence, never Homebrew's files.
+- `/usr/libexec/oni-blue/brew-guard` (Python) gets three cases:
+  - root (`sudo brew ...`): "leave out sudo" and the same command without it. For
+    `sudo brew services start NAME` with a root service it explains why and shows the
+    system way instead. Stops with exit 1.
+  - `brew services start|run|restart NAME` when NAME's service has `require_root`:
+    explains, then offers the system way first. It looks only when `opt/NAME/*.service`
+    exists (Homebrew 7 names it `sh.brew.NAME.service`), and reads `require_root` from
+    the formula Homebrew keeps in `opt/NAME/.brew/NAME.rb`, falling back to
+    `brew info --json=v2`. With `ujust install-NAME`: 1 runs it and
+    then removes Homebrew's copy, 2 starts Homebrew's copy anyway, 3 cancels. Without
+    one: it shows `rpm-ostree install NAME` and offers "anyway" or cancel.
+  - `brew install|reinstall NAME...`: when `ujust install-NAME` exists, it offers that
+    first (or Homebrew's copy, or cancel). After the install, a NAME with a root service
+    gets the same advice.
+- No terminal to ask in (scripts, timers): it prints the advice and lets Homebrew go on.
+  `ONI_BREW_GUARD=0` skips everything (`sudo ONI_BREW_GUARD=0 brew ...` runs Homebrew as
+  root, for someone who knows why).
+- A `ujust install-NAME` recipe is matched by name in `oni-blue.just`. Adding a recipe for
+  another root tool makes brew offer it with no other change.
+- Terminal text is translated through `oni-tr` (shared `i18n/translations`).
+- To check: `brew install tailscale` (offers `ujust install-tailscale`), then pick 2,
+  then `brew services start tailscale` (offers it again), `sudo brew services start
+  tailscale` (leave out sudo), and as another account `brew --version` (the sentence).
+
 ### Launcher
 
 Oni Blue's own launcher (card ONI-128, design in `docs/design/launcher.md`) is the system

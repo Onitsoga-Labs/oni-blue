@@ -157,5 +157,92 @@
   },
   "Restart…": {
     "Restart…": "重启…"
+  },
+  "Homebrew is still being set up. Try again in a minute.": {
+    "Homebrew is still being set up. Try again in a minute.": "Homebrew 仍在设置中。请一分钟后再试。"
+  },
+  "Homebrew on this PC belongs to the account %1, and it runs only there.": {
+    "Homebrew on this PC belongs to the account %1, and it runs only there.": "这台电脑上的 Homebrew 属于账户 %1，只能在那里运行。"
+  },
+  "Choose [%1]: ": {
+    "Choose [%1]: ": "请选择 [%1]: "
+  },
+  "ONI BLUE sets %1 up as part of the system:": {
+    "ONI BLUE sets %1 up as part of the system:": "ONI BLUE 会把 %1 作为系统的一部分来设置："
+  },
+  "To add it to the system, install its Fedora package (the name can differ):": {
+    "To add it to the system, install its Fedora package (the name can differ):": "要把它加到系统中，请安装它的 Fedora 软件包（名称可能不同）："
+  },
+  "It works after a restart, and each added package makes updates a little slower.": {
+    "It works after a restart, and each added package makes updates a little slower.": "它在重启后生效，而且每添加一个软件包，更新都会稍慢一点。"
+  },
+  "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
+    "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "各类软件从哪里来：欢迎使用 ONI BLUE，获取应用。"
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "没有做任何更改。"
+  },
+  "Homebrew runs as you, not as root, so leave out sudo:": {
+    "Homebrew runs as you, not as root, so leave out sudo:": "Homebrew 以你的身份运行，而不是 root，所以不要加 sudo："
+  },
+  "%1's background service needs root.": {
+    "%1's background service needs root.": "%1 的后台服务需要 root。"
+  },
+  "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": {
+    "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": "Homebrew 为你的账户安装程序，所以在这里不能以 root 身份运行它们。需要 root 的东西应来自系统。"
+  },
+  "Start Homebrew's copy as you anyway (it may not work)": {
+    "Start Homebrew's copy as you anyway (it may not work)": "仍以你的身份启动 Homebrew 的副本（可能无法运行）"
+  },
+  "Set it up as part of the system now (recommended)": {
+    "Set it up as part of the system now (recommended)": "现在作为系统的一部分设置（推荐）"
+  },
+  "Cancel": {
+    "Cancel": "取消"
+  },
+  "Removing Homebrew's copy of %1, so only one is left…": {
+    "Removing Homebrew's copy of %1, so only one is left…": "正在移除 Homebrew 中的 %1 副本，只保留一个…"
+  },
+  "ONI BLUE has its own setup for %1:": {
+    "ONI BLUE has its own setup for %1:": "ONI BLUE 为 %1 准备了自己的设置方式："
+  },
+  "It adds %1 to the system with its background service, and it updates with ONI BLUE.": {
+    "It adds %1 to the system with its background service, and it updates with ONI BLUE.": "它会把 %1 连同其后台服务加到系统中，并随 ONI BLUE 一起更新。"
+  },
+  "Use ONI BLUE's setup (recommended)": {
+    "Use ONI BLUE's setup (recommended)": "使用 ONI BLUE 的设置方式（推荐）"
+  },
+  "Install Homebrew's copy anyway": {
+    "Install Homebrew's copy anyway": "仍然安装 Homebrew 的副本"
+  },
+  "%1 comes with a background service that needs root, which Homebrew can't run here.": {
+    "%1 comes with a background service that needs root, which Homebrew can't run here.": "%1 带有一个需要 root 的后台服务，Homebrew 在这里无法运行它。"
+  },
+  "Press Enter to close.": {
+    "Press Enter to close.": "按 Enter 关闭。"
+  },
+  "You don't have a toolbox yet.": {
+    "You don't have a toolbox yet.": "你还没有 toolbox。"
+  },
+  "A toolbox is a Fedora container that shares your home folder.": {
+    "A toolbox is a Fedora container that shares your home folder.": "toolbox 是一个共享你主文件夹的 Fedora 容器。"
+  },
+  "Inside it, dnf install works as on any Fedora, and the system stays as it is.": {
+    "Inside it, dnf install works as on any Fedora, and the system stays as it is.": "在里面，dnf install 和在任何 Fedora 上一样可用，而系统保持原样。"
+  },
+  "Apps you install there show up in the launcher.": {
+    "Apps you install there show up in the launcher.": "在那里安装的应用会出现在启动器中。"
+  },
+  "Making one downloads about 400 MB, once.": {
+    "Making one downloads about 400 MB, once.": "创建时会下载约 400 MB，仅此一次。"
+  },
+  "Make my toolbox now": {
+    "Make my toolbox now": "现在创建我的 toolbox"
+  },
+  "Which toolbox should this app open?": {
+    "Which toolbox should this app open?": "这个应用要打开哪个 toolbox？"
+  },
+  "To pick another one later, right-click Toolbox and choose Pick a toolbox.": {
+    "To pick another one later, right-click Toolbox and choose Pick a toolbox.": "以后要换一个，请右键点击 Toolbox 并选择“选择 toolbox”。"
   }
 }

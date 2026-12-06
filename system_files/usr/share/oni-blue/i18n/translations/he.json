@@ -157,5 +157,92 @@
   },
   "Restart…": {
     "Restart…": "הפעלה מחדש…"
+  },
+  "Homebrew is still being set up. Try again in a minute.": {
+    "Homebrew is still being set up. Try again in a minute.": "Homebrew עדיין בהגדרה. נסו שוב בעוד דקה."
+  },
+  "Homebrew on this PC belongs to the account %1, and it runs only there.": {
+    "Homebrew on this PC belongs to the account %1, and it runs only there.": "Homebrew במחשב הזה שייך לחשבון %1, והוא רץ רק שם."
+  },
+  "Choose [%1]: ": {
+    "Choose [%1]: ": "בחירה [%1]: "
+  },
+  "ONI BLUE sets %1 up as part of the system:": {
+    "ONI BLUE sets %1 up as part of the system:": "ONI BLUE מגדירה את %1 כחלק מהמערכת:"
+  },
+  "To add it to the system, install its Fedora package (the name can differ):": {
+    "To add it to the system, install its Fedora package (the name can differ):": "כדי להוסיף אותו למערכת, התקינו את חבילת ה-Fedora שלו (השם עשוי להיות שונה):"
+  },
+  "It works after a restart, and each added package makes updates a little slower.": {
+    "It works after a restart, and each added package makes updates a little slower.": "זה עובד אחרי הפעלה מחדש, וכל חבילה שנוספת מאטה מעט את העדכונים."
+  },
+  "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
+    "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "מאיפה מגיע כל סוג של תוכנה: ברוכים הבאים ל-ONI BLUE, השגת אפליקציות."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "שום דבר לא השתנה."
+  },
+  "Homebrew runs as you, not as root, so leave out sudo:": {
+    "Homebrew runs as you, not as root, so leave out sudo:": "Homebrew רץ תחת המשתמש שלך, לא כ-root, אז בלי sudo:"
+  },
+  "%1's background service needs root.": {
+    "%1's background service needs root.": "שירות הרקע של %1 צריך root."
+  },
+  "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": {
+    "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": "Homebrew מתקין תוכנות לחשבון שלך, ולכן הוא לא יכול להריץ אותן כאן כ-root. דברים שצריכים root מגיעים במקום זאת מהמערכת."
+  },
+  "Start Homebrew's copy as you anyway (it may not work)": {
+    "Start Homebrew's copy as you anyway (it may not work)": "להפעיל בכל זאת את העותק של Homebrew תחת המשתמש שלך (ייתכן שלא יעבוד)"
+  },
+  "Set it up as part of the system now (recommended)": {
+    "Set it up as part of the system now (recommended)": "להגדיר אותו עכשיו כחלק מהמערכת (מומלץ)"
+  },
+  "Cancel": {
+    "Cancel": "ביטול"
+  },
+  "Removing Homebrew's copy of %1, so only one is left…": {
+    "Removing Homebrew's copy of %1, so only one is left…": "מסיר את העותק של %1 מ-Homebrew, כדי שיישאר רק אחד…"
+  },
+  "ONI BLUE has its own setup for %1:": {
+    "ONI BLUE has its own setup for %1:": "ל-ONI BLUE יש הגדרה משלה ל-%1:"
+  },
+  "It adds %1 to the system with its background service, and it updates with ONI BLUE.": {
+    "It adds %1 to the system with its background service, and it updates with ONI BLUE.": "היא מוסיפה את %1 למערכת עם שירות הרקע שלו, והוא מתעדכן עם ONI BLUE."
+  },
+  "Use ONI BLUE's setup (recommended)": {
+    "Use ONI BLUE's setup (recommended)": "להשתמש בהגדרה של ONI BLUE (מומלץ)"
+  },
+  "Install Homebrew's copy anyway": {
+    "Install Homebrew's copy anyway": "להתקין בכל זאת את העותק של Homebrew"
+  },
+  "%1 comes with a background service that needs root, which Homebrew can't run here.": {
+    "%1 comes with a background service that needs root, which Homebrew can't run here.": "%1 מגיע עם שירות רקע שצריך root, ו-Homebrew לא יכול להריץ אותו כאן."
+  },
+  "Press Enter to close.": {
+    "Press Enter to close.": "לחצו Enter לסגירה."
+  },
+  "You don't have a toolbox yet.": {
+    "You don't have a toolbox yet.": "עדיין אין לכם toolbox."
+  },
+  "A toolbox is a Fedora container that shares your home folder.": {
+    "A toolbox is a Fedora container that shares your home folder.": "toolbox הוא קונטיינר Fedora שמשתף את תיקיית הבית שלכם."
+  },
+  "Inside it, dnf install works as on any Fedora, and the system stays as it is.": {
+    "Inside it, dnf install works as on any Fedora, and the system stays as it is.": "בתוכו, dnf install עובד כמו בכל Fedora, והמערכת נשארת כמו שהיא."
+  },
+  "Apps you install there show up in the launcher.": {
+    "Apps you install there show up in the launcher.": "אפליקציות שמתקינים שם מופיעות במפעיל."
+  },
+  "Making one downloads about 400 MB, once.": {
+    "Making one downloads about 400 MB, once.": "יצירת toolbox מורידה כ-400 MB, פעם אחת."
+  },
+  "Make my toolbox now": {
+    "Make my toolbox now": "ליצור את ה-toolbox שלי עכשיו"
+  },
+  "Which toolbox should this app open?": {
+    "Which toolbox should this app open?": "איזה toolbox האפליקציה הזו תפתח?"
+  },
+  "To pick another one later, right-click Toolbox and choose Pick a toolbox.": {
+    "To pick another one later, right-click Toolbox and choose Pick a toolbox.": "כדי לבחור אחר בהמשך, לחצו לחיצה ימנית על Toolbox ובחרו \"בחירת toolbox\"."
   }
 }

@@ -1040,6 +1040,13 @@ grep -q 'oni-blue/whats-new show' /usr/share/applications/com.onitsoga.OniBlue.W
 test -L /etc/systemd/user/timers.target.wants/oni-container-apps.timer
 test -x /usr/libexec/oni-blue/container-apps
 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/container-apps
+# Homebrew and root (docs/MAINTAINING.md): /usr/bin/brew must come before Homebrew's own
+# bin in every PATH, which holds while ublue's hooks append Homebrew after the system folders
+test -x /usr/bin/brew && bash -n /usr/bin/brew && test -x /usr/libexec/oni-blue/brew-guard
+python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/brew-guard
+grep -q 'export PATH="${PATH}:${HOMEBREW_PREFIX}/bin' /etc/profile.d/brew.sh
+grep -q 'fish_add_path --move --append' /usr/share/fish/vendor_conf.d/ublue-brew.fish
+grep -q '^install-tailscale ' /usr/share/oni-blue/just/oni-blue.just   # what brew-guard offers for tailscale
 # DMS reads its shell from the dms package's own folder on disk (48 MB less RAM per user
 # than unpacking it into /run/user, see dms.service.d/10-oni-blue.conf). Only that one
 # folder, owned by the package, unchanged (rpm -V above), same version as the program,

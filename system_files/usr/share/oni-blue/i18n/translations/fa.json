@@ -157,5 +157,92 @@
   },
   "Restart…": {
     "Restart…": "راه‌اندازی دوباره…"
+  },
+  "Homebrew is still being set up. Try again in a minute.": {
+    "Homebrew is still being set up. Try again in a minute.": "Homebrew هنوز در حال راه‌اندازی است. یک دقیقهٔ دیگر دوباره امتحان کنید."
+  },
+  "Homebrew on this PC belongs to the account %1, and it runs only there.": {
+    "Homebrew on this PC belongs to the account %1, and it runs only there.": "Homebrew روی این رایانه متعلق به حساب %1 است و فقط همان‌جا اجرا می‌شود."
+  },
+  "Choose [%1]: ": {
+    "Choose [%1]: ": "انتخاب کنید [%1]: "
+  },
+  "ONI BLUE sets %1 up as part of the system:": {
+    "ONI BLUE sets %1 up as part of the system:": "ONI BLUE برنامهٔ %1 را به‌عنوان بخشی از سیستم راه‌اندازی می‌کند:"
+  },
+  "To add it to the system, install its Fedora package (the name can differ):": {
+    "To add it to the system, install its Fedora package (the name can differ):": "برای افزودن آن به سیستم، بستهٔ Fedora آن را نصب کنید (نامش ممکن است فرق کند):"
+  },
+  "It works after a restart, and each added package makes updates a little slower.": {
+    "It works after a restart, and each added package makes updates a little slower.": "بعد از راه‌اندازی دوباره کار می‌کند، و هر بستهٔ افزوده به‌روزرسانی‌ها را کمی کندتر می‌کند."
+  },
+  "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
+    "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "هر نوع نرم‌افزار از کجا می‌آید: به ONI BLUE خوش آمدید، گرفتن برنامه‌ها."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "چیزی تغییر نکرد."
+  },
+  "Homebrew runs as you, not as root, so leave out sudo:": {
+    "Homebrew runs as you, not as root, so leave out sudo:": "Homebrew با حساب خودتان اجرا می‌شود، نه با root، پس sudo را ننویسید:"
+  },
+  "%1's background service needs root.": {
+    "%1's background service needs root.": "سرویس پس‌زمینهٔ %1 به root نیاز دارد."
+  },
+  "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": {
+    "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": "Homebrew برنامه‌ها را برای حساب شما نصب می‌کند، پس اینجا نمی‌تواند آن‌ها را با root اجرا کند. چیزهایی که به root نیاز دارند به‌جای آن از سیستم می‌آیند."
+  },
+  "Start Homebrew's copy as you anyway (it may not work)": {
+    "Start Homebrew's copy as you anyway (it may not work)": "با این حال نسخهٔ Homebrew را با حساب خودتان اجرا کنید (شاید کار نکند)"
+  },
+  "Set it up as part of the system now (recommended)": {
+    "Set it up as part of the system now (recommended)": "همین حالا آن را به‌عنوان بخشی از سیستم راه‌اندازی کنید (پیشنهادی)"
+  },
+  "Cancel": {
+    "Cancel": "لغو"
+  },
+  "Removing Homebrew's copy of %1, so only one is left…": {
+    "Removing Homebrew's copy of %1, so only one is left…": "در حال حذف نسخهٔ Homebrew از %1، تا فقط یکی بماند…"
+  },
+  "ONI BLUE has its own setup for %1:": {
+    "ONI BLUE has its own setup for %1:": "ONI BLUE راه‌اندازی خودش را برای %1 دارد:"
+  },
+  "It adds %1 to the system with its background service, and it updates with ONI BLUE.": {
+    "It adds %1 to the system with its background service, and it updates with ONI BLUE.": "این کار %1 را همراه با سرویس پس‌زمینه‌اش به سیستم اضافه می‌کند و با ONI BLUE به‌روز می‌شود."
+  },
+  "Use ONI BLUE's setup (recommended)": {
+    "Use ONI BLUE's setup (recommended)": "از راه‌اندازی ONI BLUE استفاده کنید (پیشنهادی)"
+  },
+  "Install Homebrew's copy anyway": {
+    "Install Homebrew's copy anyway": "با این حال نسخهٔ Homebrew را نصب کنید"
+  },
+  "%1 comes with a background service that needs root, which Homebrew can't run here.": {
+    "%1 comes with a background service that needs root, which Homebrew can't run here.": "%1 یک سرویس پس‌زمینه دارد که به root نیاز دارد، و Homebrew اینجا نمی‌تواند آن را اجرا کند."
+  },
+  "Press Enter to close.": {
+    "Press Enter to close.": "برای بستن Enter را بزنید."
+  },
+  "You don't have a toolbox yet.": {
+    "You don't have a toolbox yet.": "هنوز toolbox ندارید."
+  },
+  "A toolbox is a Fedora container that shares your home folder.": {
+    "A toolbox is a Fedora container that shares your home folder.": "toolbox یک کانتینر Fedora است که پوشهٔ خانگی شما را به اشتراک می‌گذارد."
+  },
+  "Inside it, dnf install works as on any Fedora, and the system stays as it is.": {
+    "Inside it, dnf install works as on any Fedora, and the system stays as it is.": "درون آن، dnf install مثل هر Fedora دیگری کار می‌کند و سیستم همان‌طور که هست می‌ماند."
+  },
+  "Apps you install there show up in the launcher.": {
+    "Apps you install there show up in the launcher.": "برنامه‌هایی که آنجا نصب می‌کنید در راه‌انداز نمایش داده می‌شوند."
+  },
+  "Making one downloads about 400 MB, once.": {
+    "Making one downloads about 400 MB, once.": "ساختن آن یک بار حدود 400 MB دانلود می‌کند."
+  },
+  "Make my toolbox now": {
+    "Make my toolbox now": "همین حالا toolbox من را بساز"
+  },
+  "Which toolbox should this app open?": {
+    "Which toolbox should this app open?": "این برنامه کدام toolbox را باز کند؟"
+  },
+  "To pick another one later, right-click Toolbox and choose Pick a toolbox.": {
+    "To pick another one later, right-click Toolbox and choose Pick a toolbox.": "برای انتخاب یکی دیگر در آینده، روی Toolbox کلیک راست کنید و «انتخاب toolbox» را بزنید."
   }
 }

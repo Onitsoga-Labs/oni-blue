@@ -157,5 +157,92 @@
   },
   "Restart…": {
     "Restart…": "Yeniden başlat…"
+  },
+  "Homebrew is still being set up. Try again in a minute.": {
+    "Homebrew is still being set up. Try again in a minute.": "Homebrew hâlâ kuruluyor. Bir dakika sonra yeniden deneyin."
+  },
+  "Homebrew on this PC belongs to the account %1, and it runs only there.": {
+    "Homebrew on this PC belongs to the account %1, and it runs only there.": "Bu bilgisayardaki Homebrew %1 hesabına ait ve yalnızca orada çalışır."
+  },
+  "Choose [%1]: ": {
+    "Choose [%1]: ": "Seçin [%1]: "
+  },
+  "ONI BLUE sets %1 up as part of the system:": {
+    "ONI BLUE sets %1 up as part of the system:": "ONI BLUE, %1 uygulamasını sistemin parçası olarak kurar:"
+  },
+  "To add it to the system, install its Fedora package (the name can differ):": {
+    "To add it to the system, install its Fedora package (the name can differ):": "Sisteme eklemek için Fedora paketini kurun (adı farklı olabilir):"
+  },
+  "It works after a restart, and each added package makes updates a little slower.": {
+    "It works after a restart, and each added package makes updates a little slower.": "Yeniden başlattıktan sonra çalışır ve eklenen her paket güncellemeleri biraz yavaşlatır."
+  },
+  "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
+    "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Her tür yazılımın nereden geldiği: ONI BLUE'ya hoş geldiniz, Uygulama edinme."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Hiçbir şey değişmedi."
+  },
+  "Homebrew runs as you, not as root, so leave out sudo:": {
+    "Homebrew runs as you, not as root, so leave out sudo:": "Homebrew root olarak değil, kendi hesabınızla çalışır, bu yüzden sudo kullanmayın:"
+  },
+  "%1's background service needs root.": {
+    "%1's background service needs root.": "%1 arka plan hizmeti root gerektiriyor."
+  },
+  "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": {
+    "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": "Homebrew programları hesabınız için kurar, bu yüzden burada onları root olarak çalıştıramaz. Root gerektiren şeyler bunun yerine sistemden gelir."
+  },
+  "Start Homebrew's copy as you anyway (it may not work)": {
+    "Start Homebrew's copy as you anyway (it may not work)": "Homebrew kopyasını yine de kendi hesabınızla başlat (çalışmayabilir)"
+  },
+  "Set it up as part of the system now (recommended)": {
+    "Set it up as part of the system now (recommended)": "Şimdi sistemin parçası olarak kur (önerilen)"
+  },
+  "Cancel": {
+    "Cancel": "İptal"
+  },
+  "Removing Homebrew's copy of %1, so only one is left…": {
+    "Removing Homebrew's copy of %1, so only one is left…": "Yalnızca bir tane kalsın diye %1 için Homebrew kopyası kaldırılıyor…"
+  },
+  "ONI BLUE has its own setup for %1:": {
+    "ONI BLUE has its own setup for %1:": "ONI BLUE'nun %1 için kendi kurulumu var:"
+  },
+  "It adds %1 to the system with its background service, and it updates with ONI BLUE.": {
+    "It adds %1 to the system with its background service, and it updates with ONI BLUE.": "%1 uygulamasını arka plan hizmetiyle birlikte sisteme ekler ve ONI BLUE ile birlikte güncellenir."
+  },
+  "Use ONI BLUE's setup (recommended)": {
+    "Use ONI BLUE's setup (recommended)": "ONI BLUE'nun kurulumunu kullan (önerilen)"
+  },
+  "Install Homebrew's copy anyway": {
+    "Install Homebrew's copy anyway": "Homebrew kopyasını yine de kur"
+  },
+  "%1 comes with a background service that needs root, which Homebrew can't run here.": {
+    "%1 comes with a background service that needs root, which Homebrew can't run here.": "%1, root gerektiren bir arka plan hizmetiyle geliyor ve Homebrew bunu burada çalıştıramaz."
+  },
+  "Press Enter to close.": {
+    "Press Enter to close.": "Kapatmak için Enter'a basın."
+  },
+  "You don't have a toolbox yet.": {
+    "You don't have a toolbox yet.": "Henüz bir toolbox'ınız yok."
+  },
+  "A toolbox is a Fedora container that shares your home folder.": {
+    "A toolbox is a Fedora container that shares your home folder.": "Toolbox, ev klasörünüzü paylaşan bir Fedora konteyneridir."
+  },
+  "Inside it, dnf install works as on any Fedora, and the system stays as it is.": {
+    "Inside it, dnf install works as on any Fedora, and the system stays as it is.": "İçinde dnf install her Fedora'da olduğu gibi çalışır ve sistem olduğu gibi kalır."
+  },
+  "Apps you install there show up in the launcher.": {
+    "Apps you install there show up in the launcher.": "Oraya kurduğunuz uygulamalar başlatıcıda görünür."
+  },
+  "Making one downloads about 400 MB, once.": {
+    "Making one downloads about 400 MB, once.": "Oluşturmak bir kereliğine yaklaşık 400 MB indirir."
+  },
+  "Make my toolbox now": {
+    "Make my toolbox now": "Toolbox'ımı şimdi oluştur"
+  },
+  "Which toolbox should this app open?": {
+    "Which toolbox should this app open?": "Bu uygulama hangi toolbox'ı açsın?"
+  },
+  "To pick another one later, right-click Toolbox and choose Pick a toolbox.": {
+    "To pick another one later, right-click Toolbox and choose Pick a toolbox.": "Daha sonra başka birini seçmek için Toolbox'a sağ tıklayın ve \"Toolbox seç\" öğesini seçin."
   }
 }

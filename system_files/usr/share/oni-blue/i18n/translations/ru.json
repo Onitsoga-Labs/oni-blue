@@ -157,5 +157,92 @@
   },
   "Restart…": {
     "Restart…": "Перезагрузить…"
+  },
+  "Homebrew is still being set up. Try again in a minute.": {
+    "Homebrew is still being set up. Try again in a minute.": "Homebrew ещё настраивается. Попробуйте снова через минуту."
+  },
+  "Homebrew on this PC belongs to the account %1, and it runs only there.": {
+    "Homebrew on this PC belongs to the account %1, and it runs only there.": "Homebrew на этом компьютере принадлежит учётной записи %1 и работает только в ней."
+  },
+  "Choose [%1]: ": {
+    "Choose [%1]: ": "Выберите [%1]: "
+  },
+  "ONI BLUE sets %1 up as part of the system:": {
+    "ONI BLUE sets %1 up as part of the system:": "ONI BLUE устанавливает %1 как часть системы:"
+  },
+  "To add it to the system, install its Fedora package (the name can differ):": {
+    "To add it to the system, install its Fedora package (the name can differ):": "Чтобы добавить это в систему, установите пакет Fedora (название может отличаться):"
+  },
+  "It works after a restart, and each added package makes updates a little slower.": {
+    "It works after a restart, and each added package makes updates a little slower.": "Он заработает после перезагрузки, и каждый добавленный пакет немного замедляет обновления."
+  },
+  "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
+    "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Откуда берётся каждый вид программ: Добро пожаловать в ONI BLUE, Где взять приложения."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Ничего не изменилось."
+  },
+  "Homebrew runs as you, not as root, so leave out sudo:": {
+    "Homebrew runs as you, not as root, so leave out sudo:": "Homebrew работает от вашего имени, а не от root, так что sudo не нужен:"
+  },
+  "%1's background service needs root.": {
+    "%1's background service needs root.": "Фоновой службе %1 нужен root."
+  },
+  "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": {
+    "Homebrew installs programs for your account, so it can't run them as root here. Things that need root come from the system instead.": "Homebrew устанавливает программы для вашей учётной записи, поэтому здесь не может запускать их от root. То, чему нужен root, берётся из системы."
+  },
+  "Start Homebrew's copy as you anyway (it may not work)": {
+    "Start Homebrew's copy as you anyway (it may not work)": "Всё равно запустить копию из Homebrew от вашего имени (может не сработать)"
+  },
+  "Set it up as part of the system now (recommended)": {
+    "Set it up as part of the system now (recommended)": "Установить как часть системы сейчас (рекомендуется)"
+  },
+  "Cancel": {
+    "Cancel": "Отмена"
+  },
+  "Removing Homebrew's copy of %1, so only one is left…": {
+    "Removing Homebrew's copy of %1, so only one is left…": "Удаляется копия %1 из Homebrew, чтобы осталась только одна…"
+  },
+  "ONI BLUE has its own setup for %1:": {
+    "ONI BLUE has its own setup for %1:": "У ONI BLUE есть своя установка для %1:"
+  },
+  "It adds %1 to the system with its background service, and it updates with ONI BLUE.": {
+    "It adds %1 to the system with its background service, and it updates with ONI BLUE.": "Она добавляет %1 в систему вместе с фоновой службой, и он обновляется вместе с ONI BLUE."
+  },
+  "Use ONI BLUE's setup (recommended)": {
+    "Use ONI BLUE's setup (recommended)": "Использовать установку ONI BLUE (рекомендуется)"
+  },
+  "Install Homebrew's copy anyway": {
+    "Install Homebrew's copy anyway": "Всё равно установить копию из Homebrew"
+  },
+  "%1 comes with a background service that needs root, which Homebrew can't run here.": {
+    "%1 comes with a background service that needs root, which Homebrew can't run here.": "%1 поставляется с фоновой службой, которой нужен root, а Homebrew не может запускать её здесь."
+  },
+  "Press Enter to close.": {
+    "Press Enter to close.": "Нажмите Enter, чтобы закрыть."
+  },
+  "You don't have a toolbox yet.": {
+    "You don't have a toolbox yet.": "У вас ещё нет toolbox."
+  },
+  "A toolbox is a Fedora container that shares your home folder.": {
+    "A toolbox is a Fedora container that shares your home folder.": "Toolbox — это контейнер Fedora, который использует вашу домашнюю папку."
+  },
+  "Inside it, dnf install works as on any Fedora, and the system stays as it is.": {
+    "Inside it, dnf install works as on any Fedora, and the system stays as it is.": "Внутри него dnf install работает как в любой Fedora, а система остаётся как есть."
+  },
+  "Apps you install there show up in the launcher.": {
+    "Apps you install there show up in the launcher.": "Приложения, установленные там, появляются в меню запуска."
+  },
+  "Making one downloads about 400 MB, once.": {
+    "Making one downloads about 400 MB, once.": "При создании один раз скачивается около 400 МБ."
+  },
+  "Make my toolbox now": {
+    "Make my toolbox now": "Создать мой toolbox сейчас"
+  },
+  "Which toolbox should this app open?": {
+    "Which toolbox should this app open?": "Какой toolbox открывать в этом приложении?"
+  },
+  "To pick another one later, right-click Toolbox and choose Pick a toolbox.": {
+    "To pick another one later, right-click Toolbox and choose Pick a toolbox.": "Чтобы позже выбрать другой, щёлкните Toolbox правой кнопкой и выберите «Выбрать toolbox»."
   }
 }
