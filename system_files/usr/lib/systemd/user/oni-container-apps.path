@@ -1,0 +1,13 @@
+# The first toolbox or distrobox made while you're logged in starts the timer, so its
+# apps show in the launcher without logging out (the timer itself only starts at login
+# when a container already exists).
+[Unit]
+Description=Start showing toolbox and distrobox apps once the first container exists
+ConditionUser=!greeter
+
+[Path]
+PathExists=%h/.local/share/containers/storage/overlay-containers/containers.json
+Unit=oni-container-apps.timer
+
+[Install]
+WantedBy=default.target
