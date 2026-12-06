@@ -519,7 +519,10 @@ An app installed with `dnf` inside a toolbox lands in the container's own
 `/usr/share/applications`, which the launcher never sees. So the launcher didn't list it,
 and a dock pin had no entry to match the window to.
 `/usr/libexec/oni-blue/container-apps` (user timer `oni-container-apps.timer`, 30 s after
-login, then every 2 minutes) copies those entries into `~/.local/share/applications`:
+login, then every 2 minutes) copies those entries into `~/.local/share/applications`.
+The timer starts only when a container exists (its `ConditionPathExists`), so
+`oni-container-apps.path` starts it when the first one appears during a session
+(2026-12-05: before, apps in a first toolbox showed only after logging in again).
 
 - Containers: `podman ps -a` with the label `com.github.containers.toolbox=true` or
   `manager=distrobox`. Only the container's upper dir (what was added after it was made)
