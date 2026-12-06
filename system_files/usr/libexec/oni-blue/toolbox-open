@@ -36,7 +36,8 @@ if [ "${#boxes[@]}" = 0 ]; then
     T "Making one downloads about 400 MB, once."
     echo
     [ "$(pick "$(T "Make my toolbox now")" "$(T "Not now")")" = 1 ] || exit 0
-    toolbox create -y || stay
+    # toolbox's own error can suggest podman login: say the two likely causes
+    toolbox create -y || { echo; T "Check your internet connection and free disk space, then open Toolbox again."; stay; }
     mapfile -t boxes < <(list)
     [ "${#boxes[@]}" -gt 0 ] || stay
 fi
