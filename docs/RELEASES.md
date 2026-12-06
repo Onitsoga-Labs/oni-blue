@@ -44,7 +44,11 @@ downloads nothing extra.
 - On the PC, `oni-whats-new.service` runs `/usr/libexec/oni-blue/whats-new login` at
   login. When the newest note differs from the last one the account saw, DMS shows a
   notification with up to 3 new notes and a **What's new** button, which opens the
-  window (our DMS plugin `oniWhatsNew`). A new account gets no notification.
+  window (our DMS plugin `oniWhatsNew`). A new account gets no notification. The
+  version seen is kept with the note (`~/.local/state/oni-blue/whats-new.json`): on an
+  older version (a rollback) it says nothing and keeps what was seen, so going forward
+  again says nothing either. That works once the older image has this check (from
+  2026-12-06); an image before it announces its own notes again.
 - **An update that waits for a restart** gets its own notification, once:
   "Update ready: restart to finish", the new version, up to 3 of its notes, and
   **What's new** and **Restart…** buttons. **Restart…** opens DMS's power menu, so
@@ -54,7 +58,8 @@ downloads nothing extra.
   upgrade` or `bootc upgrade`. `oni-update-ready.path` sees that and starts
   `oni-update-ready.service` (`whats-new ready`), which also runs at login. The last
   update it announced is in `~/.local/state/oni-blue/update-ready.json`. A deployment on
-  the same image (`rpm-ostree install`, boot options) gets no notification. While a
+  the same image (`rpm-ostree install`, boot options) or an older version (`rpm-ostree
+  deploy`) gets no notification. While a
   notification waits for an answer, a newer update gets none: the open one already says
   to restart, and its **What's new** button reads the newest notes.
 - The window shows notes from an update that waits for a restart (read from that
