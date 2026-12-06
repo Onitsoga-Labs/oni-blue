@@ -269,9 +269,9 @@ new accounts only.
   `upgrade --check` rewrites it without that, with the staged version, and exits 0
   ("update available"). Reproduced in the VM (2026-12-06). Pressing **Install** again is
   harmless: "No upgrade available". The fix is upstream's: skip a cached update whose
-  `deployment` is set or whose version matches the staged deployment. A tested patch, with
-  three new cases in `backend_rpmostree_test.go`, waits on the owner's go-ahead to go
-  upstream. Meanwhile "Update ready: restart to finish" and What's new's "Waiting for a
+  `deployment` is set or whose version matches the staged deployment. Sent upstream with
+  three new test cases: https://github.com/duxlabs-dev/dux-shell/pull/4555 (2026-12-06).
+  Meanwhile "Update ready: restart to finish" and What's new's "Waiting for a
   restart" say what's installed. Check on each DMS update, then delete this bullet.
 
 ### Where DMS has a setting, the default goes in DMS's setting
