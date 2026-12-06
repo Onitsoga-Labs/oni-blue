@@ -71,4 +71,20 @@ ok "  so the next run shows it" '[ "$(notifies)" = 1 ]'
 status sha256:a sha256:e c4; LC_ALL=de_DE.UTF-8 run
 ok "German" 'grep -q "Update bereit: zum Abschließen neu starten" "$T/calls"'
 
+# ujust whats-new and the window: the running version, and the one that waits by number
+status sha256:a sha256:b c1; p=$(/usr/libexec/oni-blue/whats-new print)
+ok "print: the running version first" '[ "$(head -n 1 <<<"$p")" = "ONI BLUE 45.20261205.1" ]'
+ok "  the waiting version by number" 'grep -qx "  ONI BLUE 45.20261206.1 installs the next time you restart." <<<"$p"'
+ok "  then its new notes" 'grep -A2 "installs the next time" <<<"$p" | grep -q "Second new note"'
+status sha256:a sha256:c c2; p=$(/usr/libexec/oni-blue/whats-new print)
+ok "  a waiting version with no notes on disk still shows" 'grep -q "ONI BLUE 45.20261206.1 installs" <<<"$p"'
+status sha256:a sha256:a c1; p=$(/usr/libexec/oni-blue/whats-new print)
+ok "  same image, other packages: nothing waits" '! grep -q "Waiting for a restart" <<<"$p"'
+status sha256:a none; p=$(/usr/libexec/oni-blue/whats-new print)
+ok "  nothing staged: nothing waits" '! grep -q "Waiting for a restart" <<<"$p"'
+status sha256:a sha256:b c1; /usr/libexec/oni-blue/whats-new show >/dev/null
+ok "window data: the waiting version and its notes" 'jq -e ".staged.version == \"45.20261206.1\" and (.staged.notes | length) == 2" "$HOME/.cache/oni-blue/whats-new.json" >/dev/null'
+status sha256:a sha256:a c1; /usr/libexec/oni-blue/whats-new show >/dev/null
+ok "  same image: none" 'jq -e ".staged == null" "$HOME/.cache/oni-blue/whats-new.json" >/dev/null'
+
 echo "passed $pass, failed $fail"

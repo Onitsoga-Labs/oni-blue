@@ -96,16 +96,36 @@ def staged_notes(staged):
     return notes_of(root + NOTES)
 
 
+def image_of(d):
+    """What tells two versions of the system apart: the image, else the version label."""
+    return d.get("container-image-reference-digest") or d.get("version") or d.get("checksum")
+
+
+def waiting(booted, staged):
+    """The version that waits for a restart and the notes it adds, or None. A deployment
+    that only changes packages or boot options on the same image (rpm-ostree install,
+    kargs) isn't another version: the command that made it said to restart."""
+    if not staged or not staged.get("checksum"):
+        return None
+    if booted and image_of(staged) == image_of(booted):
+        return None
+    # Its notes past the newest one this version has; none when that one isn't there
+    # (an older image, or a version from before the notes)
+    notes = notes_of(NOTES)
+    later = staged_notes(staged)
+    ids = [n["id"] for n in later]
+    fresh = later[:ids.index(notes[0]["id"])] if notes and notes[0]["id"] in ids else []
+    return {"version": staged.get("version", ""), "notes": fresh}
+
+
 def view(state):
     """What the window shows: waiting for a restart, new in this version, earlier."""
     notes = notes_of(NOTES)
     booted, staged = deployments()
-    top = notes[0]["id"] if notes else ""
     fresh = newer_than(notes, state.get("since", "")) if state.get("since") else []
-    later = staged_notes(staged)
     return {
         "version": (booted or {}).get("version", ""),
-        "staged": {"version": staged.get("version", ""), "notes": newer_than(later, top)} if staged else None,
+        "staged": waiting(booted, staged),
         "fresh": fresh,
         "earlier": notes[len(fresh):len(fresh) + EARLIER],
     }
@@ -189,36 +209,23 @@ def login():
     return 0
 
 
-def image_of(d):
-    """What tells two versions of the system apart: the image, else the version label."""
-    return d.get("container-image-reference-digest") or d.get("version") or d.get("checksum")
-
-
 def ready():
     """Say once that an update waits for a restart, with what it brings. DMS's own
     Software updates page says "Up to date" once an update is staged, and never asks for
-    a restart. A deployment that only changes packages or boot options on the same image
-    (rpm-ostree install, kargs) isn't an update: the command that made it said to restart."""
+    a restart."""
     booted, staged = deployments()
-    if not staged or not staged.get("checksum"):
-        return 0
-    if booted and image_of(staged) == image_of(booted):
+    w = waiting(booted, staged)
+    if not w:
         return 0
     # An older version (rpm-ostree deploy, by an admin) isn't an update either
-    if booted and older(staged.get("version"), booted.get("version")):
+    if booted and older(w["version"], booted.get("version")):
         return 0
     if (read_json(READY) or {}).get("checksum") == staged["checksum"]:
         return 0
-    write_json(READY, {"checksum": staged["checksum"], "version": staged.get("version", "")})
-    # Its notes past the newest one this version has; none when that one isn't there
-    # (an older image, or a version from before the notes)
-    notes = notes_of(NOTES)
-    later = staged_notes(staged)
-    ids = [n["id"] for n in later]
-    fresh = later[:ids.index(notes[0]["id"])] if notes and notes[0]["id"] in ids else []
+    write_json(READY, {"checksum": staged["checksum"], "version": w["version"]})
     # The notes first: a popup shows only the first two lines of the text
-    version = staged.get("version", "")
-    lines = bullets(fresh) + [tr("ONI BLUE %1 installs the next time you restart.", version) if version
+    version = w["version"]
+    lines = bullets(w["notes"]) + [tr("ONI BLUE %1 installs the next time you restart.", version) if version
                               else tr("It installs the next time you restart.")]
     # Restart… opens DMS's power menu: nothing restarts until the person picks Reboot there
     answer = notify(tr("Update ready: restart to finish"), lines,
@@ -244,8 +251,13 @@ def print_notes():
     out = []
     if v["version"]:
         out.append(tr("ONI BLUE %1", v["version"]))
-    for title, notes in ((tr("Waiting for a restart"), (v["staged"] or {}).get("notes", [])),
-                         (tr("New in this version"), v["fresh"]), (tr("Earlier"), v["earlier"])):
+    staged = v["staged"]
+    if staged:
+        out += ["", tr("Waiting for a restart"),
+                "  " + (tr("ONI BLUE %1 installs the next time you restart.", staged["version"]) if staged["version"]
+                        else tr("It installs the next time you restart."))]
+        out += [f"  {n['date']}  {n['text']}" for n in staged["notes"]]
+    for title, notes in ((tr("New in this version"), v["fresh"]), (tr("Earlier"), v["earlier"])):
         if notes:
             out.append("")
             out.append(title)
