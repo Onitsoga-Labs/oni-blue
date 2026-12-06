@@ -64,8 +64,9 @@ fi
 # below: toolbox (would fall back to an old Fedora) and grub2-switch-to-blscfg.
 OSR=/usr/lib/os-release
 FEDORA_VER="$(. $OSR && echo "$VERSION_ID")"
-sed -i -e '/^ID=/d;/^ID_LIKE=/d;/^NAME=/d;/^PRETTY_NAME=/d;/^LOGO=/d;/^VARIANT=/d;/^VARIANT_ID=/d;/^DEFAULT_HOSTNAME=/d;/^HOME_URL=/d;/^BUG_REPORT_URL=/d;/^SUPPORT_URL=/d;/^DOCUMENTATION_URL=/d' $OSR
+sed -i -e '/^VERSION=/d;/^OSTREE_VERSION=/d;/^ID=/d;/^ID_LIKE=/d;/^NAME=/d;/^PRETTY_NAME=/d;/^LOGO=/d;/^VARIANT=/d;/^VARIANT_ID=/d;/^DEFAULT_HOSTNAME=/d;/^HOME_URL=/d;/^BUG_REPORT_URL=/d;/^SUPPORT_URL=/d;/^DOCUMENTATION_URL=/d' $OSR
 cat >>$OSR <<EOF
+VERSION="${FEDORA_VER}"
 ID=oni-blue
 ID_LIKE="fedora"
 NAME="ONI BLUE DX"
@@ -82,6 +83,8 @@ EOF
 # toolbox picks its container from ID; give it the matching Fedora release
 mkdir -p /etc/containers
 printf '[general]\ndistro = "fedora"\nrelease = "%s"\n' "$FEDORA_VER" > /etc/containers/toolbox.conf
+# VERSION and OSTREE_VERSION were Silverblue's own build (45.20261206.0), not ours. The
+# build number (45.YYYYMMDD.N) goes in last, in the Containerfile's final step.
 # The EFI folder stays "fedora" (Fedora's shim and grub live there), as Bluefin does
 if [ -f /usr/sbin/grub2-switch-to-blscfg ]; then
     sed -i 's|^EFIDIR=.*|EFIDIR="fedora"|' /usr/sbin/grub2-switch-to-blscfg
@@ -887,6 +890,7 @@ grep -q 'SetBootProgressFunction' /usr/share/plymouth/themes/oni-blue/oni-blue.s
 grep -q '^NAME="ONI BLUE DX"' /usr/lib/os-release
 grep -q '^ID=oni-blue$' /usr/lib/os-release && grep -q '^ID_LIKE="fedora"$' /usr/lib/os-release
 grep -q '^LOGO=oni-blue-logo$' /usr/lib/os-release
+grep -q "^VERSION=\"$FEDORA_VER\"$" /usr/lib/os-release && ! grep -q '^OSTREE_VERSION=' /usr/lib/os-release
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue-logo.svg
 grep -q "^release = \"$FEDORA_VER\"$" /etc/containers/toolbox.conf
 # Wallpapers: the DMS defaults exist, and each mode has its folder
