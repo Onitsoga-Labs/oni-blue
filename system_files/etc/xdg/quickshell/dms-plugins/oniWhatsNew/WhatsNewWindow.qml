@@ -30,13 +30,19 @@ PanelWindow {
     readonly property var sections: {
         const v = view || {};
         const out = [];
-        const staged = v.staged && Array.isArray(v.staged.notes) ? v.staged.notes : [];
-        if (staged.length > 0)
-            out.push({ title: t("Waiting for a restart"), hint: t("Restart to get these."), notes: staged });
+        // A version that waits for a restart: its number, and its notes when it has any
+        if (v.staged) {
+            const notes = Array.isArray(v.staged.notes) ? v.staged.notes : [];
+            if (v.staged.version || notes.length > 0)
+                out.push({ title: t("Waiting for a restart"), notes: notes,
+                           hint: v.staged.version ? t("ONI BLUE %1 installs the next time you restart.").arg(v.staged.version)
+                                                  : t("Restart to get these.") });
+        }
         if (Array.isArray(v.fresh) && v.fresh.length > 0)
             out.push({ title: t("New in this version"), hint: "", notes: v.fresh });
+        // Untitled only when it's the whole list
         if (Array.isArray(v.earlier) && v.earlier.length > 0)
-            out.push({ title: v.fresh && v.fresh.length > 0 ? t("Earlier") : "", hint: "", notes: v.earlier });
+            out.push({ title: out.length > 0 ? t("Earlier") : "", hint: "", notes: v.earlier });
         return out;
     }
 

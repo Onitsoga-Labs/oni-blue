@@ -2,7 +2,8 @@
 # Offline test of "Update ready" (whats-new ready, oni-update-ready.path): in the built
 # image, with fake rpm-ostree and dms commands, this tree's whats-new and translations.
 # One notification per staged update, none for the same image with other packages, the
-# staged version's own notes, the buttons, a retry when DMS didn't show it, German. ~5 s.
+# staged version's own notes, the buttons, a retry when DMS didn't show it, German, and
+# the waiting version by number in ujust whats-new and the window's data. ~5 s.
 #   scripts/test-whats-new/run.sh [image]     (default localhost/oni-blue-dx:dev)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
