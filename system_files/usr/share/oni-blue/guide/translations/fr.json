@@ -3508,5 +3508,23 @@
   },
   "# Things that need root come from the system: ujust or rpm-ostree.": {
     "# Things that need root come from the system: ujust or rpm-ostree.": "# Ce qui a besoin de root vient du système : ujust ou rpm-ostree."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Des conteneurs avec Docker. `ujust install-docker` ajoute la version de Docker de Fedora ; déconnectez-vous puis reconnectez-vous une fois ensuite. `ujust install-docker --remove` la retire."
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "L’éditeur de code de Microsoft, avec un accès complet à vos outils. `ujust install-vscode` l’ajoute, et il se met à jour avec le système. `ujust install-vscode --remove` le retire."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Quelqu’un d’autre veut utiliser ce PC"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Donnez-lui son propre compte"
+  },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Un compte standard utilise les apps et reçoit les mises à jour. Les changements du système demandent le mot de passe d’un administrateur."
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Ouvrez Paramètres DMS → Users & accounts (votre photo en haut du menu), puis cliquez sur Add user."
   }
 }

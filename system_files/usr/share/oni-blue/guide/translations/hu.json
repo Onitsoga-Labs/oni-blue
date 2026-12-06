@@ -3508,5 +3508,23 @@
   },
   "# Things that need root come from the system: ujust or rpm-ostree.": {
     "# Things that need root come from the system: ujust or rpm-ostree.": "# Ami rootot igényel, az a rendszerből jön: ujust vagy rpm-ostree."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Konténerek Dockerrel. A `ujust install-docker` hozzáadja a Fedora saját Docker-változatát; utána egyszer jelentkezz ki és be. A `ujust install-docker --remove` eltávolítja."
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "A Microsoft kódszerkesztője, teljes hozzáféréssel az eszközeidhez. A `ujust install-vscode` hozzáadja, és a rendszerrel együtt frissül. A `ujust install-vscode --remove` eltávolítja."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Valaki más is használná ezt a gépet"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Adj neki saját fiókot"
+  },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "A normál fiók alkalmazásokat használ és frissítéseket kap. A rendszer módosításai egy rendszergazda jelszavát kérik."
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Nyisd meg: DMS beállítások → Felhasználók és fiókok (a képed a menü tetején), majd kattints a Felhasználó hozzáadása gombra."
   }
 }

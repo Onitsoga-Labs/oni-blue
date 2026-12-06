@@ -3508,5 +3508,23 @@
   },
   "# Things that need root come from the system: ujust or rpm-ostree.": {
     "# Things that need root come from the system: ujust or rpm-ostree.": "# Нещата, които изискват root, идват от системата: ujust или rpm-ostree."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Контейнери с Docker. `ujust install-docker` добавя собствената компилация на Docker от Fedora; след това излезте и влезте отново веднъж. `ujust install-docker --remove` я премахва."
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Редакторът на код на Microsoft, с пълен достъп до вашите инструменти. `ujust install-vscode` го добавя и той се обновява заедно със системата. `ujust install-vscode --remove` го премахва."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Някой друг иска да използва този компютър"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Дайте му собствен акаунт"
+  },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Стандартният акаунт използва приложения и получава обновления. Промените в системата искат паролата на администратор."
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Отворете DMS Настройки → Users & accounts (вашата снимка най-горе в менюто), после щракнете Add user."
   }
 }

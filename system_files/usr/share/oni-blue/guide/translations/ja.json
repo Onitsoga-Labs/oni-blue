@@ -3508,5 +3508,23 @@
   },
   "# Things that need root come from the system: ujust or rpm-ostree.": {
     "# Things that need root come from the system: ujust or rpm-ostree.": "# root が必要なものはシステムから: ujust か rpm-ostree。"
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Docker でコンテナを使えます。`ujust install-docker` で Fedora 自身の Docker を追加し、そのあと一度ログアウトしてログインし直してください。`ujust install-docker --remove` で削除します。"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft のコードエディターで、手元のツールにすべてアクセスできます。`ujust install-vscode` で追加でき、システムと一緒に更新されます。`ujust install-vscode --remove` で削除します。"
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "ほかの人もこの PC を使いたい"
+  },
+  "Give them their own account": {
+    "Give them their own account": "その人専用のアカウントを作る"
+  },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "標準アカウントはアプリを使い、更新も受け取れます。システムの変更には管理者のパスワードが必要です。"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "DMS 設定 → Users & accounts (メニュー上部にある自分の画像) を開き、Add user をクリックしてください。"
   }
 }

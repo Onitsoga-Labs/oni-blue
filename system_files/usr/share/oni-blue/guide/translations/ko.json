@@ -3508,5 +3508,23 @@
   },
   "# Things that need root come from the system: ujust or rpm-ostree.": {
     "# Things that need root come from the system: ujust or rpm-ostree.": "# root가 필요한 것은 시스템에서 옵니다: ujust 또는 rpm-ostree."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Docker로 컨테이너를 사용합니다. `ujust install-docker`로 Fedora 자체 Docker를 추가한 뒤, 한 번 로그아웃했다가 다시 로그인하세요. `ujust install-docker --remove`로 제거합니다."
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft의 코드 편집기로, 내 도구에 모두 접근할 수 있습니다. `ujust install-vscode`로 추가하며 시스템과 함께 업데이트됩니다. `ujust install-vscode --remove`로 제거합니다."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "다른 사람도 이 PC를 쓰려고 할 때"
+  },
+  "Give them their own account": {
+    "Give them their own account": "그 사람만의 계정을 만들어 주세요"
+  },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "표준 계정은 앱을 쓰고 업데이트를 받습니다. 시스템을 바꾸려면 관리자 비밀번호가 필요합니다."
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "DMS 설정 → 사용자 및 계정(메뉴 맨 위의 내 사진)을 열고 Add user를 클릭하세요."
   }
 }

@@ -3508,5 +3508,23 @@
   },
   "# Things that need root come from the system: ujust or rpm-ostree.": {
     "# Things that need root come from the system: ujust or rpm-ostree.": "# Root gerektiren şeyler sistemden gelir: ujust ya da rpm-ostree."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Docker ile konteynerler. `ujust install-docker`, Fedora'nın kendi Docker sürümünü ekler; ardından bir kez oturumu kapatıp yeniden açın. `ujust install-docker --remove` kaldırır."
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft'un kod düzenleyicisi, araçlarınıza tam erişimle. `ujust install-vscode` onu ekler ve sistemle birlikte güncellenir. `ujust install-vscode --remove` kaldırır."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Bu bilgisayarı başka biri de kullanmak istiyor"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Ona kendi hesabını verin"
+  },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Standart hesap uygulamaları kullanır ve güncellemeleri alır. Sistemdeki değişiklikler bir yöneticinin parolasını ister."
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "DMS Ayarları → Kullanıcılar ve hesaplar'ı (menünün üstündeki resminiz) açın, sonra Kullanıcı ekle'ye tıklayın."
   }
 }
