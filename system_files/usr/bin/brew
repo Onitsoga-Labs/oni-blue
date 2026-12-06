@@ -23,7 +23,10 @@ if [ ! -x "$REAL" ]; then
     exit 1
 fi
 if [ ! -O /home/linuxbrew/.linuxbrew ] && [ "$EUID" != 0 ]; then
-    T "Homebrew on this PC belongs to the account %1, and it runs only there." "$(stat -c %U /home/linuxbrew/.linuxbrew)" >&2
+    owner="$(stat -c %U /home/linuxbrew/.linuxbrew)"
+    # A removed account: its number (ujust homebrew-owner gives Homebrew to another one)
+    [ "$owner" = UNKNOWN ] && owner="$(stat -c %u /home/linuxbrew/.linuxbrew)"
+    T "Homebrew on this PC belongs to the account %1, and it runs only there." "$owner" >&2
     exit 1
 fi
 exec "$REAL" "$@"

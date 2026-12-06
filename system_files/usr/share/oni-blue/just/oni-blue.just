@@ -11,7 +11,10 @@ update:
     set -u
     echo "System…";   rpm-ostree upgrade || true
     echo "Apps…";     flatpak update -y --noninteractive || true
-    if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then echo "Homebrew…"; /home/linuxbrew/.linuxbrew/bin/brew upgrade || true; fi
+    if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+        if [ -O /home/linuxbrew/.linuxbrew ]; then echo "Homebrew…"; /home/linuxbrew/.linuxbrew/bin/brew upgrade || true
+        else echo "Homebrew: skipped. It belongs to the account $(stat -c %U /home/linuxbrew/.linuxbrew) and updates itself every few hours."; fi
+    fi
     if rpm-ostree status | grep -q staged; then echo; echo "A new system version is ready. It switches over when you restart."; fi
 
 # What changed in Oni Blue: this version, and an update waiting for a restart
@@ -377,6 +380,41 @@ password action="change" arg="":
       *) echo "Use: ujust password change|status|recovery|chip [--recovery]|chip-reset|reset NAME"; exit 1 ;;
     esac
 
+# Homebrew belongs to one account, the first one made (brew-setup.service gives it to UID
+# 1000), and brew-update/brew-upgrade.service run as that account. Before you remove that
+# account (DMS Settings -> Users & accounts -> Delete user), or when someone else should
+# own Homebrew: this hands over its folder and its automatic updates (drop-ins in
+# /etc/systemd/system/brew-*.service.d). Without a name it says who owns it now.
+# docs/MAINTAINING.md -> Homebrew and root
+# Give Homebrew to another account (an admin): homebrew-owner NAME
+homebrew-owner name="":
+    #!/usr/bin/env bash
+    set -u
+    name={{ quote(name) }}
+    if [ ! -d /home/linuxbrew/.linuxbrew ]; then echo "Homebrew isn't set up on this PC."; exit 1; fi
+    now="$(stat -c %U /home/linuxbrew/.linuxbrew)"
+    [ "$now" = UNKNOWN ] && now="a removed account (number $(stat -c %u /home/linuxbrew/.linuxbrew))"
+    if [ -z "$name" ]; then
+        echo "Homebrew belongs to $now."
+        echo "To give it to another account: ujust homebrew-owner NAME"; exit 0
+    fi
+    uid="$(id -u -- "$name" 2>/dev/null)" || { echo "There's no account called $name. Nothing changed."; exit 1; }
+    if [ "$uid" -lt 1000 ]; then echo "$name is a system account. Nothing changed."; exit 1; fi
+    gid="$(id -g -- "$name")"
+    echo "Giving Homebrew to $name (an admin's password)…"
+    rc=0
+    pkexec sh -c 'chown -R "$2:$3" /home/linuxbrew || exit 1
+        for s in brew-update brew-upgrade; do
+            mkdir -p "/etc/systemd/system/$s.service.d" || exit 1
+            printf "[Service]\nUser=%s\n" "$1" > "/etc/systemd/system/$s.service.d/50-oni-blue-owner.conf" || exit 1
+        done
+        systemctl daemon-reload' sh "$name" "$uid" "$gid" || rc=$?
+    case $rc in
+      0) echo "Homebrew belongs to $name now, and updates as $name." ;;
+      126|127) echo "Nothing changed (no admin password given)."; exit 1 ;;
+      *) echo "That didn't finish (code $rc). Run it again."; exit 1 ;;
+    esac
+
 # Blur and see-through windows cost memory (more on big screens and built-in graphics).
 # RAM saver turns off DMS's blur, its screen frame and the see-through button, and makes
 # windows solid. "off" brings back what it changed; a setting you changed in DMS
@@ -589,6 +627,17 @@ check-health:
     if swapon --show=NAME --noheadings | grep -q zram; then ok "Compressed RAM swap (zram) is on"; else warn "zram is off"; fi
     if systemctl is-active --quiet systemd-oomd.service; then ok "Memory guard (systemd-oomd) is on"; else warn "Memory guard is off"; fi
     echo
+    # Files another account or root owns (sudo ONI_BREW_GUARD=0 brew ...) make Homebrew's
+    # updates fail; homebrew-owner gives them all back
+    if [ -d /home/linuxbrew/.linuxbrew ]; then
+        echo "Homebrew"
+        owner="$(stat -c %U /home/linuxbrew/.linuxbrew)"
+        if [ "$owner" = UNKNOWN ]; then bad "Homebrew belongs to a removed account, so it can't update. Run: ujust homebrew-owner NAME"
+        elif f="$(find /home/linuxbrew/.linuxbrew -xdev ! -user "$owner" -print -quit 2>/dev/null)" && [ -n "$f" ]; then
+            bad "Some Homebrew files aren't $owner's ($f), so its updates fail. Run: ujust homebrew-owner $owner"
+        else ok "Homebrew belongs to $owner"; fi
+        echo
+    fi
     echo "Services"
     sys=$(systemctl --failed --plain --no-legend | awk '{print $1}')
     usr=$(systemctl --user --failed --plain --no-legend | awk '{print $1}')
