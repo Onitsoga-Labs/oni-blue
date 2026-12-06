@@ -259,6 +259,21 @@ new accounts only.
   workspace, click it, open the overview again at once. The fix is upstream's: close
   through the scope (a signal), not the widget's property. Check on each DMS update.
 
+- **Software updates offers an installed update again** (DMS 2.1.2, still on dux-shell
+  `master` on 2026-12-06). After **Install**, DMS clears its list, but its next check
+  (Refresh, or the check at startup) lists the same update until the PC restarts.
+  `parseRpmOstreeStatus` in `core/internal/server/sysupdate/backend_rpmostree.go`
+  compares rpm-ostree's `cached-update` with the booted version only. Once an update is
+  staged, rpm-ostree describes the staged deployment there on purpose: right after
+  `rpm-ostree upgrade` the record carries `deployment` (its id), and the next
+  `upgrade --check` rewrites it without that, with the staged version, and exits 0
+  ("update available"). Reproduced in the VM (2026-12-06). Pressing **Install** again is
+  harmless: "No upgrade available". The fix is upstream's: skip a cached update whose
+  `deployment` is set or whose version matches the staged deployment. A tested patch, with
+  three new cases in `backend_rpmostree_test.go`, waits on the owner's go-ahead to go
+  upstream. Meanwhile "Update ready: restart to finish" and What's new's "Waiting for a
+  restart" say what's installed. Check on each DMS update, then delete this bullet.
+
 ### Where DMS has a setting, the default goes in DMS's setting
 
 If we set a Hyprland key ourselves that DMS also has a setting for, DMS Settings shows
@@ -3440,6 +3455,8 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   filesystem, packages as system / Flatpak / brew). Under 80 columns the fish hook passes
   `--logo-position top`. A window made narrower than its lines after printing still
   rewraps; every fetch tool does that.
+- The **Version** line is the build number, from `/usr/lib/os-release` `VERSION`
+  (Software updates → Version label).
 - `build.sh` checks both logo files and that fastfetch prints "Oni Blue" with our layout.
 - After a fastfetch update: run `fastfetch` in Ghostty and in a console (Ctrl+Alt+F3).
   Both must show our logo, never Fedora's. Check the module names still exist
@@ -3625,7 +3642,13 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
 - **Version label:** CI sets `org.opencontainers.image.version` to
   `<fedora>.<date>.<run>`. Without it two builds look the same and DMS says "Up to date".
   `scripts/build.sh` sets `<fedora>.<date>.devHHMM`, so a test VM sees each local build
-  as a new version.
+  as a new version. Both also pass it as the build arg `IMAGE_VERSION`, and the
+  Containerfile's last step writes it to `/usr/lib/os-release` as `VERSION`,
+  `IMAGE_VERSION` and `OSTREE_VERSION` (fastfetch's Version line reads `VERSION`). That
+  step is last because the number changes every build: nothing before it reruns. Without
+  the arg (a plain `podman build`) `VERSION` is just the Fedora version. `build.sh`
+  removes Silverblue's own `VERSION` and `OSTREE_VERSION`, which named Silverblue's
+  build (45.20261206.0), not ours.
 - **On by default (owner, 2026-12-05):** "Check on startup" (`updaterCheckOnStart`) and
   "Notify me on new updates" (`updaterNotify`), in `/etc/skel` only. DMS checks at
   startup only while it polls, and it polls only for its bar widget or `updaterNotify`
@@ -3641,7 +3664,8 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
 - DMS can't show rpm-ostree's error text; that would need a DMS change. Use
   `rpm-ostree upgrade --check` in a terminal to see the error.
 - **Restart to finish (2026-12-05).** After **Install**, DMS says "Up to date" and never
-  asks for a restart, and the nightly timer stages updates without a word. So
+  asks for a restart (its next check lists the same update again until the restart:
+  Known DMS and Dux Files bugs), and the nightly timer stages updates without a word. So
   `oni-update-ready.path` watches `/run/ostree/staged-deployment` (ostree writes it for
   every staged update, from any tool) and `whats-new ready` sends one notification per
   update, with **What's new** and **Restart…** (`dms ipc call powermenu open`, so the

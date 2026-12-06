@@ -62,9 +62,17 @@ downloads nothing extra.
   deploy`) gets no notification. While a
   notification waits for an answer, a newer update gets none: the open one already says
   to restart, and its **What's new** button reads the newest notes.
-- The window shows notes from an update that waits for a restart (read from that
-  deployment on disk), then the notes new in this version, then the 40 before them. The
-  launcher's **What's new** entry and `ujust whats-new` show the same list.
+- The window shows the version you run under its title. An update that waits for a
+  restart comes first, by number ("ONI BLUE 45.20261207.91 installs the next time you
+  restart."), with its notes when it has any (read from that deployment on disk; none
+  when it lacks this version's newest note, like an older image). A deployment on the
+  same image (`rpm-ostree install`, boot options) isn't another version, so it gets no
+  section. Then the notes new in this version, then the 40 before them. The launcher's
+  **What's new** entry and `ujust whats-new` show the same list.
+- **Where the version number shows:** under What's new's title, fastfetch's **Version**
+  line, `rpm-ostree status`, and `/usr/lib/os-release` (`VERSION`, `IMAGE_VERSION`).
+  It's `<fedora>.<date>.<run>`, for example 45.20261206.90: Fedora 45, built on
+  6 December 2026 (UTC), GitHub build 90. MAINTAINING → Software updates → Version label.
 - The notes stay in English; the window says so when the PC uses another language. Its
   headings are translated.
 
