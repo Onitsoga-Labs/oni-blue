@@ -283,9 +283,13 @@ def fingerprint():
 
 
 def nudge():
-    """Quickshell watches ~/.local/share as a parent of its app folders: a file made
-    and removed there makes it reread every entry."""
-    f = DATA + "/.oni-apps-rescan"
+    """Make Quickshell reread every app entry: a file made and removed in an app folder
+    it watches. Not in ~/.local/share: dux-qt-base, which DMS moves to, ignores changes
+    in parent folders. It happens during the run, which systemd doesn't watch, so
+    oni-apps-rescan.path starts no second run."""
+    d = DATA + "/applications"
+    os.makedirs(d, exist_ok=True)
+    f = d + "/.oni-apps-rescan"
     open(f, "w").close()
     os.remove(f)
 

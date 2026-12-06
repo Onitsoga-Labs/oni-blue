@@ -727,8 +727,12 @@ The fix, without touching DMS:
      nothing. Aliases no pin needs are removed. It never writes over a file it didn't
      make, and never changes a pin or a DMS setting. If `session.json` can't be read
      (missing, or caught half-written), it changes nothing.
-  3. Makes and removes `~/.local/share/.oni-apps-rescan` when an app file changed (or an
-     alias did): Quickshell watches that folder as a parent, so it rereads everything.
+  3. Makes and removes `~/.local/share/applications/.oni-apps-rescan` when an app file
+     changed (or an alias did): Quickshell rereads every entry when an app folder
+     changes. Not one folder up, in `~/.local/share`: Quickshell 0.3.2 rereads on a
+     change there too, but dux-qt-base, the fork DMS moves to, ignores parent folders.
+     The nudge happens during the run, which systemd doesn't watch, so it starts no
+     second run (checked in the VM: one run, then none for 15 s).
      A change to `session.json` alone doesn't cause a reread.
 
 Every case, and what the pin does:
