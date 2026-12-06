@@ -666,6 +666,13 @@ for d in google microsoft vivaldi; do test ! -e "/var/opt/$d"; done
 # Tailscale isn't in the image: `ujust install-tailscale` adds it from Tailscale's own repo
 grep -q '^install-tailscale' /usr/share/oni-blue/just/oni-blue.just
 ( ! rpm -q tailscale )
+# Added by ujust only, never shipped (docs/MAINTAINING.md -> ujust install commands)
+for r in install-docker install-vscode channel ssh; do grep -q "^$r " /usr/share/oni-blue/just/oni-blue.just; done
+( ! rpm -q moby-engine ) && ( ! rpm -q code )
+( ! systemctl -q is-enabled sshd.service )   # SSH stays off until ujust ssh on (owner, 2026-12-01)
+# install-docker layers Fedora's own Docker build under these names (Fedora 45: recheck
+# them with dnf repoquery after a Fedora upgrade)
+grep -q 'pkgs="moby-engine docker-compose docker-buildx"' /usr/share/oni-blue/just/oni-blue.just
 test -x /usr/libexec/oni-blue/self-test && bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
 test -L /etc/systemd/user/timers.target.wants/oni-claude-desktop-update.timer
 test -L /etc/systemd/user/timers.target.wants/oni-flatpak-update-user.timer
