@@ -501,6 +501,151 @@ install-tailscale *args:
     flatpak install -y --noninteractive flathub dev.deedles.Trayscale || echo "Trayscale didn't install; get it from Bazaar later."
     [ "$rc" = 3 ] || echo "Done. Open Trayscale, or run: tailscale up"
 
+# Fedora's own Docker build (moby-engine, Compose, Buildx): no third-party repository, so
+# it never holds back a Fedora upgrade (Docker's own repo has a Fedora version in its path
+# and lags behind new releases). You join the docker group, which can do anything root
+# can: someone who isn't an admin gets that too once an admin types the password. Layered
+# packages put their groups in /usr/lib/group, and usermod only reads /etc/group, so the
+# line is copied first. Containers and images stay in /var/lib/docker after --remove.
+# Podman and toolbox keep working. docs/MAINTAINING.md -> ujust install commands
+# Docker Engine from Fedora's packages. Add --remove to undo
+install-docker *args:
+    #!/usr/bin/bash
+    set -euo pipefail
+    pkgs="moby-engine docker-compose docker-buildx"
+    case "{{args}}" in
+      --remove)
+        pkexec sh -c 'systemctl disable --now docker.socket docker.service 2>/dev/null; rpm-ostree uninstall $1' sh "$pkgs" \
+            || { echo "Docker wasn't removed (not added with this command, or another update is running: try again later)."; exit 1; }
+        echo "Docker is removed after you restart. Its containers and images stay in /var/lib/docker."
+        exit 0 ;;
+      "") ;;
+      *) echo "Use: ujust install-docker [--remove]"; exit 1 ;;
+    esac
+    echo "Adding Docker (you'll be asked for an admin's password once)…"
+    # Exit 3: added, but it couldn't go live (say an update is waiting): it works after a restart.
+    rc=0
+    pkexec sh -c 'if ! command -v dockerd >/dev/null; then
+            rpm-ostree install --idempotent --apply-live -y $2 || rpm-ostree install --idempotent -y $2 || exit 1
+            command -v dockerd >/dev/null || exit 3
+        fi
+        systemd-sysusers >/dev/null 2>&1 || true
+        grep -q "^docker:" /etc/group || grep "^docker:" /usr/lib/group >> /etc/group || exit 1
+        usermod -aG docker "$1" || exit 1
+        systemctl enable --now docker.socket' sh "$(id -un)" "$pkgs" || rc=$?
+    case $rc in
+      0) echo "Done. Log out and back in once (for the docker group), then try: docker run hello-world" ;;
+      3) echo "Docker is added. Restart, then run ujust install-docker again to finish." ;;
+      126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+      *) echo "Docker wasn't added. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
+    esac
+
+# Visual Studio Code from Microsoft's signed repository. Its path has no Fedora version,
+# so it never holds back a Fedora upgrade, and VS Code updates with the system. The
+# Flathub app runs in a sandbox that sees little of your tools and toolbox. The repo file
+# goes only after the package (without it a layered package stops updates), and when
+# the install fails. Settings stay in ~/.config/Code after --remove.
+# docs/MAINTAINING.md -> ujust install commands
+# VS Code from Microsoft's repository. Add --remove to undo
+install-vscode *args:
+    #!/usr/bin/bash
+    set -euo pipefail
+    case "{{args}}" in
+      --remove)
+        pkexec sh -c 'rpm-ostree uninstall code && rm -f /etc/yum.repos.d/vscode.repo' \
+            || { echo "VS Code wasn't removed (not added with this command, or another update is running: try again later)."; exit 1; }
+        echo "VS Code is removed after you restart. Your settings stay in ~/.config/Code."
+        exit 0 ;;
+      "") ;;
+      *) echo "Use: ujust install-vscode [--remove]"; exit 1 ;;
+    esac
+    echo "Adding VS Code (you'll be asked for an admin's password once)…"
+    rc=0
+    pkexec sh -c 'if ! command -v code >/dev/null; then
+            [ -f /etc/yum.repos.d/vscode.repo ] || printf "%s\n" "[code]" "name=Visual Studio Code" \
+                "baseurl=https://packages.microsoft.com/yumrepos/vscode" "enabled=1" "gpgcheck=1" \
+                "gpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/vscode.repo || exit 1
+            rpm-ostree install --idempotent --apply-live -y code || rpm-ostree install --idempotent -y code \
+                || { rpm-ostree status --json | grep -q "\"code\"" || rm -f /etc/yum.repos.d/vscode.repo; exit 1; }
+            command -v code >/dev/null || exit 3
+        fi' || rc=$?
+    case $rc in
+      0) echo "Done. VS Code is in your apps." ;;
+      3) echo "VS Code is added. It's in your apps after you restart." ;;
+      126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+      *) echo "VS Code wasn't added. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
+    esac
+
+# Updates come from one channel. stable: a build that also passed a test boot. testing:
+# every build that passes the build's checks, often a day ahead. Switching keeps the
+# signature check (the same signed images), your files and your settings, and applies at
+# the next restart. Back to stable can mean an older version until stable catches up;
+# what's new stays quiet then. Only for a PC that follows ONI BLUE's :stable or :testing.
+# docs/MAINTAINING.md -> Who can update
+# Update channel: stable or testing (switching needs an admin)
+channel which="":
+    #!/usr/bin/env bash
+    set -u
+    st="$(rpm-ostree status --json 2>/dev/null)" || { echo "rpm-ostree didn't answer. Try again in a minute."; exit 1; }
+    now="$(jq -r '.deployments[] | select(.booted) | ."container-image-reference" // empty' <<<"$st")"
+    next="$(jq -r '.deployments[0]."container-image-reference" // empty' <<<"$st")"
+    tag() { case "$1" in *ghcr.io/onitsoga-labs/oni-blue*:stable) echo stable ;; *ghcr.io/onitsoga-labs/oni-blue*:testing) echo testing ;; *) echo "${1:-unknown}" ;; esac; }
+    case "{{which}}" in
+      "") echo "Channel: $(tag "$now")"
+          [ "$next" != "$now" ] && echo "After the next restart: $(tag "$next")"
+          echo "Switch: ujust channel stable, or ujust channel testing"; exit 0 ;;
+      stable|testing) ;;
+      *) echo "Use: ujust channel [stable|testing]"; exit 1 ;;
+    esac
+    case "$(tag "$next")" in
+      {{which}}) echo "Already on {{which}}$([ "$next" != "$now" ] && echo " after the next restart")."; exit 0 ;;
+      stable|testing) ;;
+      *) echo "This PC follows $next, not an ONI BLUE channel. Nothing changed."; exit 1 ;;
+    esac
+    echo "Switching to {{which}} (you'll be asked for an admin's password)…"
+    rc=0
+    pkexec rpm-ostree rebase "${next%:*}:{{which}}" || rc=$?
+    case $rc in
+      0) echo "Done. Restart to switch to {{which}}." ;;
+      126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+      *) echo "The switch didn't finish. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
+    esac
+
+# The SSH server, off by default with port 22 closed (owner, 2026-12-01). "on" starts it
+# and opens port 22 (the firewall's own local rules: ujust firewall); "off" stops it and
+# closes the port. While it's on, anyone on your network can try your accounts'
+# passwords: use strong ones, or keys (~/.ssh/authorized_keys plus "PasswordAuthentication
+# no" in /etc/ssh/sshd_config.d/). docs/MAINTAINING.md -> ujust install commands
+# Remote login (SSH): on, off or status (on and off need an admin)
+ssh state="status":
+    #!/usr/bin/env bash
+    set -u
+    where="ssh $(id -un)@$(uname -n).local"
+    case "{{state}}" in
+      status)
+        if systemctl -q is-active sshd.service; then echo "On. From another computer: $where"
+        else echo "Off. Turn it on: ujust ssh on"; fi ;;
+      on)
+        echo "While it's on, anyone on your network can try to sign in with this PC's passwords."
+        rc=0
+        pkexec sh -c 'systemctl enable --now sshd.service || exit 1; /usr/libexec/oni-blue/firewall open 22/tcp >/dev/null || exit 2' || rc=$?
+        case $rc in
+          0) echo "On. From another computer: $where"; echo "Turn it off: ujust ssh off" ;;
+          2) echo "The SSH server is on, but port 22 isn't open in the firewall (see above)." ;;
+          126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+          *) echo "The SSH server didn't start. See: journalctl -u sshd"; exit 1 ;;
+        esac ;;
+      off)
+        rc=0
+        pkexec sh -c 'systemctl disable --now sshd.service || exit 1; /usr/libexec/oni-blue/firewall close 22/tcp >/dev/null 2>&1; exit 0' || rc=$?
+        case $rc in
+          0) echo "Off, and port 22 is closed." ;;
+          126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+          *) echo "The SSH server didn't stop. See: journalctl -u sshd"; exit 1 ;;
+        esac ;;
+      *) echo "Use: ujust ssh on|off|status"; exit 1 ;;
+    esac
+
 # Claude Desktop from Anthropic's signed repository, updated daily (no restart). Add --remove to undo
 install-claude-desktop *args:
     #!/bin/bash
