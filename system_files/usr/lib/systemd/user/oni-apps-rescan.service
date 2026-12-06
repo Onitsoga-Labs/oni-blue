@@ -1,12 +1,15 @@
-# Makes Quickshell reread app entries (oni-apps-rescan.path). It watches ~/.local/share
-# as a parent of its app folders, so a file made and removed there starts a rescan. That
-# folder isn't one oni-apps-rescan.path watches, so this can't start itself again.
-# The second's wait lets an updater finish writing and folds a burst of changes into one
-# rescan: systemd doesn't watch the folders while this runs.
+# Keeps dock pins opening the right app and makes Quickshell reread app entries
+# (/usr/libexec/oni-blue/dock-pins). Started at login and by oni-apps-rescan.path.
+# It nudges ~/.local/share, a folder Quickshell watches as a parent of its app folders;
+# oni-apps-rescan.path doesn't watch that folder, so this can't start itself again.
+# systemd doesn't watch the paths while this runs, so a burst of changes is one run.
 [Unit]
 ConditionUser=!greeter
-Description=Reread app entries for the dock and launcher
+Description=Keep dock pins working and reread app entries
 
 [Service]
 Type=oneshot
-ExecStart=/bin/sh -c 'sleep 1; : > "%h/.local/share/.oni-apps-rescan"; rm -f "%h/.local/share/.oni-apps-rescan"'
+ExecStart=/usr/libexec/oni-blue/dock-pins
+
+[Install]
+WantedBy=graphical-session.target

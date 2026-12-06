@@ -1,0 +1,316 @@
+#!/usr/bin/python3 -I
+"""Keeps every dock pin opening the right app, then makes the dock reread app entries.
+
+Run by oni-apps-rescan.service: at login, when a file in your app folders changes, and
+when your pins change. docs/MAINTAINING.md -> Dock pins after app updates.
+
+A DMS pin is a text: a desktop id, or a window's app id. The dock finds its app with
+Quickshell's DesktopEntries.heuristicLookup: an entry with that id, else the first
+entry whose StartupWMClass matches, in no set order. Windows join their pin when their
+app id equals that text, so the text must stay as it is. When a pin finds nothing that
+runs, or finds several entries that could win, this writes a hidden alias with the
+pin's own id (NoDisplay, so the launcher doesn't list it) that opens the best match:
+  - a pin whose app was renamed (Gear Lever's "keep both versions", a new file name):
+    the entry with the same id, window class or name as before (remembered in
+    ~/.local/state/oni-blue/dock-pins.json while the pin worked);
+  - a pin matched by window class when several entries share that class (an old
+    version left next to a new one, or one app from two sources): the one it opened
+    before, else one in your own folders, else the newest version;
+  - an entry whose program is gone: the same search.
+Only files marked X-Oni-Pin-Alias are ever written or removed. Pins and DMS settings
+are never changed. No match (the app was uninstalled): nothing is done, and the pin
+stays as DMS shows it until the app comes back or you unpin it. When session.json
+can't be read, nothing is changed.
+"""
+import json
+import os
+import re
+import shlex
+import shutil
+import sys
+import time
+
+HOME = os.path.expanduser("~")
+DATA = os.environ.get("XDG_DATA_HOME") or HOME + "/.local/share"
+STATE = (os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state")
+APPS = DATA + "/applications"
+USER_DIRS = [APPS, DATA + "/flatpak/exports/share/applications"]
+SESSION = STATE + "/dms/session.json"
+MEMORY = STATE + "/oni-blue/dock-pins.json"
+SEEN = STATE + "/oni-blue/dock-pins.seen"
+MARK = "X-Oni-Pin-Alias"
+
+
+def data_dirs():
+    dirs = [DATA]
+    for d in (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":"):
+        if d and d not in dirs:
+            dirs.append(d)
+    if DATA + "/flatpak/exports/share" not in dirs:
+        dirs.insert(1, DATA + "/flatpak/exports/share")
+    if "/var/lib/flatpak/exports/share" not in dirs:
+        dirs.append("/var/lib/flatpak/exports/share")
+    return [d + "/applications" for d in dirs]
+
+
+def parse(path):
+    """The [Desktop Entry] group's keys (no translations)."""
+    keys, group = {}, None
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("["):
+                    group = line
+                elif group == "[Desktop Entry]" and "=" in line and not line.startswith("#"):
+                    k, v = line.split("=", 1)
+                    if "[" not in k:
+                        keys.setdefault(k.strip(), v.strip())
+    except OSError:
+        return None
+    return keys
+
+
+def entries():
+    """Desktop id -> entry, first folder wins (yours before the system's)."""
+    found = {}
+    for base in data_dirs():
+        for root, _, files in os.walk(base, followlinks=True):
+            for name in files:
+                if not name.endswith(".desktop"):
+                    continue
+                path = os.path.join(root, name)
+                did = os.path.relpath(path, base)[:-8].replace("/", "-")
+                if did in found:
+                    continue
+                k = parse(path)
+                if k is None or k.get("Type", "Application") != "Application":
+                    continue
+                try:
+                    mtime = os.stat(path).st_mtime_ns
+                except OSError:
+                    mtime = 0
+                found[did] = dict(k, _id=did, _path=path, _alias=k.get(MARK) == "true",
+                                  _hidden=k.get("Hidden") == "true", _mtime=mtime)
+    return found
+
+
+def kind(e):
+    """Where an entry's app comes from: one app from two sources is two kinds."""
+    if "X-Flatpak" in e:
+        return "flatpak"
+    if any(k.startswith("X-AppImage") for k in e) or ".appimage" in e.get("Exec", "").lower() \
+            or e["_id"].lower().startswith("gearlever"):
+        return "appimage"
+    return "other"
+
+
+def program(e):
+    """The program an entry starts, or None."""
+    try:
+        argv = shlex.split(e.get("Exec", ""))
+    except ValueError:
+        return None
+    while argv and (argv[0] == "env" or "=" in argv[0] and not argv[0].startswith("/")):
+        argv.pop(0)
+    return argv[0] if argv else None
+
+
+def runs(e):
+    """True when the entry's program is there (TryExec first, as the spec says)."""
+    if e["_hidden"] or not e.get("Name"):
+        return False
+    for p in (e.get("TryExec"), program(e)):
+        if p:
+            return bool(shutil.which(p)) if not p.startswith("/") else os.access(p, os.X_OK)
+    return False
+
+
+def version_key(s):
+    return [(0, int(t), "") if t.isdigit() else (1, 0, t) for t in re.split(r"(\d+)", s.lower()) if t]
+
+
+def pins():
+    """Every pinned id, or None when session.json can't be read (missing, or caught
+    half-written): then nothing is changed."""
+    try:
+        with open(SESSION, encoding="utf-8") as f:
+            s = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(s, dict):
+        return None
+    out = []
+    for lst in list((s.get("dockPins") or {}).values()) + [s.get("barPinnedApps") or []]:
+        for p in lst if isinstance(lst, list) else []:
+            if isinstance(p, str) and p and not p.startswith("__") and p not in out:
+                out.append(p)
+    return out
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def save(path, value):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    t = path + ".new"
+    with open(t, "w", encoding="utf-8") as f:
+        json.dump(value, f, indent=1)
+    os.replace(t, path)
+
+
+def by_id(all_, pid):
+    e = all_.get(pid)
+    if e is None:
+        low = pid.lower()
+        e = next((v for k, v in all_.items() if k.lower() == low), None)
+    return e
+
+
+def best(cands, mem):
+    """The same kind of install the pin opened before (a Flatpak stays a Flatpak), the
+    same window class, the same name, then the newest file: with an old and a new
+    version side by side, the one installed last. Then your own folders, the highest
+    version in the id."""
+    def score(e):
+        return (kind(e) == mem.get("kind", "\0"),
+                e.get("StartupWMClass", "") == mem.get("cls", "\0"),
+                e.get("Name", "") == mem.get("name", "\0"),
+                e["_mtime"],
+                e["_path"].startswith(DATA + "/"),
+                version_key(e["_id"]))
+    return max(cands, key=score)
+
+
+def remember(e):
+    return {"id": e["_id"], "name": e.get("Name", ""), "cls": e.get("StartupWMClass", ""),
+            "kind": kind(e)}
+
+
+def alias_text(pid, e):
+    lines = ["[Desktop Entry]", "Type=Application",
+             f"Name={e.get('Name', pid)}", f"Exec={e.get('Exec', '')}"]
+    for k in ("Icon", "Path", "Terminal", "TryExec"):
+        if e.get(k):
+            lines.append(f"{k}={e[k]}")
+    lines += ["NoDisplay=true", f"{MARK}=true", f"X-Oni-Pin-Alias-Of={e['_id']}",
+              "Comment=Made by ONI BLUE so a dock pin keeps working (dock-pins)"]
+    return "\n".join(lines) + "\n"
+
+
+def write(path, text):
+    try:
+        with open(path, encoding="utf-8") as f:
+            if f.read() == text:
+                return False
+    except OSError:
+        pass
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    t = os.path.join(os.path.dirname(path), "." + os.path.basename(path) + ".new")
+    with open(t, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(t, path)
+    return True
+
+
+def keep_pins():
+    """Writes or removes aliases. True when something changed."""
+    pinned = pins()
+    if pinned is None:
+        return False                  # can't read the pins: leave every alias as it is
+    all_ = entries()
+    real = {k: v for k, v in all_.items() if not v["_alias"]}
+    memory = load(MEMORY, {})
+    if not isinstance(memory, dict):
+        memory = {}
+    changed = False
+    wanted = set()
+    for pid in pinned:
+        e = by_id(real, pid)
+        mem = memory.get(pid) if isinstance(memory.get(pid), dict) else {}
+        if e and runs(e):
+            memory[pid] = remember(e)
+            continue
+        low = pid.lower()
+        by_cls = [v for v in real.values() if v.get("StartupWMClass", "").lower() == low and runs(v)]
+        if not e and len(by_cls) == 1:
+            memory[pid] = remember(by_cls[0])
+            continue                  # Quickshell's own class match finds the only one
+        cands = by_cls[:]
+        for v in real.values():
+            if v in cands or not runs(v):
+                continue
+            # Not the program: every Flatpak starts "flatpak", and an AppImage's file
+            # name changes with its version
+            if (mem.get("id") and v["_id"] == mem["id"]) or \
+               (mem.get("cls") and v.get("StartupWMClass") == mem["cls"]) or \
+               (mem.get("name") and v.get("Name") == mem["name"]):
+                cands.append(v)
+        own = all_.get(pid)
+        if not cands or (own and not own["_alias"] and own["_path"] == f"{APPS}/{pid}.desktop"):
+            continue                  # nothing to open, or your own file sits there: leave it
+        b = best(cands, mem)
+        wanted.add(pid)
+        changed |= write(f"{APPS}/{pid}.desktop", alias_text(pid, b))
+    for k, v in all_.items():         # aliases no pin needs any more
+        if v["_alias"] and k not in wanted and v["_path"].startswith(APPS + "/"):
+            try:
+                os.remove(v["_path"])
+                changed = True
+            except OSError:
+                pass
+    # Kept for pins only: an unpinned app's memory would steer nothing
+    save(MEMORY, {p: m for p, m in memory.items() if p in pinned})
+    return changed
+
+
+def fingerprint():
+    out = []
+    for d in USER_DIRS:
+        try:
+            for n in sorted(os.listdir(d)):
+                if n.endswith(".desktop"):
+                    st = os.stat(os.path.join(d, n))
+                    out.append(f"{d}/{n}:{st.st_mtime_ns}:{st.st_size}")
+        except OSError:
+            pass
+    return "\n".join(out)
+
+
+def nudge():
+    """Quickshell watches ~/.local/share as a parent of its app folders: a file made
+    and removed there makes it reread every entry."""
+    f = DATA + "/.oni-apps-rescan"
+    open(f, "w").close()
+    os.remove(f)
+
+
+def main():
+    if "--no-wait" not in sys.argv:
+        time.sleep(1)                 # let an updater finish writing
+    try:
+        changed = keep_pins()
+    except Exception as e:            # a broken pin must never stop the reread
+        print(f"dock-pins: {e}", file=sys.stderr)
+        changed = False
+    fp = fingerprint()
+    seen = ""
+    try:
+        with open(SEEN, encoding="utf-8") as f:
+            seen = f.read()
+    except OSError:
+        pass
+    if changed or fp != seen:
+        nudge()
+        os.makedirs(os.path.dirname(SEEN), exist_ok=True)
+        with open(SEEN, "w", encoding="utf-8") as f:
+            f.write(fp)
+
+
+if __name__ == "__main__":
+    main()

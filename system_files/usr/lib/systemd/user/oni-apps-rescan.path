@@ -6,13 +6,17 @@
 [Unit]
 # Not for the login screen: its user (greeter) runs user services too
 ConditionUser=!greeter
-Description=Watch your app entries for changes made in place
+Description=Watch your app entries and dock pins
 
 [Path]
 PathChanged=%h/.local/share/applications
 # Missing at login until the first app installed for this account only: Quickshell
 # never watches it then, systemd waits for it
 PathChanged=%h/.local/share/flatpak/exports/share/applications
+# Apps installed for everyone: a renamed or removed one may leave a pin that needs an alias
+PathChanged=/var/lib/flatpak/exports/share/applications
+# DMS saves dock pins here: dock-pins remembers each pin's app while it works
+PathChanged=%h/.local/state/dms/session.json
 Unit=oni-apps-rescan.service
 
 [Install]
