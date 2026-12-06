@@ -267,6 +267,7 @@ systemctl --global enable oni-whats-new.service       # after an update: what ch
 systemctl --global enable oni-update-ready.service oni-update-ready.path  # an update waits for a restart: say so, once
 systemctl --global enable oni-container-apps.timer    # toolbox and distrobox apps in the launcher and dock
 systemctl --global enable oni-container-apps.path     # ...and from the first container made during a session
+systemctl --global enable oni-apps-rescan.path        # dock pins follow apps updated in place
 systemctl --global enable oni-presets-first-apply.service  # a new account's first login: the installer's Windows/Mac/GNOME pick, once (only with its marker)
 systemctl --global enable oni-thorium-update.timer   # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily Thorium update)
 systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
@@ -1040,6 +1041,7 @@ grep -q 'oni-blue/whats-new show' /usr/share/applications/com.onitsoga.OniBlue.W
 # Toolbox and distrobox apps: copies in ~/.local/share/applications (container-apps)
 test -L /etc/systemd/user/timers.target.wants/oni-container-apps.timer
 test -L /etc/systemd/user/default.target.wants/oni-container-apps.path
+test -L /etc/systemd/user/graphical-session.target.wants/oni-apps-rescan.path
 test -x /usr/libexec/oni-blue/container-apps
 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/container-apps
 # Toolbox app (docs/MAINTAINING.md -> Toolbox app); toolbox create must still take -y

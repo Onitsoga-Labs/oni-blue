@@ -1,0 +1,12 @@
+# Makes Quickshell reread app entries (oni-apps-rescan.path). It watches ~/.local/share
+# as a parent of its app folders, so a file made and removed there starts a rescan. That
+# folder isn't one oni-apps-rescan.path watches, so this can't start itself again.
+# The second's wait lets an updater finish writing and folds a burst of changes into one
+# rescan: systemd doesn't watch the folders while this runs.
+[Unit]
+ConditionUser=!greeter
+Description=Reread app entries for the dock and launcher
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'sleep 1; : > "%h/.local/share/.oni-apps-rescan"; rm -f "%h/.local/share/.oni-apps-rescan"'

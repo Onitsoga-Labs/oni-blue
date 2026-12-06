@@ -656,6 +656,43 @@ desktop id and the dock groups it with its pin. Inside:
 - No toolbox is made at install or login: most people never need the download.
 - Typed in a terminal, `toolbox-open` runs in that terminal instead of a new window.
 
+### Dock pins after app updates
+
+The owner saw a pinned app, after an update, open the old version or nothing at all
+(2026-12-05, reproduced in the VM with quickshell 0.3.2 and DMS 2.1.2):
+- Quickshell rereads app entries only on a folder change
+  (`src/core/desktopentrymonitor.cpp`, `directoryChanged`, then a full rescan). An
+  updater that rewrites a `.desktop` file in place (`>`) makes no folder change, so DMS
+  keeps the old entry, `Exec` included. The dock builds its pin-to-entry map on
+  `applicationsChanged` (`Modules/SurfaceWidgets/ApplicationStrip.qml`) and a click on a
+  pin whose entry is null does nothing (`Services/SessionService.qml`, no error).
+- It also watches every parent folder (`~/.local/share`, `~/.local`, the home), so any
+  unrelated file made there rescans everything. That's why it was "not always".
+- A folder missing when DMS starts is never watched. `~/.local/share/flatpak/exports/share/applications`
+  is missing until the first app installed for one account only.
+
+The fix, without touching DMS:
+- `oni-apps-rescan.path` (user, `graphical-session.target`) watches
+  `~/.local/share/applications` and the user Flatpak folder with `PathChanged`, which fires
+  when a file there is closed after writing. `oni-apps-rescan.service` waits a second,
+  then makes and removes `~/.local/share/.oni-apps-rescan`; Quickshell watches that folder
+  as a parent, so it rescans. The path unit doesn't watch while the service runs, so a
+  burst of writes gives one rescan, and the marker sits outside the watched folders.
+- `claude-desktop-update` writes its entry next to the old one and renames it over.
+- Already safe: system Flatpak updates replace the export link with a rename;
+  `container-apps` writes atomically; Gear Lever and `claude-desktop-update` run
+  `update-desktop-database`, which renames `mimeinfo.cache` into place.
+
+Not fixed: a pin saved from a window matches by `StartupWMClass` when the id doesn't
+match, and Quickshell picks the first match in hash order. Two entries with the same
+`StartupWMClass` (an old version left next to a new one) can open the wrong one. A pin
+whose file was renamed (Gear Lever's "keep both versions") finds nothing. If that turns
+out to be common, oniLauncher's `DmsBridge.qml` could repair such pins.
+
+To check in the VM: pin an app, rewrite its `.desktop` file in place with a new `Exec`
+(`cat > file`), click the pin: the new command runs.
+`journalctl --user -u oni-apps-rescan` shows one run per change.
+
 ### Launcher
 
 Oni Blue's own launcher (card ONI-128, design in `docs/design/launcher.md`) is the system

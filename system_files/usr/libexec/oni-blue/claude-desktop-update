@@ -69,9 +69,13 @@ chmod +x "$HOME/.local/bin/claude-desktop"
 ln -sfn "$ver" "$ROOT/current"
 
 mkdir -p "$DATA/applications" "$DATA/icons"
+# Written next to the entry, then renamed over it: the dock rereads app entries when the
+# folder changes, and never sees a half-written one (MAINTAINING.md -> Dock pins)
 for d in "$ROOT/$ver"/usr/share/applications/*.desktop; do
     [ -f "$d" ] || continue
-    sed -E "s|^Exec=[^ ]+|Exec=$HOME/.local/bin/claude-desktop|; s|^TryExec=.*|TryExec=$HOME/.local/bin/claude-desktop|" "$d" > "$DATA/applications/$(basename "$d")"
+    t="$DATA/applications/.$(basename "$d").new"
+    sed -E "s|^Exec=[^ ]+|Exec=$HOME/.local/bin/claude-desktop|; s|^TryExec=.*|TryExec=$HOME/.local/bin/claude-desktop|" "$d" > "$t"
+    mv -f "$t" "$DATA/applications/$(basename "$d")"
 done
 [ -d "$ROOT/$ver/usr/share/icons" ] && cp -rf "$ROOT/$ver/usr/share/icons/." "$DATA/icons/"
 update-desktop-database "$DATA/applications" 2>/dev/null || true
