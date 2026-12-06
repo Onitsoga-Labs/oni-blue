@@ -667,6 +667,9 @@ grep -q '^install-tailscale' /usr/share/oni-blue/just/oni-blue.just
 ( ! rpm -q tailscale )
 test -x /usr/libexec/oni-blue/self-test && bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
 test -L /etc/systemd/user/timers.target.wants/oni-claude-desktop-update.timer
+# Accounts (DMS Settings -> Users & accounts) and Homebrew's owner (docs/MAINTAINING.md -> Accounts)
+grep -q '^homebrew-owner ' /usr/share/oni-blue/just/oni-blue.just
+grep -q '^SUB_UID_COUNT' /etc/login.defs   # DMS's useradd gives new accounts toolbox's container ids
 # Self-protection
 test -L /etc/systemd/system/multi-user.target.wants/greenboot-healthcheck.service
 test -x /etc/greenboot/check/required.d/10-oni-blue-desktop.sh
