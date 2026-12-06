@@ -169,22 +169,25 @@ def check_folder(tdir, problems, repo):
 
 
 def check_desktop(path, problems):
-    have = {}
+    groups, group = {}, None   # {"[Desktop Entry]": {key: {lang: text}}}, actions too
     for line in path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("[") and line.strip() != "[Desktop Entry]":
-            break   # only the main group; actions would need the same, none ship yet
+        if line.startswith("["):
+            group = groups.setdefault(line.strip(), {})
+            continue
         m = re.match(r"^([A-Za-z]+)(?:\[([^\]]+)\])?=(.*)$", line)
-        if m and m.group(1) in DESKTOP_KEYS:
-            have.setdefault(m.group(1), {})[m.group(2) or ""] = m.group(3).strip()
-    for key in ("Name", "Comment"):
-        if key not in have:
-            problems.append(f"{path}: no {key}=")
-    for key, by_lang in have.items():
-        if "" not in by_lang:
-            problems.append(f"{path}: {key}[..] without the English {key}=")
-        for lang in LANGS:
-            if not by_lang.get(lang):
-                problems.append(f"{path}: missing {key}[{lang}]=")
+        if group is not None and m and m.group(1) in DESKTOP_KEYS:
+            group.setdefault(m.group(1), {})[m.group(2) or ""] = m.group(3).strip()
+    for name, have in groups.items():
+        where = path if name == "[Desktop Entry]" else f"{path} {name}"
+        for key in ("Name", "Comment") if name == "[Desktop Entry]" else ("Name",):
+            if key not in have:
+                problems.append(f"{where}: no {key}=")
+        for key, by_lang in have.items():
+            if "" not in by_lang:
+                problems.append(f"{where}: {key}[..] without the English {key}=")
+            for lang in LANGS:
+                if not by_lang.get(lang):
+                    problems.append(f"{where}: missing {key}[{lang}]=")
 
 
 def main():
