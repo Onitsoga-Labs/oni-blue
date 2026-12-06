@@ -17,6 +17,7 @@ to be ready in ~/.local/state/oni-blue/update-ready.json. The window reads
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -67,6 +68,12 @@ def newer_than(notes, seen):
     """The notes above `seen`; all of them when it isn't in the list (a long time away)."""
     ids = [n["id"] for n in notes]
     return notes[:ids.index(seen)] if seen in ids else notes
+
+
+def older(a, b):
+    """True when version a (45.20261206.89) is older than b; False when either is unknown."""
+    ka, kb = [tuple(int(t) for t in re.findall(r"\d+", v or "")) for v in (a, b)]
+    return bool(ka and kb) and ka < kb
 
 
 def deployments():
@@ -163,15 +170,19 @@ def login():
     seen = state.get("seen")
     if seen == top:
         return 0
+    booted, _ = deployments()
+    version = (booted or {}).get("version", "")
+    # An older version than the one last seen (a rollback): nothing new to say, and what
+    # was seen stays, so going forward again says nothing either
+    if older(version, state.get("version")):
+        return 0
     # The first login (a new account, or the first version with notes): nothing to say
-    state = {"seen": top, "since": seen or top}
+    state = {"seen": top, "since": seen or top, "version": version}
     write_json(STATE, state)
     if not seen:
         return 0
     fresh = newer_than(notes, seen)
     if fresh:
-        booted, _ = deployments()
-        version = (booted or {}).get("version", "")
         summary = tr("ONI BLUE updated to %1", version) if version else tr("ONI BLUE updated")
         if notify(summary, bullets(fresh), [("show", tr("What’s new"))]) == "show":
             show()
@@ -192,6 +203,9 @@ def ready():
     if not staged or not staged.get("checksum"):
         return 0
     if booted and image_of(staged) == image_of(booted):
+        return 0
+    # An older version (rpm-ostree deploy, by an admin) isn't an update either
+    if booted and older(staged.get("version"), booted.get("version")):
         return 0
     if (read_json(READY) or {}).get("checksum") == staged["checksum"]:
         return 0
