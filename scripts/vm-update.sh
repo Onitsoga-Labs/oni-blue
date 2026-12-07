@@ -34,8 +34,16 @@ grep -q 'rror' <<<"$out" && { echo "The update in the VM failed (above)." >&2; e
 grep -q UPDATE-WAITING <<<"$out" || { echo "The VM already runs this version."; exit 0; }
 t "the VM has the update"
 
-# Restart into it and wait for the desktop
-scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo systemd-run --on-active=2 systemctl reboot" 10 >/dev/null || true
+# Restart into it and wait for the desktop. The test disk keeps /boot on the root partition,
+# and systemd 262's gpt-auto generator wraps it in an automount that lets go after 2 idle
+# minutes; the update is written at shutdown, and with /boot let go it fails ("Remounting
+# /boot read-write: Invalid argument") and the VM comes back on the old version. Mounting
+# /boot right before the restart keeps it there. Installed PCs have /boot in fstab, so
+# systemd leaves it alone (2026-12-07).
+scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo systemctl start boot.mount; sudo systemd-run --on-active=2 systemctl reboot" 10 >/dev/null || true
 sleep 15
 scripts/vm-ready.sh
+want="$(jq -r '.manifests[] | select(.annotations["org.opencontainers.image.ref.name"] == "vmtest") | .digest' "$OCI/index.json")"
+got="$(scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo bootc status --format json | jq -r .status.booted.image.imageDigest" 15 | grep -o 'sha256:[0-9a-f]*' | tail -1)"
+[ "$got" = "$want" ] || { echo "The VM restarted on the old version: the update wasn't written at shutdown (journalctl -b -1 -u ostree-finalize-staged in the VM)." >&2; exit 1; }
 t "VM updated and back on the desktop"
