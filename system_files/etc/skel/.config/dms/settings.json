@@ -513,5 +513,14 @@
   "displayFontFamily": "IBM Plex Sans Light",
   "lockBeforeSuspend": true,
   "acLockTimeout": 600,
-  "batteryLockTimeout": 300
+  "batteryLockTimeout": 300,
+  "acMonitorTimeout": 300,
+  "acPostLockMonitorTimeout": 60,
+  "acSuspendTimeout": 1200,
+  "batteryMonitorTimeout": 180,
+  "batteryPostLockMonitorTimeout": 30,
+  "batterySuspendTimeout": 600,
+  "batteryNotifyLow": true,
+  "batteryAutoPowerSaver": true,
+  "acProfileName": "1"
 }

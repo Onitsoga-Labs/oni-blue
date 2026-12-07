@@ -1796,6 +1796,157 @@ display-manager.target`), so with auto-login DMS could ask first and say
   `powerprofilesctl get`. `status` isn't enough: it says "balanced" even when Quickshell
   gave up.
 
+## Sleep and battery
+
+Owner, 2026-12-07: sleep and save power well out of the box, on laptops and desktops,
+in every image. Before this, the image locked after 10 minutes (5 on battery) but never
+turned the screens off, never slept when idle, and the power button powered off at once.
+
+**Who does what.** logind handles the lid and the power and sleep keys
+(`/usr/lib/systemd/logind.conf.d/50-oni-blue-power.conf`). DMS handles idle: it fades
+the screens out, turns them off, locks and puts the computer to sleep, with separate
+times on battery and plugged in (DMS Settings → Power & sleep, per account). logind's
+own `IdleAction` stays off: Hyprland and DMS never set logind's idle hint, so it would
+never fire for a desktop session anyway.
+
+**Lid and keys** (logind; a file in `/etc/systemd/logind.conf.d/` wins):
+
+- Lid closed: sleep, on battery and plugged in. Docked or with an external screen:
+  keep running. These are systemd's defaults, written down so the build fails if
+  upstream changes them.
+- Power button: sleep (`HandlePowerKey=suspend`). systemd's default, `poweroff`, lost
+  unsaved work on a stray press, and on many laptops the button sits next to
+  Backspace. Fedora's GNOME does the same (`power-button-action` = suspend). Holding
+  the button still forces the PC off; that's the firmware. Power off from the power
+  menu (`Super+X`).
+- The hibernate key and a long press of the sleep key: sleep, since hibernation is off.
+
+**Idle** (DMS keys, seeded into new accounts from `/etc/skel/.config/dms/settings.json`):
+
+| | On battery | Plugged in, and desktops |
+|---|---|---|
+| Screens fade out and turn off (`batteryMonitorTimeout`, `acMonitorTimeout`) | 3 min | 5 min |
+| Lock (`batteryLockTimeout`, `acLockTimeout`, from 2026-12-02) | 5 min | 10 min |
+| Screens off after any lock (`*PostLockMonitorTimeout`) | 30 s | 1 min |
+| Sleep (`*SuspendTimeout`) | 10 min after the lock | 20 min after the lock |
+
+- The order is screens dark, then the lock, then sleep. DMS restarts its idle timers
+  when the screen locks (`onIsShellLockedChanged: _rearmIdleMonitors()` in
+  `Services/IdleService.qml`), so sleep counts from the lock: about 15 minutes after the
+  last key or mouse move on battery, 30 plugged in. The build checks that line; if DMS
+  changes it, fix the table and docs/FEATURES.md.
+- Between the screens going dark and the lock (2 minutes on battery, 5 plugged in), a
+  key or a mouse move brings the desktop back without a password.
+- Screens off after any lock: a lock you start yourself (`Super+L`) or the lid's goes
+  dark too. While locked, DMS's other screen timer is off (`postLockMonitorActive`).
+- Lock before sleep (`lockBeforeSuspend`): DMS holds a logind delay inhibitor ("Lock
+  before suspend") and locks before any sleep, the lid's and the power button's too,
+  so the computer wakes to the lock screen. The build checks the string in `/usr/bin/dms`.
+- Each timeout must be one of DMS's choices (`timeoutValues` in
+  `Modules/Settings/PowerSleepTab.qml`), or DMS Settings shows "Never" for it. The build
+  checks every one, and that the screens go dark before the lock.
+- What keeps the screen on: DMS's idle timers respect Wayland idle inhibitors (video
+  players and browsers playing video, full-screen games through the `oni-games` rule)
+  and apps that ask over D-Bus (`org.freedesktop.ScreenSaver`, which DMS's backend
+  serves). Idle sleep also waits while an app holds a logind sleep inhibitor, and
+  tries again when it lets go. Keep awake in quick settings stops all of it; with DMS's
+  default `keepAwakeBlocksSleep` off, closing the lid still sleeps.
+- Long jobs on a desktop (an image build, a download, a VM) don't count as use: with no
+  input, the PC sleeps after about 30 minutes unless the program holds an inhibitor. Use
+  Keep awake, or start the job with `systemd-inhibit --what=sleep <command>`.
+- Accounts made before this keep their settings (user-settings rule).
+  `ujust sleep-defaults apply` copies the same keys into the account through DMS's IPC
+  while it runs; `status` compares. The key list is the recipe's `keys=` line, which
+  the build reads. Values go in raw (`jq -r`): DMS's `settings set` stores
+  `String(value)` for text keys, so JSON quotes would be kept as part of the value.
+
+**Battery:**
+
+- DMS warns at 20% (`batteryNotifyLow`; DMS's own default is off) and at 10%
+  (`batteryNotifyCritical`, on by default).
+- At 20% and below, on battery, power saver goes on (`batteryAutoPowerSaver`, like
+  GNOME's automatic power saver). DMS never switches back by itself, so
+  `acProfileName` = `"1"` (Balanced) puts it back when the charger goes in. DMS does
+  this only on PCs with a battery. Someone who wants Performance when plugged in sets
+  DMS Settings → Battery → Profile on AC.
+- Otherwise Balanced, also on battery: power-profiles-daemon 0.30 is battery-aware, and
+  on battery its Intel and AMD drivers give Balanced the CPU's `balance_power` energy
+  setting instead of `balance_performance`. Power saver all the time on battery was
+  left out: it slows everything down. Its `amdgpu_panel_power` action (dimmer colors on
+  AMD laptop screens to save power) stays off, as upstream ships it: it changes how the
+  screen looks.
+- At 2%, UPower powers off cleanly. `CriticalPowerAction=Auto` tries hybrid sleep, then
+  hibernate, then power off, and the first two aren't available. UPower's own file,
+  unchanged; the build fails if it ever becomes Ignore or Suspend, which can run the
+  battery flat while asleep.
+
+**No hibernation** (`/usr/lib/systemd/sleep.conf.d/50-oni-blue.conf`): hibernate,
+suspend-then-hibernate and hybrid sleep are off. With Secure Boot on, the kernel refuses
+hibernation (lockdown); installs have zram and no swap on disk; resume would need the
+encrypted disk unlocked first; and a resume that fails loses the session. Systemd said
+"na" for it before too, but only because there was no swap: someone adding a swap file
+would have made UPower's critical action try hybrid sleep. Now `systemctl hibernate`
+says no. DMS still lists Hibernate in Power & sleep → Suspend behavior on PCs without
+Secure Boot (it reads `/sys/power/state`), and it fails there; its power menu leaves
+Hibernate out unless someone adds it. To turn it on, you need
+`AllowHibernation=yes` in `/etc/systemd/sleep.conf.d/`, a swap file, and resume set up.
+
+**Sleep state:** the kernel's choice for the PC (`MemorySleepMode` empty): s2idle on
+most new laptops, deep where the firmware prefers it. Forcing either one breaks resume
+on some PCs or drains the battery on others.
+
+**Devices** (checked in the image, 2026-12-07; nothing to add):
+
+- Audio codec power save on (`CONFIG_SND_HDA_POWER_SAVE_DEFAULT=1`); WirePlumber closes
+  idle outputs after 5 s.
+- PCIe ASPM: the firmware's policy (`CONFIG_PCIEASPM_DEFAULT`). `powersupersave` saves
+  more but hangs some devices.
+- SATA link power `med_power_with_dipm` (`CONFIG_SATA_MOBILE_LPM_POLICY=3`); NVMe power
+  states (APST) on, the kernel's default.
+- Wi-Fi power save on (`CONFIG_CFG80211_DEFAULT_PS=y`; NetworkManager leaves it alone).
+- USB autosuspend for the devices systemd's hwdb lists as safe (`60-autosuspend.rules`).
+  Turning it on for everything, as TLP and `powertop --auto-tune` do, makes some mice,
+  keyboards and USB audio cut out.
+- CPU: `intel_pstate` or `amd-pstate` (active, energy preference), set by
+  power-profiles-daemon; thermald on Intel PCs.
+- No TLP or auto-cpufreq: they set the same knobs as power-profiles-daemon and fight it.
+- Waking a desktop: the kernel lets USB keyboards wake the PC, not mice.
+  `/usr/lib/udev/rules.d/90-oni-blue-wake.rules` turns wake on for USB mice (HID boot
+  mouse interfaces) on desktop chassis types only (`/sys/class/dmi/id/chassis_type`); a
+  laptop in a bag with a mouse plugged in would keep waking. An empty file of the same
+  name in `/etc/udev/rules.d/` turns it off. Waking from deep sleep (S3) by USB also
+  needs the PC's firmware to allow it (often "USB wake" or "ErP" in its setup).
+
+**NVIDIA images** (docs/MAINTAINING.md → Graphics has the rest):
+
+- Sleep: video memory is kept (`NVreg_PreserveVideoMemoryAllocations=1`, saved to
+  `/var/tmp`). The current driver hooks the kernel's own suspend
+  (`NVreg_UseKernelSuspendNotifiers=1`, no nvidia-suspend services); the 580 series uses
+  NVIDIA's suspend, resume and hibernate services. `nvidia/build.sh` checks each.
+- nvidia-persistenced is masked (2026-12-07). It was only disabled, but the current
+  driver's `nvidia-persistenced` package has a udev rule (`60-nvidia-persistenced.rules`,
+  `SYSTEMD_WANTS`) that starts it whenever the card appears; a disable can't stop that.
+  Persistence keeps the card awake. `systemctl unmask` undoes it.
+- The NVIDIA chip off when idle on laptops with two graphics chips (runtime D3): the
+  driver's `60-nvidia.rules` sets the card's `power/control` to `auto`, and NVIDIA's
+  default (`NVreg_DynamicPowerManagement=0x03`) turns it on for RTX 30 laptops and
+  newer. RTX 20 and GTX 16 laptops (Turing) need `0x02`; left at NVIDIA's default until
+  it's tried on one. To try: `options nvidia NVreg_DynamicPowerManagement=0x02` in
+  `/etc/modprobe.d/`. To check: `cat /proc/driver/nvidia/gpus/*/power` ("Runtime D3
+  status") and `cat /sys/bus/pci/devices/<card>/power/runtime_status` ("suspended" when
+  idle). The 580 series' cards have no runtime D3.
+- nvidia-powerd (Dynamic Boost on laptops) stays as the driver ships it: its udev rule
+  starts it on the current driver; the 580 image enables it. Whether it keeps a
+  laptop's card awake is a check for real hardware.
+
+**Needs a real laptop to confirm** (a VM has no lid, battery or NVIDIA card): the lid
+closing and opening, docked and on battery; the battery times and warnings; power
+saver at 20% and Balanced back on the charger; UPower's power-off at 2%; mouse wake on a
+desktop; s2idle or deep sleep drain overnight; the NVIDIA card powering off and resuming.
+
+**Tests:** the build checks above. In the VM: `scripts/vm-checks/run.sh sleep`
+(`check-sleep.sh`).
+
 ## Steam: Big Picture full screen
 
 Hyprland takes a full-screen window out of full screen when another window opens on

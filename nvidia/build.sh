@@ -53,8 +53,11 @@ rm -f /tmp/os-release.oni /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:ublue
 grep -qx 'ID=oni-blue' /usr/lib/os-release
 
 # Persistence keeps the card awake: a laptop's NVIDIA chip could never power off.
-# Desktops don't need it either (Bazzite turns it off too).
+# Desktops don't need it either (Bazzite turns it off too). Masked, not only disabled:
+# the current driver's nvidia-persistenced package has a udev rule that starts it whenever
+# the card shows up (SYSTEMD_WANTS), which a disable can't stop. `systemctl unmask` undoes it.
 systemctl disable nvidia-persistenced.service
+systemctl mask nvidia-persistenced.service
 # The 580 series still suspends through these (the current driver uses the kernel's own)
 if [ "$VARIANT" = nvidia-legacy ]; then
   for u in nvidia-suspend nvidia-resume nvidia-hibernate; do
@@ -104,7 +107,17 @@ grep -q '/nvidia\.ko' /tmp/initrd.list || { echo "No NVIDIA driver in the initra
 rm -f /tmp/initrd.list
 grep -q 'force_drivers.*i915 amdgpu nvidia' /usr/lib/dracut/dracut.conf.d/99-nvidia.conf
 grep -rqs 'NVreg_PreserveVideoMemoryAllocations=1' /usr/lib/modprobe.d /etc/modprobe.d || { echo "NVIDIA won't keep video memory over suspend" >&2; exit 1; }
-! systemctl is-enabled -q nvidia-persistenced.service
+# Sleep: the current driver hooks the kernel's own suspend (UseKernelSuspendNotifiers);
+# the 580 series needs NVIDIA's suspend and resume services. One of the two must be there.
+if [ "$VARIANT" = nvidia-legacy ]; then
+  systemctl is-enabled -q nvidia-suspend.service && systemctl is-enabled -q nvidia-resume.service
+else
+  grep -rqs 'NVreg_EnableS0ixPowerManagement=1' /usr/lib/modprobe.d /etc/modprobe.d \
+    || systemctl is-enabled -q nvidia-suspend.service \
+    || { echo "NVIDIA: neither kernel suspend notifiers nor nvidia-suspend.service" >&2; exit 1; }
+fi
+# Never started, not even by the package's udev rule (masked; the card can power off)
+[ "$(systemctl is-enabled nvidia-persistenced.service 2>/dev/null)" = masked ]
 grep -qx "IMAGE_ID=$IMG" $OSR && grep -qx "VARIANT_ID=$IMG" $OSR
 grep -q nouveau /usr/lib/bootc/kargs.d/00-oni-nvidia.toml
 [ ! -e /etc/xdg/autostart/nvidia-settings-load.desktop ]

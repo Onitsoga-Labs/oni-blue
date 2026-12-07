@@ -2740,6 +2740,7 @@
       'system tray': 'wifi bluetooth volume clock battery',
       notifications: 'alerts messages notification center',
       'charge limit': 'battery health laptop power',
+      sleep: 'suspend standby lid power button screen off display timeout idle lock battery life hibernate',
       terminal: 'command line shell console cmd powershell',
       'browser picker': 'browser profile chrome firefox web epiphany links incognito private',
       desktops: 'workspaces virtual desktops spaces',

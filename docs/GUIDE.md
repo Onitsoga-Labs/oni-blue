@@ -270,6 +270,22 @@ whichever was open last. Oni Blue asks first.
   you pick there comes first in the picker. Want no question at all? The gear (or `S`)
   opens its settings, where you can choose **Never ask**.
 
+### Sleep and battery
+
+Close the lid or press the power button: the screen locks and the computer sleeps. With
+an external screen plugged in, closing the lid does nothing, so a docked laptop keeps
+working.
+
+Left alone on battery, the screen turns off after 3 minutes, locks at 5 and the
+computer sleeps 10 minutes later. Plugged in, it's 5 minutes, 10, and sleep 20 minutes
+after the lock. Videos and full-screen Steam games keep the screen on while they play.
+Change the times in **DMS Settings → Power & sleep**. For a long download, turn on
+**Keep awake** in quick settings and leave the lid open.
+
+On battery you get a warning at 20% and at 10%, and Power Saver turns on at 20% to make
+the rest last. Plug in and it goes back to Balanced. **DMS Settings → Battery** changes
+both. There's no hibernate: Secure Boot blocks it.
+
 ---
 
 ## Coming from Windows

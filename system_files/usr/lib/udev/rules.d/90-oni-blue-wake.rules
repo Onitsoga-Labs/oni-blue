@@ -1,0 +1,10 @@
+# Oni Blue: on a desktop PC, moving a USB mouse wakes it from sleep, as a key press already
+# does (the kernel turns wake on for keyboards, not for mice). Desktops only, by the PC's
+# own chassis type: a laptop in a bag with its mouse still plugged in would keep waking.
+# Your own rule in /etc/udev/rules.d/90-oni-blue-wake.rules (empty) turns this off.
+# docs/MAINTAINING.md -> Sleep and battery.
+# Chassis types (SMBIOS): 3 desktop, 4 low-profile desktop, 5 pizza box, 6 mini tower,
+# 7 tower, 13 all-in-one, 15 space-saving, 16 lunch box, 24 sealed-case PC, 35 mini PC,
+# 36 stick PC. Mouse: a HID interface (class 03) with the boot mouse protocol (02); the
+# wake switch is on its USB device, one folder up.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", ATTR{bInterfaceClass}=="03", ATTR{bInterfaceProtocol}=="02", ATTR{[dmi/id]chassis_type}=="3|4|5|6|7|13|15|16|24|35|36", RUN+="/bin/sh -c 'echo enabled > /sys%p/../power/wakeup'"
