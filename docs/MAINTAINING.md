@@ -1641,9 +1641,9 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   the keyboard back on the picker (at most 10 times in 2 s). Don't re-ask by switching
   `keyboardFocus` to None and back: Hyprland ends the grab when a layer turns Exclusive.
 - **It closes only from inside** (owner, 2026-12-07): a choice, Copy, the close button
-  (top right, next to the gear) or Escape. Never on a click outside, and never when
-  something else takes the keyboard. It used to close whenever Hyprland cleared its
-  focus grab, and Hyprland 0.57 clears a grab for a lot: a click outside, another app's
+  (top right, next to the gear) or Escape. A click outside, or something else taking
+  the keyboard, leaves it up. It used to close whenever Hyprland cleared its focus
+  grab, and Hyprland 0.57 clears a grab on many events: a click outside, another app's
   menu, a layer that takes keys (DMS's launcher), the only window on a workspace
   closing under the mouse, a second picker, and the picker's own switch from None to
   `Exclusive` just after it maps (`LayerSurface.cpp`: "if now exclusive and not
@@ -1658,9 +1658,10 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   helper holds `$XDG_RUNTIME_DIR/oni-browser-picker.lock` while its picker is up. A
   link waits for it (never lost); Super+B or `--settings` with one already up wait 1 s
   (one that's closing), then leave the open one be.
-- **Its log**: `journalctl -t oni-browser-picker`. The helper says when it opens one,
-  doesn't, and when it closed. The window (run through `systemd-cat`) says why it
-  closed and every time it lost and took back the keyboard or the grab. Never the link.
+- **Its log**: `journalctl -t oni-browser-picker`. The helper logs each picker it
+  opens, each summon it skips, and each close with the exit code. The window (run
+  through `systemd-cat`) logs why it closed and each time it lost the keyboard or the
+  grab and took it back. The link itself never goes in the log.
 - `run.sh pickerfocus` covers Super+B, xdg-open, Enter, a real mouse move, a focus
   request for the window below, 12 opens in a row, clicks outside, a notification,
   another app's menu, DMS's launcher, a window closing, a second Super+B and a second
