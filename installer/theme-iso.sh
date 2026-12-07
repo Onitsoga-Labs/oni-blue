@@ -7,7 +7,8 @@
 # GRUB on a USB stick reads EFI/BOOT/grub.cfg from the small EFI partition appended
 # to the ISO, so that copy is patched too (the ISO's own copy and the BIOS one as
 # well). The theme lives in the ISO at /EFI/BOOT/oni-blue and loads once GRUB has
-# found the stick by its label.
+# found the stick by its label. The ARM ISO comes without that partition (only the
+# EFI boot image in the ISO): this adds it, so the ARM ISO starts from a stick as well.
 set -euo pipefail
 iso="$1"
 theme=/usr/share/oni-blue/grub
@@ -19,8 +20,21 @@ test -f "$theme/theme.cfg"
 # passed back to xorriso as it reports it (ef, 0xef or a GPT type GUID).
 xorriso -indev "$iso" -report_system_area as_mkisofs > "$w/area.txt" 2>/dev/null || true
 read -r ptype pstart pend < <(sed -n 's/^-append_partition 2 \([^ ]*\) --interval:local_fs:\([0-9]*\)d-\([0-9]*\)d::.*/\1 \2 \3/p' "$w/area.txt") || true
-[ -n "${pend:-}" ] || { echo "theme-iso: no appended EFI partition found. xorriso reports:" >&2; cat "$w/area.txt" >&2; exit 1; }
-dd if="$iso" of="$w/esp.img" bs=512 skip="$pstart" count=$((pend - pstart + 1)) status=none
+efi_file=()
+if [ -n "${pend:-}" ]; then
+    dd if="$iso" of="$w/esp.img" bs=512 skip="$pstart" count=$((pend - pstart + 1)) status=none
+elif grep -qx -- "-e '/images/efiboot.img'" "$w/area.txt"; then
+    # The ARM ISO has no EFI partition, only the EFI boot image as a file in the ISO
+    # (El Torito), which starts a CD but not a USB stick. Theme that file, and append a
+    # copy as partition 2, as on the x86 ISO, so the stick starts too.
+    xorriso -osirrox on -indev "$iso" -extract /images/efiboot.img "$w/esp.img" > "$w/extract.log" 2>&1 \
+        || { cat "$w/extract.log" >&2; exit 1; }
+    chmod u+w "$w/esp.img"
+    ptype=0xef efi_file=(-map "$w/esp.img" /images/efiboot.img)
+    echo "theme-iso: EFI boot image only (ARM), appending it as the stick's EFI partition"
+else
+    echo "theme-iso: no EFI partition or EFI boot image found. xorriso reports:" >&2; cat "$w/area.txt" >&2; exit 1
+fi
 
 # The EFI menu, and the BIOS one where the ISO has BIOS boot (x86; ARM ISOs have none)
 cfgs=("$w/efi.cfg") maps=(-map "$w/efi.cfg" /EFI/BOOT/grub.cfg)
@@ -69,7 +83,7 @@ mcopy -o -i "$w/esp.img" "$w/efi.cfg" ::/EFI/BOOT/grub.cfg
 # A new ISO with the same boot setup (replay), the patched EFI partition and the theme
 xorriso -indev "$iso" -outdev "$w/new.iso" -boot_image any replay \
     -append_partition 2 "$ptype" "$w/esp.img" \
-    "${maps[@]}" -map "$theme" /EFI/BOOT/oni-blue > "$w/xorriso.log" 2>&1 || { cat "$w/xorriso.log" >&2; exit 1; }
+    "${maps[@]}" "${efi_file[@]}" -map "$theme" /EFI/BOOT/oni-blue > "$w/xorriso.log" 2>&1 || { cat "$w/xorriso.log" >&2; exit 1; }
 implantisomd5 --force "$w/new.iso" >/dev/null
 mv "$w/new.iso" "$iso"
 rm -rf "$w"
