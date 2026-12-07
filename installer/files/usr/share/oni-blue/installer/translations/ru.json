@@ -1213,5 +1213,47 @@
   },
   "Starting the camera…": {
     "Starting the camera…": "Запуск камеры…"
+  },
+  "an NVIDIA card": {
+    "an NVIDIA card": "видеокарта NVIDIA"
+  },
+  "This PC has %1. This stick installs ONI BLUE with the open-source graphics driver: fine for the desktop, slower in games. After the install, ONI BLUE offers NVIDIA's driver.": {
+    "This PC has %1. This stick installs ONI BLUE with the open-source graphics driver: fine for the desktop, slower in games. After the install, ONI BLUE offers NVIDIA's driver.": "В этом компьютере стоит %1. С этой флешки ONI BLUE устанавливается с открытым графическим драйвером: для рабочего стола хватает, в играх медленнее. После установки ONI BLUE предложит драйвер NVIDIA."
+  },
+  "This stick installs ONI BLUE with NVIDIA's driver, and this PC has no NVIDIA card that uses it. It works anyway, and after the install ONI BLUE offers the standard version.": {
+    "This stick installs ONI BLUE with NVIDIA's driver, and this PC has no NVIDIA card that uses it. It works anyway, and after the install ONI BLUE offers the standard version.": "С этой флешки ONI BLUE устанавливается с драйвером NVIDIA, а в этом компьютере нет видеокарты NVIDIA, которая его использует. Работать всё равно будет, а после установки ONI BLUE предложит стандартную версию."
+  },
+  "%1 needs NVIDIA's 580 driver, from the installer for GTX 900 and GTX 10 cards. With this stick it starts on the basic display driver, and after the install ONI BLUE offers the right one.": {
+    "%1 needs NVIDIA's 580 driver, from the installer for GTX 900 and GTX 10 cards. With this stick it starts on the basic display driver, and after the install ONI BLUE offers the right one.": "%1 требует драйвер NVIDIA 580 из установщика для видеокарт GTX 900 и GTX 10. С этой флешки ONI BLUE запустится с базовым видеодрайвером, а после установки предложит подходящий."
+  },
+  "%1 can use NVIDIA's newer driver, from the installer for GTX 16, RTX 20 and newer. This one works too, and after the install ONI BLUE offers the newer driver.": {
+    "%1 can use NVIDIA's newer driver, from the installer for GTX 16, RTX 20 and newer. This one works too, and after the install ONI BLUE offers the newer driver.": "%1 может работать с более новым драйвером NVIDIA из установщика для GTX 16, RTX 20 и новее. Этот тоже работает, а после установки ONI BLUE предложит более новый драйвер."
+  },
+  "A blue screen comes up once": {
+    "A blue screen comes up once": "Один раз появится синий экран"
+  },
+  "Secure Boot is on, so this computer has to trust the NVIDIA driver once. At the restart a blue screen waits for you:": {
+    "Secure Boot is on, so this computer has to trust the NVIDIA driver once. At the restart a blue screen waits for you:": "Secure Boot включён, поэтому компьютер должен один раз довериться драйверу NVIDIA. При перезагрузке вас будет ждать синий экран:"
+  },
+  "Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>.": {
+    "Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>.": "Выберите <b>Enroll MOK</b>, затем <b>Continue</b>, затем <b>Yes</b>."
+  },
+  "Type the password <b>universalblue</b> (nothing shows as you type) and press Enter.": {
+    "Type the password <b>universalblue</b> (nothing shows as you type) and press Enter.": "Введите пароль <b>universalblue</b> (при вводе ничего не отображается) и нажмите Enter."
+  },
+  "Choose <b>Reboot</b>.": {
+    "Choose <b>Reboot</b>.": "Выберите <b>Reboot</b>."
+  },
+  "The blue screen uses an American keyboard: for the a, press the key marked Q.": {
+    "The blue screen uses an American keyboard: for the a, press the key marked Q.": "На синем экране действует американская раскладка: чтобы ввести a, нажмите клавишу с буквой Q."
+  },
+  "Missed it? ONI BLUE still starts, with the basic display driver, and offers to try again.": {
+    "Missed it? ONI BLUE still starts, with the basic display driver, and offers to try again.": "Пропустили? ONI BLUE всё равно запустится, с базовым видеодрайвером, и предложит попробовать ещё раз."
+  },
+  "Got it": {
+    "Got it": "Понятно"
+  },
+  "Getting Secure Boot ready for the NVIDIA driver": {
+    "Getting Secure Boot ready for the NVIDIA driver": "Готовим Secure Boot для драйвера NVIDIA"
   }
 }

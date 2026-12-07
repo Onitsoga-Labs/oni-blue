@@ -1213,5 +1213,47 @@
   },
   "Starting the camera…": {
     "Starting the camera…": "카메라를 켜는 중…"
+  },
+  "an NVIDIA card": {
+    "an NVIDIA card": "NVIDIA 그래픽 카드"
+  },
+  "This PC has %1. This stick installs ONI BLUE with the open-source graphics driver: fine for the desktop, slower in games. After the install, ONI BLUE offers NVIDIA's driver.": {
+    "This PC has %1. This stick installs ONI BLUE with the open-source graphics driver: fine for the desktop, slower in games. After the install, ONI BLUE offers NVIDIA's driver.": "이 PC에는 %1이(가) 있습니다. 이 USB 메모리는 오픈 소스 그래픽 드라이버로 ONI BLUE를 설치합니다. 데스크톱에는 충분하지만 게임에서는 더 느립니다. 설치 후 ONI BLUE가 NVIDIA 드라이버를 제안합니다."
+  },
+  "This stick installs ONI BLUE with NVIDIA's driver, and this PC has no NVIDIA card that uses it. It works anyway, and after the install ONI BLUE offers the standard version.": {
+    "This stick installs ONI BLUE with NVIDIA's driver, and this PC has no NVIDIA card that uses it. It works anyway, and after the install ONI BLUE offers the standard version.": "이 USB 메모리는 NVIDIA 드라이버로 ONI BLUE를 설치하지만, 이 PC에는 이 드라이버를 쓰는 NVIDIA 카드가 없습니다. 그래도 작동하며, 설치 후 ONI BLUE가 표준 버전을 제안합니다."
+  },
+  "%1 needs NVIDIA's 580 driver, from the installer for GTX 900 and GTX 10 cards. With this stick it starts on the basic display driver, and after the install ONI BLUE offers the right one.": {
+    "%1 needs NVIDIA's 580 driver, from the installer for GTX 900 and GTX 10 cards. With this stick it starts on the basic display driver, and after the install ONI BLUE offers the right one.": "%1에는 NVIDIA 580 드라이버가 필요합니다. GTX 900 및 GTX 10 카드용 설치 프로그램에 들어 있습니다. 이 USB 메모리로는 기본 디스플레이 드라이버로 시작되며, 설치 후 ONI BLUE가 맞는 드라이버를 제안합니다."
+  },
+  "%1 can use NVIDIA's newer driver, from the installer for GTX 16, RTX 20 and newer. This one works too, and after the install ONI BLUE offers the newer driver.": {
+    "%1 can use NVIDIA's newer driver, from the installer for GTX 16, RTX 20 and newer. This one works too, and after the install ONI BLUE offers the newer driver.": "%1은(는) NVIDIA의 더 새로운 드라이버를 쓸 수 있습니다. GTX 16, RTX 20 이상용 설치 프로그램에 들어 있습니다. 이 드라이버도 작동하며, 설치 후 ONI BLUE가 더 새로운 드라이버를 제안합니다."
+  },
+  "A blue screen comes up once": {
+    "A blue screen comes up once": "파란 화면이 한 번 나타납니다"
+  },
+  "Secure Boot is on, so this computer has to trust the NVIDIA driver once. At the restart a blue screen waits for you:": {
+    "Secure Boot is on, so this computer has to trust the NVIDIA driver once. At the restart a blue screen waits for you:": "보안 부팅이 켜져 있어서 이 컴퓨터가 NVIDIA 드라이버를 한 번 신뢰해야 합니다. 다시 시작하면 파란 화면이 기다리고 있습니다:"
+  },
+  "Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>.": {
+    "Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>.": "<b>Enroll MOK</b>, <b>Continue</b>, <b>Yes</b>를 차례로 고르세요."
+  },
+  "Type the password <b>universalblue</b> (nothing shows as you type) and press Enter.": {
+    "Type the password <b>universalblue</b> (nothing shows as you type) and press Enter.": "비밀번호 <b>universalblue</b>를 입력하고(입력해도 아무것도 표시되지 않습니다) Enter 키를 누르세요."
+  },
+  "Choose <b>Reboot</b>.": {
+    "Choose <b>Reboot</b>.": "<b>Reboot</b>를 고르세요."
+  },
+  "The blue screen uses an American keyboard: for the a, press the key marked Q.": {
+    "The blue screen uses an American keyboard: for the a, press the key marked Q.": "파란 화면은 미국식 키보드를 씁니다. a를 입력하려면 Q가 적힌 키를 누르세요."
+  },
+  "Missed it? ONI BLUE still starts, with the basic display driver, and offers to try again.": {
+    "Missed it? ONI BLUE still starts, with the basic display driver, and offers to try again.": "놓쳤나요? ONI BLUE는 기본 디스플레이 드라이버로 그대로 시작되며, 다시 시도하도록 안내합니다."
+  },
+  "Got it": {
+    "Got it": "알겠습니다"
+  },
+  "Getting Secure Boot ready for the NVIDIA driver": {
+    "Getting Secure Boot ready for the NVIDIA driver": "NVIDIA 드라이버를 위해 보안 부팅을 준비하는 중"
   }
 }

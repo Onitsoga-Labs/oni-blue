@@ -1213,5 +1213,47 @@
   },
   "Starting the camera…": {
     "Starting the camera…": "カメラを起動しています…"
+  },
+  "an NVIDIA card": {
+    "an NVIDIA card": "NVIDIA のグラフィックカード"
+  },
+  "This PC has %1. This stick installs ONI BLUE with the open-source graphics driver: fine for the desktop, slower in games. After the install, ONI BLUE offers NVIDIA's driver.": {
+    "This PC has %1. This stick installs ONI BLUE with the open-source graphics driver: fine for the desktop, slower in games. After the install, ONI BLUE offers NVIDIA's driver.": "この PC には %1 が搭載されています。この USB メモリーは、オープンソースのグラフィックドライバーで ONI BLUE をインストールします。デスクトップには十分ですが、ゲームでは遅くなります。インストール後、ONI BLUE が NVIDIA のドライバーを提案します。"
+  },
+  "This stick installs ONI BLUE with NVIDIA's driver, and this PC has no NVIDIA card that uses it. It works anyway, and after the install ONI BLUE offers the standard version.": {
+    "This stick installs ONI BLUE with NVIDIA's driver, and this PC has no NVIDIA card that uses it. It works anyway, and after the install ONI BLUE offers the standard version.": "この USB メモリーは NVIDIA のドライバーで ONI BLUE をインストールしますが、この PC にはそれを使う NVIDIA のカードがありません。それでも動作し、インストール後に ONI BLUE が標準版を提案します。"
+  },
+  "%1 needs NVIDIA's 580 driver, from the installer for GTX 900 and GTX 10 cards. With this stick it starts on the basic display driver, and after the install ONI BLUE offers the right one.": {
+    "%1 needs NVIDIA's 580 driver, from the installer for GTX 900 and GTX 10 cards. With this stick it starts on the basic display driver, and after the install ONI BLUE offers the right one.": "%1 には NVIDIA の 580 ドライバーが必要です。GTX 900 と GTX 10 のカード向けのインストーラーに入っています。この USB メモリーでは基本の画面ドライバーで起動し、インストール後に ONI BLUE が適切なドライバーを提案します。"
+  },
+  "%1 can use NVIDIA's newer driver, from the installer for GTX 16, RTX 20 and newer. This one works too, and after the install ONI BLUE offers the newer driver.": {
+    "%1 can use NVIDIA's newer driver, from the installer for GTX 16, RTX 20 and newer. This one works too, and after the install ONI BLUE offers the newer driver.": "%1 は NVIDIA の新しいドライバーを使えます。GTX 16、RTX 20 以降向けのインストーラーに入っています。このドライバーでも動作し、インストール後に ONI BLUE が新しいドライバーを提案します。"
+  },
+  "A blue screen comes up once": {
+    "A blue screen comes up once": "青い画面が一度だけ表示されます"
+  },
+  "Secure Boot is on, so this computer has to trust the NVIDIA driver once. At the restart a blue screen waits for you:": {
+    "Secure Boot is on, so this computer has to trust the NVIDIA driver once. At the restart a blue screen waits for you:": "セキュアブートがオンなので、このコンピューターは NVIDIA のドライバーを一度だけ信頼する必要があります。再起動すると、青い画面が表示されます:"
+  },
+  "Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>.": {
+    "Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>.": "<b>Enroll MOK</b>、<b>Continue</b>、<b>Yes</b> の順に選んでください。"
+  },
+  "Type the password <b>universalblue</b> (nothing shows as you type) and press Enter.": {
+    "Type the password <b>universalblue</b> (nothing shows as you type) and press Enter.": "パスワード <b>universalblue</b> を入力し (入力中は何も表示されません)、Enter キーを押してください。"
+  },
+  "Choose <b>Reboot</b>.": {
+    "Choose <b>Reboot</b>.": "<b>Reboot</b> を選んでください。"
+  },
+  "The blue screen uses an American keyboard: for the a, press the key marked Q.": {
+    "The blue screen uses an American keyboard: for the a, press the key marked Q.": "青い画面では米国式のキーボード配列になります。a を入力するには、Q と書かれたキーを押してください。"
+  },
+  "Missed it? ONI BLUE still starts, with the basic display driver, and offers to try again.": {
+    "Missed it? ONI BLUE still starts, with the basic display driver, and offers to try again.": "見逃した場合も、ONI BLUE は基本の画面ドライバーで起動し、もう一度試すよう案内します。"
+  },
+  "Got it": {
+    "Got it": "わかりました"
+  },
+  "Getting Secure Boot ready for the NVIDIA driver": {
+    "Getting Secure Boot ready for the NVIDIA driver": "NVIDIA ドライバー用にセキュアブートを準備中"
   }
 }

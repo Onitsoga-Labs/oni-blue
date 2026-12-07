@@ -474,8 +474,15 @@ ShellRoot {
     property string recoveryKey: ""
     property bool keySaved: false
     onKeySavedChanged: watchStick()
+    // NVIDIA images with Secure Boot on: finish queued Universal Blue's key (MOK queued), so
+    // the next start shows the blue enroll screen. Its steps come before the stick card.
+    property bool mokQueued: false
+    property bool mokSeen: false
+    onMokSeenChanged: watchStick()
+    // The recovery key and the Secure Boot steps are read: the stick card and Restart show
+    readonly property bool doneReady: (recoveryKey === "" || keySaved) && (!mokQueued || mokSeen)
     function watchStick() {
-        if (page === 5 && stickDisk === "" && (recoveryKey === "" || keySaved)) unplugWatch.running = true
+        if (page === 5 && stickDisk === "" && doneReady) unplugWatch.running = true
     }
     readonly property bool passOk: password.length >= 1 && password === password2 && (!encrypt || strongOk)
     property bool passEdit: false       // Account screen: show the Disk screen's password to change it
@@ -654,6 +661,42 @@ ShellRoot {
     }
 
     // ---- backend ------------------------------------------------------------
+    // Graphics: the image on this stick (payload) against this PC's cards, both read here
+    // (ONI BLUE's graphics tool; nothing is sent anywhere). The Confirm screen says so when
+    // another image fits better. The install goes on either way, and the installed system
+    // offers the switch at login (ujust graphics).
+    property string stickVariant: "standard"    // standard, nvidia or nvidia-legacy
+    property string gfxFits: ""                 // the same for this PC; "" until read
+    property string gfxCard: ""                 // the NVIDIA card's name (or the first card's)
+    Process {
+        running: true
+        command: ["sh", "-c", "cat /usr/share/oni-blue/installer/payload; /usr/libexec/oni-blue/graphics --json"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const nl = text.indexOf("\n")
+                const ref = text.slice(0, nl)
+                root.stickVariant = /-nvidia-legacy:/.test(ref) ? "nvidia-legacy" : /-nvidia:/.test(ref) ? "nvidia" : "standard"
+                try {
+                    const g = JSON.parse(text.slice(nl + 1))
+                    const cards = g.cards || []
+                    const nv = cards.find(c => c.vendor === "nvidia") || cards[0]
+                    root.gfxCard = nv && typeof nv.name === "string" ? nv.name : ""
+                    if (["standard", "nvidia", "nvidia-legacy"].indexOf(g.recommend) >= 0) root.gfxFits = g.recommend
+                } catch (e) {}
+            }
+        }
+    }
+    readonly property string gfxNote: {
+        const card = gfxCard || i18n.tr("an NVIDIA card")
+        if (gfxFits === "" || gfxFits === stickVariant) return ""
+        if (stickVariant === "standard")
+            return i18n.tr("This PC has %1. This stick installs ONI BLUE with the open-source graphics driver: fine for the desktop, slower in games. After the install, ONI BLUE offers NVIDIA's driver.").arg(card)
+        if (gfxFits === "standard")
+            return i18n.tr("This stick installs ONI BLUE with NVIDIA's driver, and this PC has no NVIDIA card that uses it. It works anyway, and after the install ONI BLUE offers the standard version.")
+        if (gfxFits === "nvidia-legacy")
+            return i18n.tr("%1 needs NVIDIA's 580 driver, from the installer for GTX 900 and GTX 10 cards. With this stick it starts on the basic display driver, and after the install ONI BLUE offers the right one.").arg(card)
+        return i18n.tr("%1 can use NVIDIA's newer driver, from the installer for GTX 16, RTX 20 and newer. This one works too, and after the install ONI BLUE offers the newer driver.").arg(card)
+    }
     Process {
         id: listDisks
         command: ["sudo", "-n", root.backend, "disks"]
@@ -848,6 +891,7 @@ ShellRoot {
             keep.push({ t: root.elapsed, b: root.copyBytes })
             root.rateSamples = keep
         } else if (l.startsWith("RECOVERY ")) root.recoveryKey = l.slice(9).trim()
+        else if (l.startsWith("MOK ")) root.mokQueued = l.slice(4).trim() === "queued"
         else if (l.startsWith("ERROR ")) root.errorText += root.said(l.slice(6)) + "\n"
     }
     property string lastStep: ""
@@ -1449,6 +1493,18 @@ ShellRoot {
                             Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter
                             text: !root.encrypt ? i18n.tr("The disk won't be encrypted, so anyone who has it can read your files.")
                                 : i18n.tr("Your files will be encrypted. Only your password can unlock them.")
+                        }
+                        // Graphics: when another ONI BLUE image fits this PC better
+                        RowLayout {
+                            visible: root.gfxNote !== ""
+                            Layout.alignment: Qt.AlignHCenter; Layout.maximumWidth: 560; Layout.topMargin: 6
+                            spacing: 12
+                            Icon { Layout.alignment: Qt.AlignTop; name: "desktop"; size: 22 }
+                            Sub {
+                                Layout.fillWidth: true
+                                textFormat: root.fmt(text)
+                                text: root.named(root.gfxNote)
+                            }
                         }
                         Item { Layout.fillHeight: true }
                     }
@@ -2610,11 +2666,79 @@ ShellRoot {
                                     }
                                 }
                             }
+                            // Secure Boot (NVIDIA images): the blue screen at the next start, step by
+                            // step, as Bazzite's guide has it. Before the stick card, since taking the
+                            // stick out restarts the computer.
+                            Rectangle {
+                                visible: root.page === 5 && (root.recoveryKey === "" || root.keySaved) && root.mokQueued && !root.mokSeen
+                                Layout.alignment: Qt.AlignTop
+                                Layout.preferredWidth: 500
+                                implicitHeight: mokCol.implicitHeight + 40
+                                radius: 18
+                                color: root.panel; border.color: root.blue
+                                ColumnLayout {
+                                    id: mokCol
+                                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 20 }
+                                    spacing: 10
+                                    Icon { Layout.alignment: Qt.AlignHCenter; name: "shield-check"; size: 34 }
+                                    Text {
+                                        Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                                        text: i18n.tr("A blue screen comes up once")
+                                        color: root.cream; font.family: root.font; font.pixelSize: 20; font.weight: Font.DemiBold
+                                    }
+                                    Text {
+                                        Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                                        text: i18n.tr("Secure Boot is on, so this computer has to trust the NVIDIA driver once. At the restart a blue screen waits for you:")
+                                        color: root.muted; font.family: root.font; font.pixelSize: 15
+                                    }
+                                    // The three steps, each its own line (a wrapped step stays together)
+                                    Repeater {
+                                        model: [i18n.tr("Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>."),
+                                                i18n.tr("Type the password <b>universalblue</b> (nothing shows as you type) and press Enter."),
+                                                i18n.tr("Choose <b>Reboot</b>.")]
+                                        RowLayout {
+                                            required property string modelData
+                                            required property int index
+                                            Layout.fillWidth: true
+                                            spacing: 8
+                                            Text {
+                                                Layout.alignment: Qt.AlignTop
+                                                text: (index + 1) + "."
+                                                color: root.blue; font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold
+                                            }
+                                            Text {
+                                                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                                textFormat: Text.StyledText
+                                                text: modelData
+                                                color: root.cream; font.family: root.font; font.pixelSize: 15
+                                            }
+                                        }
+                                    }
+                                    Text {
+                                        visible: root.keymap === "fr"
+                                        Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                        text: i18n.tr("The blue screen uses an American keyboard: for the a, press the key marked Q.")
+                                        color: root.cream; font.family: root.font; font.pixelSize: 15
+                                    }
+                                    Text {
+                                        Layout.fillWidth: true; Layout.topMargin: 2
+                                        horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                                        textFormat: root.fmt(text)
+                                        text: root.named(i18n.tr("Missed it? ONI BLUE still starts, with the basic display driver, and offers to try again."))
+                                        color: root.muted; font.family: root.font; font.pixelSize: 14
+                                    }
+                                    Btn {
+                                        Layout.alignment: Qt.AlignHCenter; Layout.topMargin: 4
+                                        text: i18n.tr("Got it"); icon: "check-circle"
+                                        onPicked: root.mokSeen = true
+                                    }
+                                }
+                            }
                             // Done: one message for every way in (USB stick, disc, ISO), so it never
                             // depends on what we detect (owner, 2026-11-30). A stick taken out still
                             // restarts the computer by itself (oni-install unplug-watch).
                             Rectangle {
-                                visible: root.page === 5 && (root.recoveryKey === "" || root.keySaved)
+                                visible: root.page === 5 && root.doneReady
                                 Layout.alignment: Qt.AlignTop
                                 Layout.preferredWidth: 500
                                 implicitHeight: unplugCol.implicitHeight + 40
@@ -2887,7 +3011,7 @@ ShellRoot {
             }
             Btn {
                 id: restartBtn
-                visible: root.page === 6 || (root.page === 5 && (root.recoveryKey === "" || root.keySaved))
+                visible: root.page === 6 || (root.page === 5 && root.doneReady)
                 // For a disc or an ISO (a stick taken out restarts by itself)
                 text: i18n.tr("Restart")
                 icon: "arrow-clockwise"

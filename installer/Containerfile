@@ -5,3 +5,8 @@ ARG BASE=localhost/oni-blue-dx:dev
 FROM ${BASE}
 COPY files/ /
 RUN --mount=type=bind,source=build.sh,target=/tmp/build.sh bash /tmp/build.sh
+# The OS image this USB installs, and the name the installed system takes its updates
+# from (image-builder copies it in). Last and on its own: one live system, any image.
+ARG PAYLOAD=ghcr.io/onitsoga-labs/oni-blue-dx:stable
+RUN echo "$PAYLOAD" > /usr/share/oni-blue/installer/payload && \
+    grep -qE '^ghcr\.io/onitsoga-labs/oni-blue(-dx)?(-nvidia(-legacy)?)?:(stable|testing)$' /usr/share/oni-blue/installer/payload

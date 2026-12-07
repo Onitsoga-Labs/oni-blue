@@ -1213,5 +1213,47 @@
   },
   "Starting the camera…": {
     "Starting the camera…": "正在启动摄像头…"
+  },
+  "an NVIDIA card": {
+    "an NVIDIA card": "NVIDIA 显卡"
+  },
+  "This PC has %1. This stick installs ONI BLUE with the open-source graphics driver: fine for the desktop, slower in games. After the install, ONI BLUE offers NVIDIA's driver.": {
+    "This PC has %1. This stick installs ONI BLUE with the open-source graphics driver: fine for the desktop, slower in games. After the install, ONI BLUE offers NVIDIA's driver.": "这台电脑装有 %1。这个 U 盘会用开源显卡驱动安装 ONI BLUE：日常桌面够用，玩游戏较慢。安装后，ONI BLUE 会提供 NVIDIA 的驱动。"
+  },
+  "This stick installs ONI BLUE with NVIDIA's driver, and this PC has no NVIDIA card that uses it. It works anyway, and after the install ONI BLUE offers the standard version.": {
+    "This stick installs ONI BLUE with NVIDIA's driver, and this PC has no NVIDIA card that uses it. It works anyway, and after the install ONI BLUE offers the standard version.": "这个 U 盘会用 NVIDIA 的驱动安装 ONI BLUE，但这台电脑没有使用该驱动的 NVIDIA 显卡。照样可以用，安装后 ONI BLUE 会提供标准版。"
+  },
+  "%1 needs NVIDIA's 580 driver, from the installer for GTX 900 and GTX 10 cards. With this stick it starts on the basic display driver, and after the install ONI BLUE offers the right one.": {
+    "%1 needs NVIDIA's 580 driver, from the installer for GTX 900 and GTX 10 cards. With this stick it starts on the basic display driver, and after the install ONI BLUE offers the right one.": "%1 需要 NVIDIA 的 580 驱动，它在适用于 GTX 900 和 GTX 10 显卡的安装程序里。用这个 U 盘安装，会先用基础显示驱动启动，安装后 ONI BLUE 会提供合适的驱动。"
+  },
+  "%1 can use NVIDIA's newer driver, from the installer for GTX 16, RTX 20 and newer. This one works too, and after the install ONI BLUE offers the newer driver.": {
+    "%1 can use NVIDIA's newer driver, from the installer for GTX 16, RTX 20 and newer. This one works too, and after the install ONI BLUE offers the newer driver.": "%1 可以用 NVIDIA 更新的驱动，它在适用于 GTX 16、RTX 20 及更新显卡的安装程序里。当前这个也能用，安装后 ONI BLUE 会提供更新的驱动。"
+  },
+  "A blue screen comes up once": {
+    "A blue screen comes up once": "会出现一次蓝色屏幕"
+  },
+  "Secure Boot is on, so this computer has to trust the NVIDIA driver once. At the restart a blue screen waits for you:": {
+    "Secure Boot is on, so this computer has to trust the NVIDIA driver once. At the restart a blue screen waits for you:": "安全启动已开启，所以这台电脑需要信任 NVIDIA 驱动一次。重启时会有一个蓝色屏幕等着你："
+  },
+  "Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>.": {
+    "Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>.": "依次选择 <b>Enroll MOK</b>、<b>Continue</b> 和 <b>Yes</b>。"
+  },
+  "Type the password <b>universalblue</b> (nothing shows as you type) and press Enter.": {
+    "Type the password <b>universalblue</b> (nothing shows as you type) and press Enter.": "输入密码 <b>universalblue</b>（输入时不会显示任何内容），然后按 Enter 键。"
+  },
+  "Choose <b>Reboot</b>.": {
+    "Choose <b>Reboot</b>.": "选择 <b>Reboot</b>。"
+  },
+  "The blue screen uses an American keyboard: for the a, press the key marked Q.": {
+    "The blue screen uses an American keyboard: for the a, press the key marked Q.": "蓝色屏幕使用美式键盘：要输入 a，请按标着 Q 的键。"
+  },
+  "Missed it? ONI BLUE still starts, with the basic display driver, and offers to try again.": {
+    "Missed it? ONI BLUE still starts, with the basic display driver, and offers to try again.": "错过了？ONI BLUE 照样会启动，使用基础显示驱动，并会提示你再试一次。"
+  },
+  "Got it": {
+    "Got it": "知道了"
+  },
+  "Getting Secure Boot ready for the NVIDIA driver": {
+    "Getting Secure Boot ready for the NVIDIA driver": "正在为 NVIDIA 驱动准备安全启动"
   }
 }

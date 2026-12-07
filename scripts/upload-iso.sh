@@ -19,7 +19,7 @@ IMAGE="${IMAGE:-oni-blue-dx}"
 # CI's IMAGE is the full reference (ghcr.io/onitsoga-labs/oni-blue-dx@sha256:…): its name
 IMAGE="${IMAGE##*/}"; IMAGE="${IMAGE%%[@:]*}"
 ARCH="${ARCH:-x86_64}"
-[[ "$IMAGE" =~ ^oni-blue(-dx)?(-asahi)?$ ]] || { echo "Unknown image: '$IMAGE'" >&2; exit 1; }
+[[ "$IMAGE" =~ ^oni-blue(-dx)?(-nvidia(-legacy)?|-asahi)?$ ]] || { echo "Unknown image: '$IMAGE'" >&2; exit 1; }
 [[ "$ARCH" == x86_64 || "$ARCH" == aarch64 ]] || { echo "Unknown architecture: '$ARCH'" >&2; exit 1; }
 NAME="$IMAGE-$VERSION-$ARCH.iso"
 : "${R2_ACCOUNT_ID:?}" "${R2_ACCESS_KEY_ID:?}" "${R2_SECRET_ACCESS_KEY:?}"

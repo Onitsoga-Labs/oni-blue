@@ -30,6 +30,7 @@
 # Lines on stdout for the wizard:
 #   STEP <id> <text>          a new step
 #   RECOVERY <key>            the disk's recovery key (finish): shown once, never logged
+#   MOK queued|failed         Secure Boot key for the NVIDIA driver (finish, NVIDIA images)
 #   DETAIL <text>             more about the current step
 #   PROGRESS <pct> <done> <total>   the copy, in percent and bytes
 #   ERROR <text>              what went wrong (a failed command always says which)
@@ -477,6 +478,35 @@ greeter_user() ( # greeter_user ROOT USER
         && echo "greeter: starts on $2" >> "$LOG"
 )
 
+# Secure Boot on the NVIDIA images: their driver is signed with Universal Blue's key, which
+# a PC doesn't trust out of the box. Queue it as Bazzite and Bluefin do: at the next start
+# the blue MokManager screen asks to enroll it, with the password universalblue (the same
+# in every guide online). --timeout -1: the screen waits for the person instead of going
+# on after 10 seconds. The standard image runs Fedora's own signed kernel: nothing to do.
+# The installed system checks again at login (oni-graphics-check). docs/MAINTAINING.md ->
+# Secure Boot.
+secureboot_key() {
+    local key=/usr/share/oni-blue/secureboot/ublue-akmods.der sb test
+    case "$IMAGE" in *-nvidia*) ;; *) return 0 ;; esac
+    sb="$(mokutil --sb-state 2>&1 || true)"
+    if [[ "$sb" != *"SecureBoot enabled"* ]]; then
+        echo "secure boot: off ($sb), nothing to enroll" >> "$LOG"; return 0
+    fi
+    test="$(mokutil --test-key "$key" 2>&1 || true)"
+    if [[ "$test" == *"already enrolled"* ]]; then
+        echo "secure boot: Universal Blue's key is enrolled already" >> "$LOG"; return 0
+    fi
+    detail "Getting Secure Boot ready for the NVIDIA driver"
+    if mokutil --timeout -1 >> "$LOG" 2>&1 \
+        && printf 'universalblue\nuniversalblue\n' | mokutil --import "$key" >> "$LOG" 2>&1; then
+        echo "secure boot: key queued, MokManager asks at the next start" >> "$LOG"
+        echo "MOK queued"
+    else
+        echo "secure boot: couldn't queue the key ($test)" >> "$LOG"
+        echo "MOK failed"
+    fi
+}
+
 cmd_finish() {
     need_root
     logto
@@ -877,6 +907,8 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
             echo "selinux: setfiles failed (see above)" >> "$LOG"
         fi
     fi
+
+    secureboot_key
 
     step unmount "Wrapping up"
     detail "Writing everything to the disk"

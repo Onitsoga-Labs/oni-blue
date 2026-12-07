@@ -227,8 +227,7 @@ mapfile -t APPS < <(sed 's/#.*//; s/[[:space:]]//g; /^$/d' /usr/share/oni-blue/f
 rm -rf "$BUNDLE/repo/tmp/"* "$BUNDLE/.changed" 2>/dev/null || true
 echo "apps on the stick: ${#APPS[@]}, $(du -sh "$BUNDLE" | cut -f1)"
 
-# The OS image this USB installs (image-builder copies it into containers-storage)
-echo "ghcr.io/onitsoga-labs/oni-blue-dx:stable" > /usr/share/oni-blue/installer/payload
+# The OS image this USB installs: installer/Containerfile's last step (PAYLOAD)
 
 # Checks
 test -x /usr/libexec/oni-blue/oni-install
