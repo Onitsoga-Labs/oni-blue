@@ -1872,9 +1872,11 @@ itself: in the VM (2026-12-07) its screen was still on after 9 minutes, though t
 settings file it reads says 5. The DMS greeter runs its own Hyprland
 (`/usr/share/oni-blue/hypr/greeter.lua` holds our part of its config) without DMS's
 idle service, and the image has no hypridle or swayidle. logind still handles the lid
-and the power button there, and UPower's power-off at 2% needs nobody logged in. A
-laptop left open at the login screen on battery stays on until 2%. Fixing it means an
-idle program in the greeter's Hyprland (ONI-275 on the board).
+and the power button there: nothing at the login screen holds a lid or power-key
+inhibitor, and in the VM the power button put it to sleep. UPower's power-off at 2%
+needs nobody logged in. A laptop left open at the login screen on battery stays on
+until 2%. Fixing it means an idle program in the greeter's Hyprland (ONI-275 on the
+board).
 
 **Battery:**
 
