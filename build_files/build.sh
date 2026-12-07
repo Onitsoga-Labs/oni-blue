@@ -103,6 +103,49 @@ done
 # power-profiles-daemon replaced tuned + tuned-ppd in build-packages.sh
 systemctl enable power-profiles-daemon.service
 grep -q 'org.freedesktop.UPower.PowerProfiles' /usr/lib/systemd/user/dms.service.d/20-oni-wait-power.conf   # DMS waits for power profiles
+
+# --- Sleep and battery (docs/MAINTAINING.md -> Sleep and battery) ------------
+# What logind and systemd-sleep end up with, after every file (ours, Fedora's, /etc's)
+eff() { systemd-analyze cat-config --no-pager "$1" | sed -n "s/^$2=//p" | tail -n1; }
+[ "$(eff systemd/logind.conf HandlePowerKey)" = suspend ]          # the power button sleeps
+[ "$(eff systemd/logind.conf HandleHibernateKey)" = suspend ]
+[ "$(eff systemd/logind.conf HandleSuspendKeyLongPress)" = suspend ]
+[ "$(eff systemd/logind.conf HandleLidSwitch)" = suspend ]          # lid: sleep on battery
+[ "$(eff systemd/logind.conf HandleLidSwitchExternalPower)" = suspend ]   # and plugged in
+[ "$(eff systemd/logind.conf HandleLidSwitchDocked)" = ignore ]     # docked keeps running
+[ -z "$(eff systemd/logind.conf IdleAction)" ]                      # idle sleep is DMS's
+for k in AllowHibernation AllowSuspendThenHibernate AllowHybridSleep; do
+    [ "$(eff systemd/sleep.conf "$k")" = no ]
+done
+# A critical battery (2%) powers off cleanly. UPower 1.91's Auto means sleep (logind's
+# Sleep), and a laptop asleep at 2% can die there. Our drop-in sets PowerOff; check what
+# UPower ends up with: its main file, then UPower.conf.d in order, the last value wins.
+upower_eff() { cat /etc/UPower/UPower.conf $(ls /etc/UPower/UPower.conf.d/[0-9][0-9]-*.conf 2>/dev/null | sort) | sed -n "s/^$1=//p" | tail -n1; }
+[ "$(upower_eff CriticalPowerAction)" = PowerOff ]
+[ "$(upower_eff AllowRiskyCriticalPowerAction)" = false ]
+# New accounts' idle times and battery warnings (DMS keys, seeded once). Each timeout must
+# be one DMS Settings offers, or Power & sleep would show "Never" for it.
+PS_TAB=/usr/share/quickshell/dms/Modules/Settings/PowerSleepTab.qml
+PS_VALUES="$(sed -n 's/.*readonly property var timeoutValues: \[\([0-9, ]*\)\].*/,\1,/p' "$PS_TAB" | tr -d ' ')"
+SLEEP_KEYS="$(sed -n 's/^    keys="\(.*\)"$/\1/p' /usr/share/oni-blue/just/oni-blue.just)"   # ujust sleep-defaults
+[ -n "$PS_VALUES" ] && [ -n "$SLEEP_KEYS" ]
+for k in $SLEEP_KEYS; do
+    grep -q "^    $k: {" /usr/share/quickshell/dms/Common/settings/SettingsSpec.js
+    v="$(jq -r --arg k "$k" 'if has($k) then .[$k] else error("skel has no \($k)") end' /etc/skel/.config/dms/settings.json)"
+    case "$k" in *Timeout) case "$PS_VALUES" in *",$v,"*) ;; *) echo "FAIL: $k=$v isn't a DMS timeout choice ($PS_VALUES)" >&2; exit 1 ;; esac ;; esac
+done
+jq -e '.lockBeforeSuspend == true and .batteryNotifyLow == true and .batteryAutoPowerSaver == true and .acProfileName == "1"' /etc/skel/.config/dms/settings.json >/dev/null
+# DMS's fade to lock finishes on an animation, which stalls once the screens are off, so
+# with the screens dark before the lock it would never lock until sleep. Lock without it.
+jq -e '.fadeToLockEnabled == false' /etc/skel/.config/dms/settings.json >/dev/null
+jq -e '.batteryMonitorTimeout < .batteryLockTimeout and .acMonitorTimeout < .acLockTimeout' /etc/skel/.config/dms/settings.json >/dev/null   # dark first, then the lock
+# The docs say sleep counts from the lock: DMS restarts its idle timers when the screen locks
+grep -q 'onIsShellLockedChanged: _rearmIdleMonitors()' /usr/share/quickshell/dms/Services/IdleService.qml
+grep -aq 'Lock before suspend' /usr/bin/dms   # lock before sleep: DMS's sleep delay inhibitor
+grep -q '^sleep-defaults ' /usr/share/oni-blue/just/oni-blue.just
+# A mouse wakes desktops (not laptops) from sleep
+udevadm verify --resolve-names=never /usr/lib/udev/rules.d/90-oni-blue-wake.rules >/dev/null
+grep -q 'chassis_type' /usr/lib/udev/rules.d/90-oni-blue-wake.rules
 # No ordering cycle at boot: systemd breaks one by dropping a job, which once stopped all logins
 ( ! systemd-analyze verify --man=no default.target 2>&1 | grep -i 'ordering cycle' )
 grep -qx 'After=dms.service' /usr/lib/systemd/user/app-.service.d/50-oni-after-tray.conf   # login apps wait for the tray

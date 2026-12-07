@@ -423,6 +423,34 @@ homebrew-owner name="":
 ram-saver state="status":
     @/usr/libexec/oni-blue/ram-saver {{state}}
 
+# New accounts start with Oni Blue's sleep times (screen off, lock, sleep; on battery and
+# plugged in) and battery warnings, in DMS's own settings. An account made before they
+# existed keeps its own until it asks: this copies them in, through DMS while it runs.
+# Change any of them later in DMS Settings -> Power & sleep and Battery. "status" shows
+# what this account has now. docs/MAINTAINING.md -> Sleep and battery.
+# Sleep and battery: Oni Blue's idle times for your account (apply or status)
+sleep-defaults state="status":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    skel=/etc/skel/.config/dms/settings.json
+    keys="acMonitorTimeout acLockTimeout acPostLockMonitorTimeout acSuspendTimeout batteryMonitorTimeout batteryLockTimeout batteryPostLockMonitorTimeout batterySuspendTimeout lockBeforeSuspend batteryNotifyLow batteryAutoPowerSaver acProfileName fadeToLockEnabled"
+    case "{{state}}" in apply|status) ;; *) echo "Use: ujust sleep-defaults apply|status" >&2; exit 1 ;; esac
+    if ! dms ipc call settings get acLockTimeout >/dev/null 2>&1; then
+        echo "DMS isn't running for you: run this in a terminal on your desktop." >&2; exit 1
+    fi
+    for k in $keys; do
+        want="$(jq -r --arg k "$k" '.[$k]' "$skel")"
+        have="$(dms ipc call settings get "$k" | tr -d '"')"
+        if [ "{{state}}" = apply ] && [ "$have" != "$want" ]; then
+            [ "$(dms ipc call settings set "$k" "$want")" = SETTINGS_SET_SUCCESS ] \
+                || { echo "$k: DMS didn't take $want" >&2; exit 1; }
+            printf '%-30s %s (was %s)\n' "$k" "$want" "$have"
+        else
+            printf '%-30s %s%s\n' "$k" "$have" "$([ "$have" = "$want" ] || echo "   (Oni Blue: $want)")"
+        fi
+    done
+    [ "{{state}}" = apply ] && echo "Done. DMS Settings -> Power & sleep shows them." || true
+
 # The Oni Blue logo and system info when you open a terminal (fastfetch, in Ghostty).
 # On by default. "off" keeps it off for you until you turn it on again. Type
 # `fastfetch` any time to see it.
