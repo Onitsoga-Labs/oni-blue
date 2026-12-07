@@ -61,7 +61,9 @@ jobs:
           df -h /
 
       - name: Build the ISO
-        env: { PAYLOAD: localhost/oni-blue-payload:dev }
+        # In make-iso.sh IMAGE is the live system (always DX); the job's IMAGE above is the
+        # image it installs, so set it back here or an NVIDIA installer boots NVIDIA's image
+        env: { IMAGE: localhost/oni-blue-dx:dev, PAYLOAD: localhost/oni-blue-payload:dev }
         run: |
           if [ "$ARCH" = aarch64 ]; then scripts/make-iso.sh --no-vm; else scripts/make-iso.sh; fi
 
