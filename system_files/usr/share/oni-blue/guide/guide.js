@@ -1030,6 +1030,7 @@
     [/^(sudo )?(dnf|yum)\b/, [N('# Not on the base system: it\'s a read-only image.'), N('# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,'), N('# where dnf works as usual.')]],
     [/^sudo brew\b/, [N('# Homebrew runs as you, so leave out sudo.'), N('# Things that need root come from the system: ujust or rpm-ostree.')]],
     [/^brew\b/, [N('# Homebrew: the place for command-line tools. No restart needed.')]],
+    [/^(node|npm|npx|uvx?|pip3?)\b/, [N('# Node.js, npm, uv, pip and a C/C++ compiler are built in.'), N('# npm install -g and uv tool install put commands in ~/.local/bin.')]],
     [/^toolbox create/, [N('# Makes a Fedora container that matches this release.')]],
     [/^toolbox enter/, [N('# Steps inside your toolbox container.')]],
     [/^toolbox\b/, [N('# toolbox create, then toolbox enter.')]],
@@ -1717,6 +1718,7 @@
     { g: N('In the terminal'), apps: [
       { n: N('Archive tools'), t: N('`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.') },
       { n: 'Homebrew', t: N('Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.') },
+      { n: N('AI coding tools'), t: N('Claude Code, Codex, Gemini CLI, Hermes, OpenClaw and others install with the command on their own website. Node.js, npm, uv and a C/C++ compiler are already here.') },
       { n: 'Toolbox', t: N('A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.') },
       { n: 'Tailscale', src: N('If you added it'), t: N('A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.') },
       { n: 'Docker', src: N('If you added it'), t: N('Containers with Docker. `ujust install-docker` adds Fedora\'s own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.') },

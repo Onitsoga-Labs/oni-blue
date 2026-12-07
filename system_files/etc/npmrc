@@ -1,0 +1,4 @@
+# Oni Blue: `npm install -g` installs into your home folder, so it works without sudo on
+# a read-only system. Commands land in ~/.local/bin, which is on your PATH.
+# Your own ~/.npmrc wins over this file.
+prefix=${HOME}/.local

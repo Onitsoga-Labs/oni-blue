@@ -374,6 +374,17 @@ test -f /usr/lib/bootupd/grub2-static/configs.d/05_oni-blue.cfg
 [[ "$(getcap "$(command -v nethogs)")" == *cap_net_raw* ]]
 # DX can build and test Oni Blue itself (scripts/run-vm.sh finds this firmware)
 command -v qemu-img socat podman bcvk
+# AI tools and what they build (docs/MAINTAINING.md -> AI tools): C and C++ compile and link
+command -v make cmake node npm npx uv uvx pip3 >/dev/null
+printf 'int main(void){return 0;}\n' | gcc -x c - -o /tmp/oni-cc-check
+printf '#include <string>\nint main(){std::string s="ok";return s.size()==2?0:1;}\n' | g++ -x c++ - -o /tmp/oni-cc-check
+/tmp/oni-cc-check && rm -f /tmp/oni-cc-check
+python3 -c 'import os, sysconfig; assert os.path.isfile(sysconfig.get_paths()["include"] + "/Python.h")'
+# Node 24.16 or newer (OpenClaw, the MCP filesystem server); global npm installs go home
+node -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(a>24||(a===24&&b>=16)?0:1)'
+h=$(mktemp -d); [ "$(HOME=$h npm config get prefix)" = "$h/.local" ]; rm -rf "$h"
+grep -qx 'python-downloads = "automatic"' /etc/uv/uv.toml
+( ! rpm -q nodejs26-docs >/dev/null )
 # VM apps: virt-viewer's window (run-vm.sh), virt-manager, libvirt by socket activation
 command -v remote-viewer virt-manager swtpm
 systemctl is-enabled virtqemud.socket virtnetworkd.socket

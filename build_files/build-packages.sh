@@ -43,6 +43,12 @@ PKGS+=("${HYPR_RPMS[@]}")
 systemd-sysusers /etc/sysusers.d/dms-greeter.conf /etc/sysusers.d/greetd.conf
 dnf_install "${PKGS[@]}"
 rpm -q "${HYPR_RPMS[@]}"   # exactly the pins, nothing newer
+# AI tools (docs/MAINTAINING.md -> AI tools). Node's HTML docs (76 MB, a weak dependency)
+# go. uv may fetch the older Python a tool asks for: Fedora sets "manual", and then
+# `uvx` stops at any tool that doesn't run on the newest Python yet.
+! rpm -q nodejs26-docs >/dev/null || dnf5 -y remove nodejs26-docs
+sed -i 's/^python-downloads = "manual"$/python-downloads = "automatic"/' /etc/uv/uv.toml
+grep -qx 'python-downloads = "automatic"' /etc/uv/uv.toml
 
 # --- Login screen: greetd with DMS's greeter; the GNOME desktop goes (owner, 2026-12-01) ---
 # GDM was GNOME Shell, so the login screen kept the whole GNOME desktop in the image. A

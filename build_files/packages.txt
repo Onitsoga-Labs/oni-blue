@@ -121,6 +121,25 @@ swtpm-tools
 # The disk password through the TPM chip: oni-pin resets the chip's wrong-try count
 # and sets its lockout password (tpm2_dictionarylockout, tpm2_changeauth, tpm2_getcap)
 tpm2-tools
+# DX: what AI coding tools and their installers need (owner, 2026-12-07), so each one's
+# official install command works as a normal user: Claude Code, Codex, Gemini CLI, Copilot
+# CLI, OpenCode, Hermes Agent, OpenClaw, Qwen Code, Kimi Code, Droid, Aider, and MCP
+# servers (npx, uvx). docs/MAINTAINING.md -> AI tools. About 480 MB in all.
+# make and a C/C++ compiler (as Bluefin ships them) and cmake: native npm modules
+# (Hermes Desktop's node-pty), pip packages without a wheel for this Python, llama.cpp.
+make
+gcc
+gcc-c++
+cmake
+# Node.js 26 (LTS): npm and npx at /usr/bin. Fedora's plain `nodejs` is 22, too old for
+# OpenClaw and the MCP filesystem server. `npm install -g` goes to ~/.local (/etc/npmrc).
+nodejs26
+nodejs26-bin
+nodejs26-npm-bin
+# uv and uvx (Python tools and MCP servers); Python headers and pip for packages that compile
+uv
+python3-devel
+python3-pip
 # Fonts
 # Oni Blue system fonts (owner, 2026-12-01): Atkinson Hyperlegible for text and
 # terminals, IBM Plex Sans for big type and for letters Atkinson lacks

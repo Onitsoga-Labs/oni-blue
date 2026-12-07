@@ -613,6 +613,51 @@ list and demo terminal (`guide.js`: `initApps`, `HAVE`, `CMDS`), docs/GUIDE.md, 
 (Getting apps, FAQ), docs/FEATURES.md, and the website (`web/src/lib/faq.js`,
 `web/src/pages/features.astro`). Change them together.
 
+### AI tools (owner, 2026-12-07)
+
+The owner asked that every current AI coding tool installs with its own official command,
+with nothing missing. DX ships what they need (`build_files/packages.txt`):
+- **make, gcc, gcc-c++, cmake.** Hermes Agent's desktop app (`hermes desktop`) builds
+  node-pty with node-gyp and stops without make and g++; its command-line install works
+  without them. Python 3.15 is new, so many pip packages have no wheel for it yet and
+  build from source: python3-devel has the headers.
+- **Node.js 26** (`nodejs26`, `nodejs26-bin`, `nodejs26-npm-bin`): node, npm and npx in
+  /usr/bin, on every PATH (Claude Desktop's MCP servers find them too). Fedora 45's plain
+  `nodejs` is 22, and OpenClaw needs 24.16 or newer (the MCP filesystem server 24). Only
+  one `-bin` package can own /usr/bin/node: when the next LTS comes, change all three
+  names, and the docs package in `build-packages.sh`. The build checks for 24.16 or newer.
+- **`/etc/npmrc`** sets `prefix=${HOME}/.local`. Fedora's npm puts `-g` installs in
+  /usr/local, which only root can write here, so `npm install -g` failed for everyone. Now
+  packages go to `~/.local/lib/node_modules` and commands to `~/.local/bin`. It's /etc,
+  not `~/.npmrc`, because Qwen Code's old installer deletes `prefix` lines from `~/.npmrc`.
+  A person's own `~/.npmrc` still wins.
+- **uv and uvx** for Python tools and MCP servers. Fedora's `/etc/uv/uv.toml` says
+  `python-downloads = "manual"`, so `uvx` stopped at any tool that doesn't run on Python
+  3.15 yet. `build-packages.sh` sets `"automatic"`: uv fetches the older Python that tool
+  asks for. The system Python stays the default (`python-preference = "system"`).
+- **python3-pip:** `pip install NAME` installs for you (pip falls back to a user install).
+- Already in the image: git, curl, ripgrep, fd, jq, ffmpeg, bubblewrap and socat (the Claude
+  Code and Codex sandboxes), podman (Gemini CLI's sandbox), libatomic (the Node that Hermes
+  and LM Studio bring), zstd, bzip2, xdg-utils and fuse-libs (AppImages).
+- Size: about 480 MB installed, 147 MB to download. Node's HTML docs (76 MB) are removed.
+
+Tested 2026-12-07 in containers from the dev image, as a normal user: Hermes's install with
+and without the compiler; `hermes desktop --build-only` (node-pty fails without make and
+g++, builds with them); a native npm module from source (better-sqlite3); a pip package
+from source (markupsafe's C part); a cmake C++ build; `uv venv --python 3.12`; `uvx
+mcp-server-fetch`; `npx -y @modelcontextprotocol/server-filesystem`; `npm install -g` as a
+user; and the `engines.node` of every npm-packaged AI CLI against Node 26.
+
+What still doesn't fit: Ollama's `install.sh` makes its service account with a home in
+/usr/share, which is read-only here, so it stops. Claude Code's and Crush's dnf repositories need root;
+their other official commands install into your home folder.
+
+How others do it (2026-12-07): Another desktop ships base-devel, cmake, nodejs, uv and mise, and its
+Install › AI menu adds each agent as a package from its own repository
+(its AI CLI installer), runs Hermes's and OpenClaw's own installers, and has local
+models in Podman. Bluefin ships gcc, gcc-c++, make and pip, and lists AI tools in a
+Homebrew Brewfile (`ujust bbrew`).
+
 ### Homebrew and root
 
 The owner installed Tailscale with Homebrew, then `brew services start tailscale` said

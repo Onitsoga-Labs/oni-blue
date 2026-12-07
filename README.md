@@ -213,7 +213,7 @@ and keep running).
 <td width="33%" valign="top">
 
 ### 🧑‍💻 Ready for developers (DX)
-Podman, toolbox containers, Homebrew, virt-manager for virtual machines, and a terminal that's set up properly: Ghostty, fish, starship, zoxide, eza and a comet cursor trail.
+Podman, toolbox containers, Homebrew, virt-manager for virtual machines, Node.js, uv and a C/C++ compiler for AI coding tools, and a terminal that's set up properly: Ghostty, fish, starship, zoxide, eza and a comet cursor trail.
 
 </td>
 <td width="33%" valign="top">
