@@ -1,0 +1,23 @@
+# At login: one notification when another ONI BLUE image fits this PC's graphics (NVIDIA's
+# driver for an NVIDIA card, or the standard image without one), or when Secure Boot keeps
+# NVIDIA's driver from loading. It reads this PC only and sends nothing.
+# See /usr/libexec/oni-blue/graphics. Never on the live USB (the installer picks the image).
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Check that the ONI BLUE image fits this PC's graphics
+PartOf=graphical-session.target
+After=graphical-session.target dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+ConditionPathExists=!/usr/libexec/oni-blue/oni-install
+
+[Service]
+# exec, not oneshot: it waits on the notification's buttons, up to a day, like
+# oni-whats-new.service, and a oneshot would hold the session's start-up open that long
+Type=exec
+ExecStartPre=/usr/bin/sleep 10
+ExecStart=/usr/libexec/oni-blue/graphics notify
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical-session.target

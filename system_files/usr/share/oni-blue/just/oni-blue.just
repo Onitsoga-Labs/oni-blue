@@ -611,6 +611,87 @@ channel which="":
       *) echo "The switch didn't finish. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
     esac
 
+# The graphics driver comes with the image. Each edition has three: standard (AMD and
+# Intel, or NVIDIA on the open-source nouveau driver), nvidia (NVIDIA's driver: GTX 16,
+# RTX 20 and newer) and nvidia-legacy (NVIDIA's 580 driver: GTX 900, GTX 10, Titan V).
+# With no name it shows your cards and the image that fits, and offers to switch.
+# Switching keeps your files, apps, settings and channel, and applies at the next
+# restart. With Secure Boot on, NVIDIA's driver needs its key set up once, on a blue
+# screen at that restart; "secureboot" brings the screen back if you missed it.
+# docs/MAINTAINING.md -> Graphics (NVIDIA images)
+# Graphics: which image fits, or switch to standard, nvidia or nvidia-legacy (needs an admin)
+graphics which="":
+    #!/usr/bin/env bash
+    set -u
+    G=/usr/libexec/oni-blue/graphics
+    # The blue screen (shim's MokManager) at the restart: what to press
+    steps() {
+        echo
+        echo "After the restart, a blue screen asks about a key. Use the arrow keys and Enter:"
+        echo "  1. Choose Enroll MOK, then Continue, then Yes."
+        echo "  2. Type the password universalblue and press Enter. Nothing shows as you type,"
+        echo "     and the screen uses a US keyboard layout."
+        echo "  3. Choose Reboot."
+        echo "Missed it? Run ujust graphics secureboot, then restart again."
+        echo
+    }
+    restart() {
+        read -rp "Restart now? [y/N] " a
+        if [[ "$a" =~ ^[Yy] ]]; then systemctl reboot; fi
+    }
+    t="{{which}}"
+    case "$t" in
+      secureboot)
+        info="$("$G" --json)"
+        if [ "$(jq -r .secure_boot <<<"$info")" != true ]; then
+            echo "Secure Boot is off, so NVIDIA's driver needs no key. Nothing changed."; exit 0
+        fi
+        if [ "$(jq -r .key_enrolled <<<"$info")" = true ]; then
+            echo "NVIDIA's key is already set up. Nothing changed."; exit 0
+        fi
+        steps
+        echo "Setting up NVIDIA's key (you'll be asked for an admin's password)…"
+        rc=0
+        pkexec "$G" enroll || rc=$?
+        case $rc in
+          0) restart ;;
+          3) ;;   # already set up: it said so
+          126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+          *) echo "The key wasn't set up. Run it again."; exit 1 ;;
+        esac
+        exit 0 ;;
+      "")
+        "$G"
+        t="$("$G" recommend)"
+        # Nothing to offer when this image fits (exit 3), or when it can't switch here
+        plan="$("$G" switch "$t" --dry-run)" || exit 0
+        echo
+        read -rp "Switch to $t now? [y/N] " a
+        [[ "$a" =~ ^[Yy] ]] || { echo "Nothing changed."; exit 0; } ;;
+      standard|nvidia|nvidia-legacy)
+        rc=0
+        plan="$("$G" switch "$t" --dry-run)" || rc=$?
+        case $rc in 0) ;; 3) echo "$plan"; exit 0 ;; *) exit 1 ;; esac
+        rec="$("$G" recommend)"
+        if [ "$t" != "$rec" ]; then
+            echo "This PC's graphics fit $rec better (ujust graphics shows why)."
+            read -rp "Switch to $t anyway? [y/N] " a
+            [[ "$a" =~ ^[Yy] ]] || { echo "Nothing changed."; exit 0; }
+        fi ;;
+      *) echo "Use: ujust graphics [standard|nvidia|nvidia-legacy|secureboot]"; exit 1 ;;
+    esac
+    # Secure Boot is on and NVIDIA's key isn't set up: the switch queues it
+    key=; if grep -q -- '--import' <<<"$plan"; then key=1; steps; fi
+    echo "Switching to $t (you'll be asked for an admin's password)…"
+    rc=0
+    pkexec "$G" switch "$t" || rc=$?
+    case $rc in
+      0) if [ -n "$key" ]; then steps; fi; restart ;;
+      3) ;;   # already on it: it said so
+      126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+      *) echo "The switch didn't finish. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
+    esac
+
 # The SSH server, off by default with port 22 closed (owner, 2026-12-01). "on" starts it
 # and opens port 22 (the firewall's own local rules: ujust firewall); "off" stops it and
 # closes the port. While it's on, anyone on your network can try your accounts'

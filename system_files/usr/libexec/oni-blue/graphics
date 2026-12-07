@@ -1,0 +1,534 @@
+#!/usr/bin/python3 -I
+"""Which ONI BLUE image fits this PC's graphics, and switching to it.
+
+Each edition (oni-blue-dx, later oni-blue) comes in three variants:
+    standard        AMD and Intel graphics, or NVIDIA on the open-source nouveau driver
+    nvidia          NVIDIA's driver, open modules: GTX 16, RTX 20 and newer (Turing on)
+    nvidia-legacy   NVIDIA's 580 driver, closed modules: GTX 900, GTX 10, Titan V
+                    (Maxwell, Pascal, Volta)
+The image name is the edition plus "-<variant>" (none for standard). Older NVIDIA cards
+(GTX 700 and before) stay on standard: NVIDIA's drivers for them don't build any more.
+
+    graphics                     the cards, the image in use, the one that fits
+    graphics --json              the same for programs (the installer reads it too)
+    graphics recommend           the variant that fits: standard, nvidia or nvidia-legacy
+    graphics switch VARIANT      (root) queue NVIDIA's Secure Boot key if needed, then
+                                 rebase to that variant, same edition and channel
+    graphics switch VARIANT --dry-run
+                                 print the commands it would run (no root needed)
+    graphics enroll              (root) queue NVIDIA's Secure Boot key only
+    graphics notify              at login: one notification when another image fits
+                                 better, or Secure Boot keeps NVIDIA's driver from loading
+
+Exit codes: 0 done, 1 failed, 2 wrong use, 3 nothing to do (already so).
+Everything is read on this PC; nothing is sent anywhere. Answers to "Don't ask again"
+are kept in ~/.local/state/oni-blue/graphics.json. ujust graphics is the way people use
+it. docs/MAINTAINING.md -> Graphics (NVIDIA images).
+
+For tests, these read the environment: ONI_GRAPHICS_SYSFS (/sys), ONI_GRAPHICS_PCI_IDS,
+ONI_GRAPHICS_OS_RELEASE, ONI_GRAPHICS_KEY (the .der file), ONI_GRAPHICS_RPM_OSTREE and
+ONI_GRAPHICS_MOKUTIL (commands). pkexec and sudo drop them.
+"""
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+
+sys.path.insert(0, "/usr/share/oni-blue/i18n")
+try:
+    from oni_i18n import load_tr
+    tr = load_tr()
+except Exception:  # noqa: BLE001 - English still works
+    def tr(s, *args):
+        for i, a in enumerate(args, 1):
+            s = s.replace(f"%{i}", str(a))
+        return s
+
+ENV = os.environ.get
+SYSFS = ENV("ONI_GRAPHICS_SYSFS", "/sys")
+PCI_IDS = ENV("ONI_GRAPHICS_PCI_IDS", "/usr/share/hwdata/pci.ids")
+OS_RELEASE = ENV("ONI_GRAPHICS_OS_RELEASE", "/usr/lib/os-release")
+KEY = ENV("ONI_GRAPHICS_KEY", "/usr/share/oni-blue/secureboot/ublue-akmods.der")
+RPM_OSTREE = ENV("ONI_GRAPHICS_RPM_OSTREE", "rpm-ostree")
+MOKUTIL = ENV("ONI_GRAPHICS_MOKUTIL", "mokutil")
+# Universal Blue's MOK password (Bazzite and Bluefin use the same), typed once on the
+# blue MokManager screen at the next restart
+MOK_PASSWORD = "universalblue"
+LIVE = "/usr/libexec/oni-blue/oni-install"   # only on the live USB
+LAUNCH = "/usr/libexec/oni-blue/launch"
+STATE = os.path.join(ENV("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), "oni-blue", "graphics.json")
+
+VARIANTS = ("standard", "nvidia", "nvidia-legacy")
+NVIDIA, AMD, INTEL = "10de", "1002", "8086"
+VENDORS = {NVIDIA: "nvidia", AMD: "amd", INTEL: "intel"}
+SHORT = {NVIDIA: "NVIDIA", AMD: "AMD", INTEL: "Intel"}
+DISPLAY = ("0x0300", "0x0302", "0x0380")      # VGA, 3D and other display controllers
+# NVIDIA chip codenames, the first word of the name in pci.ids ("TU106 [GeForce RTX 2070]")
+CURRENT = {"TU", "GA", "AD", "GB", "GH"}      # Turing, Ampere, Ada, Blackwell, Hopper
+LEGACY = {"GM", "GP", "GV"}                   # Maxwell, Pascal, Volta
+TOO_OLD = {"GK", "GF", "GT", "G", "NV", "C", "MCP"}   # Kepler, Fermi, Tesla and before
+# The image that ships each variant's driver, for people
+ABOUT = {
+    "standard": "AMD and Intel graphics, or NVIDIA on the open-source nouveau driver",
+    "nvidia": "NVIDIA's driver, for GTX 16, RTX 20 and newer",
+    "nvidia-legacy": "NVIDIA's 580 driver, for GTX 900, GTX 10 and Titan V",
+}
+REF = re.compile(r"^(?P<base>.*/)(?P<image>oni-blue[a-z0-9-]*):(?P<tag>[A-Za-z0-9._-]+)$")
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def run(cmd, **kw):
+    """The finished process (output captured), or None when the command can't run."""
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=60, **kw)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+# --- The cards ---------------------------------------------------------------
+
+def pci_names(ids):
+    """({vendor: name}, {(vendor, device): name}) from pci.ids, for the ids given."""
+    want = {v for v, _ in ids}
+    vendors, devices, vendor = {}, {}, None
+    try:
+        with open(PCI_IDS, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                if line.startswith("C "):      # the class list after the vendors
+                    break
+                if not line.strip() or line.startswith("#"):
+                    continue
+                if not line.startswith("\t"):
+                    vendor = line[:4].lower()
+                    if vendor in want:
+                        vendors[vendor] = line[4:].strip()
+                elif vendor in want and not line.startswith("\t\t"):
+                    key = (vendor, line[1:5].lower())
+                    if key in ids:
+                        devices[key] = line[5:].strip()
+    except OSError:
+        pass
+    return vendors, devices
+
+
+def family(device, name):
+    """nvidia, nvidia-legacy, or standard (too old) for an NVIDIA card: its codename,
+    else its device id (a card newer than this PC's pci.ids)."""
+    m = re.match(r"([A-Z]+)\d", name or "")
+    code = m.group(1) if m else ""
+    if code in CURRENT:
+        return "nvidia"
+    if code in LEGACY:
+        return "nvidia-legacy"
+    if code in TOO_OLD:
+        return "standard"
+    dev = int(device, 16)
+    return "nvidia" if dev >= 0x1E00 else "nvidia-legacy" if dev >= 0x1340 else "standard"
+
+
+def bracket(name):
+    m = re.search(r"\[([^\]]+)\]\s*$", name)
+    return m.group(1) if m else name
+
+
+def cards():
+    base = os.path.join(SYSFS, "bus/pci/devices")
+    try:
+        slots = sorted(os.listdir(base))
+    except OSError:
+        return []
+    found = []
+    for slot in slots:
+        d = os.path.join(base, slot)
+        if read(d + "/class")[:6].lower() not in DISPLAY:
+            continue
+        vendor = read(d + "/vendor").lower().removeprefix("0x")
+        device = read(d + "/device").lower().removeprefix("0x")
+        if re.fullmatch(r"[0-9a-f]{4}", vendor) and re.fullmatch(r"[0-9a-f]{4}", device):
+            found.append((slot, vendor, device))
+    vnames, dnames = pci_names({(v, dv) for _, v, dv in found})
+    out = []
+    for slot, vendor, device in found:
+        dname = dnames.get((vendor, device), "")
+        maker = SHORT.get(vendor) or bracket(vnames.get(vendor, "")) or "Unknown"
+        out.append({
+            "pci": slot,
+            "id": f"{vendor}:{device}",
+            "vendor": VENDORS.get(vendor, "other"),
+            "name": f"{maker} {bracket(dname)}" if dname else f"{maker} graphics ({vendor}:{device})",
+            "family": family(device, dname) if vendor == NVIDIA else "standard",
+        })
+    return out
+
+
+def recommend(found):
+    """NVIDIA's current driver for any card it supports, else the 580 driver, else standard.
+    A laptop with Intel or AMD graphics plus NVIDIA gets the NVIDIA image too. The NVIDIA
+    images are made for x86 PCs only."""
+    if os.uname().machine != "x86_64":
+        return "standard"
+    fams = {c["family"] for c in found}
+    return "nvidia" if "nvidia" in fams else "nvidia-legacy" if "nvidia-legacy" in fams else "standard"
+
+
+# --- The image ---------------------------------------------------------------
+
+def split(image):
+    """(edition, variant) of an image name: oni-blue-dx-nvidia -> (oni-blue-dx, nvidia)."""
+    for v in ("nvidia-legacy", "nvidia"):
+        if image.endswith("-" + v):
+            return image[:-len(v) - 1], v
+    return image, "standard"
+
+
+def image_name(edition, variant):
+    return edition if variant == "standard" else f"{edition}-{variant}"
+
+
+def deployments():
+    """(booted, next) deployments from rpm-ostree, each a dict; next is the one the next
+    restart boots (the first), the booted one when nothing waits. None when rpm-ostree
+    isn't there or doesn't answer."""
+    p = run([RPM_OSTREE, "status", "--json"])
+    if not p or p.returncode != 0:
+        return None
+    try:
+        deps = json.loads(p.stdout).get("deployments") or []
+    except (ValueError, AttributeError):
+        return None
+    booted = next((d for d in deps if isinstance(d, dict) and d.get("booted")), None)
+    if not booted:
+        return None
+    return booted, deps[0] if isinstance(deps[0], dict) else booted
+
+
+def parse_ref(ref):
+    """{base, image, tag, edition, variant} of an ONI BLUE image reference, or None."""
+    m = REF.match(ref or "")
+    if not m:
+        return None
+    edition, variant = split(m["image"])
+    return dict(m.groupdict(), edition=edition, variant=variant)
+
+
+def os_release_image():
+    """IMAGE_ID (or VARIANT_ID) from os-release when it names an ONI BLUE image."""
+    keys = dict(re.findall(r'^([A-Z_]+)="?([^"\n]*)"?$', read(OS_RELEASE), re.M))
+    for k in ("IMAGE_ID", "VARIANT_ID"):
+        if keys.get(k, "").startswith("oni-blue"):
+            return keys[k]
+    return None
+
+
+def probe():
+    """The cards, the variant that fits and the image this PC runs."""
+    found = cards()
+    info = {"cards": found, "recommend": recommend(found), "image": None, "edition": None,
+            "variant": None, "tag": None, "next": None}
+    if os.path.exists(LIVE):        # the live USB: nothing is installed yet
+        return info
+    deps = deployments()
+    if deps:
+        now = parse_ref(deps[0].get("container-image-reference"))
+        nxt = parse_ref(deps[1].get("container-image-reference"))
+        if now:
+            info.update(image=now["image"], edition=now["edition"], variant=now["variant"], tag=now["tag"])
+        if nxt and nxt["image"] != (now or {}).get("image"):
+            info["next"] = nxt["image"]
+    else:
+        image = os_release_image()
+        if image:
+            edition, variant = split(image)
+            info.update(image=image, edition=edition, variant=variant)
+    return info
+
+
+# --- Secure Boot -------------------------------------------------------------
+
+def secure_boot():
+    """True or False from mokutil; None when it can't tell (no mokutil, no EFI)."""
+    p = run([MOKUTIL, "--sb-state"])
+    text = (p.stdout + p.stderr) if p else ""
+    if "SecureBoot enabled" in text:
+        return True
+    if "SecureBoot disabled" in text:
+        return False
+    return None
+
+
+def key_enrolled():
+    """True when NVIDIA's signing key (Universal Blue's) is enrolled, False when not, None
+    when mokutil can't tell or the image has no key file."""
+    if not os.path.isfile(KEY):
+        return None
+    p = run([MOKUTIL, "--test-key", KEY])
+    text = (p.stdout + p.stderr) if p else ""
+    if "already enrolled" in text:
+        return True
+    if "not enrolled" in text:
+        return False
+    return None
+
+
+def enroll_cmds():
+    return [[MOKUTIL, "--timeout", "-1"], [MOKUTIL, "--import", KEY]]
+
+
+def queue_key():
+    """Ask shim for the key at the next restart. --timeout -1: the blue screen waits for
+    the person instead of going on after 10 seconds. True when it's queued."""
+    first, imp = enroll_cmds()
+    run(first)
+    p = run(imp, input=f"{MOK_PASSWORD}\n{MOK_PASSWORD}\n")
+    if p and p.returncode == 0:
+        return True
+    print("Secure Boot: NVIDIA's key wasn't queued.", file=sys.stderr)
+    if p:
+        print((p.stdout + p.stderr).strip(), file=sys.stderr)
+    return False
+
+
+# --- Commands ----------------------------------------------------------------
+
+def is_root():
+    return os.geteuid() == 0
+
+
+def cmd_json():
+    info = probe()
+    info["secure_boot"] = secure_boot()
+    info["key_enrolled"] = key_enrolled()
+    print(json.dumps(info, indent=1))
+    return 0
+
+
+def cmd_summary():
+    info = probe()
+    rec, variant = info["recommend"], info["variant"]
+    out = ["Graphics"]
+    for c in info["cards"]:
+        if c["family"] != "standard":
+            fits = c["family"]
+        elif c["vendor"] == "nvidia":
+            fits = "standard (too old for NVIDIA's driver: nouveau)"
+        else:
+            fits = "standard"
+        out.append(f"  {c['name']} ({c['pci'].removeprefix('0000:')}): {fits}")
+    if not info["cards"]:
+        out.append("  No graphics card found")
+    out.append("")
+    if info["image"]:
+        out.append(f"This PC runs:  {info['image']} ({variant}" + (f", {info['tag']} channel)" if info["tag"] else ")"))
+    else:
+        out.append("This PC runs:  no installed ONI BLUE image")
+    if info["next"]:
+        out.append(f"After restart: {info['next']}")
+    out.append(f"Fits it best:  {rec}: {ABOUT[rec]}")
+    if rec.startswith("nvidia") or (variant or "").startswith("nvidia"):
+        sb = secure_boot()
+        if sb is not None:
+            line = "on" if sb else "off"
+            if sb:
+                k = key_enrolled()
+                if k is True:
+                    line += ", NVIDIA's key is set up"
+                elif k is False:
+                    line += ", NVIDIA's key isn't set up yet"
+            out.append(f"Secure Boot:   {line}")
+    if info["edition"]:
+        nxt = split(info["next"])[1] if info["next"] else variant
+        if nxt == rec:
+            out.append("This image fits this PC." if not info["next"] else "The image after the restart fits this PC.")
+        else:
+            out.append(f"Switch:        ujust graphics {rec}")
+    print("\n".join(out))
+    return 0
+
+
+def cmd_switch(args):
+    dry = "--dry-run" in args
+    args = [a for a in args if a != "--dry-run"]
+    if len(args) != 1 or args[0] not in VARIANTS:
+        print("Use: graphics switch standard|nvidia|nvidia-legacy [--dry-run]", file=sys.stderr)
+        return 2
+    target = args[0]
+    if not dry and not is_root():
+        print(f"Switching needs an admin: ujust graphics {target}", file=sys.stderr)
+        return 1
+    if target != "standard" and os.uname().machine != "x86_64":
+        print("NVIDIA images are made for x86 PCs only. Nothing changed.", file=sys.stderr)
+        return 1
+    deps = deployments()
+    if not deps:
+        print("rpm-ostree didn't answer. Try again in a minute.", file=sys.stderr)
+        return 1
+    booted, nxt = deps
+    ref = nxt.get("container-image-reference", "")
+    cur = parse_ref(ref)
+    if not cur:
+        print(f"This PC follows {ref or 'no container image'}, not an ONI BLUE image. Nothing changed.", file=sys.stderr)
+        return 1
+    image = image_name(cur["edition"], target)
+    if cur["variant"] == target:
+        if nxt is booted:
+            print(f"This PC already uses {image}. Nothing changed.")
+        else:
+            print(f"{image} is already set for the next restart. Nothing changed.")
+        return 3
+    new_ref = f"{cur['base']}{image}:{cur['tag']}"
+    plan = []
+    key_missing = False
+    if target != "standard" and secure_boot() is True and key_enrolled() is not True:
+        if os.path.isfile(KEY):
+            plan += enroll_cmds()
+        else:
+            key_missing = True
+    plan.append([RPM_OSTREE, "rebase", new_ref])
+    if dry:
+        print("\n".join(shlex.join(c) for c in plan))
+        return 0
+    if key_missing:
+        print("Secure Boot is on, and this version has no NVIDIA key to set up. "
+              "After the restart, run: ujust graphics secureboot")
+    if len(plan) > 1:
+        print("Secure Boot is on: queuing NVIDIA's key for the blue screen at the next restart…")
+        if not queue_key():
+            print("Nothing changed.", file=sys.stderr)
+            return 1
+    print(f"Switching to {image}:{cur['tag']}…")
+    try:
+        rc = subprocess.run(plan[-1]).returncode
+    except OSError as e:
+        print(f"rpm-ostree didn't start: {e}", file=sys.stderr)
+        return 1
+    if rc != 0:
+        return 1
+    print(f"Done. {image} starts at the next restart.")
+    return 0
+
+
+def cmd_enroll():
+    if not is_root():
+        print("Setting up the key needs an admin: ujust graphics secureboot", file=sys.stderr)
+        return 1
+    if not os.path.isfile(KEY):
+        print(f"This version has no NVIDIA key to set up ({KEY} is missing).", file=sys.stderr)
+        return 1
+    if key_enrolled() is True:
+        print("NVIDIA's key is already set up. Nothing changed.")
+        return 3
+    if not queue_key():
+        return 1
+    print("NVIDIA's key is queued for the blue screen at the next restart.")
+    return 0
+
+
+# --- The login notice --------------------------------------------------------
+
+def load_state():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            s = json.load(f)
+        return s if isinstance(s, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(s):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    tmp = STATE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(s, f)
+    os.replace(tmp, STATE)
+
+
+def notify(summary, body, actions):
+    """DMS's notification with buttons (name, label), as whats-new sends it. Waits for an
+    answer, up to a day, and returns the name of the button pressed: "" when it was
+    closed unanswered, None when DMS didn't show it."""
+    cmd = ["dms", "notify", "-p", "-a", "ONI BLUE", "-n", "oni-blue-logo"]
+    for name, label in actions:
+        cmd += ["-A", f"{name}={label}"]
+    try:
+        out = subprocess.run(cmd + [summary, body], capture_output=True, text=True,
+                             timeout=86400).stdout.split()
+    except subprocess.TimeoutExpired:
+        return ""
+    except OSError:
+        return None
+    if not out or not out[0].isdigit():
+        return None
+    return out[1] if len(out) > 1 else ""
+
+
+def notice(info):
+    """(key, title, body, button, ujust argument) of the one thing to say, or None. The key
+    is what "Don't ask again" remembers: the variant offered, or "secureboot"."""
+    rec, variant = info["recommend"], info["variant"]
+    if not variant:
+        return None
+    after = split(info["next"])[1] if info["next"] else variant
+    if after != rec:
+        if rec == "standard":
+            return (rec, tr("The standard image fits this PC"),
+                    tr("This PC has no NVIDIA card that NVIDIA's driver supports. Switching keeps your files and apps."),
+                    tr("Switch"), rec)
+        card = next(c["name"] for c in info["cards"] if c["family"] == rec)
+        return (rec, tr("Get NVIDIA's driver for full speed in games"),
+                tr("ONI BLUE has an image with NVIDIA's driver for your %1. Switching keeps your files and apps.", card),
+                tr("Switch"), rec)
+    if variant != "standard" and after == variant and secure_boot() is True and key_enrolled() is False:
+        return ("secureboot", tr("Secure Boot is holding back NVIDIA's driver"),
+                tr("Set up NVIDIA's key so the driver can load. It takes one restart."),
+                tr("Set up"), "secureboot")
+    return None
+
+
+def cmd_notify():
+    n = notice(probe())
+    if not n:
+        return 0
+    key, title, body, button, arg = n
+    state = load_state()
+    never = state.get("never") if isinstance(state.get("never"), list) else []
+    if key in never:
+        return 0
+    answer = notify(title, body, [("go", button), ("later", tr("Not now")), ("never", tr("Don't ask again"))])
+    if answer == "go":
+        # launch: the terminal outlives this job
+        subprocess.run([LAUNCH, "--terminal", "ujust", "graphics", arg])
+    elif answer == "never":
+        save_state(dict(state, never=never + [key]))
+    return 0
+
+
+def main(argv):
+    cmd = argv[0] if argv else ""
+    if cmd == "":
+        return cmd_summary()
+    if cmd == "--json":
+        return cmd_json()
+    if cmd == "recommend":
+        print(recommend(cards()))
+        return 0
+    if cmd == "switch":
+        return cmd_switch(argv[1:])
+    if cmd == "enroll":
+        return cmd_enroll()
+    if cmd == "notify":
+        return cmd_notify()
+    print(__doc__.strip())
+    return 0 if cmd in ("-h", "--help") else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

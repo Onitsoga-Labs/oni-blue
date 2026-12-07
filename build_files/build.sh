@@ -268,6 +268,7 @@ systemctl --global enable oni-welcome-guide.service  # a new account's first log
 systemctl --global enable oni-gtk-first-apply.service  # a new account's first login: DMS's GTK colors on, once (GTK 3 follows light/dark)
 systemctl --global enable oni-whats-new.service       # after an update: what changed, from the image's own notes
 systemctl --global enable oni-update-ready.service oni-update-ready.path  # an update waits for a restart: say so, once
+systemctl --global enable oni-graphics-check.service  # at login: another image fits the graphics better (NVIDIA), or Secure Boot blocks NVIDIA's driver
 systemctl --global enable oni-container-apps.timer    # toolbox and distrobox apps in the launcher and dock
 systemctl --global enable oni-container-apps.path     # ...and from the first container made during a session
 systemctl --global enable oni-apps-rescan.path oni-apps-rescan.service  # dock pins follow app updates
@@ -1057,6 +1058,16 @@ grep -q 'target: "powermenu"' /usr/share/quickshell/dms/DMSShellIPC.qml
 test -x /usr/libexec/oni-blue/whats-new
 HOME="$(mktemp -d)" /usr/libexec/oni-blue/whats-new print | grep -q .
 grep -q 'oni-blue/whats-new show' /usr/share/applications/com.onitsoga.OniBlue.WhatsNew.desktop
+# Graphics: which image fits this PC's cards (standard, nvidia, nvidia-legacy) and the
+# switch, for ujust graphics, the installer and the login notice. mokutil reads Secure
+# Boot and queues NVIDIA's key. docs/MAINTAINING.md -> Graphics (NVIDIA images)
+test -x /usr/libexec/oni-blue/graphics
+python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/graphics
+/usr/libexec/oni-blue/graphics recommend | grep -qxE 'standard|nvidia|nvidia-legacy'
+/usr/libexec/oni-blue/graphics --json | jq -e '(.cards | type) == "array" and (.recommend | type) == "string"' >/dev/null
+test -L /etc/systemd/user/graphical-session.target.wants/oni-graphics-check.service
+grep -q '^graphics which=' /usr/share/oni-blue/just/oni-blue.just
+command -v mokutil >/dev/null
 # Toolbox and distrobox apps: copies in ~/.local/share/applications (container-apps)
 test -L /etc/systemd/user/timers.target.wants/oni-container-apps.timer
 test -L /etc/systemd/user/default.target.wants/oni-container-apps.path
