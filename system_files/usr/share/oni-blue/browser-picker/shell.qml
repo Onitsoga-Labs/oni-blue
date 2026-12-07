@@ -9,6 +9,8 @@
 // their buttons and web apps), Enter or Space opens what's chosen (Shift+Enter
 // private), Tab next browser, R remember this site, C copy the link (instead of opening
 // it), S settings, Esc close.
+// It closes only from inside: a choice, Copy, the close button or Escape. Never on a
+// click outside or when something else takes the keyboard (owner, 2026-12-07).
 // Settings (the gear) save as you change them, through the helper's --set.
 import QtQuick
 import QtQuick.Layouts
@@ -259,11 +261,11 @@ ShellRoot {
         if (remember && host && !priv) cmd.push("--remember", host)
         if (url) cmd.push(url)
         Quickshell.execDetached(cmd)
-        close()
+        close(priv ? "opened a profile, private" : "opened a profile")
     }
     function openApp(a) {
         Quickshell.execDetached([helper, "--app", a.desktop])
-        close()
+        close("opened a web app")
     }
     // Copy the link instead of opening it. wl-copy keeps it on the clipboard after the
     // picker closes; "Copied" shows for a moment first.
@@ -274,9 +276,17 @@ ShellRoot {
         copied = true
         copiedTimer.start()
     }
-    Timer { id: copiedTimer; interval: 700; onTriggered: root.close() }
+    Timer { id: copiedTimer; interval: 700; onTriggered: root.close("copied the link") }
     property bool closing: false
-    function close() { closing = true; fade.start() }
+    function close(why) {
+        if (closing) return
+        log("closing: " + why)
+        closing = true
+        fade.start()
+    }
+    // One line per open, close and keyboard change, to the journal (the helper runs the
+    // picker through systemd-cat): journalctl -t oni-browser-picker. Never the link.
+    function log(what) { console.info("browser-picker: " + what) }
 
     PanelWindow {
         id: win
@@ -291,18 +301,26 @@ ShellRoot {
         // 2026-12-03, again 2026-12-04). Exclusive while it's up. Even so, Hyprland can
         // hand the keyboard to the window under it a moment after it opens (seen in the
         // VM about 1 time in 4, and on hardware), so whenever the picker loses the
-        // keyboard while it's still up, it asks again by restarting Hyprland's focus grab,
-        // which puts the keyboard back on the picker. (Dropping the keyboard mode for a
-        // moment instead made the grab close the picker.) A click outside still closes it.
+        // keyboard while it's still up, or Hyprland clears the grab, it asks again by
+        // restarting the grab, which puts the keyboard back on the picker. (Dropping the
+        // keyboard mode for a moment instead made Hyprland clear the grab.)
         property bool shown: false
         property bool reasking: false
         property int asks: 0
         WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-        Component.onCompleted: Qt.callLater(() => { shown = true; Qt.callLater(() => panel.forceActiveFocus()) })
+        Component.onCompleted: {
+            root.log("open (" + (root.linkMode ? "link" : root.showSettings ? "settings" : "new window") + ")")
+            Qt.callLater(() => { shown = true; Qt.callLater(() => panel.forceActiveFocus()) })
+        }
         Timer { id: reask; interval: 50; onTriggered: { win.reasking = false; Qt.callLater(() => panel.forceActiveFocus()) } }
-        function keyboardLost() {
-            // shortcut: 20 asks per picker, so it never fights a window forever
-            if (!shown || root.closing || reasking || asks >= 20) return
+        // shortcut: at most 10 asks in 2 s, so it never fights another program's grab
+        // without end; when the 2 s are up it asks once more if the grab is still gone
+        Timer { id: askSpan; interval: 2000; onTriggered: { win.asks = 0; if (!grab.active) win.keyboardLost("grab still gone") } }
+        function keyboardLost(why) {
+            if (!shown || root.closing || reasking) return
+            if (asks >= 10) { root.log(why + "; asked 10 times in 2 s, waiting"); return }
+            root.log(why + "; taking the keyboard back")
+            if (!askSpan.running) askSpan.start()
             asks++; reasking = true; reask.restart()
         }
         WlrLayershell.namespace: "oni-browser-picker"
@@ -317,13 +335,19 @@ ShellRoot {
             radius: panel.radius
         }
 
-        // Keeps the keyboard on the picker; a click outside clears it, which closes the
-        // picker (its setting, on by default)
+        // Keeps the keyboard and the mouse on the picker. Hyprland clears it on a click
+        // outside, and whenever something else takes a grab or the keyboard: a menu, a
+        // layer with keys (DMS's launcher), a window closing under the mouse, and the
+        // picker's own switch to Exclusive just after it maps (Hyprland 0.57 ends any
+        // grab then: LayerSurface.cpp, "if now exclusive and not previously"). That last
+        // one closed the picker on some opens, before it was fully on screen. So the
+        // picker never closes for a cleared grab: it takes it back (owner, 2026-12-07).
         HyprlandFocusGrab {
             id: grab
             active: win.shown && !win.reasking
             windows: [win]
-            onCleared: if (root.opt("close_on_outside", true)) root.close()
+            onActiveChanged: root.log("grab " + (active ? "on" : "off"))
+            onCleared: Qt.callLater(() => win.keyboardLost("Hyprland cleared the grab"))
         }
 
         SequentialAnimation {
@@ -354,7 +378,7 @@ ShellRoot {
             LayoutMirroring.childrenInherit: true
 
             focus: true
-            Window.onActiveChanged: if (!Window.active) win.keyboardLost()
+            Window.onActiveChanged: if (!Window.active) win.keyboardLost("the keyboard went elsewhere")
             Keys.onPressed: e => {
                 if (root.showSettings) {
                     if (e.key === Qt.Key_Escape) { root.showSettings = false; e.accepted = true }
@@ -368,7 +392,7 @@ ShellRoot {
                 const shifted = e.text.length === 1 ? "!@#$%^&*(".indexOf(e.text) : -1
                 if (shifted >= 0 && shifted < root.profiles.length) { root.openProfile(shifted, true); e.accepted = true; return }
                 switch (e.key) {
-                case Qt.Key_Escape: root.close(); break
+                case Qt.Key_Escape: root.close("Escape"); break
                 case Qt.Key_Return: case Qt.Key_Enter: case Qt.Key_Space: root.activate(e.modifiers & Qt.ShiftModifier); break
                 case Qt.Key_Right: root.move(i18n.rtl ? -1 : 1, 0); break
                 case Qt.Key_Left: root.move(i18n.rtl ? 1 : -1, 0); break
@@ -533,6 +557,31 @@ ShellRoot {
                         }
                         HoverHandler { id: gearHover; cursorShape: Qt.PointingHandCursor }
                         TapHandler { onTapped: root.showSettings = !root.showSettings }
+                    }
+
+                    // Close: a click outside doesn't close the picker, so the mouse needs
+                    // this (Escape for the keys). In settings the gear's × goes back instead.
+                    Rectangle {
+                        visible: !root.showSettings
+                        Layout.preferredWidth: 48; Layout.preferredHeight: 48
+                        radius: 24
+                        color: closeHover.hovered ? root.cardHi : root.alpha(root.card, 0.7)
+                        Behavior on color { ColorAnimation { duration: 150 } }
+                        Text {
+                            anchors.centerIn: parent
+                            visible: root.hasIcons
+                            text: "close"
+                            font.family: root.icons; font.pixelSize: 22
+                            color: closeHover.hovered ? root.ink : root.dim
+                        }
+                        Text {
+                            anchors.centerIn: parent
+                            visible: !root.hasIcons
+                            text: "×"
+                            font.pixelSize: 20; color: root.dim
+                        }
+                        HoverHandler { id: closeHover; cursorShape: Qt.PointingHandCursor }
+                        TapHandler { onTapped: root.close("close button") }
                     }
                 }
 
@@ -939,7 +988,6 @@ ShellRoot {
                 Line { label: i18n.tr("Private window button"); Toggle { on: root.opt("show_private", true); onPicked: root.setSetting("show_private", !on) } }
                 Line { label: i18n.tr("Keyboard hints"); Toggle { on: root.opt("show_hints", true); onPicked: root.setSetting("show_hints", !on) } }
                 Line { label: i18n.tr("Which app the link came from"); Toggle { on: root.opt("show_source", true); onPicked: root.setSetting("show_source", !on) } }
-                Line { label: i18n.tr("Close on a click outside"); Toggle { on: root.opt("close_on_outside", true); onPicked: root.setSetting("close_on_outside", !on) } }
             }
 
             Section {

@@ -1013,6 +1013,12 @@ grep -q "'keep_default': True" /usr/libexec/oni-blue/browser-picker
 grep -q 'opt("keep_default", true)' /usr/share/oni-blue/browser-picker/shell.qml
 # The picker's Copy button puts the link on the clipboard with wl-copy
 command -v wl-copy >/dev/null
+# The picker closes only from inside (owner, 2026-12-07): a cleared focus grab takes the
+# grab back, never closes it; one picker at a time; its log goes to the journal
+grep -q 'onCleared: Qt.callLater(() => win.keyboardLost(' /usr/share/oni-blue/browser-picker/shell.qml
+( ! grep -nE 'onCleared:.*close' /usr/share/oni-blue/browser-picker/shell.qml )
+grep -q 'lock_picker(None if url else 1)' /usr/libexec/oni-blue/browser-picker
+command -v systemd-cat >/dev/null
 # Open and save dialogs: Dux Files' portal must exist for our portals.conf to name it
 grep -q 'org.freedesktop.impl.portal.FileChooser=dfiles' /etc/xdg/xdg-desktop-portal/hyprland-portals.conf
 grep -q 'Interfaces=.*org.freedesktop.impl.portal.FileChooser' /usr/share/xdg-desktop-portal/portals/dfiles.portal
