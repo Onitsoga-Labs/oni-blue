@@ -1,9 +1,10 @@
 ---
 import Icon from './Icon.astro';
-const { code, label = 'Terminal command' } = Astro.props;
+// Other attributes (data-rebase…) go on the command's box
+const { code, label = 'Terminal command', ...rest } = Astro.props;
 ---
 
-<div class="command">
+<div class="command" {...rest}>
   <pre aria-label={label} tabindex="0"><code>{code}</code></pre>
   <button type="button" data-copy={code}><Icon name="copy" /><span>Copy</span></button>
 </div>

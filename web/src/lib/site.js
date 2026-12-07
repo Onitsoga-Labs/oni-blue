@@ -6,6 +6,8 @@ export const BOARD = readme.match(/\[public board\]\((https:\/\/kanbanmcp\.com\/
 // The same board in its frameable form, for /board/
 export const BOARD_EMBED = BOARD.startsWith('https://kanbanmcp.com/p/') ? BOARD.replace('/p/', '/embed/') : null;
 export const REBASE = 'sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/onitsoga-labs/oni-blue-dx:stable';
+/** The same command for another image (editions.js → imageFor): oni-blue-dx-nvidia… */
+export const rebaseTo = (image) => REBASE.replace('/oni-blue-dx:', `/${image}:`);
 
 export const organization = {
   '@type': 'Organization',

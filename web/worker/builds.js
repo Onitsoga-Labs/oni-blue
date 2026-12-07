@@ -1,5 +1,5 @@
 // The installer builds in the download bucket, and the HTML that lists them.
-import { groupName, parseKey } from '../src/lib/editions.js';
+import { EDITIONS, GRAPHICS, groupName, imageParts, parseKey } from '../src/lib/editions.js';
 
 const PREFIX = 'images/';
 
@@ -18,6 +18,13 @@ export async function listBuilds(bucket) {
   return builds.sort((a, b) => b.uploaded - a.uploaded);
 }
 
+// Groups in the order the picker offers them, so the page reads well without JavaScript too:
+// edition, then x86_64 by graphics, then ARM, then Macs
+const rank = ({ image, arch }) => {
+  const { edition, graphics, asahi } = imageParts(image);
+  return EDITIONS.indexOf(edition) * 100 + (asahi ? 50 : arch === 'aarch64' ? 40 : 0) + GRAPHICS.indexOf(graphics);
+};
+
 /** Builds grouped by edition image and architecture, each group newest first. */
 export function groupBuilds(builds) {
   const groups = new Map();
@@ -26,7 +33,7 @@ export function groupBuilds(builds) {
     if (!groups.has(id)) groups.set(id, { image: b.image, arch: b.arch, builds: [] });
     groups.get(id).builds.push(b);
   }
-  return [...groups.values()];
+  return [...groups.values()].sort((a, b) => rank(a) - rank(b));
 }
 
 /** The SHA-256 from a build's .sha256 file, or null. */
@@ -42,30 +49,52 @@ const when = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 
 const time = (date) => `<time datetime="${date.toISOString()}">${when.format(date)} UTC</time>`;
 export const fileUrl = (base, key) => `${base}/${key.split('/').map(encodeURIComponent).join('/')}`;
 
-// Icons from the page's own sprite (download.astro), so the Worker sends no SVG of its own
+// Icons from the page's own sprite (download.astro → SPRITE), so the Worker sends no SVG of its own
+export const SPRITE = ['download-simple', 'clock-counter-clockwise', 'desktop-tower', 'cpu', 'apple-logo', 'code', 'desktop',
+  'monitor', 'graphics-card', 'flask', 'lock-key', 'caret-right'];
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const tag = (name, text) => `<span class="tag">${icon(name)}${escape(text)}</span>`;
 
-/** The block that replaces #builds on the download page: one section per edition and
- *  architecture, each with its newest build and every build of the last 7 days. */
+// NVIDIA installs with Secure Boot on: the one screen after the first restart
+const MOK = ['Enroll MOK', 'Continue', 'Yes', 'Type <code>universalblue</code>', 'Reboot'];
+const secureBoot = `<div class="secure-boot">
+<h3>${icon('lock-key')}Secure Boot: one extra step after you install</h3>
+<p>After the first restart a blue screen appears. It waits for you. Choose:</p>
+<ol class="path">${MOK.map((s, i) => `<li>${i ? icon('caret-right') : ''}<b>${s}</b></li>`).join('')}</ol>
+<p>You do this once. With AMD or Intel graphics you never see this screen.</p>
+</div>`;
+
+/** The block that replaces #builds on the download page: one section per edition, graphics
+ *  and architecture, each with its newest build and every build of the last 7 days. */
 export function renderBuilds(builds, shas, base) {
   if (!builds.length) {
     return `<div class="latest"><h2>No installer in the list right now</h2>
-<p>New builds appear here after each night's tests. Until then, switch from another bootc system with the command below.</p></div>`;
+<p>New builds appear here after each night’s tests. Until then, switch from another bootc system with the command below.</p></div>`;
   }
   const url = (b) => escape(fileUrl(base, b.key));
   return groupBuilds(builds).map(({ image, arch, builds: list }) => {
     const [latest] = list;
     const id = `${image}-${arch}`;
     const sha = shas[latest.key];
+    const { edition, graphics, asahi } = imageParts(image);
+    const nvidia = arch === 'x86_64' && graphics.nvidia;
+    const tags = [
+      tag(asahi ? 'apple-logo' : arch === 'x86_64' ? 'desktop-tower' : 'cpu', arch),
+      arch === 'x86_64' ? tag(graphics.icon, graphics.tag) : '',
+      edition ? tag(edition.icon, edition.tag) : '',
+      nvidia ? tag('flask', 'Not tested on real NVIDIA cards yet') : '',
+    ].join('');
     const rows = list.map((b) => `<tr><td>${time(b.uploaded)}</td><td><code>${escape(b.version)}</code></td>
 <td class="num">${gigabytes(b.size)}</td><td><a href="${url(b)}">ISO</a></td><td><a href="${url(b)}.sha256">SHA-256</a></td></tr>`).join('\n');
     return `<section class="build-set" data-image="${escape(image)}" data-arch="${escape(arch)}" aria-labelledby="${escape(id)}">
 <div class="latest">
-<p class="tags"><span class="tag">${icon(arch === 'x86_64' ? 'desktop-tower' : 'cpu')}${escape(arch)}</span><span class="tag">${icon(image.includes('-dx') ? 'code' : 'desktop')}${image.includes('-dx') ? 'DX' : 'No dev tools'}</span></p>
+<p class="tags">${tags}</p>
 <h2 id="${escape(id)}">${escape(groupName(image, arch))}</h2>
+${arch === 'aarch64' && !asahi ? '<p>This installer is for ARM computers that boot with UEFI, such as ARM workstations. On Snapdragon X laptops, whether it works depends on the model.</p>' : ''}
 <p>Newest: version <code>${escape(latest.version)}</code>, built ${time(latest.uploaded)}.</p>
 <p><a class="button" href="${url(latest)}">${icon('download-simple')}Download the ISO · ${gigabytes(latest.size)}</a></p>
 ${sha ? `<p class="sha">SHA-256 <code>${sha}</code></p>` : ''}
+${nvidia ? secureBoot : ''}
 </div>
 <details class="all-builds">
 <summary>${icon('clock-counter-clockwise')}Every build from the last 7 days (${list.length})</summary>

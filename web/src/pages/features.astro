@@ -12,7 +12,7 @@ import lock from '../../../docs/images/showcase/lock-screen.webp';
 
 const shot = { widths: [480, 720, 1080, 1440], sizes: '(max-width: 980px) 100vw, 720px', formats: ['avif'], fallbackFormat: 'webp' };
 const full = async (img) => (await getImage({ src: img, width: 2560, format: 'webp' })).src;
-const description = 'What comes with Oni Blue: a Hyprland and DMS desktop, updates that can be undone, disk and memory protection, apps that update live, developer tools and AI tools.';
+const description = 'What comes with Oni Blue: a Hyprland and DMS desktop, updates that can be undone, disk and memory protection, apps that update live, Steam with AMD, Intel or NVIDIA graphics, developer tools and AI tools.';
 
 // Each part of the OS beside the real screen. `flip` puts the picture on the left.
 const parts = [
@@ -67,6 +67,15 @@ const parts = [
 ];
 for (const p of parts) p.full = await full(p.img);
 
+const gaming = [
+  '<strong>Steam</strong> is one click away in Bazaar. Controllers and VR headsets work in it at once: Valve’s controller rules come with the system.',
+  'Big Picture opens full screen, and comes back full screen when a game quits.',
+  'Other windows can be see-through. Games stay solid, and a full-screen game keeps the screen awake while you play with a gamepad.',
+  'AMD and Intel graphics run on Mesa, Fedora’s open-source drivers, with nothing to install.',
+  'NVIDIA cards from the GTX 900 series on get an image with NVIDIA’s own driver, from the signed builds Universal Blue makes for Bazzite and Bluefin.',
+  'Secure Boot can stay on. After the install, a blue screen asks once for NVIDIA’s key, with the password <code>universalblue</code>.',
+];
+
 const developers = [
   'Podman and toolbox containers. The Toolbox app opens yours, or makes one.',
   'Virtual machines with QEMU, virt-manager and virt-viewer.',
@@ -80,7 +89,7 @@ const developers = [
   title="Features: Hyprland desktop on an atomic Fedora base | Oni Blue"
   description={description}
   schema={[breadcrumbs(Astro.site, [['Features', '/features/']])]}
-  spaces={[['desktop', 'Desktop'], ['safety', 'Safety'], ['security', 'Security'], ['apps', 'Apps'], ['developers', 'DX'], ['editions', 'Editions']]}
+  spaces={[['desktop', 'Desktop'], ['safety', 'Safety'], ['security', 'Security'], ['apps', 'Apps'], ['gaming', 'Gaming'], ['developers', 'DX'], ['editions', 'Editions']]}
 >
   <header class="page-head">
     <h1>What comes with <em class="name">Oni Blue</em></h1>
@@ -101,6 +110,20 @@ const developers = [
       </figure>
     </section>
   ))}
+
+  <section class="tiles feat-row" id="gaming" aria-labelledby="gaming-title">
+    <div class="win feat span-12 reveal">
+      <p class="win-head"><Icon name="game-controller" />Gaming</p>
+      <h2 id="gaming-title">Ready for <em>games</em></h2>
+      <ul class="two">{gaming.map((item) => <li set:html={item} />)}</ul>
+      <p>
+        New graphics card? <code>ujust graphics</code> switches to the image that fits and keeps
+        your files and apps, and Oni Blue offers the switch in a notification when it notices.
+        The <a href="/download/">download page</a> asks which graphics you have and picks the
+        installer. We haven’t tested the NVIDIA images on a real NVIDIA card yet.
+      </p>
+    </div>
+  </section>
 
   <section class="tiles feat-row" id="developers" aria-labelledby="developers-title">
     <div class="win feat span-12 reveal">
@@ -127,6 +150,11 @@ const developers = [
           </tbody>
         </table>
       </div>
+      <p>
+        Oni Blue DX comes in versions for PCs with AMD or Intel graphics, PCs with NVIDIA
+        graphics and ARM PCs. The NVIDIA versions run NVIDIA’s own driver; we haven’t tested them
+        on a real NVIDIA card yet. The download page asks what you have and picks the right one.
+      </p>
       <p class="actions">
         <a class="button" href="/download/"><Icon name="download-simple" />Download Oni Blue DX</a>
         <a href={`${GITHUB}/blob/main/docs/FEATURES.md`}>Every feature in detail, on GitHub</a>

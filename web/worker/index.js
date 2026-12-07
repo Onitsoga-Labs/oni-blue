@@ -7,7 +7,9 @@ export default {
     const url = new URL(request.url);
 
     // A link that always points at the newest installer: Oni Blue DX for x86_64 unless
-    // ?image= and ?arch= ask for another (oni-blue, oni-blue-dx-asahi, aarch64…)
+    // ?image= and ?arch= ask for another (oni-blue-dx-nvidia, oni-blue-dx-nvidia-legacy,
+    // oni-blue, oni-blue-dx-asahi, aarch64…). Any image parseKey() reads works; with none
+    // in the bucket yet, it goes to the download page, which says so.
     if (url.pathname === '/download/latest') {
       const image = url.searchParams.get('image') ?? 'oni-blue-dx';
       const arch = url.searchParams.get('arch') ?? 'x86_64';

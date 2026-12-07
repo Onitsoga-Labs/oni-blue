@@ -37,8 +37,8 @@ The idea a visitor should leave with: **a desktop that's hard to break and looks
 ## Operating Context
 
 - Visitors arrive from search, GitHub, social posts and the README. Many read on a phone first and install later on a PC.
-- Installing means downloading an x86_64 ISO, checking its SHA-256, writing it to a USB stick (Fedora Media Writer, balenaEtcher) and booting it. The installer takes a whole disk.
-- bootc users switch with one command: `sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/onitsoga-labs/oni-blue-dx:stable`.
+- Installing means picking the right ISO (the download page asks for the computer, then the graphics on a PC: AMD or Intel, NVIDIA GTX 16 / RTX 20 and newer, or NVIDIA GTX 900 / 10 series), checking its SHA-256, writing it to a USB stick (Fedora Media Writer, balenaEtcher) and booting it. The installer takes a whole disk. NVIDIA installs with Secure Boot on show one blue key-enrollment screen after the first restart (password `universalblue`).
+- bootc users switch with one command: `sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/onitsoga-labs/oni-blue-dx:stable` (`oni-blue-dx-nvidia` or `oni-blue-dx-nvidia-legacy` for NVIDIA cards). On the system, `ujust graphics` switches between the standard and NVIDIA images.
 - On the installed system, the welcome guide opens in its own window before any browser is installed. The website's guide mirrors `docs/GUIDE.md`.
 - The project is worked in the open on a public board (KanbanMCP) and GitHub (Onitsoga-Labs/oni-blue).
 
@@ -47,7 +47,7 @@ The idea a visitor should leave with: **a desktop that's hard to break and looks
 - **Stack:** Astro static site in `web/`, deployed by Cloudflare Workers Builds on push to `main`. A Worker (`web/worker/`) fills the download page from the R2 bucket `oni-blue` (`files.oniblue.onitsoga.com`). No cookies, no analytics.
 - **Pages today:** home, features, welcome guide, download, switching from Windows / Mac / Linux, 404, `llms.txt`.
 - **Editions:** Oni Blue DX (available: the full desktop plus developer tools). Oni Blue without dev tools is planned, not available.
-- **Downloads:** x86_64 installer ISOs, one per `:stable` build, kept 7 days, each with a SHA-256 file. ARM: rebase only, no installer yet. Images are built nightly for x86_64 and arm64 and signed.
+- **Downloads (owner, 2026-12-06):** installer ISOs for every computer but Macs, one per `:stable` build, kept 7 days, each with a SHA-256 file: `oni-blue-dx` for x86_64 PCs with AMD or Intel graphics, `oni-blue-dx-nvidia` (NVIDIA's 620 driver: GTX 16, RTX 20 and newer) and `oni-blue-dx-nvidia-legacy` (580 driver: GTX 900 and 10 series, Titan V) for x86_64, and `oni-blue-dx` aarch64 for ARM PCs that boot with UEFI. Until a choice's first ISO is in the bucket, the page shows a not-yet window with the rebase command (and `ujust graphics` for NVIDIA). NVIDIA support has not been tested on real NVIDIA cards; the site says so wherever NVIDIA is offered. Macs: planned (Asahi). Images are built nightly for x86_64 and arm64 and signed.
 - **Status: very experimental (owner, 2026-12-05).** Things change every day and will break. Every page carries a "very experimental" line; the download page says to use a spare PC or a VM and back up first. Keep this until the owner says otherwise.
 - **Recovery the site must explain (owner, 2026-12-05):**
   - System: hold Shift at boot and pick the previous version; automatic rollback after failed health checks; `bootc`/`rpm-ostree` rollback.

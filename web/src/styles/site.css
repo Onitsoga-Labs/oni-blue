@@ -480,9 +480,10 @@ th { font-weight: 700; background: var(--tint-2); }
 .toc a:hover { color: var(--text); background: var(--hover); }
 .toc a.on { color: var(--accent-ink); background: var(--accent); }
 
-/* The experimental warning, as its own window: the warning color on its border */
-.warn { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(0.85rem, 2vw, 1.5rem); align-items: start; border-color: color-mix(in srgb, var(--later) 55%, var(--edge)); scroll-margin-top: 6rem; }
-.warn-icon { width: clamp(2.2rem, 3vw, 2.8rem); height: auto; color: var(--later); }
+/* The experimental warning, as its own window: a notice, so the accent on its edge and its
+   icon in an accent-soft tile (One Blue Rule: no warning color) */
+.warn { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(0.85rem, 2vw, 1.5rem); align-items: start; border-color: color-mix(in srgb, var(--accent) 45%, var(--edge)); scroll-margin-top: 6rem; }
+.warn-icon { box-sizing: border-box; width: 2.8rem; height: 2.8rem; padding: 0.55rem; border-radius: var(--r-m); background: var(--accent-soft); color: var(--accent); }
 .warn h2 { font: 700 clamp(1.15rem, 1.4vw, 1.35rem)/1.3 var(--font); letter-spacing: -0.01em; margin: 0.2rem 0 0.5rem; }
 .warn p { max-width: 70ch; }
 .latest { margin: 0; }
@@ -517,7 +518,9 @@ th { font-weight: 700; background: var(--tint-2); }
 .options { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 .machines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .editions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.graphics { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 68rem) { .machines { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 56rem) { .graphics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .option {
   position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'icon name' '. badge' 'text text' 'tech tech';
   align-items: start; gap: 0.35rem 0.75rem; padding: 1.05rem 1.1rem 1.1rem; border-radius: var(--r-l);
@@ -533,6 +536,9 @@ th { font-weight: 700; background: var(--tint-2); }
 .option .name { grid-area: name; align-self: center; font-weight: 700; font-size: 1.06rem; line-height: 1.3; }
 .option .text { grid-area: text; color: var(--muted); font-size: 0.94rem; line-height: 1.45; }
 .option .tech { grid-area: tech; font: 600 0.84rem/1.3 var(--font); color: var(--muted); }
+/* A plain line under the text, for what a choice can't promise yet (NVIDIA: untested) */
+.graphics .option { grid-template-areas: 'icon name' '. badge' 'text text' 'note note' 'tech tech'; }
+.option .note { grid-area: note; font-size: 0.9rem; font-weight: 700; line-height: 1.4; }
 .option .badge { grid-area: badge; justify-self: start; align-self: start; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--tint-2); color: var(--muted); }
 .option .badge:empty { display: none; }
 .option .badge.ok { background: var(--accent-soft); color: var(--text); }
@@ -543,13 +549,32 @@ th { font-weight: 700; background: var(--tint-2); }
 .tag { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--tint-2); font-size: 0.86rem; font-weight: 700; }
 .tag .icon { color: var(--accent); }
 .build-set h2, .not-yet h2 { margin-top: 0; }
-.all-builds { margin-top: 1rem; border-radius: var(--r-l); background: var(--tint); overflow: hidden; }
-.all-builds summary { display: flex; align-items: center; gap: 0.6rem; padding: 0.95rem 1.25rem; cursor: pointer; font-weight: 700; list-style: none; }
-.all-builds summary::-webkit-details-marker { display: none; }
-.all-builds summary:hover { background: var(--hover); }
-.all-builds[open] summary .icon { color: var(--accent); }
-.all-builds > p, .all-builds .table { margin: 0 1.25rem 1.15rem; }
-.all-builds > p { color: var(--muted); }
+/* Without JavaScript every set shows, one after another: room between them */
+.build-set:not([hidden]) ~ .build-set:not([hidden]) { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+/* Folds: every build of a set, and "How do I check?" under the graphics */
+.all-builds, .fold { margin-top: 1rem; border-radius: var(--r-l); background: var(--tint); overflow: hidden; }
+:is(.all-builds, .fold) summary { display: flex; align-items: center; gap: 0.6rem; padding: 0.95rem 1.25rem; cursor: pointer; font-weight: 700; list-style: none; }
+:is(.all-builds, .fold) summary::-webkit-details-marker { display: none; }
+:is(.all-builds, .fold) summary:hover { background: var(--hover); }
+:is(.all-builds, .fold)[open] summary .icon { color: var(--accent); }
+:is(.all-builds, .fold) > p, .all-builds .table { margin: 0 1.25rem 1.15rem; }
+:is(.all-builds, .fold) > p { color: var(--muted); max-width: 70ch; }
+/* NVIDIA's one extra step: a notice inside the download, the blue screen's choices in order */
+.secure-boot { margin: 1.25rem 0 0; padding: 1.1rem 1.25rem 1.15rem; border-radius: var(--r-l); background: var(--tint-accent); max-width: 52rem; }
+.secure-boot h3 { display: flex; align-items: center; gap: 0.55rem; font-size: 1.08rem; margin-bottom: 0.5rem; }
+.secure-boot h3 .icon { width: 1.35em; height: 1.35em; color: var(--accent); }
+.secure-boot p { margin-bottom: 0.6rem; }
+.secure-boot p:last-child { margin-bottom: 0; color: var(--muted); font-size: 0.95rem; }
+.path { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
+.path li { margin: 0; display: inline-flex; align-items: center; gap: 0.5rem; }
+.path .icon { color: var(--muted); }
+.not-yet .ways { margin-bottom: 0; grid-template-columns: minmax(0, 1fr); }
+.ways li > div { flex: 1; min-width: 0; }
+.ways li > div > :last-child, .ways .command { margin-bottom: 0; }
+.ways li > div > p + .command, .ways li > div > p + p { margin-top: 0.6rem; }
+.ways li > div > p { margin-bottom: 0; }
+/* Without JavaScript the picker can't run: a note stands in for it */
+.js .no-js { display: none; }
 .not-yet p:last-child, .not-yet .command:last-child { margin-bottom: 0; }
 html:not(.js) .picker { display: none; }
 .icon-steps { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 2px; border-radius: var(--r-l); overflow: hidden; }
@@ -839,6 +864,8 @@ html:not(.js) .picker { display: none; }
   .command { flex-wrap: wrap; padding: 0.6rem; }
   .command pre { padding-inline: 0.4rem; }
   .command button { width: 100%; justify-content: center; }
+  /* A long button inside a narrow step wraps instead of running out of its window */
+  .ways .ghost { white-space: normal; text-align: left; line-height: 1.3; }
   .steps li { padding-left: 1.15rem; padding-top: 4rem; }
   .l-side { display: none; }
   .l-foot span:nth-child(n+3) { display: none; }

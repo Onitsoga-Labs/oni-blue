@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { checksum, fileUrl, groupBuilds, listBuilds, renderBuilds } from '../worker/builds.js';
-import { parseKey } from '../src/lib/editions.js';
+import { EDITIONS, GRAPHICS, MACHINES, graphicsFromRenderer, groupName, imageFor, imageParts, parseKey, rendererName } from '../src/lib/editions.js';
 
 const object = (key, day) => ({ key, size: 5_378_736_128, uploaded: new Date(`2026-12-0${day}T10:00:00Z`) });
 const bucket = (pages, files = {}) => ({
@@ -44,6 +44,12 @@ test('reads every edition and architecture from file names', () => {
   assert.deepEqual(parseKey('images/oni-blue-dx-45.20261205.87-x86_64.iso'), { image: 'oni-blue-dx', version: '45.20261205.87', arch: 'x86_64' });
   assert.deepEqual(parseKey('images/oni-blue-45.1-aarch64.iso'), { image: 'oni-blue', version: '45.1', arch: 'aarch64' });
   assert.deepEqual(parseKey('images/oni-blue-dx-asahi-45.1-aarch64.iso'), { image: 'oni-blue-dx-asahi', version: '45.1', arch: 'aarch64' });
+  assert.deepEqual(parseKey('images/oni-blue-dx-nvidia-45.20261207.95-x86_64.iso'), { image: 'oni-blue-dx-nvidia', version: '45.20261207.95', arch: 'x86_64' });
+  assert.deepEqual(parseKey('images/oni-blue-dx-nvidia-legacy-45.20261207.95-x86_64.iso'), { image: 'oni-blue-dx-nvidia-legacy', version: '45.20261207.95', arch: 'x86_64' });
+  assert.deepEqual(parseKey('images/oni-blue-nvidia-legacy-45.1-x86_64.iso'), { image: 'oni-blue-nvidia-legacy', version: '45.1', arch: 'x86_64' });
+  assert.deepEqual(parseKey('images/oni-blue-dx-45.20261207.95-aarch64.iso'), { image: 'oni-blue-dx', version: '45.20261207.95', arch: 'aarch64' });
+  assert.equal(parseKey('images/oni-blue-dx-nvidia-open-45.1-x86_64.iso'), null);
+  assert.equal(parseKey('images/oni-blue-dx-legacy-45.1-x86_64.iso'), null);
   assert.equal(parseKey('images/oni-blue-dx-45.1-x86_64.iso.sha256'), null);
   assert.equal(parseKey('images/other-45.1-x86_64.iso'), null);
 });
@@ -54,10 +60,78 @@ test('groups builds by edition and architecture, each with its own heading', asy
     object('images/oni-blue-dx-45.2-aarch64.iso', 3),
   ], truncated: false }]));
   const groups = groupBuilds(builds);
-  assert.deepEqual(groups.map((g) => [g.image, g.arch, g.builds.length]), [['oni-blue-dx', 'aarch64', 1], ['oni-blue-dx', 'x86_64', 2]]);
+  assert.deepEqual(groups.map((g) => [g.image, g.arch, g.builds.length]), [['oni-blue-dx', 'x86_64', 2], ['oni-blue-dx', 'aarch64', 1]]);
   const html = renderBuilds(builds, {}, 'https://f.example');
   assert.match(html, /data-image="oni-blue-dx" data-arch="aarch64"/);
   assert.match(html, /Oni Blue DX for ARM PCs \(aarch64\)/);
-  assert.match(html, /Oni Blue DX for Intel or AMD PCs \(x86_64\)/);
+  assert.match(html, /for ARM computers that boot with UEFI/);
+  assert.match(html, /Oni Blue DX for PCs with AMD or Intel graphics \(x86_64\)/);
   assert.match(html, /\(2\)<\/summary>/);
+  assert.doesNotMatch(html, /Secure Boot/);
+});
+
+test('NVIDIA builds get their own section, in the picker’s order, with the Secure Boot step', async () => {
+  const builds = await listBuilds(bucket([{ objects: [
+    object('images/oni-blue-dx-nvidia-legacy-45.3-x86_64.iso', 3), object('images/oni-blue-dx-nvidia-45.2-x86_64.iso', 2),
+    object('images/oni-blue-dx-45.4-aarch64.iso', 4), object('images/oni-blue-dx-45.1-x86_64.iso', 1),
+  ], truncated: false }]));
+  assert.deepEqual(groupBuilds(builds).map((g) => g.image + '/' + g.arch),
+    ['oni-blue-dx/x86_64', 'oni-blue-dx-nvidia/x86_64', 'oni-blue-dx-nvidia-legacy/x86_64', 'oni-blue-dx/aarch64']);
+  const sections = renderBuilds(builds, {}, 'https://f.example').split('<section').slice(1);
+  const [standard, nvidia, legacy, arm] = sections;
+  assert.match(nvidia, /data-image="oni-blue-dx-nvidia" data-arch="x86_64"/);
+  assert.match(nvidia, /Oni Blue DX for PCs with NVIDIA GTX 16, RTX 20 and newer \(x86_64\)/);
+  assert.match(legacy, /Oni Blue DX for PCs with NVIDIA GTX 900 and 10 series \(x86_64\)/);
+  for (const s of [nvidia, legacy]) {
+    assert.match(s, /Secure Boot: one extra step/);
+    assert.match(s, /<code>universalblue<\/code>/);
+    assert.match(s, /Not tested on real NVIDIA cards yet/);
+  }
+  for (const s of [standard, arm]) assert.doesNotMatch(s, /Secure Boot|Not tested/);
+  // Every tag pairs an icon with a word
+  for (const [, inner] of sections.join('').matchAll(/<span class="tag">(.*?)<\/span>/g)) assert.match(inner, /^<svg class="icon"[^>]*><use href="#i-[a-z-]+"\/><\/svg>[^<]+$/);
+});
+
+test('names every image from an edition, its graphics and its computer', () => {
+  const [dx, base] = EDITIONS;
+  const [pc, arm, mac, bootc] = MACHINES;
+  const [standard, nvidia, legacy] = GRAPHICS;
+  assert.equal(imageFor(dx, pc, standard), 'oni-blue-dx');
+  assert.equal(imageFor(dx, pc, nvidia), 'oni-blue-dx-nvidia');
+  assert.equal(imageFor(base, pc, legacy), 'oni-blue-nvidia-legacy');
+  assert.equal(imageFor(dx, arm, nvidia), 'oni-blue-dx');
+  assert.equal(imageFor(dx, mac, nvidia), 'oni-blue-dx-asahi');
+  assert.equal(imageFor(dx, bootc, legacy), 'oni-blue-dx-nvidia-legacy');
+  assert.deepEqual(imageParts('oni-blue-dx-nvidia-legacy'), { edition: dx, graphics: legacy, asahi: false });
+  assert.deepEqual(imageParts('oni-blue-asahi'), { edition: base, graphics: standard, asahi: true });
+  assert.equal(groupName('oni-blue-dx-asahi', 'aarch64'), 'Oni Blue DX for Apple Silicon Macs (aarch64)');
+  assert.equal(groupName('oni-blue-nvidia', 'x86_64'), 'Oni Blue for PCs with NVIDIA GTX 16, RTX 20 and newer (x86_64)');
+});
+
+test('guesses the graphics from what the browser reports, and only then', () => {
+  const cases = {
+    'ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 Direct3D11 vs_5_0 ps_5_0, D3D11)': 'nvidia',
+    'ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1660 SUPER/PCIe/SSE2, OpenGL 4.5.0)': 'nvidia',
+    'ANGLE (NVIDIA, NVIDIA Quadro RTX 4000 Direct3D11 vs_5_0 ps_5_0, D3D11)': 'nvidia',
+    'ANGLE (NVIDIA, NVIDIA RTX A2000 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)': 'nvidia',
+    'NVIDIA TITAN RTX': 'nvidia',
+    'ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 6GB Direct3D11 vs_5_0 ps_5_0, D3D11)': 'nvidia-legacy',
+    'NVIDIA GeForce GTX 980, or similar': 'nvidia-legacy',
+    'ANGLE (NVIDIA, NVIDIA GeForce GTX 960M Direct3D11 vs_5_0 ps_5_0, D3D11)': 'nvidia-legacy',
+    'NVIDIA TITAN Xp': 'nvidia-legacy',
+    'NVIDIA TITAN V': 'nvidia-legacy',
+    'ANGLE (NVIDIA, NVIDIA Quadro P2000 Direct3D11 vs_5_0 ps_5_0, D3D11)': 'nvidia-other',
+    'ANGLE (AMD, AMD Radeon RX 6800 XT (0x000073BF) Direct3D11 vs_5_0 ps_5_0, D3D11)': 'amd-intel',
+    'ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)': 'amd-intel',
+    'Mesa Intel(R) Xe Graphics (TGL GT2)': 'amd-intel',
+    'WebKit WebGL': null,
+    'Apple GPU': null,
+    'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)': null,
+    '': null,
+  };
+  for (const [renderer, kind] of Object.entries(cases)) assert.equal(graphicsFromRenderer(renderer), kind, renderer);
+  assert.equal(rendererName('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 Direct3D11 vs_5_0 ps_5_0, D3D11)'), 'NVIDIA GeForce RTX 3080');
+  assert.equal(rendererName('ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1660 SUPER/PCIe/SSE2, OpenGL 4.5.0)'), 'NVIDIA GeForce GTX 1660 SUPER');
+  assert.equal(rendererName('ANGLE (AMD, AMD Radeon RX 6800 XT (0x000073BF) Direct3D11 vs_5_0 ps_5_0, D3D11)'), 'AMD Radeon RX 6800 XT');
+  assert.equal(rendererName('NVIDIA GeForce GTX 980, or similar'), 'NVIDIA GeForce GTX 980');
 });

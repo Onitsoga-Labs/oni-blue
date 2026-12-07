@@ -3,6 +3,7 @@
 // The site is one document: moving between pages swaps the page inside it (Astro's
 // client router), so page() sets up each page as it lands and `ctl` takes down the last.
 import { navigate } from 'astro:transitions/client';
+import { EDITIONS, GRAPHICS, MACHINES, graphicsFor, graphicsFromRenderer, imageFor, imageParts, rendererName } from '../lib/editions.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const hover = matchMedia('(hover: hover) and (pointer: fine)');
 const root = document.documentElement;
@@ -904,53 +905,107 @@ const openAnswer = () => {
 addEventListener('hashchange', openAnswer);
 openAnswer();
 
-// --- Download: pick your computer and edition, see the right file -------------------------
+// --- Download: pick your computer, graphics and edition, see the right file ---------------
 for (const picker of document.querySelectorAll('[data-picker]')) {
-  const choices = JSON.parse(picker.dataset.choices);
   const sets = [...document.querySelectorAll('.build-set')];
   const notYet = [...document.querySelectorAll('[data-not-yet]')];
-  const editions = picker.querySelector('[data-editions]');
+  const steps = [...picker.querySelectorAll('fieldset')];
+  const graphicsStep = picker.querySelector('[data-step="graphics"]');
   const guessLine = picker.querySelector('[data-guess]');
-  const has = (c) => sets.some((s) => s.dataset.image === c.image && s.dataset.arch === c.arch);
+  const graphicsLine = picker.querySelector('[data-graphics-guess]');
+  const byId = (list, id) => list.find((x) => x.id === id);
   const value = (name) => picker.querySelector(`input[name="${name}"]:checked`).value;
+  const check = (name, id) => { picker.querySelector(`input[name="${name}"][value="${id}"]`).checked = true; };
+  const has = (image, arch) => sets.some((s) => s.dataset.image === image && s.dataset.arch === arch);
+  // Every installer a computer could have, over the editions and its graphics
+  const images = (m) => EDITIONS.flatMap((e) => (graphicsFor(m).length ? graphicsFor(m) : [null]).map((g) => imageFor(e, m, g)));
   const badge = (input, text, ok) => {
     const b = input.closest('.option').querySelector('[data-badge]');
     b.textContent = text;
     b.classList.toggle('ok', ok);
   };
   const show = () => {
-    const machine = value('machine');
-    const edition = value('edition');
-    // What each choice has today, from what the bucket holds right now
+    const machine = byId(MACHINES, value('machine'));
+    const graphics = byId(GRAPHICS, value('graphics'));
+    const edition = byId(EDITIONS, value('edition'));
+    // Graphics only for PCs and bootc systems; the steps that show count 1, 2, 3
+    graphicsStep.hidden = !graphicsFor(machine).length;
+    steps.filter((s) => !s.hidden).forEach((s, i) => { s.querySelector('.step').textContent = i + 1; });
+    // What each choice has today, from what the bucket holds right now. With no list (the
+    // Worker didn't run, or the bucket is empty) the builds window says why instead
+    const known = sets.length > 0;
     for (const input of picker.querySelectorAll('input[name="machine"]')) {
-      if (input.value === 'bootc') { badge(input, 'Works today', true); continue; }
-      const ready = choices.some((c) => c.machine === input.value && has(c));
-      badge(input, ready ? 'Installer ready' : input.value === 'mac' ? 'Planned' : 'No installer yet', ready);
+      const m = byId(MACHINES, input.value);
+      if (!m.arch) { badge(input, 'Works today', true); continue; }
+      const ready = images(m).some((image) => has(image, m.arch));
+      badge(input, ready ? 'Installer ready' : m.asahi ? 'Planned' : known ? 'No installer yet' : '', ready);
+    }
+    for (const input of picker.querySelectorAll('input[name="graphics"]')) {
+      const ready = machine.arch && EDITIONS.some((e) => has(imageFor(e, machine, byId(GRAPHICS, input.value)), machine.arch));
+      badge(input, ready ? 'Installer ready' : known && machine.arch ? 'No installer yet' : '', Boolean(ready));
     }
     for (const input of picker.querySelectorAll('input[name="edition"]')) {
-      const ready = choices.some((c) => c.edition === input.value && has(c));
+      const e = byId(EDITIONS, input.value);
+      const ready = !e.planned || sets.some((s) => imageParts(s.dataset.image).edition === e);
       badge(input, ready ? 'Available' : 'Planned', ready);
     }
-    editions.hidden = machine === 'bootc';
-    const pick = choices.find((c) => c.machine === machine && c.edition === edition);
-    const match = pick && sets.find((s) => s.dataset.image === pick.image && s.dataset.arch === pick.arch);
-    // With no list at all (the Worker didn't run), leave its fallback text alone
-    if (sets.length) sets.forEach((s) => { s.hidden = s !== match; });
+    const image = imageFor(edition, machine, graphics);
+    const match = machine.arch && sets.find((s) => s.dataset.image === image && s.dataset.arch === machine.arch);
+    // With no list at all, leave the builds window's own text alone
+    if (known) sets.forEach((s) => { s.hidden = s !== match; });
+    const planned = edition.planned && !sets.some((s) => imageParts(s.dataset.image).edition === edition);
     let reason = null;
-    if (machine === 'bootc') reason = 'bootc';
-    else if (!match && sets.length) {
-      if (machine === 'mac') reason = 'mac';
-      else if (!choices.some((c) => c.edition === edition && has(c))) reason = 'edition';
-      else reason = 'arm';
+    if (!machine.arch) reason = planned ? 'edition' : 'bootc';
+    else if (!match && known) {
+      if (machine.asahi) reason = 'mac';
+      else if (planned) reason = 'edition';
+      else if (machine.arch === 'aarch64') reason = 'arm';
+      else reason = graphics.nvidia ? 'nvidia' : 'build';
     }
     notYet.forEach((n) => { n.hidden = n.dataset.notYet !== reason; });
+    // Every switch command on the page names the picked image: an edition that has one,
+    // with the graphics on PCs and bootc systems (no Mac image to switch to yet)
+    const rebase = imageFor(planned ? EDITIONS.find((e) => !e.planned) : edition, { arch: machine.arch }, graphics);
+    for (const box of document.querySelectorAll('[data-rebase]')) {
+      const code = box.querySelector('code');
+      code.textContent = code.textContent.replace(/\/oni-blue[a-z-]*:/, `/${rebase}:`);
+      box.querySelector('[data-copy]').dataset.copy = code.textContent;
+    }
+    document.querySelectorAll('[data-graphics-tag]').forEach((t) => { t.textContent = graphics.tag; });
     if (match && !calm.matches) match.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'cubic-bezier(.33,1,.68,1)' });
   };
-  picker.addEventListener('change', show);
-  document.querySelectorAll('[data-pick-edition]').forEach((b) => b.addEventListener('click', () => {
-    picker.querySelector(`input[name="edition"][value="${b.dataset.pickEdition}"]`).checked = true;
-    show();
-  }));
+  // A guess never overrides what you picked yourself
+  let touched = false;
+  picker.addEventListener('change', () => { touched = true; show(); });
+  for (const name of ['edition', 'graphics']) {
+    document.querySelectorAll(`[data-pick-${name}]`).forEach((b) => b.addEventListener('click', () => {
+      check(name, b.getAttribute(`data-pick-${name}`));
+      touched = true;
+      show();
+    }));
+  }
+
+  // The graphics, from what the browser's WebGL says. Firefox and Safari may only give a
+  // generic name; then there's no guess
+  const renderer = () => {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl');
+      if (!gl) return '';
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return name;
+    } catch { return ''; }
+  };
+  const guessGraphics = () => {
+    const raw = renderer();
+    const kind = graphicsFromRenderer(raw);
+    if (!kind) return;
+    const g = byId(GRAPHICS, kind);
+    if (g && !touched) check('graphics', g.id);
+    graphicsLine.textContent = `Your browser reports ${rendererName(raw)}; nothing was sent anywhere. ${g ? 'Installing on a different PC? Pick its graphics.' : 'Pick its series below.'}`;
+    graphicsLine.hidden = false;
+  };
 
   // A first guess at this computer, worked out in the browser; nothing is sent anywhere
   (async () => {
@@ -961,14 +1016,16 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
     else if (/Macintosh|Mac OS X/.test(ua)) { machine = 'mac'; why = 'This looks like a Mac. Not sure which chip it has? Apple menu → About This Mac.'; }
     else {
       const hints = await navigator.userAgentData?.getHighEntropyValues?.(['architecture']).catch(() => null);
+      if (ctl.signal.aborted) return;
       if (hints?.architecture === 'arm' || /aarch64|arm64/i.test(ua)) { machine = 'arm'; why = 'This looks like an ARM computer.'; }
       else if (/Windows|Linux|X11|CrOS/.test(ua)) { machine = 'pc'; why = 'This looks like a PC with Intel or AMD.'; }
     }
-    if (machine) picker.querySelector(`input[name="machine"][value="${machine}"]`).checked = true;
+    if (machine && !touched) check('machine', machine);
     if (why) {
       guessLine.textContent = `${why} Your browser worked this out; nothing was sent anywhere.`;
       guessLine.hidden = false;
     }
+    if (machine === 'pc') guessGraphics();
     show();
   })();
   show();
