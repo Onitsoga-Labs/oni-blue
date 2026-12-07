@@ -2066,7 +2066,12 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   carry `nvidia/tegra*` firmware (ARM's drivers for NVIDIA's Tegra chips), never NVIDIA's
   graphics firmware. image-builder's ARM ISO has only an El Torito EFI image, which
   doesn't start from a USB stick; `installer/theme-iso.sh` appends it as partition 2,
-  as on x86. No ARM boot test yet.
+  as on x86. No ARM boot test yet. In an emulated ARM PC (`VM_ARCH=aarch64` on an x86 PC,
+  no KVM; 2026-12-07, ISO 45.20261207.94) the stick starts, the wizard shows after about
+  4 minutes, and the unattended install copies the whole system (7.7 GB). It then stayed
+  on "getting it ready to start" (bootc's deploy) until the 2.5-hour limit stopped it at
+  136 minutes, so a finished ARM install and its first start are untested. Emulation is
+  many times slower than a real ARM PC; a real one is the test that counts.
 - Steps: Welcome, Disk, Account, Style, Wallpapers, Internet, Apps (the stick's apps, then
   Browser, only with internet), Privacy, Install (owner's order,
   2026-11-29). One screen per topic; page numbers in `shell.qml`: 0 welcome, 1 disk,
