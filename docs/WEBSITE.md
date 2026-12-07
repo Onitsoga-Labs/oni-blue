@@ -128,10 +128,11 @@ rest.
 **Turning it on (once).** Until both secrets are set, the page says the form isn't working
 and sends people to GitHub issues.
 
-1. Cloudflare dashboard → Onitsoga Labs → **Turnstile** → the shared widget (Dice Linked's
-   and the mailer's; its site key is `TURNSTILE_SITE_KEY` in `web/wrangler.jsonc`) → add
-   `oniblue.onitsoga.com` to its hostnames.
-2. In `web/`, set the widget's secret key, then the inbox address:
+1. Cloudflare dashboard → Onitsoga Labs → **Turnstile** → the shared widget, "Onitsoga
+   mailer" (Dice Linked's and the mailer's; its site key is `TURNSTILE_SITE_KEY` in
+   `web/wrangler.jsonc`) → add `oniblue.onitsoga.com` to its hostnames. Done 2026-12-07.
+2. In `web/`, set the widget's secret key, then the inbox address (`CONTACT_TO` set
+   2026-12-07):
 
 ```bash
 npx wrangler secret put TURNSTILE_SECRET
