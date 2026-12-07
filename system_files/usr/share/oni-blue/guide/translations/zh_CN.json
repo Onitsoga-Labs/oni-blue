@@ -11,6 +11,9 @@
   "# Frees up space safely.": {
     "# Frees up space safely.": "# 安全地释放空间。"
   },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew 以你的身份运行，所以不要加 sudo。"
+  },
   "# Homebrew: the place for command-line tools. No restart needed.": {
     "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew：命令行工具的去处。无需重启。"
   },
@@ -22,6 +25,9 @@
   },
   "# Makes a Fedora container that matches this release.": {
     "# Makes a Fedora container that matches this release.": "# 创建一个与此版本匹配的 Fedora 容器。"
+  },
+  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
+    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# 系统自带 Node.js、npm、uv、pip 和 C/C++ 编译器。"
   },
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# 未安装。终端是 Ghostty：按 Super+T 打开。"
@@ -62,6 +68,9 @@
   "# The system files are read-only, so most sudo habits don't apply.": {
     "# The system files are read-only, so most sudo habits don't apply.": "# 系统文件是只读的，所以大多数 sudo 习惯在这里不适用。"
   },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# 需要 root 的东西来自系统：ujust 或 rpm-ostree。"
+  },
   "# This demo knows a few commands. Type help to see them.": {
     "# This demo knows a few commands. Type help to see them.": "# 这个演示认识几个命令。输入 help 查看。"
   },
@@ -85,6 +94,9 @@
   },
   "# ls, ll and lt run eza here.": {
     "# ls, ll and lt run eza here.": "# 在这里 ls、ll 和 lt 运行的是 eza。"
+  },
+  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
+    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g 和 uv tool install 会把命令放进 ~/.local/bin。"
   },
   "# rpm-ostree install layers an RPM onto the image. It works, but it": {
     "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install 会把 RPM 叠加到镜像上。它能用，但"
@@ -157,6 +169,9 @@
   },
   "**Files**, {Super+E}": {
     "**Files**, {Super+E}": "**文件**，{Super+E}"
+  },
+  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
+    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** 随 ONI BLUE 一起提供。想要 Firefox、Chrome 或 Brave？去 Bazaar 获取"
   },
   "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
     "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**系统监视器**（DMS 内置），{Ctrl+Shift+Esc}"
@@ -305,6 +320,9 @@
   "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": {
     "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">ONI BLUE。</span>欢迎来到你的<em>新桌面</em>"
   },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "可以使用 `dnf` 的 Fedora 容器，与系统分开。打开 Toolbox 应用，或输入 `toolbox enter`。"
+  },
   "A Mac": {
     "A Mac": "Mac"
   },
@@ -359,6 +377,9 @@
   "A slow app": {
     "A slow app": "运行缓慢的应用"
   },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "标准账户可以使用应用并获得更新。更改系统时需要管理员的密码。"
+  },
   "A sum, right in the launcher.": {
     "A sum, right in the launcher.": "在启动器里直接算数。"
   },
@@ -367,6 +388,9 @@
   },
   "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
     "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "用来构建窗口周围元素的工具包：状态栏、菜单、弹出窗口。DMS 就是用它做的。在你的桌面上它只是在后台运行，你永远不需要打开它。"
+  },
+  "AI coding tools": {
+    "AI coding tools": "AI 编程工具"
   },
   "Action Center / quick settings": {
     "Action Center / quick settings": "操作中心 / 快速设置"
@@ -382,6 +406,9 @@
   },
   "Add your own wallpapers and sort them into Dark, Light or Both.": {
     "Add your own wallpapers and sort them into Dark, Light or Both.": "添加你自己的壁纸，并分到深色、浅色或两者。"
+  },
+  "After the color picker": {
+    "After the color picker": "在取色器之后"
   },
   "Again": {
     "Again": "再来"
@@ -722,6 +749,9 @@
   "Close the guide": {
     "Close the guide": "关闭指南"
   },
+  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
+    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "合上盖子或按电源键即可睡眠。用电池时放着不动，3 分钟后屏幕关闭，5 分钟时锁定，再过 10 分钟进入睡眠。在 <b>DMS 设置 → 电源和睡眠</b> 里修改这些时间。"
+  },
   "Close window (terminals ask first)": {
     "Close window (terminals ask first)": "关闭窗口（终端会先询问）"
   },
@@ -778,6 +808,12 @@
   },
   "Command-line and developer tools": {
     "Command-line and developer tools": "命令行和开发者工具"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "以你的身份运行的命令行工具：`brew install <name>`。需要 root 的东西，`brew` 会告诉你系统的做法。"
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "用 Docker 运行容器。`ujust install-docker` 会添加 Fedora 自己构建的 Docker；之后注销并重新登录一次。`ujust install-docker --remove` 可将其移除。"
   },
   "Control Center": {
     "Control Center": "控制中心"
@@ -883,6 +919,9 @@
   },
   "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
     "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "对话框和小弹窗会<b>自动浮动</b>。点击“确定”关闭它。"
+  },
+  "Dictation": {
+    "Dictation": "听写"
   },
   "Disk Usage Analyzer": {
     "Disk Usage Analyzer": "磁盘使用分析器"
@@ -1124,6 +1163,9 @@
   "Fullscreen": {
     "Fullscreen": "全屏"
   },
+  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
+    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web、Firefox、Chrome、Brave 以及你添加的任何浏览器，都会被自动找到。每个个人资料都有一张带名称、颜色和照片的卡片。"
+  },
   "Gestures": {
     "Gestures": "手势"
   },
@@ -1138,6 +1180,9 @@
   },
   "Getting apps": {
     "Getting apps": "获取应用"
+  },
+  "Give them their own account": {
+    "Give them their own account": "给对方一个自己的账户"
   },
   "Glowing grotto": {
     "Glowing grotto": "发光的洞穴"
@@ -1169,12 +1214,6 @@
   "Heard of it": {
     "Heard of it": "听说过"
   },
-  "Web": {
-    "Web": "Web"
-  },
-  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
-    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web、Firefox、Chrome、Brave 以及你添加的任何浏览器，都会被自动找到。每个个人资料都有一张带名称、颜色和照片的卡片。"
-  },
   "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": {
     "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": "这是你对每个部分的感受。点击一个即可回到那里。随时可以再次打开本指南：启动器中的<b>欢迎使用 ONI BLUE</b>。"
   },
@@ -1190,8 +1229,14 @@
   "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
     "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "按住 Super 拖动来移动窗口。用三指滑动。如果你喜欢列表，还有完整列表。"
   },
+  "Hold it with another key for a shortcut.": {
+    "Hold it with another key for a shortcut.": "和另一个键一起按住是快捷键。"
+  },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew 或 toolbox"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew 用于以你的身份运行的工具：`brew install <name>`。Fedora 软件包和 `dnf` 请打开 Toolbox 应用。在 toolbox 中安装的应用会出现在启动器里，也可以固定到 Dock。"
   },
   "Homework is up:": {
     "Homework is up:": "作业布置了："
@@ -1237,6 +1282,9 @@
   },
   "Images open in %1.": {
     "Images open in %1.": "图片用 %1 打开。"
+  },
+  "In Bazaar": {
+    "In Bazaar": "在 Bazaar 中"
   },
   "In a window": {
     "In a window": "在窗口中"
@@ -1297,12 +1345,6 @@
   },
   "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
     "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "笔记本固件支持充电阈值时才有效。不支持时，DMS 会提示此硬件不支持。"
-  },
-  "Sleep": {
-    "Sleep": "睡眠"
-  },
-  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
-    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "合上盖子或按电源键即可睡眠。用电池时放着不动，3 分钟后屏幕关闭，5 分钟时锁定，再过 10 分钟进入睡眠。在 <b>DMS 设置 → 电源和睡眠</b> 里修改这些时间。"
   },
   "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
     "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "这是一个为你设置好的 Linux 系统：底层是 Fedora Silverblue，上层是 Hyprland 和 DMS，应用、驱动和更新已经协同工作。"
@@ -1421,6 +1463,9 @@
   "Looking for something?": {
     "Looking for something?": "在找什么吗？"
   },
+  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
+    "Lots is already here: Files, a PDF viewer, a terminal and more.": "很多东西已经就位：文件、PDF 查看器、终端等。"
+  },
   "Mac": {
     "Mac": "Mac"
   },
@@ -1468,6 +1513,9 @@
   },
   "Microsoft Store": {
     "Microsoft Store": "Microsoft Store"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft 的代码编辑器，可以完整使用你的工具。`ujust install-vscode` 会添加它，并随系统一起更新。`ujust install-vscode --remove` 可将其移除。"
   },
   "Mission Control": {
     "Mission Control": "调度中心"
@@ -1595,9 +1643,6 @@
   "Next or previous desktop": {
     "Next or previous desktop": "下一个或上一个桌面"
   },
-  "Next to the weather": {
-    "Next to the weather": "在天气旁边"
-  },
   "Next wallpaper (random)": {
     "Next wallpaper (random)": "下一张壁纸（随机）"
   },
@@ -1681,6 +1726,36 @@
   },
   "Now<small id=\"vnow\">Version 2</small>": {
     "Now<small id=\"vnow\">Version 2</small>": "现在<small id=\"vnow\">版本 2</small>"
+  },
+  "ONI BLUE (Version 2, previous)": {
+    "ONI BLUE (Version 2, previous)": "ONI BLUE（版本 2，上一个）"
+  },
+  "ONI BLUE (Version 3)": {
+    "ONI BLUE (Version 3)": "ONI BLUE（版本 3）"
+  },
+  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE 自带这些，离线也能用。标有 <span class=\"src fh\">Flathub</span> 的会在联网后自动更新。删掉的就一直删掉。"
+  },
+  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
+    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE 是操作系统：它运行你的电脑，就像以前的 Windows。"
+  },
+  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE 是操作系统：它运行你的电脑，就像手机上的 iOS 或 Android。"
+  },
+  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
+    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE 是操作系统：它运行你的电脑，就像以前的 macOS。"
+  },
+  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
+    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE 是操作系统：它运行你的电脑，就像你上一个发行版那样。"
+  },
+  "ONI BLUE is what <em>runs</em> your computer": {
+    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE 是<em>运行</em>你电脑的东西"
+  },
+  "ONI BLUE's own": {
+    "ONI BLUE's own": "ONI BLUE 自有"
+  },
+  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "ONI BLUE 自己的快捷键：Windows 的那些，再加几个额外的。Super+/ 显示全部。"
   },
   "Off": {
     "Off": "关闭"
@@ -1769,41 +1844,14 @@
   "One window fills the screen. Open a second one, then drag one by its title bar.": {
     "One window fills the screen. Open a second one, then drag one by its title bar.": "一个窗口占满屏幕。再打开一个，然后拖动其中一个的标题栏。"
   },
-  "ONI BLUE (Version 2, previous)": {
-    "ONI BLUE (Version 2, previous)": "ONI BLUE（版本 2，上一个）"
-  },
-  "ONI BLUE (Version 3)": {
-    "ONI BLUE (Version 3)": "ONI BLUE（版本 3）"
-  },
-  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
-    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE 自带这些，离线也能用。标有 <span class=\"src fh\">Flathub</span> 的会在联网后自动更新。删掉的就一直删掉。"
-  },
-  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
-    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE 是操作系统：它运行你的电脑，就像以前的 Windows。"
-  },
-  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
-    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE 是操作系统：它运行你的电脑，就像手机上的 iOS 或 Android。"
-  },
-  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
-    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE 是操作系统：它运行你的电脑，就像以前的 macOS。"
-  },
-  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
-    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE 是操作系统：它运行你的电脑，就像你上一个发行版那样。"
-  },
-  "ONI BLUE is what <em>runs</em> your computer": {
-    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE 是<em>运行</em>你电脑的东西"
-  },
-  "ONI BLUE's own": {
-    "ONI BLUE's own": "ONI BLUE 自有"
-  },
-  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
-    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "ONI BLUE 自己的快捷键：Windows 的那些，再加几个额外的。Super+/ 显示全部。"
-  },
   "Open %1": {
     "Open %1": "打开 %1"
   },
   "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": {
     "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": "从启动器打开 **Presets**，选择你熟悉的风格：Windows、Mac 或 GNOME"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "打开 DMS 设置 → 用户和账户（菜单顶部你的头像），然后点击“添加用户”。"
   },
   "Open Files": {
     "Open Files": "打开文件"
@@ -1918,6 +1966,9 @@
   },
   "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
     "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF 用 %1 打开。在 DMS 设置 → 默认应用 → PDF 阅读器中选择其他的。"
+  },
+  "Part of the system": {
+    "Part of the system": "系统的一部分"
   },
   "Parts of DMS": {
     "Parts of DMS": "DMS 的组成部分"
@@ -2062,6 +2113,21 @@
   },
   "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
     "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "随时按 {Super+/} 查看完整列表。它读取你当前的设置，所以也会显示你改过的快捷键。在 <b>DMS 设置 → 快捷键绑定</b>中更改任何一个。"
+  },
+  "Press {Super+Space} and open an app from the launcher": {
+    "Press {Super+Space} and open an app from the launcher": "按 {Super+Space}，从启动器打开一个应用"
+  },
+  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
+    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "按 {Super+Space} 然后输入。启动器能找到应用、文件、设置等"
+  },
+  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "按 {Super+Space} 或点击 Dock 中的标志打开启动器。{Super+I} 打开设置。"
+  },
+  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "按 {Super+Space} 或点击 Dock 中的标志。输入以查找应用、网页应用、文件和设置。"
+  },
+  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "按 {Super+Space}。输入以查找应用、网页应用、文件和设置。输入 = 进行计算。{Super+R} 运行命令，{Super+.} 查找表情符号。"
   },
   "Previous": {
     "Previous": "上一个"
@@ -2351,6 +2417,9 @@
   "Skips the rest of %1": {
     "Skips the rest of %1": "跳过 %1 的其余部分"
   },
+  "Sleep": {
+    "Sleep": "睡眠"
+  },
   "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
     "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "DMS 的小附加组件。ONI BLUE 带了好几个，比如它的启动器、Presets、标题栏、Wisp 和取色器。在 DMS 设置 → 插件中开启或关闭。"
   },
@@ -2395,6 +2464,9 @@
   },
   "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
     "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "通过状态栏中的按钮，让窗口不透明，或按 DMS 的窗口不透明度变为半透明。"
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "其他人也想用这台电脑"
   },
   "Something broke after an update": {
     "Something broke after an update": "更新后出了问题"
@@ -2525,6 +2597,9 @@
   "System Settings": {
     "System Settings": "系统设置"
   },
+  "System services and drivers": {
+    "System services and drivers": "系统服务和驱动"
+  },
   "System tray (clock, Wi-Fi, volume)": {
     "System tray (clock, Wi-Fi, volume)": "系统托盘（时钟、Wi-Fi、音量）"
   },
@@ -2543,26 +2618,11 @@
   "Takes photos and videos with your webcam.": {
     "Takes photos and videos with your webcam.": "用你的摄像头拍照和录像。"
   },
+  "Talk, and your words are typed where the cursor is": {
+    "Talk, and your words are typed where the cursor is": "说话，文字就会输入到光标所在的位置"
+  },
   "Tap it": {
     "Tap it": "轻按它"
-  },
-  "Hold it with another key for a shortcut.": {
-    "Hold it with another key for a shortcut.": "和另一个键一起按住是快捷键。"
-  },
-  "Press {Super+Space} and open an app from the launcher": {
-    "Press {Super+Space} and open an app from the launcher": "按 {Super+Space}，从启动器打开一个应用"
-  },
-  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
-    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "按 {Super+Space} 然后输入。启动器能找到应用、文件、设置等"
-  },
-  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
-    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "按 {Super+Space} 或点击 Dock 中的标志打开启动器。{Super+I} 打开设置。"
-  },
-  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
-    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "按 {Super+Space}。输入以查找应用、网页应用、文件和设置。输入 = 进行计算。{Super+R} 运行命令，{Super+.} 查找表情符号。"
-  },
-  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
-    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "按 {Super+Space} 或点击 Dock 中的标志。输入以查找应用、网页应用、文件和设置。"
   },
   "Task Manager": {
     "Task Manager": "任务管理器"
@@ -2674,9 +2734,6 @@
   },
   "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
     "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "基础系统是只读镜像。应用从 Flathub 获取。命令行工具放在 Homebrew (`brew`) 或 toolbox、distrobox 容器里。用 `rpm-ostree install` 叠加 RPM 也行，但会拖慢更新，是最后的办法。"
-  },
-  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
-    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** 随 ONI BLUE 一起提供。想要 Firefox、Chrome 或 Brave？去 Bazaar 获取"
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "放不下的标签在<b>更多</b>里。"
@@ -2834,6 +2891,9 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "它们亮了。点击一个。"
   },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "以 root 身份运行的东西来自系统，而不是 Homebrew。先找找有没有 ujust 命令，比如 `ujust install-tailscale`。如果没有，`rpm-ostree install <name>` 可以添加 Fedora 软件包。它在重启后生效，而且每添加一个软件包，更新都会稍慢一点。"
+  },
   "Think of…": {
     "Think of…": "想象一下…"
   },
@@ -2981,6 +3041,9 @@
   "Utilities": {
     "Utilities": "实用工具"
   },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "Tailscale 等 VPN、驱动，以及任何以 root 身份运行的东西"
+  },
   "Version %1": {
     "Version %1": "版本 %1"
   },
@@ -2998,6 +3061,9 @@
   },
   "Videos play in %1.": {
     "Videos play in %1.": "视频用 %1 播放。"
+  },
+  "Voice typing (Win+H)": {
+    "Voice typing (Win+H)": "语音输入（Win+H）"
   },
   "Walk through an <em>update</em>": {
     "Walk through an <em>update</em>": "走一遍<em>更新</em>流程"
@@ -3025,6 +3091,9 @@
   },
   "Weather": {
     "Weather": "天气"
+  },
+  "Web": {
+    "Web": "Web"
   },
   "Web app · Chrome, Personal": {
     "Web app · Chrome, Personal": "网页应用 · Chrome，个人"
@@ -3347,6 +3416,9 @@
   "{%1} moved to <b>%2</b>.": {
     "{%1} moved to <b>%2</b>.": "{%1} 已移到 <b>%2</b>。"
   },
+  "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": {
+    "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": "{Alt+Space}：说话，然后再按一次。第一次会询问是否打开"
+  },
   "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": {
     "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": "{Alt+Tab}。使用 Presets 应用的 Mac 按键时：⌘Tab"
   },
@@ -3479,70 +3551,7 @@
   "⌘+Tab": {
     "⌘+Tab": "⌘+Tab"
   },
-  "In Bazaar": {
-    "In Bazaar": "在 Bazaar 中"
-  },
-  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
-    "Lots is already here: Files, a PDF viewer, a terminal and more.": "很多东西已经就位：文件、PDF 查看器、终端等。"
-  },
-  "After the color picker": {
-    "After the color picker": "在取色器之后"
-  },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew 用于以你的身份运行的工具：`brew install <name>`。Fedora 软件包和 `dnf` 请打开 Toolbox 应用。在 toolbox 中安装的应用会出现在启动器里，也可以固定到 Dock。"
-  },
-  "System services and drivers": {
-    "System services and drivers": "系统服务和驱动"
-  },
-  "VPNs like Tailscale, drivers, anything that runs as root": {
-    "VPNs like Tailscale, drivers, anything that runs as root": "Tailscale 等 VPN、驱动，以及任何以 root 身份运行的东西"
-  },
-  "Part of the system": {
-    "Part of the system": "系统的一部分"
-  },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "以 root 身份运行的东西来自系统，而不是 Homebrew。先找找有没有 ujust 命令，比如 `ujust install-tailscale`。如果没有，`rpm-ostree install <name>` 可以添加 Fedora 软件包。它在重启后生效，而且每添加一个软件包，更新都会稍慢一点。"
-  },
-  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
-    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "以你的身份运行的命令行工具：`brew install <name>`。需要 root 的东西，`brew` 会告诉你系统的做法。"
-  },
-  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
-    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "可以使用 `dnf` 的 Fedora 容器，与系统分开。打开 Toolbox 应用，或输入 `toolbox enter`。"
-  },
-  "# Homebrew runs as you, so leave out sudo.": {
-    "# Homebrew runs as you, so leave out sudo.": "# Homebrew 以你的身份运行，所以不要加 sudo。"
-  },
-  "# Things that need root come from the system: ujust or rpm-ostree.": {
-    "# Things that need root come from the system: ujust or rpm-ostree.": "# 需要 root 的东西来自系统：ujust 或 rpm-ostree。"
-  },
-  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
-    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "用 Docker 运行容器。`ujust install-docker` 会添加 Fedora 自己构建的 Docker；之后注销并重新登录一次。`ujust install-docker --remove` 可将其移除。"
-  },
-  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
-    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft 的代码编辑器，可以完整使用你的工具。`ujust install-vscode` 会添加它，并随系统一起更新。`ujust install-vscode --remove` 可将其移除。"
-  },
-  "Someone else wants to use this PC": {
-    "Someone else wants to use this PC": "其他人也想用这台电脑"
-  },
-  "Give them their own account": {
-    "Give them their own account": "给对方一个自己的账户"
-  },
-  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
-    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "标准账户可以使用应用并获得更新。更改系统时需要管理员的密码。"
-  },
-  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
-    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "打开 DMS 设置 → 用户和账户（菜单顶部你的头像），然后点击“添加用户”。"
-  },
-  "AI coding tools": {
-    "AI coding tools": "AI 编程工具"
-  },
-  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": {
-    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": "打开“AI 工具”，输入编号即可安装 Claude Code、Codex、Hermes、OpenClaw、Ollama 等。加上 + 还会安装桌面应用。Node.js、npm、uv 和 C/C++ 编译器已经装好。"
-  },
-  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
-    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# 系统自带 Node.js、npm、uv、pip 和 C/C++ 编译器。"
-  },
-  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
-    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g 和 uv tool install 会把命令放进 ~/.local/bin。"
+  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": {
+    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": "打开“AI 工具”，输入编号即可安装 Claude Code、Codex、Hermes、OpenClaw、Ollama 等。加上 + 还会安装桌面应用。Node.js、npm、uv 和 C/C++ 编译器已经装好。安装后，每个工具都会出现在启动器里，也可以固定到 Dock。"
   }
 }

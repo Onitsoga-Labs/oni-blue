@@ -11,6 +11,9 @@
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Biztonságosan helyet szabadít fel."
   },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# A Homebrew a saját fiókoddal fut, ezért ne használd a sudo parancsot."
+  },
   "# Homebrew: the place for command-line tools. No restart needed.": {
     "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: a parancssori eszközök helye. Nem kell újraindítás."
   },
@@ -22,6 +25,9 @@
   },
   "# Makes a Fedora container that matches this release.": {
     "# Makes a Fedora container that matches this release.": "# Ehhez a kiadáshoz illő Fedora-konténert készít."
+  },
+  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
+    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# A Node.js, az npm, az uv, a pip és egy C/C++ fordító beépítve."
   },
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Nincs telepítve. A terminál a Ghostty: a Super+T nyitja meg."
@@ -62,6 +68,9 @@
   "# The system files are read-only, so most sudo habits don't apply.": {
     "# The system files are read-only, so most sudo habits don't apply.": "# A rendszerfájlok csak olvashatók, így a legtöbb sudo-szokás nem érvényes."
   },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Ami rootot igényel, az a rendszerből jön: ujust vagy rpm-ostree."
+  },
   "# This demo knows a few commands. Type help to see them.": {
     "# This demo knows a few commands. Type help to see them.": "# Ez a demó ismer néhány parancsot. Írd be: help, hogy lásd őket."
   },
@@ -85,6 +94,9 @@
   },
   "# ls, ll and lt run eza here.": {
     "# ls, ll and lt run eza here.": "# Az ls, ll és lt itt az eza-t futtatja."
+  },
+  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
+    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# Az npm install -g és az uv tool install a ~/.local/bin mappába teszi a parancsokat."
   },
   "# rpm-ostree install layers an RPM onto the image. It works, but it": {
     "# rpm-ostree install layers an RPM onto the image. It works, but it": "# Az rpm-ostree install egy RPM-et rétegez az image-re. Működik, de"
@@ -157,6 +169,9 @@
   },
   "**Files**, {Super+E}": {
     "**Files**, {Super+E}": "**Fájlok**, {Super+E}"
+  },
+  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
+    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "A **GNOME Web** az ONI BLUE-val érkezik. Firefoxot, Chrome-ot vagy Brave-et szeretne? Szerezze be a Bazaarban"
   },
   "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
     "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Rendszerfigyelő** (a DMS része), {Ctrl+Shift+Esc}"
@@ -305,6 +320,9 @@
   "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": {
     "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">ONI BLUE. </span>Üdv az <em>új asztalodon</em>"
   },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Fedora-konténer, amelyben a `dnf` működik, a rendszertől elkülönítve. Nyisd meg a Toolbox alkalmazást, vagy írd be: `toolbox enter`."
+  },
   "A Mac": {
     "A Mac": "Mac"
   },
@@ -359,6 +377,9 @@
   "A slow app": {
     "A slow app": "Egy lassú alkalmazás"
   },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "A normál fiók alkalmazásokat használ és frissítéseket kap. A rendszer módosításai egy rendszergazda jelszavát kérik."
+  },
   "A sum, right in the launcher.": {
     "A sum, right in the launcher.": "Számolás, egyenesen az indítóban."
   },
@@ -367,6 +388,9 @@
   },
   "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
     "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Eszközkészlet az ablakok körüli dolgok építéséhez: sávok, menük, felugrók. A DMS ezzel készült. Az asztalodon csak fut; sosem nyitod meg."
+  },
+  "AI coding tools": {
+    "AI coding tools": "MI-s programozóeszközök"
   },
   "Action Center / quick settings": {
     "Action Center / quick settings": "Műveletközpont / gyorsbeállítások"
@@ -382,6 +406,9 @@
   },
   "Add your own wallpapers and sort them into Dark, Light or Both.": {
     "Add your own wallpapers and sort them into Dark, Light or Both.": "Add hozzá a saját háttérképeidet, és sorold őket ide: Sötét, Világos vagy Mindkettő."
+  },
+  "After the color picker": {
+    "After the color picker": "A színválasztó után"
   },
   "Again": {
     "Again": "Újra"
@@ -722,6 +749,9 @@
   "Close the guide": {
     "Close the guide": "Útmutató bezárása"
   },
+  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
+    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Csukd le a fedelet, vagy nyomd meg a bekapcsológombot az alváshoz. Ha akkumulátorról használatlanul marad, a képernyő 3 perc után elsötétül, 5 percnél zárol, és 10 perccel később alvó állapotba kerül. Az időket itt módosíthatod: <b>DMS beállítások → Energia és alvó állapot</b>."
+  },
   "Close window (terminals ask first)": {
     "Close window (terminals ask first)": "Ablak bezárása (a terminálok előbb kérdeznek)"
   },
@@ -778,6 +808,12 @@
   },
   "Command-line and developer tools": {
     "Command-line and developer tools": "Parancssori és fejlesztőeszközök"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Parancssori eszközök, amelyek a saját fiókoddal futnak: `brew install <name>`. Ha valami rootot igényel, a `brew` megmondja, hogyan megy ez a rendszeren keresztül."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Konténerek Dockerrel. A `ujust install-docker` hozzáadja a Fedora saját Docker-változatát; utána egyszer jelentkezz ki és be. A `ujust install-docker --remove` eltávolítja."
   },
   "Control Center": {
     "Control Center": "Vezérlőközpont"
@@ -883,6 +919,9 @@
   },
   "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
     "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "A párbeszédablakok és kis felugrók <b>maguktól lebegnek</b>. Kattints az OK-ra a bezáráshoz."
+  },
+  "Dictation": {
+    "Dictation": "Diktálás"
   },
   "Disk Usage Analyzer": {
     "Disk Usage Analyzer": "Lemezhasználat-elemző"
@@ -1124,6 +1163,9 @@
   "Fullscreen": {
     "Fullscreen": "Teljes képernyő"
   },
+  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
+    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "A GNOME Web, a Firefox, a Chrome, a Brave és minden hozzáadott böngésző magától megtalálódik. Minden profil kap egy kártyát névvel, színnel és fotóval."
+  },
   "Gestures": {
     "Gestures": "Gesztusok"
   },
@@ -1138,6 +1180,9 @@
   },
   "Getting apps": {
     "Getting apps": "Alkalmazások beszerzése"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Adj neki saját fiókot"
   },
   "Glowing grotto": {
     "Glowing grotto": "Izzó barlang"
@@ -1169,12 +1214,6 @@
   "Heard of it": {
     "Heard of it": "Hallottam róla"
   },
-  "Web": {
-    "Web": "Web"
-  },
-  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
-    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "A GNOME Web, a Firefox, a Chrome, a Brave és minden hozzáadott böngésző magától megtalálódik. Minden profil kap egy kártyát névvel, színnel és fotóval."
-  },
   "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": {
     "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": "Így érzel az egyes részekkel kapcsolatban. Kattints egyre, hogy visszatérj hozzá. Az útmutatót bármikor újra megnyithatod: <b>Üdv az ONI BLUE-ban</b> az indítóban."
   },
@@ -1190,8 +1229,14 @@
   "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
     "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Tartsd lenyomva a Supert, és húzd az ablak mozgatásához. Csúsztass három ujjal. És a teljes lista, ha szereted a listákat."
   },
+  "Hold it with another key for a shortcut.": {
+    "Hold it with another key for a shortcut.": "Tartsd lenyomva egy másik billentyűvel egy billentyűkombinációhoz."
+  },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew vagy toolbox"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, a saját fiókoddal futó eszközökhöz: `brew install <name>`. Fedora-csomagokhoz és a `dnf`-hez nyisd meg a Toolbox alkalmazást. A toolbox-konténerbe telepített alkalmazások megjelennek az indítóban, és a dokkra is kitűzhetők."
   },
   "Homework is up:": {
     "Homework is up:": "Kint van a házi feladat:"
@@ -1237,6 +1282,9 @@
   },
   "Images open in %1.": {
     "Images open in %1.": "A képeket ez nyitja meg: %1."
+  },
+  "In Bazaar": {
+    "In Bazaar": "A Bazaarban"
   },
   "In a window": {
     "In a window": "Ablakban"
@@ -1297,12 +1345,6 @@
   },
   "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
     "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Ott működik, ahol a laptop firmware-ében van töltési küszöb. Ahol nincs, a DMS jelzi, hogy ezen a hardveren nem támogatott."
-  },
-  "Sleep": {
-    "Sleep": "Alvó állapot"
-  },
-  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
-    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Csukd le a fedelet, vagy nyomd meg a bekapcsológombot az alváshoz. Ha akkumulátorról használatlanul marad, a képernyő 3 perc után elsötétül, 5 percnél zárol, és 10 perccel később alvó állapotba kerül. Az időket itt módosíthatod: <b>DMS beállítások → Energia és alvó állapot</b>."
   },
   "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
     "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Ez egy neked beállított Linux-rendszer: alul Fedora Silverblue, felül Hyprland és DMS, az alkalmazások, illesztőprogramok és frissítések pedig már együttműködnek."
@@ -1421,6 +1463,9 @@
   "Looking for something?": {
     "Looking for something?": "Keresel valamit?"
   },
+  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
+    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Sok minden már itt van: Fájlok, PDF-olvasó, terminál és még több."
+  },
   "Mac": {
     "Mac": "Mac"
   },
@@ -1468,6 +1513,9 @@
   },
   "Microsoft Store": {
     "Microsoft Store": "Microsoft Store"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "A Microsoft kódszerkesztője, teljes hozzáféréssel az eszközeidhez. A `ujust install-vscode` hozzáadja, és a rendszerrel együtt frissül. A `ujust install-vscode --remove` eltávolítja."
   },
   "Mission Control": {
     "Mission Control": "Mission Control"
@@ -1595,9 +1643,6 @@
   "Next or previous desktop": {
     "Next or previous desktop": "Következő vagy előző asztal"
   },
-  "Next to the weather": {
-    "Next to the weather": "Az időjárás mellett"
-  },
   "Next wallpaper (random)": {
     "Next wallpaper (random)": "Következő háttérkép (véletlenszerű)"
   },
@@ -1681,6 +1726,36 @@
   },
   "Now<small id=\"vnow\">Version 2</small>": {
     "Now<small id=\"vnow\">Version 2</small>": "Most<small id=\"vnow\">2. verzió</small>"
+  },
+  "ONI BLUE (Version 2, previous)": {
+    "ONI BLUE (Version 2, previous)": "ONI BLUE (2. verzió, előző)"
+  },
+  "ONI BLUE (Version 3)": {
+    "ONI BLUE (Version 3)": "ONI BLUE (3. verzió)"
+  },
+  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Az ONI BLUE ezekkel érkezik, offline is készen. A <span class=\"src fh\">Flathub</span> jelölésűek maguktól frissülnek, amint online vagy. Ha eltávolítasz egyet, eltávolítva marad."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
+    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "Az ONI BLUE az operációs rendszer: ez működteti a gépedet, ahogy a Windows tette."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "Az ONI BLUE az operációs rendszer: ez működteti a gépedet, ahogy az iOS vagy az Android a telefont."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
+    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "Az ONI BLUE az operációs rendszer: ez működteti a gépedet, ahogy a macOS tette."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
+    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "Az ONI BLUE az operációs rendszer: ez működteti a gépedet, ahogy az előző disztród tette."
+  },
+  "ONI BLUE is what <em>runs</em> your computer": {
+    "ONI BLUE is what <em>runs</em> your computer": "Az ONI BLUE <em>működteti</em> a gépedet"
+  },
+  "ONI BLUE's own": {
+    "ONI BLUE's own": "Az ONI BLUE sajátja"
+  },
+  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Az ONI BLUE saját billentyűkombinációi: a Windowsosak, plusz néhány extra. A Super+/ mindet megmutatja."
   },
   "Off": {
     "Off": "Ki"
@@ -1769,41 +1844,14 @@
   "One window fills the screen. Open a second one, then drag one by its title bar.": {
     "One window fills the screen. Open a second one, then drag one by its title bar.": "Egy ablak kitölti a képernyőt. Nyiss meg egy másodikat, aztán húzz egyet a címsoránál fogva."
   },
-  "ONI BLUE (Version 2, previous)": {
-    "ONI BLUE (Version 2, previous)": "ONI BLUE (2. verzió, előző)"
-  },
-  "ONI BLUE (Version 3)": {
-    "ONI BLUE (Version 3)": "ONI BLUE (3. verzió)"
-  },
-  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
-    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Az ONI BLUE ezekkel érkezik, offline is készen. A <span class=\"src fh\">Flathub</span> jelölésűek maguktól frissülnek, amint online vagy. Ha eltávolítasz egyet, eltávolítva marad."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
-    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "Az ONI BLUE az operációs rendszer: ez működteti a gépedet, ahogy a Windows tette."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
-    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "Az ONI BLUE az operációs rendszer: ez működteti a gépedet, ahogy az iOS vagy az Android a telefont."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
-    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "Az ONI BLUE az operációs rendszer: ez működteti a gépedet, ahogy a macOS tette."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
-    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "Az ONI BLUE az operációs rendszer: ez működteti a gépedet, ahogy az előző disztród tette."
-  },
-  "ONI BLUE is what <em>runs</em> your computer": {
-    "ONI BLUE is what <em>runs</em> your computer": "Az ONI BLUE <em>működteti</em> a gépedet"
-  },
-  "ONI BLUE's own": {
-    "ONI BLUE's own": "Az ONI BLUE sajátja"
-  },
-  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
-    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Az ONI BLUE saját billentyűkombinációi: a Windowsosak, plusz néhány extra. A Super+/ mindet megmutatja."
-  },
   "Open %1": {
     "Open %1": "Megnyitás: %1"
   },
   "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": {
     "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": "Nyisd meg a **Presets**-et az indítóból, és válaszd az ismert stílust: Windows, Mac vagy GNOME"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Nyisd meg: DMS beállítások → Felhasználók és fiókok (a képed a menü tetején), majd kattints a Felhasználó hozzáadása gombra."
   },
   "Open Files": {
     "Open Files": "Fájlok megnyitása"
@@ -1918,6 +1966,9 @@
   },
   "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
     "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "A PDF-eket ez nyitja meg: %1. Másikat itt választhatsz: DMS beállítások → Alapértelmezett alkalmazások → PDF-olvasó."
+  },
+  "Part of the system": {
+    "Part of the system": "A rendszer része"
   },
   "Parts of DMS": {
     "Parts of DMS": "A DMS részei"
@@ -2062,6 +2113,21 @@
   },
   "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
     "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Nyomd meg bármikor a {Super+/}-t a teljes listáért. A jelenlegi beállításaidat olvassa, így a módosított billentyűkombinációkat is mutatja. Bármelyiket módosíthatod itt: <b>DMS beállítások → Billentyűkombinációk</b>."
+  },
+  "Press {Super+Space} and open an app from the launcher": {
+    "Press {Super+Space} and open an app from the launcher": "Nyomd meg a {Super+Space}-t, és nyiss meg egy alkalmazást az indítóból"
+  },
+  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
+    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "Nyomd meg a {Super+Space}-t, és gépelj. Az indító megtalálja az alkalmazásokat, fájlokat, beállításokat és még többet"
+  },
+  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Nyomd meg a {Super+Space}-t, vagy kattints a logóra a dokkban az indítóhoz. {Super+I} a beállításokhoz."
+  },
+  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Nyomd meg a {Super+Space}-t, vagy kattints a logóra a dokkban. Gépelj, hogy alkalmazásokat, webalkalmazásokat, fájlokat és beállításokat találj."
+  },
+  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Nyomd meg a {Super+Space}-t. Gépelj, hogy alkalmazásokat, webalkalmazásokat, fájlokat és beállításokat találj. Írj = jelet a számoláshoz. A {Super+R} parancsot futtat, a {Super+.} emodzsit keres."
   },
   "Previous": {
     "Previous": "Előző"
@@ -2351,6 +2417,9 @@
   "Skips the rest of %1": {
     "Skips the rest of %1": "Kihagyja a többit ebből: %1"
   },
+  "Sleep": {
+    "Sleep": "Alvó állapot"
+  },
   "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
     "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Apró kiegészítők a DMS-hez. Az ONI BLUE többet is hoz, például az indítóját, a Presets-et, a Címsorokat, a Wispet és a színválasztót. Ki- és bekapcsolhatod őket itt: DMS beállítások → Bővítmények."
   },
@@ -2395,6 +2464,9 @@
   },
   "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
     "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Tömör ablakok, vagy áttetszők a DMS ablakátlátszatlansági beállításával, egy gombbal a sávban."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Valaki más is használná ezt a gépet"
   },
   "Something broke after an update": {
     "Something broke after an update": "Valami elromlott egy frissítés után"
@@ -2525,6 +2597,9 @@
   "System Settings": {
     "System Settings": "Rendszerbeállítások"
   },
+  "System services and drivers": {
+    "System services and drivers": "Rendszerszolgáltatások és illesztőprogramok"
+  },
   "System tray (clock, Wi-Fi, volume)": {
     "System tray (clock, Wi-Fi, volume)": "Értesítési terület (óra, Wi-Fi, hangerő)"
   },
@@ -2543,26 +2618,11 @@
   "Takes photos and videos with your webcam.": {
     "Takes photos and videos with your webcam.": "Fotókat és videókat készít a webkamerával."
   },
+  "Talk, and your words are typed where the cursor is": {
+    "Talk, and your words are typed where the cursor is": "Beszélj, és a szavaid oda kerülnek, ahol a kurzor áll"
+  },
   "Tap it": {
     "Tap it": "Érintsd meg"
-  },
-  "Hold it with another key for a shortcut.": {
-    "Hold it with another key for a shortcut.": "Tartsd lenyomva egy másik billentyűvel egy billentyűkombinációhoz."
-  },
-  "Press {Super+Space} and open an app from the launcher": {
-    "Press {Super+Space} and open an app from the launcher": "Nyomd meg a {Super+Space}-t, és nyiss meg egy alkalmazást az indítóból"
-  },
-  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
-    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "Nyomd meg a {Super+Space}-t, és gépelj. Az indító megtalálja az alkalmazásokat, fájlokat, beállításokat és még többet"
-  },
-  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
-    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Nyomd meg a {Super+Space}-t, vagy kattints a logóra a dokkban az indítóhoz. {Super+I} a beállításokhoz."
-  },
-  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
-    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Nyomd meg a {Super+Space}-t. Gépelj, hogy alkalmazásokat, webalkalmazásokat, fájlokat és beállításokat találj. Írj = jelet a számoláshoz. A {Super+R} parancsot futtat, a {Super+.} emodzsit keres."
-  },
-  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
-    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Nyomd meg a {Super+Space}-t, vagy kattints a logóra a dokkban. Gépelj, hogy alkalmazásokat, webalkalmazásokat, fájlokat és beállításokat találj."
   },
   "Task Manager": {
     "Task Manager": "Feladatkezelő"
@@ -2674,9 +2734,6 @@
   },
   "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
     "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Az alap egy csak olvasható image. Az alkalmazásokat a Flathubról szerezd be. A CLI-eszközöket tedd Homebrew-ba (`brew`) vagy egy toolbox- vagy distrobox-konténerbe. RPM-ek rétegezése az `rpm-ostree install` paranccsal működik, de lassítja a frissítéseket, és ez a végső megoldás."
-  },
-  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
-    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "A **GNOME Web** az ONI BLUE-val érkezik. Firefoxot, Chrome-ot vagy Brave-et szeretne? Szerezze be a Bazaarban"
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "A ki nem férő címkék a <b>Több</b> alatt várnak."
@@ -2834,6 +2891,9 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "Világítanak. Kattints egyre."
   },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Ami rootként fut, az a rendszerből jön, nem a Homebrew-ból. Először keress egy ujust parancsot, például `ujust install-tailscale`. Ha nincs ilyen, az `rpm-ostree install <name>` hozzáad egy Fedora-csomagot. Újraindítás után működik, és minden hozzáadott csomag kicsit lassítja a frissítéseket."
+  },
   "Think of…": {
     "Think of…": "Gondolj erre…"
   },
@@ -2981,6 +3041,9 @@
   "Utilities": {
     "Utilities": "Segédprogramok"
   },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "VPN-ek, például a Tailscale, illesztőprogramok, bármi, ami rootként fut"
+  },
   "Version %1": {
     "Version %1": "%1. verzió"
   },
@@ -2998,6 +3061,9 @@
   },
   "Videos play in %1.": {
     "Videos play in %1.": "A videókat ez játssza le: %1."
+  },
+  "Voice typing (Win+H)": {
+    "Voice typing (Win+H)": "Hangalapú gépelés (Win+H)"
   },
   "Walk through an <em>update</em>": {
     "Walk through an <em>update</em>": "Egy <em>frissítés</em> lépésről lépésre"
@@ -3025,6 +3091,9 @@
   },
   "Weather": {
     "Weather": "Időjárás"
+  },
+  "Web": {
+    "Web": "Web"
   },
   "Web app · Chrome, Personal": {
     "Web app · Chrome, Personal": "Webalkalmazás · Chrome, Személyes"
@@ -3347,6 +3416,9 @@
   "{%1} moved to <b>%2</b>.": {
     "{%1} moved to <b>%2</b>.": "A {%1} áthelyezte ide: <b>%2</b>."
   },
+  "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": {
+    "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": "{Alt+Space}: beszélj, majd nyomd meg újra. Első alkalommal megkérdezi, bekapcsolja-e"
+  },
   "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": {
     "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": "{Alt+Tab}. Mac-billentyűkkel a Presets alkalmazásból: ⌘Tab"
   },
@@ -3479,70 +3551,7 @@
   "⌘+Tab": {
     "⌘+Tab": "⌘+Tab"
   },
-  "In Bazaar": {
-    "In Bazaar": "A Bazaarban"
-  },
-  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
-    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Sok minden már itt van: Fájlok, PDF-olvasó, terminál és még több."
-  },
-  "After the color picker": {
-    "After the color picker": "A színválasztó után"
-  },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, a saját fiókoddal futó eszközökhöz: `brew install <name>`. Fedora-csomagokhoz és a `dnf`-hez nyisd meg a Toolbox alkalmazást. A toolbox-konténerbe telepített alkalmazások megjelennek az indítóban, és a dokkra is kitűzhetők."
-  },
-  "System services and drivers": {
-    "System services and drivers": "Rendszerszolgáltatások és illesztőprogramok"
-  },
-  "VPNs like Tailscale, drivers, anything that runs as root": {
-    "VPNs like Tailscale, drivers, anything that runs as root": "VPN-ek, például a Tailscale, illesztőprogramok, bármi, ami rootként fut"
-  },
-  "Part of the system": {
-    "Part of the system": "A rendszer része"
-  },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Ami rootként fut, az a rendszerből jön, nem a Homebrew-ból. Először keress egy ujust parancsot, például `ujust install-tailscale`. Ha nincs ilyen, az `rpm-ostree install <name>` hozzáad egy Fedora-csomagot. Újraindítás után működik, és minden hozzáadott csomag kicsit lassítja a frissítéseket."
-  },
-  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
-    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Parancssori eszközök, amelyek a saját fiókoddal futnak: `brew install <name>`. Ha valami rootot igényel, a `brew` megmondja, hogyan megy ez a rendszeren keresztül."
-  },
-  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
-    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Fedora-konténer, amelyben a `dnf` működik, a rendszertől elkülönítve. Nyisd meg a Toolbox alkalmazást, vagy írd be: `toolbox enter`."
-  },
-  "# Homebrew runs as you, so leave out sudo.": {
-    "# Homebrew runs as you, so leave out sudo.": "# A Homebrew a saját fiókoddal fut, ezért ne használd a sudo parancsot."
-  },
-  "# Things that need root come from the system: ujust or rpm-ostree.": {
-    "# Things that need root come from the system: ujust or rpm-ostree.": "# Ami rootot igényel, az a rendszerből jön: ujust vagy rpm-ostree."
-  },
-  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
-    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Konténerek Dockerrel. A `ujust install-docker` hozzáadja a Fedora saját Docker-változatát; utána egyszer jelentkezz ki és be. A `ujust install-docker --remove` eltávolítja."
-  },
-  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
-    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "A Microsoft kódszerkesztője, teljes hozzáféréssel az eszközeidhez. A `ujust install-vscode` hozzáadja, és a rendszerrel együtt frissül. A `ujust install-vscode --remove` eltávolítja."
-  },
-  "Someone else wants to use this PC": {
-    "Someone else wants to use this PC": "Valaki más is használná ezt a gépet"
-  },
-  "Give them their own account": {
-    "Give them their own account": "Adj neki saját fiókot"
-  },
-  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
-    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "A normál fiók alkalmazásokat használ és frissítéseket kap. A rendszer módosításai egy rendszergazda jelszavát kérik."
-  },
-  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
-    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Nyisd meg: DMS beállítások → Felhasználók és fiókok (a képed a menü tetején), majd kattints a Felhasználó hozzáadása gombra."
-  },
-  "AI coding tools": {
-    "AI coding tools": "MI-s programozóeszközök"
-  },
-  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": {
-    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": "Nyisd meg az MI-eszközöket, és írj be egy számot a Claude Code, a Codex, a Hermes, az OpenClaw, az Ollama és a többi telepítéséhez. Írj mögé +-t, és az asztali alkalmazás is települ. A Node.js, az npm, az uv és egy C/C++ fordító már itt van."
-  },
-  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
-    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# A Node.js, az npm, az uv, a pip és egy C/C++ fordító beépítve."
-  },
-  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
-    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# Az npm install -g és az uv tool install a ~/.local/bin mappába teszi a parancsokat."
+  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": {
+    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": "Nyisd meg az MI-eszközöket, és írj be egy számot a Claude Code, a Codex, a Hermes, az OpenClaw, az Ollama és a többi telepítéséhez. Írj mögé +-t, és az asztali alkalmazás is települ. A Node.js, az npm, az uv és egy C/C++ fordító már itt van. Ezután mindegyik megjelenik az indítóban, és a dokkra is kitűzhető."
   }
 }

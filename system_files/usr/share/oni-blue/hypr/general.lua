@@ -299,3 +299,13 @@ hl.animation({ leaf = "fadeOut", enabled = true, speed = 2, bezier = "slideSmoot
 
 -- Touchpad gestures: DMS Settings → Plugins → Gestures (see gestures.lua)
 pcall(dofile, "/usr/share/oni-blue/hypr/gestures.lua")
+
+-- Dictation (Voxtype) types its text through wtype, a virtual keyboard that gives each
+-- new letter a low key number. Hyprland reads shortcuts with the real keyboard's layout,
+-- so with Alt still held from Alt+Space the 15th new letter (key 15, Tab) was Alt+Tab and
+-- moved the text to another window. While it types, /usr/libexec/oni-blue/dictation puts
+-- Hyprland in this submap, where no other shortcut runs, and takes it out afterwards (or
+-- after 60 s). A submap needs one bind to exist: Super+Alt+F12 leaves it by hand.
+pcall(hl.define_submap, "oni-dictation", function()
+    hl.bind("SUPER + ALT + F12", hl.dsp.submap("reset"))
+end)

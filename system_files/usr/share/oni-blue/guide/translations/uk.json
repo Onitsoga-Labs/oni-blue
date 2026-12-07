@@ -11,6 +11,9 @@
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Безпечно звільняє місце."
   },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew працює від вашого імені, тож sudo не потрібен."
+  },
   "# Homebrew: the place for command-line tools. No restart needed.": {
     "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: місце для інструментів командного рядка. Перезавантаження не потрібне."
   },
@@ -22,6 +25,9 @@
   },
   "# Makes a Fedora container that matches this release.": {
     "# Makes a Fedora container that matches this release.": "# Створює контейнер Fedora тієї ж версії, що й система."
+  },
+  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
+    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js, npm, uv, pip і компілятор C/C++ вбудовані в систему."
   },
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Не встановлено. Термінал тут Ghostty: Super+T відкриває його."
@@ -62,6 +68,9 @@
   "# The system files are read-only, so most sudo habits don't apply.": {
     "# The system files are read-only, so most sudo habits don't apply.": "# Системні файли лише для читання, тож більшість звичок із sudo не працюють."
   },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Те, чому потрібен root, береться із системи: ujust або rpm-ostree."
+  },
   "# This demo knows a few commands. Type help to see them.": {
     "# This demo knows a few commands. Type help to see them.": "# Ця демонстрація знає кілька команд. Введіть help, щоб їх побачити."
   },
@@ -85,6 +94,9 @@
   },
   "# ls, ll and lt run eza here.": {
     "# ls, ll and lt run eza here.": "# ls, ll і lt тут запускають eza."
+  },
+  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
+    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g і uv tool install кладуть команди в ~/.local/bin."
   },
   "# rpm-ostree install layers an RPM onto the image. It works, but it": {
     "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install нашаровує RPM поверх образу. Це працює, але"
@@ -157,6 +169,9 @@
   },
   "**Files**, {Super+E}": {
     "**Files**, {Super+E}": "**Файли**, {Super+E}"
+  },
+  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
+    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** постачається з ONI BLUE. Потрібен Firefox, Chrome або Brave? Візьміть його в Bazaar"
   },
   "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
     "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Системний монітор** (вбудований у DMS), {Ctrl+Shift+Esc}"
@@ -305,6 +320,9 @@
   "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": {
     "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">ONI BLUE. </span>Ласкаво просимо на ваш <em>новий робочий стіл</em>"
   },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Контейнер Fedora, у якому працює `dnf`, окремо від системи. Відкрийте застосунок Toolbox або введіть `toolbox enter`."
+  },
   "A Mac": {
     "A Mac": "Mac"
   },
@@ -359,6 +377,9 @@
   "A slow app": {
     "A slow app": "Повільний застосунок"
   },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Звичайний обліковий запис користується застосунками й отримує оновлення. Зміни в системі просять пароль адміністратора."
+  },
   "A sum, right in the launcher.": {
     "A sum, right in the launcher.": "Обчислення просто в запускачі."
   },
@@ -367,6 +388,9 @@
   },
   "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
     "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Набір інструментів для всього навколо вікон: панелей, меню, спливних вікон. На ньому побудовано DMS. На вашому робочому столі він просто працює; відкривати його не потрібно."
+  },
+  "AI coding tools": {
+    "AI coding tools": "ШІ-інструменти для програмування"
   },
   "Action Center / quick settings": {
     "Action Center / quick settings": "Центр сповіщень / швидкі налаштування"
@@ -382,6 +406,9 @@
   },
   "Add your own wallpapers and sort them into Dark, Light or Both.": {
     "Add your own wallpapers and sort them into Dark, Light or Both.": "Додавайте свої шпалери і сортуйте їх: Темні, Світлі або Обидва."
+  },
+  "After the color picker": {
+    "After the color picker": "Після вибору кольору"
   },
   "Again": {
     "Again": "Ще раз"
@@ -722,6 +749,9 @@
   "Close the guide": {
     "Close the guide": "Закрити тур"
   },
+  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
+    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Закрийте кришку або натисніть кнопку живлення, щоб перевести комп'ютер у сон. Якщо він простоює від батареї, екран гасне через 3 хвилини, блокується на 5-й і засинає ще через 10 хвилин. Час змінюється в <b>Налаштування DMS → Живлення та сон</b>."
+  },
   "Close window (terminals ask first)": {
     "Close window (terminals ask first)": "Закрити вікно (термінали спершу питають)"
   },
@@ -778,6 +808,12 @@
   },
   "Command-line and developer tools": {
     "Command-line and developer tools": "Інструменти командного рядка і розробника"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Інструменти командного рядка, що працюють від вашого імені: `brew install <name>`. Коли чомусь потрібен root, `brew` підкаже, як зробити це через систему."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Контейнери з Docker. `ujust install-docker` додає власну збірку Docker від Fedora; після цього один раз вийдіть і увійдіть знову. `ujust install-docker --remove` прибирає її."
   },
   "Control Center": {
     "Control Center": "Центр керування"
@@ -883,6 +919,9 @@
   },
   "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
     "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Діалоги і маленькі спливні вікна <b>плавають самі</b>. Натисніть OK, щоб закрити."
+  },
+  "Dictation": {
+    "Dictation": "Диктування"
   },
   "Disk Usage Analyzer": {
     "Disk Usage Analyzer": "Аналізатор дисків"
@@ -1124,6 +1163,9 @@
   "Fullscreen": {
     "Fullscreen": "Повний екран"
   },
+  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
+    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web, Firefox, Chrome, Brave і будь-який доданий вами браузер знаходяться самі. Кожен профіль отримує картку з іменем, кольором і фото."
+  },
   "Gestures": {
     "Gestures": "Жести"
   },
@@ -1138,6 +1180,9 @@
   },
   "Getting apps": {
     "Getting apps": "Де взяти застосунки"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Створити окремий обліковий запис"
   },
   "Glowing grotto": {
     "Glowing grotto": "Сяйний грот"
@@ -1169,12 +1214,6 @@
   "Heard of it": {
     "Heard of it": "Чув(ла)"
   },
-  "Web": {
-    "Web": "Web"
-  },
-  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
-    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web, Firefox, Chrome, Brave і будь-який доданий вами браузер знаходяться самі. Кожен профіль отримує картку з іменем, кольором і фото."
-  },
   "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": {
     "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": "Ось як ви оцінюєте кожну частину. Натисніть на будь-яку, щоб повернутися до неї. Відкрийте цей тур знову будь-коли: <b>Ласкаво просимо до ONI BLUE</b> у запускачі."
   },
@@ -1190,8 +1229,14 @@
   "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
     "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Утримуйте Super і тягніть, щоб перемістити вікно. Свайп трьома пальцями. І повний список, якщо любите списки."
   },
+  "Hold it with another key for a shortcut.": {
+    "Hold it with another key for a shortcut.": "Утримуйте її разом з іншою клавішею для комбінації."
+  },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew або toolbox"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew — для інструментів, що працюють від вашого імені: `brew install <name>`. Для пакунків Fedora і `dnf` відкрийте застосунок Toolbox. Застосунки, встановлені в toolbox, з’являються в запускачі, і їх можна закріпити на доці."
   },
   "Homework is up:": {
     "Homework is up:": "Домашнє завдання викладено:"
@@ -1237,6 +1282,9 @@
   },
   "Images open in %1.": {
     "Images open in %1.": "Зображення відкриваються в %1."
+  },
+  "In Bazaar": {
+    "In Bazaar": "У Bazaar"
   },
   "In a window": {
     "In a window": "У вікні"
@@ -1297,12 +1345,6 @@
   },
   "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
     "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Працює, якщо прошивка ноутбука підтримує поріг заряджання. Якщо ні, DMS повідомить, що це обладнання не підтримується."
-  },
-  "Sleep": {
-    "Sleep": "Сон"
-  },
-  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
-    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Закрийте кришку або натисніть кнопку живлення, щоб перевести комп'ютер у сон. Якщо він простоює від батареї, екран гасне через 3 хвилини, блокується на 5-й і засинає ще через 10 хвилин. Час змінюється в <b>Налаштування DMS → Живлення та сон</b>."
   },
   "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
     "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Це система Linux, налаштована для вас: унизу Fedora Silverblue, згори Hyprland і DMS, а застосунки, драйвери й оновлення вже працюють разом."
@@ -1421,6 +1463,9 @@
   "Looking for something?": {
     "Looking for something?": "Щось шукаєте?"
   },
+  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
+    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Багато чого вже тут: Файли, переглядач PDF, термінал та інше."
+  },
   "Mac": {
     "Mac": "Mac"
   },
@@ -1468,6 +1513,9 @@
   },
   "Microsoft Store": {
     "Microsoft Store": "Microsoft Store"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Редактор коду від Microsoft із повним доступом до ваших інструментів. `ujust install-vscode` додає його, і він оновлюється разом із системою. `ujust install-vscode --remove` прибирає його."
   },
   "Mission Control": {
     "Mission Control": "Mission Control"
@@ -1595,9 +1643,6 @@
   "Next or previous desktop": {
     "Next or previous desktop": "Наступний або попередній робочий стіл"
   },
-  "Next to the weather": {
-    "Next to the weather": "Поруч із погодою"
-  },
   "Next wallpaper (random)": {
     "Next wallpaper (random)": "Наступні шпалери (випадкові)"
   },
@@ -1681,6 +1726,36 @@
   },
   "Now<small id=\"vnow\">Version 2</small>": {
     "Now<small id=\"vnow\">Version 2</small>": "Зараз<small id=\"vnow\">Версія 2</small>"
+  },
+  "ONI BLUE (Version 2, previous)": {
+    "ONI BLUE (Version 2, previous)": "ONI BLUE (версія 2, попередня)"
+  },
+  "ONI BLUE (Version 3)": {
+    "ONI BLUE (Version 3)": "ONI BLUE (версія 3)"
+  },
+  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Усе це є в ONI BLUE і готове навіть без мережі. Позначені <span class=\"src fh\">Flathub</span> оновлюються самі, коли ви в мережі. Видалений застосунок не повернеться."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
+    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE — це операційна система: вона керує комп'ютером, як раніше Windows."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE — це операційна система: вона керує комп'ютером, як iOS або Android на телефоні."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
+    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE — це операційна система: вона керує комп'ютером, як раніше macOS."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
+    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE — це операційна система: вона керує комп'ютером, як ваш минулий дистрибутив."
+  },
+  "ONI BLUE is what <em>runs</em> your computer": {
+    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE — це те, що <em>керує</em> вашим комп'ютером"
+  },
+  "ONI BLUE's own": {
+    "ONI BLUE's own": "Своє від ONI BLUE"
+  },
+  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Власні комбінації клавіш ONI BLUE: як у Windows, плюс кілька додаткових. Super+/ показує їх усі."
   },
   "Off": {
     "Off": "Вимк."
@@ -1769,41 +1844,14 @@
   "One window fills the screen. Open a second one, then drag one by its title bar.": {
     "One window fills the screen. Open a second one, then drag one by its title bar.": "Одне вікно займає весь екран. Відкрийте друге, потім перетягніть одне з них за заголовок."
   },
-  "ONI BLUE (Version 2, previous)": {
-    "ONI BLUE (Version 2, previous)": "ONI BLUE (версія 2, попередня)"
-  },
-  "ONI BLUE (Version 3)": {
-    "ONI BLUE (Version 3)": "ONI BLUE (версія 3)"
-  },
-  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
-    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "Усе це є в ONI BLUE і готове навіть без мережі. Позначені <span class=\"src fh\">Flathub</span> оновлюються самі, коли ви в мережі. Видалений застосунок не повернеться."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
-    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE — це операційна система: вона керує комп'ютером, як раніше Windows."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
-    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE — це операційна система: вона керує комп'ютером, як iOS або Android на телефоні."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
-    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE — це операційна система: вона керує комп'ютером, як раніше macOS."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
-    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE — це операційна система: вона керує комп'ютером, як ваш минулий дистрибутив."
-  },
-  "ONI BLUE is what <em>runs</em> your computer": {
-    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE — це те, що <em>керує</em> вашим комп'ютером"
-  },
-  "ONI BLUE's own": {
-    "ONI BLUE's own": "Своє від ONI BLUE"
-  },
-  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
-    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Власні комбінації клавіш ONI BLUE: як у Windows, плюс кілька додаткових. Super+/ показує їх усі."
-  },
   "Open %1": {
     "Open %1": "Відкрити %1"
   },
   "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": {
     "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": "Відкрийте **Ваш стиль** із запускача і оберіть знайомий стиль: Windows, Mac або GNOME"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Відкрийте Налаштування DMS → Користувачі та облікові записи (ваше зображення вгорі меню), потім натисніть «Додати користувача»."
   },
   "Open Files": {
     "Open Files": "Відкрити Файли"
@@ -1918,6 +1966,9 @@
   },
   "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
     "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF відкриваються в %1. Оберіть інший застосунок у Налаштуваннях DMS → Типові програми → Переглядач PDF."
+  },
+  "Part of the system": {
+    "Part of the system": "Частина системи"
   },
   "Parts of DMS": {
     "Parts of DMS": "Частини DMS"
@@ -2062,6 +2113,21 @@
   },
   "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
     "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Натисніть {Super+/} будь-коли, щоб побачити повний список. Він читає поточні налаштування, тож показує і змінені вами комбінації. Будь-яку з них можна змінити в <b>Налаштуваннях DMS → Гарячі клавіші</b>."
+  },
+  "Press {Super+Space} and open an app from the launcher": {
+    "Press {Super+Space} and open an app from the launcher": "Натисніть {Super+Space} і відкрийте застосунок із запускача"
+  },
+  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
+    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "Натисніть {Super+Space} і почніть друкувати. Запускач знаходить застосунки, файли, налаштування та інше"
+  },
+  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Натисніть {Super+Space} або логотип у доку для запускача. {Super+I} для налаштувань."
+  },
+  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Натисніть {Super+Space} або логотип у доку. Друкуйте, щоб знайти застосунки, вебпрограми, файли і налаштування."
+  },
+  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Натисніть {Super+Space}. Друкуйте, щоб знайти застосунки, вебпрограми, файли і налаштування. Введіть =, щоб порахувати. {Super+R} виконує команду, {Super+.} знаходить емодзі."
   },
   "Previous": {
     "Previous": "Назад"
@@ -2351,6 +2417,9 @@
   "Skips the rest of %1": {
     "Skips the rest of %1": "Пропускає решту розділу %1"
   },
+  "Sleep": {
+    "Sleep": "Сон"
+  },
   "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
     "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Маленькі розширення для DMS. В ONI BLUE їх кілька, наприклад запускач, Ваш стиль, Заголовки вікон, Wisp і піпетка. Вмикайте і вимикайте їх у Налаштуваннях DMS → Розширення."
   },
@@ -2395,6 +2464,9 @@
   },
   "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
     "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Непрозорі вікна або прозорі з вашою непрозорістю вікон із DMS, кнопкою на панелі."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Цим комп’ютером хоче користуватися ще хтось"
   },
   "Something broke after an update": {
     "Something broke after an update": "Щось зламалося після оновлення"
@@ -2525,6 +2597,9 @@
   "System Settings": {
     "System Settings": "Системні параметри"
   },
+  "System services and drivers": {
+    "System services and drivers": "Системні служби та драйвери"
+  },
   "System tray (clock, Wi-Fi, volume)": {
     "System tray (clock, Wi-Fi, volume)": "Область сповіщень (годинник, Wi-Fi, гучність)"
   },
@@ -2543,26 +2618,11 @@
   "Takes photos and videos with your webcam.": {
     "Takes photos and videos with your webcam.": "Робить фото і відео з вашої вебкамери."
   },
+  "Talk, and your words are typed where the cursor is": {
+    "Talk, and your words are typed where the cursor is": "Говоріть, і слова з'являться там, де стоїть курсор"
+  },
   "Tap it": {
     "Tap it": "Натисніть її"
-  },
-  "Hold it with another key for a shortcut.": {
-    "Hold it with another key for a shortcut.": "Утримуйте її разом з іншою клавішею для комбінації."
-  },
-  "Press {Super+Space} and open an app from the launcher": {
-    "Press {Super+Space} and open an app from the launcher": "Натисніть {Super+Space} і відкрийте застосунок із запускача"
-  },
-  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
-    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "Натисніть {Super+Space} і почніть друкувати. Запускач знаходить застосунки, файли, налаштування та інше"
-  },
-  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
-    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Натисніть {Super+Space} або логотип у доку для запускача. {Super+I} для налаштувань."
-  },
-  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
-    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Натисніть {Super+Space}. Друкуйте, щоб знайти застосунки, вебпрограми, файли і налаштування. Введіть =, щоб порахувати. {Super+R} виконує команду, {Super+.} знаходить емодзі."
-  },
-  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
-    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Натисніть {Super+Space} або логотип у доку. Друкуйте, щоб знайти застосунки, вебпрограми, файли і налаштування."
   },
   "Task Manager": {
     "Task Manager": "Диспетчер завдань"
@@ -2674,9 +2734,6 @@
   },
   "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
     "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Основа — образ лише для читання. Застосунки беріть із Flathub. CLI-інструменти ставте через Homebrew (`brew`) або в контейнер toolbox чи distrobox. Нашарування RPM через `rpm-ostree install` працює, але сповільнює оновлення і лишається крайнім засобом."
-  },
-  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
-    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** постачається з ONI BLUE. Потрібен Firefox, Chrome або Brave? Візьміть його в Bazaar"
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "Плашки, що не вміщаються, чекають у <b>Більше</b>."
@@ -2834,6 +2891,9 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "Вони підсвічені. Натисніть одну."
   },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Те, що працює від root, береться із системи, а не з Homebrew. Спершу пошукайте команду ujust, наприклад `ujust install-tailscale`. Якщо її немає, `rpm-ostree install <name>` додає пакунок Fedora. Він запрацює після перезапуску, і кожен доданий пакунок трохи сповільнює оновлення."
+  },
   "Think of…": {
     "Think of…": "Уявіть…"
   },
@@ -2981,6 +3041,9 @@
   "Utilities": {
     "Utilities": "Утиліти"
   },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "VPN на кшталт Tailscale, драйвери, усе, що працює від root"
+  },
   "Version %1": {
     "Version %1": "Версія %1"
   },
@@ -2998,6 +3061,9 @@
   },
   "Videos play in %1.": {
     "Videos play in %1.": "Відео відтворюється в %1."
+  },
+  "Voice typing (Win+H)": {
+    "Voice typing (Win+H)": "Голосове введення (Win+H)"
   },
   "Walk through an <em>update</em>": {
     "Walk through an <em>update</em>": "Пройдіть через <em>оновлення</em>"
@@ -3025,6 +3091,9 @@
   },
   "Weather": {
     "Weather": "Погода"
+  },
+  "Web": {
+    "Web": "Web"
   },
   "Web app · Chrome, Personal": {
     "Web app · Chrome, Personal": "Вебпрограма · Chrome, Особисте"
@@ -3347,6 +3416,9 @@
   "{%1} moved to <b>%2</b>.": {
     "{%1} moved to <b>%2</b>.": "{%1} переїхало на <b>%2</b>."
   },
+  "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": {
+    "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": "{Alt+Space}: говоріть, потім натисніть знову. Першого разу спитає, чи увімкнути"
+  },
   "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": {
     "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": "{Alt+Tab}. З клавішами Mac із застосунку «Ваш стиль»: ⌘Tab"
   },
@@ -3479,70 +3551,7 @@
   "⌘+Tab": {
     "⌘+Tab": "⌘+Tab"
   },
-  "In Bazaar": {
-    "In Bazaar": "У Bazaar"
-  },
-  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
-    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Багато чого вже тут: Файли, переглядач PDF, термінал та інше."
-  },
-  "After the color picker": {
-    "After the color picker": "Після вибору кольору"
-  },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew — для інструментів, що працюють від вашого імені: `brew install <name>`. Для пакунків Fedora і `dnf` відкрийте застосунок Toolbox. Застосунки, встановлені в toolbox, з’являються в запускачі, і їх можна закріпити на доці."
-  },
-  "System services and drivers": {
-    "System services and drivers": "Системні служби та драйвери"
-  },
-  "VPNs like Tailscale, drivers, anything that runs as root": {
-    "VPNs like Tailscale, drivers, anything that runs as root": "VPN на кшталт Tailscale, драйвери, усе, що працює від root"
-  },
-  "Part of the system": {
-    "Part of the system": "Частина системи"
-  },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Те, що працює від root, береться із системи, а не з Homebrew. Спершу пошукайте команду ujust, наприклад `ujust install-tailscale`. Якщо її немає, `rpm-ostree install <name>` додає пакунок Fedora. Він запрацює після перезапуску, і кожен доданий пакунок трохи сповільнює оновлення."
-  },
-  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
-    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Інструменти командного рядка, що працюють від вашого імені: `brew install <name>`. Коли чомусь потрібен root, `brew` підкаже, як зробити це через систему."
-  },
-  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
-    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Контейнер Fedora, у якому працює `dnf`, окремо від системи. Відкрийте застосунок Toolbox або введіть `toolbox enter`."
-  },
-  "# Homebrew runs as you, so leave out sudo.": {
-    "# Homebrew runs as you, so leave out sudo.": "# Homebrew працює від вашого імені, тож sudo не потрібен."
-  },
-  "# Things that need root come from the system: ujust or rpm-ostree.": {
-    "# Things that need root come from the system: ujust or rpm-ostree.": "# Те, чому потрібен root, береться із системи: ujust або rpm-ostree."
-  },
-  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
-    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Контейнери з Docker. `ujust install-docker` додає власну збірку Docker від Fedora; після цього один раз вийдіть і увійдіть знову. `ujust install-docker --remove` прибирає її."
-  },
-  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
-    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Редактор коду від Microsoft із повним доступом до ваших інструментів. `ujust install-vscode` додає його, і він оновлюється разом із системою. `ujust install-vscode --remove` прибирає його."
-  },
-  "Someone else wants to use this PC": {
-    "Someone else wants to use this PC": "Цим комп’ютером хоче користуватися ще хтось"
-  },
-  "Give them their own account": {
-    "Give them their own account": "Створити окремий обліковий запис"
-  },
-  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
-    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Звичайний обліковий запис користується застосунками й отримує оновлення. Зміни в системі просять пароль адміністратора."
-  },
-  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
-    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Відкрийте Налаштування DMS → Користувачі та облікові записи (ваше зображення вгорі меню), потім натисніть «Додати користувача»."
-  },
-  "AI coding tools": {
-    "AI coding tools": "ШІ-інструменти для програмування"
-  },
-  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": {
-    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": "Відкрийте «Інструменти ШІ» і введіть номер, щоб встановити Claude Code, Codex, Hermes, OpenClaw, Ollama та інші. Додайте +, щоб отримати й застосунок. Node.js, npm, uv і компілятор C/C++ уже тут."
-  },
-  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
-    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js, npm, uv, pip і компілятор C/C++ вбудовані в систему."
-  },
-  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
-    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g і uv tool install кладуть команди в ~/.local/bin."
+  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": {
+    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": "Відкрийте «Інструменти ШІ» і введіть номер, щоб встановити Claude Code, Codex, Hermes, OpenClaw, Ollama та інші. Додайте +, щоб отримати й застосунок. Node.js, npm, uv і компілятор C/C++ уже тут. Потім кожен з’являється в запускачі, і його можна закріпити на доці."
   }
 }

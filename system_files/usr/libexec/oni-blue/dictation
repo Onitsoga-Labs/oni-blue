@@ -1,0 +1,127 @@
+#!/bin/bash
+# Dictation with Voxtype (MIT, peteonrails/voxtype): press Alt+Space, talk, press
+# Alt+Space again, and the words are typed where the cursor is. Speech becomes text on
+# this PC. Off until the person turns it on (a 142 MB speech model is downloaded then).
+#   dictation toggle   Alt+Space: start or stop; while it's off, offer to turn it on
+#   dictation on       download the model if needed, start Voxtype at every login,
+#                      add the Alt+Space key to an account made before it existed
+#   dictation off      stop Voxtype and don't start it at login (the model stays)
+#   dictation status
+#   dictation typing   Voxtype runs these right before and after it types (its
+#   dictation typed    pre/post_output_command in /etc/voxtype/config.toml): no other
+#                      shortcut runs while it types (the oni-dictation submap in
+#                      /usr/share/oni-blue/hypr/general.lua), even with Alt still held
+# docs/MAINTAINING.md -> Dictation
+set -u
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
+note() { notify-send --app-name="ONI BLUE" -i audio-input-microphone "$@" 2>/dev/null || true; }
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue"
+BINDS="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/dms/binds.lua"
+KEY='hl.bind("ALT + SPACE", hl.dsp.exec_cmd("/usr/libexec/oni-blue/dictation toggle"), { description = "Dictation (talk to type)" })'
+
+running() { systemctl --user -q is-active voxtype.service; }
+
+# While Voxtype types: see "dictation typing" below
+TYPING="${XDG_RUNTIME_DIR:-/tmp}/oni-dictation-typing"
+# Only our own submap: never take the person out of one they're in
+leave_typing() {
+    [ "$(hyprctl submap 2>/dev/null)" = oni-dictation ] && hyprctl eval 'hl.dispatch(hl.dsp.submap("reset"))' >/dev/null 2>&1
+    return 0
+}
+
+# Voxtype's x86 builds need AVX2 (processors from about 2013 on); the image has no other
+supported() {
+    [ "$(uname -m)" = x86_64 ] && command -v voxtype >/dev/null && grep -qw avx2 /proc/cpuinfo
+}
+
+# Accounts made before dictation existed have no Alt+Space line: add it once
+add_key() {
+    [ -f "$BINDS" ] || return 0
+    grep -q 'ALT + SPACE' "$BINDS" "${BINDS%/*}/binds-user.lua" 2>/dev/null && return 0
+    printf '\n%s\n' "$KEY" >> "$BINDS"
+    hyprctl reload >/dev/null 2>&1 || true
+}
+
+# The configured Whisper model is on disk
+have_model() {
+    local m
+    m=$(voxtype config get whisper.model 2>/dev/null | tr -d '"[:space:]')
+    ls "${XDG_DATA_HOME:-$HOME/.local/share}/voxtype/models/"*"${m:-base.en}.bin" >/dev/null 2>&1
+}
+
+turn_on() {
+    if ! supported; then
+        if [ "$(uname -m)" = x86_64 ]; then msg=$(T "Dictation needs a processor from 2013 or newer."); else msg=$(T "Dictation isn't available on ARM computers yet."); fi
+        echo "$msg"; note "$(T "Dictation")" "$msg"; return 1
+    fi
+    mkdir -p "$STATE"
+    # English speakers get the English model; everyone else the multilingual one, set to
+    # their language (DMS's Language setting, then the system locale)
+    lang=$(python3 -I -c 'import sys; sys.path.insert(0, "/usr/share/oni-blue/i18n"); import oni_i18n; print(oni_i18n.locale())' 2>/dev/null)
+    lang=${lang%%_*}; lang=${lang:-en}
+    if [ ! -f "$STATE/dictation-language" ]; then
+        if [ "$lang" != en ]; then
+            [ "$lang" = eo ] && lang=auto   # Whisper has no Esperanto
+            # voxtype config set writes to the file in use: this account's, not /etc's
+            uc="${XDG_CONFIG_HOME:-$HOME/.config}/voxtype/config.toml"
+            [ -f "$uc" ] || { mkdir -p "${uc%/*}" && cp /etc/voxtype/config.toml "$uc"; }
+            voxtype config set whisper.model base >/dev/null && voxtype config set whisper.language "$lang" >/dev/null
+        fi
+        echo "$lang" > "$STATE/dictation-language"
+    fi
+    if ! have_model; then
+        echo "$(T "Downloading the speech model (142 MB)…")"
+        note "$(T "Dictation")" "$(T "Downloading the speech model (142 MB)…")"
+        if ! voxtype setup --download </dev/null; then
+            msg=$(T "The speech model didn't download. Check the internet connection and press Alt+Space again.")
+            echo "$msg"; note -u critical "$(T "Dictation")" "$msg"; return 1
+        fi
+    fi
+    add_key
+    systemctl --user enable --now voxtype.service
+    msg=$(T "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.")
+    echo "$msg"; note "$(T "Dictation")" "$msg"
+}
+
+case "${1:-status}" in
+    toggle)
+        if running; then exec voxtype record toggle; fi
+        # Off: ask once at a time (a second press while the question is up does nothing)
+        mkdir -p "$STATE"
+        exec 9>"$STATE/dictation.lock"
+        flock -n 9 || exit 0
+        if ! supported; then turn_on; exit 1; fi
+        choice=$(notify-send --app-name="ONI BLUE" -i audio-input-microphone -A on="$(T "Turn on")" -A no="$(T "Not now")" \
+            "$(T "Turn on dictation?")" \
+            "$(T "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a 142 MB speech model.")")
+        [ "$choice" = on ] && turn_on
+        ;;
+    on)  turn_on ;;
+    off)
+        systemctl --user disable --now voxtype.service 2>/dev/null
+        echo "$(T "Dictation is off. Alt+Space offers to turn it on again.")"
+        ;;
+    typing)
+        id=$(date +%s%N); echo "$id" > "$TYPING"
+        hyprctl eval 'hl.dispatch(hl.dsp.submap("oni-dictation"))' >/dev/null 2>&1
+        # If Voxtype never says it's done (it crashed mid-text), shortcuts come back anyway.
+        # A timer of its own: anything started from here sits in Voxtype's cgroup and
+        # would go down with it.
+        systemd-run --user --collect --quiet --on-active=60 --timer-property=AccuracySec=1s \
+            --unit="oni-dictation-typing-$id" \
+            "$0" typing-timeout "$id" >/dev/null 2>&1
+        exit 0
+        ;;
+    typing-timeout)
+        # Only this run's timer: a later dictation may be typing by now
+        [ "$(cat "$TYPING" 2>/dev/null)" = "${2:-}" ] && leave_typing
+        exit 0
+        ;;
+    typed) rm -f "$TYPING"; leave_typing; exit 0 ;;
+    status)
+        if ! supported; then echo "Dictation isn't available on this computer."; exit 0; fi
+        if running; then echo "Dictation is on (Alt+Space)."; else echo "Dictation is off. Turn it on: ujust dictation on"; fi
+        have_model && echo "Speech model: downloaded" || echo "Speech model: not downloaded yet"
+        ;;
+    *) echo "Use: dictation toggle|on|off|status (typing|typed: Voxtype's own)" >&2; exit 2 ;;
+esac

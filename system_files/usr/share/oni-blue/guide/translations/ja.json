@@ -11,6 +11,9 @@
   "# Frees up space safely.": {
     "# Frees up space safely.": "# 安全に空き容量を増やします。"
   },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew は自分のアカウントで動くので、sudo は付けません。"
+  },
   "# Homebrew: the place for command-line tools. No restart needed.": {
     "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: コマンドラインツールの置き場所です。再起動は不要です。"
   },
@@ -22,6 +25,9 @@
   },
   "# Makes a Fedora container that matches this release.": {
     "# Makes a Fedora container that matches this release.": "# このリリースに合った Fedora コンテナを作ります。"
+  },
+  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
+    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js、npm、uv、pip、C/C++ コンパイラーは最初から入っています。"
   },
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# インストールされていません。ターミナルは Ghostty です。Super+T で開きます。"
@@ -62,6 +68,9 @@
   "# The system files are read-only, so most sudo habits don't apply.": {
     "# The system files are read-only, so most sudo habits don't apply.": "# システムファイルは読み取り専用なので、sudo の習慣はほとんど当てはまりません。"
   },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# root が必要なものはシステムから: ujust か rpm-ostree。"
+  },
   "# This demo knows a few commands. Type help to see them.": {
     "# This demo knows a few commands. Type help to see them.": "# このデモはいくつかのコマンドを知っています。help と入力すると一覧が出ます。"
   },
@@ -85,6 +94,9 @@
   },
   "# ls, ll and lt run eza here.": {
     "# ls, ll and lt run eza here.": "# ここでは ls、ll、lt を実行すると eza が動きます。"
+  },
+  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
+    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g と uv tool install は ~/.local/bin にコマンドを置きます。"
   },
   "# rpm-ostree install layers an RPM onto the image. It works, but it": {
     "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install はイメージに RPM を重ねます。動きはしますが、"
@@ -157,6 +169,9 @@
   },
   "**Files**, {Super+E}": {
     "**Files**, {Super+E}": "**ファイル**、{Super+E}"
+  },
+  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
+    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** は ONI BLUE に入っています。Firefox、Chrome、Brave がほしいときは、Bazaar から入手できます"
   },
   "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
     "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**システムモニタ** (DMS に内蔵)、{Ctrl+Shift+Esc}"
@@ -305,6 +320,9 @@
   "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": {
     "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">ONI BLUE。</span>あなたの<em>新しいデスクトップ</em>へようこそ"
   },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "`dnf` が使える Fedora コンテナで、システムとは切り離されています。Toolbox アプリを開くか、`toolbox enter` と入力します。"
+  },
   "A Mac": {
     "A Mac": "Mac"
   },
@@ -359,6 +377,9 @@
   "A slow app": {
     "A slow app": "動作の遅いアプリ"
   },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "標準アカウントはアプリを使い、更新も受け取れます。システムの変更には管理者のパスワードが必要です。"
+  },
   "A sum, right in the launcher.": {
     "A sum, right in the launcher.": "ランチャーの中でそのまま計算。"
   },
@@ -367,6 +388,9 @@
   },
   "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
     "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "ウィンドウのまわりのもの (バー、メニュー、ポップアップ) を作るツールキットです。DMS はこれで作られています。デスクトップでは裏で動くだけで、開くことはありません。"
+  },
+  "AI coding tools": {
+    "AI coding tools": "AI コーディングツール"
   },
   "Action Center / quick settings": {
     "Action Center / quick settings": "アクションセンター / クイック設定"
@@ -382,6 +406,9 @@
   },
   "Add your own wallpapers and sort them into Dark, Light or Both.": {
     "Add your own wallpapers and sort them into Dark, Light or Both.": "自分の壁紙を追加して、ダーク、ライト、両方に分けられます。"
+  },
+  "After the color picker": {
+    "After the color picker": "カラーピッカーの右"
   },
   "Again": {
     "Again": "もう一度"
@@ -722,6 +749,9 @@
   "Close the guide": {
     "Close the guide": "ガイドを閉じる"
   },
+  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
+    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "ふたを閉じるか電源ボタンを押すとスリープします。バッテリーで操作がないままだと、3 分で画面が消え、5 分でロックされ、その 10 分後にスリープします。時間は <b>DMS 設定 → Power &amp; sleep</b> で変えられます。"
+  },
   "Close window (terminals ask first)": {
     "Close window (terminals ask first)": "ウィンドウを閉じる (ターミナルは先に確認します)"
   },
@@ -778,6 +808,12 @@
   },
   "Command-line and developer tools": {
     "Command-line and developer tools": "コマンドラインと開発者向けツール"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "自分のアカウントで動くコマンドラインツール: `brew install <name>`。root が必要なものは、`brew` がシステムでの入れ方を教えてくれます。"
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Docker でコンテナを使えます。`ujust install-docker` で Fedora 自身の Docker を追加し、そのあと一度ログアウトしてログインし直してください。`ujust install-docker --remove` で削除します。"
   },
   "Control Center": {
     "Control Center": "コントロールセンター"
@@ -883,6 +919,9 @@
   },
   "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
     "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "ダイアログや小さなポップアップは<b>自動でフローティング</b>します。OK をクリックして閉じてください。"
+  },
+  "Dictation": {
+    "Dictation": "音声入力"
   },
   "Disk Usage Analyzer": {
     "Disk Usage Analyzer": "ディスク使用量アナライザー"
@@ -1124,6 +1163,9 @@
   "Fullscreen": {
     "Fullscreen": "フルスクリーン"
   },
+  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
+    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web、Firefox、Chrome、Brave、そして追加したブラウザは自動で見つかります。プロファイルごとに、名前・色・写真のカードが表示されます。"
+  },
   "Gestures": {
     "Gestures": "ジェスチャー"
   },
@@ -1138,6 +1180,9 @@
   },
   "Getting apps": {
     "Getting apps": "アプリの入手"
+  },
+  "Give them their own account": {
+    "Give them their own account": "その人専用のアカウントを作る"
   },
   "Glowing grotto": {
     "Glowing grotto": "光る洞窟"
@@ -1169,12 +1214,6 @@
   "Heard of it": {
     "Heard of it": "聞いたことはある"
   },
-  "Web": {
-    "Web": "Web"
-  },
-  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
-    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web、Firefox、Chrome、Brave、そして追加したブラウザは自動で見つかります。プロファイルごとに、名前・色・写真のカードが表示されます。"
-  },
   "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": {
     "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": "各パートについてのあなたの答えです。1 つクリックするとそこへ戻ります。このガイドはランチャーの <b>ONI BLUE へようこそ</b> からいつでも開けます。"
   },
@@ -1190,8 +1229,14 @@
   "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
     "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Super を押したままドラッグするとウィンドウを動かせます。3 本指でスワイプ。一覧が好きなら全リストもあります。"
   },
+  "Hold it with another key for a shortcut.": {
+    "Hold it with another key for a shortcut.": "ほかのキーと一緒に押したままにするとショートカットです。"
+  },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew か toolbox"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew は自分のアカウントで動くツール向けです: `brew install <name>`。Fedora のパッケージや `dnf` には Toolbox アプリを開きます。toolbox にインストールしたアプリはランチャーに表示され、ドックにピン留めできます。"
   },
   "Homework is up:": {
     "Homework is up:": "宿題が出たよ:"
@@ -1237,6 +1282,9 @@
   },
   "Images open in %1.": {
     "Images open in %1.": "画像は %1 で開きます。"
+  },
+  "In Bazaar": {
+    "In Bazaar": "Bazaar で"
   },
   "In a window": {
     "In a window": "ウィンドウで"
@@ -1297,12 +1345,6 @@
   },
   "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
     "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "ノートパソコンのファームウェアに充電しきい値がある場合に使えます。ない場合、DMS はこのハードウェアには対応していないと表示します。"
-  },
-  "Sleep": {
-    "Sleep": "スリープ"
-  },
-  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
-    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "ふたを閉じるか電源ボタンを押すとスリープします。バッテリーで操作がないままだと、3 分で画面が消え、5 分でロックされ、その 10 分後にスリープします。時間は <b>DMS 設定 → Power &amp; sleep</b> で変えられます。"
   },
   "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
     "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "あなたのために設定済みの Linux システムです: 土台に Fedora Silverblue、その上に Hyprland と DMS。アプリ、ドライバー、更新がすでに連携して動いています。"
@@ -1421,6 +1463,9 @@
   "Looking for something?": {
     "Looking for something?": "何かお探しですか？"
   },
+  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
+    "Lots is already here: Files, a PDF viewer, a terminal and more.": "すでにたくさん入っています：ファイル、PDF ビューアー、ターミナルなど。"
+  },
   "Mac": {
     "Mac": "Mac"
   },
@@ -1468,6 +1513,9 @@
   },
   "Microsoft Store": {
     "Microsoft Store": "Microsoft Store"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft のコードエディターで、手元のツールにすべてアクセスできます。`ujust install-vscode` で追加でき、システムと一緒に更新されます。`ujust install-vscode --remove` で削除します。"
   },
   "Mission Control": {
     "Mission Control": "Mission Control"
@@ -1595,9 +1643,6 @@
   "Next or previous desktop": {
     "Next or previous desktop": "次か前のデスクトップ"
   },
-  "Next to the weather": {
-    "Next to the weather": "天気の隣"
-  },
   "Next wallpaper (random)": {
     "Next wallpaper (random)": "次の壁紙 (ランダム)"
   },
@@ -1681,6 +1726,36 @@
   },
   "Now<small id=\"vnow\">Version 2</small>": {
     "Now<small id=\"vnow\">Version 2</small>": "今<small id=\"vnow\">バージョン 2</small>"
+  },
+  "ONI BLUE (Version 2, previous)": {
+    "ONI BLUE (Version 2, previous)": "ONI BLUE (バージョン 2、前のもの)"
+  },
+  "ONI BLUE (Version 3)": {
+    "ONI BLUE (Version 3)": "ONI BLUE (バージョン 3)"
+  },
+  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE にはこれらが付属していて、オフラインでもすぐ使えます。<span class=\"src fh\">Flathub</span> の印が付いたものは、オンラインになると自動で更新されます。削除したものは削除されたままです。"
+  },
+  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
+    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE はオペレーティングシステムです: Windows と同じように、コンピューターを動かします。"
+  },
+  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE はオペレーティングシステムです: スマホの iOS や Android と同じように、コンピューターを動かします。"
+  },
+  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
+    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE はオペレーティングシステムです: macOS と同じように、コンピューターを動かします。"
+  },
+  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
+    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE はオペレーティングシステムです: 前のディストロと同じように、コンピューターを動かします。"
+  },
+  "ONI BLUE is what <em>runs</em> your computer": {
+    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE はコンピューターを<em>動かす</em>ものです"
+  },
+  "ONI BLUE's own": {
+    "ONI BLUE's own": "ONI BLUE 独自"
+  },
+  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "ONI BLUE 独自のショートカット: Windows のものに、いくつかおまけ付き。Super+/ で全部表示します。"
   },
   "Off": {
     "Off": "オフ"
@@ -1769,41 +1844,14 @@
   "One window fills the screen. Open a second one, then drag one by its title bar.": {
     "One window fills the screen. Open a second one, then drag one by its title bar.": "1 つのウィンドウが画面いっぱいに広がります。2 つ目を開いて、どちらかをタイトルバーでドラッグしてください。"
   },
-  "ONI BLUE (Version 2, previous)": {
-    "ONI BLUE (Version 2, previous)": "ONI BLUE (バージョン 2、前のもの)"
-  },
-  "ONI BLUE (Version 3)": {
-    "ONI BLUE (Version 3)": "ONI BLUE (バージョン 3)"
-  },
-  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
-    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE にはこれらが付属していて、オフラインでもすぐ使えます。<span class=\"src fh\">Flathub</span> の印が付いたものは、オンラインになると自動で更新されます。削除したものは削除されたままです。"
-  },
-  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
-    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE はオペレーティングシステムです: Windows と同じように、コンピューターを動かします。"
-  },
-  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
-    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE はオペレーティングシステムです: スマホの iOS や Android と同じように、コンピューターを動かします。"
-  },
-  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
-    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE はオペレーティングシステムです: macOS と同じように、コンピューターを動かします。"
-  },
-  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
-    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE はオペレーティングシステムです: 前のディストロと同じように、コンピューターを動かします。"
-  },
-  "ONI BLUE is what <em>runs</em> your computer": {
-    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE はコンピューターを<em>動かす</em>ものです"
-  },
-  "ONI BLUE's own": {
-    "ONI BLUE's own": "ONI BLUE 独自"
-  },
-  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
-    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "ONI BLUE 独自のショートカット: Windows のものに、いくつかおまけ付き。Super+/ で全部表示します。"
-  },
   "Open %1": {
     "Open %1": "%1 を開く"
   },
   "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": {
     "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": "ランチャーから **Presets** を開いて、慣れたスタイルを選んでください: Windows、Mac、GNOME"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "DMS 設定 → Users & accounts (メニュー上部にある自分の画像) を開き、Add user をクリックしてください。"
   },
   "Open Files": {
     "Open Files": "ファイルを開く"
@@ -1918,6 +1966,9 @@
   },
   "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
     "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF は %1 で開きます。別のものは DMS 設定 → デフォルトアプリ → PDF リーダー で選べます。"
+  },
+  "Part of the system": {
+    "Part of the system": "システムの一部"
   },
   "Parts of DMS": {
     "Parts of DMS": "DMS の部品"
@@ -2062,6 +2113,21 @@
   },
   "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
     "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "{Super+/} でいつでも全リストが出ます。今の設定を読むので、変更したショートカットも表示されます。どれも <b>DMS 設定 → キーバインド</b> で変更できます。"
+  },
+  "Press {Super+Space} and open an app from the launcher": {
+    "Press {Super+Space} and open an app from the launcher": "{Super+Space} を押して、ランチャーからアプリを開く"
+  },
+  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
+    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "{Super+Space} を押して入力します。ランチャーがアプリ、ファイル、設定などを見つけます"
+  },
+  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "{Super+Space} を押すか、ドックのロゴをクリックするとランチャー。{Super+I} で設定。"
+  },
+  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "{Super+Space} を押すか、ドックのロゴをクリック。入力してアプリ、ウェブアプリ、ファイル、設定を探します。"
+  },
+  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "{Super+Space} を押します。入力してアプリ、ウェブアプリ、ファイル、設定を探します。= を入力すると計算。{Super+R} でコマンド実行、{Super+.} で絵文字を探します。"
   },
   "Previous": {
     "Previous": "前へ"
@@ -2351,6 +2417,9 @@
   "Skips the rest of %1": {
     "Skips the rest of %1": "%1 の残りを飛ばします"
   },
+  "Sleep": {
+    "Sleep": "スリープ"
+  },
   "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
     "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "DMS 用の小さなアドオンです。ONI BLUE はランチャー、Presets、タイトルバー、Wisp、カラーピッカーなど、いくつか付けています。DMS 設定 → プラグイン でオン・オフできます。"
   },
@@ -2395,6 +2464,9 @@
   },
   "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
     "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "ウィンドウを不透明にするか、DMS のウィンドウ不透明度で半透明にするかを、バーのボタンで切り替えます。"
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "ほかの人もこの PC を使いたい"
   },
   "Something broke after an update": {
     "Something broke after an update": "更新のあとで何かが壊れた"
@@ -2525,6 +2597,9 @@
   "System Settings": {
     "System Settings": "システム設定"
   },
+  "System services and drivers": {
+    "System services and drivers": "システムサービスとドライバー"
+  },
   "System tray (clock, Wi-Fi, volume)": {
     "System tray (clock, Wi-Fi, volume)": "システムトレイ (時計、Wi-Fi、音量)"
   },
@@ -2543,26 +2618,11 @@
   "Takes photos and videos with your webcam.": {
     "Takes photos and videos with your webcam.": "ウェブカメラで写真と動画を撮ります。"
   },
+  "Talk, and your words are typed where the cursor is": {
+    "Talk, and your words are typed where the cursor is": "話すと、カーソルの位置に言葉が入力されます"
+  },
   "Tap it": {
     "Tap it": "軽く押す"
-  },
-  "Hold it with another key for a shortcut.": {
-    "Hold it with another key for a shortcut.": "ほかのキーと一緒に押したままにするとショートカットです。"
-  },
-  "Press {Super+Space} and open an app from the launcher": {
-    "Press {Super+Space} and open an app from the launcher": "{Super+Space} を押して、ランチャーからアプリを開く"
-  },
-  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
-    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "{Super+Space} を押して入力します。ランチャーがアプリ、ファイル、設定などを見つけます"
-  },
-  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
-    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "{Super+Space} を押すか、ドックのロゴをクリックするとランチャー。{Super+I} で設定。"
-  },
-  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
-    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "{Super+Space} を押します。入力してアプリ、ウェブアプリ、ファイル、設定を探します。= を入力すると計算。{Super+R} でコマンド実行、{Super+.} で絵文字を探します。"
-  },
-  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
-    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "{Super+Space} を押すか、ドックのロゴをクリック。入力してアプリ、ウェブアプリ、ファイル、設定を探します。"
   },
   "Task Manager": {
     "Task Manager": "タスクマネージャー"
@@ -2674,9 +2734,6 @@
   },
   "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
     "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "ベースは読み取り専用のイメージです。アプリは Flathub から入れてください。CLI ツールは Homebrew (`brew`) か、toolbox や distrobox のコンテナに入れます。`rpm-ostree install` で RPM を重ねることもできますが、更新が遅くなるので最後の手段です。"
-  },
-  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
-    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** は ONI BLUE に入っています。Firefox、Chrome、Brave がほしいときは、Bazaar から入手できます"
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "入りきらないチップは <b>その他</b> の中にあります。"
@@ -2834,6 +2891,9 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "光っています。1 つクリックしてください。"
   },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "root で動くものは Homebrew ではなくシステムから入れます。まず `ujust install-tailscale` のような ujust コマンドを探してください。なければ `rpm-ostree install <name>` で Fedora のパッケージを追加できます。再起動後に使えるようになり、追加したパッケージごとに更新が少し遅くなります。"
+  },
   "Think of…": {
     "Think of…": "例えるなら…"
   },
@@ -2981,6 +3041,9 @@
   "Utilities": {
     "Utilities": "ユーティリティ"
   },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "Tailscale などの VPN、ドライバー、root で動くものすべて"
+  },
   "Version %1": {
     "Version %1": "バージョン %1"
   },
@@ -2998,6 +3061,9 @@
   },
   "Videos play in %1.": {
     "Videos play in %1.": "動画は %1 で再生されます。"
+  },
+  "Voice typing (Win+H)": {
+    "Voice typing (Win+H)": "音声入力 (Win+H)"
   },
   "Walk through an <em>update</em>": {
     "Walk through an <em>update</em>": "<em>更新</em>の流れを見る"
@@ -3025,6 +3091,9 @@
   },
   "Weather": {
     "Weather": "天気"
+  },
+  "Web": {
+    "Web": "Web"
   },
   "Web app · Chrome, Personal": {
     "Web app · Chrome, Personal": "ウェブアプリ · Chrome、個人"
@@ -3347,6 +3416,9 @@
   "{%1} moved to <b>%2</b>.": {
     "{%1} moved to <b>%2</b>.": "{%1} で <b>%2</b> へ移動しました。"
   },
+  "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": {
+    "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": "{Alt+Space}: 話して、もう一度押します。初回はオンにするか尋ねます"
+  },
   "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": {
     "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": "{Alt+Tab}。Presets アプリで Mac のキーにした場合: ⌘Tab"
   },
@@ -3479,70 +3551,7 @@
   "⌘+Tab": {
     "⌘+Tab": "⌘+Tab"
   },
-  "In Bazaar": {
-    "In Bazaar": "Bazaar で"
-  },
-  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
-    "Lots is already here: Files, a PDF viewer, a terminal and more.": "すでにたくさん入っています：ファイル、PDF ビューアー、ターミナルなど。"
-  },
-  "After the color picker": {
-    "After the color picker": "カラーピッカーの右"
-  },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew は自分のアカウントで動くツール向けです: `brew install <name>`。Fedora のパッケージや `dnf` には Toolbox アプリを開きます。toolbox にインストールしたアプリはランチャーに表示され、ドックにピン留めできます。"
-  },
-  "System services and drivers": {
-    "System services and drivers": "システムサービスとドライバー"
-  },
-  "VPNs like Tailscale, drivers, anything that runs as root": {
-    "VPNs like Tailscale, drivers, anything that runs as root": "Tailscale などの VPN、ドライバー、root で動くものすべて"
-  },
-  "Part of the system": {
-    "Part of the system": "システムの一部"
-  },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "root で動くものは Homebrew ではなくシステムから入れます。まず `ujust install-tailscale` のような ujust コマンドを探してください。なければ `rpm-ostree install <name>` で Fedora のパッケージを追加できます。再起動後に使えるようになり、追加したパッケージごとに更新が少し遅くなります。"
-  },
-  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
-    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "自分のアカウントで動くコマンドラインツール: `brew install <name>`。root が必要なものは、`brew` がシステムでの入れ方を教えてくれます。"
-  },
-  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
-    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "`dnf` が使える Fedora コンテナで、システムとは切り離されています。Toolbox アプリを開くか、`toolbox enter` と入力します。"
-  },
-  "# Homebrew runs as you, so leave out sudo.": {
-    "# Homebrew runs as you, so leave out sudo.": "# Homebrew は自分のアカウントで動くので、sudo は付けません。"
-  },
-  "# Things that need root come from the system: ujust or rpm-ostree.": {
-    "# Things that need root come from the system: ujust or rpm-ostree.": "# root が必要なものはシステムから: ujust か rpm-ostree。"
-  },
-  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
-    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Docker でコンテナを使えます。`ujust install-docker` で Fedora 自身の Docker を追加し、そのあと一度ログアウトしてログインし直してください。`ujust install-docker --remove` で削除します。"
-  },
-  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
-    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft のコードエディターで、手元のツールにすべてアクセスできます。`ujust install-vscode` で追加でき、システムと一緒に更新されます。`ujust install-vscode --remove` で削除します。"
-  },
-  "Someone else wants to use this PC": {
-    "Someone else wants to use this PC": "ほかの人もこの PC を使いたい"
-  },
-  "Give them their own account": {
-    "Give them their own account": "その人専用のアカウントを作る"
-  },
-  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
-    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "標準アカウントはアプリを使い、更新も受け取れます。システムの変更には管理者のパスワードが必要です。"
-  },
-  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
-    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "DMS 設定 → Users & accounts (メニュー上部にある自分の画像) を開き、Add user をクリックしてください。"
-  },
-  "AI coding tools": {
-    "AI coding tools": "AI コーディングツール"
-  },
-  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": {
-    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": "「AI ツール」を開いて番号を入力すると、Claude Code、Codex、Hermes、OpenClaw、Ollama などをインストールできます。+ を付けるとデスクトップアプリも入ります。Node.js、npm、uv、C/C++ コンパイラーは最初から入っています。"
-  },
-  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
-    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js、npm、uv、pip、C/C++ コンパイラーは最初から入っています。"
-  },
-  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
-    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g と uv tool install は ~/.local/bin にコマンドを置きます。"
+  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": {
+    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": "「AI ツール」を開いて番号を入力すると、Claude Code、Codex、Hermes、OpenClaw、Ollama などをインストールできます。+ を付けるとデスクトップアプリも入ります。Node.js、npm、uv、C/C++ コンパイラーは最初から入っています。インストールしたものはランチャーに表示され、ドックにピン留めできます。"
   }
 }

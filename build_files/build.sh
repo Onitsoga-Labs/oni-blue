@@ -740,9 +740,27 @@ test -L /etc/systemd/user/timers.target.wants/oni-ollama-update.timer
 test -x /usr/libexec/oni-blue/ollama-update && bash -n /usr/libexec/oni-blue/ollama-update
 command -v zstd flock >/dev/null                      # ollama-update unpacks .tar.zst
 test -x /usr/libexec/oni-blue/ai-tools && /usr/libexec/oni-blue/ai-tools list >/dev/null
-command -v gpg update-desktop-database setsid >/dev/null    # ai-tools checks and lists desktop apps; Devin
+command -v gpg update-desktop-database setsid xdg-terminal-exec >/dev/null    # ai-tools: checks, menu entries, Devin, agents in the terminal
 grep -q '^Exec=/usr/libexec/oni-blue/ai-tools$' /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop
 for r in install-ollama ai; do grep -q "^$r " /usr/share/oni-blue/just/oni-blue.just; done
+# Dictation (Voxtype): x86 only, trimmed, off until turned on, its own hotkey off
+test -x /usr/libexec/oni-blue/dictation && bash -n /usr/libexec/oni-blue/dictation
+grep -q '^dictation ' /usr/share/oni-blue/just/oni-blue.just
+grep -q '"ALT + SPACE".*dictation toggle' /etc/skel/.config/hypr/dms/binds.lua
+grep -q 'define_submap, "oni-dictation"' /usr/share/oni-blue/hypr/general.lua    # no shortcuts while it types
+if [ "$(uname -m)" = x86_64 ]; then
+  voxtype --version | grep -q '^voxtype '
+  test -x /usr/lib/voxtype/voxtype-avx2 && test -f /usr/lib/systemd/user/voxtype.service
+  for p in cuda-12 cuda-13 migraphx voxtype-avx512 voxtype-vulkan voxtype-baseline; do
+    test ! -e /usr/lib/voxtype/$p || { echo "FAIL: /usr/lib/voxtype/$p should be left out" >&2; exit 1; }
+  done
+  [ "$(du -sm /usr/lib/voxtype | cut -f1)" -lt 150 ] || { echo "FAIL: /usr/lib/voxtype grew past 150 MB" >&2; exit 1; }
+  ( ! systemctl --global -q is-enabled voxtype.service )    # starts only once turned on
+  HOME=/tmp/vt XDG_RUNTIME_DIR=/tmp/vt voxtype config get hotkey.enabled | grep -qx false
+  grep -qx 'pre_output_command = "/usr/libexec/oni-blue/dictation typing"' /etc/voxtype/config.toml
+  grep -qx 'post_output_command = "/usr/libexec/oni-blue/dictation typed"' /etc/voxtype/config.toml
+  rm -rf /tmp/vt
+fi
 test -L /etc/systemd/user/timers.target.wants/oni-flatpak-update-user.timer
 grep -q -- '--user' /usr/lib/systemd/user/oni-flatpak-update-user.service
 # Accounts (DMS Settings -> Users & accounts) and Homebrew's owner (docs/MAINTAINING.md -> Accounts)

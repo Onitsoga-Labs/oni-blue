@@ -169,6 +169,38 @@ tar -xzf "$SS_DIR/s.tar.gz" -C /usr/bin starship
 chmod 0755 /usr/bin/starship
 rm -rf "$SS_DIR"
 
+# --- Dictation: Voxtype (MIT, peteonrails/voxtype), x86 only (no ARM package yet) ----
+# The author's own Fedora RPM. It has no signature, so we pin its checksum (GitHub's digest
+# for the asset matched it, 2026-12-07). It holds every build of Voxtype (1 GB); we keep
+# the CPU (AVX2) build, its GGUF worker, the Quickshell and GTK waveform, the tray and the
+# settings, and leave out CUDA, ROCm, ONNX, AVX-512, Vulkan and the pre-2013 build (about
+# 62 MB left). /usr/bin/voxtype picks AVX-512 only when that file is there, so AVX-512
+# PCs run the AVX2 build. --excludepath takes whole paths (a folder or a file), not
+# prefixes. Off until the person turns it on (/usr/libexec/oni-blue/dictation,
+# Alt+Space). docs/MAINTAINING.md -> Dictation. To update: version and sum together, the
+# list below against `rpm -qpl`, then the VM check (scripts/vm-checks/run.sh dictation).
+VT_VER=1.3.2
+VT_SUM=05f5c0969f42864bcaacc0fb56293ce2ec61b113be10fe98fa1bccf8753e2c08
+if [ "$(uname -m)" = x86_64 ]; then
+    curl -fsSL --retry 3 -o /tmp/voxtype.rpm \
+        "https://github.com/peteonrails/voxtype/releases/download/v$VT_VER/voxtype-$VT_VER-1.x86_64.rpm"
+    echo "$VT_SUM  /tmp/voxtype.rpm" | sha256sum -c -
+    VT_X=()
+    for p in cuda-12 cuda-13 migraphx voxtype-avx512 voxtype-baseline voxtype-vulkan \
+        voxtype-gguf-worker-avx512 voxtype-gguf-worker-vulkan voxtype-gguf-worker-onnx-avx2 \
+        voxtype-gguf-worker-onnx-avx512 voxtype-onnx-avx2 voxtype-onnx-avx512 voxtype-onnx-cuda-12 \
+        voxtype-onnx-cuda-13 voxtype-onnx-migraphx voxtype-onnx-rocm; do
+        VT_X+=(--excludepath=/usr/lib/voxtype/$p)
+    done
+    rpm -i --nosignature "${VT_X[@]}" --excludepath="$(rpm -qpl /tmp/voxtype.rpm | grep -m1 -o '^/usr/share/voxtype/[^/]*-plugin')" /tmp/voxtype.rpm
+    rm -f /tmp/voxtype.rpm
+    # While it types, no other shortcut runs, even with Alt still held from Alt+Space:
+    # dictation typing/typed switch Hyprland into the oni-dictation submap and back (its
+    # own example hooks, which this replaces, use Hyprland's old dispatch syntax)
+    sed -i -e 's|^# pre_output_command = .*|pre_output_command = "/usr/libexec/oni-blue/dictation typing"|' \
+        -e 's|^# post_output_command = .*|post_output_command = "/usr/libexec/oni-blue/dictation typed"|' /etc/voxtype/config.toml
+fi
+
 # --- Cleanup: keep COPRs disabled in the shipped image -----------------
 for c in "${COPRS[@]}"; do dnf5 -y copr disable "$c" || true; done
 # No `dnf5 clean all`: /var/cache/libdnf5 is the Containerfile's cache mount, never in

@@ -770,6 +770,45 @@ Desktop apps (`update_app` and friends in `ai-tools`):
   writes. Words the window shows go through `tr()`: add them to
   `/usr/share/oni-blue/i18n/translations` in every language.
 
+In the launcher and the dock (owner, 2026-12-07: "when they want to, they can run it from
+the app launcher and the dock, and it works properly"):
+- An agent's command line installed through AI Tools gets a launcher entry,
+  `~/.local/share/applications/com.onitsoga.OniBlue.AiTools.<id>.desktop`, and an icon of
+  its own: its letters on a color with a cursor bar under them (`LOOKS` and `icon_svg` in
+  `ai-tools`; no maker's logo is copied). Ollama and LM Studio's `lms` get none: run with
+  nothing, they print help and end.
+- The entry runs `ai-tools run <id>`, which finds the program at that moment and opens it
+  with `xdg-terminal-exec` (the default terminal, DMS Settings → Default apps → Terminal)
+  in the home folder. The terminal gets `--app-id=` set to the entry's id, which is also
+  its `StartupWMClass`, so the dock shows the window under the agent's pin, not under
+  Ghostty's. When the agent ends, the person's shell stays open in that window, so what it
+  printed can still be read.
+- Updates can't break it: the entry never names the program's path, and most agents'
+  updaters move it (a new version folder, a new link). An entry whose program is gone
+  (removed another way) is deleted when the list opens and at the daily update, and
+  `run` says so in a notification.
+- Only entries this list wrote are kept up: a command another installer put on PATH under
+  the same name (an unrelated `goose`) gets none.
+- Desktop apps: an update writes the menu entries again before `current` switches, so
+  `Exec=` stays the same and the reread (Dock pins after app updates) picks it up. An
+  entry the new version no longer has (renamed) is deleted, and `dock-pins` moves a pin
+  that used it.
+
+Tested 2026-12-07 in the VM (`scripts/vm-checks/run.sh aitools`, then `PHASE=2` and
+`PHASE=3` with the pin's place on the screenshot; Hyprland 0.57.2, DMS 2.1.2, 18 checks):
+Claude Code installed through AI Tools got its entry and icon, and the entry passed
+`desktop-file-validate`. Its name typed in the launcher and Enter opened it in Ghostty, in
+the home folder, under its own window id. Pinned, the dock showed its icon, and a click
+opened it with the window grouped under the pin. With the program copied to a new version
+folder and the link moved, as its updater does, the same pin started the moved copy.
+Claude Desktop, pinned, set back to a fake older version and updated with `ai-tools
+update`, kept the same entry file and the same pin, with no second entry, and the pin then
+opened the new version. `ai-tools remove claude-code` took both entries, the icon and
+Claude Desktop away. Claude Desktop asked to unlock the "Login" keyring: the test disk logs
+in with no password, so nothing unlocks it; a password or PIN login does (`oni-greetd`).
+The daily update, run once by `oni-ai-apps-update.service` with Claude Desktop set back to a
+fake older version, brought it back in 9 seconds with the same single entry.
+
 Tested 2026-12-07 in containers from the dev image with the DX packages, as a normal user,
 through `ai-tools` (scratch test `apps.sh`): every command line and every desktop app in
 the list installed and was found again. Each app's menu entry pointed at a program that
@@ -777,8 +816,8 @@ exists, its icon was found, `ai-tools update` said it was up to date, and remove
 only `mimeinfo.cache` behind. Removing a command line left only its settings. `.bashrc`
 and `.bash_profile` stayed as they were, apart from Hermes's line (above). Downloads took
 4 to 90 seconds each. Unpacked sizes run from 145 MB (Qwen Code Desktop) to 1.5 GB
-(ChatGPT). Hermes Desktop built in about two minutes. Not yet tested: starting each app on
-a desktop, and the update timer in a VM.
+(ChatGPT). Hermes Desktop built in about two minutes. Not yet tested: starting each app
+other than Claude Desktop on a desktop.
 
 #### Ollama
 
@@ -824,6 +863,52 @@ Install › AI menu adds each agent as a package from its own repository
 (its AI CLI installer), runs Hermes's and OpenClaw's own installers, and has local
 models in Podman. Bluefin ships gcc, gcc-c++, make and pip, and lists AI tools in a
 Homebrew Brewfile (`ujust bbrew`).
+
+### Dictation (owner, 2026-12-07)
+
+The owner asked for it only after a full test on our Hyprland and DMS ("these things can
+have trouble with hyperland"). Press `Alt+Space`, talk, press it again, and the words are
+typed where the cursor is. Speech becomes text on the PC (whisper.cpp); nothing is sent.
+- Voxtype (MIT, peteonrails/voxtype), from its author's own Fedora RPM, pinned by version
+  and SHA-256 in `build_files/build-packages.sh` (the RPM has no signature). The RPM holds
+  every build (1 GB); the build keeps the CPU (AVX2) one and leaves out CUDA, ROCm, ONNX,
+  AVX-512, Vulkan, the pre-2013 build and a desktop plugin with `--excludepath` (about
+  62 MB left). `/usr/bin/voxtype` runs the AVX-512 build only if it's there, so those PCs
+  run AVX2. x86 only: there is no ARM package yet.
+- `/usr/libexec/oni-blue/dictation` (and `ujust dictation on|off|status`): off until the
+  person turns it on. The first `Alt+Space` asks; yes downloads a 142 MB model (English,
+  or the multilingual one set to the account's language, written to the account's own
+  `~/.config/voxtype/config.toml`) and enables `voxtype.service` for that account. Older
+  accounts get the `Alt+Space` line added to their `binds.lua` then.
+- Voxtype's own hotkey stays off: it reads `/dev/input`, which needs the `input` group.
+  Hyprland's bind runs `voxtype record toggle` instead. Its DMS widget isn't used (it asks
+  for the state twice a second); its tray icon and its Quickshell waveform are.
+- The Hyprland trap: Voxtype types with wtype, a virtual keyboard that gives each new
+  letter in the text a low key number. Hyprland reads shortcuts with the real keyboard's
+  layout, so with Alt still held from `Alt+Space`, the 15th new letter (key 15, Tab)
+  became Alt+Tab and the rest of the text went to another window. Alt+F4 was a few
+  letters away. Voxtype's fix, its `pre_output_command`/`post_output_command` hooks, runs
+  `dictation typing` and `dictation typed`: Hyprland goes into the `oni-dictation` submap
+  (`/usr/share/oni-blue/hypr/general.lua`) while it types, where no other shortcut runs,
+  and back after, or after 60 seconds if Voxtype never says it's done (a
+  `systemd-run --user` timer: anything the hook starts itself sits in Voxtype's cgroup and
+  would go down with it). A submap needs one bind to exist: Super+Alt+F12 leaves it by
+  hand. The build sets the hooks in
+  `/etc/voxtype/config.toml` (Voxtype's examples use Hyprland's old `dispatch` syntax).
+- To update: version and checksum together, the exclude list against `rpm -qpl`, then
+  `scripts/vm-checks/run.sh dictation`.
+
+Tested 2026-12-07 in the VM on a built image (`check-dictation.sh`, 31 checks, Hyprland 0.57.2,
+DMS 2.1.2):
+a recording of a known sentence played into a virtual microphone while `Alt+Space` went in
+through a real (uinput) keyboard, and the sentence came out word for word, with capitals
+and commas, in Ghostty, a GTK 4 text box and a GNOME Web page, about 3 seconds after the
+second press. With Alt held 6 seconds, so the whole text typed under it, it still all went
+to the right window and shortcuts came back after. The keyboard layout and the clipboard
+were untouched, the microphone was closed while idle, idle CPU stayed under 1% of a core
+(Voxtype about 175 MB, its waveform about 130 MB), the tray icon came back after DMS
+restarted, and `off` stopped it and kept it from starting at login. With the typing hook
+left on and Voxtype restarted under it, as after a crash, shortcuts came back after 60 seconds.
 
 ### Homebrew and root
 

@@ -11,6 +11,9 @@
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Libère de l'espace sans risque."
   },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew tourne sous votre compte, donc pas de sudo."
+  },
   "# Homebrew: the place for command-line tools. No restart needed.": {
     "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew : l'endroit pour les outils en ligne de commande. Pas de redémarrage."
   },
@@ -22,6 +25,9 @@
   },
   "# Makes a Fedora container that matches this release.": {
     "# Makes a Fedora container that matches this release.": "# Crée un conteneur Fedora qui correspond à cette version."
+  },
+  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
+    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js, npm, uv, pip et un compilateur C/C++ sont intégrés."
   },
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Pas installé. Le terminal est Ghostty : Super+T l'ouvre."
@@ -62,6 +68,9 @@
   "# The system files are read-only, so most sudo habits don't apply.": {
     "# The system files are read-only, so most sudo habits don't apply.": "# Les fichiers système sont en lecture seule, donc la plupart des habitudes sudo ne s'appliquent pas."
   },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Ce qui a besoin de root vient du système : ujust ou rpm-ostree."
+  },
   "# This demo knows a few commands. Type help to see them.": {
     "# This demo knows a few commands. Type help to see them.": "# Cette démo connaît quelques commandes. Tapez help pour les voir."
   },
@@ -85,6 +94,9 @@
   },
   "# ls, ll and lt run eza here.": {
     "# ls, ll and lt run eza here.": "# ls, ll et lt lancent eza ici."
+  },
+  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
+    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g et uv tool install placent les commandes dans ~/.local/bin."
   },
   "# rpm-ostree install layers an RPM onto the image. It works, but it": {
     "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install ajoute un RPM par-dessus l'image. Ça marche, mais ça"
@@ -157,6 +169,9 @@
   },
   "**Files**, {Super+E}": {
     "**Files**, {Super+E}": "**Fichiers**, {Super+E}"
+  },
+  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
+    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** est fourni avec ONI BLUE. Envie de Firefox, Chrome ou Brave ? Prenez-le dans Bazaar"
   },
   "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
     "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Moniteur système** (intégré à DMS), {Ctrl+Shift+Esc}"
@@ -305,6 +320,9 @@
   "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": {
     "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">ONI BLUE. </span>Bienvenue sur votre <em>nouveau bureau</em>"
   },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Un conteneur Fedora où `dnf` fonctionne, à l'écart du système. Ouvrez l'appli Toolbox, ou tapez `toolbox enter`."
+  },
   "A Mac": {
     "A Mac": "Un Mac"
   },
@@ -359,6 +377,9 @@
   "A slow app": {
     "A slow app": "Une appli lente"
   },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Un compte standard utilise les apps et reçoit les mises à jour. Les changements du système demandent le mot de passe d’un administrateur."
+  },
   "A sum, right in the launcher.": {
     "A sum, right in the launcher.": "Un calcul, directement dans le lanceur."
   },
@@ -367,6 +388,9 @@
   },
   "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
     "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Une boîte à outils pour construire ce qui entoure les fenêtres : barres, menus, pop-ups. DMS est fait avec. Sur votre bureau, il tourne tout seul ; vous ne l'ouvrez jamais."
+  },
+  "AI coding tools": {
+    "AI coding tools": "Outils de programmation IA"
   },
   "Action Center / quick settings": {
     "Action Center / quick settings": "Centre de notifications / réglages rapides"
@@ -382,6 +406,9 @@
   },
   "Add your own wallpapers and sort them into Dark, Light or Both.": {
     "Add your own wallpapers and sort them into Dark, Light or Both.": "Ajoutez vos propres fonds d'écran et rangez-les dans Sombre, Clair ou Les deux."
+  },
+  "After the color picker": {
+    "After the color picker": "Après le sélecteur de couleur"
   },
   "Again": {
     "Again": "Encore"
@@ -722,6 +749,9 @@
   "Close the guide": {
     "Close the guide": "Fermer le guide"
   },
+  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
+    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Fermez le capot ou appuyez sur le bouton d'alimentation pour mettre en veille. Si l'ordinateur reste inactif sur batterie, l'écran s'éteint après 3 minutes, la session se verrouille à 5 et la mise en veille suit 10 minutes plus tard. Modifiez les durées dans <b>Paramètres DMS → Power &amp; sleep</b>."
+  },
   "Close window (terminals ask first)": {
     "Close window (terminals ask first)": "Fermer la fenêtre (les terminaux demandent d'abord)"
   },
@@ -778,6 +808,12 @@
   },
   "Command-line and developer tools": {
     "Command-line and developer tools": "Outils en ligne de commande et de développement"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Outils en ligne de commande qui tournent sous votre compte : `brew install <name>`. Quand quelque chose a besoin de root, `brew` vous indique la voie du système."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Des conteneurs avec Docker. `ujust install-docker` ajoute la version de Docker de Fedora ; déconnectez-vous puis reconnectez-vous une fois ensuite. `ujust install-docker --remove` la retire."
   },
   "Control Center": {
     "Control Center": "Centre de contrôle"
@@ -883,6 +919,9 @@
   },
   "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
     "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Les boîtes de dialogue et les petites fenêtres <b>flottent toutes seules</b>. Cliquez sur OK pour la fermer."
+  },
+  "Dictation": {
+    "Dictation": "Dictée"
   },
   "Disk Usage Analyzer": {
     "Disk Usage Analyzer": "Analyseur d'utilisation des disques"
@@ -1124,6 +1163,9 @@
   "Fullscreen": {
     "Fullscreen": "Plein écran"
   },
+  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
+    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web, Firefox, Chrome, Brave et tout navigateur que vous ajoutez sont trouvés tout seuls. Chaque profil a sa carte avec son nom, sa couleur et sa photo."
+  },
   "Gestures": {
     "Gestures": "Gestes"
   },
@@ -1138,6 +1180,9 @@
   },
   "Getting apps": {
     "Getting apps": "Obtenir des applis"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Donnez-lui son propre compte"
   },
   "Glowing grotto": {
     "Glowing grotto": "Grotte lumineuse"
@@ -1169,12 +1214,6 @@
   "Heard of it": {
     "Heard of it": "J'en ai entendu parler"
   },
-  "Web": {
-    "Web": "Web"
-  },
-  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
-    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web, Firefox, Chrome, Brave et tout navigateur que vous ajoutez sont trouvés tout seuls. Chaque profil a sa carte avec son nom, sa couleur et sa photo."
-  },
   "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": {
     "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": "Voici ce que vous pensez de chaque partie. Cliquez sur l'une pour y revenir. Rouvrez ce guide quand vous voulez : <b>Bienvenue sur ONI BLUE</b> dans le lanceur."
   },
@@ -1190,8 +1229,14 @@
   "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
     "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Tenez Super et faites glisser pour déplacer une fenêtre. Glissez avec trois doigts. Et la liste complète, si vous aimez les listes."
   },
+  "Hold it with another key for a shortcut.": {
+    "Hold it with another key for a shortcut.": "Tenez-la avec une autre touche pour un raccourci."
+  },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew ou une toolbox"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, pour les outils qui tournent sous votre compte : `brew install <name>`. Pour les paquets Fedora et `dnf`, ouvrez l'appli Toolbox. Les applications installées dans un conteneur toolbox apparaissent dans le lanceur, et vous pouvez les épingler au dock."
   },
   "Homework is up:": {
     "Homework is up:": "Les devoirs sont en ligne :"
@@ -1237,6 +1282,9 @@
   },
   "Images open in %1.": {
     "Images open in %1.": "Les images s'ouvrent dans %1."
+  },
+  "In Bazaar": {
+    "In Bazaar": "Dans Bazaar"
   },
   "In a window": {
     "In a window": "Dans une fenêtre"
@@ -1297,12 +1345,6 @@
   },
   "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
     "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Ça marche quand le firmware du portable a un seuil de charge. Sinon, DMS dit que ce n'est pas pris en charge sur ce matériel."
-  },
-  "Sleep": {
-    "Sleep": "Veille"
-  },
-  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
-    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Fermez le capot ou appuyez sur le bouton d'alimentation pour mettre en veille. Si l'ordinateur reste inactif sur batterie, l'écran s'éteint après 3 minutes, la session se verrouille à 5 et la mise en veille suit 10 minutes plus tard. Modifiez les durées dans <b>Paramètres DMS → Power &amp; sleep</b>."
   },
   "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
     "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "C'est un système Linux, configuré pour vous : Fedora Silverblue en dessous, Hyprland et DMS au-dessus, avec les applis, les pilotes et les mises à jour qui marchent déjà ensemble."
@@ -1421,6 +1463,9 @@
   "Looking for something?": {
     "Looking for something?": "Vous cherchez quelque chose ?"
   },
+  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
+    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Beaucoup de choses sont déjà là : Fichiers, une visionneuse PDF, un terminal et plus encore."
+  },
   "Mac": {
     "Mac": "Mac"
   },
@@ -1468,6 +1513,9 @@
   },
   "Microsoft Store": {
     "Microsoft Store": "Microsoft Store"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "L’éditeur de code de Microsoft, avec un accès complet à vos outils. `ujust install-vscode` l’ajoute, et il se met à jour avec le système. `ujust install-vscode --remove` le retire."
   },
   "Mission Control": {
     "Mission Control": "Mission Control"
@@ -1595,9 +1643,6 @@
   "Next or previous desktop": {
     "Next or previous desktop": "Bureau suivant ou précédent"
   },
-  "Next to the weather": {
-    "Next to the weather": "À côté de la météo"
-  },
   "Next wallpaper (random)": {
     "Next wallpaper (random)": "Fond d'écran suivant (au hasard)"
   },
@@ -1681,6 +1726,36 @@
   },
   "Now<small id=\"vnow\">Version 2</small>": {
     "Now<small id=\"vnow\">Version 2</small>": "Maintenant<small id=\"vnow\">Version 2</small>"
+  },
+  "ONI BLUE (Version 2, previous)": {
+    "ONI BLUE (Version 2, previous)": "ONI BLUE (Version 2, précédente)"
+  },
+  "ONI BLUE (Version 3)": {
+    "ONI BLUE (Version 3)": "ONI BLUE (Version 3)"
+  },
+  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE est livré avec celles-ci, prêtes même hors ligne. Celles marquées <span class=\"src fh\">Flathub</span> se mettent à jour seules une fois en ligne. Supprimez-en une et elle reste supprimée."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
+    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE est le système d'exploitation : il fait tourner votre ordinateur, comme le faisait Windows."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE est le système d'exploitation : il fait tourner votre ordinateur, comme iOS ou Android sur un téléphone."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
+    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE est le système d'exploitation : il fait tourner votre ordinateur, comme le faisait macOS."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
+    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE est le système d'exploitation : il fait tourner votre ordinateur, comme votre ancienne distro."
+  },
+  "ONI BLUE is what <em>runs</em> your computer": {
+    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE est ce qui <em>fait tourner</em> votre ordinateur"
+  },
+  "ONI BLUE's own": {
+    "ONI BLUE's own": "Propre à ONI BLUE"
+  },
+  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Les raccourcis d'ONI BLUE : ceux de Windows, plus quelques extras. Super+/ les affiche tous."
   },
   "Off": {
     "Off": "Désactivé"
@@ -1769,41 +1844,14 @@
   "One window fills the screen. Open a second one, then drag one by its title bar.": {
     "One window fills the screen. Open a second one, then drag one by its title bar.": "Une fenêtre remplit l'écran. Ouvrez-en une deuxième, puis faites-en glisser une par sa barre de titre."
   },
-  "ONI BLUE (Version 2, previous)": {
-    "ONI BLUE (Version 2, previous)": "ONI BLUE (Version 2, précédente)"
-  },
-  "ONI BLUE (Version 3)": {
-    "ONI BLUE (Version 3)": "ONI BLUE (Version 3)"
-  },
-  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
-    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE est livré avec celles-ci, prêtes même hors ligne. Celles marquées <span class=\"src fh\">Flathub</span> se mettent à jour seules une fois en ligne. Supprimez-en une et elle reste supprimée."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
-    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE est le système d'exploitation : il fait tourner votre ordinateur, comme le faisait Windows."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
-    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE est le système d'exploitation : il fait tourner votre ordinateur, comme iOS ou Android sur un téléphone."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
-    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE est le système d'exploitation : il fait tourner votre ordinateur, comme le faisait macOS."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
-    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE est le système d'exploitation : il fait tourner votre ordinateur, comme votre ancienne distro."
-  },
-  "ONI BLUE is what <em>runs</em> your computer": {
-    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE est ce qui <em>fait tourner</em> votre ordinateur"
-  },
-  "ONI BLUE's own": {
-    "ONI BLUE's own": "Propre à ONI BLUE"
-  },
-  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
-    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Les raccourcis d'ONI BLUE : ceux de Windows, plus quelques extras. Super+/ les affiche tous."
-  },
   "Open %1": {
     "Open %1": "Ouvrir %1"
   },
   "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": {
     "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": "Ouvrez **Presets** depuis le lanceur et choisissez le style que vous connaissez : Windows, Mac ou GNOME"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Ouvrez Paramètres DMS → Users & accounts (votre photo en haut du menu), puis cliquez sur Add user."
   },
   "Open Files": {
     "Open Files": "Ouvrir Fichiers"
@@ -1918,6 +1966,9 @@
   },
   "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
     "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "Les PDF s'ouvrent dans %1. Choisissez-en un autre dans Paramètres DMS → Applis par défaut → Lecteur PDF."
+  },
+  "Part of the system": {
+    "Part of the system": "Intégré au système"
   },
   "Parts of DMS": {
     "Parts of DMS": "Les parties de DMS"
@@ -2062,6 +2113,21 @@
   },
   "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
     "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Appuyez sur {Super+/} quand vous voulez pour la liste complète. Elle lit votre configuration actuelle, donc elle montre aussi les raccourcis que vous avez changés. Changez-les dans <b>Paramètres DMS → Raccourcis</b>."
+  },
+  "Press {Super+Space} and open an app from the launcher": {
+    "Press {Super+Space} and open an app from the launcher": "Appuyez sur {Super+Space} et ouvrez une appli depuis le lanceur"
+  },
+  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
+    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "Appuyez sur {Super+Space} et tapez. Le lanceur trouve les applis, les fichiers, les paramètres et plus"
+  },
+  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Appuyez sur {Super+Space} ou cliquez sur le logo dans le dock pour le lanceur. {Super+I} pour les paramètres."
+  },
+  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Appuyez sur {Super+Space} ou cliquez sur le logo dans le dock. Tapez pour trouver applis, applis web, fichiers et paramètres."
+  },
+  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Appuyez sur {Super+Space}. Tapez pour trouver applis, applis web, fichiers et paramètres. Tapez = pour calculer. {Super+R} lance une commande, {Super+.} trouve un emoji."
   },
   "Previous": {
     "Previous": "Précédent"
@@ -2351,6 +2417,9 @@
   "Skips the rest of %1": {
     "Skips the rest of %1": "Passe le reste de %1"
   },
+  "Sleep": {
+    "Sleep": "Veille"
+  },
   "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
     "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "De petits modules pour DMS. ONI BLUE en apporte plusieurs, comme son lanceur, Presets, Barres de titre, Wisp et le sélecteur de couleur. Activez-les et désactivez-les dans Paramètres DMS → Plugins."
   },
@@ -2395,6 +2464,9 @@
   },
   "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
     "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Des fenêtres opaques, ou transparentes selon votre opacité de fenêtre DMS, depuis un bouton dans la barre."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Quelqu’un d’autre veut utiliser ce PC"
   },
   "Something broke after an update": {
     "Something broke after an update": "Quelque chose a cassé après une mise à jour"
@@ -2525,6 +2597,9 @@
   "System Settings": {
     "System Settings": "Réglages Système"
   },
+  "System services and drivers": {
+    "System services and drivers": "Services système et pilotes"
+  },
   "System tray (clock, Wi-Fi, volume)": {
     "System tray (clock, Wi-Fi, volume)": "Zone de notification (horloge, Wi-Fi, volume)"
   },
@@ -2543,26 +2618,11 @@
   "Takes photos and videos with your webcam.": {
     "Takes photos and videos with your webcam.": "Prend des photos et des vidéos avec votre webcam."
   },
+  "Talk, and your words are typed where the cursor is": {
+    "Talk, and your words are typed where the cursor is": "Parlez, et vos mots sont tapés là où se trouve le curseur"
+  },
   "Tap it": {
     "Tap it": "Appuyez dessus"
-  },
-  "Hold it with another key for a shortcut.": {
-    "Hold it with another key for a shortcut.": "Tenez-la avec une autre touche pour un raccourci."
-  },
-  "Press {Super+Space} and open an app from the launcher": {
-    "Press {Super+Space} and open an app from the launcher": "Appuyez sur {Super+Space} et ouvrez une appli depuis le lanceur"
-  },
-  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
-    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "Appuyez sur {Super+Space} et tapez. Le lanceur trouve les applis, les fichiers, les paramètres et plus"
-  },
-  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
-    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Appuyez sur {Super+Space} ou cliquez sur le logo dans le dock pour le lanceur. {Super+I} pour les paramètres."
-  },
-  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
-    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Appuyez sur {Super+Space}. Tapez pour trouver applis, applis web, fichiers et paramètres. Tapez = pour calculer. {Super+R} lance une commande, {Super+.} trouve un emoji."
-  },
-  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
-    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Appuyez sur {Super+Space} ou cliquez sur le logo dans le dock. Tapez pour trouver applis, applis web, fichiers et paramètres."
   },
   "Task Manager": {
     "Task Manager": "Gestionnaire des tâches"
@@ -2674,9 +2734,6 @@
   },
   "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
     "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "La base est une image en lecture seule. Prenez les applis sur Flathub. Mettez les outils CLI dans Homebrew (`brew`) ou un conteneur toolbox ou distrobox. Ajouter des RPM avec `rpm-ostree install` marche, mais ça ralentit les mises à jour et c'est le dernier recours."
-  },
-  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
-    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** est fourni avec ONI BLUE. Envie de Firefox, Chrome ou Brave ? Prenez-le dans Bazaar"
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "Les puces qui ne tiennent pas attendent sous <b>Plus</b>."
@@ -2834,6 +2891,9 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "Elles sont allumées. Cliquez sur l'une."
   },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Ce qui tourne en root vient du système, pas de Homebrew. Cherchez d'abord une commande ujust, comme `ujust install-tailscale`. S'il n'y en a pas, `rpm-ostree install <name>` ajoute un paquet Fedora. Il fonctionne après un redémarrage, et chaque paquet ajouté ralentit un peu les mises à jour."
+  },
   "Think of…": {
     "Think of…": "Pensez à…"
   },
@@ -2981,6 +3041,9 @@
   "Utilities": {
     "Utilities": "Utilitaires"
   },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "VPN comme Tailscale, pilotes, tout ce qui tourne en root"
+  },
   "Version %1": {
     "Version %1": "Version %1"
   },
@@ -2998,6 +3061,9 @@
   },
   "Videos play in %1.": {
     "Videos play in %1.": "Les vidéos se lisent dans %1."
+  },
+  "Voice typing (Win+H)": {
+    "Voice typing (Win+H)": "Saisie vocale (Win+H)"
   },
   "Walk through an <em>update</em>": {
     "Walk through an <em>update</em>": "Suivez une <em>mise à jour</em>"
@@ -3025,6 +3091,9 @@
   },
   "Weather": {
     "Weather": "Météo"
+  },
+  "Web": {
+    "Web": "Web"
   },
   "Web app · Chrome, Personal": {
     "Web app · Chrome, Personal": "Appli web · Chrome, Personnel"
@@ -3347,6 +3416,9 @@
   "{%1} moved to <b>%2</b>.": {
     "{%1} moved to <b>%2</b>.": "{%1} déplacée vers <b>%2</b>."
   },
+  "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": {
+    "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": "{Alt+Space} : parlez, puis appuyez de nouveau. La première fois, il propose de l’activer"
+  },
   "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": {
     "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": "{Alt+Tab}. Avec les touches Mac de l'appli Presets : ⌘Tab"
   },
@@ -3479,70 +3551,7 @@
   "⌘+Tab": {
     "⌘+Tab": "⌘+Tab"
   },
-  "In Bazaar": {
-    "In Bazaar": "Dans Bazaar"
-  },
-  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
-    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Beaucoup de choses sont déjà là : Fichiers, une visionneuse PDF, un terminal et plus encore."
-  },
-  "After the color picker": {
-    "After the color picker": "Après le sélecteur de couleur"
-  },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, pour les outils qui tournent sous votre compte : `brew install <name>`. Pour les paquets Fedora et `dnf`, ouvrez l'appli Toolbox. Les applications installées dans un conteneur toolbox apparaissent dans le lanceur, et vous pouvez les épingler au dock."
-  },
-  "System services and drivers": {
-    "System services and drivers": "Services système et pilotes"
-  },
-  "VPNs like Tailscale, drivers, anything that runs as root": {
-    "VPNs like Tailscale, drivers, anything that runs as root": "VPN comme Tailscale, pilotes, tout ce qui tourne en root"
-  },
-  "Part of the system": {
-    "Part of the system": "Intégré au système"
-  },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Ce qui tourne en root vient du système, pas de Homebrew. Cherchez d'abord une commande ujust, comme `ujust install-tailscale`. S'il n'y en a pas, `rpm-ostree install <name>` ajoute un paquet Fedora. Il fonctionne après un redémarrage, et chaque paquet ajouté ralentit un peu les mises à jour."
-  },
-  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
-    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Outils en ligne de commande qui tournent sous votre compte : `brew install <name>`. Quand quelque chose a besoin de root, `brew` vous indique la voie du système."
-  },
-  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
-    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Un conteneur Fedora où `dnf` fonctionne, à l'écart du système. Ouvrez l'appli Toolbox, ou tapez `toolbox enter`."
-  },
-  "# Homebrew runs as you, so leave out sudo.": {
-    "# Homebrew runs as you, so leave out sudo.": "# Homebrew tourne sous votre compte, donc pas de sudo."
-  },
-  "# Things that need root come from the system: ujust or rpm-ostree.": {
-    "# Things that need root come from the system: ujust or rpm-ostree.": "# Ce qui a besoin de root vient du système : ujust ou rpm-ostree."
-  },
-  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
-    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Des conteneurs avec Docker. `ujust install-docker` ajoute la version de Docker de Fedora ; déconnectez-vous puis reconnectez-vous une fois ensuite. `ujust install-docker --remove` la retire."
-  },
-  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
-    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "L’éditeur de code de Microsoft, avec un accès complet à vos outils. `ujust install-vscode` l’ajoute, et il se met à jour avec le système. `ujust install-vscode --remove` le retire."
-  },
-  "Someone else wants to use this PC": {
-    "Someone else wants to use this PC": "Quelqu’un d’autre veut utiliser ce PC"
-  },
-  "Give them their own account": {
-    "Give them their own account": "Donnez-lui son propre compte"
-  },
-  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
-    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Un compte standard utilise les apps et reçoit les mises à jour. Les changements du système demandent le mot de passe d’un administrateur."
-  },
-  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
-    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Ouvrez Paramètres DMS → Users & accounts (votre photo en haut du menu), puis cliquez sur Add user."
-  },
-  "AI coding tools": {
-    "AI coding tools": "Outils de programmation IA"
-  },
-  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": {
-    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": "Ouvrez « Outils d'IA » et tapez un numéro pour installer Claude Code, Codex, Hermes, OpenClaw, Ollama et d'autres. Ajoutez + pour avoir aussi l'application de bureau. Node.js, npm, uv et un compilateur C/C++ sont déjà là."
-  },
-  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
-    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js, npm, uv, pip et un compilateur C/C++ sont intégrés."
-  },
-  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
-    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g et uv tool install placent les commandes dans ~/.local/bin."
+  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": {
+    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": "Ouvrez « Outils d'IA » et tapez un numéro pour installer Claude Code, Codex, Hermes, OpenClaw, Ollama et d'autres. Ajoutez + pour avoir aussi l'application de bureau. Node.js, npm, uv et un compilateur C/C++ sont déjà là. Chacun apparaît ensuite dans le lanceur, et vous pouvez l’épingler au dock."
   }
 }

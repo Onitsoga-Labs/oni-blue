@@ -785,6 +785,13 @@ install-ollama *args:
 ai *args:
     /usr/libexec/oni-blue/ai-tools {{args}}
 
+# Dictation (Voxtype): press Alt+Space, talk, press Alt+Space again, and the words are
+# typed where the cursor is. Speech becomes text on this PC. "on" downloads the speech
+# model (142 MB) and starts it at login; "off" stops it; with nothing, it says how it is.
+# Dictation: talk to type with Alt+Space (on, off or status)
+dictation action="status":
+    /usr/libexec/oni-blue/dictation {{action}}
+
 # Time zone: shows it, or sets it (ujust timezone Europe/Berlin). "list" shows every
 # zone. The clock itself stays in sync over the network (timedatectl set-ntp).
 # Time zone: show, list or set one

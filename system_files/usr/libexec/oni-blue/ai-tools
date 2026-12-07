@@ -110,7 +110,11 @@ def install_cli(c):
     if run(c['install']) and where(c):
         if 'install' not in c['says']:
             print(f"{G}{tr('%1 is installed.', c['name'])}{O}")
-        print(tr(c['done']) if c['done'] else tr('To start it, type %1 in a terminal.', c['cmd']))
+        if has_entry(c):
+            add_entry(c)
+            print(tr('Open %1 from the launcher, or type %2 in a terminal.', c['name'], c['cmd']))
+        else:
+            print(tr(c['done']) if c['done'] else tr('To start it, type %1 in a terminal.', c['cmd']))
         return True
     print(tr("%1 didn't install. The lines above say why.", c['name']))
     return False
@@ -121,6 +125,7 @@ def remove_cli(c):
     if a and have_app(a) and not remove_app(a):
         return False
     if not where(c):
+        remove_entry(c)
         print(tr("%1 isn't installed.", c['name']))
         return True
     print(f"\n{B}{tr('Removing %1…', c['name'])}{O}")
@@ -131,9 +136,122 @@ def remove_cli(c):
         return False
     if not ok:
         print(tr("%1 couldn't be removed. The lines above say why.", c['name']))
-    elif 'remove' not in c['says']:
-        print(tr("%1 is removed.", c['name']))
+    else:
+        remove_entry(c)
+        if 'remove' not in c['says']:
+            print(tr("%1 is removed.", c['name']))
     return ok
+
+
+# --- Command lines in the launcher and the dock ----------------------------------------
+# Each agent's command line installed here gets a launcher entry, so it opens from the
+# launcher and stays in the dock like an app. It opens in the default terminal
+# (xdg-terminal-exec: DMS Settings → Default apps → Terminal), in the home folder, with its
+# own window id, so the dock puts the window under its pin and not under the terminal's.
+# When the agent ends, a shell stays open there, so a message it printed stays readable.
+# The entry runs `ai-tools run ID`, which looks for the program each time: an update that
+# moves it (most of them do) never breaks the entry or a pin. Only for entries this list
+# wrote: a command found on PATH that something else installed (an unrelated `goose`) gets
+# none. Not for Ollama and LM Studio's lms: run with nothing, they print help and end.
+# Each has its own icon: its letters on a color, made here (no maker's logo is copied).
+LOOKS = {   # letters, color
+    'claude-code': ('CC', '#C96442'), 'codex': ('Cx', '#0F7B5F'), 'antigravity-cli': ('AG', '#3367D6'),
+    'grok': ('GB', '#2B2B2B'), 'copilot': ('Co', '#6E40C9'), 'amp': ('Amp', '#D9412F'),
+    'opencode': ('OC', '#3A3633'), 'droid': ('Dr', '#E0661B'), 'hermes': ('He', '#5B45D6'),
+    'openclaw': ('OCl', '#C2372E'), 'goose': ('Go', '#1F2937'), 'qwen-code': ('Qw', '#5A54D9'),
+    'kimi-code': ('Km', '#1D5FD6'), 't3': ('T3', '#7A3BD1'), 'kilo': ('Kl', '#8A6D00'),
+    'devin': ('Dv', '#1E6091'), 'muse': ('Mu', '#0A5BD6'), 'crush': ('Cr', '#6B4FD8'),
+    'aider': ('Ai', '#0E8074'),
+}
+
+
+def has_entry(c):
+    return c['row']['group'] == AGENTS
+
+
+def entry_id(c):     # also the window id the terminal gets: GTK wants dots, no dashes
+    return f"{APP}.{c['id'].replace('-', '_')}"
+
+
+def entry_file(c):
+    return os.path.join(DATA, 'applications', entry_id(c) + '.desktop')
+
+
+def icon_file(c):
+    return os.path.join(DATA, 'icons', 'hicolor', 'scalable', 'apps', entry_id(c) + '.svg')
+
+
+def icon_svg(c):
+    letters, color = LOOKS.get(c['id'], (c['name'][:2], '#2F4A7A'))
+    size = 54 if len(letters) <= 2 else 42
+    # The letters, and under them a terminal's cursor: a command line, not the maker's app
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">'
+            f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>'
+            f'</linearGradient></defs>'
+            f'<rect x="8" y="8" width="112" height="112" rx="26" fill="{color}"/>'
+            f'<rect x="8" y="8" width="112" height="112" rx="26" fill="url(#g)"/>'
+            f'<text x="64" y="{76 if size == 54 else 72}" text-anchor="middle" font-family="Inter, Noto Sans, sans-serif" '
+            f'font-size="{size}" font-weight="700" fill="#fff">{letters}</text>'
+            f'<rect x="50" y="90" width="28" height="7" rx="2" fill="#fff" fill-opacity=".75"/></svg>\n')
+
+
+def add_entry(c):
+    files = set()
+    write(icon_file(c), icon_svg(c), files)
+    name = c['name'].replace('\n', ' ')
+    write(entry_file(c),
+          f"[Desktop Entry]\nType=Application\nName={name}\n"
+          f"Comment={tr('AI agent in the terminal, by %1', c['row']['by'])}\n"
+          f"Exec=/usr/libexec/oni-blue/ai-tools run {c['id']}\nIcon={entry_id(c)}\nTerminal=false\n"
+          f"Categories=Development;\nKeywords=AI;agent;{c['cmd']};\nStartupWMClass={entry_id(c)}\n"
+          f"X-Oni-AI-Tools={c['id']}\n", files)
+    subprocess.run(['update-desktop-database', os.path.dirname(entry_file(c))],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def remove_entry(c):
+    gone = False
+    for p in (entry_file(c), icon_file(c)):
+        try:
+            os.remove(p)
+            gone = True
+        except OSError:
+            pass
+    if gone:
+        subprocess.run(['update-desktop-database', os.path.dirname(entry_file(c))],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def sync_entries():
+    """Entries follow the programs: one whose program went away (removed some other way)
+    goes too; one written by an older version of this list is written again."""
+    for r in ROWS:
+        c = r['cli']
+        if os.path.exists(entry_file(c)):
+            if not where(c):
+                remove_entry(c)
+            elif f"X-Oni-AI-Tools={c['id']}\n" not in open(entry_file(c), errors='replace').read() \
+                    or not os.path.exists(icon_file(c)):
+                add_entry(c)
+
+
+def run_entry(c):
+    """What a launcher entry runs: the agent in the default terminal."""
+    p = where(c)
+    if not p:
+        remove_entry(c)
+        msg = tr("%1 isn't installed anymore. Open AI Tools to install it again.", c['name'])
+        subprocess.run(['notify-send', '--app-name=ONI BLUE', '-i', APP, c['name'], msg], stderr=subprocess.DEVNULL)
+        print(msg, file=sys.stderr)
+        return 1
+    sh = os.environ.get('SHELL') or '/bin/bash'
+    inner = f'{shlex.quote(p)}; exec {shlex.quote(sh)}'
+    term = ['xdg-terminal-exec', f'--app-id={entry_id(c)}', f"--title={c['name']}", f'--dir={HOME}', '--']
+    if not shutil.which('xdg-terminal-exec'):
+        term = ['ghostty', f'--class={entry_id(c)}', f"--title={c['name']}", f'--working-directory={HOME}', '-e']
+    os.chdir(HOME)
+    os.execvpe(term[0], term + [sh, '-c', inner], env())
 
 
 # --- Desktop apps ---------------------------------------------------------------------
@@ -471,8 +589,21 @@ def update_app(a, timer=False):
         program(a, new)
         shutil.rmtree(os.path.join(r, ver), ignore_errors=True)
         os.rename(new, os.path.join(r, ver))
-    files = recorded(a)
+    old, files = recorded(a), set()
     menu_entries(a, ver, files)
+    # A menu entry the new version no longer has (it was renamed) goes, so the launcher
+    # doesn't list the app twice; dock-pins moves a pin that used it to the new one. Icons
+    # and the rest stay listed, so removing the app still finds them.
+    apps_dir = os.path.join(DATA, 'applications')
+    stale = {p for p in old - files if p.endswith('.desktop') and os.path.dirname(p) == apps_dir}
+    for p in stale:
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+    if stale:
+        subprocess.run(['update-desktop-database', apps_dir], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    files |= old - stale
     write(os.path.join(r, 'files'), '\n'.join(sorted(files)) + '\n', set())
     tmp = os.path.join(r, '.current.new')
     if os.path.lexists(tmp):
@@ -538,6 +669,8 @@ def install_app(a):
         return False
     if not where(c) and not install_cli(c):      # the app always comes with its command line
         return False
+    if has_entry(c) and not os.path.exists(entry_file(c)):
+        add_entry(c)
     print(f"\n{B}{tr('Installing %1…', a['name'])}{O}")
     if own(a):
         ok = run(a['src']['install']) and have_app(a)
@@ -561,6 +694,7 @@ def update_apps(names):
     """The daily timer: newer versions of the apps installed here. Apps with their own
     installer update themselves."""
     ok = True
+    sync_entries()
     for a in [r['app'] for r in ROWS if r['app']]:
         if (names and a['id'] not in names) or own(a) or not have_app(a):
             continue
@@ -872,8 +1006,12 @@ def main(argv):
         os.execvp('ghostty', ['ghostty', f'--class={APP}', f"--title={tr('AI Tools')}", '-e',
                               'env', 'ONI_AI_WINDOW=1', sys.argv[0], *argv])
     if not argv:
+        sync_entries()
         return menu()
     cmd, rest = argv[0], argv[1:]
+    if cmd == 'run' and len(rest) == 1:
+        c = find(rest)[0]
+        return run_entry(c) if 'src' not in c else 2
     if cmd == 'list':
         for p in parts():
             on = have_app(p) if 'src' in p else where(p)

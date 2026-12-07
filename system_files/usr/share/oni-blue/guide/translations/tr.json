@@ -11,6 +11,9 @@
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Güvenle yer açar."
   },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew kendi hesabınızla çalışır, bu yüzden sudo kullanmayın."
+  },
   "# Homebrew: the place for command-line tools. No restart needed.": {
     "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: komut satırı araçlarının yeri. Yeniden başlatma gerekmez."
   },
@@ -22,6 +25,9 @@
   },
   "# Makes a Fedora container that matches this release.": {
     "# Makes a Fedora container that matches this release.": "# Bu sürüme uyan bir Fedora konteyneri oluşturur."
+  },
+  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
+    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js, npm, uv, pip ve bir C/C++ derleyicisi sistemle birlikte gelir."
   },
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Kurulu değil. Terminal Ghostty: Super+T onu açar."
@@ -62,6 +68,9 @@
   "# The system files are read-only, so most sudo habits don't apply.": {
     "# The system files are read-only, so most sudo habits don't apply.": "# Sistem dosyaları salt okunur, bu yüzden çoğu sudo alışkanlığı geçerli değil."
   },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Root gerektiren şeyler sistemden gelir: ujust ya da rpm-ostree."
+  },
   "# This demo knows a few commands. Type help to see them.": {
     "# This demo knows a few commands. Type help to see them.": "# Bu demo birkaç komut biliyor. Görmek için help yazın."
   },
@@ -85,6 +94,9 @@
   },
   "# ls, ll and lt run eza here.": {
     "# ls, ll and lt run eza here.": "# ls, ll ve lt burada eza çalıştırır."
+  },
+  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
+    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g ve uv tool install komutları ~/.local/bin içine koyar."
   },
   "# rpm-ostree install layers an RPM onto the image. It works, but it": {
     "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install imajın üstüne bir RPM katmanlar. Çalışır, ama"
@@ -157,6 +169,9 @@
   },
   "**Files**, {Super+E}": {
     "**Files**, {Super+E}": "**Dosyalar**, {Super+E}"
+  },
+  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
+    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web**, ONI BLUE ile birlikte gelir. Firefox, Chrome veya Brave mi istiyorsunuz? Bazaar'dan alın"
   },
   "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
     "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Sistem Monitörü** (DMS'te yerleşik), {Ctrl+Shift+Esc}"
@@ -305,6 +320,9 @@
   "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": {
     "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">ONI BLUE. </span><em>Yeni masaüstünüze</em> hoş geldiniz"
   },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "İçinde `dnf` çalışan, sistemden ayrı bir Fedora konteyneri. Toolbox uygulamasını açın ya da `toolbox enter` yazın."
+  },
   "A Mac": {
     "A Mac": "Mac"
   },
@@ -359,6 +377,9 @@
   "A slow app": {
     "A slow app": "Yavaş bir uygulama"
   },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Standart hesap uygulamaları kullanır ve güncellemeleri alır. Sistemdeki değişiklikler bir yöneticinin parolasını ister."
+  },
   "A sum, right in the launcher.": {
     "A sum, right in the launcher.": "Bir hesap, doğrudan başlatıcıda."
   },
@@ -367,6 +388,9 @@
   },
   "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
     "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Pencerelerin etrafındaki şeyleri yapmak için bir araç takımı: barlar, menüler, açılır pencereler. DMS onunla yapıldı. Masaüstünüzde yalnızca çalışır; onu hiç açmazsınız."
+  },
+  "AI coding tools": {
+    "AI coding tools": "Yapay zekâ kodlama araçları"
   },
   "Action Center / quick settings": {
     "Action Center / quick settings": "İşlem Merkezi / hızlı ayarlar"
@@ -382,6 +406,9 @@
   },
   "Add your own wallpapers and sort them into Dark, Light or Both.": {
     "Add your own wallpapers and sort them into Dark, Light or Both.": "Kendi duvar kağıtlarınızı ekleyin ve Koyu, Açık ya da İkisi olarak ayırın."
+  },
+  "After the color picker": {
+    "After the color picker": "Renk seçicinin ardından"
   },
   "Again": {
     "Again": "Tekrar"
@@ -722,6 +749,9 @@
   "Close the guide": {
     "Close the guide": "Rehberi kapat"
   },
+  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
+    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Uyku için kapağı kapatın veya güç düğmesine basın. Pilde boşta kalırsa ekran 3 dakika sonra kararır, 5. dakikada kilitlenir ve 10 dakika sonra uykuya geçer. Süreleri <b>DMS Ayarları → Power &amp; sleep</b> bölümünden değiştirin."
+  },
   "Close window (terminals ask first)": {
     "Close window (terminals ask first)": "Pencereyi kapat (terminaller önce sorar)"
   },
@@ -778,6 +808,12 @@
   },
   "Command-line and developer tools": {
     "Command-line and developer tools": "Komut satırı ve geliştirici araçları"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Kendi hesabınızla çalışan komut satırı araçları: `brew install <name>`. Bir şey root gerektirdiğinde `brew` size sistemdeki yolu söyler."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Docker ile konteynerler. `ujust install-docker`, Fedora'nın kendi Docker sürümünü ekler; ardından bir kez oturumu kapatıp yeniden açın. `ujust install-docker --remove` kaldırır."
   },
   "Control Center": {
     "Control Center": "Kontrol Merkezi"
@@ -883,6 +919,9 @@
   },
   "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
     "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "İletişim kutuları ve küçük açılır pencereler <b>kendiliğinden yüzer</b>. Kapatmak için Tamam'a tıklayın."
+  },
+  "Dictation": {
+    "Dictation": "Dikte"
   },
   "Disk Usage Analyzer": {
     "Disk Usage Analyzer": "Disk Kullanım Çözümleyici"
@@ -1124,6 +1163,9 @@
   "Fullscreen": {
     "Fullscreen": "Tam Ekran"
   },
+  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
+    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web, Firefox, Chrome, Brave ve eklediğiniz her tarayıcı kendiliğinden bulunur. Her profil, adı, rengi ve fotoğrafıyla bir kart alır."
+  },
   "Gestures": {
     "Gestures": "Hareketler"
   },
@@ -1138,6 +1180,9 @@
   },
   "Getting apps": {
     "Getting apps": "Uygulama edinme"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Ona kendi hesabını verin"
   },
   "Glowing grotto": {
     "Glowing grotto": "Parlayan mağara"
@@ -1169,12 +1214,6 @@
   "Heard of it": {
     "Heard of it": "Duydum"
   },
-  "Web": {
-    "Web": "Web"
-  },
-  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
-    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web, Firefox, Chrome, Brave ve eklediğiniz her tarayıcı kendiliğinden bulunur. Her profil, adı, rengi ve fotoğrafıyla bir kart alır."
-  },
   "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": {
     "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": "Her bölüm hakkında hissettikleriniz burada. Geri dönmek için birine tıklayın. Bu rehberi istediğiniz zaman yeniden açın: başlatıcıda <b>ONI BLUE'ya hoş geldiniz</b>."
   },
@@ -1190,8 +1229,14 @@
   "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
     "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Pencereyi taşımak için Super'i basılı tutup sürükleyin. Üç parmakla kaydırın. Listeleri seviyorsanız, tam liste de var."
   },
+  "Hold it with another key for a shortcut.": {
+    "Hold it with another key for a shortcut.": "Kısayol için başka bir tuşla birlikte basılı tutun."
+  },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew ya da bir toolbox"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, kendi hesabınızla çalışan araçlar için: `brew install <name>`. Fedora paketleri ve `dnf` için Toolbox uygulamasını açın. Bir toolbox konteynerine kurduğunuz uygulamalar başlatıcıda görünür ve onları dock'a sabitleyebilirsiniz."
   },
   "Homework is up:": {
     "Homework is up:": "Ödev yayında:"
@@ -1237,6 +1282,9 @@
   },
   "Images open in %1.": {
     "Images open in %1.": "Resimler şununla açılır: %1."
+  },
+  "In Bazaar": {
+    "In Bazaar": "Bazaar'da"
   },
   "In a window": {
     "In a window": "Bir pencerede"
@@ -1297,12 +1345,6 @@
   },
   "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
     "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Dizüstünün donanım yazılımında şarj eşiği varsa çalışır. Yoksa DMS bu donanımda desteklenmediğini söyler."
-  },
-  "Sleep": {
-    "Sleep": "Uyku"
-  },
-  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
-    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Uyku için kapağı kapatın veya güç düğmesine basın. Pilde boşta kalırsa ekran 3 dakika sonra kararır, 5. dakikada kilitlenir ve 10 dakika sonra uykuya geçer. Süreleri <b>DMS Ayarları → Power &amp; sleep</b> bölümünden değiştirin."
   },
   "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
     "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Sizin için kurulmuş bir Linux sistemi: altta Fedora Silverblue, üstte Hyprland ve DMS; uygulamalar, sürücüler ve güncellemeler zaten birlikte çalışıyor."
@@ -1421,6 +1463,9 @@
   "Looking for something?": {
     "Looking for something?": "Bir şey mi arıyorsunuz?"
   },
+  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
+    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Birçok şey zaten burada: Dosyalar, bir PDF görüntüleyici, bir terminal ve daha fazlası."
+  },
   "Mac": {
     "Mac": "Mac"
   },
@@ -1468,6 +1513,9 @@
   },
   "Microsoft Store": {
     "Microsoft Store": "Microsoft Store"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft'un kod düzenleyicisi, araçlarınıza tam erişimle. `ujust install-vscode` onu ekler ve sistemle birlikte güncellenir. `ujust install-vscode --remove` kaldırır."
   },
   "Mission Control": {
     "Mission Control": "Mission Control"
@@ -1595,9 +1643,6 @@
   "Next or previous desktop": {
     "Next or previous desktop": "Sonraki ya da önceki masaüstü"
   },
-  "Next to the weather": {
-    "Next to the weather": "Hava durumunun yanında"
-  },
   "Next wallpaper (random)": {
     "Next wallpaper (random)": "Sonraki duvar kağıdı (rastgele)"
   },
@@ -1681,6 +1726,36 @@
   },
   "Now<small id=\"vnow\">Version 2</small>": {
     "Now<small id=\"vnow\">Version 2</small>": "Şimdi<small id=\"vnow\">Sürüm 2</small>"
+  },
+  "ONI BLUE (Version 2, previous)": {
+    "ONI BLUE (Version 2, previous)": "ONI BLUE (Sürüm 2, önceki)"
+  },
+  "ONI BLUE (Version 3)": {
+    "ONI BLUE (Version 3)": "ONI BLUE (Sürüm 3)"
+  },
+  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE bunlarla gelir, çevrimdışı bile hazır. <span class=\"src fh\">Flathub</span> işaretli olanlar çevrimiçi olunca kendiliğinden güncellenir. Birini kaldırırsanız kaldırılmış kalır."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
+    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE işletim sistemidir: Windows'un yaptığı gibi bilgisayarınızı çalıştırır."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE işletim sistemidir: telefonda iOS ya da Android'in yaptığı gibi bilgisayarınızı çalıştırır."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
+    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE işletim sistemidir: macOS'un yaptığı gibi bilgisayarınızı çalıştırır."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
+    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE işletim sistemidir: önceki dağıtımınızın yaptığı gibi bilgisayarınızı çalıştırır."
+  },
+  "ONI BLUE is what <em>runs</em> your computer": {
+    "ONI BLUE is what <em>runs</em> your computer": "Bilgisayarınızı <em>çalıştıran</em> ONI BLUE'dur"
+  },
+  "ONI BLUE's own": {
+    "ONI BLUE's own": "ONI BLUE'nun kendi"
+  },
+  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "ONI BLUE'nun kendi kısayolları: Windows'takiler, artı birkaç ekstra. Super+/ hepsini gösterir."
   },
   "Off": {
     "Off": "Kapalı"
@@ -1769,41 +1844,14 @@
   "One window fills the screen. Open a second one, then drag one by its title bar.": {
     "One window fills the screen. Open a second one, then drag one by its title bar.": "Tek pencere ekranı doldurur. İkincisini açın, sonra birini başlık çubuğundan sürükleyin."
   },
-  "ONI BLUE (Version 2, previous)": {
-    "ONI BLUE (Version 2, previous)": "ONI BLUE (Sürüm 2, önceki)"
-  },
-  "ONI BLUE (Version 3)": {
-    "ONI BLUE (Version 3)": "ONI BLUE (Sürüm 3)"
-  },
-  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
-    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE bunlarla gelir, çevrimdışı bile hazır. <span class=\"src fh\">Flathub</span> işaretli olanlar çevrimiçi olunca kendiliğinden güncellenir. Birini kaldırırsanız kaldırılmış kalır."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
-    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE işletim sistemidir: Windows'un yaptığı gibi bilgisayarınızı çalıştırır."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
-    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE işletim sistemidir: telefonda iOS ya da Android'in yaptığı gibi bilgisayarınızı çalıştırır."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
-    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE işletim sistemidir: macOS'un yaptığı gibi bilgisayarınızı çalıştırır."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
-    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE işletim sistemidir: önceki dağıtımınızın yaptığı gibi bilgisayarınızı çalıştırır."
-  },
-  "ONI BLUE is what <em>runs</em> your computer": {
-    "ONI BLUE is what <em>runs</em> your computer": "Bilgisayarınızı <em>çalıştıran</em> ONI BLUE'dur"
-  },
-  "ONI BLUE's own": {
-    "ONI BLUE's own": "ONI BLUE'nun kendi"
-  },
-  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
-    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "ONI BLUE'nun kendi kısayolları: Windows'takiler, artı birkaç ekstra. Super+/ hepsini gösterir."
-  },
   "Open %1": {
     "Open %1": "Aç: %1"
   },
   "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": {
     "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": "Başlatıcıdan **Presets** uygulamasını açın ve bildiğiniz tarzı seçin: Windows, Mac ya da GNOME"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "DMS Ayarları → Kullanıcılar ve hesaplar'ı (menünün üstündeki resminiz) açın, sonra Kullanıcı ekle'ye tıklayın."
   },
   "Open Files": {
     "Open Files": "Dosyalar'ı aç"
@@ -1918,6 +1966,9 @@
   },
   "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
     "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF'ler şununla açılır: %1. DMS Ayarları → Varsayılan uygulamalar → PDF okuyucu içinden başkasını seçin."
+  },
+  "Part of the system": {
+    "Part of the system": "Sistemin parçası"
   },
   "Parts of DMS": {
     "Parts of DMS": "DMS'in parçaları"
@@ -2062,6 +2113,21 @@
   },
   "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
     "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Tam liste için istediğiniz zaman {Super+/} tuşuna basın. Mevcut ayarlarınızı okur, bu yüzden değiştirdiğiniz kısayolları da gösterir. Herhangi birini <b>DMS Ayarları → Kısayollar</b> içinde değiştirin."
+  },
+  "Press {Super+Space} and open an app from the launcher": {
+    "Press {Super+Space} and open an app from the launcher": "{Super+Space} tuşlarına basın ve başlatıcıdan bir uygulama açın"
+  },
+  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
+    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "{Super+Space} tuşlarına basın ve yazın. Başlatıcı uygulamaları, dosyaları, ayarları ve dahasını bulur"
+  },
+  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Başlatıcı için {Super+Space} tuşlarına basın ya da dock'taki logoya tıklayın. Ayarlar için {Super+I}."
+  },
+  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "{Super+Space} tuşlarına basın ya da dock'taki logoya tıklayın. Uygulama, web uygulaması, dosya ve ayar bulmak için yazın."
+  },
+  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "{Super+Space} tuşlarına basın. Uygulama, web uygulaması, dosya ve ayar bulmak için yazın. Hesap yapmak için = yazın. {Super+R} komut çalıştırır, {Super+.} emoji bulur."
   },
   "Previous": {
     "Previous": "Önceki"
@@ -2351,6 +2417,9 @@
   "Skips the rest of %1": {
     "Skips the rest of %1": "Şunun kalanını atlar: %1"
   },
+  "Sleep": {
+    "Sleep": "Uyku"
+  },
   "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
     "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "DMS için küçük eklentiler. ONI BLUE birkaçını getirir: başlatıcısı, Presets, Başlık Çubukları, Wisp ve renk seçici gibi. Onları DMS Ayarları → Eklentiler içinde açıp kapatın."
   },
@@ -2395,6 +2464,9 @@
   },
   "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
     "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Bardaki bir düğmeyle opak pencereler ya da DMS pencere opaklığınızda saydam pencereler."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Bu bilgisayarı başka biri de kullanmak istiyor"
   },
   "Something broke after an update": {
     "Something broke after an update": "Bir güncellemeden sonra bir şey bozuldu"
@@ -2525,6 +2597,9 @@
   "System Settings": {
     "System Settings": "Sistem Ayarları"
   },
+  "System services and drivers": {
+    "System services and drivers": "Sistem hizmetleri ve sürücüler"
+  },
   "System tray (clock, Wi-Fi, volume)": {
     "System tray (clock, Wi-Fi, volume)": "Sistem tepsisi (saat, Wi-Fi, ses)"
   },
@@ -2543,26 +2618,11 @@
   "Takes photos and videos with your webcam.": {
     "Takes photos and videos with your webcam.": "Web kameranızla fotoğraf ve video çeker."
   },
+  "Talk, and your words are typed where the cursor is": {
+    "Talk, and your words are typed where the cursor is": "Konuşun, sözleriniz imlecin olduğu yere yazılsın"
+  },
   "Tap it": {
     "Tap it": "Dokunun"
-  },
-  "Hold it with another key for a shortcut.": {
-    "Hold it with another key for a shortcut.": "Kısayol için başka bir tuşla birlikte basılı tutun."
-  },
-  "Press {Super+Space} and open an app from the launcher": {
-    "Press {Super+Space} and open an app from the launcher": "{Super+Space} tuşlarına basın ve başlatıcıdan bir uygulama açın"
-  },
-  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
-    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "{Super+Space} tuşlarına basın ve yazın. Başlatıcı uygulamaları, dosyaları, ayarları ve dahasını bulur"
-  },
-  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
-    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Başlatıcı için {Super+Space} tuşlarına basın ya da dock'taki logoya tıklayın. Ayarlar için {Super+I}."
-  },
-  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
-    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "{Super+Space} tuşlarına basın. Uygulama, web uygulaması, dosya ve ayar bulmak için yazın. Hesap yapmak için = yazın. {Super+R} komut çalıştırır, {Super+.} emoji bulur."
-  },
-  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
-    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "{Super+Space} tuşlarına basın ya da dock'taki logoya tıklayın. Uygulama, web uygulaması, dosya ve ayar bulmak için yazın."
   },
   "Task Manager": {
     "Task Manager": "Görev Yöneticisi"
@@ -2674,9 +2734,6 @@
   },
   "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
     "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Temel, salt okunur bir imajdır. Uygulamaları Flathub'dan alın. CLI araçlarını Homebrew'a (`brew`) ya da bir toolbox veya distrobox konteynerine koyun. `rpm-ostree install` ile RPM katmanlamak çalışır, ama güncellemeleri yavaşlatır ve son çaredir."
-  },
-  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
-    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web**, ONI BLUE ile birlikte gelir. Firefox, Chrome veya Brave mi istiyorsunuz? Bazaar'dan alın"
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "Sığmayan çipler <b>Daha fazla</b> altında bekler."
@@ -2834,6 +2891,9 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "Yanıyorlar. Birine tıklayın."
   },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Root olarak çalışan şeyler Homebrew'dan değil, sistemden gelir. Önce `ujust install-tailscale` gibi bir ujust komutu arayın. Yoksa `rpm-ostree install <name>` bir Fedora paketi ekler. Yeniden başlattıktan sonra çalışır ve eklediğiniz her paket güncellemeleri biraz yavaşlatır."
+  },
   "Think of…": {
     "Think of…": "Şunu düşünün…"
   },
@@ -2981,6 +3041,9 @@
   "Utilities": {
     "Utilities": "Yardımcı programlar"
   },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "Tailscale gibi VPN'ler, sürücüler, root olarak çalışan her şey"
+  },
   "Version %1": {
     "Version %1": "Sürüm %1"
   },
@@ -2998,6 +3061,9 @@
   },
   "Videos play in %1.": {
     "Videos play in %1.": "Videolar şununla oynar: %1."
+  },
+  "Voice typing (Win+H)": {
+    "Voice typing (Win+H)": "Sesle yazma (Win+H)"
   },
   "Walk through an <em>update</em>": {
     "Walk through an <em>update</em>": "Bir <em>güncellemeyi</em> adım adım izleyin"
@@ -3025,6 +3091,9 @@
   },
   "Weather": {
     "Weather": "Hava Durumu"
+  },
+  "Web": {
+    "Web": "Web"
   },
   "Web app · Chrome, Personal": {
     "Web app · Chrome, Personal": "Web uygulaması · Chrome, Kişisel"
@@ -3347,6 +3416,9 @@
   "{%1} moved to <b>%2</b>.": {
     "{%1} moved to <b>%2</b>.": "{%1} şuraya taşıdı: <b>%2</b>."
   },
+  "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": {
+    "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": "{Alt+Space}: konuşun, sonra yeniden basın. İlk seferde açılıp açılmayacağını sorar"
+  },
   "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": {
     "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": "{Alt+Tab}. Presets uygulamasındaki Mac tuşlarıyla: ⌘Tab"
   },
@@ -3479,70 +3551,7 @@
   "⌘+Tab": {
     "⌘+Tab": "⌘+Tab"
   },
-  "In Bazaar": {
-    "In Bazaar": "Bazaar'da"
-  },
-  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
-    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Birçok şey zaten burada: Dosyalar, bir PDF görüntüleyici, bir terminal ve daha fazlası."
-  },
-  "After the color picker": {
-    "After the color picker": "Renk seçicinin ardından"
-  },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, kendi hesabınızla çalışan araçlar için: `brew install <name>`. Fedora paketleri ve `dnf` için Toolbox uygulamasını açın. Bir toolbox konteynerine kurduğunuz uygulamalar başlatıcıda görünür ve onları dock'a sabitleyebilirsiniz."
-  },
-  "System services and drivers": {
-    "System services and drivers": "Sistem hizmetleri ve sürücüler"
-  },
-  "VPNs like Tailscale, drivers, anything that runs as root": {
-    "VPNs like Tailscale, drivers, anything that runs as root": "Tailscale gibi VPN'ler, sürücüler, root olarak çalışan her şey"
-  },
-  "Part of the system": {
-    "Part of the system": "Sistemin parçası"
-  },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Root olarak çalışan şeyler Homebrew'dan değil, sistemden gelir. Önce `ujust install-tailscale` gibi bir ujust komutu arayın. Yoksa `rpm-ostree install <name>` bir Fedora paketi ekler. Yeniden başlattıktan sonra çalışır ve eklediğiniz her paket güncellemeleri biraz yavaşlatır."
-  },
-  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
-    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Kendi hesabınızla çalışan komut satırı araçları: `brew install <name>`. Bir şey root gerektirdiğinde `brew` size sistemdeki yolu söyler."
-  },
-  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
-    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "İçinde `dnf` çalışan, sistemden ayrı bir Fedora konteyneri. Toolbox uygulamasını açın ya da `toolbox enter` yazın."
-  },
-  "# Homebrew runs as you, so leave out sudo.": {
-    "# Homebrew runs as you, so leave out sudo.": "# Homebrew kendi hesabınızla çalışır, bu yüzden sudo kullanmayın."
-  },
-  "# Things that need root come from the system: ujust or rpm-ostree.": {
-    "# Things that need root come from the system: ujust or rpm-ostree.": "# Root gerektiren şeyler sistemden gelir: ujust ya da rpm-ostree."
-  },
-  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
-    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Docker ile konteynerler. `ujust install-docker`, Fedora'nın kendi Docker sürümünü ekler; ardından bir kez oturumu kapatıp yeniden açın. `ujust install-docker --remove` kaldırır."
-  },
-  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
-    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsoft'un kod düzenleyicisi, araçlarınıza tam erişimle. `ujust install-vscode` onu ekler ve sistemle birlikte güncellenir. `ujust install-vscode --remove` kaldırır."
-  },
-  "Someone else wants to use this PC": {
-    "Someone else wants to use this PC": "Bu bilgisayarı başka biri de kullanmak istiyor"
-  },
-  "Give them their own account": {
-    "Give them their own account": "Ona kendi hesabını verin"
-  },
-  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
-    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Standart hesap uygulamaları kullanır ve güncellemeleri alır. Sistemdeki değişiklikler bir yöneticinin parolasını ister."
-  },
-  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
-    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "DMS Ayarları → Kullanıcılar ve hesaplar'ı (menünün üstündeki resminiz) açın, sonra Kullanıcı ekle'ye tıklayın."
-  },
-  "AI coding tools": {
-    "AI coding tools": "Yapay zekâ kodlama araçları"
-  },
-  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": {
-    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": "Yapay Zekâ Araçları'nı açın ve Claude Code, Codex, Hermes, OpenClaw, Ollama ve diğerlerini kurmak için bir numara yazın. Masaüstü uygulamasını da almak için + ekleyin. Node.js, npm, uv ve bir C/C++ derleyicisi zaten burada."
-  },
-  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
-    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js, npm, uv, pip ve bir C/C++ derleyicisi sistemle birlikte gelir."
-  },
-  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
-    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g ve uv tool install komutları ~/.local/bin içine koyar."
+  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": {
+    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": "Yapay Zekâ Araçları'nı açın ve Claude Code, Codex, Hermes, OpenClaw, Ollama ve diğerlerini kurmak için bir numara yazın. Masaüstü uygulamasını da almak için + ekleyin. Node.js, npm, uv ve bir C/C++ derleyicisi zaten burada. Ardından her biri başlatıcıda görünür ve dock’a sabitlenebilir."
   }
 }

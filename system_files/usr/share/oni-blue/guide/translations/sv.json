@@ -11,6 +11,9 @@
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Frigör utrymme på ett säkert sätt."
   },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew körs under ditt eget konto, så utelämna sudo."
+  },
   "# Homebrew: the place for command-line tools. No restart needed.": {
     "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: platsen för kommandoradsverktyg. Ingen omstart behövs."
   },
@@ -22,6 +25,9 @@
   },
   "# Makes a Fedora container that matches this release.": {
     "# Makes a Fedora container that matches this release.": "# Skapar en Fedora-container som passar den här versionen."
+  },
+  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
+    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js, npm, uv, pip och en C/C++-kompilator är inbyggda."
   },
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Inte installerat. Ghostty är terminalen: Super+T öppnar den."
@@ -62,6 +68,9 @@
   "# The system files are read-only, so most sudo habits don't apply.": {
     "# The system files are read-only, so most sudo habits don't apply.": "# Systemfilerna är skrivskyddade, så de flesta sudo-vanor gäller inte."
   },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Det som behöver root kommer från systemet: ujust eller rpm-ostree."
+  },
   "# This demo knows a few commands. Type help to see them.": {
     "# This demo knows a few commands. Type help to see them.": "# Den här demon kan några kommandon. Skriv help för att se dem."
   },
@@ -85,6 +94,9 @@
   },
   "# ls, ll and lt run eza here.": {
     "# ls, ll and lt run eza here.": "# ls, ll och lt kör eza här."
+  },
+  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
+    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g och uv tool install lägger kommandon i ~/.local/bin."
   },
   "# rpm-ostree install layers an RPM onto the image. It works, but it": {
     "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install lägger ett RPM ovanpå avbilden. Det fungerar, men det"
@@ -157,6 +169,9 @@
   },
   "**Files**, {Super+E}": {
     "**Files**, {Super+E}": "**Filer**, {Super+E}"
+  },
+  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
+    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** följer med ONI BLUE. Vill du ha Firefox, Chrome eller Brave? Hämta den i Bazaar"
   },
   "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
     "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Systemövervakning** (inbyggd i DMS), {Ctrl+Shift+Esc}"
@@ -305,6 +320,9 @@
   "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": {
     "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">ONI BLUE. </span>Välkommen till ditt <em>nya skrivbord</em>"
   },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "En Fedora-container där `dnf` fungerar, skild från systemet. Öppna appen Toolbox eller skriv `toolbox enter`."
+  },
   "A Mac": {
     "A Mac": "En Mac"
   },
@@ -359,6 +377,9 @@
   "A slow app": {
     "A slow app": "En långsam app"
   },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Ett standardkonto använder appar och får uppdateringar. Ändringar i systemet ber om en administratörs lösenord."
+  },
   "A sum, right in the launcher.": {
     "A sum, right in the launcher.": "En uträkning, direkt i appstartaren."
   },
@@ -367,6 +388,9 @@
   },
   "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
     "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "En verktygslåda för att bygga det som finns runt fönster: paneler, menyer, popup-rutor. DMS är byggt med den. På ditt skrivbord körs den bara; du öppnar den aldrig."
+  },
+  "AI coding tools": {
+    "AI coding tools": "AI-verktyg för programmering"
   },
   "Action Center / quick settings": {
     "Action Center / quick settings": "Åtgärdscenter / snabbinställningar"
@@ -382,6 +406,9 @@
   },
   "Add your own wallpapers and sort them into Dark, Light or Both.": {
     "Add your own wallpapers and sort them into Dark, Light or Both.": "Lägg till egna bakgrundsbilder och sortera dem i Mörk, Ljus eller Båda."
+  },
+  "After the color picker": {
+    "After the color picker": "Efter färgväljaren"
   },
   "Again": {
     "Again": "Igen"
@@ -722,6 +749,9 @@
   "Close the guide": {
     "Close the guide": "Stäng guiden"
   },
+  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
+    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Fäll ner locket eller tryck på strömknappen för viloläge. Lämnas datorn orörd på batteri släcks skärmen efter 3 minuter, låses efter 5 och går i viloläge 10 minuter senare. Ändra tiderna i <b>DMS-inställningar → Power &amp; sleep</b>."
+  },
   "Close window (terminals ask first)": {
     "Close window (terminals ask first)": "Stäng fönster (terminaler frågar först)"
   },
@@ -778,6 +808,12 @@
   },
   "Command-line and developer tools": {
     "Command-line and developer tools": "Kommandorads- och utvecklarverktyg"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Kommandoradsverktyg som körs under ditt eget konto: `brew install <name>`. När något behöver root visar `brew` systemets väg."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Containrar med Docker. `ujust install-docker` lägger till Fedoras egen Docker-version; logga sedan ut och in en gång. `ujust install-docker --remove` tar bort den."
   },
   "Control Center": {
     "Control Center": "Kontrollcenter"
@@ -883,6 +919,9 @@
   },
   "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
     "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Dialogrutor och små popup-rutor <b>flyter av sig själva</b>. Klicka på OK för att stänga den."
+  },
+  "Dictation": {
+    "Dictation": "Diktering"
   },
   "Disk Usage Analyzer": {
     "Disk Usage Analyzer": "Diskanvändningsanalys"
@@ -1124,6 +1163,9 @@
   "Fullscreen": {
     "Fullscreen": "Helskärm"
   },
+  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
+    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web, Firefox, Chrome, Brave och alla webbläsare du lägger till hittas av sig själva. Varje profil får ett kort med namn, färg och foto."
+  },
   "Gestures": {
     "Gestures": "Gester"
   },
@@ -1138,6 +1180,9 @@
   },
   "Getting apps": {
     "Getting apps": "Hämta appar"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Ge personen ett eget konto"
   },
   "Glowing grotto": {
     "Glowing grotto": "Glödande grotta"
@@ -1169,12 +1214,6 @@
   "Heard of it": {
     "Heard of it": "Hört talas om det"
   },
-  "Web": {
-    "Web": "Web"
-  },
-  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
-    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web, Firefox, Chrome, Brave och alla webbläsare du lägger till hittas av sig själva. Varje profil får ett kort med namn, färg och foto."
-  },
   "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": {
     "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": "Så här känner du för varje del. Klicka på en för att gå tillbaka till den. Öppna guiden igen när som helst: <b>Välkommen till ONI BLUE</b> i appstartaren."
   },
@@ -1190,8 +1229,14 @@
   "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
     "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Håll ned Super och dra för att flytta ett fönster. Svep med tre fingrar. Och hela listan, om du gillar listor."
   },
+  "Hold it with another key for a shortcut.": {
+    "Hold it with another key for a shortcut.": "Håll ned den med en annan tangent för ett kortkommando."
+  },
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew eller en toolbox"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, för verktyg som körs under ditt eget konto: `brew install <name>`. För Fedora-paket och `dnf` öppnar du appen Toolbox. Appar du installerar i en toolbox syns i appstartaren, och du kan fästa dem i dockan."
   },
   "Homework is up:": {
     "Homework is up:": "Läxan är ute:"
@@ -1237,6 +1282,9 @@
   },
   "Images open in %1.": {
     "Images open in %1.": "Bilder öppnas i %1."
+  },
+  "In Bazaar": {
+    "In Bazaar": "I Bazaar"
   },
   "In a window": {
     "In a window": "I ett fönster"
@@ -1297,12 +1345,6 @@
   },
   "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
     "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Det fungerar där den bärbara datorns firmware har en laddningströskel. Där den saknas säger DMS att det inte stöds på den här hårdvaran."
-  },
-  "Sleep": {
-    "Sleep": "Viloläge"
-  },
-  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
-    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Fäll ner locket eller tryck på strömknappen för viloläge. Lämnas datorn orörd på batteri släcks skärmen efter 3 minuter, låses efter 5 och går i viloläge 10 minuter senare. Ändra tiderna i <b>DMS-inställningar → Power &amp; sleep</b>."
   },
   "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
     "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Det är ett Linux-system, färdigställt åt dig: Fedora Silverblue under, Hyprland och DMS ovanpå, med appar, drivrutiner och uppdateringar som redan fungerar ihop."
@@ -1421,6 +1463,9 @@
   "Looking for something?": {
     "Looking for something?": "Letar du efter något?"
   },
+  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
+    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Mycket finns redan här: Filer, en PDF-visare, en terminal och mer."
+  },
   "Mac": {
     "Mac": "Mac"
   },
@@ -1468,6 +1513,9 @@
   },
   "Microsoft Store": {
     "Microsoft Store": "Microsoft Store"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsofts kodredigerare, med full tillgång till dina verktyg. `ujust install-vscode` lägger till den, och den uppdateras med systemet. `ujust install-vscode --remove` tar bort den."
   },
   "Mission Control": {
     "Mission Control": "Mission Control"
@@ -1595,9 +1643,6 @@
   "Next or previous desktop": {
     "Next or previous desktop": "Nästa eller föregående skrivbord"
   },
-  "Next to the weather": {
-    "Next to the weather": "Bredvid vädret"
-  },
   "Next wallpaper (random)": {
     "Next wallpaper (random)": "Nästa bakgrundsbild (slumpvis)"
   },
@@ -1681,6 +1726,36 @@
   },
   "Now<small id=\"vnow\">Version 2</small>": {
     "Now<small id=\"vnow\">Version 2</small>": "Nu<small id=\"vnow\">Version 2</small>"
+  },
+  "ONI BLUE (Version 2, previous)": {
+    "ONI BLUE (Version 2, previous)": "ONI BLUE (Version 2, föregående)"
+  },
+  "ONI BLUE (Version 3)": {
+    "ONI BLUE (Version 3)": "ONI BLUE (Version 3)"
+  },
+  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE kommer med dessa, redo även offline. De som är märkta <span class=\"src fh\">Flathub</span> uppdateras av sig själva när du är online. Ta bort en så förblir den borttagen."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
+    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE är operativsystemet: det driver din dator, som Windows gjorde."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE är operativsystemet: det driver din dator, som iOS eller Android gör på en telefon."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
+    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE är operativsystemet: det driver din dator, som macOS gjorde."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
+    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE är operativsystemet: det driver din dator, som din förra distro gjorde."
+  },
+  "ONI BLUE is what <em>runs</em> your computer": {
+    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE är det som <em>driver</em> din dator"
+  },
+  "ONI BLUE's own": {
+    "ONI BLUE's own": "ONI BLUEs egen"
+  },
+  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "ONI BLUEs egna kortkommandon: Windows-kommandona, plus några extra. Super+/ visar alla."
   },
   "Off": {
     "Off": "Av"
@@ -1769,41 +1844,14 @@
   "One window fills the screen. Open a second one, then drag one by its title bar.": {
     "One window fills the screen. Open a second one, then drag one by its title bar.": "Ett fönster fyller skärmen. Öppna ett andra och dra sedan ett i namnlisten."
   },
-  "ONI BLUE (Version 2, previous)": {
-    "ONI BLUE (Version 2, previous)": "ONI BLUE (Version 2, föregående)"
-  },
-  "ONI BLUE (Version 3)": {
-    "ONI BLUE (Version 3)": "ONI BLUE (Version 3)"
-  },
-  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
-    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE kommer med dessa, redo även offline. De som är märkta <span class=\"src fh\">Flathub</span> uppdateras av sig själva när du är online. Ta bort en så förblir den borttagen."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
-    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE är operativsystemet: det driver din dator, som Windows gjorde."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
-    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE är operativsystemet: det driver din dator, som iOS eller Android gör på en telefon."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
-    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE är operativsystemet: det driver din dator, som macOS gjorde."
-  },
-  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
-    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE är operativsystemet: det driver din dator, som din förra distro gjorde."
-  },
-  "ONI BLUE is what <em>runs</em> your computer": {
-    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE är det som <em>driver</em> din dator"
-  },
-  "ONI BLUE's own": {
-    "ONI BLUE's own": "ONI BLUEs egen"
-  },
-  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
-    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "ONI BLUEs egna kortkommandon: Windows-kommandona, plus några extra. Super+/ visar alla."
-  },
   "Open %1": {
     "Open %1": "Öppna %1"
   },
   "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": {
     "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": "Öppna **Presets** från appstartaren och välj stilen du känner: Windows, Mac eller GNOME"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Öppna DMS-inställningar → Users & accounts (din bild högst upp i menyn) och klicka sedan på Add user."
   },
   "Open Files": {
     "Open Files": "Öppna Filer"
@@ -1918,6 +1966,9 @@
   },
   "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
     "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF-filer öppnas i %1. Välj en annan i DMS-inställningar → Standardappar → PDF-läsare."
+  },
+  "Part of the system": {
+    "Part of the system": "En del av systemet"
   },
   "Parts of DMS": {
     "Parts of DMS": "Delar av DMS"
@@ -2062,6 +2113,21 @@
   },
   "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
     "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Tryck {Super+/} när som helst för hela listan. Den läser din nuvarande inställning, så den visar även kortkommandon du ändrat. Ändra dem i <b>DMS-inställningar → Kortkommandon</b>."
+  },
+  "Press {Super+Space} and open an app from the launcher": {
+    "Press {Super+Space} and open an app from the launcher": "Tryck på {Super+Space} och öppna en app från appstartaren"
+  },
+  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
+    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "Tryck på {Super+Space} och skriv. Appstartaren hittar appar, filer, inställningar med mera"
+  },
+  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Tryck på {Super+Space} eller klicka på logon i dockan för appstartaren. {Super+I} för inställningar."
+  },
+  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Tryck på {Super+Space} eller klicka på logon i dockan. Skriv för att hitta appar, webbappar, filer och inställningar."
+  },
+  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Tryck på {Super+Space}. Skriv för att hitta appar, webbappar, filer och inställningar. Skriv = för att räkna. {Super+R} kör ett kommando, {Super+.} hittar en emoji."
   },
   "Previous": {
     "Previous": "Föregående"
@@ -2351,6 +2417,9 @@
   "Skips the rest of %1": {
     "Skips the rest of %1": "Hoppar över resten av %1"
   },
+  "Sleep": {
+    "Sleep": "Viloläge"
+  },
   "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
     "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Små tillägg för DMS. ONI BLUE har med flera, som sin appstartare, Presets, Namnlister, Wisp och färgverktyget. Slå på och av dem i DMS-inställningar → Tillägg."
   },
@@ -2395,6 +2464,9 @@
   },
   "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
     "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Heltäckande fönster, eller genomskinliga med din DMS-fönsteropacitet, via en knapp i panelen."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Någon annan vill använda den här datorn"
   },
   "Something broke after an update": {
     "Something broke after an update": "Något gick sönder efter en uppdatering"
@@ -2525,6 +2597,9 @@
   "System Settings": {
     "System Settings": "Systeminställningar"
   },
+  "System services and drivers": {
+    "System services and drivers": "Systemtjänster och drivrutiner"
+  },
   "System tray (clock, Wi-Fi, volume)": {
     "System tray (clock, Wi-Fi, volume)": "Meddelandefält (klocka, Wi-Fi, volym)"
   },
@@ -2543,26 +2618,11 @@
   "Takes photos and videos with your webcam.": {
     "Takes photos and videos with your webcam.": "Tar foton och videor med din webbkamera."
   },
+  "Talk, and your words are typed where the cursor is": {
+    "Talk, and your words are typed where the cursor is": "Prata, så skrivs dina ord där markören står"
+  },
   "Tap it": {
     "Tap it": "Tryck på den"
-  },
-  "Hold it with another key for a shortcut.": {
-    "Hold it with another key for a shortcut.": "Håll ned den med en annan tangent för ett kortkommando."
-  },
-  "Press {Super+Space} and open an app from the launcher": {
-    "Press {Super+Space} and open an app from the launcher": "Tryck på {Super+Space} och öppna en app från appstartaren"
-  },
-  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
-    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "Tryck på {Super+Space} och skriv. Appstartaren hittar appar, filer, inställningar med mera"
-  },
-  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
-    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Tryck på {Super+Space} eller klicka på logon i dockan för appstartaren. {Super+I} för inställningar."
-  },
-  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
-    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Tryck på {Super+Space}. Skriv för att hitta appar, webbappar, filer och inställningar. Skriv = för att räkna. {Super+R} kör ett kommando, {Super+.} hittar en emoji."
-  },
-  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
-    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Tryck på {Super+Space} eller klicka på logon i dockan. Skriv för att hitta appar, webbappar, filer och inställningar."
   },
   "Task Manager": {
     "Task Manager": "Aktivitetshanteraren"
@@ -2674,9 +2734,6 @@
   },
   "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
     "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Basen är en skrivskyddad avbild. Hämta appar från Flathub. Lägg CLI-verktyg i Homebrew (`brew`) eller en toolbox- eller distrobox-container. Att lägga RPM:er i lager med `rpm-ostree install` fungerar, men det gör uppdateringar långsammare och är sista utvägen."
-  },
-  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
-    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** följer med ONI BLUE. Vill du ha Firefox, Chrome eller Brave? Hämta den i Bazaar"
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "Chippen som inte får plats väntar under <b>Mer</b>."
@@ -2834,6 +2891,9 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "De lyser. Klicka på en."
   },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Det som körs som root kommer från systemet, inte från Homebrew. Leta först efter ett ujust-kommando, som `ujust install-tailscale`. Finns det inget lägger `rpm-ostree install <name>` till ett Fedora-paket. Det fungerar efter en omstart, och varje paket du lägger till gör uppdateringar lite långsammare."
+  },
   "Think of…": {
     "Think of…": "Tänk på…"
   },
@@ -2981,6 +3041,9 @@
   "Utilities": {
     "Utilities": "Verktyg"
   },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "VPN som Tailscale, drivrutiner, allt som körs som root"
+  },
   "Version %1": {
     "Version %1": "Version %1"
   },
@@ -2998,6 +3061,9 @@
   },
   "Videos play in %1.": {
     "Videos play in %1.": "Videor spelas i %1."
+  },
+  "Voice typing (Win+H)": {
+    "Voice typing (Win+H)": "Röstinmatning (Win+H)"
   },
   "Walk through an <em>update</em>": {
     "Walk through an <em>update</em>": "Gå igenom en <em>uppdatering</em>"
@@ -3025,6 +3091,9 @@
   },
   "Weather": {
     "Weather": "Väder"
+  },
+  "Web": {
+    "Web": "Web"
   },
   "Web app · Chrome, Personal": {
     "Web app · Chrome, Personal": "Webbapp · Chrome, Privat"
@@ -3347,6 +3416,9 @@
   "{%1} moved to <b>%2</b>.": {
     "{%1} moved to <b>%2</b>.": "{%1} flyttade till <b>%2</b>."
   },
+  "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": {
+    "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": "{Alt+Space}: prata och tryck sedan igen. Första gången frågar den om den ska slås på"
+  },
   "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": {
     "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": "{Alt+Tab}. Med Mac-tangenter från appen Presets: ⌘Tab"
   },
@@ -3479,70 +3551,7 @@
   "⌘+Tab": {
     "⌘+Tab": "⌘+Tab"
   },
-  "In Bazaar": {
-    "In Bazaar": "I Bazaar"
-  },
-  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
-    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Mycket finns redan här: Filer, en PDF-visare, en terminal och mer."
-  },
-  "After the color picker": {
-    "After the color picker": "Efter färgväljaren"
-  },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, för verktyg som körs under ditt eget konto: `brew install <name>`. För Fedora-paket och `dnf` öppnar du appen Toolbox. Appar du installerar i en toolbox syns i appstartaren, och du kan fästa dem i dockan."
-  },
-  "System services and drivers": {
-    "System services and drivers": "Systemtjänster och drivrutiner"
-  },
-  "VPNs like Tailscale, drivers, anything that runs as root": {
-    "VPNs like Tailscale, drivers, anything that runs as root": "VPN som Tailscale, drivrutiner, allt som körs som root"
-  },
-  "Part of the system": {
-    "Part of the system": "En del av systemet"
-  },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Det som körs som root kommer från systemet, inte från Homebrew. Leta först efter ett ujust-kommando, som `ujust install-tailscale`. Finns det inget lägger `rpm-ostree install <name>` till ett Fedora-paket. Det fungerar efter en omstart, och varje paket du lägger till gör uppdateringar lite långsammare."
-  },
-  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
-    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Kommandoradsverktyg som körs under ditt eget konto: `brew install <name>`. När något behöver root visar `brew` systemets väg."
-  },
-  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
-    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "En Fedora-container där `dnf` fungerar, skild från systemet. Öppna appen Toolbox eller skriv `toolbox enter`."
-  },
-  "# Homebrew runs as you, so leave out sudo.": {
-    "# Homebrew runs as you, so leave out sudo.": "# Homebrew körs under ditt eget konto, så utelämna sudo."
-  },
-  "# Things that need root come from the system: ujust or rpm-ostree.": {
-    "# Things that need root come from the system: ujust or rpm-ostree.": "# Det som behöver root kommer från systemet: ujust eller rpm-ostree."
-  },
-  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
-    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Containrar med Docker. `ujust install-docker` lägger till Fedoras egen Docker-version; logga sedan ut och in en gång. `ujust install-docker --remove` tar bort den."
-  },
-  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
-    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Microsofts kodredigerare, med full tillgång till dina verktyg. `ujust install-vscode` lägger till den, och den uppdateras med systemet. `ujust install-vscode --remove` tar bort den."
-  },
-  "Someone else wants to use this PC": {
-    "Someone else wants to use this PC": "Någon annan vill använda den här datorn"
-  },
-  "Give them their own account": {
-    "Give them their own account": "Ge personen ett eget konto"
-  },
-  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
-    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Ett standardkonto använder appar och får uppdateringar. Ändringar i systemet ber om en administratörs lösenord."
-  },
-  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
-    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Öppna DMS-inställningar → Users & accounts (din bild högst upp i menyn) och klicka sedan på Add user."
-  },
-  "AI coding tools": {
-    "AI coding tools": "AI-verktyg för programmering"
-  },
-  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": {
-    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here.": "Öppna AI-verktyg och skriv ett nummer för att installera Claude Code, Codex, Hermes, OpenClaw, Ollama med flera. Lägg till + för att få skrivbordsappen också. Node.js, npm, uv och en C/C++-kompilator finns redan här."
-  },
-  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
-    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js, npm, uv, pip och en C/C++-kompilator är inbyggda."
-  },
-  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
-    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g och uv tool install lägger kommandon i ~/.local/bin."
+  "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": {
+    "Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.": "Öppna AI-verktyg och skriv ett nummer för att installera Claude Code, Codex, Hermes, OpenClaw, Ollama med flera. Lägg till + för att få skrivbordsappen också. Node.js, npm, uv och en C/C++-kompilator finns redan här. Sedan syns var och en i appstartaren, och du kan fästa den i dockan."
   }
 }

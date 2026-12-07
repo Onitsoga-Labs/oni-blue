@@ -39,6 +39,7 @@ hl.bind("SUPER + SHIFT + F23", hl.dsp.exec_cmd("oni-launcher toggle"), { descrip
 
 -- === Oni Blue extras ===
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("oni-launcher toggle"), { description = "Launcher" })
+hl.bind("ALT + SPACE", hl.dsp.exec_cmd("/usr/libexec/oni-blue/dictation toggle"), { description = "Dictation (talk to type)" })
 hl.bind("SUPER + T", hl.dsp.exec_cmd("uwsm app -- ghostty"), { description = "Terminal" })
 hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("uwsm app -- ghostty"), { description = "Terminal" })
 hl.bind("SUPER + B", hl.dsp.exec_cmd("uwsm app -- /usr/libexec/oni-blue/browser-picker --show"), { description = "Browser profile picker" })
