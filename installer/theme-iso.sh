@@ -15,18 +15,26 @@ w="$(dirname "$iso")/.theme-work"
 rm -rf "$w"; mkdir -p "$w"
 test -f "$theme/theme.cfg"
 
-# The appended EFI partition: its type and where it sits (512-byte blocks)
-read -r ptype pstart pend < <(xorriso -indev "$iso" -report_system_area as_mkisofs 2>/dev/null |
-    sed -n 's/^-append_partition 2 \([0-9a-fA-F]*\) --interval:local_fs:\([0-9]*\)d-\([0-9]*\)d::.*/\1 \2 \3/p')
-[ -n "${pend:-}" ] || { echo "theme-iso: no appended EFI partition found" >&2; exit 1; }
+# The appended EFI partition: its type and where it sits (512-byte blocks). The type is
+# passed back to xorriso as it reports it (ef, 0xef or a GPT type GUID).
+xorriso -indev "$iso" -report_system_area as_mkisofs > "$w/area.txt" 2>/dev/null || true
+read -r ptype pstart pend < <(sed -n 's/^-append_partition 2 \([^ ]*\) --interval:local_fs:\([0-9]*\)d-\([0-9]*\)d::.*/\1 \2 \3/p' "$w/area.txt") || true
+[ -n "${pend:-}" ] || { echo "theme-iso: no appended EFI partition found. xorriso reports:" >&2; cat "$w/area.txt" >&2; exit 1; }
 dd if="$iso" of="$w/esp.img" bs=512 skip="$pstart" count=$((pend - pstart + 1)) status=none
 
-xorriso -osirrox on -indev "$iso" -extract /EFI/BOOT/grub.cfg "$w/efi.cfg" \
-    -extract /boot/grub2/grub.cfg "$w/bios.cfg" 2>/dev/null
-chmod u+w "$w"/*.cfg
+# The EFI menu, and the BIOS one where the ISO has BIOS boot (x86; ARM ISOs have none)
+cfgs=("$w/efi.cfg") maps=(-map "$w/efi.cfg" /EFI/BOOT/grub.cfg)
+xorriso -osirrox on -indev "$iso" -extract /EFI/BOOT/grub.cfg "$w/efi.cfg" > "$w/extract.log" 2>&1 \
+    || { cat "$w/extract.log" >&2; exit 1; }
+if xorriso -osirrox on -indev "$iso" -extract /boot/grub2/grub.cfg "$w/bios.cfg" > "$w/extract.log" 2>&1; then
+    cfgs+=("$w/bios.cfg") maps+=(-map "$w/bios.cfg" /boot/grub2/grub.cfg)
+else
+    echo "theme-iso: no BIOS boot menu in this ISO, the EFI one only"
+fi
+chmod u+w "${cfgs[@]}"
 # The look, a note while the stick is read, and the entries' names as pictures.
 # Safe to run twice: the old block and calls are taken out first.
-python3 - "$w/efi.cfg" "$w/bios.cfg" <<'PY'
+python3 - "${cfgs[@]}" <<'PY'
 import re, sys
 BLOCK = """
 # Oni Blue: the menu's look (installer/theme-iso.sh)
@@ -61,8 +69,7 @@ mcopy -o -i "$w/esp.img" "$w/efi.cfg" ::/EFI/BOOT/grub.cfg
 # A new ISO with the same boot setup (replay), the patched EFI partition and the theme
 xorriso -indev "$iso" -outdev "$w/new.iso" -boot_image any replay \
     -append_partition 2 "$ptype" "$w/esp.img" \
-    -map "$w/efi.cfg" /EFI/BOOT/grub.cfg -map "$w/bios.cfg" /boot/grub2/grub.cfg \
-    -map "$theme" /EFI/BOOT/oni-blue > "$w/xorriso.log" 2>&1 || { cat "$w/xorriso.log" >&2; exit 1; }
+    "${maps[@]}" -map "$theme" /EFI/BOOT/oni-blue > "$w/xorriso.log" 2>&1 || { cat "$w/xorriso.log" >&2; exit 1; }
 implantisomd5 --force "$w/new.iso" >/dev/null
 mv "$w/new.iso" "$iso"
 rm -rf "$w"
