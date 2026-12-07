@@ -1,4 +1,6 @@
-# Oni Blue DX: build for x86 and ARM, boot-test, publish, sign.
+# Oni Blue DX: build for x86 and ARM, boot-test, publish, sign. Also the NVIDIA images
+# (x86 only): oni-blue-dx-nvidia and oni-blue-dx-nvidia-legacy, same tags, each :stable
+# only when its own boot test passed.
 #
 #   :testing, :testing-YYYYMMDD   every build that passes the in-build checks
 #   :stable,  :stable-YYYYMMDD    a :testing build that also booted in a VM and passed
@@ -11,7 +13,8 @@
 # read-only token. Images are signed with the SIGNING_SECRET key; once its public half
 # is in system_files/etc/pki/containers/oni-blue.pub, PCs refuse unsigned updates and a
 # build without the key fails (docs/RELEASES.md).
-# Every :stable build also gets an installer ISO in the download bucket (iso.yml).
+# Every :stable build also gets an installer ISO in the download bucket (iso.yml): one per
+# image, and one for ARM PCs (a trial while it's new: its failure doesn't fail the run).
 # The website (web/) deploys through Cloudflare, so changes only there build no OS.
 name: build-image
 # Publishes once a day and when run by hand (Actions → build-image → Run workflow), not on
@@ -48,37 +51,61 @@ jobs:
     runs-on: ubuntu-24.04
     permissions: { contents: read, packages: write, id-token: write }
     outputs:
-      ref: ${{ steps.tags.outputs.ref }}
-      stable: ${{ steps.tags.outputs.stable }}
+      isos: ${{ steps.tags.outputs.isos }}
     env:
       HAS_KEY: ${{ secrets.SIGNING_SECRET != '' }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: boot-test, path: result }
-      - name: Join x86 and ARM into one image, tag :testing (and :stable if it booted)
+      # Each image: one manifest (DX: x86 and ARM; NVIDIA: x86), :testing, and :stable if
+      # its own boot test passed. refs.txt lists what to sign; isos the installers to make.
+      - name: Join the architectures into one image each, tag :testing (and :stable if it booted)
         id: tags
         run: |
-          IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
+          OWNER="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
           SHA="${GITHUB_SHA::12}"; DATE="$(date -u +%Y%m%d)"
           for i in 1 2 3; do echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin && break; [ $i = 3 ] && exit 1; sleep 30; done
-          podman manifest create oni
-          for a in amd64 arm64; do podman manifest add oni "docker://$IMG:$SHA-$a"; done
-          TAGS="$SHA testing testing-$DATE latest"
-          if [ "$(cat result/boot-test)" = success ]; then TAGS="$TAGS stable stable-$DATE"; echo "stable=true" >> "$GITHUB_OUTPUT"
-          else echo "::warning::Boot test failed: published :testing only, :stable stays on the last good build"; fi
           # GHCR answers 503 now and then; try each push 3 times
           push() { for i in 1 2 3; do podman manifest push --all "$@" && return 0; echo "push failed, try $i of 3"; sleep 30; done; return 1; }
-          for t in $TAGS; do push oni "docker://$IMG:$t"; done
-          push --digestfile digest oni "docker://$IMG:$SHA"
-          echo "ref=$IMG@$(cat digest)" >> "$GITHUB_OUTPUT"
-          cat result/self-test.txt 2>/dev/null | tail -3 || true
+          isos='[]'; : > refs.txt
+          for n in "$IMAGE_NAME" "$IMAGE_NAME-nvidia" "$IMAGE_NAME-nvidia-legacy"; do
+            IMG="$OWNER/$n"
+            ARCHS=amd64; [ "$n" = "$IMAGE_NAME" ] && ARCHS="amd64 arm64"
+            podman manifest create "$n"
+            for a in $ARCHS; do podman manifest add "$n" "docker://$IMG:$SHA-$a"; done
+            TAGS="$SHA testing testing-$DATE latest"
+            stable=false
+            if [ "$(cat "result/$n/boot-test" 2>/dev/null)" = success ]; then TAGS="$TAGS stable stable-$DATE"; stable=true
+            else echo "::warning::$n: boot test failed, published :testing only; :stable stays on the last good build"; fi
+            for t in $TAGS; do push "$n" "docker://$IMG:$t"; done
+            push --digestfile digest "$n" "docker://$IMG:$SHA"
+            ref="$IMG@$(cat digest)"
+            echo "$ref" >> refs.txt
+            # Installers: each :stable image on x86, DX also on ARM. The live system on the
+            # stick is always DX (it starts on any graphics card), so only while DX is :stable.
+            [ "$n" = "$IMAGE_NAME" ] && { dx="$ref"; dxstable="$stable"; }
+            if [ "$stable" = true ] && [ "$dxstable" = true ]; then
+              isos="$(jq -c --arg p "$ref" --arg l "$dx" '. + [{payload: $p, live: $l, arch: "x86_64"}]' <<<"$isos")"
+              [ "$n" = "$IMAGE_NAME" ] && isos="$(jq -c --arg p "$ref" '. + [{payload: $p, live: $p, arch: "aarch64"}]' <<<"$isos")"
+            fi
+            tail -3 "result/$n/self-test.txt" 2>/dev/null || true
+          done
+          echo "isos=$isos" >> "$GITHUB_OUTPUT"
       # PCs pull updates with no login (rpm-ostreed runs as root). A private package
-      # makes every update check fail ("rpm-ostree exit status 1" in DMS).
-      - name: Anyone can pull the image
+      # makes every update check fail ("rpm-ostree exit status 1" in DMS). A new package
+      # (the first NVIDIA build) starts private: the last step fails until it's public, so
+      # the signing in between still happens.
+      - name: Anyone can pull the images
+        id: public
+        continue-on-error: true
         run: |
-          IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
-          skopeo inspect --no-creds --raw "docker://$IMG:testing" >/dev/null || {
-            echo "::error::$IMG is private, so PCs can't update. GitHub → Packages → $IMAGE_NAME → Package settings → Change visibility → Public."; exit 1; }
+          bad=0
+          for n in "$IMAGE_NAME" "$IMAGE_NAME-nvidia" "$IMAGE_NAME-nvidia-legacy"; do
+            IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$n"
+            skopeo inspect --no-creds --raw "docker://$IMG:testing" >/dev/null || {
+              echo "::error::$IMG is private, so PCs can't update. GitHub → Packages → $n → Package settings → Change visibility → Public."; bad=1; }
+          done
+          exit $bad
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: env.HAS_KEY == 'true'
       # Only this step sees the key, not the third-party actions before it
@@ -89,15 +116,16 @@ jobs:
           COSIGN_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | cosign login ghcr.io -u "${{ github.actor }}" --password-stdin
-          # Classic .sig tags: PCs (rpm-ostree, bootc, podman) read only those. cosign 3's
-          # default (OCI referrers) passes `cosign verify` but PCs find no signature.
-          cosign sign --yes --recursive --new-bundle-format=false --use-signing-config=false \
-            --key env://COSIGN_PRIVATE_KEY "${{ steps.tags.outputs.ref }}"
-          REF="${{ steps.tags.outputs.ref }}"
-          for d in $(skopeo inspect --raw "docker://$REF" | jq -r '.manifests[].digest'); do
-            skopeo inspect --raw "docker://${REF%@*}:${d/:/-}.sig" >/dev/null || {
-              echo "::error::No .sig tag for $d: PCs would refuse this update."; exit 1; }
-          done
+          while read -r REF; do
+            # Classic .sig tags: PCs (rpm-ostree, bootc, podman) read only those. cosign 3's
+            # default (OCI referrers) passes `cosign verify` but PCs find no signature.
+            cosign sign --yes --recursive --new-bundle-format=false --use-signing-config=false \
+              --key env://COSIGN_PRIVATE_KEY "$REF"
+            for d in $(skopeo inspect --raw "docker://$REF" | jq -r '.manifests[].digest'); do
+              skopeo inspect --raw "docker://${REF%@*}:${d/:/-}.sig" >/dev/null || {
+                echo "::error::No .sig tag for $d of ${REF%@*}: PCs would refuse this update."; exit 1; }
+            done
+          done < refs.txt
       # Once PCs check signatures (oni-blue.pub in the image), an unsigned build is an error
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.HAS_KEY != 'true'
@@ -107,14 +135,22 @@ jobs:
         run: |
           if [ -s system_files/etc/pki/containers/oni-blue.pub ]; then echo "::error::Not signed, but PCs only accept signed updates. Add the SIGNING_SECRET secret (docs/RELEASES.md)."; exit 1; fi
           echo "::warning::Not signed. Run scripts/setup-signing.sh once (docs/RELEASES.md) to sign images."
+      - name: Every image is public
+        if: steps.public.outcome == 'failure'
+        run: |
+          echo "::error::An image is private (see 'Anyone can pull the images'). PCs can't update from it until it's public."
+          exit 1
 
-  # An installer ISO of every :stable build, offered on the website for 7 days
+  # An installer ISO of every :stable image, offered on the website for 7 days
   iso:
     needs: publish
-    if: needs.publish.outputs.stable == 'true'
+    if: always() && needs.publish.outputs.isos != '' && needs.publish.outputs.isos != '[]'
+    strategy:
+      fail-fast: false
+      matrix: { include: "${{ fromJSON(needs.publish.outputs.isos) }}" }
     permissions: { contents: read, packages: read }
     uses: ./.github/workflows/iso.yml
-    with: { image: "${{ needs.publish.outputs.ref }}" }
+    with: { image: "${{ matrix.payload }}", live: "${{ matrix.live }}", arch: "${{ matrix.arch }}" }
     secrets:
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}

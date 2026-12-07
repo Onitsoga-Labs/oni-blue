@@ -1,4 +1,6 @@
-# Oni Blue DX: build one architecture, boot-test it, and (main only) push it.
+# Oni Blue DX: build one architecture, boot-test it, and (main only) push it. On x86 also
+# the NVIDIA images (oni-blue-dx-nvidia, oni-blue-dx-nvidia-legacy), built on top of DX
+# (nvidia/Containerfile), each boot-tested and pushed the same way.
 # Called by build.yml. The caller sets the token's rights: pull requests (Renovate's
 # branches too) get a read-only token, so a hijacked action can't push an image.
 name: build-image-arch
@@ -66,6 +68,15 @@ jobs:
       - name: Repack (rechunk)
         run: scripts/rechunk.sh "localhost/$IMAGE_NAME:${{ matrix.arch }}"
 
+      # NVIDIA's driver from Universal Blue's signed akmods images, on the DX just built.
+      # x86 only (no NVIDIA driver for Fedora's ARM kernel). Each is repacked like DX.
+      - name: NVIDIA images
+        if: matrix.arch == 'amd64'
+        run: |
+          BASE="localhost/$IMAGE_NAME:amd64" OUT="localhost/$IMAGE_NAME" TAG=amd64 scripts/build-nvidia.sh
+          podman image prune -f >/dev/null
+          df -h /
+
       # Boot the new image in a throwaway VM and run its own self-test (x86 runners have KVM)
       - name: Install bcvk
         if: matrix.arch == 'amd64'
@@ -75,38 +86,16 @@ jobs:
           echo "$BCVK_SHA256  bcvk-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c -
           tar -xzf bcvk-x86_64-unknown-linux-gnu.tar.gz
           sudo install -m 0755 bcvk-x86_64-unknown-linux-gnu /usr/local/bin/bcvk
-      # Rootless, as bcvk's own CI runs it (rootful fails to set up its helper container)
+      # Rootless, as bcvk's own CI runs it (rootful fails to set up its helper container).
+      # Each image gets its own result: :stable follows each one's own test (build.yml).
       - name: Boot test (self-test in a VM)
-        id: boottest
         if: matrix.arch == 'amd64'
-        continue-on-error: true
         run: |
-          mkdir -p result
-          # sshd is off on Oni Blue (a desktop) and its firewall closes port 22: start sshd
-          # and skip the firewall only in this test VM, so bcvk can get in
-          bcvk ephemeral run -d --rm -K --console --name oni-test --memory 6G --vcpus 4 \
-            --karg systemd.wants=sshd.service --karg systemd.mask=oni-firewall.service "localhost/$IMAGE_NAME:amd64"
-          # Wait up to 10 minutes for the VM to boot and answer over SSH
-          up=0
-          for i in $(seq 60); do
-            if timeout 30 bcvk ephemeral ssh oni-test true 2>/dev/null; then up=1; break; fi
-            sleep 10
+          for n in "$IMAGE_NAME" "$IMAGE_NAME-nvidia" "$IMAGE_NAME-nvidia-legacy"; do
+            if scripts/boot-test.sh "localhost/$n:amd64" "result/$n"; then r=success
+            else r=failure; echo "::warning::$n failed its boot test"; fi
+            echo "$r" > "result/$n/boot-test"
           done
-          if [ "$up" = 1 ]; then
-            echo "VM is up after about $((i * 10)) s"
-            bcvk ephemeral ssh oni-test 'sleep 45; /usr/libexec/oni-blue/self-test --ephemeral' | tee result/self-test.txt || true
-            bcvk ephemeral ssh oni-test 'journalctl -b --no-pager -u greenboot-healthcheck | tail -40; systemctl --failed --no-pager' > result/greenboot.txt 2>&1 || true
-          else
-            echo "VM never answered over SSH" | tee result/self-test.txt
-          fi
-          echo "::group::VM console (last 150 lines)"
-          podman logs oni-test 2>&1 | tail -150 | tee result/console.txt
-          echo "::endgroup::"
-          podman rm -f oni-test >/dev/null 2>&1 || true
-          grep -q '^RESULT: .* 0 failed' result/self-test.txt
-      - name: Record the boot test result
-        if: matrix.arch == 'amd64'
-        run: echo "${{ steps.boottest.outcome }}" > result/boot-test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.arch == 'amd64'
         with: { name: boot-test, path: result/ }
@@ -114,11 +103,17 @@ jobs:
       - name: Publish this architecture
         if: env.PUBLISH == 'true'
         run: |
-          IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME"
+          OWNER="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
           for i in 1 2 3; do echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin && break; [ $i = 3 ] && exit 1; sleep 30; done
-          # GHCR drops long uploads now and then ("use of closed network connection"); finished layers are kept
-          for i in 1 2 3; do
-            podman push "localhost/$IMAGE_NAME:${{ matrix.arch }}" "docker://$IMG:${GITHUB_SHA::12}-${{ matrix.arch }}" && exit 0
-            echo "push failed, try $i of 3"; sleep 30
-          done; exit 1
+          NAMES="$IMAGE_NAME"
+          [ "${{ matrix.arch }}" = amd64 ] && NAMES="$NAMES $IMAGE_NAME-nvidia $IMAGE_NAME-nvidia-legacy"
+          for n in $NAMES; do
+            # GHCR drops long uploads now and then ("use of closed network connection"); finished layers are kept
+            ok=0
+            for i in 1 2 3; do
+              podman push "localhost/$n:${{ matrix.arch }}" "docker://$OWNER/$n:${GITHUB_SHA::12}-${{ matrix.arch }}" && { ok=1; break; }
+              echo "push of $n failed, try $i of 3"; sleep 30
+            done
+            [ "$ok" = 1 ] || exit 1
+          done
 
