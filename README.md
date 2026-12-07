@@ -159,6 +159,17 @@ developer command-line tools. Docker and VS Code are planned. "DX" stands for *D
 
 DX is built *on top of* Oni Blue, so everything in the base edition is always in DX too.
 
+**Graphics.** Each edition also comes with NVIDIA's own driver, for x86 PCs:
+
+| Image | Graphics |
+|---|---|
+| `oni-blue-dx` | AMD and Intel, and NVIDIA on the open-source driver (slower in games). x86 and ARM |
+| `oni-blue-dx-nvidia` | NVIDIA GTX 16, RTX 20 and newer: NVIDIA's driver (620 series) |
+| `oni-blue-dx-nvidia-legacy` | NVIDIA GTX 900, GTX 10 and Titan V: NVIDIA's 580 driver, the last for these cards |
+
+`ujust graphics` shows which one fits your PC and switches to it, keeping your files,
+apps and settings. The NVIDIA images haven't been tried on a real NVIDIA card yet.
+
 ---
 
 ## What you get
@@ -290,8 +301,9 @@ an atomic system, upgrading itself daily. The rest is ours, following Bluefin's 
 our own `ujust` commands, app list, first-boot setup and updaters.
 
 What Bluefin-DX adds, we add ourselves as we need it: Podman, toolbox, QEMU with
-virt-manager and Fedora's free media codecs now; Docker and VS Code later. NVIDIA drivers are x86-only
-and come later as an extra.
+virt-manager and Fedora's free media codecs now; Docker and VS Code later. NVIDIA's own
+driver comes in two extra x86 images built on DX, the way Bluefin and Bazzite do it:
+Universal Blue's signed driver, and its Secure Boot key enrolled once at the first restart.
 
 **The plan: add first, remove later.** GNOME was the fallback session at first. Since
 2026-12-01 the login screen is DMS's own greeter (on greetd), and the GNOME desktop is
@@ -486,8 +498,9 @@ against on purpose.
 > Early: the installer is new.
 
 **New install:** get the ISO from the [download page](https://oniblue.onitsoga.com/download/)
-(x86; every build of the last 7 days, with checksums), or build it with
-`scripts/make-iso.sh`. Write the ISO to a USB stick and boot it. The installer asks for your
+(PCs with AMD, Intel or NVIDIA graphics, and ARM PCs; every build of the last 7 days, with
+checksums), or build it with `scripts/make-iso.sh`. The page asks which computer and which
+graphics, and picks the installer. Write the ISO to a USB stick and boot it. The installer asks for your
 keyboard, the disk (encrypted by default), your account, extra wallpapers, Wi-Fi
 (optional) and your privacy choices (all sharing starts
 off). It starts copying the moment
@@ -500,9 +513,10 @@ downloads. Nothing on your disks changes until you click **Erase and install**.
 sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/onitsoga-labs/oni-blue-dx:stable
 ```
 
-Reboot, and you're on Oni Blue DX. `ostree-image-signed` makes updates follow the image's
-signature policy, which checks our signature. Switching back
-works the same way.
+Reboot, and you're on Oni Blue DX. With an NVIDIA card, use `oni-blue-dx-nvidia` (GTX 16,
+RTX 20 and newer) or `oni-blue-dx-nvidia-legacy` (GTX 900 and GTX 10) in place of
+`oni-blue-dx`. `ostree-image-signed` makes updates follow the image's signature policy,
+which checks our signature. Switching back works the same way.
 
 ---
 
@@ -641,6 +655,8 @@ files. Use `scripts/test-vm.sh` when you want to see the desktop.
 | `docs/` | Welcome guide, feature list, releases, branding notes and the maintainer guide (`MAINTAINING.md`) |
 | `build_files/` | Build script and package list |
 | `system_files/` | Files copied straight into the OS, like the default Hyprland config |
+| `nvidia/` | The NVIDIA images: NVIDIA's driver on top of DX, and their own files |
+| `installer/` | The live installer: its wizard and the files it adds to the OS image |
 | `disk_config/` | bootc-image-builder settings (for ISO and disk builds) |
 | `scripts/` | Build, disk and VM test scripts |
 | `web/` | The website, [oniblue.onitsoga.com](https://oniblue.onitsoga.com) (docs/WEBSITE.md) |
@@ -667,6 +683,7 @@ read-only copy of the board we work from, with every card and question.
 - [x] Image signing
 - [ ] Offline installer ISO, with install time measured
 - [x] One password for the disk and the account, through the TPM chip, with a recovery key
+- [ ] NVIDIA images and an ARM installer, built every night (not yet tried on a real NVIDIA card or ARM PC)
 - [ ] Second edition: Oni Blue (no developer tools)
 - [ ] Apple M1/M2 Macs via Asahi Linux, both editions (`oni-blue-dx-asahi`, `oni-blue-asahi`)
 
@@ -706,6 +723,9 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [bootc](https://github.com/bootc-dev/bootc) and [bcvk](https://github.com/bootc-dev/bcvk) | Bootable containers, and the VM tool our tests use |
 | [rpm-ostree](https://github.com/coreos/rpm-ostree) | Repacks each build into package-sized layers, for smaller installs and updates |
 | [bootc-image-builder](https://github.com/osbuild/bootc-image-builder) and [Anaconda](https://github.com/rhinstaller/anaconda) | Turn the image into the installer ISO (`quay.io/centos-bootc/bootc-image-builder`), and the installer on it |
+| [Universal Blue's akmods](https://github.com/ublue-os/akmods) | NVIDIA's driver for the NVIDIA images, built for Fedora's kernel and signed with Universal Blue's key (`ghcr.io/ublue-os/akmods-nvidia-open` and `ghcr.io/ublue-os/akmods-nvidia-lts`), with their install script and Secure Boot key. We enroll it the way Bazzite and Bluefin do |
+| [negativo17's NVIDIA packages](https://negativo17.org/nvidia-driver/) by Simone Caronni | The NVIDIA driver packages inside those images (NVIDIA's own license for the driver; the open kernel modules are MIT/GPL-2.0) |
+| [NVIDIA Container Toolkit](https://github.com/NVIDIA/nvidia-container-toolkit) | Lets containers use the NVIDIA card, on the NVIDIA images (Apache-2.0, from NVIDIA's repository) |
 
 #### 🪟 Desktop
 | | |

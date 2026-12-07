@@ -207,6 +207,13 @@ top are what to type on the other device.
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
 
+**Graphics drivers come with the system.** AMD and Intel graphics get their full speed
+from the start. NVIDIA cards need NVIDIA's own driver for full speed in games, and Oni
+Blue has an image with it. If your PC fits another image, a notification at login offers
+to switch; `ujust graphics` in a terminal shows the same and switches too. Your files and
+apps stay. With Secure Boot on, a blue screen asks about a key at the next restart: choose
+**Enroll MOK**, then **Continue** and **Yes**, type `universalblue` and choose **Reboot**.
+
 ### Already on your computer
 
 Oni Blue's own apps: **Welcome to Oni Blue** (this guide), **Your Style**, **Title bars**,

@@ -1,16 +1,28 @@
 # How Oni Blue is released
 
 Every night at 06:00 UTC, and when run by hand (GitHub → Actions → **build-image** →
-Run workflow, on `main`), GitHub builds Oni Blue DX for **x86 and ARM**
-(`.github/workflows/build.yml`). A push to `main` doesn't start a build; pull requests
-are built and tested but publish nothing.
+Run workflow, on `main`), GitHub builds Oni Blue DX for **x86 and ARM**, and its two
+NVIDIA images for x86 (`.github/workflows/build.yml`). A push to `main` doesn't start a
+build; pull requests are built and tested but publish nothing.
+
+| Image | For | Architectures |
+|---|---|---|
+| `oni-blue-dx` | AMD and Intel graphics, and NVIDIA on the open-source driver | x86, ARM |
+| `oni-blue-dx-nvidia` | NVIDIA's driver (open modules): GTX 16, RTX 20 and newer | x86 |
+| `oni-blue-dx-nvidia-legacy` | NVIDIA's 580 driver: GTX 900, GTX 10 and Titan V | x86 |
+
+The NVIDIA images are DX plus Universal Blue's signed driver (`nvidia/`, MAINTAINING →
+NVIDIA images). `ujust graphics` switches a PC between them.
 
 1. **Build.** Both architectures build natively on GitHub's own x86 and ARM machines.
    The build runs its checks (packages, services, the splash, `bootc container lint`).
    If any check fails, nothing is published.
-2. **Boot test.** The x86 image boots in a throwaway VM (bcvk) and runs its own
-   self-test (`/usr/libexec/oni-blue/self-test --ephemeral`).
-3. **Publish** to `ghcr.io/onitsoga-labs/oni-blue-dx` as one image for both architectures:
+2. **Boot test.** Each x86 image boots in a throwaway VM (bcvk) and runs its own
+   self-test (`/usr/libexec/oni-blue/self-test --ephemeral`, `scripts/boot-test.sh`).
+   The NVIDIA images boot there without an NVIDIA card, as on a PC whose card isn't
+   used yet.
+3. **Publish** to `ghcr.io/onitsoga-labs/<image>`, DX as one image for both
+   architectures. Each image gets these tags:
 
 | Tag | What it is |
 |---|---|
@@ -19,12 +31,17 @@ are built and tested but publish nothing.
 | `:<commit>` | Every published build, to go back to any day |
 | `:latest` | Same as `:testing`, for older test setups |
 
-If the boot test fails, `:testing` still updates but `:stable` stays on the last good
-build. GitHub emails the repo owner when a run fails.
+If an image's boot test fails, its `:testing` still updates but its `:stable` stays on
+the last good build; the other images go on. GitHub emails the repo owner when a run
+fails.
 
-Every `:stable` build on `main` also gets an installer ISO on the
+Every `:stable` image on `main` also gets an installer ISO on the
 [download page](https://oniblue.onitsoga.com/download/), kept 7 days
-([WEBSITE.md](WEBSITE.md)).
+([WEBSITE.md](WEBSITE.md)): one per x86 image, and DX for ARM. The live system on every
+stick is DX (it starts on any graphics card); only the image it installs differs. The
+ARM ISO builds as root on GitHub's ARM runner (`make-iso.sh --no-vm`, no KVM there). It's
+new, so a failure there doesn't fail the run. There's no ARM boot test yet: ARM's
+`:stable` follows the x86 boot test.
 
 ## Release notes
 
@@ -34,8 +51,8 @@ downloads nothing extra.
 - **A commit subject is a release note.** Write it for the person at the PC, as
   "Area: what changed" ("Dock: toolbox apps can be pinned"). Subjects that start with
   `Build:`, `Test VM:`, `CI:`, `README:`, `Installer:` or `Docs:` stay out, and so do
-  merges and `WIP`. Only commits that change `system_files/`, `build_files/` or
-  `Containerfile` count, since nothing else reaches a PC.
+  merges and `WIP`. Only commits that change `system_files/`, `build_files/`,
+  `Containerfile` or `nvidia/` count, since nothing else reaches a PC.
 - `scripts/release-notes.sh` writes the newest 300 to
   `system_files/usr/share/oni-blue/release-notes.json` (gitignored). `scripts/build.sh`
   runs it before every local build and CI's "Release notes" step before every image
@@ -78,10 +95,13 @@ downloads nothing extra.
 
 ## Make the image public (one-time, owner only)
 
-New GitHub packages start private, and then PCs can't download updates. Open
-[the oni-blue-dx package](https://github.com/orgs/Onitsoga-Labs/packages/container/package/oni-blue-dx)
-→ **Package settings → Change visibility → Public**. Check it worked with
-`skopeo inspect docker://ghcr.io/onitsoga-labs/oni-blue-dx:stable` (no login needed).
+New GitHub packages start private, and then PCs can't download updates. Open each
+package ([oni-blue-dx](https://github.com/orgs/Onitsoga-Labs/packages/container/package/oni-blue-dx),
+[oni-blue-dx-nvidia](https://github.com/orgs/Onitsoga-Labs/packages/container/package/oni-blue-dx-nvidia),
+[oni-blue-dx-nvidia-legacy](https://github.com/orgs/Onitsoga-Labs/packages/container/package/oni-blue-dx-nvidia-legacy))
+→ **Package settings → Change visibility → Public**. Until then the publish job ends
+with "An image is private" (it still signs everything first). Check it worked with
+`skopeo inspect docker://ghcr.io/onitsoga-labs/<image>:stable` (no login needed).
 
 ## Signing (one-time setup, owner only)
 

@@ -1988,9 +1988,32 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
 - The wizard is `installer/files/usr/share/oni-blue/installer/shell.qml`; the root
   backend is `installer/files/usr/libexec/oni-blue/oni-install` (disks / start / finish).
   The backend talks to the wizard in lines: `STEP id text`, `DETAIL text`,
-  `PROGRESS pct done total` (bytes on the new disk against the image size) and
-  `ERROR text`. Any failed command stops it with an ERROR naming the command; tool
-  output goes to `/run/oni-install/install.log` (bootc's to `bootc.log`).
+  `PROGRESS pct done total` (bytes on the new disk against the image size),
+  `RECOVERY key`, `MOK queued|failed` and `ERROR text`. Any failed command stops it with
+  an ERROR naming the command; tool output goes to `/run/oni-install/install.log`
+  (bootc's to `bootc.log`).
+- **One installer per image** (2026-12-06). The live system on every stick is DX (`IMAGE`,
+  it starts on any graphics card); `PAYLOAD` is the image it installs, copied onto the
+  stick under its published name (`ghcr.io/onitsoga-labs/<IMAGE_ID>:stable`, from the
+  payload's os-release). `installer/Containerfile` writes that name to
+  `/usr/share/oni-blue/installer/payload` as its last step, so the live part is the same
+  for every image. `PAYLOAD=localhost/oni-blue-dx-nvidia:dev scripts/make-iso.sh` makes
+  the NVIDIA installer locally.
+- **Graphics note** (Confirm screen): the wizard runs `graphics --json` and reads the
+  payload file. When this PC's cards fit another image (`recommend` differs from the
+  stick's variant), one line says which and why. The install goes on either way; the
+  installed system's login notice offers the switch.
+- **Secure Boot** (NVIDIA payloads): `oni-install finish` checks `mokutil --sb-state`
+  and `--test-key`, then queues Universal Blue's key (`secureboot_key`, password
+  `universalblue`, `--timeout -1`) and prints `MOK queued`. The Done screen then shows
+  the three MokManager steps first; the stick card, its auto-restart and Restart wait
+  for **Got it** (`doneReady`). French keyboards get a line about the US layout
+  (universalblue's a is the Q key on AZERTY). More in Graphics (NVIDIA images) → Secure Boot.
+- **ARM: `--no-vm`** (CI's ARM runner, no KVM). The same steps run as root on the machine
+  through sudo: root's image storage for this build only is `output/iso/work/storage`
+  (`CONTAINERS_STORAGE_CONF`), your storage is read the same read-only way, and
+  `output/iso/work` goes at exit. It needs passwordless sudo, so it's for CI, not a
+  desktop. Untested outside CI.
 - Steps: Welcome, Disk, Account, Style, Wallpapers, Internet, Apps (the stick's apps, then
   Browser, only with internet), Privacy, Install (owner's order,
   2026-11-29). One screen per topic; page numbers in `shell.qml`: 0 welcome, 1 disk,
@@ -3679,3 +3702,156 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   The build checks the units and DMS's `powermenu` IPC. Offline test:
   `scripts/test-whats-new/run.sh` (fake `rpm-ostree` and `dms` in the built image).
   [RELEASES.md](RELEASES.md) → Release notes.
+
+## Graphics (NVIDIA images)
+
+Each edition comes as three images (x86 only for the NVIDIA ones):
+
+| Variant | Image | Driver | Cards |
+|---|---|---|---|
+| standard | `oni-blue-dx` | Mesa; nouveau for NVIDIA | AMD, Intel, NVIDIA too old for the others |
+| nvidia | `oni-blue-dx-nvidia` | NVIDIA's current driver, open modules | GTX 16, RTX 20 and newer (Turing on) |
+| nvidia-legacy | `oni-blue-dx-nvidia-legacy` | NVIDIA's 580 driver, closed modules | GTX 900, GTX 10, Titan V (Maxwell, Pascal, Volta) |
+
+The base edition will use the same suffixes (`oni-blue`, `oni-blue-nvidia`,
+`oni-blue-nvidia-legacy`); the tools below take the edition from the image name.
+
+### Building them (`nvidia/`)
+
+- `scripts/build-nvidia.sh [nvidia|nvidia-legacy]` builds both (or one) on top of a DX
+  image already built (`BASE`, default `localhost/oni-blue-dx:dev`), then repacks them
+  (`ONI_RECHUNK=0` skips that). CI runs it on the amd64 runner right after DX. The
+  Containerfile is `nvidia/Containerfile`; the context is the repo root, so it can copy
+  the Secure Boot key in even onto a DX built before the key existed.
+- **The driver:** Universal Blue's akmods images, `ghcr.io/ublue-os/akmods-nvidia-open`
+  (current driver) and `akmods-nvidia-lts` (580). Each holds the signed kernel module
+  RPM, negativo17's driver RPMs and ublue's `nvidia-install.sh`, which `nvidia/build.sh`
+  runs (`MULTILIB=0`: Steam is a Flatpak with its own 32-bit parts). That script reads
+  os-release's `ID` for dnf's COPR plugin, so the build sets `ID=fedora` while it runs
+  and puts `ID=oni-blue` back (a build check).
+- **The kernel:** `build-nvidia.sh` asks for the tag built for DX's own kernel,
+  `main-45-<kernel>`. When ublue hasn't built that one yet it takes `main-45`, and
+  `nvidia/build.sh` swaps in the kernel that driver was built for (from the same akmods
+  image), as Bluefin and Bazzite do. Not tried yet: force it with
+  `AKMODS_TAG=main-45-<an older kernel>` to test.
+- **Build checks:** the driver's version matches the kmod's; `modinfo -k` finds it for
+  the kernel; it's signed with the key in `/usr/share/oni-blue/secureboot` (compare
+  `modinfo -F sig_key` with the certificate's **serial**, not its key id: sign-file names
+  the key by serial); it's in the initramfs (rebuilt with ublue's dracut setting, which
+  loads Intel and AMD graphics first); the suspend setting, kernel arguments and
+  os-release names; `nvidia/checks.sh`. A check that pipes into `grep -q` writes to a
+  file first: `set -o pipefail` counts the writer's SIGPIPE when grep stops early (that
+  failed the initramfs check once).
+- **Booting:** `rd.driver.blacklist=nouveau,nova_core` and a modprobe blacklist (kargs
+  in `/usr/lib/bootc/kargs.d/00-oni-nvidia.toml`); the legacy image adds
+  `nvidia-drm.modeset=1`. No `initcall_blacklist=simpledrm`: without NVIDIA's driver
+  (Secure Boot, a PC without the card) the basic display driver still shows a picture.
+- **Services:** `nvidia-persistenced` off (it would keep a laptop's NVIDIA chip awake);
+  the legacy image turns on `nvidia-suspend`, `-resume` and `-hibernate`.
+  `nvidia-cdi-refresh` runs only when the driver is loaded (`ConditionPathExists=
+  /proc/driver/nvidia/version`, our drop-in): without it nvidia-smi fails, the unit
+  restarts until it gives up, and the self-test counts two failed units. nvidia-settings'
+  autostart (it loads X11 settings, nothing for Hyprland) is removed, since it failed at
+  every login on a PC without the card.
+- **Size:** the driver adds about 1 GB (CUDA libraries, and Xorg as a dependency).
+- **Tests:** CI boot-tests each image like DX (`scripts/boot-test.sh`) in a VM without an
+  NVIDIA card. Locally: `IMAGE=localhost/oni-blue-dx-nvidia:dev scripts/vm-update.sh`
+  switches the test VM to it; the self-test should pass there too. Secure Boot:
+  `VM_SECUREBOOT=1 scripts/run-vm.sh` (OVMF with Microsoft's keys). Without an NVIDIA card
+  the driver never loads, but `modprobe nvidia` still shows the key check: "Key was
+  rejected by service" before enrolling, "No such device" after.
+- Credits: README → Credits (ublue's akmods, negativo17, NVIDIA Container Toolkit);
+  `scripts/check-credits.sh` scans `nvidia/` too.
+
+### Which image fits (`/usr/libexec/oni-blue/graphics`)
+
+- Cards: display controllers in `/sys/bus/pci/devices` (class 0300, 0302, 0380), named
+  from `/usr/share/hwdata/pci.ids`. Everything is read on the PC; nothing is sent.
+- An NVIDIA card's family comes from the chip codename that starts its pci.ids name
+  ("GA104 [GeForce RTX 3070]"): TU, GA, AD, GB, GH are `nvidia`; GM, GP, GV are
+  `nvidia-legacy`; GK, GF, GT, G8x/G9x, NV, C, MCP are too old and stay standard. A card
+  newer than the PC's pci.ids goes by its device id: 0x1E00 and up `nvidia`,
+  0x1340 to 0x1DFF `nvidia-legacy`, lower too old. When NVIDIA starts a new chip family,
+  add its codename to `CURRENT`.
+- What fits: any `nvidia` card gives `nvidia`, else any legacy card `nvidia-legacy`, else
+  standard. A laptop with Intel or AMD graphics plus NVIDIA gets the NVIDIA image. Not x86:
+  always standard.
+- The image in use: the booted deployment's `container-image-reference` (`rpm-ostree
+  status --json`); `next` is the first deployment when it's another image (a switch
+  waiting for the restart). When rpm-ostree doesn't answer: `IMAGE_ID`, then `VARIANT_ID`,
+  from `/usr/lib/os-release`, with no channel. On the live USB (`oni-install` is there)
+  the image fields are null; the installer reads `cards` and `recommend` from `--json`.
+- `graphics` (summary), `--json`, `recommend`, `switch VARIANT [--dry-run]` (root),
+  `enroll` (root), `notify` (the login notice). Exit 3 means nothing to do.
+- `switch` rebases the next deployment's reference with only the image name changed: the
+  same registry, transport (the signature check) and tag, so the channel stays. The same
+  variant, or a PC that follows something other than an ONI BLUE image: nothing changes.
+- Tests point it at fake data with `ONI_GRAPHICS_SYSFS`, `ONI_GRAPHICS_PCI_IDS`,
+  `ONI_GRAPHICS_OS_RELEASE`, `ONI_GRAPHICS_KEY`, `ONI_GRAPHICS_RPM_OSTREE` and
+  `ONI_GRAPHICS_MOKUTIL`. pkexec and sudo drop them.
+
+`ujust graphics` shows the summary and offers the image that fits (y/N). With a name
+(`standard`, `nvidia`, `nvidia-legacy`) it switches, and asks first when that one doesn't
+fit the cards. One admin prompt: `pkexec /usr/libexec/oni-blue/graphics switch NAME`.
+Then it offers to restart. `ujust graphics secureboot` queues the key again.
+
+### Secure Boot
+
+- The NVIDIA images' driver is signed with Universal Blue's key,
+  `/usr/share/oni-blue/secureboot/ublue-akmods.der` (in every image, so the standard
+  image can queue it before a switch). With Secure Boot on, the PC loads the driver only
+  after the person enrolls that key in shim's MokManager, once.
+- Before a switch to an NVIDIA image, with Secure Boot on and the key not enrolled,
+  `graphics switch` runs `mokutil --timeout -1` (MokManager waits instead of going on
+  after 10 seconds) and `mokutil --import` with the password `universalblue` twice on
+  stdin, as Bazzite, Bluefin and the installer (`oni-install`) do.
+- At the restart: choose Enroll MOK, Continue, Yes (it starts on No), type `universalblue`
+  (MokManager uses a US keyboard layout), then Reboot. With `--timeout -1` MokManager opens
+  straight on its menu, with no "Press any key" screen first. `ujust graphics` prints these
+  steps before and after the switch. Tried 2026-12-07 in the Secure Boot VM
+  (`VM_SECUREBOOT=1`): before enrolling, `modprobe nvidia` fails with "Key was rejected by
+  service"; after, the kernel loads "Universal Blue: ublue kernel" at boot and `modprobe`
+  gets as far as the card ("No such device" in a VM without one).
+- Missed it: the driver doesn't load and the basic display driver shows the desktop
+  (`nvidia/build.sh` keeps simpledrm). The login notice then offers Set up.
+- Reading it: `mokutil --sb-state` ("SecureBoot enabled") and `mokutil --test-key`
+  ("already enrolled" or "not enrolled"). No mokutil or no EFI: unknown (null), and
+  nothing is queued. The build checks that mokutil is in the image.
+
+### The login notice (`oni-graphics-check.service`)
+
+- A user unit for every account but the greeter, never on the live USB. 10 seconds after
+  login it runs `graphics notify`, which shows one notification, only when:
+  an NVIDIA card fits an NVIDIA image and the PC runs (or switches to) another one;
+  the PC runs an NVIDIA image with no card NVIDIA's driver supports (offers standard);
+  or it runs an NVIDIA image with Secure Boot on and the key not enrolled.
+- Buttons: Switch or Set up (opens `ujust graphics NAME` or `ujust graphics secureboot`
+  in a terminal through `launch --terminal`), Not now (asks at the next login), and
+  Don't ask again (kept per offer in `~/.local/state/oni-blue/graphics.json` as
+  `{"never": ["nvidia"]}`; another card's offer asks again).
+- Its words are keys in the shared helper translations
+  (`/usr/share/oni-blue/i18n/translations`), every language. Terminal text stays English.
+- `Type=exec`, like `oni-whats-new.service`: it waits on the buttons, up to a day.
+
+### NVIDIA images only (`nvidia/system_files`)
+
+- `oni-nvidia-flatpak-sync.service` (`nvidia/build.sh` enables it): Flatpak apps use
+  NVIDIA's driver through a matching Flathub part per driver version. At boot, when system
+  Flatpak has runtimes and a `flathub` remote, it installs
+  `org.freedesktop.Platform.GL.nvidia-<version>//1.4` and `GL32` for the running driver
+  (`/sys/module/nvidia/version`, dots as dashes) when they're missing. `flatpak update`
+  would fetch them too, but only at its next run; until then Steam's Flatpak can't start
+  after a driver update. `Type=exec` like `oni-flatpak-install.service`; offline it tries
+  again every 15 minutes.
+- `/etc/xdg/uwsm/env-hyprland.d/nvidia`: uwsm sources it after
+  `/etc/xdg/uwsm/env-hyprland`. When NVIDIA's driver is loaded and there's no Intel or AMD
+  display controller, it sets `LIBVA_DRIVER_NAME=nvidia` and `NVD_BACKEND=direct`, so
+  video decodes on the card (libva-nvidia-driver). Laptops with two chips get nothing.
+  The person's `~/.config/uwsm/env-hyprland` wins.
+- `nvidia/checks.sh`: build checks for these files; `nvidia/build.sh` runs it last.
+
+Offline test, on the host with no image: `scripts/test-graphics/run.sh` (fake sysfs,
+pci.ids, rpm-ostree, mokutil, dms, launch, pkexec, systemctl and flatpak; the `ujust`
+part needs `just`). It covers AMD, Intel, RTX 3070, GTX 1070, GTX 680, an Intel + RTX 4060
+laptop, an RTX 5090 missing from pci.ids and a Titan V, the switch plan, Secure Boot, the
+notice and its buttons, German, the recipe, the uwsm file and the Flatpak sync.
