@@ -30,9 +30,16 @@ size=$(stat -c %s "/usr/lib/modules/$KVER/initramfs.img")
 echo "live initramfs: $((size / 1048576)) MB"
 [ "$size" -lt $((160 * 1048576)) ]
 lsinitrd "/usr/lib/modules/$KVER/initramfs.img" > /tmp/initrd.list
-if grep -q 'usr/lib/firmware/nvidia/' /tmp/initrd.list; then echo "FAIL: NVIDIA firmware in the live initramfs" >&2; exit 1; fi
+# NVIDIA's graphics firmware stays out. ARM kernels also have drivers for NVIDIA's Tegra
+# chips (USB controller, display engine) with small firmware in nvidia/tegra*: an ARM
+# board may need those to start from the stick, so they may stay. Through a file, not a
+# pipe: with pipefail, grep -q ending a pipe early reads as a failure.
+grep 'usr/lib/firmware/nvidia/' /tmp/initrd.list | grep -v 'usr/lib/firmware/nvidia/tegra' > /tmp/nvidia.list || true
+if [ -s /tmp/nvidia.list ]; then
+    echo "FAIL: NVIDIA graphics firmware in the live initramfs:" >&2; cat /tmp/nvidia.list >&2; exit 1
+fi
 grep -q 'usr/lib/dracut/hooks\|dmsquash-live' /tmp/initrd.list
-rm -f /tmp/initrd.list
+rm -f /tmp/initrd.list /tmp/nvidia.list
 # shim + GRUB for the ISO (image-builder reads them from /boot/efi)
 mkdir -p /boot/efi && cp -ra /usr/lib/efi/*/*/EFI /boot/efi
 
