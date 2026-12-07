@@ -3,6 +3,8 @@
 # Cloud models and web search are off in ~/.ollama/server.json until the person turns
 # them on (ollama-update writes it once). docs/MAINTAINING.md -> AI tools -> Ollama.
 [Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
 Description=Ollama: run AI models on this PC
 ConditionPathExists=%h/.local/share/ollama/current/bin/ollama
 
