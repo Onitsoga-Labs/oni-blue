@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { checksum, fileUrl, groupBuilds, listBuilds, renderBuilds } from '../worker/builds.js';
+import { capitals } from '../src/lib/caps.js';
 import { EDITIONS, GRAPHICS, MACHINES, graphicsFromRenderer, groupName, imageFor, imageParts, parseKey, rendererName } from '../src/lib/editions.js';
 
 const object = (key, day) => ({ key, size: 5_378_736_128, uploaded: new Date(`2026-12-0${day}T10:00:00Z`) });
@@ -134,4 +135,13 @@ test('guesses the graphics from what the browser reports, and only then', () => 
   assert.equal(rendererName('ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1660 SUPER/PCIe/SSE2, OpenGL 4.5.0)'), 'NVIDIA GeForce GTX 1660 SUPER');
   assert.equal(rendererName('ANGLE (AMD, AMD Radeon RX 6800 XT (0x000073BF) Direct3D11 vs_5_0 ps_5_0, D3D11)'), 'AMD Radeon RX 6800 XT');
   assert.equal(rendererName('NVIDIA GeForce GTX 980, or similar'), 'NVIDIA GeForce GTX 980');
+  assert.equal(rendererName('AMD Radeon 780M Graphics (radeonsi, phoenix, ACO, DRM 3.64, 6.18.59)'), 'AMD Radeon 780M Graphics');
+  assert.equal(rendererName('Mesa Intel(R) UHD Graphics 620 (KBL GT2)'), 'Intel UHD Graphics 620');
+  assert.equal(rendererName('ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)'), 'Intel Iris Xe Graphics');
+});
+
+test('the download list writes the name in capitals, like the built pages', () => {
+  assert.equal(capitals('<h2 title="Oni Blue">Oni Blue DX for ARM PCs</h2>', true),
+    '<h2 title="ONI BLUE"><oni-text><oni-name>ONI BLUE</oni-name> DX for ARM PCs</oni-text></h2>');
+  assert.equal(capitals('Oni Blue DX'), 'ONI BLUE DX');
 });

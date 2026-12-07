@@ -51,7 +51,7 @@ export const fileUrl = (base, key) => `${base}/${key.split('/').map(encodeURICom
 
 // Icons from the page's own sprite (download.astro → SPRITE), so the Worker sends no SVG of its own
 export const SPRITE = ['download-simple', 'clock-counter-clockwise', 'desktop-tower', 'cpu', 'apple-logo', 'code', 'desktop',
-  'monitor', 'graphics-card', 'flask', 'lock-key', 'caret-right'];
+  'monitor', 'graphics-card', 'flask', 'lock-key', 'caret-right', 'copy', 'file-text'];
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const tag = (name, text) => `<span class="tag">${icon(name)}${escape(text)}</span>`;
 
@@ -91,9 +91,12 @@ export function renderBuilds(builds, shas, base) {
 <p class="tags">${tags}</p>
 <h2 id="${escape(id)}">${escape(groupName(image, arch))}</h2>
 ${arch === 'aarch64' && !asahi ? '<p>This installer is for ARM computers that boot with UEFI, such as ARM workstations. On Snapdragon X laptops, whether it works depends on the model.</p>' : ''}
-<p>Newest: version <code>${escape(latest.version)}</code>, built ${time(latest.uploaded)}.</p>
-<p><a class="button" href="${url(latest)}">${icon('download-simple')}Download the ISO · ${gigabytes(latest.size)}</a></p>
-${sha ? `<p class="sha">SHA-256 <code>${sha}</code></p>` : ''}
+<div class="get">
+<a class="button big" href="${url(latest)}">${icon('download-simple')}Download the ISO · ${gigabytes(latest.size)}</a>
+<p class="risk">${icon('flask')}<span>Very experimental: try it on a spare PC or in a virtual machine. Installing erases the whole disk. <a href="#experimental">What that means</a></span></p>
+</div>
+<p class="meta">Version <code>${escape(latest.version)}</code>, built ${time(latest.uploaded)}</p>
+${sha ? `<p class="sha"><span>SHA-256</span><code>${sha}</code><button type="button" data-copy="${sha}">${icon('copy')}<span>Copy</span></button><a href="${url(latest)}.sha256">${icon('file-text')}SHA-256 file</a></p>` : ''}
 ${nvidia ? secureBoot : ''}
 </div>
 <details class="all-builds">

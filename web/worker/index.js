@@ -3,6 +3,7 @@
 // Everything else is a plain file.
 import { checksum, fileUrl, groupBuilds, listBuilds, renderBuilds } from './builds.js';
 import { contact } from './contact.js';
+import { capitals } from '../src/lib/caps.js';
 
 export default {
   async fetch(request, env) {
@@ -32,7 +33,7 @@ export default {
       const builds = await listBuilds(env.FILES);
       const shas = {};
       for (const g of groupBuilds(builds)) shas[g.builds[0].key] = await checksum(env.FILES, g.builds[0]);
-      block = renderBuilds(builds, shas, env.FILES_URL);
+      block = capitals(renderBuilds(builds, shas, env.FILES_URL), true);
     } catch (error) {
       console.error('download list failed', error);
       return page; // the page's own fallback text

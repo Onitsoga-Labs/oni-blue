@@ -19,9 +19,9 @@ export const MACHINES = [
     text: 'Most desktops and laptops, including every Windows PC that isn’t ARM.', tech: 'x86_64' },
   { id: 'arm', arch: 'aarch64', name: 'An ARM PC', icon: 'cpu',
     text: 'Snapdragon X laptops and other ARM computers.', tech: 'aarch64' },
-  { id: 'mac', arch: 'aarch64', asahi: true, name: 'A Mac with Apple M1 or M2', icon: 'apple-logo',
+  { id: 'mac', arch: 'aarch64', asahi: true, name: 'A Mac with M1 or M2', icon: 'apple-logo',
     text: 'Through Asahi Linux. It installs from inside macOS.', tech: 'Asahi, aarch64' },
-  { id: 'bootc', name: 'Already on a bootc system', icon: 'terminal-window',
+  { id: 'bootc', name: 'Already on bootc', icon: 'terminal-window',
     text: 'Bluefin, Aurora, Bazzite and others: switch with one command.', tech: 'any' },
 ];
 
@@ -85,5 +85,8 @@ export function graphicsFromRenderer(renderer = '') {
  *  "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 Direct3D11 vs_5_0 ps_5_0, D3D11)" → "NVIDIA GeForce RTX 3080". */
 export function rendererName(renderer) {
   const inner = /^ANGLE \([^,]*, (.*)\)$/.exec(renderer)?.[1] ?? renderer;
-  return inner.split(/ Direct3D|\/PCIe|, OpenGL|, or similar| \(0x/)[0].trim().slice(0, 80);
+  // Only the card's name means something to the visitor: no (R) or (TM) marks, and not the
+  // "Mesa" prefix or driver in brackets ("AMD Radeon 780M Graphics (radeonsi, phoenix, ACO, …)")
+  return inner.split(/ Direct3D|\/PCIe|, OpenGL|, or similar| \(0x/)[0]
+    .replace(/\((R|TM)\)/gi, '').replace(/^Mesa /, '').replace(/\s*\([^()]*\)$/, '').trim().slice(0, 80);
 }

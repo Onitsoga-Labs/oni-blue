@@ -189,7 +189,8 @@ never in `web/`. If something moved so a script can't find it, the build fails w
 message saying what.
 
 After every build, `web/scripts/caps.mjs` writes the name in capitals (ONI BLUE), in the
-boot screen's font, on the built pages. Then two checks run, and either one stops the deploy:
+boot screen's font, on the built pages (`web/src/lib/caps.js`, which the Worker also runs on
+the download list it adds). Then two checks run, and either one stops the deploy:
 
 - `web/scripts/check-sync.mjs`: every link into the repo on GitHub points at a file that
   exists; every shortcut the site shows is bound in `binds.lua`; every `ujust` command it
@@ -200,8 +201,9 @@ boot screen's font, on the built pages. Then two checks run, and either one stop
   is frosted glass, never plain transparency, and the blur survives the build.
 
 The download page is filled from the bucket on each visit (`web/worker/`), so a new ISO
-shows up with no deploy. The Worker groups the files by image and arch, and the picker
-on the page (which computer, which edition) shows the group that matches. The editions
+shows up with no deploy. The Worker groups the files by image and arch, and the page's
+wizard (computer, graphics, then the download and the USB stick, like the installer)
+shows the group that matches. The editions
 and computers it knows are in `web/src/lib/editions.js`: a new edition or architecture
 appears as soon as its first file lands, and only a new kind of computer needs a change
 there. `/download/latest` points at the newest Oni Blue DX for x86_64;

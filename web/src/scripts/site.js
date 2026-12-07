@@ -905,14 +905,24 @@ const openAnswer = () => {
 addEventListener('hashchange', openAnswer);
 openAnswer();
 
-// --- Download: pick your computer, graphics and edition, see the right file ---------------
+// --- Download: the installer, in the browser -------------------------------------------------
+// One question per pane under the installer's step bar (download.astro). Without JavaScript
+// every pane stacks (site.css); here the browser's guess pre-answers each question, and the
+// Download step shows the one installer that fits
 for (const picker of document.querySelectorAll('[data-picker]')) {
-  const sets = [...document.querySelectorAll('.build-set')];
-  const notYet = [...document.querySelectorAll('[data-not-yet]')];
-  const steps = [...picker.querySelectorAll('fieldset')];
-  const graphicsStep = picker.querySelector('[data-step="graphics"]');
+  const sets = [...picker.querySelectorAll('.build-set')];
+  const notYet = [...picker.querySelectorAll('[data-not-yet]')];
+  const panes = [...picker.querySelectorAll('[data-pane]')];
+  const chips = [...picker.querySelectorAll('[data-go]')];
+  const back = picker.querySelector('[data-back]');
+  const next = picker.querySelector('[data-next]');
+  const finish = picker.querySelector('[data-finish]');
   const guessLine = picker.querySelector('[data-guess]');
   const graphicsLine = picker.querySelector('[data-graphics-guess]');
+  const editionHint = picker.querySelector('[data-edition-hint]');
+  const editionPick = picker.querySelector('.edition-pick');
+  const risk = picker.querySelector('#experimental');
+  let riskWanted = false;
   const byId = (list, id) => list.find((x) => x.id === id);
   const value = (name) => picker.querySelector(`input[name="${name}"]:checked`).value;
   const check = (name, id) => { picker.querySelector(`input[name="${name}"][value="${id}"]`).checked = true; };
@@ -920,70 +930,196 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
   // Every installer a computer could have, over the editions and its graphics
   const images = (m) => EDITIONS.flatMap((e) => (graphicsFor(m).length ? graphicsFor(m) : [null]).map((g) => imageFor(e, m, g)));
   const badge = (input, text, ok) => {
-    const b = input.closest('.option').querySelector('[data-badge]');
+    const b = input.closest('label').querySelector('[data-badge]');
     b.textContent = text;
     b.classList.toggle('ok', ok);
   };
+  const machine = () => byId(MACHINES, value('machine'));
+
+  // The steps this computer has: graphics for PCs and bootc systems, the USB stick for
+  // anything with an installer (Macs install from macOS, bootc systems switch in place)
+  let at = 'machine';
+  const route = () => {
+    const m = machine();
+    return panes.map((p) => p.dataset.pane)
+      .filter((id) => (id !== 'graphics' || graphicsFor(m).length > 0) && (id !== 'usb' || (m.arch && !m.asahi)));
+  };
+  const labelOf = (id) => chips.find((c) => c.dataset.go === id).querySelector('[data-label]').textContent;
+  const paint = () => {
+    const steps = route();
+    if (!steps.includes(at)) at = 'download';
+    const i = steps.indexOf(at);
+    const bootc = !machine().arch;
+    picker.toggleAttribute('data-switch', bootc);
+    for (const c of chips) {
+      const k = steps.indexOf(c.dataset.go);
+      const li = c.closest('li');
+      li.hidden = k < 0;
+      li.dataset.state = k < i ? 'done' : k === i ? 'now' : 'next';
+      if (k === i) c.setAttribute('aria-current', 'step'); else c.removeAttribute('aria-current');
+      if (c.dataset.go === 'download') c.querySelector('[data-label]').textContent = bootc ? 'Switch' : 'Download';
+    }
+    panes.forEach((p) => { p.hidden = p.dataset.pane !== at; });
+    back.hidden = i === 0;
+    const after = steps[i + 1];
+    next.hidden = !after;
+    finish.hidden = Boolean(after) || Boolean(machine().asahi);
+    // Phones show plain "Next" (site.css hides .to); the step bar names the step there
+    if (after) {
+      const to = Object.assign(document.createElement('span'), { className: 'to', textContent: `: ${labelOf(after)}` });
+      next.querySelector('span').replaceChildren('Next', to);
+    }
+    // On the Download step the download itself is the main button
+    next.classList.toggle('button', at !== 'download');
+    next.classList.toggle('ghost', at === 'download');
+  };
+  // Moving between steps: the new pane comes in from the side you're heading to, and takes
+  // the focus, so a screen reader reads its question next
+  const go = (id, focus = true) => {
+    const steps = route();
+    if (!steps.includes(id)) return;
+    const from = steps.indexOf(at);
+    const to = steps.indexOf(id);
+    at = id;
+    paint();
+    const pane = panes.find((p) => p.dataset.pane === id);
+    if (!calm.matches && from !== to) {
+      pane.animate([{ opacity: 0, translate: `${to < from ? -36 : 36}px 0`, filter: 'blur(6px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
+        { duration: 460, easing: 'cubic-bezier(.33,1,.68,1)' });
+    }
+    if (focus) {
+      pane.focus({ preventScroll: true });
+      if (picker.getBoundingClientRect().top < 0) picker.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+    }
+  };
+
   const show = () => {
-    const machine = byId(MACHINES, value('machine'));
+    const m = machine();
     const graphics = byId(GRAPHICS, value('graphics'));
     const edition = byId(EDITIONS, value('edition'));
-    // Graphics only for PCs and bootc systems; the steps that show count 1, 2, 3
-    graphicsStep.hidden = !graphicsFor(machine).length;
-    steps.filter((s) => !s.hidden).forEach((s, i) => { s.querySelector('.step').textContent = i + 1; });
     // What each choice has today, from what the bucket holds right now. With no list (the
-    // Worker didn't run, or the bucket is empty) the builds window says why instead
+    // Worker didn't run, or the bucket is empty) the builds block says why instead
     const known = sets.length > 0;
     for (const input of picker.querySelectorAll('input[name="machine"]')) {
-      const m = byId(MACHINES, input.value);
-      if (!m.arch) { badge(input, 'Works today', true); continue; }
-      const ready = images(m).some((image) => has(image, m.arch));
-      badge(input, ready ? 'Installer ready' : m.asahi ? 'Planned' : known ? 'No installer yet' : '', ready);
+      const o = byId(MACHINES, input.value);
+      if (!o.arch) { badge(input, 'Works today', true); continue; }
+      const ready = images(o).some((image) => has(image, o.arch));
+      badge(input, ready ? 'Installer ready' : o.asahi ? 'Planned' : known ? 'No installer yet' : '', ready);
     }
     for (const input of picker.querySelectorAll('input[name="graphics"]')) {
-      const ready = machine.arch && EDITIONS.some((e) => has(imageFor(e, machine, byId(GRAPHICS, input.value)), machine.arch));
-      badge(input, ready ? 'Installer ready' : known && machine.arch ? 'No installer yet' : '', Boolean(ready));
+      const ready = m.arch && EDITIONS.some((e) => has(imageFor(e, m, byId(GRAPHICS, input.value)), m.arch));
+      badge(input, ready ? 'Installer ready' : known && m.arch ? 'No installer yet' : '', Boolean(ready));
     }
     for (const input of picker.querySelectorAll('input[name="edition"]')) {
       const e = byId(EDITIONS, input.value);
       const ready = !e.planned || sets.some((s) => imageParts(s.dataset.image).edition === e);
-      badge(input, ready ? 'Available' : 'Planned', ready);
+      badge(input, ready ? '' : 'Planned', ready);
     }
-    const image = imageFor(edition, machine, graphics);
-    const match = machine.arch && sets.find((s) => s.dataset.image === image && s.dataset.arch === machine.arch);
-    // With no list at all, leave the builds window's own text alone
+    editionHint.textContent = edition.text;
+    const image = imageFor(edition, m, graphics);
+    const match = m.arch && sets.find((s) => s.dataset.image === image && s.dataset.arch === m.arch);
+    // With no list at all, leave the builds block's own text alone
     if (known) sets.forEach((s) => { s.hidden = s !== match; });
     const planned = edition.planned && !sets.some((s) => imageParts(s.dataset.image).edition === edition);
     let reason = null;
-    if (!machine.arch) reason = planned ? 'edition' : 'bootc';
+    if (!m.arch) reason = planned ? 'edition' : 'bootc';
     else if (!match && known) {
-      if (machine.asahi) reason = 'mac';
+      if (m.asahi) reason = 'mac';
       else if (planned) reason = 'edition';
-      else if (machine.arch === 'aarch64') reason = 'arm';
+      else if (m.arch === 'aarch64') reason = 'arm';
       else reason = graphics.nvidia ? 'nvidia' : 'build';
     }
     notYet.forEach((n) => { n.hidden = n.dataset.notYet !== reason; });
+    // Beside the Download button one experimental line says enough: the fold with the whole
+    // text opens from its link. Steps with no button (bootc, Mac, nothing yet) keep the fold
+    risk.hidden = Boolean(match) && !riskWanted;
+    // The edition changes nothing on a Mac, or where no edition has an installer yet
+    editionPick.hidden = Boolean(m.asahi) || ['arm', 'nvidia', 'build'].includes(reason);
     // Every switch command on the page names the picked image: an edition that has one,
     // with the graphics on PCs and bootc systems (no Mac image to switch to yet)
-    const rebase = imageFor(planned ? EDITIONS.find((e) => !e.planned) : edition, { arch: machine.arch }, graphics);
+    const rebase = imageFor(planned ? EDITIONS.find((e) => !e.planned) : edition, { arch: m.arch }, graphics);
     for (const box of document.querySelectorAll('[data-rebase]')) {
       const code = box.querySelector('code');
       code.textContent = code.textContent.replace(/\/oni-blue[a-z-]*:/, `/${rebase}:`);
       box.querySelector('[data-copy]').dataset.copy = code.textContent;
     }
-    document.querySelectorAll('[data-graphics-tag]').forEach((t) => { t.textContent = graphics.tag; });
-    if (match && !calm.matches) match.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'cubic-bezier(.33,1,.68,1)' });
+    picker.querySelectorAll('[data-graphics-tag]').forEach((t) => { t.textContent = graphics.tag; });
+    paint();
+    if (match && at === 'download' && !calm.matches) match.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'cubic-bezier(.33,1,.68,1)' });
   };
+
   // A guess never overrides what you picked yourself
   let touched = false;
-  picker.addEventListener('change', () => { touched = true; show(); });
+  picker.addEventListener('change', (e) => {
+    if (!e.target.matches('input[type="radio"]')) return;
+    touched = true;
+    show();
+  });
+  chips.forEach((c) => c.addEventListener('click', () => go(c.dataset.go)));
+  back.addEventListener('click', () => { const s = route(); go(s[s.indexOf(at) - 1]); });
+  next.addEventListener('click', () => { const s = route(); go(s[s.indexOf(at) + 1]); });
+  // Clicking a choice picks it and goes on, once its check has shown. The arrow keys only
+  // pick (the radio's own click lands on the input, not the tile); Enter goes on
+  let onward = 0;
+  picker.addEventListener('click', (e) => {
+    if (!e.target.closest('.option') || e.target.matches('input')) return;
+    clearTimeout(onward);
+    onward = setTimeout(() => { if (!next.hidden) next.click(); }, calm.matches ? 0 : 340);
+  });
+  picker.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !e.target.matches('.option input')) return;
+    e.preventDefault();
+    if (!next.hidden) next.click();
+  });
   for (const name of ['edition', 'graphics']) {
-    document.querySelectorAll(`[data-pick-${name}]`).forEach((b) => b.addEventListener('click', () => {
+    picker.querySelectorAll(`[data-pick-${name}]`).forEach((b) => b.addEventListener('click', () => {
       check(name, b.getAttribute(`data-pick-${name}`));
       touched = true;
       show();
     }));
   }
+
+  // Checking the download: Windows, Mac and Linux tabs, the visitor's own system first.
+  // Without JavaScript all three show, each starting with its system's name
+  const tabs = [...picker.querySelectorAll('[data-os]')];
+  const osPanels = [...picker.querySelectorAll('[data-os-panel]')];
+  const pickOs = (id, focus) => {
+    for (const t of tabs) {
+      const on = t.dataset.os === id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    }
+    osPanels.forEach((p) => { p.hidden = p.dataset.osPanel !== id; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pickOs(t.dataset.os));
+    t.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
+      if (step === undefined) return;
+      e.preventDefault();
+      pickOs(tabs[(i + step + tabs.length) % tabs.length].dataset.os, true);
+    });
+  });
+  const ua = navigator.userAgent;
+  pickOs(/Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Linux|X11|CrOS/.test(ua) && !/Android/.test(ua) ? 'linux' : 'windows');
+
+  // "What that means" beside the Download button shows the fold, even when the address
+  // already ends in #experimental (then no hashchange comes)
+  const openRisk = () => { riskWanted = true; risk.hidden = false; risk.open = true; };
+  picker.addEventListener('click', (e) => { if (e.target.closest('a[href="#experimental"]')) openRisk(); });
+
+  // A link to a part of the wizard (#usb, #experimental) opens its step
+  const toHash = () => {
+    const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const pane = target?.closest('[data-pane]');
+    if (!pane || !picker.contains(pane)) return;
+    if (target === risk) openRisk();
+    go(pane.dataset.pane, false);
+    if (target.matches('details')) target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: target === pane ? 'start' : 'center' }));
+  };
+  addEventListener('hashchange', toHash, { signal: ctl.signal });
 
   // The graphics, from what the browser's WebGL says. Firefox and Safari may only give a
   // generic name; then there's no guess
@@ -1003,32 +1139,35 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
     if (!kind) return;
     const g = byId(GRAPHICS, kind);
     if (g && !touched) check('graphics', g.id);
-    graphicsLine.textContent = `Your browser reports ${rendererName(raw)}; nothing was sent anywhere. ${g ? 'Installing on a different PC? Pick its graphics.' : 'Pick its series below.'}`;
+    graphicsLine.textContent = g
+      ? `Your browser reports ${rendererName(raw)}, so we picked ${g.name}. Installing on a different PC? Pick its graphics. Nothing was sent anywhere.`
+      : `Your browser reports ${rendererName(raw)}, an NVIDIA chip. Pick its series below. Nothing was sent anywhere.`;
     graphicsLine.hidden = false;
   };
 
   // A first guess at this computer, worked out in the browser; nothing is sent anywhere
   (async () => {
-    const ua = navigator.userAgent;
-    let machine = null;
+    let guess = null;
     let why;
     if (/iPhone|iPad|Android/i.test(ua)) why = 'You’re on a phone or tablet. Pick the computer you’ll install on.';
-    else if (/Macintosh|Mac OS X/.test(ua)) { machine = 'mac'; why = 'This looks like a Mac. Not sure which chip it has? Apple menu → About This Mac.'; }
+    else if (/Macintosh|Mac OS X/.test(ua)) { guess = 'mac'; why = 'This looks like a Mac. Not sure which chip it has? Apple menu → About This Mac.'; }
     else {
       const hints = await navigator.userAgentData?.getHighEntropyValues?.(['architecture']).catch(() => null);
       if (ctl.signal.aborted) return;
-      if (hints?.architecture === 'arm' || /aarch64|arm64/i.test(ua)) { machine = 'arm'; why = 'This looks like an ARM computer.'; }
-      else if (/Windows|Linux|X11|CrOS/.test(ua)) { machine = 'pc'; why = 'This looks like a PC with Intel or AMD.'; }
+      if (hints?.architecture === 'arm' || /aarch64|arm64/i.test(ua)) { guess = 'arm'; why = 'This looks like an ARM computer, so we picked ARM.'; }
+      else if (/Windows|Linux|X11|CrOS/.test(ua)) { guess = 'pc'; why = 'This looks like a PC with Intel or AMD, so we picked it.'; }
     }
-    if (machine && !touched) check('machine', machine);
+    if (guess && !touched) check('machine', guess);
     if (why) {
       guessLine.textContent = `${why} Your browser worked this out; nothing was sent anywhere.`;
       guessLine.hidden = false;
     }
-    if (machine === 'pc') guessGraphics();
+    if (guess === 'pc') guessGraphics();
     show();
   })();
   show();
+  toHash();
+  picker.dataset.ready = '';
 }
 
 // --- Contact form (worker/contact.js) ------------------------------------------------------

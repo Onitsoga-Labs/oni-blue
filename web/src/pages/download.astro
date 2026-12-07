@@ -1,4 +1,5 @@
 ---
+import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Command from '../components/Command.astro';
 import Icon from '../components/Icon.astro';
@@ -6,8 +7,9 @@ import IconSprite from '../components/IconSprite.astro';
 import { GITHUB, REBASE, breadcrumbs, organization, rebaseTo } from '../lib/site.js';
 import { EDITIONS, GRAPHICS, MACHINES, imageFor } from '../lib/editions.js';
 import { SPRITE } from '../../worker/builds.js';
+import installerDisk from '../../../docs/images/showcase/installer-disk.webp';
 
-const description = 'Download Oni Blue: pick your computer, graphics and edition, and get the right installer ISO for PCs with AMD, Intel or NVIDIA graphics, or for ARM. Every build from the last 7 days, boot-tested, with SHA-256 checksums.';
+const description = 'Download Oni Blue: pick your computer and graphics, and get the right installer ISO for PCs with AMD, Intel or NVIDIA graphics, or for ARM. Every build from the last 7 days, boot-tested, with SHA-256 checksums.';
 // The installers the page offers today, each with a link that always points at its newest
 const [dx] = EDITIONS;
 const pc = MACHINES.find((m) => m.id === 'pc');
@@ -31,45 +33,61 @@ const schema = [
     author: organization,
   },
 ];
-const usb = [
-  ['download-simple', 'Download the ISO and its SHA-256 file into the same folder. Use a stick of 8 GB or more.'],
-  ['shield-check', 'Check the download. On Linux, run <code>sha256sum -c *.iso.sha256</code> in that folder. On a Mac, <code>shasum -a 256 -c *.iso.sha256</code>. On Windows, <code>Get-FileHash file.iso</code> in PowerShell and compare it with the SHA-256 above.'],
-  ['usb', 'Write it with a tool that copies the image as it is, such as Fedora Media Writer or balenaEtcher.'],
-  ['power', 'Restart the PC and choose the stick in its boot menu (often F12, F10 or Esc).'],
+// The wizard's steps, as in the installer's own step bar. site.js shows the ones this computer
+// has: graphics for PCs and bootc systems, the USB stick for anything with an installer
+const STEPS = [
+  { id: 'machine', icon: 'desktop-tower', label: 'Computer' },
+  { id: 'graphics', icon: 'graphics-card', label: 'Graphics' },
+  { id: 'download', icon: 'download-simple', label: 'Download' },
+  { id: 'usb', icon: 'usb', label: 'USB stick' },
 ];
+// Checking the download, per system: site.js opens the visitor's own first
+const CHECKS = [
+  { id: 'windows', icon: 'windows-logo', name: 'Windows', code: '(Get-FileHash oni-blue*.iso).Hash', label: 'PowerShell command',
+    text: 'On Windows, run this in PowerShell in that folder, then compare what it prints with the SHA-256 next to the download.' },
+  { id: 'mac', icon: 'apple-logo', name: 'Mac', code: 'shasum -a 256 -c *.iso.sha256',
+    text: 'On a Mac, run this in Terminal in that folder. It prints OK when the file is whole.' },
+  { id: 'linux', icon: 'linux-logo', name: 'Linux', code: 'sha256sum -c *.iso.sha256',
+    text: 'On Linux, run this in a terminal in that folder. It prints OK when the file is whole.' },
+];
+const shot = { widths: [480, 720, 1080], sizes: '(max-width: 980px) 100vw, 520px', formats: ['avif'], fallbackFormat: 'webp' };
+const diskFull = (await getImage({ src: installerDisk, width: 2560, format: 'webp' })).src;
 ---
 
 <Base
   title="Download Oni Blue: Linux installer ISO for your PC | Oni Blue"
   description={description}
   schema={schema}
-  spaces={[['pick', 'Pick'], ['usb', 'USB stick'], ['switch', 'Switch']]}
+  spaces={[['pick', 'Download'], ['switch', 'Switch'], ['updates', 'After you install']]}
 >
   <IconSprite names={SPRITE} />
   <header class="page-head">
     <h1>Download <em class="name">Oni Blue</em></h1>
-    <p class="lead">Tell the page what you’ll install it on, and it picks the right file. Every installer is a live Oni Blue with a short install wizard.</p>
   </header>
 
   <div class="tiles">
-    <section class="win warn span-12" id="experimental" aria-labelledby="experimental-title">
-      <Icon name="flask" class="warn-icon" />
-      <div>
-        <h2 id="experimental-title">Very experimental: try it at your own risk</h2>
-        <p>
-          Oni Blue changes every day. Things will break, an update can stop working, and
-          you may need to reinstall. Install it on a spare PC or in a virtual machine, not on
-          the computer you depend on. Installing erases the whole disk, so back up anything
-          you care about first.
-        </p>
+    <!-- The installer, in the browser: one question per pane under the installer's step bar
+         (site.js). Without JavaScript the questions can't work, so they hide and the
+         downloads and USB steps stack as one page (site.css). -->
+    <section class="win wizard span-12" id="pick" data-picker aria-label="Find your download">
+      <div class="wiz-top">
+        <p class="win-head"><Icon name="download-simple" />Get Oni Blue</p>
+        <ol class="wiz-bar" aria-label="Steps">
+          {STEPS.map((s, i) => (
+            <li data-state={i ? 'next' : 'now'}>
+              <button type="button" data-go={s.id} aria-current={i ? undefined : 'step'}>
+                <Icon name={s.icon} />
+                {s.id === 'download' && <Icon name="terminal-window" class="alt" />}
+                <span data-label>{s.label}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
       </div>
-    </section>
 
-    <!-- The steps shown follow the computer: graphics only for PCs and bootc systems. site.js
-         numbers the steps that show and fills the badges from what the bucket holds. -->
-    <form class="win picker span-12" id="pick" data-picker aria-label="Find your download">
-      <fieldset>
-        <legend><span class="step">1</span>What will you install it on?</legend>
+      <fieldset class="pane" data-pane="machine" tabindex="-1">
+        <legend class="q"><Icon name="desktop-tower" />What will you install it on?</legend>
+        <p class="guess" data-guess aria-live="polite" hidden></p>
         <div class="options machines">
           {MACHINES.map((m, i) => (
             <label class="option">
@@ -77,15 +95,16 @@ const usb = [
               <Icon name={m.icon} />
               <span class="name">{m.name}</span>
               <span class="text">{m.text}</span>
-              <span class="tech">{m.tech}</span>
-              <span class="badge" data-badge></span>
+              <span class="opt-foot"><span class="badge" data-badge></span><span class="tech">{m.tech}</span></span>
+              <Icon name="check-circle" class="tick" />
             </label>
           ))}
         </div>
-        <p class="quiet guess" data-guess aria-live="polite" hidden></p>
       </fieldset>
-      <fieldset data-step="graphics">
-        <legend><span class="step">2</span>Which graphics?</legend>
+
+      <fieldset class="pane" data-pane="graphics" tabindex="-1">
+        <legend class="q"><Icon name="graphics-card" />Which graphics does it have?</legend>
+        <p class="guess" data-graphics-guess aria-live="polite" hidden></p>
         <div class="options graphics">
           {GRAPHICS.map((g, i) => (
             <label class="option">
@@ -94,12 +113,11 @@ const usb = [
               <span class="name">{g.name}</span>
               <span class="text">{g.text}</span>
               {g.nvidia && <span class="note">We haven’t tested it on a real NVIDIA card yet.</span>}
-              <span class="tech">{g.tech}</span>
-              <span class="badge" data-badge></span>
+              <span class="opt-foot"><span class="badge" data-badge></span><span class="tech">{g.tech}</span></span>
+              <Icon name="check-circle" class="tick" />
             </label>
           ))}
         </div>
-        <p class="quiet guess" data-graphics-guess aria-live="polite" hidden></p>
         <details class="fold">
           <summary><Icon name="question" />How do I check?</summary>
           <p>On Windows, open Task Manager and choose Performance. It lists each graphics chip as a GPU, with its name. So does Device Manager → Display adapters.</p>
@@ -107,130 +125,173 @@ const usb = [
           <p>Two graphics chips in a laptop, Intel or AMD plus NVIDIA? Pick NVIDIA.</p>
         </details>
       </fieldset>
-      <fieldset data-step="edition">
-        <legend><span class="step">3</span>Which edition?</legend>
-        <div class="options editions">
-          {EDITIONS.map((e, i) => (
-            <label class="option">
-              <input type="radio" name="edition" value={e.id} checked={i === 0} />
-              <Icon name={e.icon} />
-              <span class="name">{e.name}</span>
-              <span class="text">{e.text}</span>
-              <span class="badge" data-badge></span>
-            </label>
-          ))}
+
+      <div class="pane" data-pane="download" tabindex="-1" aria-label="Your download">
+        <!-- Without JavaScript the picker can't run; this note stands in for it (site.css) -->
+        <p class="no-js">
+          Without JavaScript the questions can’t run, so the page lists every installer below, each
+          named for the computer it fits. Not sure which graphics you have? On Windows, Task Manager →
+          Performance lists them as GPUs. A laptop with Intel or AMD plus NVIDIA takes NVIDIA.
+        </p>
+
+        <!-- The Worker (web/worker) fills this with one section per edition, graphics and
+             architecture in the download bucket. The wizard shows the one that matches; with
+             none showing, the block hides (site.css). -->
+        <div class="builds" id="builds" aria-live="polite">
+          <div class="latest">
+            <h2>Newest build</h2>
+            <p>The list of builds didn’t load. Reload this page in a minute, or take the newest installer now:</p>
+            <ul>
+              {variants.map((v) => <li><a href={latest(v)} data-astro-reload>Oni Blue DX for {v.name.replace(/^x86_64 /, '')}</a></li>)}
+            </ul>
+          </div>
         </div>
-      </fieldset>
-    </form>
 
-    <!-- Without JavaScript the picker can't run; this note stands in for it (site.css) -->
-    <div class="win span-12 no-js">
-      <p>
-        Without JavaScript the picker can’t run, so the page lists every installer below, each
-        named for the computer it fits. Not sure which graphics you have? On Windows, Task Manager →
-        Performance lists them as GPUs. A laptop with Intel or AMD plus NVIDIA takes NVIDIA.
-      </p>
-    </div>
+        <!-- What the wizard says when a choice has no installer (yet) -->
+        <div class="not-yet" data-not-yet="mac" hidden>
+          <p class="tags"><span class="tag"><Icon name="apple-logo" />Asahi, aarch64</span><span class="tag"><Icon name="hourglass-medium" />Planned</span></p>
+          <h2>Macs with Apple M1 or M2: planned</h2>
+          <p>
+            Oni Blue for Apple Silicon Macs is planned once the core is stable, built on Fedora
+            Asahi Remix with Asahi Linux’s kernel and graphics drivers. Macs install from inside
+            macOS with Asahi’s installer, not from a USB stick, so this page will show that command
+            here when it’s ready. M3 and M4 support in Asahi is still early.
+          </p>
+          <p>Until then, try Oni Blue in a virtual machine on another PC, or follow the work on the <a href="/board/">public board</a>.</p>
+        </div>
+        <div class="not-yet" data-not-yet="arm" hidden>
+          <p class="tags"><span class="tag"><Icon name="cpu" />aarch64</span><span class="tag"><Icon name="hourglass-medium" />No installer yet</span></p>
+          <h2>The ARM installer isn’t in the list right now</h2>
+          <p>
+            The system is built for ARM every night, and its installer shows up here after the
+            night’s tests. Until then, if your ARM computer runs Bluefin, Aurora or another bootc
+            system, switch with one command and restart.
+          </p>
+          <Command code={REBASE} data-rebase />
+          <p class="quiet">Support for ARM laptops still depends on the model: graphics, battery, webcam and sleep get better with each Linux release.</p>
+        </div>
+        <div class="not-yet" data-not-yet="nvidia" hidden>
+          <p class="tags"><span class="tag"><Icon name="graphics-card" /><span data-graphics-tag>NVIDIA</span></span><span class="tag"><Icon name="hourglass-medium" />No installer yet</span></p>
+          <h2>This NVIDIA installer isn’t in the list right now</h2>
+          <p>It shows up here after the night’s tests. Until then, you can get NVIDIA’s own driver two ways. We haven’t tested NVIDIA support on a real NVIDIA card yet.</p>
+          <ul class="icon-steps ways">
+            <li>
+              <Icon name="terminal-window" />
+              <div>
+                <p>On Bluefin, Aurora, Bazzite or another bootc system, switch to the NVIDIA image and restart:</p>
+                <Command code={rebaseTo(imageFor(dx, pc, GRAPHICS[1]))} data-rebase />
+              </div>
+            </li>
+            <li>
+              <Icon name="swap" />
+              <div>
+                <p>
+                  Or install the AMD or Intel version and run <code>ujust graphics</code> once you’re in.
+                  It moves you to the NVIDIA image and keeps your files, apps and update channel. Oni
+                  Blue offers the switch in a notification when it finds an NVIDIA card. Until you switch, the
+                  card runs on the open-source driver, which is slower and has no DLSS.
+                </p>
+                <p><button class="ghost" type="button" data-pick-graphics="amd-intel"><Icon name="monitor" />Show the AMD or Intel installer</button></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="not-yet" data-not-yet="edition" hidden>
+          <p class="tags"><span class="tag"><Icon name="desktop" />No dev tools</span><span class="tag"><Icon name="hourglass-medium" />Planned</span></p>
+          <h2>Oni Blue without developer tools: planned</h2>
+          <p>The edition without Podman, toolbox and the rest is planned. For now, take Oni Blue DX: it’s the same desktop, with those tools added.</p>
+          <p><button class="ghost" type="button" data-pick-edition="dx"><Icon name="code" />Show Oni Blue DX</button></p>
+        </div>
+        <div class="not-yet" data-not-yet="build" hidden>
+          <p class="tags"><span class="tag"><Icon name="hourglass-medium" />No installer yet</span></p>
+          <h2>No installer for this choice right now</h2>
+          <p>New builds appear here after each night’s tests. Until then, switch from another bootc system with this command and restart.</p>
+          <Command code={REBASE} data-rebase />
+        </div>
+        <div class="not-yet" data-not-yet="bootc" hidden>
+          <p class="tags"><span class="tag"><Icon name="terminal-window" />Any bootc system</span><span class="tag"><Icon name="check-circle" />Works today</span></p>
+          <h2>Switch with one command</h2>
+          <p>
+            On Bluefin, Aurora, Bazzite or another bootc system, x86_64 or ARM, run this and
+            restart. Your files stay, and switching back works the same way.
+          </p>
+          <Command code={REBASE} data-rebase />
+          <p class="quiet">The command matches the graphics you picked. The NVIDIA images are for x86_64 PCs only; on ARM, keep AMD or Intel picked.</p>
+        </div>
 
-    <!-- The Worker (web/worker) fills this with one section per edition, graphics and
-         architecture in the download bucket. The picker shows the one that matches; with none
-         showing, the window hides (site.css). -->
-    <div class="win builds span-12" id="builds" aria-live="polite">
-      <div class="latest">
-        <h2>Newest build</h2>
-        <p>The list of builds didn’t load. Reload this page in a minute, or take the newest installer now:</p>
-        <ul>
-          {variants.map((v) => <li><a href={latest(v)} data-astro-reload>Oni Blue DX for {v.name.replace(/^x86_64 /, '')}</a></li>)}
-        </ul>
+        <fieldset class="edition-pick">
+          <legend>Edition</legend>
+          <div class="seg">
+            {EDITIONS.map((e, i) => (
+              <label>
+                <input type="radio" name="edition" value={e.id} checked={i === 0} />
+                <Icon name={e.icon} />{e.name}<span class="badge" data-badge></span>
+              </label>
+            ))}
+          </div>
+          <p class="hint" data-edition-hint>{dx.text}</p>
+        </fieldset>
+
+        <details class="fold" id="experimental">
+          <summary><Icon name="flask" />Very experimental: what that means</summary>
+          <p>
+            Oni Blue changes every day. Things will break, an update can stop working, and you
+            may need to reinstall. Install it on a spare PC or in a virtual machine, not on the
+            computer you depend on. Installing erases the whole disk, so back up anything you
+            care about first.
+          </p>
+        </details>
       </div>
-    </div>
 
-    <!-- What the picker says when a choice has no installer (yet) -->
-    <div class="win not-yet span-12" data-not-yet="mac" hidden>
-      <p class="tags"><span class="tag"><Icon name="apple-logo" />Asahi, aarch64</span><span class="tag"><Icon name="hourglass-medium" />Planned</span></p>
-      <h2>Macs with Apple M1 or M2: planned</h2>
-      <p>
-        Oni Blue for Apple Silicon Macs is planned once the core is stable, built on Fedora
-        Asahi Remix with Asahi Linux’s kernel and graphics drivers. Macs install from inside
-        macOS with Asahi’s installer, not from a USB stick, so this page will show that command
-        here when it’s ready. M3 and M4 support in Asahi is still early.
-      </p>
-      <p>Until then, try Oni Blue in a virtual machine on another PC, or follow the work on the <a href="/board/">public board</a>.</p>
-    </div>
-    <div class="win not-yet span-12" data-not-yet="arm" hidden>
-      <p class="tags"><span class="tag"><Icon name="cpu" />aarch64</span><span class="tag"><Icon name="hourglass-medium" />No installer yet</span></p>
-      <h2>The first ARM installer is being built</h2>
-      <p>
-        The system is built for ARM every night. Its installer, for ARM computers that boot with
-        UEFI, shows up here once its first build passes the tests. Until then, if your ARM
-        computer runs Bluefin, Aurora or another bootc system, switch with one command and restart.
-      </p>
-      <Command code={REBASE} data-rebase />
-      <p class="quiet">Support for ARM laptops still depends on the model: graphics, battery, webcam and sleep get better with each Linux release.</p>
-    </div>
-    <div class="win not-yet span-12" data-not-yet="nvidia" hidden>
-      <p class="tags"><span class="tag"><Icon name="graphics-card" /><span data-graphics-tag>NVIDIA</span></span><span class="tag"><Icon name="hourglass-medium" />No installer yet</span></p>
-      <h2>The first NVIDIA installer is being built</h2>
-      <p>It shows up here once its first build passes the tests. Until then, you can get NVIDIA’s own driver two ways. We haven’t tested NVIDIA support on a real NVIDIA card yet.</p>
-      <ul class="icon-steps ways">
-        <li>
-          <Icon name="terminal-window" />
-          <div>
-            <p>On Bluefin, Aurora, Bazzite or another bootc system, switch to the NVIDIA image and restart:</p>
-            <Command code={rebaseTo(imageFor(dx, pc, GRAPHICS[1]))} data-rebase />
-          </div>
-        </li>
-        <li>
-          <Icon name="swap" />
-          <div>
-            <p>
-              Or install the AMD or Intel version and run <code>ujust graphics</code> once you’re in.
-              It moves you to the NVIDIA image and keeps your files, apps and update channel. Oni
-              Blue offers the switch in a notification when it finds an NVIDIA card. Until you switch, the
-              card runs on the open-source driver, which is slower and has no DLSS.
-            </p>
-            <p><button class="ghost" type="button" data-pick-graphics="amd-intel"><Icon name="monitor" />Show the AMD or Intel installer</button></p>
-          </div>
-        </li>
-      </ul>
-    </div>
-    <div class="win not-yet span-12" data-not-yet="edition" hidden>
-      <p class="tags"><span class="tag"><Icon name="desktop" />No dev tools</span><span class="tag"><Icon name="hourglass-medium" />Planned</span></p>
-      <h2>Oni Blue without developer tools: planned</h2>
-      <p>The edition without Podman, toolbox and the rest is planned. For now, take Oni Blue DX: it’s the same desktop, with those tools added.</p>
-      <p><button class="ghost" type="button" data-pick-edition="dx"><Icon name="code" />Show Oni Blue DX</button></p>
-    </div>
-    <div class="win not-yet span-12" data-not-yet="build" hidden>
-      <p class="tags"><span class="tag"><Icon name="hourglass-medium" />No installer yet</span></p>
-      <h2>No installer for this choice right now</h2>
-      <p>New builds appear here after each night’s tests. Until then, switch from another bootc system with this command and restart.</p>
-      <Command code={REBASE} data-rebase />
-    </div>
-    <div class="win not-yet span-12" data-not-yet="bootc" hidden>
-      <p class="tags"><span class="tag"><Icon name="terminal-window" />Any bootc system</span><span class="tag"><Icon name="check-circle" />Works today</span></p>
-      <h2>Switch with one command</h2>
-      <p>
-        On Bluefin, Aurora, Bazzite or another bootc system, x86_64 or ARM,
-        run this and restart. Your files stay. Switching back works the same way.
-      </p>
-      <Command code={REBASE} data-rebase />
-      <p class="quiet">The command matches what you picked above. The NVIDIA images are for x86_64 PCs only; on ARM, keep AMD or Intel picked.</p>
-    </div>
+      <div class="pane usb" data-pane="usb" id="usb" tabindex="-1">
+        <h2 class="q"><Icon name="usb" />Put it on a USB stick</h2>
+        <div class="usb-body">
+          <ol class="usb-steps">
+            <li><Icon name="download-simple" /><p>Download the ISO and its SHA-256 file into the same folder. Use a USB stick of 8 GB or more.</p></li>
+            <li>
+              <Icon name="shield-check" />
+              <div>
+                <p>Check that the download is whole.</p>
+                <div class="os-tabs" data-os-tabs>
+                  <div class="seg" role="tablist" aria-label="Your system">
+                    {CHECKS.map((c, i) => (
+                      <button type="button" role="tab" id={`os-${c.id}`} aria-controls={`os-${c.id}-panel`} aria-selected={i ? 'false' : 'true'} tabindex={i ? -1 : 0} data-os={c.id}><Icon name={c.icon} />{c.name}</button>
+                    ))}
+                  </div>
+                  {CHECKS.map((c) => (
+                    <div class="os-panel" role="tabpanel" id={`os-${c.id}-panel`} aria-labelledby={`os-${c.id}`} data-os-panel={c.id}>
+                      <p>{c.text}</p>
+                      <Command code={c.code} label={c.label} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </li>
+            <li><Icon name="usb" /><p>Write it with a tool that copies the image as it is, such as Fedora Media Writer or balenaEtcher. This erases the stick.</p></li>
+            <li><Icon name="power" /><p>Restart the PC and choose the stick in its boot menu, often with F12, F10 or Esc.</p></li>
+          </ol>
+          <figure class="usb-shot">
+            <a class="zoom" href={diskFull} data-caption="<b>The installer’s disk page.</b> Nothing on your disks changes until you click Erase and install.">
+              <Picture src={installerDisk} {...shot} loading="lazy" alt="The installer’s disk page: pick the disk, then how to encrypt it" />
+            </a>
+            <figcaption>
+              The installer asks for your keyboard, the disk (encrypted by default), your account,
+              wallpapers, Wi-Fi and your privacy choices. It takes a whole disk. Nothing on your
+              disks changes until you click <strong>Erase and install</strong>.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="wiz-nav">
+        <button class="ghost" type="button" data-back><Icon name="arrow-left" />Back</button>
+        <button class="button" type="button" data-next><span>Next</span><Icon name="arrow-right" /></button>
+        <a class="ghost" href="/guide/" data-finish hidden><Icon name="book-open-text" />Read the welcome guide</a>
+      </div>
+    </section>
   </div>
 
   <div class="tiles after">
-    <section class="win span-12" id="usb" aria-labelledby="usb-title">
-      <h2 id="usb-title">Put it on a USB stick</h2>
-      <ol class="icon-steps pairs">
-        {usb.map(([icon, text]) => <li><Icon name={icon} /><span set:html={text} /></li>)}
-      </ol>
-      <p class="quiet">
-        The installer asks for your keyboard, the disk (encrypted by default), your account,
-        wallpapers, Wi-Fi and your privacy choices. It takes a whole disk. Nothing on your
-        disks changes until you click <strong>Erase and install</strong>.
-      </p>
-    </section>
-
     <section class="win span-7" id="switch" aria-labelledby="switch-title">
       <h2 id="switch-title">Already on bootc?</h2>
       <p>
@@ -241,7 +302,7 @@ const usb = [
       <p class="quiet">
         NVIDIA cards have their own images: <code>oni-blue-dx-nvidia</code> for GTX 16, RTX 20
         and newer, <code>oni-blue-dx-nvidia-legacy</code> for GTX 900 and 10 series. The command
-        matches what you picked above. Once you’re in, <code>ujust graphics</code> switches
+        matches the graphics you picked above. Once you’re in, <code>ujust graphics</code> switches
         between the standard and NVIDIA images and keeps your files, apps and update channel.
       </p>
     </section>

@@ -457,6 +457,7 @@ pre code { background: none; padding: 0; font-size: 1em; overflow-wrap: normal; 
 /* --- Inner pages: windows on the same desktop ---------------------------------------------- */
 .page-head { padding: clamp(1.75rem, 5vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.25rem); max-width: 52rem; }
 .page-head h1 { font-size: clamp(2.4rem, 1.2rem + 3.6vw, 4.4rem); margin-bottom: 1rem; }
+.page-head h1:last-child { margin-bottom: 0; }
 .page-head .lead { color: var(--on-wall); }
 /* Long reading: the window spans the page, the lines keep a readable measure */
 .read h2 { font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.2rem); margin-top: 2.5rem; scroll-margin-top: 6rem; }
@@ -480,16 +481,9 @@ th { font-weight: 700; background: var(--tint-2); }
 .toc a:hover { color: var(--text); background: var(--hover); }
 .toc a.on { color: var(--accent-ink); background: var(--accent); }
 
-/* The experimental warning, as its own window: a notice, so the accent on its edge and its
-   icon in an accent-soft tile (One Blue Rule: no warning color) */
-.warn { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(0.85rem, 2vw, 1.5rem); align-items: start; border-color: color-mix(in srgb, var(--accent) 45%, var(--edge)); scroll-margin-top: 6rem; }
-.warn-icon { box-sizing: border-box; width: 2.8rem; height: 2.8rem; padding: 0.55rem; border-radius: var(--r-m); background: var(--accent-soft); color: var(--accent); }
-.warn h2 { font: 700 clamp(1.15rem, 1.4vw, 1.35rem)/1.3 var(--font); letter-spacing: -0.01em; margin: 0.2rem 0 0.5rem; }
-.warn p { max-width: 70ch; }
 .latest { margin: 0; }
 .latest h2 { margin-top: 0; }
 .latest p:last-child { margin-bottom: 0; }
-.sha { font-size: 0.9rem; color: var(--muted); }
 
 /* Feature sections: what's in it, beside the real screen; every other row flips */
 .feat-row { scroll-margin-top: 5rem; }
@@ -507,51 +501,168 @@ th { font-weight: 700; background: var(--tint-2); }
 .feat li { margin-bottom: 0.6rem; }
 .feat li::marker { color: var(--accent); }
 
-/* Download: the picker */
-.picker { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); scroll-margin-top: 5rem; }
-.builds:not(:has(> :not([hidden]))) { display: none; }
-.tiles.after { margin-top: var(--gap); }
-.after > section { scroll-margin-top: 5rem; }
-.picker fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.picker legend { display: flex; align-items: center; gap: 0.7rem; padding: 0; margin-bottom: 1rem; font: 700 clamp(1.2rem, 1.5vw, 1.45rem)/1.2 var(--font); letter-spacing: -0.01em; }
-.step { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 1rem; }
-.options { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-.machines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.editions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.graphics { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 68rem) { .machines { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 56rem) { .graphics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.option {
-  position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'icon name' '. badge' 'text text' 'tech tech';
-  align-items: start; gap: 0.35rem 0.75rem; padding: 1.05rem 1.1rem 1.1rem; border-radius: var(--r-l);
-  background: var(--tint); box-shadow: inset 0 0 0 1px var(--edge); cursor: pointer;
-  transition: background-color 0.2s var(--ease), box-shadow 0.25s var(--ease), border-radius 0.25s var(--back-out), translate 0.25s var(--back-out);
+/* --- Download: the installer, in the browser ------------------------------------------
+   One window shaped like the installer wizard: its step bar on top, one question per pane,
+   Back and Next in the bottom corners (site.js). Without JavaScript the questions can't
+   work, so they hide and the downloads and USB steps stack as one page. */
+.wizard { display: grid; gap: clamp(1rem, 1.8vw, 1.4rem); scroll-margin-top: 5rem; }
+.wizard .pane { min-width: 0; border: 0; margin: 0; padding: 0; }
+.wizard .pane:focus { outline: none; }
+.wizard .pane[hidden], .wiz-bar li[hidden], .wiz-nav [hidden], .os-panel[hidden] { display: none; }
+/* Before site.js takes over, the first question shows alone, so the page doesn't jump. If
+   site.js never runs (boot.js adds js-late), everything that works without it shows */
+.js:not(.js-late) .wizard:not([data-ready]) .pane:not([data-pane='machine']) { display: none; }
+html:not(.js) .wizard :is(.wiz-bar, .wiz-nav, [data-pane='machine'], [data-pane='graphics'], .edition-pick),
+.js-late .wizard:not([data-ready]) :is(.wiz-bar, .wiz-nav, [data-pane='machine'], [data-pane='graphics'], .edition-pick) { display: none; }
+.wizard .no-js { max-width: 70ch; color: var(--muted); }
+
+/* The step bar: round chips joined by short dashes, the current one filled, as in the
+   installer. Done steps are buttons back; the dash before a reached step turns blue */
+.wiz-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.wiz-top .win-head { margin: 0; }
+.wiz-bar { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.wiz-bar li { display: flex; align-items: center; margin: 0; }
+.wiz-bar li + li::before { content: ''; width: clamp(0.8rem, 2vw, 1.6rem); height: 2px; margin: 0 0.4rem; border-radius: 999px; background: var(--edge); transition: background-color 0.4s var(--ease); }
+.wiz-bar li:is([data-state='done'], [data-state='now'])::before { background: var(--accent); }
+.wiz-bar button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.6rem; min-width: 2.6rem; padding: 0 1rem 0 0.75rem;
+  border: 0; border-radius: 999px; background: var(--tint-2); color: var(--muted); box-shadow: inset 0 0 0 1px var(--edge);
+  font: 700 0.92rem/1 var(--font); white-space: nowrap; cursor: pointer;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease), border-radius 0.25s var(--back-out);
 }
-.option:hover { background: var(--hover); translate: 0 -2px; }
-.option:active { border-radius: var(--r-m); translate: none; }
+.wiz-bar button .icon { flex: none; width: 1.3rem; height: 1.3rem; }
+.wiz-bar button:hover { background: var(--hover); color: var(--text); }
+.wiz-bar button:active { border-radius: var(--r-m); }
+.wiz-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wiz-bar [data-state='done'] button { background: var(--accent-soft); color: var(--text); box-shadow: none; }
+.wiz-bar [data-state='done'] button .icon { color: var(--accent); }
+.wiz-bar [data-state='now'] button { background: var(--accent); color: var(--accent-ink); box-shadow: var(--e1); }
+.wiz-bar .alt, .wizard[data-switch] [data-go='download'] .icon:not(.alt) { display: none; }
+.wizard[data-switch] [data-go='download'] .alt { display: block; }
+/* Narrower windows: only the current step keeps its name. Phones: smaller chips, shorter
+   dashes, and no title line, so the question starts higher */
+@media (max-width: 59.99rem) {
+  .wiz-bar li:not([data-state='now']) [data-label] { display: none; }
+  .wiz-bar li:not([data-state='now']) button { padding: 0; }
+}
+@media (max-width: 39.99rem) {
+  .wiz-top .win-head { display: none; }
+  .wiz-bar button { height: 2.35rem; min-width: 2.35rem; padding: 0 0.8rem 0 0.6rem; font-size: 0.88rem; }
+  .wiz-bar button .icon { width: 1.15rem; height: 1.15rem; }
+  .wiz-bar li + li::before { width: 0.55rem; margin: 0 0.25rem; }
+  .wiz-nav [data-next] .to { display: none; }
+  /* Tighter tiles, so more of the first question fits on the screen */
+  .option { padding: 0.95rem 1rem 1rem; column-gap: 0.85rem; }
+  .option > .icon:not(.tick) { width: 2.5rem; height: 2.5rem; padding: 0.5rem; }
+  .option .text { font-size: 0.9rem; }
+  .wizard .guess { margin-bottom: 1.1rem; }
+  /* The last step's guide link is too long to share a row with Back: it goes first, full width */
+  .wiz-nav [data-finish] { order: -1; flex: 1 0 100%; justify-content: center; }
+  /* The system tabs take the step's full width, as three equal names */
+  .usb-steps li > div { display: contents; }
+  .usb-steps .os-tabs { grid-column: 1 / -1; margin-top: 0; }
+  .os-tabs .seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .os-tabs .seg button { justify-content: center; padding: 0.7rem 0.4rem; }
+  .os-tabs .seg .icon { display: none; }
+}
+
+/* Each pane asks one question, large, with its icon in a tile, as the installer's pages do */
+.wizard .q {
+  display: flex; align-items: center; gap: 0.9rem; width: 100%; padding: 0; margin: 0 0 1.4rem;
+  font: 300 clamp(1.7rem, 1.1rem + 1.6vw, 2.5rem)/1.1 var(--display); letter-spacing: -0.03em; color: var(--text); text-wrap: balance;
+}
+.wizard .q .icon { flex: none; box-sizing: border-box; width: 3rem; height: 3rem; padding: 0.6rem; border-radius: var(--r-l); background: var(--accent-soft); color: var(--accent); }
+.wizard .guess { max-width: 90ch; margin: -0.6rem 0 1.4rem; color: var(--muted); }
+
+/* The choices: settings-row tiles, the icon leading; the picked one fills its icon and
+   shows a check, like the installer's disk list */
+/* The choices are one list in seams, as the installer's are: tint panels 2px apart in one
+   xl clip (the Seam Rule) */
+.options { display: grid; gap: 2px; grid-template-columns: minmax(0, 1fr); border-radius: var(--r-xl); overflow: hidden; }
+@media (min-width: 40rem) { .machines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 75rem) { .machines { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 62rem) { .graphics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.option {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'icon name tick' 'icon text text' 'icon note note' 'icon foot foot';
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start; gap: 0.3rem 1rem; padding: 1.1rem 1.15rem 1.2rem;
+  background: var(--tint); cursor: pointer; transition: background-color 0.2s var(--ease);
+}
+.option:hover { background: var(--hover); }
+/* The picked one's ring sits just inside its panel, rounded like the clip, so a corner
+   panel's ring isn't cut off. Focus draws a second ring around it */
+.option::after {
+  content: ''; position: absolute; inset: 4px; border-radius: calc(var(--r-xl) - 4px); pointer-events: none;
+  box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 0.25s var(--ease);
+}
 .option input { position: absolute; opacity: 0; pointer-events: none; }
-/* The choice's icon leads its name, the way a settings row's does */
-.option > .icon { grid-area: icon; align-self: center; box-sizing: border-box; width: 2.8rem; height: 2.8rem; padding: 0.55rem; border-radius: var(--r-m); background: var(--accent-soft); color: var(--accent); transition: transform 0.35s var(--back-out); }
-.option:hover > .icon { transform: rotate(-6deg) scale(1.06); }
+.option > .icon:not(.tick) {
+  grid-area: icon; box-sizing: border-box; width: 2.9rem; height: 2.9rem; padding: 0.6rem; border-radius: var(--r-m);
+  background: var(--accent-soft); color: var(--accent);
+  transition: transform 0.35s var(--back-out), background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.option:hover > .icon:not(.tick) { transform: rotate(-6deg) scale(1.06); }
 .option .name { grid-area: name; align-self: center; font-weight: 700; font-size: 1.06rem; line-height: 1.3; }
 .option .text { grid-area: text; color: var(--muted); font-size: 0.94rem; line-height: 1.45; }
-.option .tech { grid-area: tech; font: 600 0.84rem/1.3 var(--font); color: var(--muted); }
+.option .opt-foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: 0.35rem; }
+.option .tech { font: 600 0.84rem/1.3 var(--font); color: var(--muted); }
+/* Four or three in a row: the tile stands up, its icon and check on top */
+@media (min-width: 75rem) { .machines .option { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'icon tick' 'name name' 'text text' 'foot foot'; grid-template-rows: auto auto 1fr auto; row-gap: 0.4rem; } }
+@media (min-width: 62rem) { .graphics .option { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'icon tick' 'name name' 'text text' 'note note' 'foot foot'; grid-template-rows: auto auto auto 1fr auto; row-gap: 0.4rem; } }
+@media (min-width: 62rem) {
+  .graphics .option > .icon:not(.tick) { width: 2.5rem; height: 2.5rem; padding: 0.5rem; margin-bottom: 0.3rem; }
+  .graphics .option .opt-foot { margin-top: 0.15rem; }
+}
+@media (min-width: 75rem) {
+  .machines .option > .icon:not(.tick) { width: 2.5rem; height: 2.5rem; padding: 0.5rem; }
+  .machines .option .opt-foot { margin-top: 0.15rem; }
+  .machines .option .text { font-size: 0.9rem; }
+}
 /* A plain line under the text, for what a choice can't promise yet (NVIDIA: untested) */
-.graphics .option { grid-template-areas: 'icon name' '. badge' 'text text' 'note note' 'tech tech'; }
 .option .note { grid-area: note; font-size: 0.9rem; font-weight: 700; line-height: 1.4; }
-.option .badge { grid-area: badge; justify-self: start; align-self: start; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--tint-2); color: var(--muted); }
+.option .badge { font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--tint-2); color: var(--muted); }
 .option .badge:empty { display: none; }
 .option .badge.ok { background: var(--accent-soft); color: var(--text); }
-.option:has(input:checked) { background: var(--tint-accent); box-shadow: inset 0 0 0 2px var(--accent); }
-.option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.guess { margin: 1rem 0 0; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.option .tick { grid-area: tick; width: 1.6rem; height: 1.6rem; margin-top: 0.65rem; color: var(--accent); opacity: 0; scale: 0.6; transition: opacity 0.25s var(--ease), scale 0.4s var(--back-out); }
+.option:has(input:checked) { background: var(--tint-accent); }
+.option:has(input:checked)::after { box-shadow: inset 0 0 0 2px var(--accent); }
+.option:has(input:checked) > .icon:not(.tick) { background: var(--accent); color: var(--accent-ink); }
+.option:has(input:checked) .tick { opacity: 1; scale: 1; }
+.option:has(input:focus-visible)::after { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* The Download step: the installer's name, large, then its button with the one experimental
+   line beside it, then version and checksum */
+.builds:not(:has(> :not([hidden]))) { display: none; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.1rem; }
 .tag { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--tint-2); font-size: 0.86rem; font-weight: 700; }
 .tag .icon { color: var(--accent); }
-.build-set h2, .not-yet h2 { margin-top: 0; }
+.build-set h2, .not-yet h2 { margin: 0 0 0.75rem; font-size: clamp(1.8rem, 1.1rem + 2vw, 2.6rem); max-width: 24ch; }
 /* Without JavaScript every set shows, one after another: room between them */
 .build-set:not([hidden]) ~ .build-set:not([hidden]) { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
-/* Folds: every build of a set, and "How do I check?" under the graphics */
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 1.6rem 0 1.4rem; }
+.get .button { box-shadow: var(--e2); }
+.get .button:hover { box-shadow: var(--e3); }
+.risk { display: flex; gap: 0.6rem; align-items: flex-start; flex: 1 1 18rem; max-width: 36rem; margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.risk .icon { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.05rem; color: var(--accent); }
+.meta { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.sha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0; font-size: 0.9rem; color: var(--muted); }
+.sha code { min-width: 0; font-size: 0.84rem; overflow-wrap: anywhere; }
+.sha button, .sha a {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.8rem; border: 0; border-radius: 999px;
+  background: var(--tint-2); color: var(--text); font: 700 0.84rem/1 var(--font); text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s var(--ease), border-radius 0.22s var(--back-out);
+}
+.sha button:hover, .sha a:hover { background: var(--hover); text-decoration: none; }
+.sha button:active, .sha a:active { border-radius: var(--r-m); }
+.sha .icon { width: 1.1em; height: 1.1em; color: var(--accent); }
+.edition-pick { min-width: 0; border: 0; padding: 0; margin: clamp(1.75rem, 3vw, 2.25rem) 0 0; }
+.edition-pick legend { float: left; padding: 0; margin: 0 1rem 0 0; line-height: 2.6rem; font-weight: 700; }
+.edition-pick .seg { flex-wrap: wrap; }
+.edition-pick .hint { clear: both; margin: 0.6rem 0 0; color: var(--muted); font-size: 0.94rem; }
+.seg .badge { padding: 0.25rem 0.5rem; border-radius: 999px; background: var(--tint); color: var(--muted); font: 700 0.75rem/1 var(--font); }
+.seg .badge:empty { display: none; }
+/* Folds: every build of a set, "How do I check?" under the graphics, what experimental means */
 .all-builds, .fold { margin-top: 1rem; border-radius: var(--r-l); background: var(--tint); overflow: hidden; }
 :is(.all-builds, .fold) summary { display: flex; align-items: center; gap: 0.6rem; padding: 0.95rem 1.25rem; cursor: pointer; font-weight: 700; list-style: none; }
 :is(.all-builds, .fold) summary::-webkit-details-marker { display: none; }
@@ -559,6 +670,7 @@ th { font-weight: 700; background: var(--tint-2); }
 :is(.all-builds, .fold)[open] summary .icon { color: var(--accent); }
 :is(.all-builds, .fold) > p, .all-builds .table { margin: 0 1.25rem 1.15rem; }
 :is(.all-builds, .fold) > p { color: var(--muted); max-width: 70ch; }
+.fold { scroll-margin-top: 6rem; }
 /* NVIDIA's one extra step: a notice inside the download, the blue screen's choices in order */
 .secure-boot { margin: 1.25rem 0 0; padding: 1.1rem 1.25rem 1.15rem; border-radius: var(--r-l); background: var(--tint-accent); max-width: 52rem; }
 .secure-boot h3 { display: flex; align-items: center; gap: 0.55rem; font-size: 1.08rem; margin-bottom: 0.5rem; }
@@ -573,14 +685,38 @@ th { font-weight: 700; background: var(--tint-2); }
 .ways li > div > :last-child, .ways .command { margin-bottom: 0; }
 .ways li > div > p + .command, .ways li > div > p + p { margin-top: 0.6rem; }
 .ways li > div > p { margin-bottom: 0; }
-/* Without JavaScript the picker can't run: a note stands in for it */
 .js .no-js { display: none; }
 .not-yet p:last-child, .not-yet .command:last-child { margin-bottom: 0; }
-html:not(.js) .picker { display: none; }
 .icon-steps { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 2px; border-radius: var(--r-l); overflow: hidden; }
 .icon-steps li { margin: 0; display: flex; gap: 1rem; align-items: flex-start; padding: 0.95rem 1.15rem; background: var(--tint); }
-.icon-steps.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .icon-steps li > .icon { width: 1.7rem; height: 1.7rem; color: var(--accent); }
+
+/* The USB stick: the steps as seams, checking the download per system in tabs, and the
+   installer's real disk page beside them */
+.usb-body { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); align-items: start; }
+@media (min-width: 62rem) { .usb-body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+.usb-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; border-radius: var(--r-xl); overflow: hidden; }
+.usb-steps > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; margin: 0; padding: 1.05rem 1.25rem; background: var(--tint); }
+.usb-steps > li > .icon { width: 1.7rem; height: 1.7rem; color: var(--accent); }
+.usb-steps p { margin: 0; }
+.os-tabs { margin-top: 0.85rem; }
+.os-tabs .seg { flex-wrap: wrap; margin-bottom: 0.8rem; }
+.os-tabs .seg .icon { width: 1.15rem; height: 1.15rem; }
+.seg button[aria-selected='true'] { background: var(--accent); color: var(--accent-ink); border-radius: 999px; }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.os-panel p { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.os-panel .command { margin: 0; }
+html:not(.js) .os-tabs [role='tablist'] { display: none; }
+html:not(.js) .os-panel + .os-panel { margin-top: 1rem; }
+.usb-shot { margin: 0; }
+.usb-shot .zoom { box-shadow: 0 0 0 1px var(--edge), var(--e2); }
+.usb-shot figcaption { margin-top: 0.9rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+
+/* Back in the bottom left, Next in the bottom right, as in the installer */
+.wiz-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.75rem; }
+.wiz-nav [data-back] { margin-right: auto; }
+.tiles.after { margin-top: var(--gap); }
+.after > section { scroll-margin-top: 5rem; }
 
 /* The guide app and the board, each in its own window */
 .app-win { padding: clamp(0.5rem, 0.8vw, 0.7rem); }
@@ -871,7 +1007,7 @@ html:not(.js) .picker { display: none; }
   .tour, .yours-head, .faq-win, .finder-top { grid-template-columns: minmax(0, 1fr); }
   .finder-head { justify-items: start; }
   .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .columns, .icon-steps.pairs { grid-template-columns: minmax(0, 1fr); }
+  .columns { grid-template-columns: minmax(0, 1fr); }
   .toc { position: static; max-height: none; }
   .toc ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
   .foot { grid-template-columns: minmax(0, 1fr); }
