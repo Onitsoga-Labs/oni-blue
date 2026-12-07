@@ -131,8 +131,7 @@ and sends people to GitHub issues.
 1. Cloudflare dashboard → Onitsoga Labs → **Turnstile** → the shared widget, "Onitsoga
    mailer" (Dice Linked's and the mailer's; its site key is `TURNSTILE_SITE_KEY` in
    `web/wrangler.jsonc`) → add `oniblue.onitsoga.com` to its hostnames. Done 2026-12-07.
-2. In `web/`, set the widget's secret key, then the inbox address (`CONTACT_TO` set
-   2026-12-07):
+2. In `web/`, set the widget's secret key, then the inbox address. Both set 2026-12-07.
 
 ```bash
 npx wrangler secret put TURNSTILE_SECRET
@@ -141,6 +140,14 @@ npx wrangler secret put TURNSTILE_SECRET
 ```bash
 npx wrangler secret put CONTACT_TO
 ```
+
+Nobody has to copy the secret key by hand: Cloudflare's API returns it with the widget
+(`GET /accounts/<account>/challenges/widgets/<site key>`, field `result.secret`), and
+Wrangler's own login can read it (`npx wrangler auth token`). On 2026-12-07 it went from
+there straight into `wrangler secret put` through a pipe, without being shown, and
+Cloudflare's siteverify then answered `invalid-input-response` for a dummy token (a wrong
+secret gets `invalid-input-secret`). `GET /api/contact` answers `{"on": true, …}` once the
+Worker has everything it needs.
 
 The `send_email` binding needs onitsoga.com onboarded in Cloudflare Email Service on this
 account, which it already is (Dice Linked sends from it).
