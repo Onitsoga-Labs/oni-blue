@@ -1,0 +1,21 @@
+# At boot: the Flatpak part that matches NVIDIA's driver, when it's missing, so Steam's
+# Flatpak keeps working after a driver update. NVIDIA images only; nvidia/build.sh
+# enables it. See /usr/libexec/oni-blue/nvidia-flatpak-sync
+[Unit]
+Description=Get Flatpak's part for NVIDIA's driver
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/sys/module/nvidia/version
+
+[Service]
+# exec, not oneshot: a oneshot holds boot open until the download ends, as
+# oni-flatpak-install.service says. A failed download (no internet yet) tries again later.
+Type=exec
+ExecStart=/usr/libexec/oni-blue/nvidia-flatpak-sync
+Restart=on-failure
+RestartSec=15min
+Nice=15
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

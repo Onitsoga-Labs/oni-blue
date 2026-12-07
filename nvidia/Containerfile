@@ -1,0 +1,28 @@
+# Oni Blue with NVIDIA's own driver (x86_64 only): the DX image of the same build plus
+# Universal Blue's signed, prebuilt NVIDIA kernel modules (github.com/ublue-os/akmods),
+# the way Bluefin and Bazzite add them. scripts/build-nvidia.sh builds it, locally and in CI,
+# from the repo's root folder.
+#   DRIVER=nvidia-open VARIANT=nvidia         NVIDIA's current driver, open modules:
+#                                             GTX 16, RTX 20 and newer -> oni-blue-dx-nvidia
+#   DRIVER=nvidia-lts  VARIANT=nvidia-legacy  NVIDIA's 580 series, the last for GTX 900,
+#                                             GTX 10 and Titan V -> oni-blue-dx-nvidia-legacy
+# AKMODS_TAG names the driver build. build-nvidia.sh picks the one made for the base image's
+# own kernel (main-45-<kernel>); with none yet, build.sh swaps in the kernel it was made for.
+ARG BASE=localhost/oni-blue-dx:dev
+ARG DRIVER=nvidia-open
+ARG AKMODS_TAG=main-45
+FROM ghcr.io/ublue-os/akmods-${DRIVER}:${AKMODS_TAG} AS akmods
+FROM scratch AS ctx
+COPY nvidia/*.sh /
+
+FROM ${BASE}
+ARG VARIANT=nvidia
+COPY nvidia/system_files/ /
+# The key the driver is signed with, as in every image (also when BASE predates it)
+COPY system_files/usr/share/oni-blue/secureboot/ /usr/share/oni-blue/secureboot/
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=bind,from=akmods,source=/rpms,target=/tmp/akmods-rpms \
+    --mount=type=bind,from=akmods,source=/kernel-rpms,target=/tmp/kernel-rpms \
+    --mount=type=cache,dst=/var/cache/libdnf5 \
+    VARIANT="$VARIANT" bash /ctx/build.sh
+RUN bootc container lint

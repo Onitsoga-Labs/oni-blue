@@ -5,6 +5,7 @@
 # Your account, settings and files in the VM stay as they are, like a real update.
 # Make a new disk (make-disk.sh) when you test a first boot, first login or the installer.
 #   ONI_RECHUNK=0 scripts/build.sh && scripts/vm-update.sh
+#   IMAGE=localhost/oni-blue-dx-nvidia:dev scripts/vm-update.sh   another image (default: DX)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ -S output/serial.sock ] || { echo "No test VM running (scripts/test-vm.sh --boot first)." >&2; exit 1; }
@@ -12,7 +13,7 @@ OCI=output/vmshare/oci
 start=$(date +%s)
 
 # The image with the test login on top, as make-disk.sh makes it
-podman build -q -t localhost/oni-blue-dx:vmtest --build-arg BASE=localhost/oni-blue-dx:dev scripts/vm-test-layer >/dev/null
+podman build -q -t localhost/oni-blue-dx:vmtest --build-arg BASE="${IMAGE:-localhost/oni-blue-dx:dev}" scripts/vm-test-layer >/dev/null
 # Into the shared folder as an OCI layout; layers already there are skipped
 mkdir -p output/vmshare
 podman push -q --remove-signatures localhost/oni-blue-dx:vmtest "oci:$OCI:vmtest"

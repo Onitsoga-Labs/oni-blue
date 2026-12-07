@@ -12,7 +12,7 @@ missing=()
 while read -r ref; do
   grep -qiF "$ref" "$README" || missing+=("https://$ref")
 done < <(grep -rhoE "(raw\.githubusercontent\.com|github\.com)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+" \
-           build_files Containerfile system_files \
+           build_files Containerfile system_files nvidia \
          | sed -E 's#^raw\.githubusercontent\.com#github.com#; s/\.git$//; s/\.(glsl|md|tar\.gz)$//' \
          | grep -viE "github\.com/(Onitsoga-Labs|sponsors|user-attachments)/" | sort -u)
 
@@ -24,7 +24,7 @@ done < <(sed -n '/^COPRS=(/,/^)/p' build_files/build-packages.sh | grep -oE '^\s
 # Base images
 while read -r img; do
   grep -qF "$img" "$README" || missing+=("image $img")
-done < <(grep -hoE '(FROM|--from=)[ ]*[a-z0-9.-]+\.[a-z]+/[A-Za-z0-9_./-]+' Containerfile \
+done < <(grep -hoE '(FROM|--from=)[ ]*[a-z0-9.-]+\.[a-z]+/[A-Za-z0-9_./-]+' Containerfile nvidia/Containerfile \
          | sed -E 's/^(FROM|--from=)[ ]*//' | sort -u)
 
 if ((${#missing[@]})); then

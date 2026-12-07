@@ -24,6 +24,10 @@
 # VM_TPM=1: a TPM 2.0 chip (swtpm, from PATH or nixpkgs), for the password through the chip at
 #   start-up. Its state stays in <sockets>/tpm between boots, like a real chip; delete
 #   that folder with the target disk to start over.
+# VM_SECUREBOOT=1: Secure Boot on, with Microsoft's keys, as on a PC from a shop (x86;
+#   nixpkgs OVMFFull, or Fedora's OVMF_*.secboot.fd). Its own boot settings file
+#   (VARS-<arch>-sb.fd next to the usual one): delete it to start over, keys unenrolled.
+#   For the NVIDIA images' blue MokManager screen (docs/MAINTAINING.md -> Secure Boot).
 # Debug helpers (for troubleshooting a hung boot):
 #   output/serial.log   the boot log (kernel + systemd), written live
 #   output/serial.sock  a text login console into the VM: socat -,raw,echo=0 unix-connect:output/serial.sock
@@ -72,6 +76,20 @@ else
     pick "$d" OVMF_CODE.fd OVMF_VARS.fd OVMF_CODE_4M.fd OVMF_VARS_4M.fd
   done
 fi
+SB=()
+if [[ -n "${VM_SECUREBOOT:-}" ]]; then
+  [[ "$ARCH" == x86_64 ]] || { echo "VM_SECUREBOOT is for x86 only" >&2; exit 1; }
+  CODE="" VARS=""
+  if command -v nix >/dev/null 2>&1; then
+    pick "$(nix build nixpkgs#OVMFFull.fd --no-link --print-out-paths | head -1)/FV" OVMF_CODE.ms.fd OVMF_VARS.ms.fd
+  else
+    pick /usr/share/edk2/ovmf OVMF_CODE.secboot.fd OVMF_VARS.secboot.fd
+  fi
+  [[ -n "$CODE" ]] || { echo "No Secure Boot firmware found (edk2-ovmf's OVMF_CODE.secboot.fd)." >&2; exit 1; }
+  VARSFILE="${VARSFILE%.fd}-sb.fd"
+  # Secure Boot firmware keeps its keys safe in SMM, which needs the q35 machine
+  SB=(-machine q35,smm=on -global driver=cfi.pflash01,property=secure,value=on)
+fi
 [[ -n "$CODE" ]] || { echo "No UEFI firmware found. Install edk2-ovmf (x86) or edk2-aarch64 (ARM)." >&2; exit 1; }
 # The VM writes its boot settings to its own copy of the variables file.
 [[ -f "$VARSFILE" ]] || { cp "$VARS" "$VARSFILE"; chmod u+w "$VARSFILE"; }
@@ -83,7 +101,7 @@ if [[ "$ARCH" == aarch64 ]]; then
   QEMU=(qemu-system-aarch64 -machine virt -enable-kvm -cpu host)
   DISPLAY_DEV=(-device virtio-gpu-gl-pci -device qemu-xhci -device usb-kbd -device usb-tablet)
 else
-  QEMU=(qemu-system-x86_64 -enable-kvm -cpu host)
+  QEMU=(qemu-system-x86_64 -enable-kvm -cpu host "${SB[@]}")
   # The USB tablet points absolutely, so the window never grabs this PC's cursor and
   # QEMU's own menus stay reachable. Ctrl+Alt+G sends every key (Super too) to the VM.
   DISPLAY_DEV=(-device virtio-vga-gl -device qemu-xhci -device usb-tablet)

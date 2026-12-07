@@ -1,0 +1,22 @@
+#!/bin/bash
+# Flatpak apps (Steam, games, OBS) use NVIDIA's driver through a matching part from
+# Flathub, one per driver version: org.freedesktop.Platform.GL.nvidia-<version>, and GL32
+# for 32-bit games. flatpak update fetches the new one, but only the next time it runs, so
+# after an update that brings a new driver, Steam's Flatpak can't start until then. At
+# boot (oni-nvidia-flatpak-sync.service) this gets the parts for the running driver when
+# they're missing. Only when Flatpak has runtimes: with none, no app needs them, and the
+# first app's install brings the right part by itself. NVIDIA images only.
+set -u
+v="$(cat /sys/module/nvidia/version 2>/dev/null)"
+[ -n "$v" ] || exit 0
+v="${v//./-}"                 # 580.95.05 -> 580-95-05, as Flathub names them
+flatpak remotes --system --columns=name 2>/dev/null | grep -qx flathub || exit 0
+[ -n "$(flatpak list --system --runtime --columns=ref 2>/dev/null)" ] || exit 0
+rc=0
+for gl in GL GL32; do
+    ref="org.freedesktop.Platform.$gl.nvidia-$v//1.4"
+    flatpak info --system "$ref" >/dev/null 2>&1 && continue
+    echo "Getting $ref for NVIDIA's driver"
+    flatpak install --system --noninteractive -y flathub "$ref" || rc=1
+done
+exit "$rc"

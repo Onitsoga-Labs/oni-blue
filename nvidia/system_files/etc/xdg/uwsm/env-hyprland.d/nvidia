@@ -1,0 +1,20 @@
+# Oni Blue, NVIDIA images only: loaded by uwsm for the Hyprland session, after
+# /etc/xdg/uwsm/env-hyprland. When NVIDIA's driver is running and the PC has no Intel or
+# AMD graphics (a desktop with only an NVIDIA card), browsers and video players decode
+# video on the card through NVIDIA's VA-API driver (libva-nvidia-driver). A PC with both
+# (most laptops) gets nothing here, so video stays on the built-in chip.
+# Yours wins (~/.config/uwsm/env-hyprland). Reads a few sysfs files; runs nothing.
+if [ -e /sys/module/nvidia/version ]; then
+    __oni_other=
+    for __oni_dev in /sys/bus/pci/devices/*; do
+        read -r __oni_class 2>/dev/null < "$__oni_dev/class" || continue
+        case "$__oni_class" in 0x0300*|0x0302*|0x0380*) ;; *) continue ;; esac
+        read -r __oni_vendor 2>/dev/null < "$__oni_dev/vendor" || continue
+        case "$__oni_vendor" in 0x8086|0x1002) __oni_other=1 ;; esac
+    done
+    if [ -z "$__oni_other" ]; then
+        export LIBVA_DRIVER_NAME="${LIBVA_DRIVER_NAME:-nvidia}"
+        export NVD_BACKEND="${NVD_BACKEND:-direct}"
+    fi
+    unset __oni_dev __oni_class __oni_vendor __oni_other
+fi
