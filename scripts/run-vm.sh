@@ -28,6 +28,10 @@
 #   nixpkgs OVMFFull, or Fedora's OVMF_*.secboot.fd). Its own boot settings file
 #   (VARS-<arch>-sb.fd next to the usual one): delete it to start over, keys unenrolled.
 #   For the NVIDIA images' blue MokManager screen (docs/MAINTAINING.md -> Secure Boot).
+# VM_ISO=<file>: boot that ISO instead of output/iso/install.iso (a downloaded one, say).
+# VM_ARCH=aarch64: an ARM PC on this x86 PC, emulated without KVM, so many times slower.
+#   For the ARM installer: VM_ARCH=aarch64 VM_ISO=<ARM ISO> scripts/run-vm.sh --iso. Its
+#   empty disk is output/iso/target-aarch64.qcow2.
 # Debug helpers (for troubleshooting a hung boot):
 #   output/serial.log   the boot log (kernel + systemd), written live
 #   output/serial.sock  a text login console into the VM: socat -,raw,echo=0 unix-connect:output/serial.sock
@@ -35,8 +39,12 @@
 #     echo "screendump output/screen.ppm" | socat - unix-connect:output/monitor.sock
 set -euo pipefail
 [[ -f "${VM_AUTOINSTALL:-}" ]] && VM_AUTOINSTALL="$(realpath "$VM_AUTOINSTALL")"   # before the cd
+ISO=output/iso/install.iso; [[ -n "${VM_ISO:-}" ]] && ISO="$(realpath -m "$VM_ISO")"
 cd "$(dirname "$0")/.."
-ARCH="$(uname -m)"   # the VM matches this PC: x86_64 or aarch64 (ARM)
+HOST_ARCH="$(uname -m)"
+ARCH="${VM_ARCH:-$HOST_ARCH}"   # the VM matches this PC: x86_64 or aarch64 (ARM)
+[[ "$ARCH" == "$HOST_ARCH" || ( "$ARCH" == aarch64 && "$HOST_ARCH" == x86_64 ) ]] \
+  || { echo "VM_ARCH=aarch64 is the one choice, on an x86 PC" >&2; exit 1; }
 DISK=output/qcow2/disk.qcow2 VARSFILE="output/VARS-$ARCH.fd" EXTRA=()
 if [[ -n "${VM_AUTOINSTALL:-}" ]]; then
   [[ -f "$VM_AUTOINSTALL" ]] || { echo "No answers file at $VM_AUTOINSTALL" >&2; exit 1; }
@@ -45,14 +53,17 @@ if [[ -n "${VM_AUTOINSTALL:-}" ]]; then
   set -- --iso
 fi
 if [[ "${1:-}" == --iso ]]; then
-  [[ -f output/iso/install.iso ]] || { echo "No ISO yet. Run scripts/make-iso.sh first." >&2; exit 1; }
+  [[ -f "$ISO" ]] || { echo "No ISO at $ISO. Run scripts/make-iso.sh first." >&2; exit 1; }
+  [[ "$ISO" != *,* ]] || { echo "The ISO's path can't have a comma (QEMU option)" >&2; exit 1; }
   DISK=output/iso/target.qcow2 VARSFILE="output/iso/VARS-$ARCH.fd"
+  [[ "$ARCH" == "$HOST_ARCH" ]] || DISK="output/iso/target-$ARCH.qcow2"
   # A test install starts over: new empty disk, new boot settings
   [[ -n "${ANSWERS:-}" ]] && rm -f "$DISK" "$VARSFILE"
+  mkdir -p output/iso   # not there yet when the ISO comes from VM_ISO
   [[ -f "$DISK" ]] || qemu-img create -q -f qcow2 "$DISK" 64G
   # The installer boots from the ISO until the disk has a system, then the disk wins
   THROTTLE=""; [[ -n "${VM_ISO_MBPS:-}" ]] && THROTTLE=",throttling.bps-read=$((VM_ISO_MBPS * 1000000))"
-  EXTRA=(-drive "file=output/iso/install.iso,media=cdrom,readonly=on$THROTTLE" -boot order=dc)
+  EXTRA=(-drive "file=$ISO,media=cdrom,readonly=on$THROTTLE" -boot order=dc)
   [[ -n "${ANSWERS:-}" ]] && EXTRA+=(-fw_cfg "name=opt/oni-blue/autoinstall,file=$ANSWERS")
 fi
 
@@ -65,7 +76,11 @@ pick() { # pick <dir> <code file> <vars file> ...
     shift 2
   done
 }
-if command -v nix >/dev/null 2>&1; then
+if [[ "$ARCH" != "$HOST_ARCH" ]]; then
+  # Emulated ARM: the ARM firmware QEMU ships, or Fedora's edk2-aarch64
+  pick "$(dirname "$(readlink -f "$(command -v qemu-system-aarch64)")")/../share/qemu" edk2-aarch64-code.fd edk2-arm-vars.fd
+  pick /usr/share/edk2/aarch64 QEMU_EFI-pflash.raw vars-template-pflash.raw
+elif command -v nix >/dev/null 2>&1; then
   FV="$(nix build nixpkgs#OVMF.fd --no-link --print-out-paths | head -1)/FV"
   pick "$FV" OVMF_CODE.fd OVMF_VARS.fd AAVMF_CODE.fd AAVMF_VARS.fd QEMU_EFI.fd QEMU_VARS.fd
 elif [[ "$ARCH" == aarch64 ]]; then
@@ -87,6 +102,8 @@ if [[ -n "${VM_SECUREBOOT:-}" ]]; then
   fi
   [[ -n "$CODE" ]] || { echo "No Secure Boot firmware found (edk2-ovmf's OVMF_CODE.secboot.fd)." >&2; exit 1; }
   VARSFILE="${VARSFILE%.fd}-sb.fd"
+  # A test install starts over here too, or the last run's enrolled key hides the blue screen
+  [[ -n "${ANSWERS:-}" ]] && rm -f "$VARSFILE"
   # Secure Boot firmware keeps its keys safe in SMM, which needs the q35 machine
   SB=(-machine q35,smm=on -global driver=cfi.pflash01,property=secure,value=on)
 fi
@@ -99,6 +116,8 @@ FIRMWARE=(-drive "if=pflash,format=raw,readonly=on,file=$CODE"
 if [[ "$ARCH" == aarch64 ]]; then
   # ARM's "virt" machine has no VGA and no PS/2: use virtio-gpu and USB input
   QEMU=(qemu-system-aarch64 -machine virt -enable-kvm -cpu host)
+  # Emulated: every core its own host thread; pauth-impdef makes pointer checks cheap
+  [[ "$ARCH" == "$HOST_ARCH" ]] || QEMU=(qemu-system-aarch64 -machine virt -accel tcg,thread=multi -cpu max,pauth-impdef=on)
   DISPLAY_DEV=(-device virtio-gpu-gl-pci -device qemu-xhci -device usb-kbd -device usb-tablet)
 else
   QEMU=(qemu-system-x86_64 -enable-kvm -cpu host "${SB[@]}")

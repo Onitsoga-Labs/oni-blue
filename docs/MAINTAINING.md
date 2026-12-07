@@ -3819,7 +3819,15 @@ Then it offers to restart. `ujust graphics secureboot` queues the key again.
   steps before and after the switch. Tried 2026-12-07 in the Secure Boot VM
   (`VM_SECUREBOOT=1`): before enrolling, `modprobe nvidia` fails with "Key was rejected by
   service"; after, the kernel loads "Universal Blue: ublue kernel" at boot and `modprobe`
-  gets as far as the card ("No such device" in a VM without one).
+  gets as far as the card ("No such device" in a VM without one). The same day, the whole
+  path from the download page's NVIDIA ISO (45.20261207.94), on an encrypted disk with the
+  password through the TPM (`VM_SECUREBOOT=1 VM_TPM=1 VM_ISO=<ISO>
+  VM_AUTOINSTALL=<answers with "encrypt": true> scripts/run-vm.sh`): the installer queued
+  the key, MokManager waited at the first start, enrollment went as above, then the chip
+  still asked for the PIN and unlocked the disk (no PCRs, so enrolling a key changes
+  nothing it checks), and the kernel loaded Universal Blue's key and NVIDIA's module. A
+  fresh `VM_AUTOINSTALL` run starts with new Secure Boot settings, or the last run's
+  enrolled key would hide the blue screen.
 - Missed it: the driver doesn't load and the basic display driver shows the desktop
   (`nvidia/build.sh` keeps simpledrm). The login notice then offers Set up.
 - Reading it: `mokutil --sb-state` ("SecureBoot enabled") and `mokutil --test-key`

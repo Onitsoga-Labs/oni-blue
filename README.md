@@ -621,6 +621,9 @@ Options for `run-vm.sh`, put before the command:
 | `VM_NONET=1` | No network, like a laptop with no Wi-Fi set up |
 | `VM_AUTOINSTALL=answers.json` | A fresh test install from the ISO with no typing (example: `scripts/autoinstall.example.json`) |
 | `VM_TPM=1` | A TPM 2.0 chip (swtpm), to test the password through the chip |
+| `VM_SECUREBOOT=1` | Secure Boot on, with Microsoft's keys, as on a PC from a shop |
+| `VM_ISO=<file>` | Boot that ISO instead of `output/iso/install.iso`, such as one from the download page |
+| `VM_ARCH=aarch64` | An ARM PC, emulated on an x86 PC: many times slower, for booting the ARM installer |
 
 The VM opens in virt-viewer's window. Your cursor moves in and out freely, because the
 VM gets a USB tablet as its mouse. While the window has focus, every key goes to the VM,
