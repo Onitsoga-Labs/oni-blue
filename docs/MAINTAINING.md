@@ -1826,7 +1826,7 @@ never fire for a desktop session anyway.
 | | On battery | Plugged in, and desktops |
 |---|---|---|
 | Screens fade out and turn off (`batteryMonitorTimeout`, `acMonitorTimeout`) | 3 min | 5 min |
-| Lock (`batteryLockTimeout`, `acLockTimeout`, from 2026-12-02) | 5 min | 10 min |
+| Lock, with no fade (`batteryLockTimeout`, `acLockTimeout`, from 2026-12-02; `fadeToLockEnabled` off) | 5 min | 10 min |
 | Screens off after any lock (`*PostLockMonitorTimeout`) | 30 s | 1 min |
 | Sleep (`*SuspendTimeout`) | 10 min after the lock | 20 min after the lock |
 
@@ -1837,6 +1837,12 @@ never fire for a desktop session anyway.
   changes it, fix the table and docs/FEATURES.md.
 - Between the screens going dark and the lock (2 minutes on battery, 5 plugged in), a
   key or a mouse move brings the desktop back without a password.
+- No fade before the lock (`fadeToLockEnabled` false; DMS's default is a 5 s fade). DMS
+  locks when the fade's animation reaches full black, and the animation stalls once the
+  screens are off, so with the screens dark first it never locked: the PC stayed
+  unlocked until it slept (VM, 2026-12-07). The screens are always dark by then, so the
+  fade showed nothing anyway. The build checks the key. If DMS fixes this upstream, the
+  fade can come back.
 - Screens off after any lock: a lock you start yourself (`Super+L`) or the lid's goes
   dark too. While locked, DMS's other screen timer is off (`postLockMonitorActive`).
 - Lock before sleep (`lockBeforeSuspend`): DMS holds a logind delay inhibitor ("Lock
@@ -1857,8 +1863,18 @@ never fire for a desktop session anyway.
 - Accounts made before this keep their settings (user-settings rule).
   `ujust sleep-defaults apply` copies the same keys into the account through DMS's IPC
   while it runs; `status` compares. The key list is the recipe's `keys=` line, which
-  the build reads. Values go in raw (`jq -r`): DMS's `settings set` stores
+  the build reads (it holds `fadeToLockEnabled` too, so older accounts lock on time).
+  Values go in raw (`jq -r`): DMS's `settings set` stores
   `String(value)` for text keys, so JSON quotes would be kept as part of the value.
+
+**The login screen has no idle timer.** It never turns the screens off or sleeps by
+itself: in the VM (2026-12-07) its screen was still on after 9 minutes, though the
+settings file it reads says 5. The DMS greeter runs its own Hyprland
+(`/usr/share/oni-blue/hypr/greeter.lua` holds our part of its config) without DMS's
+idle service, and the image has no hypridle or swayidle. logind still handles the lid
+and the power button there, and UPower's power-off at 2% needs nobody logged in. A
+laptop left open at the login screen on battery stays on until 2%. Fixing it means an
+idle program in the greeter's Hyprland (ONI-275 on the board).
 
 **Battery:**
 
@@ -1875,18 +1891,20 @@ never fire for a desktop session anyway.
   left out: it slows everything down. Its `amdgpu_panel_power` action (dimmer colors on
   AMD laptop screens to save power) stays off, as upstream ships it: it changes how the
   screen looks.
-- At 2%, UPower powers off cleanly. `CriticalPowerAction=Auto` tries hybrid sleep, then
-  hibernate, then power off, and the first two aren't available. UPower's own file,
-  unchanged; the build fails if it ever becomes Ignore or Suspend, which can run the
-  battery flat while asleep.
+- At 2%, UPower powers off cleanly: `CriticalPowerAction=PowerOff` in
+  `/etc/UPower/UPower.conf.d/50-oni-blue.conf`. UPower 1.91's own setting, `Auto`, asks
+  logind to Sleep, which is suspend here (no hibernation), and a laptop asleep at 2% can
+  run flat and lose what was open. Seen in the VM: `GetCriticalAction` said `Sleep`
+  before the file, `PowerOff` after. The build checks the value UPower ends up with
+  (main file, then the drop-ins in order). Yours wins: a later file there, such as
+  `90-mine.conf`.
 
 **No hibernation** (`/usr/lib/systemd/sleep.conf.d/50-oni-blue.conf`): hibernate,
 suspend-then-hibernate and hybrid sleep are off. With Secure Boot on, the kernel refuses
 hibernation (lockdown); installs have zram and no swap on disk; resume would need the
-encrypted disk unlocked first; and a resume that fails loses the session. Systemd said
-"na" for it before too, but only because there was no swap: someone adding a swap file
-would have made UPower's critical action try hybrid sleep. Now `systemctl hibernate`
-says no. DMS still lists Hibernate in Power & sleep → Suspend behavior on PCs without
+encrypted disk unlocked first; and a resume that fails loses the session. logind said
+"na" before too, but only because there was no swap; now it says "no" (`CanHibernate`,
+`CanHybridSleep`, `CanSuspendThenHibernate`) and `systemctl hibernate` refuses. DMS still lists Hibernate in Power & sleep → Suspend behavior on PCs without
 Secure Boot (it reads `/sys/power/state`), and it fails there; its power menu leaves
 Hibernate out unless someone adds it. To turn it on, you need
 `AllowHibernation=yes` in `/etc/systemd/sleep.conf.d/`, a swap file, and resume set up.
@@ -1920,9 +1938,12 @@ on some PCs or drains the battery on others.
 **NVIDIA images** (docs/MAINTAINING.md → Graphics has the rest):
 
 - Sleep: video memory is kept (`NVreg_PreserveVideoMemoryAllocations=1`, saved to
-  `/var/tmp`). The current driver hooks the kernel's own suspend
-  (`NVreg_UseKernelSuspendNotifiers=1`, no nvidia-suspend services); the 580 series uses
-  NVIDIA's suspend, resume and hibernate services. `nvidia/build.sh` checks each.
+  `/var/tmp`). The current driver's open kernel modules save it through
+  suspend by themselves (NVIDIA's powermanagement.html), so its package ships no
+  nvidia-suspend services; S0ix sleep is on (`NVreg_EnableS0ixPowerManagement=1`, in the
+  package's own modprobe file). The 580 series is the closed driver and uses NVIDIA's
+  suspend, resume and hibernate services. `nvidia/build.sh` checks each: the open modules'
+  license, or the 580's services.
 - nvidia-persistenced is masked (2026-12-07). It was only disabled, but the current
   driver's `nvidia-persistenced` package has a udev rule (`60-nvidia-persistenced.rules`,
   `SYSTEMD_WANTS`) that starts it whenever the card appears; a disable can't stop that.
@@ -1939,13 +1960,32 @@ on some PCs or drains the battery on others.
   starts it on the current driver; the 580 image enables it. Whether it keeps a
   laptop's card awake is a check for real hardware.
 
+**Checked in the VM** (2026-12-07, a new disk from this image; `check-sleep.sh`, 30 of
+30): logind's lid, key and idle settings; no hibernation; UPower's PowerOff; `ujust
+sleep-defaults` on an account; the lock-before-sleep inhibitor; apps that ask through
+D-Bus or the portal keep the screens on; screens off at 15 s, locked at 30 s with the
+screens still off, asleep 45 s after the lock and still locked after. The power button
+by hand: logind's "Power key pressed short", then sleep, locked. Mouse wake with a
+hot-plugged USB mouse (`device_add usb-mouse` in the QEMU monitor): off on the VM's
+chassis type 1, on with the desktop test lifted. A real deep sleep with RTC wake.
+
 **Needs a real laptop to confirm** (a VM has no lid, battery or NVIDIA card): the lid
 closing and opening, docked and on battery; the battery times and warnings; power
 saver at 20% and Balanced back on the charger; UPower's power-off at 2%; mouse wake on a
-desktop; s2idle or deep sleep drain overnight; the NVIDIA card powering off and resuming.
+desktop (a real chassis and the firmware's USB wake); s2idle or deep sleep drain
+overnight; the NVIDIA card powering off and resuming.
 
 **Tests:** the build checks above. In the VM: `scripts/vm-checks/run.sh sleep`
-(`check-sleep.sh`).
+(`check-sleep.sh`). It swaps the kernel's part of sleep for a marker in the kernel log:
+after a real suspend the VM's shared folder (9p) hangs until a restart, and a remount
+doesn't help. Everything before it is real (DMS's timers and lock, logind's Suspend
+call, the sleep service). A real deep sleep and RTC wake work in the VM:
+`sudo rtcwake -m mem -s 15`, then restart the VM before the next check. The power
+button, by hand: in the VM, add the check's drop-in
+(`/run/systemd/system/systemd-suspend.service.d/zz-check-sleep.conf`, then
+`systemctl daemon-reload`), press it from the host with
+`echo system_powerdown | socat - unix-connect:output/monitor.sock`, and look for
+`check-sleep: suspend` in `journalctl -k` and the lock screen.
 
 ## Steam: Big Picture full screen
 

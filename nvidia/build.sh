@@ -107,14 +107,14 @@ grep -q '/nvidia\.ko' /tmp/initrd.list || { echo "No NVIDIA driver in the initra
 rm -f /tmp/initrd.list
 grep -q 'force_drivers.*i915 amdgpu nvidia' /usr/lib/dracut/dracut.conf.d/99-nvidia.conf
 grep -rqs 'NVreg_PreserveVideoMemoryAllocations=1' /usr/lib/modprobe.d /etc/modprobe.d || { echo "NVIDIA won't keep video memory over suspend" >&2; exit 1; }
-# Sleep: the current driver hooks the kernel's own suspend (UseKernelSuspendNotifiers);
-# the 580 series needs NVIDIA's suspend and resume services. One of the two must be there.
+# Sleep: the open kernel modules (the current driver) keep video memory through suspend
+# by themselves (NVIDIA's powermanagement.html), so that package ships no nvidia-suspend
+# services. The 580 series is the closed driver: it needs those services.
 if [ "$VARIANT" = nvidia-legacy ]; then
   systemctl is-enabled -q nvidia-suspend.service && systemctl is-enabled -q nvidia-resume.service
 else
-  grep -rqs 'NVreg_EnableS0ixPowerManagement=1' /usr/lib/modprobe.d /etc/modprobe.d \
-    || systemctl is-enabled -q nvidia-suspend.service \
-    || { echo "NVIDIA: neither kernel suspend notifiers nor nvidia-suspend.service" >&2; exit 1; }
+  modinfo -k "$KVER" -F license nvidia | grep -qx 'Dual MIT/GPL' \
+    || { echo "NVIDIA: not the open kernel modules, so sleep needs nvidia-suspend.service" >&2; exit 1; }
 fi
 # Never started, not even by the package's udev rule (masked; the card can power off)
 [ "$(systemctl is-enabled nvidia-persistenced.service 2>/dev/null)" = masked ]

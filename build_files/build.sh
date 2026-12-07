@@ -117,9 +117,12 @@ eff() { systemd-analyze cat-config --no-pager "$1" | sed -n "s/^$2=//p" | tail -
 for k in AllowHibernation AllowSuspendThenHibernate AllowHybridSleep; do
     [ "$(eff systemd/sleep.conf "$k")" = no ]
 done
-# A critical battery powers off cleanly (UPower, upstream's setting): never Ignore or Suspend
-grep -qxE 'CriticalPowerAction=(Auto|PowerOff|HybridSleep|Hibernate)' /etc/UPower/UPower.conf
-grep -qx 'AllowRiskyCriticalPowerAction=false' /etc/UPower/UPower.conf
+# A critical battery (2%) powers off cleanly. UPower 1.91's Auto means sleep (logind's
+# Sleep), and a laptop asleep at 2% can die there. Our drop-in sets PowerOff; check what
+# UPower ends up with: its main file, then UPower.conf.d in order, the last value wins.
+upower_eff() { cat /etc/UPower/UPower.conf $(ls /etc/UPower/UPower.conf.d/[0-9][0-9]-*.conf 2>/dev/null | sort) | sed -n "s/^$1=//p" | tail -n1; }
+[ "$(upower_eff CriticalPowerAction)" = PowerOff ]
+[ "$(upower_eff AllowRiskyCriticalPowerAction)" = false ]
 # New accounts' idle times and battery warnings (DMS keys, seeded once). Each timeout must
 # be one DMS Settings offers, or Power & sleep would show "Never" for it.
 PS_TAB=/usr/share/quickshell/dms/Modules/Settings/PowerSleepTab.qml
@@ -132,6 +135,9 @@ for k in $SLEEP_KEYS; do
     case "$k" in *Timeout) case "$PS_VALUES" in *",$v,"*) ;; *) echo "FAIL: $k=$v isn't a DMS timeout choice ($PS_VALUES)" >&2; exit 1 ;; esac ;; esac
 done
 jq -e '.lockBeforeSuspend == true and .batteryNotifyLow == true and .batteryAutoPowerSaver == true and .acProfileName == "1"' /etc/skel/.config/dms/settings.json >/dev/null
+# DMS's fade to lock finishes on an animation, which stalls once the screens are off, so
+# with the screens dark before the lock it would never lock until sleep. Lock without it.
+jq -e '.fadeToLockEnabled == false' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.batteryMonitorTimeout < .batteryLockTimeout and .acMonitorTimeout < .acLockTimeout' /etc/skel/.config/dms/settings.json >/dev/null   # dark first, then the lock
 # The docs say sleep counts from the lock: DMS restarts its idle timers when the screen locks
 grep -q 'onIsShellLockedChanged: _rearmIdleMonitors()' /usr/share/quickshell/dms/Services/IdleService.qml

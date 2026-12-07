@@ -279,12 +279,13 @@ working.
 Left alone on battery, the screen turns off after 3 minutes, locks at 5 and the
 computer sleeps 10 minutes later. Plugged in, it's 5 minutes, 10, and sleep 20 minutes
 after the lock. Videos and full-screen Steam games keep the screen on while they play.
-Change the times in **DMS Settings → Power & sleep**. For a long download, turn on
+Change the times in **DMS Settings → Power & sleep**. The login screen has no timer
+yet: it stays on until you log in or close the lid. For a long download, turn on
 **Keep awake** in quick settings and leave the lid open.
 
 On battery you get a warning at 20% and at 10%, and Power Saver turns on at 20% to make
 the rest last. Plug in and it goes back to Balanced. **DMS Settings → Battery** changes
-both. There's no hibernate: Secure Boot blocks it.
+both. At 2% the computer shuts down. There's no hibernate: Secure Boot blocks it.
 
 ---
 

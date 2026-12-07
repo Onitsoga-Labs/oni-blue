@@ -433,7 +433,7 @@ sleep-defaults state="status":
     #!/usr/bin/env bash
     set -euo pipefail
     skel=/etc/skel/.config/dms/settings.json
-    keys="acMonitorTimeout acLockTimeout acPostLockMonitorTimeout acSuspendTimeout batteryMonitorTimeout batteryLockTimeout batteryPostLockMonitorTimeout batterySuspendTimeout lockBeforeSuspend batteryNotifyLow batteryAutoPowerSaver acProfileName"
+    keys="acMonitorTimeout acLockTimeout acPostLockMonitorTimeout acSuspendTimeout batteryMonitorTimeout batteryLockTimeout batteryPostLockMonitorTimeout batterySuspendTimeout lockBeforeSuspend batteryNotifyLow batteryAutoPowerSaver acProfileName fadeToLockEnabled"
     case "{{state}}" in apply|status) ;; *) echo "Use: ujust sleep-defaults apply|status" >&2; exit 1 ;; esac
     if ! dms ipc call settings get acLockTimeout >/dev/null 2>&1; then
         echo "DMS isn't running for you: run this in a terminal on your desktop." >&2; exit 1
