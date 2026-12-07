@@ -85,6 +85,10 @@ if [ "$NOVM" = 1 ]; then
   mkdir -p output/iso/work/tmp
   # Root's own storage for this build only, in the work folder
   printf '[storage]\ndriver = "overlay"\ngraphroot = "%s"\nrunroot = "/run/oni-iso-storage"\n' "$SROOT" > output/iso/work/storage.conf
+  # ...and podman's own database outside it. The builder runs podman again inside its
+  # container on the same storage, seen there as /var/lib/containers/storage, and that
+  # podman refuses a database made under another path ("database configuration mismatch")
+  printf '[engine]\nstatic_dir = "%s"\n' "$PWD/output/iso/work/libpod" > output/iso/work/containers.conf
 else
   rm -f output/iso/scratch.img
   trap 'rm -f output/iso/scratch.img' EXIT
@@ -149,7 +153,7 @@ EOF_INNER
 if [ "$NOVM" = 1 ]; then
   # Real root right here: CI's ARM runners have passwordless sudo, and no KVM for a VM
   sudo env CONTAINERS_STORAGE_CONF="$PWD/output/iso/work/storage.conf" TMPDIR="$PWD/output/iso/work/tmp" \
-    bash output/iso/inner.sh
+    CONTAINERS_CONF_OVERRIDE="$PWD/output/iso/work/containers.conf" bash output/iso/inner.sh
   sudo chown "$(id -u):$(id -g)" output/iso/install.iso
 else
   # The builder VM is the OS image, and bcvk gets in over ssh. Two things in the image keep
