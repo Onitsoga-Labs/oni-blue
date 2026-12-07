@@ -26,6 +26,8 @@ for n in "${NAMES[@]}"; do
     [ -d "$HERE/check-$n" ] && rm -rf "$V/check-$n" && cp -r "$HERE/check-$n" "$V/"
     rm -f "$V/check-$n.txt"
 done
+# The night light check runs the installer's night_place, which isn't in the OS image
+mkdir -p "$V/check-nightlight-files" && cp installer/files/usr/libexec/oni-blue/oni-install "$V/check-nightlight-files/"
 cp "$HERE/in-vm.sh" "$V/vm-checks.sh"
 cp "$HERE/press.py" "$HERE/click.py" "$HERE/touchpad.py" "$HERE/sni.py" "$HERE/mouse.py" "$V/"
 printf '%s\n' "${NAMES[@]}" > "$V/vm-checks-list"

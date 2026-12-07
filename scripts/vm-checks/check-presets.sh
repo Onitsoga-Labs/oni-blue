@@ -150,8 +150,9 @@ ok "swap off: gone, other options kept"       "! sget keyboardOptions | grep -q 
 echo "== Gestures and scrolling"
 pr apply --gestures windows --scroll mac > $B/out.json; sleep 2
 ok "apply: ok"                               "jq -e .ok $B/out.json"
-ok "3 fingers sideways: switch apps"         "[ \"\$(gest swipe3h)\" = switchApps ]"
-ok "4 fingers sideways: desktops"            "[ \"\$(gest swipe4h)\" = desktops ]"
+# Windows style (2026-12-03): three fingers sideways switch desktops, four switch apps
+ok "3 fingers sideways: desktops"            "[ \"\$(gest swipe3h)\" = desktops ]"
+ok "4 fingers sideways: switch apps"         "[ \"\$(gest swipe4h)\" = switchApps ]"
 ok "touchpad natural scrolling on"           "[ \"\$(sget touchpadNaturalScroll)\" = true ]"
 ok "Hyprland has natural scrolling on"       "as hyprctl getoption input:touchpad:natural_scroll -j | jq -e '.bool == true or .int == 1'"
 ok "no Hyprland config errors"               "noerr"

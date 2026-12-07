@@ -78,11 +78,10 @@ shot super-space
 key esc
 check "Esc closes it" [ "$(field open)" = false ]
 
+# Super alone opens nothing (owner, 2026-12-03): Super+Space is the launcher
 key super
 echo "after Super tap: $(st)"
-check "Super tap opens ours" [ "$(field open)" = true ]
-key super
-check "Super tap again closes it" [ "$(field open)" = false ]
+check "Super tap opens nothing" [ "$(field open)" = false ]
 
 in_mode() { [ "$(field open)" = true ] && st | jq -e --arg m "$1" '.mode | startswith($m)' >/dev/null; }
 if [ "$(as /usr/libexec/oni-blue/presets status 2>/dev/null | jq -r '.state.cmdCopy')" = true ]; then
@@ -154,7 +153,7 @@ cp $binds /tmp/binds.before
 as ujust launcher dms
 sleep 3
 grep -n 'Super_L\|"SUPER + SPACE"\|"SUPER + R"\|"SUPER + period"' $binds
-check "dms: the four keys call DMS's spotlight" [ "$(grep -c 'dms ipc call spotlight' $binds)" -ge 4 ]
+check "dms: the three keys call DMS's spotlight" [ "$(grep -c 'dms ipc call spotlight' $binds)" -ge 3 ]
 # Extra keys (Copilot, Search, Calculator, LaunchB) keep oni-launcher: it opens DMS's launcher when ours is off
 check "dms: the plugin is off" [ "$(as dms ipc call plugins status oniLauncher 2>&1)" = disabled ]
 check "dms: DMS's dock button is back" jq -e 'all(.dockConfigs[]; .launcherEnabled == true and (any(.widgets[]; .widgetId == "oniLauncher") | not))' $dmsset
@@ -165,7 +164,7 @@ closeall
 as ujust launcher oni
 sleep 3
 grep -n 'Super_L\|"SUPER + SPACE"\|"SUPER + R"\|"SUPER + period"' $binds
-check "oni: the four keys call oni-launcher" [ "$(grep -c 'oni-launcher' $binds)" -ge 4 ]
+check "oni: the three keys call oni-launcher" [ "$(grep -c 'oni-launcher' $binds)" -ge 3 ]
 check "oni: plugin on, our dock button" [ "$(field dock)" = oni ]
 check "oni: only the launcher lines changed (round trip)" diff /tmp/binds.before $binds
 key $LK

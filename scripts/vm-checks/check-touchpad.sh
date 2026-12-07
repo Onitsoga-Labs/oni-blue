@@ -44,6 +44,9 @@ ok "two-finger tap is a right click (button 3), like a two-finger press" "[ \"\$
 echo "buttons seen: $(tr '\n' ' ' < $LOG 2>/dev/null)"
 as hyprctl devices 2>/dev/null | grep -A2 -i "oni-check-touchpad" | head -3
 kill $WIN 2>/dev/null; wait $WIN 2>/dev/null
+# $! is the subshell that ran as(), not the window: close the window itself, or it stays
+# full screen behind the next checks (the title bars check reads pixels next to windows)
+pkill -u oni -f /tmp/tp-win.py
 
 # Three fingers down close the overview: Oni Blue's default (closeOverview)
 as dms ipc call hypr openOverview >/dev/null 2>&1; sleep 1.5

@@ -3,3 +3,7 @@ output/
 __pycache__/
 # Written by scripts/release-notes.sh before each image build
 system_files/usr/share/oni-blue/release-notes.json
+# Test copies a VM check uses instead of the image's (scripts/vm-checks/check-*.sh)
+scripts/vm-checks/check-aitools/
+scripts/vm-checks/check-dictation/dictation
+scripts/vm-checks/check-dictation/general.lua
