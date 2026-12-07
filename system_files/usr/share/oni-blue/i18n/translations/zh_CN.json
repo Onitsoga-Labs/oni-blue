@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "不再询问"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "没有名为 %1 的工具。名称如下："
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "%1 还没有适用于这类电脑的版本。"
+  },
+  "Installing %1…": {
+    "Installing %1…": "正在安装 %1…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "%1 已安装。"
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "要启动它，请在终端中输入 %1。"
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "%1 没有安装成功。上面几行说明了原因。"
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "%1 未安装。"
+  },
+  "Removing %1…": {
+    "Removing %1…": "正在移除 %1…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "%1 已移除。"
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "无法移除 %1。上面几行说明了原因。"
+  },
+  "AI Tools": {
+    "AI Tools": "AI 工具"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "每个工具都用其开发者自己的安装程序，装到你的主文件夹。"
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "更新方式由开发者决定。移除后设置会保留。"
+  },
+  "installed": {
+    "installed": "已安装"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "输入编号安装（如 1 4），输入 r 加编号移除，或按 Enter 关闭："
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "按 Enter 返回列表。"
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "智能体（在终端中）"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "在这台电脑上运行 AI 模型"
+  },
+  "Apps": {
+    "Apps": "应用"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "它在后台运行。试试：ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "从启动器打开 Claude。"
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "Ollama 已移除。"
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "你的模型保留在 ~/.ollama（%1）。要一并删除：rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "Ollama 没有适用于这类电脑的版本。"
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "Ollama 已在安装或更新中。请几分钟后再试。"
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "找不到 Ollama 的最新版本。请检查网络连接。"
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "Ollama 需要这台电脑有 %1 GB 可用空间。请腾出一些空间后再试。"
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "Ollama 的发布版本中没有 %1 的校验和。"
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "正在下载 Ollama %1…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "下载内容与 Ollama 的校验和不符。没有做任何更改。"
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "Ollama 的下载中没有 ollama 程序。没有做任何更改。"
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "%1 已经有一个程序，所以保留它。这个 Ollama 位于 %2。"
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Ollama %1 已安装。"
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "它会使用你的 NVIDIA 显卡。"
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "%1 仍在 %2。它是用其他方式安装的，请用同样的方式移除。"
   }
 }

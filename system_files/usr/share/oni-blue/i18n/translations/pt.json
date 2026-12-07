@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "Não perguntar de novo"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "Não há nenhuma ferramenta chamada %1. Estes são os nomes:"
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "%1 ainda não existe para este tipo de PC."
+  },
+  "Installing %1…": {
+    "Installing %1…": "Instalando %1…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "%1 está instalado."
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "Para iniciar, digite %1 em um terminal."
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "%1 não foi instalado. As linhas acima dizem por quê."
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "%1 não está instalado."
+  },
+  "Removing %1…": {
+    "Removing %1…": "Removendo %1…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "%1 foi removido."
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "Não foi possível remover %1. As linhas acima dizem por quê."
+  },
+  "AI Tools": {
+    "AI Tools": "Ferramentas de IA"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "Cada uma é instalada com o instalador do seu criador, na sua pasta pessoal."
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "Ela se atualiza do jeito que o criador fez. Remover mantém as configurações."
+  },
+  "installed": {
+    "installed": "instalado"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Digite números para instalar (como 1 4), r e números para remover, ou Enter para fechar: "
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "Pressione Enter para voltar à lista."
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "Agentes (no terminal)"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "Rodar modelos de IA neste PC"
+  },
+  "Apps": {
+    "Apps": "Apps"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "Ele roda em segundo plano. Experimente: ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "Abra o Claude pelo lançador."
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "O Ollama foi removido."
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "Seus modelos ficam em ~/.ollama (%1). Para apagá-los também: rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "O Ollama não existe para este tipo de PC."
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "O Ollama já está sendo instalado ou atualizado. Tente de novo em alguns minutos."
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "Não foi possível encontrar a versão mais recente do Ollama. Verifique a conexão com a internet."
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "O Ollama precisa de %1 GB livres neste PC. Libere espaço e tente de novo."
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "A versão do Ollama não tem soma de verificação para %1."
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "Baixando o Ollama %1…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "O download não confere com a soma de verificação do Ollama. Nada foi alterado."
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "O download do Ollama não contém o programa ollama. Nada foi alterado."
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "Já existe um programa em %1, então ele fica. Este Ollama está em %2."
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Ollama %1 está instalado."
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "Ele usa sua placa NVIDIA."
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "%1 ainda está em %2. Ele foi instalado de outro jeito, então remova do mesmo jeito."
   }
 }

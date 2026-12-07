@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "دیگر نپرس"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "ابزاری به نام %1 وجود ندارد. نام‌ها این‌ها هستند:"
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "%1 هنوز برای این نوع رایانه ساخته نشده است."
+  },
+  "Installing %1…": {
+    "Installing %1…": "در حال نصب %1…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "%1 نصب شد."
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "برای اجرا، %1 را در ترمینال بنویسید."
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "%1 نصب نشد. خطوط بالا دلیلش را می‌گویند."
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "%1 نصب نیست."
+  },
+  "Removing %1…": {
+    "Removing %1…": "در حال حذف %1…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "%1 حذف شد."
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "%1 حذف نشد. خطوط بالا دلیلش را می‌گویند."
+  },
+  "AI Tools": {
+    "AI Tools": "ابزارهای هوش مصنوعی"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "هر کدام با نصب‌کنندهٔ سازنده‌اش، در پوشهٔ خانگی شما نصب می‌شود."
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "همان‌طور که سازنده‌اش ساخته به‌روز می‌شود. با حذف آن، تنظیماتش می‌ماند."
+  },
+  "installed": {
+    "installed": "نصب‌شده"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "برای نصب شماره بنویسید (مثل 1 4)، برای حذف r و شماره، یا برای بستن Enter: "
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "برای بازگشت به فهرست Enter را بزنید."
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "عامل‌ها (در ترمینال)"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "اجرای مدل‌های هوش مصنوعی روی این رایانه"
+  },
+  "Apps": {
+    "Apps": "برنامه‌ها"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "در پس‌زمینه اجرا می‌شود. امتحانش کنید: ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "Claude را از راه‌انداز باز کنید."
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "Ollama حذف شد."
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "مدل‌های شما در ‎~/.ollama‎ (%1) می‌مانند. برای حذف آن‌ها هم: rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "Ollama برای این نوع رایانه ساخته نشده است."
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "Ollama در حال نصب یا به‌روزرسانی است. چند دقیقه دیگر دوباره تلاش کنید."
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "تازه‌ترین نسخهٔ Ollama پیدا نشد. اتصال اینترنت را بررسی کنید."
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "Ollama به %1 گیگابایت فضای خالی روی این رایانه نیاز دارد. کمی فضا آزاد کنید و دوباره تلاش کنید."
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "انتشار Ollama برای %1 چک‌سام ندارد."
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "در حال دانلود Ollama ‏%1…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "دانلود با چک‌سام Ollama یکی نیست. چیزی تغییر نکرد."
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "دانلود Ollama برنامهٔ ollama را ندارد. چیزی تغییر نکرد."
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "در %1 از قبل برنامه‌ای هست، پس همان می‌ماند. این Ollama در %2 است."
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Ollama ‏%1 نصب شد."
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "از کارت NVIDIA شما استفاده می‌کند."
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "%1 هنوز در %2 است. به روش دیگری نصب شده، پس با همان روش حذفش کنید."
   }
 }

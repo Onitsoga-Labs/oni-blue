@@ -5,13 +5,28 @@
 # then the package index hash, then the package hash. Unpacks into
 # ~/.local/share/claude-desktop, keeps the previous version, adds a menu entry.
 # Nothing is layered onto the OS and no restart is needed.
-# Run by oni-claude-desktop-update.timer (daily) and `ujust install-claude-desktop`.
+# Run by oni-claude-desktop-update.timer (daily), `ujust install-claude-desktop` and the AI
+# Tools app. --remove deletes the app, its menu entries and icons; chats stay in the account.
 set -euo pipefail
 REPO=https://downloads.claude.ai/claude-desktop/apt/stable
 KEY_URL=https://downloads.claude.ai/claude-desktop/key.asc
 FPR=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE     # from Anthropic's install guide
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 ROOT="$DATA/claude-desktop"
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }   # the person's language
+if [ "${1:-}" = --remove ]; then
+    # The menu entries and icons step 5 copied, found by name in the copy we unpack
+    for d in "$ROOT"/current/usr/share/applications/*.desktop; do
+        [ -f "$d" ] && rm -f "$DATA/applications/$(basename "$d")"
+    done
+    if [ -d "$ROOT/current/usr/share/icons" ]; then
+        (cd "$ROOT/current/usr/share/icons" && find . -type f) | while read -r f; do rm -f "$DATA/icons/$f"; done
+    fi
+    rm -f "$DATA"/applications/claude-desktop*.desktop "$HOME/.local/bin/claude-desktop"
+    rm -rf "$ROOT"
+    update-desktop-database "$DATA/applications" 2>/dev/null || true
+    exit 0
+fi
 case "$(uname -m)" in x86_64) ARCH=amd64 ;; aarch64) ARCH=arm64 ;; *) echo "Unsupported CPU" >&2; exit 1 ;; esac
 mkdir -p "$ROOT"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
@@ -22,10 +37,17 @@ curl -fsSL "$KEY_URL" -o "$W/key.asc"
 gpg --quiet --import "$W/key.asc" 2>/dev/null
 gpg --with-colons --fingerprint | grep -q "^fpr:::::::::$FPR:" || { echo "Signing key fingerprint mismatch" >&2; exit 1; }
 
-# 2. The signed repository index
-curl -fsSL "$REPO/dists/stable/InRelease" -o "$W/InRelease"
-gpg --quiet --status-fd 1 --output "$W/Release" --decrypt "$W/InRelease" 2>/dev/null | grep -q "VALIDSIG $FPR" \
-    || { echo "Repository signature check failed" >&2; exit 1; }
+# 2. The signed repository index: InRelease, or Release with its separate Release.gpg, the
+# two forms apt accepts (Anthropic's repository had only the second on 2026-12-07)
+if curl -fsSL "$REPO/dists/stable/InRelease" -o "$W/InRelease" 2>/dev/null; then
+    gpg --quiet --status-fd 1 --output "$W/Release" --decrypt "$W/InRelease" 2>/dev/null | grep -q "VALIDSIG $FPR" \
+        || { echo "Repository signature check failed" >&2; exit 1; }
+else
+    curl -fsSL "$REPO/dists/stable/Release" -o "$W/Release"
+    curl -fsSL "$REPO/dists/stable/Release.gpg" -o "$W/Release.gpg"
+    gpg --quiet --status-fd 1 --verify "$W/Release.gpg" "$W/Release" 2>/dev/null | grep -q "VALIDSIG $FPR" \
+        || { echo "Repository signature check failed" >&2; exit 1; }
+fi
 want="$(awk -v f="main/binary-$ARCH/Packages" '/^SHA256:/{s=1;next} /^[A-Za-z]/{s=0} s && $3==f {print $1}' "$W/Release")"
 curl -fsSL "$REPO/dists/stable/main/binary-$ARCH/Packages" -o "$W/Packages"
 echo "$want  $W/Packages" | sha256sum -c --quiet - || { echo "Package index hash mismatch" >&2; exit 1; }
@@ -82,8 +104,7 @@ update-desktop-database "$DATA/applications" 2>/dev/null || true
 
 # Keep this version and the one before it
 ls -1 "$ROOT" | grep -v -e '^current$' -e '\.new$' | sort -V | head -n -2 | while read -r old; do rm -rf "${ROOT:?}/$old"; done
-echo "Claude Desktop $ver is installed."
+T "%1 is installed." "Claude Desktop $ver"
 if pgrep -u "$(id -u)" -f "$ROOT/" >/dev/null && command -v notify-send >/dev/null; then
-    T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }   # the person's language
     notify-send --app-name="ONI BLUE" -i claude-desktop "$(T "Claude Desktop updated")" "$(T "Restart Claude to use version %1." "$ver")" || true
 fi

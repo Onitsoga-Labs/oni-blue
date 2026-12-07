@@ -732,12 +732,29 @@ install-claude-desktop *args:
     #!/bin/bash
     set -eu
     if [ "{{args}}" = "--remove" ]; then
-        rm -rf ~/.local/share/claude-desktop ~/.local/bin/claude-desktop ~/.local/share/applications/claude-desktop*.desktop
+        /usr/libexec/oni-blue/claude-desktop-update --remove
         echo "Claude Desktop is removed. Your chats stay in your Claude account."
         exit 0
     fi
     /usr/libexec/oni-blue/claude-desktop-update
     echo "Open Claude from the launcher. It updates itself every day."
+
+# Ollama runs AI models on this PC: installed into your home folder, it serves them on
+# this PC only (127.0.0.1:11434) and updates daily. Cloud models and web search start off.
+# Ollama: run AI models on this PC. Add --remove to undo (your models stay)
+install-ollama *args:
+    #!/bin/bash
+    set -eu
+    if [ "{{args}}" = "--remove" ]; then exec /usr/libexec/oni-blue/ollama-update --remove; fi
+    /usr/libexec/oni-blue/ollama-update --install
+    echo "Try it: ollama run gemma3"
+    echo "Cloud models and web search are off. To turn them on, set disable_ollama_cloud to false in ~/.ollama/server.json."
+
+# AI tools: coding agents, Ollama and Claude Desktop, each with its maker's installer
+# (ujust ai list, ujust ai install codex, ujust ai remove codex). Same as the AI Tools app.
+# AI tools: pick coding agents, Ollama or Claude Desktop to install
+ai *args:
+    /usr/libexec/oni-blue/ai-tools {{args}}
 
 # Time zone: shows it, or sets it (ujust timezone Europe/Berlin). "list" shows every
 # zone. The clock itself stays in sync over the network (timedatectl set-ntp).

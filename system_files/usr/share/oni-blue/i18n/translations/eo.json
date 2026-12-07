@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "Ne plu demandi"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "Neniu ilo nomiĝas %1. Jen la nomoj:"
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "%1 ankoraŭ ne ekzistas por tia komputilo."
+  },
+  "Installing %1…": {
+    "Installing %1…": "Instalante %1…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "%1 estas instalita."
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "Por lanĉi ĝin, tajpu %1 en terminalo."
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "%1 ne instaliĝis. La supraj linioj diras kial."
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "%1 ne estas instalita."
+  },
+  "Removing %1…": {
+    "Removing %1…": "Forigante %1…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "%1 estas forigita."
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "Ne eblis forigi %1. La supraj linioj diras kial."
+  },
+  "AI Tools": {
+    "AI Tools": "AI-iloj"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "Ĉiu instaliĝas per la propra instalilo de sia kreinto, en vian hejman dosierujon."
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "Ĝi ĝisdatiĝas tiel, kiel ĝia kreinto faris ĝin. Forigo konservas ĝiajn agordojn."
+  },
+  "installed": {
+    "installed": "instalita"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Tajpu numerojn por instali (ekz. 1 4), r kaj numerojn por forigi, aŭ Enter por fermi: "
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "Premu Enter por reiri al la listo."
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "Agentoj (en la terminalo)"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "Ruli AI-modelojn en ĉi tiu komputilo"
+  },
+  "Apps": {
+    "Apps": "Aplikaĵoj"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "Ĝi funkcias fone. Provu ĝin: ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "Malfermu Claude el la lanĉilo."
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "Ollama estas forigita."
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "Viaj modeloj restas en ~/.ollama (%1). Por forigi ankaŭ ilin: rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "Ollama ne ekzistas por tia komputilo."
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "Ollama jam estas instalata aŭ ĝisdatigata. Reprovu post kelkaj minutoj."
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "Ne eblis trovi la plej novan version de Ollama. Kontrolu la retkonekton."
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "Ollama bezonas %1 GB da libera spaco en ĉi tiu komputilo. Liberigu iom da spaco kaj reprovu."
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "La eldono de Ollama ne havas kontrolsumon por %1."
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "Elŝutante Ollama %1…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "La elŝuto ne kongruas kun la kontrolsumo de Ollama. Nenio ŝanĝiĝis."
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "La elŝuto de Ollama ne enhavas la programon ollama. Nenio ŝanĝiĝis."
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "Jam estas programo ĉe %1, do tiu restas. Ĉi tiu Ollama estas ĉe %2."
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Ollama %1 estas instalita."
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "Ĝi uzas vian NVIDIA-karton."
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "%1 ankoraŭ estas ĉe %2. Ĝi estis instalita alimaniere, do forigu ĝin same."
   }
 }

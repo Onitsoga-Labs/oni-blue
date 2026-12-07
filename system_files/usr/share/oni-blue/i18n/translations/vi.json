@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "Không hỏi lại"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "Không có công cụ nào tên %1. Đây là các tên:"
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "%1 chưa có cho loại máy tính này."
+  },
+  "Installing %1…": {
+    "Installing %1…": "Đang cài %1…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "Đã cài %1."
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "Để mở, hãy gõ %1 trong terminal."
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "Không cài được %1. Các dòng ở trên cho biết lý do."
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "%1 chưa được cài."
+  },
+  "Removing %1…": {
+    "Removing %1…": "Đang gỡ %1…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "Đã gỡ %1."
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "Không gỡ được %1. Các dòng ở trên cho biết lý do."
+  },
+  "AI Tools": {
+    "AI Tools": "Công cụ AI"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "Mỗi công cụ được cài bằng trình cài đặt của nhà phát triển, vào thư mục home của bạn."
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "Công cụ tự cập nhật theo cách nhà phát triển làm. Gỡ đi vẫn giữ lại cài đặt."
+  },
+  "installed": {
+    "installed": "đã cài"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Gõ số để cài (ví dụ 1 4), r và số để gỡ, hoặc Enter để đóng: "
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "Nhấn Enter để quay lại danh sách."
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "Tác tử (trong terminal)"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "Chạy mô hình AI trên máy này"
+  },
+  "Apps": {
+    "Apps": "Ứng dụng"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "Nó chạy ở nền. Thử ngay: ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "Mở Claude từ trình khởi chạy."
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "Đã gỡ Ollama."
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "Các mô hình của bạn vẫn ở ~/.ollama (%1). Để xóa cả chúng: rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "Ollama không có cho loại máy tính này."
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "Ollama đang được cài hoặc cập nhật. Hãy thử lại sau vài phút."
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "Không tìm thấy phiên bản mới nhất của Ollama. Hãy kiểm tra kết nối internet."
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "Ollama cần %1 GB trống trên máy này. Hãy giải phóng bớt dung lượng rồi thử lại."
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "Bản phát hành Ollama không có checksum cho %1."
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "Đang tải Ollama %1…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "Bản tải về không khớp checksum của Ollama. Không có gì bị thay đổi."
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "Bản tải về của Ollama không có chương trình ollama. Không có gì bị thay đổi."
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "Đã có một chương trình ở %1 nên giữ nguyên. Ollama này nằm ở %2."
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Đã cài Ollama %1."
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "Nó dùng card NVIDIA của bạn."
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "%1 vẫn ở %2. Nó được cài theo cách khác, nên hãy gỡ theo cách đó."
   }
 }

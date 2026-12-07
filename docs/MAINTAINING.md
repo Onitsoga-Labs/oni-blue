@@ -648,9 +648,87 @@ from source (markupsafe's C part); a cmake C++ build; `uv venv --python 3.12`; `
 mcp-server-fetch`; `npx -y @modelcontextprotocol/server-filesystem`; `npm install -g` as a
 user; and the `engines.node` of every npm-packaged AI CLI against Node 26.
 
-What still doesn't fit: Ollama's `install.sh` makes its service account with a home in
-/usr/share, which is read-only here, so it stops. Claude Code's and Crush's dnf repositories need root;
-their other official commands install into your home folder.
+Ollama's own `install.sh` stops here: it makes a service account with its home in
+/usr/share, which is read-only. Ollama comes from our updater instead (below). Claude
+Code's and Crush's dnf repositories need root; their other official commands install into
+your home folder.
+
+#### The AI Tools app and `ujust ai`
+
+`/usr/libexec/oni-blue/ai-tools` (Python) lists the tools and installs or removes the ones
+whose numbers you type. The launcher entry (`com.onitsoga.OniBlue.AiTools.desktop`) opens
+it in its own Ghostty window; `ujust ai` runs it in the terminal you're in, and `ujust ai
+install codex`, `ujust ai remove codex` and `ujust ai list` skip the menu.
+- Each tool installs with its maker's documented Linux command, as you, into your home
+  folder: no sudo, nothing layered. Each keeps its own way of updating. Ollama and Claude
+  Desktop have none on Linux, so they get ours (daily timers).
+- Remove deletes only what the installer wrote (read from each script on 2026-12-07).
+  Settings, sign-ins and chats stay (`~/.claude`, `~/.codex`, `~/.hermes` and so on), so
+  a reinstall picks up where it was. Hermes and OpenClaw get `gateway uninstall` first,
+  in case their background service was set up.
+- OpenCode, Qwen Code and Kimi Code would add a PATH line to `.bashrc`. They get their
+  no-modify-path option and a link in `~/.local/bin` instead, which bash and fish both
+  have on PATH.
+- Hermes installs with `--no-gateway-service`, so its messaging gateway doesn't start at
+  login until you run `hermes gateway install`.
+- The list (2026-12-07): Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot CLI,
+  Cursor CLI, OpenCode, Amp, Droid, Hermes Agent, OpenClaw, Goose, Crush, Aider, Qwen Code,
+  Kimi Code, then Ollama and Claude Desktop. Another desktop's list has more; these are the ones
+  with an official Linux install command that works as a normal user. Google retired
+  Gemini CLI for personal accounts on 2026-06-18 in favour of Antigravity CLI; it stays
+  listed while its npm package installs.
+- To add one: a `tool(...)` line in `ai-tools` with the install command, the command it
+  adds and what to delete. Read the installer to see where it writes. Words the window
+  shows go through `tr()`: add them to `/usr/share/oni-blue/i18n/translations` in every
+  language.
+- If an installer moves its files, `ai-tools remove` says it couldn't remove the tool.
+  Read that installer again and fix the line. A tool installed some other way (Homebrew,
+  a package) shows as installed too; remove then names where it is and leaves it alone.
+- Claude Desktop: `claude-desktop-update` reads Anthropic's apt repository the way apt
+  does, from `InRelease` or from `Release` with its separate `Release.gpg`. On 2026-12-07
+  the repository had only the second, and installs and daily updates stopped with a 404
+  until the updater learned both. `--remove` deletes the menu entry
+  (`com.anthropic.Claude.desktop`) and icons it copied, found by name in the unpacked
+  package.
+
+#### Ollama
+
+Ollama's Linux build is a tarball with no updater, so `/usr/libexec/oni-blue/ollama-update`
+does for it what `claude-desktop-update` does for Claude Desktop:
+- It takes the newest GitHub release (the `releases/latest` redirect, so no API limit),
+  checks it against the release's `sha256sum.txt` (Ollama doesn't sign its builds) and
+  unpacks it into `~/.local/share/ollama/<version>`. `current` points there and
+  `~/.local/bin/ollama` links to it. Ollama finds its libraries next to the real file, so
+  the link works.
+- CUDA (`lib/ollama/cuda_v12` and `cuda_v13`, 2.6 GB) is unpacked only when NVIDIA's driver
+  is loaded (`/proc/driver/nvidia/version`); that copy is named `<version>-cuda`, and
+  switching to an NVIDIA image fetches it on the next run. Without CUDA a copy is about
+  100 MB. AMD and Intel cards use Vulkan, which every copy has. ROCm (a separate 1 GB
+  download) isn't fetched. Built-in graphics stay off, as Ollama ships it.
+- `oni-ollama.service` (a user unit) runs `ollama serve` on 127.0.0.1:11434. `--install`
+  enables it for that account only. `oni-ollama-update.timer` is on for every account and
+  does nothing without `~/.local/share/ollama/current`.
+- Cloud models and web search send prompts to ollama.com, and the server asks ollama.com
+  for model suggestions every 4 hours. `--install` writes `~/.ollama/server.json` with
+  `"disable_ollama_cloud": true` if the file doesn't exist, which stops all three (privacy
+  rule). The person can set it to `false`.
+- An update waits while a model is loaded (`ollama ps`) and switches on a later run, so it
+  never cuts someone off. Only the copy in use is kept.
+- `--remove` stops the service and deletes the program. Models stay in `~/.ollama`, and the
+  message gives their size and how to delete them.
+- Why this way: Fedora's ollama package is older (0.24) and would be layered. Homebrew's
+  `ollama` formula is CPU-only, and its `ollama-binary` cask is this same tarball without a
+  service, in one account's Homebrew. Ollama's container image is 3.5 GB. Bluefin removed
+  `ujust ollama` in 2024 ("Too many support footguns") and points to Alpaca; another desktop runs
+  llama.cpp in Podman. The tarball is Ollama's own build, with every GPU backend.
+
+Tested 2026-12-07 in containers from the dev image, as a normal user, through `ai-tools`:
+Ollama 0.40.21 installed (the 1.7 GB download took 50 s; 120 MB unpacked without CUDA),
+`gemma3:270m` answered on the CPU, the server log said "Ollama cloud disabled: true", an
+update waited while a model was loaded and switched once it was idle, and remove kept the
+models. Claude Desktop installed, found itself up to date and was removed with nothing
+left behind. Messages showed in German. Not yet tested: the user service and timer in a
+VM (a container has no user systemd), and a GPU.
 
 How others do it (2026-12-07): Another desktop ships base-devel, cmake, nodejs, uv and mise, and its
 Install › AI menu adds each agent as a package from its own repository

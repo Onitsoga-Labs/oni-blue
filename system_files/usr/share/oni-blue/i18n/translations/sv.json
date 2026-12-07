@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "Fråga inte igen"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "Inget verktyg heter %1. Det här är namnen:"
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "%1 finns inte för den här sortens dator än."
+  },
+  "Installing %1…": {
+    "Installing %1…": "Installerar %1…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "%1 är installerat."
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "Skriv %1 i en terminal för att starta det."
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "%1 installerades inte. Raderna ovan säger varför."
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "%1 är inte installerat."
+  },
+  "Removing %1…": {
+    "Removing %1…": "Tar bort %1…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "%1 är borttaget."
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "%1 kunde inte tas bort. Raderna ovan säger varför."
+  },
+  "AI Tools": {
+    "AI Tools": "AI-verktyg"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "Vart och ett installeras med tillverkarens eget installationsprogram, i din hemmapp."
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "Det uppdateras som tillverkaren byggt det. Inställningarna finns kvar om du tar bort det."
+  },
+  "installed": {
+    "installed": "installerat"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Skriv nummer för att installera (t.ex. 1 4), r och nummer för att ta bort, eller Enter för att stänga: "
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "Tryck på Enter för att gå tillbaka till listan."
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "Agenter (i terminalen)"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "Kör AI-modeller på den här datorn"
+  },
+  "Apps": {
+    "Apps": "Appar"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "Det körs i bakgrunden. Testa: ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "Öppna Claude från startprogrammet."
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "Ollama är borttaget."
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "Dina modeller ligger kvar i ~/.ollama (%1). För att radera dem också: rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "Ollama finns inte för den här sortens dator."
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "Ollama installeras eller uppdateras redan. Försök igen om några minuter."
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "Hittade inte den senaste versionen av Ollama. Kontrollera internetanslutningen."
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "Ollama behöver %1 GB ledigt på den här datorn. Frigör lite utrymme och försök igen."
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "Ollamas version har ingen kontrollsumma för %1."
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "Laddar ner Ollama %1…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "Nedladdningen stämmer inte med Ollamas kontrollsumma. Inget har ändrats."
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "Ollamas nedladdning saknar programmet ollama. Inget har ändrats."
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "Det finns redan ett program på %1, så det får vara kvar. Den här Ollama finns i %2."
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Ollama %1 är installerat."
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "Det använder ditt NVIDIA-kort."
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "%1 finns kvar i %2. Det installerades på annat sätt, så ta bort det på samma sätt."
   }
 }

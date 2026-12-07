@@ -1,0 +1,16 @@
+# Ollama: AI models on this PC, for accounts that added it (ujust install-ollama, or the
+# AI Tools app). Listens on this PC only (127.0.0.1:11434); models live in ~/.ollama.
+# Cloud models and web search are off in ~/.ollama/server.json until the person turns
+# them on (ollama-update writes it once). docs/MAINTAINING.md -> AI tools -> Ollama.
+[Unit]
+Description=Ollama: run AI models on this PC
+ConditionPathExists=%h/.local/share/ollama/current/bin/ollama
+
+[Service]
+ExecStart=%h/.local/share/ollama/current/bin/ollama serve
+Environment=OLLAMA_HOST=127.0.0.1:11434
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

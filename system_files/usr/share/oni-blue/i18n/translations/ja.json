@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "今後は表示しない"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "%1 という名前のツールはありません。名前は次のとおりです:"
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "%1 はまだこの種類の PC 向けに作られていません。"
+  },
+  "Installing %1…": {
+    "Installing %1…": "%1 をインストールしています…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "%1 をインストールしました。"
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "起動するには、ターミナルで %1 と入力してください。"
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "%1 をインストールできませんでした。理由は上の行に書かれています。"
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "%1 はインストールされていません。"
+  },
+  "Removing %1…": {
+    "Removing %1…": "%1 を削除しています…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "%1 を削除しました。"
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "%1 を削除できませんでした。理由は上の行に書かれています。"
+  },
+  "AI Tools": {
+    "AI Tools": "AI ツール"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "どれも開発元のインストーラーで、ホームフォルダーにインストールされます。"
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "更新は開発元の仕組みのとおりです。削除しても設定は残ります。"
+  },
+  "installed": {
+    "installed": "インストール済み"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "インストールする番号を入力 (例: 1 4)、削除は r と番号、閉じるには Enter: "
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "Enter を押すと一覧に戻ります。"
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "エージェント (ターミナルで動作)"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "この PC で AI モデルを動かす"
+  },
+  "Apps": {
+    "Apps": "アプリ"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "バックグラウンドで動作します。試すには: ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "ランチャーから Claude を開いてください。"
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "Ollama を削除しました。"
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "モデルは ~/.ollama (%1) に残ります。これも消すには: rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "Ollama はこの種類の PC 向けに作られていません。"
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "Ollama はすでにインストールまたは更新中です。数分後にもう一度お試しください。"
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "Ollama の最新バージョンが見つかりませんでした。インターネット接続を確認してください。"
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "Ollama にはこの PC に %1 GB の空き容量が必要です。空きを作ってからもう一度お試しください。"
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "Ollama のリリースに %1 のチェックサムがありません。"
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "Ollama %1 をダウンロードしています…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "ダウンロードが Ollama のチェックサムと一致しません。何も変更していません。"
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "Ollama のダウンロードに ollama プログラムが含まれていません。何も変更していません。"
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "%1 にはすでにプログラムがあるため、そちらを残します。この Ollama は %2 にあります。"
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Ollama %1 をインストールしました。"
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "NVIDIA カードを使用します。"
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "%1 はまだ %2 にあります。別の方法でインストールされたものなので、その方法で削除してください。"
   }
 }

@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "Больше не спрашивать"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "Нет инструмента с именем %1. Вот имена:"
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "%1 пока не выпускается для такого компьютера."
+  },
+  "Installing %1…": {
+    "Installing %1…": "Установка %1…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "%1 установлен."
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "Чтобы запустить, введите %1 в терминале."
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "%1 не установлен. Причина — в строках выше."
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "%1 не установлен."
+  },
+  "Removing %1…": {
+    "Removing %1…": "Удаление %1…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "%1 удалён."
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "Не удалось удалить %1. Причина — в строках выше."
+  },
+  "AI Tools": {
+    "AI Tools": "Инструменты ИИ"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "Каждый ставится установщиком своего разработчика, в вашу домашнюю папку."
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "Обновляется так, как задумал разработчик. При удалении настройки сохраняются."
+  },
+  "installed": {
+    "installed": "установлен"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Введите номера для установки (например, 1 4), r и номера для удаления или Enter, чтобы закрыть: "
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "Нажмите Enter, чтобы вернуться к списку."
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "Агенты (в терминале)"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "Модели ИИ на этом компьютере"
+  },
+  "Apps": {
+    "Apps": "Приложения"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "Работает в фоне. Попробуйте: ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "Откройте Claude из меню запуска."
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "Ollama удалён."
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "Ваши модели остаются в ~/.ollama (%1). Чтобы удалить и их: rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "Ollama не выпускается для такого компьютера."
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "Ollama уже устанавливается или обновляется. Попробуйте снова через несколько минут."
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "Не удалось найти новейшую версию Ollama. Проверьте подключение к интернету."
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "Ollama нужно %1 ГБ свободного места на этом компьютере. Освободите место и попробуйте снова."
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "В выпуске Ollama нет контрольной суммы для %1."
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "Загрузка Ollama %1…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "Загрузка не совпадает с контрольной суммой Ollama. Ничего не изменено."
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "В загрузке Ollama нет программы ollama. Ничего не изменено."
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "В %1 уже есть программа, она остаётся. Этот Ollama находится в %2."
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Ollama %1 установлен."
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "Использует вашу видеокарту NVIDIA."
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "%1 всё ещё находится в %2. Он установлен другим способом, удалите его тем же способом."
   }
 }

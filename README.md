@@ -226,8 +226,8 @@ while you work and never need a full restart.
 <td width="33%" valign="top">
 
 ### 🤖 AI-forward, x86 and ARM
-Claude Code, Gemini CLI and friends install with Homebrew and run on your system. One
-OS for regular PCs and ARM machines.
+The AI Tools app installs Claude Code, Codex, Hermes, Ollama and more, each with its
+maker's own installer. One OS for regular PCs and ARM machines.
 
 </td>
 </tr>
@@ -422,7 +422,9 @@ Updates come in two kinds:
 | App | Source | Updater |
 |---|---|---|
 | GNOME Web, Firefox, Brave and any other browser you add in Bazaar | Flathub | Our daily Flatpak update, automatically |
-| Command-line tools you add (Claude Code, Codex, Aider...) | Homebrew | Homebrew's daily upgrade, automatically |
+| Command-line tools you add with `brew` | Homebrew | Homebrew's daily upgrade, automatically |
+| AI coding tools from the AI Tools app (Claude Code, Codex, Aider...) | Each maker's own installer | Each tool's own updater |
+| Ollama (AI Tools app or `ujust install-ollama`) | Ollama's GitHub releases, checked against their checksums | Our daily updater, automatically |
 | Bazaar, Celluloid, File Roller and every app you get in Bazaar (Steam, Zed...) | Flathub | Our daily Flatpak update, automatically |
 | Claude Desktop | Anthropic's signed package | Our daily updater, automatically |
 
@@ -760,6 +762,8 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec) | Opens your default terminal for apps that need one, by Vladimir Kudrya (Fedora package) |
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [chafa](https://hpjansson.org/chafa/) (draws the text logo at build time) | The shell and its tools, and the terminal logo |
 | [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
+| [Ollama](https://github.com/ollama/ollama) | Runs AI models on your PC: the AI Tools app and `ujust install-ollama` fetch Ollama's own build from its releases (MIT) |
+| The AI Tools app's agents: Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot CLI, Cursor CLI, OpenCode, Amp, Droid, Hermes Agent, OpenClaw, [Goose](https://github.com/aaif-goose/goose), Crush, Aider, Qwen Code and Kimi Code | Each installs with its maker's own installer, when you pick it; none ship in the image |
 | [steam-devices](https://github.com/ValveSoftware/steam-devices) by Valve | The rules that let Steam (from Bazaar) use game controllers and VR headsets (Fedora package, MIT) |
 | [nftables](https://netfilter.org/projects/nftables/) and [polkit](https://github.com/polkit-org/polkit) | The firewall's rules, and the password prompt the Security app's Firewall page changes them through (Fedora packages) |
 | [ZBar](https://github.com/mchehab/zbar), [GStreamer](https://gstreamer.freedesktop.org/) and [PipeWire](https://pipewire.org/) | The installer's Wi-Fi QR scan: PipeWire and GStreamer bring the camera's picture, and ZBar reads the code (Fedora packages, LGPL) |

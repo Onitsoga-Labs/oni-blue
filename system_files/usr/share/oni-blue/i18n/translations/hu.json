@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "Ne kérdezze újra"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "Nincs %1 nevű eszköz. Ezek a nevek:"
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "A(z) %1 még nem készült ilyen gépre."
+  },
+  "Installing %1…": {
+    "Installing %1…": "%1 telepítése…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "A(z) %1 telepítve."
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "Az indításhoz írd be egy terminálba: %1"
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "A(z) %1 nem települt. A fenti sorok megmondják, miért."
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "A(z) %1 nincs telepítve."
+  },
+  "Removing %1…": {
+    "Removing %1…": "%1 eltávolítása…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "A(z) %1 eltávolítva."
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "A(z) %1 nem távolítható el. A fenti sorok megmondják, miért."
+  },
+  "AI Tools": {
+    "AI Tools": "MI-eszközök"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "Mindegyik a készítője saját telepítőjével települ, a saját mappádba."
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "Úgy frissül, ahogy a készítője megoldotta. Eltávolításkor a beállításai megmaradnak."
+  },
+  "installed": {
+    "installed": "telepítve"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Írj be számokat a telepítéshez (pl. 1 4), r-t és számokat az eltávolításhoz, vagy Entert a bezáráshoz: "
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "Nyomj Entert, hogy visszatérj a listához."
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "Ügynökök (a terminálban)"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "MI-modellek futtatása ezen a gépen"
+  },
+  "Apps": {
+    "Apps": "Alkalmazások"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "A háttérben fut. Próbáld ki: ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "Nyisd meg a Claude-ot az indítóból."
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "Az Ollama eltávolítva."
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "A modelljeid a ~/.ollama mappában maradnak (%1). Ha azokat is törölnéd: rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "Az Ollama nem készült ilyen gépre."
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "Az Ollama telepítése vagy frissítése már folyamatban van. Próbáld újra pár perc múlva."
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "Nem található az Ollama legújabb verziója. Ellenőrizd az internetkapcsolatot."
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "Az Ollamának %1 GB szabad hely kell ezen a gépen. Szabadíts fel helyet, és próbáld újra."
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "Az Ollama kiadásában nincs ellenőrzőösszeg ehhez: %1."
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "Az Ollama %1 letöltése…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "A letöltés nem egyezik az Ollama ellenőrzőösszegével. Semmi sem változott."
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "Az Ollama letöltésében nincs ollama program. Semmi sem változott."
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "A(z) %1 helyen már van egy program, az marad. Ez az Ollama itt van: %2."
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Az Ollama %1 telepítve."
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "Az NVIDIA-kártyádat használja."
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "A(z) %1 még mindig itt van: %2. Másképp lett telepítve, ezért úgy is távolítsd el."
   }
 }

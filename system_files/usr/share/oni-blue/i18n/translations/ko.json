@@ -271,5 +271,110 @@
   },
   "Don't ask again": {
     "Don't ask again": "다시 묻지 않기"
+  },
+  "No tool named %1. These are the names:": {
+    "No tool named %1. These are the names:": "%1(이)라는 도구가 없습니다. 이름은 다음과 같습니다:"
+  },
+  "%1 isn't made for this kind of PC yet.": {
+    "%1 isn't made for this kind of PC yet.": "%1은(는) 아직 이런 종류의 PC용으로 나오지 않았습니다."
+  },
+  "Installing %1…": {
+    "Installing %1…": "%1 설치 중…"
+  },
+  "%1 is installed.": {
+    "%1 is installed.": "%1이(가) 설치되었습니다."
+  },
+  "To start it, type %1 in a terminal.": {
+    "To start it, type %1 in a terminal.": "시작하려면 터미널에서 %1을(를) 입력하세요."
+  },
+  "%1 didn't install. The lines above say why.": {
+    "%1 didn't install. The lines above say why.": "%1이(가) 설치되지 않았습니다. 위의 줄에 이유가 나와 있습니다."
+  },
+  "%1 isn't installed.": {
+    "%1 isn't installed.": "%1은(는) 설치되어 있지 않습니다."
+  },
+  "Removing %1…": {
+    "Removing %1…": "%1 제거 중…"
+  },
+  "%1 is removed.": {
+    "%1 is removed.": "%1이(가) 제거되었습니다."
+  },
+  "%1 couldn't be removed. The lines above say why.": {
+    "%1 couldn't be removed. The lines above say why.": "%1을(를) 제거할 수 없습니다. 위의 줄에 이유가 나와 있습니다."
+  },
+  "AI Tools": {
+    "AI Tools": "AI 도구"
+  },
+  "Each one installs with its maker's own installer, into your home folder.": {
+    "Each one installs with its maker's own installer, into your home folder.": "모두 만든 곳의 설치 프로그램으로 홈 폴더에 설치됩니다."
+  },
+  "It updates the way its maker built it. Removing one keeps its settings.": {
+    "It updates the way its maker built it. Removing one keeps its settings.": "업데이트는 만든 곳의 방식대로 됩니다. 제거해도 설정은 남습니다."
+  },
+  "installed": {
+    "installed": "설치됨"
+  },
+  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
+    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "설치할 번호 입력(예: 1 4), 제거하려면 r과 번호, 닫으려면 Enter: "
+  },
+  "Press Enter to go back to the list.": {
+    "Press Enter to go back to the list.": "목록으로 돌아가려면 Enter를 누르세요."
+  },
+  "Agents (in the terminal)": {
+    "Agents (in the terminal)": "에이전트(터미널에서 실행)"
+  },
+  "Run AI models on this PC": {
+    "Run AI models on this PC": "이 PC에서 AI 모델 실행"
+  },
+  "Apps": {
+    "Apps": "앱"
+  },
+  "It runs in the background. Try it: ollama run gemma3": {
+    "It runs in the background. Try it: ollama run gemma3": "백그라운드에서 실행됩니다. 사용해 보기: ollama run gemma3"
+  },
+  "Open Claude from the launcher.": {
+    "Open Claude from the launcher.": "실행기에서 Claude를 여세요."
+  },
+  "Ollama is removed.": {
+    "Ollama is removed.": "Ollama가 제거되었습니다."
+  },
+  "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": {
+    "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama": "모델은 ~/.ollama(%1)에 남아 있습니다. 모델도 지우려면: rm -rf ~/.ollama"
+  },
+  "Ollama isn't made for this kind of PC.": {
+    "Ollama isn't made for this kind of PC.": "Ollama는 이런 종류의 PC용으로 나오지 않았습니다."
+  },
+  "Ollama is already being installed or updated. Try again in a few minutes.": {
+    "Ollama is already being installed or updated. Try again in a few minutes.": "Ollama를 이미 설치하거나 업데이트하는 중입니다. 몇 분 뒤에 다시 시도하세요."
+  },
+  "Couldn't find Ollama's newest version. Check the internet connection.": {
+    "Couldn't find Ollama's newest version. Check the internet connection.": "Ollama의 최신 버전을 찾지 못했습니다. 인터넷 연결을 확인하세요."
+  },
+  "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": {
+    "Ollama needs %1 GB free on this PC to install. Free up some space and try again.": "Ollama를 설치하려면 이 PC에 %1GB의 여유 공간이 필요합니다. 공간을 확보한 뒤 다시 시도하세요."
+  },
+  "Ollama's release has no checksum for %1.": {
+    "Ollama's release has no checksum for %1.": "Ollama 릴리스에 %1의 체크섬이 없습니다."
+  },
+  "Downloading Ollama %1…": {
+    "Downloading Ollama %1…": "Ollama %1 다운로드 중…"
+  },
+  "The download doesn't match Ollama's checksum. Nothing was changed.": {
+    "The download doesn't match Ollama's checksum. Nothing was changed.": "다운로드가 Ollama의 체크섬과 일치하지 않습니다. 아무것도 바뀌지 않았습니다."
+  },
+  "Ollama's download has no ollama program in it. Nothing was changed.": {
+    "Ollama's download has no ollama program in it. Nothing was changed.": "Ollama 다운로드에 ollama 프로그램이 없습니다. 아무것도 바뀌지 않았습니다."
+  },
+  "There's already a program at %1, so that one stays. This Ollama is at %2.": {
+    "There's already a program at %1, so that one stays. This Ollama is at %2.": "%1에 이미 프로그램이 있어서 그대로 둡니다. 이 Ollama는 %2에 있습니다."
+  },
+  "Ollama %1 is installed.": {
+    "Ollama %1 is installed.": "Ollama %1이(가) 설치되었습니다."
+  },
+  "It uses your NVIDIA card.": {
+    "It uses your NVIDIA card.": "NVIDIA 그래픽 카드를 사용합니다."
+  },
+  "%1 is still at %2. It was installed another way, so remove it that way.": {
+    "%1 is still at %2. It was installed another way, so remove it that way.": "%1이(가) 아직 %2에 있습니다. 다른 방법으로 설치되었으니 그 방법으로 제거하세요."
   }
 }

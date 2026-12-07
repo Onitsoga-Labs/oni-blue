@@ -1,0 +1,110 @@
+#!/bin/bash
+# Ollama for this account: installs, updates or removes it in the home folder.
+# Ollama's Linux build is a tarball with no updater of its own, so Oni Blue keeps it current
+# the way it does Claude Desktop: the newest GitHub release, checked against the release's
+# sha256sum.txt, unpacked into ~/.local/share/ollama/<version>, `current` pointing at it,
+# ~/.local/bin/ollama linking to that. CUDA (2.6 GB) is unpacked only when NVIDIA's driver
+# is loaded; AMD and Intel cards use Vulkan, which is in every copy.
+# Cloud models and web search start off (~/.ollama/server.json, written once, yours to change).
+# Run by `ujust install-ollama`, the AI Tools app and oni-ollama-update.timer (daily).
+#   ollama-update             update if installed (the timer)
+#   ollama-update --install   install or update, then start Ollama
+#   ollama-update --remove    remove it; models in ~/.ollama stay
+# docs/MAINTAINING.md -> AI tools -> Ollama.
+set -euo pipefail
+ROOT="$HOME/.local/share/ollama"
+LINK="$HOME/.local/bin/ollama"
+UNIT=oni-ollama.service
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }   # the person's language
+say() { printf '%s\n' "$(T "$@")"; }
+die() { printf '%s\n' "$(T "$@")" >&2; exit 1; }
+
+mode=update
+case "${1:-}" in
+    "") ;;
+    --install) mode=install ;;
+    --remove) mode=remove ;;
+    *) echo "Usage: ollama-update [--install | --remove]" >&2; exit 2 ;;
+esac
+
+if [ "$mode" = remove ]; then
+    systemctl --user disable --now "$UNIT" 2>/dev/null || true
+    rm -rf "$ROOT"
+    [ -L "$LINK" ] && rm -f "$LINK"
+    say "Ollama is removed."
+    if [ -d "$HOME/.ollama/models" ]; then
+        say "Your models stay in ~/.ollama (%1). To delete them too: rm -rf ~/.ollama" "$(du -sh "$HOME/.ollama" | cut -f1)"
+    fi
+    exit 0
+fi
+[ "$mode" = update ] && [ ! -e "$ROOT/current" ] && exit 0      # not installed for this account
+
+case "$(uname -m)" in x86_64) ARCH=amd64 ;; aarch64) ARCH=arm64 ;; *) die "Ollama isn't made for this kind of PC." ;; esac
+nvidia=no; [ -e /proc/driver/nvidia/version ] && nvidia=yes
+mkdir -p "$ROOT" "$HOME/.local/bin"
+exec 9>"$ROOT/.lock"
+flock -n 9 || die "Ollama is already being installed or updated. Try again in a few minutes."
+rm -rf "$ROOT"/.dl.*                                             # left by an update cut short
+
+# A loaded model means someone is using it: switching now would cut them off
+busy() { systemctl --user -q is-active "$UNIT" && [ -n "$("$LINK" ps 2>/dev/null | tail -n +2)" ]; }
+
+# 1. The newest release (GitHub's redirect, so no API rate limit)
+tag="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/ollama/ollama/releases/latest)"
+tag="${tag##*/}"
+case "$tag" in v[0-9]*) ;; *) die "Couldn't find Ollama's newest version. Check the internet connection." ;; esac
+ver="${tag#v}"
+want="$ver"; [ "$nvidia" = yes ] && want="$ver-cuda"
+cur="$(readlink "$ROOT/current" 2>/dev/null || true)"
+
+if [ "$cur" = "$want" ] || { [ "$nvidia" = no ] && [ "$cur" = "$ver-cuda" ]; }; then
+    want="$cur"
+    [ "$mode" = install ] || { echo "Ollama $ver is up to date."; exit 0; }
+elif [ ! -x "$ROOT/$want/bin/ollama" ]; then
+    # 2. Download and check it; big, so on the home disk, not /tmp (which is RAM)
+    [ "$mode" = update ] && busy && { echo "Ollama is in use; it updates later."; exit 0; }
+    need=2200; [ "$nvidia" = yes ] && need=4600                 # MB: archive plus what's unpacked
+    free="$(df --output=avail -BM "$ROOT" | tail -1 | tr -dc 0-9)"
+    [ "$free" -ge "$need" ] || die "Ollama needs %1 GB free on this PC to install. Free up some space and try again." "$(( (need + 999) / 1000 ))"
+    W="$(mktemp -d "$ROOT/.dl.XXXXXX")"; trap 'rm -rf "$W"' EXIT
+    base="https://github.com/ollama/ollama/releases/download/$tag"
+    f="ollama-linux-$ARCH.tar.zst"
+    curl -fsSL "$base/sha256sum.txt" -o "$W/sums"
+    sum="$(awk -v f="$f" '{ n = $2; sub(/^[*]/, "", n); sub(/^[.]\//, "", n) } n == f { print $1 }' "$W/sums")"
+    [ "${#sum}" = 64 ] || die "Ollama's release has no checksum for %1." "$f"
+    [ "$mode" = install ] && say "Downloading Ollama %1…" "$ver"
+    if [ -t 1 ]; then curl -fL --progress-bar "$base/$f" -o "$W/$f"; else curl -fsSL "$base/$f" -o "$W/$f"; fi
+    echo "$sum  $W/$f" | sha256sum -c --quiet - || die "The download doesn't match Ollama's checksum. Nothing was changed."
+    mkdir "$W/x"
+    if [ "$nvidia" = yes ]; then tar --zstd -xf "$W/$f" -C "$W/x"
+    else tar --zstd -xf "$W/$f" -C "$W/x" --exclude='lib/ollama/cuda_*'; fi
+    rm -f "$W/$f"
+    [ -x "$W/x/bin/ollama" ] || die "Ollama's download has no ollama program in it. Nothing was changed."
+    rm -rf "${ROOT:?}/$want"; mv "$W/x" "$ROOT/$want"
+fi
+
+# 3. Switch over, unless a model is loaded (the copy waits for the next run)
+if [ "$mode" = update ] && busy; then echo "Ollama $ver is ready and switches over when it's not in use."; exit 0; fi
+ln -sfn "$want" "$ROOT/.current.new" && mv -Tf "$ROOT/.current.new" "$ROOT/current"
+if [ -e "$LINK" ] && [ ! -L "$LINK" ]; then
+    say "There's already a program at %1, so that one stays. This Ollama is at %2." "$LINK" "$ROOT/current/bin/ollama"
+else
+    ln -sfn "$ROOT/current/bin/ollama" "$LINK"
+fi
+# Cloud models and web search send prompts to ollama.com: off until the person turns them on
+if [ ! -e "$HOME/.ollama/server.json" ]; then
+    mkdir -p "$HOME/.ollama"
+    printf '{\n  "disable_ollama_cloud": true\n}\n' > "$HOME/.ollama/server.json"
+fi
+if [ "$mode" = install ]; then
+    systemctl --user enable "$UNIT" >/dev/null 2>&1
+    systemctl --user restart "$UNIT"
+elif systemctl --user -q is-active "$UNIT"; then
+    systemctl --user restart "$UNIT"
+fi
+# Keep only the copy in use
+for old in "$ROOT"/*; do
+    case "${old##*/}" in current|"$want") ;; *) rm -rf "$old" ;; esac
+done
+say "Ollama %1 is installed." "$ver"
+[ "$nvidia" = yes ] && say "It uses your NVIDIA card." || true

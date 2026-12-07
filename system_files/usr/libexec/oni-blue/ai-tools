@@ -1,0 +1,243 @@
+#!/usr/bin/python3 -I
+"""AI Tools: install AI coding agents, Ollama and Claude Desktop in one step.
+
+Each tool installs with its maker's own installer, into your home folder (no sudo, nothing
+layered onto the system), and updates the way its maker built it. The image ships what
+they need (docs/MAINTAINING.md -> AI tools). Opened by the AI Tools app and `ujust ai`.
+
+  ai-tools                     the list: type numbers to install, r and numbers to remove
+  ai-tools list                what's installed
+  ai-tools install NAME...     e.g. ai-tools install claude-code codex
+  ai-tools remove NAME...
+"""
+import os
+import shutil
+import subprocess
+import sys
+
+sys.path.insert(0, '/usr/share/oni-blue/i18n')
+try:
+    from oni_i18n import load_tr
+    tr = load_tr()
+except Exception:  # English if the translations can't load
+    def tr(text, *args):
+        for i, a in enumerate(args, 1):
+            text = text.replace(f'%{i}', str(a))
+        return text
+
+sys.stdout.reconfigure(line_buffering=True)   # our lines and the installers' stay in order
+APP = 'com.onitsoga.OniBlue.AiTools'
+HOME = os.path.expanduser('~')
+LOCAL_BIN = os.path.join(HOME, '.local', 'bin')
+B, D, G, O = '\033[1m', '\033[2m', '\033[32m', '\033[0m'
+ARCH = os.uname().machine          # x86_64 or aarch64
+TOOLS = []                         # filled in below
+
+
+def tool(id, name, by, group, cmd, install, remove, paths=(), done=None, says=(),
+         arch=('x86_64', 'aarch64')):
+    # says: 'install' and/or 'remove' when that command prints its own "is installed/removed"
+    TOOLS.append(dict(id=id, name=name, by=by, group=group, cmd=cmd, install=install,
+                      remove=remove, paths=paths, done=done, says=says, arch=arch))
+
+
+def env():
+    e = dict(os.environ)
+    e['PATH'] = LOCAL_BIN + os.pathsep + e.get('PATH', '/usr/bin')
+    return e
+
+
+def where(t):
+    """The tool's command if it's installed, else None."""
+    for p in t['paths']:
+        p = os.path.expanduser(p)
+        if os.access(p, os.X_OK):
+            return p
+    return shutil.which(t['cmd'], path=env()['PATH'])
+
+
+def run(script):
+    return subprocess.run(['bash', '-c', 'set -o pipefail; ' + script], env=env()).returncode == 0
+
+
+def find(ids):
+    out = []
+    for i in ids:
+        t = next((t for t in TOOLS if t['id'] == i.lower()), None)
+        if not t:
+            print(tr("No tool named %1. These are the names:", i), ' '.join(t['id'] for t in TOOLS))
+            sys.exit(2)
+        out.append(t)
+    return out
+
+
+def install(t):
+    if ARCH not in t['arch']:
+        print(tr("%1 isn't made for this kind of PC yet.", t['name']))
+        return False
+    print(f"\n{B}{tr('Installing %1…', t['name'])}{O}")
+    if run(t['install']) and where(t):
+        if 'install' not in t['says']:
+            print(f"{G}{tr('%1 is installed.', t['name'])}{O}")
+        print(tr(t['done']) if t['done'] else tr('To start it, type %1 in a terminal.', t['cmd']))
+        return True
+    print(tr("%1 didn't install. The lines above say why.", t['name']))
+    return False
+
+
+def remove(t):
+    if not where(t):
+        print(tr("%1 isn't installed.", t['name']))
+        return True
+    print(f"\n{B}{tr('Removing %1…', t['name'])}{O}")
+    ok = run(t['remove'])
+    left = where(t)
+    if ok and left:      # not one this list installed: Homebrew, npm in another place, a package
+        print(tr("%1 is still at %2. It was installed another way, so remove it that way.", t['name'], left))
+        return False
+    if not ok:
+        print(tr("%1 couldn't be removed. The lines above say why.", t['name']))
+    elif 'remove' not in t['says']:
+        print(tr("%1 is removed.", t['name']))
+    return ok
+
+
+def menu():
+    while True:
+        print(f"\033[2J\033[H{B}{tr('AI Tools')}{O}")
+        print(tr("Each one installs with its maker's own installer, into your home folder."))
+        print(tr("It updates the way its maker built it. Removing one keeps its settings."))
+        shown, group = [], None
+        for t in TOOLS:
+            if ARCH not in t['arch']:
+                continue
+            if t['group'] != group:
+                group = t['group']
+                print(f"\n{B}{tr(group)}{O}")
+            shown.append(t)
+            mark = f"  {G}{tr('installed')}{O}" if where(t) else ''
+            print(f"  {B}{len(shown):>2}{O}  {t['name']:<16} {D}{t['by']:<22}{O}{mark}")
+        print()
+        try:
+            a = input(tr("Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ")).split()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return
+        if not a:
+            return
+        rm = a[0][:1].lower() == 'r'
+        if rm:                                   # "r 3", "r3" and "remove 3" all work
+            a[0] = a[0].lstrip('rRemoveEMOV-')
+        picks = [shown[int(n) - 1] for n in a if n.isdigit() and 0 < int(n) <= len(shown)]
+        try:
+            for t in picks:
+                remove(t) if rm else install(t)
+        except KeyboardInterrupt:                # Ctrl+C stops that installer, not the list
+            print()
+        if picks:
+            try:
+                input('\n' + tr("Press Enter to go back to the list."))
+            except (EOFError, KeyboardInterrupt):
+                return
+
+
+# --- The tools -----------------------------------------------------------------------
+# Install: the maker's documented command for Linux, as a normal user. Remove: the files
+# that installer wrote (read from each script, 2026-12-07). Settings, sign-ins and chats
+# (~/.claude, ~/.codex, ~/.hermes and so on) stay, so a reinstall picks up where it was.
+# Installers that would edit .bashrc get --no-modify-path and a link in ~/.local/bin
+# instead, which is on PATH in every shell here. docs/MAINTAINING.md -> AI tools.
+AGENTS, LOCAL, APPS = "Agents (in the terminal)", "Run AI models on this PC", "Apps"
+L = '~/.local/bin'
+
+tool('claude-code', 'Claude Code', 'Anthropic', AGENTS, 'claude',
+     'curl -fsSL https://claude.ai/install.sh | bash',
+     f'rm -f {L}/claude; rm -rf ~/.local/share/claude')
+tool('codex', 'Codex', 'OpenAI', AGENTS, 'codex',
+     'curl -fsSL https://chatgpt.com/codex/install.sh | sh',
+     f'rm -f {L}/codex {L}/codex-code-mode-host; rm -rf ~/.codex/packages')
+tool('antigravity', 'Antigravity CLI', 'Google', AGENTS, 'agy',
+     'curl -fsSL https://antigravity.google/cli/install.sh | bash',
+     f'rm -f {L}/agy; rm -rf ~/.cache/antigravity')
+tool('gemini-cli', 'Gemini CLI', 'Google', AGENTS, 'gemini',
+     'npm install -g @google/gemini-cli',
+     'npm uninstall -g @google/gemini-cli')
+tool('copilot', 'Copilot CLI', 'GitHub', AGENTS, 'copilot',
+     'curl -fsSL https://gh.io/copilot-install | bash',
+     f'rm -f {L}/copilot')
+tool('cursor', 'Cursor CLI', 'Cursor', AGENTS, 'cursor-agent',
+     'curl -fsS https://cursor.com/install | bash',
+     f'rm -rf ~/.local/share/cursor-agent; rm -f {L}/agent {L}/cursor-agent')
+tool('opencode', 'OpenCode', 'Anomaly', AGENTS, 'opencode',
+     f'curl -fsSL https://opencode.ai/install | bash -s -- --no-modify-path'
+     f' && mkdir -p {L} && ln -sfn ~/.opencode/bin/opencode {L}/opencode',
+     f'rm -f {L}/opencode; rm -rf ~/.opencode/bin', paths=('~/.opencode/bin/opencode',))
+tool('amp', 'Amp', 'Amp', AGENTS, 'amp',
+     'curl -fsSL https://ampcode.com/install.sh | bash',
+     f'rm -f {L}/amp; rm -rf ~/.amp/bin')
+tool('droid', 'Droid', 'Factory', AGENTS, 'droid',
+     'curl -fsSL https://app.factory.ai/cli | sh',
+     f'rm -f {L}/droid')
+tool('hermes', 'Hermes Agent', 'Nous Research', AGENTS, 'hermes',
+     'curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --no-gateway-service',
+     f'hermes gateway uninstall >/dev/null 2>&1; rm -f {L}/hermes; rm -rf ~/.hermes/hermes-agent')
+tool('openclaw', 'OpenClaw', 'OpenClaw', AGENTS, 'openclaw',
+     'curl -fsSL https://openclaw.ai/install-cli.sh | bash'
+     f' && mkdir -p {L} && ln -sfn ~/.openclaw/bin/openclaw {L}/openclaw',
+     f'openclaw gateway uninstall >/dev/null 2>&1; rm -f {L}/openclaw;'
+     ' rm -rf ~/.openclaw/bin ~/.openclaw/lib/node_modules/openclaw ~/.openclaw/tools',
+     paths=('~/.openclaw/bin/openclaw',))
+tool('goose', 'Goose', 'Agentic AI Foundation', AGENTS, 'goose',
+     'curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash',
+     f'rm -f {L}/goose')
+tool('crush', 'Crush', 'Charm', AGENTS, 'crush',
+     'npm install -g @charmland/crush',
+     'npm uninstall -g @charmland/crush')
+tool('aider', 'Aider', 'Aider', AGENTS, 'aider',
+     'uv tool install --force --python python3.12 --with pip aider-chat@latest',
+     'uv tool uninstall aider-chat')
+tool('qwen-code', 'Qwen Code', 'Alibaba', AGENTS, 'qwen',
+     'curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/'
+     'install-qwen-standalone.sh | bash -s -- --no-modify-path',
+     f'rm -f {L}/qwen; rm -rf ~/.local/lib/qwen-code')
+tool('kimi-code', 'Kimi Code', 'Moonshot AI', AGENTS, 'kimi',
+     'curl -fsSL https://code.kimi.com/kimi-code/install.sh | KIMI_NO_MODIFY_PATH=1 bash'
+     f' && mkdir -p {L} && ln -sfn ~/.kimi-code/bin/kimi {L}/kimi',
+     f'rm -f {L}/kimi ~/.kimi-code/bin/kimi ~/.kimi-code/bin/kimi.bak',
+     paths=('~/.kimi-code/bin/kimi',))
+# Ollama has no updater of its own on Linux, so Oni Blue keeps it current (ollama-update)
+tool('ollama', 'Ollama', 'Ollama', LOCAL, 'ollama',
+     '/usr/libexec/oni-blue/ollama-update --install',
+     '/usr/libexec/oni-blue/ollama-update --remove', paths=('~/.local/bin/ollama',),
+     says=('install', 'remove'),
+     done="It runs in the background. Try it: ollama run gemma3")
+tool('claude-desktop', 'Claude Desktop', 'Anthropic', APPS, 'claude-desktop',
+     '/usr/libexec/oni-blue/claude-desktop-update',
+     '/usr/libexec/oni-blue/claude-desktop-update --remove',
+     done="Open Claude from the launcher.", says=('install',))
+
+
+def main(argv):
+    if not argv and os.environ.get('ONI_AI_WINDOW') != '1' and not sys.stdin.isatty():
+        # From the launcher: its own Ghostty window, so the dock groups it under this app
+        os.execvp('ghostty', ['ghostty', f'--class={APP}', f"--title={tr('AI Tools')}", '-e',
+                              'env', 'ONI_AI_WINDOW=1', sys.argv[0], *argv])
+    if not argv:
+        return menu()
+    cmd, rest = argv[0], argv[1:]
+    if cmd == 'list':
+        for t in TOOLS:
+            p = where(t)
+            print(f"{t['id']:<16} {tr('installed') if p else '-'}")
+    elif cmd == 'install' and rest:
+        return 0 if all([install(t) for t in find(rest)]) else 1
+    elif cmd == 'remove' and rest:
+        return 0 if all([remove(t) for t in find(rest)]) else 1
+    else:
+        print(__doc__.split('\n\n', 2)[2] if __doc__ else '')
+        return 2
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]) or 0)
