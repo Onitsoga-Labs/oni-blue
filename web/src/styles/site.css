@@ -640,22 +640,22 @@ html:not(.js) .wizard :is(.wiz-bar, .wiz-nav, [data-pane='machine'], [data-pane=
 .build-set h2, .not-yet h2 { margin: 0 0 0.75rem; font-size: clamp(1.8rem, 1.1rem + 2vw, 2.6rem); max-width: 24ch; }
 /* Without JavaScript every set shows, one after another: room between them */
 .build-set:not([hidden]) ~ .build-set:not([hidden]) { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
-.get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 1.6rem 0 1.4rem; }
-.get .button { box-shadow: var(--e2); }
-.get .button:hover { box-shadow: var(--e3); }
-.risk { display: flex; gap: 0.6rem; align-items: flex-start; flex: 1 1 18rem; max-width: 36rem; margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-.risk .icon { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.05rem; color: var(--accent); }
-.meta { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.95rem; }
-.sha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0; font-size: 0.9rem; color: var(--muted); }
-.sha code { min-width: 0; font-size: 0.84rem; overflow-wrap: anywhere; }
-.sha button, .sha a {
+.builds .get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 1.6rem 0 1.4rem; }
+.builds .get .button { box-shadow: var(--e2); }
+.builds .get .button:hover { box-shadow: var(--e3); }
+.builds .risk { display: flex; gap: 0.6rem; align-items: flex-start; flex: 1 1 18rem; max-width: 36rem; margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.builds .risk .icon { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.05rem; color: var(--accent); }
+.builds .meta { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.builds .sha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0; font-size: 0.9rem; color: var(--muted); }
+.builds .sha code { min-width: 0; font-size: 0.84rem; overflow-wrap: anywhere; }
+.builds .sha button, .builds .sha a {
   display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.8rem; border: 0; border-radius: 999px;
   background: var(--tint-2); color: var(--text); font: 700 0.84rem/1 var(--font); text-decoration: none; cursor: pointer;
   transition: background-color 0.2s var(--ease), border-radius 0.22s var(--back-out);
 }
-.sha button:hover, .sha a:hover { background: var(--hover); text-decoration: none; }
-.sha button:active, .sha a:active { border-radius: var(--r-m); }
-.sha .icon { width: 1.1em; height: 1.1em; color: var(--accent); }
+.builds .sha button:hover, .builds .sha a:hover { background: var(--hover); text-decoration: none; }
+.builds .sha button:active, .builds .sha a:active { border-radius: var(--r-m); }
+.builds .sha .icon { width: 1.1em; height: 1.1em; color: var(--accent); }
 .edition-pick { min-width: 0; border: 0; padding: 0; margin: clamp(1.75rem, 3vw, 2.25rem) 0 0; }
 .edition-pick legend { float: left; padding: 0; margin: 0 1rem 0 0; line-height: 2.6rem; font-weight: 700; }
 .edition-pick .seg { flex-wrap: wrap; }
