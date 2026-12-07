@@ -41,6 +41,7 @@ import signal
 import sqlite3
 import subprocess
 import sys
+import syslog
 import tempfile
 import time
 import traceback
@@ -548,6 +549,33 @@ def firefox_profiles(root):
         out.append({'id': cp.get(s, 'Name'), 'name': cp.get(s, 'Name'),
                     'color': PALETTE[len(out) % len(PALETTE)], 'photo': '', 'last': is_def})
     return out
+
+
+def log(what):
+    """One line in the journal (journalctl -t oni-browser-picker), next to the picker
+    window's own lines: when a picker opens, waits, isn't opened, closes. Never the link."""
+    try:
+        syslog.openlog('oni-browser-picker')
+        syslog.syslog(syslog.LOG_INFO, 'browser-picker: ' + what)
+    except OSError:
+        pass
+
+
+def lock_picker(wait):
+    """Take the one-picker lock: wait None waits as long as it takes, else at most
+    `wait` seconds. Returns the open lock file (held until this process ends) or None."""
+    f = open(os.path.join(os.environ.get('XDG_RUNTIME_DIR') or tempfile.gettempdir(),
+                          'oni-browser-picker.lock'), 'w')
+    end = time.monotonic() + (wait or 0)
+    while True:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | (0 if wait is None else fcntl.LOCK_NB))
+            return f
+        except BlockingIOError:
+            if time.monotonic() > end:
+                f.close()
+                return None
+            time.sleep(0.05)
 
 
 def warn(what):
@@ -1123,7 +1151,6 @@ DEFAULTS = {
     'show_private': True,     # the private-window button
     'show_hints': True,       # the keyboard hints line
     'show_source': True,      # "from Ghostty" next to the link
-    'close_on_outside': True, # a click outside closes the picker
     'density': 'comfortable', # or 'compact'
     'remember': {},           # host: {'browser', 'profile'}
 }
@@ -1367,15 +1394,30 @@ def main(argv):
         if choices <= 1 and state['ask'] != 'always' and not (has_apps and not url):
             return launch(browsers, dflt[0], dflt[1], url)
 
+    # One picker at a time: two would keep taking the keyboard from each other (each
+    # one's focus grab clears the other's). A link waits until the open picker closes,
+    # so it's never lost. Super+B or the settings with a picker already up leave that
+    # one up: it closes only from inside. (1 s for one that's just closing.)
+    what = 'link' if url else 'settings' if open_settings else 'new window'
+    lock = lock_picker(None if url else 1)
+    if not lock:
+        log(f'one is open already, so this one ({what}) isn\'t opened')
+        return 0
+    log(f'opening ({what})')
     # One file per run: two links opened at once each get their own picker data
     fd, run = tempfile.mkstemp(prefix='oni-browser-picker-', suffix='.json',
                                dir=os.environ.get('XDG_RUNTIME_DIR') or None)
     try:
         with os.fdopen(fd, 'w', encoding='utf-8') as f:
             json.dump(data, f)
-        rc = subprocess.call(['qs', '-p', QML], env=dict(os.environ, ONI_PICKER_DATA=run))
+        cmd = ['qs', '-p', QML]
+        if shutil.which('systemd-cat'):
+            cmd = ['systemd-cat', '-t', 'oni-browser-picker'] + cmd   # its log: the journal
+        rc = subprocess.call(cmd, env=dict(os.environ, ONI_PICKER_DATA=run))
     finally:
         os.unlink(run)
+        lock.close()
+    log(f'closed (exit {rc})')
     if rc != 0 and url:
         # The picker couldn't start: never lose the link
         return launch(browsers, dflt[0], dflt[1], url)

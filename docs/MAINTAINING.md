@@ -1638,11 +1638,33 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   request for that window took it too. Now (2026-12-04): `Exclusive` once mapped, the
   `HyprlandFocusGrab` always on, and when the panel's window goes inactive while the
   picker is up (`Window.onActiveChanged`), it restarts the grab for 50 ms, which puts
-  the keyboard back on the picker (at most 20 times per picker). The grab's `onCleared`
-  closes it only when "Close on a click outside" is on. Don't re-ask by switching
-  `keyboardFocus` to None and back: the grab sees the picker let go and closes it.
-  `run.sh pickerfocus` covers Super+B, xdg-open, Enter, a real mouse move, a focus
-  request for the window below, a click outside and two screens (14 checks).
+  the keyboard back on the picker (at most 10 times in 2 s). Don't re-ask by switching
+  `keyboardFocus` to None and back: Hyprland ends the grab when a layer turns Exclusive.
+- **It closes only from inside** (owner, 2026-12-07): a choice, Copy, the close button
+  (top right, next to the gear) or Escape. Never on a click outside, and never when
+  something else takes the keyboard. It used to close whenever Hyprland cleared its
+  focus grab, and Hyprland 0.57 clears a grab for a lot: a click outside, another app's
+  menu, a layer that takes keys (DMS's launcher), the only window on a workspace
+  closing under the mouse, a second picker, and the picker's own switch from None to
+  `Exclusive` just after it maps (`LayerSurface.cpp`: "if now exclusive and not
+  previously" ends any grab). Quickshell sends the grab at once but the keyboard mode
+  with the next frame, so on the opens where the window had already mapped, Hyprland
+  ended the picker's own new grab and it closed before it was fully on screen: it
+  "pops up and disappears", or seems not to open at all. Now `onCleared` takes the grab
+  back (the same 50 ms re-ask) and only `root.close(why)` closes it. Since a click
+  outside no longer closes it, the mouse has the close button. The "Close on a click
+  outside" setting is gone.
+- **One picker at a time** (2026-12-07): two would take the grab from each other. The
+  helper holds `$XDG_RUNTIME_DIR/oni-browser-picker.lock` while its picker is up. A
+  link waits for it (never lost); Super+B or `--settings` with one already up wait 1 s
+  (one that's closing), then leave the open one be.
+- **Its log**: `journalctl -t oni-browser-picker`. The helper says when it opens one,
+  doesn't, and when it closed. The window (run through `systemd-cat`) says why it
+  closed and every time it lost and took back the keyboard or the grab. Never the link.
+- `run.sh pickerfocus` covers Super+B, xdg-open, Enter, a real mouse move, a focus
+  request for the window below, 12 opens in a row, clicks outside, a notification,
+  another app's menu, DMS's launcher, a window closing, a second Super+B and a second
+  link, the close button and two screens.
 - Its glass is DMS's (see Window glass): no Glass setting of its own.
 - Icons: Material Symbols from DMS's own install, except the New window, Open link
   here and private buttons: Phosphor Duotone (`app-window`, `arrow-square-out`,

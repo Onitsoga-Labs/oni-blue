@@ -3,7 +3,8 @@
 a pak's avatars are found next to the program, through a launcher script, and inside
 an AppImage (a fake runtime that answers --appimage-mount), and a profile with a
 picked avatar gets that picture. GNOME Web, the image's browser, is found and, as the
-only browser, opens a link straight away. Run: python3 scripts/test-browser-picker/run.py"""
+only browser, opens a link straight away. Only one picker opens at a time.
+Run: python3 scripts/test-browser-picker/run.py"""
 import importlib.machinery
 import json
 import os
@@ -11,6 +12,8 @@ import pathlib
 import shutil
 import struct
 import sys
+import threading
+import time
 import zlib
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -18,7 +21,7 @@ T = REPO / 'output' / 'test-browser-picker'
 shutil.rmtree(T, ignore_errors=True)
 T.mkdir(parents=True)
 os.environ.update(HOME=str(T), XDG_CONFIG_HOME=str(T / '.config'), XDG_CACHE_HOME=str(T / '.cache'),
-                  XDG_DATA_HOME=str(T / '.local/share'))
+                  XDG_DATA_HOME=str(T / '.local/share'), XDG_RUNTIME_DIR=str(T))
 bp = importlib.machinery.SourceFileLoader(
     'bp', str(REPO / 'system_files/usr/libexec/oni-blue/browser-picker')).load_module()
 
@@ -129,7 +132,7 @@ web = bp.installed(light=True)
 ck('GNOME Web is found', [(b['id'], b['name'], [p['id'] for p in b['profiles']]) for b in web]
    == [('epiphany', 'GNOME Web', [''])])
 bp.main(['https://example.org/'])
-ck('"Always ask" (the default since 2026-11-28) still shows the picker', calls and calls[0][:2] == ['qs', '-p'])
+ck('"Always ask" (the default since 2026-11-28) still shows the picker', calls and calls[0][-3:] == ['qs', '-p', bp.QML])
 calls.clear()
 bp.set_setting('ask', '"choice"')
 bp.main(['https://example.org/'])
@@ -139,6 +142,25 @@ calls.clear()
 bp.main(['--launch', 'epiphany', '', '--private'])
 bp.main(['--launch', 'epiphany', ''])
 ck('private and new window', calls == [[bp.LAUNCH, 'epiphany', '--incognito-mode'], [bp.LAUNCH, 'epiphany', '--new-window']])
+
+# 6. One picker at a time (2026-12-07): two would take the keyboard from each other.
+# Super+B with one up opens no second one; a link waits for it to close, never lost.
+bp.set_setting('ask', '"always"')
+logged = []
+bp.log = logged.append   # not the host's journal
+held = bp.lock_picker(None)
+calls.clear()
+bp.main(['--show'])
+ck('Super+B with a picker up opens no second one, and says so in the log',
+   calls == [] and logged == ["one is open already, so this one (new window) isn't opened"])
+threading.Timer(0.5, held.close).start()
+t0 = time.monotonic()
+bp.main(['https://example.org/'])
+ck('a link waits for the open picker to close, then asks', len(calls) == 1
+   and calls[0][-3:] == ['qs', '-p', bp.QML] and time.monotonic() - t0 >= 0.4)
+calls.clear()
+bp.main(['--show'])
+ck('Super+B opens it when none is up', len(calls) == 1)
 bp.subprocess.call = real_call
 
 shutil.rmtree(T, ignore_errors=True)
