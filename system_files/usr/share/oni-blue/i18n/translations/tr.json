@@ -17,9 +17,6 @@
   "Choose a website": {
     "Choose a website": "Bir web sitesi seç"
   },
-  "Claude Desktop updated": {
-    "Claude Desktop updated": "Claude Desktop güncellendi"
-  },
   "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": {
     "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": "Wi-Fi'ye veya kabloya bağlanın. Ardından ONI BLUE, Flathub'dan %1 uygulama indirir: uygulama mağazası, video oynatıcı ve daha fazlası."
   },
@@ -67,9 +64,6 @@
   },
   "PDF files": {
     "PDF files": "PDF dosyaları"
-  },
-  "Restart Claude to use version %1.": {
-    "Restart Claude to use version %1.": "%1 sürümünü kullanmak için Claude'u yeniden başlatın."
   },
   "Safe clean-up": {
     "Safe clean-up": "Güvenli temizlik"
@@ -305,35 +299,17 @@
   "AI Tools": {
     "AI Tools": "Yapay Zekâ Araçları"
   },
-  "Each one installs with its maker's own installer, into your home folder.": {
-    "Each one installs with its maker's own installer, into your home folder.": "Her biri, yapımcısının kendi kurulum aracıyla ev klasörünüze kurulur."
-  },
-  "It updates the way its maker built it. Removing one keeps its settings.": {
-    "It updates the way its maker built it. Removing one keeps its settings.": "Yapımcısının tasarladığı şekilde güncellenir. Kaldırdığınızda ayarları kalır."
-  },
   "installed": {
     "installed": "kurulu"
-  },
-  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
-    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Kurmak için numara yazın (örneğin 1 4), kaldırmak için r ve numara, kapatmak için Enter: "
   },
   "Press Enter to go back to the list.": {
     "Press Enter to go back to the list.": "Listeye dönmek için Enter'a basın."
   },
-  "Agents (in the terminal)": {
-    "Agents (in the terminal)": "Ajanlar (terminalde)"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "Bu bilgisayarda yapay zekâ modelleri çalıştırın"
   },
-  "Apps": {
-    "Apps": "Uygulamalar"
-  },
   "It runs in the background. Try it: ollama run gemma3": {
     "It runs in the background. Try it: ollama run gemma3": "Arka planda çalışır. Deneyin: ollama run gemma3"
-  },
-  "Open Claude from the launcher.": {
-    "Open Claude from the launcher.": "Claude'u başlatıcıdan açın."
   },
   "Ollama is removed.": {
     "Ollama is removed.": "Ollama kaldırıldı."
@@ -376,5 +352,80 @@
   },
   "%1 is still at %2. It was installed another way, so remove it that way.": {
     "%1 is still at %2. It was installed another way, so remove it that way.": "%1 hâlâ %2 konumunda. Başka bir yolla kurulmuş, o yüzden aynı yolla kaldırın."
+  },
+  "%1 %2 is up to date.": {
+    "%1 %2 is up to date.": "%1 %2 güncel."
+  },
+  "%1 has no download for this kind of PC.": {
+    "%1 has no download for this kind of PC.": "%1 için bu tür bilgisayarlara uygun bir indirme yok."
+  },
+  "%1 has no package for this kind of PC.": {
+    "%1 has no package for this kind of PC.": "%1 için bu tür bilgisayarlara uygun bir paket yok."
+  },
+  "%1 is already being installed or updated. Try again in a few minutes.": {
+    "%1 is already being installed or updated. Try again in a few minutes.": "%1 zaten kuruluyor ya da güncelleniyor. Birkaç dakika sonra yeniden deneyin."
+  },
+  "%1 updated": {
+    "%1 updated": "%1 güncellendi"
+  },
+  "A desktop app always comes with its command line. Removing one keeps its settings.": {
+    "A desktop app always comes with its command line. Removing one keeps its settings.": "Masaüstü uygulaması her zaman kendi komut satırıyla gelir. Kaldırınca ayarları kalır."
+  },
+  "Agents": {
+    "Agents": "Ajanlar"
+  },
+  "Command line": {
+    "Command line": "Komut satırı"
+  },
+  "Couldn't download %1. Check the internet connection and try again.": {
+    "Couldn't download %1. Check the internet connection and try again.": "%1 indirilemedi. İnternet bağlantısını kontrol edip yeniden deneyin."
+  },
+  "Couldn't find %1 inside its download.": {
+    "Couldn't find %1 inside its download.": "%1 indirilen dosyada bulunamadı."
+  },
+  "Desktop app": {
+    "Desktop app": "Masaüstü uygulaması"
+  },
+  "Downloading %1…": {
+    "Downloading %1…": "%1 indiriliyor…"
+  },
+  "Each one installs into your home folder and updates the way its maker built it.": {
+    "Each one installs into your home folder and updates the way its maker built it.": "Her biri ana klasörünüze kurulur ve yapımcısının tasarladığı şekilde güncellenir."
+  },
+  "Open %1 from the launcher.": {
+    "Open %1 from the launcher.": "%1 uygulamasını başlatıcıdan açın."
+  },
+  "Restart %1 to use version %2.": {
+    "Restart %1 to use version %2.": "Sürüm %2 için %1 uygulamasını yeniden başlatın."
+  },
+  "The download doesn't match its checksum. Nothing was installed.": {
+    "The download doesn't match its checksum. Nothing was installed.": "İndirilen dosya sağlama toplamıyla eşleşmiyor. Hiçbir şey kurulmadı."
+  },
+  "The package list of %1 doesn't check out. Nothing was installed.": {
+    "The package list of %1 doesn't check out. Nothing was installed.": "%1 paket listesi doğrulanamadı. Hiçbir şey kurulmadı."
+  },
+  "The signature of %1 doesn't check out. Nothing was installed.": {
+    "The signature of %1 doesn't check out. Nothing was installed.": "%1 imzası doğrulanamadı. Hiçbir şey kurulmadı."
+  },
+  "The signing key of %1 doesn't match. Nothing was installed.": {
+    "The signing key of %1 doesn't match. Nothing was installed.": "%1 imzalama anahtarı eşleşmiyor. Hiçbir şey kurulmadı."
+  },
+  "Those are installed already.": {
+    "Those are installed already.": "Bunlar zaten kurulu."
+  },
+  "Type your choice, or press Enter to close: ": {
+    "Type your choice, or press Enter to close: ": "Seçiminizi yazın ya da kapatmak için Enter'a basın: "
+  },
+  "install 2 with its desktop app": {
+    "install 2 with its desktop app": "2'yi masaüstü uygulamasıyla kur"
+  },
+  "install every command line (all+ adds every desktop app)": {
+    "install every command line (all+ adds every desktop app)": "tüm komut satırlarını kur (all+ tüm masaüstü uygulamalarını da ekler)"
+  },
+  "install the command lines of 1 and 4": {
+    "install the command lines of 1 and 4": "1 ve 4'ün komut satırlarını kur"
+  },
+  "remove 3 (r 3+ removes only its desktop app)": {
+    "remove 3 (r 3+ removes only its desktop app)": "3'ü kaldır (r 3+ yalnızca masaüstü uygulamasını kaldırır)"
   }
 }

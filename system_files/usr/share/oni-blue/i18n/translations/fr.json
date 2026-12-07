@@ -17,9 +17,6 @@
   "Choose a website": {
     "Choose a website": "Choisir un site web"
   },
-  "Claude Desktop updated": {
-    "Claude Desktop updated": "Claude Desktop mis à jour"
-  },
   "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": {
     "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": "Connectez-vous au Wi-Fi ou par câble. ONI BLUE téléchargera alors %1 applications depuis Flathub : la boutique d'applications, le lecteur vidéo et plus."
   },
@@ -67,9 +64,6 @@
   },
   "PDF files": {
     "PDF files": "Fichiers PDF"
-  },
-  "Restart Claude to use version %1.": {
-    "Restart Claude to use version %1.": "Redémarrez Claude pour utiliser la version %1."
   },
   "Safe clean-up": {
     "Safe clean-up": "Nettoyage sûr"
@@ -305,35 +299,17 @@
   "AI Tools": {
     "AI Tools": "Outils d'IA"
   },
-  "Each one installs with its maker's own installer, into your home folder.": {
-    "Each one installs with its maker's own installer, into your home folder.": "Chacun s'installe avec l'installateur de son éditeur, dans votre dossier personnel."
-  },
-  "It updates the way its maker built it. Removing one keeps its settings.": {
-    "It updates the way its maker built it. Removing one keeps its settings.": "Il se met à jour comme son éditeur l'a prévu. Le supprimer garde ses réglages."
-  },
   "installed": {
     "installed": "installé"
-  },
-  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
-    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Tapez des numéros pour installer (comme 1 4), r et des numéros pour supprimer, ou Entrée pour fermer : "
   },
   "Press Enter to go back to the list.": {
     "Press Enter to go back to the list.": "Appuyez sur Entrée pour revenir à la liste."
   },
-  "Agents (in the terminal)": {
-    "Agents (in the terminal)": "Agents (dans le terminal)"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "Faire tourner des modèles d'IA sur ce PC"
   },
-  "Apps": {
-    "Apps": "Applications"
-  },
   "It runs in the background. Try it: ollama run gemma3": {
     "It runs in the background. Try it: ollama run gemma3": "Il tourne en arrière-plan. Essayez : ollama run gemma3"
-  },
-  "Open Claude from the launcher.": {
-    "Open Claude from the launcher.": "Ouvrez Claude depuis le lanceur."
   },
   "Ollama is removed.": {
     "Ollama is removed.": "Ollama est supprimé."
@@ -376,5 +352,80 @@
   },
   "%1 is still at %2. It was installed another way, so remove it that way.": {
     "%1 is still at %2. It was installed another way, so remove it that way.": "%1 est toujours dans %2. Il a été installé autrement, supprimez-le donc de la même façon."
+  },
+  "%1 %2 is up to date.": {
+    "%1 %2 is up to date.": "%1 %2 est à jour."
+  },
+  "%1 has no download for this kind of PC.": {
+    "%1 has no download for this kind of PC.": "%1 n'a pas de téléchargement pour ce type de PC."
+  },
+  "%1 has no package for this kind of PC.": {
+    "%1 has no package for this kind of PC.": "%1 n'a pas de paquet pour ce type de PC."
+  },
+  "%1 is already being installed or updated. Try again in a few minutes.": {
+    "%1 is already being installed or updated. Try again in a few minutes.": "%1 est déjà en cours d'installation ou de mise à jour. Réessayez dans quelques minutes."
+  },
+  "%1 updated": {
+    "%1 updated": "%1 mis à jour"
+  },
+  "A desktop app always comes with its command line. Removing one keeps its settings.": {
+    "A desktop app always comes with its command line. Removing one keeps its settings.": "Une application de bureau est toujours fournie avec sa ligne de commande. En supprimer une conserve ses réglages."
+  },
+  "Agents": {
+    "Agents": "Agents"
+  },
+  "Command line": {
+    "Command line": "Ligne de commande"
+  },
+  "Couldn't download %1. Check the internet connection and try again.": {
+    "Couldn't download %1. Check the internet connection and try again.": "Impossible de télécharger %1. Vérifiez la connexion internet et réessayez."
+  },
+  "Couldn't find %1 inside its download.": {
+    "Couldn't find %1 inside its download.": "%1 est introuvable dans son téléchargement."
+  },
+  "Desktop app": {
+    "Desktop app": "Application de bureau"
+  },
+  "Downloading %1…": {
+    "Downloading %1…": "Téléchargement de %1…"
+  },
+  "Each one installs into your home folder and updates the way its maker built it.": {
+    "Each one installs into your home folder and updates the way its maker built it.": "Chacun s'installe dans votre dossier personnel et se met à jour comme son éditeur l'a prévu."
+  },
+  "Open %1 from the launcher.": {
+    "Open %1 from the launcher.": "Ouvrez %1 depuis le lanceur."
+  },
+  "Restart %1 to use version %2.": {
+    "Restart %1 to use version %2.": "Redémarrez %1 pour utiliser la version %2."
+  },
+  "The download doesn't match its checksum. Nothing was installed.": {
+    "The download doesn't match its checksum. Nothing was installed.": "Le téléchargement ne correspond pas à sa somme de contrôle. Rien n'a été installé."
+  },
+  "The package list of %1 doesn't check out. Nothing was installed.": {
+    "The package list of %1 doesn't check out. Nothing was installed.": "La liste des paquets de %1 n'est pas valide. Rien n'a été installé."
+  },
+  "The signature of %1 doesn't check out. Nothing was installed.": {
+    "The signature of %1 doesn't check out. Nothing was installed.": "La signature de %1 n'est pas valide. Rien n'a été installé."
+  },
+  "The signing key of %1 doesn't match. Nothing was installed.": {
+    "The signing key of %1 doesn't match. Nothing was installed.": "La clé de signature de %1 ne correspond pas. Rien n'a été installé."
+  },
+  "Those are installed already.": {
+    "Those are installed already.": "Ceux-là sont déjà installés."
+  },
+  "Type your choice, or press Enter to close: ": {
+    "Type your choice, or press Enter to close: ": "Tapez votre choix, ou appuyez sur Entrée pour fermer : "
+  },
+  "install 2 with its desktop app": {
+    "install 2 with its desktop app": "installer 2 avec son application de bureau"
+  },
+  "install every command line (all+ adds every desktop app)": {
+    "install every command line (all+ adds every desktop app)": "installer toutes les lignes de commande (all+ ajoute toutes les applications de bureau)"
+  },
+  "install the command lines of 1 and 4": {
+    "install the command lines of 1 and 4": "installer les lignes de commande de 1 et 4"
+  },
+  "remove 3 (r 3+ removes only its desktop app)": {
+    "remove 3 (r 3+ removes only its desktop app)": "supprimer 3 (r 3+ supprime seulement son application de bureau)"
   }
 }

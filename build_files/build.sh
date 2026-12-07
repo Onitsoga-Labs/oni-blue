@@ -274,7 +274,7 @@ systemctl --global enable oni-container-apps.path     # ...and from the first co
 systemctl --global enable oni-apps-rescan.path oni-apps-rescan.service  # dock pins follow app updates
 systemctl --global enable oni-presets-first-apply.service  # a new account's first login: the installer's Windows/Mac/GNOME pick, once (only with its marker)
 systemctl --global enable oni-thorium-update.timer   # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily Thorium update)
-systemctl --global enable oni-claude-desktop-update.timer  # daily Claude Desktop update, only once installed
+systemctl --global enable oni-ai-apps-update.timer         # daily update of the desktop apps added in AI Tools
 systemctl --global enable oni-ollama-update.timer        # daily Ollama update, only once installed (ujust install-ollama)
 systemctl --global enable oni-flatpak-update-user.timer    # daily update of apps installed "just for me" (--user)
 
@@ -690,13 +690,14 @@ for r in install-docker install-vscode channel ssh; do grep -q "^$r " /usr/share
 # them with dnf repoquery after a Fedora upgrade)
 grep -q 'pkgs="moby-engine docker-compose docker-buildx"' /usr/share/oni-blue/just/oni-blue.just
 test -x /usr/libexec/oni-blue/self-test && bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
-test -L /etc/systemd/user/timers.target.wants/oni-claude-desktop-update.timer
+test -L /etc/systemd/user/timers.target.wants/oni-ai-apps-update.timer
 # Ollama and the AI Tools app (docs/MAINTAINING.md -> AI tools): per account, never on for all
 test -L /etc/systemd/user/timers.target.wants/oni-ollama-update.timer
 ( ! systemctl --global -q is-enabled oni-ollama.service )
 test -x /usr/libexec/oni-blue/ollama-update && bash -n /usr/libexec/oni-blue/ollama-update
 command -v zstd flock >/dev/null                      # ollama-update unpacks .tar.zst
 test -x /usr/libexec/oni-blue/ai-tools && /usr/libexec/oni-blue/ai-tools list >/dev/null
+command -v gpg update-desktop-database setsid >/dev/null    # ai-tools checks and lists desktop apps; Devin
 grep -q '^Exec=/usr/libexec/oni-blue/ai-tools$' /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop
 for r in install-ollama ai; do grep -q "^$r " /usr/share/oni-blue/just/oni-blue.just; done
 test -L /etc/systemd/user/timers.target.wants/oni-flatpak-update-user.timer

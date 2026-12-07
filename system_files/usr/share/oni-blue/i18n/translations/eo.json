@@ -17,9 +17,6 @@
   "Choose a website": {
     "Choose a website": "Elektu retejon"
   },
-  "Claude Desktop updated": {
-    "Claude Desktop updated": "Claude Desktop ĝisdatiĝis"
-  },
   "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": {
     "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": "Konektu al Vifio aŭ kablo. Poste ONI BLUE elŝutas %1 apojn el Flathub: la aplikaĵvendejon, la videoludilon kaj pli."
   },
@@ -67,9 +64,6 @@
   },
   "PDF files": {
     "PDF files": "PDF-dosieroj"
-  },
-  "Restart Claude to use version %1.": {
-    "Restart Claude to use version %1.": "Restartigu Claude por uzi version %1."
   },
   "Safe clean-up": {
     "Safe clean-up": "Sekura purigado"
@@ -305,35 +299,17 @@
   "AI Tools": {
     "AI Tools": "AI-iloj"
   },
-  "Each one installs with its maker's own installer, into your home folder.": {
-    "Each one installs with its maker's own installer, into your home folder.": "Ĉiu instaliĝas per la propra instalilo de sia kreinto, en vian hejman dosierujon."
-  },
-  "It updates the way its maker built it. Removing one keeps its settings.": {
-    "It updates the way its maker built it. Removing one keeps its settings.": "Ĝi ĝisdatiĝas tiel, kiel ĝia kreinto faris ĝin. Forigo konservas ĝiajn agordojn."
-  },
   "installed": {
     "installed": "instalita"
-  },
-  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
-    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Tajpu numerojn por instali (ekz. 1 4), r kaj numerojn por forigi, aŭ Enter por fermi: "
   },
   "Press Enter to go back to the list.": {
     "Press Enter to go back to the list.": "Premu Enter por reiri al la listo."
   },
-  "Agents (in the terminal)": {
-    "Agents (in the terminal)": "Agentoj (en la terminalo)"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "Ruli AI-modelojn en ĉi tiu komputilo"
   },
-  "Apps": {
-    "Apps": "Aplikaĵoj"
-  },
   "It runs in the background. Try it: ollama run gemma3": {
     "It runs in the background. Try it: ollama run gemma3": "Ĝi funkcias fone. Provu ĝin: ollama run gemma3"
-  },
-  "Open Claude from the launcher.": {
-    "Open Claude from the launcher.": "Malfermu Claude el la lanĉilo."
   },
   "Ollama is removed.": {
     "Ollama is removed.": "Ollama estas forigita."
@@ -376,5 +352,80 @@
   },
   "%1 is still at %2. It was installed another way, so remove it that way.": {
     "%1 is still at %2. It was installed another way, so remove it that way.": "%1 ankoraŭ estas ĉe %2. Ĝi estis instalita alimaniere, do forigu ĝin same."
+  },
+  "%1 %2 is up to date.": {
+    "%1 %2 is up to date.": "%1 %2 estas ĝisdata."
+  },
+  "%1 has no download for this kind of PC.": {
+    "%1 has no download for this kind of PC.": "%1 ne havas elŝuton por tia komputilo."
+  },
+  "%1 has no package for this kind of PC.": {
+    "%1 has no package for this kind of PC.": "%1 ne havas pakon por tia komputilo."
+  },
+  "%1 is already being installed or updated. Try again in a few minutes.": {
+    "%1 is already being installed or updated. Try again in a few minutes.": "%1 jam estas instalata aŭ ĝisdatigata. Reprovu post kelkaj minutoj."
+  },
+  "%1 updated": {
+    "%1 updated": "%1 ĝisdatigita"
+  },
+  "A desktop app always comes with its command line. Removing one keeps its settings.": {
+    "A desktop app always comes with its command line. Removing one keeps its settings.": "Labortabla aplikaĵo ĉiam venas kun sia komandlinio. Forigo konservas ĝiajn agordojn."
+  },
+  "Agents": {
+    "Agents": "Agentoj"
+  },
+  "Command line": {
+    "Command line": "Komandlinio"
+  },
+  "Couldn't download %1. Check the internet connection and try again.": {
+    "Couldn't download %1. Check the internet connection and try again.": "Ne eblis elŝuti %1. Kontrolu la retkonekton kaj reprovu."
+  },
+  "Couldn't find %1 inside its download.": {
+    "Couldn't find %1 inside its download.": "Ne troviĝis %1 en ĝia elŝuto."
+  },
+  "Desktop app": {
+    "Desktop app": "Labortabla aplikaĵo"
+  },
+  "Downloading %1…": {
+    "Downloading %1…": "Elŝutante %1…"
+  },
+  "Each one installs into your home folder and updates the way its maker built it.": {
+    "Each one installs into your home folder and updates the way its maker built it.": "Ĉiu instaliĝas en vian hejman dosierujon kaj ĝisdatiĝas tiel, kiel ĝia kreinto faris ĝin."
+  },
+  "Open %1 from the launcher.": {
+    "Open %1 from the launcher.": "Malfermu %1 el la lanĉilo."
+  },
+  "Restart %1 to use version %2.": {
+    "Restart %1 to use version %2.": "Rekomencu %1 por uzi version %2."
+  },
+  "The download doesn't match its checksum. Nothing was installed.": {
+    "The download doesn't match its checksum. Nothing was installed.": "La elŝuto ne kongruas kun sia kontrolsumo. Nenio estis instalita."
+  },
+  "The package list of %1 doesn't check out. Nothing was installed.": {
+    "The package list of %1 doesn't check out. Nothing was installed.": "La paklisto de %1 ne estas valida. Nenio estis instalita."
+  },
+  "The signature of %1 doesn't check out. Nothing was installed.": {
+    "The signature of %1 doesn't check out. Nothing was installed.": "La subskribo de %1 ne estas valida. Nenio estis instalita."
+  },
+  "The signing key of %1 doesn't match. Nothing was installed.": {
+    "The signing key of %1 doesn't match. Nothing was installed.": "La subskriba ŝlosilo de %1 ne kongruas. Nenio estis instalita."
+  },
+  "Those are installed already.": {
+    "Those are installed already.": "Tiuj jam estas instalitaj."
+  },
+  "Type your choice, or press Enter to close: ": {
+    "Type your choice, or press Enter to close: ": "Tajpu vian elekton, aŭ premu Enter por fermi: "
+  },
+  "install 2 with its desktop app": {
+    "install 2 with its desktop app": "instali 2 kun ĝia labortabla aplikaĵo"
+  },
+  "install every command line (all+ adds every desktop app)": {
+    "install every command line (all+ adds every desktop app)": "instali ĉiun komandlinion (all+ aldonas ĉiun labortablan aplikaĵon)"
+  },
+  "install the command lines of 1 and 4": {
+    "install the command lines of 1 and 4": "instali la komandliniojn de 1 kaj 4"
+  },
+  "remove 3 (r 3+ removes only its desktop app)": {
+    "remove 3 (r 3+ removes only its desktop app)": "forigi 3 (r 3+ forigas nur ĝian labortablan aplikaĵon)"
   }
 }

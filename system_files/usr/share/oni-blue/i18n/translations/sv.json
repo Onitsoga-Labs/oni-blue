@@ -17,9 +17,6 @@
   "Choose a website": {
     "Choose a website": "Välj en webbplats"
   },
-  "Claude Desktop updated": {
-    "Claude Desktop updated": "Claude Desktop uppdaterad"
-  },
   "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": {
     "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": "Anslut till wifi eller en kabel. Sedan laddar ONI BLUE ner %1 appar från Flathub: appbutiken, videospelaren och mer."
   },
@@ -67,9 +64,6 @@
   },
   "PDF files": {
     "PDF files": "PDF-filer"
-  },
-  "Restart Claude to use version %1.": {
-    "Restart Claude to use version %1.": "Starta om Claude för att använda version %1."
   },
   "Safe clean-up": {
     "Safe clean-up": "Säker rensning"
@@ -305,35 +299,17 @@
   "AI Tools": {
     "AI Tools": "AI-verktyg"
   },
-  "Each one installs with its maker's own installer, into your home folder.": {
-    "Each one installs with its maker's own installer, into your home folder.": "Vart och ett installeras med tillverkarens eget installationsprogram, i din hemmapp."
-  },
-  "It updates the way its maker built it. Removing one keeps its settings.": {
-    "It updates the way its maker built it. Removing one keeps its settings.": "Det uppdateras som tillverkaren byggt det. Inställningarna finns kvar om du tar bort det."
-  },
   "installed": {
     "installed": "installerat"
-  },
-  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
-    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Skriv nummer för att installera (t.ex. 1 4), r och nummer för att ta bort, eller Enter för att stänga: "
   },
   "Press Enter to go back to the list.": {
     "Press Enter to go back to the list.": "Tryck på Enter för att gå tillbaka till listan."
   },
-  "Agents (in the terminal)": {
-    "Agents (in the terminal)": "Agenter (i terminalen)"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "Kör AI-modeller på den här datorn"
   },
-  "Apps": {
-    "Apps": "Appar"
-  },
   "It runs in the background. Try it: ollama run gemma3": {
     "It runs in the background. Try it: ollama run gemma3": "Det körs i bakgrunden. Testa: ollama run gemma3"
-  },
-  "Open Claude from the launcher.": {
-    "Open Claude from the launcher.": "Öppna Claude från startprogrammet."
   },
   "Ollama is removed.": {
     "Ollama is removed.": "Ollama är borttaget."
@@ -376,5 +352,80 @@
   },
   "%1 is still at %2. It was installed another way, so remove it that way.": {
     "%1 is still at %2. It was installed another way, so remove it that way.": "%1 finns kvar i %2. Det installerades på annat sätt, så ta bort det på samma sätt."
+  },
+  "%1 %2 is up to date.": {
+    "%1 %2 is up to date.": "%1 %2 är uppdaterat."
+  },
+  "%1 has no download for this kind of PC.": {
+    "%1 has no download for this kind of PC.": "%1 har ingen nedladdning för den här sortens dator."
+  },
+  "%1 has no package for this kind of PC.": {
+    "%1 has no package for this kind of PC.": "%1 har inget paket för den här sortens dator."
+  },
+  "%1 is already being installed or updated. Try again in a few minutes.": {
+    "%1 is already being installed or updated. Try again in a few minutes.": "%1 installeras eller uppdateras redan. Försök igen om några minuter."
+  },
+  "%1 updated": {
+    "%1 updated": "%1 uppdaterat"
+  },
+  "A desktop app always comes with its command line. Removing one keeps its settings.": {
+    "A desktop app always comes with its command line. Removing one keeps its settings.": "En skrivbordsapp kommer alltid med sin kommandorad. När du tar bort en sparas dess inställningar."
+  },
+  "Agents": {
+    "Agents": "Agenter"
+  },
+  "Command line": {
+    "Command line": "Kommandorad"
+  },
+  "Couldn't download %1. Check the internet connection and try again.": {
+    "Couldn't download %1. Check the internet connection and try again.": "Det gick inte att ladda ned %1. Kontrollera internetanslutningen och försök igen."
+  },
+  "Couldn't find %1 inside its download.": {
+    "Couldn't find %1 inside its download.": "Hittade inte %1 i nedladdningen."
+  },
+  "Desktop app": {
+    "Desktop app": "Skrivbordsapp"
+  },
+  "Downloading %1…": {
+    "Downloading %1…": "Laddar ned %1…"
+  },
+  "Each one installs into your home folder and updates the way its maker built it.": {
+    "Each one installs into your home folder and updates the way its maker built it.": "Var och en installeras i din hemmapp och uppdateras så som tillverkaren har byggt den."
+  },
+  "Open %1 from the launcher.": {
+    "Open %1 from the launcher.": "Öppna %1 från startprogrammet."
+  },
+  "Restart %1 to use version %2.": {
+    "Restart %1 to use version %2.": "Starta om %1 för att använda version %2."
+  },
+  "The download doesn't match its checksum. Nothing was installed.": {
+    "The download doesn't match its checksum. Nothing was installed.": "Nedladdningen stämmer inte med sin kontrollsumma. Inget installerades."
+  },
+  "The package list of %1 doesn't check out. Nothing was installed.": {
+    "The package list of %1 doesn't check out. Nothing was installed.": "Paketlistan för %1 stämmer inte. Inget installerades."
+  },
+  "The signature of %1 doesn't check out. Nothing was installed.": {
+    "The signature of %1 doesn't check out. Nothing was installed.": "Signaturen för %1 stämmer inte. Inget installerades."
+  },
+  "The signing key of %1 doesn't match. Nothing was installed.": {
+    "The signing key of %1 doesn't match. Nothing was installed.": "Signeringsnyckeln för %1 stämmer inte. Inget installerades."
+  },
+  "Those are installed already.": {
+    "Those are installed already.": "De är redan installerade."
+  },
+  "Type your choice, or press Enter to close: ": {
+    "Type your choice, or press Enter to close: ": "Skriv ditt val, eller tryck på Enter för att stänga: "
+  },
+  "install 2 with its desktop app": {
+    "install 2 with its desktop app": "installera 2 med dess skrivbordsapp"
+  },
+  "install every command line (all+ adds every desktop app)": {
+    "install every command line (all+ adds every desktop app)": "installera alla kommandorader (all+ lägger till alla skrivbordsappar)"
+  },
+  "install the command lines of 1 and 4": {
+    "install the command lines of 1 and 4": "installera kommandoraderna för 1 och 4"
+  },
+  "remove 3 (r 3+ removes only its desktop app)": {
+    "remove 3 (r 3+ removes only its desktop app)": "ta bort 3 (r 3+ tar bara bort skrivbordsappen)"
   }
 }

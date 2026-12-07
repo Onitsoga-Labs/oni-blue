@@ -1,19 +1,34 @@
 #!/usr/bin/python3 -I
-"""AI Tools: install AI coding agents, Ollama and Claude Desktop in one step.
+"""AI Tools: AI agents for the terminal, their desktop apps, and local models.
 
-Each tool installs with its maker's own installer, into your home folder (no sudo, nothing
-layered onto the system), and updates the way its maker built it. The image ships what
-they need (docs/MAINTAINING.md -> AI tools). Opened by the AI Tools app and `ujust ai`.
+Each tool has a command line, and many have a desktop app too. Installing a desktop app
+always installs its command line first, so the two work together. Command lines install
+with their maker's own installer, into your home folder, and update the way their maker
+built them. Desktop apps come from the maker's own download, are checked against the
+maker's signature or checksum where there is one, are unpacked into your home folder
+(no sudo, nothing layered onto the system), and are kept current by a daily timer
+(oni-ai-apps-update). docs/MAINTAINING.md -> AI tools. Opened by the AI Tools app and
+`ujust ai`.
 
-  ai-tools                     the list: type numbers to install, r and numbers to remove
+  ai-tools                     the list: numbers install, + adds the desktop app, r removes
   ai-tools list                what's installed
-  ai-tools install NAME...     e.g. ai-tools install claude-code codex
-  ai-tools remove NAME...
+  ai-tools install NAME...     e.g. ai-tools install claude-code claude-desktop
+  ai-tools remove NAME...      removing a command line removes its desktop app too
+  ai-tools update [NAME...]    update the installed desktop apps (the daily timer runs this)
 """
+import base64
+import fcntl
+import hashlib
+import json
 import os
+import re
+import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
+import unicodedata
+import urllib.parse
 
 sys.path.insert(0, '/usr/share/oni-blue/i18n')
 try:
@@ -29,16 +44,41 @@ sys.stdout.reconfigure(line_buffering=True)   # our lines and the installers' st
 APP = 'com.onitsoga.OniBlue.AiTools'
 HOME = os.path.expanduser('~')
 LOCAL_BIN = os.path.join(HOME, '.local', 'bin')
+DATA = os.environ.get('XDG_DATA_HOME') or os.path.join(HOME, '.local', 'share')
+APPS_DIR = os.path.join(DATA, 'oni-blue', 'apps')
 B, D, G, O = '\033[1m', '\033[2m', '\033[32m', '\033[0m'
 ARCH = os.uname().machine          # x86_64 or aarch64
-TOOLS = []                         # filled in below
+DEB_ARCH = {'x86_64': 'amd64', 'aarch64': 'arm64'}.get(ARCH, ARCH)
+BOTH = ('x86_64', 'aarch64')
+ROWS = []                          # one per tool: its command line and its desktop app
 
 
-def tool(id, name, by, group, cmd, install, remove, paths=(), done=None, says=(),
-         arch=('x86_64', 'aarch64')):
+class Fail(Exception):
+    pass
+
+
+def row(name, by, group, cli, app=None):
+    cli.setdefault('name', name)
+    r = dict(name=name, by=by, group=group, cli=cli, app=app)
+    cli['row'] = r
+    if app:
+        app['row'] = r
+    ROWS.append(r)
+
+
+def cli(id, cmd, install, remove, paths=(), done=None, says=(), name=None, arch=BOTH):
     # says: 'install' and/or 'remove' when that command prints its own "is installed/removed"
-    TOOLS.append(dict(id=id, name=name, by=by, group=group, cmd=cmd, install=install,
-                      remove=remove, paths=paths, done=done, says=says, arch=arch))
+    return dict(id=id, cmd=cmd, install=install, remove=remove, paths=paths, done=done,
+                says=says, arch=arch, **({'name': name} if name else {}))
+
+
+def app(id, name, cmd, src, fmt, bin=None, root=None, icon=None, arch=BOTH):
+    """A desktop app. src says where the newest version is found (see latest()); fmt is
+    deb, appimage or tar; bin is the program inside the package; cmd names the launcher
+    in ~/.local/bin; icon is where a tar's icon is, as (file inside the tree) or
+    ('asar', archive inside the tree, file inside the archive)."""
+    return dict(id=id, name=name, cmd=cmd, src=src, fmt=fmt, bin=bin, root=root, icon=icon,
+                arch=arch)
 
 
 def env():
@@ -47,174 +87,783 @@ def env():
     return e
 
 
-def where(t):
-    """The tool's command if it's installed, else None."""
-    for p in t['paths']:
+# --- Command lines --------------------------------------------------------------------
+def where(c):
+    """The command line's program if it's installed, else None."""
+    for p in c['paths']:
         p = os.path.expanduser(p)
         if os.access(p, os.X_OK):
             return p
-    return shutil.which(t['cmd'], path=env()['PATH'])
+    return shutil.which(c['cmd'], path=env()['PATH'])
 
 
 def run(script):
-    return subprocess.run(['bash', '-c', 'set -o pipefail; ' + script], env=env()).returncode == 0
+    with tempfile.TemporaryDirectory(prefix='ai-tools.') as w:   # some download into the current folder
+        return subprocess.run(['bash', '-c', 'set -o pipefail; ' + script], env=env(), cwd=w).returncode == 0
 
 
-def find(ids):
-    out = []
-    for i in ids:
-        t = next((t for t in TOOLS if t['id'] == i.lower()), None)
-        if not t:
-            print(tr("No tool named %1. These are the names:", i), ' '.join(t['id'] for t in TOOLS))
-            sys.exit(2)
-        out.append(t)
-    return out
-
-
-def install(t):
-    if ARCH not in t['arch']:
-        print(tr("%1 isn't made for this kind of PC yet.", t['name']))
+def install_cli(c):
+    if ARCH not in c['arch']:
+        print(tr("%1 isn't made for this kind of PC yet.", c['name']))
         return False
-    print(f"\n{B}{tr('Installing %1…', t['name'])}{O}")
-    if run(t['install']) and where(t):
-        if 'install' not in t['says']:
-            print(f"{G}{tr('%1 is installed.', t['name'])}{O}")
-        print(tr(t['done']) if t['done'] else tr('To start it, type %1 in a terminal.', t['cmd']))
+    print(f"\n{B}{tr('Installing %1…', c['name'])}{O}")
+    if run(c['install']) and where(c):
+        if 'install' not in c['says']:
+            print(f"{G}{tr('%1 is installed.', c['name'])}{O}")
+        print(tr(c['done']) if c['done'] else tr('To start it, type %1 in a terminal.', c['cmd']))
         return True
-    print(tr("%1 didn't install. The lines above say why.", t['name']))
+    print(tr("%1 didn't install. The lines above say why.", c['name']))
     return False
 
 
-def remove(t):
-    if not where(t):
-        print(tr("%1 isn't installed.", t['name']))
+def remove_cli(c):
+    a = c['row']['app']
+    if a and have_app(a) and not remove_app(a):
+        return False
+    if not where(c):
+        print(tr("%1 isn't installed.", c['name']))
         return True
-    print(f"\n{B}{tr('Removing %1…', t['name'])}{O}")
-    ok = run(t['remove'])
-    left = where(t)
+    print(f"\n{B}{tr('Removing %1…', c['name'])}{O}")
+    ok = run(c['remove'])
+    left = where(c)
     if ok and left:      # not one this list installed: Homebrew, npm in another place, a package
-        print(tr("%1 is still at %2. It was installed another way, so remove it that way.", t['name'], left))
+        print(tr("%1 is still at %2. It was installed another way, so remove it that way.", c['name'], left))
         return False
     if not ok:
-        print(tr("%1 couldn't be removed. The lines above say why.", t['name']))
-    elif 'remove' not in t['says']:
-        print(tr("%1 is removed.", t['name']))
+        print(tr("%1 couldn't be removed. The lines above say why.", c['name']))
+    elif 'remove' not in c['says']:
+        print(tr("%1 is removed.", c['name']))
     return ok
+
+
+# --- Desktop apps ---------------------------------------------------------------------
+def root(a):
+    return os.path.expanduser(a['root']) if a['root'] else os.path.join(APPS_DIR, a['id'])
+
+
+def have_app(a):
+    if a['src']['kind'] == 'cmd':
+        return any(os.path.exists(os.path.expanduser(p)) for p in a['src']['paths'])
+    return os.path.isdir(os.path.join(root(a), 'current'))
+
+
+def fetch(url, out=None, quiet=True, say_404=True):
+    cmd = ['curl', '-fL', '--proto', '=https', '--tlsv1.2', '--retry', '2', '--connect-timeout', '20']
+    cmd += (['-sS'] if say_404 else ['-s']) if quiet else ['--progress-bar']
+    if out:
+        if subprocess.run(cmd + ['-o', out, url]).returncode:
+            raise Fail(tr("Couldn't download %1. Check the internet connection and try again.", url))
+        return out
+    p = subprocess.run(cmd + [url], capture_output=True)
+    if p.returncode:
+        raise Fail(tr("Couldn't download %1. Check the internet connection and try again.", url))
+    return p.stdout
+
+
+def gpg(w, *args):
+    return subprocess.run(['gpg', '--batch', '--quiet', '--status-fd', '1', *args], capture_output=True,
+                          env=dict(os.environ, GNUPGHOME=os.path.join(w, 'gnupg')))
+
+
+def vkey(v):
+    return [(0, int(p)) if p.isdigit() else (1, p) for p in re.split(r'(\d+)', v)]
+
+
+def latest_apt(s, w):
+    """The newest package in a signed apt repository, checked the way apt checks it: the
+    repository's signature against the maker's key fingerprint, then the package index
+    hash, then the package hash."""
+    os.makedirs(os.path.join(w, 'gnupg'), mode=0o700)
+    fetch(s['key'], os.path.join(w, 'key'))
+    gpg(w, '--import', os.path.join(w, 'key'))
+    if f"fpr:::::::::{s['fpr']}:" not in gpg(w, '--with-colons', '--fingerprint').stdout.decode():
+        raise Fail(tr("The signing key of %1 doesn't match. Nothing was installed.", s['repo']))
+    dists = f"{s['repo']}/dists/stable"
+    rel = os.path.join(w, 'Release')
+    try:                     # InRelease, or Release with its separate Release.gpg: apt takes either
+        fetch(f'{dists}/InRelease', os.path.join(w, 'InRelease'), say_404=False)
+        st = gpg(w, '--output', rel, '--decrypt', os.path.join(w, 'InRelease'))
+    except Fail:
+        fetch(f'{dists}/Release', rel)
+        fetch(f'{dists}/Release.gpg', os.path.join(w, 'Release.gpg'))
+        st = gpg(w, '--verify', os.path.join(w, 'Release.gpg'), rel)
+    sig = [l.split() for l in st.stdout.decode().splitlines() if l.startswith('[GNUPG:] VALIDSIG ')]
+    if st.returncode or not sig or s['fpr'] not in (sig[0][2], sig[0][-1]):
+        raise Fail(tr("The signature of %1 doesn't check out. Nothing was installed.", s['repo']))
+    index = f'main/binary-{DEB_ARCH}/Packages'
+    sums, want = False, None
+    for line in open(rel, encoding='utf-8'):
+        if line[:1].isalpha():
+            sums = line.startswith('SHA256:')
+        elif sums and line.split()[2:3] == [index]:
+            want = line.split()[0]
+    packages = fetch(f'{dists}/{index}')
+    if not want or hashlib.sha256(packages).hexdigest() != want:
+        raise Fail(tr("The package list of %1 doesn't check out. Nothing was installed.", s['repo']))
+    packages = packages.decode('utf-8', 'replace')
+    best = None
+    for stanza in packages.split('\n\n'):
+        f = dict(l.split(': ', 1) for l in stanza.splitlines() if ': ' in l and l[:1] != ' ')
+        if f.get('Package') == s['pkg'] and f.get('Filename') and f.get('SHA256'):
+            if not best or vkey(f['Version']) > vkey(best['Version']):
+                best = f
+    if not best:
+        raise Fail(tr("%1 has no package for this kind of PC.", s['repo']))
+    return best['Version'], f"{s['repo']}/{best['Filename']}", ('sha256', best['SHA256'])
+
+
+def latest(a, w):
+    """(version, download address, (hash kind, hash) or None) for this PC."""
+    s = a['src']
+    arch = s.get('arch', {}).get(ARCH, ARCH)
+    if s['kind'] == 'apt':
+        return latest_apt(s, w)
+    if s['kind'] == 'github':       # the release's asset, with the checksum GitHub keeps for it
+        rel = json.loads(fetch(f"https://api.github.com/repos/{s['repo']}/releases/latest"))
+        pat = re.compile(s['asset'].format(arch=arch))
+        for asset in rel.get('assets', []):
+            if pat.fullmatch(asset['name']):
+                d = (asset.get('digest') or '').split(':', 1)
+                return (rel['tag_name'].lstrip('v'), asset['browser_download_url'],
+                        tuple(d) if len(d) == 2 else None)
+        raise Fail(tr("%1 has no download for this kind of PC.", a['name']))
+    if s['kind'] == 'json':         # the maker's own "latest" address
+        j = json.loads(fetch(s['url'].format(arch=arch)))
+        return j[s['version']], j[s['download']], None
+    if s['kind'] == 'page':         # the maker's download page
+        m = re.search(s['link'].format(arch=re.escape(arch)), fetch(s['url']).decode('utf-8', 'replace'))
+        if not m:
+            raise Fail(tr("%1 has no download for this kind of PC.", a['name']))
+        return m.group(1), m.group(0), None
+    if s['kind'] == 'yml':          # the feed the app's own updater reads (electron-builder)
+        url = s['url'].format(arch=arch)
+        ver, files = None, []
+        for line in fetch(url).decode('utf-8', 'replace').splitlines():
+            k, _, v = line.strip().lstrip('- ').partition(':')
+            v = v.strip().strip('\'"')
+            if k == 'version' and not line.startswith(' '):
+                ver = v
+            elif k == 'url':
+                files.append([v, None])
+            elif k == 'sha512' and files and files[-1][1] is None and line.startswith(' '):
+                files[-1][1] = v
+        for f, sha in files:
+            if f.endswith('.AppImage') and ver and sha:
+                return ver, urllib.parse.urljoin(url, f), ('sha512', base64.b64decode(sha).hex())
+        raise Fail(tr("%1 has no download for this kind of PC.", a['name']))
+    if s['kind'] == 'redirect':     # the maker's "latest" link, which names the version it goes to
+        url = s['url'].format(arch=arch)
+        p = subprocess.run(['curl', '-fsSI', '--proto', '=https', '-o', '/dev/null', '-w', '%{redirect_url}', url],
+                           capture_output=True, text=True)
+        m = re.search(s['version'], p.stdout)
+        if p.returncode or not m:
+            raise Fail(tr("Couldn't download %1. Check the internet connection and try again.", url))
+        return m.group(1), p.stdout.strip(), None
+    raise Fail(s['kind'])
+
+
+def check(path, want):
+    if not want:
+        return
+    kind, value = want
+    h = hashlib.new(kind)
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    if h.hexdigest() != value.lower():
+        raise Fail(tr("The download doesn't match its checksum. Nothing was installed."))
+
+
+def unpack_deb(deb, dest):
+    with open(deb, 'rb') as f:        # a .deb is an ar archive holding data.tar.*
+        if f.read(8) != b'!<arch>\n':
+            raise Fail('not a .deb')
+        while (hdr := f.read(60)) and len(hdr) == 60:
+            name, size = hdr[:16].decode().strip().rstrip('/'), int(hdr[48:58])
+            if name.startswith('data.tar'):
+                t = os.path.join(os.path.dirname(deb), name)
+                with open(t, 'wb') as out:
+                    left = size
+                    while left:
+                        chunk = f.read(min(left, 1 << 20))
+                        out.write(chunk)
+                        left -= len(chunk)
+                subprocess.run(['tar', '-xf', t, '-C', dest], check=True)
+                os.remove(t)
+                return
+            f.seek(size + size % 2, 1)
+    raise Fail('no data.tar in the .deb')
+
+
+def asar_file(archive, inner):
+    """One file out of an Electron .asar archive (a JSON header, then the files)."""
+    with open(archive, 'rb') as f:
+        f.seek(4)
+        size = int.from_bytes(f.read(4), 'little')     # the header's size; the files follow it
+        f.seek(12)
+        node = json.loads(f.read(int.from_bytes(f.read(4), 'little')))
+        for part in inner.strip('/').split('/'):
+            node = node['files'][part]
+        f.seek(8 + size + int(node['offset']))
+        return f.read(node['size'])
+
+
+def unpack(a, f, dest):
+    os.makedirs(dest)
+    if a['fmt'] == 'deb':
+        unpack_deb(f, dest)
+    elif a['fmt'] == 'tar':
+        subprocess.run(['tar', '-xf', f, '-C', dest, '--strip-components=1'], check=True)
+    elif a['fmt'] == 'appimage':
+        img = os.path.join(dest, a['id'] + '.AppImage')
+        shutil.move(f, img)
+        os.chmod(img, 0o755)
+        meta = os.path.join(dest, 'meta')
+        os.makedirs(meta)
+        def extract(pat):
+            subprocess.run([img, '--appimage-extract', pat], cwd=meta, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL)
+        for pat in ('*.desktop', 'usr/share/icons/*', '*.png', '.DirIcon'):   # the menu entry and icons
+            extract(pat)
+        top = os.path.join(meta, 'squashfs-root')
+        for n in os.listdir(top) if os.path.isdir(top) else ():
+            p = os.path.join(top, n)
+            if os.path.islink(p) and not os.path.exists(p):   # a link to a file further in
+                t = os.path.normpath(os.path.join(top, os.readlink(p)))
+                if t.startswith(top + '/'):
+                    extract(os.path.relpath(t, top))
+
+
+def program(a, ver_dir):
+    """The program to start, inside one unpacked version."""
+    if a['fmt'] == 'appimage':
+        return os.path.join(ver_dir, a['id'] + '.AppImage')
+    p = os.path.join(ver_dir, a['bin'])
+    if os.path.islink(p):          # a package's /usr/bin link points into /usr or /opt
+        t = os.readlink(p)
+        p = ver_dir + t if t.startswith('/') else os.path.join(os.path.dirname(p), t)
+    if not os.access(p, os.X_OK):
+        raise Fail(tr("Couldn't find %1 inside its download.", a['name']))
+    return p
+
+
+def write(path, text, files):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    t = os.path.join(os.path.dirname(path), '.' + os.path.basename(path) + '.new')
+    with open(t, 'w', encoding='utf-8') as f:   # renamed over it: the dock never sees half an entry
+        f.write(text)
+    os.replace(t, path)
+    files.add(path)
+
+
+def menu_entries(a, ver, files):
+    """Menu entries and icons from the package, pointing at our copy."""
+    r, cur = root(a), os.path.join(root(a), 'current')
+    vd = os.path.join(r, ver)
+    start = os.path.join(cur, os.path.relpath(program(a, vd), vd))
+    icons = os.path.join(DATA, 'icons')
+    if a['fmt'] == 'appimage':
+        meta = os.path.join(vd, 'meta', 'squashfs-root')
+        entries = [os.path.join(meta, n) for n in os.listdir(meta)
+                   if n.endswith('.desktop') and os.path.isfile(os.path.join(meta, n))] if os.path.isdir(meta) else []
+        icon_tree = os.path.join(meta, 'usr', 'share', 'icons')
+    elif a['fmt'] == 'deb':
+        apps = os.path.join(vd, 'usr', 'share', 'applications')
+        entries = [os.path.join(apps, n) for n in sorted(os.listdir(apps)) if n.endswith('.desktop')] \
+            if os.path.isdir(apps) else []
+        icon_tree = os.path.join(vd, 'usr', 'share', 'icons')
+        meta = os.path.join(vd, 'usr', 'share', 'pixmaps')
+    else:
+        entries, icon_tree, meta = [], None, None
+    if not entries:                 # a tar has none: write one
+        icon = a['id']
+        if a['icon']:
+            data = asar_file(os.path.join(vd, a['icon'][1]), a['icon'][2]) if a['icon'][0] == 'asar' \
+                else open(os.path.join(vd, a['icon'][0]), 'rb').read()
+            p = os.path.join(icons, 'hicolor', '512x512', 'apps', icon + '.png')
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, 'wb') as f:
+                f.write(data)
+            files.add(p)
+        write(os.path.join(DATA, 'applications', a['id'] + '.desktop'),
+              f"[Desktop Entry]\nType=Application\nName={a['name']}\nExec={shlex.quote(start)} %U\n"
+              f"Icon={icon}\nTerminal=false\nCategories=Development;\n", files)
+    def own_icon(m):                # Icon=/usr/share/pixmaps/x.png names a file inside the package
+        src = os.path.join(vd, m.group(1).lstrip('/'))
+        if not (m.group(1).startswith('/') and os.path.isfile(src)):
+            return m.group(0)
+        n, ext = os.path.splitext(os.path.basename(src))
+        p = os.path.join(icons, 'hicolor', 'scalable' if ext == '.svg' else '512x512', 'apps', n + ext)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        shutil.copyfile(src, p)
+        files.add(p)
+        return 'Icon=' + n
+
+    names = set()
+    for e in entries:
+        text = open(e, encoding='utf-8', errors='replace').read()
+        text = re.sub(r'^(Exec|TryExec)=("[^"]*"|\S+)', lambda m: f'{m.group(1)}={shlex.quote(start)}',
+                      text, flags=re.M)
+        text = re.sub(r'^Icon=(.+)$', own_icon, text, flags=re.M)
+        names.update(re.findall(r'^Icon=(.+)$', text, flags=re.M))
+        write(os.path.join(DATA, 'applications', os.path.basename(e)), text, files)
+    if icon_tree and os.path.isdir(icon_tree):
+        for d, _, fs in os.walk(icon_tree):
+            for n in fs:
+                p = os.path.join(icons, os.path.relpath(os.path.join(d, n), icon_tree))
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                shutil.copyfile(os.path.join(d, n), p)
+                files.add(p)
+    if meta and os.path.isdir(meta):  # an icon at the top of an AppImage, or in pixmaps
+        for n in os.listdir(meta):
+            if n.endswith('.png') and n[:-4] in names and os.path.isfile(os.path.join(meta, n)):
+                p = os.path.join(icons, 'hicolor', '512x512', 'apps', n)
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                shutil.copyfile(os.path.join(meta, n), p)
+                files.add(p)
+    launcher = os.path.join(LOCAL_BIN, a['cmd'])   # so it starts from a terminal too
+    mark = '# ONI BLUE AI Tools launcher'
+    if not os.path.exists(launcher) or mark in open(launcher, errors='replace').read():
+        write(launcher, f'#!/bin/sh\n{mark}\nexec {shlex.quote(start)} "$@"\n', files)
+        os.chmod(launcher, 0o755)
+    subprocess.run(['update-desktop-database', os.path.join(DATA, 'applications')],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def recorded(a):
+    try:
+        return set(open(os.path.join(root(a), 'files'), encoding='utf-8').read().split('\n')) - {''}
+    except OSError:
+        return set()
+
+
+def lock(a):
+    os.makedirs(root(a), exist_ok=True)
+    f = open(os.path.join(root(a), '.lock'), 'w')
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        raise Fail(tr("%1 is already being installed or updated. Try again in a few minutes.", a['name']))
+    return f
+
+
+def update_app(a, timer=False):
+    """Install or update one desktop app from its maker's download."""
+    if ARCH not in a['arch']:
+        raise Fail(tr("%1 isn't made for this kind of PC yet.", a['name']))
+    r = root(a)
+    held = lock(a)
+    before = os.path.basename(os.path.realpath(os.path.join(r, 'current')))
+    for n in os.listdir(r):          # what a run that was cut off left behind
+        if n.startswith('.') and n.endswith('.new') and os.path.isdir(os.path.join(r, n)):
+            shutil.rmtree(os.path.join(r, n), ignore_errors=True)
+    with tempfile.TemporaryDirectory(dir=r, prefix='.dl.') as w:
+        ver, url, want = latest(a, w)
+        ver = re.sub(r'[^A-Za-z0-9.+~_-]', '_', ver)
+        if before == ver:
+            print(tr("%1 %2 is up to date.", a['name'], ver))
+            return
+        print(tr('Downloading %1…', f"{a['name']} {ver}"))
+        f = fetch(url, os.path.join(w, 'download'), quiet=timer)
+        check(f, want)
+        new = os.path.join(r, '.' + ver + '.new')
+        unpack(a, f, new)
+        program(a, new)
+        shutil.rmtree(os.path.join(r, ver), ignore_errors=True)
+        os.rename(new, os.path.join(r, ver))
+    files = recorded(a)
+    menu_entries(a, ver, files)
+    write(os.path.join(r, 'files'), '\n'.join(sorted(files)) + '\n', set())
+    tmp = os.path.join(r, '.current.new')
+    if os.path.lexists(tmp):
+        os.remove(tmp)
+    os.symlink(ver, tmp)
+    os.replace(tmp, os.path.join(r, 'current'))
+    for n in os.listdir(r):          # this version and the one before it stay
+        if n not in (ver, before, 'current', 'files') and not n.startswith('.'):
+            shutil.rmtree(os.path.join(r, n), ignore_errors=True)
+    held.close()
+    print(f"{G}{tr('%1 is installed.', a['name'] + ' ' + ver)}{O}")
+    running = subprocess.run(['pgrep', '-u', str(os.getuid()), '-f', r + '/'], capture_output=True).returncode == 0
+    if timer and running and shutil.which('notify-send'):
+        subprocess.run(['notify-send', '--app-name=ONI BLUE', '-i', a['cmd'], tr('%1 updated', a['name']),
+                        tr('Restart %1 to use version %2.', a['name'], ver)], stderr=subprocess.DEVNULL)
+
+
+def own(a):
+    """True for an app installed by its maker's own installer (src kind 'cmd')."""
+    return a['src']['kind'] == 'cmd'
+
+
+def remove_app(a):
+    if not have_app(a) and not (not own(a) and os.path.isdir(root(a))):
+        print(tr("%1 isn't installed.", a['name']))
+        return True
+    print(f"\n{B}{tr('Removing %1…', a['name'])}{O}")
+    if own(a):
+        ok = run(a['src']['remove'])
+        if not ok or have_app(a):
+            print(tr("%1 couldn't be removed. The lines above say why.", a['name']))
+            return False
+        print(tr("%1 is removed.", a['name']))
+        return True
+    r = root(a)
+    files = recorded(a)
+    cur = os.path.join(r, 'current')
+    if a['fmt'] == 'deb':            # also what older versions of Oni Blue copied out, without a list
+        for sub, dest in (('usr/share/applications', 'applications'), ('usr/share/icons', 'icons')):
+            src = os.path.join(cur, sub)
+            for d, _, fs in os.walk(src):
+                files.update(os.path.join(DATA, dest, os.path.relpath(os.path.join(d, n), src)) for n in fs)
+        launcher = os.path.join(LOCAL_BIN, a['cmd'])
+        if os.path.isfile(launcher) and os.path.relpath(r, HOME) in open(launcher, errors='replace').read():
+            files.add(launcher)
+    for p in files:
+        if p.startswith(DATA + '/') or p.startswith(LOCAL_BIN + '/'):
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+    shutil.rmtree(r, ignore_errors=True)
+    subprocess.run(['update-desktop-database', os.path.join(DATA, 'applications')],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print(tr("%1 is removed.", a['name']))
+    return True
+
+
+def install_app(a):
+    c = a['row']['cli']
+    if ARCH not in a['arch']:
+        print(tr("%1 isn't made for this kind of PC yet.", a['name']))
+        return False
+    if not where(c) and not install_cli(c):      # the app always comes with its command line
+        return False
+    print(f"\n{B}{tr('Installing %1…', a['name'])}{O}")
+    if own(a):
+        ok = run(a['src']['install']) and have_app(a)
+    else:
+        try:
+            update_app(a)
+            ok = True
+        except (Fail, subprocess.CalledProcessError, OSError) as e:
+            print(e)
+            ok = False
+            if not have_app(a):              # a first install that failed leaves nothing behind
+                shutil.rmtree(root(a), ignore_errors=True)
+    if not ok:
+        print(tr("%1 didn't install. The lines above say why.", a['name']))
+        return False
+    print(tr("Open %1 from the launcher.", a['name']))
+    return True
+
+
+def update_apps(names):
+    """The daily timer: newer versions of the apps installed here. Apps with their own
+    installer update themselves."""
+    ok = True
+    for a in [r['app'] for r in ROWS if r['app']]:
+        if (names and a['id'] not in names) or own(a) or not have_app(a):
+            continue
+        try:
+            update_app(a, timer=True)
+        except (Fail, subprocess.CalledProcessError, OSError) as e:
+            print(f"{a['name']}: {e}", file=sys.stderr)
+            ok = False
+    return ok
+
+
+# --- The list -------------------------------------------------------------------------
+def pad(text, width):
+    """text and spaces up to width, counting wide (CJK) letters as two."""
+    w = sum(2 if unicodedata.east_asian_width(c) in 'WF' else 1 for c in text)
+    return text + ' ' * max(1, width - w)
+
+
+def mark(on, text, width=0):
+    """A column: a check mark and green when it's installed."""
+    return f"{G}✓ {text}{O}" + pad('', width - len(text) - 1) if on else pad(f"  {text}", width)
 
 
 def menu():
     while True:
         print(f"\033[2J\033[H{B}{tr('AI Tools')}{O}")
-        print(tr("Each one installs with its maker's own installer, into your home folder."))
-        print(tr("It updates the way its maker built it. Removing one keeps its settings."))
+        print(tr("Each one installs into your home folder and updates the way its maker built it."))
+        print(tr("A desktop app always comes with its command line. Removing one keeps its settings."))
         shown, group = [], None
-        for t in TOOLS:
-            if ARCH not in t['arch']:
+        col = max(16, len(pad(tr('Command line'), 0)) + 1)
+        for r in ROWS:
+            c, a = r['cli'], r['app']
+            if ARCH not in c['arch']:
                 continue
-            if t['group'] != group:
-                group = t['group']
-                print(f"\n{B}{tr(group)}{O}")
-            shown.append(t)
-            mark = f"  {G}{tr('installed')}{O}" if where(t) else ''
-            print(f"  {B}{len(shown):>2}{O}  {t['name']:<16} {D}{t['by']:<22}{O}{mark}")
+            if r['group'] != group:
+                group = r['group']
+                print(f"\n{B}{pad(tr(group), 45)}{pad(tr('Command line'), col)}{tr('Desktop app')}{O}")
+            shown.append(r)
+            app_col = mark(have_app(a), a['name']) if a and ARCH in a['arch'] else ''
+            print(f"  {B}{len(shown):>2}{O}  {r['name']:<16} {D}{r['by']:<22}{O}"
+                  f"{mark(where(c), c['cmd'], col)}{app_col}")
         print()
+        print(f"  {B}1 4{O}   {tr('install the command lines of 1 and 4')}")
+        print(f"  {B}2+{O}    {tr('install 2 with its desktop app')}")
+        print(f"  {B}all{O}   {tr('install every command line (all+ adds every desktop app)')}")
+        print(f"  {B}r 3{O}   {tr('remove 3 (r 3+ removes only its desktop app)')}")
         try:
-            a = input(tr("Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ")).split()
+            a = input('\n' + tr("Type your choice, or press Enter to close: ")).lower().split()
         except (EOFError, KeyboardInterrupt):
             print()
             return
         if not a:
             return
-        rm = a[0][:1].lower() == 'r'
+        rm = a[0][:1] == 'r' and not a[0].startswith('all')
         if rm:                                   # "r 3", "r3" and "remove 3" all work
-            a[0] = a[0].lstrip('rRemoveEMOV-')
-        picks = [shown[int(n) - 1] for n in a if n.isdigit() and 0 < int(n) <= len(shown)]
+            a[0] = a[0].lstrip('removeREMOVE-')
+        jobs, picked = [], False
+        for t in a:
+            m = re.fullmatch(r'(\d+|all)(\+?)', t)
+            if not m:
+                continue
+            plus = m.group(2) == '+'
+            picked = True
+            if m.group(1) == 'all':
+                if rm:
+                    continue                     # removing everything takes numbers
+                for r in shown:
+                    has_app = r['app'] and ARCH in r['app']['arch']
+                    if plus and has_app and not have_app(r['app']):
+                        jobs.append(lambda r=r: install_app(r['app']))
+                    elif not where(r['cli']):
+                        jobs.append(lambda r=r: install_cli(r['cli']))
+                continue
+            n = int(m.group(1))
+            if not 0 < n <= len(shown):
+                continue
+            r = shown[n - 1]
+            if rm:
+                jobs.append((lambda r=r: remove_app(r['app'])) if plus and r['app']
+                            else (lambda r=r: remove_cli(r['cli'])))
+            elif plus and r['app'] and ARCH in r['app']['arch']:
+                jobs.append(lambda r=r: install_app(r['app']))
+            else:
+                jobs.append(lambda r=r: install_cli(r['cli']))
+        if picked and not jobs:
+            print(tr("Those are installed already."))
         try:
-            for t in picks:
-                remove(t) if rm else install(t)
+            for j in jobs:
+                j()
         except KeyboardInterrupt:                # Ctrl+C stops that installer, not the list
             print()
-        if picks:
+        if picked:
             try:
                 input('\n' + tr("Press Enter to go back to the list."))
             except (EOFError, KeyboardInterrupt):
                 return
 
 
-# --- The tools -----------------------------------------------------------------------
-# Install: the maker's documented command for Linux, as a normal user. Remove: the files
-# that installer wrote (read from each script, 2026-12-07). Settings, sign-ins and chats
-# (~/.claude, ~/.codex, ~/.hermes and so on) stay, so a reinstall picks up where it was.
-# Installers that would edit .bashrc get --no-modify-path and a link in ~/.local/bin
-# instead, which is on PATH in every shell here. docs/MAINTAINING.md -> AI tools.
-AGENTS, LOCAL, APPS = "Agents (in the terminal)", "Run AI models on this PC", "Apps"
+# --- The tools ------------------------------------------------------------------------
+# Command lines: the maker's documented install command for Linux, as a normal user.
+# Remove: the files that installer wrote (read from each script, 2026-12-07). Settings,
+# sign-ins and chats (~/.claude, ~/.codex, ~/.hermes and so on) stay, so a reinstall picks
+# up where it was. Installers that would edit .bashrc get --no-modify-path and a link in
+# ~/.local/bin instead, which is on PATH in every shell here (and first on PATH while they
+# run, so the ones without an opt-out leave .bashrc alone).
+# Desktop apps: see app(). Checked 2026-12-07. docs/MAINTAINING.md -> AI tools.
+AGENTS, LOCAL = "Agents", "Run AI models on this PC"
 L = '~/.local/bin'
+X64 = ('x86_64',)
 
-tool('claude-code', 'Claude Code', 'Anthropic', AGENTS, 'claude',
-     'curl -fsSL https://claude.ai/install.sh | bash',
-     f'rm -f {L}/claude; rm -rf ~/.local/share/claude')
-tool('codex', 'Codex', 'OpenAI', AGENTS, 'codex',
-     'curl -fsSL https://chatgpt.com/codex/install.sh | sh',
-     f'rm -f {L}/codex {L}/codex-code-mode-host; rm -rf ~/.codex/packages')
-tool('antigravity', 'Antigravity CLI', 'Google', AGENTS, 'agy',
-     'curl -fsSL https://antigravity.google/cli/install.sh | bash',
-     f'rm -f {L}/agy; rm -rf ~/.cache/antigravity')
-tool('gemini-cli', 'Gemini CLI', 'Google', AGENTS, 'gemini',
-     'npm install -g @google/gemini-cli',
-     'npm uninstall -g @google/gemini-cli')
-tool('copilot', 'Copilot CLI', 'GitHub', AGENTS, 'copilot',
-     'curl -fsSL https://gh.io/copilot-install | bash',
-     f'rm -f {L}/copilot')
-tool('cursor', 'Cursor CLI', 'Cursor', AGENTS, 'cursor-agent',
-     'curl -fsS https://cursor.com/install | bash',
-     f'rm -rf ~/.local/share/cursor-agent; rm -f {L}/agent {L}/cursor-agent')
-tool('opencode', 'OpenCode', 'Anomaly', AGENTS, 'opencode',
-     f'curl -fsSL https://opencode.ai/install | bash -s -- --no-modify-path'
-     f' && mkdir -p {L} && ln -sfn ~/.opencode/bin/opencode {L}/opencode',
-     f'rm -f {L}/opencode; rm -rf ~/.opencode/bin', paths=('~/.opencode/bin/opencode',))
-tool('amp', 'Amp', 'Amp', AGENTS, 'amp',
-     'curl -fsSL https://ampcode.com/install.sh | bash',
-     f'rm -f {L}/amp; rm -rf ~/.amp/bin')
-tool('droid', 'Droid', 'Factory', AGENTS, 'droid',
-     'curl -fsSL https://app.factory.ai/cli | sh',
-     f'rm -f {L}/droid')
-tool('hermes', 'Hermes Agent', 'Nous Research', AGENTS, 'hermes',
-     'curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --no-gateway-service',
-     f'hermes gateway uninstall >/dev/null 2>&1; rm -f {L}/hermes; rm -rf ~/.hermes/hermes-agent')
-tool('openclaw', 'OpenClaw', 'OpenClaw', AGENTS, 'openclaw',
-     'curl -fsSL https://openclaw.ai/install-cli.sh | bash'
-     f' && mkdir -p {L} && ln -sfn ~/.openclaw/bin/openclaw {L}/openclaw',
-     f'openclaw gateway uninstall >/dev/null 2>&1; rm -f {L}/openclaw;'
-     ' rm -rf ~/.openclaw/bin ~/.openclaw/lib/node_modules/openclaw ~/.openclaw/tools',
-     paths=('~/.openclaw/bin/openclaw',))
-tool('goose', 'Goose', 'Agentic AI Foundation', AGENTS, 'goose',
-     'curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash',
-     f'rm -f {L}/goose')
-tool('crush', 'Crush', 'Charm', AGENTS, 'crush',
-     'npm install -g @charmland/crush',
-     'npm uninstall -g @charmland/crush')
-tool('aider', 'Aider', 'Aider', AGENTS, 'aider',
-     'uv tool install --force --python python3.12 --with pip aider-chat@latest',
-     'uv tool uninstall aider-chat')
-tool('qwen-code', 'Qwen Code', 'Alibaba', AGENTS, 'qwen',
-     'curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/'
-     'install-qwen-standalone.sh | bash -s -- --no-modify-path',
-     f'rm -f {L}/qwen; rm -rf ~/.local/lib/qwen-code')
-tool('kimi-code', 'Kimi Code', 'Moonshot AI', AGENTS, 'kimi',
-     'curl -fsSL https://code.kimi.com/kimi-code/install.sh | KIMI_NO_MODIFY_PATH=1 bash'
-     f' && mkdir -p {L} && ln -sfn ~/.kimi-code/bin/kimi {L}/kimi',
-     f'rm -f {L}/kimi ~/.kimi-code/bin/kimi ~/.kimi-code/bin/kimi.bak',
-     paths=('~/.kimi-code/bin/kimi',))
+
+def own_app(id, name, install, remove, paths, arch=BOTH):
+    """A desktop app its maker installs and updates with its own installer."""
+    return app(id, name, None, dict(kind='cmd', install=install, remove=remove, paths=paths), None,
+               arch=arch)
+
+
+row('Claude', 'Anthropic', AGENTS,
+    cli('claude-code', 'claude', 'curl -fsSL https://claude.ai/install.sh | bash',
+        f'rm -f {L}/claude; rm -rf ~/.local/share/claude', name='Claude Code'),
+    # Anthropic's signed apt repository (supported on Debian and Ubuntu); the .deb is
+    # unpacked into the folder Oni Blue always kept it in
+    app('claude-desktop', 'Claude Desktop', 'claude-desktop',
+        dict(kind='apt', repo='https://downloads.claude.ai/claude-desktop/apt/stable',
+             key='https://downloads.claude.ai/claude-desktop/key.asc',
+             fpr='31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE', pkg='claude-desktop'),
+        'deb', bin='usr/bin/claude-desktop', root='~/.local/share/claude-desktop'))
+row('Codex', 'OpenAI', AGENTS,
+    cli('codex', 'codex', 'curl -fsSL https://chatgpt.com/codex/install.sh | sh',
+        f'rm -f {L}/codex {L}/codex-code-mode-host; rm -rf ~/.codex/packages'),
+    # The ChatGPT app holds the Codex app. OpenAI's signed apt repository
+    app('chatgpt', 'ChatGPT', 'chatgpt',
+        dict(kind='apt', repo='https://persistent.oaistatic.com/codex-app-prod/linux/deb',
+             key='https://persistent.oaistatic.com/codex-app-prod/linux/repository-signing-key.gpg',
+             fpr='3BFA0E4AE8B8CC16A2D9BA684A3B4A566C4660E4', pkg='chatgpt'),
+        'deb', bin='usr/bin/chatgpt'))
+# Google moved Gemini CLI's users to Antigravity CLI (June 2026): Gemini CLI now takes only
+# paid API keys, so it isn't in this list
+row('Antigravity', 'Google', AGENTS,
+    # Its installer ends with `agy install`, which adds PATH lines to .bashrc and .bash_profile
+    # with no way to say no: it runs with a throwaway home, and agy goes to ~/.local/bin
+    cli('antigravity-cli', 'agy', 'curl -fsSL https://antigravity.google/cli/install.sh'
+        ' | HOME="$PWD" bash -s -- --dir "$HOME/.local/bin"',
+        f'rm -f {L}/agy; rm -rf ~/.cache/antigravity', name='Antigravity CLI'),
+    # Only a .tar.gz for Linux, with no checksum; the download page names the newest
+    app('antigravity', 'Antigravity', 'antigravity',
+        dict(kind='page', url='https://antigravity.google/download/?os=linux',
+             link=r'https://storage\.googleapis\.com/antigravity-public/antigravity-hub/'
+                  r'([0-9][0-9.]*)-[0-9]+/linux-{arch}/Antigravity\.tar\.gz',
+             arch={'x86_64': 'x64', 'aarch64': 'arm'}),
+        'tar', bin='antigravity', icon=('asar', 'resources/app.asar', 'icon.png')))
+# Cursor is Grok Build since 2026-11-30: the Grok Build CLI took over the Cursor CLI (its
+# agent and cursor-agent commands too), and the Cursor app is the Grok Build desktop app
+row('Grok Build', 'SpaceXSI', AGENTS,
+    cli('grok', 'grok', 'curl -fsSL https://x.ai/cli/unified/install.sh | bash',
+        f'rm -f {L}/agent-host {L}/grok {L}/gork; '
+        f'for n in agent cursor-agent; do case "$(readlink {L}/$n)" in *.grok/bin/*|agent-host) '
+        f'rm -f {L}/$n ;; esac; done; rm -rf ~/.grok/downloads ~/.grok/bin', name='Grok Build CLI'),
+    app('grok-build-desktop', 'Grok Build', 'cursor',
+        dict(kind='json', url='https://cursor.com/api/download?platform=linux-{arch}&releaseTrack=stable',
+             version='version', download='downloadUrl', arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
+        'appimage'))
+row('Copilot', 'GitHub', AGENTS,
+    cli('copilot', 'copilot', 'curl -fsSL https://gh.io/copilot-install | bash',
+        f'rm -f {L}/copilot', name='Copilot CLI'),
+    app('github-copilot', 'GitHub Copilot', 'github-copilot',
+        dict(kind='github', repo='github/app', asset=r'GitHub-Copilot-linux-{arch}\.AppImage',
+             arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
+        'appimage'))
+row('Amp', 'Amp', AGENTS,
+    cli('amp', 'amp', 'curl -fsSL https://ampcode.com/install.sh | bash',
+        f'rm -f {L}/amp; rm -rf ~/.amp/bin'),
+    app('amp-desktop', 'Amp Desktop', 'amp-desktop',
+        dict(kind='apt', repo='https://static.ampcode.com/linux',
+             key='https://static.ampcode.com/linux/amp.asc',
+             fpr='26B08A8375D99B8A42DF4A1C4D51480EEEEC728B', pkg='amp-desktop'),
+        'deb', bin='opt/amp/amp-desktop'))
+row('OpenCode', 'Anomaly', AGENTS,          # OpenCode 2: /install only installs OpenCode 1
+    cli('opencode', 'opencode',
+        f'curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path'
+        f' && mkdir -p {L} && ln -sfn ~/.opencode/bin/opencode {L}/opencode',
+        f'rm -f {L}/opencode; rm -rf ~/.opencode/bin; rmdir ~/.opencode 2>/dev/null || :',
+        paths=('~/.opencode/bin/opencode',)),
+    app('opencode-desktop', 'OpenCode Desktop', 'opencode-desktop',
+        dict(kind='yml', url='https://opencode.ai/update/api/latest/desktop/opencode/latest-linux{arch}.yml',
+             arch={'x86_64': '', 'aarch64': '-arm64'}),
+        'appimage'))
+row('Droid', 'Factory', AGENTS,
+    cli('droid', 'droid', 'curl -fsSL https://app.factory.ai/cli | sh', f'rm -f {L}/droid'),
+    own_app('factory-desktop', 'Factory',
+            'curl -fsSL https://downloads.factory.ai/factory-desktop/install.sh | sh',
+            'curl -fsSL https://downloads.factory.ai/factory-desktop/install.sh | sh -s -- --uninstall',
+            ('~/.local/share/factory-desktop/current',)))
+row('Hermes', 'Nous Research', AGENTS,
+    cli('hermes', 'hermes',
+        'curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --no-gateway-service',
+        f'hermes gateway uninstall >/dev/null 2>&1; rm -f {L}/hermes {L}/hermes-agent {L}/hermes-acp;'
+        ' rm -rf ~/.hermes/hermes-agent', name='Hermes Agent'),
+    # No download for Linux yet: Hermes builds its app on the PC (make and g++ are in the
+    # image), and `hermes update` rebuilds it
+    own_app('hermes-desktop', 'Hermes Desktop', 'hermes desktop --build-only',
+            'hermes uninstall --gui --yes; rm -f ~/.local/share/applications/com.nousresearch.hermes.desktop',
+            ('~/.hermes/hermes-agent/apps/desktop/release/linux-unpacked/Hermes',
+             '~/.hermes/hermes-agent/apps/desktop/release/linux-arm64-unpacked/Hermes')))
+row('OpenClaw', 'OpenClaw', AGENTS,
+    cli('openclaw', 'openclaw',
+        'curl -fsSL https://openclaw.ai/install-cli.sh | bash'
+        f' && mkdir -p {L} && ln -sfn ~/.openclaw/bin/openclaw {L}/openclaw',
+        f'openclaw gateway uninstall >/dev/null 2>&1; rm -f {L}/openclaw;'
+        ' rm -rf ~/.openclaw/bin ~/.openclaw/lib/node_modules/openclaw ~/.openclaw/tools',
+        paths=('~/.openclaw/bin/openclaw',)),
+    app('openclaw-desktop', 'OpenClaw', 'openclaw-desktop',
+        dict(kind='github', repo='openclaw/openclaw', asset=r'OpenClaw-[0-9.]+-amd64\.AppImage'),
+        'appimage', arch=X64))
+row('Goose', 'Agentic AI Foundation', AGENTS,
+    cli('goose', 'goose',
+        'curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh'
+        ' | CONFIGURE=false bash', f'rm -f {L}/goose'),
+    app('goose-desktop', 'Goose', 'goose-desktop',
+        dict(kind='github', repo='aaif-goose/goose', asset=r'goose_[0-9.]+_{arch}\.deb',
+             arch={'x86_64': 'amd64', 'aarch64': 'arm64'}),
+        'deb', bin='usr/bin/goose'))
+row('Qwen Code', 'Alibaba', AGENTS,
+    cli('qwen-code', 'qwen',
+        'curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/'
+        'install-qwen-standalone.sh | bash -s -- --no-modify-path',
+        f'rm -f {L}/qwen; rm -rf ~/.local/lib/qwen-code'),
+    app('qwen-code-desktop', 'Qwen Code Desktop', 'qwen-code-desktop',
+        dict(kind='yml', url='https://github.com/QwenLM/qwen-code/releases/download/desktop-latest/latest-linux.yml'),
+        'appimage', arch=X64))
+row('Kimi Code', 'Moonshot AI', AGENTS,
+    cli('kimi-code', 'kimi',
+        'curl -fsSL https://code.kimi.ai/kimi-code/install.sh | KIMI_NO_MODIFY_PATH=1 bash'
+        f' && mkdir -p {L} && ln -sfn ~/.kimi-code/bin/kimi {L}/kimi',
+        f'rm -f {L}/kimi ~/.kimi-code/bin/kimi ~/.kimi-code/bin/kimi.bak; rmdir ~/.kimi-code/bin 2>/dev/null || :',
+        paths=('~/.kimi-code/bin/kimi',)))
+row('T3 Code', 'Ping', AGENTS,              # a desktop app for Claude Code and Codex
+    cli('t3', 't3', 'curl -fsSL https://t3.codes/install.sh | sh', f'rm -f {L}/t3; rm -rf ~/.t3/runtime'),
+    app('t3-code', 'T3 Code', 't3-code',
+        dict(kind='github', repo='pingdotgg/t3code', asset=r'T3-Code-{arch}\.AppImage',
+             arch={'aarch64': 'arm64'}),
+        'appimage'))
+row('Kilo', 'Kilo', AGENTS,
+    cli('kilo', 'kilo',
+        f'curl -fsSL https://kilo.ai/cli/install | bash -s -- --no-modify-path'
+        f' && mkdir -p {L} && ln -sfn ~/.kilo/bin/kilo {L}/kilo',
+        f'rm -f {L}/kilo; rm -rf ~/.kilo/bin; rmdir ~/.kilo 2>/dev/null || :', paths=('~/.kilo/bin/kilo',)))
+row('Devin', 'Cognition', AGENTS,
+    # The installer ends with `devin setup`, a sign-in wizard that would stop an `all` install
+    # halfway. Run without a terminal, that step ends at once and the install stands; `devin
+    # setup` signs in later. `devin uninstall` without --clean keeps settings
+    cli('devin', 'devin',
+        f'curl -fsSL https://cli.devin.ai/install.sh | setsid -w bash 2>&1 | grep -v "Login canceled"; [ -x {L}/devin ]',
+        f'devin uninstall --force; rm -f {L}/devin'),
+    # Windsurf became Devin Desktop (June 2026). Its signed apt repository keeps Windsurf's name
+    app('devin-desktop', 'Devin Desktop', 'devin-desktop',
+        dict(kind='apt', repo='https://windsurf-stable.codeiumdata.com/wVxQEIWkwPUEAGf3/apt',
+             key='https://windsurf-stable.codeiumdata.com/wVxQEIWkwPUEAGf3/windsurf.gpg',
+             fpr='EE2C46CC44E1578C23135B0E9E608A1B9FD62A3F', pkg='devin-desktop'),
+        'deb', bin='usr/share/devin-desktop/devin-desktop', arch=X64))
+row('Muse Code', 'Meta', AGENTS,
+    cli('muse', 'muse', 'curl -fsSL https://dev.meta.ai/install.sh | MUSE_NO_MODIFY_PATH=1 bash',
+        # its launcher keeps the real program and its version files next to itself
+        f'rm -rf {L}/muse {L}/muse-bin-* {L}/.muse-version {L}/.muse-release-info.json {L}/.muse-updater',
+        name='Muse Code'))
+row('Crush', 'Charm', AGENTS,
+    cli('crush', 'crush', 'npm install -g @charmland/crush', 'npm uninstall -g @charmland/crush'))
+row('Aider', 'Aider', AGENTS,
+    cli('aider', 'aider', 'uv tool install --force --python python3.12 --with pip aider-chat@latest',
+        'uv tool uninstall aider-chat'))
 # Ollama has no updater of its own on Linux, so Oni Blue keeps it current (ollama-update)
-tool('ollama', 'Ollama', 'Ollama', LOCAL, 'ollama',
-     '/usr/libexec/oni-blue/ollama-update --install',
-     '/usr/libexec/oni-blue/ollama-update --remove', paths=('~/.local/bin/ollama',),
-     says=('install', 'remove'),
-     done="It runs in the background. Try it: ollama run gemma3")
-tool('claude-desktop', 'Claude Desktop', 'Anthropic', APPS, 'claude-desktop',
-     '/usr/libexec/oni-blue/claude-desktop-update',
-     '/usr/libexec/oni-blue/claude-desktop-update --remove',
-     done="Open Claude from the launcher.", says=('install',))
+row('Ollama', 'Ollama', LOCAL,
+    cli('ollama', 'ollama', '/usr/libexec/oni-blue/ollama-update --install',
+        '/usr/libexec/oni-blue/ollama-update --remove', paths=('~/.local/bin/ollama',),
+        says=('install', 'remove'), done="It runs in the background. Try it: ollama run gemma3"))
+row('LM Studio', 'Element Labs', LOCAL,     # lms and its server (llmster); the app has them too
+    cli('lms', 'lms',
+        f'curl -fsSL https://lmstudio.ai/install.sh | LMS_NO_MODIFY_PATH=1 bash'
+        f' && mkdir -p {L} && ln -sfn ~/.lmstudio/bin/lms {L}/lms',
+        f'rm -f {L}/lms; rm -rf ~/.lmstudio/bin ~/.lmstudio/llmster', paths=('~/.lmstudio/bin/lms',),
+        name='LM Studio CLI'),
+    app('lm-studio', 'LM Studio', 'lm-studio',
+        dict(kind='redirect', url='https://lmstudio.ai/download/latest/linux/{arch}',
+             version=r'/([0-9][^/]*)/LM-Studio-', arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
+        'appimage'))
+
+
+def parts():
+    for r in ROWS:
+        yield r['cli']
+        if r['app']:
+            yield r['app']
+
+
+def find(ids):
+    out = []
+    for i in ids:
+        p = next((p for p in parts() if p['id'] == i.lower()), None)
+        if not p:
+            print(tr("No tool named %1. These are the names:", i), ' '.join(p['id'] for p in parts()))
+            sys.exit(2)
+        out.append(p)
+    return out
 
 
 def main(argv):
@@ -226,13 +875,15 @@ def main(argv):
         return menu()
     cmd, rest = argv[0], argv[1:]
     if cmd == 'list':
-        for t in TOOLS:
-            p = where(t)
-            print(f"{t['id']:<16} {tr('installed') if p else '-'}")
+        for p in parts():
+            on = have_app(p) if 'src' in p else where(p)
+            print(f"{p['id']:<16} {tr('installed') if on else '-'}")
     elif cmd == 'install' and rest:
-        return 0 if all([install(t) for t in find(rest)]) else 1
+        return 0 if all([install_app(p) if 'src' in p else install_cli(p) for p in find(rest)]) else 1
     elif cmd == 'remove' and rest:
-        return 0 if all([remove(t) for t in find(rest)]) else 1
+        return 0 if all([remove_app(p) if 'src' in p else remove_cli(p) for p in find(rest)]) else 1
+    elif cmd == 'update':
+        return 0 if update_apps(rest) else 1
     else:
         print(__doc__.split('\n\n', 2)[2] if __doc__ else '')
         return 2

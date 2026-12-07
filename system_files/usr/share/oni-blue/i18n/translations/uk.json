@@ -17,9 +17,6 @@
   "Choose a website": {
     "Choose a website": "Виберіть сайт"
   },
-  "Claude Desktop updated": {
-    "Claude Desktop updated": "Claude Desktop оновлено"
-  },
   "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": {
     "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": "Підключіться до Wi-Fi або кабелю. Потім ONI BLUE завантажить застосунки (%1) із Flathub: магазин застосунків, відеоплеєр та інше."
   },
@@ -67,9 +64,6 @@
   },
   "PDF files": {
     "PDF files": "Файли PDF"
-  },
-  "Restart Claude to use version %1.": {
-    "Restart Claude to use version %1.": "Перезапустіть Claude, щоб використовувати версію %1."
   },
   "Safe clean-up": {
     "Safe clean-up": "Безпечне очищення"
@@ -305,35 +299,17 @@
   "AI Tools": {
     "AI Tools": "Інструменти ШІ"
   },
-  "Each one installs with its maker's own installer, into your home folder.": {
-    "Each one installs with its maker's own installer, into your home folder.": "Кожен встановлюється інсталятором свого розробника, у вашу домашню теку."
-  },
-  "It updates the way its maker built it. Removing one keeps its settings.": {
-    "It updates the way its maker built it. Removing one keeps its settings.": "Оновлюється так, як задумав розробник. Після вилучення налаштування залишаються."
-  },
   "installed": {
     "installed": "встановлено"
-  },
-  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
-    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Введіть номери для встановлення (наприклад, 1 4), r і номери для вилучення або Enter, щоб закрити: "
   },
   "Press Enter to go back to the list.": {
     "Press Enter to go back to the list.": "Натисніть Enter, щоб повернутися до списку."
   },
-  "Agents (in the terminal)": {
-    "Agents (in the terminal)": "Агенти (у терміналі)"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "Моделі ШІ на цьому комп'ютері"
   },
-  "Apps": {
-    "Apps": "Застосунки"
-  },
   "It runs in the background. Try it: ollama run gemma3": {
     "It runs in the background. Try it: ollama run gemma3": "Працює у фоні. Спробуйте: ollama run gemma3"
-  },
-  "Open Claude from the launcher.": {
-    "Open Claude from the launcher.": "Відкрийте Claude з меню запуску."
   },
   "Ollama is removed.": {
     "Ollama is removed.": "Ollama вилучено."
@@ -376,5 +352,80 @@
   },
   "%1 is still at %2. It was installed another way, so remove it that way.": {
     "%1 is still at %2. It was installed another way, so remove it that way.": "%1 досі міститься в %2. Його встановлено іншим способом, тож вилучіть його тим самим способом."
+  },
+  "%1 %2 is up to date.": {
+    "%1 %2 is up to date.": "%1 %2 — актуальна версія."
+  },
+  "%1 has no download for this kind of PC.": {
+    "%1 has no download for this kind of PC.": "Для %1 немає завантаження для такого комп'ютера."
+  },
+  "%1 has no package for this kind of PC.": {
+    "%1 has no package for this kind of PC.": "Для %1 немає пакета для такого комп'ютера."
+  },
+  "%1 is already being installed or updated. Try again in a few minutes.": {
+    "%1 is already being installed or updated. Try again in a few minutes.": "%1 вже встановлюється або оновлюється. Спробуйте ще раз за кілька хвилин."
+  },
+  "%1 updated": {
+    "%1 updated": "%1 оновлено"
+  },
+  "A desktop app always comes with its command line. Removing one keeps its settings.": {
+    "A desktop app always comes with its command line. Removing one keeps its settings.": "Застосунок для робочого столу завжди ставиться разом зі своїм командним рядком. Під час вилучення налаштування зберігаються."
+  },
+  "Agents": {
+    "Agents": "Агенти"
+  },
+  "Command line": {
+    "Command line": "Командний рядок"
+  },
+  "Couldn't download %1. Check the internet connection and try again.": {
+    "Couldn't download %1. Check the internet connection and try again.": "Не вдалося завантажити %1. Перевірте з'єднання з інтернетом і спробуйте ще раз."
+  },
+  "Couldn't find %1 inside its download.": {
+    "Couldn't find %1 inside its download.": "Не вдалося знайти %1 у завантаженні."
+  },
+  "Desktop app": {
+    "Desktop app": "Застосунок"
+  },
+  "Downloading %1…": {
+    "Downloading %1…": "Завантаження %1…"
+  },
+  "Each one installs into your home folder and updates the way its maker built it.": {
+    "Each one installs into your home folder and updates the way its maker built it.": "Кожен встановлюється у вашу домашню теку й оновлюється так, як задумав його творець."
+  },
+  "Open %1 from the launcher.": {
+    "Open %1 from the launcher.": "Відкрийте %1 з меню запуску."
+  },
+  "Restart %1 to use version %2.": {
+    "Restart %1 to use version %2.": "Перезапустіть %1, щоб перейти на версію %2."
+  },
+  "The download doesn't match its checksum. Nothing was installed.": {
+    "The download doesn't match its checksum. Nothing was installed.": "Завантаження не збігається зі своєю контрольною сумою. Нічого не встановлено."
+  },
+  "The package list of %1 doesn't check out. Nothing was installed.": {
+    "The package list of %1 doesn't check out. Nothing was installed.": "Список пакетів %1 не пройшов перевірку. Нічого не встановлено."
+  },
+  "The signature of %1 doesn't check out. Nothing was installed.": {
+    "The signature of %1 doesn't check out. Nothing was installed.": "Підпис %1 не пройшов перевірку. Нічого не встановлено."
+  },
+  "The signing key of %1 doesn't match. Nothing was installed.": {
+    "The signing key of %1 doesn't match. Nothing was installed.": "Ключ підпису %1 не збігається. Нічого не встановлено."
+  },
+  "Those are installed already.": {
+    "Those are installed already.": "Вони вже встановлені."
+  },
+  "Type your choice, or press Enter to close: ": {
+    "Type your choice, or press Enter to close: ": "Введіть вибір або натисніть Enter, щоб закрити: "
+  },
+  "install 2 with its desktop app": {
+    "install 2 with its desktop app": "встановити 2 разом із застосунком"
+  },
+  "install every command line (all+ adds every desktop app)": {
+    "install every command line (all+ adds every desktop app)": "встановити всі командні рядки (all+ додає всі застосунки)"
+  },
+  "install the command lines of 1 and 4": {
+    "install the command lines of 1 and 4": "встановити командні рядки 1 і 4"
+  },
+  "remove 3 (r 3+ removes only its desktop app)": {
+    "remove 3 (r 3+ removes only its desktop app)": "вилучити 3 (r 3+ вилучає лише застосунок)"
   }
 }

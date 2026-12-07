@@ -17,9 +17,6 @@
   "Choose a website": {
     "Choose a website": "选择网站"
   },
-  "Claude Desktop updated": {
-    "Claude Desktop updated": "Claude Desktop 已更新"
-  },
   "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": {
     "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": "请连接 Wi-Fi 或网线。然后 ONI BLUE 会从 Flathub 下载 %1 个应用：应用商店、视频播放器等。"
   },
@@ -67,9 +64,6 @@
   },
   "PDF files": {
     "PDF files": "PDF 文件"
-  },
-  "Restart Claude to use version %1.": {
-    "Restart Claude to use version %1.": "重启 Claude 以使用 %1 版本。"
   },
   "Safe clean-up": {
     "Safe clean-up": "安全清理"
@@ -305,35 +299,17 @@
   "AI Tools": {
     "AI Tools": "AI 工具"
   },
-  "Each one installs with its maker's own installer, into your home folder.": {
-    "Each one installs with its maker's own installer, into your home folder.": "每个工具都用其开发者自己的安装程序，装到你的主文件夹。"
-  },
-  "It updates the way its maker built it. Removing one keeps its settings.": {
-    "It updates the way its maker built it. Removing one keeps its settings.": "更新方式由开发者决定。移除后设置会保留。"
-  },
   "installed": {
     "installed": "已安装"
-  },
-  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
-    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "输入编号安装（如 1 4），输入 r 加编号移除，或按 Enter 关闭："
   },
   "Press Enter to go back to the list.": {
     "Press Enter to go back to the list.": "按 Enter 返回列表。"
   },
-  "Agents (in the terminal)": {
-    "Agents (in the terminal)": "智能体（在终端中）"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "在这台电脑上运行 AI 模型"
   },
-  "Apps": {
-    "Apps": "应用"
-  },
   "It runs in the background. Try it: ollama run gemma3": {
     "It runs in the background. Try it: ollama run gemma3": "它在后台运行。试试：ollama run gemma3"
-  },
-  "Open Claude from the launcher.": {
-    "Open Claude from the launcher.": "从启动器打开 Claude。"
   },
   "Ollama is removed.": {
     "Ollama is removed.": "Ollama 已移除。"
@@ -376,5 +352,80 @@
   },
   "%1 is still at %2. It was installed another way, so remove it that way.": {
     "%1 is still at %2. It was installed another way, so remove it that way.": "%1 仍在 %2。它是用其他方式安装的，请用同样的方式移除。"
+  },
+  "%1 %2 is up to date.": {
+    "%1 %2 is up to date.": "%1 %2 已是最新版本。"
+  },
+  "%1 has no download for this kind of PC.": {
+    "%1 has no download for this kind of PC.": "%1 没有适用于这类电脑的下载。"
+  },
+  "%1 has no package for this kind of PC.": {
+    "%1 has no package for this kind of PC.": "%1 没有适用于这类电脑的软件包。"
+  },
+  "%1 is already being installed or updated. Try again in a few minutes.": {
+    "%1 is already being installed or updated. Try again in a few minutes.": "%1 已在安装或更新中。请几分钟后再试。"
+  },
+  "%1 updated": {
+    "%1 updated": "%1 已更新"
+  },
+  "A desktop app always comes with its command line. Removing one keeps its settings.": {
+    "A desktop app always comes with its command line. Removing one keeps its settings.": "桌面应用总是连同它的命令行工具一起安装。移除后设置会保留。"
+  },
+  "Agents": {
+    "Agents": "智能体"
+  },
+  "Command line": {
+    "Command line": "命令行"
+  },
+  "Couldn't download %1. Check the internet connection and try again.": {
+    "Couldn't download %1. Check the internet connection and try again.": "无法下载 %1。请检查网络连接后重试。"
+  },
+  "Couldn't find %1 inside its download.": {
+    "Couldn't find %1 inside its download.": "在下载内容中找不到 %1。"
+  },
+  "Desktop app": {
+    "Desktop app": "桌面应用"
+  },
+  "Downloading %1…": {
+    "Downloading %1…": "正在下载 %1…"
+  },
+  "Each one installs into your home folder and updates the way its maker built it.": {
+    "Each one installs into your home folder and updates the way its maker built it.": "每一项都安装到你的主文件夹，并按开发者的方式更新。"
+  },
+  "Open %1 from the launcher.": {
+    "Open %1 from the launcher.": "从启动器打开 %1。"
+  },
+  "Restart %1 to use version %2.": {
+    "Restart %1 to use version %2.": "重新启动 %1 以使用版本 %2。"
+  },
+  "The download doesn't match its checksum. Nothing was installed.": {
+    "The download doesn't match its checksum. Nothing was installed.": "下载内容与校验和不符。未安装任何内容。"
+  },
+  "The package list of %1 doesn't check out. Nothing was installed.": {
+    "The package list of %1 doesn't check out. Nothing was installed.": "%1 的软件包列表校验失败。未安装任何内容。"
+  },
+  "The signature of %1 doesn't check out. Nothing was installed.": {
+    "The signature of %1 doesn't check out. Nothing was installed.": "%1 的签名校验失败。未安装任何内容。"
+  },
+  "The signing key of %1 doesn't match. Nothing was installed.": {
+    "The signing key of %1 doesn't match. Nothing was installed.": "%1 的签名密钥不匹配。未安装任何内容。"
+  },
+  "Those are installed already.": {
+    "Those are installed already.": "这些已经安装好了。"
+  },
+  "Type your choice, or press Enter to close: ": {
+    "Type your choice, or press Enter to close: ": "输入你的选择，或按 Enter 关闭："
+  },
+  "install 2 with its desktop app": {
+    "install 2 with its desktop app": "安装 2 及其桌面应用"
+  },
+  "install every command line (all+ adds every desktop app)": {
+    "install every command line (all+ adds every desktop app)": "安装所有命令行工具（all+ 还会安装所有桌面应用）"
+  },
+  "install the command lines of 1 and 4": {
+    "install the command lines of 1 and 4": "安装 1 和 4 的命令行工具"
+  },
+  "remove 3 (r 3+ removes only its desktop app)": {
+    "remove 3 (r 3+ removes only its desktop app)": "移除 3（r 3+ 只移除其桌面应用）"
   }
 }

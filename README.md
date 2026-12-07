@@ -226,8 +226,8 @@ while you work and never need a full restart.
 <td width="33%" valign="top">
 
 ### 🤖 AI-forward, x86 and ARM
-The AI Tools app installs Claude Code, Codex, Hermes, Ollama and more, each with its
-maker's own installer. One OS for regular PCs and ARM machines.
+The AI Tools app installs Claude Code, Codex, Hermes, Ollama and more, with their
+desktop apps if you want them. One OS for regular PCs and ARM machines.
 
 </td>
 </tr>
@@ -349,7 +349,7 @@ already work. So we kept one plain `Containerfile` with small scripts in
 | Tool | For | Included? | Why |
 |---|---|---|---|
 | **Bazaar** | Flatpak apps | ✅ | Light, modern store. Bluefin's choice. |
-| **Homebrew** | CLI and AI tools that run as you | ✅ | Runs Claude Code, Gemini CLI etc. on the host |
+| **Homebrew** | CLI and AI tools that run as you | ✅ | Runs Claude Code, Codex etc. on the host |
 | **Toolbox** app | Fedora packages and `dnf` | ✅ (DX) | A Fedora container that shares your home; apps in it show in the launcher |
 | **Gear Lever** | `.AppImage` files | ✅ | Double-click AppImage downloads to install them |
 | GNOME Software | Everything, incl. `.rpm` | ❌ | Heavy, and installing `.rpm` files on an atomic system is discouraged |
@@ -415,7 +415,7 @@ Updates come in two kinds:
 | Kind | What's in it | How it updates |
 |---|---|---|
 | **The OS** (image) | Kernel, drivers, Hyprland, DMS, Ghostty, system services | Downloaded in the background, applied on your next restart. Safe to roll back |
-| **Your apps** | Every Flatpak app (GNOME Web, Bazaar, Celluloid...), Homebrew tools, Claude Desktop | **Updated live, in the background. No computer restart.** At most, reopen the app |
+| **Your apps** | Every Flatpak app (GNOME Web, Bazaar, Celluloid...), Homebrew tools, desktop apps from AI Tools | **Updated live, in the background. No computer restart.** At most, reopen the app |
 
 **Where each app comes from:**
 
@@ -423,10 +423,10 @@ Updates come in two kinds:
 |---|---|---|
 | GNOME Web, Firefox, Brave and any other browser you add in Bazaar | Flathub | Our daily Flatpak update, automatically |
 | Command-line tools you add with `brew` | Homebrew | Homebrew's daily upgrade, automatically |
-| AI coding tools from the AI Tools app (Claude Code, Codex, Aider...) | Each maker's own installer | Each tool's own updater |
+| AI agents from the AI Tools app (Claude Code, Codex, Aider...) | Each maker's own installer | Each tool's own updater |
 | Ollama (AI Tools app or `ujust install-ollama`) | Ollama's GitHub releases, checked against their checksums | Our daily updater, automatically |
 | Bazaar, Celluloid, File Roller and every app you get in Bazaar (Steam, Zed...) | Flathub | Our daily Flatpak update, automatically |
-| Claude Desktop | Anthropic's signed package | Our daily updater, automatically |
+| Desktop apps from the AI Tools app (Claude Desktop, ChatGPT, Grok Build...) | Each maker's download: Anthropic's, OpenAI's and Amp's signed packages, GitHub releases, the maker's own feed | Our daily updater, automatically (Factory and Hermes Desktop: their own) |
 
 When a running app was updated (for example Firefox), a notification says
 *"Firefox was updated, reopen it to finish."* Your work and the computer stay as they are.
@@ -763,7 +763,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [chafa](https://hpjansson.org/chafa/) (draws the text logo at build time) | The shell and its tools, and the terminal logo |
 | [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
 | [Ollama](https://github.com/ollama/ollama) | Runs AI models on your PC: the AI Tools app and `ujust install-ollama` fetch Ollama's own build from its releases (MIT) |
-| The AI Tools app's agents: Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot CLI, Cursor CLI, OpenCode, Amp, Droid, Hermes Agent, OpenClaw, [Goose](https://github.com/aaif-goose/goose), Crush, Aider, Qwen Code and Kimi Code | Each installs with its maker's own installer, when you pick it; none ship in the image |
+| The AI Tools app's agents and apps: Claude Code and Claude Desktop, Codex and ChatGPT, Antigravity, Grok Build, Copilot, Amp, OpenCode, Droid and Factory, Hermes, OpenClaw, [Goose](https://github.com/aaif-goose/goose), [Qwen Code](https://github.com/QwenLM/qwen-code), T3 Code, Kimi Code, Kilo, Devin and Devin Desktop, Muse Code, Crush, Aider and LM Studio | Each comes from its maker when you pick it; none ship in the image |
 | [steam-devices](https://github.com/ValveSoftware/steam-devices) by Valve | The rules that let Steam (from Bazaar) use game controllers and VR headsets (Fedora package, MIT) |
 | [nftables](https://netfilter.org/projects/nftables/) and [polkit](https://github.com/polkit-org/polkit) | The firewall's rules, and the password prompt the Security app's Firewall page changes them through (Fedora packages) |
 | [ZBar](https://github.com/mchehab/zbar), [GStreamer](https://gstreamer.freedesktop.org/) and [PipeWire](https://pipewire.org/) | The installer's Wi-Fi QR scan: PipeWire and GStreamer bring the camera's picture, and ZBar reads the code (Fedora packages, LGPL) |

@@ -1,7 +1,7 @@
 [Unit]
 # Not for the login screen: its user (greeter) runs user services too
 ConditionUser=!greeter
-Description=Check for Claude Desktop updates every day
+Description=Check for updates to the desktop apps added in AI Tools every day
 
 [Timer]
 OnStartupSec=20min

@@ -17,9 +17,6 @@
   "Choose a website": {
     "Choose a website": "ウェブサイトを選択"
   },
-  "Claude Desktop updated": {
-    "Claude Desktop updated": "Claude Desktop を更新しました"
-  },
   "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": {
     "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": "Wi-Fi かケーブルに接続してください。その後 ONI BLUE が Flathub から %1 個のアプリをダウンロードします：アプリストア、動画プレーヤーなど。"
   },
@@ -67,9 +64,6 @@
   },
   "PDF files": {
     "PDF files": "PDF ファイル"
-  },
-  "Restart Claude to use version %1.": {
-    "Restart Claude to use version %1.": "バージョン %1 を使うには Claude を再起動してください。"
   },
   "Safe clean-up": {
     "Safe clean-up": "安全なクリーンアップ"
@@ -305,35 +299,17 @@
   "AI Tools": {
     "AI Tools": "AI ツール"
   },
-  "Each one installs with its maker's own installer, into your home folder.": {
-    "Each one installs with its maker's own installer, into your home folder.": "どれも開発元のインストーラーで、ホームフォルダーにインストールされます。"
-  },
-  "It updates the way its maker built it. Removing one keeps its settings.": {
-    "It updates the way its maker built it. Removing one keeps its settings.": "更新は開発元の仕組みのとおりです。削除しても設定は残ります。"
-  },
   "installed": {
     "installed": "インストール済み"
-  },
-  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
-    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "インストールする番号を入力 (例: 1 4)、削除は r と番号、閉じるには Enter: "
   },
   "Press Enter to go back to the list.": {
     "Press Enter to go back to the list.": "Enter を押すと一覧に戻ります。"
   },
-  "Agents (in the terminal)": {
-    "Agents (in the terminal)": "エージェント (ターミナルで動作)"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "この PC で AI モデルを動かす"
   },
-  "Apps": {
-    "Apps": "アプリ"
-  },
   "It runs in the background. Try it: ollama run gemma3": {
     "It runs in the background. Try it: ollama run gemma3": "バックグラウンドで動作します。試すには: ollama run gemma3"
-  },
-  "Open Claude from the launcher.": {
-    "Open Claude from the launcher.": "ランチャーから Claude を開いてください。"
   },
   "Ollama is removed.": {
     "Ollama is removed.": "Ollama を削除しました。"
@@ -376,5 +352,80 @@
   },
   "%1 is still at %2. It was installed another way, so remove it that way.": {
     "%1 is still at %2. It was installed another way, so remove it that way.": "%1 はまだ %2 にあります。別の方法でインストールされたものなので、その方法で削除してください。"
+  },
+  "%1 %2 is up to date.": {
+    "%1 %2 is up to date.": "%1 %2 は最新です。"
+  },
+  "%1 has no download for this kind of PC.": {
+    "%1 has no download for this kind of PC.": "%1 にはこの種類の PC 向けのダウンロードがありません。"
+  },
+  "%1 has no package for this kind of PC.": {
+    "%1 has no package for this kind of PC.": "%1 にはこの種類の PC 向けのパッケージがありません。"
+  },
+  "%1 is already being installed or updated. Try again in a few minutes.": {
+    "%1 is already being installed or updated. Try again in a few minutes.": "%1 はすでにインストールまたは更新中です。数分後にもう一度お試しください。"
+  },
+  "%1 updated": {
+    "%1 updated": "%1 を更新しました"
+  },
+  "A desktop app always comes with its command line. Removing one keeps its settings.": {
+    "A desktop app always comes with its command line. Removing one keeps its settings.": "デスクトップアプリには必ずそのコマンドラインが付いてきます。削除しても設定は残ります。"
+  },
+  "Agents": {
+    "Agents": "エージェント"
+  },
+  "Command line": {
+    "Command line": "コマンドライン"
+  },
+  "Couldn't download %1. Check the internet connection and try again.": {
+    "Couldn't download %1. Check the internet connection and try again.": "%1 をダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。"
+  },
+  "Couldn't find %1 inside its download.": {
+    "Couldn't find %1 inside its download.": "ダウンロードの中に %1 が見つかりませんでした。"
+  },
+  "Desktop app": {
+    "Desktop app": "デスクトップアプリ"
+  },
+  "Downloading %1…": {
+    "Downloading %1…": "%1 をダウンロードしています…"
+  },
+  "Each one installs into your home folder and updates the way its maker built it.": {
+    "Each one installs into your home folder and updates the way its maker built it.": "どれもホームフォルダーにインストールされ、作った会社の仕組みで更新されます。"
+  },
+  "Open %1 from the launcher.": {
+    "Open %1 from the launcher.": "ランチャーから %1 を開いてください。"
+  },
+  "Restart %1 to use version %2.": {
+    "Restart %1 to use version %2.": "バージョン %2 を使うには %1 を再起動してください。"
+  },
+  "The download doesn't match its checksum. Nothing was installed.": {
+    "The download doesn't match its checksum. Nothing was installed.": "ダウンロードがチェックサムと一致しません。何もインストールしていません。"
+  },
+  "The package list of %1 doesn't check out. Nothing was installed.": {
+    "The package list of %1 doesn't check out. Nothing was installed.": "%1 のパッケージ一覧を確認できません。何もインストールしていません。"
+  },
+  "The signature of %1 doesn't check out. Nothing was installed.": {
+    "The signature of %1 doesn't check out. Nothing was installed.": "%1 の署名を確認できません。何もインストールしていません。"
+  },
+  "The signing key of %1 doesn't match. Nothing was installed.": {
+    "The signing key of %1 doesn't match. Nothing was installed.": "%1 の署名鍵が一致しません。何もインストールしていません。"
+  },
+  "Those are installed already.": {
+    "Those are installed already.": "それらはすでにインストールされています。"
+  },
+  "Type your choice, or press Enter to close: ": {
+    "Type your choice, or press Enter to close: ": "選択を入力してください（Enter で閉じます）: "
+  },
+  "install 2 with its desktop app": {
+    "install 2 with its desktop app": "2 をデスクトップアプリと一緒にインストール"
+  },
+  "install every command line (all+ adds every desktop app)": {
+    "install every command line (all+ adds every desktop app)": "すべてのコマンドラインをインストール（all+ ですべてのデスクトップアプリも）"
+  },
+  "install the command lines of 1 and 4": {
+    "install the command lines of 1 and 4": "1 と 4 のコマンドラインをインストール"
+  },
+  "remove 3 (r 3+ removes only its desktop app)": {
+    "remove 3 (r 3+ removes only its desktop app)": "3 を削除（r 3+ でデスクトップアプリだけを削除）"
   }
 }

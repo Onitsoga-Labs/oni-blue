@@ -637,7 +637,7 @@ with nothing missing. DX ships what they need (`build_files/packages.txt`):
   asks for. The system Python stays the default (`python-preference = "system"`).
 - **python3-pip:** `pip install NAME` installs for you (pip falls back to a user install).
 - Already in the image: git, curl, ripgrep, fd, jq, ffmpeg, bubblewrap and socat (the Claude
-  Code and Codex sandboxes), podman (Gemini CLI's sandbox), libatomic (the Node that Hermes
+  Code and Codex sandboxes), podman, libatomic (the Node that Hermes
   and LM Studio bring), zstd, bzip2, xdg-utils and fuse-libs (AppImages).
 - Size: about 480 MB installed, 147 MB to download. Node's HTML docs (76 MB) are removed.
 
@@ -658,43 +658,132 @@ your home folder.
 `/usr/libexec/oni-blue/ai-tools` (Python) lists the tools and installs or removes the ones
 whose numbers you type. The launcher entry (`com.onitsoga.OniBlue.AiTools.desktop`) opens
 it in its own Ghostty window; `ujust ai` runs it in the terminal you're in, and `ujust ai
-install codex`, `ujust ai remove codex` and `ujust ai list` skip the menu.
-- Each tool installs with its maker's documented Linux command, as you, into your home
-  folder: no sudo, nothing layered. Each keeps its own way of updating. Ollama and Claude
-  Desktop have none on Linux, so they get ours (daily timers).
+install codex chatgpt`, `ujust ai remove codex` and `ujust ai list` skip the menu.
+
+Each row is one maker's agent: its command line, and its desktop app when the maker has
+one for Linux. The owner asked (2026-12-07) for the choice of command lines alone or with
+the apps, and that a desktop app always comes with its command line:
+- `3` installs row 3's command line, `3+` the command line and the app. `all` installs
+  every command line not installed yet, `all+` the apps too.
+- `r 3` removes the app, then the command line. `r 3+` removes only the app.
+- Installing an app installs its command line first; removing a command line removes its
+  app first. `ai-tools install` and `remove` take either id (`codex`, `chatgpt`).
+- Two groups: Agents, and "Run AI models on this PC" (Ollama, LM Studio).
+
+The list (2026-12-07), command line and then app:
+
+| Row | Maker | Command line | Desktop app (where from, how it's checked) |
+|---|---|---|---|
+| Claude | Anthropic | `claude` | Claude Desktop: Anthropic's apt repository (signed, below) |
+| Codex | OpenAI | `codex` | ChatGPT: OpenAI's apt repository (signed) |
+| Antigravity | Google | `agy` | Antigravity: newest link on its download page (HTTPS only), tar |
+| Grok Build | SpaceXSI | `grok` | Grok Build (`cursor`): cursor.com's latest-download API (HTTPS only), AppImage |
+| Copilot | GitHub | `copilot` | GitHub Copilot: `github/app` release, GitHub's SHA-256 for the file |
+| Amp | Amp | `amp` | Amp Desktop: Amp's apt repository (signed) |
+| OpenCode | Anomaly | `opencode` | OpenCode Desktop: its updater's `latest-linux.yml`, SHA-512 |
+| Droid | Factory | `droid` | Factory: Factory's own installer, which updates itself |
+| Hermes | Nous Research | `hermes` | Hermes Desktop: built on the PC by `hermes desktop --build-only` |
+| OpenClaw | OpenClaw | `openclaw` | OpenClaw: GitHub release, SHA-256 (x86 only) |
+| Goose | Agentic AI Foundation | `goose` | Goose: GitHub release .deb, SHA-256 |
+| Qwen Code | Alibaba | `qwen` | Qwen Code Desktop: its updater's `latest-linux.yml`, SHA-512 (x86 only) |
+| Kimi Code | Moonshot AI | `kimi` | none for Linux |
+| T3 Code | Ping | `t3` | T3 Code: `pingdotgg/t3code` release, SHA-256 |
+| Kilo | Kilo | `kilo` | none for Linux |
+| Devin | Cognition | `devin` | Devin Desktop (Windsurf until June 2026): Cognition's apt repository, still named for Windsurf (signed, x86 only) |
+| Muse Code | Meta | `muse` | none for Linux |
+| Crush | Charm | `crush` | none |
+| Aider | Aider | `aider` | none |
+| Ollama | Ollama | `ollama` | none (its server runs as a user service, below) |
+| LM Studio | Element Labs | `lms` | LM Studio: lmstudio.ai's latest link (HTTPS only), AppImage |
+
+Not in the list, and why (2026-12-07):
+- **Gemini CLI.** Google retired it for personal accounts on 2026-06-18; Antigravity CLI
+  (`agy`) replaced it.
+- **Cursor CLI.** Cursor became Grok Build; its command line is now `grok` from x.ai.
+  The desktop app is still Cursor's AppImage, so its launcher command stays `cursor` and
+  its menu entry `cursor.desktop`.
+- **Ollama's desktop app.** None for Linux.
+- **Another desktop's smaller extras** (Herdr, Oh My Pi, Ori, Freebuff, DeepSeek Harness, MiniMax
+  Code): left out until one has an official Linux install that works as a normal user.
+
+Command lines:
+- Each installs with its maker's documented Linux command, as you, into your home folder:
+  no sudo, nothing layered. Each keeps its own way of updating. `run()` starts every
+  installer in a new empty folder (Goose's writes into the folder it starts in) with
+  `~/.local/bin` first on PATH.
 - Remove deletes only what the installer wrote (read from each script on 2026-12-07).
   Settings, sign-ins and chats stay (`~/.claude`, `~/.codex`, `~/.hermes` and so on), so
   a reinstall picks up where it was. Hermes and OpenClaw get `gateway uninstall` first,
   in case their background service was set up.
-- OpenCode, Qwen Code and Kimi Code would add a PATH line to `.bashrc`. They get their
-  no-modify-path option and a link in `~/.local/bin` instead, which bash and fish both
-  have on PATH.
+- Shell files stay as they were. OpenCode, Qwen Code, Kimi Code, Kilo, Muse and LM
+  Studio's `lms` get their no-modify-path option and a link in `~/.local/bin`, which bash
+  and fish both have on PATH. Antigravity's `agy install` has no such option and always
+  edits `.bashrc` and `.bash_profile`, so its bootstrap runs with `HOME` set to the
+  throwaway folder and `--dir` pointing at the real `~/.local/bin`. The one exception is
+  Hermes: its installer always adds a guarded line ("# Hermes Agent command", which adds
+  `~/.local/bin` only when it's missing) to `.profile` and `.bash_profile`, skipping a file
+  that already puts `~/.local/bin` on PATH. On Oni Blue the line changes nothing, and it
+  has no option to skip it.
 - Hermes installs with `--no-gateway-service`, so its messaging gateway doesn't start at
   login until you run `hermes gateway install`.
-- The list (2026-12-07): Claude Code, Codex, Antigravity CLI, Gemini CLI, Copilot CLI,
-  Cursor CLI, OpenCode, Amp, Droid, Hermes Agent, OpenClaw, Goose, Crush, Aider, Qwen Code,
-  Kimi Code, then Ollama and Claude Desktop. Another desktop's list has more; these are the ones
-  with an official Linux install command that works as a normal user. Google retired
-  Gemini CLI for personal accounts on 2026-06-18 in favour of Antigravity CLI; it stays
-  listed while its npm package installs.
-- To add one: a `tool(...)` line in `ai-tools` with the install command, the command it
-  adds and what to delete. Read the installer to see where it writes. Words the window
-  shows go through `tr()`: add them to `/usr/share/oni-blue/i18n/translations` in every
-  language.
+- Devin's installer ends with `devin setup`, a sign-in wizard that would stop `all`
+  halfway. It runs under `setsid`, with no terminal, so that step ends at once ("Login
+  canceled", filtered out) and the install stands. `devin setup` signs in later.
 - If an installer moves its files, `ai-tools remove` says it couldn't remove the tool.
   Read that installer again and fix the line. A tool installed some other way (Homebrew,
   a package) shows as installed too; remove then names where it is and leaves it alone.
-- Claude Desktop: `claude-desktop-update` reads Anthropic's apt repository the way apt
-  does, from `InRelease` or from `Release` with its separate `Release.gpg`. On 2026-12-07
-  the repository had only the second, and installs and daily updates stopped with a 404
-  until the updater learned both. `--remove` deletes the menu entry
-  (`com.anthropic.Claude.desktop`) and icons it copied, found by name in the unpacked
-  package.
+
+Desktop apps (`update_app` and friends in `ai-tools`):
+- Each goes into `~/.local/share/oni-blue/apps/<id>/<version>`, with `current` pointing at
+  the one in use; Claude Desktop keeps its older place, `~/.local/share/claude-desktop`.
+  The previous version stays until the next update, so an update never pulls files from
+  under a running app.
+- From the package: a .deb's files are unpacked (no maintainer scripts run). An AppImage
+  stays one file, and only its .desktop file and icons are pulled out
+  (`--appimage-extract`, including what top-level links point at). A tar is unpacked, and
+  `ai-tools` writes its .desktop file; Antigravity's icon comes out of its `app.asar`.
+- The menu entry goes to `~/.local/share/applications` with `Exec=` pointing at
+  `current/...`, icons to `~/.local/share/icons` (an `Icon=` with a path into the package
+  is copied there too), and a launcher script to `~/.local/bin/<command>` unless that name
+  is taken by something that isn't ours. Every file written outside the app's folder is
+  listed in its `files`; remove deletes exactly those. Menu entries are written before
+  `current` switches, and a first install that fails deletes the folder.
+- Apt repositories are read the way apt does: the key is imported into a throwaway GnuPG
+  home and its fingerprint pinned, `InRelease` is used if there is one, else `Release`
+  with `Release.gpg`, and the package's SHA-256 comes from the signed `Packages` list. On
+  2026-12-07 Anthropic's repository had only `Release` and `Release.gpg`.
+- GitHub releases use the checksum GitHub keeps for each file (`digest`). The `yml` feeds
+  are the ones each app's own updater reads, with a SHA-512 per file. Antigravity, Grok
+  Build and LM Studio publish no checksum: their download is checked only by HTTPS from
+  the maker's own site, the same trust as the makers' own install scripts.
+- Factory and Hermes Desktop have their own installers (`own_app`), which `ai-tools` runs
+  and checks by the file they leave. Factory's updates itself; Hermes Desktop is rebuilt
+  by `hermes update`.
+- `oni-ai-apps-update.timer` (every account, daily) runs `ai-tools update`, which updates
+  the apps installed in that account and skips the ones with their own installer. It does
+  nothing for an account with no apps. An app that's running keeps the old version until
+  it's restarted, and the timer sends a notification saying so.
+- To add an app: an `app(...)` in its row with where it comes from (`apt`, `github`,
+  `yml`, `json`, `page` or `redirect`) and its format, and test install, update and remove
+  in a container (below). To add a row: `row(...)` with a `cli(...)` that has the install
+  command, the command it adds and what to delete. Read the installer to see where it
+  writes. Words the window shows go through `tr()`: add them to
+  `/usr/share/oni-blue/i18n/translations` in every language.
+
+Tested 2026-12-07 in containers from the dev image with the DX packages, as a normal user,
+through `ai-tools` (scratch test `apps.sh`): every command line and every desktop app in
+the list installed and was found again. Each app's menu entry pointed at a program that
+exists, its icon was found, `ai-tools update` said it was up to date, and remove left
+only `mimeinfo.cache` behind. Removing a command line left only its settings. `.bashrc`
+and `.bash_profile` stayed as they were, apart from Hermes's line (above). Downloads took
+4 to 90 seconds each. Unpacked sizes run from 145 MB (Qwen Code Desktop) to 1.5 GB
+(ChatGPT). Hermes Desktop built in about two minutes. Not yet tested: starting each app on
+a desktop, and the update timer in a VM.
 
 #### Ollama
 
 Ollama's Linux build is a tarball with no updater, so `/usr/libexec/oni-blue/ollama-update`
-does for it what `claude-desktop-update` does for Claude Desktop:
+does for it what `ai-tools update` does for the desktop apps:
 - It takes the newest GitHub release (the `releases/latest` redirect, so no API limit),
   checks it against the release's `sha256sum.txt` (Ollama doesn't sign its builds) and
   unpacks it into `~/.local/share/ollama/<version>`. `current` points there and
@@ -878,9 +967,9 @@ Every case, and what the pin does:
 | The login screen's account (`greeter`) | Skipped |
 | dock-pins fails | Error in the journal; the reread still happens |
 | An app that comes with the image | Changes after the restart; dock-pins runs at login |
-- `claude-desktop-update` writes its entry next to the old one and renames it over.
+- `ai-tools` writes a desktop app's entry next to the old one and renames it over.
 - Already safe: system Flatpak updates replace the export link with a rename;
-  `container-apps` writes atomically; Gear Lever and `claude-desktop-update` run
+  `container-apps` writes atomically; Gear Lever and `ai-tools` run
   `update-desktop-database`, which renames `mimeinfo.cache` into place.
 
 To check in the VM: pin an app, rewrite its `.desktop` file in place with a new `Exec`
@@ -974,7 +1063,7 @@ Every `install-NAME` command follows `install-tailscale`:
 | `install-tailscale` | `tailscale` (Tailscale's repo), Trayscale (Flathub) | See FEATURES |
 | `install-docker` | `moby-engine docker-compose docker-buildx` (Fedora) | Adds the account to `docker`, which is as good as root: an admin's password lets a standard account in too. The group line is copied from `/usr/lib/group` to `/etc/group` first, since `usermod` reads only `/etc/group`. `docker.socket`. `/var/lib/docker` stays after `--remove`. Recheck the package names after a Fedora upgrade (`dnf repoquery`) |
 | `install-vscode` | `code` (`packages.microsoft.com/yumrepos/vscode`) | Updates with the system. Settings stay in `~/.config/Code` |
-| `install-claude-desktop` | Anthropic's repo, in the home folder | No root, updates daily |
+| `install-claude-desktop` | Anthropic's repo, in the home folder, through `ai-tools` (with Claude Code) | No root, updates daily |
 
 Two more commands change how the system is set up:
 - `ujust channel [stable|testing]`: `pkexec rpm-ostree rebase` to the same image with the
@@ -1318,7 +1407,7 @@ outside DMS, so `I18n` isn't there. They share one helper in `/usr/share/oni-blu
 - Shell helpers: `/usr/share/oni-blue/i18n/oni-tr [--dir FOLDER] "Text with %1" "$x"`
   prints the translation. Notifications, zenity text and notification buttons go through it.
   Without `--dir` it uses `/usr/share/oni-blue/i18n/translations` (notices from
-  `apps-status`, `disk-watch`, `ups-check`, `wait-online`, `claude-desktop-update`, and the
+  `apps-status`, `disk-watch`, `ups-check`, `wait-online`, and the
   PDF Viewer). The browser helpers use the Browser picker's folder.
   `camera-black` names the black picture with `"Camera off"` from the Privacy controls
   plugin's folder; the check can't see that key there, so it's kept by hand.

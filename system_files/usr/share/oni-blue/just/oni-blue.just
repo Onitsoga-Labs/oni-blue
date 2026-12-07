@@ -727,17 +727,18 @@ ssh state="status":
       *) echo "Use: ujust ssh on|off|status"; exit 1 ;;
     esac
 
-# Claude Desktop from Anthropic's signed repository, updated daily (no restart). Add --remove to undo
+# Claude Desktop from Anthropic's signed repository, with Claude Code (AI Tools does both).
+# Updated daily, no restart. Add --remove to undo
 install-claude-desktop *args:
     #!/bin/bash
     set -eu
     if [ "{{args}}" = "--remove" ]; then
-        /usr/libexec/oni-blue/claude-desktop-update --remove
-        echo "Claude Desktop is removed. Your chats stay in your Claude account."
+        /usr/libexec/oni-blue/ai-tools remove claude-desktop
+        echo "Your chats stay in your Claude account."
         exit 0
     fi
-    /usr/libexec/oni-blue/claude-desktop-update
-    echo "Open Claude from the launcher. It updates itself every day."
+    /usr/libexec/oni-blue/ai-tools install claude-desktop
+    echo "It updates every day."
 
 # Ollama runs AI models on this PC: installed into your home folder, it serves them on
 # this PC only (127.0.0.1:11434) and updates daily. Cloud models and web search start off.
@@ -750,9 +751,9 @@ install-ollama *args:
     echo "Try it: ollama run gemma3"
     echo "Cloud models and web search are off. To turn them on, set disable_ollama_cloud to false in ~/.ollama/server.json."
 
-# AI tools: coding agents, Ollama and Claude Desktop, each with its maker's installer
-# (ujust ai list, ujust ai install codex, ujust ai remove codex). Same as the AI Tools app.
-# AI tools: pick coding agents, Ollama or Claude Desktop to install
+# AI tools: AI agents with their desktop apps, Ollama and LM Studio (ujust ai list,
+# ujust ai install codex chatgpt, ujust ai remove codex). Same as the AI Tools app.
+# AI tools: pick AI agents, their desktop apps, Ollama or LM Studio to install
 ai *args:
     /usr/libexec/oni-blue/ai-tools {{args}}
 

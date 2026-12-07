@@ -17,9 +17,6 @@
   "Choose a website": {
     "Choose a website": "웹사이트 선택"
   },
-  "Claude Desktop updated": {
-    "Claude Desktop updated": "Claude Desktop 업데이트됨"
-  },
   "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": {
     "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": "Wi-Fi나 케이블에 연결하세요. 그러면 ONI BLUE가 Flathub에서 앱 %1개를 내려받습니다: 앱 스토어, 동영상 플레이어 등."
   },
@@ -67,9 +64,6 @@
   },
   "PDF files": {
     "PDF files": "PDF 파일"
-  },
-  "Restart Claude to use version %1.": {
-    "Restart Claude to use version %1.": "버전 %1을(를) 사용하려면 Claude를 다시 시작하세요."
   },
   "Safe clean-up": {
     "Safe clean-up": "안전하게 정리"
@@ -305,35 +299,17 @@
   "AI Tools": {
     "AI Tools": "AI 도구"
   },
-  "Each one installs with its maker's own installer, into your home folder.": {
-    "Each one installs with its maker's own installer, into your home folder.": "모두 만든 곳의 설치 프로그램으로 홈 폴더에 설치됩니다."
-  },
-  "It updates the way its maker built it. Removing one keeps its settings.": {
-    "It updates the way its maker built it. Removing one keeps its settings.": "업데이트는 만든 곳의 방식대로 됩니다. 제거해도 설정은 남습니다."
-  },
   "installed": {
     "installed": "설치됨"
-  },
-  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
-    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "설치할 번호 입력(예: 1 4), 제거하려면 r과 번호, 닫으려면 Enter: "
   },
   "Press Enter to go back to the list.": {
     "Press Enter to go back to the list.": "목록으로 돌아가려면 Enter를 누르세요."
   },
-  "Agents (in the terminal)": {
-    "Agents (in the terminal)": "에이전트(터미널에서 실행)"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "이 PC에서 AI 모델 실행"
   },
-  "Apps": {
-    "Apps": "앱"
-  },
   "It runs in the background. Try it: ollama run gemma3": {
     "It runs in the background. Try it: ollama run gemma3": "백그라운드에서 실행됩니다. 사용해 보기: ollama run gemma3"
-  },
-  "Open Claude from the launcher.": {
-    "Open Claude from the launcher.": "실행기에서 Claude를 여세요."
   },
   "Ollama is removed.": {
     "Ollama is removed.": "Ollama가 제거되었습니다."
@@ -376,5 +352,80 @@
   },
   "%1 is still at %2. It was installed another way, so remove it that way.": {
     "%1 is still at %2. It was installed another way, so remove it that way.": "%1이(가) 아직 %2에 있습니다. 다른 방법으로 설치되었으니 그 방법으로 제거하세요."
+  },
+  "%1 %2 is up to date.": {
+    "%1 %2 is up to date.": "%1 %2은(는) 최신 버전입니다."
+  },
+  "%1 has no download for this kind of PC.": {
+    "%1 has no download for this kind of PC.": "%1은(는) 이런 종류의 PC용 다운로드가 없습니다."
+  },
+  "%1 has no package for this kind of PC.": {
+    "%1 has no package for this kind of PC.": "%1은(는) 이런 종류의 PC용 패키지가 없습니다."
+  },
+  "%1 is already being installed or updated. Try again in a few minutes.": {
+    "%1 is already being installed or updated. Try again in a few minutes.": "%1을(를) 이미 설치하거나 업데이트하는 중입니다. 몇 분 뒤에 다시 시도하세요."
+  },
+  "%1 updated": {
+    "%1 updated": "%1 업데이트됨"
+  },
+  "A desktop app always comes with its command line. Removing one keeps its settings.": {
+    "A desktop app always comes with its command line. Removing one keeps its settings.": "데스크톱 앱은 항상 해당 명령줄 도구와 함께 설치됩니다. 제거해도 설정은 남습니다."
+  },
+  "Agents": {
+    "Agents": "에이전트"
+  },
+  "Command line": {
+    "Command line": "명령줄"
+  },
+  "Couldn't download %1. Check the internet connection and try again.": {
+    "Couldn't download %1. Check the internet connection and try again.": "%1을(를) 다운로드하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+  },
+  "Couldn't find %1 inside its download.": {
+    "Couldn't find %1 inside its download.": "다운로드에서 %1을(를) 찾지 못했습니다."
+  },
+  "Desktop app": {
+    "Desktop app": "데스크톱 앱"
+  },
+  "Downloading %1…": {
+    "Downloading %1…": "%1 다운로드 중…"
+  },
+  "Each one installs into your home folder and updates the way its maker built it.": {
+    "Each one installs into your home folder and updates the way its maker built it.": "모두 홈 폴더에 설치되고, 만든 곳에서 정한 방식으로 업데이트됩니다."
+  },
+  "Open %1 from the launcher.": {
+    "Open %1 from the launcher.": "실행기에서 %1을(를) 여세요."
+  },
+  "Restart %1 to use version %2.": {
+    "Restart %1 to use version %2.": "버전 %2을(를) 사용하려면 %1을(를) 다시 시작하세요."
+  },
+  "The download doesn't match its checksum. Nothing was installed.": {
+    "The download doesn't match its checksum. Nothing was installed.": "다운로드가 체크섬과 일치하지 않습니다. 아무것도 설치하지 않았습니다."
+  },
+  "The package list of %1 doesn't check out. Nothing was installed.": {
+    "The package list of %1 doesn't check out. Nothing was installed.": "%1의 패키지 목록을 확인할 수 없습니다. 아무것도 설치하지 않았습니다."
+  },
+  "The signature of %1 doesn't check out. Nothing was installed.": {
+    "The signature of %1 doesn't check out. Nothing was installed.": "%1의 서명을 확인할 수 없습니다. 아무것도 설치하지 않았습니다."
+  },
+  "The signing key of %1 doesn't match. Nothing was installed.": {
+    "The signing key of %1 doesn't match. Nothing was installed.": "%1의 서명 키가 일치하지 않습니다. 아무것도 설치하지 않았습니다."
+  },
+  "Those are installed already.": {
+    "Those are installed already.": "이미 설치되어 있습니다."
+  },
+  "Type your choice, or press Enter to close: ": {
+    "Type your choice, or press Enter to close: ": "선택을 입력하거나 Enter를 눌러 닫으세요: "
+  },
+  "install 2 with its desktop app": {
+    "install 2 with its desktop app": "2를 데스크톱 앱과 함께 설치"
+  },
+  "install every command line (all+ adds every desktop app)": {
+    "install every command line (all+ adds every desktop app)": "모든 명령줄 도구 설치 (all+는 모든 데스크톱 앱도 추가)"
+  },
+  "install the command lines of 1 and 4": {
+    "install the command lines of 1 and 4": "1과 4의 명령줄 도구 설치"
+  },
+  "remove 3 (r 3+ removes only its desktop app)": {
+    "remove 3 (r 3+ removes only its desktop app)": "3 제거 (r 3+는 데스크톱 앱만 제거)"
   }
 }

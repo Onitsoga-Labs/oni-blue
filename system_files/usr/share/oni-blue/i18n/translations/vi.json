@@ -17,9 +17,6 @@
   "Choose a website": {
     "Choose a website": "Chọn một trang web"
   },
-  "Claude Desktop updated": {
-    "Claude Desktop updated": "Đã cập nhật Claude Desktop"
-  },
   "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": {
     "Connect to Wi-Fi or a cable. Then ONI BLUE downloads %1 apps from Flathub: the app store, video player and more.": "Hãy kết nối Wi-Fi hoặc cáp mạng. Sau đó ONI BLUE tải %1 ứng dụng từ Flathub: cửa hàng ứng dụng, trình phát video và hơn nữa."
   },
@@ -67,9 +64,6 @@
   },
   "PDF files": {
     "PDF files": "Tệp PDF"
-  },
-  "Restart Claude to use version %1.": {
-    "Restart Claude to use version %1.": "Khởi động lại Claude để dùng phiên bản %1."
   },
   "Safe clean-up": {
     "Safe clean-up": "Dọn dẹp an toàn"
@@ -305,35 +299,17 @@
   "AI Tools": {
     "AI Tools": "Công cụ AI"
   },
-  "Each one installs with its maker's own installer, into your home folder.": {
-    "Each one installs with its maker's own installer, into your home folder.": "Mỗi công cụ được cài bằng trình cài đặt của nhà phát triển, vào thư mục home của bạn."
-  },
-  "It updates the way its maker built it. Removing one keeps its settings.": {
-    "It updates the way its maker built it. Removing one keeps its settings.": "Công cụ tự cập nhật theo cách nhà phát triển làm. Gỡ đi vẫn giữ lại cài đặt."
-  },
   "installed": {
     "installed": "đã cài"
-  },
-  "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": {
-    "Type numbers to install (like 1 4), r and numbers to remove, or Enter to close: ": "Gõ số để cài (ví dụ 1 4), r và số để gỡ, hoặc Enter để đóng: "
   },
   "Press Enter to go back to the list.": {
     "Press Enter to go back to the list.": "Nhấn Enter để quay lại danh sách."
   },
-  "Agents (in the terminal)": {
-    "Agents (in the terminal)": "Tác tử (trong terminal)"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "Chạy mô hình AI trên máy này"
   },
-  "Apps": {
-    "Apps": "Ứng dụng"
-  },
   "It runs in the background. Try it: ollama run gemma3": {
     "It runs in the background. Try it: ollama run gemma3": "Nó chạy ở nền. Thử ngay: ollama run gemma3"
-  },
-  "Open Claude from the launcher.": {
-    "Open Claude from the launcher.": "Mở Claude từ trình khởi chạy."
   },
   "Ollama is removed.": {
     "Ollama is removed.": "Đã gỡ Ollama."
@@ -376,5 +352,80 @@
   },
   "%1 is still at %2. It was installed another way, so remove it that way.": {
     "%1 is still at %2. It was installed another way, so remove it that way.": "%1 vẫn ở %2. Nó được cài theo cách khác, nên hãy gỡ theo cách đó."
+  },
+  "%1 %2 is up to date.": {
+    "%1 %2 is up to date.": "%1 %2 đã là bản mới nhất."
+  },
+  "%1 has no download for this kind of PC.": {
+    "%1 has no download for this kind of PC.": "%1 không có bản tải cho loại máy tính này."
+  },
+  "%1 has no package for this kind of PC.": {
+    "%1 has no package for this kind of PC.": "%1 không có gói cho loại máy tính này."
+  },
+  "%1 is already being installed or updated. Try again in a few minutes.": {
+    "%1 is already being installed or updated. Try again in a few minutes.": "%1 đang được cài hoặc cập nhật. Hãy thử lại sau vài phút."
+  },
+  "%1 updated": {
+    "%1 updated": "Đã cập nhật %1"
+  },
+  "A desktop app always comes with its command line. Removing one keeps its settings.": {
+    "A desktop app always comes with its command line. Removing one keeps its settings.": "Ứng dụng máy tính luôn đi kèm dòng lệnh của nó. Gỡ bỏ vẫn giữ lại cài đặt."
+  },
+  "Agents": {
+    "Agents": "Tác tử"
+  },
+  "Command line": {
+    "Command line": "Dòng lệnh"
+  },
+  "Couldn't download %1. Check the internet connection and try again.": {
+    "Couldn't download %1. Check the internet connection and try again.": "Không tải được %1. Hãy kiểm tra kết nối internet rồi thử lại."
+  },
+  "Couldn't find %1 inside its download.": {
+    "Couldn't find %1 inside its download.": "Không tìm thấy %1 trong bản tải về."
+  },
+  "Desktop app": {
+    "Desktop app": "Ứng dụng máy tính"
+  },
+  "Downloading %1…": {
+    "Downloading %1…": "Đang tải %1…"
+  },
+  "Each one installs into your home folder and updates the way its maker built it.": {
+    "Each one installs into your home folder and updates the way its maker built it.": "Mỗi công cụ được cài vào thư mục riêng của bạn và cập nhật theo cách nhà sản xuất đã làm."
+  },
+  "Open %1 from the launcher.": {
+    "Open %1 from the launcher.": "Mở %1 từ trình khởi chạy."
+  },
+  "Restart %1 to use version %2.": {
+    "Restart %1 to use version %2.": "Khởi động lại %1 để dùng phiên bản %2."
+  },
+  "The download doesn't match its checksum. Nothing was installed.": {
+    "The download doesn't match its checksum. Nothing was installed.": "Bản tải về không khớp với mã kiểm tra. Chưa cài gì cả."
+  },
+  "The package list of %1 doesn't check out. Nothing was installed.": {
+    "The package list of %1 doesn't check out. Nothing was installed.": "Danh sách gói của %1 không hợp lệ. Chưa cài gì cả."
+  },
+  "The signature of %1 doesn't check out. Nothing was installed.": {
+    "The signature of %1 doesn't check out. Nothing was installed.": "Chữ ký của %1 không hợp lệ. Chưa cài gì cả."
+  },
+  "The signing key of %1 doesn't match. Nothing was installed.": {
+    "The signing key of %1 doesn't match. Nothing was installed.": "Khóa ký của %1 không khớp. Chưa cài gì cả."
+  },
+  "Those are installed already.": {
+    "Those are installed already.": "Những mục đó đã được cài rồi."
+  },
+  "Type your choice, or press Enter to close: ": {
+    "Type your choice, or press Enter to close: ": "Nhập lựa chọn của bạn, hoặc nhấn Enter để đóng: "
+  },
+  "install 2 with its desktop app": {
+    "install 2 with its desktop app": "cài 2 cùng ứng dụng máy tính của nó"
+  },
+  "install every command line (all+ adds every desktop app)": {
+    "install every command line (all+ adds every desktop app)": "cài mọi dòng lệnh (all+ thêm mọi ứng dụng máy tính)"
+  },
+  "install the command lines of 1 and 4": {
+    "install the command lines of 1 and 4": "cài dòng lệnh của 1 và 4"
+  },
+  "remove 3 (r 3+ removes only its desktop app)": {
+    "remove 3 (r 3+ removes only its desktop app)": "gỡ 3 (r 3+ chỉ gỡ ứng dụng máy tính của nó)"
   }
 }
