@@ -74,8 +74,14 @@ if [ "$FREE" -lt "$NEED" ]; then
 fi
 rm -f output/iso/install.iso
 if [ "$NOVM" = 1 ]; then
-  sudo rm -rf output/iso/work
-  trap 'sudo rm -rf output/iso/work' EXIT
+  # Root's podman storage mounts its overlay folder onto itself, and that mount stays
+  # after the build: unmount everything under work/ (deepest first) before removing it
+  clean_work() {
+    { findmnt -rn -o TARGET | grep "^$PWD/output/iso/work" || true; } | sort -r | while read -r m; do sudo umount -l "$m"; done
+    sudo rm -rf output/iso/work
+  }
+  clean_work
+  trap clean_work EXIT
   mkdir -p output/iso/work/tmp
   # Root's own storage for this build only, in the work folder
   printf '[storage]\ndriver = "overlay"\ngraphroot = "%s"\nrunroot = "/run/oni-iso-storage"\n' "$SROOT" > output/iso/work/storage.conf
@@ -86,7 +92,7 @@ else
 fi
 
 if [ "$MODE" = live ]; then
-  BUILD="podman run --rm --privileged --pull=never --security-opt label=type:unconfined_t \\
+  BUILD="podman run --rm --privileged --pull=never --network host --security-opt label=type:unconfined_t \\
   -v $SROOT:/var/lib/containers/storage \\
   -v $SROOT/out:/output \\
   -v $SROOT/osbuild:/var/cache/image-builder/store \\
@@ -99,7 +105,7 @@ else
   # and only knows Fedora's, so point it at Fedora's own repos for our version.
   VER="$(podman run --rm "$PAYLOAD" sh -c '. /usr/lib/os-release; echo $VERSION_ID')"
   FEDORA=https://dl.fedoraproject.org/pub/fedora/linux
-  BUILD="podman run --rm --privileged --pull=never --security-opt label=type:unconfined_t \\
+  BUILD="podman run --rm --privileged --pull=never --network host --security-opt label=type:unconfined_t \\
   -v $SROOT:/var/lib/containers/storage \\
   -v $SROOT/out:/output \\
   -v $ISODIR/config.toml:/config.toml:ro \\
