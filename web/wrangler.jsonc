@@ -13,12 +13,23 @@
     "directory": "dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Everything is a plain file; only the download pages run the Worker
-    "run_worker_first": ["/download", "/download/*"]
+    // Everything is a plain file; only the download pages and the contact form run the Worker
+    "run_worker_first": ["/download", "/download/*", "/api/*"]
   },
   // The download bucket: images/ holds the installer ISOs (scripts/upload-iso.sh)
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "oni-blue" }],
-  // The bucket's public address
-  "vars": { "FILES_URL": "https://files.oniblue.onitsoga.com" },
+  "vars": {
+    // The bucket's public address
+    "FILES_URL": "https://files.oniblue.onitsoga.com",
+    // Contact form (worker/contact.js): the shared Onitsoga Labs Turnstile widget's public key.
+    // Its secret is the TURNSTILE_SECRET secret, and the inbox is the CONTACT_TO secret.
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGBXbEw3dYMKKIsu",
+    "CONTACT_FROM": "no-reply@onitsoga.com"
+  },
+  // Cloudflare Email Sending for the contact form. onitsoga.com is onboarded in Email Service on
+  // this account; every From address must be listed here.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["no-reply@onitsoga.com"] }],
+  // Per visitor IP: 3 messages a minute. Turnstile does the rest.
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "2601", "simple": { "limit": 3, "period": 60 } }],
   "observability": { "enabled": true }
 }

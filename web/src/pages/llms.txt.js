@@ -17,6 +17,7 @@ export const GET = ({ site }) => {
 - [Switching from Windows](${url('/switch/windows/')})
 - [Switching from a Mac](${url('/switch/mac/')})
 - [Coming from another Linux](${url('/switch/linux/')})
+- [Contact](${url('/contact/')}): a form that emails the team; bug reports go to GitHub issues
 
 ## Source
 - [GitHub repository](${GITHUB})

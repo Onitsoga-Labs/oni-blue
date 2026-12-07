@@ -1,0 +1,110 @@
+---
+// The contact form. worker/contact.js sends it as one email; nothing is stored. Turnstile,
+// the spam check, loads only once someone starts writing (site.js → [data-contact]).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { GITHUB, breadcrumbs } from '../lib/site.js';
+import { MESSAGE_MAX, MESSAGE_MIN, TOPICS } from '../lib/contact.js';
+
+const description = 'Write to the people who make Oni Blue. Questions, ideas and problems reach our inbox as an email; this site keeps no copy.';
+const ISSUES = `${GITHUB}/issues`;
+---
+
+<Base title="Contact | Oni Blue" description={description} schema={[breadcrumbs(Astro.site, [['Contact', '/contact/']])]} app="Contact">
+  <header class="page-head">
+    <h1>Write to us</h1>
+    <p class="lead">Ask a question, share an idea or tell us what went wrong. Your message goes to the people who make Oni Blue.</p>
+  </header>
+
+  <div class="tiles contact">
+    <section class="win span-7" aria-labelledby="msg-title">
+      <h2 class="win-head" id="msg-title"><Icon name="envelope-simple" />New message</h2>
+
+      <form class="contact-form" data-contact>
+        <fieldset class="field">
+          <legend>What’s it about?</legend>
+          <div class="seg topics">
+            {TOPICS.map((t, i) => (
+              <label><input type="radio" name="topic" value={t.id} checked={i === 0} data-hint={t.hint} /><Icon name={t.icon} />{t.label}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="c-message">Message</label>
+          <p class="hint" id="c-message-hint" data-topic-hint>{TOPICS[0].hint}</p>
+          <textarea id="c-message" name="message" rows="7" required minlength={MESSAGE_MIN} maxlength={MESSAGE_MAX} aria-describedby="c-message-hint"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="c-email">Your email <span class="quiet">(optional)</span></label>
+          <p class="hint" id="c-email-hint">Only if you’d like an answer. We use it to reply and for nothing else.</p>
+          <input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="c-email-hint" />
+        </div>
+
+        <!-- People never see this field; bots fill it in, and then nothing is sent -->
+        <div class="trap" aria-hidden="true">
+          <label for="c-website">Leave this empty</label>
+          <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="check" data-check></div>
+
+        <div class="send-row">
+          <button class="button" type="submit"><Icon name="paper-plane-tilt" />Send</button>
+          <p class="status" role="status" data-status></p>
+        </div>
+        <p class="fine-print">
+          When you start writing, this page loads Cloudflare Turnstile to check that you’re not a bot.
+          Cloudflare sees your IP address for that. Your message arrives as one email, and this site keeps no copy.
+        </p>
+      </form>
+
+      <div class="contact-done" data-sent hidden tabindex="-1">
+        <Icon name="check-circle" />
+        <div>
+          <h3>Your message is on its way</h3>
+          <p>Thank you for writing. If you left your email, we’ll reply there.</p>
+          <p class="actions"><button class="ghost" type="button" data-again><Icon name="pencil-simple" />Write another</button></p>
+        </div>
+      </div>
+
+      <div class="contact-done" data-off hidden>
+        <Icon name="github-logo" />
+        <div>
+          <h3>The form isn’t working right now</h3>
+          <p>Open an issue on GitHub instead, and we’ll see it there.</p>
+          <p class="actions"><a class="button" href={ISSUES} data-astro-reload><Icon name="github-logo" />Open an issue</a></p>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="fine-print">The form needs JavaScript for its spam check. You can <a href={ISSUES}>open an issue on GitHub</a> instead.</p>
+      </noscript>
+    </section>
+
+    <aside class="win span-5" aria-labelledby="ways-title">
+      <h2 class="win-head" id="ways-title"><Icon name="signpost" />Other ways</h2>
+      <ul class="ways">
+        <li>
+          <a href={ISSUES} data-astro-reload>
+            <Icon name="bug" />
+            <span><b>Bugs and broken installs</b>Report them on GitHub, where anyone can follow the fix.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/board/">
+            <Icon name="kanban" />
+            <span><b>What we’re working on</b>The public board, every card from idea to done.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/guide/">
+            <Icon name="book-open-text" />
+            <span><b>How things work</b>What Oni Blue is and how to use it, in the welcome guide.</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</Base>

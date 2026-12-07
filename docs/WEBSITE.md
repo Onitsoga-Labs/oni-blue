@@ -56,6 +56,8 @@ Save these in the password vault.
 | R2 S3 endpoint | `https://<account ID>.r2.cloudflarestorage.com` | Built by the upload script | With the key above |
 | Cloudflare account ID | Not secret | GitHub variable `R2_ACCOUNT_ID` | With the key above |
 | Image signing key and password | PCs refuse updates not signed with it (docs/RELEASES.md) | GitHub secrets `SIGNING_SECRET`, `SIGNING_PASSWORD`; `scripts/setup-signing.sh` leaves a copy in `output/signing/` | **Yes, above all.** GitHub never shows it again |
+| Turnstile secret | The contact form's spam check: the shared Onitsoga Labs widget's secret | Worker secret `TURNSTILE_SECRET` on `oni-blue-web`; the same value as on the mailer and Dice Linked | Already saved with those |
+| Contact inbox | Where the contact form sends | Worker secret `CONTACT_TO` on `oni-blue-web`, so the address stays out of this public repo | No |
 | Cloudflare's build token | Used by auto-build | Made and kept by Cloudflare | No |
 | `GITHUB_TOKEN` | Made by GitHub for each run | Nowhere | No |
 
@@ -102,8 +104,51 @@ cd web && npm ci && npm run dev
 | Command | What it does |
 |---|---|
 | `npm run check` | Builds the site and runs the tests |
-| `npm run preview` | Runs it as Cloudflare does, with an empty local bucket (add test files with `wrangler r2 object put … --local`) |
+| `npm run preview` | Runs it as Cloudflare does, with an empty local bucket (add test files with `wrangler r2 object put … --local`) and a contact form that sends nothing (below) |
 | `CLOUDFLARE_ACCOUNT_ID=… npm run deploy` | Deploys by hand |
+
+### Contact form
+
+`/contact/` sends each message to the owner's inbox as one email, through Cloudflare Email
+Sending, the way Dice Linked and Love Allergy do it. Nothing is stored. The page is a plain
+file; `web/worker/contact.js` answers `/api/contact`:
+
+- `GET` says whether the form is on, with the Turnstile site key.
+- `POST` checks, in order: the request comes from this site's own page, the form is on, the
+  fields, the hidden field only bots fill in (filled: it answers "sent" and sends nothing),
+  3 messages a minute per IP (`CONTACT_LIMIT`), then Turnstile. It sends from
+  `no-reply@onitsoga.com`, with Reply-To set to the sender's address when they give one.
+
+Turnstile, Cloudflare's spam check, loads only once the visitor starts writing, so opening
+the page contacts no one else. The page says Cloudflare sees the visitor's IP address.
+`public/_headers` allows `challenges.cloudflare.com` for scripts and frames on every page:
+the site is one document under the client router, so the first page's policy covers the
+rest.
+
+**Turning it on (once).** Until both secrets are set, the page says the form isn't working
+and sends people to GitHub issues.
+
+1. Cloudflare dashboard → Onitsoga Labs → **Turnstile** → the shared widget (Dice Linked's
+   and the mailer's; its site key is `TURNSTILE_SITE_KEY` in `web/wrangler.jsonc`) → add
+   `oniblue.onitsoga.com` to its hostnames.
+2. In `web/`, set the widget's secret key, then the inbox address:
+
+```bash
+npx wrangler secret put TURNSTILE_SECRET
+```
+
+```bash
+npx wrangler secret put CONTACT_TO
+```
+
+The `send_email` binding needs onitsoga.com onboarded in Cloudflare Email Service on this
+account, which it already is (Dice Linked sends from it).
+
+**Trying it locally.** `npm run preview` runs the Worker on localhost with Turnstile's test
+keys, which always pass, and wrangler writes each email to `web/.wrangler/tmp/email/`
+instead of sending it. The script's `--local-upstream` keeps the request's address on
+localhost; without it wrangler dev hands the Worker the live address and the form says it's
+off. `node --test test/contact.test.js` covers the checks.
 
 ### Staying in sync
 

@@ -590,6 +590,61 @@ html:not(.js) .picker { display: none; }
 .guide-frame:not([data-loading]) .mark { display: none; }
 .app-foot { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 0.85rem 0.75rem 0.35rem; }
 .app-foot p { margin: 0; }
+/* Contact: a mail window and a short list of other ways */
+.contact-form { display: grid; gap: 1.5rem; }
+.contact-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.field > label, .field > legend { display: block; padding: 0; margin: 0 0 0.3rem; font: 700 1.02rem/1.3 var(--font); }
+.field .hint { margin: 0 0 0.65rem; color: var(--muted); font-size: 0.94rem; line-height: 1.45; }
+.field > legend + .seg { margin-top: 0.45rem; }
+.field input, .field textarea {
+  display: block; width: 100%; box-sizing: border-box; border: 0;
+  font: 400 1.02rem/1.5 var(--font); color: var(--text); background: var(--tint-2);
+  box-shadow: inset 0 0 0 1px var(--edge); caret-color: var(--accent);
+  transition: box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.field input { border-radius: 999px; padding: 0.8rem 1.2rem; }
+.field textarea { border-radius: var(--r-l); padding: 0.9rem 1.15rem; min-height: 11rem; resize: vertical; }
+.field input:hover, .field textarea:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 26%, transparent); }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.field :user-invalid { box-shadow: inset 0 0 0 2px var(--accent); }
+.topics { flex-wrap: wrap; }
+.topics label { gap: 0.45rem; }
+.topics .icon { width: 1.15em; height: 1.15em; }
+/* Too narrow for one row: two by two, each a pill of its own */
+.contact-form { container-type: inline-size; }
+@container (max-width: 33rem) {
+  .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topics > label, .topics > :first-child, .topics > :last-child { justify-content: center; border-radius: 999px; }
+}
+.trap { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+.check:empty:not([data-loading]) { display: none; }
+.check[data-loading] { min-height: 65px; border-radius: var(--r-l); background: var(--tint); }
+/* Turnstile's own frame, rounded like the fields around it */
+.check > div { border-radius: var(--r-m); overflow: hidden; }
+.send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem; }
+.send-row .status { margin: 0; color: var(--muted); font-weight: 600; font-size: 0.96rem; }
+.send-row .status:empty { display: none; }
+.send-row .status[data-kind='error'] { color: var(--text); font-weight: 700; }
+.send-row .button:disabled { cursor: progress; background: color-mix(in srgb, var(--accent) 60%, var(--panel)); box-shadow: none; translate: none; }
+.fine-print { margin: 0; max-width: 62ch; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+.contact-done { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.25rem; align-items: start; }
+.contact-done[hidden] { display: none; }
+.contact-done:focus { outline: none; }
+.contact-done > .icon { box-sizing: border-box; width: 3rem; height: 3rem; padding: 0.6rem; border-radius: var(--r-m); background: var(--accent-soft); color: var(--accent); }
+.contact-done h3 { margin: 0.35rem 0 0.4rem; }
+.contact-done p { margin: 0; color: var(--muted); }
+.contact-done .actions { margin-top: 1.25rem; }
+.ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-radius: var(--r-l); overflow: hidden; }
+.ways li { margin: 0; }
+.ways a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: start;
+  padding: 1rem 1.15rem; background: var(--tint); color: var(--muted); text-decoration: none; font-size: 0.95rem; line-height: 1.45;
+  transition: background-color 0.2s var(--ease);
+}
+.ways a:hover { background: var(--hover); }
+.ways a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ways .icon { width: 1.5rem; height: 1.5rem; color: var(--accent); margin-top: 0.1rem; }
+.ways b { display: block; color: var(--text); font-size: 1.02rem; margin-bottom: 0.15rem; }
 /* 404: one small window in the middle of the desktop */
 .lost { max-width: 40rem; margin: clamp(2rem, 8vh, 5rem) auto 0; text-align: center; }
 .lost-mark { display: block; width: clamp(88px, 10vw, 120px); height: auto; margin: 0 auto 1.5rem; }

@@ -1,10 +1,14 @@
-// Runs only for /download… (wrangler.jsonc): fills the download page with what is in the
-// bucket, so a new build shows up without a new deploy. Everything else is a plain file.
+// Runs only for /download… and /api/… (wrangler.jsonc): fills the download page with what is
+// in the bucket, so a new build shows up without a new deploy, and sends the contact form.
+// Everything else is a plain file.
 import { checksum, fileUrl, groupBuilds, listBuilds, renderBuilds } from './builds.js';
+import { contact } from './contact.js';
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/contact') return contact(request, env);
+    if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
 
     // A link that always points at the newest installer: Oni Blue DX for x86_64 unless
     // ?image= and ?arch= ask for another (oni-blue-dx-nvidia, oni-blue-dx-nvidia-legacy,

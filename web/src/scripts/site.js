@@ -1030,6 +1030,106 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
   })();
   show();
 }
+
+// --- Contact form (worker/contact.js) ------------------------------------------------------
+// GET /api/contact says whether it's on. Turnstile, the spam check, loads only once someone
+// starts writing, so just opening the page talks to nobody else.
+for (const form of document.querySelectorAll('[data-contact]')) {
+  const box = form.closest('section');
+  const status = form.querySelector('[data-status]');
+  const send = form.querySelector('button[type="submit"]');
+  const check = form.querySelector('[data-check]');
+  const hint = form.querySelector('[data-topic-hint]');
+  const sent = box.querySelector('[data-sent]');
+  const off = box.querySelector('[data-off]');
+  let widget = null;
+  let token = '';
+  let started = null;
+  const say = (text, kind = '') => { status.textContent = text; status.dataset.kind = kind; };
+  const turnOff = () => { form.hidden = true; sent.hidden = true; off.hidden = false; };
+  const config = fetch('/api/contact', { signal: ctl.signal }).then((r) => r.json()).catch(() => ({ on: false }));
+  config.then((c) => { if (!ctl.signal.aborted && !c.on) turnOff(); });
+
+  // Cloudflare's script, once per visit: it stays loaded across pages
+  const turnstile = () => (window.oniTurnstile ??= new Promise((done, fail) => {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.onload = () => done(window.turnstile);
+    s.onerror = () => { window.oniTurnstile = null; fail(new Error('turnstile')); };
+    document.head.append(s);
+  }));
+  const start = () => (started ??= (async () => {
+    const c = await config;
+    if (ctl.signal.aborted || !c.on) return;
+    check.dataset.loading = '';
+    try {
+      const ts = await turnstile();
+      if (ctl.signal.aborted) return;
+      widget = ts.render(check, {
+        sitekey: c.siteKey, action: 'contact', size: 'flexible',
+        theme: root.dataset.mode === 'light' ? 'light' : 'dark',
+        callback: (t) => { token = t; if (status.dataset.kind === 'wait') say(''); },
+        'expired-callback': () => { token = ''; },
+        'error-callback': () => { token = ''; say('The spam check didn’t load. Reload the page and try again.', 'error'); },
+      });
+    } catch {
+      if (!ctl.signal.aborted) turnOff();
+    } finally {
+      delete check.dataset.loading;
+    }
+  })());
+  form.addEventListener('focusin', start, { signal: ctl.signal });
+  ctl.signal.addEventListener('abort', () => { try { if (widget !== null) window.turnstile?.remove(widget); } catch { /* already gone with its page */ } });
+
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'topic') hint.textContent = e.target.dataset.hint;
+  });
+
+  const TROUBLE = {
+    invalid: 'Something in the form isn’t right. Check your message and email, then send again.',
+    turnstile: 'The spam check didn’t pass. Wait for it to finish, then send again.',
+    rate_limited: 'Too many messages at once. Wait a minute, then send again.',
+    off: 'The form is off right now. Open an issue on GitHub instead.',
+    send_failed: 'The email didn’t go out. Try again in a few minutes.',
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    start();
+    if (!token) return say('One moment: the spam check is still running. Send again when it’s done.', 'wait');
+    send.disabled = true;
+    say('Sending…');
+    const body = Object.fromEntries(new FormData(form));
+    delete body['cf-turnstile-response'];
+    body.token = token;
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        form.reset();
+        hint.textContent = form.querySelector('input[name="topic"]:checked')?.dataset.hint ?? '';
+        say('');
+        form.hidden = true;
+        sent.hidden = false;
+        sent.focus();
+        burst(sent.querySelector('.icon'));
+      } else if (out.error === 'off') turnOff();
+      else say(TROUBLE[out.error] ?? TROUBLE.send_failed, 'error');
+    } catch {
+      if (!ctl.signal.aborted) say('That didn’t send. Check your connection, then send again.', 'error');
+    } finally {
+      send.disabled = false;
+      token = '';
+      if (widget !== null) window.turnstile?.reset(widget);
+    }
+  });
+  box.querySelector('[data-again]')?.addEventListener('click', () => {
+    sent.hidden = true;
+    form.hidden = false;
+    form.querySelector('textarea').focus();
+  });
+}
 }
 
 // --- Moving between pages: the same document, a new page in it ----------------------------
