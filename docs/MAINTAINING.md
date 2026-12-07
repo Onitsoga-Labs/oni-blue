@@ -2012,8 +2012,16 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
 - **ARM: `--no-vm`** (CI's ARM runner, no KVM). The same steps run as root on the machine
   through sudo: root's image storage for this build only is `output/iso/work/storage`
   (`CONTAINERS_STORAGE_CONF`), your storage is read the same read-only way, and
-  `output/iso/work` goes at exit. It needs passwordless sudo, so it's for CI, not a
-  desktop. Untested outside CI.
+  `output/iso/work` goes at exit (its mounts first). It needs passwordless sudo, so it's
+  for CI, not a desktop. Untested outside CI. What the first ARM builds (2026-12-07)
+  needed: the builder runs with `--network host` (the runner's root podman has no bridge
+  plugins); podman's database stays in `output/iso/work/libpod`
+  (`CONTAINERS_CONF_OVERRIDE`), since the builder's own podman sees the store at
+  another path and refuses a database made under this one; the live initramfs may
+  carry `nvidia/tegra*` firmware (ARM's drivers for NVIDIA's Tegra chips), never NVIDIA's
+  graphics firmware. image-builder's ARM ISO has only an El Torito EFI image, which
+  doesn't start from a USB stick; `installer/theme-iso.sh` appends it as partition 2,
+  as on x86. No ARM boot test yet.
 - Steps: Welcome, Disk, Account, Style, Wallpapers, Internet, Apps (the stick's apps, then
   Browser, only with internet), Privacy, Install (owner's order,
   2026-11-29). One screen per topic; page numbers in `shell.qml`: 0 welcome, 1 disk,
