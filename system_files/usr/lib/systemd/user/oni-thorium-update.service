@@ -1,10 +1,9 @@
 # shortcut: kept only for installs made before 2026-12-02, delete when none are left
 # Thorium (an AppImage, installed through Oni Blue before) doesn't update itself: this fetches a
-# newer release when there is one. Only for accounts that have Thorium.
+# newer release when there is one. Only for accounts that have Thorium. thorium-setup waits
+# for the internet itself (nm-online) after fixing old menu entries, which needs none.
 [Unit]
 Description=Update Thorium
-Wants=network-online.target
-After=network-online.target
 ConditionPathExists=%h/Applications/Thorium.AppImage
 
 [Service]

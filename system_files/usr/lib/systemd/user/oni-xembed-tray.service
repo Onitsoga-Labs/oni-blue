@@ -1,6 +1,7 @@
 # Old X11 apps' tray icons (the XEmbed tray: Wine, Java, GTK 2/3 status icons) shown in
 # DMS's tray, through KDE's xembedsniproxy (build_files/build-xembedsniproxy.sh). Without
-# it those apps say the system tray isn't supported. Off: systemctl --user disable it.
+# it those apps say the system tray isn't supported. Off: systemctl --user mask oni-xembed-tray.service
+# (it's enabled for every account, so disable can't turn it off for one).
 [Unit]
 # Not for the login screen: its user (greeter) runs user services too
 ConditionUser=!greeter

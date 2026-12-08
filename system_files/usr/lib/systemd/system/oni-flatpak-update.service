@@ -7,8 +7,11 @@ After=network-online.target
 
 [Service]
 Type=exec
+# No internet now (the timer also fires the moment a PC wakes, before Wi-Fi is back): skip
+ExecCondition=/usr/bin/nm-online -q -t 30
 # In its own session bus: apps from an OCI source (ArtCraft's) log in through a helper on it
 ExecStart=/usr/bin/dbus-run-session -- /usr/bin/flatpak update --system --noninteractive -y
-ExecStartPost=-/usr/bin/flatpak uninstall --system --unused --noninteractive -y
+# No `flatpak uninstall --unused` after it: as root it counts only root's own apps, not the
+# ones other accounts installed "just for me", which run on these runtimes
 Nice=15
 IOSchedulingClass=idle

@@ -19,8 +19,6 @@ ShellRoot {
     id: root
     OniI18n { id: i18n }
     function t(s) { return i18n.tr(s) }
-    // Commands and names stay left to right inside right-to-left text
-    function ltr(s) { return "⁦" + s + "⁩" }
 
     // ---- the tools (ai-tools list --json) ---------------------------------------------------
     readonly property string tool: Quickshell.env("ONI_AI_TOOLS_CMD") || "/usr/libexec/oni-blue/ai-tools"
@@ -196,7 +194,9 @@ ShellRoot {
         implicitHeight: Math.min(820, Math.max(600, (screen ? screen.height : 1000) - 120))
         color: root.surface
         visible: true
-        onVisibleChanged: if (!visible) Qt.quit()
+        // Closed by the compositor (Super+Q): Quickshell can't refuse that, so while a change runs
+        // the window comes back once with close()'s warning (false, then true: true alone doesn't show it)
+        onVisibleChanged: if (!visible) { if (root.job && !root.closeArmed) Qt.callLater(() => { win.visible = false; win.visible = true }); root.close() }
 
         Rectangle {
             id: bg

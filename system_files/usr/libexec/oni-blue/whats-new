@@ -85,8 +85,9 @@ def notes_in(builds):
 
 
 def older(a, b):
-    """True when version a (45.20261206.89) is older than b; False when either is unknown."""
-    ka, kb = [tuple(int(t) for t in re.findall(r"\d+", v or "")) for v in (a, b)]
+    """True when version a (45.20261206.89) is older than b; False when either is unknown.
+    A local build (45.20261208.dev1430, a time and no build number) counts as its day's build 0."""
+    ka, kb = [tuple(int(t) for t in re.findall(r"\d+", re.sub(r"dev\d+", "0", v or ""))) for v in (a, b)]
     return bool(ka and kb) and ka < kb
 
 

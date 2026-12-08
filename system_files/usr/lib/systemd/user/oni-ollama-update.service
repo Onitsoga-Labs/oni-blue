@@ -1,12 +1,12 @@
 # Ollama updates (only for accounts that added it: ujust install-ollama)
 [Unit]
 Description=Update Ollama from its GitHub releases
-Wants=network-online.target
-After=network-online.target
 ConditionPathExists=%h/.local/share/ollama/current
 
 [Service]
 Type=oneshot
+# No internet now: skip, not fail (network-online.target is the system's; a user unit can't wait for it)
+ExecCondition=/usr/bin/nm-online -q -t 30
 ExecStart=/usr/libexec/oni-blue/ollama-update
 Nice=15
 IOSchedulingClass=idle

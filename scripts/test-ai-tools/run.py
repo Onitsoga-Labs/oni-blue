@@ -1,0 +1,318 @@
+#!/usr/bin/python3 -I
+"""Offline test of /usr/libexec/oni-blue/ai-tools: how it reads the makers' download feeds
+(signed apt repositories, electron-builder feeds), the menu entries it writes, and that a
+failed install or update leaves the version before it in place. bin/curl stands in for
+curl and serves files from a folder; the apt repository is signed with a key made here.
+Must end with "failed 0".
+  scripts/test-ai-tools/run.py [path/to/ai-tools]   (an older copy, to see it fail)
+"""
+import base64
+import contextlib
+import hashlib
+import importlib.machinery
+import importlib.util
+import io
+import json
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+here = os.path.dirname(os.path.abspath(__file__))
+TOOL = sys.argv[1] if len(sys.argv) > 1 else \
+    os.path.join(here, '..', '..', 'system_files', 'usr', 'libexec', 'oni-blue', 'ai-tools')
+tmp = tempfile.mkdtemp(prefix='ai-tools-test.')
+web, fakes, signer = (os.path.join(tmp, n) for n in ('web', 'bin', 'signer'))
+os.makedirs(fakes)
+os.mkdir(signer, 0o700)
+for n, to in (('update-desktop-database', 'true'), ('notify-send', 'true'), ('pgrep', 'false')):
+    os.symlink(shutil.which(to), os.path.join(fakes, n))      # pgrep: the app isn't running
+# A space in the home folder, like "Proton Pass" in a path: Exec= has to quote it
+os.environ.update(HOME=os.path.join(tmp, 'my home'), FAKE_WEB=web, LC_ALL='C.UTF-8',
+                  PATH=os.pathsep.join([os.path.join(here, 'bin'), fakes, '/usr/bin', '/bin']))
+os.environ.pop('XDG_DATA_HOME', None)
+
+sys.dont_write_bytecode = True                  # no __pycache__ next to ai-tools
+loader = importlib.machinery.SourceFileLoader('ai_tools', TOOL)
+m = importlib.util.module_from_spec(importlib.util.spec_from_loader('ai_tools', loader))
+loader.exec_module(m)
+tr = m.tr
+passed = failed = 0
+
+
+def check(what, ok, got=None):
+    global passed, failed
+    if ok:
+        passed += 1
+        print(f'  PASS {what}')
+    else:
+        failed += 1
+        print(f'  FAIL {what}' + (f'\n       got: {got!r}' if got is not None else ''))
+
+
+def put(url, data):
+    """Serve data at url (bin/curl reads $FAKE_WEB/HOST/PATH); None takes it away."""
+    p = os.path.join(web, url.split('://', 1)[1])
+    if data is None:
+        return os.remove(p)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'wb') as f:
+        f.write(data.encode() if isinstance(data, str) else data)
+
+
+def mk(path, text='', mode=0o644):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write(text)
+    os.chmod(path, mode)
+
+
+def read(path, mode='r'):
+    try:
+        with open(path, mode) as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def run(fn, *args):
+    """What fn returned, or the error it raised, and what it printed."""
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        try:
+            got = fn(*args)
+        except Exception as e:
+            got = e.with_traceback(None)      # lets go of the app's lock, as the program's end would
+    return got, out.getvalue(), err.getvalue()
+
+
+def says(got, text, *args):
+    """got is ai-tools' own error, with this message."""
+    return isinstance(got, m.Fail) and str(got) == tr(text, *args)
+
+
+def app(id):
+    return next(r['app'] for r in m.ROWS if r['app'] and r['app']['id'] == id)
+
+
+try:
+    print("== exec_quote: one argument of a menu entry's Exec= line")
+    for arg, want in (('/home/a/.local/bin/x', '/home/a/.local/bin/x'),
+                      ('/opt/Proton Pass/proton-pass', '"/opt/Proton Pass/proton-pass"'),
+                      ('a"b`c$d', r'"a\\"b\\`c\\$d"'),
+                      ('a\\b', r'"a\\\\b"'),
+                      ('100%', '"100%%"')):
+        check(f'{arg}  ->  {want}', m.exec_quote(arg) == want, m.exec_quote(arg))
+
+    print('== A signed apt repository (Claude Desktop, ChatGPT, Amp Desktop, Devin Desktop)')
+
+    def gpg(*args):
+        return subprocess.run(['gpg', '--batch', '--quiet', '--yes', '--pinentry-mode', 'loopback',
+                               '--passphrase', '', *args], env=dict(os.environ, GNUPGHOME=signer),
+                              capture_output=True, check=True).stdout
+
+    gpg('--quick-gen-key', 'Oni Blue test <test@example.invalid>', 'ed25519', 'sign', 'never')
+    fpr = next(l.split(':')[9] for l in gpg('--with-colons', '--list-keys').decode().splitlines()
+               if l.startswith('fpr:'))
+    REPO = 'https://apt.test/repo'
+    dists, index = f'{REPO}/dists/stable', f'main/binary-{m.DEB_ARCH}/Packages'
+    packages = (
+        f'Package: claude-desktop\nVersion: 1.0.9\nFilename: pool/claude-desktop_1.0.9.deb\nSHA256: {"9" * 64}\n\n'
+        f'Package: claude-desktop\nVersion: 1.0.10\nFilename: pool/claude-desktop_1.0.10.deb\nSHA256: {"a" * 64}\n'
+        'Description: Claude\n Version: 9.9 here is part of the description\n\n'
+        f'Package: claude-desktop-beta\nVersion: 2.0\nFilename: pool/beta_2.0.deb\nSHA256: {"b" * 64}\n\n'
+        'Package: claude-desktop\nVersion: 3.0\n').encode()           # no file to download: skipped
+    release = (f'Origin: test\nSuite: stable\nMD5Sum:\n {"0" * 32} 1 {index}\n'
+               f'SHA256:\n {"c" * 64} 1 main/binary-other/Packages\n'
+               f' {hashlib.sha256(packages).hexdigest()} {len(packages)} {index}\n').encode()
+    rel = os.path.join(tmp, 'Release')
+    with open(rel, 'wb') as f:
+        f.write(release)
+    put(f'{REPO}/key.asc', gpg('--armor', '--export', fpr))
+    put(f'{dists}/{index}', packages)
+    put(f'{dists}/InRelease', gpg('--clearsign', '--output', '-', rel))
+    s = dict(kind='apt', repo=REPO, key=f'{REPO}/key.asc', fpr=fpr, pkg='claude-desktop')
+    want = ('1.0.10', f'{REPO}/pool/claude-desktop_1.0.10.deb', ('sha256', 'a' * 64))
+
+    def latest_apt(s):
+        with tempfile.TemporaryDirectory(dir=tmp) as w:
+            return run(m.latest_apt, s, w)[0]
+
+    got = latest_apt(s)
+    check('the newest claude-desktop (1.0.10 is after 1.0.9), its address and SHA-256', got == want, got)
+    got = latest_apt(dict(s, pkg='claude-code'))
+    check('a package it lacks: none for this PC', says(got, '%1 has no package for this kind of PC.', REPO), got)
+    got = latest_apt(dict(s, fpr='0' * 40))
+    check("another key's fingerprint: refused",
+          says(got, "The signing key of %1 doesn't match. Nothing was installed.", REPO), got)
+    put(f'{dists}/{index}', packages.replace(b'1.0.10', b'6.6.6'))
+    got = latest_apt(s)
+    check('a changed package list: refused',
+          says(got, "The package list of %1 doesn't check out. Nothing was installed.", REPO), got)
+    put(f'{dists}/{index}', packages)
+    put(f'{dists}/InRelease', gpg('--clearsign', '--output', '-', rel).replace(b'Origin: test', b'Origin: else'))
+    got = latest_apt(s)
+    check('a changed InRelease: refused',
+          says(got, "The signature of %1 doesn't check out. Nothing was installed.", REPO), got)
+    put(f'{dists}/InRelease', None)
+    put(f'{dists}/Release', release)
+    put(f'{dists}/Release.gpg', gpg('--detach-sign', '--armor', '--output', '-', rel))
+    got = latest_apt(s)
+    check('no InRelease: Release and Release.gpg', got == want, got)
+    put(f'{dists}/Release', release.replace(b'Origin: test', b'Origin: else'))
+    got = latest_apt(s)
+    check('…a changed Release: refused',
+          says(got, "The signature of %1 doesn't check out. Nothing was installed.", REPO), got)
+
+    print("== The feed an Electron app's own updater reads (OpenCode Desktop)")
+    oc = app('opencode-desktop')
+    feed = oc['src']['url'].format(arch=oc['src']['arch'].get(m.ARCH, m.ARCH))
+
+    def b64(b):
+        return base64.b64encode(b).decode()
+
+    put(feed, "version: '1.4.2'\nfiles:\n"
+              f"  - url: opencode-desktop-linux.deb\n    sha512: {b64(b'd' * 64)}\n    size: 1\n"
+              f"  - url: opencode-desktop-linux.AppImage\n    sha512: {b64(bytes(range(64)))}\n    size: 2\n"
+              f"path: opencode-desktop-linux.AppImage\nsha512: {b64(b'p' * 64)}\n"
+              "releaseDate: '2026-12-01T00:00:00.000Z'\n")
+    got = run(m.latest, oc, tmp)[0]
+    check('the AppImage next to the feed, with its SHA-512 in hex',
+          got == ('1.4.2', feed.rsplit('/', 1)[0] + '/opencode-desktop-linux.AppImage',
+                  ('sha512', bytes(range(64)).hex())), got)
+
+    print('== Downloads that fail (bin/curl: GitHub answers 403, other addresses 404)')
+    gh = app('github-copilot')
+    got = run(m.latest, gh, tmp)[0]
+    check("GitHub's hourly limit is named as such",
+          says(got, "GitHub's hourly limit for this internet connection was reached. Try again in an hour."), got)
+    got = run(m.fetch, 'https://nowhere.test/x')[0]
+    check('anything else: check the internet connection',
+          says(got, "Couldn't download %1. Check the internet connection and try again.", 'https://nowhere.test/x'), got)
+    log = read(web + '.log').splitlines()
+    check('every download gives up under 1 KB/s for a minute',
+          log and all('--speed-limit 1024 --speed-time 60' in l for l in log), log[-1:])
+
+    print('== Menu entries from a .deb, pointing at our copy (Claude Desktop)')
+    cd = app('claude-desktop')
+    r = m.root(cd)
+    vd, start = f'{r}/1.0', f'{r}/current/usr/lib/claude-desktop/claude-desktop'
+    apps, icons = f'{m.DATA}/applications', f'{m.DATA}/icons/hicolor'
+    mk(f'{vd}/usr/lib/claude-desktop/claude-desktop', '#!/bin/sh\necho "$@"\n', 0o755)
+    mk(f'{vd}/usr/lib/claude-desktop/chrome-sandbox')             # it's Chromium inside
+    os.makedirs(f'{vd}/usr/bin')
+    os.symlink('/usr/lib/claude-desktop/claude-desktop', f'{vd}/usr/bin/claude-desktop')
+    mk(f'{vd}/usr/share/pixmaps/claude.png', 'png')
+    mk(f'{vd}/usr/share/icons/hicolor/256x256/apps/claude-desktop.png', 'png')
+    mk(f'{vd}/usr/share/applications/claude-desktop.desktop',
+       '[Desktop Entry]\nName=Claude\nExec=/usr/bin/claude-desktop %u\nTryExec=claude-desktop\n'
+       'Icon=/usr/share/pixmaps/claude.png\n\n[Desktop Action new-window]\nName=New window\n'
+       'Exec="/usr/bin/claude-desktop" --new-window\n')
+    os.symlink('1.0', f'{r}/current')
+    files = set()
+    got = run(m.menu_entries, cd, '1.0', files)[0]
+    check('it goes through', got is None, got)
+    entry = (read(f'{apps}/claude-desktop.desktop') or '').splitlines()
+    check('Exec= starts our copy, quoted, with the keyring flag',
+          f'Exec="{start}" --password-store=gnome-libsecret %u' in entry, entry)
+    check("…in the app's actions too, keeping their arguments",
+          f'Exec="{start}" --password-store=gnome-libsecret --new-window' in entry, entry)
+    check('TryExec= is the bare path', f'TryExec={start}' in entry, entry)
+    check("Icon= names the package's icon, copied out",
+          'Icon=claude' in entry and os.path.isfile(f'{icons}/512x512/apps/claude.png'), entry)
+    check("the package's icon theme is copied", os.path.isfile(f'{icons}/256x256/apps/claude-desktop.png'))
+    launcher = f'{m.LOCAL_BIN}/claude-desktop'
+    got = subprocess.run([launcher, 'two words'], capture_output=True, text=True).stdout \
+        if os.access(launcher, os.X_OK) else None
+    check('~/.local/bin/claude-desktop starts it with the flag and passes arguments on',
+          got == '--password-store=gnome-libsecret two words\n', got)
+    check('all of it is listed, for removing it later',
+          {f'{apps}/claude-desktop.desktop', f'{icons}/512x512/apps/claude.png',
+           f'{icons}/256x256/apps/claude-desktop.png', launcher} <= files, files)
+
+    print('== A .tar.gz app (Antigravity): an install that fails, an update that fails, an update')
+    ag = app('antigravity')
+    r = m.root(ag)
+    mk(f'{m.LOCAL_BIN}/agy', '#!/bin/sh\n', 0o755)                 # its command line is installed
+    url = ('https://storage.googleapis.com/antigravity-public/antigravity-hub/1.2.3-456/'
+           f'linux-{ag["src"]["arch"].get(m.ARCH, m.ARCH)}/Antigravity.tar.gz')
+    put(ag['src']['url'], f'<a href="{url}">Download for Linux</a>')
+
+    def asar(files):
+        """An Electron .asar archive: the size of its JSON header, the header, the files."""
+        head, data = {}, b''
+        for n, b in files.items():
+            head[n] = dict(size=len(b), offset=str(len(data)))
+            data += b
+        j = json.dumps(dict(files=head)).encode()
+        pickle = struct.pack('<I', len(j)) + j + b'\0' * (-len(j) % 4)
+        return struct.pack('<III', 4, len(pickle) + 4, len(pickle)) + pickle + data
+
+    def tarball(asar_files):
+        b = io.BytesIO()
+        with tarfile.open(fileobj=b, mode='w:gz') as t:
+            for name, data, mode in (('antigravity', b'#!/bin/sh\n', 0o755), ('chrome-sandbox', b'', 0o755),
+                                     ('resources/app.asar', asar(asar_files), 0o644)):
+                i = tarfile.TarInfo('Antigravity/' + name)
+                i.size, i.mode, i.mtime = len(data), mode, 1700000000
+                t.addfile(i, io.BytesIO(data))
+        return b.getvalue()
+
+    put(url, tarball({'package.json': b'{}'}))                    # no icon.png: a KeyError, not a Fail
+    got, out, err = run(m.install_app, ag)
+    check('an install that fails on something unexpected says why in a line, not a traceback',
+          got is False and "KeyError: 'icon.png'" in out.splitlines(), (got, out, err))
+    check('…and leaves nothing behind', not os.path.exists(r), os.path.exists(r) and os.listdir(r))
+
+    mk(f'{r}/1.0.0/antigravity', '#!/bin/sh\n', 0o755)
+    os.symlink('1.0.0', f'{r}/current')
+    mk(f'{r}/.dl.cut-off/download')                                # what runs that were cut off left
+    mk(f'{r}/.0.9.new/antigravity')
+    for a, ver in ((gh, '0.1'), (oc, '1.4.2')):                    # installed; OpenCode is up to date
+        mk(f'{m.root(a)}/{ver}/{a["id"]}.AppImage', '', 0o755)
+        os.symlink(ver, f'{m.root(a)}/current')
+    # OpenCode was unpacked before chrome-sandbox was looked for, with a menu entry from then:
+    # the daily run takes chrome-sandbox out of the AppImage and gives the entry the keyring flag
+    ocv = f'{m.root(oc)}/1.4.2'
+    mk(f'{ocv}/{oc["id"]}.AppImage', '#!/bin/sh\n[ "$2" = chrome-sandbox ] && mkdir -p squashfs-root '
+       '&& : > squashfs-root/chrome-sandbox\n', 0o755)
+    for e in (f'{ocv}/meta/squashfs-root/opencode.desktop', f'{apps}/opencode.desktop'):
+        mk(e, '[Desktop Entry]\nName=OpenCode\nExec=opencode %U\n')
+    mk(f'{m.root(oc)}/files', f'{apps}/opencode.desktop\n')
+    got, out, err = run(m.update_apps, ['antigravity', 'github-copilot', 'opencode-desktop'])
+    check('the daily update says it failed', got is False, (got, err))
+    check("…with each app's error on a line of its own",
+          f"{ag['name']}: KeyError: 'icon.png'" in err.splitlines() and f"{gh['name']}: " + tr(
+              "GitHub's hourly limit for this internet connection was reached. Try again in an hour.")
+          in err.splitlines(), err)
+    check('…and still updates the apps after them', tr('%1 %2 is up to date.', oc['name'], '1.4.2')
+          in out.splitlines(), out)
+    check('…and an AppImage unpacked before the keyring flag gets it in its menu entry',
+          '--password-store=gnome-libsecret' in (read(f'{apps}/opencode.desktop') or ''),
+          read(f'{apps}/opencode.desktop'))
+    check('Antigravity keeps the version it had', os.path.islink(f'{r}/current')
+          and os.readlink(f'{r}/current') == '1.0.0', sorted(os.listdir(r)))
+    check('…and the new copy is gone, and what the cut-off runs left',
+          sorted(os.listdir(r)) == ['.lock', '1.0.0', 'current'], sorted(os.listdir(r)))
+
+    put(url, tarball({'package.json': b'{}', 'icon.png': b'PNG'}))
+    got, out, err = run(m.update_apps, ['antigravity'])
+    check('with a good download it updates', got is True and os.readlink(f'{r}/current') == '1.2.3', (got, err))
+    check('…and keeps the version before it',
+          sorted(os.listdir(r)) == ['.lock', '1.0.0', '1.2.3', 'current', 'files'], sorted(os.listdir(r)))
+    entry = (read(f'{apps}/antigravity.desktop') or '').splitlines()
+    check('its menu entry starts our copy, quoted, with the keyring flag',
+          f'Exec="{r}/current/antigravity" --password-store=gnome-libsecret %U' in entry, entry)
+    check('its icon comes out of app.asar',
+          'Icon=antigravity' in entry and read(f'{icons}/512x512/apps/antigravity.png', 'rb') == b'PNG', entry)
+finally:
+    for what in ('--kill', '--remove-socketdir'):                 # the signing key's gpg-agent
+        subprocess.run(['gpgconf', what] + (['gpg-agent'] if what == '--kill' else []),
+                       env=dict(os.environ, GNUPGHOME=signer), stderr=subprocess.DEVNULL)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+print(f'\npassed {passed}, failed {failed}')
+sys.exit(1 if failed else 0)

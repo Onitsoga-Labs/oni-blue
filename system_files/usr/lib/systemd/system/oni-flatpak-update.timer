@@ -2,9 +2,10 @@
 Description=Update Flatpak apps every day
 
 [Timer]
-OnBootSec=15min
-OnUnitActiveSec=1d
-RandomizedDelaySec=1h
+# At midnight; a PC that was off then catches up within 10 minutes of starting, one that
+# was asleep as it wakes. Uptime timers (OnUnitActiveSec) stop while asleep: days late.
+OnCalendar=daily
+RandomizedDelaySec=10min
 Persistent=true
 
 [Install]

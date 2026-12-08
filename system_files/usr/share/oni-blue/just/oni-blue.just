@@ -894,9 +894,10 @@ ssh state="status":
         esac ;;
       off)
         rc=0
-        pkexec sh -c 'systemctl disable --now sshd.service || exit 1; /usr/libexec/oni-blue/firewall close 22/tcp >/dev/null 2>&1; exit 0' || rc=$?
+        pkexec sh -c 'systemctl disable --now sshd.service || exit 1; /usr/libexec/oni-blue/firewall close 22/tcp >/dev/null || exit 2' || rc=$?
         case $rc in
           0) echo "Off, and port 22 is closed." ;;
+          2) echo "The SSH server is off, so nothing answers on port 22, but the firewall keeps it open (see above)." ;;
           126|127) echo "Nothing changed (no password given)."; exit 1 ;;
           *) echo "The SSH server didn't stop. See: journalctl -u sshd"; exit 1 ;;
         esac ;;
@@ -1071,5 +1072,6 @@ check-health:
     sys=$(systemctl --failed --plain --no-legend | awk '{print $1}')
     usr=$(systemctl --user --failed --plain --no-legend | awk '{print $1}')
     if [ -z "$sys$usr" ]; then ok "Nothing has failed"
-    else for u in $sys $usr; do bad "$u failed. See: journalctl -b -u $u"; done; fi
+    else for u in $sys; do bad "$u failed. See: journalctl -b -u $u"; done
+         for u in $usr; do bad "$u failed. See: journalctl --user -b -u $u"; done; fi
     echo

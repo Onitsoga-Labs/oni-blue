@@ -14,7 +14,8 @@ if [ -d "$trash/info" ]; then
     done < <(find "$trash/info" -maxdepth 1 -name '*.trashinfo' -mtime +30 -print0)
     say "Trash: removed $n items older than 30 days"
 fi
-# Flatpak runtimes no app needs any more (your own installs; system ones go daily)
+# Flatpak runtimes no app needs any more (your own installs; `ujust clean-system` does the
+# system ones: as the person, so their own apps count, which root alone would miss)
 flatpak uninstall --user --unused --noninteractive -y >/dev/null 2>&1 && say "Flatpak: removed unused runtimes"
 # Container images no container uses (DX)
 command -v podman >/dev/null && podman image prune -f >/dev/null 2>&1 && say "Containers: removed unused images"

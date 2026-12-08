@@ -27,7 +27,9 @@ for l in 85 90 95; do [ "$pct" -ge "$l" ] && level=$l; done
 if [ "$level" -gt "$last" ]; then
     echo "$level" > "$STATE/disk-warned"
     urgency=normal; [ "$level" -ge 95 ] && urgency=critical
-    choice=$(notify-send --app-name="ONI BLUE" -i drive-harddisk -u "$urgency" \
+    # -A waits until the notice is closed, and DMS keeps it in the center: 9 minutes at most,
+    # so this ends before the next check (the notice stays, its buttons stop working)
+    choice=$(timeout 9m notify-send --app-name="ONI BLUE" -i drive-harddisk -u "$urgency" \
         -A big="$(T "See what's big")" -A clean="$(T "Safe clean-up")" \
         "$(T "Your disk is %1% full" "$pct")" "$(T "%1 GB left. Free up some space to keep things running smoothly." "$free_gb")")
     [ -n "$choice" ] && act "$choice"
@@ -40,7 +42,7 @@ W=/var/lib/oni-blue/smart-warning
 if [ -f "$W" ] && [ "$W" -nt "$STATE/smart-seen" ]; then
     touch "$STATE/smart-seen"
     dev=$(sed -n 's/^device=//p' "$W")
-    choice=$(notify-send --app-name="ONI BLUE" -i drive-harddisk -u critical -A health="$(T "Details")" \
+    choice=$(timeout 9m notify-send --app-name="ONI BLUE" -i drive-harddisk -u critical -A health="$(T "Details")" \
         "$(T "A disk may be failing")" "$(T "%1 reported a health problem. Back up your files soon." "$dev")")
     [ -n "$choice" ] && act "$choice"
 fi

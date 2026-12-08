@@ -4,8 +4,10 @@ ConditionUser=!greeter
 Description=Tidy up every week
 
 [Timer]
-OnStartupSec=30min
-OnUnitActiveSec=1w
+# Monday at midnight if you're signed in, else within 10 minutes of the next sign-in or
+# wake. OnStartupSec ran it at every login: the uptime count restarts with each session.
+OnCalendar=weekly
+RandomizedDelaySec=10min
 Persistent=true
 
 [Install]

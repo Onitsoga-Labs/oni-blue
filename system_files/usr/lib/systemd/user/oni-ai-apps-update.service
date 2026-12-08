@@ -2,13 +2,13 @@
 # folder is where Oni Blue kept it before AI Tools; the others are in oni-blue/apps.
 [Unit]
 Description=Update the desktop apps added in AI Tools
-Wants=network-online.target
-After=network-online.target
 ConditionPathExists=|%h/.local/share/oni-blue/apps
 ConditionPathExists=|%h/.local/share/claude-desktop/current
 
 [Service]
 Type=oneshot
+# No internet now: skip, not fail (network-online.target is the system's; a user unit can't wait for it)
+ExecCondition=/usr/bin/nm-online -q -t 30
 ExecStart=/usr/libexec/oni-blue/ai-tools update
 Nice=15
 IOSchedulingClass=idle

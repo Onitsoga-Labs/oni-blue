@@ -7,6 +7,8 @@ ConditionPathExists=%h/.local/share/flatpak/repo
 
 [Service]
 Type=oneshot
+# No internet now (the timer also fires the moment a PC wakes, before Wi-Fi is back): skip
+ExecCondition=/usr/bin/nm-online -q -t 30
 ExecStart=/usr/bin/flatpak update --user --noninteractive -y
 ExecStartPost=-/usr/bin/flatpak uninstall --user --unused --noninteractive -y
 Nice=15

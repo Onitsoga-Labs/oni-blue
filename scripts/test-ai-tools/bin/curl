@@ -1,0 +1,21 @@
+#!/bin/sh
+# Fake curl for the ai-tools test: logs its arguments to $FAKE_WEB.log and serves
+# https://HOST/PATH from $FAKE_WEB/HOST/PATH. GitHub's API answers 403 (its hourly limit,
+# worded as curl 8.21 words it); anything else that isn't there is a 404.
+echo "$*" >> "$FAKE_WEB.log"
+out= say=1
+while [ $# -gt 1 ]; do                  # the address is last; -o FILE may come before it
+    case $1 in -o) out=$2; shift ;; -s) say= ;; esac     # -s without S: no error line
+    shift
+done
+f=$FAKE_WEB/${1#https://}
+if [ -f "$f" ]; then
+    if [ -n "$out" ]; then cp "$f" "$out"; else cat "$f"; fi
+    exit
+fi
+case $1 in
+    https://api.github.com/*) code=403 ;;
+    *) code=404 ;;
+esac
+[ -z "$say" ] || echo "curl: (22) The requested URL returned error: $code" >&2
+exit 22

@@ -154,11 +154,17 @@ def add_code():
     checked = jsonc(new)
     if not checked or checked[2].get('password-store') != 'gnome-libsecret':
         return False
-    os.makedirs(os.path.dirname(ARGV), exist_ok=True)
-    tmp = ARGV + '.oni-new'
-    with open(tmp, 'w', encoding='utf-8') as f:
-        f.write(new)
-    os.replace(tmp, ARGV)
+    # Through a link (dotfiles kept with stow or home-manager): change the file it points to
+    # and keep the link. A read-only one (a Nix store) stays as it is.
+    dest = os.path.realpath(ARGV)
+    tmp = dest + '.oni-new'
+    try:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(tmp, 'w', encoding='utf-8') as f:
+            f.write(new)
+        os.replace(tmp, dest)
+    except OSError:
+        return False
     return True
 
 
@@ -188,7 +194,7 @@ def main(argv):
             print(f'code: "password-store": "gnome-libsecret" in {ARGV}')
         else:
             # Yours to fix (VS Code says so too); not a failure of this script
-            print(f"code: {ARGV} isn't JSON with comments; left as it is", file=sys.stderr)
+            print(f"code: {ARGV} isn't JSON with comments, or can't be written; left as it is", file=sys.stderr)
     return failed
 
 

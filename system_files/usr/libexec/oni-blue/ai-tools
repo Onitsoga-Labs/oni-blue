@@ -60,6 +60,11 @@ class Fail(Exception):
     pass
 
 
+def why(e):
+    """What went wrong: a Fail is already in the person's words, anything else gets its kind."""
+    return str(e) if isinstance(e, Fail) else f'{type(e).__name__}: {e}'
+
+
 def row(name, by, group, cli, app=None):
     cli.setdefault('name', name)
     r = dict(name=name, by=by, group=group, cli=cli, app=app)
@@ -238,7 +243,9 @@ def have_app(a):
 
 
 def fetch(url, out=None, quiet=True, say_404=True):
-    cmd = ['curl', '-fL', '--proto', '=https', '--tlsv1.2', '--retry', '2', '--connect-timeout', '20']
+    # Under 1 KB/s for a minute ends it: a stalled server never holds the app's lock for good
+    cmd = ['curl', '-fL', '--proto', '=https', '--tlsv1.2', '--retry', '2', '--connect-timeout', '20',
+           '--speed-limit', '1024', '--speed-time', '60']
     cmd += (['-sS'] if say_404 else ['-s']) if quiet else ['--progress-bar']
     if out:
         if subprocess.run(cmd + ['-o', out, url]).returncode:
@@ -246,6 +253,9 @@ def fetch(url, out=None, quiet=True, say_404=True):
         return out
     p = subprocess.run(cmd + [url], capture_output=True)
     if p.returncode:
+        # GitHub's API answers 60 requests an hour per internet address without a sign-in
+        if url.startswith('https://api.github.com/') and re.search(rb'error: (403|429)\b', p.stderr):
+            raise Fail(tr("GitHub's hourly limit for this internet connection was reached. Try again in an hour."))
         raise Fail(tr("Couldn't download %1. Check the internet connection and try again.", url))
     return p.stdout
 
@@ -351,8 +361,8 @@ def latest(a, w):
         raise Fail(tr("%1 has no download for this kind of PC.", a['name']))
     if s['kind'] == 'redirect':     # the maker's "latest" link, which names the version it goes to
         url = s['url'].format(arch=arch)
-        p = subprocess.run(['curl', '-fsSI', '--proto', '=https', '-o', '/dev/null', '-w', '%{redirect_url}', url],
-                           capture_output=True, text=True)
+        p = subprocess.run(['curl', '-fsSI', '--proto', '=https', '--connect-timeout', '20', '--max-time', '60',
+                            '-o', '/dev/null', '-w', '%{redirect_url}', url], capture_output=True, text=True)
         m = re.search(s['version'], p.stdout)
         if p.returncode or not m:
             raise Fail(tr("Couldn't download %1. Check the internet connection and try again.", url))
@@ -581,17 +591,25 @@ def update_app(a, timer=False):
     r = root(a)
     held = lock(a)
     before = os.path.basename(os.path.realpath(os.path.join(r, 'current')))
-    for n in os.listdir(r):          # what a run that was cut off left behind
-        if n.startswith('.') and n.endswith('.new') and os.path.isdir(os.path.join(r, n)):
+    for n in os.listdir(r):          # what a run that was cut off left behind (we hold the lock)
+        if (n.startswith('.dl.') or (n.startswith('.') and n.endswith('.new'))) and os.path.isdir(os.path.join(r, n)):
             shutil.rmtree(os.path.join(r, n), ignore_errors=True)
     with tempfile.TemporaryDirectory(dir=r, prefix='.dl.') as w:
         ver, url, want = latest(a, w)
         ver = re.sub(r'[^A-Za-z0-9.+~_-]', '_', ver)
         if before == ver:
             # Entries written before the keyring flag (2026-12-07) get it now, at the daily
-            # update, instead of at the app's next version
-            old = recorded(a)
-            if chromium(os.path.join(r, ver)) and not any(
+            # update, instead of at the app's next version. An AppImage unpacked back then
+            # has no chrome-sandbox to tell: take it out of the AppImage first
+            old, vd = recorded(a), os.path.join(r, ver)
+            img, meta = os.path.join(vd, a['id'] + '.AppImage'), os.path.join(vd, 'meta')
+            if a['fmt'] == 'appimage' and os.path.isdir(meta) and not chromium(vd):
+                try:
+                    subprocess.run([img, '--appimage-extract', 'chrome-sandbox'], cwd=meta, timeout=120,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                except (OSError, subprocess.TimeoutExpired):
+                    pass
+            if chromium(vd) and not any(
                     KEYRING_FLAG in open(p, encoding='utf-8', errors='replace').read()
                     for p in old if p.endswith('.desktop') and os.path.isfile(p)):
                 files = set()
@@ -602,32 +620,36 @@ def update_app(a, timer=False):
         print(tr('Downloading %1…', f"{a['name']} {ver}"))
         f = fetch(url, os.path.join(w, 'download'), quiet=timer)
         check(f, want)
-        new = os.path.join(r, '.' + ver + '.new')
+        new = os.path.join(w, 'new')   # unpacked in the download folder, so a failure takes it along
         unpack(a, f, new)
         program(a, new)
         shutil.rmtree(os.path.join(r, ver), ignore_errors=True)
         os.rename(new, os.path.join(r, ver))
-    old, files = recorded(a), set()
-    menu_entries(a, ver, files)
-    # A menu entry the new version no longer has (it was renamed) goes, so the launcher
-    # doesn't list the app twice; dock-pins moves a pin that used it to the new one. Icons
-    # and the rest stay listed, so removing the app still finds them.
-    apps_dir = os.path.join(DATA, 'applications')
-    stale = {p for p in old - files if p.endswith('.desktop') and os.path.dirname(p) == apps_dir}
-    for p in stale:
-        try:
-            os.remove(p)
-        except OSError:
-            pass
-    if stale:
-        subprocess.run(['update-desktop-database', apps_dir], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    files |= old - stale
-    write(os.path.join(r, 'files'), '\n'.join(sorted(files)) + '\n', set())
-    tmp = os.path.join(r, '.current.new')
-    if os.path.lexists(tmp):
-        os.remove(tmp)
-    os.symlink(ver, tmp)
-    os.replace(tmp, os.path.join(r, 'current'))
+    try:
+        old, files = recorded(a), set()
+        menu_entries(a, ver, files)
+        # A menu entry the new version no longer has (it was renamed) goes, so the launcher
+        # doesn't list the app twice; dock-pins moves a pin that used it to the new one. Icons
+        # and the rest stay listed, so removing the app still finds them.
+        apps_dir = os.path.join(DATA, 'applications')
+        stale = {p for p in old - files if p.endswith('.desktop') and os.path.dirname(p) == apps_dir}
+        for p in stale:
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+        if stale:
+            subprocess.run(['update-desktop-database', apps_dir], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        files |= old - stale
+        write(os.path.join(r, 'files'), '\n'.join(sorted(files)) + '\n', set())
+        tmp = os.path.join(r, '.current.new')
+        if os.path.lexists(tmp):
+            os.remove(tmp)
+        os.symlink(ver, tmp)
+        os.replace(tmp, os.path.join(r, 'current'))
+    except BaseException:            # `current` still points at the old one: drop the new copy
+        shutil.rmtree(os.path.join(r, ver), ignore_errors=True)
+        raise
     for n in os.listdir(r):          # this version and the one before it stay
         if n not in (ver, before, 'current', 'files') and not n.startswith('.'):
             shutil.rmtree(os.path.join(r, n), ignore_errors=True)
@@ -694,8 +716,8 @@ def install_app(a):
         try:
             update_app(a)
             ok = True
-        except (Fail, subprocess.CalledProcessError, OSError) as e:
-            print(e)
+        except Exception as e:               # any error, not only ours: a line saying why, not a traceback
+            print(why(e))
             ok = False
             if not have_app(a):              # a first install that failed leaves nothing behind
                 shutil.rmtree(root(a), ignore_errors=True)
@@ -760,8 +782,8 @@ def update_apps(names):
             continue
         try:
             update_app(a, timer=True)
-        except (Fail, subprocess.CalledProcessError, OSError) as e:
-            print(f"{a['name']}: {e}", file=sys.stderr)
+        except Exception as e:               # one app's error never stops the others' updates
+            print(f"{a['name']}: {why(e)}", file=sys.stderr)
             ok = False
     return ok
 

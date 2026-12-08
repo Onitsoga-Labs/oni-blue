@@ -144,7 +144,9 @@ class Viewer(Adw.Application):
         view = download.get_web_view()
         win = view.get_root() if view else None
         if isinstance(win, Window):
-            download.connect("finished", lambda *_: win.saved(path))
+            failed = []                         # WebKit sends "finished" after "failed" too
+            download.connect("failed", lambda _d, err: failed.append(err.message))
+            download.connect("finished", lambda *_: win.saved(path, failed))
         return True
 
 
@@ -208,7 +210,11 @@ class Window(Adw.ApplicationWindow):
         self.stack.set_visible_child_name("pdf")
         self.view.load_uri(gfile.get_uri())
 
-    def saved(self, path):
+    def saved(self, path, failed):
+        if failed:
+            print(f"Couldn't save {path}: {failed[0]}", file=sys.stderr)
+            self.toasts.add_toast(Adw.Toast(title=tr("Couldn't save %1 in Downloads", os.path.basename(path))))
+            return
         toast = Adw.Toast(title=tr("Saved in Downloads as %1", os.path.basename(path)), button_label=tr("Show"))
         toast.connect("button-clicked",
                       lambda *_: Gtk.FileLauncher.new(Gio.File.new_for_path(path)).open_containing_folder(self, None, None))

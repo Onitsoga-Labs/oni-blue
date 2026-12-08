@@ -4,9 +4,10 @@ ConditionUser=!greeter
 Description=Check for updates to the desktop apps added in AI Tools every day
 
 [Timer]
-OnStartupSec=20min
-OnUnitActiveSec=1d
-RandomizedDelaySec=1h
+# At midnight if you're signed in, else within 10 minutes of signing in or waking the PC.
+# Uptime timers (OnStartupSec, OnUnitActiveSec) restart at each login and stop while asleep.
+OnCalendar=daily
+RandomizedDelaySec=10min
 Persistent=true
 
 [Install]

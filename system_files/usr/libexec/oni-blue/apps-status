@@ -6,8 +6,10 @@
 f=/run/oni-blue/apps
 [ -r "$f" ] || exit 0
 read -r state n < "$f" || exit 0
+# Every state shown this session, not just the last: while Flathub can't be reached the
+# download says "installing" and "retry" in turn, every 5 minutes
 seen="${XDG_RUNTIME_DIR:-/tmp}/oni-apps-status"
-[ "$(cat "$seen" 2>/dev/null)" = "$state $n" ] && exit 0
+grep -qxF "$state $n" "$seen" 2>/dev/null && exit 0
 # The person's language (DMS's Language setting, then the system locale); %1 is $2
 T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
 case "$state" in
@@ -24,5 +26,5 @@ esac
 # At login this runs before the desktop can show notices: wait for it (DMS, or GNOME),
 # and count a state as shown only once a notice really went out.
 gdbus wait --session --timeout 60 org.freedesktop.Notifications 2>/dev/null || true
-notify-send -a "ONI BLUE" -i oni-blue "$t" "$b" 2>/dev/null && echo "$state $n" > "$seen"
+notify-send -a "ONI BLUE" -i oni-blue "$t" "$b" 2>/dev/null && echo "$state $n" >> "$seen"
 exit 0
