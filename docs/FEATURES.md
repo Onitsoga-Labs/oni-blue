@@ -297,7 +297,7 @@ can make one for any site using an installed Chromium-family browser.
 | Coredump size limits | ✅ | Stops a crashing app from thrashing the disk |
 | zram, fstrim, journal size cap | 🎁 | Fedora / Bluefin defaults |
 | Samba, network discovery (Avahi) | 🎁 | |
-| Keyring that just works | 🔧 | It opens with your login password, and follows when you change the password (Security app, `ujust password`, `passwd`). If it ever opens with an older one, a notice at login offers the fix (Security → Saved passwords). Still to test: browsers on real hardware |
+| Keyring that just works | 🔧 | It opens with your login password, and follows when you change the password (Security app, `ujust password`, `passwd`). If it ever opens with an older one, a notice at login offers the fix (Security → Saved passwords). Chrome, Chromium, Edge, Brave, Vivaldi and Opera from Flathub keep their saved passwords and cookies in it too: each gets `--password-store=gnome-libsecret` in its flags file when installed (a line you wrote yourself stays). Chrome and Chromium tested in the VM. Still to test: real hardware |
 | Weekly antivirus scan (ClamAV) | ✅ | Daily signature updates, weekly low-priority scan of `/home`, desktop alert on a find |
 | Logitech MX mouse/keyboard | ➕ | Optional extra: the user chooses OpenLogi or Solaar from a `ujust` menu. The command makes sure only one runs, since they conflict |
 

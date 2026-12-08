@@ -806,8 +806,8 @@ Desktop apps (`update_app` and friends in `ai-tools`):
   `v8_context_snapshot.bin` or `chrome_crashpad_handler` (`chromium()`). No environment
   variable does this. Tested 2026-12-07 with Claude Desktop 18.35363 and
   `--enable-logging=stderr --v=1`: "BASIC_TEXT" without the flag, "GNOME_LIBSECRET" with
-  it. Chromium browsers from Flathub (Chrome, Edge, Vivaldi, Chromium) still need it in their
-  own flags file; not done yet.
+  it. Chromium browsers from Flathub get it through their flags file (Saved passwords →
+  Browsers).
 - Apt repositories are read the way apt does: the key is imported into a throwaway GnuPG
   home and its fingerprint pinned, `InRelease` is used if there is one, else `Release`
   with `Release.gpg`, and the package's SHA-256 comes from the signed `Packages` list. On
@@ -3789,6 +3789,38 @@ on every account's PATH, so an agent can fetch a secret without anyone pasting i
 - The page shows each with Ready, or Install where we can install it (1Password, Bitwarden,
   Proton Pass in a terminal). Its hint names the commands that hand a secret to a program
   without printing it: `op run`, `pass-cli run`, `gopass env`.
+
+**Browsers** (owner, 2026-12-07). Chromium browsers pick where to keep saved passwords
+and the key for cookies by the desktop's name, and on Hyprland they fell back to "basic":
+encrypted with a key that's the same on every computer. Every Chromium Flatpak on
+Flathub (Chrome, Chromium, Edge, Brave, Vivaldi, Opera, ungoogled Chromium) starts
+through cobalt (`refi64/cobalt`, in `org.chromium.Chromium.BaseApp`), which passes each
+line of `~/.var/app/<id>/config/<name>-flags.conf` to the browser. `<name>` is `Name=` in
+the app's `/app/etc/cobalt.ini`, else the id's last part, lowercased: `chrome`,
+`chromium`, `edge`, `brave`, `vivaldi`, `opera`.
+- `/usr/libexec/oni-blue/browser-keyring` adds `--password-store=gnome-libsecret` (with a
+  comment line) for each installed Flatpak that has a `cobalt.ini` and may talk to
+  `org.freedesktop.secrets` (its `metadata`), system and per-account installs. A flags
+  file that already mentions `password-store` stays as it is: that's how a person opts
+  out (`--password-store=basic`, or a `#` in front of ours). It follows Brave's
+  `MigrateFlagsFile`: an older `chrome-flags.conf` gets the line, and cobalt renames it.
+- `oni-browser-keyring.service` runs it at login; `oni-browser-keyring.path` runs it when
+  `exports/share/applications` changes in `/var/lib/flatpak` or `~/.local/share/flatpak`.
+  Flatpak writes those entries last, once the app's files are in place, so a browser
+  installed from Bazaar has the line before its first start. `browser-keyring --list`
+  shows what it found.
+- Only the flag, not `XDG_CURRENT_DESKTOP=GNOME` (Chromium would then pick the keyring
+  too, but portals and GTK read that name as well).
+- Cookies and passwords saved before stay readable: Chromium marks each value with the
+  key it used (`v10` for basic, `v11` for the keyring) and keeps the basic key for
+  reading. VM check `browser-keyring` (passed 2026-12-08): installs Chromium from
+  Flathub (a rerun takes the app out first), then checks the line appears by itself, a
+  person's own line stays, a cookie saved under basic still comes back, a new one starts
+  with `v11`, and Chromium's key is in the keyring. Chromium's log doesn't name the
+  backend at `--v=1`, so the check reads the cookie's prefix instead. Google Chrome
+  (`com.google.Chrome`, `chrome-flags.conf`) passed the same steps once by hand.
+- Electron apps from Flathub (Signal, Discord, Slack) have their own wrappers and
+  aren't covered.
 
 **Should the keyring sync with a password manager?** (owner, 2026-12-07). No. Every
 desktop has two layers: the system keyring, where apps keep their own sign-ins
