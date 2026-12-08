@@ -1,0 +1,61 @@
+#!/bin/bash
+# The command lines of the 3D printing apps Bazaar installs as Flatpaks (prusa-slicer,
+# orca-slicer, bambu-studio, CuraEngine, openscad), so AI agents, MCP servers and scripts
+# can slice and render with them. /usr/libexec/oni-blue/bin links each name here; that
+# folder is last in PATH, so a copy of your own comes first.
+#
+# A Flatpak sees only its own folders: the slicers see your home folder, /media and
+# /run/media, never /tmp. Each run also gets the folder it starts in and the folder of
+# every path in its arguments ("-o /tmp/out.gcode", "--outputdir=/tmp/x", Orca's
+# "a.json;b.json"), so a model in /tmp slices like one in your home folder.
+# docs/MAINTAINING.md -> 3D printing and maker boards.
+name=${0##*/}
+pre=() env=()
+case $name in
+    # PrusaSlicer's default command backgrounds the slicer, so it would return at once
+    prusa-slicer) app=com.prusa3d.PrusaSlicer cmd=prusa-slicer label=PrusaSlicer ;;
+    # OrcaSlicer's default command fixes the locale, then runs orca-slicer
+    orca-slicer)  app=com.orcaslicer.OrcaSlicer cmd= label=OrcaSlicer ;;
+    bambu-studio) app=com.bambulab.BambuStudio cmd= label="Bambu Studio" ;;
+    # Cura's engine sits in an AppImage bundle whose own loader (lib64/ld-linux, relative to
+    # the current folder) and glibc are older than the engine needs: run it with the
+    # runtime's loader, its libraries from the bundle, and Cura's printer definitions.
+    CuraEngine)   app=com.ultimaker.cura cmd=/lib64/ld-linux-x86-64.so.2 label="UltiMaker Cura"
+                  pre=(--library-path /app/cura /app/cura/CuraEngine)
+                  r=/app/cura/share/cura/resources
+                  env=("--env=CURA_ENGINE_SEARCH_PATH=${CURA_ENGINE_SEARCH_PATH:-$r/definitions:$r/extruders}") ;;
+    openscad)     app=org.openscad.OpenSCAD cmd=openscad label=OpenSCAD ;;
+    *) echo "$name: not a command this knows" >&2; exit 127 ;;
+esac
+
+if command -v flatpak >/dev/null 2>&1; then fp=(flatpak)
+elif command -v flatpak-spawn >/dev/null 2>&1; then fp=(flatpak-spawn --host flatpak)   # in a toolbox
+else echo "$name: flatpak isn't available here." >&2; exit 127; fi
+if ! "${fp[@]}" info "$app" >/dev/null 2>&1; then
+    echo "$name comes with $label. Install it in Bazaar (Curated → 3D printing and design) or run: flatpak install flathub $app" >&2
+    exit 127
+fi
+
+home=$(cd ~ 2>/dev/null && pwd -P)
+opts=()
+add() {                                  # share the nearest folder that exists
+    local d
+    case $1 in /*) d=$1 ;; *) d=$PWD/$1 ;; esac
+    while [[ ! -d $d ]]; do d=${d%/*}; [[ $d ]] || return 0; done
+    d=$(cd "$d" 2>/dev/null && pwd -P) || return 0
+    case $d in
+        *:*) return 0 ;;                 # flatpak would read ":ro" and the like
+        "$home" | "$home"/*) return 0 ;; # every one of these apps has the home folder
+        / | /usr | /usr/* | /etc | /etc/* | /proc | /proc/* | /sys | /sys/* | /dev | /dev/* | \
+        /app | /app/* | /run/host | /run/host/* | /run/flatpak | /run/flatpak/*) return 0 ;;
+    esac
+    opts+=("--filesystem=$d")
+}
+add "$PWD"
+for a in "$@"; do
+    case $a in -*=*) v=${a#*=} ;; -*) continue ;; *) v=$a ;; esac
+    IFS=';' read -ra parts <<<"$v"
+    for p in "${parts[@]}"; do [[ $p == */* ]] && add "$p"; done
+done
+[[ $cmd ]] && opts+=("--command=$cmd")
+exec "${fp[@]}" run "${opts[@]}" "${env[@]}" "$app" "${pre[@]}" "$@"

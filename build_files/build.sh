@@ -279,6 +279,7 @@ systemctl --global enable oo7-daemon.service  # the password store; takes the lo
 # Fedora's file has a tab before postlogin
 grep -q pam_oo7 /etc/pam.d/passwd || sed -i 's/^\(password[[:space:]]*substack[[:space:]]*postlogin\)$/-password   optional\tpam_oo7.so\n\1/' /etc/pam.d/passwd
 chmod 0755 /usr/libexec/oni-blue/passwords /usr/libexec/oni-blue/bin/bw /usr/libexec/oni-blue/bin/keepassxc-cli \
+    /usr/libexec/oni-blue/flatpak-cli \
     /usr/libexec/oni-blue/electron-keyring /usr/libexec/oni-blue/autologin-keyring /usr/libexec/oni-blue/lock-1password
 systemctl --global enable oni-passwords-check.service
 # Auto-login opens the keyring with the password typed at start-up (pam.d/oni-keyring-open);
@@ -476,6 +477,15 @@ for w in bw keepassxc-cli; do test -x "/usr/libexec/oni-blue/bin/$w" && sh -n "/
 grep -q '/usr/libexec/oni-blue/bin' /etc/profile.d/oni-blue-bin.sh
 grep -qx 'PATH=${PATH:-/usr/local/bin:/usr/bin}:/usr/libexec/oni-blue/bin' /usr/lib/environment.d/60-oni-blue-bin.conf
 ( PATH=/usr/bin:/bin; . /etc/profile.d/oni-blue-bin.sh; . /etc/profile.d/oni-blue-bin.sh; [ "$PATH" = /usr/bin:/bin:/usr/libexec/oni-blue/bin ] )
+# The 3D printing apps' command lines for AI agents and MCP servers: each name links to
+# flatpak-cli, which runs the app's Flatpak (docs/MAINTAINING.md -> 3D printing). With the
+# app missing (as here) it says where to get it and exits 127, like a missing command.
+test -x /usr/libexec/oni-blue/flatpak-cli && bash -n /usr/libexec/oni-blue/flatpak-cli
+for w in prusa-slicer orca-slicer bambu-studio CuraEngine openscad; do
+    test "$(readlink -f "/usr/libexec/oni-blue/bin/$w")" = /usr/libexec/oni-blue/flatpak-cli
+    grep -q "^    $w)" /usr/libexec/oni-blue/flatpak-cli
+done
+( set +e; out=$(/usr/libexec/oni-blue/bin/prusa-slicer --help 2>&1); [ $? = 127 ] && echo "$out" | grep -q 'Bazaar' )
 # VM apps: virt-viewer's window (run-vm.sh), virt-manager, libvirt by socket activation
 command -v remote-viewer virt-manager swtpm
 systemctl is-enabled virtqemud.socket virtnetworkd.socket

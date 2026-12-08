@@ -245,6 +245,9 @@ apps stay. With Secure Boot on, a blue screen asks about a key at the next resta
 
 Bazaar's **Curated** tab lists the apps people need for work, so you don't have to know
 their names: meetings and chat, remote desktops, office and email, and 3D printing.
+Once a slicer is installed, AI agents can use it too: `prusa-slicer`, `orca-slicer`,
+`bambu-studio`, `CuraEngine` and `openscad` work in a terminal, so an agent can make a
+model and slice it for you.
 
 | You need… | How |
 |---|---|

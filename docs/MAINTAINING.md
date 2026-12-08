@@ -1102,6 +1102,45 @@ rendering things." What each kind needs, and where it comes from:
   to use blender.org's build or the RPM for HIP). blender.org's download runs as is
   from the home folder; Eevee and the viewport use OpenGL and work on every card.
 - Bazaar's **Curated** tab lists the slicers and 3D apps (Work apps, below).
+- **AI agents, MCP servers and scripts** (owner, 2026-12-08: "the ai agents installed the
+  way they are … cli or mcp no matter the situation?"). Fedora's Flatpak puts no app on
+  PATH, so an agent that types `prusa-slicer` found nothing. `/usr/libexec/oni-blue/bin`
+  (last on PATH, for shells and for desktop apps, see Saved passwords) has `prusa-slicer`,
+  `orca-slicer`, `bambu-studio`, `CuraEngine` and `openscad`. Each links to
+  `/usr/libexec/oni-blue/flatpak-cli`, which runs the app's Flatpak, or says how to get the
+  app and exits 127 when it isn't installed. What it handles:
+  - **Folders.** The slicers' Flatpaks see the home folder, `/media` and `/run/media`
+    (Flathub manifests), never `/tmp`, where agents like to work. The wrapper also shares,
+    for that run only, the folder it starts in and the nearest existing folder of every
+    path in its arguments (`-o /tmp/x.gcode`, `--outputdir=/tmp/o`, Orca's `"a.json;b.json"`),
+    skipping the home folder and Flatpak's reserved ones (`/usr`, `/etc`, `/app` and so on).
+  - **PrusaSlicer** runs `--command=prusa-slicer`. The Flatpak's default command starts the
+    slicer in the background, so it would return before the G-code exists.
+  - **CuraEngine** sits inside Cura's AppImage bundle (`/app/cura`). Its loader is a path
+    relative to the current folder, and the bundle's glibc is older than the engine needs
+    (`GLIBC_2.38 not found`). The wrapper runs it with the runtime's
+    `/lib64/ld-linux-x86-64.so.2 --library-path /app/cura` and sets
+    `CURA_ENGINE_SEARCH_PATH` to Cura's printer and extruder definitions. If a Cura update
+    moves the engine, this is the part to check.
+  - **In a toolbox** the commands aren't on PATH: the container has its own `/usr`. An
+    agent working there runs `flatpak-spawn --host prusa-slicer …`. That uses the host's
+    PATH, which has them, and a toolbox's `/tmp` is the host's. The wrapper also works
+    from `/run/host/usr/libexec/oni-blue/bin` (with no `flatpak` it goes through
+    `flatpak-spawn --host`). Both tested 2026-12-08 in a `fedora-toolbox:45` container.
+  - **MCP servers** run as the agent's child, so they find the same commands. Node (`npx`)
+    and `uv` (`uvx`) are in the image. mcp-3d-printer-server wants `SLICER_PATH=prusa-slicer`
+    (or `orca-slicer`, `CuraEngine`); bambu-printer-mcp `BAMBU_STUDIO_PATH=bambu-studio`;
+    Kiln finds `prusa-slicer` on PATH by itself. OrcaSlicer's own MCP server (its `--mcp`
+    options, after 2.5.3) listens on 127.0.0.1, which the Flatpak shares with the host.
+  - **Each slicer's own needs** (the apps, not the OS): PrusaSlicer slices with its
+    defaults and takes settings as options (`--layer-height 0.3`) or `--load file.ini`.
+    Bambu Studio slices with its defaults. OrcaSlicer refuses its bare defaults and wants
+    a printer file and a process file (`--load-settings "process.json;machine.json"`):
+    `orca-slicer --export-settings x.json model.stl` writes a complete one to start from,
+    or export your presets from the app. CuraEngine wants a printer and an extruder
+    definition (`-j …/creality_ender3.def.json -e0 -j …/creality_base_extruder_0.def.json`)
+    and a few settings Cura's window would fill in (`-s roofing_layer_count=0 -s
+    flooring_layer_count=0` for the Ender 3).
 
 Tested 2026-12-08 in the VM (`check-maker.sh`, 14 checks). Before the change, an
 AppImage with the old runtime stopped with "fuse: failed to exec fusermount", and a USB
@@ -3996,7 +4035,8 @@ on every account's PATH, so an agent can fetch a secret without anyone pasting i
 
 - The wrappers (`/usr/libexec/oni-blue/bin/bw`, `keepassxc-cli`) run `flatpak run
   --command=...` when the app is installed, else say which app to install (and, for bw,
-  that rbw works now) and exit 127.
+  that rbw works now) and exit 127. The same folder has the slicers' commands (3D printing
+  and maker boards).
 - That folder goes last on PATH, so a real install wins: `/etc/profile.d/oni-blue-bin.sh`
   for shells, `/usr/lib/environment.d/60-oni-blue-bin.conf` for apps started from the
   desktop (Claude Desktop, the AI Tools window). The build checks both, and that sourcing
