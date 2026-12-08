@@ -8,17 +8,23 @@
 #   pancakeslicer-cli mcp --local   runs its own engine (the app's presets), no app needed
 # This folder is last in PATH: a pancakeslicer-cli of your own comes first.
 # docs/MAINTAINING.md -> 3D printing and maker boards.
+# Only where Gear Lever (or you) put apps, never ~/Downloads: a web page can drop a file
+# named like this there, and this would run it.
 ai=${PANCAKESLICER_APPIMAGE:-}
+case $ai in /* | "") ;; *) ai=$PWD/$ai ;; esac   # setpriv would look a bare name up in PATH
 if [ -z "$ai" ]; then
-    ai=$(ls -t "$HOME"/AppImages/[Pp]ancake[Ss]licer*.[Aa]pp[Ii]mage "$HOME"/Applications/[Pp]ancake[Ss]licer*.[Aa]pp[Ii]mage \
-        "$HOME"/Downloads/[Pp]ancake[Ss]licer*.[Aa]pp[Ii]mage 2>/dev/null | head -n 1)
+    ai=$(ls -t "$HOME"/AppImages/[Pp]ancake[Ss]licer*.[Aa]pp[Ii]mage \
+        "$HOME"/Applications/[Pp]ancake[Ss]licer*.[Aa]pp[Ii]mage 2>/dev/null | head -n 1)
 fi
 if [ -z "$ai" ] || [ ! -f "$ai" ]; then
     echo "pancakeslicer-cli comes with the PancakeSlicer app: download its AppImage from" \
          "https://github.com/ZimengXiong/PancakeSlicer/releases and open it with Gear Lever." >&2
     exit 127
 fi
-[ -x "$ai" ] || chmod u+x "$ai" 2>/dev/null
+if [ ! -x "$ai" ]; then
+    echo "pancakeslicer-cli: $ai can't run yet. Open it once with Gear Lever, or run: chmod +x '$ai'" >&2
+    exit 126
+fi
 
 # The AppImage stays mounted while its runtime waits. This script becomes the CLI (exec,
 # below), so stdin, stdout and signals reach it directly, and pdeathsig stops the
@@ -26,18 +32,35 @@ fi
 coproc MOUNT { exec setpriv --pdeathsig TERM -- "$ai" --appimage-mount; }
 read -r -t 30 mnt <&"${MOUNT[0]}"
 engine=$mnt/resources/engine
-if [ -z "$mnt" ] || [ ! -x "$engine/orca-webapp-server" ]; then
+if [ -z "$mnt" ]; then
+    echo "pancakeslicer-cli: $ai didn't open (its error, if any, is above)." >&2
+    exit 1
+fi
+if [ ! -x "$engine/orca-webapp-server" ]; then
     echo "pancakeslicer-cli: $ai has no resources/engine/orca-webapp-server (not PancakeSlicer, or a new layout)." >&2
     exit 1
 fi
 
-# mcp --local: the engine, its resources and the app's own presets, as the app starts it
+# mcp --local: the engine, its resources and the app's own presets, as the app starts it.
+# Go's flags: -x or --x, a value after = or as the next word, a bool as -local=true.
 args=("$@")
-if [ "${1:-}" = mcp ] && [[ " $* " == *" --local "* || " $* " == *" -local "* ]]; then
+lcl= tool= res= data=
+if [ "${1:-}" = mcp ]; then
+    for a in "${@:2}"; do
+        case $a in
+            -local | --local | -local=[1tT]* | --local=[1tT]*) lcl=1 ;;
+            -local=* | --local=*) lcl= ;;
+            -tool | --tool | -tool=* | --tool=*) tool=1 ;;
+            -resources | --resources | -resources=* | --resources=*) res=1 ;;
+            -data-dir | --data-dir | -data-dir=* | --data-dir=*) data=1 ;;
+        esac
+    done
+fi
+if [[ $lcl ]]; then
     extra=()
-    [[ " $* " == *" --tool"* || " $* " == *" -tool"* ]] || extra+=(--tool "$engine/nonplanar_slice_tool")
-    [[ " $* " == *" --resources"* || " $* " == *" -resources"* ]] || extra+=(--resources "$engine/resources")
-    [[ " $* " == *" --data-dir"* || " $* " == *" -data-dir"* ]] || extra+=(--data-dir "${XDG_CONFIG_HOME:-$HOME/.config}/PancakeSlicer/data")
+    [[ $tool ]] || extra+=(--tool "$engine/nonplanar_slice_tool")
+    [[ $res ]] || extra+=(--resources "$engine/resources")
+    [[ $data ]] || extra+=(--data-dir "${XDG_CONFIG_HOME:-$HOME/.config}/PancakeSlicer/data")
     args=(mcp "${extra[@]}" "${@:2}")
     # the engine's build records, which the app hands its server the same way
     [ -f "$engine/surface-manifest.json" ] && export ORCA_WEB_SURFACE_MANIFEST=$engine/surface-manifest.json

@@ -39,10 +39,13 @@ supported() {
     [ "$(uname -m)" = x86_64 ] && command -v voxtype >/dev/null && grep -qw avx2 /proc/cpuinfo
 }
 
-# Accounts made before dictation existed have no Alt+Space line: add it once
+# Accounts made before dictation existed have no Alt+Space line: add it once, unless the
+# key is bound already, in DMS's files or the person's own hyprland.lua (binds on one key
+# add up). The same files as the fallback in /usr/share/oni-blue/hypr/general.lua
 add_key() {
     [ -f "$BINDS" ] || return 0
-    grep -q 'ALT + SPACE' "$BINDS" "${BINDS%/*}/binds-user.lua" 2>/dev/null && return 0
+    grep -qiE '"ALT[[:space:]]*\+[[:space:]]*SPACE"' "$BINDS" "${BINDS%/*}/binds-user.lua" \
+        "${BINDS%/*/*}/hyprland.lua" 2>/dev/null && return 0
     printf '\n%s\n' "$KEY" >> "$BINDS"
     hyprctl reload >/dev/null 2>&1 || true
 }

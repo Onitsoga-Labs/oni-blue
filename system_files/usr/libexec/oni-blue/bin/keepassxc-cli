@@ -1,9 +1,1 @@
-#!/bin/sh
-# KeePassXC's command line, from the KeePassXC app's Flatpak, so apps and AI agents can
-# read a .kdbx file (KeePassXC's or GNOME Secrets'). This folder is last in PATH: a
-# keepassxc-cli of your own comes first. docs/MAINTAINING.md -> Saved passwords.
-if flatpak info org.keepassxc.KeePassXC >/dev/null 2>&1; then
-    exec flatpak run --command=keepassxc-cli org.keepassxc.KeePassXC "$@"
-fi
-echo "keepassxc-cli comes with the KeePassXC app: Security → Saved passwords → KeePassXC → Install." >&2
-exit 127
+../flatpak-cli

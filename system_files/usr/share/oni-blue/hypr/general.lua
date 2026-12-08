@@ -312,9 +312,10 @@ end)
 
 -- Alt+Space for accounts made before dictation existed: their dms/binds.lua (copied from
 -- /etc/skel when the account was made) has no Alt+Space line, so the key did nothing.
--- Bound here only while neither keys file has an "ALT + SPACE" bind: once the account's
--- own files have one (dictation adds the line when it's turned on, or the person changes
--- the key in DMS Settings → Keybinds), theirs is the only one.
+-- Bound here only while none of the account's files has an "ALT + SPACE" bind: once one
+-- does (dictation adds the line when it's turned on, the person changes the key in DMS
+-- Settings → Keybinds, or binds it in their own hyprland.lua), theirs is the only one.
+-- Binds on one key add up, so a second here would run both. Same files as dictation's add_key.
 do
     local function has_alt_space(path)
         local f = io.open(path, "r")
@@ -323,8 +324,9 @@ do
         f:close()
         return t:find('"ALT%s*%+%s*SPACE"') ~= nil
     end
-    local keys = _hb_cfg() .. "/hypr/dms/"
-    if not has_alt_space(keys .. "binds.lua") and not has_alt_space(keys .. "binds-user.lua") then
+    local hypr = _hb_cfg() .. "/hypr/"
+    if not has_alt_space(hypr .. "dms/binds.lua") and not has_alt_space(hypr .. "dms/binds-user.lua")
+        and not has_alt_space(hypr .. "hyprland.lua") then
         pcall(hl.bind, "ALT + SPACE", hl.dsp.exec_cmd("/usr/libexec/oni-blue/dictation toggle"),
             { description = "Dictation (talk to type)" })
     end
