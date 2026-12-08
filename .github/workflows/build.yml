@@ -58,9 +58,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: boot-test, path: result }
-      # Each image: one manifest (DX: x86 and ARM; NVIDIA: x86), :testing, and :stable if
-      # its own boot test passed. refs.txt lists what to sign; isos the installers to make.
-      - name: Join the architectures into one image each, tag :testing (and :stable if it booted)
+      # Each image: one manifest (DX: x86 and ARM; NVIDIA: x86), pushed under its commit only.
+      # :testing and :stable move to it after it's signed (the last step but one): a PC that
+      # checked for updates in between got "a signature was required, but no signature
+      # exists" (build 101, 2026-12-08). refs.txt lists what to sign, tags.txt the tags each
+      # gets, isos the installers to make.
+      - name: Join the architectures into one image each
         id: tags
         run: |
           OWNER="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
@@ -68,20 +71,20 @@ jobs:
           for i in 1 2 3; do echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin && break; [ $i = 3 ] && exit 1; sleep 30; done
           # GHCR answers 503 now and then; try each push 3 times
           push() { for i in 1 2 3; do podman manifest push --all "$@" && return 0; echo "push failed, try $i of 3"; sleep 30; done; return 1; }
-          isos='[]'; : > refs.txt
+          isos='[]'; : > refs.txt; : > tags.txt
           for n in "$IMAGE_NAME" "$IMAGE_NAME-nvidia" "$IMAGE_NAME-nvidia-legacy"; do
             IMG="$OWNER/$n"
             ARCHS=amd64; [ "$n" = "$IMAGE_NAME" ] && ARCHS="amd64 arm64"
             podman manifest create "$n"
             for a in $ARCHS; do podman manifest add "$n" "docker://$IMG:$SHA-$a"; done
-            TAGS="$SHA testing testing-$DATE latest"
+            TAGS="testing-$DATE testing latest"
             stable=false
-            if [ "$(cat "result/$n/boot-test" 2>/dev/null)" = success ]; then TAGS="$TAGS stable stable-$DATE"; stable=true
+            if [ "$(cat "result/$n/boot-test" 2>/dev/null)" = success ]; then TAGS="$TAGS stable-$DATE stable"; stable=true
             else echo "::warning::$n: boot test failed, published :testing only; :stable stays on the last good build"; fi
-            for t in $TAGS; do push "$n" "docker://$IMG:$t"; done
             push --digestfile digest "$n" "docker://$IMG:$SHA"
             ref="$IMG@$(cat digest)"
             echo "$ref" >> refs.txt
+            echo "$ref $TAGS" >> tags.txt
             # Installers: each :stable image on x86, DX also on ARM. The live system on the
             # stick is always DX (it starts on any graphics card), so only while DX is :stable.
             [ "$n" = "$IMAGE_NAME" ] && { dx="$ref"; dxstable="$stable"; }
@@ -101,11 +104,11 @@ jobs:
         continue-on-error: true
         run: |
           bad=0
-          for n in "$IMAGE_NAME" "$IMAGE_NAME-nvidia" "$IMAGE_NAME-nvidia-legacy"; do
-            IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$n"
-            skopeo inspect --no-creds --raw "docker://$IMG:testing" >/dev/null || {
+          while read -r REF; do
+            IMG="${REF%@*}"; n="${IMG##*/}"
+            skopeo inspect --no-creds --raw "docker://$REF" >/dev/null || {
               echo "::error::$IMG is private, so PCs can't update. GitHub → Packages → $n → Package settings → Change visibility → Public."; bad=1; }
-          done
+          done < refs.txt
           exit $bad
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: env.HAS_KEY == 'true'
@@ -136,6 +139,20 @@ jobs:
         run: |
           if [ -s system_files/etc/pki/containers/oni-blue.pub ]; then echo "::error::Not signed, but PCs only accept signed updates. Add the SIGNING_SECRET secret (docs/RELEASES.md)."; exit 1; fi
           echo "::warning::Not signed. Run scripts/setup-signing.sh once (docs/RELEASES.md) to sign images."
+      # Only now, with the signature in place, do PCs see the new build. Each tag is a copy of
+      # the signed manifest, byte for byte, so the signature covers it.
+      - name: Point :testing (and :stable if it booted) at the signed build
+        run: |
+          for i in 1 2 3; do echo "${{ secrets.GITHUB_TOKEN }}" | skopeo login ghcr.io -u "${{ github.actor }}" --password-stdin && break; [ $i = 3 ] && exit 1; sleep 30; done
+          while read -r REF TAGS; do
+            IMG="${REF%@*}"
+            for t in $TAGS; do
+              for i in 1 2 3; do skopeo copy --all --preserve-digests --retry-times 3 "docker://$REF" "docker://$IMG:$t" && break
+                [ $i = 3 ] && exit 1; echo "copy failed, try $i of 3"; sleep 30; done
+              got="sha256:$(skopeo inspect --raw "docker://$IMG:$t" | sha256sum | cut -d' ' -f1)"
+              [ "$got" = "${REF#*@}" ] || { echo "::error::$IMG:$t is $got, not the signed ${REF#*@}"; exit 1; }
+            done
+          done < tags.txt
       - name: Every image is public
         if: steps.public.outcome == 'failure'
         run: |

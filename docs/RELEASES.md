@@ -155,6 +155,13 @@ in DMS:
   signature was required, but no signature exists". The Sign step fails if a `.sig` tag is
   missing.
 
+The same message came back on 2026-12-08 (build 101) for a different reason: CI moved
+`:stable` to the new build before signing it, and a PC that checked for updates in those two
+minutes saw an unsigned image. Trying again a few minutes later worked. Now the publish job
+pushes each image under its commit only, signs it, and then copies it to `:testing` and
+`:stable` (`skopeo copy --preserve-digests`, checked against the signed digest). Keep that
+order.
+
 A PC installed before both fixes can't update itself (its update path refuses). Once a fixed
 image is on `:stable`, run once: `sudo bootc switch ghcr.io/onitsoga-labs/oni-blue-dx:stable`,
 restart, then `sudo bootc switch --enforce-container-sigpolicy ghcr.io/onitsoga-labs/oni-blue-dx:stable`.
