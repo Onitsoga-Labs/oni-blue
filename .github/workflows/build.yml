@@ -141,10 +141,12 @@ jobs:
           echo "::error::An image is private (see 'Anyone can pull the images'). PCs can't update from it until it's public."
           exit 1
 
-  # An installer ISO of every :stable image, offered on the website for 7 days
+  # An installer ISO of every :stable image, offered on the website for 7 days. Built even
+  # when a later publish step fails, but a newer run stops them: with always() they kept
+  # going and held the next build in the queue for up to an hour (runs 98 and 99, 2026-12-08).
   iso:
     needs: publish
-    if: always() && needs.publish.outputs.isos != '' && needs.publish.outputs.isos != '[]'
+    if: ${{ !cancelled() && needs.publish.outputs.isos != '' && needs.publish.outputs.isos != '[]' }}
     strategy:
       fail-fast: false
       matrix: { include: "${{ fromJSON(needs.publish.outputs.isos) }}" }
