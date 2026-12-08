@@ -45,7 +45,8 @@ PluginComponent {
         return api === "v4l2" || api === "libcamera" || prop(n, "media.role") === "Camera";
     }
 
-    // An app's name and process, from its PipeWire stream
+    // An app's name and process, from its PipeWire stream. A Flatpak app's process id
+    // is the one inside its sandbox, so it's closed by its app id instead.
     function appOf(n) {
         const flatpak = prop(n, "pipewire.access.portal.app_id");
         const raw = prop(n, "application.name") || n.description || n.name || "";
@@ -53,7 +54,8 @@ PluginComponent {
         return {
             "id": n.id,
             "name": entry?.name || raw,
-            "pid": parseInt(prop(n, "application.process.id")) || 0
+            "pid": flatpak ? 0 : parseInt(prop(n, "application.process.id")) || 0,
+            "app": flatpak
         };
     }
 
@@ -213,23 +215,28 @@ PluginComponent {
         onTriggered: offFile.reload()
     }
 
-    // Who holds a camera open directly: only while the camera is off or the popout is open
+    // Who holds a camera open directly: while the popout is open, or while the camera is
+    // off and an app found that way still has one or a camera couldn't be detached.
+    // Otherwise there's nothing to find (a detached camera can't be opened).
     Timer {
         interval: 3000
-        running: root.cameraOff || root.popoutOpen
+        running: root.popoutOpen || (root.cameraOff && (root.directApps.length > 0 || root.cameraStatus.kept.length > 0))
         repeat: true
         triggeredOnStart: true
         onTriggered: root.refreshDirect()
     }
 
     onCameraOffChanged: refreshStatus()
-    onPopoutOpenChanged: if (popoutOpen) refreshStatus()
+    // Later: clearing directApps here changes the state global var, which popoutOpen
+    // is bound to (a binding loop in DMS's log)
+    onPopoutOpenChanged: Qt.callLater(refreshStatus)
 
     function refreshDirect() {
         if (!directProc.running)
             directProc.running = true;
     }
 
+    // With the camera on and the popout closed, nobody looks: forget what was seen
     function refreshStatus() {
         if (!statusProc.running)
             statusProc.running = true;
@@ -259,6 +266,11 @@ PluginComponent {
         command: [root.appsTool, "users"]
         stdout: StdioCollector {
             onStreamFinished: {
+                // A look that ends after the popout closed (camera on) isn't kept
+                if (!root.cameraOff && !root.popoutOpen) {
+                    root.directApps = [];
+                    return;
+                }
                 try {
                     root.directApps = JSON.parse(text).map(a => {
                         const entry = DesktopEntries.heuristicLookup(a.name);
@@ -308,9 +320,12 @@ PluginComponent {
         Quickshell.execDetached(["pw-cli", "destroy", String(sourceId)]);
     }
 
-    function closeApp(pid) {
-        if (pid > 1)
-            Quickshell.execDetached([appsTool, "close", String(pid)]);
+    // app: { pid } from privacy-apps users or a stream, or { app } for a Flatpak stream
+    function closeApp(app) {
+        if (app?.app)
+            Quickshell.execDetached([appsTool, "close-app", app.app]);
+        else if (app?.pid > 1)
+            Quickshell.execDetached([appsTool, "close", String(app.pid)]);
     }
 
     // ── What the bar widget shows ──

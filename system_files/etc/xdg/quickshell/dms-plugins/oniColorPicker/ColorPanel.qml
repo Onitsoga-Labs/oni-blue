@@ -62,7 +62,7 @@ Column {
             }
             StyledText {
                 width: parent.width
-                text: CM.nameOf(panel.c)
+                text: CM.nameOf(panel.c, panel.t("Near %1"))
                 font.pixelSize: Theme.fontSizeSmall
                 color: panel.ink
                 opacity: 0.78

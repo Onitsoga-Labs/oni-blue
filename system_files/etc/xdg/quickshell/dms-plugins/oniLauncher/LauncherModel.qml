@@ -482,10 +482,11 @@ Item {
         const q = query;
         const opts = {
             "math": cfg.calcOn && (explicit || cfg.calcInAll),
-            "units": cfg.unitsOn && (explicit || cfg.unitsInAll),
+            // Unit conversion is part of the calculator: its switch shows only while that's on
+            "units": cfg.calcOn && cfg.unitsOn && (explicit || cfg.unitsInAll),
             "explicit": explicit,
             "groupSep": Qt.locale().groupSeparator,
-            "decimalSep": ".",
+            "decimalSep": Qt.locale().decimalPoint,
             "inFormat": t("%1 in %2")      // "100 km/h in mph"
         };
         if (!opts.math && !opts.units)

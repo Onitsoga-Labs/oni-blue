@@ -54,14 +54,6 @@ PluginSettings {
         defaultValue: true
     }
 
-    StringSetting {
-        settingKey: "trigger"
-        label: root.t("Trigger")
-        description: root.t("Type this in the launcher to search emoji. Super+. types \":\" for you.")
-        placeholder: ":"
-        defaultValue: ":"
-    }
-
     DButton {
         text: root.t("Forget recent emoji")
         iconName: "history"

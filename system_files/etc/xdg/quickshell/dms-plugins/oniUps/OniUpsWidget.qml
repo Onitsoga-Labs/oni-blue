@@ -71,12 +71,13 @@ PluginComponent {
         return "";
     }
 
+    // Whole minutes first: 119.5 minutes is "2h 0m", not "1h 60m"
     function shortTime(sec) {
         if (sec < 60)
-            return "<1m";
-        const h = Math.floor(sec / 3600);
-        const m = Math.round((sec % 3600) / 60);
-        return h > 0 ? h + "h " + m + "m" : m + "m";
+            return t("%1m").arg("<1");
+        const mins = Math.round(sec / 60);
+        const h = Math.floor(mins / 60);
+        return h > 0 ? t("%1h %2m").arg(h).arg(mins % 60) : t("%1m").arg(mins);
     }
 
     function longTime(sec) {
@@ -313,14 +314,17 @@ PluginComponent {
                             required property int index
                             readonly property real outer: Theme.cornerRadiusL
                             readonly property real inner: Theme.groupedListInnerRadius
+                            // The row's ends are round; right to left, the first tile is on the right
+                            readonly property real startRadius: index === 0 ? outer : inner
+                            readonly property real endRadius: index === pop.tiles.length - 1 ? outer : inner
                             readonly property color tint: modelData.alert ? Theme.error : Theme.primary
 
                             width: (tileRow.width - tileRow.spacing * (pop.tiles.length - 1)) / pop.tiles.length
                             height: tileCol.implicitHeight + pad * 2
                             restRadius: inner
-                            topLeftRadius: index === 0 ? outer : inner
+                            topLeftRadius: I18n.isRtl ? endRadius : startRadius
                             bottomLeftRadius: topLeftRadius
-                            topRightRadius: index === pop.tiles.length - 1 ? outer : inner
+                            topRightRadius: I18n.isRtl ? startRadius : endRadius
                             bottomRightRadius: topRightRadius
 
                             Column {
@@ -426,6 +430,7 @@ PluginComponent {
 
                             StyledText {
                                 id: histTitle
+                                anchors.left: parent.left
                                 text: root.t("Last 24 hours")
                                 font.pixelSize: Theme.fontSizeSmall
                                 font.weight: Theme.fontWeightMedium

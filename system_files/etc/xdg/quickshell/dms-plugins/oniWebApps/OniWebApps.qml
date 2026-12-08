@@ -91,6 +91,8 @@ PluginComponent {
                 console.warn("oniWebApps: can't read the web app list:", e);
                 return;
             }
+            // The launcher (oniLauncher) uses this scan instead of running its own
+            PluginService.setGlobalVar(pid, "scan", root.scan.apps);
             root.schedule();
         }, 800, 15000, root);
     }
@@ -390,11 +392,12 @@ PluginComponent {
         }
     }
 
-    // Profile names can change in the browser without any file DMS watches
+    // Profile names can change in the browser without any file DMS watches. Only while
+    // there are web apps: a new one comes with a menu entry, which scans again anyway.
     Timer {
         interval: 5 * 60 * 1000
         repeat: true
-        running: true
+        running: root.scan !== null && root.scan.apps.length > 0
         onTriggered: root.rescan()
     }
 

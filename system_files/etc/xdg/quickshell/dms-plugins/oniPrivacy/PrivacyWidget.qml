@@ -172,10 +172,11 @@ PluginComponent {
                     AppList {
                         width: parent.width
                         closeText: root.t("Close app")
-                        onClose: app => root.act(d => d.closeApp(app.pid), [])
+                        onClose: app => root.act(d => d.closeApp(app), [])
                         apps: (root.s.micApps ?? []).map(a => ({
                                     "name": a.name,
                                     "pid": a.pid,
+                                    "app": a.app,
                                     "detail": root.micsMuted ? root.t("Hears silence") : root.t("Hears you")
                                 }))
                     }
@@ -209,10 +210,11 @@ PluginComponent {
                     AppList {
                         width: parent.width
                         closeText: root.t("Close app")
-                        onClose: app => root.act(d => d.closeApp(app.pid), [])
+                        onClose: app => root.act(d => d.closeApp(app), [])
                         apps: root.cameraApps.map(a => ({
                                     "name": a.name,
                                     "pid": a.pid,
+                                    "app": a.app,
                                     "detail": a.black ? root.t("Sees a black picture") : root.t("Sees you")
                                 })).concat(root.directApps.map(a => ({
                                     "name": a.name,
@@ -254,10 +256,11 @@ PluginComponent {
                         width: parent.width
                         stopText: root.t("Stop")
                         closeText: root.t("Close app")
-                        onClose: app => root.act(d => d.closeApp(app.pid), [])
+                        onClose: app => root.act(d => d.closeApp(app), [])
                         apps: (root.s.shares ?? []).map(a => ({
                                     "name": a.name,
                                     "pid": a.pid,
+                                    "app": a.app,
                                     "source": a.source,
                                     "detail": root.t("Sees your screen")
                                 }))
@@ -433,7 +436,7 @@ PluginComponent {
                     }
 
                     DButton {
-                        visible: appRow.modelData.pid > 1
+                        visible: appRow.modelData.pid > 1 || !!appRow.modelData.app
                         text: list.closeText
                         variant: "tonal"
                         danger: true

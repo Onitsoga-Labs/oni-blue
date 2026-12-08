@@ -307,7 +307,6 @@ ShellRoot {
             if (r.ids && r.ids.length && (root.selCount > 0 || ids.length > 1)) { const s = {}; for (const i of r.ids) s[i] = true; root.setSel(s) }
         })
     }
-    function setGroup(name) { groupAct("set", name) }
     function use(m, id, fit) {
         const args = ["use", m, id]
         if (fit) args.push("--make-fit")
@@ -336,7 +335,7 @@ ShellRoot {
         }
         const own = r.look === "light" ? "light" : "dark", here = r.mode
         const toLight = own === "light"
-        choice.ask(toLight ? i18n.tr("This picture is for light mode") : i18n.tr("This picture is for dark mode"),
+        choiceDlg.ask(toLight ? i18n.tr("This picture is for light mode") : i18n.tr("This picture is for dark mode"),
                    (toLight ? i18n.tr("%1 is set to Light. Dark mode is on now, and it shows only Dark and Both pictures.")
                             : i18n.tr("%1 is set to Dark. Light mode is on now, and it shows only Light and Both pictures.")).arg(name)
                    + (r.paused ? " " + i18n.tr("The picture is paused too: either choice puts it back in rotation.") : ""),
@@ -393,23 +392,31 @@ ShellRoot {
     property var incoming: []        // what analyze said, in order
     property var choice: ({})        // src -> look the person picked
     property string addGroup: ""
+    property var analyzeNext: null   // pictures waiting while an earlier look stops
     function startAdd(paths) {
         if (!paths || !paths.length) return
         incoming = []
         choice = {}
+        analyzeBuf = []
         analyzeTotal = 0
         analyzeSkipped = 0
         addGroup = currentGroup ? currentGroup.name : ""
         sheetOpen = true
         analyzing = true
-        analyzeProc.command = [helper, "analyze"].concat(paths)
-        analyzeProc.running = true
+        analyzeNext = paths
+        // A look still going (a cancelled sheet, an earlier drop) stops first; its end starts this one
+        if (analyzeProc.running) analyzeProc.running = false
+        else analyzeProc.startNext()
     }
+    // Cancel, Escape or the close button: a look still going stops
+    onSheetOpenChanged: if (!sheetOpen) { analyzeNext = null; if (analyzeProc.running) analyzeProc.running = false }
     property var analyzeBuf: []
     Process {
         id: analyzeProc
+        function startNext() { command = [root.helper, "analyze"].concat(root.analyzeNext); root.analyzeNext = null; running = true }
         stdout: SplitParser {
             onRead: line => {
+                if (root.analyzeNext || !root.sheetOpen) return   // the last lines of a look that was stopped
                 try {
                     const r = JSON.parse(line)
                     if (r.count !== undefined) { root.analyzeTotal = r.count; root.analyzeSkipped = r.skipped || 0 }
@@ -417,7 +424,7 @@ ShellRoot {
                 } catch (e) {}
             }
         }
-        onExited: { root.flushIn(); root.analyzing = false }
+        onExited: { if (root.analyzeNext) { startNext(); return } root.flushIn(); root.analyzing = false }
     }
     Timer { id: flushIncoming; interval: 200; onTriggered: root.flushIn() }
     function flushIn() {
@@ -858,7 +865,7 @@ ShellRoot {
             AddSheet { id: sheet; anchors.fill: parent; visible: root.sheetOpen }
             Menu { id: menu; anchors.fill: parent }
             Confirm { id: confirm; anchors.fill: parent }
-            Choice { id: choice; anchors.fill: parent }
+            Choice { id: choiceDlg; anchors.fill: parent }   // not "choice": an id hides the property of that name
             TextDialog { id: textDlg; anchors.fill: parent }
             Toast { id: toast; anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: root.selCount > 0 ? 100 : 24 } }
         }

@@ -24,3 +24,8 @@ export _JAVA_AWT_WM_NONREPARENTING="${_JAVA_AWT_WM_NONREPARENTING:-1}"
 # DMS asks "sudo or run0?" when both are there (Fedora has both), for example when it
 # applies auto-login. sudo: your password, fingerprint or key in the terminal (pam.d/sudo).
 export DMS_PRIVESC="${DMS_PRIVESC:-sudo}"
+# DMS opens terminal apps (and the launcher's "Run in a terminal") with $TERMINAL and
+# falls back to xterm, which isn't installed. xdg-terminal-exec opens the default
+# terminal (DMS Settings → Default apps → Terminal). DMS Settings → Launcher → Terminal
+# wins over this; so does yours (~/.config/uwsm/env-hyprland).
+export TERMINAL="${TERMINAL:-xdg-terminal-exec}"

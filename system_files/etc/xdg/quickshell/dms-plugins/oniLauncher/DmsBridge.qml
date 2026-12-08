@@ -236,20 +236,23 @@ Item {
     }
 
     // ── Power, terminal, opening things ──
+    // DMS Settings → Launcher → Terminal, else $TERMINAL, else the default terminal
+    // (DMS's own fallback, xterm, isn't installed)
     function terminal() {
-        return SessionData.resolveTerminal() || "xterm";
+        return SessionData.resolveTerminal() || "xdg-terminal-exec";
     }
 
+    // "--": an answer like "-5" is text, not a flag for dms
     function copy(text) {
         if (text)
-            Quickshell.execDetached([Proc.dmsBin, "cl", "copy", String(text)]);
+            Quickshell.execDetached([Proc.dmsBin, "cl", "copy", "--", String(text)]);
     }
 
     // Copy, then paste into the window that had focus (DMS's own paste helper)
     function pasteText(text) {
         if (!text)
             return;
-        ClipboardService.pasteAfterCommand([Proc.dmsBin, "cl", "copy", String(text)]);
+        ClipboardService.pasteAfterCommand([Proc.dmsBin, "cl", "copy", "--", String(text)]);
     }
 
     function openUrl(url) {

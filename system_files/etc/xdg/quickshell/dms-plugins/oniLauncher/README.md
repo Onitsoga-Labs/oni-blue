@@ -33,8 +33,8 @@ clipboard, settings, power and DMS plugins, and draws its own view on top. It ad
 ## How it opens
 
 `/usr/bin/oni-launcher` calls this plugin's IPC. When the plugin is off or "Open this
-launcher" is off, it opens DMS's launcher instead. The keys (Super, Super+Space,
-Super+R, Super+.) and the touchpad gesture call `oni-launcher`.
+launcher" is off, it opens DMS's launcher instead. The keys (Super+Space, Super+R,
+Super+.) and the touchpad gesture call `oni-launcher`.
 
 `ujust launcher oni` and `ujust launcher dms` switch an existing account: the plugin,
 the dock button (DMS's own `launcherEnabled` switch plus our dock widget) and the

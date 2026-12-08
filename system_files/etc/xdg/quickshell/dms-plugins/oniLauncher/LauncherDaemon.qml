@@ -124,6 +124,9 @@ PluginComponent {
             panelReset();
             return;
         }
+        // Moving to another monitor: DMS's modal manager lets go of the old one first
+        if (isOpen)
+            ModalManager.closeModal(modalHandle);
         unmapTimer.stop();
         targetScreen = scr;
         _everOpened = true;
@@ -209,22 +212,35 @@ PluginComponent {
     }
 
     // ── Web apps: browser and profile names from the browser picker's scan ──
+    // The Web apps plugin (oniWebApps) runs the same scan and shares it; we scan
+    // ourselves only while that plugin is off.
+    readonly property string webAppsPlugin: "oniWebApps"
+
+    function useWebApps(apps) {
+        const map = {};
+        for (const a of toArray(apps)) {
+            const id = String(a.desktop || "").replace(/\.desktop$/, "");
+            if (id)
+                map[id] = {
+                    "profileName": a.profileName || a.profile || "",
+                    "browserName": a.browserName || ""
+                };
+        }
+        model.webAppInfo = map;
+    }
+
     function scanWebApps() {
+        if (PluginService.isPluginLoaded(webAppsPlugin)) {
+            const shared = PluginService.getGlobalVar(webAppsPlugin, "scan", null);
+            if (shared)
+                useWebApps(shared);
+            return;
+        }
         Proc.runCommand("oniLauncher.webapps", [picker, "--web-apps-json"], (out, code) => {
             if (code !== 0)
                 return;
             try {
-                const data = JSON.parse(out);
-                const map = {};
-                for (const a of toArray(data.apps)) {
-                    const id = String(a.desktop || "").replace(/\.desktop$/, "");
-                    if (id)
-                        map[id] = {
-                            "profileName": a.profileName || a.profile || "",
-                            "browserName": a.browserName || ""
-                        };
-                }
-                model.webAppInfo = map;
+                useWebApps(JSON.parse(out).apps);
             } catch (e) {
                 console.warn("oniLauncher: can't read the web app list:", e);
             }
@@ -297,6 +313,10 @@ PluginComponent {
     Connections {
         target: PluginService
         function onGlobalVarChanged(changedId, varName) {
+            if (changedId === root.webAppsPlugin && varName === "scan") {
+                root.useWebApps(PluginService.getGlobalVar(changedId, varName, []));
+                return;
+            }
             if (changedId !== root.pid)
                 return;
             const v = PluginService.getGlobalVar(root.pid, varName, null);

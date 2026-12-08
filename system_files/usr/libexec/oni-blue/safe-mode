@@ -16,6 +16,8 @@ cp -r /etc/skel/.local/state/dms "$d/state/" 2>/dev/null
 cp -r /etc/skel/.cache/dms "$d/cache/" 2>/dev/null
 export XDG_CONFIG_HOME="$d/config" XDG_STATE_HOME="$d/state" XDG_CACHE_HOME="$d/cache"
 export ONI_SAFE_MODE=1
+# uwsm's env-hyprland isn't read here: DMS's terminal apps need this too (else xterm)
+export TERMINAL="${TERMINAL:-xdg-terminal-exec}"
 # No graphical-session.target: dms.service and our user services (which read your
 # settings) stay off; safe-mode.lua starts DMS itself
 export HYPRLAND_NO_SD_TARGET=1

@@ -557,8 +557,9 @@ Item {
                     keys: modelData[0]
                     label: modelData[1]
                     // A hint that doesn't fit whole isn't shown at all (opacity, so the
-                    // row's layout doesn't change and loop)
-                    opacity: x + width <= hintRow.width ? 1 : 0
+                    // row's layout doesn't change and loop). Right to left, the row
+                    // runs out past its left edge (x below 0).
+                    opacity: x >= 0 && x + width <= hintRow.width ? 1 : 0
                 }
             }
         }

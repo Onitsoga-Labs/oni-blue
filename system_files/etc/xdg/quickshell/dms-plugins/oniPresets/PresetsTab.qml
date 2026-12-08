@@ -84,7 +84,10 @@ DashTabComponent {
         const job = queue[0];
         queue = queue.slice(1);
         proc.kind = job.kind;
-        proc.command = [helper].concat(job.args);
+        // In its own session: leaving the tab or closing the dash kills this Process, and
+        // a Save cut off halfway would leave Hyprland's autoreload paused. setsid -w
+        // still hands the answer back while the tab is open.
+        proc.command = ["setsid", "-f", "-w", helper].concat(job.args);
         proc.running = true;
     }
 
@@ -128,8 +131,7 @@ DashTabComponent {
         } else if (part === "swap") {
             d.swapAltWin = value;
         } else {
-            const parts = part !== "all" ? [part] : gesturesOn ? ["keys", "gestures", "scroll"] : ["keys", "scroll"];
-            for (const p of parts) {
+            for (const p of part !== "all" ? [part] : allParts()) {
                 // Picking the style in use again after newer presets came: Save applies them
                 if (draft === null && cur[p] === value && updateResult === "updated")
                     d.all = true;
@@ -160,13 +162,18 @@ DashTabComponent {
         message = "";
     }
 
+    // Keys, gestures and scrolling: gestures only while the Gestures plugin is on
+    function allParts() {
+        return gesturesOn ? ["keys", "gestures", "scroll"] : ["keys", "scroll"];
+    }
+
     // One `presets apply` with every part that changed
     function save() {
         if (!dirty || busy)
             return;
         const d = draft, all = d.all === true;
         const args = ["apply"];
-        for (const part of ["keys", "gestures", "scroll"])
+        for (const part of allParts())
             if (all || d[part] !== cur[part])
                 args.push("--" + part, d[part]);
         if (all || cmdOf(d) !== cmdOf(cur))
@@ -187,7 +194,7 @@ DashTabComponent {
         const all = draft.all === true, out = [];
         if (all || draft.keys !== cur.keys)
             out.push(t("Keyboard shortcuts") + ": " + styleName(draft.keys));
-        if (all || draft.gestures !== cur.gestures)
+        if (gesturesOn && (all || draft.gestures !== cur.gestures))
             out.push(t("Touchpad gestures") + ": " + styleName(draft.gestures));
         if (all || draft.scroll !== cur.scroll)
             out.push(t("Scrolling") + ": " + styleName(draft.scroll));

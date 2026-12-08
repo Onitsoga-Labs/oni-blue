@@ -313,13 +313,6 @@ function format(c, fmt, lowercaseHex) {
     }
 }
 
-function allFormats(c, lowercaseHex) {
-    var out = [];
-    for (var i = 0; i < FORMATS.length; i++)
-        out.push({ id: FORMATS[i].id, label: FORMATS[i].label, value: format(c, FORMATS[i].id, lowercaseHex) });
-    return out;
-}
-
 // ── Contrast (WCAG 2.x) ──
 function luminance(c) {
     return 0.2126 * toLinear(c.r) + 0.7152 * toLinear(c.g) + 0.0722 * toLinear(c.b);
@@ -340,6 +333,8 @@ function inkOn(c) {
 function shades(c, count) {
     count = count || 7;
     var o = toOklch(c);
+    // A color darker than the darkest step (or lighter than the lightest) is its own end
+    var lo = Math.min(0.18, o.L), hi = Math.max(0.96, o.L);
     var mid = Math.floor(count / 2);
     var out = [];
     for (var i = 0; i < count; i++) {
@@ -347,7 +342,7 @@ function shades(c, count) {
             out.push(toHex(c, false));
             continue;
         }
-        var L = i < mid ? o.L - (o.L - 0.18) * (mid - i) / mid : o.L + (0.96 - o.L) * (i - mid) / (count - 1 - mid);
+        var L = i < mid ? o.L - (o.L - lo) * (mid - i) / mid : o.L + (hi - o.L) * (i - mid) / (count - 1 - mid);
         out.push(toHex(fromOklch(L, o.C, o.H), false));
     }
     return out;
@@ -393,8 +388,9 @@ var NAMES = [
 
 var _labs = null;
 
-// "Cornflower blue" when it's a match, "Near cornflower blue" when it's close
-function nameOf(c) {
+// "Cornflower blue" when it's a match, "Near cornflower blue" when it's close.
+// near: "Near %1" in the person's language (the CSS names stay English).
+function nameOf(c, near) {
     if (!c)
         return "";
     if (_labs === null) {
@@ -422,5 +418,5 @@ function nameOf(c) {
     }
     if (bestD < 0.006)
         return best;
-    return "Near " + best.charAt(0).toLowerCase() + best.slice(1);
+    return (near || "Near %1").replace("%1", best.charAt(0).toLowerCase() + best.slice(1));
 }

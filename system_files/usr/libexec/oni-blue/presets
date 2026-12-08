@@ -32,7 +32,6 @@ import fcntl
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -253,7 +252,10 @@ class Invalid(Exception):
 
 
 def log(*a):
-    print("presets:", *a, file=sys.stderr)
+    try:
+        print("presets:", *a, file=sys.stderr)
+    except OSError:
+        pass  # the app that ran us is gone (the tab closed mid-save): keep going
 
 
 # ── Keys ──

@@ -215,7 +215,7 @@ PanelWindow {
 
                         StyledText {
                             width: parent.width
-                            text: CM.nameOf(win.c)
+                            text: CM.nameOf(win.c, win.t("Near %1"))
                             font.pixelSize: Theme.fontSizeSmall
                             color: Theme.surfaceVariantText
                             elide: Text.ElideRight

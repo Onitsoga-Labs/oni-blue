@@ -21,7 +21,7 @@ Item {
     readonly property string annotationDir: "/usr/share/unicode/cldr/common/annotations/"
 
     property var pluginService: null
-    property string trigger: ":"
+    property string trigger: ":"   // fixed: Super+. types it (no setting, so an old one can't strand it)
 
     signal itemsChanged
 
@@ -59,7 +59,6 @@ Item {
     }
 
     function loadSettings() {
-        trigger = setting("trigger", ":");
         enterAction = setting("enterAction", "type") === "copy" ? "copy" : "type";
         const tone = parseInt(setting("skinTone", "0"));
         skinTone = tone >= 0 && tone <= 5 ? tone : 0;
@@ -74,14 +73,8 @@ Item {
     function loadUsage() {
         if (!pluginService)
             return;
-        let recent = pluginService.loadPluginState(pluginId, "recent", null);
+        const recent = pluginService.loadPluginState(pluginId, "recent", []);
         const uses = pluginService.loadPluginState(pluginId, "uses", {});
-        if (recent === null) {
-            // First run: bring over the recent list of the old "emojiPicker" plugin
-            const old = pluginService.loadPluginData("emojiPicker", "recent", []);
-            recent = toArray(old).map(Emoji.baseKey).slice(0, Emoji.MAX_RECENT);
-            pluginService.savePluginState(pluginId, "recent", recent);
-        }
         usage = {
             recent: toArray(recent),
             uses: uses && typeof uses === "object" ? uses : {}

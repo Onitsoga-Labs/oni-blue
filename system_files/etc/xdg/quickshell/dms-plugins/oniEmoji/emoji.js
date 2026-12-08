@@ -136,11 +136,6 @@ function keyOf(s) {
     return s.replace(FE0F, "");
 }
 
-// The id of a skin tone version: the emoji without its tone and without FE0F
-function baseKey(s) {
-    return keyOf(String(s)).replace(/\uD83C[\uDFFB-\uDFFF]/g, "");
-}
-
 function capitalize(s) {
     return s.charAt(0).toUpperCase() + s.slice(1);
 }
