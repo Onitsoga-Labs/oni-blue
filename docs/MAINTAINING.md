@@ -22,7 +22,13 @@ scripts/make-iso.sh              # live installer ISO -> output/iso/install.iso
 VM_NOGL=1 scripts/run-vm.sh --iso   # try the installer in a VM
 scripts/check-credits.sh         # every upstream credited in README.md
 python3 scripts/check-translations.py   # every string in every DMS language
+python3 scripts/check-build-checks.py   # every build check can fail (no A && B, no bare ! cmd)
 ```
+
+Build checks run under `set -e`, which ignores a failure in `A` of `A && B` and never
+stops on `! cmd`. Write `A; B`, `( ! cmd )`, and `if A; then B; fi` for a step that runs
+only sometimes. `scripts/check-build-checks.py` enforces this before every build and in CI:
+about 55 checks in build.sh had passed while broken (2026-12-08).
 
 Only one build or VM runs at a time on the build machine. When two sessions share it,
 give each VM its own socket folder, so keys and screenshots never reach the other VM:
@@ -517,8 +523,11 @@ wallpaper paths with a user name, recent items).
   the person took over: that app goes on a released list and is never renamed or hidden
   again. An override or hide we didn't make is never touched.
 - It runs again when DMS reloads menu entries (`DesktopEntries` `applicationsChanged`), when
-  `appOverrides` or `hiddenApps` change, when a setting changes, and every 5 minutes (profile
-  renames change no file DMS watches). Switching the plugin off (Settings → Plugins sets
+  `appOverrides` or `hiddenApps` change, when a setting changes, and every 5 minutes while
+  there are web apps (profile renames change no file DMS watches). It shares each scan as
+  its plugin global `scan`; the launcher uses that and runs `browser-picker --web-apps-json`
+  itself only while this plugin is off. No `launcher` capability in `plugin.json`: DMS
+  reloads such plugins on every settings save. Switching the plugin off (Settings → Plugins sets
   `enabled: false`, then destroys the daemon) undoes what it set; a shell restart doesn't.
 - `dms ipc call oniWebApps status` prints what it owns and sees; `refresh` scans again.
 - **When DMS updates**, check in the source: those six `SessionData` functions and the
@@ -543,18 +552,24 @@ The timer starts only when a container exists (its `ConditionPathExists`), so
   `manager=distrobox`. Only the container's upper dir (what was added after it was made)
   counts, so the base image's own entries never show up. The upper dir belongs to a
   subuid with mode 0700, so it reads it through `podman unshare`. It reads a container's
-  files only when its app folder's time changed (state in
-  `~/.local/state/oni-blue/container-apps.json`).
+  files again when its app folder's time changed, or when one of its copies is gone or
+  now belongs to another container, so a copy you delete by hand comes back while the app
+  is there. It writes its state (`~/.local/state/oni-blue/container-apps.json`) only when
+  something changed, to a `.tmp` file it renames over the old one.
 - A copy keeps the entry's own file name, which is the app id its window reports, so
   the dock (Quickshell's `DesktopEntries.heuristicLookup`: id, then `StartupWMClass`)
   matches the window and the pin. When that name is taken (a system app, a Flatpak, a file
-  of your own), it becomes `<container>-<name>.desktop` with a `StartupWMClass` and
-  " (container)" after the name.
+  of your own, or the same app's copy from another container), it becomes
+  `<container>-<name>.desktop` with a `StartupWMClass` and " (container)" after the name.
 - `Exec` goes through `toolbox run -c <name>` or `distrobox-enter -n <name> --`, desktop
   actions too. `TryExec`, `DBusActivatable` and `X-Flatpak*` are dropped. Icons are copied
   to `~/.local/share/oni-blue/container-apps/icons/<container>/` and named by path.
-- Copies carry `X-Oni-Container=<name>`; only those are ever changed or removed. Hidden,
-  terminal and `OnlyShowIn` entries are skipped.
+- Copies carry `X-Oni-Container=<name>`, and each container changes or removes only its
+  own: after `toolbox rm` of one container, or removing the app inside it, the same app
+  from another container keeps its entry. Hidden, terminal and `OnlyShowIn` entries are
+  skipped.
+- Offline test: `scripts/test-container-apps/run.sh` (folders stand in for containers,
+  `bin/podman` for podman; CI runs it) must end with `failed 0`.
 - No toolbox made ahead of time (owner, 2026-12-05): `toolbox create` downloads about
   390 MB (`fedora-toolbox:45`, x86, 2026-12-05) and most people never need one. The
   Toolbox app (below) opens the one you have, or offers to make one. Desktop apps come
@@ -723,7 +738,7 @@ The window (2026-12-07), our own Quickshell app like Security; it runs only whil
 | Launcher | `/usr/libexec/oni-blue/ai-tools-app`: focuses the open window (`hyprctl clients -j`, title and class), else `exec qs -n -p …/shell.qml` |
 | The list | `ai-tools list --json` (after `remove_old_entries`, like the terminal list): one object per row with `id` (the command line's), `name`, `by`, `group` (`agents` or `local`), `logo` (its file in `ai-tools-app/logos`, or empty), `letters` and `color` (the tile for a tool with no logo, from `LOOKS`), `cli` {`id`, `name`, `cmd`, `ok` (made for this PC), `installed`, `open` (an agent: Open starts it in the terminal)} and `app` {`id`, `name`, `ok`, `installed`, `own`, `open`} or null. Rows whose command line isn't made for this PC are hidden |
 | Search | Every word typed must be in the name, maker, command or app name (accents ignored), so "chatgpt" finds Codex. The pick follows the typing: a name or command that starts with the first word, else the first match. Arrows move through the list, Enter goes to the tool's first button, Escape clears the search, then closes. Typing anywhere goes to the search. All, or Installed only |
-| Changes | One at a time: `bash -c 'ai-tools install\|remove ID 2>&1 \| stdbuf -oL tr "\r" "\n"'`, so a progress bar's redraws arrive as lines. A line that's only a bar and a percentage moves the bar (`line()`); the others show under the tool, the last 300, selectable, without color codes. More clicks wait in line (`queue`). The exit code says done or not, then the list is read again. Closing while one runs asks once more |
+| Changes | One at a time: `bash -c 'ai-tools install\|remove ID 2>&1 \| stdbuf -oL tr "\r" "\n"'`, so a progress bar's redraws arrive as lines. A line that's only a bar and a percentage moves the bar (`line()`); the others show under the tool, the last 300, selectable, without color codes. More clicks wait in line (`queue`). The exit code says done or not, then the list is read again. Closing while one runs asks once more, Super+Q too: the window comes straight back with the warning |
 | Open | An agent's command line: `ai-tools run ID`, in the default terminal. A desktop app: `ai-tools open ID` starts its menu entry with `gio launch` (found in the app's `files` list), else our launcher script in `~/.local/bin`, else (Hermes Desktop) the program itself. Factory gets no Open button: its own installer writes its entry, which the launcher shows |
 | Testing | `scripts/test-aitools-app/run.sh [OUT]`, in the dev image (it needs python3, and DMS's icon font for the real look): `podman run --rm -v "$PWD:/repo:z" -w /repo -e HOME=/tmp/h -e XDG_RUNTIME_DIR=/tmp/xdg localhost/oni-blue-dx:dev bash -c 'mkdir -p /tmp/h /tmp/xdg && chmod 700 /tmp/xdg && scripts/test-aitools-app/run.sh output/aitools-shots'`. Ten states with a stand-in `ai-tools` (`bin/`): start, a search, Installed only, installing with its bar, a failure, done, no match, models, German, Arabic. `ONI_AI_TOOLS_CMD`, `ONI_AI_SEARCH`, `ONI_AI_FILTER`, `ONI_AI_PICK`, `ONI_AI_DO`, `ONI_AI_SHOT` |
 
@@ -846,10 +861,18 @@ Desktop apps (`update_app` and friends in `ai-tools`):
 - Factory and Hermes Desktop have their own installers (`own_app`), which `ai-tools` runs
   and checks by the file they leave. Factory's updates itself; Hermes Desktop is rebuilt
   by `hermes update`.
-- `oni-ai-apps-update.timer` (every account, daily) runs `ai-tools update`, which updates
-  the apps installed in that account and skips the ones with their own installer. It does
-  nothing for an account with no apps. An app that's running keeps the old version until
-  it's restarted, and the timer sends a notification saying so.
+- `oni-ai-apps-update.timer` (every account, at midnight, or within 10 minutes of signing
+  in or waking the PC when that run was missed) runs `ai-tools update`, which updates the
+  apps installed in that account and skips the ones with their own installer. It does
+  nothing for an account with no apps, and skips the run with no network (`nm-online` in
+  `ExecCondition`). An app that's running keeps the old version until it's restarted, and
+  the timer sends a notification saying so. One app's failure is one line in the journal
+  (`<app>: <why>`) and never stops the others.
+- Downloads give up when they stay under 1 KB/s for a minute, so a stalled server never
+  holds an app's lock. GitHub's API answers 60 requests an hour per internet address
+  without a sign-in; past that, `ai-tools` says to try again in an hour.
+- Offline test: `python3 scripts/test-ai-tools/run.py` (a fake `curl` serves the feeds
+  from a folder; CI runs it) must end with `failed 0`.
 - To add an app: an `app(...)` in its row with where it comes from (`apt`, `github`,
   `yml`, `json`, `page` or `redirect`) and its format, and test install, update and remove
   in a container (below). To add a row: `row(...)` with a `cli(...)` that has the install
@@ -931,7 +954,8 @@ does for it what `ai-tools update` does for the desktop apps:
   download) isn't fetched. Built-in graphics stay off, as Ollama ships it.
 - `oni-ollama.service` (a user unit) runs `ollama serve` on 127.0.0.1:11434. `--install`
   enables it for that account only. `oni-ollama-update.timer` is on for every account and
-  does nothing without `~/.local/share/ollama/current`.
+  does nothing without `~/.local/share/ollama/current`. It runs at midnight like the AI
+  apps' timer and skips the run with no network.
 - Cloud models and web search send prompts to ollama.com, and the server asks ollama.com
   for model suggestions every 4 hours. `--install` writes `~/.ollama/server.json` with
   `"disable_ollama_cloud": true` if the file doesn't exist, which stops all three (privacy
@@ -977,9 +1001,11 @@ is sent.
   **Dictation** in the launcher (`com.onitsoga.OniBlue.Dictation.desktop`, `dictation
   open`) asks the same, or says how it works once it's on; ARM images hide it.
 - Older accounts: their `dms/binds.lua` came from `/etc/skel` before dictation existed,
-  so `Alt+Space` did nothing (owner, 2026-12-07). `general.lua` binds it while neither
-  `binds.lua` nor `binds-user.lua` has an `"ALT + SPACE"` bind; turning dictation on adds
-  the line to `binds.lua`, and from then on the account's own line is the only one. A
+  so `Alt+Space` did nothing (owner, 2026-12-07). `general.lua` binds it while none of
+  `binds.lua`, `binds-user.lua` and the person's own `hyprland.lua` has an
+  `"ALT + SPACE"` bind (binds on one key add up: a launcher of theirs on Alt+Space would
+  also start dictation). Turning dictation on adds the line to `binds.lua` after the same
+  check (`add_key`), and from then on the account's own line is the only one. A
   person who moves the key in DMS Settings → Keybinds gets an unbind line there, so ours
   steps aside too. Lua binds show in `hyprctl binds -j` as a function: check the
   description (`Dictation (talk to type)`).
@@ -1112,8 +1138,13 @@ rendering things." What each kind needs, and where it comes from:
   - **Folders.** The slicers' Flatpaks see the home folder, `/media` and `/run/media`
     (Flathub manifests), never `/tmp`, where agents like to work. The wrapper also shares,
     for that run only, the folder it starts in and the nearest existing folder of every
-    path in its arguments (`-o /tmp/x.gcode`, `--outputdir=/tmp/o`, Orca's `"a.json;b.json"`),
-    skipping the home folder and Flatpak's reserved ones (`/usr`, `/etc`, `/app` and so on).
+    path in its arguments (`-o /tmp/x.gcode`, `-o/tmp/x.gcode`, `--outputdir=/tmp/o`, Orca's
+    `"a.json;b.json"`), skipping the home folder and Flatpak's reserved ones (`/usr`,
+    `/etc`, `/app` and so on). It shares each folder as the arguments name it (`/mnt/data`,
+    not `/var/mnt/data`): `/mnt`, `/opt` and `/srv` are links into `/var`, and the app only
+    finds `/mnt/data` when that's the path shared.
+  - **Stopping.** `flatpak run --die-with-parent`: Flatpak hands over to bwrap, so an
+    agent's timeout kills only bwrap's first process; this flag ends the app with it.
   - **PrusaSlicer** runs `--command=prusa-slicer`. The Flatpak's default command starts the
     slicer in the background, so it would return before the G-code exists.
   - **CuraEngine** sits inside Cura's AppImage bundle (`/app/cura`). Its loader is a path
@@ -1145,15 +1176,17 @@ rendering things." What each kind needs, and where it comes from:
     ships only as an AppImage, which Gear Lever keeps as `~/AppImages/pancakeslicer.appimage`.
     Its CLI and MCP server are bundled inside (`resources/engine/orca-webapp-server`).
     `/usr/libexec/oni-blue/bin/pancakeslicer-cli` finds the AppImage (Gear Lever's folder,
-    `~/Applications`, `~/Downloads`, or `PANCAKESLICER_APPIMAGE`), mounts it with
+    `~/Applications`, or `PANCAKESLICER_APPIMAGE`), mounts it with
     `--appimage-mount` and runs the CLI from the mount. Then it becomes the CLI (`exec`),
     so MCP's stdin and signals reach it directly. `setpriv --pdeathsig TERM` ends the
     mount when the CLI ends, even after `kill -9`. `pancakeslicer-cli mcp` talks to the open
     app (it reads `~/.config/PancakeSlicer/local-connection.json`). `pancakeslicer-cli mcp
     --local` runs its own engine with no app open: the wrapper adds the engine, resources,
     the app's preset folder and the two manifest variables, the same ones the app passes
-    its server. To add it to Claude Code: `claude mcp add pancakeslicer -- pancakeslicer-cli mcp`.
-    Tested 2026-12-08 in the VM with the 0.5.14 AppImage (`check-pancake.sh`):
+    its server. It never looks in `~/Downloads` and never makes a file executable, because
+    a web page can drop a file with that name in Downloads. To add it to Claude Code:
+    `claude mcp add pancakeslicer -- pancakeslicer-cli mcp`.
+    Tested 2026-12-08 in the VM with the 0.5.14 AppImage (`scripts/vm-checks/run.sh pancake`):
     - the app opens, and `mcp` reaches it;
     - `mcp --local` lists 18 tools, slices a cube on "Prusa MK4S 0.4 nozzle" and downloads
       293 KB of G-code;
@@ -1394,7 +1427,8 @@ source showed why that doesn't work:
   rule can't tell a check from an install, so admin-only installs would give every
   standard account an admin password prompt at each check, from login on.
 - It would protect nothing: `AutomaticUpdatePolicy=stage` (`/etc/rpm-ostreed.conf`) has
-  `rpm-ostreed-automatic.timer` (root, 1 h after boot, then daily) prepare the same
+  `rpm-ostreed-automatic.timer` (root, at midnight, with our drop-in
+  `rpm-ostreed-automatic.timer.d/10-oni-blue-nightly.conf`) prepare the same
   signed update for the whole PC, and any restart applies it.
 
 | What | Who |
@@ -1421,6 +1455,19 @@ Apps update without anyone asking: `oni-flatpak-update.timer` (root, daily) for 
 installed for everyone, and `oni-flatpak-update-user.timer` (each account, daily, only
 when `~/.local/share/flatpak/repo` exists) for apps installed "just for me". Homebrew
 updates as its owner (`brew-update.timer` every 6 h, `brew-upgrade.timer` every 8 h).
+
+The update timers (the system's, Flatpak's, AI apps', Ollama's, Thorium's, browsers' from
+their makers) run at midnight: `OnCalendar=daily`, `Persistent=true` and
+`RandomizedDelaySec=10min`. A PC that was off then catches up within 10 minutes of
+starting, one that was asleep as it wakes. Fedora's `OnBootSec=1h` and
+`OnUnitInactiveSec=1d`, like our old `OnBootSec`/`OnUnitActiveSec` timers, count only
+time awake, so a laptop that sleeps got its updates days late (`Persistent=` does
+nothing without `OnCalendar=`). Each of those services has `ExecCondition=/usr/bin/nm-online
+-q -t 30`: the timer also fires the moment a PC wakes, before Wi-Fi is back, and with no
+network the run is skipped, not failed. The weekly clean-up (`oni-housekeeping.timer`,
+no network needed) uses the same settings with `OnCalendar=weekly`. `oni-flatpak-update.service` runs no `flatpak uninstall --unused`
+after the update: as root it counts only root's own apps, so it removed the runtimes of
+apps people installed just for themselves. `ujust clean-system` does it as the person.
 
 ### Accounts (owner, 2026-12-06)
 
@@ -1702,7 +1749,10 @@ and "Back to Oni Blue's defaults" (`presets reset`) still sets it.
 **Nothing applies until Save** (owner, 2026-11-30). A tile, the ⌘ switches or "Back to
 Oni Blue's defaults" only changes a draft in the tab, which the lists show as a preview.
 The bar at the bottom (DMS's own "Unsaved changes", "Save" and "Cancel") runs one
-`presets apply` with every part that changed. Defaults set every part again. Cancel, or
+`presets apply` with every part that changed, under `setsid -f -w`: leaving the tab or
+closing the dash mid-save doesn't stop it halfway (Hyprland's autoreload would stay
+paused), and the open tab still gets its answer. Defaults set every part again (gestures
+only while the Gestures plugin is on). Cancel, or
 leaving the tab, drops the draft. "Check for newer presets" only downloads.
 
 **Never fight DMS** (owner, 2026-11-30). Every change goes in through DMS (`dms keybinds`,
@@ -1916,8 +1966,13 @@ because that build only sees `build_files/`. It fails when:
 - a `translations/` folder under `system_files/` or `installer/files/` lacks a language
   file, a file isn't valid JSON in DMS's format, a translation is empty, or two
   languages have different keys;
-- a `t("...")` or `trFor("<id>", "...")` string in the `.qml` and `.js` files next to that
-  folder is not a key (`<id>` is plugin.json's `id`, or the folder's name);
+- a `t("...")`, `i18n.tr("...")`, `words.tr("...")` (`OniWindowButtons.qml`) or
+  `trFor("<id>", "...")` string in the `.qml` and `.js` files next to that folder is not a
+  key (`<id>` is plugin.json's `id`, or the folder's name);
+- a translation drops or adds a `%1`, `%2`... (the app would show the bare number, or
+  lose the name it fills in);
+- a term sits under a context other than itself (our apps look a word up as
+  `data[term][term]`, so it would never be found);
 - a string the code translates from a data file at run time isn't a key: `DATA_TERMS`
   lists them (today the installer's account pictures, every `name` in
   `branding/avatars/avatars.json`). New pictures need their names in all languages;
@@ -2186,8 +2241,10 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   `~/.config/xdg-terminals.list` (first line wins), the file `xdg-terminal-exec` uses
   (installed, so apps that open a terminal follow it). Skel seeds it with Ghostty, so
   DMS shows it; `/etc/xdg/xdg-terminals.list` is the default for accounts without one.
-  DMS's own launcher runs terminal apps with its session `terminalOverride`, or
-  `$TERMINAL`, not this list.
+  DMS runs terminal apps with DMS Settings → Launcher → Terminal (`terminalOverride`),
+  else `$TERMINAL`, which `/etc/xdg/uwsm/env-hyprland` sets to `xdg-terminal-exec`, so
+  they follow this list too (DMS's own fallback, xterm, isn't installed). Our launcher's
+  Ctrl+Enter does the same, and so does safe mode.
 - Mail and Maps (ONI-155): DMS Settings → Default apps reads `x-scheme-handler/mailto`
   and `x-scheme-handler/geo` (`DefaultAppsTab.qml`) and lists the visible apps that claim
   them. Oni Blue ships no mail or maps app, so `/usr/libexec/oni-blue/web-handler` and
@@ -2715,6 +2772,8 @@ them as StatusNotifierItems.
   top of Plasma's tree (today `c_ptr.h` and `config-workspace.h`).
 - **Runs as** `oni-xembed-tray.service` (user, enabled globally, only in the Hyprland
   session, not for the greeter), after DMS. Check: `systemctl --user status oni-xembed-tray`.
+  To turn it off for one account: `systemctl --user mask oni-xembed-tray.service`
+  (`disable` can't: it's enabled globally).
 - Flatpak apps already reach DMS's tray: `oni-flatpak-tray.service` lets every Flatpak
   talk to `org.kde.StatusNotifierWatcher`.
 
@@ -2846,7 +2905,8 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   the three MokManager steps first; the stick card, its auto-restart and Restart wait
   for **Got it** (`doneReady`). French keyboards get a line about the US layout
   (universalblue's a is the Q key on AZERTY). More in Graphics (NVIDIA images) → Secure Boot.
-- **ARM: `--no-vm`** (CI's ARM runner, no KVM). The same steps run as root on the machine
+- **CI: `--no-vm`** (both architectures: GitHub's ARM runner has no KVM, and on x86 the
+  builder VM took about 60 minutes against 30 this way, 2026-12-08). The same steps run as root on the machine
   through sudo: root's image storage for this build only is `output/iso/work/storage`
   (`CONTAINERS_STORAGE_CONF`), your storage is read the same read-only way, and
   `output/iso/work` goes at exit (its mounts first). It needs passwordless sudo, so it's
@@ -3136,6 +3196,13 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     installer image with a fake sudo/backend: with answers it must hand `finish` the
     expected `account.json` and restart; without, it must touch no disk.
 - Known traps, already handled:
+  - The copy (`bootc install to-filesystem`) writes each image layer to a temporary
+    file before it goes to the disk, in `$TMPDIR`, else `/var/tmp`. In the live system
+    `/var/tmp` is the root overlay in `/run`, a tmpfs of 20% of the RAM (1.6 GB with
+    8 GB). A test ISO of an image that wasn't repacked (`ONI_RECHUNK=0`) has a 2 GB layer
+    and failed there with "no space left on device" (VM, 2026-12-08). The published
+    image's biggest layer is 531 MB compressed, more unpacked, so a PC with 4 GB would
+    fail the same way. `oni-install` runs bootc with `TMPDIR=/tmp`, its own tmpfs of 50%.
   - The builder's work folder must be on a real disk
     (`-v …/osbuild:/var/cache/image-builder/store`). Overlay-on-overlay fails when it
     copies the OS image into the ISO.
@@ -3531,7 +3598,13 @@ and a broken PIN service only leaves the password. Only on an encrypted disk.
   stderr, a JSON line on stdout) or a key with `pamu2fcfg` into
   `~/.config/Yubico/u2f_keys` (another key adds `:credential` to the same line), and
   removes them. fprintd asks for the person's password before it adds or removes a finger
-  (polkit `auth_self_keep`, in DMS's own dialog). After an add the page sets DMS's own `enableFprint` or `enableU2f`, as
+  (polkit `auth_self_keep`, in DMS's own dialog). A key needs the login password too: the
+  page asks for it, and `oni-auth key-add|key-remove` read it on stdin and check it with
+  `unix_chkpwd`, which answers only for the person's own account. Without it, anyone at
+  an unlocked screen could add their own key and use it at the lock screen and for sudo.
+  Adding gives up after two minutes for a finger (`timeout 120 fprintd-enroll`, DMS's
+  password prompt included) and one for a key (`timeout 60 pamu2fcfg`), with
+  `{"ok":false,"why":"timeout"}`. After an add the page sets DMS's own `enableFprint` or `enableU2f`, as
   the person asked by clicking. DMS's probe (`Common/settings/Processes.qml`) looks for
   `pam_fprintd.so` and `pam_u2f.so` (packages `fprintd-pam` from the base, `pam-u2f`
   and `pamu2fcfg` ours) and runs `fprintd-list`. DMS Settings → Lock Screen → "Use
@@ -3749,7 +3822,13 @@ never stops WirePlumber and sound.
   (minus the ISP plumbing and OBS's virtual camera), and the popout says apps that open
   the device themselves can still see them.
 - An app holding `/dev/video*` while off: `privacy-apps users` (never root) finds it in
-  `/proc/*/fd`; the popout names it with Close (`SIGTERM` to its main process).
+  `/proc/*/fd`; the popout names it with Close (`SIGTERM` to its main process). It runs
+  every 3 s while the popout is open, or while the camera is off and it found an app or a
+  camera is `kept`. With the camera on and the popout closed it doesn't run, and what it
+  found is dropped.
+- Close for a Flatpak app: PipeWire has only its process id inside the sandbox, so Close
+  runs `privacy-apps close-app <app id>`: `SIGTERM` to the sandbox's main process
+  (`child-pid` from `flatpak ps`; `flatpak kill` would send `SIGKILL`).
 - Root helper safety: through pkexec (`PKEXEC_UID` set) it only takes `off` and `on`;
   `detach` checks the interface name and does nothing unless the file exists.
   `com.onitsoga.oniblue.camera.policy` is `allow_active yes` for that exact path only.
@@ -3801,8 +3880,9 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   so a reload keeps it.
 - The person's rules: `/etc/oni-blue/firewall.d/*.nft`, never shipped by the image, so
   updates keep them. They load in the same nft call as ours. If one has an error, ours load
-  alone (the firewall is never down), the service shows as failed, and
-  `ujust firewall status` shows the error. Their own nft rules go in the chains
+  alone (the firewall is never down) and `ujust firewall status` names the error. That
+  still counts as loaded: the service stays active, so rule changes keep applying and the
+  Security app shows the firewall on. Their own nft rules go in the chains
   `local_input` and `local_forward` (they run before the open ports and the bridges).
 - Rules (owner, 2026-12-07): `/etc/oni-blue/firewall-rules.json`, `{"version": 1,
   "rules": [{id, name, ports, proto, on, icon?, about?}]}`. Each has a name, ports
@@ -3810,30 +3890,50 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   off closes them, even above 1024; where an on and an off rule overlap, on wins. Ports no
   rule names keep the default. `load` turns the rules into the `open_tcp`/`open_udp` sets
   (jq: `[[1025, 65535]]` minus the off ranges, plus the on ranges, merged) and loads them
-  in the same nft call as the table.
+  in the same nft call as the table. A range nft can't take (a typo in a hand-edited file:
+  `80-70000`, `8o`) drops alone (`iv` in `IV`), so the rest still loads; the Security app
+  reads ranges the same way (`ivs`).
 - The defaults: `/usr/share/oni-blue/firewall/default-rules.json` (SSH 22/tcp, Web server
   80 and 443/tcp, LocalSend 53317, KDE Connect 1714-1764, Syncthing 21027 and 22000,
   Steam 27031-27037; the last four TCP and UDP). All off. Names and `about` lines are
   translated in the Security app (`DATA_TERMS` in `scripts/check-translations.py`).
-  `flatpaks` and `paths` name the app, for the first load below. The image never ships
+  `flatpaks` and `paths` name the app, for the first load below. `paths` are the
+  commands a package layered with rpm-ostree (or Homebrew's syncthing) puts there:
+  `/usr/bin/kdeconnect-cli`, `/usr/bin/syncthing`, `/usr/bin/steam`. The build fails if
+  one is in the image, since its rule would start on everywhere. The image never ships
   `/etc/oni-blue/firewall-rules.json` (build check).
 - The first load as root without that file writes it: the defaults, with the rule on for
   an app already installed (a system or per-account Flatpak, or a path), so an update
   doesn't close a port that was open before. Old `add`/`delete element` lines in
   `local.nft` (what `open` and `close` wrote before rules) become rules, matched to a
-  default rule with the same ports or named "Port N", and leave `local.nft`. At boot that
+  default rule with the same ports and protocol or named "Port N". Of those lines the last
+  for each port and protocol counts, and a TCP and a UDP line that agree become one line
+  for both (the old Apps card wrote two, so KDE Connect's close lines match its rule). A
+  close line that overlaps a default rule whose app is here turns that rule off: on wins,
+  so leaving it on would reopen a port closed before the update. The lines leave
+  `local.nft` only once the rules file is written (a failed write keeps them for the next
+  boot). The unit's `ProtectHome=read-only` lets the first load see apps installed per
+  account (`~/.local/share/flatpak`, Homebrew in `/var/home/linuxbrew`); `true` hid
+  `/var/home`, and their rules started off. The helper sets `umask 022`: the Security app
+  reads the rules file as the person, even after a `sudo` from a `umask 077` shell. At boot that
   is `oni-firewall.service`, whose `ProtectSystem=full` keeps `/etc` read-only except
   `/etc/oni-blue` (`ReadWritePaths`; `tmpfiles.d/oni-blue-etc.conf` makes the folder).
   Without that line the save failed at every boot until the first change (VM, 2026-12-08).
 - Commands (root, through pkexec from the app): `rule-save ID|new NAME PORTS tcp|udp|both
   on|off`, `rule-on ID on|off`, `rule-delete ID`. Each checks its input (name 1-40
   characters, no control characters; ports 1-65535, ranges, commas, at most 100
-  characters) and reloads. `open 8080/tcp` and `close 8080/tcp` still work for `ujust
-  ssh` and scripts: a rule with exactly those ports and protocol is turned on or off,
-  else a new "Port 8080" rule is added. ssh: `ujust ssh on` (opens 22, enables sshd).
+  characters) and reloads. `rule-delete` refuses (exit 4) an off rule with ports above
+  1024: they're open when no rule names them, so deleting it would open them (the Security
+  app hides Delete there). `open 8080/tcp` and `close 8080/tcp` still work for `ujust
+  ssh` and scripts: every rule with exactly those ports and protocol turns on or off, else
+  a new "Port 8080" rule is added. `close` changes nothing and exits 5 when another rule
+  that's on opens the port (Web server for `close 80/tcp`): on wins, so it would stay
+  open. The message names the rule. ssh: `ujust ssh on` (opens 22, enables sshd).
 - Tests: `build_files/build.sh` loads the rules in a throwaway namespace (8080 open,
-  53317 closed by its off rule, an old `open 22` line moved to the SSH rule) and runs
-  `list` as `nobody` (six rules, writes nothing).
+  53317 closed by its off rule, an old `open 22` line moved to the SSH rule, KDE Connect's
+  old TCP and UDP close lines still closed with the app there, a broken personal file that
+  still counts as loaded, a saved rule with a typo that still loads, `rule-delete` keeping
+  an off rule above 1024) and runs `list` as `nobody` (six rules, writes nothing).
 - Going back: `ujust firewall use-firewalld` (disables ours, enables firewalld; the unit
   has `Conflicts=firewalld.service`). `ujust firewall use-oni` returns. The choice is a
   symlink in `/etc`, so updates keep it. `firewall-cmd` guides need `use-firewalld`.
@@ -3846,7 +3946,10 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
 - VM test: `nft list ruleset` (ours plus libvirt's, no firewalld), a NAT VM gets DHCP and
   reaches the internet, Podman with `-p`, 8080 reachable and 22
   and 445 refused from the host, the SSH rule on kept after a reboot and an update, a
-  broken personal file, `systemctl --failed` empty. Hotspot needs real hardware.
+  broken personal file, `systemctl --failed` empty, LocalSend's rule on at first load
+  when only an account has its Flatpak, `rule-delete` keeping an off rule above 1024, a
+  typo in the saved file (the table still loads), and `close` refused inside an on rule's
+  range (`scripts/vm-checks/check-firewall.sh`). Hotspot needs real hardware.
 
 ### Security app (2026-12-03; was the Firewall app, ONI-191, 2026-12-02)
 
@@ -3864,7 +3967,7 @@ intuitive, nothing left to guessing. It runs only while open: closing the window
 | Fingerprint and keys | Add or remove (`oni-auth`); after an add, DMS's `enableFprint` / `enableU2f` through `dms ipc call settings set` | Everyone, own account |
 | Auto-login | One switch: DMS's own `greeterAutoLogin` (`dms ipc call settings set`). DMS then applies it its own way (`dms-greeter sync --autologin`, which needs the administrator's password: DMS's toast and Settings → Greeter → Apply changes). The page reads `/etc/greetd/config.toml` and shows "One more step" with a button to that DMS page until `[initial_session]` names the person | The main account only; others read why |
 | Saved passwords | The keyring open or locked, opening it, fixing one that opens with an older password, a password manager, and who answers ssh for keys (`passwords`, below) | Everyone, own account |
-| Accounts | Every account (uid 1000+, a real shell): you, the main account, admins. An admin resets another account's password (`oni-pin reset NAME`); adding, removing and admin rights stay in DMS Settings → Users (a button) | Admins (wheel) |
+| Accounts | Every account (uid 1000+, a real shell): you, the main account, admins. An admin resets another account's password (`oni-pin reset NAME`); adding, removing and admin rights stay in DMS Settings → Users (a button). The rows rebuild only when `getent`'s answer changes, so a failed reset keeps what the admin typed | Admins (wheel) |
 | Firewall | The firewall page, as below | Everyone (changes ask through pkexec) |
 
 **Who may do what** (oni-pin decides; the window only hides what doesn't apply):
@@ -3888,7 +3991,7 @@ intuitive, nothing left to guessing. It runs only while open: closing the window
 | The window | `system_files/usr/share/oni-blue/security-app/shell.qml` (`FloatingWindow`, title `Security`, class `org.quickshell`; floats in the middle by the `oni-security-app` rule in `hypr/rules.lua`, like Wallpapers). Pages are `Page` items shown by `root.view`; the menu is `SideItem`s, like Wallpapers' sidebar. Words in `translations/<lang>.json` through `OniI18n.qml` (a link to `../i18n/OniI18n.qml`). Colors and font from DMS's cache (`~/.cache/dms/dms-colors.json`, `dms-typography.json`), icons from DMS's Material Symbols font |
 | Launcher | `/usr/libexec/oni-blue/security-app [page]` (`password`, `pin`, `finger`, `autologin`, `passwords`, `accounts`, `firewall`): focuses the open window (`hyprctl clients -j`, title and class), else `ONI_SECURITY_PAGE=page exec qs -n -p …/shell.qml`. `com.onitsoga.OniBlue.Security.desktop` runs it, icon `security-high`, keywords for firewall, password, PIN and the rest. `firewall-app` is gone (build check) |
 | Title bar | None (`org\.quickshell	nobar	Security` in `hypr/hyprbars-defaults.txt`): it draws its own maximize and close (`/usr/share/oni-blue/qml/OniWindowButtons.qml`), like Wallpapers |
-| Passwords | Typed into the window (like DMS's own forms), sent on `oni-pin`'s stdin, one per line, never on a command line. One change at a time (`job()`); the answer shows as a note at the bottom (`why` maps `oni-pin`'s and `oni-auth`'s reasons) |
+| Passwords | Typed into the window (like DMS's own forms), sent on `oni-pin`'s stdin, one per line, never on a command line. One change at a time (`job()`); the answer shows as a note at the bottom (`why` maps `oni-pin`'s and `oni-auth`'s reasons). While a change runs, Escape, the close button and Super+Q don't quit (`quit()`): the note says "Wait until this finishes." above the job's own line, and after Super+Q the window comes straight back, since Quickshell can't refuse a compositor close. Quitting mid-change would kill the helper: a new recovery key would never show, and a new password would leave the keyring on the old one |
 | Testing | `scripts/test-security/run.sh [OUT]`: every page for the main account, a second admin and a standard account, offscreen with stand-in helpers (`bin/`), no QML errors, pictures in OUT. `ONI_PIN_CMD`, `ONI_AUTH_CMD`, `ONI_DMS_CMD`, `ONI_PASSWORDS_CMD`, `ONI_FIREWALL_CMD` swap the helpers, `ONI_GREETD_CONFIG` the login screen's file, `ONI_SECURITY_PAGE` the page, `ONI_SECURITY_SHOT=<png>` saves the window and quits |
 
 **The Firewall page** (the policy stays Fedora Workstation's, no ufw, no deny-all; a quick
@@ -3896,11 +3999,11 @@ DMS dash tab version is parked, not shipped, in `docs/design/firewall/dash-tab/`
 
 | Piece | Where |
 |---|---|
-| Reading | Every 3 s while that page is open, as the person (no root): `/usr/libexec/oni-blue/firewall list` → `{"state": "on"\|"firewalld"\|"off", "other": bool, "rules": [...]}` (`state` from `systemctl is-active`; `rules` from the saved file, or what the first load would write; `other` is true when `firewall.d` holds other files or rules). Only output that changed replaces the lists, so an open editor keeps what was typed. `ss -Htulnp` for Listening now (program names only for the person's own programs; root's show as "System service"). `ip -j -4 addr show scope global` and the hostname for the addresses, without VM and container bridges |
+| Reading | Every 3 s while that page is open and the window has focus, and at once when it gets focus back (nothing runs while it's behind other windows or on another workspace), as the person (no root): `/usr/libexec/oni-blue/firewall list` → `{"state": "on"\|"firewalld"\|"off", "other": bool, "rules": [...]}` (`state` from `systemctl is-active`; `rules` from the saved file, or what the first load would write; `other` is true when `firewall.d` holds other files or rules). Only output that changed replaces the lists, so an open editor keeps what was typed. `ss -Htulnp` for Listening now (program names only for the person's own programs; root's show as "System service"). `ip -j -4 addr show scope global` and the hostname for the addresses, without VM and container bridges. The chips change only when the addresses do: ip's lifetimes count down, so its text differs on every read |
 | Changing | `pkexec /usr/libexec/oni-blue/firewall rule-save\|rule-on\|rule-delete ...`, `off` (`systemctl disable --now oni-firewall.service`: stays off after restarts) and `use-oni` (on, and back from firewalld). Polkit action `com.onitsoga.oniblue.firewall` in `/usr/share/polkit-1/actions/` (`exec.path` annotation, `auth_admin_keep` for the active session, message in all 22 languages). DMS's polkit agent asks; firewall changes never take a password typed into the window (build check: pkexec). pkexec exit 126 (prompt closed) shows "Nothing changed." The result shows in the note at the bottom (`say()`), seen wherever the page is scrolled |
 | Rules | One row per rule: icon, name, its `about` line, ports, protocol, **Edit** and a switch (`ruleOn`). Edit swaps the row for `RuleEditor` (name, ports, TCP / UDP / TCP and UDP, Save, Cancel, Delete that asks twice); **Add a rule** opens it empty, on TCP and UDP, and a new rule saves on. `saveRule` checks name and ports like the helper does (`normPorts`) and marks the wrong field. A default rule's name shows translated and stays the English key unless it's renamed (then `about` goes) |
 | Port state shown | Worked out in the window (`portOpen`): an on rule that covers the port opens it, else an off rule closes it, else 1025-65535 is open (the default sets in `oni-blue.nft`) |
-| Listening now | Programs on localhost are folded under "Only this computer can reach": the firewall plays no part there. Network basics the firewall always allows (DHCP, mDNS, NetBIOS 138) are hidden (`basics`). UDP at 32768 and above is skipped as client sockets (a `shortcut:` in the code). Open/Close turns over the rule that decides the port (`listenSet`), or adds one named after the program |
+| Listening now | Programs on localhost are folded under "Only this computer can reach": the firewall plays no part there. Network basics the firewall always allows (DHCP, mDNS, NetBIOS 138) are hidden (`basics`). UDP at 32768 and above is skipped as client sockets (a `shortcut:` in the code). Open/Close turns over the rule that decides the port (`listenSet`), or adds one named after the program. When two rules that are on open the port, Close turns neither off and the note names them: on wins, so one off wouldn't close it |
 
 **To update it:**
 
@@ -3974,9 +4077,9 @@ VS Code) then asked for an old password, or said there was no keyring.
 | `unlock` | Opens it (`UnlockWithMasterPassword` on oo7's `org.gnome.keyring.InternalUnsupportedGuiltRiddenInterface`, a `plain` session) |
 | `rekey` | Old, new: opens it with old first (oo7 doesn't check old while it's open), then `ChangeWithMasterPassword` |
 | `repair` | Same, after checking new is the login password (`/usr/sbin/unix_chkpwd`, setuid, answers only for your own account) |
-| `start-over` | Login password: stops oo7-daemon, renames `login.keyring` and `v1/login.keyring` to `*.before-start-over-<date>`, starts it, opens the new empty one with that password (a login collection with no file takes the first password) |
+| `start-over` | Login password: stops oo7-daemon, renames `login.keyring` and `v1/login.keyring` to `*.before-start-over-<date>`, restarts it (a restart, not a start: a keyring request in between brings it back on the old file), opens the new empty one with that password (a login collection with no file takes the first password). If that fails, it puts the old files back before it answers, so "Nothing changed" is true |
 | `ssh-agent NAME` | `keyring`, `1password` or `bitwarden`: writes `~/.config/oni-blue/ssh-agent` and sets `SSH_AUTH_SOCK` in systemd's and D-Bus's environment for apps started from now on |
-| `ssh-env` | At login: `gcr-ssh-agent.socket`'s drop-in (`10-oni-blue.conf`) runs it after gcr's own `ExecStartPost`, so the choice wins |
+| `ssh-env` | At login: `gcr-ssh-agent.socket`'s drop-in (`10-oni-blue.conf`) runs it after gcr's own `ExecStartPost` (which sets the keyring's agent, and stays: ssh keeps an agent if the helper fails). It changes `SSH_AUTH_SOCK` only when another agent was picked and its app is still installed (`ssh_choice`), so a removed app gives the keyring's back, and most logins, the greeter's too, run no `flatpak list` or `systemctl` |
 | `install NAME` | `bitwarden`, `keepassxc` or `secrets` from Flathub (`--system`; Bitwarden and KeePassXC publish theirs there, GNOME Secrets lives there) |
 
 Agent sockets: the keyring's `$XDG_RUNTIME_DIR/gcr/ssh`, 1Password's
@@ -4050,10 +4153,14 @@ on every account's PATH, so an agent can fetch a secret without anyone pasting i
 | `lpass` | LastPass | Fedora (`lastpass-cli`) |
 | `secret-tool` | The keyring | Fedora (libsecret) |
 
-- The wrappers (`/usr/libexec/oni-blue/bin/bw`, `keepassxc-cli`) run `flatpak run
-  --command=...` when the app is installed, else say which app to install (and, for bw,
-  that rbw works now) and exit 127. The same folder has the slicers' commands (3D printing
-  and maker boards).
+- `/usr/libexec/oni-blue/bin/bw` and `keepassxc-cli` link to `flatpak-cli`, like the
+  slicers' commands (3D printing and maker boards). With the app installed it runs `flatpak
+  run --command=...`, sharing the folder it starts in and the folder of every path in its
+  arguments: Bitwarden's Flatpak sees only Downloads, so `bw export -o ~/backup/x.json`
+  and `bw import ... ~/pw.csv` need that. Without the app it says which one to install
+  (and, for bw, that rbw works now) and exits 127. On ARM, Bitwarden's Flatpak has no
+  `bw` (Flathub builds it for x86 only): the wrapper says so, and the page doesn't show it
+  as Ready.
 - That folder goes last on PATH, so a real install wins: `/etc/profile.d/oni-blue-bin.sh`
   for shells, `/usr/lib/environment.d/60-oni-blue-bin.conf` for apps started from the
   desktop (Claude Desktop, the AI Tools window). The build checks both, and that sourcing
@@ -4154,6 +4261,8 @@ Added:
   A program can't set `PAM_AUTHTOK` itself, hence the PAM service. oo7 takes the socket
   from root or the account only. With no key or another password nothing happens, and the
   keyring asks when an app needs it. The Security app's Auto-login page and the guide say so.
+  When `pam_oo7`'s session step fails, the journal says so and the unit fails (it used to
+  log the handover either way).
 - **1Password locks when the screen locks.** 1Password's own setting doesn't notice a
   lock on Hyprland. DMS's lock screen sets logind's `LockedHint`, and
   `oni-1password-lock.service` (user, `graphical-session.target`, only where
@@ -4538,7 +4647,10 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
 - Adding: copy, never move (except a picture lying loose in `Wallpapers/` itself, which
   DMS never shows: "Sort them" moves it). `analyze` reads each picture once and
   suggests a look with the installer's numbers (`LIGHT`, `ANY_COLOR`, `ANY_BRIGHT`: keep
-  them the same as `installer/build.sh`). Duplicates: same size, then sha256. Name
+  them the same as `installer/build.sh`). Cancel, or new pictures while `analyze` runs,
+  stops it first; the new pictures start when it exits (`analyzeNext`), and the window
+  drops its late lines. The question dialog's id is `choiceDlg`: as `choice` it hid the
+  window's own `choice` property, and "Add pictures" did nothing. Duplicates: same size, then sha256. Name
   clashes: " (2)". Copies land as hidden `.adding-*.part` and are renamed, so DMS and
   `wallpaper-any` never see half a file.
 - Formats: what DMS lists (`Common/WallpaperFormats.js`): jpg, jpeg, png, webp, gif,

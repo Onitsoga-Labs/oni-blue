@@ -39,8 +39,8 @@ Every `:stable` image on `main` also gets an installer ISO on the
 [download page](https://oniblue.onitsoga.com/download/), kept 7 days
 ([WEBSITE.md](WEBSITE.md)): one per x86 image, and DX for ARM. The live system on every
 stick is DX (it starts on any graphics card); only the image it installs differs. The
-ARM ISO builds as root on GitHub's ARM runner (`make-iso.sh --no-vm`, no KVM there). It's
-new, so a failure there doesn't fail the run. There's no ARM boot test yet: ARM's
+ISOs build as root on GitHub's runners (`make-iso.sh --no-vm`: ARM has no KVM, and on x86
+it's twice as fast as the builder VM). ARM's is new, so a failure there doesn't fail the run. There's no ARM boot test yet: ARM's
 `:stable` follows the x86 boot test.
 
 ## Release notes

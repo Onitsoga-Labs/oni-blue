@@ -38,8 +38,8 @@ family. It's **Fedora Silverblue** with Universal Blue's Homebrew underneath, an
 > browser picker and charge limits right there, in your desktop's language.
 
 > [!NOTE]
-> **Status: early, and working.** Nightly x86 and ARM images build and pass a boot test
-> before they're published. The installer ISO is new: every build that passes gets one
+> **Status: early, and working.** Nightly x86 and ARM images build, and the x86 ones pass
+> a boot test in a VM before PCs get them (ARM has no boot test yet). The installer ISO is new: every build that passes gets one
 > (x86), on the [download page](https://oniblue.onitsoga.com/download/) for 7 days. Or
 > switch to Oni Blue from another bootc system. See the [Roadmap](#roadmap), or follow the
 > work as it happens on the [public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide).
@@ -576,7 +576,7 @@ same checks.
    the VM restarts.
 3. Run every VM check with no typing: `scripts/vm-checks/run.sh` first waits for the VM
    step by step (`scripts/vm-ready.sh`), then prints each check as it finishes and one
-   PASS/FAIL summary (`--all` adds the slow checks).
+   PASS/FAIL summary (the slow ones run only by name: the list is at the top of `run.sh`).
    `scripts/vm-stop.sh` stops the VM (forced after 15 s).
 4. After a rebuild, update the running VM instead of making a new disk:
    `ONI_RECHUNK=0 scripts/build.sh && scripts/vm-update.sh`. The VM reads only the
@@ -764,6 +764,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec) | Opens your default terminal for apps that need one, by Vladimir Kudrya (Fedora package) |
 | [fish](https://fishshell.com/), [starship](https://github.com/starship/starship), [zoxide](https://github.com/ajeetdsouza/zoxide), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [fzf](https://github.com/junegunn/fzf), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [micro](https://micro-editor.github.io/), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [chafa](https://hpjansson.org/chafa/) (draws the text logo at build time) | The shell and its tools, and the terminal logo |
 | [Bazaar](https://github.com/bazaar-org/bazaar), [Gear Lever](https://github.com/mijorus/gearlever), [Homebrew](https://brew.sh/) | Getting apps |
+| [PancakeSlicer](https://github.com/ZimengXiong/PancakeSlicer) | A 3D-printing slicer based on OrcaSlicer. Oni Blue doesn't ship it: `pancakeslicer-cli` runs the command line and MCP server inside the AppImage you add, so AI agents can slice with it (AGPL) |
 | [Voxtype](https://github.com/peteonrails/voxtype) | Dictation with `Alt+Space`: Voxtype's own Fedora package, trimmed to its CPU build, turns speech into text on your PC (MIT) |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and [Piper](https://github.com/OHF-Voice/piper1-gpl) | Hermes Agent's voice: the AI Tools app adds them to Hermes when it installs it, through Hermes's own package manager, with a public-domain voice (LJSpeech, or Thorsten for German) |
 | [rbw](https://github.com/doy/rbw), [pass](https://www.passwordstore.org/), [gopass](https://github.com/gopasspw/gopass), [lastpass-cli](https://github.com/lastpass/lastpass-cli) | Password managers' command lines for apps and AI agents (Fedora packages). Bitwarden's own polkit file ([bitwarden/clients](https://github.com/bitwarden/clients)) ships unchanged, so its Flatpak can unlock with your system password (GPL-3.0) |
