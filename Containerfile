@@ -77,11 +77,21 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 
 # The build number (45.YYYYMMDD.N, the same as the image's version label that
 # rpm-ostree shows) in /usr/lib/os-release, for fastfetch and anything else that asks.
+# PRETTY_NAME becomes "ONI BLUE DX 45.YYYYMMDD.N": DMS's Software updates shows that
+# name, and so do the boot menu entries, so an older version is easy to spot. Without
+# "(Fedora 45)" an entry fits the boot menu PCs already have (it's never rewritten).
+# The oni.build boot option keeps those entries right. ostree rewrites them only when
+# the kernel, initramfs or boot options change, and our initramfs is the same on most
+# nights, so the menu would keep showing the old number. The kernel ignores the option.
 # Last and on its own: it changes every build, so nothing above reruns for it.
 ARG IMAGE_VERSION=
 RUN if [ -n "$IMAGE_VERSION" ]; then \
-      sed -i "s/^VERSION=.*/VERSION=\"$IMAGE_VERSION\"/" /usr/lib/os-release && \
+      sed -i -e "s/^VERSION=.*/VERSION=\"$IMAGE_VERSION\"/" \
+             -e "s/^PRETTY_NAME=\"\(.*\) (Fedora [0-9]*)\"$/PRETTY_NAME=\"\1 $IMAGE_VERSION\"/" /usr/lib/os-release && \
       printf 'IMAGE_ID=oni-blue-dx\nIMAGE_VERSION=%s\nOSTREE_VERSION=%s\n' "$IMAGE_VERSION" "$IMAGE_VERSION" >> /usr/lib/os-release && \
-      grep -qx "IMAGE_VERSION=$IMAGE_VERSION" /usr/lib/os-release; fi
+      printf 'kargs = ["oni.build=%s"]\n' "$IMAGE_VERSION" > /usr/lib/bootc/kargs.d/90-oni-build.toml && \
+      grep -qx "IMAGE_VERSION=$IMAGE_VERSION" /usr/lib/os-release && \
+      grep -qx "PRETTY_NAME=\"ONI BLUE DX $IMAGE_VERSION\"" /usr/lib/os-release && \
+      grep -q "\"oni.build=$IMAGE_VERSION\"" /usr/lib/bootc/kargs.d/90-oni-build.toml; fi
 
 RUN bootc container lint

@@ -74,9 +74,9 @@ remove-vivaldi:
 browsers:
     /usr/libexec/oni-blue/vendor-browser-user status
 
-# Links: ask which browser and profile (on), or always open GNOME Web (off).
 # "on" also keeps the picker as the default when a browser makes itself the default;
 # "off" lets the default change (the picker's "Keep the picker as the default browser").
+# Links: ask which browser and profile (on), or always open GNOME Web (off)
 browser-picker state="on":
     #!/usr/bin/env bash
     picker=/usr/libexec/oni-blue/browser-picker
@@ -94,7 +94,8 @@ browser-picker state="on":
 
 # Plugins from the DMS plugin browser. Off at first: only Oni Blue's own plugins load
 # (they live in /etc/xdg/quickshell/dms-plugins and update with the system).
-# "on" lets you browse and add any plugin; "off" goes back. Your choice is kept.
+# "on" lets you browse and add any plugin; "off" goes back.
+# DMS plugin browser: on or off (your choice is kept)
 dms-plugins state="on":
     #!/usr/bin/env bash
     set -eu
@@ -755,8 +756,8 @@ ssh state="status":
       *) echo "Use: ujust ssh on|off|status"; exit 1 ;;
     esac
 
-# Claude Desktop from Anthropic's signed repository, with Claude Code (AI Tools does both).
-# Updated daily, no restart. Add --remove to undo
+# From Anthropic's signed repository, with Claude Code (AI Tools does both).
+# Claude Desktop: updated daily, no restart. Add --remove to undo
 install-claude-desktop *args:
     #!/bin/bash
     set -eu

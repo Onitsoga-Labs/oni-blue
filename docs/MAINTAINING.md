@@ -3985,6 +3985,16 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   zoxide fixed it, and our copy step can go.
 - `build_files/build.sh` fails the build if `cd /usr` in an interactive fish doesn't end
   in `/usr`.
+- **ujust tab completion** (fish and bash): `/usr/libexec/oni-blue/ujust-complete` holds
+  the list. Without arguments it prints every command with its description (the last
+  comment line above each recipe, the same one `ujust` prints, so keep that line a
+  short summary). With a command it prints that command's choices; `ai install`
+  offers the tools not installed, `ai remove` and `ai update` the installed ones.
+  `ujust.fish` in `/usr/share/fish/vendor_completions.d` and `ujust` in
+  `/usr/share/bash-completion/completions` only call it. A recipe that gets a new
+  choice needs it in `choices()` too: `ujust-complete --check` (run by the build) fails
+  when a listed word is gone from its recipe (or the script the recipe runs), or when a
+  recipe with an argument has no choices and isn't in `FREE`.
 
 ## Terminal logo (fastfetch)
 
@@ -4008,6 +4018,8 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   filesystem, packages as system / Flatpak / brew). Under 80 columns the fish hook passes
   `--logo-position top`. A window made narrower than its lines after printing still
   rewraps; every fetch tool does that.
+- The **OS** line is `NAME` plus "(Fedora `VERSION_ID`)", not `PRETTY_NAME`, which
+  already holds the build number (Software updates → Version label).
 - The **Version** line is the build number, from `/usr/lib/os-release` `VERSION`
   (Software updates → Version label).
 - `build.sh` checks both logo files and that fastfetch prints "Oni Blue" with our layout.
@@ -4197,7 +4209,21 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
   `scripts/build.sh` sets `<fedora>.<date>.devHHMM`, so a test VM sees each local build
   as a new version. Both also pass it as the build arg `IMAGE_VERSION`, and the
   Containerfile's last step writes it to `/usr/lib/os-release` as `VERSION`,
-  `IMAGE_VERSION` and `OSTREE_VERSION` (fastfetch's Version line reads `VERSION`). That
+  `IMAGE_VERSION` and `OSTREE_VERSION` (fastfetch's Version line reads `VERSION`), and
+  `PRETTY_NAME` becomes `ONI BLUE DX 45.YYYYMMDD.N`. DMS's Software updates shows
+  `PRETTY_NAME` on its System packages line and in the updates panel; DMS reads no
+  other version for the system, and we don't change DMS. The boot menu entries use
+  `PRETTY_NAME` too. The theme on installed PCs is never rewritten, and its menu has
+  room for about 456 px of text in Inter SemiBold 22: `ONI BLUE DX 45.20261231.1234
+  (ostree:1)` measures 447 px, so "(Fedora 45)" stays out of the name (fastfetch's OS
+  line adds it back from `VERSION_ID`).
+- **The `oni.build=` boot option** (`/usr/lib/bootc/kargs.d/90-oni-build.toml`, the
+  same step) keeps the boot menu's numbers right. ostree rewrites the entries only when
+  the kernel, the initramfs or the boot options change (`deployment_bootconfigs_equal`
+  in ostree; our commits carry no ostree `version`). The initramfs is reproducible, so
+  on most nights nothing changes, and the menu kept the number of the build that last
+  wrote it. A new boot option each build makes ostree write fresh entries on every
+  update. The kernel ignores options it doesn't know. That
   step is last because the number changes every build: nothing before it reruns. Without
   the arg (a plain `podman build`) `VERSION` is just the Fedora version. `build.sh`
   removes Silverblue's own `VERSION` and `OSTREE_VERSION`, which named Silverblue's

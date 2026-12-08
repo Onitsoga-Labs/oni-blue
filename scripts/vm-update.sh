@@ -34,13 +34,17 @@ grep -q 'rror' <<<"$out" && { echo "The update in the VM failed (above)." >&2; e
 grep -q UPDATE-WAITING <<<"$out" || { echo "The VM already runs this version."; exit 0; }
 t "the VM has the update"
 
-# Restart into it and wait for the desktop. The test disk keeps /boot on the root partition,
-# and systemd 262's gpt-auto generator wraps it in an automount that lets go after 2 idle
-# minutes; the update is written at shutdown, and with /boot let go it fails ("Remounting
-# /boot read-write: Invalid argument") and the VM comes back on the old version. Mounting
-# /boot right before the restart keeps it there. Installed PCs have /boot in fstab, so
-# systemd leaves it alone (2026-12-07).
-scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo systemctl start boot.mount; sudo systemd-run --on-active=2 systemctl reboot" 10 >/dev/null || true
+# Restart into it and wait for the desktop. The test disk keeps /boot on the root partition:
+# a read-only bind of it, under an automount from systemd 262's gpt-auto generator that
+# lets go after 2 idle minutes. The update is written at shutdown, and every build changes
+# the boot entries (oni.build, in the Containerfile), so ostree writes to /boot each time.
+# It can't make that bind writable itself ("Remounting /boot read-write: Invalid
+# argument"), and the VM comes back on the old version. So /boot gets mounted and made
+# writable right before the restart. Don't stop boot.mount instead: ostree's finalize
+# service requires /boot, so stopping it runs the finalize at once, racing the unmount
+# ("symlinkat: Read-only file system"). Installed PCs have /boot on its own partition
+# in fstab, which ostree remounts itself (2026-12-07).
+scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo systemctl start boot.mount; sudo mount -o remount,bind,rw /boot; sudo systemd-run --on-active=2 systemctl reboot" 10 >/dev/null || true
 sleep 15
 scripts/vm-ready.sh
 want="$(jq -r '.manifests[] | select(.annotations["org.opencontainers.image.ref.name"] == "vmtest") | .digest' "$OCI/index.json")"

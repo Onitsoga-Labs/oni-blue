@@ -1,0 +1,77 @@
+#!/bin/bash
+# Tab completion for ujust, used by fish (/usr/share/fish/vendor_completions.d/ujust.fish)
+# and bash (/usr/share/bash-completion/completions/ujust).
+#   ujust-complete                every command, one per line: name<TAB>description
+#   ujust-complete CMD [WORD...]  what can come next after "ujust CMD WORD..."
+#   ujust-complete --check        the build's check (build_files/build.sh)
+# A command in oni-blue.just that gets a new choice needs it below too; the build fails
+# when a word here is gone from its command, or a command with choices has none here.
+J=/usr/share/oni-blue/just/oni-blue.just
+
+# The words a command's first argument takes
+choices() {
+    case "$1" in
+        artcraft|browser-picker|connectivity-check|countme|dms-plugins|location) echo on off ;;
+        dictation|fastfetch|ram-saver|ssh) echo on off status ;;
+        ai) echo install remove list update ;;
+        channel) echo stable testing ;;
+        file-dialogs) echo dux gtk ;;
+        firewall) echo status open close off use-firewalld use-oni ;;
+        graphics) echo standard nvidia nvidia-legacy secureboot ;;
+        launcher) echo oni dms ;;
+        password) echo change status recovery chip chip-reset reset ;;
+        pin) echo status set change window off ;;
+        sleep-defaults) echo apply status ;;
+        timezone|locale) echo list ;;
+        install-*) echo --remove ;;
+    esac
+}
+# Commands whose argument is free text: nothing to offer
+FREE="homebrew-owner test-image"
+
+commands() {
+    just --justfile "$J" --list --list-heading '' --list-prefix '' 2>/dev/null |
+        sed -E 's/^([^ ]+)[^#]*(# (.*))?$/\1\t\3/' | grep -v '^default	'
+}
+
+check() {
+    local cmd args text v bad=0
+    while read -r cmd args; do
+        text="$(just --justfile "$J" --show "$cmd")" || { echo "FAIL: ujust $cmd won't show" >&2; bad=1; continue; }
+        # Commands that hand their argument to a script: its words count too
+        for s in $(grep -oE '/usr/libexec/oni-blue/[a-z-]+' <<<"$text" | sort -u); do
+            text+=$'\n'"$(cat "$s")"
+        done
+        for v in $(choices "$cmd"); do
+            grep -qw -- "$v" <<<"$text" || { echo "FAIL: ujust $cmd no longer takes '$v' (ujust-complete)" >&2; bad=1; }
+        done
+        if [ -n "$args" ] && [ -z "$(choices "$cmd")" ] && [[ " $FREE " != *" $cmd "* ]]; then
+            echo "FAIL: ujust $cmd takes an argument; add its choices to ujust-complete (or to FREE)" >&2; bad=1
+        fi
+    done < <(just --justfile "$J" --list --list-heading '' --list-prefix '' | sed -E 's/ *#.*//')
+    [ "$(commands | wc -l)" -gt 20 ] || { echo "FAIL: ujust-complete lists too few commands" >&2; bad=1; }
+    return $bad
+}
+
+case "${1:-}" in
+    --check) check; exit ;;
+    "") commands; exit 0 ;;
+esac
+
+cmd=$1; shift
+if [ $# -eq 0 ]; then
+    printf '%s\n' $(choices "$cmd")
+    case "$cmd" in
+        timezone) timedatectl list-timezones 2>/dev/null ;;
+        locale) localectl list-locales 2>/dev/null ;;
+    esac
+elif [ "$cmd" = ai ]; then
+    # Names: install offers what isn't installed yet, remove and update what is
+    case "$1" in
+        install) /usr/libexec/oni-blue/ai-tools list 2>/dev/null | awk '$2 == "-" {print $1}' ;;
+        remove|update) /usr/libexec/oni-blue/ai-tools list 2>/dev/null | awk '$2 != "-" {print $1}' ;;
+    esac
+elif [ "$cmd" = password ] && [ "$1" = chip ] && [ $# -eq 1 ]; then
+    echo --recovery
+fi
+exit 0

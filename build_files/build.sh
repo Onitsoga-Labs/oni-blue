@@ -743,6 +743,14 @@ test -x /usr/libexec/oni-blue/ai-tools && /usr/libexec/oni-blue/ai-tools list >/
 command -v gpg update-desktop-database setsid xdg-terminal-exec >/dev/null    # ai-tools: checks, menu entries, Devin, agents in the terminal
 grep -q '^Exec=/usr/libexec/oni-blue/ai-tools$' /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop
 for r in install-ollama ai; do grep -q "^$r " /usr/share/oni-blue/just/oni-blue.just; done
+# Tab completion for ujust (fish and bash): every choice it offers still exists, and fish
+# finds it (ujust-complete --check names what's missing)
+/usr/libexec/oni-blue/ujust-complete --check
+test -f /usr/share/bash-completion/completions/ujust && bash -n /usr/share/bash-completion/completions/ujust
+mkdir -p /tmp/fishcheck
+HOME=/tmp/fishcheck fish -c 'complete -C "ujust dictation "' 2>/dev/null | grep -qx status
+HOME=/tmp/fishcheck fish -c 'complete -C "ujust dict"' 2>/dev/null | grep -q '^dictation	Dictation'
+rm -rf /tmp/fishcheck
 # Dictation (Voxtype): x86 only, trimmed, off until turned on, its own hotkey off
 test -x /usr/libexec/oni-blue/dictation && bash -n /usr/libexec/oni-blue/dictation
 grep -q '^dictation ' /usr/share/oni-blue/just/oni-blue.just

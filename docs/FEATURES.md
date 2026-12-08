@@ -198,6 +198,10 @@ app store). No app picker pops up at first login; only the welcome guide opens, 
 
 ### One-command extras (`ujust`)
 
+In a terminal, type `ujust ` and press Tab: it lists every command with what it does.
+Tab after a command offers its choices, such as `on`, `off` and `status`, and after
+`ujust ai install` the tools not installed yet. It works in fish and bash.
+
 | Command | Installs |
 |---|---|
 | `ujust install-ventoy` | **Planned.** Ventoy, the most reliable way to make Windows install USBs |
@@ -305,7 +309,7 @@ system, not your choices.
 | What | First setup | After that |
 |---|---|---|
 | App settings: Ghostty, DMS, Hyprland, title bars | Copied into your home folder when your account is made | Yours. Updates never touch them |
-| Software updates | DMS checks at startup and tells you when an update is ready (accounts made from 2026-12-05) | DMS Settings → Software updates. Older accounts keep what they had and can turn both on there |
+| Software updates | DMS checks at startup and tells you when an update is ready (accounts made from 2026-12-05). Its System packages line names the build you run, such as ONI BLUE DX 45.20261207.95, and so do the boot menu entries | DMS Settings → Software updates. Older accounts keep what they had and can turn both on there |
 | Game controllers and VR headsets (Valve's `steam-devices` rules) | The person at the computer may use gamepads, VR headsets and virtual input (`/dev/uinput`), which Steam Input needs. Nothing leaves the computer | A system default: rules in `/etc/udev/rules.d` with the same name replace it |
 | Screen off, lock and sleep | Locks before every sleep. On battery the screen turns off after 3 minutes idle, locks at 5 and the computer sleeps 10 minutes after the lock; plugged in: 5, 10, and sleep 20 minutes after the lock. The lock comes with no fade (`fadeToLockEnabled` off): DMS's fade can't finish on screens that are already off. DMS's own keys (`lockBeforeSuspend`, `batteryMonitorTimeout`, `batteryLockTimeout`, `batterySuspendTimeout` and the `ac…` ones), copied into your home once. Older accounts keep what they had: `ujust sleep-defaults` shows what differs, `ujust sleep-defaults apply` sets these | DMS Settings → Power & sleep. Your choice stays |
 | Battery warnings and Power Saver | A warning at 20% and at 10%. Power Saver turns on at 20%, and Balanced comes back when you plug in (DMS keys `batteryNotifyLow`, `batteryAutoPowerSaver`, `acProfileName`, once) | DMS Settings → Battery |

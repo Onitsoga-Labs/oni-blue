@@ -1,0 +1,7 @@
+# Tab completion for ujust. The list lives in /usr/libexec/oni-blue/ujust-complete
+# (fish uses it too).
+_ujust() {
+    local cur=${COMP_WORDS[COMP_CWORD]} IFS=$'\n'
+    COMPREPLY=($(compgen -W "$(/usr/libexec/oni-blue/ujust-complete "${COMP_WORDS[@]:1:COMP_CWORD-1}" | cut -f1)" -- "$cur"))
+}
+complete -F _ujust ujust
