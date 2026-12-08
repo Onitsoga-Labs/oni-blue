@@ -8,10 +8,10 @@
 # it type the password as the user name. A step that never comes says which on stderr.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[ -S output/serial.sock ] || { echo "No VM running (output/serial.sock missing)" >&2; exit 1; }
+[ -S "${VM_SOCKETS:-output}/serial.sock" ] || { echo "No VM running (${VM_SOCKETS:-output}/serial.sock missing)" >&2; exit 1; }
 CMD="$1"; WAIT="${2:-6}"
 MARK="ONI$$"
-LOG=output/serial.log
+LOG="${VM_SOCKETS:-output}/serial.log"
 : > "$LOG"
 # The password prompt follows the system language (Password:, Passwort:, Mot de passe :),
 # so any prompt ending in ":" except login: is it.
@@ -39,5 +39,5 @@ seen() {
     && printf 'export TERM=dumb PAGER=cat SYSTEMD_PAGER=cat; echo %s-BEGIN; %s; echo %s-END\r' "$MARK" "$CMD" "$MARK" \
     && { seen "^${MARK}-END" "$WAIT" || true; }
     printf 'exit\r'; sleep 0.5
-} | socat - unix-connect:output/serial.sock >/dev/null 2>&1
+} | socat - "unix-connect:${VM_SOCKETS:-output}/serial.sock" >/dev/null 2>&1
 clean | sed -n "/^${MARK}-BEGIN/,/^${MARK}-END/p" | sed '1d;$d'

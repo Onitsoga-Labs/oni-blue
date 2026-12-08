@@ -25,7 +25,7 @@ step() {
 inside() { timeout 40 scripts/vm-exec.sh "$1" 12 2>/dev/null; }
 has() { inside "$1" | grep -q "$2"; }
 
-step "serial console" 180 test -S output/serial.sock
+step "serial console" 180 test -S "${VM_SOCKETS:-output}/serial.sock"
 step "serial login (oni / oni)" 180 has 'echo LOGIN-OK' 'LOGIN-OK'
 step "oni's desktop running (DMS)" 240 has 'systemctl --user -q is-active dms.service && echo DMS-UP' 'DMS-UP'
 FRONT='echo oni | sudo -S -p "" loginctl activate "$(loginctl show-user oni -p Display --value)" && echo FRONT-OK'

@@ -8,7 +8,7 @@
 #   IMAGE=localhost/oni-blue-dx-nvidia:dev scripts/vm-update.sh   another image (default: DX)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[ -S output/serial.sock ] || { echo "No test VM running (scripts/test-vm.sh --boot first)." >&2; exit 1; }
+[ -S "${VM_SOCKETS:-output}/serial.sock" ] || { echo "No test VM running (scripts/test-vm.sh --boot first)." >&2; exit 1; }
 OCI=output/vmshare/oci
 start=$(date +%s)
 
@@ -29,7 +29,7 @@ t "exported ($(du -sh "$OCI" | cut -f1) in the shared folder)"
 # In the VM: switch to the shared image the first time, then just update from it
 out="$(scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo mkdir -p /mnt/oniout; mountpoint -q /mnt/oniout || sudo mount -t 9p -o trans=virtio,version=9p2000.L,msize=1048576 oniout /mnt/oniout; if sudo bootc status --format json | grep -q '\"image\": *\"/mnt/oniout/oci:vmtest\"'; then sudo bootc upgrade; else sudo bootc switch --transport oci /mnt/oniout/oci:vmtest; fi 2>&1 | grep -E 'layers|Queued|rror'; sudo bootc status --format json | grep -q '\"staged\": *{' && echo UPDATE-WAITING; echo UPDATE-END" 900)"
 echo "$out" | grep -vE '^\s*$|UPDATE-|sudo' || true
-grep -q UPDATE-END <<<"$out" || { echo "The update in the VM didn't finish (see output/serial.log)." >&2; exit 1; }
+grep -q UPDATE-END <<<"$out" || { echo "The update in the VM didn't finish (see ${VM_SOCKETS:-output}/serial.log)." >&2; exit 1; }
 grep -q 'rror' <<<"$out" && { echo "The update in the VM failed (above)." >&2; exit 1; }
 grep -q UPDATE-WAITING <<<"$out" || { echo "The VM already runs this version."; exit 0; }
 t "the VM has the update"
@@ -51,6 +51,7 @@ grep -q BOOT-RW <<<"$rw" || echo "/boot didn't become writable in the VM; the up
 sleep 15
 scripts/vm-ready.sh
 want="$(jq -r '.manifests[] | select(.annotations["org.opencontainers.image.ref.name"] == "vmtest") | .digest' "$OCI/index.json")"
-got="$(scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo bootc status --format json | jq -r .status.booted.image.imageDigest" 15 | grep -o 'sha256:[0-9a-f]*' | tail -1)"
+got="$(scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo bootc status --format json | jq -r .status.booted.image.imageDigest" 15 | grep -o 'sha256:[0-9a-f]*' | tail -1 || true)"
+[ -n "$got" ] || { echo "The VM didn't say which version it runs (bootc status over the serial console)." >&2; exit 1; }
 [ "$got" = "$want" ] || { echo "The VM restarted on the old version: the update wasn't written at shutdown (journalctl -b -1 -u ostree-finalize-staged in the VM)." >&2; exit 1; }
 t "VM updated and back on the desktop"

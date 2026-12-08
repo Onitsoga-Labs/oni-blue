@@ -9,10 +9,19 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 RES="${SHOTS_RES:-2560x1600}"
 S=output/vmshare/shots; DEST=docs/images/showcase
-vm_up() { pgrep -f "[q]emu-system-x86_64.*disk.qcow2" >/dev/null; }   # pgrep -x misses Nix's QEMU
+# The test VM answers on its monitor socket (a process search also matched other programs)
+vm_up() { [ -S output/monitor.sock ] && echo "info status" | socat -T2 - unix-connect:output/monitor.sock >/dev/null 2>&1; }
 command -v magick >/dev/null || { echo "Needs ImageMagick (magick)." >&2; exit 1; }
 
 BOOTED=
+# A VM this script started stops again however it ends, also when a step fails
+stop_booted() {
+    [ -n "$BOOTED" ] || return 0
+    scripts/vm-exec.sh "echo oni | sudo -S -p '' systemctl poweroff" 10 >/dev/null 2>&1 || true
+    for _ in $(seq 1 60); do vm_up || break; sleep 2; done
+    if vm_up; then scripts/vm-stop.sh; else echo "VM stopped."; fi
+}
+trap stop_booted EXIT
 if ! vm_up; then
     echo "Booting the test VM headless at $RES"
     VM_HEADLESS=1 VM_RES="$RES" scripts/run-vm.sh > output/vm-run.log 2>&1 &
@@ -53,10 +62,3 @@ for f in "$S"/out/*.png; do
     magick "$f" -quality 86 "$DEST/$(basename "${f%.png}").webp"   # full size; GitHub scales it down
 done
 echo "Saved $(ls "$S"/out/*.png | wc -l) pictures to $DEST"
-
-if [ -n "$BOOTED" ]; then
-    scripts/vm-exec.sh "echo oni | sudo -S -p '' systemctl poweroff" 10 >/dev/null 2>&1 || true
-    for _ in $(seq 1 60); do vm_up || break; sleep 2; done
-    vm_up && { echo "The VM is still running; stop it with scripts/vm-stop.sh" >&2; exit 1; }
-    echo "VM stopped."
-fi

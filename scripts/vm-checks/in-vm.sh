@@ -23,6 +23,8 @@ for name in $(cat $O/vm-checks-list); do
     [ -s "$r" ] || r=$O/check-$name.run.txt   # the check couldn't write its file: its output landed here
     p=$(grep -c '^PASS' "$r" 2>/dev/null); fl=$(grep -c '^FAIL' "$r" 2>/dev/null)
     [ $rc = 124 ] && fl="$fl+timeout"
+    # a check that stopped early (a syntax error, the OOM killer) has fewer PASS lines, not FAIL ones
+    [ $rc != 0 ] && [ $rc != 124 ] && fl="$fl+rc$rc"
     printf '%s\tpass %s\tfail %s\t%ss\n' "$name" "${p:-0}" "${fl:-0}" "$(( $(date +%s) - t0 ))" >> "$S.part"
 done
 { cat "$S.part"; echo; echo "-- failures"; for name in $(cat $O/vm-checks-list); do

@@ -135,6 +135,10 @@ if [[ -n "${VM_RES:-}" ]]; then
   DISPLAY_DEV[1]+=",edid=on,xres=${VM_RES%x*},yres=${VM_RES#*x}"
 fi
 SOCK="${VM_SOCKETS:-output}"; mkdir -p "$SOCK"; SOCK_ABS="$(cd "$SOCK" && pwd)"
+# A VM still answering on these sockets keeps them: removing them would cut it off
+if [ -S "$SOCK/monitor.sock" ] && echo "info status" | socat -T2 - "unix-connect:$SOCK/monitor.sock" >/dev/null 2>&1; then
+  echo "A VM is already running on $SOCK/ (scripts/vm-stop.sh stops it)." >&2; exit 1
+fi
 rm -f "$SOCK/monitor.sock" "$SOCK/serial.sock" "$SOCK/spice.sock"
 DISPLAY_ARGS=(-display "gtk,gl=$GL")
 VIEWER=""

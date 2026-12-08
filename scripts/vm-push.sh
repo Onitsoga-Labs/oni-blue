@@ -28,7 +28,7 @@ while [ $# -gt 0 ]; do
 done
 [ ${#FILES[@]} -gt 0 ] || { echo "Nothing to push. Name files under system_files/, or --changed." >&2; exit 1; }
 case "$RESTART" in ""|dms|hypr|all) ;; *) echo "--restart takes dms, hypr or all" >&2; exit 1 ;; esac
-[ -S output/serial.sock ] || { echo "No test VM running (output/serial.sock missing)." >&2; exit 1; }
+[ -S "${VM_SOCKETS:-output}/serial.sock" ] || { echo "No test VM running (${VM_SOCKETS:-output}/serial.sock missing)." >&2; exit 1; }
 
 # Stage the files in the shared folder, at their paths in the system
 STAGE=output/vmshare/push

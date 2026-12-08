@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 LOCK=0; [ "${1:-}" = "--lock" ] && LOCK=1
-[ -S output/serial.sock ] || { echo "No VM running. Start it with scripts/test-vm.sh --boot" >&2; exit 1; }
+[ -S "${VM_SOCKETS:-output}/serial.sock" ] || { echo "No VM running. Start it with scripts/test-vm.sh --boot" >&2; exit 1; }
 
 echo "== Self-test (takes about 30 s)"
 OUT="$(scripts/vm-exec.sh 'echo oni | sudo -S -p "" /usr/libexec/oni-blue/self-test oni 2>&1' 30)"

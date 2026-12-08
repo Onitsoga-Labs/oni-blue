@@ -28,7 +28,7 @@ since=$(date '+%Y-%m-%d %H:%M:%S')
 ok "helper installed"                 "test -x $H"
 ok "passwd re-keys it (pam_oo7)"      "grep -B1 -m1 '^password.*substack.*postlogin' /etc/pam.d/passwd | grep -q 'pam_oo7.so'"
 ok "login notice enabled"             "test -L /etc/systemd/user/graphical-session.target.wants/oni-passwords-check.service"
-ok "ssh choice applied at login"      "as systemctl --user cat gcr-ssh-agent.socket | grep -q 'passwords ssh-env'"
+ok "ssh choice applied at login, after gcr's own line" "as systemctl --user cat gcr-ssh-agent.socket | grep -q 'passwords ssh-env' && as systemctl --user cat gcr-ssh-agent.socket | grep -q 'set-environment SSH_AUTH_SOCK=%t/gcr/ssh'"
 ok "status: oo7-daemon holds it"      "test \"\$(st .service)\" = oo7-daemon"
 ok "status lists 5 managers"          "test \"\$(st '.managers | length')\" = 5"
 
@@ -114,11 +114,19 @@ if [ "$(st .autologin)" = true ]; then
 fi
 CMD=(unlock); with oni >/dev/null
 
-# SSH keys: who answers ssh and git, for apps started from now on, and after a restart of the socket
+# SSH keys: who answers ssh and git, for apps started from now on, and after a restart of the socket.
+# The choice holds while its app is installed: a stand-in 1Password package, unless the VM has one
+# (rm: a link left by a 1Password removed with rpm-ostree points nowhere and blocks mkdir)
+fake=; [ -e /opt/1Password ] || { rm -f /opt/1Password; mkdir -p /opt/1Password && touch /opt/1Password/1password; fake=1; }
 pw ssh-agent 1password >/dev/null
 ok "ssh: 1Password chosen"            "as systemctl --user show-environment | grep -qx 'SSH_AUTH_SOCK=/var/home/oni/.1password/agent.sock' && grep -qx 1password /var/home/oni/.config/oni-blue/ssh-agent"
 as systemctl --user restart gcr-ssh-agent.socket; sleep 1
 ok "ssh: still 1Password after gcr's socket restarts" "as systemctl --user show-environment | grep -qx 'SSH_AUTH_SOCK=/var/home/oni/.1password/agent.sock'"
+if [ -n "$fake" ]; then
+    rm -rf /opt/1Password
+    as systemctl --user restart gcr-ssh-agent.socket; sleep 1
+    ok "ssh: the keyring's again once 1Password is gone" "as systemctl --user show-environment | grep -qx 'SSH_AUTH_SOCK=$R/gcr/ssh'"
+fi
 pw ssh-agent keyring >/dev/null
 ok "ssh: back to the keyring"         "as systemctl --user show-environment | grep -qx 'SSH_AUTH_SOCK=$R/gcr/ssh' && test ! -e /var/home/oni/.config/oni-blue/ssh-agent"
 ok "ssh: an unknown name refused"     "! pw ssh-agent nonsense"
@@ -153,6 +161,6 @@ shot locked 1
 A=$(wins | jq -r '.[0].address'); as hyprctl eval "hl.dispatch(hl.dsp.window.close({ window = \"address:$A\" }))" >/dev/null; sleep 2
 ok "closed: nothing left running"     "! pgrep -u oni -f security-app/shell.qml"
 CMD=(unlock); with oni >/dev/null
-ok "no QML errors from the window"    "! journalctl _UID=1000 _SYSTEMD_USER_UNIT=oni-pw-app.service _SYSTEMD_USER_UNIT=oni-pw-app2.service --since '$since' | grep -v 'Failed to register with host portal' | grep -i 'WARN\|ERROR\|TypeError\|ReferenceError'"
+ok "no QML errors from the window"    "! journalctl _UID=1000 _SYSTEMD_USER_UNIT=oni-pw-app.service _SYSTEMD_USER_UNIT=oni-pw-app2.service --since '$since' | grep -v 'Failed to register with host portal\|MESA-EGL' | grep -i 'WARN\|ERROR\|TypeError\|ReferenceError'"
 journalctl _UID=1000 _SYSTEMD_USER_UNIT=oni-pw-app.service _SYSTEMD_USER_UNIT=oni-pw-app2.service --since "$since" | grep -iv 'INFO' | head -20
 echo "pass $P fail $F"

@@ -26,6 +26,9 @@ G
 cat > "$S/bin/dms" <<'G'
 #!/bin/bash
 [ "$*" = "ipc call theme getMode" ] && cat "$HOME/mode"
+# The icon step asks first and waits up to 2 minutes for an answer
+[ "$*" = "ipc call settings get iconThemePerMode" ] && echo false
+exit 0
 G
 chmod +x "$S/bin/"*
 sed "s#^GTK_SH=.*#GTK_SH=$GTK#" "$R/system_files/usr/libexec/oni-blue/gtk-first-apply" > "$S/gfa"; chmod +x "$S/gfa"

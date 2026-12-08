@@ -183,7 +183,7 @@ cat /tmp/binds.keep > $H/.config/hypr/dms/binds.lua; as hyprctl reload >/dev/nul
 echo
 echo "== 8. Keybinds list in DMS Settings"
 as dms keybinds show hyprland 2>/dev/null | grep -iE 'oni-launcher|Launcher|Emoji|Run' | head -10
-echo "  (open DMS Settings -> Keybinds: Super, Super+Space, Super+R and Super+. show with their names)"
+echo "  (open DMS Settings -> Keybinds: Super+Space, Super+R and Super+. show with their names)"
 
 echo
 echo "== 9. ujust privacy lists web search"

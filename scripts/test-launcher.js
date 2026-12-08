@@ -99,6 +99,13 @@ const r2 = C.results("2+2", {});
 eq("results calc", [r2[0].kind, r2[0].display, r2[0].copy], ["calc", "4", "4"]);
 eq("results none for app", C.results("calendar", {}).length, 0);
 eq("results math off", C.results("2+2", { math: false }).length, 0);
+// The locale's separators show; the copy stays plain (de: 1.234,5)
+const r3 = C.results("1000 + 234.5", { groupSep: ".", decimalSep: "," });
+eq("results locale display, plain copy", [r3[0].display, r3[0].copy], ["1.234,5", "1234.5"]);
+// A negative answer is copied as "-5", so every `dms cl copy` must end its flags first
+eq("results negative copy", C.results("2-7", {})[0].copy, "-5");
+const bridgeSrc = fs.readFileSync(path.join(dir, "DmsBridge.qml"), "utf8");
+eq("dms cl copy gets -- before the text", bridgeSrc.match(/"cl", "copy", (?!"--")/g), null);
 
 // Web search
 eq("ddg url", M.searchUrl("duckduckgo", "", "oni blue & co").url, "https://duckduckgo.com/?q=oni%20blue%20%26%20co");

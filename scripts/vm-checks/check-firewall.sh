@@ -34,11 +34,17 @@ ok "app installed"                    "test -x /usr/libexec/oni-blue/security-ap
 ok "launcher entry runs it"           "grep -qx 'Exec=/usr/libexec/oni-blue/security-app' /usr/share/applications/com.onitsoga.OniBlue.Security.desktop"
 ok "no dash plugin in the image"      "test ! -e /etc/xdg/quickshell/dms-plugins/oniFirewall"
 ok "polkit knows the action"          "pkaction --action-id com.onitsoga.oniblue.firewall"
-# The first load, as at boot, in the unit's own sandbox: no saved file, a line `open` wrote before rules
+# The first load, as at boot, in the unit's own sandbox: no saved file, a line `open` wrote before
+# rules, and an app installed only in an account (a per-account Flatpak: the unit must see /var/home)
 rm -f $SAVED; mkdir -p /etc/oni-blue/firewall.d
 echo 'add element inet oni_blue open_tcp { 25565 }' >> /etc/oni-blue/firewall.d/local.nft
+fp=/var/home/oni/.local/share/flatpak; fake=$fp/app/org.localsend.localsend_app; made=""
+[ -e $fp ] || made=$fp                                   # afterwards, remove only what this made
+[ -e $fake ] || { as mkdir -p $fake; made=${made:-$fake}; }
 t0=$(date '+%Y-%m-%d %H:%M:%S'); systemctl restart oni-firewall.service
+[ -n "$made" ] && rm -rf "$made"
 ok "first load saves the rules"       "jq -e '.version == 1 and (.rules | length) >= 6' $SAVED"
+ok "an app only in an account keeps its rule on (LocalSend)" "rule localsend '.on == true'"
 ok "an old open line became a rule, on" "rule port-25565-tcp '.on == true' && tcp 25565"
 ok "old open/close lines moved out of local.nft" "! grep -qE '^(add|delete) element inet oni_blue open_' /etc/oni-blue/firewall.d/local.nft"
 ok "no write errors at load"          "! journalctl -u oni-firewall.service --since '$t0' | grep -i 'read-only\|couldn.t write'"
@@ -90,8 +96,18 @@ ok "off rule closes 9000-9001"        "! tcp 9000 && ! tcp 9001 && tcp 9002"
 priv rule-save new "Inside it" 9001 tcp on
 in=$(idof "Inside it")
 ok "on wins where they overlap"       "! tcp 9000 && tcp 9001"
-$FW rule-delete "$off" >/dev/null; $FW rule-delete "$in" >/dev/null
+# Off above 1024, it's what keeps them closed: deleting it would open them, so it stays
+ok "an off rule above 1024 isn't deleted" "! $FW rule-delete '$off' && rule '$off' . && ! tcp 9000"
+$FW rule-on "$off" on >/dev/null; $FW rule-delete "$off" >/dev/null; $FW rule-delete "$in" >/dev/null
 ok "both deleted: 9000 back to open"  "tcp 9000 && ! rule '$off' . && ! rule '$in' ."
+# close can't beat an on rule that names more than that port: it says so (exit 5), saves nothing
+priv rule-save new "Wide" 9100-9110 tcp on
+wide=$(idof "Wide")
+n=$(jq '.rules | length' $SAVED)
+$FW close 9105/tcp >/dev/null 2>&1; rc=$?
+ok "close inside an on rule's range: refused (5), still open, nothing saved" \
+    "test $rc = 5 && tcp 9105 && test \$(jq '.rules | length' $SAVED) = $n && rule '$wide' '.on == true'"
+$FW rule-delete "$wide" >/dev/null
 
 # Bad input changes nothing
 before=$(md5sum < $SAVED)
@@ -100,6 +116,12 @@ ok "port 70000 refused"               "! $FW rule-save new Bad 70000 tcp on"
 ok "a range the wrong way refused"    "! $FW rule-save new Bad 10-5 tcp on"
 ok "an unknown id refused"            "! $FW rule-on nosuchrule on"
 ok "file unchanged"                   "test \"\$(md5sum < $SAVED)\" = '$before'"
+# A typo in a hand-edited file drops that range alone: the table still loads
+cp $SAVED /tmp/fw-rules.json
+jq '.rules += [{id: "typo", name: "Typo", ports: "80-70000", proto: "tcp", on: true}]' /tmp/fw-rules.json > $SAVED
+systemctl restart oni-firewall.service
+ok "a typo (80-70000) in the file: still loads, 80 closed" "systemctl -q is-active oni-firewall.service && tcp 8080 && ! tcp 80"
+cp /tmp/fw-rules.json $SAVED; rm -f /tmp/fw-rules.json; systemctl restart oni-firewall.service
 
 # ujust ssh uses open/close 22/tcp: they turn the SSH rule over, no new rule
 n=$(jq '.rules | length' $SAVED)
@@ -119,6 +141,6 @@ shot on-again 4
 A=$(wins | jq -r '.[0].address'); as hyprctl eval "hl.dispatch(hl.dsp.window.close({ window = \"address:$A\" }))" >/dev/null; sleep 2
 ok "closed: nothing left running"     "! pgrep -u oni -f security-app/shell.qml"
 as systemctl --user stop oni-fw-web oni-fw-local 2>/dev/null
-ok "no QML errors from the window"    "! journalctl _UID=1000 _SYSTEMD_USER_UNIT=oni-fw-app.service --since '$since' | grep -v 'Failed to register with host portal' | grep -i 'WARN\|ERROR\|TypeError\|ReferenceError'"
+ok "no QML errors from the window"    "! journalctl _UID=1000 _SYSTEMD_USER_UNIT=oni-fw-app.service --since '$since' | grep -v 'Failed to register with host portal\|MESA-EGL' | grep -i 'WARN\|ERROR\|TypeError\|ReferenceError'"
 journalctl _UID=1000 _SYSTEMD_USER_UNIT=oni-fw-app.service --since "$since" | grep -iv 'INFO' | head -20
 echo "pass $P fail $F"
