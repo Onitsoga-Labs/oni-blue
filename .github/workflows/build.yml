@@ -50,9 +50,11 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    permissions: { contents: read, packages: write, id-token: write }
+    # Signing uses our key, not GitHub's identity token, so the job gets none
+    permissions: { contents: read, packages: write }
+    # Set by the step that points the tags: no installers of a build that was never signed
     outputs:
-      isos: ${{ steps.tags.outputs.isos }}
+      isos: ${{ steps.point.outputs.isos }}
     env:
       HAS_KEY: ${{ secrets.SIGNING_SECRET != '' }}
     steps:
@@ -62,7 +64,7 @@ jobs:
       # :testing and :stable move to it after it's signed (the last step but one): a PC that
       # checked for updates in between got "a signature was required, but no signature
       # exists" (build 101, 2026-12-08). refs.txt lists what to sign, tags.txt the tags each
-      # gets, isos the installers to make.
+      # gets, isos the installers to make (handed on by the step that points the tags).
       - name: Join the architectures into one image each
         id: tags
         run: |
@@ -106,7 +108,7 @@ jobs:
           bad=0
           while read -r REF; do
             IMG="${REF%@*}"; n="${IMG##*/}"
-            skopeo inspect --no-creds --raw "docker://$REF" >/dev/null || {
+            skopeo inspect --no-creds --retry-times 3 --raw "docker://$REF" >/dev/null || {
               echo "::error::$IMG is private, so PCs can't update. GitHub → Packages → $n → Package settings → Change visibility → Public."; bad=1; }
           done < refs.txt
           exit $bad
@@ -125,7 +127,10 @@ jobs:
             # default (OCI referrers) passes `cosign verify` but PCs find no signature.
             cosign sign --yes --recursive --new-bundle-format=false --use-signing-config=false \
               --key env://COSIGN_PRIVATE_KEY "$REF"
-            for d in $(skopeo inspect --raw "docker://$REF" | jq -r '.manifests[].digest'); do
+            # The list and each architecture. A failed read stops here (jq -e: no digests is
+            # an error), instead of checking nothing and passing.
+            ds="$(skopeo inspect --raw "docker://$REF" | jq -er '.manifests[].digest')"
+            for d in "${REF#*@}" $ds; do
               skopeo inspect --raw "docker://${REF%@*}:${d/:/-}.sig" >/dev/null || {
                 echo "::error::No .sig tag for $d of ${REF%@*}: PCs would refuse this update."; exit 1; }
             done
@@ -142,6 +147,8 @@ jobs:
       # Only now, with the signature in place, do PCs see the new build. Each tag is a copy of
       # the signed manifest, byte for byte, so the signature covers it.
       - name: Point :testing (and :stable if it booted) at the signed build
+        id: point
+        env: { ISOS: "${{ steps.tags.outputs.isos }}" }
         run: |
           for i in 1 2 3; do echo "${{ secrets.GITHUB_TOKEN }}" | skopeo login ghcr.io -u "${{ github.actor }}" --password-stdin && break; [ $i = 3 ] && exit 1; sleep 30; done
           while read -r REF TAGS; do
@@ -149,19 +156,24 @@ jobs:
             for t in $TAGS; do
               for i in 1 2 3; do skopeo copy --all --preserve-digests --retry-times 3 "docker://$REF" "docker://$IMG:$t" && break
                 [ $i = 3 ] && exit 1; echo "copy failed, try $i of 3"; sleep 30; done
-              got="sha256:$(skopeo inspect --raw "docker://$IMG:$t" | sha256sum | cut -d' ' -f1)"
+              # Read back into a file (exact bytes), with retries: a 503 here hashed nothing
+              for i in 1 2 3; do skopeo inspect --raw "docker://$IMG:$t" > manifest.json && break
+                [ $i = 3 ] && exit 1; echo "read failed, try $i of 3"; sleep 30; done
+              got="sha256:$(sha256sum < manifest.json | cut -d' ' -f1)"
               [ "$got" = "${REF#*@}" ] || { echo "::error::$IMG:$t is $got, not the signed ${REF#*@}"; exit 1; }
             done
           done < tags.txt
+          echo "isos=$ISOS" >> "$GITHUB_OUTPUT"
       - name: Every image is public
         if: steps.public.outcome == 'failure'
         run: |
           echo "::error::An image is private (see 'Anyone can pull the images'). PCs can't update from it until it's public."
           exit 1
 
-  # An installer ISO of every :stable image, offered on the website for 7 days. Built even
-  # when a later publish step fails, but a newer run stops them: with always() they kept
-  # going and held the next build in the queue for up to an hour (runs 98 and 99, 2026-12-08).
+  # An installer ISO of every :stable image, offered on the website for 7 days. Built once
+  # the tags point at the signed build, even when the last check (every image public) fails.
+  # A newer run stops them: with always() they kept going and held the next build in the
+  # queue for up to an hour (runs 98 and 99, 2026-12-08).
   iso:
     needs: publish
     if: ${{ !cancelled() && needs.publish.outputs.isos != '' && needs.publish.outputs.isos != '[]' }}

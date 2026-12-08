@@ -23,6 +23,8 @@ jobs:
           - { arch: amd64, runner: ubuntu-26.04 }   # bcvk's own CI host
           - { arch: arm64, runner: ubuntu-24.04-arm }
     runs-on: ${{ matrix.runner }}
+    # About 50 minutes on x86; a hung step would otherwise hold the runner for 6 hours
+    timeout-minutes: 150
     env:
       PUBLISH: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
     steps:
@@ -39,6 +41,17 @@ jobs:
       - name: No apostrophe ends a quoted admin block early
         run: python3 scripts/check-quotes.py
 
+      - name: Every build check can fail
+        run: python3 scripts/check-build-checks.py
+
+      # Seconds each, no image needed: launcher entries for toolbox apps, and the AI apps'
+      # download feeds, menu entries and failed updates
+      - name: Offline tests (container apps, AI tools)
+        if: matrix.arch == 'amd64'
+        run: |
+          bash scripts/test-container-apps/run.sh
+          python3 scripts/test-ai-tools/run.py
+
       - name: Make room on the runner
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
@@ -53,11 +66,15 @@ jobs:
       # Our own version label. Without it the image keeps Silverblue's
       # org.opencontainers.image.version (e.g. 45.20261128.0), so two Oni builds on one
       # Fedora compose look the same to rpm-ostree and DMS ("Up to date").
-      # scripts/release-notes.sh reads this step's start time back for earlier builds.
+      # The day is the run's (when it was created), not this job's clock: both architectures
+      # and scripts/release-notes.sh then agree, also when a run crosses midnight UTC.
       - name: Version
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
-          echo "IMAGE_VERSION=$FV.$(date -u +%Y%m%d).$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          D="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at | cut -c1-10 | tr -d -)"
+          [ -n "$D" ] || D="$(date -u +%Y%m%d)"
+          echo "IMAGE_VERSION=$FV.$D.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
 
       # What's new after an update: the commits that changed the system, by build, in the
       # image. The token reads which earlier builds were published (actions: read).
@@ -68,7 +85,7 @@ jobs:
       - name: Build
         run: |
           V="$IMAGE_VERSION"
-          podman build --format docker \
+          podman build --jobs=0 --format docker \
             --label "org.opencontainers.image.version=$V" --build-arg "IMAGE_VERSION=$V" \
             -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .
 
@@ -78,8 +95,20 @@ jobs:
       - name: Repack (rechunk)
         run: scripts/rechunk.sh "localhost/$IMAGE_NAME:${{ matrix.arch }}"
 
+      # Two tests that need only the image, no VM (under a minute): the PIN login with the
+      # real PAM files, and Camera off with PipeWire and fake cameras. x86 only: the ARM
+      # image has the same files.
+      - name: PIN login and Camera off
+        if: matrix.arch == 'amd64'
+        run: |
+          IMAGE="localhost/$IMAGE_NAME:amd64" scripts/test-pin/run.sh
+          scripts/test-camera-off/run.sh "localhost/$IMAGE_NAME:amd64"
+
       # NVIDIA's driver from Universal Blue's signed akmods images, on the DX just built.
       # x86 only (no NVIDIA driver for Fedora's ARM kernel). Each is repacked like DX.
+      # cosign checks Universal Blue's signature on the driver first (build-nvidia.sh).
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        if: matrix.arch == 'amd64'
       - name: NVIDIA images
         if: matrix.arch == 'amd64'
         run: |

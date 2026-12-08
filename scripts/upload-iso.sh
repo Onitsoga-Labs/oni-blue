@@ -40,6 +40,9 @@ rclone copyto "$ISO" "r2:$BUCKET/images/$NAME" \
 
 # Keep every build of the last 7 days, many a day included. Only after a good upload, so a
 # week of failed builds never leaves the download page empty (an R2 expiry rule would).
-rclone delete "r2:$BUCKET/images/" --min-age "${KEEP_DAYS}d" --use-server-modtime -v
+# Only this image's own, for this architecture: an image that stopped passing its boot
+# test keeps its last installer until it passes again.
+rclone delete "r2:$BUCKET/images/" --include "$IMAGE-[0-9]*-$ARCH.iso*" \
+  --min-age "${KEEP_DAYS}d" --use-server-modtime -v
 echo "In the bucket now:"
 rclone lsl "r2:$BUCKET/images/"

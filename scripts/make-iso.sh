@@ -28,7 +28,10 @@ done
 IMAGE="${IMAGE:-localhost/oni-blue-dx:dev}"
 PAYLOAD="${PAYLOAD:-$IMAGE}"
 INSTALLER=localhost/oni-blue-installer:dev
-BIB=quay.io/centos-bootc/bootc-image-builder:latest
+# The ISO builder, pinned to one digest (it covers every architecture): a moved :latest
+# can't change what builds the ISOs. Renovate proposes newer ones (renovate.json).
+BIB_PIN=quay.io/centos-bootc/bootc-image-builder:latest@sha256:b928804ca5b4c221d420ce6c41e30874513175031a14da2226ea0f2f33ccf1e5
+BIB=localhost/oni-iso-builder:pinned
 # The installed system takes its updates from this name, so the ISO carries the OS
 # under the published name, not the local :dev one.
 NAME="${ONI_IMAGE:-$(podman run --rm --pull=never --entrypoint sh "$PAYLOAD" -c '. /usr/lib/os-release; echo "${IMAGE_ID:-oni-blue-dx}"')}"
@@ -54,7 +57,8 @@ else
   ISODIR=/run/virtiofs-mnt-iso SROOT=/var/lib/containers/storage HOSTRO=/run/virtiofs-mnt-hoststorage
 fi
 
-podman image exists "$BIB" || podman pull "$BIB"
+podman pull -q "$BIB_PIN" >/dev/null
+podman tag "$BIB_PIN" "$BIB"
 IMAGES="$PAYLOAD $BIB"
 if [ "$MODE" = live ]; then
   # The live installer: the OS image plus live boot and the wizard (installer/)

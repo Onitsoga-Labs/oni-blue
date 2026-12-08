@@ -21,8 +21,9 @@ for i in $(seq 60); do
 done
 if [ "$up" = 1 ]; then
   echo "VM is up after about $((i * 10)) s"
-  bcvk ephemeral ssh "$NAME" 'sleep 45; /usr/libexec/oni-blue/self-test --ephemeral' | tee "$DIR/self-test.txt" || true
-  bcvk ephemeral ssh "$NAME" 'journalctl -b --no-pager -u greenboot-healthcheck | tail -40; systemctl --failed --no-pager' > "$DIR/greenboot.txt" 2>&1 || true
+  # Time limits: a hung SSH session would hold the runner until the job's own limit
+  timeout 900 bcvk ephemeral ssh "$NAME" 'sleep 45; /usr/libexec/oni-blue/self-test --ephemeral' | tee "$DIR/self-test.txt" || true
+  timeout 120 bcvk ephemeral ssh "$NAME" 'journalctl -b --no-pager -u greenboot-healthcheck | tail -40; systemctl --failed --no-pager' > "$DIR/greenboot.txt" 2>&1 || true
 else
   echo "VM never answered over SSH" | tee "$DIR/self-test.txt"
 fi
