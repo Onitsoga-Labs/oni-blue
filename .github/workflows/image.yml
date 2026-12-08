@@ -50,17 +50,24 @@ jobs:
         if: matrix.arch == 'amd64'
         with: { libvirt: 'true' }
 
-      # What's new after an update: the commits that changed the system, in the image
-      - name: Release notes
-        run: scripts/release-notes.sh
-
       # Our own version label. Without it the image keeps Silverblue's
       # org.opencontainers.image.version (e.g. 45.20261128.0), so two Oni builds on one
       # Fedora compose look the same to rpm-ostree and DMS ("Up to date").
-      - name: Build
+      # scripts/release-notes.sh reads this step's start time back for earlier builds.
+      - name: Version
         run: |
           FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
-          V="$FV.$(date -u +%Y%m%d).$GITHUB_RUN_NUMBER"
+          echo "IMAGE_VERSION=$FV.$(date -u +%Y%m%d).$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+
+      # What's new after an update: the commits that changed the system, by build, in the
+      # image. The token reads which earlier builds were published (actions: read).
+      - name: Release notes
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: scripts/release-notes.sh
+
+      - name: Build
+        run: |
+          V="$IMAGE_VERSION"
           podman build --format docker \
             --label "org.opencontainers.image.version=$V" --build-arg "IMAGE_VERSION=$V" \
             -t "localhost/$IMAGE_NAME:${{ matrix.arch }}" -f Containerfile .

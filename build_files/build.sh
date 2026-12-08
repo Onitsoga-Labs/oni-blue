@@ -1270,6 +1270,9 @@ grep -q 'pollWanted: refCount > 0 || SettingsData.updaterNotify' /usr/share/quic
 # What's new after an update: the notes are in the image (scripts/release-notes.sh, run by
 # scripts/build.sh and CI before the build), shown by our DMS plugin
 jq -e '.notes | length > 0 and all(.[]; .id and .date and .text)' /usr/share/oni-blue/release-notes.json >/dev/null
+# grouped by build, newest first, each with a version and notes, 30 groups at most
+jq -e '.builds | length > 0 and length <= 30 and all(.[]; (.version | test("^[0-9]+[.][0-9]{8}")) and (.notes | length) > 0)' \
+    /usr/share/oni-blue/release-notes.json >/dev/null
 test -f /etc/xdg/quickshell/dms-plugins/oniWhatsNew/plugin.json
 jq -e '.oniWhatsNew.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
 test -L /etc/systemd/user/graphical-session.target.wants/oni-whats-new.service

@@ -6,7 +6,7 @@ import qs.Common
 import qs.Modules.Plugins
 
 // Oni Blue's release notes in a DMS window. /usr/libexec/oni-blue/whats-new decides what
-// to show (new since your last update, waiting for a restart, earlier) and writes it to
+// to show (what waits for a restart, then the newest 5 builds) and writes it to
 // ~/.cache/oni-blue/whats-new.json; `dms ipc call oniWhatsNew open` shows it.
 PluginComponent {
     id: root

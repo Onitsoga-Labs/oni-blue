@@ -33,12 +33,15 @@ status() {  # booted digest, staged digest (or none), staged checksum
 }
 run() { : > "$T/calls"; /usr/libexec/oni-blue/whats-new ready; }
 
-top=$(jq -r '.notes[0].id' /usr/share/oni-blue/release-notes.json)
-# The staged version's notes: two new ones on top of the booted version's notes
+# The running version's notes: five builds and one day of older notes. The staged
+# version's file adds its own build on top
+N() { printf '{"id":"%s","date":"%s","text":"%s"}' "$1" "$2" "$3"; }
+B() { printf '{"version":"%s","notes":[%s]}' "$1" "$2"; }
+base="$(B 45.20261205.1 "$(N a5 2026-12-05 'Note of build 5')"),$(B 45.20261204.1 "$(N a4 2026-12-04 'Note of build 4')"),$(B 45.20261203.1 "$(N a3 2026-12-03 'Note of build 3')"),$(B 45.20261202.1 "$(N a2 2026-12-02 'Note of build 2')"),{\"version\":\"45.20261201\",\"day\":\"2026-12-01\",\"notes\":[$(N a1 2026-12-01 'Note of a day')]},$(B 45.20261130.1 "$(N a0 2026-11-30 'Note of an old build')")"
+echo "{\"version\":2,\"builds\":[$base]}" | jq '.notes = [.builds[].notes[]]' > /usr/share/oni-blue/release-notes.json
 mkdir -p /ostree/deploy/default/deploy/c1.0/usr/share/oni-blue
-jq '.notes = [{"id": "n2", "date": "2026-12-06", "text": "Second new note"},
-              {"id": "n1", "date": "2026-12-06", "text": "First new note"}] + .notes' \
-    /usr/share/oni-blue/release-notes.json > /ostree/deploy/default/deploy/c1.0/usr/share/oni-blue/release-notes.json
+echo "{\"version\":2,\"builds\":[$(B 45.20261206.1 "$(N n2 2026-12-06 'Second new note'),$(N n1 2026-12-06 'First new note')"),$base]}" \
+    | jq '.notes = [.builds[].notes[]]' > /ostree/deploy/default/deploy/c1.0/usr/share/oni-blue/release-notes.json
 
 status sha256:a none; run
 ok "nothing staged: no notification" '[ "$(notifies)" = 0 ]'
@@ -86,5 +89,36 @@ status sha256:a sha256:b c1; /usr/libexec/oni-blue/whats-new show >/dev/null
 ok "window data: the waiting version and its notes" 'jq -e ".staged.version == \"45.20261206.1\" and (.staged.notes | length) == 2" "$HOME/.cache/oni-blue/whats-new.json" >/dev/null'
 status sha256:a sha256:a c1; /usr/libexec/oni-blue/whats-new show >/dev/null
 ok "  same image: none" 'jq -e ".staged == null" "$HOME/.cache/oni-blue/whats-new.json" >/dev/null'
+
+# whats-new login: what's new goes by version number, never by commit
+login() { : > "$T/calls"; /usr/libexec/oni-blue/whats-new login; }
+st="$HOME/.local/state/oni-blue/whats-new.json"
+status sha256:a none; rm -f "$st"; login
+ok "login, first time: no notification" '[ "$(notifies)" = 0 ]'
+ok "  remembers the version" 'jq -e ".version == \"45.20261205.1\"" "$st" >/dev/null'
+login
+ok "  same version again: none" '[ "$(notifies)" = 0 ]'
+echo '{"version": "45.20261203.1"}' > "$st"; login
+n=$(grep '^\["notify"' "$T/calls")
+ok "an update past two builds: one notification" '[ "$(notifies)" = 1 ]'
+ok "  their notes, newest first" 'jq -e ".[-1] | split(\"\n\") == [\"• Note of build 5\", \"• Note of build 4\"]" <<<"$n" >/dev/null'
+echo '{"seen": "gone1234", "since": "gone1234", "version": "45.20261204.1"}' > "$st"; login
+n=$(grep '^\["notify"' "$T/calls")
+ok "an id that's no longer there (rewritten history): only the newer builds" 'jq -e ".[-1] == \"• Note of build 5\"" <<<"$n" >/dev/null'
+echo '{"version": "45.20261206.1"}' > "$st"; login
+ok "a rollback: no notification" '[ "$(notifies)" = 0 ]'
+ok "  and the newer version stays" 'jq -e ".version == \"45.20261206.1\"" "$st" >/dev/null'
+echo '{"version": "not a version"}' > "$st"; login
+ok "a version it can't read: no notification" '[ "$(notifies)" = 0 ]'
+
+# The window: the newest 5 builds, a day's notes by its date
+status sha256:a none; /usr/libexec/oni-blue/whats-new show >/dev/null
+w="$HOME/.cache/oni-blue/whats-new.json"
+ok "window: 5 builds" 'jq -e "(.builds | length) == 5 and .builds[0].version == \"45.20261205.1\"" "$w" >/dev/null'
+ok "  the 5th is a day of older notes" 'jq -e ".builds[4].day == \"2026-12-01\"" "$w" >/dev/null'
+ok "  the 6th isn't there" '! grep -q "Note of an old build" "$w"'
+p=$(/usr/libexec/oni-blue/whats-new print)
+ok "print: each build by number" 'grep -qx "ONI BLUE 45.20261204.1" <<<"$p"'
+ok "  a day by its date" 'grep -qx "2026-12-01" <<<"$p"'
 
 echo "passed $pass, failed $fail"

@@ -53,19 +53,30 @@ downloads nothing extra.
   `Build:`, `Test VM:`, `CI:`, `README:`, `Installer:` or `Docs:` stay out, and so do
   merges and `WIP`. Only commits that change `system_files/`, `build_files/`,
   `Containerfile` or `nvidia/` count, since nothing else reaches a PC.
-- `scripts/release-notes.sh` writes the newest 300 to
-  `system_files/usr/share/oni-blue/release-notes.json` (gitignored). `scripts/build.sh`
-  runs it before every local build and CI's "Release notes" step before every image
-  build. CI checks out the full history (`fetch-depth: 0`); a shallow clone would give
-  one note. `scripts/release-notes.sh -` prints them.
+- **Notes are grouped by build.** `scripts/release-notes.sh` writes
+  `system_files/usr/share/oni-blue/release-notes.json` (gitignored): this build first,
+  then each earlier published build with the commits since the one before it, 30 groups
+  at most. `scripts/build.sh` runs it before every local build and CI's "Release notes"
+  step before every image build. CI checks out the full history (`fetch-depth: 0`).
+  `scripts/release-notes.sh -` prints the file.
+  - The earlier builds come from GitHub: build.yml runs on `main` whose `publish` job
+    passed. The version is rebuilt from the run number and the day its x86 Version step
+    ran. This needs the job's `actions: read` permission and `GITHUB_TOKEN`.
+  - A build whose commit isn't in the history any more (it was rewritten) drops out.
+  - Notes older than the oldest build found go one group per day (`day`). So does
+    everything when GitHub can't be asked: local builds, or the API failing. Then the
+    newest day stands for this build.
 - On the PC, `oni-whats-new.service` runs `/usr/libexec/oni-blue/whats-new login` at
-  login. When the newest note differs from the last one the account saw, DMS shows a
-  notification with up to 3 new notes and a **What's new** button, which opens the
-  window (our DMS plugin `oniWhatsNew`). A new account gets no notification. The
-  version seen is kept with the note (`~/.local/state/oni-blue/whats-new.json`): on an
-  older version (a rollback) it says nothing and keeps what was seen, so going forward
-  again says nothing either. That works once the older image has this check (from
-  2026-12-06); an image before it announces its own notes again.
+  login. It compares version numbers, never commits, so a rewritten history or notes
+  that dropped off the list can't make old notes look new.
+  - When the running version is newer than the one the account last saw, DMS shows a
+    notification with up to 3 notes from the builds in between and a **What's new**
+    button, which opens the window (our DMS plugin `oniWhatsNew`).
+  - A new account gets no notification.
+  - On an older version (a rollback) it says nothing and keeps the newer one, so going
+    forward again says nothing either.
+  - The version seen is in `~/.local/state/oni-blue/whats-new.json`.
+  - Checked offline by `scripts/test-whats-new/run.sh`.
 - **An update that waits for a restart** gets its own notification, once:
   "Update ready: restart to finish", the new version, up to 3 of its notes, and
   **What's new** and **Restart…** buttons. **Restart…** opens DMS's power menu, so
@@ -81,11 +92,12 @@ downloads nothing extra.
   to restart, and its **What's new** button reads the newest notes.
 - The window shows the version you run under its title. An update that waits for a
   restart comes first, by number ("ONI BLUE 45.20261207.91 installs the next time you
-  restart."), with its notes when it has any (read from that deployment on disk; none
-  when it lacks this version's newest note, like an older image). A deployment on the
-  same image (`rpm-ostree install`, boot options) isn't another version, so it gets no
-  section. Then the notes new in this version, then the 40 before them. The launcher's
-  **What's new** entry and `ujust whats-new` show the same list.
+  restart."), with the notes of its builds newer than the one running (read from that
+  deployment on disk; none from an image before 2026-12-08). A deployment on the same
+  image (`rpm-ostree install`, boot options) isn't another version, so it gets no
+  section. Then the newest 5 builds (owner, 2026-12-08), each under its number, or its
+  date for a day of older notes. The launcher's **What's new** entry and
+  `ujust whats-new` show the same list.
 - **Where the version number shows:** under What's new's title, fastfetch's **Version**
   line, `rpm-ostree status`, and `/usr/lib/os-release` (`VERSION`, `IMAGE_VERSION`).
   It's `<fedora>.<date>.<run>`, for example 45.20261206.90: Fedora 45, built on

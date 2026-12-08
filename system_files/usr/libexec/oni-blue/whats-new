@@ -2,8 +2,10 @@
 """What's new in ONI BLUE: the release notes for the version you run.
 
 The notes are the image's own file, /usr/share/oni-blue/release-notes.json (from git, at
-build time: scripts/release-notes.sh), so nothing is downloaded. An update that waits for
-a restart brings its own file, read from its deployment on disk.
+build time: scripts/release-notes.sh), grouped by build, so nothing is downloaded. An
+update that waits for a restart brings its own file, read from its deployment on disk.
+What's new is told apart by version number, never by commit: a rewritten history, or
+notes that dropped off the list, can't make old notes look new.
 
     whats-new login    at login: after an update, a notification with what changed
     whats-new ready    an update waits for a restart: a notification that says so, once
@@ -38,7 +40,7 @@ STATE_DIR = os.path.join(os.environ.get("XDG_STATE_HOME") or HOME + "/.local/sta
 STATE = os.path.join(STATE_DIR, "whats-new.json")
 READY = os.path.join(STATE_DIR, "update-ready.json")
 VIEW = os.path.join(os.environ.get("XDG_CACHE_HOME") or HOME + "/.cache", "oni-blue", "whats-new.json")
-EARLIER = 40          # older notes the window lists below the new ones
+BUILDS = 5            # builds the window lists (owner, 2026-12-08)
 SHOWN = 3             # notes the notification names before "and N more"
 
 
@@ -58,16 +60,28 @@ def write_json(path, data):
     os.replace(tmp, path)
 
 
-def notes_of(path):
+def builds_of(path):
+    """The file's builds, newest first, each {version, day, notes}; [] for a file without
+    them (an image from before 2026-12-08). `day` marks a group that is one day of notes
+    older than any build the image knew of."""
     data = read_json(path) or {}
-    notes = data.get("notes")
-    return [n for n in notes if isinstance(n, dict) and n.get("id") and n.get("text")] if isinstance(notes, list) else []
+    out = []
+    for b in data.get("builds") if isinstance(data.get("builds"), list) else []:
+        if not isinstance(b, dict) or not isinstance(b.get("notes"), list):
+            continue
+        notes = [n for n in b["notes"] if isinstance(n, dict) and n.get("text")]
+        if notes:
+            out.append({"version": str(b.get("version") or ""), "day": str(b.get("day") or ""), "notes": notes})
+    return out
 
 
-def newer_than(notes, seen):
-    """The notes above `seen`; all of them when it isn't in the list (a long time away)."""
-    ids = [n["id"] for n in notes]
-    return notes[:ids.index(seen)] if seen in ids else notes
+def newer(builds, version):
+    """The builds after `version`, by number; none when it's unknown."""
+    return [b for b in builds if older(version, b["version"])]
+
+
+def notes_in(builds):
+    return [n for b in builds for n in b["notes"]]
 
 
 def older(a, b):
@@ -88,12 +102,12 @@ def deployments():
     return booted, staged
 
 
-def staged_notes(staged):
-    """The notes an update waiting for a restart brings, from its deployment on disk."""
+def staged_builds(staged):
+    """The builds in the notes of an update waiting for a restart, from its deployment on disk."""
     if not staged or not staged.get("checksum"):
         return []
     root = f"/ostree/deploy/{staged.get('osname', 'default')}/deploy/{staged['checksum']}.{staged.get('serial', 0)}"
-    return notes_of(root + NOTES)
+    return builds_of(root + NOTES)
 
 
 def image_of(d):
@@ -109,25 +123,18 @@ def waiting(booted, staged):
         return None
     if booted and image_of(staged) == image_of(booted):
         return None
-    # Its notes past the newest one this version has; none when that one isn't there
-    # (an older image, or a version from before the notes)
-    notes = notes_of(NOTES)
-    later = staged_notes(staged)
-    ids = [n["id"] for n in later]
-    fresh = later[:ids.index(notes[0]["id"])] if notes and notes[0]["id"] in ids else []
-    return {"version": staged.get("version", ""), "notes": fresh}
+    # Its builds after the one running; none when either version is unknown
+    fresh = newer(staged_builds(staged), (booted or {}).get("version", ""))
+    return {"version": staged.get("version", ""), "notes": notes_in(fresh)}
 
 
 def view(state):
-    """What the window shows: waiting for a restart, new in this version, earlier."""
-    notes = notes_of(NOTES)
+    """What the window shows: what waits for a restart, then the newest builds."""
     booted, staged = deployments()
-    fresh = newer_than(notes, state.get("since", "")) if state.get("since") else []
     return {
         "version": (booted or {}).get("version", ""),
         "staged": waiting(booted, staged),
-        "fresh": fresh,
-        "earlier": notes[len(fresh):len(fresh) + EARLIER],
+        "builds": builds_of(NOTES)[:BUILDS],
     }
 
 
@@ -182,26 +189,23 @@ def notify(summary, lines, actions):
 
 
 def login():
-    notes = notes_of(NOTES)
-    if not notes:
-        return 0
-    top = notes[0]["id"]
-    state = read_json(STATE) or {}
-    seen = state.get("seen")
-    if seen == top:
-        return 0
     booted, _ = deployments()
     version = (booted or {}).get("version", "")
+    if not version:  # rpm-ostree didn't answer: nothing to compare
+        return 0
+    state = read_json(STATE) or {}
+    seen = state.get("version") or ""
+    if seen == version:
+        return 0
     # An older version than the one last seen (a rollback): nothing new to say, and what
     # was seen stays, so going forward again says nothing either
-    if older(version, state.get("version")):
+    if older(version, seen):
         return 0
-    # The first login (a new account, or the first version with notes): nothing to say
-    state = {"seen": top, "since": seen or top, "version": version}
-    write_json(STATE, state)
+    write_json(STATE, {"version": version})
+    # The first login (a new account): nothing to say
     if not seen:
         return 0
-    fresh = newer_than(notes, seen)
+    fresh = notes_in(newer(builds_of(NOTES), seen))
     if fresh:
         summary = tr("ONI BLUE updated to %1", version) if version else tr("ONI BLUE updated")
         if notify(summary, bullets(fresh), [("show", tr("What’s new"))]) == "show":
@@ -257,11 +261,9 @@ def print_notes():
                 "  " + (tr("ONI BLUE %1 installs the next time you restart.", staged["version"]) if staged["version"]
                         else tr("It installs the next time you restart."))]
         out += [f"  {n['date']}  {n['text']}" for n in staged["notes"]]
-    for title, notes in ((tr("New in this version"), v["fresh"]), (tr("Earlier"), v["earlier"])):
-        if notes:
-            out.append("")
-            out.append(title)
-            out += [f"  {n['date']}  {n['text']}" for n in notes]
+    for b in v["builds"]:
+        out += ["", b["day"] or (tr("ONI BLUE %1", b["version"]) if b["version"] else "")]
+        out += [f"  {n['date']}  {n['text']}" for n in b["notes"]]
     print("\n".join(out) if out else tr("No release notes in this version."))
     return 0
 

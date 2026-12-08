@@ -14,7 +14,7 @@ import qs.Widgets as DmsWidgets
 PanelWindow {
     id: win
 
-    required property var view           // whats-new's file: version, staged, fresh, earlier
+    required property var view           // whats-new's file: version, staged, builds (the newest 5)
     required property bool shown
     signal closeRequested
 
@@ -34,15 +34,16 @@ PanelWindow {
         if (v.staged) {
             const notes = Array.isArray(v.staged.notes) ? v.staged.notes : [];
             if (v.staged.version || notes.length > 0)
-                out.push({ title: t("Waiting for a restart"), notes: notes,
+                out.push({ title: t("Waiting for a restart"), notes: notes, dated: true,
                            hint: v.staged.version ? t("ONI BLUE %1 installs the next time you restart.").arg(v.staged.version)
                                                   : t("Restart to get these.") });
         }
-        if (Array.isArray(v.fresh) && v.fresh.length > 0)
-            out.push({ title: t("New in this version"), hint: "", notes: v.fresh });
-        // Untitled only when it's the whole list
-        if (Array.isArray(v.earlier) && v.earlier.length > 0)
-            out.push({ title: out.length > 0 ? t("Earlier") : "", hint: "", notes: v.earlier });
+        // Each build by its number; notes older than any build the image knew of, by day
+        for (const b of (Array.isArray(v.builds) ? v.builds : [])) {
+            if (Array.isArray(b.notes) && b.notes.length > 0)
+                out.push({ title: b.day ? day(b.day) : (b.version ? t("ONI BLUE %1").arg(b.version) : ""),
+                           hint: "", notes: b.notes, dated: !b.day });
+        }
         return out;
     }
 
@@ -260,7 +261,9 @@ PanelWindow {
                                 id: note
                                 required property var modelData
                                 required property int index
-                                readonly property bool newDay: index === 0 || section.modelData.notes[index - 1].date !== modelData.date
+                                // A day's group has its date as its title
+                                readonly property bool newDay: section.modelData.dated
+                                    && (index === 0 || section.modelData.notes[index - 1].date !== modelData.date)
                                 width: section.width
                                 spacing: 4
                                 topPadding: newDay && index > 0 ? Theme.spacingS : 0

@@ -35,13 +35,14 @@ jobs:
   # Pull requests: build and test with a token that can't push anything
   test:
     if: github.event_name == 'pull_request'
-    permissions: { contents: read, packages: read }
+    # actions: read lets the release notes see which earlier builds were published
+    permissions: { contents: read, packages: read, actions: read }
     uses: ./.github/workflows/image.yml
     with: { publish: false }
 
   build:
     if: github.event_name != 'pull_request'
-    permissions: { contents: read, packages: write }
+    permissions: { contents: read, packages: write, actions: read }
     uses: ./.github/workflows/image.yml
     with: { publish: true }
 
