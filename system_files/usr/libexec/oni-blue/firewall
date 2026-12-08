@@ -2,43 +2,133 @@
 # Oni Blue's firewall: oni-firewall.service, `ujust firewall` and the Security app
 # (its Firewall page, /usr/share/oni-blue/security-app, through pkexec). Runs as root, except `list`.
 #   load | unload | status | list | open PORT/PROTO... | close PORT/PROTO... | off | use-firewalld | use-oni
-# Our rules: /usr/share/oni-blue/firewall/oni-blue.nft (updates with the OS).
-# Yours: /etc/oni-blue/firewall.d/*.nft. The image never ships a file there, so updates
-# keep them. open/close write local.nft. Only our table is ever touched (never
-# `flush ruleset`: libvirt, Podman and Tailscale keep their own rules).
+#   rule-save ID|new NAME PORTS tcp|udp|both on|off | rule-on ID on|off | rule-delete ID
+# The base: /usr/share/oni-blue/firewall/oni-blue.nft (updates with the OS), ports 1025-65535
+# open and 1-1024 closed, like Fedora Workstation. Then the rules in
+# /etc/oni-blue/firewall-rules.json, each a name, ports, TCP/UDP/both and on or off: on
+# opens its ports, off closes them, and on wins where two overlap (owner, 2026-12-07). The
+# first load without that file writes it from default-rules.json, every rule off except
+# those for apps already installed, and turns the lines `open`/`close` used to write in
+# local.nft into rules. Yours: /etc/oni-blue/firewall.d/*.nft, loaded last; rules you put
+# in local_input run before the open ports. The image never ships a file in /etc/oni-blue,
+# so updates keep both. Only our table is ever touched (never `flush ruleset`: libvirt,
+# Podman and Tailscale keep their own rules).
 set -euo pipefail
+export LC_ALL=C.UTF-8   # pkexec clears the locale; names count letters, not bytes
 RULES=${ONI_FW_RULES:-/usr/share/oni-blue/firewall/oni-blue.nft}
 DIR=${ONI_FW_DIR:-/etc/oni-blue/firewall.d}
+SAVED=${ONI_FW_SAVED:-/etc/oni-blue/firewall-rules.json}
+DEFAULTS=${ONI_FW_DEFAULTS:-/usr/share/oni-blue/firewall/default-rules.json}
+ROOTFS=${ONI_FW_ROOTFS:-}                          # tests: where to look for installed apps
 SHARED=${ONI_FW_SHARED:-/run/oni-blue/nm-shared}   # hotspot interfaces (NetworkManager dispatcher)
 LOCAL=$DIR/local.nft
+OLD='^\(add\|delete\) element inet oni_blue open_\(tcp\|udp\) { \([0-9-]*\) }$'   # what open/close wrote before rules
 
-# Our table, the hotspot interfaces, then (if $1) your files: one nft call, all or nothing
+usage() { sed -n 4,5p "$0" | sed 's/^#   /Use: /' >&2; exit 2; }
+
+# ---- the rules ------------------------------------------------------------------------
+# Default rules whose app is already on this computer: a Flatpak (system or any account) or a program
+here_ids() {
+    jq -r '.[] | .id as $i | ((.flatpaks // [])[] | "\($i) f \(.)"), ((.paths // [])[] | "\($i) p \(.)")' "$DEFAULTS" |
+    while read -r id kind what; do
+        case $kind in
+          f) compgen -G "$ROOTFS/var/lib/flatpak/app/$what" >/dev/null ||
+             compgen -G "$ROOTFS/var/home/*/.local/share/flatpak/app/$what" >/dev/null || continue ;;
+          p) [ -e "$ROOTFS$what" ] || continue ;;
+        esac
+        echo "$id"
+    done
+}
+
+# The rules before any were saved: the defaults, apps already here on, local.nft's old lines as rules
+first_rules() {
+    local here old
+    here=$(here_ids | jq -Rn '[inputs]')
+    old=$({ sed -n "s/$OLD/\\1 \\3 \\2/p" "$LOCAL" 2>/dev/null || true; } |
+          jq -Rn '[inputs | split(" ") | {on: (.[0] == "add"), ports: .[1], proto: .[2]}]')
+    jq --argjson here "$here" --argjson old "$old" '
+        map(.on = (.id as $i | $here | index($i) != null) | del(.flatpaks, .paths))
+        | reduce $old[] as $l (.;
+            (map(.ports == $l.ports and .proto == $l.proto) | index(true)) as $k
+            | if $k != null then .[$k].on = $l.on
+              else . + [{id: "port-\($l.ports)-\($l.proto)", name: "Port \($l.ports)", icon: "lan",
+                         ports: $l.ports, proto: $l.proto, on: $l.on}] end)
+        | {version: 1, rules: .}' "$DEFAULTS"
+}
+
+rules_json() { if [ -s "$SAVED" ]; then cat "$SAVED"; else first_rules; fi; }
+
+# Root: write the rules once, then drop the old lines from local.nft (they're rules now)
+saved() {
+    [ -s "$SAVED" ] && return 0
+    mkdir -p "${SAVED%/*}"
+    first_rules > "$SAVED.new" && mv "$SAVED.new" "$SAVED"
+    [ -f "$LOCAL" ] && sed -i "/$OLD/d" "$LOCAL"
+    return 0
+}
+
+# $@: jq arguments ending with a filter on {version, rules}; writes the result
+edit() {
+    saved
+    local new
+    new=$(jq "$@" "$SAVED")
+    printf '%s\n' "$new" > "$SAVED.new" && mv "$SAVED.new" "$SAVED"
+}
+
+# The open sets: the default 1025-65535, minus ports of rules that are off, plus those of
+# rules that are on, merged (nft rejects overlapping elements)
+rules_nft() {
+    jq -r '
+        def iv: split(",") | map(gsub(" "; "")) | map(select(. != "") | split("-") | map(tonumber) | [.[0], (.[1] // .[0])]);
+        def merge: sort | reduce .[] as $i ([]; (length - 1) as $n
+            | if $n >= 0 and $i[0] <= .[$n][1] + 1 then .[$n][1] = ([.[$n][1], $i[1]] | max) else . + [$i] end);
+        def minus($b): reduce $b[] as $x (.; [.[] | if $x[1] < .[0] or $x[0] > .[1] then .
+            else ((if .[0] < $x[0] then [.[0], $x[0] - 1] else empty end),
+                  (if .[1] > $x[1] then [$x[1] + 1, .[1]] else empty end)) end]);
+        def uses($p): .proto == $p or .proto == "both";
+        .rules as $r | ("tcp", "udp") as $p
+        | ([$r[] | select(uses($p) and (.on | not)) | .ports | iv[]] | merge) as $off
+        | ([$r[] | select(uses($p) and .on) | .ports | iv[]] | merge) as $on
+        | ([[1025, 65535]] | minus($off) + $on | merge) as $open
+        | "flush set inet oni_blue open_\($p)",
+          (select($open | length > 0)
+           | "add element inet oni_blue open_\($p) { \($open | map(if .[0] == .[1] then "\(.[0])" else "\(.[0])-\(.[1])" end) | join(", ")) }")'
+}
+
+# "22", "80, 443" or "1714-1764": each 1-65535, low to high, written the same way every time
+norm_ports() {
+    local s=${1//[[:space:]]/} p a b out=""
+    [ ${#s} -le 100 ] && [[ $s =~ ^[0-9]{1,5}(-[0-9]{1,5})?(,[0-9]{1,5}(-[0-9]{1,5})?)*$ ]] || return 1
+    IFS=, read -ra list <<<"$s"
+    for p in "${list[@]}"; do
+        a=$((10#${p%-*})); b=$((10#${p#*-}))
+        (( a >= 1 && b <= 65535 && a <= b )) || return 1
+        [ "$a" = "$b" ] && p=$a || p=$a-$b
+        out+=${out:+, }$p
+    done
+    printf '%s' "$out"
+}
+
+# ---- loading --------------------------------------------------------------------------
+# Our table, the hotspot interfaces, the rules, then (if $1) your files: one nft call, all or nothing
 batch() {
     printf 'include "%s"\n' "$RULES"
     for f in "$SHARED"/*; do
         [ -e "$f" ] && printf 'add element inet oni_blue nm_shared { "%s" }\n' "${f##*/}"
     done
+    printf '%s\n' "$OPEN"
     [ -n "${1:-}" ] && printf 'include "%s/*.nft"\n' "$DIR"
     return 0
 }
 
 load() {
+    [ "$(id -u)" = 0 ] && { saved || echo "oni-firewall: couldn't write $SAVED" >&2; }
+    OPEN=$(rules_json | rules_nft) || { OPEN=""; echo "oni-firewall: $SAVED has an error; the default ports are in use" >&2; }
     batch yours | nft -f - && return 0
     # One of your files has an error: ours alone, so the firewall is never down
     batch | nft -f -
     echo "oni-firewall: a file in $DIR has an error (above). ONI BLUE's rules are on, yours are not." >&2
     return 1
-}
-
-# "22/tcp" or "6000-6010/udp" → $port, $set
-spec() {
-    if [[ ${1:-} =~ ^([0-9]{1,5})(-([0-9]{1,5}))?/(tcp|udp)$ ]] &&
-       (( BASH_REMATCH[1] >= 1 && ${BASH_REMATCH[3]:-${BASH_REMATCH[1]}} <= 65535 &&
-          BASH_REMATCH[1] <= ${BASH_REMATCH[3]:-${BASH_REMATCH[1]}} )); then
-        port=${1%/*}; set=open_${1#*/}
-    else
-        echo "Use a port and tcp or udp, for example: ujust firewall open 8080/tcp" >&2; exit 2
-    fi
 }
 
 ours_active() {
@@ -47,71 +137,85 @@ ours_active() {
     exit 1
 }
 
-# Drop the line for this port from local.nft, then reload: the port is back to the default
-forget() {
-    mkdir -p "$DIR"
-    [ -f "$LOCAL" ] || cat > "$LOCAL" <<'EOF'
-# Your firewall rules, read after Oni Blue's (/usr/share/oni-blue/firewall/oni-blue.nft).
-# `ujust firewall open|close PORT/tcp` writes the element lines. Your own nft rules may
-# go here or in another .nft file in this folder, for example:
-#   add rule inet oni_blue local_input ip saddr 192.168.1.0/24 tcp dport 22 accept
-EOF
-    sed -i "/^[a-z]* element inet oni_blue $set { $port }\$/d" "$LOCAL"
-    load
-}
-
 ports() {
     nft -j list set inet oni_blue "$1" | jq -r '[.nftables[] | .set? | select(.) | .elem // [] | .[]
         | if type == "object" then "\(.range[0])-\(.range[1])" else tostring end] | join(", ")
         | if . == "" then "none" else . end'
 }
 
-# Several ports in one call: the Security app opens an app's ports with one password
-if [[ ${1:-} == open || ${1:-} == close ]] && (( $# > 2 )); then
-    op=$1; shift
-    for s in "$@"; do "$0" "$op" "$s"; done
-    exit 0
-fi
+onoff() { case ${1:-} in on) echo true ;; off) echo false ;; *) usage ;; esac; }
+# After a rule changes: loaded now while ours is on; off or with firewalld, kept for later
+apply() { if systemctl -q is-active oni-firewall.service; then load; fi; }
+newid() { echo "r$(date +%s%N)"; }
 
 case "${1:-}" in
   load)   load ;;
   list)
-    # For the Security app, as you (no root): on|firewalld|off, your open/close lines in
-    # local.nft, and whether you have other rules of your own
+    # For the Security app, as you (no root): on|firewalld|off, the rules, and whether you
+    # have rules of your own in firewall.d
     state=off
     if systemctl -q is-active oni-firewall.service; then state=on
     elif systemctl -q is-active firewalld.service; then state=firewalld; fi
-    el='^\(add\|delete\) element inet oni_blue open_\(tcp\|udp\) { \([0-9-]*\) }$'
     other=false
     [ -n "$(ls "$DIR"/*.nft 2>/dev/null | grep -vxF "$LOCAL"
-            grep -sv -e '^\s*#' -e '^\s*$' -e "$el" "$LOCAL")" ] && other=true
-    { sed -n "s/$el/\\1 \\3\\/\\2/p" "$LOCAL" 2>/dev/null || true; } |
-        jq -cRn --arg state "$state" --argjson other "$other" \
-            '{state: $state, other: $other, changes: [inputs | split(" ") | {open: (.[0] == "add"), spec: .[1]}]}' ;;
+            grep -sv -e '^\s*#' -e '^\s*$' -e "$OLD" "$LOCAL")" ] && other=true
+    rules_json | jq -c --arg state "$state" --argjson other "$other" '{state: $state, other: $other, rules: .rules}' ;;
+  rule-save)
+    # A new rule (ID "new") or a changed one. A new name drops the default rule's line about it.
+    [ $# -eq 6 ] || usage
+    id=$2; [ "$id" = new ] && id=$(newid)
+    name=$(sed 's/^[[:space:]]*//; s/[[:space:]]*$//' <<<"$3")
+    [[ $id =~ ^[a-z0-9-]{1,40}$ ]] || usage
+    [ -n "$name" ] && [ ${#name} -le 40 ] && [[ $name != *[[:cntrl:]]* ]] ||
+        { echo "Give it a name, up to 40 characters." >&2; exit 2; }
+    ports=$(norm_ports "$4") ||
+        { echo "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas." >&2; exit 2; }
+    [[ $5 =~ ^(tcp|udp|both)$ ]] || usage
+    on=$(onoff "$6")
+    edit --arg id "$id" --arg name "$name" --arg ports "$ports" --arg proto "$5" --argjson on "$on" '
+        (.rules | map(.id) | index($id)) as $k
+        | if $k == null then .rules += [{id: $id, name: $name, icon: "lan", ports: $ports, proto: $proto, on: $on}]
+          else .rules[$k] |= ((if .name != $name then del(.about) else . end)
+                              + {name: $name, ports: $ports, proto: $proto, on: $on}) end'
+    apply; echo "Saved: $name ($ports)." ;;
+  rule-on)
+    [ $# -eq 3 ] || usage
+    on=$(onoff "$3")
+    rules_json | jq -e --arg id "$2" 'any(.rules[]; .id == $id)' >/dev/null || { echo "No rule $2." >&2; exit 3; }
+    edit --arg id "$2" --argjson on "$on" '.rules |= map(if .id == $id then .on = $on else . end)'
+    apply; echo "Rule $2 is $3." ;;
+  rule-delete)
+    [ $# -eq 2 ] || usage
+    edit --arg id "$2" '.rules |= map(select(.id != $id))'
+    apply; echo "Rule $2 is gone." ;;
+  open|close)
+    # `ujust firewall open 8080/tcp`: the rule for exactly that port turns on (or off); with
+    # none, a new rule named after the port. Several at once: one password in the window.
+    op=$1; shift; [ $# -ge 1 ] || usage
+    for s in "$@"; do
+        [[ $s =~ ^([0-9-]+)/(tcp|udp)$ ]] && norm_ports "${BASH_REMATCH[1]}" >/dev/null ||
+            { echo "Use a port and tcp or udp, for example: ujust firewall open 8080/tcp" >&2; exit 2; }
+    done
+    ours_active
+    on=false; [ "$op" = open ] && on=true
+    for s in "$@"; do
+        ports=$(norm_ports "${s%/*}"); proto=${s#*/}
+        edit --arg ports "$ports" --arg proto "$proto" --argjson on "$on" --arg id "$(newid)" '
+            (.rules | map(.ports == $ports and (.proto == $proto)) | index(true)) as $k
+            | if $k != null then .rules[$k].on = $on
+              else .rules += [{id: $id, name: "Port \($ports)", icon: "lan", ports: $ports, proto: $proto, on: $on}] end'
+    done
+    load
+    if [ "$op" = open ]; then echo "$* open to your network. It stays open after updates."
+    else echo "$* closed. It stays closed after updates."; fi
+    [[ " $* " == *" 22/tcp "* ]] && [ "$op" = open ] && ! systemctl -q is-active sshd.service &&
+        echo "The SSH server is off. To turn it on: ujust ssh on"
+    exit 0 ;;
   off)
     systemctl disable --now oni-firewall.service
     echo "The firewall is off: every port is open to your network. It stays off after restarts."
     echo "Turn it on: ujust firewall use-oni" ;;
   unload) nft delete table inet oni_blue 2>/dev/null || true ;;
-  open)
-    spec "${2:-}"; ours_active; forget
-    if nft get element inet oni_blue "$set" "{ $port }" >/dev/null 2>&1; then
-        echo "$2 is open (ONI BLUE's default)."
-    else
-        echo "add element inet oni_blue $set { $port }" >> "$LOCAL"; load
-        echo "$2 is open to your network. It stays open after updates."
-    fi
-    [ "$2" = 22/tcp ] && ! systemctl -q is-active sshd.service &&
-        echo "The SSH server is off. To turn it on: sudo systemctl enable --now sshd"
-    exit 0 ;;
-  close)
-    spec "${2:-}"; ours_active; forget
-    if nft -c delete element inet oni_blue "$set" "{ $port }" >/dev/null 2>&1; then
-        echo "delete element inet oni_blue $set { $port }" >> "$LOCAL"; load
-        echo "$2 is closed. It stays closed after updates."
-    else
-        echo "$2 is closed (ONI BLUE's default)."
-    fi ;;
   status)
     if systemctl -q is-active oni-firewall.service && nft list table inet oni_blue >/dev/null 2>&1; then
         echo "Firewall: on, ONI BLUE's rules (oni-firewall.service)"
@@ -125,9 +229,13 @@ case "${1:-}" in
         echo "Firewall: OFF. Turn it on: ujust firewall use-oni"
     fi
     echo
-    ls "$DIR"/*.nft >/dev/null 2>&1 || { echo "Your rules: none ($DIR)"; exit 0; }
-    echo "Your rules ($DIR):"
+    echo "Rules (Security → Firewall, or ujust firewall open|close PORT/tcp):"
+    rules_json | jq -r '.rules[] | "  \(if .on then "on " else "off" end)  \(.name)  \(.ports) \(if .proto == "both" then "tcp+udp" else .proto end)"'
+    echo
+    ls "$DIR"/*.nft >/dev/null 2>&1 || { echo "Your own nft rules: none ($DIR)"; exit 0; }
+    echo "Your own nft rules ($DIR):"
     grep -hv '^\s*\(#\|$\)' "$DIR"/*.nft | sed 's/^/  /' || echo "  none"
+    OPEN=$(rules_json | rules_nft) || OPEN=""
     if batch yours | nft -c -f - >/dev/null; then echo "  They load fine."
     else echo "  They have an error (above): ONI BLUE's rules are on, yours are not."; fi ;;
   use-firewalld)
@@ -139,5 +247,5 @@ case "${1:-}" in
     systemctl disable --now firewalld.service
     systemctl enable --now oni-firewall.service
     echo "ONI BLUE's firewall is in charge now. It stays after updates." ;;
-  *) echo "Use: $0 load|unload|status|list|open PORT/PROTO...|close PORT/PROTO...|off|use-firewalld|use-oni" >&2; exit 2 ;;
+  *) usage ;;
 esac

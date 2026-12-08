@@ -167,18 +167,28 @@ chmod 0755 /usr/libexec/oni-blue/firewall /usr/lib/NetworkManager/dispatcher.d/5
 # Never `flush ruleset`: it would wipe libvirt's, Podman's and Tailscale's rules
 ( ! grep -n '^[^#]*flush ruleset' /usr/share/oni-blue/firewall/oni-blue.nft /usr/libexec/oni-blue/firewall \
     /usr/lib/systemd/system/oni-firewall.service /usr/lib/NetworkManager/dispatcher.d/50-oni-blue-firewall )
+# The named rules (Security → Firewall) start with six, all off: their ports are closed
+# until turned on (owner, 2026-12-07). The image never ships /etc/oni-blue/firewall-rules.json.
+jq -e 'length == 6 and all(.[]; .on == false and (.id | test("^[a-z0-9-]+$")))' /usr/share/oni-blue/firewall/default-rules.json >/dev/null
+test ! -e /etc/oni-blue/firewall-rules.json
+# The unit's sandbox keeps /etc read-only except /etc/oni-blue, where the first load saves them
+grep -qx 'ReadWritePaths=-/etc/oni-blue' /usr/lib/systemd/system/oni-firewall.service
+grep -qx 'd /etc/oni-blue 0755 root root -' /usr/lib/tmpfiles.d/oni-blue-etc.conf
 # Load the rules in a throwaway network namespace (nft needs one). A broken personal
-# file must leave ours in place; a good one is applied (22 opened).
+# file must leave ours in place; an old `open 22` line becomes the SSH rule, on.
 if unshare -rn true 2>/dev/null; then
   mkdir -p /tmp/fw/bad /tmp/fw/good
   echo garbage > /tmp/fw/bad/x.nft
   echo 'add element inet oni_blue open_tcp { 22 }' > /tmp/fw/good/local.nft
   unshare -rn bash -euc '
     nft -c -f /usr/share/oni-blue/firewall/oni-blue.nft
-    ( ! ONI_FW_DIR=/tmp/fw/bad /usr/libexec/oni-blue/firewall load 2>/dev/null )
+    ( ! ONI_FW_DIR=/tmp/fw/bad ONI_FW_SAVED=/tmp/fw/bad.json /usr/libexec/oni-blue/firewall load 2>/dev/null )
     nft get element inet oni_blue open_tcp "{ 8080 }" >/dev/null
-    ONI_FW_DIR=/tmp/fw/good /usr/libexec/oni-blue/firewall load
-    nft get element inet oni_blue open_tcp "{ 22 }" >/dev/null'
+    ( ! nft get element inet oni_blue open_tcp "{ 53317 }" >/dev/null 2>&1 )
+    ONI_FW_DIR=/tmp/fw/good ONI_FW_SAVED=/tmp/fw/good.json /usr/libexec/oni-blue/firewall load
+    nft get element inet oni_blue open_tcp "{ 22 }" >/dev/null
+    jq -e "any(.rules[]; .id == \"ssh\" and .on)" /tmp/fw/good.json >/dev/null
+    ( ! grep -q element /tmp/fw/good/local.nft )'
   rm -rf /tmp/fw
 else
   # shortcut: no user namespaces in this builder, so nft can't check; local builds do
@@ -210,8 +220,10 @@ python3 -c "import xml.dom.minidom as m; m.parse('/usr/share/polkit-1/actions/co
 # Its firewall changes go through pkexec only, never a password typed into the window
 grep -q '\["pkexec", helper\]' /usr/share/oni-blue/security-app/shell.qml
 mkdir -p /tmp/fwl && echo 'add element inet oni_blue open_tcp { 22 }' > /tmp/fwl/local.nft
-ONI_FW_DIR=/tmp/fwl setpriv --reuid=65534 --regid=65534 --clear-groups /usr/libexec/oni-blue/firewall list \
-    | jq -e '.changes == [{"open": true, "spec": "22/tcp"}] and .other == false' >/dev/null
+chmod 755 /tmp/fwl
+ONI_FW_DIR=/tmp/fwl ONI_FW_SAVED=/tmp/fwl/none.json setpriv --reuid=65534 --regid=65534 --clear-groups /usr/libexec/oni-blue/firewall list \
+    | jq -e '(.rules | length) == 6 and any(.rules[]; .id == "ssh" and .on) and .other == false' >/dev/null
+test ! -e /tmp/fwl/none.json
 rm -rf /tmp/fwl
 # Location is the person's choice: GeoClue answers no app unless its agent runs, and the
 # agent starts only for accounts that chose "Use my location" in the installer (it writes
@@ -261,6 +273,13 @@ systemctl --global enable oni-apps-status.service oni-apps-status.path  # a noti
 chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status /usr/libexec/oni-blue/pdf-viewer
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
 systemctl --global enable oo7-daemon.service  # the password store; takes the login password from pam_oo7 (its drop-in skips the greeter)
+# Saved passwords (docs/MAINTAINING.md -> Saved passwords): passwd re-keys the keyring too
+# (pam_oo7 has the old password there; chpasswd has none, so oni-pin does it itself),
+# a notice at login when it didn't open, and SSH_AUTH_SOCK names the agent you picked.
+# Fedora's file has a tab before postlogin
+grep -q pam_oo7 /etc/pam.d/passwd || sed -i 's/^\(password[[:space:]]*substack[[:space:]]*postlogin\)$/-password   optional\tpam_oo7.so\n\1/' /etc/pam.d/passwd
+chmod 0755 /usr/libexec/oni-blue/passwords
+systemctl --global enable oni-passwords-check.service
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 systemctl --global enable oni-xembed-tray.service   # old X11 apps' tray icons in DMS's tray
 systemctl --global enable oni-dms-power-late.service   # power profiles after a slow first boot
@@ -1127,8 +1146,18 @@ desktop-file-validate /usr/share/applications/oni-webmail-gmail.desktop /usr/sha
 grep -qx 'x-scheme-handler/mailto=oni-web-ask.desktop' /usr/share/applications/hyprland-mimeapps.list
 grep -qx 'x-scheme-handler/geo=oni-web-ask.desktop' /usr/share/applications/hyprland-mimeapps.list
 test "$(/usr/libexec/oni-blue/web-handler --print osm geo:1,2)" = 'https://www.openstreetmap.org/?mlat=1&mlon=2#map=15/1/2'
-# No password manager in the image (owner, 2026-12-02): people pick their own (Bazaar, or rpm-ostree)
-( ! rpm -q keepassxc >/dev/null )
+# No password manager in the image (owner, 2026-12-02): people pick their own. Security →
+# Saved passwords installs Bitwarden or KeePassXC from Flathub, 1Password with ujust
+( ! rpm -q keepassxc >/dev/null ) && ( ! rpm -q 1password >/dev/null ) && ( ! rpm -q bitwarden >/dev/null )
+grep -q '^install-1password ' /usr/share/oni-blue/just/oni-blue.just
+# Saved passwords: passwd re-keys the keyring, the helper answers without a session (no
+# keyring service: "none"), gcr's socket asks it for SSH_AUTH_SOCK, the login check is on
+grep -B1 '^password[[:space:]]*substack[[:space:]]*postlogin' /etc/pam.d/passwd | grep -q '^-password[[:space:]]*optional[[:space:]]*pam_oo7.so$'
+test -x /usr/libexec/oni-blue/passwords && test -u /usr/sbin/unix_chkpwd
+( t=$(mktemp -d); HOME=$t XDG_RUNTIME_DIR=$t DBUS_SESSION_BUS_ADDRESS=unix:path=$t/none USER=nobody \
+    timeout 60 /usr/libexec/oni-blue/passwords status | jq -e '.login == "none" and .ssh == "keyring" and (.managers | length) == 4'; rm -rf "$t" )
+grep -qx 'ExecStartPost=-/usr/libexec/oni-blue/passwords ssh-env' /usr/lib/systemd/user/gcr-ssh-agent.socket.d/10-oni-blue.conf
+test -L /etc/systemd/user/graphical-session.target.wants/oni-passwords-check.service
 STARSHIP_CONFIG=/usr/share/oni-blue/starship.toml starship print-config >/dev/null
 # Title-bar plugin must be built for this exact Hyprland, or it won't load
 test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%{VERSION}' hyprland)"

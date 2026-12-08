@@ -23,7 +23,8 @@ between. A person can only ask about their own account; root about any.
   oni-pin window HOURS             how long the PIN works after the password (1-720)
   oni-pin off [USER]               turn it off (another account's: as root)
 One password for the main account and the disk (oni-passwd.socket):
-  oni-pin password                 change your password; the disk's too for the main account
+  oni-pin password                 change your password; the disk's too for the main account.
+                                   Your saved passwords (keyring) follow ("keyring" in --json)
   oni-pin reset USER               an admin sets another account's password (not the main
                                    one's): your password, then theirs. Their PIN goes off and
                                    their saved passwords (keyring) start empty, kept aside
@@ -307,6 +308,19 @@ def keyring_aside(user):
         p = os.path.join(home, rel)
         if os.path.realpath(p) == p and os.path.isfile(p):   # no links followed in their home
             os.rename(p, f"{p}.before-reset-{stamp}")
+
+
+def keyring_follow(old, new):
+    """Your own change, as you: your saved passwords (the keyring) now open with the new
+    password, so they still open at login (chpasswd leaves them on the old one). Answers
+    "ok", "old" (locked, and on some other password: an open one follows), or a word from
+    /usr/libexec/oni-blue/passwords ("service": no keyring running)."""
+    try:
+        r = subprocess.run([os.environ.get("ONI_PASSWORDS_CMD") or "/usr/libexec/oni-blue/passwords", "rekey"],
+                           input=f"{old}\n{new}\n", capture_output=True, text=True, timeout=60)
+        return json.loads(r.stdout.strip().splitlines()[-1]).get("why") or "ok"
+    except (OSError, subprocess.TimeoutExpired, ValueError, IndexError):
+        return "error"
 
 
 class Secret:
@@ -937,6 +951,8 @@ def disk_cli(cmd, args, as_json):
     if cmd in ("password", "chip"):
         print("This takes up to a minute…", file=sys.stderr)
     r = ask(req)
+    if cmd == "password" and r.get("ok"):
+        r["keyring"] = keyring_follow(password, req["new"])
     if as_json:
         print(json.dumps(r))
     elif not r.get("ok"):
@@ -945,6 +961,8 @@ def disk_cli(cmd, args, as_json):
         print({"changed": "Done: your password changed, for the disk too.",
                "other": "Done: your account's password changed. The disk keeps its own password (it was different).",
                "none": "Done: your password changed."}.get(r.get("disk"), "Done."))
+        if r["keyring"] == "old":
+            print("Your saved passwords (the keyring) still open with an older password: Security -> Saved passwords fixes it.")
     elif cmd == "recovery":
         print("Your new recovery key (the old one no longer works). Write it down or take a photo:")
         print("    " + r["key"])

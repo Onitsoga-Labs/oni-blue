@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 שעות"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1 חזר לברירת המחדל."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1 סגור."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1 נמחק."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "%1 מותקן. אפשר לפתוח אותו כאן או מהמפעיל."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 כבוי: הפורטים שלו סגורים."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 פועל: מכשירים אחרים ברשת שלכם יכולים לגשת אליו."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1 פתוח לרשת שלכם."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 מחזיק את הסיסמאות השמורות שלכם"
+  },
   "1 week": {
     "1 week": "שבוע אחד"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password מספק את המפתחות שבכספות שלכם."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "קוד PIN דורש דיסק מוצפן, והדיסק הזה אינו מוצפן."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "הוספת טביעת אצבע"
+  },
+  "Add a rule": {
+    "Add a rule": "הוספת כלל"
   },
   "Add a security key": {
     "Add a security key": "הוספת מפתח אבטחה"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "כל עשר האצבעות נוספו."
   },
-  "Apps": {
-    "Apps": "אפליקציות"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "אפליקציות מבקשות ממנו את פרטי ההתחברות שלהן במקום ממחזיק המפתחות."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "אפליקציות לא יכולות לשמור פרטי התחברות עד שמחזיק המפתחות פועל. התנתקו והתחברו מחדש."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "אפליקציות כמו Claude ו-VS Code שומרות את פרטי ההתחברות שלהן במחזיק המפתחות. הוא נפתח עם סיסמת ההתחברות שלכם כשאתם מתחברים, כך שהן מתחברות לבד."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "בהפעלה מקלידים את סיסמת הדיסק ועוברים ישר לשולחן העבודה, כמו טלפון אחרי ה-PIN. מסך הנעילה עדיין מבקש סיסמה או PIN. הסיסמאות השמורות (מחזיק המפתחות) נשארות נעולות עד שאפליקציה צריכה אחת: אז מקלידים את הסיסמה פעם אחת."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "התחברות אוטומטית"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "ההתחברות האוטומטית מדלגת על הסיסמה, ולכן הן נשארות נעולות עד שתקלידו אותה: למטה, או כשאפליקציה מבקשת."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden מספק את המפתחות שבכספת שלכם."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "נחסם על ידי חומת האש."
-  },
-  "Both": {
-    "Both": "שניהם"
   },
   "Cancel": {
     "Cancel": "ביטול"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "סגירה"
   },
-  "Closed": {
-    "Closed": "סגור"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "לא ניתן היה לשנות את הסיסמה. שום דבר לא השתנה."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS לא מגיב. ההתחברות האוטומטית נמצאת בהגדרות DMS → מסך ההתחברות."
   },
+  "Delete": {
+    "Delete": "מחיקה"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "לא נקלט. געו שוב, עם כל קצה האצבע."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "לא יודעים את הסיסמה הקודמת?"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "בוצע: הסיסמה של %1 שונתה. ה-PIN כבוי והסיסמאות השמורות מתחילות ריקות."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "בוצע: מחזיק מפתחות חדש וריק נפתח עם סיסמת ההתחברות שלכם. אפליקציות יבקשו מכם להתחבר שוב, פעם אחת."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "בוצע: השבב שכח את הניסיונות השגויים."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "כל אחד/ת קובעים כאן PIN משלהם. במסוף: ujust pin."
+  },
+  "Edit": {
+    "Edit": "עריכה"
+  },
+  "Edit rule": {
+    "Edit rule": "עריכת כלל"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "כל פורט פתוח לכולם ברשת שלכם. חומת האש נשארת כבויה עד שתדליקו אותה."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "חומת אש"
   },
+  "Fix it": {
+    "Fix it": "תיקון"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "תוקן: מעכשיו הן נפתחות עם סיסמת ההתחברות שלכם, בכל התחברות."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "לסיסמאות שאתם משתמשים בהן באתרים. לכל אחד יש תוסף דפדפן: הוסיפו אותו גם לדפדפן שלכם."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "שכחת ניסיונות שגויים"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "מהמאגר של 1Password עצמה, עם החיבור לדפדפן וסוכן ה-SSH. מותקן במסוף."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "מ-Flathub, בהוצאת Bitwarden."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "מ-Flathub. הסיסמאות שלכם נשארות בקובץ אחד במחשב הזה, בלי חשבון."
+  },
+  "Get it": {
+    "Get it": "הורדה"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "תנו לכלל שם, עד 40 תווים."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "הבנתי. הרימו את האצבע וגעו שוב."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "אירוח עולם של Minecraft (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "כמה זמן קוד ה-PIN פועל אחרי הסיסמה שלכם"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "במסוף: ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "במסוף: ujust passwords."
+  },
+  "Install": {
+    "Install": "התקנה"
+  },
+  "Installed": {
+    "Installed": "מותקן"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "מתקין את %1 מ-Flathub. זה יכול לקחת כמה דקות…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "אותן תיקיות בכל המכשירים שלכם"
+  },
+  "Keyring": {
+    "Keyring": "מחזיק המפתחות"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "לדוגמה: 25565, ⁦6000-6010⁩ או ⁦80, 443⁩"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "לדוגמה: שרת Minecraft"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "כמו בטלפון: אחרי שתקלידו את הסיסמה, קוד PIN קצר מחבר אתכם ופותח את מסך הנעילה. הסיסמה שלכם עדיין נדרשת אחרי הפעלה מחדש ובכל 72 שעות, או לפי הזמן שתבחרו למטה. אחרי 5 קודי PIN שגויים, שוב הסיסמה. הסיסמה שלכם תמיד עובדת."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "מאזינים עכשיו"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "התחברות אוטומטית"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "התחברות ממחשב אחר. גם שרת SSH חייב להיות פועל."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "התחברות ממחשב אחר כששרת SSH פועל"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "חשבון ראשי: פותח את הדיסק"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "חשבון ראשי: הסיסמה שלכם פותחת את הדיסק"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "לפתוח אותן עם סיסמת ההתחברות שלכם"
+  },
   "Maximize": {
     "Maximize": "הגדלה"
+  },
+  "Name": {
+    "Name": "שם"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "קוד PIN חדש, 4 עד 12 ספרות (ריק: להשאיר)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "מפתח שחזור חדש"
+  },
+  "New rule": {
+    "New rule": "כלל חדש"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "לא נמצא קורא טביעות אצבע. קוראים מסוימים צריכים מנהל התקן שעדיין אין ל-ONI BLUE."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "פעיל: מההפעלה הבאה עוברים ישר לשולחן העבודה."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "פועל: מחשבים אחרים ברשת שלכם יכולים להגיע כאן לאפליקציה."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "פועל: מכשירים אחרים ברשת שלכם יכולים לגשת לפורטים של הכלל. כבוי: הם סגורים."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "עוד צעד אחד: DMS מחיל את זה. בהגדרות DMS → מסך ההתחברות, לחצו על החל/י שינויים. הוא מבקש את הסיסמה פעם אחת."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "פתיחת הגדרות DMS → משתמשים"
   },
-  "Open to your network": {
-    "Open to your network": "פתוח לרשת שלכם"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "מחשבים אחרים ברשת שלכם יכולים לגשת לפורטים 1025 עד 65535, למשחקים, שיתוף קבצים ואפליקציות שאתם מריצים, כמו ב-Fedora Workstation. הפורטים 1 עד 1024 סגורים, כולל SSH (22). החיבורים היוצאים שלכם לעולם לא נחסמים."
+  "Open them": {
+    "Open them": "לפתוח אותן"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "מכשירים אחרים ברשת שלכם יכולים לגשת אליו."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "סיסמה"
   },
+  "Password manager": {
+    "Password manager": "מנהל סיסמאות"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "בחרו כמה זמן קוד ה-PIN פועל."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "פורט, כמו 8080 או ⁦6000-6010⁩"
+  "Port %1": {
+    "Port %1": "פורט %1"
   },
   "Ports": {
     "Ports": "פורטים"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "פורטים: מספר בין 1 ל-65535, טווח כמו ⁦6000-6010⁩, או כמה מהם מופרדים בפסיקים."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "תוכנות במחשב הזה שממתינות לחיבורים. הפעילו שרת והוא יופיע כאן."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "פרוטוקול. לא בטוחים? בחרו TCP ו-UDP."
   },
   "Recovery key": {
     "Recovery key": "מפתח שחזור"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "הסרת מפתחות אבטחה"
   },
-  "Reset": {
-    "Reset": "איפוס"
-  },
   "Reset password": {
     "Reset password": "איפוס סיסמה"
   },
   "Restore": {
     "Restore": "שחזור"
   },
+  "Rules": {
+    "Rules": "כללים"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "מפתחות SSH"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "מפתחות SSH: %1. מסופים חדשים משתמשים בו; אפליקציות שכבר פתוחות נשארות עם הקודם עד שתתנתקו."
+  },
   "Save": {
     "Save": "שמירה"
   },
+  "Saved passwords": {
+    "Saved passwords": "סיסמאות שמורות"
+  },
   "Saved.": {
     "Saved.": "נשמר."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "נשמר: %1."
   },
   "Security": {
     "Security": "אבטחה"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "חשבון רגיל"
   },
+  "Start over": {
+    "Start over": "להתחיל מחדש"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "להתחיל מחדש: מחזיק מפתחות חדש וריק נפתח עם סיסמת ההתחברות שלכם (הקלידו אותה למעלה). אפליקציות יבקשו מכם להתחבר שוב, פעם אחת. הישן נשמר בצד ואף פעם לא נמחק."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "בטוחים? פרטי ההתחברות שנשמרו במחזיק המפתחות הישן נשארים בקובץ, אבל אף אחד לא יכול לקרוא אותם בלי הסיסמה הקודמת."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "שירות מערכת"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP ו-UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "אי אפשר לאפס כאן את הסיסמה של החשבון הזה."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "מפתח השחזור הזה לא פותח את הדיסק."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "זו לא הסיסמה שהן נפתחות איתה."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "זו לא סיסמת ההתחברות שלכם."
   },
   "The PIN again": {
     "The PIN again": "קוד ה-PIN שוב"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "לא ניתן היה לקרוא את מצב חומת האש."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "מחזיק המפתחות מספק את המפתחות שב-~/.ssh. מפתח עם ביטוי סיסמה מבקש אותו בפעם הראשונה."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "מחזיק המפתחות לא פועל"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "מחזיק המפתחות לא פועל. התנתקו והתחברו מחדש, ואז נסו שוב."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "לא ניתן היה לקרוא את מצב מחזיק המפתחות."
+  },
   "The new password again": {
     "The new password again": "הסיסמה החדשה שוב"
+  },
+  "The older password": {
+    "The older password": "הסיסמה הקודמת"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "שבב האבטחה לא מגיב: בהפעלה השתמשו במפתח השחזור, ואז הגדירו את השבב מחדש למטה."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "אלה מאזינים ב-localhost, ולכן מכשירים אחרים לא יכולים לגשת אליהם, עם חומת אש או בלעדיה. כדי לבדוק אחד מהם ממכשיר אחר, הפעילו אותו על 0.0.0.0."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "הן לא נפתחו עם סיסמת ההתחברות שלכם, ולכן אפליקציות כמו Claude מבקשות סיסמה קודמת. זה קורה כשהסיסמה שלכם השתנתה במקום שהן לא יכלו לעקוב אחריו. תקנו זאת למטה."
+  },
+  "They open with an older password": {
+    "They open with an older password": "הן נפתחות עם סיסמה קודמת"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "הן נפתחו עם סיסמת ההתחברות שלכם. כשתשנו אותה בדף «סיסמה», או עם passwd במסוף, הן יתעדכנו בהתאם."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "הם נשארים במחשב הזה. גם למסך ההתחברות, הפעילו אותם בהגדרות → מסך ההתחברות. השאירו את «השתמש/י באימות PAM של המערכת» בהגדרות → מסך הנעילה כבוי: כשהוא פועל, DMS משאיר בחוץ טביעות אצבע ומפתחות."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "הן פתוחות. אפליקציות יכולות להתחבר עכשיו."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "במחשב הזה יש שבב אבטחה שהדיסק עדיין לא משתמש בו. איתו ניסיונות שגויים בהפעלה נעצרים, והסיסמה יכולה להיות קצרה יותר."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "הפעלת קוד PIN"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "הפעילו את הסוכן שלו: ב-1Password, Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "הפעילו את הסוכן שלו: ב-Bitwarden, Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "הקלידו סיסמה חדשה."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "הקלידו פורט בין 1 ל-65535, או טווח כמו ⁦6000-6010⁩."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "הקלידו את הסיסמה הקודמת שהן נפתחות איתה, ואז את סיסמת ההתחברות שלכם. מעכשיו הן ייפתחו כשתתחברו."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "הקלידו את הסיסמה שלכם בחלון שנפתח."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "שימוש בחומת האש של ONI BLUE"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "השתמשו בתוסף הדפדפן שלו, מחנות התוספים של הדפדפן שלכם."
+  },
   "Use the security chip": {
     "Use the security chip": "שימוש בשבב האבטחה"
   },
   "Web server": {
     "Web server": "שרת אינטרנט"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "איזו אפליקציה מעבירה את המפתחות שלכם ל-ssh ול-git."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "מי ברשת שלכם רשאי להתחבר למחשב הזה."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "כש-1Password או Bitwarden מותקנים, אפשר לבחור אותם כאן במקום."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "עם הדיסק הזה הסיסמה צריכה להכיל לפחות %1 תווים."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "עובד על זה. זה עשוי לקחת דקה…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "כן, למחוק"
+  },
+  "Yes, start over": {
+    "Yes, start over": "כן, להתחיל מחדש"
+  },
   "You": {
     "You": "אתם"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "יש לכם גם כללים משלכם בתיקייה /etc/oni-blue/firewall.d. הדף הזה משאיר אותם כמו שהם."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "לא שיניתם אף פורט. ברירת המחדל שלמעלה בשימוש."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "עברתם ל-firewalld של Fedora. שנו אותו עם firewall-cmd, או חזרו לחומת האש של ONI BLUE."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "השינויים שלכם. איפוס מחזיר פורט לברירת המחדל."
+  "Your login password": {
+    "Your login password": "סיסמת ההתחברות שלכם"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "מפתח השחזור החדש שלכם. הישן כבר לא עובד. רשמו אותו או צלמו אותו, ושמרו אותו הרחק מהמחשב הזה:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "הסיסמה שלכם השתנתה, אבל הסיסמאות השמורות עדיין נפתחות עם סיסמה קודמת. תקנו זאת בדף «סיסמאות שמורות»."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "הסיסמה שלכם מחברת אתכם. היא לעולם לא משנה את הדיסק: בהפעלה הדיסק נפתח בסיסמה של החשבון הראשי (%1)."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "מפתח השחזור שלכם פותח גם את הדיסק."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "הכללים שלכם למטה קובעים לאילו פורטים מחשבים אחרים ברשת שלכם יכולים לגשת. פורטים שאף כלל לא מציין פועלים כמו ב-Fedora Workstation: 1025 עד 65535 פתוחים, למשחקים ולאפליקציות שאתם מריצים, ו-1 עד 1024 סגורים. החיבורים היוצאים שלכם לעולם לא נחסמים."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "הסיסמאות השמורות שלכם נעולות"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "הסיסמאות השמורות שלכם פתוחות"
   },
   "firewalld decides.": {
     "firewalld decides.": "firewalld מחליט."

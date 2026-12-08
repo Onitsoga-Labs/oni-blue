@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 ساعات"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1: عاد إلى الافتراضي."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1 مغلق."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1: تم الحذف."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "تم تثبيت %1. افتحه من هنا أو من المشغّل."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 متوقف: منافذه مغلقة."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 يعمل: يمكن للأجهزة الأخرى في شبكتك الوصول إليه."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1 مفتوح لشبكتك."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 يحتفظ بكلمات مرورك المحفوظة"
+  },
   "1 week": {
     "1 week": "أسبوع واحد"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "يقدّم 1Password المفاتيح الموجودة في خزائنك."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "يحتاج رمز PIN إلى قرص مشفّر، وهذا القرص غير مشفّر."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "أضف بصمة إصبع"
+  },
+  "Add a rule": {
+    "Add a rule": "أضف قاعدة"
   },
   "Add a security key": {
     "Add a security key": "أضف مفتاح أمان"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "أُضيفت الأصابع العشرة كلها."
   },
-  "Apps": {
-    "Apps": "التطبيقات"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "تطلب التطبيقات بيانات تسجيل الدخول منه بدلًا من سلسلة المفاتيح."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "لا تستطيع التطبيقات حفظ بيانات تسجيل الدخول حتى تعمل سلسلة المفاتيح. سجّل الخروج ثم ادخل مجددًا."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "تحتفظ تطبيقات مثل Claude وVS Code ببيانات تسجيل الدخول في سلسلة المفاتيح. تُفتح بكلمة مرور تسجيل الدخول عندما تسجّل الدخول، فتسجّل التطبيقات دخولها تلقائيًا."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "عند بدء التشغيل تكتب كلمة مرور القرص ثم تنتقل مباشرة إلى سطح المكتب، مثل الهاتف بعد إدخال PIN. ما زالت شاشة القفل تطلب كلمة المرور أو PIN. تبقى كلمات المرور المحفوظة (سلسلة المفاتيح) مقفلة حتى يحتاج تطبيق إلى واحدة: اكتب كلمة مرورك مرة واحدة حينها."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "تسجيل الدخول التلقائي"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "يتخطى تسجيل الدخول التلقائي كلمة مرورك، لذا تبقى مقفلة حتى تكتبها: في الأسفل، أو عندما يطلبها تطبيق."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "يقدّم Bitwarden المفاتيح الموجودة في خزنتك."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "محظور بواسطة جدار الحماية."
-  },
-  "Both": {
-    "Both": "كلاهما"
   },
   "Cancel": {
     "Cancel": "إلغاء"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "إغلاق"
   },
-  "Closed": {
-    "Closed": "مغلق"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "تعذّر تغيير كلمة المرور. لم يتغيّر شيء."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS لا يستجيب. تسجيل الدخول التلقائي في إعدادات DMS → شاشة الترحيب (Greeter)."
   },
+  "Delete": {
+    "Delete": "حذف"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "لم تُلتقط البصمة. المس مرة أخرى بكامل طرف الإصبع."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "لا تعرف كلمة المرور الأقدم؟"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "تم: تغيّرت كلمة مرور %1. رمز PIN الخاص به متوقف وكلمات المرور المحفوظة تبدأ فارغة."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "تم: تُفتح سلسلة مفاتيح جديدة فارغة بكلمة مرور تسجيل الدخول. ستطلب منك التطبيقات تسجيل الدخول مجددًا، مرة واحدة."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "تم: نسيت الشريحة المحاولات الخاطئة."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "يضبط كل شخص رمز PIN الخاص به هنا. في الطرفية: ujust pin."
+  },
+  "Edit": {
+    "Edit": "تعديل"
+  },
+  "Edit rule": {
+    "Edit rule": "تعديل القاعدة"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "كل منفذ مفتوح لأي شخص على شبكتك. يبقى جدار الحماية متوقفًا حتى تشغّله."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "جدار الحماية"
   },
+  "Fix it": {
+    "Fix it": "إصلاح"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "تم الإصلاح: تُفتح الآن بكلمة مرور تسجيل الدخول، وفي كل مرة تسجّل فيها الدخول."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "لكلمات المرور التي تستخدمها في المواقع. لكل واحد منها إضافة للمتصفح: أضفها إلى متصفحك أيضًا."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "نسيان المحاولات الخاطئة"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "من مستودع 1Password الخاص، مع ربطه بالمتصفح ووكيل SSH. يُثبَّت في الطرفية."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "من Flathub، تنشره Bitwarden."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "من Flathub. تبقى كلمات مرورك في ملف واحد على هذا الكمبيوتر، دون حساب."
+  },
+  "Get it": {
+    "Get it": "تنزيل"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "أعطِ القاعدة اسمًا، حتى 40 حرفًا."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "تم. ارفع إصبعك والمسه مرة أخرى."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "استضِف عالم Minecraft (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "المدة التي يعمل فيها رمز PIN بعد كلمة مرورك"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "في الطرفية: ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "في الطرفية: ujust passwords."
+  },
+  "Install": {
+    "Install": "تثبيت"
+  },
+  "Installed": {
+    "Installed": "مثبّت"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "جارٍ تثبيت %1 من Flathub. قد يستغرق ذلك بضع دقائق…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "أبقِ المجلدات نفسها على أجهزتك"
+  },
+  "Keyring": {
+    "Keyring": "سلسلة المفاتيح"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "مثل 25565، ⁦6000-6010⁩ أو ⁦80, 443⁩"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "مثل خادم Minecraft"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "مثل الهاتف: بعد أن تكتب كلمة مرورك، يسجّل لك رمز PIN قصير الدخول ويفتح قفل الشاشة. تظل كلمة مرورك مطلوبة بعد إعادة التشغيل وكل 72 ساعة، أو المدة التي تختارها أدناه. بعد 5 رموز PIN خاطئة، تُطلب كلمة المرور من جديد. كلمة مرورك تعمل دائمًا."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "يستمع الآن"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "تسجيل الدخول تلقائيًا"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "سجّل الدخول من كمبيوتر آخر. يجب أن يكون خادم SSH يعمل أيضًا."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "سجّل الدخول من كمبيوتر آخر عندما يكون خادم SSH يعمل"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "الحساب الرئيسي: يفتح القرص"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "الحساب الرئيسي: كلمة مرورك تفتح القرص"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "اجعلها تُفتح بكلمة مرور تسجيل الدخول"
+  },
   "Maximize": {
     "Maximize": "تكبير"
+  },
+  "Name": {
+    "Name": "الاسم"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "رمز PIN جديد من 4 إلى 12 رقمًا (فارغ: يبقى كما هو)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "مفتاح استرداد جديد"
+  },
+  "New rule": {
+    "New rule": "قاعدة جديدة"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "لم يُعثر على قارئ بصمات. بعض القارئات تحتاج إلى برنامج تشغيل ليس لدى ONI BLUE بعد."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "مفعّل: من بدء التشغيل التالي تنتقل مباشرة إلى سطح المكتب."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "مفعّل: يمكن لأجهزة أخرى على شبكتك الوصول إلى التطبيق هنا."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "مفعّل: يمكن للأجهزة الأخرى في شبكتك الوصول إلى منافذ القاعدة. متوقف: المنافذ مغلقة."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "خطوة أخيرة: DMS يطبّق ذلك. في إعدادات DMS → شاشة الترحيب (Greeter)، اضغط تطبيق التغييرات. سيطلب كلمة مرورك مرة واحدة."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "افتح إعدادات DMS → المستخدمون"
   },
-  "Open to your network": {
-    "Open to your network": "مفتوح لشبكتك"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "يمكن للحواسيب الأخرى في شبكتك الوصول إلى المنافذ من 1025 إلى 65535، للألعاب ومشاركة الملفات والتطبيقات التي تشغّلها، كما في Fedora Workstation. المنافذ من 1 إلى 1024 مغلقة، ومنها SSH (22). اتصالاتك الصادرة لا تُحظر أبدًا."
+  "Open them": {
+    "Open them": "افتحها"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "يمكن للأجهزة الأخرى في شبكتك الوصول إليه."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "كلمة المرور"
   },
+  "Password manager": {
+    "Password manager": "مدير كلمات المرور"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "اختر المدة التي يعمل فيها رمز PIN."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "المنفذ، مثل 8080 أو ⁦6000-6010⁩"
+  "Port %1": {
+    "Port %1": "المنفذ %1"
   },
   "Ports": {
     "Ports": "المنافذ"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "المنافذ: رقم من 1 إلى 65535، أو نطاق مثل ⁦6000-6010⁩، أو عدة منافذ تفصل بينها فواصل."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "برامج على هذا الحاسوب تنتظر اتصالات. شغّل خادمًا وسيظهر هنا."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "البروتوكول. لست متأكدًا؟ اختر TCP و UDP."
   },
   "Recovery key": {
     "Recovery key": "مفتاح الاسترداد"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "إزالة مفاتيح الأمان"
   },
-  "Reset": {
-    "Reset": "إعادة تعيين"
-  },
   "Reset password": {
     "Reset password": "إعادة تعيين كلمة المرور"
   },
   "Restore": {
     "Restore": "استعادة"
   },
+  "Rules": {
+    "Rules": "القواعد"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "مفاتيح SSH"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "مفاتيح SSH: %1. تستخدمه الطرفيات الجديدة؛ أما التطبيقات المفتوحة فتبقى على القديم حتى تسجّل الخروج."
+  },
   "Save": {
     "Save": "حفظ"
   },
+  "Saved passwords": {
+    "Saved passwords": "كلمات المرور المحفوظة"
+  },
   "Saved.": {
     "Saved.": "تم الحفظ."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "تم الحفظ: %1."
   },
   "Security": {
     "Security": "الأمان"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "حساب عادي"
   },
+  "Start over": {
+    "Start over": "ابدأ من جديد"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "ابدأ من جديد: تُفتح سلسلة مفاتيح جديدة فارغة بكلمة مرور تسجيل الدخول (اكتبها في الأعلى). ستطلب منك التطبيقات تسجيل الدخول مجددًا، مرة واحدة. تُحفظ القديمة جانبًا ولا تُحذف أبدًا."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "متأكد؟ تبقى بيانات تسجيل الدخول المحفوظة في سلسلة المفاتيح القديمة في ملف، لكن لا أحد يستطيع قراءتها دون كلمة المرور الأقدم."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "خدمة نظام"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP و UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "لا يمكن إعادة تعيين كلمة مرور هذا الحساب من هنا."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "مفتاح الاسترداد هذا لا يفتح القرص."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "ليست هذه كلمة المرور التي تُفتح بها."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "ليست هذه كلمة مرور تسجيل الدخول."
   },
   "The PIN again": {
     "The PIN again": "رمز PIN مرة أخرى"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "تعذّرت قراءة حالة جدار الحماية."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "تقدّم سلسلة المفاتيح المفاتيح الموجودة في ~/.ssh. المفتاح الذي له عبارة مرور يطلبها في المرة الأولى."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "سلسلة المفاتيح لا تعمل"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "سلسلة المفاتيح لا تعمل. سجّل الخروج ثم ادخل مجددًا، ثم حاول مرة أخرى."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "تعذّرت قراءة حالة سلسلة المفاتيح."
+  },
   "The new password again": {
     "The new password again": "كلمة المرور الجديدة مرة أخرى"
+  },
+  "The older password": {
+    "The older password": "كلمة المرور الأقدم"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "شريحة الأمان لا تستجيب: عند بدء التشغيل استخدم مفتاح الاسترداد، ثم أعدّ الشريحة من جديد أدناه."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "هذه تستمع على localhost، فلا تستطيع الأجهزة الأخرى الوصول إليها، سواء وُجد جدار حماية أم لا. لاختبار أحدها من جهاز آخر، شغّله على 0.0.0.0."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "لم تُفتح بكلمة مرور تسجيل الدخول، لذا تطلب تطبيقات مثل Claude كلمة مرور أقدم. يحدث هذا عندما تتغير كلمة مرورك في مكان لم تستطع متابعته. أصلح ذلك في الأسفل."
+  },
+  "They open with an older password": {
+    "They open with an older password": "تُفتح بكلمة مرور أقدم"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "فُتحت بكلمة مرور تسجيل الدخول. عندما تغيّرها في صفحة «كلمة المرور»، أو باستخدام passwd في الطرفية، تتبعها."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "تبقى على هذا الكمبيوتر. لشاشة تسجيل الدخول أيضًا، شغّلها من الإعدادات → شاشة الترحيب (Greeter). أبقِ «استخدم مصادقة PAM الخاصة بالنظام» في الإعدادات → شاشة القفل متوقفًا: عندما يكون مشغّلًا، يستبعد DMS البصمات والمفاتيح."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "فُتحت. يمكن للتطبيقات تسجيل الدخول الآن."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "يحتوي هذا الكمبيوتر على شريحة أمان لا يستخدمها القرص بعد. بها تُوقَف المحاولات الخاطئة عند بدء التشغيل، ويمكن أن تكون كلمة المرور أقصر."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "تشغيل رمز PIN"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "شغّل وكيله: في 1Password، Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "شغّل وكيله: في Bitwarden، Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "اكتب كلمة مرور جديدة."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "اكتب منفذًا من 1 إلى 65535، أو نطاقًا مثل ⁦6000-6010⁩."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "اكتب كلمة المرور الأقدم التي تُفتح بها، ثم كلمة مرور تسجيل الدخول. ومن بعدها تُفتح عندما تسجّل الدخول."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "اكتب كلمة المرور في النافذة التي فُتحت."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "استخدم جدار حماية ONI BLUE"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "استخدم إضافته للمتصفح، من متجر الإضافات في متصفحك."
+  },
   "Use the security chip": {
     "Use the security chip": "استخدام شريحة الأمان"
   },
   "Web server": {
     "Web server": "خادم ويب"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "أي تطبيق يسلّم مفاتيحك إلى ssh وgit."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "من في شبكتك يمكنه الاتصال بهذا الكمبيوتر."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "إذا ثبّتّ 1Password أو Bitwarden، يمكنك اختياره هنا بدلًا من ذلك."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "مع هذا القرص، يجب ألا تقل كلمة المرور عن %1 من الأحرف."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "جارٍ العمل. قد يستغرق هذا دقيقة…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "نعم، احذفها"
+  },
+  "Yes, start over": {
+    "Yes, start over": "نعم، ابدأ من جديد"
+  },
   "You": {
     "You": "أنت"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "لديك أيضًا قواعد خاصة بك في /etc/oni-blue/firewall.d. تتركها هذه الصفحة كما هي."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "لم تغيّر أي منفذ. الإعداد الافتراضي أعلاه قيد الاستخدام."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "انتقلت إلى firewalld من Fedora. غيّره بواسطة firewall-cmd، أو عد إلى جدار حماية ONI BLUE."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "تغييراتك. «إعادة تعيين» يعيد المنفذ إلى الافتراضي."
+  "Your login password": {
+    "Your login password": "كلمة مرور تسجيل الدخول"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "مفتاح الاسترداد الجديد الخاص بك. القديم لم يعد يعمل. دوّنه أو صوّره، واحفظه بعيدًا عن هذا الكمبيوتر:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "تغيّرت كلمة مرورك، لكن كلمات مرورك المحفوظة ما زالت تُفتح بكلمة مرور أقدم. أصلح ذلك في صفحة «كلمات المرور المحفوظة»."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "كلمة مرورك تسجّل دخولك. لا تغيّر القرص أبدًا: عند بدء التشغيل يُفتح القرص بكلمة مرور الحساب الرئيسي (%1)."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "مفتاح الاسترداد الخاص بك يفتح القرص أيضًا."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "قواعدك أدناه تحدد المنافذ التي يمكن للحواسيب الأخرى في شبكتك الوصول إليها. المنافذ التي لا تذكرها أي قاعدة تتبع Fedora Workstation: من 1025 إلى 65535 مفتوحة، للألعاب والتطبيقات التي تشغّلها، ومن 1 إلى 1024 مغلقة. اتصالاتك الصادرة لا تُحظر أبدًا."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "كلمات مرورك المحفوظة مقفلة"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "كلمات مرورك المحفوظة مفتوحة"
   },
   "firewalld decides.": {
     "firewalld decides.": "firewalld هو من يقرر."

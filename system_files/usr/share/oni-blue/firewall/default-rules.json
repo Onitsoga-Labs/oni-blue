@@ -1,0 +1,19 @@
+[
+  {"id": "ssh", "name": "SSH", "icon": "terminal", "about": "Log in from another computer when the SSH server is on",
+   "ports": "22", "proto": "tcp", "on": false},
+  {"id": "web", "name": "Web server", "icon": "language", "about": "Show a website from this computer",
+   "ports": "80, 443", "proto": "tcp", "on": false},
+  {"id": "localsend", "name": "LocalSend", "icon": "send", "about": "Send files to phones and computers nearby",
+   "ports": "53317", "proto": "both", "on": false,
+   "flatpaks": ["org.localsend.localsend_app"]},
+  {"id": "kdeconnect", "name": "KDE Connect", "icon": "smartphone", "about": "Link your phone to this computer",
+   "ports": "1714-1764", "proto": "both", "on": false,
+   "flatpaks": ["org.kde.kdeconnect"]},
+  {"id": "syncthing", "name": "Syncthing", "icon": "sync", "about": "Keep folders the same on your devices",
+   "ports": "21027, 22000", "proto": "both", "on": false,
+   "flatpaks": ["com.github.zocker_160.SyncThingy", "io.github.martchus.syncthingtray", "me.kozec.syncthingtk"],
+   "paths": ["/var/home/linuxbrew/.linuxbrew/bin/syncthing"]},
+  {"id": "steam", "name": "Steam", "icon": "stadia_controller", "about": "Remote Play and game transfers between your computers",
+   "ports": "27031-27037", "proto": "both", "on": false,
+   "flatpaks": ["com.valvesoftware.Steam"]}
+]

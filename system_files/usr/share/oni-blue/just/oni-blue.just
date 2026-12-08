@@ -332,8 +332,8 @@ countme state="on":
     esac
 
 # Oni Blue's firewall: the same protection as Fedora Workstation's, but port 22 (ssh)
-# is closed. "open 8080/tcp" or "close 8080/tcp" lets your network reach a port or not;
-# it's kept in /etc/oni-blue/firewall.d/local.nft, so updates keep it. "use-firewalld"
+# is closed. "open 8080/tcp" or "close 8080/tcp" turns the rule for that port on or off
+# (or adds one); rules stay in /etc/oni-blue/firewall-rules.json, so updates keep them. "use-firewalld"
 # goes back to Fedora's firewalld (for firewall-cmd guides); "use-oni" comes back (and
 # turns it on after "off"). Security → Firewall in the launcher does the same with clicks.
 # Firewall: status, open|close PORT/tcp, off, use-firewalld|use-oni (your choice is kept)
@@ -379,6 +379,32 @@ password action="change" arg="":
       status) exec /usr/libexec/oni-blue/oni-pin disk ;;
       recovery|chip|chip-reset|reset) exec /usr/libexec/oni-blue/oni-pin "{{action}}" {{ if arg != "" { quote(arg) } else { "" } }} ;;
       *) echo "Use: ujust password change|status|recovery|chip [--recovery]|chip-reset|reset NAME"; exit 1 ;;
+    esac
+
+# Saved passwords: whether the keyring is open, and which app hands your SSH keys to ssh
+# and git ("ssh keyring", "ssh 1password" or "ssh bitwarden"; new terminals use it). The
+# Security app's Saved passwords page does the same, and fixes a keyring that no longer
+# opens with your login password. docs/MAINTAINING.md -> Saved passwords
+# Saved passwords: status, or ssh keyring|1password|bitwarden
+passwords action="status" agent="":
+    #!/usr/bin/env bash
+    set -eu
+    h=/usr/libexec/oni-blue/passwords
+    case "{{action}}" in
+      status)
+        s=$($h status)
+        case "$(jq -r .login <<<"$s")" in
+          open) echo "Your saved passwords (the keyring) are open." ;;
+          locked) echo "Your saved passwords (the keyring) are locked. Security -> Saved passwords opens or fixes them." ;;
+          *) echo "No keyring is running. Log out and back in." ;;
+        esac
+        echo "SSH keys come from: $(jq -r .ssh <<<"$s")" ;;
+      ssh)
+        case "{{agent}}" in
+          keyring|1password|bitwarden) $h ssh-agent "{{agent}}" >/dev/null && echo "SSH keys come from {{agent}} now. New terminals use it." ;;
+          *) echo "Use: ujust passwords ssh keyring|1password|bitwarden"; exit 1 ;;
+        esac ;;
+      *) echo "Use: ujust passwords [status | ssh keyring|1password|bitwarden]"; exit 1 ;;
     esac
 
 # Homebrew belongs to one account, the first one made (brew-setup.service gives it to UID
@@ -529,6 +555,65 @@ install-tailscale *args:
     esac
     flatpak install -y --noninteractive flathub dev.deedles.Trayscale || echo "Trayscale didn't install; get it from Bazaar later."
     [ "$rc" = 3 ] || echo "Done. Open Trayscale, or run: tailscale up"
+
+# 1Password from 1Password's own signed repository (no Fedora version in its path), with
+# its CLI (op). Its browser link, SSH agent and unlock with your system password need this
+# package: the Flathub build isn't 1Password's and has none of them. Layered, two things
+# need help (tested 2026-12-07, 8.12.48): its /opt files go to /usr/lib/opt with a link
+# made at boot (made now, so it opens at once), and the people allowed to approve its CLI
+# and SSH agent come from /etc/passwd, which the package can't see while layering, so the
+# list stays empty. A copy with them goes to /etc/polkit-1/actions (polkit reads it there
+# too). Security -> Saved passwords offers this. docs/MAINTAINING.md -> ujust install commands
+# 1Password, with its browser link, SSH agent and CLI. Add --remove to undo
+install-1password *args:
+    #!/usr/bin/bash
+    set -euo pipefail
+    case "{{args}}" in
+      --remove)
+        # The repo file goes only once the package is gone: without it, a layered 1password stops updates
+        pkexec sh -c 'rpm-ostree uninstall 1password 1password-cli && rm -f /etc/yum.repos.d/1password.repo /etc/polkit-1/actions/com.1password.1Password.policy' \
+            || { echo "1Password wasn't removed (not added with this command, or another update is running: try again later)."; exit 1; }
+        echo "1Password is removed after you restart. Your vaults stay in your 1Password account."
+        exit 0 ;;
+      "") ;;
+      *) echo "Use: ujust install-1password [--remove]"; exit 1 ;;
+    esac
+    echo "Adding 1Password (you'll be asked for your password once)…"
+    # Exit 3: added, but it couldn't go live (say an update is waiting): it works after a restart.
+    rc=0
+    pkexec sh -c '
+        repo=/etc/yum.repos.d/1password.repo
+        # Asks the next boot, not rpm -q: after --remove, the running system still has it until a restart
+        if ! rpm-ostree status --json | jq -e ".deployments[0][\"requested-packages\"] | index(\"1password\")" >/dev/null; then
+            new=""
+            if [ ! -e "$repo" ]; then
+                new=1
+                printf "%s\n" "[1password]" "name=1Password Stable Channel" \
+                    "baseurl=https://downloads.1password.com/linux/rpm/stable/\$basearch" \
+                    "enabled=1" "gpgcheck=1" "repo_gpgcheck=1" \
+                    "gpgkey=https://downloads.1password.com/linux/keys/1password.asc" > "$repo" || exit 1
+            fi
+            if ! rpm-ostree install --idempotent --apply-live -y 1password 1password-cli; then
+                rpm-ostree install --idempotent -y 1password 1password-cli || { [ -z "$new" ] || rm -f "$repo"; exit 1; }
+            fi
+            rpm -q 1password >/dev/null 2>&1 || exit 3
+        fi
+        systemd-tmpfiles --create /usr/lib/rpm-ostree/tmpfiles.d/1password.conf 2>/dev/null || true
+        # Everyone with an account here (ids 1000 to 59999) may approve its CLI and SSH agent
+        users=$(getent passwd | awk -F: "\$3 >= 1000 && \$3 < 60000 { printf \"unix-user:%s \", \$1 }")
+        mkdir -p /etc/polkit-1/actions
+        sed "s|<annotate key=\"org.freedesktop.policykit.owner\"></annotate>|<annotate key=\"org.freedesktop.policykit.owner\">${users% }</annotate>|" \
+            /usr/share/polkit-1/actions/com.1password.1Password.policy > /etc/polkit-1/actions/com.1password.1Password.policy
+        # polkit misses both files after --apply-live (a new folder, /usr changed under it) until
+        # it restarts; the password prompt comes back by itself (tested 2026-12-07)
+        systemctl try-restart polkit.service 2>/dev/null || true
+    ' || rc=$?
+    case $rc in
+      0) echo "Done. Open 1Password from the launcher. For its SSH agent: 1Password Settings → Developer → Use the SSH agent, then Security → Saved passwords → SSH keys → 1Password." ;;
+      3) echo "1Password is added. Restart, then run ujust install-1password again to finish." ;;
+      126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+      *) echo "1Password wasn't added. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
+    esac
 
 # Fedora's own Docker build (moby-engine, Compose, Buildx): no third-party repository, so
 # it never holds back a Fedora upgrade (Docker's own repo has a Fedora version in its path
@@ -722,7 +807,7 @@ graphics which="":
     esac
 
 # The SSH server, off by default with port 22 closed (owner, 2026-12-01). "on" starts it
-# and opens port 22 (the firewall's own local rules: ujust firewall); "off" stops it and
+# and turns the firewall's SSH rule on (ujust firewall); "off" stops it and
 # closes the port. While it's on, anyone on your network can try your accounts'
 # passwords: use strong ones, or keys (~/.ssh/authorized_keys plus "PasswordAuthentication
 # no" in /etc/ssh/sshd_config.d/). docs/MAINTAINING.md -> ujust install commands

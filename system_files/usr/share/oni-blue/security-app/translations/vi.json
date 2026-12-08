@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 giờ"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1 đã về mặc định."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1 đã đóng."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "Đã xóa %1."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "Đã cài %1. Mở ngay tại đây hoặc từ trình khởi chạy."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 đã tắt: các cổng của nó đã đóng."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 đã bật: các thiết bị khác trong mạng của bạn truy cập được."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1 đang mở cho mạng của bạn."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 giữ mật khẩu đã lưu của bạn"
+  },
   "1 week": {
     "1 week": "1 tuần"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password cung cấp các khóa trong kho của bạn."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN cần một ổ đĩa được mã hóa, mà ổ đĩa này chưa được mã hóa."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "Thêm vân tay"
+  },
+  "Add a rule": {
+    "Add a rule": "Thêm quy tắc"
   },
   "Add a security key": {
     "Add a security key": "Thêm khóa bảo mật"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "Đã thêm đủ mười ngón tay."
   },
-  "Apps": {
-    "Apps": "Ứng dụng"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "Ứng dụng hỏi nó để lấy thông tin đăng nhập thay vì chùm khóa."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "Ứng dụng không thể lưu thông tin đăng nhập cho đến khi nó chạy. Hãy đăng xuất rồi đăng nhập lại."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Các ứng dụng như Claude và VS Code giữ thông tin đăng nhập trong chùm khóa. Chùm khóa mở bằng mật khẩu đăng nhập khi bạn đăng nhập, nên chúng tự đăng nhập."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "Khi khởi động, bạn nhập mật khẩu ổ đĩa rồi vào thẳng màn hình nền, như điện thoại sau khi nhập PIN. Màn hình khóa vẫn hỏi mật khẩu hoặc PIN của bạn. Mật khẩu đã lưu (chùm khóa) vẫn khóa cho đến khi một ứng dụng cần: lúc đó hãy nhập mật khẩu một lần."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "Tự động đăng nhập"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "Tự động đăng nhập bỏ qua mật khẩu của bạn, nên chúng vẫn khóa cho đến khi bạn nhập: bên dưới, hoặc khi một ứng dụng hỏi."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden cung cấp các khóa trong kho của bạn."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Bị tường lửa chặn."
-  },
-  "Both": {
-    "Both": "Cả hai"
   },
   "Cancel": {
     "Cancel": "Hủy"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "Đóng"
   },
-  "Closed": {
-    "Closed": "Đã đóng"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "Không đổi được mật khẩu. Chưa có gì thay đổi."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS không phản hồi. Tự động đăng nhập nằm trong Cài đặt DMS → Màn hình chào."
   },
+  "Delete": {
+    "Delete": "Xóa"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "Chưa nhận được. Hãy chạm lại, bằng cả đầu ngón tay."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "Không biết mật khẩu cũ?"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Xong: đã đổi mật khẩu của %1. PIN của họ đã tắt và mật khẩu đã lưu bắt đầu trống."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "Xong: một chùm khóa mới, trống sẽ mở bằng mật khẩu đăng nhập của bạn. Ứng dụng sẽ yêu cầu bạn đăng nhập lại, một lần."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "Xong: chip đã quên các lần thử sai."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "Mỗi người tự đặt PIN của mình tại đây. Trong terminal: ujust pin."
+  },
+  "Edit": {
+    "Edit": "Sửa"
+  },
+  "Edit rule": {
+    "Edit rule": "Sửa quy tắc"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "Mọi cổng đều mở cho tất cả mọi người trong mạng của bạn. Tường lửa vẫn tắt cho đến khi bạn bật."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "Tường lửa"
   },
+  "Fix it": {
+    "Fix it": "Sửa"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "Đã sửa: giờ chúng mở bằng mật khẩu đăng nhập của bạn, và mỗi lần bạn đăng nhập."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Dành cho mật khẩu bạn dùng trên các trang web. Mỗi trình đều có tiện ích trình duyệt: hãy thêm nó vào trình duyệt của bạn nữa."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "Xóa các lần thử sai"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "Từ kho phần mềm riêng của 1Password, kèm liên kết trình duyệt và SSH agent. Cài đặt trong terminal."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "Từ Flathub, do Bitwarden phát hành."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "Từ Flathub. Mật khẩu của bạn nằm trong một tệp trên máy tính này, không cần tài khoản."
+  },
+  "Get it": {
+    "Get it": "Tải về"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "Hãy đặt tên cho quy tắc, tối đa 40 ký tự."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "Đã nhận. Hãy nhấc ngón tay lên rồi chạm lại."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "Lưu trữ một thế giới Minecraft (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "PIN dùng được bao lâu sau khi nhập mật khẩu"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "Trong terminal: ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "Trong terminal: ujust passwords."
+  },
+  "Install": {
+    "Install": "Cài đặt"
+  },
+  "Installed": {
+    "Installed": "Đã cài"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "Đang cài %1 từ Flathub. Việc này có thể mất vài phút…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Giữ các thư mục giống nhau trên các thiết bị của bạn"
+  },
+  "Keyring": {
+    "Keyring": "Chùm khóa"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "Ví dụ: 25565, 6000-6010 hoặc 80, 443"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "Ví dụ: Máy chủ Minecraft"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Như trên điện thoại: sau khi bạn nhập mật khẩu, một mã PIN ngắn sẽ đăng nhập và mở khóa màn hình cho bạn. Mật khẩu vẫn cần sau khi khởi động lại và mỗi 72 giờ, hoặc theo thời gian bạn chọn bên dưới. Sau 5 lần nhập sai PIN, lại cần mật khẩu. Mật khẩu của bạn luôn dùng được."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "Đang lắng nghe"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "Đăng nhập tự động"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "Đăng nhập từ máy tính khác. Máy chủ SSH cũng phải đang bật."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "Đăng nhập từ máy tính khác khi máy chủ SSH đang bật"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "Tài khoản chính: mở ổ đĩa"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "Tài khoản chính: mật khẩu của bạn mở ổ đĩa"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "Cho chúng mở bằng mật khẩu đăng nhập"
+  },
   "Maximize": {
     "Maximize": "Phóng to"
+  },
+  "Name": {
+    "Name": "Tên"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "PIN mới, 4 đến 12 chữ số (để trống: giữ nguyên)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "Khóa khôi phục mới"
+  },
+  "New rule": {
+    "New rule": "Quy tắc mới"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "Không tìm thấy đầu đọc vân tay. Một số đầu đọc cần trình điều khiển mà ONI BLUE chưa có."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "Bật: từ lần khởi động sau, bạn vào thẳng màn hình nền."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "Bật: các máy tính khác trong mạng của bạn có thể truy cập ứng dụng tại đây."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "Bật: các thiết bị khác trong mạng của bạn truy cập được các cổng của quy tắc. Tắt: các cổng đó đã đóng."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Còn một bước nữa: DMS sẽ áp dụng. Trong Cài đặt DMS → Màn hình chào, nhấn Áp dụng thay đổi. Nó sẽ hỏi mật khẩu của bạn một lần."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "Mở Cài đặt DMS → Người dùng"
   },
-  "Open to your network": {
-    "Open to your network": "Đang mở cho mạng của bạn"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Các máy tính khác trong mạng của bạn truy cập được các cổng 1025 đến 65535, cho trò chơi, chia sẻ tệp và các ứng dụng bạn chạy, giống như trên Fedora Workstation. Các cổng 1 đến 1024 đã đóng, gồm cả SSH (22). Kết nối đi ra của chính bạn không bao giờ bị chặn."
+  "Open them": {
+    "Open them": "Mở chúng"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Các thiết bị khác trong mạng của bạn truy cập được."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "Mật khẩu"
   },
+  "Password manager": {
+    "Password manager": "Trình quản lý mật khẩu"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Chọn thời gian PIN có tác dụng."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "Cổng, như 8080 hoặc 6000-6010"
+  "Port %1": {
+    "Port %1": "Cổng %1"
   },
   "Ports": {
     "Ports": "Cổng"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "Cổng: một số từ 1 đến 65535, một dải như 6000-6010, hoặc nhiều cổng cách nhau bằng dấu phẩy."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "Các chương trình trên máy tính này đang chờ kết nối. Khởi động một máy chủ và nó sẽ hiện ở đây."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "Giao thức. Không chắc? Hãy chọn TCP và UDP."
   },
   "Recovery key": {
     "Recovery key": "Khóa khôi phục"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "Xóa khóa bảo mật"
   },
-  "Reset": {
-    "Reset": "Đặt lại"
-  },
   "Reset password": {
     "Reset password": "Đặt lại mật khẩu"
   },
   "Restore": {
     "Restore": "Khôi phục"
   },
+  "Rules": {
+    "Rules": "Quy tắc"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "Khóa SSH"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "Khóa SSH: %1. Terminal mới sẽ dùng nó; ứng dụng đang mở vẫn dùng cái cũ cho đến khi bạn đăng xuất."
+  },
   "Save": {
     "Save": "Lưu"
   },
+  "Saved passwords": {
+    "Saved passwords": "Mật khẩu đã lưu"
+  },
   "Saved.": {
     "Saved.": "Đã lưu."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "Đã lưu: %1."
   },
   "Security": {
     "Security": "Bảo mật"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "Tài khoản tiêu chuẩn"
   },
+  "Start over": {
+    "Start over": "Làm lại từ đầu"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "Làm lại từ đầu: một chùm khóa mới, trống sẽ mở bằng mật khẩu đăng nhập của bạn (nhập ở trên). Ứng dụng sẽ yêu cầu bạn đăng nhập lại, một lần. Chùm khóa cũ được cất riêng, không bao giờ bị xóa."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Chắc chưa? Thông tin đăng nhập lưu trong chùm khóa cũ vẫn nằm trong một tệp, nhưng không ai đọc được nếu không có mật khẩu cũ."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "Dịch vụ hệ thống"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP và UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "Không thể đặt lại mật khẩu của tài khoản đó tại đây."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "Khóa khôi phục đó không mở được ổ đĩa."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "Đó không phải mật khẩu dùng để mở chúng."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "Đó không phải mật khẩu đăng nhập của bạn."
   },
   "The PIN again": {
     "The PIN again": "Nhập lại PIN"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "Không đọc được trạng thái của tường lửa."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "Chùm khóa cung cấp các khóa trong ~/.ssh. Khóa có cụm mật khẩu sẽ hỏi cụm đó ở lần đầu."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "Chùm khóa không chạy"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "Chùm khóa không chạy. Hãy đăng xuất rồi đăng nhập lại, sau đó thử lại."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "Không đọc được trạng thái của chùm khóa."
+  },
   "The new password again": {
     "The new password again": "Nhập lại mật khẩu mới"
+  },
+  "The older password": {
+    "The older password": "Mật khẩu cũ"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Chip bảo mật không phản hồi: khi khởi động, hãy dùng khóa khôi phục, rồi thiết lập lại chip ở bên dưới."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Những cái này lắng nghe trên localhost, nên thiết bị khác không truy cập được, dù có tường lửa hay không. Để thử một cái từ thiết bị khác, hãy khởi động nó trên 0.0.0.0."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Chúng không mở bằng mật khẩu đăng nhập của bạn, nên các ứng dụng như Claude hỏi một mật khẩu cũ. Việc này xảy ra khi mật khẩu của bạn được đổi ở nơi chúng không theo kịp. Hãy sửa ở bên dưới."
+  },
+  "They open with an older password": {
+    "They open with an older password": "Chúng mở bằng một mật khẩu cũ"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "Chúng đã mở bằng mật khẩu đăng nhập của bạn. Khi bạn đổi mật khẩu ở trang “Mật khẩu”, hoặc bằng passwd trong terminal, chúng sẽ đổi theo."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Chúng được giữ trên máy tính này. Để dùng cả ở màn hình đăng nhập, hãy bật chúng trong Cài đặt → Màn hình chào. Hãy để “Sử dụng xác thực PAM hệ thống” trong Cài đặt → Khóa màn hình ở trạng thái tắt: khi bật, DMS sẽ bỏ qua vân tay và khóa."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "Đã mở. Giờ ứng dụng có thể đăng nhập."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Máy này có chip bảo mật mà ổ đĩa chưa dùng. Với chip, các lần đoán sai khi khởi động sẽ bị chặn, và mật khẩu có thể ngắn hơn."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "Bật PIN"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Bật agent của nó: trong 1Password, Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Bật agent của nó: trong Bitwarden, Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "Nhập mật khẩu mới."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "Nhập một cổng từ 1 đến 65535, hoặc một dải như 6000-6010."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "Nhập mật khẩu cũ dùng để mở chúng, rồi đến mật khẩu đăng nhập của bạn. Từ đó, chúng sẽ mở khi bạn đăng nhập."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "Nhập mật khẩu của bạn trong cửa sổ vừa mở."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "Dùng tường lửa của ONI BLUE"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "Dùng tiện ích trình duyệt của nó, từ cửa hàng tiện ích của trình duyệt."
+  },
   "Use the security chip": {
     "Use the security chip": "Dùng chip bảo mật"
   },
   "Web server": {
     "Web server": "Máy chủ web"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "Ứng dụng nào đưa khóa của bạn cho ssh và git."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "Ai trong mạng của bạn được kết nối với máy tính này."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "Khi đã cài 1Password hoặc Bitwarden, bạn có thể chọn nó ở đây."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "Với ổ đĩa này, mật khẩu cần ít nhất %1 ký tự."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Đang xử lý. Việc này có thể mất một phút…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "Có, xóa nó"
+  },
+  "Yes, start over": {
+    "Yes, start over": "Có, làm lại từ đầu"
+  },
   "You": {
     "You": "Bạn"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Bạn cũng có quy tắc riêng trong /etc/oni-blue/firewall.d. Trang này để nguyên chúng."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "Bạn chưa đổi cổng nào. Mặc định ở trên đang được dùng."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "Bạn đã chuyển sang firewalld của Fedora. Đổi bằng firewall-cmd, hoặc quay lại tường lửa của ONI BLUE."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "Các thay đổi của bạn. Đặt lại sẽ đưa cổng về mặc định."
+  "Your login password": {
+    "Your login password": "Mật khẩu đăng nhập của bạn"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Khóa khôi phục mới của bạn. Khóa cũ không còn dùng được. Hãy ghi lại hoặc chụp ảnh, và cất xa máy này:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "Mật khẩu của bạn đã đổi, nhưng mật khẩu đã lưu vẫn mở bằng mật khẩu cũ. Hãy sửa ở trang “Mật khẩu đã lưu”."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Mật khẩu giúp bạn đăng nhập. Nó không bao giờ thay đổi ổ đĩa: khi khởi động, ổ đĩa mở bằng mật khẩu của tài khoản chính (%1)."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "Khóa khôi phục của bạn cũng mở được ổ đĩa."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "Các quy tắc bên dưới quyết định những cổng nào các máy tính khác trong mạng của bạn truy cập được. Các cổng không có quy tắc nào nhắc tới thì theo Fedora Workstation: 1025 đến 65535 mở, cho trò chơi và các ứng dụng bạn chạy, còn 1 đến 1024 đóng. Kết nối đi ra của chính bạn không bao giờ bị chặn."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "Mật khẩu đã lưu của bạn đang khóa"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "Mật khẩu đã lưu của bạn đang mở"
   },
   "firewalld decides.": {
     "firewalld decides.": "firewalld quyết định."

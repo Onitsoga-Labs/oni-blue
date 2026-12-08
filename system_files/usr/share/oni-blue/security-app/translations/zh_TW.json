@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 小時"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1 已還原為預設。"
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1 已關閉。"
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1 已刪除。"
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "%1 已安裝。可在這裡或從啟動器開啟。"
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 已關閉：它的連接埠不再開放。"
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 已開啟：你網路中的其他裝置可以存取它。"
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1 已對你的網路開放。"
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 保管你已儲存的密碼"
+  },
   "1 week": {
     "1 week": "1 週"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password 提供你保險庫中的金鑰。"
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN 碼需要已加密的磁碟，而這個磁碟沒有加密。"
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "新增指紋"
+  },
+  "Add a rule": {
+    "Add a rule": "新增規則"
   },
   "Add a security key": {
     "Add a security key": "新增安全金鑰"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "十根手指都已新增。"
   },
-  "Apps": {
-    "Apps": "應用程式"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "應用程式會向它而不是金鑰圈索取登入資訊。"
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "它執行之前，應用程式無法儲存登入資訊。請登出後再重新登入。"
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Claude 和 VS Code 等應用程式會把登入資訊存在金鑰圈中。登入時它會用你的登入密碼開啟，因此這些應用程式會自動登入。"
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "啟動時你輸入磁碟密碼，然後直接進入桌面，就像手機輸入 PIN 碼後一樣。鎖定畫面仍會詢問你的密碼或 PIN 碼。已儲存的密碼（金鑰圈）會保持鎖定，直到某個應用程式需要：屆時請輸入一次你的密碼。"
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "自動登入"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "自動登入會跳過你的密碼，所以在你輸入密碼之前它們會保持鎖定：可在下方輸入，或在應用程式詢問時輸入。"
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden 提供你密碼庫中的金鑰。"
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "已被防火牆攔截。"
-  },
-  "Both": {
-    "Both": "兩者"
   },
   "Cancel": {
     "Cancel": "取消"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "關閉"
   },
-  "Closed": {
-    "Closed": "已關閉"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "無法變更密碼。什麼都沒有改變。"
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS 沒有回應。自動登入在 DMS 設定 → 歡迎畫面 中。"
   },
+  "Delete": {
+    "Delete": "刪除"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "沒有辨識到。請再觸碰一次，用整個指尖。"
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "不知道舊密碼？"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "完成：%1 的密碼已更改。其 PIN 碼已關閉，已儲存的密碼已清空。"
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "完成：一個新的空金鑰圈會用你的登入密碼開啟。應用程式會請你重新登入一次。"
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "完成：晶片已清除錯誤嘗試紀錄。"
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "每個人在這裡設定自己的 PIN 碼。在終端機中：ujust pin。"
+  },
+  "Edit": {
+    "Edit": "編輯"
+  },
+  "Edit rule": {
+    "Edit rule": "編輯規則"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "每個連接埠都對你網路中的所有人開放。防火牆會一直關著，直到你開啟它。"
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "防火牆"
   },
+  "Fix it": {
+    "Fix it": "修正"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "已修正：它們現在會用你的登入密碼開啟，以後每次登入時也會。"
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "用於你在網站上使用的密碼。每個都有瀏覽器擴充功能：也把它加到你的瀏覽器。"
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "清除錯誤嘗試紀錄"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "來自 1Password 自己的軟體庫，附有瀏覽器連結和 SSH 代理程式。在終端機中安裝。"
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "來自 Flathub，由 Bitwarden 發布。"
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "來自 Flathub。你的密碼保存在這台電腦上的一個檔案中，不需要帳號。"
+  },
+  "Get it": {
+    "Get it": "取得"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "請為規則取個名稱，最多 40 個字元。"
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "收到了。請抬起手指，再觸碰一次。"
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "代管 Minecraft 世界（Java Edition）"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "輸入密碼後，PIN 碼能用多久"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "在終端機中：ujust password。"
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "在終端機中：ujust passwords。"
+  },
+  "Install": {
+    "Install": "安裝"
+  },
+  "Installed": {
+    "Installed": "已安裝"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "正在從 Flathub 安裝 %1。這可能需要幾分鐘…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "讓各裝置上的資料夾保持一致"
+  },
+  "Keyring": {
+    "Keyring": "金鑰圈"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "例如 25565、6000-6010 或 80, 443"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "例如 Minecraft 伺服器"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "就像手機一樣：輸入密碼後，用簡短的 PIN 碼即可登入並解鎖螢幕。重新啟動後，以及每隔 72 小時（或您在下方選擇的時間），仍需要輸入密碼。輸錯 5 次 PIN 碼後，需要再次輸入密碼。您的密碼永遠可用。"
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "正在監聽"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "自動登入"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "從另一台電腦登入。SSH 伺服器也必須已開啟。"
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "在 SSH 伺服器開啟時，從另一台電腦登入"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "主帳號：開啟磁碟"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "主帳號：你的密碼可開啟磁碟"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "讓它們用你的登入密碼開啟"
+  },
   "Maximize": {
     "Maximize": "最大化"
+  },
+  "Name": {
+    "Name": "名稱"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "新的 PIN 碼，4 到 12 位數字（留空：維持不變）"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "新的復原金鑰"
+  },
+  "New rule": {
+    "New rule": "新規則"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "找不到指紋讀取器。有些讀取器需要驅動程式，而 ONI BLUE 目前還沒有。"
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "開啟：從下次啟動起，你將直接進入桌面。"
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "開啟：你網路中的其他電腦可以存取這裡的應用程式。"
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "開啟：你網路中的其他裝置可以存取該規則的連接埠。關閉：這些連接埠不開放。"
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "還差一步：由 DMS 套用。在 DMS 設定 → 歡迎畫面 中按一下「套用變更」。它會詢問一次你的密碼。"
@@ -243,7 +339,7 @@
     "Only this computer can reach (%1)": "只有這台電腦能存取 (%1)"
   },
   "Open": {
-    "Open": "開放"
+    "Open": "開啟"
   },
   "Open DMS Settings → Greeter": {
     "Open DMS Settings → Greeter": "開啟 DMS 設定 → 歡迎畫面"
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "開啟 DMS 設定 → 使用者"
   },
-  "Open to your network": {
-    "Open to your network": "對您的網路開放"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "您網路中的其他電腦可以存取 1025 到 65535 連接埠，用於遊戲、檔案分享和您執行的應用程式，與 Fedora Workstation 相同。1 到 1024 連接埠已關閉，包括 SSH (22)。您自己向外的連線不會被攔截。"
+  "Open them": {
+    "Open them": "開啟它們"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "您網路中的其他裝置可以存取。"
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "密碼"
   },
+  "Password manager": {
+    "Password manager": "密碼管理器"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "選擇 PIN 碼的有效時間。"
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "連接埠，例如 8080 或 6000-6010"
+  "Port %1": {
+    "Port %1": "連接埠 %1"
   },
   "Ports": {
     "Ports": "連接埠"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "連接埠：1 到 65535 的數字、像 6000-6010 這樣的範圍，或用逗號分隔的多個連接埠。"
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "這台電腦上正在等待連線的程式。啟動一個伺服器，它就會顯示在這裡。"
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "通訊協定。不確定？請選 TCP 和 UDP。"
   },
   "Recovery key": {
     "Recovery key": "復原金鑰"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "刪除安全金鑰"
   },
-  "Reset": {
-    "Reset": "重設"
-  },
   "Reset password": {
     "Reset password": "重設密碼"
   },
   "Restore": {
     "Restore": "還原"
   },
+  "Rules": {
+    "Rules": "規則"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "SSH 金鑰"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "SSH 金鑰：%1。新的終端機會使用它；已開啟的應用程式在你登出前仍使用舊的。"
+  },
   "Save": {
     "Save": "儲存"
   },
+  "Saved passwords": {
+    "Saved passwords": "已儲存的密碼"
+  },
   "Saved.": {
     "Saved.": "已儲存。"
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "已儲存：%1。"
   },
   "Security": {
     "Security": "安全性"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "標準帳號"
   },
+  "Start over": {
+    "Start over": "重新開始"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "重新開始：一個新的空金鑰圈會用你的登入密碼開啟（在上方輸入）。應用程式會請你重新登入一次。舊的會另外保存，絕不刪除。"
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "確定嗎？舊金鑰圈中儲存的登入資訊會留在一個檔案裡，但沒有舊密碼誰也讀不了。"
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "系統服務"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP 和 UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "無法在這裡重設該帳號的密碼。"
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "這個復原金鑰打不開磁碟。"
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "它們不是用這個密碼開啟的。"
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "這不是你的登入密碼。"
   },
   "The PIN again": {
     "The PIN again": "再次輸入 PIN 碼"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "無法讀取防火牆的狀態。"
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "金鑰圈提供 ~/.ssh 中的金鑰。有密語的金鑰會在第一次使用時詢問。"
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "金鑰圈沒有執行"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "金鑰圈沒有執行。請登出後再重新登入，然後再試一次。"
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "無法讀取金鑰圈的狀態。"
+  },
   "The new password again": {
     "The new password again": "再輸入一次新密碼"
+  },
+  "The older password": {
+    "The older password": "舊密碼"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "安全晶片沒有回應：啟動時請使用復原金鑰，然後在下方重新設定晶片。"
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "這些程式監聽的是 localhost，所以無論有沒有防火牆，其他裝置都存取不到。要從其他裝置測試，請讓它監聽 0.0.0.0。"
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "它們沒有用你的登入密碼開啟，因此 Claude 等應用程式會要求輸入舊密碼。這是因為你的密碼在它們無法跟上的地方被變更了。請在下方修正。"
+  },
+  "They open with an older password": {
+    "They open with an older password": "它們用舊密碼開啟"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "它們已用你的登入密碼開啟。當你在「密碼」頁面或在終端機中用 passwd 變更密碼時，它們會跟著更新。"
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "它們保存在這台電腦上。登入畫面也要使用的話，請在 設定 → 歡迎畫面 中開啟。請讓 設定 → Lock screen 中的「Use system PAM authentication」保持關閉：開啟時，DMS 會略過指紋和金鑰。"
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "已開啟。應用程式現在可以登入了。"
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "這台電腦有一顆磁碟尚未使用的安全晶片。使用它後，啟動時的錯誤嘗試會被擋下，密碼也可以更短。"
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "開啟 PIN 碼"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "開啟它的代理程式：在 1Password 中，Settings → Developer → Use the SSH agent。"
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "開啟它的代理程式：在 Bitwarden 中，Settings → Enable SSH agent。"
+  },
   "Type a new password.": {
     "Type a new password.": "請輸入新密碼。"
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "輸入 1 到 65535 的連接埠，或像 6000-6010 這樣的範圍。"
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "輸入開啟它們的舊密碼，再輸入你的登入密碼。之後它們會在你登入時開啟。"
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "請在開啟的視窗中輸入密碼。"
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "使用 ONI BLUE 的防火牆"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "使用它的瀏覽器擴充功能，可從瀏覽器的擴充功能商店取得。"
+  },
   "Use the security chip": {
     "Use the security chip": "使用安全晶片"
   },
   "Web server": {
     "Web server": "網頁伺服器"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "由哪個應用程式把你的金鑰交給 ssh 和 git。"
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "你網路中的哪些人可以連線到這台電腦。"
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "安裝 1Password 或 Bitwarden 後，可以在這裡改選它。"
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "使用這個磁碟時，密碼至少需要 %1 個字元。"
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "處理中。這可能需要一分鐘…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "是的，刪除"
+  },
+  "Yes, start over": {
+    "Yes, start over": "是的，重新開始"
+  },
   "You": {
     "You": "你"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "你在 /etc/oni-blue/firewall.d 裡還有自己的規則。此頁面不會改動它們。"
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "你沒有變更任何連接埠。正在使用上面的預設值。"
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "你已切換到 Fedora 的 firewalld。請用 firewall-cmd 變更，或切換回 ONI BLUE 的防火牆。"
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "你的變更。「重設」會把連接埠還原為預設值。"
+  "Your login password": {
+    "Your login password": "你的登入密碼"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "你的新復原金鑰。舊的已經失效。請抄下來或拍張照片，並放在遠離這台電腦的地方："
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "你的密碼已變更，但已儲存的密碼仍用舊密碼開啟。請在「已儲存的密碼」頁面修正。"
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "你的密碼用於登入。它不會更改磁碟：啟動時，磁碟由主帳號（%1）的密碼開啟。"
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "你的復原金鑰也能打開磁碟。"
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "下面的規則決定你網路中的其他電腦可以存取哪些連接埠。沒有規則提到的連接埠與 Fedora Workstation 相同：1025 到 65535 開放，用於遊戲和你執行的應用程式；1 到 1024 關閉。你自己向外的連線不會被攔截。"
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "你已儲存的密碼已鎖定"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "你已儲存的密碼已開啟"
   },
   "firewalld decides.": {
     "firewalld decides.": "由 firewalld 決定。"

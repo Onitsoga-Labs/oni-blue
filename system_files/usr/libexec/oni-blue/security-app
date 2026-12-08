@@ -1,6 +1,6 @@
 #!/bin/bash
 # Oni Blue: open the Security app (one window), on a page: password, pin, finger,
-# autologin, accounts or firewall. Already open: bring it to the front (on the page it shows).
+# autologin, passwords, accounts or firewall. Already open: bring it to the front (on the page it shows).
 # The window is a Quickshell app (/usr/share/oni-blue/security-app/shell.qml) that runs
 # only while it's open. docs/MAINTAINING.md → Security app.
 addr=$(hyprctl clients -j 2>/dev/null |

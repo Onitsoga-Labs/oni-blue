@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 óra"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1: visszaállt az alapértelmezettre."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1: lezárva."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1: törölve."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "A(z) %1 telepítve. Nyisd meg itt vagy az indítóból."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1: kikapcsolva, a portjai zárva."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1: bekapcsolva, a hálózatod más eszközei elérhetik."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1: nyitva van a hálózatod felé."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "A(z) %1 őrzi a mentett jelszavaidat"
+  },
   "1 week": {
     "1 week": "1 hét"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "Az 1Password adja ki a kulcsokat a széfjeidből."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "A PIN-kódhoz titkosított lemez kell, ez pedig nincs titkosítva."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "Ujjlenyomat hozzáadása"
+  },
+  "Add a rule": {
+    "Add a rule": "Szabály hozzáadása"
   },
   "Add a security key": {
     "Add a security key": "Biztonsági kulcs hozzáadása"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "Mind a tíz ujj hozzá van adva."
   },
-  "Apps": {
-    "Apps": "Alkalmazások"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "Az alkalmazások tőle kérik a bejelentkezési adataikat a kulcstartó helyett."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "Az alkalmazások nem menthetnek bejelentkezési adatokat, amíg nem fut. Jelentkezz ki, majd be újra."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "A Claude-hoz és a VS Code-hoz hasonló alkalmazások a kulcstartóban tartják a bejelentkezési adataikat. Bejelentkezéskor a bejelentkezési jelszavaddal nyílik meg, így maguktól bejelentkeznek."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "Indításkor beírod a lemez jelszavát, majd egyenesen az asztalra jutsz, mint egy telefon a PIN-kód után. A zárolási képernyő továbbra is kéri a jelszavadat vagy a PIN-kódodat. A mentett jelszavak (a kulcstartó) zárolva maradnak, amíg egy alkalmazásnak nem kell egy: akkor írd be egyszer a jelszavadat."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "Automatikus bejelentkezés"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "Az automatikus bejelentkezés kihagyja a jelszavadat, ezért zárolva maradnak, amíg be nem írod: lent, vagy amikor egy alkalmazás kéri."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "A Bitwarden adja ki a kulcsokat a széfedből."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "A tűzfal blokkolta."
-  },
-  "Both": {
-    "Both": "Mindkettő"
   },
   "Cancel": {
     "Cancel": "Mégse"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "Lezárás"
   },
-  "Closed": {
-    "Closed": "Lezárva"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "A jelszót nem sikerült megváltoztatni. Semmi sem változott."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "A DMS nem válaszol. Az automatikus bejelentkezés a DMS Beállítások → Üdvözlőképernyő részben van."
   },
+  "Delete": {
+    "Delete": "Törlés"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "Nem sikerült. Érintsd meg újra, az egész ujjbeggyel."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "Nem tudod a régebbi jelszót?"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Kész: %1 jelszava megváltozott. A PIN-kódja ki van kapcsolva, a mentett jelszavai üresen indulnak."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "Kész: egy új, üres kulcstartó nyílik meg a bejelentkezési jelszavaddal. Az alkalmazások egyszer újra bejelentkezést kérnek."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "Kész: a chip elfelejtette a hibás próbákat."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "Mindenki itt állítja be a saját PIN-kódját. Terminálban: ujust pin."
+  },
+  "Edit": {
+    "Edit": "Szerkesztés"
+  },
+  "Edit rule": {
+    "Edit rule": "Szabály szerkesztése"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "Minden port nyitva van a hálózatod bárki számára. A tűzfal addig marad kikapcsolva, amíg be nem kapcsolod."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "Tűzfal"
   },
+  "Fix it": {
+    "Fix it": "Javítás"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "Javítva: mostantól a bejelentkezési jelszavaddal nyílnak meg, minden bejelentkezéskor."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "A weboldalakon használt jelszavaidhoz. Mindegyiknek van böngészőbővítménye: azt is add hozzá a böngésződhöz."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "Hibás próbák elfelejtése"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "Az 1Password saját tárolójából, a böngészőkapcsolattal és az SSH-ügynökkel. Terminálban települ."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "A Flathubról, a Bitwarden kiadásában."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "A Flathubról. A jelszavaid egyetlen fájlban maradnak ezen a számítógépen, fiók nélkül."
+  },
+  "Get it": {
+    "Get it": "Letöltés"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "Adj nevet a szabálynak, legfeljebb 40 karaktert."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "Rendben. Emeld fel az ujjad, és érintsd meg újra."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "Minecraft-világ üzemeltetése (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Meddig működik a PIN-kód a jelszavad után"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "Terminálban: ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "Terminálban: ujust passwords."
+  },
+  "Install": {
+    "Install": "Telepítés"
+  },
+  "Installed": {
+    "Installed": "Telepítve"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "A(z) %1 telepítése a Flathubról. Ez eltarthat néhány percig…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Ugyanazok a mappák az eszközeiden"
+  },
+  "Keyring": {
+    "Keyring": "Kulcstartó"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "Például 25565, 6000-6010 vagy 80, 443"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "Például Minecraft-szerver"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Mint a telefonon: miután beírtad a jelszavadat, egy rövid PIN-kód bejelentkeztet és feloldja a képernyőt. A jelszavadra újraindítás után és 72 óránként, vagy a lent választott idő után újra szükség van. 5 hibás PIN-kód után újra a jelszó kell. A jelszavad mindig működik."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "Most figyel"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "Automatikus bejelentkezés"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "Bejelentkezés másik számítógépről. Az SSH-kiszolgálónak is futnia kell."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "Bejelentkezés másik számítógépről, ha az SSH-kiszolgáló fut"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "Fő fiók: megnyitja a lemezt"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "Fő fiók: a jelszavad nyitja meg a lemezt"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "Nyíljanak meg a bejelentkezési jelszavaddal"
+  },
   "Maximize": {
     "Maximize": "Teljes méret"
+  },
+  "Name": {
+    "Name": "Név"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Új PIN-kód, 4–12 számjegy (üres: marad a régi)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "Új helyreállítási kulcs"
+  },
+  "New rule": {
+    "New rule": "Új szabály"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "Nem található ujjlenyomat-olvasó. Egyes olvasókhoz olyan illesztőprogram kell, amilyen az ONI BLUE-ban még nincs."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "Be: a következő indítástól egyenesen az asztalra jutsz."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "Be: a hálózatod más számítógépei elérhetik itt az alkalmazást."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "Be: a hálózatod más eszközei elérhetik a szabály portjait. Ki: ezek a portok zárva vannak."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Még egy lépés: a DMS alkalmazza. A DMS Beállítások → Üdvözlőképernyő részben nyomd meg a Módosítások alkalmazása gombot. Egyszer kéri a jelszavadat."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "DMS Beállítások → Felhasználók megnyitása"
   },
-  "Open to your network": {
-    "Open to your network": "Nyitva a hálózatod felé"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "A hálózatod más számítógépei elérhetik az 1025-től 65535-ig terjedő portokat, játékokhoz, fájlmegosztáshoz és az általad futtatott alkalmazásokhoz, mint a Fedora Workstationön. Az 1-től 1024-ig terjedő portok zártak, az SSH (22) is. A saját kimenő kapcsolataidat soha nem blokkoljuk."
+  "Open them": {
+    "Open them": "Megnyitás"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "A hálózatod más eszközei elérhetik."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "Jelszó"
   },
+  "Password manager": {
+    "Password manager": "Jelszókezelő"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Válaszd ki, meddig működjön a PIN-kód."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "Port, például 8080 vagy 6000-6010"
+  "Port %1": {
+    "Port %1": "Port %1"
   },
   "Ports": {
     "Ports": "Portok"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "Portok: egy szám 1 és 65535 között, egy tartomány, például 6000-6010, vagy több, vesszővel elválasztva."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "A számítógép programjai, amelyek kapcsolatokra várnak. Indíts el egy szervert, és itt megjelenik."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "Protokoll. Nem vagy biztos benne? Válaszd ezt: TCP és UDP."
   },
   "Recovery key": {
     "Recovery key": "Helyreállítási kulcs"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "Biztonsági kulcsok eltávolítása"
   },
-  "Reset": {
-    "Reset": "Visszaállítás"
-  },
   "Reset password": {
     "Reset password": "Jelszó visszaállítása"
   },
   "Restore": {
     "Restore": "Visszaállítás"
   },
+  "Rules": {
+    "Rules": "Szabályok"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "SSH-kulcsok"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "SSH-kulcsok: %1. Az új terminálok ezt használják; a már nyitott alkalmazások a régit tartják meg, amíg ki nem jelentkezel."
+  },
   "Save": {
     "Save": "Mentés"
   },
+  "Saved passwords": {
+    "Saved passwords": "Mentett jelszavak"
+  },
   "Saved.": {
     "Saved.": "Mentve."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "Mentve: %1."
   },
   "Security": {
     "Security": "Biztonság"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "Normál fiók"
   },
+  "Start over": {
+    "Start over": "Újrakezdés"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "Újrakezdés: egy új, üres kulcstartó nyílik meg a bejelentkezési jelszavaddal (fent írd be). Az alkalmazások egyszer újra bejelentkezést kérnek. A régi félre lesz téve, sosem törlődik."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Biztos? A régi kulcstartóban mentett bejelentkezési adatok egy fájlban maradnak, de a régebbi jelszó nélkül senki sem tudja elolvasni őket."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "Rendszerszolgáltatás"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP és UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "Ennek a fióknak a jelszava itt nem állítható vissza."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "Ez a helyreállítási kulcs nem nyitja ki a lemezt."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "Nem ez az a jelszó, amellyel megnyílnak."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "Ez nem a bejelentkezési jelszavad."
   },
   "The PIN again": {
     "The PIN again": "A PIN-kód még egyszer"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "A tűzfal állapotát nem sikerült beolvasni."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "A kulcstartó adja ki a ~/.ssh mappában lévő kulcsokat. A jelmondattal védett kulcs első alkalommal kéri a jelmondatot."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "A kulcstartó nem fut"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "A kulcstartó nem fut. Jelentkezz ki, majd be újra, aztán próbáld újra."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "A kulcstartó állapota nem olvasható."
+  },
   "The new password again": {
     "The new password again": "Az új jelszó még egyszer"
+  },
+  "The older password": {
+    "The older password": "A régebbi jelszó"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "A biztonsági chip nem válaszol: induláskor használd a helyreállítási kulcsot, majd állítsd be újra a chipet lent."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Ezek a localhoston figyelnek, így más eszközök nem érik el őket, tűzfallal vagy anélkül. Ha egyet másik eszközről szeretnél kipróbálni, indítsd el a 0.0.0.0 címen."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Nem a bejelentkezési jelszavaddal nyíltak meg, ezért a Claude-hoz hasonló alkalmazások egy régebbit kérnek. Ez akkor történik, ha a jelszavad olyan helyen változott meg, ahová nem tudták követni. Javítsd lent."
+  },
+  "They open with an older password": {
+    "They open with an older password": "Egy régebbi jelszóval nyílnak meg"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "A bejelentkezési jelszavaddal nyíltak meg. Ha megváltoztatod a „Jelszó” oldalon vagy a passwd paranccsal egy terminálban, követik."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Ezen a számítógépen maradnak. A bejelentkezési képernyőn is használhatók, ha bekapcsolod őket itt: Beállítások → Üdvözlőképernyő. Tartsd kikapcsolva a „A rendszer PAM-hitelesítésének használata” opciót itt: Beállítások → Zárolási képernyő: ha be van kapcsolva, a DMS kihagyja az ujjlenyomatokat és a kulcsokat."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "Megnyíltak. Az alkalmazások most már bejelentkezhetnek."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Ebben a számítógépben van egy biztonsági chip, amelyet a lemez még nem használ. Vele a hibás próbálkozásokat induláskor leállítja, és a jelszó rövidebb lehet."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "PIN-kód bekapcsolása"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Kapcsold be az ügynökét: az 1Passwordben, Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Kapcsold be az ügynökét: a Bitwardenben, Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "Írj be egy új jelszót."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "Írj be egy portot 1 és 65535 között, vagy egy tartományt, például 6000-6010."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "Írd be a régebbi jelszót, amellyel megnyílnak, aztán a bejelentkezési jelszavadat. Ettől kezdve bejelentkezéskor megnyílnak."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "Írd be a jelszavadat a megnyílt ablakban."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "Az ONI BLUE tűzfalának használata"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "Használd a böngészőbővítményét, a böngésződ bővítményboltjából."
+  },
   "Use the security chip": {
     "Use the security chip": "A biztonsági chip használata"
   },
   "Web server": {
     "Web server": "Webszerver"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "Melyik alkalmazás adja át a kulcsaidat az ssh-nak és a git-nek."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "Kik csatlakozhatnak a hálózaton ehhez a számítógéphez."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "Ha az 1Password vagy a Bitwarden telepítve van, itt azt is választhatod."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "Ennél a lemeznél a jelszónak legalább %1 karakteresnek kell lennie."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Dolgozom rajta. Ez eltarthat egy percig…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "Igen, törlöm"
+  },
+  "Yes, start over": {
+    "Yes, start over": "Igen, újrakezdem"
+  },
   "You": {
     "You": "Te"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Saját szabályaid is vannak a /etc/oni-blue/firewall.d mappában. Ez az oldal érintetlenül hagyja őket."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "Nem módosítottál egyetlen portot sem. A fenti alapértelmezés van használatban."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "A Fedora firewalld-jére váltottál. A firewall-cmd paranccsal módosíthatod, vagy válts vissza az ONI BLUE tűzfalára."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "A módosításaid. A Visszaállítás egy portot az alapértelmezettre állít vissza."
+  "Your login password": {
+    "Your login password": "A bejelentkezési jelszavad"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Az új helyreállítási kulcsod. A régi már nem működik. Írd fel vagy fényképezd le, és tartsd távol ettől a számítógéptől:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "A jelszavad megváltozott, de a mentett jelszavaid még egy régebbivel nyílnak meg. Javítsd a „Mentett jelszavak” oldalon."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "A jelszavad bejelentkeztet. A lemezt sosem változtatja meg: indításkor a lemez a fő fiók jelszavával (%1) nyílik meg."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "A helyreállítási kulcsod is kinyitja a lemezt."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "Az alábbi szabályaid döntik el, mely portokat érhetik el a hálózatod más számítógépei. Azok a portok, amelyeket egyik szabály sem nevez meg, a Fedora Workstationt követik: 1025-től 65535-ig nyitva, játékokhoz és az általad futtatott alkalmazásokhoz, 1-től 1024-ig zárva. A saját kimenő kapcsolataidat soha nem blokkoljuk."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "A mentett jelszavaid zárolva vannak"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "A mentett jelszavaid nyitva vannak"
   },
   "firewalld decides.": {
     "firewalld decides.": "A firewalld dönt."

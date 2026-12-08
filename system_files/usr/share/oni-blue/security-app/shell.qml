@@ -1,6 +1,7 @@
 // Oni Blue: Security. One window with a page per job, like Wallpapers: your password (and
 // the disk's, for the main account), the PIN, fingerprints and security keys, logging in
-// automatically, the accounts on this computer (admins) and the firewall.
+// automatically, saved passwords (the keyring, a password manager, SSH keys), the accounts
+// on this computer (admins) and the firewall.
 // Opened by /usr/libexec/oni-blue/security-app [page] (one window). Runs nothing once closed.
 //
 // Who may do what (oni-pin checks it, not this window):
@@ -10,10 +11,12 @@
 //   - Everyone: their own password (never the disk's), PIN, fingerprints and keys.
 //   - Admins: reset another account's password (not the main one's), through oni-pin.
 // Password changes run /usr/libexec/oni-blue/oni-pin as the person, who types their
-// password here (like DMS's own forms); the firewall runs its helper through pkexec.
+// password here (like DMS's own forms); the keyring follows (oni-pin runs `passwords
+// rekey`). Saved passwords runs /usr/libexec/oni-blue/passwords as the person; the
+// firewall runs its helper through pkexec.
 // DMS's settings change only through DMS (dms ipc). docs/MAINTAINING.md → Security app.
 //
-// Testing: ONI_PIN_CMD, ONI_AUTH_CMD, ONI_DMS_CMD and ONI_FIREWALL_CMD swap the helpers,
+// Testing: ONI_PIN_CMD, ONI_AUTH_CMD, ONI_DMS_CMD, ONI_PASSWORDS_CMD and ONI_FIREWALL_CMD swap the helpers,
 // ONI_GREETD_CONFIG the login screen's file, ONI_SECURITY_PAGE picks the page, ONI_SECURITY_SHOT=<png> saves a picture and quits
 // (ONI_SECURITY_SHOT_DELAY, ms). scripts/test-security/run.sh shows every page.
 import QtQuick
@@ -34,18 +37,25 @@ ShellRoot {
         { key: "pin", icon: "pin", name: t("PIN") },
         { key: "finger", icon: "fingerprint", name: t("Fingerprint and keys") },
         { key: "autologin", icon: "login", name: t("Auto-login") },
+        { key: "passwords", icon: "password", name: t("Saved passwords") },
         { key: "accounts", icon: "group", name: t("Accounts"), admin: true },
         { key: "firewall", icon: "shield", name: t("Firewall") }
     ]
     property string view: pages.some(p => p.key === Quickshell.env("ONI_SECURITY_PAGE")) ? Quickshell.env("ONI_SECURITY_PAGE") : "password"
-    onViewChanged: { note = ""; if (view === "firewall") refresh() }
+    onViewChanged: {
+        note = ""
+        if (view === "firewall") refresh()
+        if (view === "passwords" && !krProc.running) krProc.running = true
+    }
 
     // ---- who I am, and the disk (oni-pin disk --json) --------------------------------------
     readonly property string me: Quickshell.env("USER") || ""
     readonly property string pinTool: Quickshell.env("ONI_PIN_CMD") || "/usr/libexec/oni-blue/oni-pin"
     readonly property string authTool: Quickshell.env("ONI_AUTH_CMD") || "/usr/libexec/oni-blue/oni-auth"
     readonly property string dmsCmd: Quickshell.env("ONI_DMS_CMD") || "dms"
+    readonly property string pwTool: Quickshell.env("ONI_PASSWORDS_CMD") || "/usr/libexec/oni-blue/passwords"
     property var disk: ({})         // {encrypted, chip, chipHere, recovery, plain, admin, main, mainName, lockout}
+    property var kr: ({})           // passwords status: {service, login: open|locked|none, autologin, ssh, sshReady, managers}
     property var pinSt: ({})        // oni-pin status --json
     property var au: ({})           // oni-auth status
     property var people: []         // [{name, full, admin}]
@@ -79,6 +89,7 @@ ShellRoot {
         }
     }
     Process { id: auProc; command: [root.authTool, "status"]; stdout: StdioCollector { onStreamFinished: root.au = root.parse(text) } }
+    Process { id: krProc; command: [root.pwTool, "status"]; stdout: StdioCollector { onStreamFinished: root.kr = root.parse(text) } }
     Process {
         id: peopleProc
         command: ["sh", "-c", "getent passwd; echo ---; getent group wheel"]
@@ -105,7 +116,7 @@ ShellRoot {
         onLoadFailed: root.greetdText = ""
     }
     function refreshAll() {
-        for (const p of [diskProc, pinProc, auProc, peopleProc, autoProc]) if (!p.running) p.running = true
+        for (const p of [diskProc, pinProc, auProc, peopleProc, autoProc, krProc]) if (!p.running) p.running = true
     }
     Component.onCompleted: { refreshAll(); refresh() }
 
@@ -135,6 +146,9 @@ ShellRoot {
         "finger": t("The finger wasn't added. Try again, and lift and touch the reader each time it asks."),
         "nosupport": t("Security keys aren't supported on this system."),
         "key": t("No key answered. Plug it in, press Add, then touch it when it blinks."),
+        "old": t("That's not the password they open with."),
+        "login": t("That's not your login password."),
+        "service": t("The keyring isn't running. Log out and back in, then try again."),
         "error": t("Something went wrong. Nothing changed.")
     })
     function say(text, bad) { note = text; noteBad = !!bad; noteTimer.restart() }
@@ -183,7 +197,7 @@ ShellRoot {
             }
         }
     }
-    Timer { id: noteTimer; interval: 10000; onTriggered: if (!root.busy) root.note = "" }
+    Timer { id: noteTimer; interval: 10000; onTriggered: if (!root.busy && !change.running) root.note = "" }
 
     // A DMS setting, the way DMS's own switch sets it (dms ipc), then look again
     Process {
@@ -227,7 +241,47 @@ ShellRoot {
             "changed": t("Done: your password changed, for the disk too."),
             "other": t("Done: your account's password changed. The disk keeps its own password, which was different."),
             "none": t("Done: your password changed.")
-        }, () => { curPw.text = ""; newPw.text = ""; newPw2.text = "" })
+        }, r => {
+            curPw.text = ""; newPw.text = ""; newPw2.text = ""
+            // oni-pin moved the keyring to the new password, unless it was on another one already
+            if (r.keyring === "old") say(t("Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page."), true)
+        })
+    }
+
+    // ---- saved passwords: the keyring, a password manager, who answers ssh ---------------
+    property bool krFix: false      // the older-password form, with auto-login (else it shows when locked)
+    property bool krSure: false     // Start over asks twice
+    readonly property var managers: [
+        { id: "1password", name: "1Password", about: t("From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.") },
+        { id: "bitwarden", name: "Bitwarden", about: t("From Flathub, published by Bitwarden.") },
+        { id: "protonpass", name: "Proton Pass", about: t("Use its browser extension, from your browser's add-on store.") },
+        { id: "keepassxc", name: "KeePassXC", about: t("From Flathub. Your passwords stay in one file on this computer, with no account.") }
+    ]
+    function mgr(id) { return (kr.managers || []).find(m => m.id === id) || {} }
+    function mgrOpen(m) { Quickshell.execDetached(["uwsm", "app", "--", mgr(m.id).desktop]) }
+    function mgrGet(m) {
+        if (m.id === "protonpass") Quickshell.execDetached(["xdg-open", "https://proton.me/pass/download"])
+        else if (m.id === "1password")
+            // rpm-ostree and polkit need the person in a terminal; a shell stays open to read what it said
+            Quickshell.execDetached(["xdg-terminal-exec", "--title=1Password", "--", "sh", "-c", "ujust install-1password; exec \"${SHELL:-bash}\""])
+        else job([pwTool, "install", m.id], "", t("%1 is installed. Open it here or from the launcher.").arg(m.name), null,
+                 t("Installing %1 from Flathub. This can take a few minutes…").arg(m.name))
+    }
+    // Who hands your SSH keys to ssh and git: the keyring, or a manager that's here
+    readonly property var sshOpts: [{ id: "keyring", name: t("Keyring") }, { id: "1password", name: "1Password" }, { id: "bitwarden", name: "Bitwarden" }]
+        .filter(o => o.id === "keyring" || o.id === kr.ssh || !!mgr(o.id).here)
+    function krUnlock() {
+        if (needed(krPw)) job([pwTool, "unlock"], krPw.text + "\n", t("They're open. Apps can sign in now."), () => krPw.text = "")
+    }
+    function krRepair() {
+        if (!needed(krOld) || !needed(krNow)) return
+        job([pwTool, "repair"], krOld.text + "\n" + krNow.text + "\n", t("Fixed: they open with your login password now, and each time you log in."),
+            () => { krOld.text = ""; krNow.text = ""; krFix = false; krSure = false })
+    }
+    function krStartOver() {
+        if (!needed(krNow)) return
+        job([pwTool, "start-over"], krNow.text + "\n", t("Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once."),
+            () => { krOld.text = ""; krNow.text = ""; krFix = false; krSure = false })
     }
     function savePin() {
         if (!needed(pinPw)) return
@@ -253,23 +307,33 @@ ShellRoot {
     readonly property string helper: Quickshell.env("ONI_FIREWALL_CMD") || "/usr/libexec/oni-blue/firewall"
 
     // ---- what's there: firewall list, ss, ip --------------------------------------------
-    property var st: ({})               // {state: on|firewalld|off|error, other, changes: [{open, spec}]}
+    property var st: ({})               // {state: on|firewalld|off|error, other, rules: [{id, name, ports, proto, on, icon, about}]}
     property var listening: []          // [{proto, port, local, prog}]
     property var addrs: []              // ["192.168.1.23"]
     property string host: ""
     readonly property bool isOn: st.state === "on"
 
+    // Each is read every 3 s; only a change replaces the lists, so the rows (and an open
+    // editor with what you typed) aren't rebuilt for nothing
     Process {
         id: listProc
+        property string last: ""
         command: [root.helper, "list"]
         stdout: StdioCollector {
-            onStreamFinished: { try { root.st = JSON.parse(text) } catch (e) { root.st = { state: "error" } } }
+            onStreamFinished: {
+                if (text === listProc.last && root.st.state) return
+                listProc.last = text
+                try { root.st = JSON.parse(text) } catch (e) { root.st = { state: "error" } }
+            }
         }
     }
     Process {
         id: ssProc
+        property string last: ""
         command: ["ss", "-Htulnp"]
-        stdout: StdioCollector { onStreamFinished: root.listening = root.parseSs(text) }
+        stdout: StdioCollector {
+            onStreamFinished: { if (text === ssProc.last) return; ssProc.last = text; root.listening = root.parseSs(text) }
+        }
     }
     Process {
         id: addrProc
@@ -320,84 +384,97 @@ ShellRoot {
         return out.sort((a, b) => a.port - b.port || a.proto.localeCompare(b.proto))
     }
 
-    // ---- ports: the default (1025-65535 open), then your lines in local.nft, in order ----
-    function range(spec) {
-        const m = /^(\d+)(?:-(\d+))?\/(tcp|udp)$/.exec(spec)
-        return m ? { a: +m[1], b: +(m[2] || m[1]), p: m[3] } : null
+    // ---- rules: each a name, ports, TCP/UDP/both, on or off (/etc/oni-blue/firewall-rules.json,
+    // written by the helper). On opens its ports, off closes them, on wins where two overlap;
+    // ports no rule names keep the default: 1025-65535 open, 1-1024 closed.
+    readonly property var rules: st.rules || []
+    function ivs(ports) {
+        return String(ports).split(",").map(s => /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(s)).filter(m => m).map(m => [+m[1], +(m[2] || m[1])])
     }
+    function covers(r, port, p) { return (r.proto === p || r.proto === "both") && ivs(r.ports).some(v => port >= v[0] && port <= v[1]) }
     function portOpen(port, p) {
-        let open = port >= 1025
-        for (const c of st.changes || []) {
-            const r = range(c.spec)
-            if (r && r.p === p && port >= r.a && port <= r.b) open = c.open
-        }
-        return open
+        if (rules.some(r => r.on && covers(r, port, p))) return true
+        if (rules.some(r => !r.on && covers(r, port, p))) return false
+        return port >= 1025
     }
     function specOpen(spec) {
-        const r = range(spec)
-        return !!r && portOpen(r.a, r.p) && portOpen(r.b, r.p)
+        const m = /^(\d+)(?:-(\d+))?\/(tcp|udp)$/.exec(spec)
+        return !!m && portOpen(+m[1], m[3]) && portOpen(+(m[2] || m[1]), m[3])
     }
-
-    // Apps people open ports for. Names are product names; specs as the helper takes them.
-    readonly property var apps: [
-        { name: "SSH", icon: "terminal", what: i18n.tr("Log in from another computer. The SSH server must be on too."), specs: ["22/tcp"] },
-        { name: "LocalSend", icon: "send", what: i18n.tr("Send files to phones and computers nearby"), specs: ["53317/tcp", "53317/udp"] },
-        { name: "KDE Connect", icon: "smartphone", what: i18n.tr("Link your phone to this computer"), specs: ["1714-1764/tcp", "1714-1764/udp"] },
-        { name: "Syncthing", icon: "sync", what: i18n.tr("Keep folders the same on your devices"), specs: ["22000/tcp", "22000/udp", "21027/udp"] },
-        { name: "Minecraft", icon: "sports_esports", what: i18n.tr("Host a Minecraft world (Java Edition)"), specs: ["25565/tcp"] },
-        { name: "Steam", icon: "stadia_controller", what: i18n.tr("Remote Play and game transfers between your computers"), specs: ["27031-27036/udp", "27036/tcp", "27037/tcp"] },
-        { name: i18n.tr("Web server"), icon: "language", what: i18n.tr("Show a website from this computer"), specs: ["80/tcp", "443/tcp"] }
-    ]
-    // A port's name: a known app, else the program listening on it now
+    // A listening port's name: the rule that decides it, else the program on it now
     function nameOf(spec) {
-        const app = apps.find(a => a.specs.includes(spec)) || apps.find(a => a.specs.some(s => { const r = range(s), q = range(spec); return r && q && r.p === q.p && q.a >= r.a && q.b <= r.b }))
-        if (app) return app.name
+        const m = /^(\d+)\/(tcp|udp)$/.exec(spec)
+        const r = m && (rules.find(x => x.on && covers(x, +m[1], m[2])) || rules.find(x => covers(x, +m[1], m[2])))
+        if (r) return t(r.name)
         const l = listening.find(x => x.spec === spec)
         return l && l.prog ? l.prog : ""
     }
+    function protoText(p) { return p === "both" ? t("TCP and UDP") : p.toUpperCase() }
+    // "22", "80, 443" or "1714-1764", each 1-65535, low to high; "" when it isn't one
+    function normPorts(text) {
+        const parts = String(text).split(",").map(s => s.trim()).filter(s => s)
+        const out = []
+        for (const s of parts) {
+            const m = /^(\d{1,5})\s*(?:-\s*(\d{1,5}))?$/.exec(s)
+            if (!m) return ""
+            const a = +m[1], b = +(m[2] || m[1])
+            if (a < 1 || b > 65535 || a > b) return ""
+            out.push(a === b ? String(a) : a + "-" + b)
+        }
+        return out.join(", ")
+    }
 
     // ---- changes: pkexec, so DMS's password prompt asks ------------------------------------
-    property string message: ""
-    property bool bad: false
-    function run(args, done) {
+    // What happened shows in the note at the bottom, so it's seen wherever you've scrolled to
+    property string editing: ""     // the rule being edited: its id, "new", or none
+    function run(args, done, closeEditor) {
         if (change.running) return
-        message = ""
+        note = t("Type your password in the window that opened.")
+        noteBad = false
+        noteTimer.stop()
         change.done = done
+        change.closeEditor = !!closeEditor
         change.command = ["pkexec", helper].concat(args)
         change.running = true
     }
     Process {
         id: change
         property string done: ""
+        property bool closeEditor: false
         onExited: code => {
             // pkexec: 126 = the prompt was closed, 127 = not allowed
-            root.bad = code !== 0 && code !== 126
-            root.message = code === 0 ? change.done : code === 126 ? root.t("Nothing changed.") : root.t("That didn't work. In a terminal, ujust firewall shows why.")
-            if (code === 0) portField.text = ""
-            messageTimer.restart()
+            root.say(code === 0 ? change.done : code === 126 ? root.t("Nothing changed.") : root.t("That didn't work. In a terminal, ujust firewall shows why."),
+                     code !== 0 && code !== 126)
+            if (code === 0 && change.closeEditor) root.editing = ""
             root.refresh()
         }
     }
-    Timer { id: messageTimer; interval: 8000; onTriggered: root.message = "" }
 
-    function setSpecs(specs, open, label) {
-        run([open ? "open" : "close"].concat(specs), (open ? t("%1 is open to your network.") : t("%1 is closed.")).arg(ltr(label)))
+    function ruleOn(r, v) {
+        run(["rule-on", r.id, v ? "on" : "off"],
+            (v ? t("%1 is on: other devices on your network can reach it.") : t("%1 is off: its ports are closed.")).arg(ltr(t(r.name))))
     }
-    function addPort(open) {
-        const m = /^(\d{1,5})(?:\s*-\s*(\d{1,5}))?$/.exec(portField.text.trim())
-        const a = m ? +m[1] : 0, b = m ? +(m[2] || m[1]) : 0
-        if (!m || a < 1 || b > 65535 || a > b) {
-            bad = true
-            message = t("Type a port from 1 to 65535, or a range like 6000-6010.")
-            messageTimer.restart()
-            portField.forceActiveFocus()
-            return
-        }
-        const port = m[2] ? a + "-" + b : String(a)
-        const specs = proto === "both" ? [port + "/tcp", port + "/udp"] : [port + "/" + proto]
-        setSpecs(specs, open, specs.join(", "))
+    // From the editor: "" when it's saving, else the field that's wrong ("name" or "ports").
+    // A default rule's name shows translated; saved unchanged, it stays as it was.
+    function saveRule(r, name, portsText, proto) {
+        const n = name.trim()
+        const ports = normPorts(portsText)
+        if (n === "" || n.length > 40 || /[\x00-\x1f\x7f]/.test(n)) return "name"
+        if (ports === "") return "ports"
+        run(["rule-save", r ? r.id : "new", r && n === t(r.name) ? r.name : n, ports, proto, !r || r.on ? "on" : "off"],
+            t("Saved: %1.").arg(ltr(n)), true)
+        return ""
     }
-    property string proto: "tcp"
+    function deleteRule(r) { run(["rule-delete", r.id], t("%1 is deleted.").arg(ltr(t(r.name))), true) }
+    // Open or Close on a program that's listening: the rule that decides its port turns
+    // over; with none, a new rule named after the program
+    function listenSet(l, open) {
+        const r = rules.find(x => x.on !== open && covers(x, l.port, l.proto))
+        const label = l.prog || t("Port %1").arg(l.port)
+        if (r) ruleOn(r, open)
+        else run(["rule-save", "new", label, String(l.port), l.proto, open ? "on" : "off"],
+                 (open ? t("%1 is open to your network.") : t("%1 is closed.")).arg(ltr(label + " · " + l.spec)))
+    }
     property bool showLocal: false
 
     // ---- colors and fonts (DMS, with Oni Blue night as the fallback) ---------------------
@@ -765,6 +842,149 @@ ShellRoot {
                         }
                     }
 
+                    // ── Saved passwords: the keyring, a password manager, SSH keys ──
+                    Page {
+                        key: "passwords"
+                        title: root.t("Saved passwords")
+                        intro: root.t("Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.")
+                        // ── Open, locked, or no keyring ──
+                        Rectangle {
+                            id: krHero
+                            readonly property string s: root.kr.ok === false ? "error" : (root.kr.login || "")
+                            readonly property string other: root.kr.service && root.kr.service !== "oo7-daemon" ? root.kr.service : ""
+                            readonly property bool bad: s === "error" || (s === "none" && !other) || (s === "locked" && !root.kr.autologin)
+                            readonly property color inkHere: bad ? root.inkOnErrContainer : root.inkOnPrimaryContainer
+                            visible: s !== ""
+                            Layout.fillWidth: true
+                            implicitHeight: krHead.implicitHeight + 40
+                            radius: 24
+                            color: bad ? root.errContainer : root.primaryContainer
+                            RowLayout {
+                                id: krHead
+                                anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 20 }
+                                spacing: 16
+                                Text {
+                                    visible: root.hasIcons
+                                    text: krHero.s === "open" || krHero.other ? "lock_open" : krHero.s === "locked" ? "lock" : "key_off"
+                                    font.family: root.icons; font.pixelSize: 44; color: krHero.inkHere
+                                }
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 4
+                                    Text {
+                                        Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                                        text: krHero.other ? root.t("%1 keeps your saved passwords").arg(root.ltr(krHero.other))
+                                            : ({ open: root.t("Your saved passwords are open"), locked: root.t("Your saved passwords are locked"),
+                                                 none: root.t("The keyring isn't running"), error: root.t("The keyring's state couldn't be read.") })[krHero.s] || ""
+                                        font.family: root.font; font.pixelSize: 22; font.weight: Font.DemiBold; color: krHero.inkHere
+                                    }
+                                    Text {
+                                        Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                                        visible: text !== ""
+                                        text: krHero.other ? root.t("Apps ask it for their sign-ins instead of the keyring.")
+                                            : krHero.s === "open" ? root.t("They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.")
+                                            : krHero.s === "locked" && root.kr.autologin ? root.t("Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.")
+                                            : krHero.s === "locked" ? root.t("They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.")
+                                            : krHero.s === "none" ? root.t("Apps can't save sign-ins until it runs. Log out and back in.") : ""
+                                        font.family: root.font; font.pixelSize: 14; color: krHero.inkHere; opacity: 0.9
+                                    }
+                                }
+                            }
+                        }
+                        // With auto-login, nobody typed the password at start-up
+                        Card {
+                            visible: root.kr.login === "locked" && !!root.kr.autologin
+                            title: root.t("Open them")
+                            Field { id: krPw; hint: root.t("Your login password"); onAccepted: root.krUnlock() }
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: 8
+                                Btn { kind: "primary"; icon: "lock_open"; text: root.t("Open"); enabled: !root.busy; onClicked: root.krUnlock() }
+                                Btn { visible: !root.krFix; icon: "help"; text: root.t("They open with an older password"); onClicked: root.krFix = true }
+                            }
+                        }
+                        // They open with an older password: move them to the login password, or start over
+                        Card {
+                            visible: root.kr.login === "locked" && (!root.kr.autologin || root.krFix)
+                            title: root.t("Make them open with your login password")
+                            note: root.t("Type the older password they open with, then your login password. From then on they open when you log in.")
+                            Field { id: krOld; hint: root.t("The older password") }
+                            Field { id: krNow; hint: root.t("Your login password"); onAccepted: root.krRepair() }
+                            Btn { kind: "primary"; icon: "build"; text: root.t("Fix it"); enabled: !root.busy; onClicked: root.krRepair() }
+                            Text {
+                                Layout.fillWidth: true; Layout.topMargin: 8; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                                text: root.t("Don't know the older password?")
+                                font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold; color: root.ink
+                            }
+                            Text {
+                                Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                                text: root.krSure ? root.t("Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.")
+                                    : root.t("Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.")
+                                font.family: root.font; font.pixelSize: 13; color: root.krSure ? root.err : root.dim
+                            }
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: 8
+                                Btn {
+                                    icon: "restart_alt"; enabled: !root.busy
+                                    text: root.krSure ? root.t("Yes, start over") : root.t("Start over")
+                                    onClicked: root.krSure ? root.krStartOver() : root.krSure = true
+                                }
+                                Btn { visible: root.krSure; text: root.t("Cancel"); onClicked: root.krSure = false }
+                            }
+                        }
+                        Card {
+                            title: root.t("Password manager")
+                            note: root.t("For the passwords you use on websites. Each one has a browser extension: add it to your browser too.")
+                            Repeater {
+                                model: root.managers
+                                Row2 {
+                                    id: mr
+                                    required property var modelData
+                                    readonly property bool here: !!root.mgr(modelData.id).here
+                                    icon: "password"
+                                    faded: !here
+                                    label: modelData.name
+                                    detail: here ? root.t("Installed") : modelData.about
+                                    Btn {
+                                        small: true
+                                        icon: mr.here || mr.modelData.id === "protonpass" ? "open_in_new" : "download"
+                                        text: mr.here ? root.t("Open") : mr.modelData.id === "protonpass" ? root.t("Get it") : root.t("Install")
+                                        enabled: !root.busy && root.kr.managers !== undefined
+                                        onClicked: mr.here ? root.mgrOpen(mr.modelData) : root.mgrGet(mr.modelData)
+                                    }
+                                }
+                            }
+                        }
+                        Card {
+                            title: root.t("SSH keys")
+                            note: root.t("Which app hands your keys to ssh and git.")
+                            Seg {
+                                visible: root.sshOpts.length > 1
+                                model: root.sshOpts.map(o => o.name)
+                                current: root.sshOpts.findIndex(o => o.id === (root.kr.ssh || "keyring"))
+                                onPicked: i => {
+                                    const o = root.sshOpts[i]
+                                    if (o.id !== root.kr.ssh && !root.busy)
+                                        root.job([root.pwTool, "ssh-agent", o.id], "", root.t("SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.").arg(o.name))
+                                }
+                            }
+                            Text {
+                                Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                                readonly property string ssh: root.kr.ssh || "keyring"
+                                readonly property bool ready: !!(root.kr.sshReady || {})[ssh]
+                                text: ssh === "1password" ? (ready ? root.t("1Password hands out the keys in your vaults.")
+                                                                   : root.t("Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent."))
+                                    : ssh === "bitwarden" ? (ready ? root.t("Bitwarden hands out the keys in your vault.")
+                                                                   : root.t("Turn on its agent: in Bitwarden, Settings → Enable SSH agent."))
+                                    : root.t("The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.")
+                                    + (root.sshOpts.length > 1 ? "" : " " + root.t("With 1Password or Bitwarden installed, you can pick it here instead."))
+                                font.family: root.font; font.pixelSize: 13; color: ready || ssh === "keyring" ? root.dim : root.err
+                            }
+                        }
+                        Hint { text: root.t("In a terminal: ujust passwords.") }
+                    }
+
                     // ── Accounts: admins ──
                     Page {
                         key: "accounts"
@@ -873,7 +1093,7 @@ ShellRoot {
                                 }
                                 Text {
                                     Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
-                                    text: ({ on: root.t("Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked."),
+                                    text: ({ on: root.t("Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked."),
                                              firewalld: root.t("You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall."),
                                              off: root.t("Every port is open to everyone on your network. It stays off until you turn it on.") })[root.st.state] || ""
                                     font.family: root.font; font.pixelSize: 14; color: hero.inkHere; opacity: 0.9
@@ -891,26 +1111,116 @@ ShellRoot {
                         }
                     }
 
-                    // ── What just happened, or waiting for the password ──
-                    Rectangle {
-                        Layout.fillWidth: true
-                        visible: change.running || root.message !== ""
-                        implicitHeight: msg.implicitHeight + 24
-                        radius: 16
-                        color: root.bad ? root.errContainer : root.cardHi
-                        RowLayout {
-                            id: msg
-                            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 16 }
-                            spacing: 12
-                            Text {
-                                visible: root.hasIcons
-                                text: change.running ? "lock" : root.bad ? "error" : "check_circle"
-                                font.family: root.icons; font.pixelSize: 22; color: root.bad ? root.inkOnErrContainer : root.primary
+                    // ── Rules: name, ports, TCP/UDP, on or off; edit, delete, add ──
+                    Card {
+                        title: root.t("Rules")
+                        note: root.t("On: other devices on your network can reach the rule's ports. Off: they're closed.")
+                        enabled: root.isOn && !change.running
+                        Repeater {
+                            model: root.rules
+                            ColumnLayout {
+                                id: rr
+                                required property var modelData
+                                Layout.fillWidth: true
+                                spacing: 0
+                                Row2 {
+                                    visible: root.editing !== rr.modelData.id
+                                    icon: rr.modelData.icon || "lan"
+                                    faded: !rr.modelData.on
+                                    label: root.t(rr.modelData.name)
+                                    detail: (rr.modelData.about ? root.t(rr.modelData.about) + "  ·  " : "")
+                                        + root.ltr(rr.modelData.ports) + "  ·  " + root.protoText(rr.modelData.proto)
+                                    Row {
+                                        spacing: 10
+                                        Btn {
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            small: true
+                                            icon: "edit"
+                                            text: root.t("Edit")
+                                            onClicked: root.editing = rr.modelData.id
+                                        }
+                                        Switch {
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            on: rr.modelData.on
+                                            name: root.t(rr.modelData.name)
+                                            onToggled: v => root.ruleOn(rr.modelData, v)
+                                        }
+                                    }
+                                }
+                                Loader {
+                                    Layout.fillWidth: true
+                                    active: root.editing === rr.modelData.id
+                                    visible: active
+                                    sourceComponent: RuleEditor { rule: rr.modelData }
+                                }
                             }
-                            Text {
-                                Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
-                                text: change.running ? root.t("Type your password in the window that opened.") : root.message
-                                font.family: root.font; font.pixelSize: 14; color: root.bad ? root.inkOnErrContainer : root.ink
+                        }
+                        Loader {
+                            Layout.fillWidth: true
+                            active: root.editing === "new"
+                            visible: active
+                            sourceComponent: RuleEditor { rule: null }
+                        }
+                        Btn {
+                            visible: root.editing !== "new"
+                            icon: "add"
+                            text: root.t("Add a rule")
+                            onClicked: root.editing = "new"
+                        }
+                    }
+
+                    // ── Listening now ──
+                    Card {
+                        title: root.t("Listening now")
+                        note: root.t("Programs on this computer waiting for connections. Start a server and it shows up here.")
+                        Text {
+                            visible: root.listening.length === 0
+                            Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                            text: root.t("Nothing is listening right now.")
+                            font.family: root.font; font.pixelSize: 14; color: root.dim
+                        }
+                        Repeater {
+                            model: root.listening.filter(x => !x.local)
+                            Row2 {
+                                id: lr
+                                required property var modelData
+                                readonly property bool open: root.st.state !== "on" || root.specOpen(modelData.spec)
+                                icon: open ? "lock_open" : "lock"
+                                label: (modelData.prog || root.nameOf(modelData.spec) || root.t("System service")) + "  ·  " + root.ltr(modelData.spec)
+                                detail: root.st.state === "firewalld" ? root.t("firewalld decides.")
+                                      : open ? root.t("Other devices on your network can reach it.") : root.t("Blocked by the firewall.")
+                                Btn {
+                                    visible: root.isOn
+                                    small: true
+                                    kind: lr.open ? "plain" : "primary"
+                                    text: lr.open ? root.t("Close") : root.t("Open")
+                                    enabled: !change.running
+                                    onClicked: root.listenSet(lr.modelData, !lr.open)
+                                }
+                            }
+                        }
+                        // Programs on localhost: the firewall plays no part, so they're folded away
+                        Btn {
+                            readonly property int n: root.listening.filter(x => x.local).length
+                            visible: n > 0
+                            small: true
+                            icon: root.showLocal ? "expand_less" : "expand_more"
+                            text: root.t("Only this computer can reach (%1)").arg(n)
+                            onClicked: root.showLocal = !root.showLocal
+                        }
+                        Text {
+                            visible: root.showLocal && root.listening.some(x => x.local)
+                            Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                            text: root.t("These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.")
+                            font.family: root.font; font.pixelSize: 13; color: root.dim
+                        }
+                        Repeater {
+                            model: root.showLocal ? root.listening.filter(x => x.local) : []
+                            Row2 {
+                                required property var modelData
+                                icon: "computer"
+                                faded: true
+                                label: (modelData.prog || root.t("System service")) + "  ·  " + root.ltr(modelData.spec)
                             }
                         }
                     }
@@ -947,149 +1257,6 @@ ShellRoot {
                         }
                     }
 
-                    // ── Apps ──
-                    Card {
-                        title: root.t("Apps")
-                        note: root.t("On: other computers on your network can reach the app here.")
-                        enabled: root.isOn && !change.running
-                        Repeater {
-                            model: root.apps
-                            Row2 {
-                                id: ar
-                                required property var modelData
-                                icon: modelData.icon
-                                label: modelData.name
-                                detail: modelData.what + "  ·  " + root.ltr(modelData.specs.join(", "))
-                                Switch {
-                                    on: ar.modelData.specs.every(s => root.specOpen(s))
-                                    name: ar.modelData.name
-                                    onToggled: v => root.setSpecs(ar.modelData.specs, v, ar.modelData.name)
-                                }
-                            }
-                        }
-                    }
-
-                    // ── Listening now ──
-                    Card {
-                        title: root.t("Listening now")
-                        note: root.t("Programs on this computer waiting for connections. Start a server and it shows up here.")
-                        Text {
-                            visible: root.listening.length === 0
-                            Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
-                            text: root.t("Nothing is listening right now.")
-                            font.family: root.font; font.pixelSize: 14; color: root.dim
-                        }
-                        Repeater {
-                            model: root.listening.filter(x => !x.local)
-                            Row2 {
-                                id: lr
-                                required property var modelData
-                                readonly property bool open: root.st.state !== "on" || root.specOpen(modelData.spec)
-                                icon: open ? "lock_open" : "lock"
-                                label: (modelData.prog || root.nameOf(modelData.spec) || root.t("System service")) + "  ·  " + root.ltr(modelData.spec)
-                                detail: root.st.state === "firewalld" ? root.t("firewalld decides.")
-                                      : open ? root.t("Other devices on your network can reach it.") : root.t("Blocked by the firewall.")
-                                Btn {
-                                    visible: root.isOn
-                                    small: true
-                                    kind: lr.open ? "plain" : "primary"
-                                    text: lr.open ? root.t("Close") : root.t("Open")
-                                    enabled: !change.running
-                                    onClicked: root.setSpecs([lr.modelData.spec], !lr.open, lr.modelData.spec)
-                                }
-                            }
-                        }
-                        // Programs on localhost: the firewall plays no part, so they're folded away
-                        Btn {
-                            readonly property int n: root.listening.filter(x => x.local).length
-                            visible: n > 0
-                            small: true
-                            icon: root.showLocal ? "expand_less" : "expand_more"
-                            text: root.t("Only this computer can reach (%1)").arg(n)
-                            onClicked: root.showLocal = !root.showLocal
-                        }
-                        Text {
-                            visible: root.showLocal && root.listening.some(x => x.local)
-                            Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
-                            text: root.t("These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.")
-                            font.family: root.font; font.pixelSize: 13; color: root.dim
-                        }
-                        Repeater {
-                            model: root.showLocal ? root.listening.filter(x => x.local) : []
-                            Row2 {
-                                required property var modelData
-                                icon: "computer"
-                                faded: true
-                                label: (modelData.prog || root.t("System service")) + "  ·  " + root.ltr(modelData.spec)
-                            }
-                        }
-                    }
-
-                    // ── Any port ──
-                    Card {
-                        title: root.t("Ports")
-                        enabled: root.isOn && !change.running
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: 8
-                            Rectangle {
-                                Layout.fillWidth: true
-                                implicitHeight: 44; radius: 14
-                                color: root.cardHi
-                                border.width: portField.activeFocus ? 2 : 0; border.color: root.primary
-                                TextInput {
-                                    id: portField
-                                    anchors { fill: parent; leftMargin: 16; rightMargin: 16 }
-                                    verticalAlignment: TextInput.AlignVCenter
-                                    font.family: root.font; font.pixelSize: 15; color: root.ink
-                                    selectionColor: root.primary; selectedTextColor: root.inkOnPrimary
-                                    inputMethodHints: Qt.ImhPreferNumbers
-                                    maximumLength: 11
-                                    onAccepted: root.addPort(true)
-                                    Keys.onEscapePressed: e => { if (text) { text = ""; e.accepted = true } else e.accepted = false }
-                                    Accessible.name: root.t("Port, like 8080 or 6000-6010")
-                                    Text {
-                                        anchors.fill: parent; verticalAlignment: Text.AlignVCenter
-                                        visible: !parent.text
-                                        text: root.t("Port, like 8080 or 6000-6010")
-                                        font.family: root.font; font.pixelSize: 15; color: root.dim
-                                    }
-                                }
-                            }
-                            Seg {
-                                model: ["TCP", "UDP", root.t("Both")]
-                                current: ["tcp", "udp", "both"].indexOf(root.proto)
-                                onPicked: i => root.proto = ["tcp", "udp", "both"][i]
-                            }
-                        }
-                        RowLayout {
-                            spacing: 8
-                            Btn { kind: "primary"; icon: "lock_open"; text: root.t("Open"); onClicked: root.addPort(true) }
-                            Btn { icon: "lock"; text: root.t("Close"); onClicked: root.addPort(false) }
-                        }
-                        Text {
-                            Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
-                            text: (root.st.changes || []).length === 0 ? root.t("You haven't changed any port. The default above is in use.") : root.t("Your changes. Reset puts a port back to the default.")
-                            font.family: root.font; font.pixelSize: 13; color: root.dim
-                        }
-                        Repeater {
-                            model: root.st.changes || []
-                            Row2 {
-                                id: cr
-                                required property var modelData
-                                icon: modelData.open ? "lock_open" : "lock"
-                                label: (root.nameOf(modelData.spec) ? root.nameOf(modelData.spec) + "  ·  " : "") + root.ltr(modelData.spec)
-                                detail: modelData.open ? root.t("Open to your network") : root.t("Closed")
-                                Btn {
-                                    small: true
-                                    text: root.t("Reset")
-                                    // The opposite of your line drops it: the port is back to the default
-                                    onClicked: root.run([cr.modelData.open ? "close" : "open", cr.modelData.spec], root.t("%1 is back to the default.").arg(root.ltr(cr.modelData.spec)))
-                                }
-                            }
-                        }
-                    }
-
                     Text {
                         Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
                         text: (root.st.other ? root.t("You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.") + " " : "")
@@ -1114,7 +1281,7 @@ ShellRoot {
                             spacing: 12
                             Text {
                                 visible: root.hasIcons
-                                text: root.busy ? "hourglass_top" : root.noteBad ? "error" : "check_circle"
+                                text: change.running ? "lock" : root.busy ? "hourglass_top" : root.noteBad ? "error" : "check_circle"
                                 font.family: root.icons; font.pixelSize: 22; color: root.noteBad ? root.inkOnErrContainer : root.primary
                             }
                             Text {
@@ -1411,6 +1578,68 @@ ShellRoot {
                 Keys.onSpacePressed: sg.picked(index)
                 Text { id: sl; anchors.centerIn: parent; text: parent.modelData; font.family: root.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: parent.on ? root.inkOnPrimary : root.ink }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: sg.picked(parent.index) }
+            }
+        }
+    }
+
+    // A firewall rule's editor, in place of its row; rule: null makes a new one
+    component RuleEditor: Rectangle {
+        id: ed
+        property var rule: null
+        property int proto: !rule ? 2 : rule.proto === "tcp" ? 0 : rule.proto === "udp" ? 1 : 2
+        property string wrong: ""       // "name" or "ports" after a Save that didn't go
+        property bool sure: false       // Delete asks twice
+        Layout.fillWidth: true
+        implicitHeight: eb.implicitHeight + 32
+        radius: 18
+        color: "transparent"
+        border.width: 1; border.color: root.outline
+        function save() {
+            wrong = root.saveRule(rule, nameF.text, portsF.text, ["tcp", "udp", "both"][proto])
+            nameF.error = wrong === "name"
+            portsF.error = wrong === "ports"
+            if (wrong === "name") nameF.focusIt()
+            else if (wrong === "ports") portsF.focusIt()
+        }
+        Component.onCompleted: {
+            nameF.text = rule ? root.t(rule.name) : ""
+            portsF.text = rule ? rule.ports : ""
+            nameF.focusIt()
+        }
+        ColumnLayout {
+            id: eb
+            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 16 }
+            spacing: 8
+            Text {
+                Layout.fillWidth: true; horizontalAlignment: Text.AlignLeft
+                text: ed.rule ? root.t("Edit rule") : root.t("New rule")
+                font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold; color: root.ink
+            }
+            Hint { text: root.t("Name") }
+            Field { id: nameF; secret: false; hint: root.t("Like Minecraft server"); onAccepted: ed.save() }
+            Hint { text: root.t("Ports"); Layout.topMargin: 4 }
+            Field { id: portsF; secret: false; hint: root.t("Like 25565, 6000-6010 or 80, 443"); onAccepted: ed.save() }
+            Hint { text: root.t("Protocol. Not sure? Pick TCP and UDP."); Layout.topMargin: 4 }
+            Seg { model: ["TCP", "UDP", root.t("TCP and UDP")]; current: ed.proto; onPicked: i => ed.proto = i }
+            Text {
+                visible: ed.wrong !== ""
+                Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                text: ed.wrong === "name" ? root.t("Give the rule a name, up to 40 characters.")
+                    : root.t("Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.")
+                font.family: root.font; font.pixelSize: 13; color: root.err
+            }
+            RowLayout {
+                Layout.fillWidth: true; Layout.topMargin: 8
+                spacing: 8
+                Btn { kind: "primary"; icon: "check"; text: root.t("Save"); onClicked: ed.save() }
+                Btn { text: root.t("Cancel"); onClicked: root.editing = "" }
+                Item { Layout.fillWidth: true }
+                Btn {
+                    visible: !!ed.rule
+                    icon: "delete"
+                    text: ed.sure ? root.t("Yes, delete it") : root.t("Delete")
+                    onClicked: ed.sure ? root.deleteRule(ed.rule) : ed.sure = true
+                }
             }
         }
     }

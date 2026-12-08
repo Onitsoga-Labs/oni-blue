@@ -13,6 +13,9 @@ Conflicts=firewalld.service
 Type=oneshot
 RemainAfterExit=yes
 ProtectSystem=full
+# The first load saves the rules (firewall-rules.json) and moves old open/close lines out of
+# firewall.d/local.nft: the rest of /etc stays read-only (tmpfiles makes the folder)
+ReadWritePaths=-/etc/oni-blue
 ProtectHome=true
 ExecStart=/usr/libexec/oni-blue/firewall load
 ExecReload=/usr/libexec/oni-blue/firewall load

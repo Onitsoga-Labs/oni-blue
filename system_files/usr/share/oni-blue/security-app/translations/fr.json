@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 heures"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1 est revenu au réglage par défaut."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1 est fermé."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1 est supprimé."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "%1 est installé. Ouvrez-le ici ou depuis le lanceur."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 est désactivé : ses ports sont fermés."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 est activé : les autres appareils de votre réseau peuvent y accéder."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1 est ouvert à votre réseau."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 garde vos mots de passe enregistrés"
+  },
   "1 week": {
     "1 week": "1 semaine"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password fournit les clés de vos coffres."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "Un code PIN demande un disque chiffré, et celui-ci ne l'est pas."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "Ajouter une empreinte digitale"
+  },
+  "Add a rule": {
+    "Add a rule": "Ajouter une règle"
   },
   "Add a security key": {
     "Add a security key": "Ajouter une clé de sécurité"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "Les dix doigts sont ajoutés."
   },
-  "Apps": {
-    "Apps": "Applis"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "Les applications lui demandent leurs identifiants au lieu du trousseau."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "Les applications ne peuvent pas enregistrer d'identifiants tant qu'il n'est pas lancé. Déconnectez-vous puis reconnectez-vous."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Les applications comme Claude et VS Code gardent leurs identifiants dans le trousseau. Il s'ouvre avec votre mot de passe de connexion quand vous vous connectez, et elles se connectent toutes seules."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "Au démarrage, vous saisissez le mot de passe du disque, puis vous arrivez directement sur votre bureau, comme un téléphone après son code PIN. L'écran de verrouillage demande toujours votre mot de passe ou votre PIN. Les mots de passe enregistrés (le trousseau) restent verrouillés jusqu'à ce qu'une application en ait besoin : saisissez alors votre mot de passe une fois."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "Connexion automatique"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "La connexion automatique saute votre mot de passe, donc ils restent verrouillés jusqu'à ce que vous le saisissiez : ci-dessous, ou quand une application le demande."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden fournit les clés de votre coffre."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Bloqué par le pare-feu."
-  },
-  "Both": {
-    "Both": "Les deux"
   },
   "Cancel": {
     "Cancel": "Annuler"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "Fermer"
   },
-  "Closed": {
-    "Closed": "Fermé"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "Impossible de changer le mot de passe. Rien n'a changé."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS ne répond pas. La connexion automatique se trouve dans Paramètres DMS → Greeter."
   },
+  "Delete": {
+    "Delete": "Supprimer"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "Pas détecté. Touchez à nouveau, avec toute la pulpe du doigt."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "Vous ne connaissez pas l'ancien mot de passe ?"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Terminé : le mot de passe de %1 a été changé. Son PIN est désactivé et ses mots de passe enregistrés repartent de zéro."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "Terminé : un nouveau trousseau vide s'ouvre avec votre mot de passe de connexion. Les applications vous demandent de vous reconnecter, une fois."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "Terminé : la puce a oublié les mauvais essais."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "Chaque personne définit ici son propre PIN. Dans un terminal : ujust pin."
+  },
+  "Edit": {
+    "Edit": "Modifier"
+  },
+  "Edit rule": {
+    "Edit rule": "Modifier la règle"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "Chaque port est ouvert à tout le monde sur votre réseau. Le pare-feu reste désactivé tant que vous ne l'activez pas."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "Pare-feu"
   },
+  "Fix it": {
+    "Fix it": "Corriger"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "Corrigé : ils s'ouvrent maintenant avec votre mot de passe de connexion, et à chaque connexion."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Pour les mots de passe que vous utilisez sur les sites web. Chacun a une extension de navigateur : ajoutez-la aussi à votre navigateur."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "Oublier les mauvais essais"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "Depuis le dépôt de 1Password, avec son lien au navigateur et son agent SSH. S'installe dans un terminal."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "Depuis Flathub, publié par Bitwarden."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "Depuis Flathub. Vos mots de passe restent dans un seul fichier sur cet ordinateur, sans compte."
+  },
+  "Get it": {
+    "Get it": "Obtenir"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "Donnez un nom à la règle, 40 caractères au plus."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "C'est noté. Levez le doigt et touchez à nouveau."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "Héberger un monde Minecraft (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Pendant combien de temps le code PIN fonctionne après votre mot de passe"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "Dans un terminal : ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "Dans un terminal : ujust passwords."
+  },
+  "Install": {
+    "Install": "Installer"
+  },
+  "Installed": {
+    "Installed": "Installé"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "Installation de %1 depuis Flathub. Cela peut prendre quelques minutes…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Garder les mêmes dossiers sur vos appareils"
+  },
+  "Keyring": {
+    "Keyring": "Trousseau"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "Par ex. 25565, 6000-6010 ou 80, 443"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "Par ex. Serveur Minecraft"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Comme sur un téléphone : après avoir saisi votre mot de passe, un code PIN court vous connecte et déverrouille l'écran. Votre mot de passe reste demandé après un redémarrage et toutes les 72 heures, ou selon la durée que vous choisissez ci-dessous. Après 5 codes PIN erronés, le mot de passe est redemandé. Votre mot de passe fonctionne toujours."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "À l'écoute"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "Se connecter automatiquement"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "Se connecter depuis un autre ordinateur. Le serveur SSH doit aussi être activé."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "Se connecter depuis un autre ordinateur quand le serveur SSH est activé"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "Compte principal : ouvre le disque"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "Compte principal : votre mot de passe ouvre le disque"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "Les ouvrir avec votre mot de passe de connexion"
+  },
   "Maximize": {
     "Maximize": "Agrandir"
+  },
+  "Name": {
+    "Name": "Nom"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Nouveau code PIN, 4 à 12 chiffres (vide : le garder)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "Nouvelle clé de récupération"
+  },
+  "New rule": {
+    "New rule": "Nouvelle règle"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "Aucun lecteur d'empreintes trouvé. Certains lecteurs ont besoin d'un pilote qu'ONI BLUE n'a pas encore."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "Activé : dès le prochain démarrage, vous arrivez directement sur votre bureau."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "Activé : les autres ordinateurs de votre réseau peuvent accéder à l'application ici."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "Activé : les autres appareils de votre réseau peuvent accéder aux ports de la règle. Désactivé : ils sont fermés."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Encore une étape : DMS l'applique. Dans Paramètres DMS → Greeter, appuyez sur Appliquer les modifications. Il demande votre mot de passe une fois."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "Ouvrir Paramètres DMS → Utilisateurs"
   },
-  "Open to your network": {
-    "Open to your network": "Ouvert à votre réseau"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Les autres ordinateurs de votre réseau peuvent accéder aux ports 1025 à 65535, pour les jeux, le partage de fichiers et les applis que vous lancez, comme sur Fedora Workstation. Les ports 1 à 1024 sont fermés, dont SSH (22). Vos propres connexions sortantes ne sont jamais bloquées."
+  "Open them": {
+    "Open them": "Les ouvrir"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Les autres appareils de votre réseau peuvent y accéder."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "Mot de passe"
   },
+  "Password manager": {
+    "Password manager": "Gestionnaire de mots de passe"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Choisissez la durée de validité du code PIN."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "Port, comme 8080 ou 6000-6010"
+  "Port %1": {
+    "Port %1": "Port %1"
   },
   "Ports": {
     "Ports": "Ports"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "Ports : un nombre de 1 à 65535, une plage comme 6000-6010, ou plusieurs séparés par des virgules."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "Des programmes de cet ordinateur qui attendent des connexions. Lancez un serveur et il apparaît ici."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "Protocole. Vous hésitez ? Choisissez TCP et UDP."
   },
   "Recovery key": {
     "Recovery key": "Clé de récupération"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "Supprimer les clés de sécurité"
   },
-  "Reset": {
-    "Reset": "Réinitialiser"
-  },
   "Reset password": {
     "Reset password": "Réinitialiser le mot de passe"
   },
   "Restore": {
     "Restore": "Restaurer"
   },
+  "Rules": {
+    "Rules": "Règles"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "Clés SSH"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "Clés SSH : %1. Les nouveaux terminaux l'utilisent ; les applications déjà ouvertes gardent l'ancien jusqu'à votre déconnexion."
+  },
   "Save": {
     "Save": "Enregistrer"
   },
+  "Saved passwords": {
+    "Saved passwords": "Mots de passe enregistrés"
+  },
   "Saved.": {
     "Saved.": "Enregistré."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "Enregistré : %1."
   },
   "Security": {
     "Security": "Sécurité"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "Compte standard"
   },
+  "Start over": {
+    "Start over": "Recommencer"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "Recommencer : un nouveau trousseau vide s'ouvre avec votre mot de passe de connexion (saisissez-le ci-dessus). Les applications vous demandent de vous reconnecter, une fois. L'ancien est mis de côté, jamais supprimé."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Vous êtes sûr ? Les identifiants enregistrés dans l'ancien trousseau restent dans un fichier, mais personne ne peut les lire sans l'ancien mot de passe."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "Service système"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP et UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "Le mot de passe de ce compte ne peut pas être réinitialisé ici."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "Cette clé de récupération n'ouvre pas le disque."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "Ce n'est pas le mot de passe qui les ouvre."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "Ce n'est pas votre mot de passe de connexion."
   },
   "The PIN again": {
     "The PIN again": "Le code PIN à nouveau"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "L'état du pare-feu n'a pas pu être lu."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "Le trousseau fournit les clés de ~/.ssh. Une clé avec une phrase secrète la demande la première fois."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "Le trousseau n'est pas lancé"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "Le trousseau n'est pas lancé. Déconnectez-vous puis reconnectez-vous, et réessayez."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "Impossible de lire l'état du trousseau."
+  },
   "The new password again": {
     "The new password again": "Le nouveau mot de passe encore une fois"
+  },
+  "The older password": {
+    "The older password": "L'ancien mot de passe"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "La puce de sécurité ne répond pas : au démarrage, utilisez votre clé de récupération, puis configurez à nouveau la puce plus bas."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Ils écoutent sur localhost, donc les autres appareils ne peuvent pas y accéder, avec ou sans pare-feu. Pour en tester un depuis un autre appareil, lancez-le sur 0.0.0.0."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Ils ne se sont pas ouverts avec votre mot de passe de connexion, donc des applications comme Claude en demandent un ancien. Cela arrive quand votre mot de passe a changé à un endroit qu'ils n'ont pas pu suivre. Corrigez-le ci-dessous."
+  },
+  "They open with an older password": {
+    "They open with an older password": "Ils s'ouvrent avec un ancien mot de passe"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "Ils se sont ouverts avec votre mot de passe de connexion. Quand vous le changez sur la page « Mot de passe », ou avec passwd dans un terminal, ils suivent."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Elles restent sur cet ordinateur. Pour l'écran de connexion aussi, activez-les dans Paramètres → Greeter. Laissez « Use system PAM authentication » désactivé dans Paramètres → Lock screen : quand il est activé, DMS laisse de côté les empreintes et les clés."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "Ils sont ouverts. Les applications peuvent se connecter maintenant."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Cet ordinateur a une puce de sécurité que le disque n'utilise pas encore. Avec elle, les mauvaises tentatives au démarrage sont bloquées, et le mot de passe peut être plus court."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "Activer le code PIN"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Activez son agent : dans 1Password, Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Activez son agent : dans Bitwarden, Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "Saisissez un nouveau mot de passe."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "Saisissez un port de 1 à 65535, ou une plage comme 6000-6010."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "Saisissez l'ancien mot de passe qui les ouvre, puis votre mot de passe de connexion. Ensuite, ils s'ouvrent quand vous vous connectez."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "Saisissez votre mot de passe dans la fenêtre qui s'est ouverte."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "Utiliser le pare-feu d'ONI BLUE"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "Utilisez son extension de navigateur, depuis la boutique de modules de votre navigateur."
+  },
   "Use the security chip": {
     "Use the security chip": "Utiliser la puce de sécurité"
   },
   "Web server": {
     "Web server": "Serveur web"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "Quelle application fournit vos clés à ssh et git."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "Qui, sur votre réseau, peut se connecter à cet ordinateur."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "Si 1Password ou Bitwarden est installé, vous pouvez le choisir ici à la place."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "Avec ce disque, le mot de passe doit avoir au moins %1 caractères."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "En cours. Cela peut prendre une minute…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "Oui, la supprimer"
+  },
+  "Yes, start over": {
+    "Yes, start over": "Oui, recommencer"
+  },
   "You": {
     "You": "Vous"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Vous avez aussi vos propres règles dans /etc/oni-blue/firewall.d. Cette page les laisse telles quelles."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "Vous n'avez modifié aucun port. Le réglage par défaut ci-dessus est utilisé."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "Vous avez basculé vers firewalld de Fedora. Changez-le avec firewall-cmd, ou revenez au pare-feu d'ONI BLUE."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "Vos changements. Réinitialiser remet un port au réglage par défaut."
+  "Your login password": {
+    "Your login password": "Votre mot de passe de connexion"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Votre nouvelle clé de récupération. L'ancienne ne fonctionne plus. Notez-la ou prenez-la en photo, et gardez-la loin de cet ordinateur :"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "Votre mot de passe a changé, mais vos mots de passe enregistrés s'ouvrent encore avec un ancien. Corrigez-le sur la page « Mots de passe enregistrés »."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Votre mot de passe vous connecte. Il ne modifie jamais le disque : au démarrage, le disque s'ouvre avec le mot de passe du compte principal (%1)."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "Votre clé de récupération ouvre aussi le disque."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "Vos règles ci-dessous décident des ports auxquels les autres ordinateurs de votre réseau peuvent accéder. Les ports qu'aucune règle ne nomme suivent Fedora Workstation : 1025 à 65535 ouverts, pour les jeux et les applis que vous lancez, et 1 à 1024 fermés. Vos propres connexions sortantes ne sont jamais bloquées."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "Vos mots de passe enregistrés sont verrouillés"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "Vos mots de passe enregistrés sont ouverts"
   },
   "firewalld decides.": {
     "firewalld decides.": "firewalld décide."

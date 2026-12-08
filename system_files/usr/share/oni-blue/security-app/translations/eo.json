@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 horoj"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1: reen al la implicita."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1: fermita."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1 estas forigita."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "%1 estas instalita. Malfermu ĝin ĉi tie aŭ el la lanĉilo."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 estas malŝaltita: ĝiaj pordoj estas fermitaj."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 estas ŝaltita: aliaj aparatoj en via reto povas atingi ĝin."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1: malfermita al via reto."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 tenas viajn konservitajn pasvortojn"
+  },
   "1 week": {
     "1 week": "1 semajno"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password disdonas la ŝlosilojn en viaj trezorejoj."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN bezonas ĉifritan diskon, kaj ĉi tiu ne estas ĉifrita."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "Aldoni fingrospuron"
+  },
+  "Add a rule": {
+    "Add a rule": "Aldoni regulon"
   },
   "Add a security key": {
     "Add a security key": "Aldoni sekurecan ŝlosilon"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "Ĉiuj dek fingroj estas aldonitaj."
   },
-  "Apps": {
-    "Apps": "Aplikaĵoj"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "Aplikaĵoj petas de ĝi siajn ensalutajn datumojn anstataŭ de la ŝlosilaro."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "Aplikaĵoj ne povas konservi ensalutajn datumojn ĝis ĝi funkcias. Elsalutu kaj ensalutu denove."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Aplikaĵoj kiel Claude kaj VS Code tenas siajn ensalutajn datumojn en la ŝlosilaro. Ĝi malfermiĝas per via ensaluta pasvorto kiam vi ensalutas, do ili ensalutas memstare."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "Ĉe starto vi tajpas la diskan pasvorton, poste iras rekte al via labortablo, kiel telefono post sia PIN. La ŝlosekrano ankoraŭ petas vian pasvorton aŭ PIN. Konservitaj pasvortoj (la ŝlosilaro) restas ŝlositaj ĝis aplikaĵo bezonas unu: tiam tajpu vian pasvorton unufoje."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "Aŭtomata ensaluto"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "Aŭtomata ensaluto preterlasas vian pasvorton, do ili restas ŝlositaj ĝis vi tajpas ĝin: sube, aŭ kiam aplikaĵo petas."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden disdonas la ŝlosilojn en via trezorejo."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Blokita de la fajroŝirmilo."
-  },
-  "Both": {
-    "Both": "Ambaŭ"
   },
   "Cancel": {
     "Cancel": "Nuligi"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "Fermi"
   },
-  "Closed": {
-    "Closed": "Fermita"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "Ne eblis ŝanĝi la pasvorton. Nenio ŝanĝiĝis."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS ne respondas. Aŭtomata ensaluto estas en DMS-Agordoj → Salutekrano."
   },
+  "Delete": {
+    "Delete": "Forigi"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "Ne kaptis. Tuŝu denove, per la tuta fingropinto."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "Ĉu vi ne scias la pli malnovan pasvorton?"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Farite: la pasvorto de %1 ŝanĝiĝis. Ĝia PIN estas malŝaltita kaj ĝiaj konservitaj pasvortoj komencas malplenaj."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "Farite: nova, malplena ŝlosilaro malfermiĝas per via ensaluta pasvorto. Aplikaĵoj petas vin ensaluti denove, unufoje."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "Farite: la ĉipo forgesis la malĝustajn provojn."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "Ĉiu persono difinas sian propran PIN ĉi tie. En terminalo: ujust pin."
+  },
+  "Edit": {
+    "Edit": "Redakti"
+  },
+  "Edit rule": {
+    "Edit rule": "Redakti regulon"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "Ĉiu pordo estas malfermita al ĉiuj en via reto. La fajroŝirmilo restas malŝaltita ĝis vi ŝaltos ĝin."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "Fajroŝirmilo"
   },
+  "Fix it": {
+    "Fix it": "Ripari"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "Riparite: ili nun malfermiĝas per via ensaluta pasvorto, kaj ĉiufoje kiam vi ensalutas."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Por la pasvortoj, kiujn vi uzas en retejoj. Ĉiu havas retumilan aldonaĵon: aldonu ĝin ankaŭ al via retumilo."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "Forgesi malĝustajn provojn"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "El la propra deponejo de 1Password, kun ĝia retumila ligo kaj SSH-agento. Instaliĝas en terminalo."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "El Flathub, eldonita de Bitwarden."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "El Flathub. Viaj pasvortoj restas en unu dosiero en ĉi tiu komputilo, sen konto."
+  },
+  "Get it": {
+    "Get it": "Akiri"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "Donu nomon al la regulo, ĝis 40 signoj."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "Komprenite. Levu la fingron kaj tuŝu denove."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "Gastigi Minecraft-mondon (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Kiom longe la PIN funkcias post via pasvorto"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "En terminalo: ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "En terminalo: ujust passwords."
+  },
+  "Install": {
+    "Install": "Instali"
+  },
+  "Installed": {
+    "Installed": "Instalita"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "Instalante %1 el Flathub. Tio povas daŭri kelkajn minutojn…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Samaj dosierujoj sur viaj aparatoj"
+  },
+  "Keyring": {
+    "Keyring": "Ŝlosilaro"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "Ekz. 25565, 6000-6010 aŭ 80, 443"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "Ekz. Minecraft-servilo"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Kiel telefono: post kiam vi tajpas vian pasvorton, mallonga PIN ensalutigas vin kaj malŝlosas la ekranon. Via pasvorto ankoraŭ necesas post restarto kaj ĉiujn 72 horojn, aŭ la tempon, kiun vi elektas sube. Post 5 malĝustaj PIN, denove la pasvorto. Via pasvorto ĉiam funkcias."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "Aŭskultas nun"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "Ensaluti aŭtomate"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "Ensaluti de alia komputilo. La SSH-servilo ankaŭ devas esti ŝaltita."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "Ensaluti de alia komputilo, kiam la SSH-servilo estas ŝaltita"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "Ĉefa konto: malfermas la diskon"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "Ĉefa konto: via pasvorto malfermas la diskon"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "Malfermigu ilin per via ensaluta pasvorto"
+  },
   "Maximize": {
     "Maximize": "Maksimumigi"
+  },
+  "Name": {
+    "Name": "Nomo"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Nova PIN, 4 ĝis 12 ciferoj (malplena: konservi ĝin)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "Nova restaŭra ŝlosilo"
+  },
+  "New rule": {
+    "New rule": "Nova regulo"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "Neniu fingrospura legilo troviĝis. Kelkaj legiloj bezonas peliston, kiun ONI BLUE ankoraŭ ne havas."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "Ŝaltita: ekde la sekva starto, vi iras rekte al via labortablo."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "Ŝaltita: aliaj komputiloj en via reto povas atingi la aplikaĵon ĉi tie."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "Ŝaltita: aliaj aparatoj en via reto povas atingi la pordojn de la regulo. Malŝaltita: ili estas fermitaj."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Unu plia paŝo: DMS aplikas ĝin. En DMS-Agordoj → Salutekrano, premu Apliki ŝanĝojn. Ĝi petas vian pasvorton unufoje."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "Malfermi DMS-Agordojn → Uzantoj"
   },
-  "Open to your network": {
-    "Open to your network": "Malfermita al via reto"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Aliaj komputiloj en via reto povas atingi la pordojn 1025 ĝis 65535, por ludoj, dosierodivido kaj aplikaĵoj, kiujn vi rulas, kiel en Fedora Workstation. La pordoj 1 ĝis 1024 estas fermitaj, inkluzive de SSH (22). Viaj propraj elirantaj konektoj neniam estas blokitaj."
+  "Open them": {
+    "Open them": "Malfermu ilin"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Aliaj aparatoj en via reto povas atingi ĝin."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "Pasvorto"
   },
+  "Password manager": {
+    "Password manager": "Pasvortadministrilo"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Elektu kiom longe la PIN funkcias."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "Pordo, kiel 8080 aŭ 6000-6010"
+  "Port %1": {
+    "Port %1": "Pordo %1"
   },
   "Ports": {
     "Ports": "Pordoj"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "Pordoj: nombro de 1 ĝis 65535, gamo kiel 6000-6010, aŭ pluraj apartigitaj per komoj."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "Programoj en ĉi tiu komputilo, kiuj atendas konektojn. Startu servilon kaj ĝi aperos ĉi tie."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "Protokolo. Ĉu necerta? Elektu TCP kaj UDP."
   },
   "Recovery key": {
     "Recovery key": "Rehava ŝlosilo"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "Forigi sekurecajn ŝlosilojn"
   },
-  "Reset": {
-    "Reset": "Rekomencigi"
-  },
   "Reset password": {
     "Reset password": "Restarigi pasvorton"
   },
   "Restore": {
     "Restore": "Restarigi"
   },
+  "Rules": {
+    "Rules": "Reguloj"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "SSH-ŝlosiloj"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "SSH-ŝlosiloj: %1. Novaj terminaloj uzas ĝin; jam malfermitaj aplikaĵoj tenas la malnovan ĝis vi elsalutas."
+  },
   "Save": {
     "Save": "Konservi"
   },
+  "Saved passwords": {
+    "Saved passwords": "Konservitaj pasvortoj"
+  },
   "Saved.": {
     "Saved.": "Konservita."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "Konservita: %1."
   },
   "Security": {
     "Security": "Sekureco"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "Norma konto"
   },
+  "Start over": {
+    "Start over": "Rekomenci"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "Rekomenci: nova, malplena ŝlosilaro malfermiĝas per via ensaluta pasvorto (tajpu ĝin supre). Aplikaĵoj petas vin ensaluti denove, unufoje. La malnova estas flankenmetita, neniam forigita."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Ĉu certe? La ensalutaj datumoj konservitaj en la malnova ŝlosilaro restas en dosiero, sed neniu povas legi ilin sen la pli malnova pasvorto."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "Sistema servo"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP kaj UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "La pasvorto de tiu konto ne restarigeblas ĉi tie."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "Tiu restaŭra ŝlosilo ne malfermas la diskon."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "Tio ne estas la pasvorto, per kiu ili malfermiĝas."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "Tio ne estas via ensaluta pasvorto."
   },
   "The PIN again": {
     "The PIN again": "La PIN denove"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "La stato de la fajroŝirmilo ne povis esti legita."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "La ŝlosilaro disdonas la ŝlosilojn en ~/.ssh. Ŝlosilo kun pasfrazo petas ĝin la unuan fojon."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "La ŝlosilaro ne funkcias"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "La ŝlosilaro ne funkcias. Elsalutu kaj ensalutu denove, poste reprovu."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "Ne eblis legi la staton de la ŝlosilaro."
+  },
   "The new password again": {
     "The new password again": "La nova pasvorto denove"
+  },
+  "The older password": {
+    "The older password": "La pli malnova pasvorto"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "La sekureca ĉipo ne respondas: ĉe starto uzu vian restarigan ŝlosilon, poste agordu la ĉipon denove sube."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Ĉi tiuj aŭskultas ĉe localhost, do aliaj aparatoj ne povas atingi ilin, kun fajroŝirmilo aŭ sen. Por provi unu el alia aparato, startu ĝin ĉe 0.0.0.0."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Ili ne malfermiĝis per via ensaluta pasvorto, do aplikaĵoj kiel Claude petas pli malnovan. Tio okazas kiam via pasvorto ŝanĝiĝis ie, kien ili ne povis sekvi. Riparu ĝin sube."
+  },
+  "They open with an older password": {
+    "They open with an older password": "Ili malfermiĝas per pli malnova pasvorto"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "Ili malfermiĝis per via ensaluta pasvorto. Kiam vi ŝanĝas ĝin en la paĝo «Pasvorto», aŭ per passwd en terminalo, ili sekvas."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Ili restas en ĉi tiu komputilo. Por la ensalutekrano ankaŭ, ŝaltu ilin en Agordoj → Salutekrano. Tenu «Uzi sisteman PAM-aŭtentigon» en Agordoj → Ŝlosekrano malŝaltita: kiam ĝi estas ŝaltita, DMS forlasas fingrospurojn kaj ŝlosilojn."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "Ili estas malfermitaj. Aplikaĵoj nun povas ensaluti."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Ĉi tiu komputilo havas sekurecan ĉipon, kiun la disko ankoraŭ ne uzas. Per ĝi malĝustaj provoj ĉe starto estas haltigitaj, kaj la pasvorto povas esti pli mallonga."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "Ŝalti PIN"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Ŝaltu ĝian agenton: en 1Password, Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Ŝaltu ĝian agenton: en Bitwarden, Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "Tajpu novan pasvorton."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "Tajpu pordon de 1 ĝis 65535, aŭ gamon kiel 6000-6010."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "Tajpu la pli malnovan pasvorton, per kiu ili malfermiĝas, poste vian ensalutan pasvorton. De tiam ili malfermiĝas kiam vi ensalutas."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "Tajpu vian pasvorton en la fenestro, kiu malfermiĝis."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "Uzi la fajroŝirmilon de ONI BLUE"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "Uzu ĝian retumilan aldonaĵon, el la aldonaĵa vendejo de via retumilo."
+  },
   "Use the security chip": {
     "Use the security chip": "Uzi la sekurecan ĉipon"
   },
   "Web server": {
     "Web server": "Retservilo"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "Kiu aplikaĵo donas viajn ŝlosilojn al ssh kaj git."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "Kiu en via reto rajtas konekti al ĉi tiu komputilo."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "Kun 1Password aŭ Bitwarden instalita, vi povas elekti ĝin ĉi tie anstataŭe."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "Kun ĉi tiu disko la pasvorto bezonas almenaŭ %1 signojn."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Laboras. Tio povas daŭri minuton…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "Jes, forigi ĝin"
+  },
+  "Yes, start over": {
+    "Yes, start over": "Jes, rekomenci"
+  },
   "You": {
     "You": "Vi"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Vi ankaŭ havas proprajn regulojn en /etc/oni-blue/firewall.d. Ĉi tiu paĝo lasas ilin kiel ili estas."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "Vi ne ŝanĝis iun ajn pordon. La implicita supre estas uzata."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "Vi ŝanĝis al firewalld de Fedora. Ŝanĝu ĝin per firewall-cmd, aŭ revenu al la fajroŝirmilo de ONI BLUE."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "Viaj ŝanĝoj. Rekomencigi remetas pordon al la implicita."
+  "Your login password": {
+    "Your login password": "Via ensaluta pasvorto"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Via nova restaŭra ŝlosilo. La malnova ne plu funkcias. Skribu ĝin aŭ fotu ĝin, kaj tenu ĝin for de ĉi tiu komputilo:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "Via pasvorto ŝanĝiĝis, sed viaj konservitaj pasvortoj ankoraŭ malfermiĝas per pli malnova. Riparu ĝin en la paĝo «Konservitaj pasvortoj»."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Via pasvorto ensalutigas vin. Ĝi neniam ŝanĝas la diskon: ĉe starto, la disko malfermiĝas per la pasvorto de la ĉefa konto (%1)."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "Via restaŭra ŝlosilo ankaŭ malfermas la diskon."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "Viaj reguloj sube decidas, kiujn pordojn aliaj komputiloj en via reto povas atingi. Pordoj, kiujn neniu regulo nomas, sekvas Fedora Workstation: 1025 ĝis 65535 malfermitaj, por ludoj kaj aplikaĵoj, kiujn vi rulas, kaj 1 ĝis 1024 fermitaj. Viaj propraj elirantaj konektoj neniam estas blokitaj."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "Viaj konservitaj pasvortoj estas ŝlositaj"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "Viaj konservitaj pasvortoj estas malfermitaj"
   },
   "firewalld decides.": {
     "firewalld decides.": "firewalld decidas."

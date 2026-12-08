@@ -1,2 +1,13 @@
 #!/bin/sh
-echo '{"state":"on","other":false,"changes":[{"open":true,"spec":"22/tcp"}]}'
+# Stand-in for /usr/libexec/oni-blue/firewall list: the default rules, SSH turned on, and one of your own
+cat <<'JSON'
+{"state":"on","other":false,"rules":[
+ {"id":"ssh","name":"SSH","icon":"terminal","about":"Log in from another computer when the SSH server is on","ports":"22","proto":"tcp","on":true},
+ {"id":"web","name":"Web server","icon":"language","about":"Show a website from this computer","ports":"80, 443","proto":"tcp","on":false},
+ {"id":"localsend","name":"LocalSend","icon":"send","about":"Send files to phones and computers nearby","ports":"53317","proto":"both","on":false},
+ {"id":"kdeconnect","name":"KDE Connect","icon":"smartphone","about":"Link your phone to this computer","ports":"1714-1764","proto":"both","on":false},
+ {"id":"syncthing","name":"Syncthing","icon":"sync","about":"Keep folders the same on your devices","ports":"21027, 22000","proto":"both","on":false},
+ {"id":"steam","name":"Steam","icon":"stadia_controller","about":"Remote Play and game transfers between your computers","ports":"27031-27037","proto":"both","on":false},
+ {"id":"r1765100000000000000","name":"Minecraft server","ports":"25565","proto":"tcp","on":true}
+]}
+JSON

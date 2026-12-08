@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 ч"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1: снова по умолчанию."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1: закрыто."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1: удалено."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "%1 установлен. Откройте его здесь или из меню запуска."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1: выключено, порты закрыты."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1: включено, другие устройства в вашей сети имеют доступ."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1: открыто для вашей сети."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 хранит ваши сохранённые пароли"
+  },
   "1 week": {
     "1 week": "1 неделя"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password выдаёт ключи из ваших сейфов."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "Для PIN-кода нужен зашифрованный диск, а этот диск не зашифрован."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "Добавить отпечаток пальца"
+  },
+  "Add a rule": {
+    "Add a rule": "Добавить правило"
   },
   "Add a security key": {
     "Add a security key": "Добавить ключ безопасности"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "Все десять пальцев добавлены."
   },
-  "Apps": {
-    "Apps": "Приложения"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "Приложения запрашивают учётные данные у него, а не у связки ключей."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "Приложения не смогут сохранять учётные данные, пока она не запущена. Выйдите из системы и войдите снова."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Приложения вроде Claude и VS Code хранят учётные данные в связке ключей. Она открывается вашим паролем для входа, когда вы входите в систему, поэтому они входят сами."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "При запуске вы вводите пароль диска и сразу попадаете на рабочий стол, как в телефоне после PIN. Экран блокировки по-прежнему спрашивает пароль или PIN. Сохранённые пароли (связка ключей) остаются закрытыми, пока они не понадобятся приложению: тогда один раз введите свой пароль."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "Автовход"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "Автовход пропускает ввод пароля, поэтому они остаются закрытыми, пока вы его не введёте: ниже или когда приложение попросит."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden выдаёт ключи из вашего хранилища."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Заблокировано брандмауэром."
-  },
-  "Both": {
-    "Both": "Вместе"
   },
   "Cancel": {
     "Cancel": "Отмена"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "Закрыть"
   },
-  "Closed": {
-    "Closed": "Закрыт"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "Не удалось сменить пароль. Ничего не изменилось."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS не отвечает. Автовход находится в Настройки DMS → Экран входа."
   },
+  "Delete": {
+    "Delete": "Удалить"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "Не считался. Приложите снова всей подушечкой пальца."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "Не знаете старый пароль?"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Готово: пароль пользователя %1 изменён. PIN отключён, сохранённые пароли пусты."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "Готово: новая пустая связка ключей открывается вашим паролем для входа. Приложения один раз попросят войти заново."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "Готово: чип забыл неверные попытки."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "Каждый задаёт свой PIN здесь. В терминале: ujust pin."
+  },
+  "Edit": {
+    "Edit": "Изменить"
+  },
+  "Edit rule": {
+    "Edit rule": "Изменить правило"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "Все порты открыты для всех в вашей сети. Брандмауэр остаётся выключенным, пока вы его не включите."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "Брандмауэр"
   },
+  "Fix it": {
+    "Fix it": "Исправить"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "Исправлено: теперь они открываются вашим паролем для входа, и так при каждом входе."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Для паролей, которые вы используете на сайтах. У каждого есть расширение для браузера: добавьте его и в свой браузер."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "Забыть неверные попытки"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "Из собственного репозитория 1Password, со связью с браузером и SSH-агентом. Устанавливается в терминале."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "Из Flathub, публикует Bitwarden."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "Из Flathub. Ваши пароли хранятся в одном файле на этом компьютере, без учётной записи."
+  },
+  "Get it": {
+    "Get it": "Получить"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "Дайте правилу название, до 40 символов."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "Принято. Уберите палец и приложите снова."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "Запустить сервер с миром Minecraft (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Как долго PIN-код работает после ввода пароля"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "В терминале: ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "В терминале: ujust passwords."
+  },
+  "Install": {
+    "Install": "Установить"
+  },
+  "Installed": {
+    "Installed": "Установлено"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "Установка %1 из Flathub. Это может занять несколько минут…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Одинаковые папки на ваших устройствах"
+  },
+  "Keyring": {
+    "Keyring": "Связка ключей"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "Например: 25565, 6000-6010 или 80, 443"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "Например: Сервер Minecraft"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Как на телефоне: после ввода пароля короткий PIN-код выполняет вход и разблокирует экран. Пароль всё равно нужен после перезагрузки и каждые 72 часа, или через время, которое вы выберете ниже. После 5 неверных PIN-кодов снова нужен пароль. Ваш пароль работает всегда."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "Слушают сейчас"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "Входить автоматически"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "Входить с другого компьютера. SSH-сервер тоже должен быть включён."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "Входить с другого компьютера, когда SSH-сервер включён"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "Основная учётная запись: открывает диск"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "Основная учётная запись: ваш пароль открывает диск"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "Открывать их паролем для входа"
+  },
   "Maximize": {
     "Maximize": "Развернуть"
+  },
+  "Name": {
+    "Name": "Название"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Новый PIN-код, от 4 до 12 цифр (пусто: оставить)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "Новый ключ восстановления"
+  },
+  "New rule": {
+    "New rule": "Новое правило"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "Считыватель отпечатков не найден. Некоторым считывателям нужен драйвер, которого в ONI BLUE пока нет."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "Вкл.: со следующего запуска вы сразу попадаете на рабочий стол."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "Вкл: другие компьютеры в вашей сети могут подключаться к приложению здесь."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "Вкл.: другие устройства в вашей сети имеют доступ к портам правила. Выкл.: порты закрыты."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Остался один шаг: его применяет DMS. В Настройки DMS → Экран входа нажмите «Применить изменения». Он один раз спросит пароль."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "Открыть Настройки DMS → Пользователи"
   },
-  "Open to your network": {
-    "Open to your network": "Открыт для вашей сети"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Другие компьютеры в вашей сети могут обращаться к портам с 1025 по 65535, для игр, обмена файлами и запускаемых вами приложений, как в Fedora Workstation. Порты с 1 по 1024 закрыты, включая SSH (22). Ваши собственные исходящие соединения никогда не блокируются."
+  "Open them": {
+    "Open them": "Открыть их"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Другие устройства в вашей сети имеют к нему доступ."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "Пароль"
   },
+  "Password manager": {
+    "Password manager": "Менеджер паролей"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Выберите, как долго работает PIN-код."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "Порт, например 8080 или 6000-6010"
+  "Port %1": {
+    "Port %1": "Порт %1"
   },
   "Ports": {
     "Ports": "Порты"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "Порты: число от 1 до 65535, диапазон, например 6000-6010, или несколько через запятую."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "Программы на этом компьютере, ожидающие подключений. Запустите сервер, и он появится здесь."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "Протокол. Не уверены? Выберите TCP и UDP."
   },
   "Recovery key": {
     "Recovery key": "Ключ восстановления"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "Удалить ключи безопасности"
   },
-  "Reset": {
-    "Reset": "Сбросить"
-  },
   "Reset password": {
     "Reset password": "Сбросить пароль"
   },
   "Restore": {
     "Restore": "Восстановить"
   },
+  "Rules": {
+    "Rules": "Правила"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "Ключи SSH"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "Ключи SSH: %1. Новые терминалы используют его; уже открытые приложения работают со старым, пока вы не выйдете из системы."
+  },
   "Save": {
     "Save": "Сохранить"
   },
+  "Saved passwords": {
+    "Saved passwords": "Сохранённые пароли"
+  },
   "Saved.": {
     "Saved.": "Сохранено."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "Сохранено: %1."
   },
   "Security": {
     "Security": "Безопасность"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "Обычная учётная запись"
   },
+  "Start over": {
+    "Start over": "Начать заново"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "Начать заново: новая пустая связка ключей открывается вашим паролем для входа (введите его выше). Приложения один раз попросят войти заново. Старая откладывается в сторону и никогда не удаляется."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Уверены? Учётные данные из старой связки ключей останутся в файле, но без старого пароля их никто не прочитает."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "Системная служба"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP и UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "Пароль этой учётной записи нельзя сбросить здесь."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "Этот ключ восстановления не открывает диск."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "Они открываются не этим паролем."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "Это не ваш пароль для входа."
   },
   "The PIN again": {
     "The PIN again": "PIN-код ещё раз"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "Не удалось прочитать состояние брандмауэра."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "Связка ключей выдаёт ключи из ~/.ssh. Ключ с парольной фразой спросит её в первый раз."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "Связка ключей не запущена"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "Связка ключей не запущена. Выйдите из системы и войдите снова, затем попробуйте ещё раз."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "Не удалось узнать состояние связки ключей."
+  },
   "The new password again": {
     "The new password again": "Новый пароль ещё раз"
+  },
+  "The older password": {
+    "The older password": "Старый пароль"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Чип безопасности не отвечает: при запуске используйте ключ восстановления, а затем настройте чип заново ниже."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Они слушают на localhost, поэтому другие устройства к ним не подключатся, с брандмауэром или без. Чтобы проверить один из них с другого устройства, запустите его на 0.0.0.0."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Они не открылись вашим паролем для входа, поэтому приложения вроде Claude просят старый. Так бывает, когда пароль сменили там, где они не могли это отследить. Исправьте это ниже."
+  },
+  "They open with an older password": {
+    "They open with an older password": "Они открываются старым паролем"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "Они открылись вашим паролем для входа. Если вы смените его на странице «Пароль» или командой passwd в терминале, они последуют за ним."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Они хранятся на этом компьютере. Чтобы использовать их и на экране входа, включите их в Настройки → Экран входа. Оставьте «Использовать системную аутентификацию PAM» в Настройки → Экран блокировки выключенным: когда оно включено, DMS не использует отпечатки и ключи."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "Они открыты. Теперь приложения могут входить."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "В этом компьютере есть чип безопасности, который диск пока не использует. С ним неверные попытки при запуске блокируются, а пароль может быть короче."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "Включить PIN-код"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Включите его агент: в 1Password, Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Включите его агент: в Bitwarden, Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "Введите новый пароль."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "Введите порт от 1 до 65535 или диапазон, например 6000-6010."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "Введите старый пароль, которым они открываются, затем ваш пароль для входа. С этого момента они будут открываться при входе."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "Введите пароль в открывшемся окне."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "Использовать брандмауэр ONI BLUE"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "Используйте его расширение для браузера из магазина дополнений вашего браузера."
+  },
   "Use the security chip": {
     "Use the security chip": "Использовать чип безопасности"
   },
   "Web server": {
     "Web server": "Веб-сервер"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "Какое приложение передаёт ваши ключи ssh и git."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "Кто в вашей сети может подключаться к этому компьютеру."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "Если установлен 1Password или Bitwarden, можно выбрать его здесь."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "С этим диском пароль должен быть не короче %1 символов."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Работаю. Это может занять минуту…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "Да, удалить"
+  },
+  "Yes, start over": {
+    "Yes, start over": "Да, начать заново"
+  },
   "You": {
     "You": "Вы"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "У вас есть и собственные правила в /etc/oni-blue/firewall.d. Эта страница их не трогает."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "Вы не меняли ни один порт. Используется значение по умолчанию выше."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "Вы перешли на firewalld из Fedora. Измените это командой firewall-cmd или вернитесь к брандмауэру ONI BLUE."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "Ваши изменения. «Сбросить» возвращает порт к значению по умолчанию."
+  "Your login password": {
+    "Your login password": "Ваш пароль для входа"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Ваш новый ключ восстановления. Старый больше не работает. Запишите его или сфотографируйте и храните вдали от этого компьютера:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "Ваш пароль изменён, но сохранённые пароли всё ещё открываются старым. Исправьте это на странице «Сохранённые пароли»."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Пароль нужен для входа. Он не меняет диск: при запуске диск открывается паролем основной учётной записи (%1)."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "Ваш ключ восстановления тоже открывает диск."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "Ваши правила ниже определяют, к каким портам могут обращаться другие компьютеры в вашей сети. Порты, не указанные ни в одном правиле, работают как в Fedora Workstation: с 1025 по 65535 открыты, для игр и запускаемых вами приложений, а с 1 по 1024 закрыты. Ваши собственные исходящие соединения никогда не блокируются."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "Ваши сохранённые пароли закрыты"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "Ваши сохранённые пароли открыты"
   },
   "firewalld decides.": {
     "firewalld decides.": "Решает firewalld."

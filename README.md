@@ -147,8 +147,9 @@ Two editions, built from this one repo. Same desktop, same safety, same updates.
 **Both editions** include the everyday essentials: archive tools (zip, 7z, rar), USB
 writer, image viewer, video player, text editor, calculator, disk tools, task manager,
 a PDF reader (our own), the app stores and a **Security** app: your password, PIN,
-fingerprints and security keys, auto-login, the accounts on this computer, and the
-firewall (on like Fedora's; open a port for SSH, LocalSend or a game with one switch). Pick your own password manager in Bazaar. The Flathub ones come
+fingerprints and security keys, auto-login, saved passwords and SSH keys (with your pick
+of password manager: 1Password, Bitwarden, KeePassXC or Proton Pass), the accounts on
+this computer, and the firewall (on like Fedora's; a switch for SSH, LocalSend, Steam or your own game server, each one you can rename and edit). The Flathub apps come
 with the installer, so they're there at first start, even offline, and update by
 themselves. ArtCraft's office, media and design apps are in Bazaar from their makers' own source. Steam and the rest are one click away in Bazaar. Tailscale isn't
 in the image; `ujust install-tailscale` adds it from Tailscale's own repository.

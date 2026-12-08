@@ -1159,6 +1159,9 @@ Accounts page (admins) resets another account's password.
   in `/etc/login.defs`; the build checks it).
 - A new account gets `/etc/skel` as it is in today's image, the welcome guide at its
   first login, and every privacy choice off. Never the disk password.
+- A password set on DMS's Users page doesn't reach that person's keyring (it runs as
+  root), so their saved passwords stay on the old one. A notice at their next login
+  offers the fix (Saved passwords, in the Security app section).
 - Before deleting the account that owns Homebrew, run `ujust homebrew-owner OTHER`.
   `useradd` reuses the lowest free id, so after the first account (1000) is gone the
   next account made gets 1000, and with it Homebrew, unless someone else owns it by
@@ -1190,6 +1193,7 @@ Every `install-NAME` command follows `install-tailscale`:
 | `install-docker` | `moby-engine docker-compose docker-buildx` (Fedora) | Adds the account to `docker`, which is as good as root: an admin's password lets a standard account in too. The group line is copied from `/usr/lib/group` to `/etc/group` first, since `usermod` reads only `/etc/group`. `docker.socket`. `/var/lib/docker` stays after `--remove`. Recheck the package names after a Fedora upgrade (`dnf repoquery`) |
 | `install-vscode` | `code` (`packages.microsoft.com/yumrepos/vscode`) | Updates with the system. Settings stay in `~/.config/Code` |
 | `install-claude-desktop` | Anthropic's repo, in the home folder, through `ai-tools` (with Claude Code) | No root, updates daily |
+| `install-1password` | `1password 1password-cli` (`downloads.1password.com/linux/rpm/stable`, signed repo and packages) | Security → Saved passwords offers it. Layered, its `/opt` files go to `/usr/lib/opt/1Password` with a link made at boot by `/usr/lib/rpm-ostree/tmpfiles.d/1password.conf`; the recipe runs that file at once. Its polkit policy names who may approve the CLI and SSH agent, a list the package fills from `/etc/passwd`, which it can't see while layering: the recipe writes a copy with every account (uid 1000-59999) to `/etc/polkit-1/actions/` (polkit 127 reads both; the copy there wins) and restarts polkit, which misses both files after `--apply-live` (DMS's password prompt comes back by itself). Run it again after adding an account. Its groups (`onepassword`, `onepassword-cli`) get ids from the user range (tested 8.12.48: 1002-1004) |
 
 Two more commands change how the system is set up:
 - `ujust channel [stable|testing]`: `pkexec rpm-ostree rebase` to the same image with the
@@ -1199,11 +1203,10 @@ Two more commands change how the system is set up:
   that, and what's new stays quiet (docs/RELEASES.md).
 - `ujust ssh on|off|status`: `sshd` stays off and port 22 closed by default (owner,
   2026-12-01; the build checks sshd isn't enabled). `on` enables sshd and runs `firewall
-  open 22/tcp` (`/etc/oni-blue/firewall.d/local.nft`); `off` undoes both. With firewalld
+  open 22/tcp`, which turns the firewall's SSH rule on; `off` undoes both. With firewalld
   in charge the firewall step says to use `firewall-cmd`.
 
-Later, when someone asks: Mullvad VPN, 1Password (browser and SSH agent), Cloudflare
-WARP, ZeroTier, OpenRGB's rules, Sunshine. Not offered: VirtualBox (kernel modules,
+Later, when someone asks: Mullvad VPN, Cloudflare WARP, ZeroTier, OpenRGB's rules, Sunshine. Not offered: VirtualBox (kernel modules,
 Secure Boot), Waydroid, and anything that works well from Flathub.
 
 
@@ -3518,10 +3521,36 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   alone (the firewall is never down), the service shows as failed, and
   `ujust firewall status` shows the error. Their own nft rules go in the chains
   `local_input` and `local_forward` (they run before the open ports and the bridges).
-- Open a port: `ujust firewall open 8080/tcp`; close one: `ujust firewall close 8080/tcp`
-  (also ranges, `6000-6010/udp`). They write `add element` or `delete element` lines in
-  `local.nft`, only where it differs from our default. ssh: `ujust firewall open 22/tcp`,
-  then `sudo systemctl enable --now sshd`.
+- Rules (owner, 2026-12-07): `/etc/oni-blue/firewall-rules.json`, `{"version": 1,
+  "rules": [{id, name, ports, proto, on, icon?, about?}]}`. Each has a name, ports
+  (`22`, `80, 443`, `1714-1764`), `tcp`/`udp`/`both` and on or off. On opens its ports;
+  off closes them, even above 1024; where an on and an off rule overlap, on wins. Ports no
+  rule names keep the default. `load` turns the rules into the `open_tcp`/`open_udp` sets
+  (jq: `[[1025, 65535]]` minus the off ranges, plus the on ranges, merged) and loads them
+  in the same nft call as the table.
+- The defaults: `/usr/share/oni-blue/firewall/default-rules.json` (SSH 22/tcp, Web server
+  80 and 443/tcp, LocalSend 53317, KDE Connect 1714-1764, Syncthing 21027 and 22000,
+  Steam 27031-27037; the last four TCP and UDP). All off. Names and `about` lines are
+  translated in the Security app (`DATA_TERMS` in `scripts/check-translations.py`).
+  `flatpaks` and `paths` name the app, for the first load below. The image never ships
+  `/etc/oni-blue/firewall-rules.json` (build check).
+- The first load as root without that file writes it: the defaults, with the rule on for
+  an app already installed (a system or per-account Flatpak, or a path), so an update
+  doesn't close a port that was open before. Old `add`/`delete element` lines in
+  `local.nft` (what `open` and `close` wrote before rules) become rules, matched to a
+  default rule with the same ports or named "Port N", and leave `local.nft`. At boot that
+  is `oni-firewall.service`, whose `ProtectSystem=full` keeps `/etc` read-only except
+  `/etc/oni-blue` (`ReadWritePaths`; `tmpfiles.d/oni-blue-etc.conf` makes the folder).
+  Without that line the save failed at every boot until the first change (VM, 2026-12-08).
+- Commands (root, through pkexec from the app): `rule-save ID|new NAME PORTS tcp|udp|both
+  on|off`, `rule-on ID on|off`, `rule-delete ID`. Each checks its input (name 1-40
+  characters, no control characters; ports 1-65535, ranges, commas, at most 100
+  characters) and reloads. `open 8080/tcp` and `close 8080/tcp` still work for `ujust
+  ssh` and scripts: a rule with exactly those ports and protocol is turned on or off,
+  else a new "Port 8080" rule is added. ssh: `ujust ssh on` (opens 22, enables sshd).
+- Tests: `build_files/build.sh` loads the rules in a throwaway namespace (8080 open,
+  53317 closed by its off rule, an old `open 22` line moved to the SSH rule) and runs
+  `list` as `nobody` (six rules, writes nothing).
 - Going back: `ujust firewall use-firewalld` (disables ours, enables firewalld; the unit
   has `Conflicts=firewalld.service`). `ujust firewall use-oni` returns. The choice is a
   symlink in `/etc`, so updates keep it. `firewall-cmd` guides need `use-firewalld`.
@@ -3533,7 +3562,7 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   with `oni-blue.nft` after a Fedora version bump.
 - VM test: `nft list ruleset` (ours plus libvirt's, no firewalld), a NAT VM gets DHCP and
   reaches the internet, Podman with `-p`, 8080 reachable and 22
-  and 445 refused from the host, `open 22/tcp` kept after a reboot and an update, a
+  and 445 refused from the host, the SSH rule on kept after a reboot and an update, a
   broken personal file, `systemctl --failed` empty. Hotspot needs real hardware.
 
 ### Security app (2026-12-03; was the Firewall app, ONI-191, 2026-12-02)
@@ -3551,6 +3580,7 @@ intuitive, nothing left to guessing. It runs only while open: closing the window
 | PIN | Turn on, change, how long it works, off (`oni-pin set\|window\|off`) | Everyone, own account |
 | Fingerprint and keys | Add or remove (`oni-auth`); after an add, DMS's `enableFprint` / `enableU2f` through `dms ipc call settings set` | Everyone, own account |
 | Auto-login | One switch: DMS's own `greeterAutoLogin` (`dms ipc call settings set`). DMS then applies it its own way (`dms-greeter sync --autologin`, which needs the administrator's password: DMS's toast and Settings → Greeter → Apply changes). The page reads `/etc/greetd/config.toml` and shows "One more step" with a button to that DMS page until `[initial_session]` names the person | The main account only; others read why |
+| Saved passwords | The keyring open or locked, opening it, fixing one that opens with an older password, a password manager, and who answers ssh for keys (`passwords`, below) | Everyone, own account |
 | Accounts | Every account (uid 1000+, a real shell): you, the main account, admins. An admin resets another account's password (`oni-pin reset NAME`); adding, removing and admin rights stay in DMS Settings → Users (a button) | Admins (wheel) |
 | Firewall | The firewall page, as below | Everyone (changes ask through pkexec) |
 
@@ -3573,22 +3603,21 @@ intuitive, nothing left to guessing. It runs only while open: closing the window
 | Piece | Where |
 |---|---|
 | The window | `system_files/usr/share/oni-blue/security-app/shell.qml` (`FloatingWindow`, title `Security`, class `org.quickshell`; floats in the middle by the `oni-security-app` rule in `hypr/rules.lua`, like Wallpapers). Pages are `Page` items shown by `root.view`; the menu is `SideItem`s, like Wallpapers' sidebar. Words in `translations/<lang>.json` through `OniI18n.qml` (a link to `../i18n/OniI18n.qml`). Colors and font from DMS's cache (`~/.cache/dms/dms-colors.json`, `dms-typography.json`), icons from DMS's Material Symbols font |
-| Launcher | `/usr/libexec/oni-blue/security-app [page]` (`password`, `pin`, `finger`, `autologin`, `accounts`, `firewall`): focuses the open window (`hyprctl clients -j`, title and class), else `ONI_SECURITY_PAGE=page exec qs -n -p …/shell.qml`. `com.onitsoga.OniBlue.Security.desktop` runs it, icon `security-high`, keywords for firewall, password, PIN and the rest. `firewall-app` is gone (build check) |
+| Launcher | `/usr/libexec/oni-blue/security-app [page]` (`password`, `pin`, `finger`, `autologin`, `passwords`, `accounts`, `firewall`): focuses the open window (`hyprctl clients -j`, title and class), else `ONI_SECURITY_PAGE=page exec qs -n -p …/shell.qml`. `com.onitsoga.OniBlue.Security.desktop` runs it, icon `security-high`, keywords for firewall, password, PIN and the rest. `firewall-app` is gone (build check) |
 | Title bar | None (`org\.quickshell	nobar	Security` in `hypr/hyprbars-defaults.txt`): it draws its own maximize and close (`/usr/share/oni-blue/qml/OniWindowButtons.qml`), like Wallpapers |
 | Passwords | Typed into the window (like DMS's own forms), sent on `oni-pin`'s stdin, one per line, never on a command line. One change at a time (`job()`); the answer shows as a note at the bottom (`why` maps `oni-pin`'s and `oni-auth`'s reasons) |
-| Testing | `scripts/test-security/run.sh [OUT]`: every page for the main account, a second admin and a standard account, offscreen with stand-in helpers (`bin/`), no QML errors, pictures in OUT. `ONI_PIN_CMD`, `ONI_AUTH_CMD`, `ONI_DMS_CMD`, `ONI_FIREWALL_CMD` swap the helpers, `ONI_GREETD_CONFIG` the login screen's file, `ONI_SECURITY_PAGE` the page, `ONI_SECURITY_SHOT=<png>` saves the window and quits |
+| Testing | `scripts/test-security/run.sh [OUT]`: every page for the main account, a second admin and a standard account, offscreen with stand-in helpers (`bin/`), no QML errors, pictures in OUT. `ONI_PIN_CMD`, `ONI_AUTH_CMD`, `ONI_DMS_CMD`, `ONI_PASSWORDS_CMD`, `ONI_FIREWALL_CMD` swap the helpers, `ONI_GREETD_CONFIG` the login screen's file, `ONI_SECURITY_PAGE` the page, `ONI_SECURITY_SHOT=<png>` saves the window and quits |
 
 **The Firewall page** (the policy stays Fedora Workstation's, no ufw, no deny-all; a quick
 DMS dash tab version is parked, not shipped, in `docs/design/firewall/dash-tab/`):
 
 | Piece | Where |
 |---|---|
-| Reading | Every 3 s while that page is open, as the person (no root): `/usr/libexec/oni-blue/firewall list` → `{"state": "on"\|"firewalld"\|"off", "other": bool, "changes": [{"open": bool, "spec": "22/tcp"}]}` (`state` from `systemctl is-active`; `changes` are the `add`/`delete element` lines of `local.nft` in order; `other` is true when `firewall.d` holds other files or rules). `ss -Htulnp` for Listening now (program names only for the person's own programs; root's show as "System service"). `ip -j -4 addr show scope global` and the hostname for the addresses, without VM and container bridges |
-| Changing | `pkexec /usr/libexec/oni-blue/firewall open\|close SPEC...` (several specs in one call, so an app's ports ask once), `off` (`systemctl disable --now oni-firewall.service`: stays off after restarts) and `use-oni` (on, and back from firewalld). Polkit action `com.onitsoga.oniblue.firewall` in `/usr/share/polkit-1/actions/` (`exec.path` annotation, `auth_admin_keep` for the active session, message in all 22 languages). DMS's polkit agent asks; firewall changes never take a password typed into the window (build check: pkexec). pkexec exit 126 (prompt closed) shows "Nothing changed." |
-| Port state shown | Worked out in the window: open when 1025-65535 (the default sets in `oni-blue.nft`), then each `local.nft` line that covers the port, in order. An app is on when every one of its specs is open at both ends |
-| Listening now | Programs on localhost are folded under "Only this computer can reach": the firewall plays no part there. Network basics the firewall always allows (DHCP, mDNS, NetBIOS 138) are hidden (`basics`). UDP at 32768 and above is skipped as client sockets (a `shortcut:` in the code) |
-| The app list | `apps` in `shell.qml`: product name, a translated line, specs. Ports from the apps' own docs: LocalSend 53317, KDE Connect / GSConnect 1714-1764, Syncthing 22000 + 21027/udp, Minecraft Java 25565, Steam Remote Play 27031-27036/udp + 27036-27037/tcp |
-| Reset | Runs the opposite of the person's line (`close` for an `add`, `open` for a `delete`). The helper drops the line first, then finds the port at its default, so it writes nothing |
+| Reading | Every 3 s while that page is open, as the person (no root): `/usr/libexec/oni-blue/firewall list` → `{"state": "on"\|"firewalld"\|"off", "other": bool, "rules": [...]}` (`state` from `systemctl is-active`; `rules` from the saved file, or what the first load would write; `other` is true when `firewall.d` holds other files or rules). Only output that changed replaces the lists, so an open editor keeps what was typed. `ss -Htulnp` for Listening now (program names only for the person's own programs; root's show as "System service"). `ip -j -4 addr show scope global` and the hostname for the addresses, without VM and container bridges |
+| Changing | `pkexec /usr/libexec/oni-blue/firewall rule-save\|rule-on\|rule-delete ...`, `off` (`systemctl disable --now oni-firewall.service`: stays off after restarts) and `use-oni` (on, and back from firewalld). Polkit action `com.onitsoga.oniblue.firewall` in `/usr/share/polkit-1/actions/` (`exec.path` annotation, `auth_admin_keep` for the active session, message in all 22 languages). DMS's polkit agent asks; firewall changes never take a password typed into the window (build check: pkexec). pkexec exit 126 (prompt closed) shows "Nothing changed." The result shows in the note at the bottom (`say()`), seen wherever the page is scrolled |
+| Rules | One row per rule: icon, name, its `about` line, ports, protocol, **Edit** and a switch (`ruleOn`). Edit swaps the row for `RuleEditor` (name, ports, TCP / UDP / TCP and UDP, Save, Cancel, Delete that asks twice); **Add a rule** opens it empty, on TCP and UDP, and a new rule saves on. `saveRule` checks name and ports like the helper does (`normPorts`) and marks the wrong field. A default rule's name shows translated and stays the English key unless it's renamed (then `about` goes) |
+| Port state shown | Worked out in the window (`portOpen`): an on rule that covers the port opens it, else an off rule closes it, else 1025-65535 is open (the default sets in `oni-blue.nft`) |
+| Listening now | Programs on localhost are folded under "Only this computer can reach": the firewall plays no part there. Network basics the firewall always allows (DHCP, mDNS, NetBIOS 138) are hidden (`basics`). UDP at 32768 and above is skipped as client sockets (a `shortcut:` in the code). Open/Close turns over the rule that decides the port (`listenSet`), or adds one named after the program |
 
 **To update it:**
 
@@ -3598,12 +3627,17 @@ DMS dash tab version is parked, not shipped, in `docs/design/firewall/dash-tab/`
 - DMS renames `greeterAutoLogin`, `enableFprint`, `enableU2f`, the `settings` IPC
   (`get`, `set`, `openWith`) or the `greeter` and `users` tabs: follow it here
   (`oni-update-dms`). DMS's sync writes `[initial_session]`; the page only reads it.
-- The default policy changes (`oni-blue.nft` sets): change `portOpen()` (1025) and the
-  status text in the window, then every language.
-- The helper's `local.nft` line format changes: change `list` in the helper (the `el`
-  pattern) to match. The window only reads `list`'s JSON.
-- An app changes its ports, or a new app is worth a switch: edit `apps`; a new line is a
-  new string in all 22 `translations/<lang>.json` (`scripts/check-translations.py`).
+- The default policy changes (`oni-blue.nft` sets): change `portOpen()` (1025), the
+  `[[1025, 65535]]` in the helper's `rules_nft`, and the status text in the window, then
+  every language.
+- The rules file changes shape: bump `version`, and teach the helper to read the old one.
+  The window only reads `list`'s JSON.
+- An app changes its ports, or a new app is worth a default rule: edit
+  `default-rules.json` (all `"on": false`; the build checks). It reaches existing installs
+  only if they have no saved file yet; a new name or `about` line is a new string in all
+  22 `translations/<lang>.json` (`scripts/check-translations.py`). Ports from the apps'
+  own docs: LocalSend 53317, KDE Connect / GSConnect 1714-1764, Syncthing 22000 + 21027,
+  Steam Remote Play 27031-27036/udp + 27036-27037/tcp.
 - `ss` or `ip` change their output: `parseSs()` and `addrProc` in `shell.qml`.
 - Quickshell renames `FloatingWindow`, `Process`, `StdioCollector` or `FileView`, or DMS
   moves its cache files or icon font: follow it, as for Wallpapers.
@@ -3613,10 +3647,78 @@ DMS dash tab version is parked, not shipped, in `docs/design/firewall/dash-tab/`
   `local.nft`, and `OniI18n.qml` with the other apps. `oni-pin selftest` covers reset and
   the main account.
 - VM test: `scripts/vm-checks/run.sh firewall` (opens the window on the Firewall page, one
-  window on a second launch, 22 through DMS's prompt, LocalSend, off and on, nothing left
-  after closing, no QML errors). By hand: change the password as the main account (the
+  window on a second launch, the SSH rule through DMS's prompt, a new rule saved, edited
+  and deleted, off and on, nothing left after closing, no QML errors). By hand: change the password as the main account (the
   disk too: restart), as a second account (the disk stays), reset a second account's
   password as an admin, turn the PIN on, flip Auto-login and press Apply changes in DMS.
+
+### Saved passwords (owner, 2026-12-07)
+
+Owner: Claude Desktop said "no system keyring is available" on another PC. People use
+1Password, Bitwarden, Proton Pass or just the keyring; the system should know which,
+it should be changeable at any time, and it belongs in the Security app.
+
+**Why the keyring was locked.** The keyring is oo7-daemon (`oo7-daemon.service`, user
+unit, enabled in the build; it holds `org.freedesktop.secrets`). Its login collection
+opens at login through `pam_oo7` with the login password. `oni-pin password` (the
+Security app and `ujust password`) and DMS's Users page change the password with
+`chpasswd` as root, which never tells the keyring, so it stayed on the old password and
+stayed locked at the next login. Apps that store sign-ins with libsecret (Claude Desktop,
+VS Code) then asked for an old password, or said there was no keyring.
+
+**What changed:**
+- `oni-pin password` re-keys it as the person after a change (`keyring_follow` →
+  `passwords rekey`, old and new on stdin). `--json` answers `"keyring"`: `ok`, `old`
+  (it was locked and on another password: the app and the terminal point to Saved
+  passwords) or `service` (no keyring running). An open keyring follows whatever
+  password it was on: oo7 doesn't check the old one while it's open.
+- `passwd` re-keys it too: `-password optional pam_oo7.so` before `postlogin` in
+  `/etc/pam.d/passwd` (`build.sh`; tested: old and new reach pam_oo7's chauthtok).
+- An admin's reset (`oni-pin reset`) sets the keyring aside, as before. DMS's Users
+  page still can't follow; the login notice catches it.
+- **Login notice** (`oni-passwords-check.service`, user unit, `graphical-session.target`):
+  `passwords login-check` waits 10 s, and if the login collection is still locked says
+  "Your saved passwords are locked" with **Fix it** (opens the page) and **Don't show
+  again** (`~/.local/state/oni-blue/keyring-check-off`). Skipped with auto-login (nothing
+  typed, so locked is normal) and when no keyring file exists yet.
+
+**The helper**, `/usr/libexec/oni-blue/passwords` (Python, as the person, session bus via
+`gi`; secrets only on stdin):
+
+| Command | What it does |
+|---|---|
+| `status` | JSON for the page: `service` (who holds the Secret Service name), `login` (`open`, `locked`, `none`), `autologin`, `ssh`, `sshReady`, `managers` (`here`: `package`, `flatpak` or empty) |
+| `unlock` | Opens it (`UnlockWithMasterPassword` on oo7's `org.gnome.keyring.InternalUnsupportedGuiltRiddenInterface`, a `plain` session) |
+| `rekey` | Old, new: opens it with old first (oo7 doesn't check old while it's open), then `ChangeWithMasterPassword` |
+| `repair` | Same, after checking new is the login password (`/usr/sbin/unix_chkpwd`, setuid, answers only for your own account) |
+| `start-over` | Login password: stops oo7-daemon, renames `login.keyring` and `v1/login.keyring` to `*.before-start-over-<date>`, starts it, opens the new empty one with that password (a login collection with no file takes the first password) |
+| `ssh-agent NAME` | `keyring`, `1password` or `bitwarden`: writes `~/.config/oni-blue/ssh-agent` and sets `SSH_AUTH_SOCK` in systemd's and D-Bus's environment for apps started from now on |
+| `ssh-env` | At login: `gcr-ssh-agent.socket`'s drop-in (`10-oni-blue.conf`) runs it after gcr's own `ExecStartPost`, so the choice wins |
+| `install NAME` | `bitwarden` or `keepassxc` from Flathub (`--system`; their makers publish them there) |
+
+Agent sockets: the keyring's `$XDG_RUNTIME_DIR/gcr/ssh`, 1Password's
+`~/.1password/agent.sock`, Bitwarden's `~/.bitwarden-ssh-agent.sock` (Flatpak:
+`~/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock`). Each manager's own
+setting turns its agent on; the page says where and shows red until the socket exists.
+
+**Password managers on the page:**
+- 1Password: `ujust install-1password` in a terminal (its RPM, from 1Password's own repo:
+  the browser link, SSH agent and system unlock don't work in the Flathub build, which
+  1Password doesn't make). See ujust install commands.
+- Bitwarden and KeePassXC: Flathub, installed from the page.
+- Proton Pass: a link to proton.me. Its Flathub build isn't Proton's, and its browser
+  extension does the job.
+- Installed ones open with `uwsm app -- <desktop id>`.
+
+**To update it:**
+- oo7 renames or drops the guilt-ridden interface (`UnlockWithMasterPassword`,
+  `ChangeWithMasterPassword`): `unlock_with()` and `change()` in the helper. Check
+  "Incorrect secret" is still the wrong-password error.
+- A manager moves its socket, desktop file or Flathub id: `agents()` and `MANAGERS` in
+  the helper, `managers` in `shell.qml`.
+- `ujust passwords [status|ssh NAME]` does the terminal side.
+- Tests: `scripts/test-security/run.sh` (stand-in `bin/passwords`: locked with auto-login,
+  locked, open with 1Password); VM: `scripts/vm-checks/run.sh passwords`.
 
 ## Idle memory (RAM)
 

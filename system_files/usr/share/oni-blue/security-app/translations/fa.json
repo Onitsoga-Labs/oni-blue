@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 ساعت"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1 به پیش‌فرض برگشت."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1 بسته است."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1 حذف شد."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "%1 نصب شد. آن را اینجا یا از راه‌انداز باز کنید."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 خاموش است: پورت‌هایش بسته‌اند."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 روشن است: دستگاه‌های دیگر در شبکهٔ شما می‌توانند به آن دسترسی داشته باشند."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1 برای شبکهٔ شما باز است."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 گذرواژه‌های ذخیره‌شده شما را نگه می‌دارد"
+  },
   "1 week": {
     "1 week": "1 هفته"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password کلیدهای گاوصندوق‌های شما را در اختیار می‌گذارد."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN به دیسک رمزگذاری‌شده نیاز دارد و این دیسک رمزگذاری نشده است."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "افزودن اثر انگشت"
+  },
+  "Add a rule": {
+    "Add a rule": "افزودن قانون"
   },
   "Add a security key": {
     "Add a security key": "افزودن کلید امنیتی"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "هر ده انگشت اضافه شده‌اند."
   },
-  "Apps": {
-    "Apps": "برنامه‌ها"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "برنامه‌ها اطلاعات ورودشان را به‌جای دسته‌کلید از آن می‌خواهند."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "تا وقتی دسته‌کلید اجرا نشود، برنامه‌ها نمی‌توانند اطلاعات ورود را ذخیره کنند. از حساب خارج شوید و دوباره وارد شوید."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "برنامه‌هایی مثل Claude و VS Code اطلاعات ورودشان را در دسته‌کلید نگه می‌دارند. دسته‌کلید هنگام ورود با گذرواژه ورود شما باز می‌شود، پس آن‌ها خودشان وارد می‌شوند."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "هنگام راه‌اندازی گذرواژه دیسک را می‌نویسید و مستقیم به میزکارتان می‌روید، مثل گوشی بعد از PIN. صفحه قفل همچنان گذرواژه یا PIN شما را می‌پرسد. گذرواژه‌های ذخیره‌شده (دسته‌کلید) قفل می‌مانند تا برنامه‌ای به یکی نیاز پیدا کند: آن‌وقت یک بار گذرواژه‌تان را بنویسید."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "ورود خودکار"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "ورود خودکار از گذرواژه شما می‌گذرد، پس تا وقتی آن را ننویسید قفل می‌مانند: پایین، یا وقتی برنامه‌ای بپرسد."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden کلیدهای گاوصندوق شما را در اختیار می‌گذارد."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "توسط دیوار آتش مسدود شده است."
-  },
-  "Both": {
-    "Both": "هر دو"
   },
   "Cancel": {
     "Cancel": "لغو"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "بستن"
   },
-  "Closed": {
-    "Closed": "بسته"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "گذرواژه تغییر نکرد. هیچ چیز عوض نشد."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS پاسخ نمی‌دهد. ورود خودکار در تنظیمات DMS → صفحه خوش‌آمدگویی است."
   },
+  "Delete": {
+    "Delete": "حذف"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "خوانده نشد. دوباره لمس کنید، با تمام نوک انگشت."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "گذرواژه قدیمی‌تر را نمی‌دانید؟"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "انجام شد: گذرواژه %1 تغییر کرد. PIN او خاموش است و گذرواژه‌های ذخیره‌شده‌اش خالی شروع می‌شوند."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "انجام شد: یک دسته‌کلید تازه و خالی با گذرواژه ورود شما باز می‌شود. برنامه‌ها یک بار از شما می‌خواهند دوباره وارد شوید."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "انجام شد: تراشه تلاش‌های اشتباه را فراموش کرد."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "هر کس PIN خودش را اینجا تنظیم می‌کند. در ترمینال: ujust pin."
+  },
+  "Edit": {
+    "Edit": "ویرایش"
+  },
+  "Edit rule": {
+    "Edit rule": "ویرایش قانون"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "همهٔ پورت‌ها برای همه در شبکهٔ شما باز هستند. دیوار آتش خاموش می‌ماند تا آن را روشن کنید."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "دیوار آتش"
   },
+  "Fix it": {
+    "Fix it": "درست کردن"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "درست شد: حالا با گذرواژه ورود شما باز می‌شوند، و هر بار که وارد می‌شوید."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "برای گذرواژه‌هایی که در وب‌سایت‌ها به کار می‌برید. هر کدام یک افزونه مرورگر دارد: آن را هم به مرورگرتان اضافه کنید."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "فراموش کردن تلاش‌های اشتباه"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "از مخزن خود 1Password، با اتصال به مرورگر و عامل SSH. در ترمینال نصب می‌شود."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "از Flathub، منتشرشده توسط Bitwarden."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "از Flathub. گذرواژه‌هایتان در یک فایل روی همین رایانه می‌مانند، بدون حساب."
+  },
+  "Get it": {
+    "Get it": "دریافت"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "یک نام برای قانون بگذارید، تا 40 نویسه."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "دریافت شد. انگشت را بردارید و دوباره لمس کنید."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "میزبانی یک دنیای Minecraft (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "PIN پس از گذرواژه‌ی شما چه مدت کار می‌کند"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "در ترمینال: ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "در ترمینال: ujust passwords."
+  },
+  "Install": {
+    "Install": "نصب"
+  },
+  "Installed": {
+    "Installed": "نصب‌شده"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "در حال نصب %1 از Flathub. این کار ممکن است چند دقیقه طول بکشد…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "پوشه‌ها را در دستگاه‌هایتان یکسان نگه دارید"
+  },
+  "Keyring": {
+    "Keyring": "دسته‌کلید"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "مثلاً 25565، ⁦6000-6010⁩ یا ⁦80, 443⁩"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "مثلاً سرور Minecraft"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "مثل گوشی: بعد از وارد کردن گذرواژه، یک PIN کوتاه شما را وارد می‌کند و قفل صفحه را باز می‌کند. گذرواژه‌ی شما بعد از راه‌اندازی دوباره و هر 72 ساعت، یا مدتی که پایین انتخاب می‌کنید، باز لازم است. بعد از 5 PIN اشتباه، دوباره گذرواژه. گذرواژه‌ی شما همیشه کار می‌کند."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "اکنون در حال گوش دادن"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "ورود خودکار"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "از رایانهٔ دیگر وارد شوید. سرور SSH هم باید روشن باشد."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "ورود از رایانهٔ دیگر وقتی سرور SSH روشن است"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "حساب اصلی: دیسک را باز می‌کند"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "حساب اصلی: گذرواژه شما دیسک را باز می‌کند"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "با گذرواژه ورود شما باز شوند"
+  },
   "Maximize": {
     "Maximize": "بزرگ‌کردن"
+  },
+  "Name": {
+    "Name": "نام"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "PIN جدید، 4 تا 12 رقم (خالی: بدون تغییر)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "کلید بازیابی تازه"
+  },
+  "New rule": {
+    "New rule": "قانون تازه"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "هیچ حسگر اثر انگشتی پیدا نشد. برخی حسگرها به درایوری نیاز دارند که ONI BLUE هنوز ندارد."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "روشن: از راه‌اندازی بعدی مستقیم به میزکارتان می‌روید."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "روشن: رایانه‌های دیگر در شبکهٔ شما می‌توانند به برنامه در اینجا دسترسی پیدا کنند."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "روشن: دستگاه‌های دیگر در شبکهٔ شما می‌توانند به پورت‌های این قانون دسترسی داشته باشند. خاموش: این پورت‌ها بسته‌اند."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "یک مرحله دیگر: DMS آن را اعمال می‌کند. در تنظیمات DMS → صفحه خوش‌آمدگویی، اعمال تغییرات را بزنید. یک بار گذرواژه‌تان را می‌پرسد."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "باز کردن تنظیمات DMS → کاربران"
   },
-  "Open to your network": {
-    "Open to your network": "باز برای شبکهٔ شما"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "رایانه‌های دیگر در شبکهٔ شما می‌توانند به پورت‌های 1025 تا 65535 دسترسی داشته باشند، برای بازی، اشتراک فایل و برنامه‌هایی که اجرا می‌کنید، مانند Fedora Workstation. پورت‌های 1 تا 1024 بسته‌اند، از جمله SSH (22). اتصال‌های خروجی خودتان هرگز مسدود نمی‌شوند."
+  "Open them": {
+    "Open them": "باز کردن آن‌ها"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "دستگاه‌های دیگر در شبکهٔ شما می‌توانند به آن دسترسی داشته باشند."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "گذرواژه"
   },
+  "Password manager": {
+    "Password manager": "مدیر گذرواژه"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "انتخاب کنید PIN چه مدت کار کند."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "پورت، مثل 8080 یا ⁦6000-6010⁩"
+  "Port %1": {
+    "Port %1": "پورت %1"
   },
   "Ports": {
     "Ports": "پورت‌ها"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "پورت‌ها: عددی از 1 تا 65535، بازه‌ای مثل ⁦6000-6010⁩، یا چند مورد که با ویرگول جدا شده‌اند."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "برنامه‌هایی در این رایانه که منتظر اتصال‌اند. یک سرور راه بیندازید تا اینجا نمایش داده شود."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "پروتکل. مطمئن نیستید؟ TCP و UDP را انتخاب کنید."
   },
   "Recovery key": {
     "Recovery key": "کلید بازیابی"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "حذف کلیدهای امنیتی"
   },
-  "Reset": {
-    "Reset": "تنظیم مجدد"
-  },
   "Reset password": {
     "Reset password": "بازنشانی گذرواژه"
   },
   "Restore": {
     "Restore": "بازگرداندن"
   },
+  "Rules": {
+    "Rules": "قوانین"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "کلیدهای SSH"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "کلیدهای SSH: %1. ترمینال‌های تازه از آن استفاده می‌کنند؛ برنامه‌هایی که باز هستند تا وقتی از حساب خارج شوید قبلی را نگه می‌دارند."
+  },
   "Save": {
     "Save": "ذخیره"
   },
+  "Saved passwords": {
+    "Saved passwords": "گذرواژه‌های ذخیره‌شده"
+  },
   "Saved.": {
     "Saved.": "ذخیره شد."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "ذخیره شد: %1."
   },
   "Security": {
     "Security": "امنیت"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "حساب معمولی"
   },
+  "Start over": {
+    "Start over": "از نو"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "از نو: یک دسته‌کلید تازه و خالی با گذرواژه ورود شما باز می‌شود (آن را بالا بنویسید). برنامه‌ها یک بار از شما می‌خواهند دوباره وارد شوید. قبلی کنار گذاشته می‌شود و هرگز پاک نمی‌شود."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "مطمئن هستید؟ اطلاعات ورودی که در دسته‌کلید قبلی ذخیره شده در یک فایل می‌ماند، ولی هیچ‌کس بدون گذرواژه قدیمی‌تر نمی‌تواند آن را بخواند."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "سرویس سیستم"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP و UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "گذرواژه آن حساب را نمی‌توان اینجا بازنشانی کرد."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "این کلید بازیابی دیسک را باز نمی‌کند."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "این گذرواژه‌ای نیست که با آن باز می‌شوند."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "این گذرواژه ورود شما نیست."
   },
   "The PIN again": {
     "The PIN again": "PIN را دوباره وارد کنید"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "وضعیت دیوار آتش خوانده نشد."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "دسته‌کلید کلیدهای ~/.ssh را در اختیار می‌گذارد. کلیدی که عبارت عبور دارد بار اول آن را می‌پرسد."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "دسته‌کلید در حال اجرا نیست"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "دسته‌کلید در حال اجرا نیست. از حساب خارج شوید و دوباره وارد شوید، سپس دوباره امتحان کنید."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "وضعیت دسته‌کلید خوانده نشد."
+  },
   "The new password again": {
     "The new password again": "گذرواژه‌ی تازه را دوباره بنویسید"
+  },
+  "The older password": {
+    "The older password": "گذرواژه قدیمی‌تر"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "تراشه‌ی امنیتی پاسخ نمی‌دهد: هنگام راه‌اندازی از کلید بازیابی استفاده کنید، سپس تراشه را پایین‌تر دوباره راه‌اندازی کنید."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "این‌ها روی localhost گوش می‌دهند، پس دستگاه‌های دیگر نمی‌توانند به آن‌ها دسترسی داشته باشند، چه دیوار آتش باشد چه نباشد. برای آزمایش یکی از آن‌ها از دستگاه دیگر، آن را روی 0.0.0.0 راه بیندازید."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "با گذرواژه ورود شما باز نشدند، برای همین برنامه‌هایی مثل Claude گذرواژه‌ای قدیمی‌تر می‌خواهند. این وقتی پیش می‌آید که گذرواژه‌تان جایی عوض شده که آن‌ها نتوانسته‌اند دنبالش کنند. پایین درستش کنید."
+  },
+  "They open with an older password": {
+    "They open with an older password": "با گذرواژه‌ای قدیمی‌تر باز می‌شوند"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "با گذرواژه ورود شما باز شدند. وقتی آن را در صفحه «گذرواژه» یا با passwd در ترمینال عوض کنید، آن‌ها هم همراهش عوض می‌شوند."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "آن‌ها روی همین رایانه می‌مانند. برای صفحه ورود هم، آن‌ها را در تنظیمات → صفحه خوش‌آمدگویی روشن کنید. گزینهٔ «Use system PAM authentication» را در تنظیمات → Lock screen خاموش نگه دارید: وقتی روشن باشد، DMS اثر انگشت‌ها و کلیدها را کنار می‌گذارد."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "باز هستند. حالا برنامه‌ها می‌توانند وارد شوند."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "این رایانه یک تراشه‌ی امنیتی دارد که دیسک هنوز از آن استفاده نمی‌کند. با آن، تلاش‌های اشتباه هنگام راه‌اندازی متوقف می‌شوند و گذرواژه می‌تواند کوتاه‌تر باشد."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "روشن کردن PIN"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "عامل آن را روشن کنید: در 1Password، Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "عامل آن را روشن کنید: در Bitwarden، Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "یک گذرواژه‌ی تازه بنویسید."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "پورتی از 1 تا 65535 یا بازه‌ای مثل ⁦6000-6010⁩ بنویسید."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "گذرواژه قدیمی‌تری را که با آن باز می‌شوند بنویسید، سپس گذرواژه ورودتان را. از آن به بعد هنگام ورود باز می‌شوند."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "گذرواژهٔ خود را در پنجره‌ای که باز شد بنویسید."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "استفاده از دیوار آتش ONI BLUE"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "از افزونه مرورگرش استفاده کنید، از فروشگاه افزونه‌های مرورگرتان."
+  },
   "Use the security chip": {
     "Use the security chip": "استفاده از تراشه‌ی امنیتی"
   },
   "Web server": {
     "Web server": "وب‌سرور"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "کدام برنامه کلیدهای شما را به ssh و git می‌دهد."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "چه کسی در شبکه شما می‌تواند به این رایانه وصل شود."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "اگر 1Password یا Bitwarden نصب باشد، می‌توانید به‌جایش آن را اینجا انتخاب کنید."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "با این دیسک، گذرواژه دست‌کم %1 نویسه لازم دارد."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "در حال انجام است. ممکن است یک دقیقه طول بکشد…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "بله، حذف شود"
+  },
+  "Yes, start over": {
+    "Yes, start over": "بله، از نو"
+  },
   "You": {
     "You": "شما"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "قوانین خودتان هم در /etc/oni-blue/firewall.d دارید. این صفحه آن‌ها را همان‌طور که هست می‌گذارد."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "هیچ پورتی را تغییر نداده‌اید. پیش‌فرض بالا در حال استفاده است."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "به firewalld در Fedora تغییر دادید. آن را با firewall-cmd تغییر دهید، یا به دیوار آتش ONI BLUE برگردید."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "تغییرهای شما. «تنظیم مجدد» یک پورت را به پیش‌فرض برمی‌گرداند."
+  "Your login password": {
+    "Your login password": "گذرواژه ورود شما"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "کلید بازیابی تازه‌ی شما. کلید قبلی دیگر کار نمی‌کند. آن را بنویسید یا عکس بگیرید و دور از این رایانه نگه دارید:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "گذرواژه شما عوض شد، ولی گذرواژه‌های ذخیره‌شده‌تان هنوز با گذرواژه‌ای قدیمی‌تر باز می‌شوند. در صفحه «گذرواژه‌های ذخیره‌شده» درستش کنید."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "گذرواژه شما وارد می‌کند. هرگز دیسک را تغییر نمی‌دهد: هنگام راه‌اندازی دیسک با گذرواژه حساب اصلی (%1) باز می‌شود."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "کلید بازیابی شما هم دیسک را باز می‌کند."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "قوانین شما در زیر تعیین می‌کنند رایانه‌های دیگر در شبکهٔ شما به کدام پورت‌ها دسترسی داشته باشند. پورت‌هایی که در هیچ قانونی نیامده‌اند مانند Fedora Workstation هستند: 1025 تا 65535 باز، برای بازی‌ها و برنامه‌هایی که اجرا می‌کنید، و 1 تا 1024 بسته. اتصال‌های خروجی خودتان هرگز مسدود نمی‌شوند."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "گذرواژه‌های ذخیره‌شده شما قفل هستند"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "گذرواژه‌های ذخیره‌شده شما باز هستند"
   },
   "firewalld decides.": {
     "firewalld decides.": "firewalld تصمیم می‌گیرد."

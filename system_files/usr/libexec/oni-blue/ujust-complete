@@ -20,6 +20,7 @@ choices() {
         graphics) echo standard nvidia nvidia-legacy secureboot ;;
         launcher) echo oni dms ;;
         password) echo change status recovery chip chip-reset reset ;;
+        passwords) echo status ssh ;;
         pin) echo status set change window off ;;
         sleep-defaults) echo apply status ;;
         timezone|locale) echo list ;;
@@ -73,5 +74,7 @@ elif [ "$cmd" = ai ]; then
     esac
 elif [ "$cmd" = password ] && [ "$1" = chip ] && [ $# -eq 1 ]; then
     echo --recovery
+elif [ "$cmd" = passwords ] && [ "$1" = ssh ] && [ $# -eq 1 ]; then
+    printf '%s\n' keyring 1password bitwarden
 fi
 exit 0

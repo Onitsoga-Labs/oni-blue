@@ -186,15 +186,32 @@ The firewall is on from the start, set like Fedora's: apps and games you run can
 reached from your home network (ports 1025 to 65535), and system services can't (ports
 below that, SSH among them). Your own connections out are never blocked.
 
-Open **Security** in the launcher, then **Firewall**, to see it. Flip an app's switch (SSH, LocalSend, KDE
-Connect, Syncthing, Minecraft, Steam, a web server) to let other computers reach it or
-not, or type any port. Each change asks for your password and stays after updates.
-**Reset** puts a port back. In a terminal: `ujust firewall`.
+Open **Security** in the launcher, then **Firewall**, to see it. **Rules** starts with SSH,
+a web server, LocalSend, KDE Connect, Syncthing and Steam, all off. Turn a rule on and
+other computers on your network can reach its ports; off closes them, even above 1024.
+**Edit** changes a rule's name, ports and protocol, or deletes it. **Add a rule** makes
+your own, like one for a Minecraft server on 25565. Each change asks for your password
+and stays after updates. In a terminal: `ujust firewall`.
 
 Making something people should reach, like a game server or a website? Keep
 **Security → Firewall** open next to it. **Listening now** shows your program as soon as it starts,
 and whether other devices can reach it, with **Open** right there. The addresses at the
 top are what to type on the other device.
+
+### Saved passwords
+
+Apps like Claude and VS Code keep their sign-ins in the keyring, which opens with your
+login password when you log in. Change your password in **Security** and the keyring
+follows.
+
+For website passwords, open **Security → Saved passwords** and pick a password manager:
+1Password, Bitwarden and KeePassXC install from there, and Proton Pass works as a browser
+extension. Add your manager's browser extension too. The same page picks which app hands
+your SSH keys to `ssh` and `git`: the keyring, 1Password or Bitwarden. In a terminal:
+`ujust passwords`.
+
+With auto-login, nobody types a password at start-up, so the keyring stays locked until
+an app asks. If a notice says your saved passwords are locked, click **Fix it**.
 
 ### Installing apps
 
@@ -217,8 +234,8 @@ apps stay. With Secure Boot on, a blue screen asks about a key at the next resta
 ### Already on your computer
 
 Oni Blue's own apps: **Welcome to Oni Blue** (this guide), **Your Style**, **Title bars**,
-**Wallpapers** (Dark, Light or Both), **Security** (password, PIN, fingerprints, accounts and
-the firewall), **Browser Profiles** and **PDF Viewer**.
+**Wallpapers** (Dark, Light or Both), **Security** (password, PIN, fingerprints, saved passwords,
+accounts and the firewall), **Browser Profiles** and **PDF Viewer**.
 
 Apps marked *Flathub* come with the installer and update by themselves once you're online.
 If one didn't come along, a notice says when it's waiting for the internet, downloading,
@@ -318,6 +335,7 @@ both. At 2% the computer shuts down. There's no hibernate: Secure Boot blocks it
 | PowerToys Color Picker | `Super+Shift+C` |
 | Windows Defender Firewall | **Security** → Firewall in the launcher |
 | Settings → Accounts → Sign-in options | **Security** in the launcher: password, PIN, fingerprint |
+| Credential Manager | **Security** → Saved passwords |
 | Camera and microphone privacy settings | Click the microphone or camera icon in the top bar: mute every microphone, turn the camera off |
 | Your Windows shortcuts and gestures | **Your Style** → Windows |
 
@@ -348,6 +366,7 @@ opening apps, moving windows and switching desktops.
 | Screenshot (`⌘+Shift+4`) | `Super+Shift+S` |
 | Emoji & Symbols (`Ctrl+⌘+Space`) | `Super+.` |
 | App Store | **Bazaar** |
+| Keychain Access | **Security** → Saved passwords |
 | Dock | At the bottom, like the Mac dock, with the Oni Blue logo at the left end for the launcher. Switch windows with `Alt+Tab` or `Super+Tab` |
 | The menu bar's app menus | Each app keeps its menus in its own window |
 | Time Machine | Rollback covers the system only. Use a backup app for your files |
@@ -395,6 +414,7 @@ The full default list is in [FEATURES.md](FEATURES.md#keybindings).
 1. **Not sure what's wrong?** Open a terminal and run `ujust check-health`. It checks updates, disks, space and services. `ujust clean-system` frees up space safely.
 2. **What does this computer share?** Run `ujust privacy`. It lists every privacy choice and how to change it.
 3. **An app misbehaves:** close it and open it again. Apps update separately from the system.
-4. **Something broke after an update:** restart and choose the previous version in the boot menu.
-5. **Someone else wants to use this PC:** give them their own account. Open **DMS Settings → Users & accounts** (your picture at the top of its menu), then click **Add user**. A standard account uses apps and gets updates. Changes to the system ask for an admin's password.
-6. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).
+4. **An app asks for an old password, or says there's no keyring:** open **Security → Saved passwords**.
+5. **Something broke after an update:** restart and choose the previous version in the boot menu.
+6. **Someone else wants to use this PC:** give them their own account. Open **DMS Settings → Users & accounts** (your picture at the top of its menu), then click **Add user**. A standard account uses apps and gets updates. Changes to the system ask for an admin's password.
+7. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).

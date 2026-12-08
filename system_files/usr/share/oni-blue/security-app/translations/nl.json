@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 uur"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1 staat weer op de standaard."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1 is gesloten."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1 is verwijderd."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "%1 is geïnstalleerd. Open het hier of via de starter."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 staat uit: de poorten zijn gesloten."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 staat aan: andere apparaten op je netwerk kunnen erbij."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1 is open voor je netwerk."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 bewaart je opgeslagen wachtwoorden"
+  },
   "1 week": {
     "1 week": "1 week"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password geeft de sleutels uit je kluizen door."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "Een PIN heeft een versleutelde schijf nodig, en deze is niet versleuteld."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "Een vingerafdruk toevoegen"
+  },
+  "Add a rule": {
+    "Add a rule": "Een regel toevoegen"
   },
   "Add a security key": {
     "Add a security key": "Een beveiligingssleutel toevoegen"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "Alle tien de vingers zijn toegevoegd."
   },
-  "Apps": {
-    "Apps": "Apps"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "Apps vragen daar om hun inloggegevens, in plaats van bij de sleutelhanger."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "Apps kunnen pas inloggegevens opslaan als die draait. Log uit en weer in."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Apps zoals Claude en VS Code bewaren hun inloggegevens in de sleutelhanger. Die gaat open met je inlogwachtwoord als je inlogt, zodat ze vanzelf inloggen."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "Bij het opstarten typ je het wachtwoord van de schijf en ga je meteen naar je bureaublad, zoals een telefoon na de pincode. Het vergrendelscherm vraagt nog steeds om je wachtwoord of pincode. Opgeslagen wachtwoorden (de sleutelhanger) blijven vergrendeld tot een app er een nodig heeft: typ dan één keer je wachtwoord."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "Automatisch inloggen"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "Automatisch inloggen slaat je wachtwoord over, dus ze blijven vergrendeld tot je het typt: hieronder, of als een app erom vraagt."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden geeft de sleutels uit je kluis door."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Geblokkeerd door de firewall."
-  },
-  "Both": {
-    "Both": "Beide"
   },
   "Cancel": {
     "Cancel": "Annuleren"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "Sluiten"
   },
-  "Closed": {
-    "Closed": "Gesloten"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "Het wachtwoord kon niet worden gewijzigd. Er is niets veranderd."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS reageert niet. Automatisch inloggen staat in DMS Instellingen → Greeter."
   },
+  "Delete": {
+    "Delete": "Verwijderen"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "Niet herkend. Raak opnieuw aan, met de hele vingertop."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "Weet je het oudere wachtwoord niet?"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Klaar: het wachtwoord van %1 is gewijzigd. De pincode staat uit en de opgeslagen wachtwoorden beginnen leeg."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "Klaar: een nieuwe, lege sleutelhanger gaat open met je inlogwachtwoord. Apps vragen je één keer opnieuw in te loggen."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "Klaar: de chip is de foute pogingen vergeten."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "Iedereen stelt hier zijn eigen pincode in. In een terminal: ujust pin."
+  },
+  "Edit": {
+    "Edit": "Bewerken"
+  },
+  "Edit rule": {
+    "Edit rule": "Regel bewerken"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "Elke poort is open voor iedereen op je netwerk. De firewall blijft uit tot je hem aanzet."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "Firewall"
   },
+  "Fix it": {
+    "Fix it": "Oplossen"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "Opgelost: ze gaan nu open met je inlogwachtwoord, en elke keer dat je inlogt."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Voor de wachtwoorden die je op websites gebruikt. Elk heeft een browserextensie: voeg die ook aan je browser toe."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "Foute pogingen vergeten"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "Uit de eigen repository van 1Password, met de browserkoppeling en SSH-agent. Installeert in een terminal."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "Van Flathub, gepubliceerd door Bitwarden."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "Van Flathub. Je wachtwoorden blijven in één bestand op deze computer, zonder account."
+  },
+  "Get it": {
+    "Get it": "Downloaden"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "Geef de regel een naam van maximaal 40 tekens."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "Begrepen. Til je vinger op en raak opnieuw aan."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "Een Minecraft-wereld hosten (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Hoe lang de PIN werkt na je wachtwoord"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "In een terminal: ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "In een terminal: ujust passwords."
+  },
+  "Install": {
+    "Install": "Installeren"
+  },
+  "Installed": {
+    "Installed": "Geïnstalleerd"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "%1 installeren vanaf Flathub. Dit kan een paar minuten duren…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Mappen gelijk houden op je apparaten"
+  },
+  "Keyring": {
+    "Keyring": "Sleutelhanger"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "Bijv. 25565, 6000-6010 of 80, 443"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "Bijv. Minecraft-server"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Zoals op een telefoon: nadat je je wachtwoord hebt getypt, logt een korte PIN je in en ontgrendelt het scherm. Je wachtwoord is nog steeds nodig na een herstart en elke 72 uur, of de tijd die je hieronder kiest. Na 5 keer een foute PIN weer het wachtwoord. Je wachtwoord werkt altijd."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "Luistert nu"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "Automatisch inloggen"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "Inloggen vanaf een andere computer. De SSH-server moet ook aan staan."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "Inloggen vanaf een andere computer als de SSH-server aan staat"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "Hoofdaccount: opent de schijf"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "Hoofdaccount: je wachtwoord opent de schijf"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "Laat ze opengaan met je inlogwachtwoord"
+  },
   "Maximize": {
     "Maximize": "Maximaliseren"
+  },
+  "Name": {
+    "Name": "Naam"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Nieuwe PIN, 4 tot 12 cijfers (leeg: behouden)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "Nieuwe herstelsleutel"
+  },
+  "New rule": {
+    "New rule": "Nieuwe regel"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "Geen vingerafdruklezer gevonden. Sommige lezers hebben een stuurprogramma nodig dat ONI BLUE nog niet heeft."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "Aan: vanaf de volgende start ga je meteen naar je bureaublad."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "Aan: andere computers op je netwerk kunnen de app hier bereiken."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "Aan: andere apparaten op je netwerk kunnen de poorten van de regel bereiken. Uit: ze zijn gesloten."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Nog één stap: DMS voert het uit. Druk in DMS Instellingen → Greeter op Wijzigingen toepassen. Het vraagt één keer om je wachtwoord."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "DMS Instellingen → Gebruikers openen"
   },
-  "Open to your network": {
-    "Open to your network": "Open voor je netwerk"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Andere computers op je netwerk kunnen poort 1025 tot 65535 bereiken, voor games, bestanden delen en apps die je zelf draait, zoals op Fedora Workstation. Poort 1 tot 1024 zijn gesloten, SSH (22) inbegrepen. Je eigen uitgaande verbindingen worden nooit geblokkeerd."
+  "Open them": {
+    "Open them": "Ze openen"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Andere apparaten op je netwerk kunnen erbij."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "Wachtwoord"
   },
+  "Password manager": {
+    "Password manager": "Wachtwoordbeheerder"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Kies hoe lang de PIN werkt."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "Poort, zoals 8080 of 6000-6010"
+  "Port %1": {
+    "Port %1": "Poort %1"
   },
   "Ports": {
     "Ports": "Poorten"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "Poorten: een getal van 1 tot 65535, een bereik zoals 6000-6010, of meerdere met komma's ertussen."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "Programma's op deze computer die op verbindingen wachten. Start een server en hij verschijnt hier."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "Protocol. Twijfel je? Kies TCP en UDP."
   },
   "Recovery key": {
     "Recovery key": "Herstelsleutel"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "Beveiligingssleutels verwijderen"
   },
-  "Reset": {
-    "Reset": "Herstellen"
-  },
   "Reset password": {
     "Reset password": "Wachtwoord opnieuw instellen"
   },
   "Restore": {
     "Restore": "Herstellen"
   },
+  "Rules": {
+    "Rules": "Regels"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "SSH-sleutels"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "SSH-sleutels: %1. Nieuwe terminals gebruiken die; apps die al open zijn houden de oude tot je uitlogt."
+  },
   "Save": {
     "Save": "Opslaan"
   },
+  "Saved passwords": {
+    "Saved passwords": "Opgeslagen wachtwoorden"
+  },
   "Saved.": {
     "Saved.": "Opgeslagen."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "Opgeslagen: %1."
   },
   "Security": {
     "Security": "Beveiliging"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "Standaardaccount"
   },
+  "Start over": {
+    "Start over": "Opnieuw beginnen"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "Opnieuw beginnen: een nieuwe, lege sleutelhanger gaat open met je inlogwachtwoord (typ het hierboven). Apps vragen je één keer opnieuw in te loggen. De oude wordt apart gehouden, nooit verwijderd."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Zeker? De inloggegevens in de oude sleutelhanger blijven in een bestand, maar niemand kan ze lezen zonder het oudere wachtwoord."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "Systeemservice"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP en UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "Het wachtwoord van dat account kan hier niet opnieuw worden ingesteld."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "Die herstelsleutel opent de schijf niet."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "Dat is niet het wachtwoord waarmee ze opengaan."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "Dat is niet je inlogwachtwoord."
   },
   "The PIN again": {
     "The PIN again": "De PIN nogmaals"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "De status van de firewall kon niet worden gelezen."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "De sleutelhanger geeft de sleutels in ~/.ssh door. Een sleutel met een wachtzin vraagt daar de eerste keer om."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "De sleutelhanger draait niet"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "De sleutelhanger draait niet. Log uit en weer in, en probeer het dan opnieuw."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "De status van de sleutelhanger kon niet worden gelezen."
+  },
   "The new password again": {
     "The new password again": "Het nieuwe wachtwoord nog eens"
+  },
+  "The older password": {
+    "The older password": "Het oudere wachtwoord"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "De beveiligingschip reageert niet: gebruik bij het opstarten je herstelsleutel en stel de chip hieronder opnieuw in."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Deze luisteren op localhost, dus andere apparaten kunnen er niet bij, met of zonder firewall. Om er een vanaf een ander apparaat te testen, start je hem op 0.0.0.0."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Ze gingen niet open met je inlogwachtwoord, dus apps zoals Claude vragen om een ouder wachtwoord. Dat gebeurt als je wachtwoord ergens is gewijzigd waar ze niet konden volgen. Los het hieronder op."
+  },
+  "They open with an older password": {
+    "They open with an older password": "Ze gaan open met een ouder wachtwoord"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "Ze gingen open met je inlogwachtwoord. Als je het wijzigt op de pagina 'Wachtwoord', of met passwd in een terminal, volgen ze mee."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Ze blijven op deze computer. Zet ze voor het inlogscherm ook aan bij Instellingen → Greeter. Laat 'Systeem-PAM-authenticatie gebruiken' bij Instellingen → Vergrendelscherm uit staan: als het aan staat, laat DMS vingerafdrukken en sleutels weg."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "Ze zijn open. Apps kunnen nu inloggen."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Deze computer heeft een beveiligingschip die de schijf nog niet gebruikt. Daarmee worden foute pogingen bij het opstarten tegengehouden en mag het wachtwoord korter zijn."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "PIN aanzetten"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Zet de agent aan: in 1Password, Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Zet de agent aan: in Bitwarden, Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "Typ een nieuw wachtwoord."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "Typ een poort van 1 tot 65535, of een bereik zoals 6000-6010."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "Typ het oudere wachtwoord waarmee ze opengaan en daarna je inlogwachtwoord. Vanaf dan gaan ze open als je inlogt."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "Typ je wachtwoord in het venster dat is geopend."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "De firewall van ONI BLUE gebruiken"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "Gebruik de browserextensie, uit de add-onwinkel van je browser."
+  },
   "Use the security chip": {
     "Use the security chip": "De beveiligingschip gebruiken"
   },
   "Web server": {
     "Web server": "Webserver"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "Welke app je sleutels aan ssh en git geeft."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "Wie op je netwerk verbinding met deze computer mag maken."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "Met 1Password of Bitwarden geïnstalleerd kun je die hier kiezen."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "Bij deze schijf moet het wachtwoord minstens %1 tekens hebben."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Bezig. Dit kan een minuut duren…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "Ja, verwijderen"
+  },
+  "Yes, start over": {
+    "Yes, start over": "Ja, opnieuw beginnen"
+  },
   "You": {
     "You": "Jij"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Je hebt ook eigen regels in /etc/oni-blue/firewall.d. Deze pagina laat ze met rust."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "Je hebt geen poort gewijzigd. De standaard hierboven is in gebruik."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "Je bent overgestapt op firewalld van Fedora. Wijzig het met firewall-cmd, of ga terug naar de firewall van ONI BLUE."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "Je wijzigingen. Herstellen zet een poort terug op de standaard."
+  "Your login password": {
+    "Your login password": "Je inlogwachtwoord"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Je nieuwe herstelsleutel. De oude werkt niet meer. Schrijf hem op of maak een foto, en bewaar hem buiten deze computer:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "Je wachtwoord is gewijzigd, maar je opgeslagen wachtwoorden gaan nog open met een ouder wachtwoord. Los het op via de pagina 'Opgeslagen wachtwoorden'."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Met je wachtwoord log je in. Het verandert nooit iets aan de schijf: bij het opstarten opent de schijf met het wachtwoord van het hoofdaccount (%1)."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "Je herstelsleutel opent de schijf ook."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "Je regels hieronder bepalen welke poorten andere computers op je netwerk kunnen bereiken. Poorten die geen regel noemt, volgen Fedora Workstation: 1025 tot 65535 open, voor games en apps die je zelf draait, en 1 tot 1024 gesloten. Je eigen uitgaande verbindingen worden nooit geblokkeerd."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "Je opgeslagen wachtwoorden zijn vergrendeld"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "Je opgeslagen wachtwoorden zijn open"
   },
   "firewalld decides.": {
     "firewalld decides.": "firewalld beslist."

@@ -5,17 +5,32 @@
   "%1 hours": {
     "%1 hours": "%1 timmar"
   },
-  "%1 is back to the default.": {
-    "%1 is back to the default.": "%1 är tillbaka till standard."
-  },
   "%1 is closed.": {
     "%1 is closed.": "%1 är stängt."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1 är borttaget."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "%1 är installerat. Öppna det här eller från startprogrammet."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 är av: portarna är stängda."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 är på: andra enheter i ditt nätverk kan nå den."
   },
   "%1 is open to your network.": {
     "%1 is open to your network.": "%1 är öppet för ditt nätverk."
   },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 har hand om dina sparade lösenord"
+  },
   "1 week": {
     "1 week": "1 vecka"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password lämnar ut nycklarna i dina valv."
   },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "En PIN-kod kräver en krypterad disk, och den här disken är inte krypterad."
@@ -28,6 +43,9 @@
   },
   "Add a fingerprint": {
     "Add a fingerprint": "Lägg till ett fingeravtryck"
+  },
+  "Add a rule": {
+    "Add a rule": "Lägg till en regel"
   },
   "Add a security key": {
     "Add a security key": "Lägg till en säkerhetsnyckel"
@@ -50,8 +68,14 @@
   "All ten fingers are added.": {
     "All ten fingers are added.": "Alla tio fingrar är tillagda."
   },
-  "Apps": {
-    "Apps": "Appar"
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "Appar frågar den efter sina inloggningar i stället för nyckelringen."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "Appar kan inte spara inloggningar förrän den körs. Logga ut och in igen."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Appar som Claude och VS Code sparar sina inloggningar i nyckelringen. Den öppnas med ditt inloggningslösenord när du loggar in, så de loggar in av sig själva."
   },
   "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
     "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "Vid start skriver du diskens lösenord och kommer sedan direkt till skrivbordet, som en telefon efter PIN-koden. Låsskärmen frågar fortfarande efter ditt lösenord eller din PIN-kod. Sparade lösenord (nyckelringen) förblir låsta tills en app behöver ett: skriv då ditt lösenord en gång."
@@ -59,11 +83,14 @@
   "Auto-login": {
     "Auto-login": "Automatisk inloggning"
   },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "Automatisk inloggning hoppar över ditt lösenord, så de förblir låsta tills du skriver det: nedan, eller när en app frågar."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden lämnar ut nycklarna i ditt valv."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Blockerad av brandväggen."
-  },
-  "Both": {
-    "Both": "Båda"
   },
   "Cancel": {
     "Cancel": "Avbryt"
@@ -77,9 +104,6 @@
   "Close": {
     "Close": "Stäng"
   },
-  "Closed": {
-    "Closed": "Stängd"
-  },
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "Det gick inte att ändra lösenordet. Inget ändrades."
   },
@@ -92,11 +116,20 @@
   "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
     "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS svarar inte. Automatisk inloggning finns i DMS Inställningar → Välkomstskärm."
   },
+  "Delete": {
+    "Delete": "Ta bort"
+  },
   "Didn't catch that. Touch again, the whole fingertip.": {
     "Didn't catch that. Touch again, the whole fingertip.": "Det registrerades inte. Tryck igen, med hela fingertoppen."
   },
+  "Don't know the older password?": {
+    "Don't know the older password?": "Vet du inte det äldre lösenordet?"
+  },
   "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
     "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Klart: lösenordet för %1 är ändrat. PIN-koden är avstängd och de sparade lösenorden börjar tomma."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "Klart: en ny, tom nyckelring öppnas med ditt inloggningslösenord. Appar ber dig logga in igen, en gång."
   },
   "Done: the chip forgot the wrong tries.": {
     "Done: the chip forgot the wrong tries.": "Klart: chipet glömde de felaktiga försöken."
@@ -115,6 +148,12 @@
   },
   "Each person sets their own PIN here. In a terminal: ujust pin.": {
     "Each person sets their own PIN here. In a terminal: ujust pin.": "Var och en ställer in sin egen PIN-kod här. I en terminal: ujust pin."
+  },
+  "Edit": {
+    "Edit": "Redigera"
+  },
+  "Edit rule": {
+    "Edit rule": "Redigera regel"
   },
   "Every port is open to everyone on your network. It stays off until you turn it on.": {
     "Every port is open to everyone on your network. It stays off until you turn it on.": "Alla portar är öppna för alla i ditt nätverk. Brandväggen förblir avstängd tills du slår på den."
@@ -146,14 +185,35 @@
   "Firewall": {
     "Firewall": "Brandvägg"
   },
+  "Fix it": {
+    "Fix it": "Åtgärda"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "Fixat: de öppnas med ditt inloggningslösenord nu, och varje gång du loggar in."
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "För lösenorden du använder på webbplatser. Var och en har ett webbläsartillägg: lägg till det i din webbläsare också."
+  },
   "Forget wrong tries": {
     "Forget wrong tries": "Glöm felaktiga försök"
   },
+  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
+    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "Från 1Passwords eget förråd, med webbläsarkoppling och SSH-agent. Installeras i en terminal."
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "Från Flathub, publicerad av Bitwarden."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "Från Flathub. Dina lösenord stannar i en enda fil på den här datorn, utan konto."
+  },
+  "Get it": {
+    "Get it": "Hämta"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "Ge regeln ett namn, högst 40 tecken."
+  },
   "Got it. Lift and touch again.": {
     "Got it. Lift and touch again.": "Uppfattat. Lyft fingret och tryck igen."
-  },
-  "Host a Minecraft world (Java Edition)": {
-    "Host a Minecraft world (Java Edition)": "Vara värd för en Minecraft-värld (Java Edition)"
   },
   "How long the PIN works after your password": {
     "How long the PIN works after your password": "Hur länge PIN-koden fungerar efter ditt lösenord"
@@ -164,8 +224,32 @@
   "In a terminal: ujust password.": {
     "In a terminal: ujust password.": "I en terminal: ujust password."
   },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "I en terminal: ujust passwords."
+  },
+  "Install": {
+    "Install": "Installera"
+  },
+  "Installed": {
+    "Installed": "Installerat"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "Installerar %1 från Flathub. Det kan ta några minuter…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Håll mapparna lika på dina enheter"
+  },
+  "Keyring": {
+    "Keyring": "Nyckelring"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "T.ex. 25565, 6000-6010 eller 80, 443"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "T.ex. Minecraft-server"
   },
   "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
     "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Som på en telefon: efter att du skrivit ditt lösenord loggar en kort PIN-kod in dig och låser upp skärmen. Ditt lösenord behövs fortfarande efter en omstart och var 72:e timme, eller den tid du väljer nedan. Efter 5 felaktiga PIN-koder krävs lösenordet igen. Ditt lösenord fungerar alltid."
@@ -176,11 +260,14 @@
   "Listening now": {
     "Listening now": "Lyssnar nu"
   },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
   "Log in automatically": {
     "Log in automatically": "Logga in automatiskt"
   },
-  "Log in from another computer. The SSH server must be on too.": {
-    "Log in from another computer. The SSH server must be on too.": "Logga in från en annan dator. SSH-servern måste också vara på."
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "Logga in från en annan dator när SSH-servern är på"
   },
   "Main account: opens the disk": {
     "Main account: opens the disk": "Huvudkonto: öppnar disken"
@@ -188,8 +275,14 @@
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "Huvudkonto: ditt lösenord öppnar disken"
   },
+  "Make them open with your login password": {
+    "Make them open with your login password": "Få dem att öppnas med ditt inloggningslösenord"
+  },
   "Maximize": {
     "Maximize": "Maximera"
+  },
+  "Name": {
+    "Name": "Namn"
   },
   "New PIN, 4 to 12 digits (empty: keep it)": {
     "New PIN, 4 to 12 digits (empty: keep it)": "Ny PIN-kod, 4 till 12 siffror (tomt: behåll)"
@@ -202,6 +295,9 @@
   },
   "New recovery key": {
     "New recovery key": "Ny återställningsnyckel"
+  },
+  "New rule": {
+    "New rule": "Ny regel"
   },
   "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
     "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "Ingen fingeravtrycksläsare hittades. Vissa läsare behöver en drivrutin som ONI BLUE inte har ännu."
@@ -221,8 +317,8 @@
   "On: from the next start, you go straight to your desktop.": {
     "On: from the next start, you go straight to your desktop.": "På: från nästa start kommer du direkt till skrivbordet."
   },
-  "On: other computers on your network can reach the app here.": {
-    "On: other computers on your network can reach the app here.": "På: andra datorer i ditt nätverk kan nå appen här."
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "På: andra enheter i ditt nätverk kan nå regelns portar. Av: de är stängda."
   },
   "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
     "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Ett steg till: DMS tillämpar det. Tryck på Tillämpa ändringar i DMS Inställningar → Välkomstskärm. Den frågar efter ditt lösenord en gång."
@@ -251,11 +347,8 @@
   "Open DMS Settings → Users": {
     "Open DMS Settings → Users": "Öppna DMS Inställningar → Användare"
   },
-  "Open to your network": {
-    "Open to your network": "Öppen för ditt nätverk"
-  },
-  "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": {
-    "Other computers on your network can reach ports 1025 to 65535, for games, file sharing and apps you run, like on Fedora Workstation. Ports 1 to 1024 are closed, SSH (22) among them. Your own connections out are never blocked.": "Andra datorer i ditt nätverk kan nå portarna 1025 till 65535, för spel, fildelning och appar du kör, som i Fedora Workstation. Portarna 1 till 1024 är stängda, SSH (22) inräknad. Dina egna utgående anslutningar blockeras aldrig."
+  "Open them": {
+    "Open them": "Öppna dem"
   },
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Andra enheter i ditt nätverk kan nå den."
@@ -290,17 +383,26 @@
   "Password": {
     "Password": "Lösenord"
   },
+  "Password manager": {
+    "Password manager": "Lösenordshanterare"
+  },
   "Pick how long the PIN works.": {
     "Pick how long the PIN works.": "Välj hur länge PIN-koden fungerar."
   },
-  "Port, like 8080 or 6000-6010": {
-    "Port, like 8080 or 6000-6010": "Port, som 8080 eller 6000-6010"
+  "Port %1": {
+    "Port %1": "Port %1"
   },
   "Ports": {
     "Ports": "Portar"
   },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "Portar: ett tal från 1 till 65535, ett intervall som 6000-6010, eller flera med kommatecken emellan."
+  },
   "Programs on this computer waiting for connections. Start a server and it shows up here.": {
     "Programs on this computer waiting for connections. Start a server and it shows up here.": "Program på den här datorn som väntar på anslutningar. Starta en server så visas den här."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "Protokoll. Osäker? Välj TCP och UDP."
   },
   "Recovery key": {
     "Recovery key": "Återställningsnyckel"
@@ -317,20 +419,35 @@
   "Remove security keys": {
     "Remove security keys": "Ta bort säkerhetsnycklar"
   },
-  "Reset": {
-    "Reset": "Återställ"
-  },
   "Reset password": {
     "Reset password": "Återställ lösenord"
   },
   "Restore": {
     "Restore": "Återställ"
   },
+  "Rules": {
+    "Rules": "Regler"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "SSH-nycklar"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "SSH-nycklar: %1. Nya terminaler använder den; appar som redan är öppna behåller den gamla tills du loggar ut."
+  },
   "Save": {
     "Save": "Spara"
   },
+  "Saved passwords": {
+    "Saved passwords": "Sparade lösenord"
+  },
   "Saved.": {
     "Saved.": "Sparat."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "Sparat: %1."
   },
   "Security": {
     "Security": "Säkerhet"
@@ -371,8 +488,26 @@
   "Standard account": {
     "Standard account": "Standardkonto"
   },
+  "Start over": {
+    "Start over": "Börja om"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "Börja om: en ny, tom nyckelring öppnas med ditt inloggningslösenord (skriv det ovan). Appar ber dig logga in igen, en gång. Den gamla sparas undan och tas aldrig bort."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Säker? Inloggningarna i den gamla nyckelringen finns kvar i en fil, men ingen kan läsa dem utan det äldre lösenordet."
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
   "System service": {
     "System service": "Systemtjänst"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP och UDP"
   },
   "That account's password can't be reset here.": {
     "That account's password can't be reset here.": "Det kontots lösenord kan inte återställas här."
@@ -391,6 +526,12 @@
   },
   "That recovery key doesn't open the disk.": {
     "That recovery key doesn't open the disk.": "Den återställningsnyckeln öppnar inte disken."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "Det är inte lösenordet de öppnas med."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "Det är inte ditt inloggningslösenord."
   },
   "The PIN again": {
     "The PIN again": "PIN-koden igen"
@@ -422,8 +563,23 @@
   "The firewall's state couldn't be read.": {
     "The firewall's state couldn't be read.": "Brandväggens status kunde inte läsas."
   },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "Nyckelringen lämnar ut nycklarna i ~/.ssh. En nyckel med lösenfras frågar efter den första gången."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "Nyckelringen körs inte"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "Nyckelringen körs inte. Logga ut och in igen och försök sedan igen."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "Nyckelringens status gick inte att läsa."
+  },
   "The new password again": {
     "The new password again": "Det nya lösenordet igen"
+  },
+  "The older password": {
+    "The older password": "Det äldre lösenordet"
   },
   "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
     "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Säkerhetschipet svarar inte: använd din återställningsnyckel vid start och ställ sedan in chipet igen nedan."
@@ -443,8 +599,20 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "De här lyssnar på localhost, så andra enheter kan inte nå dem, med eller utan brandvägg. För att testa en från en annan enhet, starta den på 0.0.0.0."
   },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "De öppnades inte med ditt inloggningslösenord, så appar som Claude frågar efter ett äldre. Det händer när ditt lösenord ändrades någonstans där de inte kunde följa med. Åtgärda det nedan."
+  },
+  "They open with an older password": {
+    "They open with an older password": "De öppnas med ett äldre lösenord"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "De öppnades med ditt inloggningslösenord. När du ändrar det på sidan ”Lösenord”, eller med passwd i en terminal, följer de med."
+  },
   "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
     "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "De finns kvar på den här datorn. Slå på dem även för inloggningsskärmen i Inställningar → Välkomstskärm. Låt ”Use system PAM authentication” i Inställningar → Lock screen vara av: när den är på lämnar DMS fingeravtryck och nycklar utanför."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "De är öppna. Appar kan logga in nu."
   },
   "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
     "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Den här datorn har ett säkerhetschip som disken inte använder än. Med det stoppas felaktiga försök vid start, och lösenordet kan vara kortare."
@@ -482,11 +650,17 @@
   "Turn on PIN": {
     "Turn on PIN": "Slå på PIN-kod"
   },
+  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
+    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Slå på dess agent: i 1Password, Settings → Developer → Use the SSH agent."
+  },
+  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
+    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Slå på dess agent: i Bitwarden, Settings → Enable SSH agent."
+  },
   "Type a new password.": {
     "Type a new password.": "Skriv ett nytt lösenord."
   },
-  "Type a port from 1 to 65535, or a range like 6000-6010.": {
-    "Type a port from 1 to 65535, or a range like 6000-6010.": "Skriv en port från 1 till 65535, eller ett intervall som 6000-6010."
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "Skriv det äldre lösenordet de öppnas med och sedan ditt inloggningslösenord. Från och med då öppnas de när du loggar in."
   },
   "Type your password in the window that opened.": {
     "Type your password in the window that opened.": "Skriv ditt lösenord i fönstret som öppnades."
@@ -494,14 +668,23 @@
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "Använd ONI BLUEs brandvägg"
   },
+  "Use its browser extension, from your browser's add-on store.": {
+    "Use its browser extension, from your browser's add-on store.": "Använd dess webbläsartillägg, från webbläsarens tilläggsbutik."
+  },
   "Use the security chip": {
     "Use the security chip": "Använd säkerhetschipet"
   },
   "Web server": {
     "Web server": "Webbserver"
   },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "Vilken app som lämnar dina nycklar till ssh och git."
+  },
   "Who on your network may connect to this computer.": {
     "Who on your network may connect to this computer.": "Vilka i ditt nätverk som får ansluta till den här datorn."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "Med 1Password eller Bitwarden installerat kan du välja det här i stället."
   },
   "With this disk the password needs at least %1 characters.": {
     "With this disk the password needs at least %1 characters.": "Med den här disken måste lösenordet vara minst %1 tecken."
@@ -509,23 +692,29 @@
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Jobbar på det. Det kan ta en minut…"
   },
+  "Yes, delete it": {
+    "Yes, delete it": "Ja, ta bort den"
+  },
+  "Yes, start over": {
+    "Yes, start over": "Ja, börja om"
+  },
   "You": {
     "You": "Du"
   },
   "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
     "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Du har också egna regler i /etc/oni-blue/firewall.d. Den här sidan låter dem vara."
   },
-  "You haven't changed any port. The default above is in use.": {
-    "You haven't changed any port. The default above is in use.": "Du har inte ändrat någon port. Standarden ovan används."
-  },
   "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
     "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "Du bytte till Fedoras firewalld. Ändra det med firewall-cmd, eller gå tillbaka till ONI BLUEs brandvägg."
   },
-  "Your changes. Reset puts a port back to the default.": {
-    "Your changes. Reset puts a port back to the default.": "Dina ändringar. Återställ sätter tillbaka en port till standard."
+  "Your login password": {
+    "Your login password": "Ditt inloggningslösenord"
   },
   "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
     "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Din nya återställningsnyckel. Den gamla fungerar inte längre. Skriv ner den eller ta ett foto, och förvara den långt från den här datorn:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "Ditt lösenord ändrades, men dina sparade lösenord öppnas fortfarande med ett äldre. Åtgärda det på sidan ”Sparade lösenord”."
   },
   "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
     "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Ditt lösenord loggar in dig. Det ändrar aldrig disken: vid start öppnas disken med huvudkontots lösenord (%1)."
@@ -541,6 +730,15 @@
   },
   "Your recovery key opens the disk too.": {
     "Your recovery key opens the disk too.": "Din återställningsnyckel öppnar också disken."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "Dina regler nedan bestämmer vilka portar andra datorer i ditt nätverk kan nå. Portar som ingen regel nämner följer Fedora Workstation: 1025 till 65535 öppna, för spel och appar du kör, och 1 till 1024 stängda. Dina egna utgående anslutningar blockeras aldrig."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "Dina sparade lösenord är låsta"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "Dina sparade lösenord är öppna"
   },
   "firewalld decides.": {
     "firewalld decides.": "firewalld bestämmer."
