@@ -247,7 +247,9 @@ Bazaar's **Curated** tab lists the apps people need for work, so you don't have 
 their names: meetings and chat, remote desktops, office and email, and 3D printing.
 Once a slicer is installed, AI agents can use it too: `prusa-slicer`, `orca-slicer`,
 `bambu-studio`, `CuraEngine` and `openscad` work in a terminal, so an agent can make a
-model and slice it for you.
+model and slice it for you. PancakeSlicer, which comes as an AppImage, works too: open
+it with Gear Lever, and `pancakeslicer-cli mcp` connects an agent to it (for Claude Code:
+`claude mcp add pancakeslicer -- pancakeslicer-cli mcp`).
 
 | You need… | How |
 |---|---|

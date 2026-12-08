@@ -279,7 +279,7 @@ systemctl --global enable oo7-daemon.service  # the password store; takes the lo
 # Fedora's file has a tab before postlogin
 grep -q pam_oo7 /etc/pam.d/passwd || sed -i 's/^\(password[[:space:]]*substack[[:space:]]*postlogin\)$/-password   optional\tpam_oo7.so\n\1/' /etc/pam.d/passwd
 chmod 0755 /usr/libexec/oni-blue/passwords /usr/libexec/oni-blue/bin/bw /usr/libexec/oni-blue/bin/keepassxc-cli \
-    /usr/libexec/oni-blue/flatpak-cli \
+    /usr/libexec/oni-blue/flatpak-cli /usr/libexec/oni-blue/bin/pancakeslicer-cli \
     /usr/libexec/oni-blue/electron-keyring /usr/libexec/oni-blue/autologin-keyring /usr/libexec/oni-blue/lock-1password
 systemctl --global enable oni-passwords-check.service
 # Auto-login opens the keyring with the password typed at start-up (pam.d/oni-keyring-open);
@@ -486,6 +486,9 @@ for w in prusa-slicer orca-slicer bambu-studio CuraEngine openscad; do
     grep -q "^    $w)" /usr/libexec/oni-blue/flatpak-cli
 done
 ( set +e; out=$(/usr/libexec/oni-blue/bin/prusa-slicer --help 2>&1); [ $? = 127 ] && echo "$out" | grep -q 'Bazaar' )
+# PancakeSlicer's CLI and MCP server, from its AppImage (mounted per run: setpriv's pdeathsig unmounts)
+test -x /usr/libexec/oni-blue/bin/pancakeslicer-cli && bash -n /usr/libexec/oni-blue/bin/pancakeslicer-cli && command -v setpriv >/dev/null
+( set +e; out=$(HOME=/nonexistent /usr/libexec/oni-blue/bin/pancakeslicer-cli mcp 2>&1); [ $? = 127 ] && echo "$out" | grep -q 'Gear Lever' )
 # VM apps: virt-viewer's window (run-vm.sh), virt-manager, libvirt by socket activation
 command -v remote-viewer virt-manager swtpm
 systemctl is-enabled virtqemud.socket virtnetworkd.socket

@@ -1141,6 +1141,23 @@ rendering things." What each kind needs, and where it comes from:
     definition (`-j …/creality_ender3.def.json -e0 -j …/creality_base_extruder_0.def.json`)
     and a few settings Cura's window would fill in (`-s roofing_layer_count=0 -s
     flooring_layer_count=0` for the Ender 3).
+  - **PancakeSlicer** (an OrcaSlicer-based app, github.com/ZimengXiong/PancakeSlicer, AGPL)
+    ships only as an AppImage, which Gear Lever keeps as `~/AppImages/pancakeslicer.appimage`.
+    Its CLI and MCP server are bundled inside (`resources/engine/orca-webapp-server`).
+    `/usr/libexec/oni-blue/bin/pancakeslicer-cli` finds the AppImage (Gear Lever's folder,
+    `~/Applications`, `~/Downloads`, or `PANCAKESLICER_APPIMAGE`), mounts it with
+    `--appimage-mount` and runs the CLI from the mount. Then it becomes the CLI (`exec`),
+    so MCP's stdin and signals reach it directly. `setpriv --pdeathsig TERM` ends the
+    mount when the CLI ends, even after `kill -9`. `pancakeslicer-cli mcp` talks to the open
+    app (it reads `~/.config/PancakeSlicer/local-connection.json`). `pancakeslicer-cli mcp
+    --local` runs its own engine with no app open: the wrapper adds the engine, resources,
+    the app's preset folder and the two manifest variables, the same ones the app passes
+    its server. To add it to Claude Code: `claude mcp add pancakeslicer -- pancakeslicer-cli mcp`.
+    Tested 2026-12-08 in the VM with the 0.5.14 AppImage (`check-pancake.sh`):
+    - the app opens, and `mcp` reaches it;
+    - `mcp --local` lists 18 tools, slices a cube on "Prusa MK4S 0.4 nozzle" and downloads
+      293 KB of G-code;
+    - nothing stays mounted afterwards, even after `kill -9`.
 
 Tested 2026-12-08 in the VM (`check-maker.sh`, 14 checks). Before the change, an
 AppImage with the old runtime stopped with "fuse: failed to exec fusermount", and a USB

@@ -1,0 +1,47 @@
+#!/bin/bash
+# PancakeSlicer's command line and MCP server (`pancakeslicer-cli mcp`), from the
+# PancakeSlicer AppImage (github.com/ZimengXiong/PancakeSlicer; Gear Lever keeps it as
+# ~/AppImages/pancakeslicer.appimage). The app bundles the CLI at
+# resources/engine/orca-webapp-server: each run mounts the AppImage, runs it from there
+# and unmounts, so it always matches the app you have.
+#   pancakeslicer-cli mcp           talks to the open PancakeSlicer app
+#   pancakeslicer-cli mcp --local   runs its own engine (the app's presets), no app needed
+# This folder is last in PATH: a pancakeslicer-cli of your own comes first.
+# docs/MAINTAINING.md -> 3D printing and maker boards.
+ai=${PANCAKESLICER_APPIMAGE:-}
+if [ -z "$ai" ]; then
+    ai=$(ls -t "$HOME"/AppImages/[Pp]ancake[Ss]licer*.[Aa]pp[Ii]mage "$HOME"/Applications/[Pp]ancake[Ss]licer*.[Aa]pp[Ii]mage \
+        "$HOME"/Downloads/[Pp]ancake[Ss]licer*.[Aa]pp[Ii]mage 2>/dev/null | head -n 1)
+fi
+if [ -z "$ai" ] || [ ! -f "$ai" ]; then
+    echo "pancakeslicer-cli comes with the PancakeSlicer app: download its AppImage from" \
+         "https://github.com/ZimengXiong/PancakeSlicer/releases and open it with Gear Lever." >&2
+    exit 127
+fi
+[ -x "$ai" ] || chmod u+x "$ai" 2>/dev/null
+
+# The AppImage stays mounted while its runtime waits. This script becomes the CLI (exec,
+# below), so stdin, stdout and signals reach it directly, and pdeathsig stops the
+# runtime, which unmounts, when the CLI ends, however it ends.
+coproc MOUNT { exec setpriv --pdeathsig TERM -- "$ai" --appimage-mount; }
+read -r -t 30 mnt <&"${MOUNT[0]}"
+engine=$mnt/resources/engine
+if [ -z "$mnt" ] || [ ! -x "$engine/orca-webapp-server" ]; then
+    echo "pancakeslicer-cli: $ai has no resources/engine/orca-webapp-server (not PancakeSlicer, or a new layout)." >&2
+    exit 1
+fi
+
+# mcp --local: the engine, its resources and the app's own presets, as the app starts it
+args=("$@")
+if [ "${1:-}" = mcp ] && [[ " $* " == *" --local "* || " $* " == *" -local "* ]]; then
+    extra=()
+    [[ " $* " == *" --tool"* || " $* " == *" -tool"* ]] || extra+=(--tool "$engine/nonplanar_slice_tool")
+    [[ " $* " == *" --resources"* || " $* " == *" -resources"* ]] || extra+=(--resources "$engine/resources")
+    [[ " $* " == *" --data-dir"* || " $* " == *" -data-dir"* ]] || extra+=(--data-dir "${XDG_CONFIG_HOME:-$HOME/.config}/PancakeSlicer/data")
+    args=(mcp "${extra[@]}" "${@:2}")
+    # the engine's build records, which the app hands its server the same way
+    [ -f "$engine/surface-manifest.json" ] && export ORCA_WEB_SURFACE_MANIFEST=$engine/surface-manifest.json
+    [ -f "$engine/artifact-qualification.ready" ] && export ORCA_WEB_ARTIFACT_QUALIFICATION=$engine/artifact-qualification.ready
+fi
+export LD_LIBRARY_PATH="$engine/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$engine/orca-webapp-server" "${args[@]}"
