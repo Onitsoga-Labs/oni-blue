@@ -91,8 +91,12 @@ def main():
                 print(f"autologin-keyring: {user}'s keyring didn't start within {WAIT} s")
                 return 0
             time.sleep(0.5)
-        pam.pam_open_session(h, PAM_SILENT)     # pam_oo7 hands it over
+        rc = pam.pam_open_session(h, PAM_SILENT)     # pam_oo7 hands it over
         pam.pam_close_session(h, PAM_SILENT)
+        if rc != 0:
+            print(f"autologin-keyring: pam_oo7 couldn't hand the start-up password to {user}'s keyring "
+                  f"(PAM error {rc}); the keyring asks when an app needs it", file=sys.stderr)
+            return 1
         print(f"autologin-keyring: handed the start-up password to {user}'s keyring")
         return 0
     finally:
