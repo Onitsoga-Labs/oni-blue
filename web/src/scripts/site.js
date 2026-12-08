@@ -8,6 +8,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const hover = matchMedia('(hover: hover) and (pointer: fine)');
 const root = document.documentElement;
 root.classList.add('js');
+// A link's #part, decoded. A broken one (#%E0%A4) would throw and stop this whole script.
+const unhash = (h) => { try { return decodeURIComponent(h); } catch { return h; } };
 
 function page(ctl) {
 // Window and document listeners belong to this page and go when it does
@@ -226,7 +228,7 @@ if (sectionsPop) {
   sectionLinks.forEach((a) => a.addEventListener('click', () => sectionsPop.hidePopover()));
 }
 
-spy([...document.querySelectorAll('.toc a')], (a) => decodeURIComponent(a.hash.slice(1)));
+spy([...document.querySelectorAll('.toc a')], (a) => unhash(a.hash.slice(1)));
 
 // --- Focus follows the mouse, as in Hyprland; on touch, the window in the middle -------
 const focus = (win) => {
@@ -899,7 +901,7 @@ document.querySelectorAll('[data-knobs-more]').forEach((b) => b.addEventListener
 
 // A question linked from the launcher opens
 const openAnswer = () => {
-  const d = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  const d = location.hash.length > 1 ? document.getElementById(unhash(location.hash.slice(1))) : null;
   if (d?.matches('details')) d.open = true;
 };
 addEventListener('hashchange', openAnswer);
@@ -1111,7 +1113,7 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
 
   // A link to a part of the wizard (#usb, #experimental) opens its step
   const toHash = () => {
-    const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const target = location.hash.length > 1 ? document.getElementById(unhash(location.hash.slice(1))) : null;
     const pane = target?.closest('[data-pane]');
     if (!pane || !picker.contains(pane)) return;
     if (target === risk) openRisk();
@@ -1139,8 +1141,10 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
     if (!kind) return;
     const g = byId(GRAPHICS, kind);
     if (g && !touched) check('graphics', g.id);
+    // Browsers draw with a laptop's built-in chip, so a laptop with NVIDIA too shows as Intel or AMD
+    const hybrid = kind === 'amd-intel' ? ' If this laptop also has an NVIDIA chip, pick NVIDIA: browsers often report only the built-in one.' : '';
     graphicsLine.textContent = g
-      ? `Your browser reports ${rendererName(raw)}, so we picked ${g.name}. Installing on a different PC? Pick its graphics. Nothing was sent anywhere.`
+      ? `Your browser reports ${rendererName(raw)}, so we picked ${g.name}.${hybrid} Installing on a different PC? Pick its graphics. Nothing was sent anywhere.`
       : `Your browser reports ${rendererName(raw)}, an NVIDIA chip. Pick its series below. Nothing was sent anywhere.`;
     graphicsLine.hidden = false;
   };

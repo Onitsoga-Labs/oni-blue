@@ -20,7 +20,8 @@ const ISSUES = `${GITHUB}/issues`;
     <section class="win span-7" aria-labelledby="msg-title">
       <h2 class="win-head" id="msg-title"><Icon name="envelope-simple" />New message</h2>
 
-      <form class="contact-form" data-contact>
+      <!-- Hidden without JavaScript (it sends through site.js); POST, so a message never ends up in a URL -->
+      <form class="contact-form needs-js" data-contact method="post">
         <fieldset class="field">
           <legend>What’s it about?</legend>
           <div class="seg topics">
@@ -68,6 +69,17 @@ const ISSUES = `${GITHUB}/issues`;
           <p class="actions"><button class="ghost" type="button" data-again><Icon name="pencil-simple" />Write another</button></p>
         </div>
       </div>
+
+      <noscript>
+        <div class="contact-done">
+          <Icon name="github-logo" />
+          <div>
+            <h3>The form needs JavaScript</h3>
+            <p>It’s off in this browser. Open an issue on GitHub instead, and we’ll see it there.</p>
+            <p class="actions"><a class="button" href={ISSUES}><Icon name="github-logo" />Open an issue</a></p>
+          </div>
+        </div>
+      </noscript>
 
       <div class="contact-done" data-off hidden>
         <Icon name="github-logo" />

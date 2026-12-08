@@ -5,6 +5,13 @@ import { checksum, fileUrl, groupBuilds, listBuilds, renderBuilds } from './buil
 import { contact } from './contact.js';
 import { capitals } from '../src/lib/caps.js';
 
+// One bucket listing a minute per Worker instance, not one per visitor (R2 bills each list)
+let listed = { at: 0, builds: null };
+async function builds(bucket) {
+  if (!listed.builds || Date.now() - listed.at > 60_000) listed = { at: Date.now(), builds: await listBuilds(bucket) };
+  return listed.builds;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -18,7 +25,7 @@ export default {
     if (url.pathname === '/download/latest') {
       const image = url.searchParams.get('image') ?? 'oni-blue-dx';
       const arch = url.searchParams.get('arch') ?? 'x86_64';
-      const [latest] = (await listBuilds(env.FILES)).filter((b) => b.image === image && b.arch === arch);
+      const [latest] = (await builds(env.FILES)).filter((b) => b.image === image && b.arch === arch);
       const to = latest ? fileUrl(env.FILES_URL, latest.key) : new URL('/download/', url).href;
       return new Response(null, { status: 302, headers: { location: to, 'cache-control': 'no-store' } });
     }
@@ -30,10 +37,11 @@ export default {
     if (!page.ok) return page;
     let block;
     try {
-      const builds = await listBuilds(env.FILES);
-      const shas = {};
-      for (const g of groupBuilds(builds)) shas[g.builds[0].key] = await checksum(env.FILES, g.builds[0]);
-      block = capitals(renderBuilds(builds, shas, env.FILES_URL), true);
+      const all = await builds(env.FILES);
+      const newest = groupBuilds(all).map((g) => g.builds[0]);
+      const sums = await Promise.all(newest.map((b) => checksum(env.FILES, b)));   // at once, not one by one
+      const shas = Object.fromEntries(newest.map((b, i) => [b.key, sums[i]]));
+      block = capitals(renderBuilds(all, shas, env.FILES_URL), true);
     } catch (error) {
       console.error('download list failed', error);
       return page; // the page's own fallback text
