@@ -3968,7 +3968,11 @@ agent configured correctly", and didn't say why; "maybe we should be more explic
   The program is `usr/lib/proton-pass/Proton Pass`, with a space: menu entries quote it
   the Desktop Entry way (double quotes, `exec_quote` in ai-tools; DMS's launcher and `gio`
   read that), and `TryExec=` stays unquoted.
-- Installed ones open with `uwsm app -- <desktop id>`.
+- Installed ones open with `uwsm app -- <desktop id>`. The helper picks the first of each
+  manager's entries that's there and not hidden, as launchers do. 1Password 8.12 renamed
+  its entry to `com.onepassword.OnePassword.desktop` and still ships `1password.desktop`
+  with `Hidden=true`, which uwsm refuses ("Entry ... is hidden"), so Open did nothing until
+  2026-12-08. Checked in the VM on 1Password 8.12.48: Open shows its window.
 - **Other password managers**, a card of links to each maker's download page (owner,
   2026-12-07: "get all the popular ones in there. Dashlane, if there are Linux versions"):
   Dashlane, NordPass, LastPass and RoboForm work through their browser extensions; Keeper

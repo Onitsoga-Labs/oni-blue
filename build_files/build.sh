@@ -1208,7 +1208,8 @@ grep -B1 '^password[[:space:]]*substack[[:space:]]*postlogin' /etc/pam.d/passwd 
 test -x /usr/libexec/oni-blue/passwords && test -u /usr/sbin/unix_chkpwd
 ( t=$(mktemp -d); HOME=$t XDG_RUNTIME_DIR=$t DBUS_SESSION_BUS_ADDRESS=unix:path=$t/none USER=nobody \
     timeout 60 /usr/libexec/oni-blue/passwords status | jq -e '.login == "none" and .ssh == "keyring" and (.managers | length) == 5 and .clis.pass and .clis.gopass and .clis.lpass and .clis.rbw and (.clis.bw | not)
-      and .sshState["1password"] == "off" and .sshState.bitwarden == "off" and (.sshReady.keyring | not)'; rm -rf "$t" )
+      and .sshState["1password"] == "off" and .sshState.bitwarden == "off" and (.sshReady.keyring | not)
+      and ([.managers[] | select(.id == "1password") | .desktop][0] == "com.onepassword.OnePassword.desktop")'; rm -rf "$t" )
 # Bazaar hides what the Security and AI Tools apps install better: it reads the list
 # through host-etc, which the override linked into /var/lib/flatpak/overrides gives it
 for a in com.onepassword.OnePassword me.proton.Pass ai.opencode.opencode ai.lmstudio.lm-studio; do grep -qx "$a" /etc/bazaar/blocklist.txt; done
