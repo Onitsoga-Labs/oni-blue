@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fake: counts the runs, so the test can tell whether container-apps saw a change
+echo "$*" >> "$FAKE_BOXES/udd.log"

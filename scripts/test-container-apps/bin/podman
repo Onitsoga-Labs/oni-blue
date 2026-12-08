@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fake podman for the container-apps test: the containers are $FAKE_BOXES/ps.json, their
+# upper dirs $FAKE_BOXES/inspect.txt ("id dir" lines). `unshare` runs the command as is.
+case "$1" in
+    ps) cat "$FAKE_BOXES/ps.json" ;;
+    inspect) cat "$FAKE_BOXES/inspect.txt" ;;
+    unshare) shift; exec "$@" ;;
+    *) echo "fake podman: $*" >&2; exit 1 ;;
+esac
