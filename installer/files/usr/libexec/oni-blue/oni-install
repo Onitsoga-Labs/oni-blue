@@ -61,11 +61,13 @@ trap 'die "This step failed: $BASH_COMMAND (line $LINENO)"' ERR
 logto() { mkdir -p "$RUN"; chmod 700 "$RUN"; exec 2>>"$LOG"; }
 need_root() { [ "$(id -u)" = 0 ] || die "The installer needs admin rights."; }
 
-# The device the live system booted from: never offered, never touched.
+# The device the live system booted from: never offered, never touched. Its disk, also
+# when the live files are mounted from the whole device (a dd'd stick), where PKNAME is
+# empty, or through a mapper (Ventoy).
 live_disk() {
     local src
     src="$(findmnt -no SOURCE /run/initramfs/live 2>/dev/null || true)"
-    [ -n "$src" ] && lsblk -no PKNAME "$src" 2>/dev/null | head -1 || true
+    [ -n "$src" ] && lsblk -nrso NAME,TYPE "$src" 2>/dev/null | awk '$2 == "disk" { print $1; exit }' || true
 }
 
 cmd_disks() {
@@ -176,7 +178,7 @@ tpm_lockout() {
     auth="$(head -c 32 /dev/urandom | base64 | tr -d '=+/\n' | head -c 40)"
     install -d -m 0700 "$(dirname "$1")"
     ( umask 077; printf '%s' "$auth" > "$1" ) && sync "$1" || return 0
-    if tpm2_changeauth -c lockout "$auth" >/dev/null 2>&1; then echo set; else rm -f "$1"; fi
+    if tpm2_changeauth -c lockout "file:$1" >/dev/null 2>&1; then echo set; else rm -f "$1"; fi
     return 0
 }
 
@@ -210,6 +212,9 @@ cmd_start() {
         || die "This computer has no TPM 2.0 chip."
     [ -b "$disk" ] || die "$disk isn't a disk."
     [ "$(basename "$disk")" != "$(live_disk)" ] || die "That's the drive ONI BLUE is running from."
+    # Started in BIOS (legacy) mode, bootc installs only GRUB's BIOS part, which a GPT disk
+    # without a BIOS boot partition refuses: the disk was erased and the install failed.
+    [ -d /sys/firmware/efi ] || die "This computer started the stick in BIOS mode. Nothing was erased. Restart, open the boot menu and pick the stick's UEFI entry."
 
     logto
     echo running > "$RUN/state"
@@ -218,8 +223,14 @@ cmd_start() {
     step prepare "Getting the disk ready"
     detail "Erasing $disk ($(lsblk -dnbo SIZE "$disk" | awk '{printf "%d GB", $1/1e9}'))"
     swapoff -a 2>/dev/null || true
-    for p in $(lsblk -lnpo NAME "$disk" | tail -n +2); do umount -R "$p" 2>/dev/null || true; done
+    # Let go of the disk: a try that failed after mounting left the new system mounted and
+    # its encryption open, and the file manager may have a partition open. Else wipefs
+    # and sfdisk find the disk in use, and "Try again" could never work.
+    umount -R "$TARGET" 2>/dev/null || true
+    for p in $(lsblk -lnpo NAME "$disk" | tail -n +2); do umount -A -R "$p" 2>/dev/null || true; done
     vgchange -an 2>/dev/null || true
+    for m in $(lsblk -lnpo NAME,TYPE "$disk" | awk '$2 == "crypt" {print $1}'); do cryptsetup close "$m" 2>/dev/null || true; done
+    rm -f "$RUN/luks" "$RUN/tmpkey"
     # The PC's boot entries for systems on this disk point at these; boot_setup removes them
     lsblk -lno PARTUUID "$disk" 2>/dev/null | grep . > "$RUN/old-partuuids" || true
     wipefs -af "$disk" >/dev/null
@@ -249,7 +260,10 @@ EOF
         step encrypt "Setting up encryption"
         detail "LUKS2, with a temporary key until your password is set"
         head -c 64 /dev/urandom > "$RUN/tmpkey"; chmod 600 "$RUN/tmpkey"
-        cryptsetup luksFormat --batch-mode --type luks2 --key-file "$RUN/tmpkey" "$root"
+        # The fast PBKDF for this slot only: it holds 64 random bytes and is removed at the
+        # end. The password, chip and recovery slots get cryptsetup's argon2id.
+        cryptsetup luksFormat --batch-mode --type luks2 --pbkdf pbkdf2 --pbkdf-force-iterations 1000 \
+            --key-file "$RUN/tmpkey" "$root"
         local luks
         luks="$(cryptsetup luksUUID "$root")"
         cryptsetup open --key-file "$RUN/tmpkey" --allow-discards "$root" "luks-$luks"
@@ -298,7 +312,10 @@ EOF
           [ -n "$used" ] && [ "${total:-0}" -gt 0 ] && echo "PROGRESS $((used * 100 / total)) $used $total"
       done ) &
     local watch=$!
-    bootc install to-filesystem \
+    # The copy writes each layer to a temporary file first ($TMPDIR, else /var/tmp). Here
+    # /var/tmp is the live system's overlay in /run, a tmpfs of 20% of the RAM: a 2 GB
+    # layer didn't fit with 8 GB (VM, 2026-12-08). /tmp is its own tmpfs, 50%.
+    TMPDIR=/tmp bootc install to-filesystem \
         --source-imgref "containers-storage:$IMAGE" \
         --target-imgref "$IMAGE" \
         --skip-fetch-check \
@@ -517,6 +534,9 @@ cmd_finish() {
     user="$(get username)"; full="$(get fullname)"; pass="$(get password)"
     host="$(get hostname)"; tz="$(get timezone)"; keymap="$(get keymap)"
     [[ "$user" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || die "That username can't be used."
+    # bin, man, games...: the live system is the same image, so it has the same names
+    ! getent passwd "$user" >/dev/null && ! getent group "$user" >/dev/null \
+        || die "The system already uses this name. Pick another one."
     [ -n "$pass" ] || die "A password is needed."
     [[ "$host" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,62}$ ]] || host=oni-blue
     [ -n "$tz" ] && [ -e "/usr/share/zoneinfo/$tz" ] || tz=UTC
@@ -646,6 +666,18 @@ cmd_finish() {
         luks="$(cat "$RUN/luks")"
         [ "$chip" = 1 ] && opts=discard,tpm2-device=auto
         echo "luks-$luks UUID=$luks none $opts" >> "$d/etc/crypttab"
+        # The disk's password prompt runs from the initramfs, built with the image, so it
+        # never sees vconsole.conf and would type US: a French password typed on AZERTY
+        # here failed at the first start. Give it the layout the password was typed in
+        # (rd.: the start-up only; later, vconsole.conf and localectl decide).
+        if [ "$keymap" != us ]; then
+            mount -o remount,rw "$TARGET/boot" 2>/dev/null || true
+            ostree admin --sysroot="$TARGET" kargs edit-in-place --append-if-missing="rd.vconsole.keymap=$keymap" >> "$LOG" 2>&1 \
+                || sed -i "/^options / s/\$/ rd.vconsole.keymap=$keymap/" "$TARGET"/boot/loader/entries/ostree-*.conf
+            grep -q " rd.vconsole.keymap=$keymap\b" "$TARGET"/boot/loader/entries/ostree-*.conf \
+                || die "Couldn't set the keyboard for the disk's password."
+            echo "start-up keyboard: $keymap" >> "$LOG"
+        fi
     fi
     # PIN login (ONI-192): only the PIN's hash, made by the installed system's oni-pin;
     # the PIN works once the password was typed (at start-up, or the first login)
@@ -985,10 +1017,8 @@ cmd_unplug_watch() {
     need_root
     trap - ERR; set +e   # never an ERROR here: the install is already done
     [ "$(cat "$RUN/state" 2>/dev/null)" = finished ] || { echo "STICK none"; return 0; }
-    local src disk tran w ld
-    src="$(findmnt -no SOURCE /run/initramfs/live 2>/dev/null || true)"
-    [ -n "$src" ] || { echo "STICK none"; return 0; }
-    disk="$(lsblk -nrso NAME,TYPE "$src" 2>/dev/null | awk '$2 == "disk" { print $1; exit }')"
+    local disk tran w ld
+    disk="$(live_disk)"
     [ -n "$disk" ] && [ -e "/sys/class/block/$disk" ] || { echo "STICK none"; return 0; }
     tran="$(lsblk -dno TRAN "/dev/$disk" 2>/dev/null | tr -d ' ')"
     w=/run/oni-unplug

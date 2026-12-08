@@ -447,7 +447,16 @@ ShellRoot {
         }
         hostName = w
     }
-    readonly property bool userOk: /^[a-z_][a-z0-9_-]{0,31}$/.test(userName)
+    readonly property bool userFree: !takenNames.includes(userName)
+    readonly property bool userOk: /^[a-z_][a-z0-9_-]{0,31}$/.test(userName) && userFree
+    // Names the system already has (bin, man, games, mail...): useradd refuses them, and
+    // that came only after the copy. The live system is the same image, so it has them all.
+    property var takenNames: []
+    Process {
+        running: true
+        command: ["sh", "-c", "getent passwd | cut -d: -f1; getent group | cut -d: -f1"]
+        stdout: StdioCollector { onStreamFinished: root.takenNames = text.split("\n").filter(x => x !== "") }
+    }
     readonly property bool hostOk: /^[A-Za-z0-9][A-Za-z0-9-]{0,62}$/.test(hostName)
     // The password locks the disk too when it's encrypted (owner, 2026-12-02): with a
     // working TPM chip at least 6 characters, not a common one (the chip stops guessing
@@ -701,7 +710,12 @@ ShellRoot {
         id: listDisks
         command: ["sudo", "-n", root.backend, "disks"]
         running: true
-        stdout: StdioCollector { onStreamFinished: { try { root.disks = JSON.parse(text) } catch (e) { root.disks = [] } } }
+        // Read again each time the disk page opens: a disk plugged in later shows up, and
+        // after a failed try the tags are current. The pick stays if its disk is still here.
+        stdout: StdioCollector { onStreamFinished: {
+            try { root.disks = JSON.parse(text) } catch (e) { root.disks = [] }
+            if (root.disk) root.disk = root.disks.find(d => d.path === root.disk.path) || null
+        } }
     }
     Process {
         id: listZones
@@ -984,6 +998,8 @@ ShellRoot {
     function tryAgain() {
         copyState = "idle"; installed = false; errorText = ""
         startIdx = -1; finishIdx = -1; details = ({})
+        // the last try's key and Secure Boot step belong to a disk that's erased again
+        recoveryKey = ""; keySaved = false; mokQueued = false; mokSeen = false
         page = 1
     }
     Timer { interval: 1000; repeat: true; running: root.copyState === "running" || (root.page === 4 && !root.installed); onTriggered: root.elapsed++ }
@@ -1080,6 +1096,7 @@ ShellRoot {
         langOpen = false
         if (page !== 0 && tChoices0 < 0) tChoices0 = tick
         watchStick()
+        if (page === 1 && !listDisks.running) listDisks.running = true
         if (page === 9 && !camCheck.running) camCheck.running = true
         else if (page !== 9) qrOn = false
     }
@@ -1545,7 +1562,8 @@ ShellRoot {
                                 Labeled {
                                     Layout.fillWidth: true
                                     label: i18n.tr("Username"); icon: "identification-card"
-                                    hint: root.userName !== "" && !root.userOk ? i18n.tr("Use small letters, numbers, - or _, and start with a letter.") : i18n.tr("A short name for your home folder and the terminal.")
+                                    hint: root.userName !== "" && !root.userFree ? i18n.tr("The system already uses this name. Pick another one.")
+                                        : root.userName !== "" && !root.userOk ? i18n.tr("Use small letters, numbers, - or _, and start with a letter.") : i18n.tr("A short name for your home folder and the terminal.")
                                     hintWarn: root.userName !== "" && !root.userOk
                                     Field {
                                         Layout.fillWidth: true
