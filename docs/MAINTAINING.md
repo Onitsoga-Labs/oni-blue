@@ -636,6 +636,18 @@ with nothing missing. DX ships what they need (`build_files/packages.txt`):
   3.15 yet. `build-packages.sh` sets `"automatic"`: uv fetches the older Python that tool
   asks for. The system Python stays the default (`python-preference = "system"`).
 - **python3-pip:** `pip install NAME` installs for you (pip falls back to a user install).
+- **What agents and dev tools commonly reach for** (owner, 2026-12-07: "prerequisites that
+  are very common across other AI tools and other developer tools"), about 70 MiB: gh
+  (pull requests, issues), tmux (Claude Code's agent teams), git-lfs (Hugging Face model
+  repos), podman-compose (`podman compose`), sqlite3, patch and ninja (llama.cpp,
+  whisper.cpp and pip source builds), libffi, OpenSSL and zlib headers (cffi,
+  cryptography and Pillow from source), strace, tesseract (OCR), sox (`rec` and `play`)
+  and vulkaninfo (does Ollama see the GPU).
+- **git, set up system-wide** in `build.sh`: `git lfs install --system`, so large files
+  check out without a step per account, and `credential.helper libsecret`, so HTTPS
+  tokens go into the keyring, as macOS and Windows keep them in theirs. Once someone runs
+  `gh auth setup-git`, gh's helper wins for github.com (it writes a per-site helper to
+  `~/.gitconfig`).
 - Already in the image: git, curl, ripgrep, fd, jq, ffmpeg, bubblewrap and socat (the Claude
   Code and Codex sandboxes), podman, libatomic (the Node that Hermes
   and LM Studio bring), zstd, bzip2, xdg-utils and fuse-libs (AppImages).
@@ -660,8 +672,9 @@ and update. Two ways in:
 - **The AI Tools window**, from the launcher entry (`com.onitsoga.OniBlue.AiTools.desktop`).
   Owner (2026-12-07): no numbers to pick from; type names to filter, and click. Below.
 - **`ujust ai`**: the numbered list in the terminal you're in. `ujust ai install codex
-  chatgpt`, `ujust ai remove codex` and `ujust ai list` skip the list. `ai-tools` with no
-  arguments and no terminal opens the window.
+  chatgpt`, `ujust ai remove codex` and `ujust ai list` skip the list. `ujust ai setup
+  hermes` runs a tool's extra setup again (only Hermes has one: its voice). `ai-tools`
+  with no arguments and no terminal opens the window.
 
 Each row is one maker's agent: its command line, and its desktop app when the maker has
 one for Linux. The owner asked (2026-12-07) for the choice of command lines alone or with
@@ -742,7 +755,27 @@ Command lines:
   that already puts `~/.local/bin` on PATH. On Oni Blue the line changes nothing, and it
   has no option to skip it.
 - Hermes installs with `--no-gateway-service`, so its messaging gateway doesn't start at
-  login until you run `hermes gateway install`.
+  login until you run `hermes gateway install`. Hermes 0.23.6 prints "unrecognized
+  arguments: --decline" there and still installs (2026-12-07). Its installer then runs
+  `hermes setup` on `/dev/tty` when there is one: from `ujust ai` the wizard asks its
+  questions (with `~/.claude` present, first "Import your setup from Claude Code?"); from
+  the window there's no terminal, so it skips that and says to run `hermes setup` later.
+- **Hermes's voice.** Without a speech engine Hermes says "no STT provider available" for
+  dictation and voice chat (owner, 2026-12-07). After the install, `HERMES_VOICE` in
+  `ai-tools` runs `hermes pm install --extra voice --extra piper` (faster-whisper and
+  Piper, in Hermes's own Python, so `hermes update` keeps them) and fills in only the
+  settings that aren't in `~/.hermes/config.yaml` yet: `stt.provider local`,
+  `stt.local.language` (DMS's language, then `LANG`), `tts.provider piper` and a
+  public-domain voice (LJSpeech; Thorsten for German). Hermes's default voice, Edge,
+  sends the text to Microsoft, so it stays only where the person picked it. It reads the
+  file because `hermes config get` prints built-in defaults. Size: about 640 MB, then
+  Whisper's base model (142 MB) and the voice (61 MB) on first use, from Hugging Face.
+  A failure doesn't fail the install, and `ujust ai setup hermes` (`ai-tools setup
+  hermes`) runs it again, also for a Hermes installed before this. Tested with Hermes
+  0.23.6 in the dev image: a new account, a second run (nothing changes), a person's
+  `tts.provider: edge` kept, `hermes update`, and an offline round trip (Piper speaking,
+  Whisper hearing it back). Better recognition: `hermes config set stt.local.model small`
+  (484 MB).
 - Devin's installer ends with `devin setup`, a sign-in wizard that would stop `all`
   halfway. It runs under `setsid`, with no terminal, so that step ends at once ("Login
   canceled", filtered out) and the install stands. `devin setup` signs in later.
@@ -765,6 +798,16 @@ Desktop apps (`update_app` and friends in `ai-tools`):
   is taken by something that isn't ours. Every file written outside the app's folder is
   listed in its `files`; remove deletes exactly those. Menu entries are written before
   `current` switches, and a first install that fails deletes the folder.
+- **Sign-ins in the keyring.** An Electron or Chromium app picks where to keep its
+  sign-ins by the desktop's name, and Hyprland isn't one it knows, so it fell back to
+  "basic text": saved on disk under a fixed key, not in the keyring. `ai-tools` adds
+  `--password-store=gnome-libsecret` to the menu entry's `Exec=`, the launcher script and
+  `ai-tools open` for an app whose files include `chrome-sandbox`,
+  `v8_context_snapshot.bin` or `chrome_crashpad_handler` (`chromium()`). No environment
+  variable does this. Tested 2026-12-07 with Claude Desktop 18.35363 and
+  `--enable-logging=stderr --v=1`: "BASIC_TEXT" without the flag, "GNOME_LIBSECRET" with
+  it. Chromium browsers from Flathub (Chrome, Edge, Vivaldi, Chromium) still need it in their
+  own flags file; not done yet.
 - Apt repositories are read the way apt does: the key is imported into a throwaway GnuPG
   home and its fingerprint pinned, `InRelease` is used if there is one, else `Release`
   with `Release.gpg`, and the package's SHA-256 comes from the signed `Packages` list. On
@@ -1193,7 +1236,8 @@ Every `install-NAME` command follows `install-tailscale`:
 | `install-docker` | `moby-engine docker-compose docker-buildx` (Fedora) | Adds the account to `docker`, which is as good as root: an admin's password lets a standard account in too. The group line is copied from `/usr/lib/group` to `/etc/group` first, since `usermod` reads only `/etc/group`. `docker.socket`. `/var/lib/docker` stays after `--remove`. Recheck the package names after a Fedora upgrade (`dnf repoquery`) |
 | `install-vscode` | `code` (`packages.microsoft.com/yumrepos/vscode`) | Updates with the system. Settings stay in `~/.config/Code` |
 | `install-claude-desktop` | Anthropic's repo, in the home folder, through `ai-tools` (with Claude Code) | No root, updates daily |
-| `install-1password` | `1password 1password-cli` (`downloads.1password.com/linux/rpm/stable`, signed repo and packages) | Security → Saved passwords offers it. Layered, its `/opt` files go to `/usr/lib/opt/1Password` with a link made at boot by `/usr/lib/rpm-ostree/tmpfiles.d/1password.conf`; the recipe runs that file at once. Its polkit policy names who may approve the CLI and SSH agent, a list the package fills from `/etc/passwd`, which it can't see while layering: the recipe writes a copy with every account (uid 1000-59999) to `/etc/polkit-1/actions/` (polkit 127 reads both; the copy there wins) and restarts polkit, which misses both files after `--apply-live` (DMS's password prompt comes back by itself). Run it again after adding an account. Its groups (`onepassword`, `onepassword-cli`) get ids from the user range (tested 8.12.48: 1002-1004) |
+| `install-1password` | `1password 1password-cli` (`downloads.1password.com/linux/rpm/stable`, signed repo and packages) | Security → Saved passwords offers it. Layered, its `/opt` files go to `/usr/lib/opt/1Password` with a link made at boot by `/usr/lib/rpm-ostree/tmpfiles.d/1password.conf`; the recipe runs that file at once. Its polkit policy names who may approve the CLI and SSH agent, a list the package fills from `/etc/passwd`, which it can't see while layering: the recipe writes a copy with every account (uid 1000-59999) to `/etc/polkit-1/actions/` (polkit 127 reads both; the copy there wins) and restarts polkit, which misses both files after `--apply-live` (DMS's password prompt comes back by itself). Run it again after adding an account. It writes the repo file first, every time: a staged removal lost to a power cut (no finalize) leaves the package layered without its repo, and running the recipe again mends that. It checks the requested packages of the deployment that boots next (`deployments[0]`), not `rpm -q`, which still says yes while a removal waits for the restart. Its groups (`onepassword`, `onepassword-cli`) get ids from the user range (tested 8.12.48: 1002-1004) |
+| `install-proton-pass-cli` | none: Proton's own installer (`proton.me/download/pass-cli/install.sh`) puts `pass-cli` in `~/.local/bin` | Security → Saved passwords → For apps and AI agents offers it, in a terminal. No root. `--remove` deletes it. Proton's SSH agent needs a sign-in and a service; not set up |
 
 Two more commands change how the system is set up:
 - `ujust channel [stable|testing]`: `pkexec rpm-ostree rebase` to the same image with the
@@ -3687,14 +3731,14 @@ VS Code) then asked for an old password, or said there was no keyring.
 
 | Command | What it does |
 |---|---|
-| `status` | JSON for the page: `service` (who holds the Secret Service name), `login` (`open`, `locked`, `none`), `autologin`, `ssh`, `sshReady`, `managers` (`here`: `package`, `flatpak` or empty) |
+| `status` | JSON for the page: `service` (who holds the Secret Service name), `login` (`open`, `locked`, `none`), `autologin`, `ssh`, `sshReady`, `managers` (`here`: `package`, `flatpak` or empty), `clis` (each command line: true when it runs; a wrapper counts only when its app's Flatpak is installed) |
 | `unlock` | Opens it (`UnlockWithMasterPassword` on oo7's `org.gnome.keyring.InternalUnsupportedGuiltRiddenInterface`, a `plain` session) |
 | `rekey` | Old, new: opens it with old first (oo7 doesn't check old while it's open), then `ChangeWithMasterPassword` |
 | `repair` | Same, after checking new is the login password (`/usr/sbin/unix_chkpwd`, setuid, answers only for your own account) |
 | `start-over` | Login password: stops oo7-daemon, renames `login.keyring` and `v1/login.keyring` to `*.before-start-over-<date>`, starts it, opens the new empty one with that password (a login collection with no file takes the first password) |
 | `ssh-agent NAME` | `keyring`, `1password` or `bitwarden`: writes `~/.config/oni-blue/ssh-agent` and sets `SSH_AUTH_SOCK` in systemd's and D-Bus's environment for apps started from now on |
 | `ssh-env` | At login: `gcr-ssh-agent.socket`'s drop-in (`10-oni-blue.conf`) runs it after gcr's own `ExecStartPost`, so the choice wins |
-| `install NAME` | `bitwarden` or `keepassxc` from Flathub (`--system`; their makers publish them there) |
+| `install NAME` | `bitwarden`, `keepassxc` or `secrets` from Flathub (`--system`; Bitwarden and KeePassXC publish theirs there, GNOME Secrets lives there) |
 
 Agent sockets: the keyring's `$XDG_RUNTIME_DIR/gcr/ssh`, 1Password's
 `~/.1password/agent.sock`, Bitwarden's `~/.bitwarden-ssh-agent.sock` (Flatpak:
@@ -3705,17 +3749,68 @@ setting turns its agent on; the page says where and shows red until the socket e
 - 1Password: `ujust install-1password` in a terminal (its RPM, from 1Password's own repo:
   the browser link, SSH agent and system unlock don't work in the Flathub build, which
   1Password doesn't make). See ujust install commands.
-- Bitwarden and KeePassXC: Flathub, installed from the page.
+- Bitwarden, KeePassXC and GNOME Secrets: Flathub, installed from the page. GNOME
+  Secrets opens the same KeePass files as KeePassXC, with fewer settings.
+- Bitwarden's "Unlock with system authentication" needs its polkit action
+  (`com.bitwarden.Bitwarden.unlock`), which a Flatpak can't install: the image ships
+  Bitwarden's own file, unchanged, in `/usr/share/polkit-1/actions/` (GPL-3.0, from
+  `bitwarden/clients`; the header comment says where).
 - Proton Pass: a link to proton.me. Its Flathub build isn't Proton's, and its browser
   extension does the job.
 - Installed ones open with `uwsm app -- <desktop id>`.
+- **Other password managers**, a card of links to each maker's download page (owner,
+  2026-12-07: "get all the popular ones in there. Dashlane, if there are Linux versions"):
+  Dashlane, NordPass, LastPass and RoboForm work through their browser extensions; Keeper
+  and Enpass also have a Linux app on their website. None is on Flathub from its maker,
+  so the image doesn't install them. Links checked 2026-12-07.
+
+**For apps and AI agents** (owner, 2026-12-07: "install the related CLI tools so apps
+can use it easily... Claude can use it without an issue"). Each manager's command line,
+on every account's PATH, so an agent can fetch a secret without anyone pasting it:
+
+| Command | Manager | From |
+|---|---|---|
+| `op` | 1Password | `ujust install-1password` (`1password-cli`) |
+| `bw` | Bitwarden | The Bitwarden Flatpak's own `/app/bin/bw` (x86_64 only), through a wrapper |
+| `rbw` | Bitwarden, unofficial | Fedora. Works without the app. Fedora's 1.13.2 has no SSH agent (that's 1.14) |
+| `pass-cli` | Proton Pass | `ujust install-proton-pass-cli`, into `~/.local/bin` |
+| `keepassxc-cli` | KeePassXC and GNOME Secrets files | The KeePassXC Flatpak, through a wrapper (it can read files anywhere in your home) |
+| `pass`, `gopass` | The Unix password store | Fedora |
+| `lpass` | LastPass | Fedora (`lastpass-cli`) |
+| `secret-tool` | The keyring | Fedora (libsecret) |
+
+- The wrappers (`/usr/libexec/oni-blue/bin/bw`, `keepassxc-cli`) run `flatpak run
+  --command=...` when the app is installed, else say which app to install (and, for bw,
+  that rbw works now) and exit 127.
+- That folder goes last on PATH, so a real install wins: `/etc/profile.d/oni-blue-bin.sh`
+  for shells, `/usr/lib/environment.d/60-oni-blue-bin.conf` for apps started from the
+  desktop (Claude Desktop, the AI Tools window). The build checks both, and that sourcing
+  the profile file twice adds it once.
+- The page shows each with Ready, or Install where we can install it (1Password, Bitwarden,
+  Proton Pass in a terminal). Its hint names the commands that hand a secret to a program
+  without printing it: `op run`, `pass-cli run`, `gopass env`.
+
+**Should the keyring sync with a password manager?** (owner, 2026-12-07). No. Every
+desktop has two layers: the system keyring, where apps keep their own sign-ins
+(Keychain on macOS, Credential Manager and DPAPI on Windows, the Secret Service here),
+and the password manager, where you keep yours. None syncs the two. Apps write
+machine-specific tokens to the keyring all the time; copying those into a vault adds
+clutter, and a vault that answered every app's keyring call would have to stay unlocked.
+Here the keyring is oo7-daemon, GNOME Keyring's successor with the same D-Bus API and
+file format, so anything written for GNOME Keyring works (Hermes's optional keyring use
+goes through that API; Hermes keeps its API keys in `~/.hermes/.env`). KeePassXC can
+act as the Secret Service instead (its own setting), but only one program can hold that
+name, so oo7-daemon would have to stop; we don't set that up.
 
 **To update it:**
 - oo7 renames or drops the guilt-ridden interface (`UnlockWithMasterPassword`,
   `ChangeWithMasterPassword`): `unlock_with()` and `change()` in the helper. Check
   "Incorrect secret" is still the wrong-password error.
 - A manager moves its socket, desktop file or Flathub id: `agents()` and `MANAGERS` in
-  the helper, `managers` in `shell.qml`.
+  the helper, `managers` in `shell.qml`. A command line: `CLIS` in the helper, `cliRows`
+  in `shell.qml`, the wrappers. A link: `otherManagers` in `shell.qml`.
+- Bitwarden changes its polkit file (`apps/desktop/resources/com.bitwarden.desktop.policy`
+  upstream): copy it again.
 - `ujust passwords [status|ssh NAME]` does the terminal side.
 - Tests: `scripts/test-security/run.sh` (stand-in `bin/passwords`: locked with auto-login,
   locked, open with 1Password); VM: `scripts/vm-checks/run.sh passwords`.

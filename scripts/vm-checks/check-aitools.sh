@@ -30,7 +30,8 @@ AT=/usr/libexec/oni-blue/ai-tools
 APPS=$H/.local/share/applications
 OLD=com.onitsoga.OniBlue.AiTools.claude_code
 
-if [ -d $D ]; then
+if [ -d $D ]; then    # newer files to try without a build; a leftover folder tests old code
+    echo "NOTE  using $(ls $D | tr '\n' ' ')from $D, not the image's (delete it when done)"
     ostree admin unlock >/dev/null 2>&1 || rpm-ostree usroverlay >/dev/null 2>&1
     [ -f $D/ai-tools ] && install -m755 $D/ai-tools $AT
     [ -f $D/shell.qml ] && install -m644 $D/shell.qml /usr/share/oni-blue/ai-tools-app/shell.qml
@@ -98,6 +99,7 @@ CE=$(grep -l "^Exec=.*claude-desktop/current/" $APPS/*.desktop 2>/dev/null | hea
 note "entry: $CE ($(grep -m1 '^Icon=' "$CE" 2>/dev/null))"
 ok "its menu entry is the maker's, pointing at current/" "[ -n \"$CE\" ] && ! grep -q X-Oni-AI-Tools \"$CE\""
 ok "with the maker's icon, not one of ours" "! grep -q '^Icon=com.onitsoga' \"$CE\""
+ok "sign-ins go to the keyring (entry and launcher)" "grep -q '^Exec=.*--password-store=gnome-libsecret' \"$CE\" && grep -q -- '--password-store=gnome-libsecret' $H/.local/bin/claude-desktop"
 
 echo "== 7. An update keeps that one entry"
 v=$(basename "$(readlink $CD/current)"); note "version $v"
@@ -105,6 +107,9 @@ as mv $CD/$v $CD/0.0.1; as ln -sfn 0.0.1 $CD/current
 as timeout 900 $AT update claude-desktop 2>&1 | tail -2 | sed 's/^/      /'
 ok "it updated back to $v" "[ \"\$(basename \$(readlink $CD/current))\" = $v ]"
 ok "one entry for it, still starting current/" "[ \$(grep -l 'claude-desktop/current/' $APPS/*.desktop | wc -l) = 1 ] && grep -q '^Exec=.*claude-desktop/current/' \"$CE\""
+as sed -i 's/ --password-store=gnome-libsecret//' "$CE"
+as timeout 300 $AT update claude-desktop >/dev/null 2>&1
+ok "an entry from before the keyring flag gets it at the next update" "grep -q '^Exec=.*--password-store=gnome-libsecret' \"$CE\""
 
 echo "== 8. Remove the command line (takes the app too)"
 front

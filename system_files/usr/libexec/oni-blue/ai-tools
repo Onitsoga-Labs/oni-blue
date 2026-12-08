@@ -17,6 +17,7 @@ maker's signature or checksum where there is one, are unpacked into your home fo
   ai-tools update [NAME...]    update the installed desktop apps (the daily timer runs this)
   ai-tools open NAME           start an installed desktop app
   ai-tools run NAME            open an installed agent in the terminal
+  ai-tools setup NAME          the extra setup an install does, again (Hermes: its voice)
 """
 import base64
 import fcntl
@@ -68,10 +69,12 @@ def row(name, by, group, cli, app=None):
     ROWS.append(r)
 
 
-def cli(id, cmd, install, remove, paths=(), done=None, says=(), name=None, arch=BOTH):
+def cli(id, cmd, install, remove, paths=(), done=None, says=(), name=None, arch=BOTH, then=None):
     # says: 'install' and/or 'remove' when that command prints its own "is installed/removed"
+    # then: (what it sets up, script, what it says when it worked), run after the install;
+    # if it fails the install still counts. `ai-tools setup NAME` runs it again.
     return dict(id=id, cmd=cmd, install=install, remove=remove, paths=paths, done=done,
-                says=says, arch=arch, **({'name': name} if name else {}))
+                says=says, arch=arch, then=then, **({'name': name} if name else {}))
 
 
 def app(id, name, cmd, src, fmt, bin=None, root=None, icon=None, arch=BOTH):
@@ -112,10 +115,35 @@ def install_cli(c):
     if run(c['install']) and where(c):
         if 'install' not in c['says']:
             print(f"{G}{tr('%1 is installed.', c['name'])}{O}")
+        setup_cli(c)
         print(tr(c['done']) if c['done'] else tr('To start it, type %1 in a terminal.', c['cmd']))
         return True
     print(tr("%1 didn't install. The lines above say why.", c['name']))
     return False
+
+
+def setup_cli(c):
+    """The extra setup after an install (c['then']). Its failure never fails the install."""
+    if not c['then']:
+        return True
+    what, script, worked = c['then']
+    print(f"\n{B}{tr(what)}{O}")
+    try:
+        from oni_i18n import locale
+        lang = locale()
+    except Exception:
+        lang = os.environ.get('LANG', '')
+    e = env()
+    e['ONI_LANG'] = re.split(r'[_.@]', lang)[0]
+    with tempfile.TemporaryDirectory(prefix='ai-tools.') as w:
+        ok = subprocess.run(['bash', '-c', script], env=e, cwd=w,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    if ok:
+        print(f"{G}{tr(worked)}{O}")
+    else:
+        print(tr("That didn't work. %1 works without it. To try again: ujust ai setup %2",
+                 c['name'], c['id']))
+    return ok
 
 
 def remove_cli(c):
@@ -385,7 +413,8 @@ def unpack(a, f, dest):
         def extract(pat):
             subprocess.run([img, '--appimage-extract', pat], cwd=meta, stdout=subprocess.DEVNULL,
                            stderr=subprocess.DEVNULL)
-        for pat in ('*.desktop', 'usr/share/icons/*', '*.png', '.DirIcon'):   # the menu entry and icons
+        for pat in ('*.desktop', 'usr/share/icons/*', '*.png', '.DirIcon',   # the menu entry and icons
+                    'chrome-sandbox'):     # small, and says it's Chromium inside (see chromium())
             extract(pat)
         top = os.path.join(meta, 'squashfs-root')
         for n in os.listdir(top) if os.path.isdir(top) else ():
@@ -409,6 +438,22 @@ def program(a, ver_dir):
     return p
 
 
+# Chromium (and so every Electron app) picks where it keeps its keys by the desktop's name,
+# and doesn't know Hyprland: it falls back to a key written in its own code ("basic"), so
+# cookies and sign-ins sit on disk unprotected. Told this, it uses the keyring (oo7) like on
+# GNOME (tested 2026-12-07, Claude Desktop 18.35363: BASIC_TEXT without, GNOME_LIBSECRET with).
+KEYRING_FLAG = '--password-store=gnome-libsecret'
+CHROMIUM_MARKS = ('chrome-sandbox', 'v8_context_snapshot.bin', 'chrome_crashpad_handler')
+
+
+def chromium(tree):
+    """Whether an unpacked app is built on Chromium (Electron, CEF): it ships its sandbox helper."""
+    for d, _, fs in os.walk(tree):
+        if any(m in fs for m in CHROMIUM_MARKS):
+            return True
+    return False
+
+
 def write(path, text, files):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     t = os.path.join(os.path.dirname(path), '.' + os.path.basename(path) + '.new')
@@ -423,6 +468,7 @@ def menu_entries(a, ver, files):
     r, cur = root(a), os.path.join(root(a), 'current')
     vd = os.path.join(r, ver)
     start = os.path.join(cur, os.path.relpath(program(a, vd), vd))
+    exec_line = shlex.quote(start) + (' ' + KEYRING_FLAG if chromium(vd) else '')   # what Exec= starts
     icons = os.path.join(DATA, 'icons')
     if a['fmt'] == 'appimage':
         meta = os.path.join(vd, 'meta', 'squashfs-root')
@@ -448,7 +494,7 @@ def menu_entries(a, ver, files):
                 f.write(data)
             files.add(p)
         write(os.path.join(DATA, 'applications', a['id'] + '.desktop'),
-              f"[Desktop Entry]\nType=Application\nName={a['name']}\nExec={shlex.quote(start)} %U\n"
+              f"[Desktop Entry]\nType=Application\nName={a['name']}\nExec={exec_line} %U\n"
               f"Icon={icon}\nTerminal=false\nCategories=Development;\n", files)
     def own_icon(m):                # Icon=/usr/share/pixmaps/x.png names a file inside the package
         src = os.path.join(vd, m.group(1).lstrip('/'))
@@ -464,8 +510,8 @@ def menu_entries(a, ver, files):
     names = set()
     for e in entries:
         text = open(e, encoding='utf-8', errors='replace').read()
-        text = re.sub(r'^(Exec|TryExec)=("[^"]*"|\S+)', lambda m: f'{m.group(1)}={shlex.quote(start)}',
-                      text, flags=re.M)
+        text = re.sub(r'^Exec=("[^"]*"|\S+)', lambda m: f'Exec={exec_line}', text, flags=re.M)
+        text = re.sub(r'^TryExec=("[^"]*"|\S+)', lambda m: f'TryExec={shlex.quote(start)}', text, flags=re.M)
         text = re.sub(r'^Icon=(.+)$', own_icon, text, flags=re.M)
         names.update(re.findall(r'^Icon=(.+)$', text, flags=re.M))
         write(os.path.join(DATA, 'applications', os.path.basename(e)), text, files)
@@ -486,7 +532,7 @@ def menu_entries(a, ver, files):
     launcher = os.path.join(LOCAL_BIN, a['cmd'])   # so it starts from a terminal too
     mark = '# ONI BLUE AI Tools launcher'
     if not os.path.exists(launcher) or mark in open(launcher, errors='replace').read():
-        write(launcher, f'#!/bin/sh\n{mark}\nexec {shlex.quote(start)} "$@"\n', files)
+        write(launcher, f'#!/bin/sh\n{mark}\nexec {exec_line} "$@"\n', files)
         os.chmod(launcher, 0o755)
     subprocess.run(['update-desktop-database', os.path.join(DATA, 'applications')],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -523,6 +569,15 @@ def update_app(a, timer=False):
         ver, url, want = latest(a, w)
         ver = re.sub(r'[^A-Za-z0-9.+~_-]', '_', ver)
         if before == ver:
+            # Entries written before the keyring flag (2026-12-07) get it now, at the daily
+            # update, instead of at the app's next version
+            old = recorded(a)
+            if chromium(os.path.join(r, ver)) and not any(
+                    KEYRING_FLAG in open(p, encoding='utf-8', errors='replace').read()
+                    for p in old if p.endswith('.desktop') and os.path.isfile(p)):
+                files = set()
+                menu_entries(a, ver, files)
+                write(os.path.join(r, 'files'), '\n'.join(sorted(files | old)) + '\n', set())
             print(tr("%1 %2 is up to date.", a['name'], ver))
             return
         print(tr('Downloading %1…', f"{a['name']} {ver}"))
@@ -634,8 +689,9 @@ def install_app(a):
 
 def app_start(a):
     """What starts an installed desktop app: its menu entry, else our launcher or the program."""
-    if own(a):
-        return next(([p] for p in map(os.path.expanduser, a['src']['paths'])
+    if own(a):   # Hermes Desktop's own launcher adds KEYRING_FLAG; starting the program skips it
+        return next(([p] + ([KEYRING_FLAG] if chromium(os.path.dirname(p)) else [])
+                     for p in map(os.path.expanduser, a['src']['paths'])
                      if os.path.isfile(p) and os.access(p, os.X_OK)), None)
     entries = sorted(p for p in recorded(a) if p.endswith('.desktop') and os.path.isfile(p))
     if entries:
@@ -871,11 +927,46 @@ row('Droid', 'Factory', AGENTS,
             'curl -fsSL https://downloads.factory.ai/factory-desktop/install.sh | sh',
             'curl -fsSL https://downloads.factory.ai/factory-desktop/install.sh | sh -s -- --uninstall',
             ('~/.local/share/factory-desktop/current',)))
+# Hermes's voice (dictation, voice chat, spoken replies) needs a speech engine, and
+# without one it says "no STT provider available". This adds faster-whisper (speech to
+# text) and Piper (text to speech) through Hermes's own package manager, so `hermes
+# update` keeps them, and picks them only where the person hasn't chosen: both run on
+# this PC, while Hermes's default voice (Edge) sends the text to Microsoft. `config get`
+# prints Hermes's built-in defaults, so the file itself says what was chosen. Voices:
+# public domain only (LJSpeech; Thorsten for German); other languages get LJSpeech.
+# Tested with Hermes 0.23.6 (2026-12-07): about 640 MB, then Whisper's base model
+# (142 MB) and the voice (61 MB) download on first use. docs/MAINTAINING.md -> AI tools.
+HERMES_VOICE = r'''
+set -e
+h="$HOME/.local/bin/hermes"
+"$h" pm install --extra voice --extra piper
+cfg=$("$h" config path); [ -f "$cfg" ]
+unset_in() {
+  python3 -I -c 'import sys, yaml
+d = yaml.safe_load(open(sys.argv[1], encoding="utf-8")) or {}
+for k in sys.argv[2].split("."):
+    d = d.get(k) if isinstance(d, dict) else None
+sys.exit(0 if d in (None, "") else 1)' "$cfg" "$1"
+}
+l=$ONI_LANG
+case $l in [a-z][a-z]|[a-z][a-z][a-z]) ;; *) l= ;; esac
+if unset_in stt.provider; then "$h" config set stt.provider local; fi
+# a new config already says stt.language: en; the local engine's own key wins over it
+if [ -n "$l" ] && unset_in stt.local.language; then "$h" config set stt.local.language "$l"; fi
+if unset_in tts.provider; then
+  "$h" config set tts.provider piper
+  case $l in de) v=de_DE-thorsten-medium ;; *) v=en_US-ljspeech-medium ;; esac
+  if unset_in tts.piper.voice; then "$h" config set tts.piper.voice "$v"; fi
+fi
+'''
 row('Hermes', 'Nous Research', AGENTS,
     cli('hermes', 'hermes',
         'curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --no-gateway-service',
         f'hermes gateway uninstall >/dev/null 2>&1; rm -f {L}/hermes {L}/hermes-agent {L}/hermes-acp;'
-        ' rm -rf ~/.hermes/hermes-agent', name='Hermes Agent'),
+        ' rm -rf ~/.hermes/hermes-agent', name='Hermes Agent',
+        then=("Setting up Hermes's voice: speech to text and spoken replies, both on this PC…",
+              HERMES_VOICE,
+              'Hermes can listen and talk. The first time, it downloads its speech models (about 200 MB).')),
     # No download for Linux yet: Hermes builds its app on the PC (make and g++ are in the
     # image), and `hermes update` rebuilds it
     own_app('hermes-desktop', 'Hermes Desktop', 'hermes desktop --build-only',
@@ -1011,6 +1102,15 @@ def main(argv):
         return 0 if all([remove_app(p) if 'src' in p else remove_cli(p) for p in find(rest)]) else 1
     elif cmd == 'update':
         return 0 if update_apps(rest) else 1
+    elif cmd == 'setup' and len(rest) == 1:
+        c = find(rest)[0]
+        if 'src' in c or not c['then']:
+            print(tr("%1 needs nothing more.", c['name']))
+            return 0
+        if not where(c):
+            print(tr("%1 isn't installed.", c['name']))
+            return 1
+        return 0 if setup_cli(c) else 1
     else:
         print(__doc__.split('\n\n', 2)[2] if __doc__ else '')
         return 2

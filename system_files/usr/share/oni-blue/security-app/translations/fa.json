@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "مدیر"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "عامل‌ها می‌توانند رازی را بدون نشان دادنش به یک فرمان بدهند: op run، pass-cli run، gopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "هر ده انگشت اضافه شده‌اند."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "برنامه‌ها و عامل‌های هوش مصنوعی با این فرمان‌ها گذرواژه‌ها را می‌خوانند، پس لازم نیست آن‌ها را بچسبانید."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "برنامه‌ها اطلاعات ورودشان را به‌جای دسته‌کلید از آن می‌خواهند."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden کلیدهای گاوصندوق شما را در اختیار می‌گذارد."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden، غیررسمی. بدون برنامه کار می‌کند."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "توسط دیوار آتش مسدود شده است."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "افزونه مرورگر، و یک برنامه لینوکس در وب‌سایتش."
   },
   "Cancel": {
     "Cancel": "لغو"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "درست شد: حالا با گذرواژه ورود شما باز می‌شوند، و هر بار که وارد می‌شوید."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "برای برنامه‌ها و عامل‌های هوش مصنوعی"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "برای گذرواژه‌هایی که در وب‌سایت‌ها به کار می‌برید. هر کدام یک افزونه مرورگر دارد: آن را هم به مرورگرتان اضافه کنید."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "از Flathub، منتشرشده توسط Bitwarden."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "از Flathub. برنامه‌ای ساده‌تر برای همان نوع فایلِ KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "از Flathub. گذرواژه‌هایتان در یک فایل روی همین رایانه می‌مانند، بدون حساب."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "فایل‌های KeePassXC و GNOME Secrets"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "پوشه‌ها را در دستگاه‌هایتان یکسان نگه دارید"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "دستگاه‌های دیگر در شبکهٔ شما می‌توانند به آن دسترسی داشته باشند."
   },
+  "Other password managers": {
+    "Other password managers": "مدیرهای گذرواژه دیگر"
+  },
   "PIN": {
     "PIN": "PIN"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "پروتکل. مطمئن نیستید؟ TCP و UDP را انتخاب کنید."
+  },
+  "Ready": {
+    "Ready": "آماده"
   },
   "Recovery key": {
     "Recovery key": "کلید بازیابی"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "PIN باید 4 تا 12 رقم باشد."
   },
+  "The Unix password store": {
+    "The Unix password store": "انبار گذرواژه یونیکس"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "تراشه فقط می‌گذارد گذرواژه شما دیسک را باز کند و جلوی حدس زدن آن را می‌گیرد. بعد از مادربرد تازه، یا اگر تراشه بازنشانی شد، دوباره آن را راه‌اندازی کنید."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "این‌ها روی localhost گوش می‌دهند، پس دستگاه‌های دیگر نمی‌توانند به آن‌ها دسترسی داشته باشند، چه دیوار آتش باشد چه نباشد. برای آزمایش یکی از آن‌ها از دستگاه دیگر، آن را روی 0.0.0.0 راه بیندازید."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "این‌ها در مرورگرتان و از راه افزونه‌شان کار می‌کنند. آن را از وب‌سایتشان بگیرید."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "با گذرواژه ورود شما باز نشدند، برای همین برنامه‌هایی مثل Claude گذرواژه‌ای قدیمی‌تر می‌خواهند. این وقتی پیش می‌آید که گذرواژه‌تان جایی عوض شده که آن‌ها نتوانسته‌اند دنبالش کنند. پایین درستش کنید."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "دیسک این رایانه رمزگذاری نشده است، پس PIN خاموش است. با گذرواژه‌تان وارد شوید. (رمزگذاری هنگام نصب ONI BLUE انتخاب می‌شود.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "دسته‌کلید این رایانه"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "این دیسک رمزگذاری نشده است: هر کس این رایانه را روشن کند به میزکار شما می‌رسد."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "در حال انجام است. ممکن است یک دقیقه طول بکشد…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "از راه افزونه مرورگرش کار می‌کند."
   },
   "Yes, delete it": {
     "Yes, delete it": "بله، حذف شود"

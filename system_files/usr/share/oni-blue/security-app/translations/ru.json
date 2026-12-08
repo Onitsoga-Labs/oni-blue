@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "Администратор"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "Агенты могут передать секрет команде, не показывая его: op run, pass-cli run, gopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "Все десять пальцев добавлены."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "Приложения и ИИ-агенты читают пароли этими командами, и вам не нужно их вставлять."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "Приложения запрашивают учётные данные у него, а не у связки ключей."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden выдаёт ключи из вашего хранилища."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden, неофициальный. Работает без приложения."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Заблокировано брандмауэром."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "Расширение для браузера и приложение для Linux на их сайте."
   },
   "Cancel": {
     "Cancel": "Отмена"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "Исправлено: теперь они открываются вашим паролем для входа, и так при каждом входе."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "Для приложений и ИИ-агентов"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Для паролей, которые вы используете на сайтах. У каждого есть расширение для браузера: добавьте его и в свой браузер."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Из Flathub, публикует Bitwarden."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Из Flathub. Более простое приложение для тех же файлов, что и KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "Из Flathub. Ваши пароли хранятся в одном файле на этом компьютере, без учётной записи."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "Файлы KeePassXC и GNOME Secrets"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Одинаковые папки на ваших устройствах"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Другие устройства в вашей сети имеют к нему доступ."
   },
+  "Other password managers": {
+    "Other password managers": "Другие менеджеры паролей"
+  },
   "PIN": {
     "PIN": "PIN-код"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "Протокол. Не уверены? Выберите TCP и UDP."
+  },
+  "Ready": {
+    "Ready": "Готово"
   },
   "Recovery key": {
     "Recovery key": "Ключ восстановления"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "PIN-код должен состоять из 4–12 цифр."
   },
+  "The Unix password store": {
+    "The Unix password store": "Хранилище паролей Unix"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "Чип позволяет открыть диск только вашему паролю и не даёт его подбирать. После замены материнской платы или сброса чипа настройте его снова."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Они слушают на localhost, поэтому другие устройства к ним не подключатся, с брандмауэром или без. Чтобы проверить один из них с другого устройства, запустите его на 0.0.0.0."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "Они работают в браузере через своё расширение. Скачайте его с их сайта."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Они не открылись вашим паролем для входа, поэтому приложения вроде Claude просят старый. Так бывает, когда пароль сменили там, где они не могли это отследить. Исправьте это ниже."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "Диск этого компьютера не зашифрован, поэтому PIN-код выключен. Входите с паролем. (Шифрование выбирают при установке ONI BLUE.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "Связка ключей этого компьютера"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Этот диск не зашифрован: любой, кто включит компьютер, увидит ваш рабочий стол."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Работаю. Это может занять минуту…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "Работает через расширение для браузера."
   },
   "Yes, delete it": {
     "Yes, delete it": "Да, удалить"

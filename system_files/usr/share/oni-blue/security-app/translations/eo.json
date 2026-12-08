@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "Administranto"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "Agentoj povas doni sekreton al komando sen montri ĝin: op run, pass-cli run, gopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "Ĉiuj dek fingroj estas aldonitaj."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "Aplikaĵoj kaj AI-agentoj legas pasvortojn per ĉi tiuj komandoj, do vi ne devas alglui ilin."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "Aplikaĵoj petas de ĝi siajn ensalutajn datumojn anstataŭ de la ŝlosilaro."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden disdonas la ŝlosilojn en via trezorejo."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden, neoficiala. Funkcias sen la aplikaĵo."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Blokita de la fajroŝirmilo."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "Retumila aldonaĵo, kaj Linuksa aplikaĵo en ĝia retejo."
   },
   "Cancel": {
     "Cancel": "Nuligi"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "Riparite: ili nun malfermiĝas per via ensaluta pasvorto, kaj ĉiufoje kiam vi ensalutas."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "Por aplikaĵoj kaj AI-agentoj"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Por la pasvortoj, kiujn vi uzas en retejoj. Ĉiu havas retumilan aldonaĵon: aldonu ĝin ankaŭ al via retumilo."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "El Flathub, eldonita de Bitwarden."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "El Flathub. Pli simpla aplikaĵo por la sama speco de dosiero kiel KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "El Flathub. Viaj pasvortoj restas en unu dosiero en ĉi tiu komputilo, sen konto."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "Dosieroj de KeePassXC kaj GNOME Secrets"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Samaj dosierujoj sur viaj aparatoj"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Aliaj aparatoj en via reto povas atingi ĝin."
   },
+  "Other password managers": {
+    "Other password managers": "Aliaj pasvortiloj"
+  },
   "PIN": {
     "PIN": "PIN"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "Protokolo. Ĉu necerta? Elektu TCP kaj UDP."
+  },
+  "Ready": {
+    "Ready": "Preta"
   },
   "Recovery key": {
     "Recovery key": "Rehava ŝlosilo"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "La PIN devas havi 4 ĝis 12 ciferojn."
   },
+  "The Unix password store": {
+    "The Unix password store": "La Uniksa pasvorta konservejo"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "La peceto permesas nur al via pasvorto malfermi la diskon kaj haltigas divenadon. Post nova ĉefplato, aŭ se la peceto estis restarigita, agordu ĝin denove."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Ĉi tiuj aŭskultas ĉe localhost, do aliaj aparatoj ne povas atingi ilin, kun fajroŝirmilo aŭ sen. Por provi unu el alia aparato, startu ĝin ĉe 0.0.0.0."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "Ili funkcias en via retumilo, per sia aldonaĵo. Akiru ĝin de ilia retejo."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Ili ne malfermiĝis per via ensaluta pasvorto, do aplikaĵoj kiel Claude petas pli malnovan. Tio okazas kiam via pasvorto ŝanĝiĝis ie, kien ili ne povis sekvi. Riparu ĝin sube."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "La disko de ĉi tiu komputilo ne estas ĉifrita, do la PIN estas malŝaltita. Ensalutu per via pasvorto. (Ĉifrado estas elektita kiam ONI BLUE estas instalita.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "La ŝlosilaro de ĉi tiu komputilo"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Ĉi tiu disko ne estas ĉifrita: ĉiu, kiu ŝaltas ĉi tiun komputilon, ricevas vian labortablon."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Laboras. Tio povas daŭri minuton…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "Funkcias per sia retumila aldonaĵo."
   },
   "Yes, delete it": {
     "Yes, delete it": "Jes, forigi ĝin"

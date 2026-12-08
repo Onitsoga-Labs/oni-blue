@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "مسؤول"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "يمكن للوكلاء تمرير سرّ إلى أمر دون إظهاره: op run وpass-cli run وgopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "أُضيفت الأصابع العشرة كلها."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "تقرأ التطبيقات ووكلاء الذكاء الاصطناعي كلمات المرور بهذه الأوامر، فلا تحتاج إلى لصقها."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "تطلب التطبيقات بيانات تسجيل الدخول منه بدلًا من سلسلة المفاتيح."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "يقدّم Bitwarden المفاتيح الموجودة في خزنتك."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden، غير رسمي. يعمل دون التطبيق."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "محظور بواسطة جدار الحماية."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "إضافة للمتصفح، وتطبيق لنظام Linux على موقعه."
   },
   "Cancel": {
     "Cancel": "إلغاء"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "تم الإصلاح: تُفتح الآن بكلمة مرور تسجيل الدخول، وفي كل مرة تسجّل فيها الدخول."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "للتطبيقات ووكلاء الذكاء الاصطناعي"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "لكلمات المرور التي تستخدمها في المواقع. لكل واحد منها إضافة للمتصفح: أضفها إلى متصفحك أيضًا."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "من Flathub، تنشره Bitwarden."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "من Flathub. تطبيق أبسط لنفس نوع الملفات الذي يستخدمه KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "من Flathub. تبقى كلمات مرورك في ملف واحد على هذا الكمبيوتر، دون حساب."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "ملفات KeePassXC وGNOME Secrets"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "أبقِ المجلدات نفسها على أجهزتك"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "يمكن للأجهزة الأخرى في شبكتك الوصول إليه."
   },
+  "Other password managers": {
+    "Other password managers": "مديرو كلمات مرور آخرون"
+  },
   "PIN": {
     "PIN": "رمز PIN"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "البروتوكول. لست متأكدًا؟ اختر TCP و UDP."
+  },
+  "Ready": {
+    "Ready": "جاهز"
   },
   "Recovery key": {
     "Recovery key": "مفتاح الاسترداد"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "يجب أن يتكوّن رمز PIN من 4 إلى 12 رقمًا."
   },
+  "The Unix password store": {
+    "The Unix password store": "مخزن كلمات المرور في Unix"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "تسمح الشريحة لكلمة مرورك فقط بفتح القرص وتمنع تخمينها. بعد استبدال اللوحة الأم، أو إذا أُعيد ضبط الشريحة، أعد إعدادها."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "هذه تستمع على localhost، فلا تستطيع الأجهزة الأخرى الوصول إليها، سواء وُجد جدار حماية أم لا. لاختبار أحدها من جهاز آخر، شغّله على 0.0.0.0."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "تعمل في متصفحك عبر إضافتها. احصل عليها من موقعها."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "لم تُفتح بكلمة مرور تسجيل الدخول، لذا تطلب تطبيقات مثل Claude كلمة مرور أقدم. يحدث هذا عندما تتغير كلمة مرورك في مكان لم تستطع متابعته. أصلح ذلك في الأسفل."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "قرص هذا الحاسوب غير مشفّر، لذا رمز PIN متوقف. سجّل الدخول بكلمة مرورك. (يُختار التشفير عند تثبيت ONI BLUE.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "سلسلة المفاتيح في هذا الحاسوب"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "هذا القرص غير مشفّر: أي شخص يشغّل هذا الكمبيوتر يصل إلى سطح مكتبك."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "جارٍ العمل. قد يستغرق هذا دقيقة…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "يعمل عبر إضافته للمتصفح."
   },
   "Yes, delete it": {
     "Yes, delete it": "نعم، احذفها"

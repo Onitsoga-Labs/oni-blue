@@ -205,8 +205,13 @@ login password when you log in. Change your password in **Security** and the key
 follows.
 
 For website passwords, open **Security → Saved passwords** and pick a password manager:
-1Password, Bitwarden and KeePassXC install from there, and Proton Pass works as a browser
-extension. Add your manager's browser extension too. The same page picks which app hands
+1Password, Bitwarden, KeePassXC and GNOME Secrets install from there, and Proton Pass works
+as a browser extension. Dashlane, Keeper, NordPass, Enpass, LastPass and RoboForm have links
+to their makers. Add your manager's browser extension too.
+
+AI agents and scripts can read a secret from your manager instead of you pasting it.
+**For apps and AI agents** on the same page lists each manager's command, such as `op`
+for 1Password or `rbw` for Bitwarden, and installs the missing ones. The same page picks which app hands
 your SSH keys to `ssh` and `git`: the keyring, 1Password or Bitwarden. In a terminal:
 `ujust passwords`.
 
@@ -219,7 +224,7 @@ an app asks. If a notice says your saved passwords are locked, click **Fix it**.
 |---|---|
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
-| Command-line and developer tools | **Homebrew**, for tools that run as you: `brew install <name>`. For AI agents such as Claude Code, Codex, Hermes and OpenClaw, their desktop apps, and Ollama or LM Studio for models on your own PC, open **AI Tools**, type its name and click **Install** (a desktop app has its own Install button). An agent starts from a terminal by its name, such as `claude`; a desktop app shows in the launcher, and you can pin it to the dock. They also install with the command on their own website: Node.js, npm, uv and a C/C++ compiler are already here. For Fedora packages and `dnf`, open the **Toolbox** app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
+| Command-line and developer tools | **Homebrew**, for tools that run as you: `brew install <name>`. For AI agents such as Claude Code, Codex, Hermes and OpenClaw, their desktop apps, and Ollama or LM Studio for models on your own PC, open **AI Tools**, type its name and click **Install** (a desktop app has its own Install button). An agent starts from a terminal by its name, such as `claude`; a desktop app shows in the launcher, and you can pin it to the dock. They also install with the command on their own website: Node.js, npm, uv and a C/C++ compiler are already here. Hermes installs with its voice, so dictation and voice chat work, and both run on your PC. For Fedora packages and `dnf`, open the **Toolbox** app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
 | System services and drivers (VPNs like Tailscale, anything that runs as root) | **Part of the system**, not Homebrew. Look for a `ujust` command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.

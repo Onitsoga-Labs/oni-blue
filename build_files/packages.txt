@@ -140,6 +140,37 @@ nodejs26-npm-bin
 uv
 python3-devel
 python3-pip
+# The rest AI agents and dev tools commonly reach for (owner, 2026-12-07; checked against
+# the image, docs/MAINTAINING.md -> AI tools): gh (pull requests, issues), tmux (Claude Code
+# agent teams), git-lfs (Hugging Face models), podman-compose (`podman compose`), sqlite3,
+# patch and ninja (source builds: llama.cpp, whisper.cpp, pip), the headers common pip
+# source builds need (cffi, cryptography, Pillow), strace, tesseract (OCR), sox (rec and
+# play), vulkaninfo (does Ollama see the GPU), and git's HTTPS tokens in the keyring.
+# About 70 MiB.
+gh
+tmux
+git-lfs
+podman-compose
+sqlite
+patch
+ninja-build
+libffi-devel
+openssl-devel
+zlib-ng-compat-devel
+strace
+tesseract
+sox
+vulkan-tools
+git-credential-libsecret
+# Password managers' command lines, so apps and AI agents can read secrets from them
+# (owner, 2026-12-07): rbw (Bitwarden, unofficial, works without the app), pass and gopass
+# (the Unix password store), lastpass-cli. 1Password's op comes with ujust
+# install-1password; bw and keepassxc-cli run from their apps' Flatpaks
+# (/usr/libexec/oni-blue/bin). About 44 MiB.
+rbw
+pass
+gopass
+lastpass-cli
 # Fonts
 # Oni Blue system fonts (owner, 2026-12-01): Atkinson Hyperlegible for text and
 # terminals, IBM Plex Sans for big type and for letters Atkinson lacks

@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "Amministratore"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "Gli agenti possono passare un segreto a un comando senza mostrarlo: op run, pass-cli run, gopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "Tutte e dieci le dita sono state aggiunte."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "Le app e gli agenti IA leggono le password con questi comandi, così non devi incollarle."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "Le app chiedono le loro credenziali a questo servizio, non al portachiavi."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden fornisce le chiavi della tua cassaforte."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden, non ufficiale. Funziona senza l’app."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Bloccato dal firewall."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "Estensione per il browser e un’app per Linux sul suo sito."
   },
   "Cancel": {
     "Cancel": "Annulla"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "Risolto: ora si aprono con la tua password di accesso, e a ogni accesso."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "Per app e agenti IA"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Per le password che usi sui siti web. Ognuno ha un'estensione per il browser: aggiungila anche al tuo browser."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Da Flathub, pubblicato da Bitwarden."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Da Flathub. Un’app più semplice per lo stesso tipo di file di KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "Da Flathub. Le tue password restano in un solo file su questo computer, senza account."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "File di KeePassXC e GNOME Secrets"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Mantieni le stesse cartelle sui tuoi dispositivi"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Gli altri dispositivi della tua rete possono raggiungerlo."
   },
+  "Other password managers": {
+    "Other password managers": "Altri gestori di password"
+  },
   "PIN": {
     "PIN": "PIN"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "Protocollo. Non sei sicuro? Scegli TCP e UDP."
+  },
+  "Ready": {
+    "Ready": "Pronto"
   },
   "Recovery key": {
     "Recovery key": "Chiave di recupero"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "Il PIN deve avere da 4 a 12 cifre."
   },
+  "The Unix password store": {
+    "The Unix password store": "L’archivio di password Unix"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "Il chip fa aprire il disco solo con la tua password e impedisce di indovinarla. Dopo una nuova scheda madre, o se il chip è stato reimpostato, configuralo di nuovo."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Questi ascoltano su localhost, quindi gli altri dispositivi non possono raggiungerli, con o senza firewall. Per provarne uno da un altro dispositivo, avvialo su 0.0.0.0."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "Funzionano nel tuo browser, tramite la loro estensione. Scaricala dal loro sito."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Non si sono aperte con la tua password di accesso, quindi app come Claude ne chiedono una precedente. Succede quando la password è cambiata in un modo che non hanno potuto seguire. Risolvi qui sotto."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "Il disco di questo computer non è cifrato, quindi il PIN è disattivato. Accedi con la tua password. (La cifratura si sceglie quando si installa ONI BLUE.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "Il portachiavi di questo computer"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Questo disco non è cifrato: chiunque accenda questo computer ottiene il tuo desktop."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Ci sto lavorando. Può volerci un minuto…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "Funziona tramite la sua estensione per il browser."
   },
   "Yes, delete it": {
     "Yes, delete it": "Sì, eliminala"

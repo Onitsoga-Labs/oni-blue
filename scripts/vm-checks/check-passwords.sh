@@ -30,7 +30,23 @@ ok "passwd re-keys it (pam_oo7)"      "grep -B1 -m1 '^password.*substack.*postlo
 ok "login notice enabled"             "test -L /etc/systemd/user/graphical-session.target.wants/oni-passwords-check.service"
 ok "ssh choice applied at login"      "as systemctl --user cat gcr-ssh-agent.socket | grep -q 'passwords ssh-env'"
 ok "status: oo7-daemon holds it"      "test \"\$(st .service)\" = oo7-daemon"
-ok "status lists 4 managers"          "test \"\$(st '.managers | length')\" = 4"
+ok "status lists 5 managers"          "test \"\$(st '.managers | length')\" = 5"
+
+# Command lines for apps and AI agents: on PATH in a login shell and for apps started from
+# the desktop (systemd's environment), the wrappers last, and what status says about them
+ok "login shell: rbw pass gopass lpass secret-tool" "as bash -lc 'command -v rbw pass gopass lpass secret-tool'"
+ok "login shell: wrappers on PATH, last" "as bash -lc 'case \$PATH in *:/usr/libexec/oni-blue/bin) command -v bw keepassxc-cli ;; *) false ;; esac'"
+ok "desktop apps get the wrappers too" "as systemctl --user show-environment | grep -q '^PATH=.*:/usr/libexec/oni-blue/bin'"
+if as flatpak info com.bitwarden.desktop >/dev/null 2>&1; then
+    ok "bw runs from the Bitwarden app"  "as bash -lc 'bw --version'"
+    ok "status: bw ready"                "test \"\$(st '.clis.bw')\" = true"
+else
+    ok "bw without the app: a hint, 127" "as bash -lc 'bw --version' >/tmp/bw.out 2>&1; test \$? = 127 && grep -q 'Bitwarden app' /tmp/bw.out"
+    ok "status: bw not ready"            "test \"\$(st '.clis.bw')\" = false"
+fi
+ok "status: rbw, pass, gopass, lpass, secret-tool ready" "pw status | jq -e '.clis.rbw and .clis.pass and .clis.gopass and .clis.lpass and .clis[\"secret-tool\"]'"
+ok "git: tokens in the keyring, LFS on" "test \"\$(git config --system credential.helper)\" = libsecret && git config --system filter.lfs.process | grep -q git-lfs"
+ok "Bitwarden's polkit action"       "pkaction --action-id com.bitwarden.Bitwarden.unlock"
 
 # A known start: a new keyring that opens with oni's login password, with one item in it
 aside() { ls $KR/v1/login.keyring.before-start-over-* $KR/login.keyring.before-start-over-* 2>/dev/null | wc -l; }

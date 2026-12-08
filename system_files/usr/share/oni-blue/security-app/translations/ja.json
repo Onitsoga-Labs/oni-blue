@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "管理者"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "エージェントは秘密情報を表示せずにコマンドへ渡せます: op run、pass-cli run、gopass env。"
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "10本の指がすべて追加されました。"
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "アプリや AI エージェントはこれらのコマンドでパスワードを読み取るので、貼り付ける必要はありません。"
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "アプリはキーリングではなく、そちらにサインイン情報を問い合わせます。"
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden が保管庫内のキーを渡します。"
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "非公式の Bitwarden。アプリなしで使えます。"
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "ファイアウォールがブロックしています。"
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "ブラウザー拡張機能と、ウェブサイトに Linux アプリがあります。"
   },
   "Cancel": {
     "Cancel": "キャンセル"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "修正しました: ログインパスワードで開くようになりました。今後もログインのたびに開きます。"
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "アプリと AI エージェント向け"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Web サイトで使うパスワード用です。どれにもブラウザー拡張機能があるので、ブラウザーにも追加してください。"
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Flathub から。Bitwarden が公開しています。"
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Flathub から。KeePassXC と同じ種類のファイルを扱う、よりシンプルなアプリです。"
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "Flathub から。パスワードはこのコンピューターの 1 つのファイルに保存され、アカウントは不要です。"
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "KeePassXC と GNOME Secrets のファイル"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "デバイス間でフォルダーを同じ状態に保つ"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "ネットワーク上の他のデバイスからアクセスできます。"
   },
+  "Other password managers": {
+    "Other password managers": "その他のパスワードマネージャー"
+  },
   "PIN": {
     "PIN": "PIN"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "プロトコル。迷ったら TCP と UDP を選んでください。"
+  },
+  "Ready": {
+    "Ready": "準備完了"
   },
   "Recovery key": {
     "Recovery key": "回復キー"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "PINは4〜12桁にしてください。"
   },
+  "The Unix password store": {
+    "The Unix password store": "Unix のパスワードストア"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "チップは、あなたのパスワードだけでディスクを開けるようにし、推測も防ぎます。マザーボードを交換した後や、チップがリセットされた場合は、もう一度設定してください。"
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "これらは localhost で待ち受けているため、ファイアウォールの有無にかかわらず他のデバイスからはアクセスできません。別のデバイスから試すには、0.0.0.0 で起動してください。"
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "ブラウザー拡張機能を通じてブラウザーで動作します。各社のウェブサイトから入手してください。"
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "ログインパスワードで開かなかったため、Claude などのアプリが以前のパスワードを求めています。パスワードが、キーリングの追従できない場所で変更されると起こります。下で修正してください。"
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "このコンピューターのディスクは暗号化されていないため、PINはオフです。パスワードでログインしてください。(暗号化はONI BLUEのインストール時に選びます。)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "このコンピューターのキーリング"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "このディスクは暗号化されていません。このコンピューターの電源を入れた人は誰でもあなたのデスクトップを見られます。"
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "処理中です。1分ほどかかることがあります…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "ブラウザー拡張機能で動作します。"
   },
   "Yes, delete it": {
     "Yes, delete it": "はい、削除します"

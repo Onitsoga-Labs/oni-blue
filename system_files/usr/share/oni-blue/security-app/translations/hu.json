@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "Rendszergazda"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "Az ügynökök megjelenítés nélkül adhatnak át titkot egy parancsnak: op run, pass-cli run, gopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "Mind a tíz ujj hozzá van adva."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "Az alkalmazások és MI-ügynökök ezekkel a parancsokkal olvassák a jelszavakat, így nem kell beillesztened őket."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "Az alkalmazások tőle kérik a bejelentkezési adataikat a kulcstartó helyett."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "A Bitwarden adja ki a kulcsokat a széfedből."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden, nem hivatalos. Az alkalmazás nélkül is működik."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "A tűzfal blokkolta."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "Böngészőbővítmény, és Linux-alkalmazás a weboldalán."
   },
   "Cancel": {
     "Cancel": "Mégse"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "Javítva: mostantól a bejelentkezési jelszavaddal nyílnak meg, minden bejelentkezéskor."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "Alkalmazásoknak és MI-ügynököknek"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "A weboldalakon használt jelszavaidhoz. Mindegyiknek van böngészőbővítménye: azt is add hozzá a böngésződhöz."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "A Flathubról, a Bitwarden kiadásában."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "A Flathubról. Egyszerűbb alkalmazás ugyanolyan fájlhoz, mint a KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "A Flathubról. A jelszavaid egyetlen fájlban maradnak ezen a számítógépen, fiók nélkül."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "KeePassXC- és GNOME Secrets-fájlok"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Ugyanazok a mappák az eszközeiden"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "A hálózatod más eszközei elérhetik."
   },
+  "Other password managers": {
+    "Other password managers": "További jelszókezelők"
+  },
   "PIN": {
     "PIN": "PIN-kód"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "Protokoll. Nem vagy biztos benne? Válaszd ezt: TCP és UDP."
+  },
+  "Ready": {
+    "Ready": "Kész"
   },
   "Recovery key": {
     "Recovery key": "Helyreállítási kulcs"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "A PIN-kód 4–12 számjegyű legyen."
   },
+  "The Unix password store": {
+    "The Unix password store": "A Unix jelszótár"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "A chip csak a jelszavadnak engedi megnyitni a lemezt, és megakadályozza a találgatást. Új alaplap után, vagy ha a chipet visszaállították, állítsd be újra."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Ezek a localhoston figyelnek, így más eszközök nem érik el őket, tűzfallal vagy anélkül. Ha egyet másik eszközről szeretnél kipróbálni, indítsd el a 0.0.0.0 címen."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "A böngésződben működnek, a bővítményükön keresztül. Töltsd le a weboldalukról."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Nem a bejelentkezési jelszavaddal nyíltak meg, ezért a Claude-hoz hasonló alkalmazások egy régebbit kérnek. Ez akkor történik, ha a jelszavad olyan helyen változott meg, ahová nem tudták követni. Javítsd lent."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "Ennek a számítógépnek a lemeze nincs titkosítva, ezért a PIN-kód ki van kapcsolva. Jelentkezz be a jelszavaddal. (A titkosítást az ONI BLUE telepítésekor lehet kiválasztani.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "A számítógép kulcstartója"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Ez a lemez nincs titkosítva: aki bekapcsolja a számítógépet, megkapja az asztalodat."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Dolgozom rajta. Ez eltarthat egy percig…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "A böngészőbővítményén keresztül működik."
   },
   "Yes, delete it": {
     "Yes, delete it": "Igen, törlöm"

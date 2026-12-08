@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "Yönetici"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "Ajanlar bir sırrı göstermeden bir komuta verebilir: op run, pass-cli run, gopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "On parmağın hepsi eklendi."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "Uygulamalar ve yapay zekâ ajanları parolaları bu komutlarla okur, böylece onları yapıştırmanız gerekmez."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "Uygulamalar giriş bilgilerini anahtarlık yerine ondan ister."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden, kasanızdaki anahtarları sağlar."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden, resmî olmayan. Uygulama olmadan çalışır."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Güvenlik duvarı engelledi."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "Tarayıcı eklentisi ve sitesinde bir Linux uygulaması."
   },
   "Cancel": {
     "Cancel": "İptal"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "Düzeltildi: artık giriş parolanızla açılıyorlar, her oturum açışınızda da."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "Uygulamalar ve yapay zekâ ajanları için"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Web sitelerinde kullandığınız parolalar için. Her birinin bir tarayıcı eklentisi var: onu da tarayıcınıza ekleyin."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Flathub’dan, Bitwarden tarafından yayımlanır."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Flathub’dan. KeePassXC ile aynı tür dosya için daha basit bir uygulama."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "Flathub’dan. Parolalarınız bu bilgisayarda tek bir dosyada kalır, hesap gerekmez."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "KeePassXC ve GNOME Secrets dosyaları"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Klasörleri cihazlarınızda aynı tutun"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Ağınızdaki diğer cihazlar ona erişebilir."
   },
+  "Other password managers": {
+    "Other password managers": "Diğer parola yöneticileri"
+  },
   "PIN": {
     "PIN": "PİN"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "Protokol. Emin değil misiniz? Şunu seçin: TCP ve UDP."
+  },
+  "Ready": {
+    "Ready": "Hazır"
   },
   "Recovery key": {
     "Recovery key": "Kurtarma anahtarı"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "PİN 4 ila 12 rakam olmalıdır."
   },
+  "The Unix password store": {
+    "The Unix password store": "Unix parola deposu"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "Çip, diski yalnızca parolanızın açmasını sağlar ve birinin parolayı tahmin etmesini engeller. Yeni bir anakartın ardından veya çip sıfırlandıysa yeniden kurun."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Bunlar localhost üzerinde dinler, bu yüzden güvenlik duvarı olsa da olmasa da diğer cihazlar erişemez. Birini başka bir cihazdan denemek için 0.0.0.0 üzerinde başlatın."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "Bunlar tarayıcınızda, eklentileri aracılığıyla çalışır. Eklentiyi kendi sitelerinden alın."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Giriş parolanızla açılmadılar, bu yüzden Claude gibi uygulamalar eski bir parola istiyor. Bu, parolanız onların takip edemediği bir yerde değiştiğinde olur. Aşağıdan düzeltin."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "Bu bilgisayarın diski şifrelenmemiş, bu yüzden PİN kapalı. Parolanızla giriş yapın. (Şifreleme, ONI BLUE kurulurken seçilir.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "Bu bilgisayarın anahtarlığı"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Bu disk şifrelenmemiş: bu bilgisayarı açan herkes masaüstünüzü görür."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Üzerinde çalışılıyor. Bu bir dakika sürebilir…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "Tarayıcı eklentisiyle çalışır."
   },
   "Yes, delete it": {
     "Yes, delete it": "Evet, sil"

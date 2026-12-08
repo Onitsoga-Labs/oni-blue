@@ -1,0 +1,10 @@
+#!/bin/sh
+# Bitwarden's command line (bw), from the Bitwarden app's Flatpak, so apps and AI agents
+# can use it. This folder is last in PATH: a bw of your own (npm, Homebrew, ~/.local/bin)
+# comes first. docs/MAINTAINING.md -> Saved passwords.
+if flatpak info com.bitwarden.desktop >/dev/null 2>&1; then
+    exec flatpak run --command=bw com.bitwarden.desktop "$@"
+fi
+echo "bw comes with the Bitwarden app: Security → Saved passwords → Bitwarden → Install." >&2
+echo "rbw is here already: an unofficial Bitwarden command line that needs no app." >&2
+exit 127

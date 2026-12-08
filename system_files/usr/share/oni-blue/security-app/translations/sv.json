@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "Administratör"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "Agenter kan ge en hemlighet till ett kommando utan att visa den: op run, pass-cli run, gopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "Alla tio fingrar är tillagda."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "Appar och AI-agenter läser lösenord med de här kommandona, så du slipper klistra in dem."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "Appar frågar den efter sina inloggningar i stället för nyckelringen."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden lämnar ut nycklarna i ditt valv."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden, inofficiell. Fungerar utan appen."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Blockerad av brandväggen."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "Webbläsartillägg, och en Linux-app på deras webbplats."
   },
   "Cancel": {
     "Cancel": "Avbryt"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "Fixat: de öppnas med ditt inloggningslösenord nu, och varje gång du loggar in."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "För appar och AI-agenter"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "För lösenorden du använder på webbplatser. Var och en har ett webbläsartillägg: lägg till det i din webbläsare också."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Från Flathub, publicerad av Bitwarden."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Från Flathub. En enklare app för samma sorts fil som KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "Från Flathub. Dina lösenord stannar i en enda fil på den här datorn, utan konto."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "Filer från KeePassXC och GNOME Secrets"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Håll mapparna lika på dina enheter"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Andra enheter i ditt nätverk kan nå den."
   },
+  "Other password managers": {
+    "Other password managers": "Andra lösenordshanterare"
+  },
   "PIN": {
     "PIN": "PIN-kod"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "Protokoll. Osäker? Välj TCP och UDP."
+  },
+  "Ready": {
+    "Ready": "Klar"
   },
   "Recovery key": {
     "Recovery key": "Återställningsnyckel"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "PIN-koden måste ha 4 till 12 siffror."
   },
+  "The Unix password store": {
+    "The Unix password store": "Unix-lösenordsförrådet"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "Chippet låter bara ditt lösenord öppna disken och hindrar andra från att gissa det. Efter ett nytt moderkort, eller om chippet har återställts, ställer du in det igen."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "De här lyssnar på localhost, så andra enheter kan inte nå dem, med eller utan brandvägg. För att testa en från en annan enhet, starta den på 0.0.0.0."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "De fungerar i din webbläsare, via sitt tillägg. Hämta det från deras webbplats."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "De öppnades inte med ditt inloggningslösenord, så appar som Claude frågar efter ett äldre. Det händer när ditt lösenord ändrades någonstans där de inte kunde följa med. Åtgärda det nedan."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "Datorns disk är inte krypterad, så PIN-koden är av. Logga in med ditt lösenord. (Kryptering väljs när ONI BLUE installeras.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "Den här datorns nyckelring"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Den här disken är inte krypterad: den som startar datorn får se ditt skrivbord."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Jobbar på det. Det kan ta en minut…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "Fungerar via sitt webbläsartillägg."
   },
   "Yes, delete it": {
     "Yes, delete it": "Ja, ta bort den"

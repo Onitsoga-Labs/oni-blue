@@ -583,16 +583,18 @@ install-1password *args:
     rc=0
     pkexec sh -c '
         repo=/etc/yum.repos.d/1password.repo
+        # Always back: a power cut after --remove (before the restart) keeps 1Password but not its
+        # repo, and updates can't find it then. Running this again mends that.
+        new=""
+        if [ ! -e "$repo" ]; then
+            new=1
+            printf "%s\n" "[1password]" "name=1Password Stable Channel" \
+                "baseurl=https://downloads.1password.com/linux/rpm/stable/\$basearch" \
+                "enabled=1" "gpgcheck=1" "repo_gpgcheck=1" \
+                "gpgkey=https://downloads.1password.com/linux/keys/1password.asc" > "$repo" || exit 1
+        fi
         # Asks the next boot, not rpm -q: after --remove, the running system still has it until a restart
         if ! rpm-ostree status --json | jq -e ".deployments[0][\"requested-packages\"] | index(\"1password\")" >/dev/null; then
-            new=""
-            if [ ! -e "$repo" ]; then
-                new=1
-                printf "%s\n" "[1password]" "name=1Password Stable Channel" \
-                    "baseurl=https://downloads.1password.com/linux/rpm/stable/\$basearch" \
-                    "enabled=1" "gpgcheck=1" "repo_gpgcheck=1" \
-                    "gpgkey=https://downloads.1password.com/linux/keys/1password.asc" > "$repo" || exit 1
-            fi
             if ! rpm-ostree install --idempotent --apply-live -y 1password 1password-cli; then
                 rpm-ostree install --idempotent -y 1password 1password-cli || { [ -z "$new" ] || rm -f "$repo"; exit 1; }
             fi
@@ -614,6 +616,22 @@ install-1password *args:
       126|127) echo "Nothing changed (no password given)."; exit 1 ;;
       *) echo "1Password wasn't added. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
     esac
+
+# Proton Pass's command line (pass-cli), for you, with Proton's own installer: it goes to
+# ~/.local/bin, checks the download's SHA-256, and updates with pass-cli update. Needs a
+# Proton Pass Plus plan or higher. Security -> Saved passwords offers it.
+# Proton Pass's command line for you (pass-cli). Add --remove to undo
+install-proton-pass-cli *args:
+    #!/usr/bin/bash
+    set -euo pipefail
+    case "{{args}}" in
+      --remove) rm -f ~/.local/bin/pass-cli; echo "pass-cli is removed. Your Proton Pass account is untouched."; exit 0 ;;
+      "") ;;
+      *) echo "Use: ujust install-proton-pass-cli [--remove]"; exit 1 ;;
+    esac
+    curl -fsSL https://proton.me/download/pass-cli/install.sh | PROTON_PASS_CLI_INSTALL_DIR="$HOME/.local/bin" bash \
+        || { echo "pass-cli wasn't installed. Check the internet connection and try again."; exit 1; }
+    echo "Done. Sign in with: pass-cli login"
 
 # Fedora's own Docker build (moby-engine, Compose, Buildx): no third-party repository, so
 # it never holds back a Fedora upgrade (Docker's own repo has a Fedora version in its path

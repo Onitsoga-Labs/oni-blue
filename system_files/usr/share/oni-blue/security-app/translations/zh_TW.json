@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "管理員"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "代理可以把機密交給指令而不顯示出來：op run、pass-cli run、gopass env。"
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "十根手指都已新增。"
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "應用程式和 AI 代理用這些指令讀取密碼，你不必貼上。"
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "應用程式會向它而不是金鑰圈索取登入資訊。"
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden 提供你密碼庫中的金鑰。"
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "非官方的 Bitwarden。不需要應用程式就能使用。"
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "已被防火牆攔截。"
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "瀏覽器擴充功能，官網上還有 Linux 應用程式。"
   },
   "Cancel": {
     "Cancel": "取消"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "已修正：它們現在會用你的登入密碼開啟，以後每次登入時也會。"
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "供應用程式和 AI 代理使用"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "用於你在網站上使用的密碼。每個都有瀏覽器擴充功能：也把它加到你的瀏覽器。"
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "來自 Flathub，由 Bitwarden 發布。"
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "來自 Flathub。一個更簡單的應用程式，使用與 KeePassXC 相同類型的檔案。"
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "來自 Flathub。你的密碼保存在這台電腦上的一個檔案中，不需要帳號。"
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "KeePassXC 和 GNOME Secrets 檔案"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "讓各裝置上的資料夾保持一致"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "您網路中的其他裝置可以存取。"
   },
+  "Other password managers": {
+    "Other password managers": "其他密碼管理工具"
+  },
   "PIN": {
     "PIN": "PIN 碼"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "通訊協定。不確定？請選 TCP 和 UDP。"
+  },
+  "Ready": {
+    "Ready": "就緒"
   },
   "Recovery key": {
     "Recovery key": "復原金鑰"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "PIN 碼必須是 4 到 12 位數字。"
   },
+  "The Unix password store": {
+    "The Unix password store": "Unix 密碼庫"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "晶片只允許你的密碼開啟磁碟，並防止他人猜測密碼。更換主機板後，或晶片被重設後，請重新設定。"
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "這些程式監聽的是 localhost，所以無論有沒有防火牆，其他裝置都存取不到。要從其他裝置測試，請讓它監聽 0.0.0.0。"
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "它們透過瀏覽器擴充功能在瀏覽器中使用。請從其官網取得。"
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "它們沒有用你的登入密碼開啟，因此 Claude 等應用程式會要求輸入舊密碼。這是因為你的密碼在它們無法跟上的地方被變更了。請在下方修正。"
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "這台電腦的磁碟沒有加密，所以 PIN 碼已關閉。請用密碼登入。（加密是在安裝 ONI BLUE 時選擇的。）"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "這台電腦的金鑰圈"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "此磁碟未加密：任何人開機都能看到你的桌面。"
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "處理中。這可能需要一分鐘…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "透過瀏覽器擴充功能使用。"
   },
   "Yes, delete it": {
     "Yes, delete it": "是的，刪除"

@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "Адміністратор"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "Агенти можуть передати секрет команді, не показуючи його: op run, pass-cli run, gopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "Усі десять пальців додано."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "Застосунки й ШІ-агенти читають паролі цими командами, тож вам не треба їх вставляти."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "Застосунки запитують у нього свої облікові дані замість в’язки ключів."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden видає ключі з вашого сховища."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden, неофіційний. Працює без застосунку."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "Заблоковано брандмауером."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "Розширення для браузера і застосунок для Linux на їхньому сайті."
   },
   "Cancel": {
     "Cancel": "Скасувати"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "Виправлено: тепер вони відкриваються вашим паролем для входу, і так під час кожного входу."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "Для застосунків і ШІ-агентів"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Для паролів, якими ви користуєтеся на сайтах. Кожен має розширення для браузера: додайте його й до свого браузера."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "З Flathub, публікує Bitwarden."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "З Flathub. Простіший застосунок для таких самих файлів, як у KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "З Flathub. Ваші паролі зберігаються в одному файлі на цьому комп’ютері, без облікового запису."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "Файли KeePassXC і GNOME Secrets"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "Однакові папки на ваших пристроях"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "Інші пристрої у вашій мережі мають до нього доступ."
   },
+  "Other password managers": {
+    "Other password managers": "Інші менеджери паролів"
+  },
   "PIN": {
     "PIN": "PIN-код"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "Протокол. Не впевнені? Виберіть TCP і UDP."
+  },
+  "Ready": {
+    "Ready": "Готово"
   },
   "Recovery key": {
     "Recovery key": "Ключ відновлення"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "PIN-код має складатися з 4–12 цифр."
   },
+  "The Unix password store": {
+    "The Unix password store": "Сховище паролів Unix"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "Чип дозволяє відкрити диск лише вашому паролю й не дає його підбирати. Після заміни материнської плати або скидання чипа налаштуйте його знову."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Вони слухають на localhost, тому інші пристрої не можуть до них підключитися, з брандмауером чи без. Щоб перевірити один із них з іншого пристрою, запустіть його на 0.0.0.0."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "Вони працюють у браузері через своє розширення. Завантажте його з їхнього сайту."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Вони не відкрилися вашим паролем для входу, тож застосунки на кшталт Claude просять старий. Так буває, коли пароль змінили там, де вони не могли за ним простежити. Виправте це нижче."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "Диск цього комп'ютера не зашифровано, тому PIN-код вимкнено. Входьте за допомогою пароля. (Шифрування вибирають під час встановлення ONI BLUE.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "В’язка ключів цього комп’ютера"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Цей диск не зашифровано: будь-хто, хто ввімкне комп’ютер, побачить ваш робочий стіл."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "Працюю. Це може зайняти хвилину…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "Працює через розширення для браузера."
   },
   "Yes, delete it": {
     "Yes, delete it": "Так, видалити"

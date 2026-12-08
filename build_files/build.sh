@@ -278,7 +278,7 @@ systemctl --global enable oo7-daemon.service  # the password store; takes the lo
 # a notice at login when it didn't open, and SSH_AUTH_SOCK names the agent you picked.
 # Fedora's file has a tab before postlogin
 grep -q pam_oo7 /etc/pam.d/passwd || sed -i 's/^\(password[[:space:]]*substack[[:space:]]*postlogin\)$/-password   optional\tpam_oo7.so\n\1/' /etc/pam.d/passwd
-chmod 0755 /usr/libexec/oni-blue/passwords
+chmod 0755 /usr/libexec/oni-blue/passwords /usr/libexec/oni-blue/bin/bw /usr/libexec/oni-blue/bin/keepassxc-cli
 systemctl --global enable oni-passwords-check.service
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 systemctl --global enable oni-xembed-tray.service   # old X11 apps' tray icons in DMS's tray
@@ -313,6 +313,12 @@ systemctl --global mask grub-boot-success.timer grub-boot-success.service
 # starting after a restart (ONI-230: the test VM's login layer had one).
 ( ! grep -rqsE '^Z[-!=~^+]*[[:space:]]+(/var)?/home' /usr/lib/tmpfiles.d /etc/tmpfiles.d )
 systemctl --global enable oni-browser-default.path # links always go through the browser picker (its own setting)
+
+# --- git for everyone: large files (Hugging Face models) and HTTPS tokens kept in the keyring,
+# as macOS and Windows keep them in theirs. gh's own helper still wins for github.com once
+# someone runs gh auth setup-git (it writes a per-site helper in ~/.gitconfig).
+git lfs install --system --skip-repo >/dev/null
+git config --system credential.helper libsecret
 
 # --- Homebrew (apps update without a restart) ------------------------------------
 systemctl preset brew-setup.service brew-update.timer brew-upgrade.timer
@@ -449,6 +455,18 @@ node -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(
 h=$(mktemp -d); [ "$(HOME=$h npm config get prefix)" = "$h/.local" ]; rm -rf "$h"
 grep -qx 'python-downloads = "automatic"' /etc/uv/uv.toml
 ( ! rpm -q nodejs26-docs >/dev/null )
+# The rest of the common dev and AI pieces (packages.txt), and git set up for them
+command -v gh tmux git-lfs podman-compose sqlite3 patch ninja strace tesseract sox vulkaninfo >/dev/null
+test -x /usr/libexec/git-core/git-credential-libsecret
+git config --system --get filter.lfs.process | grep -q 'git-lfs filter-process'
+test "$(git config --system --get credential.helper)" = libsecret
+# Password managers' command lines for apps and AI agents; bw and keepassxc-cli come from
+# the apps' Flatpaks through wrappers at the end of PATH (a real install comes first)
+command -v rbw rbw-agent pass gopass lpass secret-tool >/dev/null
+for w in bw keepassxc-cli; do test -x "/usr/libexec/oni-blue/bin/$w" && sh -n "/usr/libexec/oni-blue/bin/$w"; done
+grep -q '/usr/libexec/oni-blue/bin' /etc/profile.d/oni-blue-bin.sh
+grep -qx 'PATH=${PATH:-/usr/local/bin:/usr/bin}:/usr/libexec/oni-blue/bin' /usr/lib/environment.d/60-oni-blue-bin.conf
+( PATH=/usr/bin:/bin; . /etc/profile.d/oni-blue-bin.sh; . /etc/profile.d/oni-blue-bin.sh; [ "$PATH" = /usr/bin:/bin:/usr/libexec/oni-blue/bin ] )
 # VM apps: virt-viewer's window (run-vm.sh), virt-manager, libvirt by socket activation
 command -v remote-viewer virt-manager swtpm
 systemctl is-enabled virtqemud.socket virtnetworkd.socket
@@ -1150,12 +1168,16 @@ test "$(/usr/libexec/oni-blue/web-handler --print osm geo:1,2)" = 'https://www.o
 # Saved passwords installs Bitwarden or KeePassXC from Flathub, 1Password with ujust
 ( ! rpm -q keepassxc >/dev/null ) && ( ! rpm -q 1password >/dev/null ) && ( ! rpm -q bitwarden >/dev/null )
 grep -q '^install-1password ' /usr/share/oni-blue/just/oni-blue.just
+# Bitwarden's Flatpak unlocks with the system password through its own polkit action
+xmllint --noout /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy
+grep -q '<action id="com.bitwarden.Bitwarden.unlock">' /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy
+grep -q '^install-proton-pass-cli ' /usr/share/oni-blue/just/oni-blue.just
 # Saved passwords: passwd re-keys the keyring, the helper answers without a session (no
 # keyring service: "none"), gcr's socket asks it for SSH_AUTH_SOCK, the login check is on
 grep -B1 '^password[[:space:]]*substack[[:space:]]*postlogin' /etc/pam.d/passwd | grep -q '^-password[[:space:]]*optional[[:space:]]*pam_oo7.so$'
 test -x /usr/libexec/oni-blue/passwords && test -u /usr/sbin/unix_chkpwd
 ( t=$(mktemp -d); HOME=$t XDG_RUNTIME_DIR=$t DBUS_SESSION_BUS_ADDRESS=unix:path=$t/none USER=nobody \
-    timeout 60 /usr/libexec/oni-blue/passwords status | jq -e '.login == "none" and .ssh == "keyring" and (.managers | length) == 4'; rm -rf "$t" )
+    timeout 60 /usr/libexec/oni-blue/passwords status | jq -e '.login == "none" and .ssh == "keyring" and (.managers | length) == 5 and .clis.pass and .clis.gopass and .clis.lpass and .clis.rbw and (.clis.bw | not)'; rm -rf "$t" )
 grep -qx 'ExecStartPost=-/usr/libexec/oni-blue/passwords ssh-env' /usr/lib/systemd/user/gcr-ssh-agent.socket.d/10-oni-blue.conf
 test -L /etc/systemd/user/graphical-session.target.wants/oni-passwords-check.service
 STARSHIP_CONFIG=/usr/share/oni-blue/starship.toml starship print-config >/dev/null

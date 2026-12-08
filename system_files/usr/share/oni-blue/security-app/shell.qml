@@ -18,7 +18,7 @@
 //
 // Testing: ONI_PIN_CMD, ONI_AUTH_CMD, ONI_DMS_CMD, ONI_PASSWORDS_CMD and ONI_FIREWALL_CMD swap the helpers,
 // ONI_GREETD_CONFIG the login screen's file, ONI_SECURITY_PAGE picks the page, ONI_SECURITY_SHOT=<png> saves a picture and quits
-// (ONI_SECURITY_SHOT_DELAY, ms). scripts/test-security/run.sh shows every page.
+// (ONI_SECURITY_SHOT_DELAY, ms; ONI_SECURITY_SCROLL, px down). scripts/test-security/run.sh shows every page.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -255,8 +255,35 @@ ShellRoot {
         { id: "1password", name: "1Password", about: t("From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.") },
         { id: "bitwarden", name: "Bitwarden", about: t("From Flathub, published by Bitwarden.") },
         { id: "protonpass", name: "Proton Pass", about: t("Use its browser extension, from your browser's add-on store.") },
-        { id: "keepassxc", name: "KeePassXC", about: t("From Flathub. Your passwords stay in one file on this computer, with no account.") }
+        { id: "keepassxc", name: "KeePassXC", about: t("From Flathub. Your passwords stay in one file on this computer, with no account.") },
+        { id: "secrets", name: "GNOME Secrets", about: t("From Flathub. A simpler app for the same kind of file as KeePassXC.") }
     ]
+    // Others, from their makers' sites: no Flatpak by them, no signed repository for us to use
+    readonly property var otherManagers: [
+        { name: "Dashlane", url: "https://www.dashlane.com/download", app: false },
+        { name: "Keeper", url: "https://www.keepersecurity.com/download.html?t=d&p=linux", app: true },
+        { name: "NordPass", url: "https://support.nordpass.com/hc/en-us/articles/40176839614225-Installing-NordPass-desktop-application-on-Linux", app: false },
+        { name: "Enpass", url: "https://www.enpass.io/downloads/", app: true },
+        { name: "LastPass", url: "https://www.lastpass.com/download", app: false },
+        { name: "RoboForm", url: "https://www.roboform.com/download-linux", app: false }
+    ]
+    // The command lines apps and AI agents use (passwords status -> clis). get: what installs it
+    readonly property var cliRows: [
+        { cmds: ["op"], who: "1Password", get: "1password" },
+        { cmds: ["bw"], who: "Bitwarden", get: "bitwarden" },
+        { cmds: ["rbw"], who: t("Bitwarden, unofficial. Works without the app.") },
+        { cmds: ["pass-cli"], who: "Proton Pass", get: "pass-cli" },
+        { cmds: ["keepassxc-cli"], who: t("KeePassXC and GNOME Secrets files"), get: "keepassxc" },
+        { cmds: ["pass", "gopass"], who: t("The Unix password store") },
+        { cmds: ["lpass"], who: "LastPass" },
+        { cmds: ["secret-tool"], who: t("This computer's keyring") }
+    ]
+    function cliReady(row) { return row.cmds.every(c => !!(kr.clis || {})[c]) }
+    function cliGet(row) {
+        if (row.get === "pass-cli")
+            Quickshell.execDetached(["xdg-terminal-exec", "--title=Proton Pass", "--", "sh", "-c", "ujust install-proton-pass-cli; exec \"${SHELL:-bash}\""])
+        else mgrGet(managers.find(m => m.id === row.get))
+    }
     function mgr(id) { return (kr.managers || []).find(m => m.id === id) || {} }
     function mgrOpen(m) { Quickshell.execDetached(["uwsm", "app", "--", mgr(m.id).desktop]) }
     function mgrGet(m) {
@@ -957,6 +984,51 @@ ShellRoot {
                             }
                         }
                         Card {
+                            title: root.t("Other password managers")
+                            note: root.t("These work in your browser, through their extension. Get it from their website.")
+                            Repeater {
+                                model: root.otherManagers
+                                Row2 {
+                                    id: om
+                                    required property var modelData
+                                    icon: "password"
+                                    label: modelData.name
+                                    detail: modelData.app ? root.t("Browser extension, and a Linux app on its website.") : root.t("Works through its browser extension.")
+                                    Btn { small: true; icon: "open_in_new"; text: root.t("Get it"); onClicked: Quickshell.execDetached(["xdg-open", om.modelData.url]) }
+                                }
+                            }
+                        }
+                        Card {
+                            title: root.t("For apps and AI agents")
+                            note: root.t("Apps and AI agents read passwords with these commands, so you don't paste them.")
+                            Repeater {
+                                model: root.cliRows
+                                Row2 {
+                                    id: cr
+                                    required property var modelData
+                                    readonly property bool ready: root.cliReady(modelData)
+                                    icon: "terminal"
+                                    faded: !ready
+                                    label: modelData.cmds.join(" · ")
+                                    detail: modelData.who
+                                    RowLayout {
+                                        Text {
+                                            visible: cr.ready
+                                            text: root.t("Ready")
+                                            font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: root.primary
+                                        }
+                                        Btn {
+                                            visible: !cr.ready && !!cr.modelData.get
+                                            small: true; icon: "download"; text: root.t("Install")
+                                            enabled: !root.busy && root.kr.managers !== undefined
+                                            onClicked: root.cliGet(cr.modelData)
+                                        }
+                                    }
+                                }
+                            }
+                            Hint { text: root.t("Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.") }
+                        }
+                        Card {
                             title: root.t("SSH keys")
                             note: root.t("Which app hands your keys to ssh and git.")
                             Seg {
@@ -1323,6 +1395,11 @@ ShellRoot {
         contentHeight: col.implicitHeight + 120   // room for the note at the bottom
         clip: true
         boundsBehavior: Flickable.StopAtBounds
+        // testing: ONI_SECURITY_SCROLL=<px> starts the page scrolled down, for pictures of its lower cards
+        onContentHeightChanged: {
+            const s = Number(Quickshell.env("ONI_SECURITY_SCROLL") || 0)
+            if (s > 0) contentY = Math.max(0, Math.min(contentHeight - height, s))
+        }
         ColumnLayout {
             id: col
             x: (pg.width - width) / 2

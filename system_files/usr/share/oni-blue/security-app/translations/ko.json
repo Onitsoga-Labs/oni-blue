@@ -65,8 +65,14 @@
   "Administrator": {
     "Administrator": "관리자"
   },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "에이전트는 비밀을 보여 주지 않고 명령에 넘길 수 있습니다: op run, pass-cli run, gopass env."
+  },
   "All ten fingers are added.": {
     "All ten fingers are added.": "열 손가락이 모두 추가되었습니다."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "앱과 AI 에이전트는 이 명령으로 비밀번호를 읽으므로, 직접 붙여넣을 필요가 없습니다."
   },
   "Apps ask it for their sign-ins instead of the keyring.": {
     "Apps ask it for their sign-ins instead of the keyring.": "앱은 키링 대신 그곳에 로그인 정보를 요청합니다."
@@ -89,8 +95,14 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden이 보관함의 키를 건네줍니다."
   },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "비공식 Bitwarden. 앱 없이도 작동합니다."
+  },
   "Blocked by the firewall.": {
     "Blocked by the firewall.": "방화벽이 차단했습니다."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "브라우저 확장 프로그램, 그리고 웹사이트에 Linux 앱이 있습니다."
   },
   "Cancel": {
     "Cancel": "취소"
@@ -191,6 +203,9 @@
   "Fixed: they open with your login password now, and each time you log in.": {
     "Fixed: they open with your login password now, and each time you log in.": "해결됨: 이제 로그인 비밀번호로 열리며, 로그인할 때마다 열립니다."
   },
+  "For apps and AI agents": {
+    "For apps and AI agents": "앱과 AI 에이전트용"
+  },
   "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
     "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "웹사이트에서 쓰는 비밀번호용입니다. 각각 브라우저 확장 프로그램이 있으니 브라우저에도 추가하세요."
   },
@@ -202,6 +217,9 @@
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Flathub에서 받으며, Bitwarden이 게시합니다."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Flathub에서 받습니다. KeePassXC와 같은 종류의 파일을 쓰는 더 간단한 앱입니다."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "Flathub에서 받습니다. 비밀번호는 이 컴퓨터의 파일 하나에 보관되며 계정이 필요 없습니다."
@@ -238,6 +256,9 @@
   },
   "KDE Connect": {
     "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "KeePassXC 및 GNOME Secrets 파일"
   },
   "Keep folders the same on your devices": {
     "Keep folders the same on your devices": "기기마다 폴더를 똑같이 유지"
@@ -353,6 +374,9 @@
   "Other devices on your network can reach it.": {
     "Other devices on your network can reach it.": "네트워크의 다른 기기에서 접근할 수 있습니다."
   },
+  "Other password managers": {
+    "Other password managers": "다른 비밀번호 관리자"
+  },
   "PIN": {
     "PIN": "PIN"
   },
@@ -403,6 +427,9 @@
   },
   "Protocol. Not sure? Pick TCP and UDP.": {
     "Protocol. Not sure? Pick TCP and UDP.": "프로토콜. 잘 모르겠으면 TCP 및 UDP를 고르세요."
+  },
+  "Ready": {
+    "Ready": "준비됨"
   },
   "Recovery key": {
     "Recovery key": "복구 키"
@@ -539,6 +566,9 @@
   "The PIN must be 4 to 12 digits.": {
     "The PIN must be 4 to 12 digits.": "PIN은 4~12자리여야 합니다."
   },
+  "The Unix password store": {
+    "The Unix password store": "Unix 비밀번호 저장소"
+  },
   "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
     "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "칩은 내 비밀번호로만 디스크를 열 수 있게 하고, 누군가 추측하는 것을 막습니다. 메인보드를 새로 바꾼 뒤나 칩이 초기화된 경우에는 다시 설정하세요."
   },
@@ -599,6 +629,9 @@
   "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
     "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "이들은 localhost에서 대기하므로 방화벽과 상관없이 다른 기기에서 접근할 수 없습니다. 다른 기기에서 시험하려면 0.0.0.0에서 시작하세요."
   },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "브라우저 확장 프로그램을 통해 브라우저에서 작동합니다. 각 웹사이트에서 받으세요."
+  },
   "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
     "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "로그인 비밀번호로 열리지 않아서 Claude 같은 앱이 이전 비밀번호를 묻습니다. 키링이 따라갈 수 없는 곳에서 비밀번호가 바뀌면 이런 일이 생깁니다. 아래에서 해결하세요."
   },
@@ -625,6 +658,9 @@
   },
   "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
     "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "이 컴퓨터의 디스크는 암호화되어 있지 않아서 PIN이 꺼져 있습니다. 비밀번호로 로그인하세요. (암호화는 ONI BLUE를 설치할 때 고릅니다.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "이 컴퓨터의 키링"
   },
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "이 디스크는 암호화되어 있지 않습니다. 이 컴퓨터를 켜는 사람은 누구나 내 데스크톱을 볼 수 있습니다."
@@ -691,6 +727,9 @@
   },
   "Working on it. This can take a minute…": {
     "Working on it. This can take a minute…": "작업 중입니다. 1분 정도 걸릴 수 있습니다…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "브라우저 확장 프로그램으로 작동합니다."
   },
   "Yes, delete it": {
     "Yes, delete it": "예, 삭제합니다"
