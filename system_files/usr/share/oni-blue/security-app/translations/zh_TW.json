@@ -128,6 +128,9 @@
   "Couldn't change the password. Nothing changed.": {
     "Couldn't change the password. Nothing changed.": "無法變更密碼。什麼都沒有改變。"
   },
+  "Couldn't change the start-up settings. Nothing changed. Try again after updates finish.": {
+    "Couldn't change the start-up settings. Nothing changed. Try again after updates finish.": "無法變更啟動設定。沒有任何變更。請在更新完成後再試一次。"
+  },
   "DMS didn't take the change. Try it in DMS Settings.": {
     "DMS didn't take the change. Try it in DMS Settings.": "DMS 沒有接受這項變更。請在 DMS 設定中嘗試。"
   },
@@ -310,6 +313,9 @@
   },
   "Main account: your password opens the disk": {
     "Main account: your password opens the disk": "主帳號：你的密碼可開啟磁碟"
+  },
+  "Make a recovery key first, above: with the chip, it's the only way into the disk if the chip is ever reset.": {
+    "Make a recovery key first, above: with the chip, it's the only way into the disk if the chip is ever reset.": "請先在上方建立復原金鑰：使用晶片時，一旦晶片被重設，它是進入磁碟的唯一方法。"
   },
   "Make them open with your login password": {
     "Make them open with your login password": "讓它們用你的登入密碼開啟"
@@ -524,6 +530,9 @@
   "Set up the chip again": {
     "Set up the chip again": "重新設定晶片"
   },
+  "Several rules open %1: %2. Turn them off to close it.": {
+    "Several rules open %1: %2. Turn them off to close it.": "有多條規則開啟了 %1：%2。要關閉它，請先關閉這些規則。"
+  },
   "Show a website from this computer": {
     "Show a website from this computer": "從這台電腦展示一個網站"
   },
@@ -689,6 +698,12 @@
   "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
     "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "此磁碟未加密：任何人開機都能看到你的桌面。"
   },
+  "This rule can't be deleted: without it, its ports above 1024 would be open to your network. Off keeps them closed.": {
+    "This rule can't be deleted: without it, its ports above 1024 would be open to your network. Off keeps them closed.": "此規則無法刪除：沒有它，其中 1024 以上的連接埠會對你的網路開放。關閉時，它讓這些連接埠保持不開放。"
+  },
+  "Time ran out, so nothing was added. Try again.": {
+    "Time ran out, so nothing was added. Try again.": "時間到了，所以沒有新增任何內容。請再試一次。"
+  },
   "To test from another device on the same network, use one of these addresses with the port, like %1.": {
     "To test from another device on the same network, use one of these addresses with the port, like %1.": "要從同一網路中的其他裝置測試，請使用這些位址之一加上連接埠，例如 %1。"
   },
@@ -724,6 +739,9 @@
   },
   "Use the security chip": {
     "Use the security chip": "使用安全晶片"
+  },
+  "Wait until this finishes.": {
+    "Wait until this finishes.": "請等待它完成。"
   },
   "Web server": {
     "Web server": "網頁伺服器"

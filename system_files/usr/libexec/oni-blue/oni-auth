@@ -4,8 +4,11 @@
 #   oni-auth status             {"finger":"ready|none|noreader|nosupport","fingers":N,"key":"ready|none|nosupport","keys":N}
 #   oni-auth finger-add         enrol the next free finger: progress lines, then a JSON line
 #   oni-auth finger-remove      forget every enrolled finger
-#   oni-auth key-add            register a security key (touch it when it blinks)
-#   oni-auth key-remove         forget every registered key
+#   oni-auth key-add            register a security key (touch it when it blinks); your password on stdin
+#   oni-auth key-remove         forget every registered key; your password on stdin
+# Adding waits two minutes for a finger (it takes many touches, and the time includes DMS's
+# password prompt) and one for a key, then gives up with "timeout", so nobody walking away
+# leaves the reader taken.
 # The lock and login screens use them through DMS's own settings (enableFprint, enableU2f)
 # and its PAM files; docs/MAINTAINING.md -> Fingerprint and security keys.
 set -uo pipefail
@@ -16,6 +19,12 @@ fingers=(right-index-finger left-index-finger right-thumb left-thumb right-middl
          left-middle-finger right-ring-finger left-ring-finger right-little-finger left-little-finger)
 
 json() { printf '{"ok":%s,"why":"%s"}\n' "$1" "${2:-}"; }
+# A step that ran out of time (timeout exits 124) says so, else the reason given
+failed() { if [ "$1" = 124 ]; then json false timeout; else json false "$2"; fi; }
+# The login password on stdin, checked by pam_unix's own checker (it answers only for your own
+# account). A key unlocks the screen and sudo, so someone at an unlocked screen can't add theirs;
+# fprintd asks for the password before a finger the same way (polkit).
+mine() { local pw=""; IFS= read -r pw; printf '%s\0' "$pw" | /usr/sbin/unix_chkpwd "$user" nullok >/dev/null 2>&1; }
 
 enrolled() {   # the finger names fprintd has for this user, one per line
   fprintd-list "$user" 2>/dev/null | sed -n 's/^ *- #[0-9]*: *//p'
@@ -45,22 +54,24 @@ case "${1:-}" in
     for f in "${fingers[@]}"; do grep -qx "$f" <<<"$have" || { next="$f"; break; }; done
     [ -n "$next" ] || { json false full; exit 1; }
     # fprintd-enroll prints "Enroll result: enroll-stage-passed" per touch, "enroll-completed" at the end
-    if fprintd-enroll -f "$next" "$user" 2>&1 | tee /dev/stderr | grep -q 'enroll-completed'; then
+    if timeout 120 fprintd-enroll -f "$next" "$user" 2>&1 | tee /dev/stderr | grep -q 'enroll-completed'; then
       json true
-    else json false finger; exit 1; fi ;;
+    else failed "${PIPESTATUS[0]}" finger; exit 1; fi ;;
   finger-remove)
     fprintd-delete "$user" >/dev/null 2>&1; json true ;;
   key-add)
     command -v pamu2fcfg >/dev/null || { json false nosupport; exit 1; }
+    mine || { json false password; exit 1; }
     mkdir -p "$(dirname "$keys")"
     # The first key makes the user's line; another key adds ":credential" to the same line
-    if [ -s "$keys" ]; then line="$(pamu2fcfg -n 2>/dev/null)" || { json false key; exit 1; }
+    if [ -s "$keys" ]; then line="$(timeout 60 pamu2fcfg -n 2>/dev/null)" || { failed $? key; exit 1; }
       [ -n "$line" ] && printf '%s%s\n' "$(tr -d '\n' < "$keys")" "$line" > "$keys.new"
-    else line="$(pamu2fcfg -u "$user" 2>/dev/null)" || { json false key; exit 1; }
+    else line="$(timeout 60 pamu2fcfg -u "$user" 2>/dev/null)" || { failed $? key; exit 1; }
       [ -n "$line" ] && printf '%s\n' "$line" > "$keys.new"
     fi
     [ -s "$keys.new" ] && chmod 600 "$keys.new" && mv -f "$keys.new" "$keys" && json true || { rm -f "$keys.new"; json false key; exit 1; } ;;
   key-remove)
+    mine || { json false password; exit 1; }
     rm -f "$keys"; json true ;;
   selftest)   # the parsers, on canned fprintd output
     fprintd-list() { printf 'Fingerprints for user oni on Goodix MOC (press):\n - #0: right-index-finger\n - #1: left-thumb\n'; }
@@ -69,6 +80,17 @@ case "${1:-}" in
     [ "$(finger_state)" = noreader ] || { echo "selftest: noreader FAILED"; exit 1; }
     fprintd-list() { echo "User oni has no fingers enrolled for Goodix MOC."; }
     [ "$(finger_state)" = none ] || { echo "selftest: none FAILED"; exit 1; }
+    [ "$(failed 124 key)" = '{"ok":false,"why":"timeout"}' ] && [ "$(failed 1 key)" = '{"ok":false,"why":"key"}' ] ||
+        { echo "selftest: timeout FAILED"; exit 1; }
+    # A wrong password: no touch asked for, the keys file stays
+    pamu2fcfg() { echo "pamu2fcfg ran"; }; export -f pamu2fcfg
+    t="$(mktemp -d)"; mkdir -p "$t/Yubico"; echo kept > "$t/Yubico/u2f_keys"
+    for op in key-add key-remove; do
+      out="$(echo not-the-password | XDG_CONFIG_HOME="$t" "$0" "$op")"
+      [ "$out" = '{"ok":false,"why":"password"}' ] && grep -qx kept "$t/Yubico/u2f_keys" ||
+        { echo "selftest: $op without the password FAILED ($out)"; rm -rf "$t"; exit 1; }
+    done
+    rm -rf "$t"
     echo "selftest: ok" ;;
   *) echo "Use: oni-auth status|finger-add|finger-remove|key-add|key-remove" >&2; exit 2 ;;
 esac

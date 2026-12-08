@@ -92,9 +92,14 @@ ShellRoot {
     Process { id: krProc; command: [root.pwTool, "status"]; stdout: StdioCollector { onStreamFinished: root.kr = root.parse(text) } }
     Process {
         id: peopleProc
+        property string last: ""
         command: ["sh", "-c", "getent passwd; echo ---; getent group wheel"]
         stdout: StdioCollector {
             onStreamFinished: {
+                // Every job looks again: only a change rebuilds the rows, so a reset that
+                // failed keeps what was typed
+                if (text === peopleProc.last) return
+                peopleProc.last = text
                 const parts = text.split("---\n")
                 const wheel = ((parts[1] || "").trim().split(":")[3] || "").split(",").filter(x => x)
                 root.people = parts[0].split("\n").map(l => l.split(":"))
@@ -137,6 +142,8 @@ ShellRoot {
         "main": t("Only the main account, whose password opens the disk, can do that."),
         "target": t("That account's password can't be reset here."),
         "nochip": t("This computer has no TPM 2.0 chip, or it's off in the firmware settings."),
+        "norecovery": t("Make a recovery key first, above: with the chip, it's the only way into the disk if the chip is ever reset."),
+        "kargs": t("Couldn't change the start-up settings. Nothing changed. Try again after updates finish."),
         "lockout": t("The chip's lockout password isn't on this computer, or the chip refused it."),
         "plain": t("A PIN needs an encrypted disk, and this one isn't encrypted."),
         "pin": t("The PIN must be 4 to 12 digits."),
@@ -146,18 +153,24 @@ ShellRoot {
         "finger": t("The finger wasn't added. Try again, and lift and touch the reader each time it asks."),
         "nosupport": t("Security keys aren't supported on this system."),
         "key": t("No key answered. Plug it in, press Add, then touch it when it blinks."),
+        "timeout": t("Time ran out, so nothing was added. Try again."),
         "old": t("That's not the password they open with."),
         "login": t("That's not your login password."),
         "service": t("The keyring isn't running. Log out and back in, then try again."),
         "error": t("Something went wrong. Nothing changed.")
     })
     function say(text, bad) { note = text; noteBad = !!bad; noteTimer.restart() }
+    // Quitting kills the helper while root may still be at work: a new recovery key would never
+    // show, a new password would leave the keyring on the old one. So not while a change runs.
+    // The job's own line stays ("Touch your security key when it blinks." still matters).
+    function quit() { if (busy) say(t("Wait until this finishes.") + "\n" + jobProc.doing, false); else Qt.quit() }
     // cmd: the helper and its words; input: the secrets, one per line; done: what to say
     // (or {changed, other, none} by the disk's answer); onOk: clear the fields
     function job(cmd, input, done, onOk, busyText) {
         if (busy) return
         busy = true
         note = busyText || t("Working on it. This can take a minute…")
+        jobProc.doing = note
         noteBad = false
         recoveryKey = ""
         auStep = ""
@@ -173,6 +186,7 @@ ShellRoot {
         property string input: ""
         property var done: ""
         property var onOk: null
+        property string doing: ""   // the busy line, for quit()
         onStarted: { write(input); input = ""; stdinEnabled = false }
         stderr: SplitParser {
             onRead: line => {
@@ -332,9 +346,10 @@ ShellRoot {
         }
     }
     function hoursText(h) { return h === 168 ? t("1 week") : t("%1 hours").arg(h) }
-    function authJob(op, done, dmsKey) {
-        job([authTool, op], "",
-            done, () => { if (dmsKey) dmsSet(dmsKey, true) },   // DMS's own lock-screen setting follows, as asked
+    // pw: the field with the login password (security keys), sent on stdin
+    function authJob(op, done, dmsKey, pw) {
+        job([authTool, op], pw ? pw.text + "\n" : "",
+            done, () => { if (pw) pw.text = ""; if (dmsKey) dmsSet(dmsKey, true) },   // DMS's own lock-screen setting follows, as asked
             op === "finger-add" ? t("Touch the reader, lift, and touch again until it's done.")
             : op === "key-add" ? t("Touch your security key when it blinks.") : "")
     }
@@ -378,11 +393,15 @@ ShellRoot {
             onStreamFinished: {
                 const nl = text.indexOf("\n")
                 root.host = text.slice(0, nl).trim()
+                let got = []
                 try {
                     // Bridges of VMs and containers aren't your network
-                    root.addrs = JSON.parse(text.slice(nl + 1)).filter(i => !/^(virbr|podman|docker|br-|cni|veth|lo)/.test(i.ifname))
+                    got = JSON.parse(text.slice(nl + 1)).filter(i => !/^(virbr|podman|docker|br-|cni|veth|lo)/.test(i.ifname))
                         .reduce((all, i) => all.concat((i.addr_info || []).map(a => a.local)), [])
-                } catch (e) { root.addrs = [] }
+                } catch (e) {}
+                // Only new addresses replace the chips, so a selected one stays selected (ip's
+                // text changes every time: its lifetimes count down)
+                if (got.join() !== root.addrs.join()) root.addrs = got
             }
         }
     }
@@ -391,8 +410,9 @@ ShellRoot {
         if (!ssProc.running) ssProc.running = true
         if (!addrProc.running) addrProc.running = true
     }
-    // Looks again while open, so a server you just started shows up
-    Timer { interval: 3000; repeat: true; running: win.visible && root.view === "firewall" && !change.running; onTriggered: root.refresh() }
+    // Looks again while the window has focus, so a server you just started shows up (at once
+    // when you come back to it); nothing runs while it's behind or on another workspace
+    Timer { interval: 3000; repeat: true; triggeredOnStart: true; running: bg.Window.active && root.view === "firewall" && !change.running; onTriggered: root.refresh() }
 
     // Network basics the firewall always lets in (DHCP, mDNS, samba-client): not shown
     readonly property var basics: ["68/udp", "546/udp", "5353/udp", "138/udp"]
@@ -424,8 +444,10 @@ ShellRoot {
     // written by the helper). On opens its ports, off closes them, on wins where two overlap;
     // ports no rule names keep the default: 1025-65535 open, 1-1024 closed.
     readonly property var rules: st.rules || []
+    // Like the helper's iv: a range nft can't take (a typo in a hand-edited file) counts for nothing
     function ivs(ports) {
         return String(ports).split(",").map(s => /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(s)).filter(m => m).map(m => [+m[1], +(m[2] || m[1])])
+            .filter(v => v[0] >= 1 && v[0] <= v[1] && v[1] <= 65535)
     }
     function covers(r, port, p) { return (r.proto === p || r.proto === "both") && ivs(r.ports).some(v => port >= v[0] && port <= v[1]) }
     function portOpen(port, p) {
@@ -503,11 +525,15 @@ ShellRoot {
     }
     function deleteRule(r) { run(["rule-delete", r.id], t("%1 is deleted.").arg(ltr(t(r.name))), true) }
     // Open or Close on a program that's listening: the rule that decides its port turns
-    // over; with none, a new rule named after the program
+    // over; with none, a new rule named after the program. On wins, so when two rules open
+    // the port, turning one off wouldn't close it: say which ones instead.
     function listenSet(l, open) {
-        const r = rules.find(x => x.on !== open && covers(x, l.port, l.proto))
+        const by = rules.filter(x => x.on !== open && covers(x, l.port, l.proto))
         const label = l.prog || t("Port %1").arg(l.port)
-        if (r) ruleOn(r, open)
+        if (!open && by.length > 1)
+            say(t("Several rules open %1: %2. Turn them off to close it.").arg(ltr(label + " · " + l.spec))
+                    .arg(by.map(x => ltr(t(x.name))).join(", ")), true)
+        else if (by.length) ruleOn(by[0], open)
         else run(["rule-save", "new", label, String(l.port), l.proto, open ? "on" : "off"],
                  (open ? t("%1 is open to your network.") : t("%1 is closed.")).arg(ltr(label + " · " + l.spec)))
     }
@@ -555,7 +581,9 @@ ShellRoot {
         implicitHeight: Math.min(900, Math.max(600, (screen ? screen.height : 1000) - 120))
         color: root.surface
         visible: true
-        onVisibleChanged: if (!visible) Qt.quit()
+        // Closed by the compositor (Super+Q): Quickshell can't refuse that, so while a change
+        // runs the window comes straight back (false, then true: true alone doesn't show it again)
+        onVisibleChanged: if (!visible) { if (root.busy) Qt.callLater(() => { win.visible = false; win.visible = true }); root.quit() }
 
         Rectangle {
             id: bg
@@ -564,7 +592,7 @@ ShellRoot {
             focus: true
             LayoutMirroring.enabled: i18n.rtl
             LayoutMirroring.childrenInherit: true
-            Keys.onEscapePressed: Qt.quit()
+            Keys.onEscapePressed: root.quit()
 
             RowLayout {
                 anchors.fill: parent
@@ -655,7 +683,7 @@ ShellRoot {
                         ink: root.dim
                         closeFill: root.col("secondary_container", "#3B4858")
                         closeInk: root.col("on_secondary_container", "#D7E3F7")
-                        onCloseRequested: Qt.quit()
+                        onCloseRequested: root.quit()
                     }
 
                     // ── Password ──
@@ -741,7 +769,7 @@ ShellRoot {
                                 if (!s.ok) return root.why.error
                                 if (!s.encrypted && !s.on) return root.t("This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)")
                                 if (!s.on) return root.t("PIN: off. You log in and unlock with your password.")
-                                if (s.open) return root.t("PIN: on. It works now, until %1.").arg(new Date(s.until * 1000).toLocaleString(Qt.locale(), Locale.ShortFormat))
+                                if (s.open) return root.t("PIN: on. It works now, until %1.").arg(new Date(s.until * 1000).toLocaleString(Qt.locale(i18n.locale), Locale.ShortFormat))
                                 if (s.locked) return root.t("PIN: on. Too many wrong PINs: type your password once, then the PIN works again.")
                                 return root.t("PIN: on. Type your password once (log in or unlock), then the PIN works.")
                             }
@@ -812,18 +840,20 @@ ShellRoot {
                             visible: root.au.key === "ready" || root.au.key === "none"
                             title: root.t("Security key")
                             note: root.au.key === "ready" ? root.t("Security key: %1 added. It unlocks the screen.").arg(root.au.keys) : root.t("Security key: none added yet.")
+                            // A key unlocks the screen and sudo: the password first (fprintd asks it for a finger)
+                            Field { id: keyPw; hint: root.t("Your password, to confirm it's you") }
                             Flow {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 Btn {
                                     kind: "primary"; icon: "key"; enabled: !root.busy
                                     text: root.au.key === "ready" ? root.t("Add another key") : root.t("Add a security key")
-                                    onClicked: root.authJob("key-add", root.t("Security key added. It unlocks the screen now."), "enableU2f")
+                                    onClicked: if (root.needed(keyPw)) root.authJob("key-add", root.t("Security key added. It unlocks the screen now."), "enableU2f", keyPw)
                                 }
                                 Btn {
                                     visible: root.au.key === "ready"
                                     icon: "delete"; text: root.t("Remove security keys"); enabled: !root.busy
-                                    onClicked: root.authJob("key-remove", root.t("Security keys removed."), "")
+                                    onClicked: if (root.needed(keyPw)) root.authJob("key-remove", root.t("Security keys removed."), "", keyPw)
                                 }
                             }
                         }
@@ -1717,6 +1747,9 @@ ShellRoot {
         property int proto: !rule ? 2 : rule.proto === "tcp" ? 0 : rule.proto === "udp" ? 1 : 2
         property string wrong: ""       // "name" or "ports" after a Save that didn't go
         property bool sure: false       // Delete asks twice
+        // Ports above 1024 are open when no rule names them, so an off rule there is what keeps
+        // them closed: the helper won't delete it (deleting would open them)
+        readonly property bool keeps: !!rule && !rule.on && root.ivs(rule.ports).some(v => v[1] > 1024)
         Layout.fillWidth: true
         implicitHeight: eb.implicitHeight + 32
         radius: 18
@@ -1756,6 +1789,10 @@ ShellRoot {
                     : root.t("Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.")
                 font.family: root.font; font.pixelSize: 13; color: root.err
             }
+            Hint {
+                visible: ed.keeps
+                text: root.t("This rule can't be deleted: without it, its ports above 1024 would be open to your network. Off keeps them closed.")
+            }
             RowLayout {
                 Layout.fillWidth: true; Layout.topMargin: 8
                 spacing: 8
@@ -1763,7 +1800,7 @@ ShellRoot {
                 Btn { text: root.t("Cancel"); onClicked: root.editing = "" }
                 Item { Layout.fillWidth: true }
                 Btn {
-                    visible: !!ed.rule
+                    visible: !!ed.rule && !ed.keeps
                     icon: "delete"
                     text: ed.sure ? root.t("Yes, delete it") : root.t("Delete")
                     onClicked: ed.sure ? root.deleteRule(ed.rule) : ed.sure = true
