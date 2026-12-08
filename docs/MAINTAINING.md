@@ -1236,7 +1236,7 @@ Every `install-NAME` command follows `install-tailscale`:
 | `install-docker` | `moby-engine docker-compose docker-buildx` (Fedora) | Adds the account to `docker`, which is as good as root: an admin's password lets a standard account in too. The group line is copied from `/usr/lib/group` to `/etc/group` first, since `usermod` reads only `/etc/group`. `docker.socket`. `/var/lib/docker` stays after `--remove`. Recheck the package names after a Fedora upgrade (`dnf repoquery`) |
 | `install-vscode` | `code` (`packages.microsoft.com/yumrepos/vscode`) | Updates with the system. Settings stay in `~/.config/Code` |
 | `install-claude-desktop` | Anthropic's repo, in the home folder, through `ai-tools` (with Claude Code) | No root, updates daily |
-| `install-1password` | `1password 1password-cli` (`downloads.1password.com/linux/rpm/stable`, signed repo and packages) | Security → Saved passwords offers it. Layered, its `/opt` files go to `/usr/lib/opt/1Password` with a link made at boot by `/usr/lib/rpm-ostree/tmpfiles.d/1password.conf`; the recipe runs that file at once. Its polkit policy names who may approve the CLI and SSH agent, a list the package fills from `/etc/passwd`, which it can't see while layering: the recipe writes a copy with every account (uid 1000-59999) to `/etc/polkit-1/actions/` (polkit 127 reads both; the copy there wins) and restarts polkit, which misses both files after `--apply-live` (DMS's password prompt comes back by itself). Run it again after adding an account. It writes the repo file first, every time: a staged removal lost to a power cut (no finalize) leaves the package layered without its repo, and running the recipe again mends that. It checks the requested packages of the deployment that boots next (`deployments[0]`), not `rpm -q`, which still says yes while a removal waits for the restart. Its groups (`onepassword`, `onepassword-cli`) get ids from the user range (tested 8.12.48: 1002-1004) |
+| `install-1password` | `1password 1password-cli` (`downloads.1password.com/linux/rpm/stable`, signed repo and packages) | Security → Saved passwords offers it. Layered, its `/opt` files go to `/usr/lib/opt/1Password` with a link made at boot by `/usr/lib/rpm-ostree/tmpfiles.d/1password.conf`; the recipe runs that file at once. Its polkit policy names who may approve the CLI and SSH agent, a list the package fills from `/etc/passwd`, which it can't see while layering: the recipe writes a copy with every account (uid 1000-59999) to `/etc/polkit-1/actions/` (polkit 127 reads both; the copy there wins) and restarts polkit, which misses both files after `--apply-live` (DMS's password prompt comes back by itself). Run it again after adding an account. It starts `oni-1password-lock.service` at once (1Password locks with the screen; Saved passwords). It writes the repo file first, every time: a staged removal lost to a power cut (no finalize) leaves the package layered without its repo, and running the recipe again mends that. It checks the requested packages of the deployment that boots next (`deployments[0]`), not `rpm -q`, which still says yes while a removal waits for the restart. Its groups (`onepassword`, `onepassword-cli`) get ids from the user range (tested 8.12.48: 1002-1004) |
 | `install-proton-pass-cli` | none: Proton's own installer (`proton.me/download/pass-cli/install.sh`) puts `pass-cli` in `~/.local/bin` | Security → Saved passwords → For apps and AI agents offers it, in a terminal. No root. `--remove` deletes it. Proton's SSH agent needs a sign-in and a service; not set up |
 
 Two more commands change how the system is set up:
@@ -3174,8 +3174,10 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build-packages.sh`
   (GDM's session started it), so `build.sh` enables it for every account, and its
   drop-in skips the `greeter` user. Without it there's no Secret Service at all and
   apps can't keep passwords (tested 2026-12-01). greetd's `[initial_session]`
-  (automatic login) runs no auth step, so there's no password: the keyring stays
-  locked and asks for it on first use. That's a greetd 0.10 limit. The person can
+  (automatic login) runs no auth step, so there's no password (a greetd 0.10 limit). On
+  an encrypted disk `oni-autologin-keyring.service` opens the keyring with the password
+  typed at start-up (Saved passwords → Compared with another desktop); without encryption it stays
+  locked and asks on first use (gcr's prompt, "Unlock Keyring"). The person can
   turn auto-login on themselves (the login screen's user menu, DMS Settings ->
   Greeter); test installs use it (the fw_cfg answers, `scripts/vm-test-layer`).
 - **Auto-login from the login screen (2026-12-03).** Ticking it there only leaves a note,
@@ -3196,8 +3198,9 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build-packages.sh`
   greeter:greeter`). An account made before `oni-install` added the group needs it once:
   `sudo usermod -aG greeter <name>`, then log out and in (or a full sync, which adds it).
 - **PIN login and TPM (ONI-192, ONI-117).** See PIN and TPM below. Automatic login
-  still gets no password (`[initial_session]` runs no auth step), so neither the PIN
-  window nor the keyring opens there. Recheck if greetd adds one.
+  still gets no password (`[initial_session]` runs no auth step). The keyring opens from
+  the start-up password instead (Saved passwords → Compared with another desktop). Recheck if
+  greetd adds an auth step.
 - **Greenboot.** `10-oni-blue-desktop.sh` checks `greetd` and `dms-greeter` are there,
   greetd is enabled and `config.toml` runs `dms-greeter`. `dms-greeter uninstall`
   turns greetd off, so greenboot then rolls back. Don't run it; switch sessions in the
@@ -3747,8 +3750,11 @@ setting turns its agent on; the page says where and shows red until the socket e
 
 **Password managers on the page:**
 - 1Password: `ujust install-1password` in a terminal (its RPM, from 1Password's own repo:
-  the browser link, SSH agent and system unlock don't work in the Flathub build, which
-  1Password doesn't make). See ujust install commands.
+  the SSH agent and system unlock don't work in the Flathub build, which 1Password doesn't
+  make). See ujust install commands. Its browser extension can't reach the app from a
+  Flathub browser, which is what we ship: 1Password says the browser and the app must both
+  be native. The extension signs in on its own instead. The page said "browser link" until
+  2026-12-08.
 - Bitwarden, KeePassXC and GNOME Secrets: Flathub, installed from the page. GNOME
   Secrets opens the same KeePass files as KeePassXC, with fewer settings.
 - Bitwarden's "Unlock with system authentication" needs its polkit action
@@ -3851,6 +3857,62 @@ setting before its first start. `electron-keyring --list` shows what it found.
   - Slack runs with it;
   - VS Code (Microsoft's tarball, linked as `/usr/bin/code` for the test) gets the key in
     `argv.json`, and can encrypt with it but not without it.
+
+**Compared with another desktop** (owner, 2026-12-08: "look at how another desktop does passwords... match
+that"). Read from its source at `7efcaf1` (2026-12-07):
+
+| | Another desktop | Oni Blue |
+|---|---|---|
+| Keyring program | GNOME Keyring (`pam_gnome_keyring`) | oo7-daemon (`pam_oo7`), same D-Bus API: apps can't tell |
+| Signing in | Disk password at start-up, then auto-login; disk and login password kept the same | Login screen (password or PIN); auto-login optional, main account only. Disk and login password are one too (`oni-pin password` changes both) |
+| Keyring with auto-login | `Default_keyring` with no password: its file holds every secret in plain text, kept safe only by the disk encryption | Keeps the login password. On an encrypted disk the password typed at start-up opens it (below); without encryption it asks once |
+| Browsers | `--password-store=gnome-libsecret` in Chrome's and Chromium's flags files (Arch packages) | Nothing (Flathub's Chromium and Chrome pick the keyring by themselves; measured above) |
+| Electron apps' own sign-ins | Nothing | Signal, Slack and VS Code (above), Claude Desktop and Hermes Desktop (`ai-tools`) |
+| SSH agent | gcr-ssh-agent, off until turned on | The keyring's (gcr), 1Password's or Bitwarden's, picked on the page |
+| 1Password | Optional; places its browser extension for native Chrome and Chromium; `1password --lock` in its lock command | `ujust install-1password`; locks with the screen (below). The extension can't reach the app from a Flathub browser, so it signs in on its own |
+
+What we took:
+- **Auto-login opens the keyring with the start-up password**, as GDM does.
+  `oni-autologin-keyring.service` (root, every start, `Type=exec`, before the login
+  screen, `KeyringMode=shared`) runs `/usr/libexec/oni-blue/autologin-keyring` for
+  greetd's `[initial_session]` account. It drives the PAM service `oni-keyring-open`:
+  - `pam_systemd_loadkey` takes the password systemd-cryptsetup keeps in root's keyring
+    for 150 s (`cryptsetup`, or `tpm2-pin` with the chip);
+  - `pam_unix use_first_pass` checks it's the account's;
+  - `pam_oo7` stashes it, and once `/run/user/<uid>/oo7-pam.sock` exists (up to 300 s)
+    the session step hands it to oo7-daemon, as at a typed login.
+
+  A program can't set `PAM_AUTHTOK` itself, hence the PAM service. oo7 takes the socket
+  from root or the account only. With no key or another password nothing happens, and the
+  keyring asks when an app needs it. The Security app's Auto-login page and the guide say so.
+- **1Password locks when the screen locks.** 1Password's own setting doesn't notice a
+  lock on Hyprland. DMS's lock screen sets logind's `LockedHint`, and
+  `oni-1password-lock.service` (user, `graphical-session.target`, only where
+  `/usr/bin/1password` or `/opt/1Password/1password` exists) runs
+  `/usr/libexec/oni-blue/lock-1password`. That script watches the session with
+  `gdbus monitor` and runs `1password --lock` (timed out) when 1Password is running. It
+  never starts 1Password itself. Memory: 1.5 MB (`MemoryCurrent`, VM, 2026-12-08), and
+  only on PCs with 1Password.
+
+What we didn't take:
+- **A keyring with no password.** A plain-text file of every app's sign-ins.
+- **Browser flags.** They change nothing here.
+- **Placing the 1Password extension.** Flathub browsers take extensions from their store,
+  and the link to the app wouldn't work anyway.
+
+VM check `keyring-apps` (35 pass on 2026-12-08): auto-login with no key, a wrong one,
+`cryptsetup` and `tpm2-pin` (stand-ins for systemd-cryptsetup's); the lock with a stand-in
+`1password` (the real one needs an account); Chromium and Chrome from Flathub with no flag
+(`v11` cookies); the backend Electron's older code picks (`Selected backend for OSCrypt` at
+`--v=1`): Claude Desktop and Signal pick `GNOME_LIBSECRET`, and Slack gets its variable but
+picks only when someone signs in, which the check can't do; Discord, Bitwarden and KeePassXC
+start.
+
+Real start-up, 2026-12-08: a fresh encrypted install with a TPM chip (`VM_TPM=1`, the
+unattended installer, password typed at "Please enter TPM2 PIN"). On 45.20261207.94 the
+keyring stayed locked after auto-login; with these files it said "handed the start-up
+password to oni's keyring" 2 s after the login screen started, and `secret-tool store`
+worked with no prompt.
 
 **Should the keyring sync with a password manager?** (owner, 2026-12-07). No. Every
 desktop has two layers: the system keyring, where apps keep their own sign-ins

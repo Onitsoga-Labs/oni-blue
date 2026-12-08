@@ -83,8 +83,8 @@
   "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
     "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Claude 和 VS Code 等應用程式會把登入資訊存在金鑰圈中。登入時它會用你的登入密碼開啟，因此這些應用程式會自動登入。"
   },
-  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
-    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "啟動時你輸入磁碟密碼，然後直接進入桌面，就像手機輸入 PIN 碼後一樣。鎖定畫面仍會詢問你的密碼或 PIN 碼。已儲存的密碼（金鑰圈）會保持鎖定，直到某個應用程式需要：屆時請輸入一次你的密碼。"
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.": "啟動時你輸入磁碟密碼，然後直接進入桌面，就像手機輸入 PIN 碼後一樣。鎖定畫面仍會詢問你的密碼或 PIN 碼。已儲存的密碼（金鑰圈）也會用磁碟密碼開啟。"
   },
   "Auto-login": {
     "Auto-login": "自動登入"
@@ -212,8 +212,8 @@
   "Forget wrong tries": {
     "Forget wrong tries": "清除錯誤嘗試紀錄"
   },
-  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
-    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "來自 1Password 自己的軟體庫，附有瀏覽器連結和 SSH 代理程式。在終端機中安裝。"
+  "From 1Password's own repository, with its SSH agent and command line. Installs in a terminal.": {
+    "From 1Password's own repository, with its SSH agent and command line. Installs in a terminal.": "來自 1Password 自己的軟體庫，附有 SSH 代理程式和命令列工具。在終端機中安裝。"
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "來自 Flathub，由 Bitwarden 發布。"

@@ -83,8 +83,8 @@
   "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
     "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Приложения вроде Claude и VS Code хранят учётные данные в связке ключей. Она открывается вашим паролем для входа, когда вы входите в систему, поэтому они входят сами."
   },
-  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
-    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "При запуске вы вводите пароль диска и сразу попадаете на рабочий стол, как в телефоне после PIN. Экран блокировки по-прежнему спрашивает пароль или PIN. Сохранённые пароли (связка ключей) остаются закрытыми, пока они не понадобятся приложению: тогда один раз введите свой пароль."
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.": "При запуске вы вводите пароль диска и сразу попадаете на рабочий стол, как в телефоне после PIN. Экран блокировки по-прежнему спрашивает пароль или PIN. Сохранённые пароли (связка ключей) тоже открываются паролем диска."
   },
   "Auto-login": {
     "Auto-login": "Автовход"
@@ -212,8 +212,8 @@
   "Forget wrong tries": {
     "Forget wrong tries": "Забыть неверные попытки"
   },
-  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
-    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "Из собственного репозитория 1Password, со связью с браузером и SSH-агентом. Устанавливается в терминале."
+  "From 1Password's own repository, with its SSH agent and command line. Installs in a terminal.": {
+    "From 1Password's own repository, with its SSH agent and command line. Installs in a terminal.": "Из собственного репозитория 1Password, с SSH-агентом и командной строкой. Устанавливается в терминале."
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Из Flathub, публикует Bitwarden."

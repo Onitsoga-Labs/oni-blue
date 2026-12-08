@@ -557,14 +557,16 @@ install-tailscale *args:
     [ "$rc" = 3 ] || echo "Done. Open Trayscale, or run: tailscale up"
 
 # 1Password from 1Password's own signed repository (no Fedora version in its path), with
-# its CLI (op). Its browser link, SSH agent and unlock with your system password need this
-# package: the Flathub build isn't 1Password's and has none of them. Layered, two things
+# its CLI (op). Its SSH agent and unlock with your system password need this package: the
+# Flathub build isn't 1Password's and has neither. Its browser extension can't reach the app
+# from a Flathub browser (1Password's own answer: both must be native), so the extension
+# signs in on its own. It locks with the screen (oni-1password-lock.service). Layered, two things
 # need help (tested 2026-12-07, 8.12.48): its /opt files go to /usr/lib/opt with a link
 # made at boot (made now, so it opens at once), and the people allowed to approve its CLI
 # and SSH agent come from /etc/passwd, which the package can't see while layering, so the
 # list stays empty. A copy with them goes to /etc/polkit-1/actions (polkit reads it there
 # too). Security -> Saved passwords offers this. docs/MAINTAINING.md -> ujust install commands
-# 1Password, with its browser link, SSH agent and CLI. Add --remove to undo
+# 1Password, with its SSH agent and CLI. Add --remove to undo
 install-1password *args:
     #!/usr/bin/bash
     set -euo pipefail
@@ -610,6 +612,8 @@ install-1password *args:
         # it restarts; the password prompt comes back by itself (tested 2026-12-07)
         systemctl try-restart polkit.service 2>/dev/null || true
     ' || rc=$?
+    # It locks when the screen locks (oni-1password-lock.service): from now, not the next login
+    [ "$rc" -ne 0 ] || systemctl --user start oni-1password-lock.service 2>/dev/null || true
     case $rc in
       0) echo "Done. Open 1Password from the launcher. For its SSH agent: 1Password Settings → Developer → Use the SSH agent, then Security → Saved passwords → SSH keys → 1Password." ;;
       3) echo "1Password is added. Restart, then run ujust install-1password again to finish." ;;

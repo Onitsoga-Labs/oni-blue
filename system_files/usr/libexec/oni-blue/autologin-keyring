@@ -1,0 +1,103 @@
+#!/usr/bin/python3 -I
+"""Auto-login opens saved passwords (the keyring) with the start-up password.
+
+Owner, 2026-12-08: match another desktop, where the disk password at start-up is the only one you
+type. Another desktop gives its keyring no password at all; here it keeps the login password, and
+the password typed at start-up (the same one: auto-login is for the main account, whose
+password opens the disk) opens it, as GDM does with auto-login.
+
+Run as root by oni-autologin-keyring.service at every start. For the account greetd logs in
+by itself ([initial_session] in /etc/greetd/config.toml), it runs the PAM service
+oni-keyring-open: authenticate takes the start-up password from root's keyring and checks
+it, then, once the account's keyring is listening ($XDG_RUNTIME_DIR/oo7-pam.sock), the
+session step hands it over (pam_oo7). Nothing to do (no auto-login, no encryption, another
+password): it exits, and the keyring asks when an app needs it. Prints one line for the
+journal. docs/MAINTAINING.md -> Saved passwords.
+"""
+import ctypes
+import os
+import pwd
+import stat
+import sys
+import time
+import tomllib
+
+SERVICE = b"oni-keyring-open"
+CONFIG = "/etc/greetd/config.toml"
+WAIT = 300            # seconds for the account's keyring to start after the boot
+PAM_SILENT = 0x8000
+PAM_CONV_ERR = 19
+
+
+def autologin_user():
+    try:
+        with open(CONFIG, "rb") as f:
+            user = tomllib.load(f).get("initial_session", {}).get("user")
+    except (OSError, tomllib.TOMLDecodeError):
+        return None
+    return user if isinstance(user, str) and user else None
+
+
+class Message(ctypes.Structure):
+    _fields_ = [("style", ctypes.c_int), ("msg", ctypes.c_char_p)]
+
+
+class Response(ctypes.Structure):
+    _fields_ = [("resp", ctypes.c_char_p), ("retcode", ctypes.c_int)]
+
+
+CONV = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.POINTER(Message)),
+                        ctypes.POINTER(ctypes.POINTER(Response)), ctypes.c_void_p)
+
+
+class Conv(ctypes.Structure):
+    _fields_ = [("conv", CONV), ("data", ctypes.c_void_p)]
+
+
+def listening(path):
+    try:
+        return stat.S_ISSOCK(os.lstat(path).st_mode)
+    except OSError:
+        return False
+
+
+def main():
+    user = autologin_user()
+    if not user:
+        return 0
+    try:
+        uid = pwd.getpwnam(user).pw_uid
+    except KeyError:
+        return 0
+    pam = ctypes.CDLL("libpam.so.0")
+    pam.pam_start.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.POINTER(Conv), ctypes.POINTER(ctypes.c_void_p)]
+    for f in (pam.pam_authenticate, pam.pam_open_session, pam.pam_close_session, pam.pam_end):
+        f.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    nobody_types = CONV(lambda n, msgs, resp, data: PAM_CONV_ERR)   # nothing here asks anyone
+    conv = Conv(nobody_types, None)
+    h = ctypes.c_void_p()
+    if pam.pam_start(SERVICE, user.encode(), ctypes.byref(conv), ctypes.byref(h)) != 0:
+        print("autologin-keyring: PAM didn't start", file=sys.stderr)
+        return 1
+    try:
+        # Now, while systemd-cryptsetup still keeps the start-up password (150 s)
+        if pam.pam_authenticate(h, PAM_SILENT) != 0:
+            print(f"autologin-keyring: no start-up password that is {user}'s; the keyring asks when an app needs it")
+            return 0
+        sock = f"/run/user/{uid}/oo7-pam.sock"
+        until = time.monotonic() + WAIT
+        while not listening(sock):
+            if time.monotonic() > until:
+                print(f"autologin-keyring: {user}'s keyring didn't start within {WAIT} s")
+                return 0
+            time.sleep(0.5)
+        pam.pam_open_session(h, PAM_SILENT)     # pam_oo7 hands it over
+        pam.pam_close_session(h, PAM_SILENT)
+        print(f"autologin-keyring: handed the start-up password to {user}'s keyring")
+        return 0
+    finally:
+        pam.pam_end(h, 0)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

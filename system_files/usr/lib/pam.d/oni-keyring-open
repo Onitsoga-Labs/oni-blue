@@ -1,0 +1,15 @@
+#%PAM-1.0
+# Auto-login opens saved passwords (the keyring) with the start-up password. Never a login:
+# /usr/libexec/oni-blue/autologin-keyring (oni-autologin-keyring.service) runs it for the
+# account greetd logs in by itself. pam_systemd_loadkey takes the password typed at
+# start-up, which systemd-cryptsetup keeps in root's keyring for 150 s ("cryptsetup", or
+# "tpm2-pin" with the chip); pam_unix checks it's the account's password; pam_oo7 hands it
+# to the account's keyring through its socket, as at a typed login. No key (no encryption),
+# or not the account's password: nothing happens, and the keyring asks when an app needs it.
+# docs/MAINTAINING.md -> Saved passwords.
+auth     [success=1 default=ignore]  pam_systemd_loadkey.so keyname=cryptsetup
+auth     requisite                   pam_systemd_loadkey.so keyname=tpm2-pin
+auth     requisite                   pam_unix.so use_first_pass
+auth     optional                    pam_oo7.so
+account  required                    pam_permit.so
+session  optional                    pam_oo7.so

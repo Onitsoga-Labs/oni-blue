@@ -252,7 +252,7 @@ ShellRoot {
     property bool krFix: false      // the older-password form, with auto-login (else it shows when locked)
     property bool krSure: false     // Start over asks twice
     readonly property var managers: [
-        { id: "1password", name: "1Password", about: t("From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.") },
+        { id: "1password", name: "1Password", about: t("From 1Password's own repository, with its SSH agent and command line. Installs in a terminal.") },
         { id: "bitwarden", name: "Bitwarden", about: t("From Flathub, published by Bitwarden.") },
         { id: "protonpass", name: "Proton Pass", about: t("Use its browser extension, from your browser's add-on store.") },
         { id: "keepassxc", name: "KeePassXC", about: t("From Flathub. Your passwords stay in one file on this computer, with no account.") },
@@ -824,7 +824,7 @@ ShellRoot {
                     Page {
                         key: "autologin"
                         title: root.t("Auto-login")
-                        intro: root.disk.main || root.disk.ok === undefined ? root.t("At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.")
+                        intro: root.disk.main || root.disk.ok === undefined ? root.t("At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.")
                             : root.t("Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.").arg(root.ltr(root.disk.mainName || ""))
                         Card {
                             visible: !!root.disk.main

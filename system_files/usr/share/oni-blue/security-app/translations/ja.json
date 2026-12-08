@@ -83,8 +83,8 @@
   "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
     "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Claude や VS Code などのアプリは、サインイン情報をキーリングに保存しています。キーリングはログイン時にログインパスワードで開くので、アプリは自動でサインインします。"
   },
-  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": {
-    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) stay locked until an app needs one: type your password once then.": "起動時にディスクのパスワードを入力すると、そのままデスクトップに進みます。スマートフォンの PIN の後のようにです。ロック画面ではパスワードまたは PIN を求められます。保存したパスワード(キーリング)は、アプリが必要とするまでロックされたままです。そのときに一度パスワードを入力してください。"
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.": "起動時にディスクのパスワードを入力すると、そのままデスクトップに進みます。スマートフォンの PIN の後のようにです。ロック画面ではパスワードまたは PIN を求められます。保存したパスワード(キーリング)もディスクのパスワードで開きます。"
   },
   "Auto-login": {
     "Auto-login": "自動ログイン"
@@ -212,8 +212,8 @@
   "Forget wrong tries": {
     "Forget wrong tries": "間違いの記録を消す"
   },
-  "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": {
-    "From 1Password's own repository, with its browser link and SSH agent. Installs in a terminal.": "1Password 公式のリポジトリから。ブラウザー連携と SSH エージェント付き。ターミナルでインストールします。"
+  "From 1Password's own repository, with its SSH agent and command line. Installs in a terminal.": {
+    "From 1Password's own repository, with its SSH agent and command line. Installs in a terminal.": "1Password 公式のリポジトリから。SSH エージェントとコマンドライン付き。ターミナルでインストールします。"
   },
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Flathub から。Bitwarden が公開しています。"

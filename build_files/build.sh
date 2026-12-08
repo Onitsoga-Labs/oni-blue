@@ -279,8 +279,12 @@ systemctl --global enable oo7-daemon.service  # the password store; takes the lo
 # Fedora's file has a tab before postlogin
 grep -q pam_oo7 /etc/pam.d/passwd || sed -i 's/^\(password[[:space:]]*substack[[:space:]]*postlogin\)$/-password   optional\tpam_oo7.so\n\1/' /etc/pam.d/passwd
 chmod 0755 /usr/libexec/oni-blue/passwords /usr/libexec/oni-blue/bin/bw /usr/libexec/oni-blue/bin/keepassxc-cli \
-    /usr/libexec/oni-blue/electron-keyring
+    /usr/libexec/oni-blue/electron-keyring /usr/libexec/oni-blue/autologin-keyring /usr/libexec/oni-blue/lock-1password
 systemctl --global enable oni-passwords-check.service
+# Auto-login opens the keyring with the password typed at start-up (pam.d/oni-keyring-open);
+# 1Password locks when the screen locks (only where it's installed). Both as on another desktop.
+systemctl enable oni-autologin-keyring.service
+systemctl --global enable oni-1password-lock.service
 # Electron apps keep their own secrets in the keyring (they'd use "basic" on Hyprland):
 # Signal and Slack through their Flatpak override, VS Code through argv.json, at login and
 # when a Flatpak app is installed
@@ -1188,6 +1192,13 @@ test -L /etc/systemd/user/default.target.wants/oni-electron-keyring.service
 test -L /etc/systemd/user/default.target.wants/oni-electron-keyring.path
 ( h=$(mktemp -d); HOME=$h /usr/libexec/oni-blue/electron-keyring && HOME=$h /usr/libexec/oni-blue/electron-keyring --list >/dev/null; rm -rf "$h" )
 test -L /etc/systemd/user/graphical-session.target.wants/oni-passwords-check.service
+# Auto-login's keyring: its PAM modules are here, and without auto-login it does nothing
+test -f /usr/lib64/security/pam_systemd_loadkey.so && test -f /usr/lib64/security/pam_oo7.so
+grep -q '^session  *optional  *pam_oo7.so$' /usr/lib/pam.d/oni-keyring-open
+systemctl -q is-enabled oni-autologin-keyring.service
+timeout 10 /usr/libexec/oni-blue/autologin-keyring
+test -L /etc/systemd/user/graphical-session.target.wants/oni-1password-lock.service
+bash -n /usr/libexec/oni-blue/lock-1password
 STARSHIP_CONFIG=/usr/share/oni-blue/starship.toml starship print-config >/dev/null
 # Title-bar plugin must be built for this exact Hyprland, or it won't load
 test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%{VERSION}' hyprland)"

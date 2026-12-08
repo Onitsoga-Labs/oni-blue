@@ -207,7 +207,8 @@ follows.
 For website passwords, open **Security → Saved passwords** and pick a password manager:
 1Password, Bitwarden, KeePassXC and GNOME Secrets install from there, and Proton Pass works
 as a browser extension. Dashlane, Keeper, NordPass, Enpass, LastPass and RoboForm have links
-to their makers. Add your manager's browser extension too.
+to their makers. Add your manager's browser extension too. 1Password locks when your screen
+locks.
 
 AI agents and scripts can read a secret from your manager instead of you pasting it.
 **For apps and AI agents** on the same page lists each manager's command, such as `op`
@@ -215,8 +216,9 @@ for 1Password or `rbw` for Bitwarden, and installs the missing ones. The same pa
 your SSH keys to `ssh` and `git`: the keyring, 1Password or Bitwarden. In a terminal:
 `ujust passwords`.
 
-With auto-login, nobody types a password at start-up, so the keyring stays locked until
-an app asks. If a notice says your saved passwords are locked, click **Fix it**.
+With auto-login, the disk password you type at start-up opens the keyring too. On a disk
+without encryption there's nothing to type, so the keyring asks for your password the first
+time an app needs it. If a notice says your saved passwords are locked, click **Fix it**.
 
 ### Installing apps
 
