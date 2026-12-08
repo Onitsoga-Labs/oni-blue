@@ -205,15 +205,18 @@ login password when you log in. Change your password in **Security** and the key
 follows.
 
 For website passwords, open **Security → Saved passwords** and pick a password manager:
-1Password, Bitwarden, KeePassXC and GNOME Secrets install from there, and Proton Pass works
-as a browser extension. Dashlane, Keeper, NordPass, Enpass, LastPass and RoboForm have links
-to their makers. Add your manager's browser extension too. 1Password locks when your screen
-locks.
+1Password, Bitwarden, Proton Pass, KeePassXC and GNOME Secrets install from there.
+Dashlane, Keeper, NordPass, Enpass, LastPass and RoboForm have links to their makers. Add
+your manager's browser extension too. 1Password locks when your screen locks. Install
+1Password and Proton Pass here rather than from Bazaar: Bazaar's copies lack the parts that
+let other apps use them, so Bazaar doesn't list them.
 
 AI agents and scripts can read a secret from your manager instead of you pasting it.
 **For apps and AI agents** on the same page lists each manager's command, such as `op`
-for 1Password or `rbw` for Bitwarden, and installs the missing ones. The same page picks which app hands
-your SSH keys to `ssh` and `git`: the keyring, 1Password or Bitwarden. In a terminal:
+for 1Password or `rbw` for Bitwarden, and installs the missing ones along with their apps.
+The same page picks which app hands your SSH keys to `ssh` and `git`: the keyring,
+1Password or Bitwarden. If `ssh` can't reach it, the page says why (the app is closed, its
+agent is off, or it's 1Password from Flathub) and what to do. In a terminal:
 `ujust passwords`.
 
 With auto-login, the disk password you type at start-up opens the keyring too. On a disk
@@ -237,6 +240,23 @@ Blue has an image with it. If your PC fits another image, a notification at logi
 to switch; `ujust graphics` in a terminal shows the same and switches too. Your files and
 apps stay. With Secure Boot on, a blue screen asks about a key at the next restart: choose
 **Enroll MOK**, then **Continue** and **Yes**, type `universalblue` and choose **Reboot**.
+
+### Work apps
+
+Bazaar's **Curated** tab lists the apps people need for work, so you don't have to know
+their names: meetings and chat, remote desktops, office and email, and 3D printing.
+
+| You need… | How |
+|---|---|
+| Zoom, Teams, Slack | **Bazaar → Curated**. For Teams, pick **Portal for Teams**, or open Teams in Chrome or Edge and install it as a web app. Zoom and Slack are for x86 PCs only |
+| Google Meet, Webex | In your browser |
+| Remote Desktop to a Windows PC or a server | **Remmina** or **Connections**, in **Bazaar → Curated** |
+| VMware Horizon or Citrix | Neither is on Flathub. Use their web client in a browser, if your workplace offers one |
+| A company VPN | Got a `.ovpn` or WireGuard `.conf` file? Import it in DMS's network settings, under VPN. For Cisco AnyConnect, GlobalProtect, Fortinet, Pulse, IPsec or SSTP, open **Advanced Network Configuration** from the launcher, press **+** and pick the type. It then shows in the network menu |
+| A smart card or YubiKey | Plug it in: the smart card service and the readers' driver are built in |
+| A printer | **DMS Settings → Printers → Add printer** |
+| Windows or another system in a window | **Virtual Machine Manager**. VMware Workstation and VirtualBox can't run on Oni Blue: they build drivers into the system, which is read-only |
+| Someone to help you remotely | Share your screen in a call. Apps that take control of a PC from elsewhere (TeamViewer, AnyDesk, RustDesk) can connect out from Oni Blue, but can't control it yet |
 
 ### Already on your computer
 
@@ -327,7 +347,7 @@ both. At 2% the computer shuts down. There's no hibernate: Secure Boot blocks it
 | Snipping Tool | `Super+Shift+S` or `Print` |
 | Clipboard history | `Super+V` |
 | Emoji panel (`Win+.`) | `Super+.` |
-| Voice typing (`Win+H`) | `Alt+Space`, talk, then `Alt+Space` again. The first time, it asks to turn on dictation (so does **Dictation** in the launcher) |
+| Voice typing (`Win+H`) | `Alt+Space`, talk, then `Alt+Space` again. The first time, it asks to turn on dictation (so does **Dictation** in the launcher). For a bigger model (more accurate, a little slower), words that appear while you talk, or other settings, right-click **Dictation** in the launcher and pick **Dictation settings** |
 | Lock | `Super+L` |
 | Show desktop | `Super+D` |
 | Snap Layouts | Automatic tiling, plus `Super+arrows` |

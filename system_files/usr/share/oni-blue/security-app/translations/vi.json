@@ -32,6 +32,9 @@
   "1Password hands out the keys in your vaults.": {
     "1Password hands out the keys in your vaults.": "1Password cung cấp các khóa trong kho của bạn."
   },
+  "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": {
+    "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": "1Password không chạy, nên ssh và git không nhận được khóa. Mở 1Password: agent của nó trả lời khi nó đang chạy."
+  },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN cần một ổ đĩa được mã hóa, mà ổ đĩa này chưa được mã hóa."
   },
@@ -95,6 +98,9 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden cung cấp các khóa trong kho của bạn."
   },
+  "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": {
+    "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": "Bitwarden không chạy, nên ssh và git không nhận được khóa. Mở Bitwarden: agent của nó trả lời khi nó đang chạy."
+  },
   "Bitwarden, unofficial. Works without the app.": {
     "Bitwarden, unofficial. Works without the app.": "Bitwarden, không chính thức. Chạy được mà không cần ứng dụng."
   },
@@ -112,6 +118,9 @@
   },
   "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
     "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "Thay đổi sẽ hỏi mật khẩu của bạn và được giữ lại sau khi khởi động lại và cập nhật. Trong terminal: ujust firewall."
+  },
+  "Check again": {
+    "Check again": "Kiểm tra lại"
   },
   "Close": {
     "Close": "Đóng"
@@ -218,11 +227,17 @@
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Từ Flathub, do Bitwarden phát hành."
   },
+  "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": {
+    "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": "Từ Flathub, nơi agent SSH và dòng lệnh của nó không tới được các ứng dụng khác. Chuyển sang gói của chính 1Password: các kho của bạn vẫn ở trong tài khoản."
+  },
   "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
     "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Từ Flathub. Một ứng dụng đơn giản hơn cho cùng loại tệp như KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "Từ Flathub. Mật khẩu của bạn nằm trong một tệp trên máy tính này, không cần tài khoản."
+  },
+  "From Proton's own download, with its command line. Installs in a terminal.": {
+    "From Proton's own download, with its command line. Installs in a terminal.": "Từ bản tải về của chính Proton, kèm dòng lệnh của nó. Cài trong một cửa sổ terminal."
   },
   "Get it": {
     "Get it": "Tải về"
@@ -361,6 +376,9 @@
   },
   "Open": {
     "Open": "Mở"
+  },
+  "Open %1": {
+    "Open %1": "Mở %1"
   },
   "Open DMS Settings → Greeter": {
     "Open DMS Settings → Greeter": "Mở Cài đặt DMS → Màn hình chào"
@@ -527,6 +545,12 @@
   "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
     "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Chắc chưa? Thông tin đăng nhập lưu trong chùm khóa cũ vẫn nằm trong một tệp, nhưng không ai đọc được nếu không có mật khẩu cũ."
   },
+  "Switch": {
+    "Switch": "Chuyển"
+  },
+  "Switch to 1Password's package": {
+    "Switch to 1Password's package": "Chuyển sang gói của 1Password"
+  },
   "Syncthing": {
     "Syncthing": "Syncthing"
   },
@@ -686,12 +710,6 @@
   "Turn on PIN": {
     "Turn on PIN": "Bật PIN"
   },
-  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
-    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Bật agent của nó: trong 1Password, Settings → Developer → Use the SSH agent."
-  },
-  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
-    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Bật agent của nó: trong Bitwarden, Settings → Enable SSH agent."
-  },
   "Type a new password.": {
     "Type a new password.": "Nhập mật khẩu mới."
   },
@@ -703,9 +721,6 @@
   },
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "Dùng tường lửa của ONI BLUE"
-  },
-  "Use its browser extension, from your browser's add-on store.": {
-    "Use its browser extension, from your browser's add-on store.": "Dùng tiện ích trình duyệt của nó, từ cửa hàng tiện ích của trình duyệt."
   },
   "Use the security chip": {
     "Use the security chip": "Dùng chip bảo mật"
@@ -784,5 +799,14 @@
   },
   "firewalld is in charge": {
     "firewalld is in charge": "firewalld đang quản lý"
+  },
+  "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": {
+    "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": "ssh và git không tới được agent của 1Password. Bản 1Password này từ Flathub, nơi giữ agent bên trong sandbox của nó, kể cả khi 1Password báo đã thiết lập. Chuyển sang gói của chính 1Password để dùng nó."
+  },
+  "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": {
+    "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": "ssh và git không tới được agent của 1Password: nó đang tắt. Trong 1Password, Settings → Developer → Use the SSH agent."
+  },
+  "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": {
+    "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": "ssh và git không tới được agent của Bitwarden: nó đang tắt. Trong Bitwarden, Settings → Enable SSH agent."
   }
 }

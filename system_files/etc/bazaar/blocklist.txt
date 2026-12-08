@@ -1,0 +1,16 @@
+# Apps Bazaar doesn't show, because ONI BLUE installs a better copy of each (Flathub's
+# build of these either isn't by the app's maker or can't do what the maker's own can).
+# Installed copies still show in Bazaar's library and keep updating; the flatpak command
+# line is unaffected. Bazaar reads this through /run/host/etc (the host-etc override in
+# /usr/share/oni-blue/flatpak-overrides). docs/MAINTAINING.md -> Bazaar hides duplicates
+
+# Security -> Saved passwords: 1Password's own package has its SSH agent and command line;
+# Flathub's keeps its agent inside its sandbox (ujust install-1password)
+com.onepassword.OnePassword
+# Proton's own download, with pass-cli; Flathub's isn't Proton's (ujust install-proton-pass)
+me.proton.Pass
+
+# AI Tools: each app comes from its maker with its command line and updates daily;
+# Flathub's are not by the makers (unverified)
+ai.opencode.opencode
+ai.lmstudio.lm-studio

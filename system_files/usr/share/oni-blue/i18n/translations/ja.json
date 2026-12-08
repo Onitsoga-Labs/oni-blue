@@ -437,17 +437,8 @@
   "Turn on dictation?": {
     "Turn on dictation?": "音声入力をオンにしますか？"
   },
-  "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a 142 MB speech model.": {
-    "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a 142 MB speech model.": "Alt+Space を押して話し、もう一度 Alt+Space を押すと、カーソルの位置に言葉が入力されます。音声はこの PC でテキストに変換され、外に出ることはありません。オンにすると 142 MB の音声モデルをダウンロードします。"
-  },
-  "Downloading the speech model (142 MB)…": {
-    "Downloading the speech model (142 MB)…": "音声モデルをダウンロードしています（142 MB）…"
-  },
   "The speech model didn't download. Check the internet connection and press Alt+Space again.": {
     "The speech model didn't download. Check the internet connection and press Alt+Space again.": "音声モデルをダウンロードできませんでした。インターネット接続を確認して、もう一度 Alt+Space を押してください。"
-  },
-  "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": {
-    "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": "音声入力はオンです。Alt+Space を押して話し、もう一度 Alt+Space を押してください。"
   },
   "Dictation is off. Alt+Space offers to turn it on again.": {
     "Dictation is off. Alt+Space offers to turn it on again.": "音声入力はオフです。Alt+Space を押すと、もう一度オンにするか尋ねます。"
@@ -490,5 +481,23 @@
   },
   "%1 needs nothing more.": {
     "%1 needs nothing more.": "%1 にはこれ以上何も要りません。"
+  },
+  "Sign in with: pass-cli login": {
+    "Sign in with: pass-cli login": "サインインするには: pass-cli login"
+  },
+  "Dictation settings": {
+    "Dictation settings": "音声入力の設定"
+  },
+  "Settings": {
+    "Settings": "設定"
+  },
+  "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a %1 MB speech model.": {
+    "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a %1 MB speech model.": "Alt+Space を押して話し、もう一度 Alt+Space を押すと、カーソルの位置に言葉が入力されます。音声はこの PC でテキストに変換され、外に出ることはありません。オンにすると %1 MB の音声モデルをダウンロードします。"
+  },
+  "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": {
+    "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": "音声入力はオンです。Alt+Space を押して話し、もう一度 Alt+Space を押してください。"
+  },
+  "Downloading the speech model (%1 MB)…": {
+    "Downloading the speech model (%1 MB)…": "音声モデルをダウンロードしています（%1 MB）…"
   }
 }

@@ -254,7 +254,7 @@ ShellRoot {
     readonly property var managers: [
         { id: "1password", name: "1Password", about: t("From 1Password's own repository, with its SSH agent and command line. Installs in a terminal.") },
         { id: "bitwarden", name: "Bitwarden", about: t("From Flathub, published by Bitwarden.") },
-        { id: "protonpass", name: "Proton Pass", about: t("Use its browser extension, from your browser's add-on store.") },
+        { id: "protonpass", name: "Proton Pass", about: t("From Proton's own download, with its command line. Installs in a terminal.") },
         { id: "keepassxc", name: "KeePassXC", about: t("From Flathub. Your passwords stay in one file on this computer, with no account.") },
         { id: "secrets", name: "GNOME Secrets", about: t("From Flathub. A simpler app for the same kind of file as KeePassXC.") }
     ]
@@ -272,28 +272,37 @@ ShellRoot {
         { cmds: ["op"], who: "1Password", get: "1password" },
         { cmds: ["bw"], who: "Bitwarden", get: "bitwarden" },
         { cmds: ["rbw"], who: t("Bitwarden, unofficial. Works without the app.") },
-        { cmds: ["pass-cli"], who: "Proton Pass", get: "pass-cli" },
+        { cmds: ["pass-cli"], who: "Proton Pass", get: "protonpass" },
         { cmds: ["keepassxc-cli"], who: t("KeePassXC and GNOME Secrets files"), get: "keepassxc" },
         { cmds: ["pass", "gopass"], who: t("The Unix password store") },
         { cmds: ["lpass"], who: "LastPass" },
         { cmds: ["secret-tool"], who: t("This computer's keyring") }
     ]
     function cliReady(row) { return row.cmds.every(c => !!(kr.clis || {})[c]) }
-    function cliGet(row) {
-        if (row.get === "pass-cli")
-            Quickshell.execDetached(["xdg-terminal-exec", "--title=Proton Pass", "--", "sh", "-c", "ujust install-proton-pass-cli; exec \"${SHELL:-bash}\""])
-        else mgrGet(managers.find(m => m.id === row.get))
-    }
+    // A desktop app always comes with its command line (owner, 2026-12-08): each row installs both
+    function cliGet(row) { mgrGet(managers.find(m => m.id === row.get)) }
     function mgr(id) { return (kr.managers || []).find(m => m.id === id) || {} }
     function mgrOpen(m) { Quickshell.execDetached(["uwsm", "app", "--", mgr(m.id).desktop]) }
+    // ujust installs in a terminal (rpm-ostree and polkit need the person there; a shell stays
+    // open to read what it said). The page looks again every few seconds for 10 minutes.
+    property double watchUntil: 0
+    function inTerminal(title, recipe) {
+        Quickshell.execDetached(["xdg-terminal-exec", "--title=" + title, "--", "sh", "-c", "ujust " + recipe + "; exec \"${SHELL:-bash}\""])
+        watchUntil = Date.now() + 600000
+    }
+    Timer {
+        interval: 3000; repeat: true
+        running: root.view === "passwords" && root.watchUntil > 0
+        onTriggered: { if (Date.now() > root.watchUntil) root.watchUntil = 0; else if (!krProc.running) krProc.running = true }
+    }
     function mgrGet(m) {
-        if (m.id === "protonpass") Quickshell.execDetached(["xdg-open", "https://proton.me/pass/download"])
-        else if (m.id === "1password")
-            // rpm-ostree and polkit need the person in a terminal; a shell stays open to read what it said
-            Quickshell.execDetached(["xdg-terminal-exec", "--title=1Password", "--", "sh", "-c", "ujust install-1password; exec \"${SHELL:-bash}\""])
+        if (m.id === "protonpass") inTerminal("Proton Pass", "install-proton-pass")
+        else if (m.id === "1password") inTerminal("1Password", "install-1password")
         else job([pwTool, "install", m.id], "", t("%1 is installed. Open it here or from the launcher.").arg(m.name), null,
                  t("Installing %1 from Flathub. This can take a few minutes…").arg(m.name))
     }
+    // 1Password from Flathub (Bazaar): its SSH agent stays in its sandbox (passwords: ssh_state)
+    readonly property bool opFlatpak: mgr("1password").here === "flatpak"
     // Who hands your SSH keys to ssh and git: the keyring, or a manager that's here
     readonly property var sshOpts: [{ id: "keyring", name: t("Keyring") }, { id: "1password", name: "1Password" }, { id: "bitwarden", name: "Bitwarden" }]
         .filter(o => o.id === "keyring" || o.id === kr.ssh || !!mgr(o.id).here)
@@ -969,16 +978,27 @@ ShellRoot {
                                     id: mr
                                     required property var modelData
                                     readonly property bool here: !!root.mgr(modelData.id).here
+                                    readonly property bool sandboxed: modelData.id === "1password" && root.opFlatpak
                                     icon: "password"
                                     faded: !here
                                     label: modelData.name
-                                    detail: here ? root.t("Installed") : modelData.about
-                                    Btn {
-                                        small: true
-                                        icon: mr.here || mr.modelData.id === "protonpass" ? "open_in_new" : "download"
-                                        text: mr.here ? root.t("Open") : mr.modelData.id === "protonpass" ? root.t("Get it") : root.t("Install")
-                                        enabled: !root.busy && root.kr.managers !== undefined
-                                        onClicked: mr.here ? root.mgrOpen(mr.modelData) : root.mgrGet(mr.modelData)
+                                    detail: sandboxed ? root.t("From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.")
+                                        : here ? root.t("Installed") : modelData.about
+                                    RowLayout {
+                                        spacing: 8
+                                        Btn {
+                                            visible: mr.sandboxed
+                                            small: true; icon: "swap_horiz"; text: root.t("Switch")
+                                            enabled: !root.busy
+                                            onClicked: root.mgrGet(mr.modelData)
+                                        }
+                                        Btn {
+                                            small: true
+                                            icon: mr.here ? "open_in_new" : "download"
+                                            text: mr.here ? root.t("Open") : root.t("Install")
+                                            enabled: !root.busy && root.kr.managers !== undefined
+                                            onClicked: mr.here ? root.mgrOpen(mr.modelData) : root.mgrGet(mr.modelData)
+                                        }
                                     }
                                 }
                             }
@@ -1041,17 +1061,48 @@ ShellRoot {
                                         root.job([root.pwTool, "ssh-agent", o.id], "", root.t("SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.").arg(o.name))
                                 }
                             }
+                            // What answers ssh right now (passwords: ssh_state): ok, closed (the
+                            // app isn't running), off (its agent is off) or sandbox (1Password
+                            // from Flathub). "1Password says it's set up" isn't enough: ssh must reach it.
                             Text {
+                                id: sshSays
                                 Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
                                 readonly property string ssh: root.kr.ssh || "keyring"
-                                readonly property bool ready: !!(root.kr.sshReady || {})[ssh]
-                                text: ssh === "1password" ? (ready ? root.t("1Password hands out the keys in your vaults.")
-                                                                   : root.t("Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent."))
-                                    : ssh === "bitwarden" ? (ready ? root.t("Bitwarden hands out the keys in your vault.")
-                                                                   : root.t("Turn on its agent: in Bitwarden, Settings → Enable SSH agent."))
+                                readonly property string agentSt: (root.kr.sshState || {})[ssh] || ((root.kr.sshReady || {})[ssh] ? "ok" : "off")
+                                readonly property bool ready: ssh === "keyring" || agentSt === "ok"
+                                text: ssh === "1password" ? (
+                                        agentSt === "ok" ? root.t("1Password hands out the keys in your vaults.")
+                                        : agentSt === "sandbox" ? root.t("ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.")
+                                        : agentSt === "closed" ? root.t("1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.")
+                                        : root.t("ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent."))
+                                    : ssh === "bitwarden" ? (
+                                        agentSt === "ok" ? root.t("Bitwarden hands out the keys in your vault.")
+                                        : agentSt === "closed" ? root.t("Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.")
+                                        : root.t("ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent."))
                                     : root.t("The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.")
                                     + (root.sshOpts.length > 1 ? "" : " " + root.t("With 1Password or Bitwarden installed, you can pick it here instead."))
-                                font.family: root.font; font.pixelSize: 13; color: ready || ssh === "keyring" ? root.dim : root.err
+                                font.family: root.font; font.pixelSize: 13; color: ready ? root.dim : root.err
+                            }
+                            Flow {
+                                visible: !sshSays.ready
+                                Layout.fillWidth: true
+                                spacing: 8
+                                Btn {
+                                    visible: sshSays.agentSt === "sandbox"
+                                    kind: "primary"; icon: "swap_horiz"; text: root.t("Switch to 1Password's package")
+                                    enabled: !root.busy
+                                    onClicked: root.mgrGet(root.managers.find(m => m.id === "1password"))
+                                }
+                                Btn {
+                                    visible: sshSays.agentSt === "closed"
+                                    icon: "open_in_new"; text: root.t("Open %1").arg(sshSays.ssh === "1password" ? "1Password" : "Bitwarden")
+                                    onClicked: root.mgrOpen({ id: sshSays.ssh })
+                                }
+                                Btn {
+                                    icon: "refresh"; text: root.t("Check again")
+                                    enabled: !krProc.running
+                                    onClicked: krProc.running = true
+                                }
                             }
                         }
                         Hint { text: root.t("In a terminal: ujust passwords.") }

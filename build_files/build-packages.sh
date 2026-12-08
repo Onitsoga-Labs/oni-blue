@@ -192,7 +192,12 @@ if [ "$(uname -m)" = x86_64 ]; then
         voxtype-onnx-cuda-13 voxtype-onnx-migraphx voxtype-onnx-rocm; do
         VT_X+=(--excludepath=/usr/lib/voxtype/$p)
     done
-    rpm -i --nosignature "${VT_X[@]}" --excludepath="$(rpm -qpl /tmp/voxtype.rpm | grep -m1 -o '^/usr/share/voxtype/[^/]*-plugin')" /tmp/voxtype.rpm
+    # Settings plugins for other desktops (/usr/share/voxtype/*-plugin) stay out too
+    for d in $(rpm -qpl /tmp/voxtype.rpm | sed -n 's|^\(/usr/share/voxtype/[^/]*-plugin\)\(/.*\)\{0,1\}$|\1|p' | sort -u); do
+        VT_X+=(--excludepath="$d")
+    done
+    rpm -i --nosignature "${VT_X[@]}" /tmp/voxtype.rpm
+    ( ! ls -d /usr/share/voxtype/*-plugin 2>/dev/null )
     rm -f /tmp/voxtype.rpm
     # Not in the launcher: Voxtype's own settings app saves through pkexec to swap its
     # program files, which can't work on a read-only /usr ("pkexec exited with exit
@@ -204,8 +209,21 @@ if [ "$(uname -m)" = x86_64 ]; then
     # While it types, no other shortcut runs, even with Alt still held from Alt+Space:
     # dictation typing/typed switch Hyprland into the oni-dictation submap and back (its
     # own example hooks, which this replaces, use Hyprland's old dispatch syntax)
+    # No notification with the text after each dictation: it's typed where you look already
+    # (owner, 2026-12-08). "No speech heard" still says so.
+    # The lighter English model (owner, 2026-12-08: "a lighter mode or a faster mode would be
+    # better too for default"): tiny.en, 75 MB. On whisper.cpp's 11 s sample it typed every
+    # word in 4 of 4 runs, done 0.5 s after the stop press against base.en's 0.95-1.0 s
+    # (base.en once wrote "asked"); it leaves out more commas. Other languages keep the
+    # multilingual base (dictation turn_on). Live typing (whisper.streaming) stays off:
+    # Voxtype 1.3.2 doesn't type the words it hasn't settled yet when you press stop (every
+    # VM run that stopped right after the last word lost one to three; upstream #1202, #933,
+    # PR #1195). Dictation settings turns it on.
     sed -i -e 's|^# pre_output_command = .*|pre_output_command = "/usr/libexec/oni-blue/dictation typing"|' \
-        -e 's|^# post_output_command = .*|post_output_command = "/usr/libexec/oni-blue/dictation typed"|' /etc/voxtype/config.toml
+        -e 's|^# post_output_command = .*|post_output_command = "/usr/libexec/oni-blue/dictation typed"|' \
+        -e 's|^on_transcription = true$|on_transcription = false|' \
+        -e 's|^model = "base.en"$|model = "tiny.en"|' \
+        /etc/voxtype/config.toml
 fi
 
 # --- Cleanup: keep COPRs disabled in the shipped image -----------------

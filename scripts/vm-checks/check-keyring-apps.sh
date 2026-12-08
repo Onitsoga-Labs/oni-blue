@@ -1,6 +1,6 @@
 #!/bin/bash
 # Test VM only (account oni/oni). The keyring with every app we set it up for (owner,
-# 2026-12-08, after comparing with another desktop):
+# 2026-12-08):
 #   - auto-login opens the keyring with the password typed at start-up (a stand-in for
 #     systemd-cryptsetup's cached password: no key, a wrong one, "cryptsetup", "tpm2-pin");
 #   - 1Password locks when DMS locks the screen (a stand-in 1password that writes down

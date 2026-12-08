@@ -32,6 +32,9 @@
   "1Password hands out the keys in your vaults.": {
     "1Password hands out the keys in your vaults.": "Az 1Password adja ki a kulcsokat a széfjeidből."
   },
+  "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": {
+    "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": "Az 1Password nem fut, így az ssh és a git nem kap kulcsot. Nyisd meg az 1Passwordöt: az ügynöke addig válaszol, amíg fut."
+  },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "A PIN-kódhoz titkosított lemez kell, ez pedig nincs titkosítva."
   },
@@ -95,6 +98,9 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "A Bitwarden adja ki a kulcsokat a széfedből."
   },
+  "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": {
+    "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": "A Bitwarden nem fut, így az ssh és a git nem kap kulcsot. Nyisd meg a Bitwardent: az ügynöke addig válaszol, amíg fut."
+  },
   "Bitwarden, unofficial. Works without the app.": {
     "Bitwarden, unofficial. Works without the app.": "Bitwarden, nem hivatalos. Az alkalmazás nélkül is működik."
   },
@@ -112,6 +118,9 @@
   },
   "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
     "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "A módosítások a jelszavadat kérik, és újraindítás és frissítés után is megmaradnak. Terminálban: ujust firewall."
+  },
+  "Check again": {
+    "Check again": "Újra ellenőrzés"
   },
   "Close": {
     "Close": "Lezárás"
@@ -218,11 +227,17 @@
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "A Flathubról, a Bitwarden kiadásában."
   },
+  "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": {
+    "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": "A Flathubról, ahonnan az SSH-ügynöke és a parancssora nem éri el a többi alkalmazást. Válts az 1Password saját csomagjára: a széfjeid a fiókodban maradnak."
+  },
   "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
     "From Flathub. A simpler app for the same kind of file as KeePassXC.": "A Flathubról. Egyszerűbb alkalmazás ugyanolyan fájlhoz, mint a KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "A Flathubról. A jelszavaid egyetlen fájlban maradnak ezen a számítógépen, fiók nélkül."
+  },
+  "From Proton's own download, with its command line. Installs in a terminal.": {
+    "From Proton's own download, with its command line. Installs in a terminal.": "A Proton saját letöltéséből, a parancssorával együtt. Terminálban települ."
   },
   "Get it": {
     "Get it": "Letöltés"
@@ -361,6 +376,9 @@
   },
   "Open": {
     "Open": "Megnyitás"
+  },
+  "Open %1": {
+    "Open %1": "%1 megnyitása"
   },
   "Open DMS Settings → Greeter": {
     "Open DMS Settings → Greeter": "DMS Beállítások → Üdvözlőképernyő megnyitása"
@@ -527,6 +545,12 @@
   "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
     "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Biztos? A régi kulcstartóban mentett bejelentkezési adatok egy fájlban maradnak, de a régebbi jelszó nélkül senki sem tudja elolvasni őket."
   },
+  "Switch": {
+    "Switch": "Váltás"
+  },
+  "Switch to 1Password's package": {
+    "Switch to 1Password's package": "Váltás az 1Password csomagjára"
+  },
   "Syncthing": {
     "Syncthing": "Syncthing"
   },
@@ -686,12 +710,6 @@
   "Turn on PIN": {
     "Turn on PIN": "PIN-kód bekapcsolása"
   },
-  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
-    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Kapcsold be az ügynökét: az 1Passwordben, Settings → Developer → Use the SSH agent."
-  },
-  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
-    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Kapcsold be az ügynökét: a Bitwardenben, Settings → Enable SSH agent."
-  },
   "Type a new password.": {
     "Type a new password.": "Írj be egy új jelszót."
   },
@@ -703,9 +721,6 @@
   },
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "Az ONI BLUE tűzfalának használata"
-  },
-  "Use its browser extension, from your browser's add-on store.": {
-    "Use its browser extension, from your browser's add-on store.": "Használd a böngészőbővítményét, a böngésződ bővítményboltjából."
   },
   "Use the security chip": {
     "Use the security chip": "A biztonsági chip használata"
@@ -784,5 +799,14 @@
   },
   "firewalld is in charge": {
     "firewalld is in charge": "A firewalld irányít"
+  },
+  "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": {
+    "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": "Az ssh és a git nem éri el az 1Password ügynökét. Ez az 1Password a Flathubról van, amely a homokozójában tartja az ügynököt, akkor is, ha az 1Password szerint be van állítva. Válts az 1Password saját csomagjára, hogy használhasd."
+  },
+  "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": {
+    "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": "Az ssh és a git nem éri el az 1Password ügynökét: ki van kapcsolva. Az 1Passwordben, Settings → Developer → Use the SSH agent."
+  },
+  "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": {
+    "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": "Az ssh és a git nem éri el a Bitwarden ügynökét: ki van kapcsolva. A Bitwardenben, Settings → Enable SSH agent."
   }
 }

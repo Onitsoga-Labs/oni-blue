@@ -1,9 +1,9 @@
 #!/usr/bin/python3 -I
 """Auto-login opens saved passwords (the keyring) with the start-up password.
 
-Owner, 2026-12-08: match another desktop, where the disk password at start-up is the only one you
-type. Another desktop gives its keyring no password at all; here it keeps the login password, and
-the password typed at start-up (the same one: auto-login is for the main account, whose
+Owner, 2026-12-08: the disk password at start-up should be the only one you type. The
+keyring keeps the login password (a keyring with no password would be a plain-text file of
+every secret), and the password typed at start-up (the same one: auto-login is for the main account, whose
 password opens the disk) opens it, as GDM does with auto-login.
 
 Run as root by oni-autologin-keyring.service at every start. For the account greetd logs in

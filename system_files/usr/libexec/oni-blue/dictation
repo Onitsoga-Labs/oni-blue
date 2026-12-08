@@ -1,17 +1,21 @@
 #!/bin/bash
 # Dictation with Voxtype (MIT, peteonrails/voxtype): press Alt+Space, talk, press
 # Alt+Space again, and the words are typed where the cursor is. Speech becomes text on
-# this PC. Off until the person turns it on (a 142 MB speech model is downloaded then).
+# this PC. Off until the person turns it on (a speech model is downloaded then: 75 MB for
+# English, 142 MB for other languages).
 #   dictation toggle   Alt+Space: start or stop; while it's off, offer to turn it on
 #   dictation open     Dictation in the launcher: offer to turn it on, or say how it works
 #   dictation on      download the model if needed, start Voxtype at every login,
 #                      add the Alt+Space key to an account made before it existed
 #   dictation off      stop Voxtype and don't start it at login (the model stays)
 #   dictation status
+#   dictation settings Voxtype's own settings screen in a terminal (model, live typing)
 #   dictation typing   Voxtype runs these right before and after it types (its
 #   dictation typed    pre/post_output_command in /etc/voxtype/config.toml): no other
 #                      shortcut runs while it types (the oni-dictation submap in
 #                      /usr/share/oni-blue/hypr/general.lua), even with Alt still held
+#   dictation prepare  before Voxtype starts: no notification after each dictation, and
+#                      the model it's set to (accounts from before had a bigger one)
 # docs/MAINTAINING.md -> Dictation
 set -u
 T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
@@ -43,12 +47,23 @@ add_key() {
     hyprctl reload >/dev/null 2>&1 || true
 }
 
+MODELS="${XDG_DATA_HOME:-$HOME/.local/share}/voxtype/models"
 # The configured Whisper model is on disk
 have_model() {
     local m
     m=$(voxtype config get whisper.model 2>/dev/null | tr -d '"[:space:]')
-    ls "${XDG_DATA_HOME:-$HOME/.local/share}/voxtype/models/"*"${m:-base.en}.bin" >/dev/null 2>&1
+    ls "$MODELS/"*"${m:-tiny.en}.bin" >/dev/null 2>&1
 }
+
+# This account's language (DMS's Language setting, then the system locale), e.g. "de"
+language() {
+    local l
+    l=$(python3 -I -c 'import sys; sys.path.insert(0, "/usr/share/oni-blue/i18n"); import oni_i18n; print(oni_i18n.locale())' 2>/dev/null)
+    l=${l%%_*}; echo "${l:-en}"
+}
+
+# Download size of the model turning it on gets: English tiny.en, else the multilingual base
+model_mb() { if [ "$(language)" = en ]; then echo 75; else echo 142; fi; }
 
 turn_on() {
     if ! supported; then
@@ -56,10 +71,10 @@ turn_on() {
         echo "$msg"; note "$(T "Dictation")" "$msg"; return 1
     fi
     mkdir -p "$STATE"
-    # English speakers get the English model; everyone else the multilingual one, set to
-    # their language (DMS's Language setting, then the system locale)
-    lang=$(python3 -I -c 'import sys; sys.path.insert(0, "/usr/share/oni-blue/i18n"); import oni_i18n; print(oni_i18n.locale())' 2>/dev/null)
-    lang=${lang%%_*}; lang=${lang:-en}
+    # English speakers get the lighter English model (/etc's tiny.en, owner 2026-12-08);
+    # everyone else the multilingual base, set to their language (tiny's multilingual model
+    # gets other languages wrong too often)
+    lang=$(language)
     if [ ! -f "$STATE/dictation-language" ]; then
         if [ "$lang" != en ]; then
             [ "$lang" = eo ] && lang=auto   # Whisper has no Esperanto
@@ -71,8 +86,8 @@ turn_on() {
         echo "$lang" > "$STATE/dictation-language"
     fi
     if ! have_model; then
-        echo "$(T "Downloading the speech model (142 MB)…")"
-        note "$(T "Dictation")" "$(T "Downloading the speech model (142 MB)…")"
+        msg=$(T "Downloading the speech model (%1 MB)…" "$(model_mb)")
+        echo "$msg"; note "$(T "Dictation")" "$msg"
         if ! voxtype setup --download </dev/null; then
             msg=$(T "The speech model didn't download. Check the internet connection and press Alt+Space again.")
             echo "$msg"; note -u critical "$(T "Dictation")" "$msg"; return 1
@@ -94,16 +109,32 @@ case "${1:-status}" in
         if ! supported; then turn_on; exit 1; fi
         choice=$(notify-send --app-name="ONI BLUE" -i audio-input-microphone -A on="$(T "Turn on")" -A no="$(T "Not now")" \
             "$(T "Turn on dictation?")" \
-            "$(T "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a 142 MB speech model.")")
+            "$(T "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a %1 MB speech model." "$(model_mb)")")
         [ "$choice" = on ] && turn_on
         ;;
     open)
-        # Dictation in the launcher: off, it offers to turn it on; on, it says how it works
+        # Dictation in the launcher: off, it offers to turn it on; on, it says how it works,
+        # with a button to its settings
         if supported && running; then
-            note "$(T "Dictation")" "$(T "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.")"
+            choice=$(notify-send --app-name="ONI BLUE" -i audio-input-microphone -A settings="$(T "Settings")" --wait \
+                "$(T "Dictation")" "$(T "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.")" 2>/dev/null)
+            [ "$choice" = settings ] && exec "$0" settings
             exit 0
         fi
         exec "$0" toggle
+        ;;
+    settings)
+        # Voxtype's own settings screen (voxtype configure: the speech model and its download,
+        # typing as you speak, language, sounds) in a terminal. Its settings app stays hidden
+        # (build-packages.sh). It saves to the settings file in use, so this account gets its
+        # own copy first (from /etc, which only root can write); Voxtype restarts after, to
+        # use them. The model has to be on disk: the screen downloads it.
+        if ! supported; then turn_on; exit 1; fi
+        uc="${XDG_CONFIG_HOME:-$HOME/.config}/voxtype/config.toml"
+        [ -f "$uc" ] || { mkdir -p "${uc%/*}" && cp /etc/voxtype/config.toml "$uc"; }
+        run='voxtype configure; systemctl --user try-restart voxtype.service'
+        if [ -t 0 ] && [ -t 1 ]; then exec sh -c "$run"; fi
+        exec xdg-terminal-exec --title="$(T "Dictation settings")" -- sh -c "$run"
         ;;
     on)  turn_on ;;
     off)
@@ -111,6 +142,10 @@ case "${1:-status}" in
         echo "$(T "Dictation is off. Alt+Space offers to turn it on again.")"
         ;;
     typing)
+        # Words typed while you still talk (live typing, whisper.streaming: the state is
+        # "streaming"): Alt isn't held then, and the submap would swallow the Alt+Space that
+        # stops it
+        case "$(cat "${XDG_RUNTIME_DIR:-/tmp}/voxtype/state" 2>/dev/null)" in streaming*|recording*) exit 0 ;; esac
         id=$(date +%s%N); echo "$id" > "$TYPING"
         hyprctl eval 'hl.dispatch(hl.dsp.submap("oni-dictation"))' >/dev/null 2>&1
         # If Voxtype never says it's done (it crashed mid-text), shortcuts come back anyway.
@@ -127,10 +162,33 @@ case "${1:-status}" in
         exit 0
         ;;
     typed) rm -f "$TYPING"; leave_typing; exit 0 ;;
+    prepare)
+        # Before Voxtype starts (voxtype.service.d/oni-blue.conf).
+        # An account that got its own copy of the settings (any language but English) before
+        # 2026-12-08 still has the notification after each dictation on. Turned off once; the
+        # person can turn it back on.
+        uc="${XDG_CONFIG_HOME:-$HOME/.config}/voxtype/config.toml"
+        if [ -f "$uc" ] && [ ! -e "$STATE/dictation-quiet" ]; then
+            voxtype config set output.notification.on_transcription false >/dev/null 2>&1 &&
+                mkdir -p "$STATE" && touch "$STATE/dictation-quiet"
+        fi
+        # The English model became tiny.en on 2026-12-08: an account that turned dictation on
+        # before has only base.en, and Voxtype can't type without the model it's set to. Get
+        # it once (75 MB). Offline, the account's own settings keep the model on disk;
+        # Dictation settings changes it later.
+        if ! have_model && old=$(ls "$MODELS"/ggml-*.bin 2>/dev/null | head -1) && [ -n "$old" ]; then
+            if ! { nm-online -q -t 30 && timeout 60 voxtype setup --download </dev/null >/dev/null 2>&1; }; then
+                old=${old##*/ggml-}; old=${old%.bin}
+                [ -f "$uc" ] || { mkdir -p "${uc%/*}" && cp /etc/voxtype/config.toml "$uc"; }
+                voxtype config set whisper.model "$old" >/dev/null 2>&1
+            fi
+        fi
+        exit 0
+        ;;
     status)
         if ! supported; then echo "Dictation isn't available on this computer."; exit 0; fi
         if running; then echo "Dictation is on (Alt+Space)."; else echo "Dictation is off. Turn it on: ujust dictation on"; fi
         have_model && echo "Speech model: downloaded" || echo "Speech model: not downloaded yet"
         ;;
-    *) echo "Use: dictation toggle|open|on|off|status (typing|typed: Voxtype's own)" >&2; exit 2 ;;
+    *) echo "Use: dictation toggle|open|on|off|status|settings (typing|typed|prepare: Voxtype's own)" >&2; exit 2 ;;
 esac

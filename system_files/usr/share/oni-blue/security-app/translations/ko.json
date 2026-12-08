@@ -32,6 +32,9 @@
   "1Password hands out the keys in your vaults.": {
     "1Password hands out the keys in your vaults.": "1Password가 보관함의 키를 건네줍니다."
   },
+  "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": {
+    "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": "1Password가 실행 중이 아니라서 ssh와 git이 키를 받지 못합니다. 1Password를 여세요. 실행되는 동안 에이전트가 응답합니다."
+  },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN에는 암호화된 디스크가 필요한데, 이 디스크는 암호화되어 있지 않습니다."
   },
@@ -95,6 +98,9 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden이 보관함의 키를 건네줍니다."
   },
+  "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": {
+    "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": "Bitwarden이 실행 중이 아니라서 ssh와 git이 키를 받지 못합니다. Bitwarden을 여세요. 실행되는 동안 에이전트가 응답합니다."
+  },
   "Bitwarden, unofficial. Works without the app.": {
     "Bitwarden, unofficial. Works without the app.": "비공식 Bitwarden. 앱 없이도 작동합니다."
   },
@@ -112,6 +118,9 @@
   },
   "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
     "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "변경하려면 비밀번호가 필요하며, 다시 시작하거나 업데이트해도 유지됩니다. 터미널에서는 ujust firewall을 사용하세요."
+  },
+  "Check again": {
+    "Check again": "다시 확인"
   },
   "Close": {
     "Close": "닫기"
@@ -218,11 +227,17 @@
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Flathub에서 받으며, Bitwarden이 게시합니다."
   },
+  "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": {
+    "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": "Flathub에서 설치되어 SSH 에이전트와 명령줄이 다른 앱에 닿지 않습니다. 1Password 자체 패키지로 바꾸세요. 보관함은 계정에 그대로 있습니다."
+  },
   "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
     "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Flathub에서 받습니다. KeePassXC와 같은 종류의 파일을 쓰는 더 간단한 앱입니다."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "Flathub에서 받습니다. 비밀번호는 이 컴퓨터의 파일 하나에 보관되며 계정이 필요 없습니다."
+  },
+  "From Proton's own download, with its command line. Installs in a terminal.": {
+    "From Proton's own download, with its command line. Installs in a terminal.": "Proton의 자체 다운로드에서, 명령줄과 함께. 터미널에서 설치합니다."
   },
   "Get it": {
     "Get it": "받기"
@@ -361,6 +376,9 @@
   },
   "Open": {
     "Open": "열기"
+  },
+  "Open %1": {
+    "Open %1": "%1 열기"
   },
   "Open DMS Settings → Greeter": {
     "Open DMS Settings → Greeter": "DMS 설정 → 로그인 화면 열기"
@@ -527,6 +545,12 @@
   "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
     "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "정말인가요? 이전 키링에 저장된 로그인 정보는 파일에 남지만, 이전 비밀번호 없이는 아무도 읽을 수 없습니다."
   },
+  "Switch": {
+    "Switch": "바꾸기"
+  },
+  "Switch to 1Password's package": {
+    "Switch to 1Password's package": "1Password 패키지로 바꾸기"
+  },
   "Syncthing": {
     "Syncthing": "Syncthing"
   },
@@ -686,12 +710,6 @@
   "Turn on PIN": {
     "Turn on PIN": "PIN 켜기"
   },
-  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
-    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "에이전트를 켜세요: 1Password에서 Settings → Developer → Use the SSH agent."
-  },
-  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
-    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "에이전트를 켜세요: Bitwarden에서 Settings → Enable SSH agent."
-  },
   "Type a new password.": {
     "Type a new password.": "새 비밀번호를 입력하세요."
   },
@@ -703,9 +721,6 @@
   },
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "ONI BLUE 방화벽 사용"
-  },
-  "Use its browser extension, from your browser's add-on store.": {
-    "Use its browser extension, from your browser's add-on store.": "브라우저의 부가 기능 스토어에서 브라우저 확장 프로그램을 받아 쓰세요."
   },
   "Use the security chip": {
     "Use the security chip": "보안 칩 사용"
@@ -784,5 +799,14 @@
   },
   "firewalld is in charge": {
     "firewalld is in charge": "firewalld가 관리 중"
+  },
+  "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": {
+    "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": "ssh와 git이 1Password의 에이전트에 닿지 않습니다. 이 1Password는 Flathub에서 설치되었고, 1Password가 설정되었다고 표시해도 에이전트는 샌드박스 안에 머뭅니다. 사용하려면 1Password 자체 패키지로 바꾸세요."
+  },
+  "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": {
+    "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": "ssh와 git이 1Password의 에이전트에 닿지 않습니다. 꺼져 있습니다. 1Password에서 Settings → Developer → Use the SSH agent."
+  },
+  "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": {
+    "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": "ssh와 git이 Bitwarden의 에이전트에 닿지 않습니다. 꺼져 있습니다. Bitwarden에서 Settings → Enable SSH agent."
   }
 }

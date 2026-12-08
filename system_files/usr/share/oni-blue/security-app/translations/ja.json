@@ -32,6 +32,9 @@
   "1Password hands out the keys in your vaults.": {
     "1Password hands out the keys in your vaults.": "1Password が保管庫内のキーを渡します。"
   },
+  "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": {
+    "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": "1Password が起動していないため、ssh と git は鍵を受け取れません。1Password を開いてください。起動中はエージェントが応答します。"
+  },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PINには暗号化されたディスクが必要ですが、このディスクは暗号化されていません。"
   },
@@ -95,6 +98,9 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden が保管庫内のキーを渡します。"
   },
+  "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": {
+    "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": "Bitwarden が起動していないため、ssh と git は鍵を受け取れません。Bitwarden を開いてください。起動中はエージェントが応答します。"
+  },
   "Bitwarden, unofficial. Works without the app.": {
     "Bitwarden, unofficial. Works without the app.": "非公式の Bitwarden。アプリなしで使えます。"
   },
@@ -112,6 +118,9 @@
   },
   "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
     "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "変更にはパスワードが必要で、再起動や更新のあとも残ります。ターミナルでは ujust firewall を使います。"
+  },
+  "Check again": {
+    "Check again": "もう一度確認"
   },
   "Close": {
     "Close": "閉じる"
@@ -218,11 +227,17 @@
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "Flathub から。Bitwarden が公開しています。"
   },
+  "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": {
+    "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": "Flathub から入れたもので、SSH エージェントとコマンドラインが他のアプリに届きません。1Password 自身のパッケージに切り替えてください。保管庫はアカウントに残ります。"
+  },
   "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
     "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Flathub から。KeePassXC と同じ種類のファイルを扱う、よりシンプルなアプリです。"
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "Flathub から。パスワードはこのコンピューターの 1 つのファイルに保存され、アカウントは不要です。"
+  },
+  "From Proton's own download, with its command line. Installs in a terminal.": {
+    "From Proton's own download, with its command line. Installs in a terminal.": "Proton 自身のダウンロードから、コマンドライン付きで。ターミナルでインストールします。"
   },
   "Get it": {
     "Get it": "入手"
@@ -361,6 +376,9 @@
   },
   "Open": {
     "Open": "開く"
+  },
+  "Open %1": {
+    "Open %1": "%1 を開く"
   },
   "Open DMS Settings → Greeter": {
     "Open DMS Settings → Greeter": "DMS 設定 → Greeter を開く"
@@ -527,6 +545,12 @@
   "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
     "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "よろしいですか？古いキーリングに保存したサインイン情報はファイルに残りますが、以前のパスワードがなければ誰も読めません。"
   },
+  "Switch": {
+    "Switch": "切り替え"
+  },
+  "Switch to 1Password's package": {
+    "Switch to 1Password's package": "1Password のパッケージに切り替え"
+  },
   "Syncthing": {
     "Syncthing": "Syncthing"
   },
@@ -686,12 +710,6 @@
   "Turn on PIN": {
     "Turn on PIN": "PINをオンにする"
   },
-  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
-    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "エージェントをオンにしてください: 1Password の Settings → Developer → Use the SSH agent。"
-  },
-  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
-    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "エージェントをオンにしてください: Bitwarden の Settings → Enable SSH agent。"
-  },
   "Type a new password.": {
     "Type a new password.": "新しいパスワードを入力してください。"
   },
@@ -703,9 +721,6 @@
   },
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "ONI BLUE のファイアウォールを使う"
-  },
-  "Use its browser extension, from your browser's add-on store.": {
-    "Use its browser extension, from your browser's add-on store.": "ブラウザーのアドオンストアから、ブラウザー拡張機能を使います。"
   },
   "Use the security chip": {
     "Use the security chip": "セキュリティチップを使う"
@@ -784,5 +799,14 @@
   },
   "firewalld is in charge": {
     "firewalld is in charge": "firewalld が管理しています"
+  },
+  "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": {
+    "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": "ssh と git が 1Password のエージェントに届きません。この 1Password は Flathub のもので、1Password が設定済みと表示していても、エージェントはサンドボックスの中にとどまります。使うには 1Password 自身のパッケージに切り替えてください。"
+  },
+  "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": {
+    "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": "ssh と git が 1Password のエージェントに届きません。オフになっています。1Password の Settings → Developer → Use the SSH agent。"
+  },
+  "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": {
+    "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": "ssh と git が Bitwarden のエージェントに届きません。オフになっています。Bitwarden の Settings → Enable SSH agent。"
   }
 }

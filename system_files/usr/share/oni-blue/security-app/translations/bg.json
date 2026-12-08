@@ -32,6 +32,9 @@
   "1Password hands out the keys in your vaults.": {
     "1Password hands out the keys in your vaults.": "1Password предоставя ключовете от вашите трезори."
   },
+  "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": {
+    "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": "1Password не работи, затова ssh и git не получават ключове. Отворете 1Password: агентът му отговаря, докато той работи."
+  },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "За PIN е нужен шифрован диск, а този не е шифрован."
   },
@@ -95,6 +98,9 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden предоставя ключовете от вашия трезор."
   },
+  "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": {
+    "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": "Bitwarden не работи, затова ssh и git не получават ключове. Отворете Bitwarden: агентът му отговаря, докато той работи."
+  },
   "Bitwarden, unofficial. Works without the app.": {
     "Bitwarden, unofficial. Works without the app.": "Bitwarden, неофициален. Работи без приложението."
   },
@@ -112,6 +118,9 @@
   },
   "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
     "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "Промените искат вашата парола и остават след рестартирания и актуализации. В терминал: ujust firewall."
+  },
+  "Check again": {
+    "Check again": "Провери отново"
   },
   "Close": {
     "Close": "Затваряне"
@@ -218,11 +227,17 @@
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "От Flathub, публикуван от Bitwarden."
   },
+  "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": {
+    "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": "От Flathub, откъдето SSH агентът и командният му ред не стигат до другите приложения. Преминете към собствения пакет на 1Password: трезорите ви остават в профила ви."
+  },
   "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
     "From Flathub. A simpler app for the same kind of file as KeePassXC.": "От Flathub. По-просто приложение за същия вид файл като KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "От Flathub. Паролите ви остават в един файл на този компютър, без акаунт."
+  },
+  "From Proton's own download, with its command line. Installs in a terminal.": {
+    "From Proton's own download, with its command line. Installs in a terminal.": "От собственото изтегляне на Proton, с командния му ред. Инсталира се в терминал."
   },
   "Get it": {
     "Get it": "Изтегляне"
@@ -361,6 +376,9 @@
   },
   "Open": {
     "Open": "Отваряне"
+  },
+  "Open %1": {
+    "Open %1": "Отвори %1"
   },
   "Open DMS Settings → Greeter": {
     "Open DMS Settings → Greeter": "Отваряне на Настройки на DMS → Входен екран (Greeter)"
@@ -527,6 +545,12 @@
   "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
     "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Сигурни ли сте? Данните за вход в стария ключодържател остават във файл, но никой не може да ги прочете без по-старата парола."
   },
+  "Switch": {
+    "Switch": "Премини"
+  },
+  "Switch to 1Password's package": {
+    "Switch to 1Password's package": "Премини към пакета на 1Password"
+  },
   "Syncthing": {
     "Syncthing": "Syncthing"
   },
@@ -686,12 +710,6 @@
   "Turn on PIN": {
     "Turn on PIN": "Включване на PIN"
   },
-  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
-    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "Включете агента му: в 1Password, Settings → Developer → Use the SSH agent."
-  },
-  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
-    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "Включете агента му: в Bitwarden, Settings → Enable SSH agent."
-  },
   "Type a new password.": {
     "Type a new password.": "Въведете нова парола."
   },
@@ -703,9 +721,6 @@
   },
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "Използване на защитната стена на ONI BLUE"
-  },
-  "Use its browser extension, from your browser's add-on store.": {
-    "Use its browser extension, from your browser's add-on store.": "Използвайте разширението му за браузър от магазина за добавки на браузъра си."
   },
   "Use the security chip": {
     "Use the security chip": "Използване на чипа за сигурност"
@@ -784,5 +799,14 @@
   },
   "firewalld is in charge": {
     "firewalld is in charge": "firewalld е отговорен"
+  },
+  "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": {
+    "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": "ssh и git не стигат до агента на 1Password. Този 1Password е от Flathub, който държи агента в своята пясъчна кутия, дори когато 1Password казва, че е настроен. Преминете към собствения пакет на 1Password, за да го ползвате."
+  },
+  "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": {
+    "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": "ssh и git не стигат до агента на 1Password: той е изключен. В 1Password, Settings → Developer → Use the SSH agent."
+  },
+  "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": {
+    "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": "ssh и git не стигат до агента на Bitwarden: той е изключен. В Bitwarden, Settings → Enable SSH agent."
   }
 }

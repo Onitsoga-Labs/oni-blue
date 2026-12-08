@@ -32,6 +32,9 @@
   "1Password hands out the keys in your vaults.": {
     "1Password hands out the keys in your vaults.": "1Password 提供你保險庫中的金鑰。"
   },
+  "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": {
+    "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": "1Password 沒有執行，所以 ssh 和 git 拿不到金鑰。請開啟 1Password：它執行時代理程式才會回應。"
+  },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN 碼需要已加密的磁碟，而這個磁碟沒有加密。"
   },
@@ -95,6 +98,9 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "Bitwarden 提供你密碼庫中的金鑰。"
   },
+  "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": {
+    "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": "Bitwarden 沒有執行，所以 ssh 和 git 拿不到金鑰。請開啟 Bitwarden：它執行時代理程式才會回應。"
+  },
   "Bitwarden, unofficial. Works without the app.": {
     "Bitwarden, unofficial. Works without the app.": "非官方的 Bitwarden。不需要應用程式就能使用。"
   },
@@ -112,6 +118,9 @@
   },
   "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
     "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "變更需要輸入你的密碼，重新啟動和更新後仍然有效。在終端機中：ujust firewall。"
+  },
+  "Check again": {
+    "Check again": "再檢查一次"
   },
   "Close": {
     "Close": "關閉"
@@ -218,11 +227,17 @@
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "來自 Flathub，由 Bitwarden 發布。"
   },
+  "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": {
+    "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": "來自 Flathub，它的 SSH 代理程式和命令列無法到達其他應用程式。請改用 1Password 自己的套件：你的保險庫仍在你的帳號中。"
+  },
   "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
     "From Flathub. A simpler app for the same kind of file as KeePassXC.": "來自 Flathub。一個更簡單的應用程式，使用與 KeePassXC 相同類型的檔案。"
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "來自 Flathub。你的密碼保存在這台電腦上的一個檔案中，不需要帳號。"
+  },
+  "From Proton's own download, with its command line. Installs in a terminal.": {
+    "From Proton's own download, with its command line. Installs in a terminal.": "來自 Proton 自己的下載，附帶命令列。在終端機中安裝。"
   },
   "Get it": {
     "Get it": "取得"
@@ -361,6 +376,9 @@
   },
   "Open": {
     "Open": "開啟"
+  },
+  "Open %1": {
+    "Open %1": "開啟 %1"
   },
   "Open DMS Settings → Greeter": {
     "Open DMS Settings → Greeter": "開啟 DMS 設定 → 歡迎畫面"
@@ -527,6 +545,12 @@
   "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
     "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "確定嗎？舊金鑰圈中儲存的登入資訊會留在一個檔案裡，但沒有舊密碼誰也讀不了。"
   },
+  "Switch": {
+    "Switch": "切換"
+  },
+  "Switch to 1Password's package": {
+    "Switch to 1Password's package": "改用 1Password 的套件"
+  },
   "Syncthing": {
     "Syncthing": "Syncthing"
   },
@@ -686,12 +710,6 @@
   "Turn on PIN": {
     "Turn on PIN": "開啟 PIN 碼"
   },
-  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
-    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "開啟它的代理程式：在 1Password 中，Settings → Developer → Use the SSH agent。"
-  },
-  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
-    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "開啟它的代理程式：在 Bitwarden 中，Settings → Enable SSH agent。"
-  },
   "Type a new password.": {
     "Type a new password.": "請輸入新密碼。"
   },
@@ -703,9 +721,6 @@
   },
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "使用 ONI BLUE 的防火牆"
-  },
-  "Use its browser extension, from your browser's add-on store.": {
-    "Use its browser extension, from your browser's add-on store.": "使用它的瀏覽器擴充功能，可從瀏覽器的擴充功能商店取得。"
   },
   "Use the security chip": {
     "Use the security chip": "使用安全晶片"
@@ -784,5 +799,14 @@
   },
   "firewalld is in charge": {
     "firewalld is in charge": "由 firewalld 負責"
+  },
+  "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": {
+    "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": "ssh 和 git 無法到達 1Password 的代理程式。這個 1Password 來自 Flathub，即使 1Password 顯示已設定，代理程式也被留在它的沙盒裡。要使用它，請改用 1Password 自己的套件。"
+  },
+  "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": {
+    "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": "ssh 和 git 無法到達 1Password 的代理程式：它已關閉。在 1Password 中，Settings → Developer → Use the SSH agent。"
+  },
+  "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": {
+    "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": "ssh 和 git 無法到達 Bitwarden 的代理程式：它已關閉。在 Bitwarden 中，Settings → Enable SSH agent。"
   }
 }

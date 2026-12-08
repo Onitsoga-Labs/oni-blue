@@ -122,6 +122,20 @@ ok "ssh: still 1Password after gcr's socket restarts" "as systemctl --user show-
 pw ssh-agent keyring >/dev/null
 ok "ssh: back to the keyring"         "as systemctl --user show-environment | grep -qx 'SSH_AUTH_SOCK=$R/gcr/ssh' && test ! -e /var/home/oni/.config/oni-blue/ssh-agent"
 ok "ssh: an unknown name refused"     "! pw ssh-agent nonsense"
+# Why an agent isn't ready, said plainly (owner, 2026-12-08): off (no socket), closed (a
+# socket nobody answers: the app isn't running), ok (it answers)
+S1=/var/home/oni/.1password/agent.sock
+as rm -f $S1
+ok "ssh state: 1Password off (no socket)" "test \"\$(st '.sshState[\"1password\"]')\" = off && test \"\$(st '.sshReady[\"1password\"]')\" = false"
+as mkdir -p /var/home/oni/.1password
+as python3 -c 'import socket,sys; s=socket.socket(socket.AF_UNIX); s.bind(sys.argv[1]); s.close()' $S1
+ok "ssh state: 1Password closed (socket, nobody answers)" "test \"\$(st '.sshState[\"1password\"]')\" = closed"
+as rm -f $S1
+as python3 -c 'import socket,sys,time; s=socket.socket(socket.AF_UNIX); s.bind(sys.argv[1]); s.listen(); time.sleep(20)' $S1 &
+sleep 1
+ok "ssh state: 1Password ok (it answers)" "test \"\$(st '.sshState[\"1password\"]')\" = ok && test \"\$(st '.sshReady[\"1password\"]')\" = true"
+ok "ssh state: the keyring answers"   "test \"\$(st .sshState.keyring)\" = ok"
+wait; as rm -rf /var/home/oni/.1password
 ok "ujust passwords status"           "as ujust passwords status | grep -q 'are open'"
 ok "ujust passwords ssh keyring"      "as ujust passwords ssh keyring | grep -q 'keyring now'"
 

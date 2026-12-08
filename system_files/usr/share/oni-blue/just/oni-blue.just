@@ -398,7 +398,13 @@ passwords action="status" agent="":
           locked) echo "Your saved passwords (the keyring) are locked. Security -> Saved passwords opens or fixes them." ;;
           *) echo "No keyring is running. Log out and back in." ;;
         esac
-        echo "SSH keys come from: $(jq -r .ssh <<<"$s")" ;;
+        a=$(jq -r .ssh <<<"$s")
+        case "$a:$(jq -r --arg a "$a" '.sshState[$a] // ""' <<<"$s")" in
+          keyring:*|*:ok) echo "SSH keys come from: $a" ;;
+          1password:sandbox) echo "SSH keys should come from 1Password, but ssh can't reach it: this 1Password is from Flathub, which keeps its agent in its sandbox. ujust install-1password switches to 1Password's own package." ;;
+          *:closed) echo "SSH keys should come from $a, but it isn't running. Open it." ;;
+          *) echo "SSH keys should come from $a, but its SSH agent is off. Turn it on in its settings." ;;
+        esac ;;
       ssh)
         case "{{agent}}" in
           keyring|1password|bitwarden) $h ssh-agent "{{agent}}" >/dev/null && echo "SSH keys come from {{agent}} now. New terminals use it." ;;
@@ -586,7 +592,8 @@ install-1password *args:
     pkexec sh -c '
         repo=/etc/yum.repos.d/1password.repo
         # Always back: a power cut after --remove (before the restart) keeps 1Password but not its
-        # repo, and updates can't find it then. Running this again mends that.
+        # repo, and updates cannot find it then. Running this again mends that.
+        # No apostrophes in this block: one ends the quotes early (scripts/check-quotes.py).
         new=""
         if [ ! -e "$repo" ]; then
             new=1
@@ -614,6 +621,21 @@ install-1password *args:
     ' || rc=$?
     # It locks when the screen locks (oni-1password-lock.service): from now, not the next login
     [ "$rc" -ne 0 ] || systemctl --user start oni-1password-lock.service 2>/dev/null || true
+    # Flathub's 1Password (Bazaar) keeps its SSH agent inside its sandbox, where ssh and git
+    # never see it, and has no CLI link: two copies in the launcher would only confuse
+    if [ "$rc" -eq 0 ] && flatpak info com.onepassword.OnePassword >/dev/null 2>&1; then
+        echo "1Password from Flathub (Bazaar) is here too. Its SSH agent and command line don't reach other apps."
+        a=n
+        [ ! -t 0 ] || read -r -p "Remove that copy? Your vaults stay in your 1Password account. [Y/n] " a || a=n
+        case "$a" in
+          [nN]*) echo "Kept. Remove it in Bazaar when you like." ;;
+          *) if flatpak uninstall -y --noninteractive com.onepassword.OnePassword >/dev/null; then
+                 echo "Removed. Sign in to this 1Password once: the Flathub copy kept its own sign-in."
+             else
+                 echo "It wasn't removed. Remove it in Bazaar."
+             fi ;;
+        esac
+    fi
     case $rc in
       0) echo "Done. Open 1Password from the launcher. For its SSH agent: 1Password Settings → Developer → Use the SSH agent, then Security → Saved passwords → SSH keys → 1Password." ;;
       3) echo "1Password is added. Restart, then run ujust install-1password again to finish." ;;
@@ -621,21 +643,39 @@ install-1password *args:
       *) echo "1Password wasn't added. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
     esac
 
-# Proton Pass's command line (pass-cli), for you, with Proton's own installer: it goes to
-# ~/.local/bin, checks the download's SHA-256, and updates with pass-cli update. Needs a
-# Proton Pass Plus plan or higher. Security -> Saved passwords offers it.
-# Proton Pass's command line for you (pass-cli). Add --remove to undo
+# Proton Pass, for you, from Proton's own downloads (ai-tools has the details): the app,
+# from the .deb Proton's version file names with its SHA-512, into ~/.local/share/oni-blue/apps
+# and updated every day (oni-ai-apps-update.timer); and its command line (pass-cli), with
+# Proton's installer, into ~/.local/bin (pass-cli update updates it; it needs a Proton Pass
+# Plus plan or higher). Proton makes the app for x86 PCs only: ARM PCs get pass-cli.
+# Flathub's me.proton.Pass isn't Proton's, so Bazaar hides it. Security -> Saved passwords
+# offers this. docs/MAINTAINING.md -> ujust install commands
+# Proton Pass, the app and its command line (pass-cli), for you. Add --remove to undo
+install-proton-pass *args:
+    #!/usr/bin/bash
+    set -euo pipefail
+    tool=/usr/libexec/oni-blue/ai-tools
+    case "{{args}}" in
+      --remove) "$tool" remove pass-cli && echo "Your Proton Pass account and its settings are untouched."; exit ;;
+      "") ;;
+      *) echo "Use: ujust install-proton-pass [--remove]"; exit 1 ;;
+    esac
+    if [ "$(uname -m)" = x86_64 ]; then
+        "$tool" install proton-pass || { echo "Check the internet connection and try again."; exit 1; }
+    else
+        "$tool" install pass-cli || { echo "Check the internet connection and try again."; exit 1; }
+        echo "Proton makes its app for x86 PCs only. Here, use its browser extension next to pass-cli."
+    fi
+
+# Proton Pass's command line on its own (pass-cli), for you. Add --remove to undo
 install-proton-pass-cli *args:
     #!/usr/bin/bash
     set -euo pipefail
     case "{{args}}" in
-      --remove) rm -f ~/.local/bin/pass-cli; echo "pass-cli is removed. Your Proton Pass account is untouched."; exit 0 ;;
-      "") ;;
+      --remove) /usr/libexec/oni-blue/ai-tools remove pass-cli ;;
+      "") /usr/libexec/oni-blue/ai-tools install pass-cli ;;
       *) echo "Use: ujust install-proton-pass-cli [--remove]"; exit 1 ;;
     esac
-    curl -fsSL https://proton.me/download/pass-cli/install.sh | PROTON_PASS_CLI_INSTALL_DIR="$HOME/.local/bin" bash \
-        || { echo "pass-cli wasn't installed. Check the internet connection and try again."; exit 1; }
-    echo "Done. Sign in with: pass-cli login"
 
 # Fedora's own Docker build (moby-engine, Compose, Buildx): no third-party repository, so
 # it never holds back a Fedora upgrade (Docker's own repo has a Fedora version in its path
@@ -895,8 +935,10 @@ ai *args:
 
 # Dictation (Voxtype): press Alt+Space, talk, press Alt+Space again, and the words are
 # typed where the cursor is. Speech becomes text on this PC. "on" downloads the speech
-# model (142 MB) and starts it at login; "off" stops it; with nothing, it says how it is.
-# Dictation: talk to type with Alt+Space (on, off or status)
+# model (75 MB for English, 142 MB for other languages) and starts it at login; "off"
+# stops it; "settings" opens Voxtype's settings (model, live typing); with nothing, it
+# says how it is.
+# Dictation: talk to type with Alt+Space (on, off, status or settings)
 dictation action="status":
     /usr/libexec/oni-blue/dictation {{action}}
 

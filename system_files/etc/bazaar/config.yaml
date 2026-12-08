@@ -1,0 +1,56 @@
+# Bazaar's "Curated" tab: apps for work and 3D printing, all from Flathub, so nobody has to
+# know their names first (owner, 2026-12-08: "a nice way for users to be able to install
+# that... i dont want yet another app"). Bazaar reads this through /run/host/etc (the
+# host-etc override, like blocklist.txt) and reloads it when it changes. Every id must be
+# on Flathub and not in blocklist.txt (the build checks the second).
+# docs/MAINTAINING.md -> Work apps
+rows:
+  - section:
+      title: "Meetings and chat"
+      subtitle:
+        string: |
+          Google Meet, Webex and Teams also run in a browser. Zoom and Slack are for x86 PCs only.
+      appids:
+        list:
+          - us.zoom.Zoom
+          - com.github.IsmaelMartinez.teams_for_linux
+          - com.slack.Slack
+          - com.mattermost.Desktop
+          - im.riot.Riot
+  - section:
+      title: "Remote desktops"
+      subtitle:
+        string: |
+          Reach a Windows PC, a server or a work desktop over RDP or VNC. Omnissa Horizon and Citrix Workspace aren't on Flathub: use their web client, if your workplace offers one.
+      appids:
+        list:
+          - org.remmina.Remmina
+          - org.gnome.Connections
+          - com.thincast.client
+          - org.kde.krdc
+          - com.rustdesk.RustDesk
+          - com.anydesk.Anydesk
+          - com.parsecgaming.parsec
+  - section:
+      title: "Office and email"
+      appids:
+        list:
+          - org.libreoffice.LibreOffice
+          - org.onlyoffice.desktopeditors
+          - org.mozilla.thunderbird
+          - org.gnome.Evolution
+  - section:
+      title: "3D printing and design"
+      subtitle:
+        string: |
+          Printers on USB work as soon as you plug them in.
+      appids:
+        list:
+          - com.prusa3d.PrusaSlicer
+          - com.orcaslicer.OrcaSlicer
+          - com.bambulab.BambuStudio
+          - com.ultimaker.cura
+          - org.freecad.FreeCAD
+          - org.openscad.OpenSCAD
+          - org.blender.Blender
+          - cc.arduino.IDE2

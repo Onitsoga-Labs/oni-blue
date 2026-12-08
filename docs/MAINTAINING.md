@@ -613,6 +613,33 @@ list and demo terminal (`guide.js`: `initApps`, `HAVE`, `CMDS`), docs/GUIDE.md, 
 (Getting apps, FAQ), docs/FEATURES.md, and the website (`web/src/lib/faq.js`,
 `web/src/pages/features.astro`). Change them together.
 
+**Bazaar hides duplicates** (owner, 2026-12-08: "we could block all the tools from Bazaar
+that are in there... Not everything should be blocked in Bazaar"). Where the Security app
+or AI Tools installs a better copy, Bazaar doesn't list Flathub's, so nobody installs the
+one that half works. Better means the maker's own build with what Flathub's lacks:
+- `com.onepassword.OnePassword`: 1Password's own package has the SSH agent ssh can reach,
+  the CLI's app integration and system unlock (Saved passwords → `sandbox`).
+- `me.proton.Pass`: not Proton's (unverified); `ujust install-proton-pass` is.
+- `ai.opencode.opencode`, `ai.lmstudio.lm-studio`: unverified; AI Tools installs each
+  maker's app with its command line and updates it daily.
+
+Bitwarden, KeePassXC and GNOME Secrets stay listed: the Security app installs those same
+Flathub builds. Checked 2026-12-08 against all 3430 Flathub apps (`/api/v2/appstream`)
+for every AI Tools and Saved passwords entry: no other has a Flathub copy.
+
+How: Flathub's Bazaar is built with `-Dhardcoded_blocklist_path=/run/host/etc/bazaar/blocklist.txt`,
+so the list is `/etc/bazaar/blocklist.txt` (one app id per line, `#` comments; no
+patterns in a .txt list). Bazaar sees the host's /etc only with the `host-etc` permission,
+which Flathub's build doesn't have. Flatpak reads system-wide overrides only from
+`/var/lib/flatpak/overrides`, so `/usr/lib/tmpfiles.d/oni-bazaar.conf` links our
+`/usr/share/oni-blue/flatpak-overrides/io.github.kolunmi.Bazaar` (`filesystems=host-etc:ro;`)
+there, the way Aurora and Bluefin do (`L`, not `L+`: an override written by hand stays).
+Bazaar's docs say what a blocklist does: blocked apps don't show in search or browse;
+installed ones stay in the library and keep updating, and the `flatpak` command is
+unaffected. Bazaar runs in the background, so a changed list counts from the next login.
+Add an id when Security or AI Tools starts installing something Flathub also has; the
+build checks the list and that Bitwarden isn't in it.
+
 ### AI tools (owner, 2026-12-07)
 
 The owner asked that every current AI coding tool installs with its own official command,
@@ -733,7 +760,7 @@ Not in the list, and why (2026-12-07):
   The desktop app is still Cursor's AppImage, so its launcher command stays `cursor` and
   its menu entry `cursor.desktop`.
 - **Ollama's desktop app.** None for Linux.
-- **Another desktop's smaller extras** (Herdr, Oh My Pi, Ori, Freebuff, DeepSeek Harness, MiniMax
+- **Smaller agent tools** (Herdr, Oh My Pi, Ori, Freebuff, DeepSeek Harness, MiniMax
   Code): left out until one has an official Linux install that works as a normal user.
 
 Command lines:
@@ -859,9 +886,6 @@ not be recolored). Only in the window: launcher icons are the makers' own (above
   (SVG Tiny 1.2): it skips a nested `<svg>` (the opencode and Factory files wrap theirs in
   one), styles and filters. Look at every logo on its tile afterwards (the window's
   offscreen test, `1-start.png`).
-- Another desktop (2026-12-07) does the same: the marks ship
-  in the repo (an icon font for its menu, PNGs for its launcher entries), with a list of
-  where each came from; it downloads an icon only for a web app or TUI the person adds.
 - A tool with no file there shows its letters on its color (`LOOKS` in `ai-tools`): Aider,
   whose logo is a word in a font embedded in the SVG, which Qt can't draw.
 
@@ -919,8 +943,7 @@ does for it what `ai-tools update` does for the desktop apps:
 - Why this way: Fedora's ollama package is older (0.24) and would be layered. Homebrew's
   `ollama` formula is CPU-only, and its `ollama-binary` cask is this same tarball without a
   service, in one account's Homebrew. Ollama's container image is 3.5 GB. Bluefin removed
-  `ujust ollama` in 2024 ("Too many support footguns") and points to Alpaca; another desktop runs
-  llama.cpp in Podman. The tarball is Ollama's own build, with every GPU backend.
+  `ujust ollama` in 2024 ("Too many support footguns") and points to Alpaca. The tarball is Ollama's own build, with every GPU backend.
 
 Tested 2026-12-07 in containers from the dev image, as a normal user, through `ai-tools`:
 Ollama 0.40.21 installed (the 1.7 GB download took 50 s; 120 MB unpacked without CUDA),
@@ -930,27 +953,27 @@ models. Claude Desktop installed, found itself up to date and was removed with n
 left behind. Messages showed in German. Not yet tested: the user service and timer in a
 VM (a container has no user systemd), and a GPU.
 
-How others do it (2026-12-07): Another desktop ships base-devel, cmake, nodejs, uv and mise, and its
-Install › AI menu adds each agent as a package from its own repository
-(its AI CLI installer), runs Hermes's and OpenClaw's own installers, and has local
-models in Podman. Bluefin ships gcc, gcc-c++, make and pip, and lists AI tools in a
+How others do it (2026-12-07): Bluefin ships gcc, gcc-c++, make and pip, and lists AI tools in a
 Homebrew Brewfile (`ujust bbrew`).
 
 ### Dictation (owner, 2026-12-07)
 
 The owner asked for it only after a full test on our Hyprland and DMS ("these things can
-have trouble with hyperland"). Press `Alt+Space`, talk, press it again, and the words are
-typed where the cursor is. Speech becomes text on the PC (whisper.cpp); nothing is sent.
+have trouble with hyperland"). Press `Alt+Space`, talk, press `Alt+Space` again, and the
+words are typed where the cursor is. Speech becomes text on the PC (whisper.cpp); nothing
+is sent.
 - Voxtype (MIT, peteonrails/voxtype), from its author's own Fedora RPM, pinned by version
   and SHA-256 in `build_files/build-packages.sh` (the RPM has no signature). The RPM holds
   every build (1 GB); the build keeps the CPU (AVX2) one and leaves out CUDA, ROCm, ONNX,
-  AVX-512, Vulkan, the pre-2013 build and a desktop plugin with `--excludepath` (about
+  AVX-512, Vulkan, the pre-2013 build and a plugin for another desktop with `--excludepath` (about
   62 MB left). `/usr/bin/voxtype` runs the AVX-512 build only if it's there, so those PCs
   run AVX2. x86 only: there is no ARM package yet.
-- `/usr/libexec/oni-blue/dictation` (and `ujust dictation on|off|status`): off until the
-  person turns it on. The first `Alt+Space` asks; yes downloads a 142 MB model (English,
-  or the multilingual one set to the account's language, written to the account's own
-  `~/.config/voxtype/config.toml`) and enables `voxtype.service` for that account.
+- `/usr/libexec/oni-blue/dictation` (and `ujust dictation on|off|status|settings`): off
+  until the person turns it on. The first `Alt+Space` asks; yes downloads the model and
+  enables `voxtype.service` for that account. English gets `/etc`'s `tiny.en` (75 MB);
+  other languages get the multilingual `base` (142 MB) set to the account's language,
+  written to the account's own `~/.config/voxtype/config.toml` (tiny's multilingual model
+  gets other languages wrong too often).
   **Dictation** in the launcher (`com.onitsoga.OniBlue.Dictation.desktop`, `dictation
   open`) asks the same, or says how it works once it's on; ARM images hide it.
 - Older accounts: their `dms/binds.lua` came from `/etc/skel` before dictation existed,
@@ -979,6 +1002,52 @@ typed where the cursor is. Speech becomes text on the PC (whisper.cpp); nothing 
   would go down with it). A submap needs one bind to exist: Super+Alt+F12 leaves it by
   hand. The build sets the hooks in
   `/etc/voxtype/config.toml` (Voxtype's examples use Hyprland's old `dispatch` syntax).
+- No notification after each dictation (owner, 2026-12-08: "every time I complete a
+  dictation, it gives me a notification, and that is not necessary"): the build sets
+  `[output.notification] on_transcription = false` in `/etc/voxtype/config.toml`. "No
+  speech heard" (`on_no_speech`) still shows: without it a silent recording just ends.
+  Accounts that got their own copy of the file (any language but English, before that
+  day) still have it on, so `voxtype.service.d/oni-blue.conf` runs `dictation prepare`
+  before Voxtype starts: it turns the key off in that copy once
+  (`~/.local/state/oni-blue/dictation-quiet`), so turning it back on sticks.
+- The lighter English model (owner, 2026-12-08: "it would be great if I could see the
+  typing happen as I talked... A lighter mode or a faster mode would be better too for
+  default, as long as it's easy for the user to change the settings or download whatever
+  models"). The build sets `model = "tiny.en"` in `/etc/voxtype/config.toml`. On
+  whisper.cpp's 11 s sample it typed every word in 4 of 4 runs, done 0.5 s after the stop
+  press against `base.en`'s 0.95-1.0 s on the build PC (`base.en` once wrote "asked"). It
+  leaves out more commas.
+- Live typing (`[whisper] streaming = true`) stays off. Voxtype 1.3.2 types the words
+  it has settled while you talk, then drops the ones it hasn't when you press stop: in the
+  VM, typing into a window, the sentence's last one to three words were missing in every
+  run that stopped right after the speech (6 of 6, at intervals of 0.8 and 1.5 s). With
+  3 s of silence before the stop press nothing was lost, and a file as the output kept
+  them too, so it's the typing step. Upstream: issues #1202 and #933, PR #1195
+  (`streaming_final_pass`). Live, `tiny.en` also dropped or changed a word ("so my"
+  became "so am I") in about half its runs at every interval from 0.8 to 2 s; `base.en`
+  at 1.5 s was right in 3 of 3. So someone who wants it turns it on in Dictation
+  settings, best with `base.en`. Check again when Voxtype updates.
+- Changing it: **Dictation** in the launcher has a **Dictation settings** action (also in
+  the "Dictation is on" notification, and `ujust dictation settings`). It opens Voxtype's
+  own settings screen, `voxtype configure`, in a terminal: the model (it downloads it),
+  live typing, language and sounds. The account gets its own copy of the settings first,
+  since `voxtype config set` writes to the file in use and `/etc` is root's; Voxtype
+  restarts after. Voxtype's graphical settings app stays hidden (above).
+- Live typing and the submap, once someone turns it on: words typed mid-speech go
+  through the same hooks, but `dictation typing` skips the `oni-dictation` submap while
+  Voxtype's state file (`$XDG_RUNTIME_DIR/voxtype/state`) says `streaming` (live typing's
+  word for recording). Alt isn't held then, and the submap would swallow the `Alt+Space`
+  that stops it. The rest, typed after the stop press with Alt maybe still down, still
+  goes through the submap.
+- Voxtype stops a capture that gives nothing but exact digital silence for 5 seconds
+  (`audio.dead_input`): a muted microphone. A real microphone always hears some noise.
+  The VM check's virtual microphone is silent until the speech plays, so it plays at once.
+- Older accounts: `tiny.en` became the English model on 2026-12-08, and Voxtype can't
+  type without the model it's set to ("whisper model 'tiny.en' is not downloaded"). So
+  `dictation prepare`, run before Voxtype starts, downloads it once when only another
+  model is on disk (`nm-online -t 30`, then up to 60 s; `TimeoutStartSec=120` in the
+  drop-in). Offline, it writes the account's own settings with the model it has, so
+  dictation keeps working; **Dictation settings** changes it later.
 - To update: version and checksum together, the exclude list against `rpm -qpl`, then
   `scripts/vm-checks/run.sh dictation`.
 
@@ -993,6 +1062,116 @@ were untouched, the microphone was closed while idle, idle CPU stayed under 1% o
 (Voxtype about 175 MB, its waveform about 130 MB), the tray icon came back after DMS
 restarted, and `off` stopped it and kept it from starting at login. With the typing hook
 left on and Voxtype restarted under it, as after a crash, shortcuts came back after 60 seconds.
+Again 2026-12-08 on 45.20261208.dev1750 (44 checks): `tiny.en` typed the whole sentence,
+last words included, in every run, about 2.4 s from the stop press to idle in the VM. An
+account with only `base.en` on disk got `tiny.en` before Voxtype started, and offline it
+kept typing with `base.en`.
+
+### 3D printing and maker boards (owner, 2026-12-08)
+
+"Can this system handle 3D printing software without a problem? Like slicers and 3D
+rendering things." What each kind needs, and where it comes from:
+- **Slicers** (PrusaSlicer, OrcaSlicer, Bambu Studio, Cura, SuperSlicer) and **3D apps**
+  (Blender, FreeCAD, OpenSCAD) are on Flathub, so Bazaar: each brings its own libraries,
+  OpenGL comes from the Mesa GL extension Flatpak installs, and they update daily.
+  Several makers also ship AppImages (Gear Lever): those need FUSE 2's `fusermount`
+  and `libfuse.so.2` (`fuse` and `fuse-libs`, packages.txt).
+- **Printers over the network** (Bambu, Prusa Connect and PrusaLink, OctoPrint, Klipper
+  with Mainsail or Fluidd): the slicer talks to the printer on the local network. The
+  firewall only filters what comes in, and replies to the slicer's own connections pass.
+  Bambu Studio finds printers with SSDP (UDP 2021 in, from the printer): that's in the
+  open 1025-65535 range (Firewall: Fedora's default). LAN-only mode works the same.
+- **Printers over USB** (Marlin and Prusa boards, most older printers, and Klipper's own
+  board flashing): a USB serial port, `/dev/ttyACM*` or `/dev/ttyUSB*`, which the kernel
+  makes group `dialout`. Fedora's usual answer is `usermod -aG dialout`, which fails on an
+  image like this one (`dialout` lives in `/usr/lib/group`, which usermod doesn't read),
+  and systemd's own list (`70-maker-tools.hwdb`) names only a few boards.
+  `/usr/lib/udev/rules.d/70-oni-blue-serial.rules` tags every USB serial port `uaccess`, so
+  the person at the computer gets it (systemd adds an ACL for the active local session;
+  someone logged in over SSH doesn't). It must sort before `73-seat-late.rules`, which
+  turns the tag into the ACL; the build checks both. Built-in serial ports (`ttyS*`)
+  stay `dialout`. The same covers Arduino, ESP32, Raspberry Pi Pico, CNC and laser
+  controllers. A Flatpak slicer reaches the port when it has `--device=all`, as
+  PrusaSlicer's, Bambu Studio's and Cura's do (their Flathub manifests, 2026-12-08).
+- **ModemManager** probes new serial ports for modems and can send a printer stray
+  `AT` commands. Fedora runs it with its default strict filter, which leaves ports that
+  don't say they're modems alone.
+- **Blender with an AMD card:** the Flatpak renders Cycles on the CPU or, for NVIDIA,
+  with CUDA and OptiX through the NVIDIA image's driver, but has no AMD HIP: HIP needs
+  ROCm's runtime, which isn't in the Flatpak (Blender issue 120451; Fedora's forum says
+  to use blender.org's build or the RPM for HIP). blender.org's download runs as is
+  from the home folder; Eevee and the viewport use OpenGL and work on every card.
+- Bazaar's **Curated** tab lists the slicers and 3D apps (Work apps, below).
+
+Tested 2026-12-08 in the VM (`check-maker.sh`, 14 checks). Before the change, an
+AppImage with the old runtime stopped with "fuse: failed to exec fusermount", and a USB
+serial port (a `usb-serial` device hot-plugged through QEMU's monitor) opened only for
+`dialout`. After it, old and new AppImages ran and mounted as the person, and the port
+opened for oni without the group.
+
+### Work apps (owner, 2026-12-08)
+
+"Can our system handle work apps pretty effortlessly, like VMware, like remote desktop,
+Zoom... if it needs any prerequisites... we should be prepared for that. And we need a nice
+way for users to be able to install that... i dont want yet another app." Checked against
+the image, Flathub's API and each vendor's docs (sources at the end).
+- **Finding them: Bazaar's Curated tab**, not a new app. Flathub's Bazaar is built with
+  `-Dhardcoded_content_config_path=/run/host/etc/bazaar/config.yaml` (its Flathub
+  manifest), so `/etc/bazaar/config.yaml` adds a **Curated** tab, through the same
+  `host-etc` override as the blocklist (Bazaar hides duplicates). Sections: Meetings and
+  chat, Remote desktops, Office and email, 3D printing and design. Every id must match
+  Flathub exactly, case included (Thunderbird moved to `org.mozilla.thunderbird`; the old
+  id is end of life and Bazaar shows nothing for it), and not be in `blocklist.txt` (the
+  build checks that). To check the ids: `curl -s https://flathub.org/api/v2/appstream/ID`
+  must return that id.
+- **Meetings:** Zoom (`us.zoom.Zoom`, x86 only, not published by Zoom), Teams for Linux
+  (shown as "Portal for Teams"; Microsoft's own Linux route is the Teams web app in Chrome
+  or Edge), Slack (x86 only), Mattermost, Element. Webex and Meet run in a browser; Cisco's
+  Webex RPM isn't on Flathub. Screen sharing goes through xdg-desktop-portal-hyprland and
+  PipeWire. Zoom on Hyprland has shared black or inverted screens upstream
+  (xdg-desktop-portal-hyprland #178): not tested here yet.
+- **Remote desktops out:** Remmina, Connections, Thincast, KRDC, RustDesk, AnyDesk,
+  Parsec (x86 only), all on Flathub. Smart cards for RDP: `pcscd`, `ccid` and `opensc` are
+  in the image.
+- **Being controlled from elsewhere: not possible yet.** xdg-desktop-portal-hyprland 1.5.0
+  offers screen sharing but no RemoteDesktop portal, so RustDesk, AnyDesk and TeamViewer
+  can only connect out. `wayvnc` would do it, behind a switch that's off.
+- **VDI:** Omnissa Horizon and Citrix Workspace have no Flatpak. Horizon: Omnissa's RPM
+  layered with rpm-ostree (reported working on Bazzite), or HTML Access in a browser.
+  Citrix: its tarball installs as the user into `~/ICAClient`; its RPM needs
+  `webkit2gtk3`, which Fedora dropped, and Citrix says Wayland isn't supported (it runs
+  under XWayland). The "extra app" Zoom needs there is its VDI plug-in: it goes into the
+  Horizon or Citrix client on this PC and must match the Zoom VDI version on the remote
+  desktop. None of this is tested here, and there's no `ujust` recipe for it yet.
+- **VMware Workstation and VirtualBox:** both build kernel modules against the kernel's
+  headers and need them signed for Secure Boot; neither works on a read-only `/usr`, and
+  Universal Blue's prebuilt drivers don't include them. Virtual Machine Manager (DX) runs
+  VMs instead; `qemu-img convert` turns a `.vmdk` disk into `.qcow2`.
+- **VPNs:** NetworkManager had OpenVPN and OpenConnect (Cisco AnyConnect, GlobalProtect,
+  Fortinet, Pulse) with their GNOME sign-in dialogs, but nothing could create one: DMS
+  only imports `.ovpn` and WireGuard `.conf` files, and GNOME Settings is gone. The image
+  now has `nm-connection-editor` ("Advanced Network Configuration"), plus Libreswan
+  (IPsec: Fedora retired the vpnc plugin for Cisco IPsec and the fortisslvpn one in 45)
+  and SSTP. DMS connects what the editor creates.
+- **Kerberos:** `krb5-workstation` (`kinit`, `klist`) for a company's single sign-on in
+  browsers, RDP and VDI. Joining a domain (`realmd` is in the image, `adcli` isn't) is
+  untested.
+- **Printers:** DMS Settings → Printers; CUPS, ipp-usb, HPLIP and Gutenprint are in the
+  image.
+
+Tested 2026-12-08 in the VM (`check-workapps.sh`): Bazaar read the page through
+`host-etc`, showed the Curated tab with all 25 apps found on Flathub, and its search
+found Zoom but not Flathub's 1Password or Proton Pass (`blocklist.txt`). On the built
+image (45.20261208.dev1750, 14 of 14), the VPN editor opened, and its **+** listed IPsec,
+Cisco AnyConnect, Juniper, GlobalProtect, Pulse, F5, Fortinet, Array, OpenVPN and SSTP,
+with WireGuard under Virtual; `kinit` and `klist` were there.
+
+Sources: Fedora Magazine on the retired vpnc and fortisslvpn plugins;
+xdg-desktop-portal-hyprland issue 178; Zoom's VDI admin guide
+(library.zoom.com, VDI administration); Citrix Workspace app for Linux system
+requirements and install pages; Universal Blue's forum thread on the Horizon RPM;
+Fedora's docs and forum on VMware; Microsoft's Teams web app announcement for Linux;
+Bazaar's docs (overview.md) and its Flathub manifest.
 
 ### Homebrew and root
 
@@ -1236,8 +1415,9 @@ Every `install-NAME` command follows `install-tailscale`:
 | `install-docker` | `moby-engine docker-compose docker-buildx` (Fedora) | Adds the account to `docker`, which is as good as root: an admin's password lets a standard account in too. The group line is copied from `/usr/lib/group` to `/etc/group` first, since `usermod` reads only `/etc/group`. `docker.socket`. `/var/lib/docker` stays after `--remove`. Recheck the package names after a Fedora upgrade (`dnf repoquery`) |
 | `install-vscode` | `code` (`packages.microsoft.com/yumrepos/vscode`) | Updates with the system. Settings stay in `~/.config/Code` |
 | `install-claude-desktop` | Anthropic's repo, in the home folder, through `ai-tools` (with Claude Code) | No root, updates daily |
-| `install-1password` | `1password 1password-cli` (`downloads.1password.com/linux/rpm/stable`, signed repo and packages) | Security → Saved passwords offers it. Layered, its `/opt` files go to `/usr/lib/opt/1Password` with a link made at boot by `/usr/lib/rpm-ostree/tmpfiles.d/1password.conf`; the recipe runs that file at once. Its polkit policy names who may approve the CLI and SSH agent, a list the package fills from `/etc/passwd`, which it can't see while layering: the recipe writes a copy with every account (uid 1000-59999) to `/etc/polkit-1/actions/` (polkit 127 reads both; the copy there wins) and restarts polkit, which misses both files after `--apply-live` (DMS's password prompt comes back by itself). Run it again after adding an account. It starts `oni-1password-lock.service` at once (1Password locks with the screen; Saved passwords). It writes the repo file first, every time: a staged removal lost to a power cut (no finalize) leaves the package layered without its repo, and running the recipe again mends that. It checks the requested packages of the deployment that boots next (`deployments[0]`), not `rpm -q`, which still says yes while a removal waits for the restart. Its groups (`onepassword`, `onepassword-cli`) get ids from the user range (tested 8.12.48: 1002-1004) |
-| `install-proton-pass-cli` | none: Proton's own installer (`proton.me/download/pass-cli/install.sh`) puts `pass-cli` in `~/.local/bin` | Security → Saved passwords → For apps and AI agents offers it, in a terminal. No root. `--remove` deletes it. Proton's SSH agent needs a sign-in and a service; not set up |
+| `install-1password` | `1password 1password-cli` (`downloads.1password.com/linux/rpm/stable`, signed repo and packages) | Security → Saved passwords offers it. Layered, its `/opt` files go to `/usr/lib/opt/1Password` with a link made at boot by `/usr/lib/rpm-ostree/tmpfiles.d/1password.conf`; the recipe runs that file at once. Its polkit policy names who may approve the CLI and SSH agent, a list the package fills from `/etc/passwd`, which it can't see while layering: the recipe writes a copy with every account (uid 1000-59999) to `/etc/polkit-1/actions/` (polkit 127 reads both; the copy there wins) and restarts polkit, which misses both files after `--apply-live` (DMS's password prompt comes back by itself). Run it again after adding an account. It starts `oni-1password-lock.service` at once (1Password locks with the screen; Saved passwords). It writes the repo file first, every time: a staged removal lost to a power cut (no finalize) leaves the package layered without its repo, and running the recipe again mends that. It checks the requested packages of the deployment that boots next (`deployments[0]`), not `rpm -q`, which still says yes while a removal waits for the restart. Its groups (`onepassword`, `onepassword-cli`) get ids from the user range (tested 8.12.48: 1002-1004). When Flathub's 1Password is installed too, it asks (in a terminal only) to remove that copy: its SSH agent can't reach ssh (Saved passwords → `sandbox`) |
+| `install-proton-pass` | none: `ai-tools install proton-pass`, which installs `pass-cli` with Proton's installer (`proton.me/download/pass-cli/install.sh`, into `~/.local/bin`), then the app from Proton's `.deb` into `~/.local/share/oni-blue/apps` (x86 only; ARM gets `pass-cli`) | Security → Saved passwords offers it in both cards, in a terminal. No root. `--remove` removes both (settings and the account stay). Proton's SSH agent needs a sign-in and a service; not set up. Details: Saved passwords |
+| `install-proton-pass-cli` | `ai-tools install pass-cli` alone | For a PC that wants only the command line. `--remove` also removes the app, like every ai-tools command line |
 
 Two more commands change how the system is set up:
 - `ujust channel [stable|testing]`: `pkexec rpm-ostree rebase` to the same image with the
@@ -3176,7 +3356,7 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build-packages.sh`
   apps can't keep passwords (tested 2026-12-01). greetd's `[initial_session]`
   (automatic login) runs no auth step, so there's no password (a greetd 0.10 limit). On
   an encrypted disk `oni-autologin-keyring.service` opens the keyring with the password
-  typed at start-up (Saved passwords → Compared with another desktop); without encryption it stays
+  typed at start-up (Saved passwords → One password at start-up); without encryption it stays
   locked and asks on first use (gcr's prompt, "Unlock Keyring"). The person can
   turn auto-login on themselves (the login screen's user menu, DMS Settings ->
   Greeter); test installs use it (the fw_cfg answers, `scripts/vm-test-layer`).
@@ -3199,7 +3379,7 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build-packages.sh`
   `sudo usermod -aG greeter <name>`, then log out and in (or a full sync, which adds it).
 - **PIN login and TPM (ONI-192, ONI-117).** See PIN and TPM below. Automatic login
   still gets no password (`[initial_session]` runs no auth step). The keyring opens from
-  the start-up password instead (Saved passwords → Compared with another desktop). Recheck if
+  the start-up password instead (Saved passwords → One password at start-up). Recheck if
   greetd adds an auth step.
 - **Greenboot.** `10-oni-blue-desktop.sh` checks `greetd` and `dms-greeter` are there,
   greetd is enabled and `config.toml` runs `dms-greeter`. `dms-greeter uninstall`
@@ -3734,7 +3914,7 @@ VS Code) then asked for an old password, or said there was no keyring.
 
 | Command | What it does |
 |---|---|
-| `status` | JSON for the page: `service` (who holds the Secret Service name), `login` (`open`, `locked`, `none`), `autologin`, `ssh`, `sshReady`, `managers` (`here`: `package`, `flatpak` or empty), `clis` (each command line: true when it runs; a wrapper counts only when its app's Flatpak is installed) |
+| `status` | JSON for the page: `service` (who holds the Secret Service name), `login` (`open`, `locked`, `none`), `autologin`, `ssh`, `sshState` (each agent: `ok`, `closed`, `off` or `sandbox`, below), `sshReady` (`ok` as true and false), `managers` (`here`: `package`, `home`, `flatpak` or empty), `clis` (each command line: true when it runs; a wrapper counts only when its app's Flatpak is installed) |
 | `unlock` | Opens it (`UnlockWithMasterPassword` on oo7's `org.gnome.keyring.InternalUnsupportedGuiltRiddenInterface`, a `plain` session) |
 | `rekey` | Old, new: opens it with old first (oo7 doesn't check old while it's open), then `ChangeWithMasterPassword` |
 | `repair` | Same, after checking new is the login password (`/usr/sbin/unix_chkpwd`, setuid, answers only for your own account) |
@@ -3746,12 +3926,26 @@ VS Code) then asked for an old password, or said there was no keyring.
 Agent sockets: the keyring's `$XDG_RUNTIME_DIR/gcr/ssh`, 1Password's
 `~/.1password/agent.sock`, Bitwarden's `~/.bitwarden-ssh-agent.sock` (Flatpak:
 `~/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock`). Each manager's own
-setting turns its agent on; the page says where and shows red until the socket exists.
+setting turns its agent on. `status` connects to each socket and says what ssh would get
+(owner, 2026-12-08: the page showed "turn on its agent" in red while 1Password said "SSH
+agent configured correctly", and didn't say why; "maybe we should be more explicit"):
+- `ok`: something answers.
+- `closed`: the socket is there but nothing answers: the app isn't running. Open it.
+- `off`: no socket: its agent is off. The page names the manager's setting.
+- `sandbox`: 1Password from Flathub. Its agent stays inside the Flatpak's sandbox (no
+  home access, so `~/.1password/agent.sock` exists only in there), even while 1Password
+  says it's set up. 1Password's forum has asked for Flatpak SSH agent support since 2024,
+  and its staff say the Flatpak doesn't offer it. The page says so and offers **Switch to
+  1Password's package** (`ujust install-1password`), which then asks to remove the Flathub copy
+  (its vaults are in the account; the native app signs in once). The Password manager row
+  says the same, with a **Switch** button. `ujust passwords` prints the same states.
+- Not `ok` shows red with **Check again**. After a terminal install, the page looks again
+  every 3 seconds for 10 minutes, so it turns to Installed by itself.
 
 **Password managers on the page:**
 - 1Password: `ujust install-1password` in a terminal (its RPM, from 1Password's own repo:
-  the SSH agent and system unlock don't work in the Flathub build, which 1Password doesn't
-  make). See ujust install commands. Its browser extension can't reach the app from a
+  the SSH agent, the CLI's app integration and system unlock don't work in the Flathub
+  build, even though 1Password verified it there in March 2026). See ujust install commands. Its browser extension can't reach the app from a
   Flathub browser, which is what we ship: 1Password says the browser and the app must both
   be native. The extension signs in on its own instead. The page said "browser link" until
   2026-12-08.
@@ -3761,8 +3955,19 @@ setting turns its agent on; the page says where and shows red until the socket e
   (`com.bitwarden.Bitwarden.unlock`), which a Flatpak can't install: the image ships
   Bitwarden's own file, unchanged, in `/usr/share/polkit-1/actions/` (GPL-3.0, from
   `bitwarden/clients`; the header comment says where).
-- Proton Pass: a link to proton.me. Its Flathub build isn't Proton's, and its browser
-  extension does the job.
+- Proton Pass (owner, 2026-12-08: "not only... the command line utilities, but the actual
+  desktop applications with them as well"): `ujust install-proton-pass` in a terminal. It
+  runs `ai-tools install proton-pass`: pass-cli first, then the app from the `.deb` that
+  Proton's own version file names (`proton.me/download/PassDesktop/linux/x64/version.json`,
+  the newest `Stable` release, checked against its `Sha512CheckSum`), unpacked into
+  `~/.local/share/oni-blue/apps/proton-pass` like the AI Tools apps, with the keyring flag
+  (it's Electron) and the daily update. The row lives in ai-tools under "Password
+  managers", which the AI Tools window and `ujust ai` list don't show. Proton builds the app
+  for x86 only: on ARM the recipe installs pass-cli and says so. Its Flathub build
+  (`me.proton.Pass`) isn't Proton's (unverified), so Bazaar hides it.
+  The program is `usr/lib/proton-pass/Proton Pass`, with a space: menu entries quote it
+  the Desktop Entry way (double quotes, `exec_quote` in ai-tools; DMS's launcher and `gio`
+  read that), and `TryExec=` stays unquoted.
 - Installed ones open with `uwsm app -- <desktop id>`.
 - **Other password managers**, a card of links to each maker's download page (owner,
   2026-12-07: "get all the popular ones in there. Dashlane, if there are Linux versions"):
@@ -3779,7 +3984,7 @@ on every account's PATH, so an agent can fetch a secret without anyone pasting i
 | `op` | 1Password | `ujust install-1password` (`1password-cli`) |
 | `bw` | Bitwarden | The Bitwarden Flatpak's own `/app/bin/bw` (x86_64 only), through a wrapper |
 | `rbw` | Bitwarden, unofficial | Fedora. Works without the app. Fedora's 1.13.2 has no SSH agent (that's 1.14) |
-| `pass-cli` | Proton Pass | `ujust install-proton-pass-cli`, into `~/.local/bin` |
+| `pass-cli` | Proton Pass | `ujust install-proton-pass` (with the app; `install-proton-pass-cli` for pass-cli alone), Proton's installer into `~/.local/bin` |
 | `keepassxc-cli` | KeePassXC and GNOME Secrets files | The KeePassXC Flatpak, through a wrapper (it can read files anywhere in your home) |
 | `pass`, `gopass` | The Unix password store | Fedora |
 | `lpass` | LastPass | Fedora (`lastpass-cli`) |
@@ -3792,8 +3997,9 @@ on every account's PATH, so an agent can fetch a secret without anyone pasting i
   for shells, `/usr/lib/environment.d/60-oni-blue-bin.conf` for apps started from the
   desktop (Claude Desktop, the AI Tools window). The build checks both, and that sourcing
   the profile file twice adds it once.
-- The page shows each with Ready, or Install where we can install it (1Password, Bitwarden,
-  Proton Pass in a terminal). Its hint names the commands that hand a secret to a program
+- The page shows each with Ready, or Install where we can install it. Install gets the
+  desktop app with its command line (owner, 2026-12-08): `op` comes with 1Password, `bw`
+  and `keepassxc-cli` with their Flatpaks, `pass-cli` with Proton Pass. Its hint names the commands that hand a secret to a program
   without printing it: `op run`, `pass-cli run`, `gopass env`.
 
 **Browsers and Electron apps** (owner, 2026-12-08). Chromium picks where to keep secrets
@@ -3858,20 +4064,22 @@ setting before its first start. `electron-keyring --list` shows what it found.
   - VS Code (Microsoft's tarball, linked as `/usr/bin/code` for the test) gets the key in
     `argv.json`, and can encrypt with it but not without it.
 
-**Compared with another desktop** (owner, 2026-12-08: "look at how another desktop does passwords... match
-that"). Read from its source at `7efcaf1` (2026-12-07):
+**One password at start-up** (owner, 2026-12-08: one password at start-up, and every app
+discussed working with the keyring). How the pieces fit:
+- Keyring: oo7-daemon (`pam_oo7`), with GNOME Keyring's D-Bus API, so apps can't tell.
+- Signing in: the login screen (password or PIN); auto-login is optional, main account
+  only. Disk and login password are one (`oni-pin password` changes both).
+- With auto-login the keyring keeps the login password. On an encrypted disk the password
+  typed at start-up opens it (below); without encryption it asks once.
+- Browsers: nothing to set. Flathub's Chromium and Chrome pick the keyring by themselves
+  (measured above).
+- Electron apps' own sign-ins: Signal, Slack and VS Code (above), Claude Desktop and Hermes
+  Desktop (`ai-tools`).
+- SSH agent: the keyring's (gcr), 1Password's or Bitwarden's, picked on the page.
+- 1Password: `ujust install-1password`; locks with the screen (below). Its browser
+  extension can't reach the app from a Flathub browser, so it signs in on its own.
 
-| | Another desktop | Oni Blue |
-|---|---|---|
-| Keyring program | GNOME Keyring (`pam_gnome_keyring`) | oo7-daemon (`pam_oo7`), same D-Bus API: apps can't tell |
-| Signing in | Disk password at start-up, then auto-login; disk and login password kept the same | Login screen (password or PIN); auto-login optional, main account only. Disk and login password are one too (`oni-pin password` changes both) |
-| Keyring with auto-login | `Default_keyring` with no password: its file holds every secret in plain text, kept safe only by the disk encryption | Keeps the login password. On an encrypted disk the password typed at start-up opens it (below); without encryption it asks once |
-| Browsers | `--password-store=gnome-libsecret` in Chrome's and Chromium's flags files (Arch packages) | Nothing (Flathub's Chromium and Chrome pick the keyring by themselves; measured above) |
-| Electron apps' own sign-ins | Nothing | Signal, Slack and VS Code (above), Claude Desktop and Hermes Desktop (`ai-tools`) |
-| SSH agent | gcr-ssh-agent, off until turned on | The keyring's (gcr), 1Password's or Bitwarden's, picked on the page |
-| 1Password | Optional; places its browser extension for native Chrome and Chromium; `1password --lock` in its lock command | `ujust install-1password`; locks with the screen (below). The extension can't reach the app from a Flathub browser, so it signs in on its own |
-
-What we took:
+Added:
 - **Auto-login opens the keyring with the start-up password**, as GDM does.
   `oni-autologin-keyring.service` (root, every start, `Type=exec`, before the login
   screen, `KeyringMode=shared`) runs `/usr/libexec/oni-blue/autologin-keyring` for
@@ -3894,7 +4102,7 @@ What we took:
   never starts 1Password itself. Memory: 1.5 MB (`MemoryCurrent`, VM, 2026-12-08), and
   only on PCs with 1Password.
 
-What we didn't take:
+Left out, and why:
 - **A keyring with no password.** A plain-text file of every app's sign-ins.
 - **Browser flags.** They change nothing here.
 - **Placing the 1Password extension.** Flathub browsers take extensions from their store,

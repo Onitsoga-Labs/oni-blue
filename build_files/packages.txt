@@ -89,8 +89,21 @@ nut
 hyprpicker
 # Dialogs from helpers (web-handler's website picker)
 zenity
-# AppImages (Gear Lever) need the FUSE 2 library
+# AppImages (Gear Lever) need the FUSE 2 library, and fusermount to mount it as you:
+# slicers such as PrusaSlicer, Cura and OrcaSlicer ship AppImages built that way (owner, 2026-12-08)
 fuse-libs
+fuse
+# Work VPNs and sign-in (owner, 2026-12-08: work apps "if it needs any prerequisites...
+# we should be prepared for that"). NetworkManager already has OpenVPN and OpenConnect
+# (Cisco AnyConnect, GlobalProtect, Fortinet, Pulse) with their sign-in windows, but
+# nothing here could create one: DMS only imports .ovpn and .conf files. The editor
+# ("Advanced Network Configuration") does, and DMS connects them after. Libreswan:
+# IPsec, Fedora's replacement for the retired vpnc (Cisco IPsec) plugin. SSTP:
+# Microsoft's VPN. kinit and klist: a company's Kerberos sign-in (browsers, RDP, VDI).
+nm-connection-editor
+NetworkManager-libreswan-gnome
+NetworkManager-sstp-gnome
+krb5-workstation
 # GTK3 apps follow the DMS colors
 adw-gtk3-theme
 # Tray icons: libraries native apps use for tray icons

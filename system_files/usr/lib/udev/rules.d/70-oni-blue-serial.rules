@@ -1,0 +1,11 @@
+# USB serial ports for the person at the computer (the active local session, systemd's
+# "uaccess"): 3D printers (Marlin, Prusa and Klipper boards), Arduino, ESP32 and Pico
+# boards, CNC and laser controllers. The kernel makes them group dialout, and on an image
+# like this one usermod can't add anyone to dialout (it lives in /usr/lib/group), so slicers
+# such as PrusaSlicer, OrcaSlicer and Cura couldn't reach a printer over USB. systemd's own
+# list (70-maker-tools.hwdb) names only a few boards. Built-in serial ports (ttyS*) stay
+# dialout. Before 73-seat-late.rules, which turns the tag into the access.
+# docs/MAINTAINING.md -> 3D printing and maker boards
+ACTION=="remove", GOTO="oni_serial_end"
+SUBSYSTEM=="tty", KERNEL=="ttyACM[0-9]*|ttyUSB[0-9]*", SUBSYSTEMS=="usb", TAG+="uaccess"
+LABEL="oni_serial_end"

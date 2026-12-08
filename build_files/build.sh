@@ -282,7 +282,7 @@ chmod 0755 /usr/libexec/oni-blue/passwords /usr/libexec/oni-blue/bin/bw /usr/lib
     /usr/libexec/oni-blue/electron-keyring /usr/libexec/oni-blue/autologin-keyring /usr/libexec/oni-blue/lock-1password
 systemctl --global enable oni-passwords-check.service
 # Auto-login opens the keyring with the password typed at start-up (pam.d/oni-keyring-open);
-# 1Password locks when the screen locks (only where it's installed). Both as on another desktop.
+# 1Password locks when the screen locks (only where it's installed).
 systemctl enable oni-autologin-keyring.service
 systemctl --global enable oni-1password-lock.service
 # Electron apps keep their own secrets in the keyring (they'd use "basic" on Hyprland):
@@ -652,6 +652,15 @@ test -f /usr/lib/udev/rules.d/90-oni-blue-powercap.rules
 # Brightness: DMS reaches desktop monitors over DDC/CI (/dev/i2c-N, for the active session)
 test -f /usr/lib/modules-load.d/oni-blue-i2c-dev.conf
 udevadm verify --resolve-names=never /usr/lib/udev/rules.d/60-oni-blue-ddc.rules >/dev/null
+# 3D printers and maker boards: USB serial ports for the active session, tagged before
+# 73-seat-late.rules turns the tag into access (docs/MAINTAINING.md -> 3D printing)
+udevadm verify --resolve-names=never /usr/lib/udev/rules.d/70-oni-blue-serial.rules >/dev/null
+test -f /usr/lib/udev/rules.d/73-seat-late.rules
+[[ 70-oni-blue-serial.rules < 73-seat-late.rules ]]
+command -v fusermount >/dev/null    # AppImages (Cura, OrcaSlicer, Bambu Studio) mount with FUSE 2
+# Work VPNs: an editor to create them, and every VPN type it offers has its plugin
+command -v nm-connection-editor kinit klist >/dev/null
+for v in openvpn openconnect libreswan sstp; do test -f /usr/lib/NetworkManager/VPN/nm-$v-service.name; done
 # New accounts: the Oni Audio row and Brightness, in place of DMS's volume slider and
 # output and input tiles (owner's layout, 2026-12-03); night light on
 jq -e '[.controlCenterWidgets[].id] | index("brightnessSlider") != null and index("plugin_oniAudio") != null
@@ -823,6 +832,13 @@ if [ "$(uname -m)" = x86_64 ]; then
   grep -q '^NoDisplay=true' /usr/share/applications/voxtype-configure.desktop
   grep -q '^NoDisplay=true' /usr/share/applications/voxtype-meetings.desktop
   voxtype --version | grep -q '^voxtype '
+  # No notification after each dictation (owner, 2026-12-08); older own copies lose it once
+  grep -qx 'on_transcription = false' /etc/voxtype/config.toml
+  grep -qx 'on_no_speech = true' /etc/voxtype/config.toml
+  grep -qx 'ExecStartPre=-/usr/libexec/oni-blue/dictation prepare' /usr/lib/systemd/user/voxtype.service.d/oni-blue.conf
+  # The lighter English model (owner, 2026-12-08), as Voxtype reads it; live typing off
+  # until Voxtype types the last words at stop (build-packages.sh)
+  [ "$(voxtype config get whisper.model)" = tiny.en ] && [ "$(voxtype config get whisper.streaming)" = false ]
   test -x /usr/lib/voxtype/voxtype-avx2 && test -f /usr/lib/systemd/user/voxtype.service
   for p in cuda-12 cuda-13 migraphx voxtype-avx512 voxtype-vulkan voxtype-baseline; do
     test ! -e /usr/lib/voxtype/$p || { echo "FAIL: /usr/lib/voxtype/$p should be left out" >&2; exit 1; }
@@ -1181,12 +1197,32 @@ grep -q '^install-1password ' /usr/share/oni-blue/just/oni-blue.just
 xmllint --noout /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy
 grep -q '<action id="com.bitwarden.Bitwarden.unlock">' /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy
 grep -q '^install-proton-pass-cli ' /usr/share/oni-blue/just/oni-blue.just
+# Proton Pass: its app and pass-cli through ai-tools (hidden from the AI Tools window and list)
+grep -q '^install-proton-pass ' /usr/share/oni-blue/just/oni-blue.just
+/usr/libexec/oni-blue/ai-tools list | grep -q '^proton-pass '
+/usr/libexec/oni-blue/ai-tools list | grep -q '^pass-cli '
+( ! HOME=/tmp/aitools /usr/libexec/oni-blue/ai-tools list --json | jq -e 'any(.[]; .id == "pass-cli")' >/dev/null )
 # Saved passwords: passwd re-keys the keyring, the helper answers without a session (no
 # keyring service: "none"), gcr's socket asks it for SSH_AUTH_SOCK, the login check is on
 grep -B1 '^password[[:space:]]*substack[[:space:]]*postlogin' /etc/pam.d/passwd | grep -q '^-password[[:space:]]*optional[[:space:]]*pam_oo7.so$'
 test -x /usr/libexec/oni-blue/passwords && test -u /usr/sbin/unix_chkpwd
 ( t=$(mktemp -d); HOME=$t XDG_RUNTIME_DIR=$t DBUS_SESSION_BUS_ADDRESS=unix:path=$t/none USER=nobody \
-    timeout 60 /usr/libexec/oni-blue/passwords status | jq -e '.login == "none" and .ssh == "keyring" and (.managers | length) == 5 and .clis.pass and .clis.gopass and .clis.lpass and .clis.rbw and (.clis.bw | not)'; rm -rf "$t" )
+    timeout 60 /usr/libexec/oni-blue/passwords status | jq -e '.login == "none" and .ssh == "keyring" and (.managers | length) == 5 and .clis.pass and .clis.gopass and .clis.lpass and .clis.rbw and (.clis.bw | not)
+      and .sshState["1password"] == "off" and .sshState.bitwarden == "off" and (.sshReady.keyring | not)'; rm -rf "$t" )
+# Bazaar hides what the Security and AI Tools apps install better: it reads the list
+# through host-etc, which the override linked into /var/lib/flatpak/overrides gives it
+for a in com.onepassword.OnePassword me.proton.Pass ai.opencode.opencode ai.lmstudio.lm-studio; do grep -qx "$a" /etc/bazaar/blocklist.txt; done
+( ! grep -qx com.bitwarden.desktop /etc/bazaar/blocklist.txt )    # the same Flatpak the Security app installs
+# Its Curated tab (work and 3D printing apps): valid, at least one section, nothing it hides
+python3 - <<'EOF'
+import yaml
+ids = [a for r in yaml.safe_load(open('/etc/bazaar/config.yaml'))['rows'] for a in r['section']['appids']['list']]
+hidden = {l.strip() for l in open('/etc/bazaar/blocklist.txt') if l.strip() and not l.startswith('#')}
+assert ids and not hidden & set(ids), hidden & set(ids)
+EOF
+grep -qx 'filesystems=host-etc:ro;' /usr/share/oni-blue/flatpak-overrides/io.github.kolunmi.Bazaar
+grep -qx 'L /var/lib/flatpak/overrides/io.github.kolunmi.Bazaar - - - - /usr/share/oni-blue/flatpak-overrides/io.github.kolunmi.Bazaar' /usr/lib/tmpfiles.d/oni-bazaar.conf
+grep -qx io.github.kolunmi.Bazaar /usr/share/oni-blue/flatpaks.list
 grep -qx 'ExecStartPost=-/usr/libexec/oni-blue/passwords ssh-env' /usr/lib/systemd/user/gcr-ssh-agent.socket.d/10-oni-blue.conf
 test -L /etc/systemd/user/default.target.wants/oni-electron-keyring.service
 test -L /etc/systemd/user/default.target.wants/oni-electron-keyring.path

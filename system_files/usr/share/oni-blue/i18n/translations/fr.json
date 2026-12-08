@@ -437,17 +437,8 @@
   "Turn on dictation?": {
     "Turn on dictation?": "Activer la dictée ?"
   },
-  "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a 142 MB speech model.": {
-    "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a 142 MB speech model.": "Appuyez sur Alt+Space, parlez, puis appuyez de nouveau sur Alt+Space : vos mots sont tapés là où se trouve le curseur. La voix est transformée en texte sur ce PC et ne le quitte jamais. L’activer télécharge un modèle vocal de 142 Mo."
-  },
-  "Downloading the speech model (142 MB)…": {
-    "Downloading the speech model (142 MB)…": "Téléchargement du modèle vocal (142 Mo)…"
-  },
   "The speech model didn't download. Check the internet connection and press Alt+Space again.": {
     "The speech model didn't download. Check the internet connection and press Alt+Space again.": "Le modèle vocal n’a pas été téléchargé. Vérifiez la connexion internet et appuyez de nouveau sur Alt+Space."
-  },
-  "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": {
-    "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": "La dictée est activée. Appuyez sur Alt+Space, parlez, puis appuyez de nouveau sur Alt+Space."
   },
   "Dictation is off. Alt+Space offers to turn it on again.": {
     "Dictation is off. Alt+Space offers to turn it on again.": "La dictée est désactivée. Alt+Space propose de la réactiver."
@@ -490,5 +481,23 @@
   },
   "%1 needs nothing more.": {
     "%1 needs nothing more.": "%1 n’a besoin de rien d’autre."
+  },
+  "Sign in with: pass-cli login": {
+    "Sign in with: pass-cli login": "Connectez-vous avec : pass-cli login"
+  },
+  "Dictation settings": {
+    "Dictation settings": "Réglages de la dictée"
+  },
+  "Settings": {
+    "Settings": "Réglages"
+  },
+  "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a %1 MB speech model.": {
+    "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a %1 MB speech model.": "Appuyez sur Alt+Space, parlez, puis appuyez de nouveau sur Alt+Space : vos mots sont tapés là où se trouve le curseur. La voix est transformée en texte sur ce PC et ne le quitte jamais. L’activer télécharge un modèle vocal de %1 Mo."
+  },
+  "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": {
+    "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": "La dictée est activée. Appuyez sur Alt+Space, parlez, puis appuyez de nouveau sur Alt+Space."
+  },
+  "Downloading the speech model (%1 MB)…": {
+    "Downloading the speech model (%1 MB)…": "Téléchargement du modèle vocal (%1 Mo)…"
   }
 }

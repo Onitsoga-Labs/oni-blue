@@ -437,17 +437,8 @@
   "Turn on dictation?": {
     "Turn on dictation?": "要開啟聽寫嗎？"
   },
-  "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a 142 MB speech model.": {
-    "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a 142 MB speech model.": "按 Alt+Space，說話，再按一次 Alt+Space：你說的話會輸入到游標所在的位置。語音在這台電腦上轉成文字，不會離開這台電腦。開啟後會下載一個 142 MB 的語音模型。"
-  },
-  "Downloading the speech model (142 MB)…": {
-    "Downloading the speech model (142 MB)…": "正在下載語音模型（142 MB）…"
-  },
   "The speech model didn't download. Check the internet connection and press Alt+Space again.": {
     "The speech model didn't download. Check the internet connection and press Alt+Space again.": "語音模型沒有下載成功。請檢查網路連線，然後再按一次 Alt+Space。"
-  },
-  "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": {
-    "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": "聽寫已開啟。按 Alt+Space，說話，再按一次 Alt+Space。"
   },
   "Dictation is off. Alt+Space offers to turn it on again.": {
     "Dictation is off. Alt+Space offers to turn it on again.": "聽寫已關閉。按 Alt+Space 會詢問是否重新開啟。"
@@ -490,5 +481,23 @@
   },
   "%1 needs nothing more.": {
     "%1 needs nothing more.": "%1 不需要其他東西了。"
+  },
+  "Sign in with: pass-cli login": {
+    "Sign in with: pass-cli login": "登入方法：pass-cli login"
+  },
+  "Dictation settings": {
+    "Dictation settings": "聽寫設定"
+  },
+  "Settings": {
+    "Settings": "設定"
+  },
+  "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a %1 MB speech model.": {
+    "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a %1 MB speech model.": "按 Alt+Space，說話，再按一次 Alt+Space：你說的話會輸入到游標所在的位置。語音在這台電腦上轉成文字，不會離開這台電腦。開啟後會下載一個 %1 MB 的語音模型。"
+  },
+  "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": {
+    "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.": "聽寫已開啟。按 Alt+Space，說話，再按一次 Alt+Space。"
+  },
+  "Downloading the speech model (%1 MB)…": {
+    "Downloading the speech model (%1 MB)…": "正在下載語音模型（%1 MB）…"
   }
 }

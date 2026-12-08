@@ -32,6 +32,9 @@
   "1Password hands out the keys in your vaults.": {
     "1Password hands out the keys in your vaults.": "يقدّم 1Password المفاتيح الموجودة في خزائنك."
   },
+  "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": {
+    "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": "‏1Password لا يعمل، لذلك لا يحصل ssh وgit على مفاتيح. افتح 1Password: يجيب وكيله ما دام يعمل."
+  },
   "A PIN needs an encrypted disk, and this one isn't encrypted.": {
     "A PIN needs an encrypted disk, and this one isn't encrypted.": "يحتاج رمز PIN إلى قرص مشفّر، وهذا القرص غير مشفّر."
   },
@@ -95,6 +98,9 @@
   "Bitwarden hands out the keys in your vault.": {
     "Bitwarden hands out the keys in your vault.": "يقدّم Bitwarden المفاتيح الموجودة في خزنتك."
   },
+  "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": {
+    "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": "‏Bitwarden لا يعمل، لذلك لا يحصل ssh وgit على مفاتيح. افتح Bitwarden: يجيب وكيله ما دام يعمل."
+  },
   "Bitwarden, unofficial. Works without the app.": {
     "Bitwarden, unofficial. Works without the app.": "Bitwarden، غير رسمي. يعمل دون التطبيق."
   },
@@ -112,6 +118,9 @@
   },
   "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
     "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "التغييرات تطلب كلمة المرور وتبقى بعد إعادة التشغيل والتحديثات. في الطرفية: ujust firewall."
+  },
+  "Check again": {
+    "Check again": "تحقّق مرة أخرى"
   },
   "Close": {
     "Close": "إغلاق"
@@ -218,11 +227,17 @@
   "From Flathub, published by Bitwarden.": {
     "From Flathub, published by Bitwarden.": "من Flathub، تنشره Bitwarden."
   },
+  "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": {
+    "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": "من Flathub، حيث لا يصل وكيل SSH وسطر الأوامر إلى التطبيقات الأخرى. انتقل إلى حزمة 1Password نفسها: تبقى خزائنك في حسابك."
+  },
   "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
     "From Flathub. A simpler app for the same kind of file as KeePassXC.": "من Flathub. تطبيق أبسط لنفس نوع الملفات الذي يستخدمه KeePassXC."
   },
   "From Flathub. Your passwords stay in one file on this computer, with no account.": {
     "From Flathub. Your passwords stay in one file on this computer, with no account.": "من Flathub. تبقى كلمات مرورك في ملف واحد على هذا الكمبيوتر، دون حساب."
+  },
+  "From Proton's own download, with its command line. Installs in a terminal.": {
+    "From Proton's own download, with its command line. Installs in a terminal.": "من تنزيل Proton نفسها، مع سطر أوامرها. يُثبَّت في طرفية."
   },
   "Get it": {
     "Get it": "تنزيل"
@@ -361,6 +376,9 @@
   },
   "Open": {
     "Open": "فتح"
+  },
+  "Open %1": {
+    "Open %1": "افتح %1"
   },
   "Open DMS Settings → Greeter": {
     "Open DMS Settings → Greeter": "افتح إعدادات DMS → شاشة الترحيب (Greeter)"
@@ -527,6 +545,12 @@
   "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
     "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "متأكد؟ تبقى بيانات تسجيل الدخول المحفوظة في سلسلة المفاتيح القديمة في ملف، لكن لا أحد يستطيع قراءتها دون كلمة المرور الأقدم."
   },
+  "Switch": {
+    "Switch": "انتقل"
+  },
+  "Switch to 1Password's package": {
+    "Switch to 1Password's package": "انتقل إلى حزمة 1Password"
+  },
   "Syncthing": {
     "Syncthing": "Syncthing"
   },
@@ -686,12 +710,6 @@
   "Turn on PIN": {
     "Turn on PIN": "تشغيل رمز PIN"
   },
-  "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": {
-    "Turn on its agent: in 1Password, Settings → Developer → Use the SSH agent.": "شغّل وكيله: في 1Password، Settings → Developer → Use the SSH agent."
-  },
-  "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": {
-    "Turn on its agent: in Bitwarden, Settings → Enable SSH agent.": "شغّل وكيله: في Bitwarden، Settings → Enable SSH agent."
-  },
   "Type a new password.": {
     "Type a new password.": "اكتب كلمة مرور جديدة."
   },
@@ -703,9 +721,6 @@
   },
   "Use ONI BLUE's firewall": {
     "Use ONI BLUE's firewall": "استخدم جدار حماية ONI BLUE"
-  },
-  "Use its browser extension, from your browser's add-on store.": {
-    "Use its browser extension, from your browser's add-on store.": "استخدم إضافته للمتصفح، من متجر الإضافات في متصفحك."
   },
   "Use the security chip": {
     "Use the security chip": "استخدام شريحة الأمان"
@@ -784,5 +799,14 @@
   },
   "firewalld is in charge": {
     "firewalld is in charge": "firewalld هو المسؤول"
+  },
+  "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": {
+    "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": "لا يصل ssh وgit إلى وكيل 1Password. نسخة 1Password هذه من Flathub، الذي يُبقي الوكيل داخل صندوق العزل، حتى عندما يقول 1Password إنه مُعَدّ. انتقل إلى حزمة 1Password نفسها لاستخدامه."
+  },
+  "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": {
+    "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": "لا يصل ssh وgit إلى وكيل 1Password: إنه متوقف. في 1Password، Settings → Developer → Use the SSH agent."
+  },
+  "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": {
+    "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": "لا يصل ssh وgit إلى وكيل Bitwarden: إنه متوقف. في Bitwarden، Settings → Enable SSH agent."
   }
 }

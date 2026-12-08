@@ -1,5 +1,5 @@
 # Oni Blue: auto-login opens saved passwords with the password typed at start-up (owner,
-# 2026-12-08, as on another desktop, where that is the only password you type). It reads the
+# 2026-12-08: one password at start-up opens everything). It reads the
 # password while systemd-cryptsetup still keeps it (150 s), so it starts before the login
 # screen; Type=exec, so nothing waits for it. Exits at once without auto-login or
 # encryption. /usr/libexec/oni-blue/autologin-keyring, docs/MAINTAINING.md -> Saved passwords.
