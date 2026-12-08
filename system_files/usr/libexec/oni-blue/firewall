@@ -15,6 +15,7 @@
 # Podman and Tailscale keep their own rules).
 set -euo pipefail
 export LC_ALL=C.UTF-8   # pkexec clears the locale; names count letters, not bytes
+umask 022               # the Security app reads the rules as the person, even after a sudo from umask 077
 RULES=${ONI_FW_RULES:-/usr/share/oni-blue/firewall/oni-blue.nft}
 DIR=${ONI_FW_DIR:-/etc/oni-blue/firewall.d}
 SAVED=${ONI_FW_SAVED:-/etc/oni-blue/firewall-rules.json}
@@ -40,31 +41,38 @@ here_ids() {
     done
 }
 
-# The rules before any were saved: the defaults, apps already here on, local.nft's old lines as rules
+# The rules before any were saved: the defaults, apps already here on, local.nft's old lines
+# as rules. Of the old lines, the last for each port and protocol counts, and a TCP and a
+# UDP line that agree are one line for both (the old Apps card wrote two). A line that
+# closed ports a default rule opens (its app is here) turns that rule off: a port closed
+# before the update stays closed (on would win over a new off rule).
 first_rules() {
     local here old
     here=$(here_ids | jq -Rn '[inputs]')
     old=$({ sed -n "s/$OLD/\\1 \\3 \\2/p" "$LOCAL" 2>/dev/null || true; } |
-          jq -Rn '[inputs | split(" ") | {on: (.[0] == "add"), ports: .[1], proto: .[2]}]')
-    jq --argjson here "$here" --argjson old "$old" '
+          jq -Rn '[inputs | split(" ") | {on: (.[0] == "add"), ports: .[1], proto: .[2]}]
+                  | reduce .[] as $l ({}; .["\($l.ports)/\($l.proto)"] = $l) | [.[]]
+                  | group_by([.ports, .on]) | map(if length == 2 then .[0] + {proto: "both"} else .[] end)')
+    jq --argjson here "$here" --argjson old "$old" "$IV"'
         map(.on = (.id as $i | $here | index($i) != null) | del(.flatpaks, .paths))
         | reduce $old[] as $l (.;
             (map(.ports == $l.ports and .proto == $l.proto) | index(true)) as $k
             | if $k != null then .[$k].on = $l.on
-              else . + [{id: "port-\($l.ports)-\($l.proto)", name: "Port \($l.ports)", icon: "lan",
-                         ports: $l.ports, proto: $l.proto, on: $l.on}] end)
+              else (if $l.on then . else map(if .on and covers($l.proto) and hits(.ports; $l.ports)
+                                             then .on = false else . end) end)
+                   + [{id: "port-\($l.ports)-\($l.proto)", name: "Port \($l.ports)", icon: "lan",
+                       ports: $l.ports, proto: $l.proto, on: $l.on}] end)
         | {version: 1, rules: .}' "$DEFAULTS"
 }
 
 rules_json() { if [ -s "$SAVED" ]; then cat "$SAVED"; else first_rules; fi; }
 
-# Root: write the rules once, then drop the old lines from local.nft (they're rules now)
+# Root: write the rules once, then drop the old lines from local.nft (they're rules now; a
+# failed write keeps them, for the next try)
 saved() {
     [ -s "$SAVED" ] && return 0
-    mkdir -p "${SAVED%/*}"
-    first_rules > "$SAVED.new" && mv "$SAVED.new" "$SAVED"
-    [ -f "$LOCAL" ] && sed -i "/$OLD/d" "$LOCAL"
-    return 0
+    { mkdir -p "${SAVED%/*}" && first_rules > "$SAVED.new" && mv "$SAVED.new" "$SAVED"; } || return 1
+    [ ! -f "$LOCAL" ] || sed -i "/$OLD/d" "$LOCAL"
 }
 
 # $@: jq arguments ending with a filter on {version, rules}; writes the result
@@ -75,11 +83,18 @@ edit() {
     printf '%s\n' "$new" > "$SAVED.new" && mv "$SAVED.new" "$SAVED"
 }
 
+# jq: a rule's ports as [low, high] ranges. One nft can't take (a typo in a hand-edited file:
+# 70000, 80-70000, 8o) drops alone: nft would refuse the whole load, and no table at all would
+# mean no firewall.
+IV='def iv: tostring | split(",") | map(gsub(" "; "") | select(test("^[0-9]+(-[0-9]+)?$")) | split("-") | map(tonumber)
+        | [.[0], (.[1] // .[0])] | select(1 <= .[0] and .[0] <= .[1] and .[1] <= 65535));
+    def hits($a; $b): any(($a | iv[]) as $x | ($b | iv[]) as $y | [$x, $y]; .[0][0] <= .[1][1] and .[1][0] <= .[0][1]);
+    def covers($p): .proto == $p or .proto == "both" or $p == "both";'
+
 # The open sets: the default 1025-65535, minus ports of rules that are off, plus those of
 # rules that are on, merged (nft rejects overlapping elements)
 rules_nft() {
-    jq -r '
-        def iv: split(",") | map(gsub(" "; "")) | map(select(. != "") | split("-") | map(tonumber) | [.[0], (.[1] // .[0])]);
+    jq -r "$IV"'
         def merge: sort | reduce .[] as $i ([]; (length - 1) as $n
             | if $n >= 0 and $i[0] <= .[$n][1] + 1 then .[$n][1] = ([.[$n][1], $i[1]] | max) else . + [$i] end);
         def minus($b): reduce $b[] as $x (.; [.[] | if $x[1] < .[0] or $x[0] > .[1] then .
@@ -125,10 +140,11 @@ load() {
     [ "$(id -u)" = 0 ] && { saved || echo "oni-firewall: couldn't write $SAVED" >&2; }
     OPEN=$(rules_json | rules_nft) || { OPEN=""; echo "oni-firewall: $SAVED has an error; the default ports are in use" >&2; }
     batch yours | nft -f - && return 0
-    # One of your files has an error: ours alone, so the firewall is never down
+    # One of your files has an error: ours alone, so the firewall is never down. That still
+    # counts as loaded: the service stays on, so rule changes keep applying and the Security
+    # app shows it on (`ujust firewall status` names the error)
     batch | nft -f -
     echo "oni-firewall: a file in $DIR has an error (above). ONI BLUE's rules are on, yours are not." >&2
-    return 1
 }
 
 ours_active() {
@@ -186,11 +202,16 @@ case "${1:-}" in
     apply; echo "Rule $2 is $3." ;;
   rule-delete)
     [ $# -eq 2 ] || usage
+    # Ports above 1024 are open when no rule names them, so an off rule is what keeps its own
+    # closed there: deleting it would open them without a word (the Security app hides Delete)
+    rules_json | jq -e --arg id "$2" "$IV"' any(.rules[]; .id == $id and (.on | not) and any(.ports | iv[]; .[1] > 1024))' >/dev/null &&
+        { echo "Rule $2 is off and keeps ports above 1024 closed: deleting it would open them. Keep it, or change its ports first." >&2; exit 4; }
     edit --arg id "$2" '.rules |= map(select(.id != $id))'
     apply; echo "Rule $2 is gone." ;;
   open|close)
-    # `ujust firewall open 8080/tcp`: the rule for exactly that port turns on (or off); with
+    # `ujust firewall open 8080/tcp`: the rules for exactly that port turn on (or off); with
     # none, a new rule named after the port. Several at once: one password in the window.
+    # Close says no, changing nothing, when another rule that's on opens the port (on wins).
     op=$1; shift; [ $# -ge 1 ] || usage
     for s in "$@"; do
         [[ $s =~ ^([0-9-]+)/(tcp|udp)$ ]] && norm_ports "${BASH_REMATCH[1]}" >/dev/null ||
@@ -198,12 +219,20 @@ case "${1:-}" in
     done
     ours_active
     on=false; [ "$op" = open ] && on=true
+    if [ "$op" = close ]; then
+        for s in "$@"; do
+            by=$(rules_json | jq -r --arg ports "$(norm_ports "${s%/*}")" --arg proto "${s#*/}" "$IV"'
+                [.rules[] | select(.on and covers($proto) and (.ports == $ports and .proto == $proto | not)
+                                   and hits(.ports; $ports)) | .name] | join(", ")')
+            [ -z "$by" ] || { echo "$s stays open: the rule \"$by\" opens it. Turn that rule off (Security → Firewall), then close it." >&2; exit 5; }
+        done
+    fi
     for s in "$@"; do
         ports=$(norm_ports "${s%/*}"); proto=${s#*/}
         edit --arg ports "$ports" --arg proto "$proto" --argjson on "$on" --arg id "$(newid)" '
-            (.rules | map(.ports == $ports and (.proto == $proto)) | index(true)) as $k
-            | if $k != null then .rules[$k].on = $on
-              else .rules += [{id: $id, name: "Port \($ports)", icon: "lan", ports: $ports, proto: $proto, on: $on}] end'
+            if any(.rules[]; .ports == $ports and .proto == $proto)
+            then .rules |= map(if .ports == $ports and .proto == $proto then .on = $on else . end)
+            else .rules += [{id: $id, name: "Port \($ports)", icon: "lan", ports: $ports, proto: $proto, on: $on}] end'
     done
     load
     if [ "$op" = open ]; then echo "$* open to your network. It stays open after updates."

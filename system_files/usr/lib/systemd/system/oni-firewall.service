@@ -16,7 +16,9 @@ ProtectSystem=full
 # The first load saves the rules (firewall-rules.json) and moves old open/close lines out of
 # firewall.d/local.nft: the rest of /etc stays read-only (tmpfiles makes the folder)
 ReadWritePaths=-/etc/oni-blue
-ProtectHome=true
+# Read-only, not hidden: the first load looks for apps installed per account (Flatpaks in
+# ~/.local/share/flatpak, Homebrew's syncthing in /var/home/linuxbrew) to keep their rules on
+ProtectHome=read-only
 ExecStart=/usr/libexec/oni-blue/firewall load
 ExecReload=/usr/libexec/oni-blue/firewall load
 ExecStop=/usr/libexec/oni-blue/firewall unload
