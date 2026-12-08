@@ -8,12 +8,14 @@ It reads the repo, not the image: the image build's context holds only build_fil
 1. Every folder named `translations` under system_files/ and installer/files/ has one
    <lang>.json per language in LANGS. Each is valid JSON in DMS's format,
    {"<context>": {"<English>": "<translation>"}}, with no empty translation, and every
-   file has exactly the same keys.
+   file has exactly the same keys. The context is the English itself (our apps look a
+   word up as data[term][term]), and a translation keeps the English's %1, %2...
 2. Every literal string the code next to it translates is a key there. The code is
    each .qml and .js file under the folder that holds `translations/`. A translated
-   string is a call t("..."), tr("..."), i18n.tr("...") (our apps' OniI18n.qml) or
-   trFor("<id>", "..."), where <id> is the plugin's id from plugin.json, or else the
-   folder's name. Helpers' oni-tr and Python tr() calls aren't checked: keep their keys by hand.
+   string is a call t("..."), tr("..."), i18n.tr("...") (our apps' OniI18n.qml),
+   words.tr("...") (OniWindowButtons.qml) or trFor("<id>", "..."), where <id> is the
+   plugin's id from plugin.json, or else the folder's name. Helpers' oni-tr and Python
+   tr() calls aren't checked: keep their keys by hand.
    Strings the code translates from a data file at run time (i18n.tr(a.name)) are
    listed in DATA_TERMS: every value of that field must be a key too.
 3. Every .desktop file we ship has Name and Comment, and every Name, GenericName,
@@ -47,8 +49,10 @@ DATA_TERMS = {
 
 LIT = r'"((?:[^"\\\n]|\\.)*)"'
 T_CALL = re.compile(r'(?<![\w$])t\(\s*' + LIT + r'\s*\)')
-# Our apps outside DMS: i18n.tr("...") (OniI18n.qml) or a plain tr("..."); never DMS's I18n.tr
-APP_CALL = re.compile(r'(?:(?<![\w$.])tr|(?<![\w$])i18n\.tr)\(\s*' + LIT)
+# Our apps outside DMS: i18n.tr("...") (OniI18n.qml), words.tr("...") (OniWindowButtons.qml,
+# linked into each app) or a plain tr("..."); never DMS's I18n.tr
+APP_CALL = re.compile(r'(?:(?<![\w$.])tr|(?<![\w$])(?:i18n|words)\.tr)\(\s*' + LIT)
+PLACEHOLDER = re.compile(r'%\d+')
 
 
 def unquote(lit):
@@ -73,6 +77,11 @@ def keys_of(path, problems):
         for term, text in bucket.items():
             if not isinstance(text, str) or not text.strip():
                 problems.append(f"{path}: empty translation for {term!r}")
+            elif set(PLACEHOLDER.findall(term)) != set(PLACEHOLDER.findall(text)):  # .arg() fills only what's there
+                problems.append(f"{path}: the translation of {term!r} doesn't have the same %1, %2...: {text!r}")
+            # Our apps, oni-tr, Python's tr() and the guide look a word up as data[term][term]
+            if ctx != term:
+                problems.append(f"{path}: {term!r} is under {ctx!r}; its context must be the term itself")
             keys.add((ctx, term))
     return keys
 

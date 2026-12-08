@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the NVIDIA images (x86_64) from a DX image already built (scripts/build.sh), then
 # repack them like CI publishes them (scripts/rechunk.sh). nvidia/Containerfile says what
-# goes in. CI runs this too (.github/workflows/image.yml).
+# goes in. CI runs this too (.github/workflows/image.yml). Needs cosign and jq.
 #   scripts/build-nvidia.sh                  both: oni-blue-dx-nvidia and oni-blue-dx-nvidia-legacy
 #   scripts/build-nvidia.sh nvidia-legacy    one of them
 # Environment:
@@ -32,9 +32,16 @@ for v in "${VARIANTS[@]}"; do
     echo "No $driver driver for kernel $KVER yet: using main-$FV (the build switches kernels)"
     tag="main-$FV"
   fi
-  echo "== $OUT-$v:$TAG from $BASE, driver akmods-$driver:$tag"
+  # Universal Blue signs every driver image. Check the signature with their key
+  # (nvidia/ublue-akmods.pub, from github.com/ublue-os/akmods) and build from the digest it
+  # covers: a tag moved by someone else can't put other kernel modules in the image.
+  command -v cosign >/dev/null || { echo "Needs cosign, to check the NVIDIA driver's signature" >&2; exit 1; }
+  dig="$(cosign verify --key nvidia/ublue-akmods.pub "ghcr.io/ublue-os/akmods-$driver:$tag" 2>/dev/null \
+    | jq -er '.[0].critical.image["docker-manifest-digest"]')" \
+    || { echo "akmods-$driver:$tag has no valid Universal Blue signature" >&2; exit 1; }
+  echo "== $OUT-$v:$TAG from $BASE, driver akmods-$driver:$tag ($dig, signed by Universal Blue)"
   podman build -f nvidia/Containerfile \
-    --build-arg "BASE=$BASE" --build-arg "DRIVER=$driver" --build-arg "AKMODS_TAG=$tag" --build-arg "VARIANT=$v" \
+    --build-arg "BASE=$BASE" --build-arg "DRIVER=$driver" --build-arg "AKMODS_TAG=$tag@$dig" --build-arg "VARIANT=$v" \
     --label "org.opencontainers.image.version=$VERSION" \
     --label "org.opencontainers.image.title=oni-blue-dx-$v" \
     -t "$OUT-$v:$TAG" .

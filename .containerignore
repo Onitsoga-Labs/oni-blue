@@ -1,0 +1,3 @@
+# Python's byte-code caches, left by running helpers and checks in a checkout: a local
+# build would ship them (COPY system_files/ /). CI builds from git, which has none.
+**/__pycache__

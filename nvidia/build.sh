@@ -111,18 +111,18 @@ grep -rqs 'NVreg_PreserveVideoMemoryAllocations=1' /usr/lib/modprobe.d /etc/modp
 # by themselves (NVIDIA's powermanagement.html), so that package ships no nvidia-suspend
 # services. The 580 series is the closed driver: it needs those services.
 if [ "$VARIANT" = nvidia-legacy ]; then
-  systemctl is-enabled -q nvidia-suspend.service && systemctl is-enabled -q nvidia-resume.service
+  systemctl is-enabled -q nvidia-suspend.service; systemctl is-enabled -q nvidia-resume.service
 else
-  modinfo -k "$KVER" -F license nvidia | grep -qx 'Dual MIT/GPL' \
+  modinfo -k "$KVER" -F license nvidia | grep -x 'Dual MIT/GPL' >/dev/null \
     || { echo "NVIDIA: not the open kernel modules, so sleep needs nvidia-suspend.service" >&2; exit 1; }
 fi
 # Never started, not even by the package's udev rule (masked; the card can power off)
 [ "$(systemctl is-enabled nvidia-persistenced.service 2>/dev/null)" = masked ]
-grep -qx "IMAGE_ID=$IMG" $OSR && grep -qx "VARIANT_ID=$IMG" $OSR
+grep -qx "IMAGE_ID=$IMG" $OSR; grep -qx "VARIANT_ID=$IMG" $OSR
 grep -q nouveau /usr/lib/bootc/kargs.d/00-oni-nvidia.toml
 [ ! -e /etc/xdg/autostart/nvidia-settings-load.desktop ]
 # CDI refresh only with the driver loaded (nvidia/system_files): else it fails, no card
 grep -qx 'ConditionPathExists=/proc/driver/nvidia/version' /usr/lib/systemd/system/nvidia-cdi-refresh.service.d/50-oni-driver-loaded.conf
 # Checks for nvidia/system_files
-[ ! -e /ctx/checks.sh ] || VARIANT="$VARIANT" bash /ctx/checks.sh
+VARIANT="$VARIANT" bash /ctx/checks.sh
 echo "NVIDIA: $(rpm -q --qf '%{VERSION}' nvidia-driver) on $KVER, $IMG"

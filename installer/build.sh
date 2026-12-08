@@ -18,7 +18,7 @@ dnf5 -y install gstreamer1-plugins-bad-free-zbar
 # firmware's screen (simpledrm). Starting from a stick needs no network either.
 cat > /usr/lib/dracut/dracut.conf.d/40-oni-live.conf <<'CONF'
 compress="zstd"
-add_dracutmodules+=" dmsquash-live dmsquash-live-autooverlay "
+add_dracutmodules+=" dmsquash-live "
 omit_drivers+=" nouveau amdgpu radeon "
 omit_dracutmodules+=" network network-manager ifcfg nfs iscsi nbd fcoe fcoe-uefi nvmf cifs "
 CONF
@@ -41,7 +41,7 @@ fi
 grep -q 'usr/lib/dracut/hooks\|dmsquash-live' /tmp/initrd.list
 rm -f /tmp/initrd.list /tmp/nvidia.list
 # shim + GRUB for the ISO (image-builder reads them from /boot/efi)
-mkdir -p /boot/efi && cp -ra /usr/lib/efi/*/*/EFI /boot/efi
+mkdir -p /boot/efi; cp -ra /usr/lib/efi/*/*/EFI /boot/efi
 
 # --- ISO layout: label and boot menu -------------------------------------------------
 LABEL=Oni-Blue-Installer
@@ -239,7 +239,7 @@ echo "apps on the stick: ${#APPS[@]}, $(du -sh "$BUNDLE" | cut -f1)"
 # Checks
 test -x /usr/libexec/oni-blue/oni-install
 /usr/libexec/oni-blue/oni-qr-scan selftest
-gst-inspect-1.0 zbar >/dev/null && gst-inspect-1.0 pipewiresrc >/dev/null
+gst-inspect-1.0 zbar >/dev/null; gst-inspect-1.0 pipewiresrc >/dev/null
 if systemctl -q is-enabled greetd.service; then echo 'greetd is still on'; exit 1; fi   # tty1 logs in, not greetd
 test ! -e /etc/systemd/system/display-manager.service
 systemctl -q is-enabled getty@tty1.service
@@ -253,5 +253,5 @@ test -s /usr/share/oni-blue/installer/translations/de.json # the wizard's words 
 grep -q /usr/share/oni-blue/installer/shell.qml /usr/share/oni-blue/preload.list
 systemctl -q is-enabled oni-preload.service
 grep -q retain-splash /usr/lib/systemd/system/plymouth-quit.service.d/oni-live.conf
-ls /usr/lib/dracut/modules.d | grep -q dmsquash-live
+ls /usr/lib/dracut/modules.d | grep dmsquash-live >/dev/null
 ls /boot/efi/EFI/*/shim*.efi

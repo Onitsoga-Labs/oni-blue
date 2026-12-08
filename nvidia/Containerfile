@@ -8,6 +8,7 @@
 #                                             GTX 10 and Titan V -> oni-blue-dx-nvidia-legacy
 # AKMODS_TAG names the driver build. build-nvidia.sh picks the one made for the base image's
 # own kernel (main-45-<kernel>); with none yet, build.sh swaps in the kernel it was made for.
+# It adds the digest Universal Blue's signature covers (main-45@sha256:…).
 ARG BASE=localhost/oni-blue-dx:dev
 ARG DRIVER=nvidia-open
 ARG AKMODS_TAG=main-45

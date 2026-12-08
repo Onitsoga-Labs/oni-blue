@@ -17,17 +17,18 @@ FROM scratch AS packages-ctx
 COPY build_files/build-packages.sh build_files/packages.txt build_files/hyprland-pins.sh /
 
 # Throwaway stage: compile the hyprbars title-bar plugin and hyprgrass (touchscreen
-# gestures); no Fedora package has either
+# gestures); no Fedora package has either. The three throwaway stages build at the same
+# time (podman build --jobs=0), each with its own dnf cache so two installs never share one.
 FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS hyprbars
 RUN --mount=type=bind,from=hyprbars-ctx,source=/,target=/ctx \
-    --mount=type=cache,dst=/var/cache/libdnf5 \
+    --mount=type=cache,id=dnf-hyprbars,dst=/var/cache/libdnf5 \
     /ctx/build-hyprbars.sh && /ctx/build-hyprgrass.sh
 
 # Throwaway stage: KDE's xembedsniproxy, so old X11 apps' tray icons show in DMS's tray
 # (Fedora has it only inside all of plasma-workspace)
 FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION} AS xembedsniproxy
 RUN --mount=type=bind,from=xembed-ctx,source=/,target=/ctx \
-    --mount=type=cache,dst=/var/cache/libdnf5 \
+    --mount=type=cache,id=dnf-xembed,dst=/var/cache/libdnf5 \
     /ctx/build-xembedsniproxy.sh
 
 # Throwaway stage: render the Oni Blue logo into every place Fedora puts its own,
@@ -39,7 +40,7 @@ COPY branding/avatars /avatars
 COPY branding/wordmark/oni-blue-wordmark-dx-text-on-dark.svg /wordmark.svg
 COPY branding/wordmark/oni-blue-wordmark-dx-text-centered-on-dark.svg /wordmark-centered.svg
 RUN --mount=type=bind,from=icons-ctx,source=/,target=/ctx \
-    --mount=type=cache,dst=/var/cache/libdnf5 \
+    --mount=type=cache,id=dnf-icons,dst=/var/cache/libdnf5 \
     /ctx/render-icons.sh /logo /out && \
     dnf5 -y install python3 grub2-tools-extra rsms-inter-fonts jetbrains-mono-fonts >/dev/null && \
     python3 /ctx/render-plymouth.py /logo/oni-blue-mark-on-dark.svg /out/usr/share/plymouth/themes/oni-blue /wordmark.svg && \

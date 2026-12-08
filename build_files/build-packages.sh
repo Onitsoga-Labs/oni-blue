@@ -90,7 +90,7 @@ done
 # GNOME Software (Bazaar replaces it), GNOME Tour (not our tour), Firefox RPM (apps must update without
 # a restart). GNOME Web is the browser; anyone can add Firefox from Bazaar. fedora-chromium-config-gnome
 # makes Chrome and Chromium install the GNOME Shell extension; there's no GNOME here.
-for p in rygel gnome-software firefox firefox-langpacks gnome-tour fedora-chromium-config-gnome; do rpm -q "$p" >/dev/null && dnf5 -y remove "$p"; done
+for p in rygel gnome-software firefox firefox-langpacks gnome-tour fedora-chromium-config-gnome; do if rpm -q "$p" >/dev/null; then dnf5 -y remove "$p"; fi; done
 
 # --- Cursor not packaged in Fedora (fetched from the upstream release) ---
 # (No Nerd Font download: Ghostty has JetBrains Mono and Nerd Font icons built in,
@@ -100,7 +100,7 @@ mkdir -p /usr/share/icons
 BIBATA_VER=v2.0.7
 curl -fsSL -o /tmp/bibata.tar.xz "https://github.com/ful1e5/Bibata_Cursor/releases/download/$BIBATA_VER/Bibata-Modern-Classic.tar.xz"
 echo "7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8  /tmp/bibata.tar.xz" | sha256sum -c -
-tar -xJf /tmp/bibata.tar.xz -C /usr/share/icons && rm -f /tmp/bibata.tar.xz
+tar -xJf /tmp/bibata.tar.xz -C /usr/share/icons; rm -f /tmp/bibata.tar.xz
 
 # --- Papirus icons (owner, 2026-12-02): Papirus-Dark in dark mode, Papirus-Light in light
 # mode (DMS's iconThemeDark/Light in skel; Papirus-Dark is GTK's default icon-theme).

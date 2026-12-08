@@ -96,7 +96,7 @@ for csv in /usr/lib/efi/shim/*/EFI/fedora/BOOT*.CSV; do
     [ -f "$csv" ] || continue
     loader="$(iconv -f UTF-16 -t UTF-8 "$csv" | cut -d, -f1)"
     printf '%s,ONI BLUE,,This is the boot entry for ONI BLUE\n' "$loader" | iconv -f UTF-8 -t UTF-16 > "$csv"
-    iconv -f UTF-16 -t UTF-8 "$csv" | grep -q ',ONI BLUE,,'
+    iconv -f UTF-16 -t UTF-8 "$csv" | grep ',ONI BLUE,,' >/dev/null
 done
 
 # --- Low RAM: lighter replacements and fewer always-on services -------------
@@ -128,7 +128,7 @@ upower_eff() { cat /etc/UPower/UPower.conf $(ls /etc/UPower/UPower.conf.d/[0-9][
 PS_TAB=/usr/share/quickshell/dms/Modules/Settings/PowerSleepTab.qml
 PS_VALUES="$(sed -n 's/.*readonly property var timeoutValues: \[\([0-9, ]*\)\].*/,\1,/p' "$PS_TAB" | tr -d ' ')"
 SLEEP_KEYS="$(sed -n 's/^    keys="\(.*\)"$/\1/p' /usr/share/oni-blue/just/oni-blue.just)"   # ujust sleep-defaults
-[ -n "$PS_VALUES" ] && [ -n "$SLEEP_KEYS" ]
+[ -n "$PS_VALUES" ]; [ -n "$SLEEP_KEYS" ]
 for k in $SLEEP_KEYS; do
     grep -q "^    $k: {" /usr/share/quickshell/dms/Common/settings/SettingsSpec.js
     v="$(jq -r --arg k "$k" 'if has($k) then .[$k] else error("skel has no \($k)") end' /etc/skel/.config/dms/settings.json)"
@@ -171,24 +171,42 @@ chmod 0755 /usr/libexec/oni-blue/firewall /usr/lib/NetworkManager/dispatcher.d/5
 # until turned on (owner, 2026-12-07). The image never ships /etc/oni-blue/firewall-rules.json.
 jq -e 'length == 6 and all(.[]; .on == false and (.id | test("^[a-z0-9-]+$")))' /usr/share/oni-blue/firewall/default-rules.json >/dev/null
 test ! -e /etc/oni-blue/firewall-rules.json
+# A rule starts on only where its app is found: none of the programs it looks for is in the image
+jq -r '.[] | (.paths // [])[]' /usr/share/oni-blue/firewall/default-rules.json | while read -r p; do
+    test ! -e "$p" || { echo "FAIL: $p is in the image, so its firewall rule would start on" >&2; exit 1; }; done
 # The unit's sandbox keeps /etc read-only except /etc/oni-blue, where the first load saves them
 grep -qx 'ReadWritePaths=-/etc/oni-blue' /usr/lib/systemd/system/oni-firewall.service
 grep -qx 'd /etc/oni-blue 0755 root root -' /usr/lib/tmpfiles.d/oni-blue-etc.conf
 # Load the rules in a throwaway network namespace (nft needs one). A broken personal
-# file must leave ours in place; an old `open 22` line becomes the SSH rule, on.
+# file leaves ours in place, and the load still counts (the service stays on); an old
+# `open 22` line becomes the SSH rule, on; KDE Connect closed the old way (a TCP and a UDP
+# line) with its app installed stays closed; a port typo in a saved rule drops that range
+# alone; an off rule above 1024 can't be deleted (its ports would open).
 if unshare -rn true 2>/dev/null; then
-  mkdir -p /tmp/fw/bad /tmp/fw/good
+  mkdir -p /tmp/fw/bad /tmp/fw/good /tmp/fw/typo /tmp/fw/kde/root/var/lib/flatpak/app/org.kde.kdeconnect
   echo garbage > /tmp/fw/bad/x.nft
   echo 'add element inet oni_blue open_tcp { 22 }' > /tmp/fw/good/local.nft
+  printf '%s\n' 'delete element inet oni_blue open_tcp { 1714-1764 }' 'delete element inet oni_blue open_udp { 1714-1764 }' > /tmp/fw/kde/local.nft
+  echo '{"version":1,"rules":[{"id":"t","name":"T","ports":"80-70000, 81","proto":"tcp","on":true},{"id":"o","name":"O","ports":"53317","proto":"both","on":false}]}' > /tmp/fw/typo.json
   unshare -rn bash -euc '
     nft -c -f /usr/share/oni-blue/firewall/oni-blue.nft
-    ( ! ONI_FW_DIR=/tmp/fw/bad ONI_FW_SAVED=/tmp/fw/bad.json /usr/libexec/oni-blue/firewall load 2>/dev/null )
+    ONI_FW_DIR=/tmp/fw/bad ONI_FW_SAVED=/tmp/fw/bad.json /usr/libexec/oni-blue/firewall load 2>&1 | grep "yours are not" >/dev/null
     nft get element inet oni_blue open_tcp "{ 8080 }" >/dev/null
     ( ! nft get element inet oni_blue open_tcp "{ 53317 }" >/dev/null 2>&1 )
     ONI_FW_DIR=/tmp/fw/good ONI_FW_SAVED=/tmp/fw/good.json /usr/libexec/oni-blue/firewall load
     nft get element inet oni_blue open_tcp "{ 22 }" >/dev/null
     jq -e "any(.rules[]; .id == \"ssh\" and .on)" /tmp/fw/good.json >/dev/null
-    ( ! grep -q element /tmp/fw/good/local.nft )'
+    ( ! grep -q element /tmp/fw/good/local.nft )
+    ONI_FW_DIR=/tmp/fw/kde ONI_FW_SAVED=/tmp/fw/kde.json ONI_FW_ROOTFS=/tmp/fw/kde/root /usr/libexec/oni-blue/firewall load
+    ( ! nft get element inet oni_blue open_tcp "{ 1720 }" >/dev/null 2>&1 )
+    ( ! nft get element inet oni_blue open_udp "{ 1716 }" >/dev/null 2>&1 )
+    jq -e "any(.rules[]; .id == \"kdeconnect\" and (.on | not)) and (.rules | length) == 6" /tmp/fw/kde.json >/dev/null
+    ONI_FW_DIR=/tmp/fw/typo ONI_FW_SAVED=/tmp/fw/typo.json /usr/libexec/oni-blue/firewall load
+    nft get element inet oni_blue open_tcp "{ 81 }" >/dev/null
+    ( ! nft get element inet oni_blue open_tcp "{ 80 }" >/dev/null 2>&1 )
+    ( ! ONI_FW_DIR=/tmp/fw/typo ONI_FW_SAVED=/tmp/fw/typo.json /usr/libexec/oni-blue/firewall rule-delete o 2>/dev/null )
+    jq -e "any(.rules[]; .id == \"o\")" /tmp/fw/typo.json >/dev/null
+    ( ! nft get element inet oni_blue open_tcp "{ 53317 }" >/dev/null 2>&1 )'
   rm -rf /tmp/fw
 else
   # shortcut: no user namespaces in this builder, so nft can't check; local builds do
@@ -198,7 +216,7 @@ fi
 # Quickshell window (runs only while open) and launcher entry. The firewall page reads
 # `firewall list`, ss and ip as you (no root); its changes run the helper through pkexec,
 # so DMS's password prompt asks (MAINTAINING → Security app)
-test -x /usr/libexec/oni-blue/security-app && bash -n /usr/libexec/oni-blue/security-app
+test -x /usr/libexec/oni-blue/security-app; bash -n /usr/libexec/oni-blue/security-app
 test -s /usr/share/oni-blue/security-app/shell.qml
 test ! -e /usr/libexec/oni-blue/firewall-app   # merged into Security (2026-12-03)
 command -v ss ip qs >/dev/null
@@ -219,7 +237,7 @@ grep -q '<annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-bl
 python3 -c "import xml.dom.minidom as m; m.parse('/usr/share/polkit-1/actions/com.onitsoga.oniblue.firewall.policy')"
 # Its firewall changes go through pkexec only, never a password typed into the window
 grep -q '\["pkexec", helper\]' /usr/share/oni-blue/security-app/shell.qml
-mkdir -p /tmp/fwl && echo 'add element inet oni_blue open_tcp { 22 }' > /tmp/fwl/local.nft
+mkdir -p /tmp/fwl; echo 'add element inet oni_blue open_tcp { 22 }' > /tmp/fwl/local.nft
 chmod 755 /tmp/fwl
 ONI_FW_DIR=/tmp/fwl ONI_FW_SAVED=/tmp/fwl/none.json setpriv --reuid=65534 --regid=65534 --clear-groups /usr/libexec/oni-blue/firewall list \
     | jq -e '(.rules | length) == 6 and any(.rules[]; .id == "ssh" and .on) and .other == false' >/dev/null
@@ -243,7 +261,7 @@ systemctl disable rpm-ostree-countme.timer
 # 1. per-app network use: nethogs gets the rights it needs to see other apps' traffic
 # Admins only (wheel): with these rights it sees every account's programs. chgrp first,
 # it clears capabilities.
-chgrp wheel "$(command -v nethogs)" && chmod 0750 "$(command -v nethogs)"
+chgrp wheel "$(command -v nethogs)"; chmod 0750 "$(command -v nethogs)"
 setcap "cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace+pe" "$(command -v nethogs)"
 # 2. CPU power draw: udev rule in /usr/lib/udev/rules.d/90-oni-blue-powercap.rules (admins only)
 # 3. fans: sensors are detected on first boot (oni-sensors-detect.service)
@@ -260,7 +278,7 @@ mkdir -p "$HID"
 hide() { [ -f "$1" ] || return 0; sed '/^\[Desktop Entry\]$/a NoDisplay=true' "$1" > "$HID/$(basename "$1")"; }
 for f in /usr/share/applications/*.desktop; do
   osi="$(grep -m1 '^OnlyShowIn=' "$f" || true)"
-  [ -n "$osi" ] && [[ "$osi" != *Hyprland* ]] && hide "$f"
+  if [ -n "$osi" ] && [[ "$osi" != *Hyprland* ]]; then hide "$f"; fi
 done
 hide /usr/share/applications/org.gnome.ColorProfileViewer.desktop
 
@@ -278,8 +296,7 @@ systemctl --global enable oo7-daemon.service  # the password store; takes the lo
 # a notice at login when it didn't open, and SSH_AUTH_SOCK names the agent you picked.
 # Fedora's file has a tab before postlogin
 grep -q pam_oo7 /etc/pam.d/passwd || sed -i 's/^\(password[[:space:]]*substack[[:space:]]*postlogin\)$/-password   optional\tpam_oo7.so\n\1/' /etc/pam.d/passwd
-chmod 0755 /usr/libexec/oni-blue/passwords /usr/libexec/oni-blue/bin/bw /usr/libexec/oni-blue/bin/keepassxc-cli \
-    /usr/libexec/oni-blue/flatpak-cli /usr/libexec/oni-blue/bin/pancakeslicer-cli \
+chmod 0755 /usr/libexec/oni-blue/passwords /usr/libexec/oni-blue/flatpak-cli /usr/libexec/oni-blue/bin/pancakeslicer-cli \
     /usr/libexec/oni-blue/electron-keyring /usr/libexec/oni-blue/autologin-keyring /usr/libexec/oni-blue/lock-1password
 systemctl --global enable oni-passwords-check.service
 # Auto-login opens the keyring with the password typed at start-up (pam.d/oni-keyring-open);
@@ -356,6 +373,22 @@ systemctl --global enable oni-thorium-update.timer   # shortcut: kept only for i
 systemctl --global enable oni-ai-apps-update.timer         # daily update of the desktop apps added in AI Tools
 systemctl --global enable oni-ollama-update.timer        # daily Ollama update, only once installed (ujust install-ollama)
 systemctl --global enable oni-flatpak-update-user.timer    # daily update of apps installed "just for me" (--user)
+# The update timers run at midnight and catch up after the PC was off or asleep (an uptime
+# timer stops counting in sleep, and Persistent= needs OnCalendar=); with no network the
+# run is skipped. docs/MAINTAINING.md -> Who can update
+for t in system/oni-flatpak-update.timer system/oni-vendor-browsers.timer user/oni-flatpak-update-user.timer \
+         user/oni-ai-apps-update.timer user/oni-ollama-update.timer user/oni-thorium-update.timer \
+         system/rpm-ostreed-automatic.timer.d/10-oni-blue-nightly.conf; do
+    grep -qx 'OnCalendar=daily' "/usr/lib/systemd/$t"
+    grep -qx 'Persistent=true' "/usr/lib/systemd/$t"
+done
+for s in system/oni-flatpak-update.service system/oni-vendor-browsers.service user/oni-flatpak-update-user.service \
+         user/oni-ai-apps-update.service user/oni-ollama-update.service \
+         system/rpm-ostreed-automatic.service.d/20-oni-blue-online.conf; do     # Thorium's waits itself
+    grep -q '^ExecCondition=.*nm-online' "/usr/lib/systemd/$s"
+done
+# As root, flatpak counts only root's own apps: --unused removed the runtimes of people's own
+( ! grep -q '^Exec.*--unused' /usr/lib/systemd/system/oni-flatpak-update.service )
 
 # --- First boot and login: the screen always shows something ---------------------
 # uwsm waits up to 65 s for the whole boot (graphical.target) before it starts
@@ -397,7 +430,7 @@ WP=/usr/share/backgrounds/oni-blue
 find "$WP/all" -maxdepth 1 -type f ! -name README.md -exec cp -t "$WP/dark" {} + -exec cp -t "$WP/light" {} +
 # The set in the image is frozen: new wallpapers would download on every PC at the next
 # update. New ones go on the installer only (docs/MAINTAINING.md -> Wallpapers).
-[ "$(find "$WP/dark" -type f | wc -l)" -eq 7 ] && [ "$(find "$WP/light" -type f | wc -l)" -eq 7 ]
+[ "$(find "$WP/dark" -type f | wc -l)" -eq 7 ]; [ "$(find "$WP/light" -type f | wc -l)" -eq 7 ]
 
 # --- A new account starts on Oni Blue's welcome, not DMS's "What's New" for the
 # release we ship. DMS skips it when its own marker (~/.config/dms/.changelog-X.Y)
@@ -425,8 +458,12 @@ test ! -e /etc/skel/.config/kitty
 # By family name: a pattern like "Phosphor-Bold" would read "-Bold" as a size, and
 # fc-list prints the name escaped (Phosphor\-Bold), so the backslashes go first
 for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code' 'Phosphor-Bold' 'Phosphor-Thin' 'Phosphor-Duotone'; do
-  fc-list : family | tr ',' '\n' | tr -d '\\' | grep -qxF "$f" || { echo "FAIL: font $f missing" >&2; exit 1; }
+  fc-list : family | tr ',' '\n' | tr -d '\\' | grep -xF "$f" >/dev/null || { echo "FAIL: font $f missing" >&2; exit 1; }
 done
+# Every font our windows load by path (DMS's icon font: Security, AI Tools, Wallpapers,
+# browser picker). If DMS moves it, their icons turn into empty boxes.
+grep -rhoE 'file:///usr/share/[^"]+\.(ttf|otf)' /usr/share/oni-blue /etc/xdg/quickshell | sort -u | sed 's#^file://##' \
+  | while read -r f; do test -f "$f" || { echo "FAIL: $f is gone (a window loads that font)" >&2; exit 1; }; done
 command -v nut-scanner upsc starship micro
 test -f /usr/lib64/qt6/plugins/imageformats/libqwebp.so   # .webp wallpapers (qt6-qtimageformats)
 # Off by default: Fedora's countme ping, systemd-homed. Homebrew's analytics switch
@@ -458,7 +495,7 @@ command -v qemu-img socat podman bcvk
 command -v make cmake node npm npx uv uvx pip3 >/dev/null
 printf 'int main(void){return 0;}\n' | gcc -x c - -o /tmp/oni-cc-check
 printf '#include <string>\nint main(){std::string s="ok";return s.size()==2?0:1;}\n' | g++ -x c++ - -o /tmp/oni-cc-check
-/tmp/oni-cc-check && rm -f /tmp/oni-cc-check
+/tmp/oni-cc-check; rm -f /tmp/oni-cc-check
 python3 -c 'import os, sysconfig; assert os.path.isfile(sysconfig.get_paths()["include"] + "/Python.h")'
 # Node 24.16 or newer (OpenClaw, the MCP filesystem server); global npm installs go home
 node -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(a>24||(a===24&&b>=16)?0:1)'
@@ -468,27 +505,28 @@ grep -qx 'python-downloads = "automatic"' /etc/uv/uv.toml
 # The rest of the common dev and AI pieces (packages.txt), and git set up for them
 command -v gh tmux git-lfs podman-compose sqlite3 patch ninja strace tesseract sox vulkaninfo >/dev/null
 test -x /usr/libexec/git-core/git-credential-libsecret
-git config --system --get filter.lfs.process | grep -q 'git-lfs filter-process'
+git config --system --get filter.lfs.process | grep 'git-lfs filter-process' >/dev/null
 test "$(git config --system --get credential.helper)" = libsecret
 # Password managers' command lines for apps and AI agents; bw and keepassxc-cli come from
-# the apps' Flatpaks through wrappers at the end of PATH (a real install comes first)
+# the apps' Flatpaks through flatpak-cli at the end of PATH (a real install comes first)
 command -v rbw rbw-agent pass gopass lpass secret-tool >/dev/null
-for w in bw keepassxc-cli; do test -x "/usr/libexec/oni-blue/bin/$w" && sh -n "/usr/libexec/oni-blue/bin/$w"; done
 grep -q '/usr/libexec/oni-blue/bin' /etc/profile.d/oni-blue-bin.sh
 grep -qx 'PATH=${PATH:-/usr/local/bin:/usr/bin}:/usr/libexec/oni-blue/bin' /usr/lib/environment.d/60-oni-blue-bin.conf
 ( PATH=/usr/bin:/bin; . /etc/profile.d/oni-blue-bin.sh; . /etc/profile.d/oni-blue-bin.sh; [ "$PATH" = /usr/bin:/bin:/usr/libexec/oni-blue/bin ] )
-# The 3D printing apps' command lines for AI agents and MCP servers: each name links to
-# flatpak-cli, which runs the app's Flatpak (docs/MAINTAINING.md -> 3D printing). With the
-# app missing (as here) it says where to get it and exits 127, like a missing command.
-test -x /usr/libexec/oni-blue/flatpak-cli && bash -n /usr/libexec/oni-blue/flatpak-cli
-for w in prusa-slicer orca-slicer bambu-studio CuraEngine openscad; do
+# The 3D printing apps' and password managers' command lines for AI agents and MCP servers:
+# each name links to flatpak-cli, which runs the app's Flatpak (docs/MAINTAINING.md -> 3D
+# printing). With the app missing (as here) it says where to get it and exits 127, like a
+# missing command.
+test -x /usr/libexec/oni-blue/flatpak-cli; bash -n /usr/libexec/oni-blue/flatpak-cli
+for w in prusa-slicer orca-slicer bambu-studio CuraEngine openscad bw keepassxc-cli; do
     test "$(readlink -f "/usr/libexec/oni-blue/bin/$w")" = /usr/libexec/oni-blue/flatpak-cli
     grep -q "^    $w)" /usr/libexec/oni-blue/flatpak-cli
 done
-( set +e; out=$(/usr/libexec/oni-blue/bin/prusa-slicer --help 2>&1); [ $? = 127 ] && echo "$out" | grep -q 'Bazaar' )
+( set +e; out=$(/usr/libexec/oni-blue/bin/prusa-slicer --help 2>&1); [ $? = 127 ] && echo "$out" | grep 'Bazaar' >/dev/null )
+( set +e; out=$(/usr/libexec/oni-blue/bin/bw list items 2>&1); [ $? = 127 ] && echo "$out" | grep 'rbw is here' >/dev/null )
 # PancakeSlicer's CLI and MCP server, from its AppImage (mounted per run: setpriv's pdeathsig unmounts)
-test -x /usr/libexec/oni-blue/bin/pancakeslicer-cli && bash -n /usr/libexec/oni-blue/bin/pancakeslicer-cli && command -v setpriv >/dev/null
-( set +e; out=$(HOME=/nonexistent /usr/libexec/oni-blue/bin/pancakeslicer-cli mcp 2>&1); [ $? = 127 ] && echo "$out" | grep -q 'Gear Lever' )
+test -x /usr/libexec/oni-blue/bin/pancakeslicer-cli; bash -n /usr/libexec/oni-blue/bin/pancakeslicer-cli; command -v setpriv >/dev/null
+( set +e; out=$(HOME=/nonexistent /usr/libexec/oni-blue/bin/pancakeslicer-cli mcp 2>&1); [ $? = 127 ] && echo "$out" | grep 'Gear Lever' >/dev/null )
 # VM apps: virt-viewer's window (run-vm.sh), virt-manager, libvirt by socket activation
 command -v remote-viewer virt-manager swtpm
 systemctl is-enabled virtqemud.socket virtnetworkd.socket
@@ -541,7 +579,7 @@ grep -qx 'user = "greeter"' /etc/greetd/config.toml
 # Fixed numbers for the login screen's users (/etc/sysusers.d)
 [ "$(id -u greeter):$(id -g greeter):$(id -u greetd)" = 880:880:881 ]
 # Fedora's greetd PAM file opens the keyring; nothing of ours replaces it
-grep -q 'pam_oo7.so auto_start' /usr/lib/pam.d/greetd && test ! -e /etc/pam.d/greetd
+grep -q 'pam_oo7.so auto_start' /usr/lib/pam.d/greetd; test ! -e /etc/pam.d/greetd
 # The keyboard helper: writes the file once from the installer's layout, puts -C back
 # after a `dms-greeter sync`, keeps the rest of the file, and runs twice without change
 (
@@ -556,7 +594,7 @@ grep -q 'pam_oo7.so auto_start' /usr/lib/pam.d/greetd && test ! -e /etc/pam.d/gr
   grep -qx 'command = "x dms-greeter"' "$t/g/config.toml"
   cp "$t/g/config.toml" "$t/before"; echo 'KEYMAP=fr' > "$t/e/vconsole.conf"
   ONI_GREETD_DIR="$t/g" ONI_ETC_DIR="$t/e" /usr/libexec/oni-blue/greeter-keyboard >/dev/null
-  cmp -s "$t/before" "$t/g/config.toml" && grep -q 'kb_layout = "de"' "$t/g/dms-hypr.lua"   # written once, kept
+  cmp -s "$t/before" "$t/g/config.toml"; grep -q 'kb_layout = "de"' "$t/g/dms-hypr.lua"   # written once, kept
   rm -rf "$t"
 )
 # PIN login and TPM (docs/MAINTAINING.md -> PIN and TPM): the rules (wrong PINs, the
@@ -574,10 +612,10 @@ systemctl -q is-enabled oni-pin.socket oni-pin-boot.service oni-passwd.socket
 # The login screen (greetd, xdm_t) may only write a socket labelled xdm_var_run_t: Fedora's
 # policy gives /run/greetd*.sock that label. Else its PIN quietly fails (seen in the VM).
 grep -qx 'ListenStream=/run/greetd-oni-pin.sock' /usr/lib/systemd/system/oni-pin.socket
-matchpathcon -m sock_file /run/greetd-oni-pin.sock | grep -q ':xdm_var_run_t:'
+matchpathcon -m sock_file /run/greetd-oni-pin.sock | grep ':xdm_var_run_t:' >/dev/null
 ( ! grep -qs '^Wants=.*tpm2.target' /usr/lib/systemd/system/oni-*.service )   # no TPM wait at every start
 test ! -e /var/lib/oni-blue/pin   # nobody has a PIN in the image
-test ! -e /usr/libexec/oni-blue/tpm && test ! -e /usr/lib/systemd/system/oni-tpm-enroll.service   # retired 2026-12-02
+test ! -e /usr/libexec/oni-blue/tpm; test ! -e /usr/lib/systemd/system/oni-tpm-enroll.service   # retired 2026-12-02
 test -f /etc/xdg/quickshell/dms-plugins/oniPin/plugin.json
 test -f /etc/xdg/quickshell/dms-plugins/oniPin/OniPinSettings.qml
 jq -e '.oniPin.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
@@ -591,7 +629,7 @@ grep -q '^NoDisplay=true' /usr/share/wayland-sessions/hyprland.desktop
 grep -qx 'Name=ONI BLUE' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 grep -qx 'Exec=/usr/libexec/oni-blue/safe-mode' /usr/share/wayland-sessions/oni-blue-safe.desktop   # a session file: DesktopNames fails desktop-file-validate
 [ "$(LC_ALL=C ls /usr/share/wayland-sessions)" = "$(printf 'hyprland-uwsm.desktop\nhyprland.desktop\noni-blue-safe.desktop')" ]
-test -x /usr/libexec/oni-blue/safe-mode && sh -n /usr/libexec/oni-blue/safe-mode && sh -n /usr/libexec/oni-blue/safe-mode-note
+test -x /usr/libexec/oni-blue/safe-mode; sh -n /usr/libexec/oni-blue/safe-mode; sh -n /usr/libexec/oni-blue/safe-mode-note
 grep -q 'HYPRLAND_NO_SD_TARGET=1' /usr/libexec/oni-blue/safe-mode   # no dms.service with the person's settings
 ( ! grep -q '\.config/hypr/hyprland' /usr/share/oni-blue/hypr/safe-mode.lua )
 command -v start-hyprland notify-send busctl timedatectl localectl fwupdmgr >/dev/null
@@ -608,18 +646,18 @@ sh -n /etc/xdg/uwsm/env-hyprland
 grep -q '^export GDK_WAYLAND_DISABLE=.*ext_background_effect_manager_v1' /etc/xdg/uwsm/env-hyprland
 # Android (Waydroid) support was removed (owner, 2026-12-02); keep it out
 ( ! rpm -q waydroid )
-test ! -e /usr/bin/oni-android && test ! -e /usr/share/oni-blue/android
+test ! -e /usr/bin/oni-android; test ! -e /usr/share/oni-blue/android
 grep -q 'oni-file-dialogs' /usr/share/oni-blue/hypr/rules.lua   # Dux Files' open/save dialogs float
 # Wallpapers app (docs/MAINTAINING.md -> Wallpapers app)
-test -x /usr/libexec/oni-blue/wallpapers && test -s /usr/share/oni-blue/wallpapers-app/shell.qml
+test -x /usr/libexec/oni-blue/wallpapers; test -s /usr/share/oni-blue/wallpapers-app/shell.qml
 python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/wallpapers').read())"
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Wallpapers.desktop
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.TitleBars.desktop
-test -f /usr/lib/systemd/user/oni-wallpaper-next.path && test -f /usr/lib/systemd/user/oni-wallpaper-next.service
+test -f /usr/lib/systemd/user/oni-wallpaper-next.path; test -f /usr/lib/systemd/user/oni-wallpaper-next.service
 grep -q 'ConditionPathExists=%S/oni-blue/wallpaper-next.json' /usr/lib/systemd/user/oni-wallpaper-next.service   # never runs without a pending choice
 grep -q 'oni-wallpapers-app' /usr/share/oni-blue/hypr/rules.lua
 # The same lock and seen list as wallpaper-any, or a deleted Any link comes back
-grep -q 'wallpaper-any.seen' /usr/libexec/oni-blue/wallpapers && grep -q 'SEEN.lock' /usr/libexec/oni-blue/wallpaper-any
+grep -q 'wallpaper-any.seen' /usr/libexec/oni-blue/wallpapers; grep -q 'SEEN.lock' /usr/libexec/oni-blue/wallpaper-any
 # Never modify DMS: wallpapers only through its IPC, and its session.json is never written
 grep -q "dms_ipc('wallpaper', 'set'" /usr/libexec/oni-blue/wallpapers
 ( ! grep -n 'usr/share/quickshell/dms' /usr/libexec/oni-blue/wallpapers )
@@ -660,7 +698,7 @@ grep -q 'cycle_next' /etc/skel/.config/hypr/dms/binds.lua
 # Dux Files asks for its own blur; it ships off, so turn it on (or it shows glass with no blur)
 jq -e '.blurEnabled == true and .floatingWindowTransparency < 1' /etc/skel/.config/dfiles/ui-settings.json
 # No stray git data in what new users get
-( ! find /etc/skel -name .git | grep -q . )
+( ! find /etc/skel -name .git | grep . >/dev/null )
 test -f /usr/lib/udev/rules.d/90-oni-blue-powercap.rules
 # Brightness: DMS reaches desktop monitors over DDC/CI (/dev/i2c-N, for the active session)
 test -f /usr/lib/modules-load.d/oni-blue-i2c-dev.conf
@@ -687,11 +725,13 @@ jq -e '.nightModeEnabled and .nightModeAutoEnabled and (has("nightModeTemperatur
 ( ! rpm -q hyprpolkitagent >/dev/null )
 test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
 # Old X11 apps' tray (XEmbed -> DMS's tray): the proxy, its libraries and its service
-test -x /usr/bin/xembedsniproxy && ! ldd /usr/bin/xembedsniproxy | grep -q 'not found'
+test -x /usr/bin/xembedsniproxy; ( ! ldd /usr/bin/xembedsniproxy | grep 'not found' >/dev/null )
 test -s /usr/share/licenses/xembedsniproxy/LGPL-2.1-or-later.txt
 test -L /etc/systemd/user/graphical-session.target.wants/oni-xembed-tray.service
 test -L /etc/systemd/user/graphical-session.target.wants/oni-dms-power-late.service
 grep -q 'name = "oni-xembed-container"' /usr/share/oni-blue/hypr/rules.lua   # its box stays invisible
+for f in /etc/xdg/uwsm/env-hyprland /usr/libexec/oni-blue/safe-mode; do grep -q '^export TERMINAL=' "$f"; done   # DMS falls back to xterm, not here
+grep -q '^close-app)' /usr/libexec/oni-blue/privacy-apps   # Close for Flatpak apps (sandbox PID)
 grep -q '^export _JAVA_AWT_WM_NONREPARENTING=' /etc/xdg/uwsm/env-hyprland   # Java windows draw
 # UPS plugin starts off (no upsc polling without a UPS); its bar entry stays on, so
 # oni-setup-ups only has to enable the plugin through DMS's IPC
@@ -700,12 +740,12 @@ jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")][0].enab
   /etc/skel/.config/dms/settings.json
 test -f /etc/xdg/quickshell/dms-plugins/oniUps/plugin.json
 test -x /usr/libexec/oni-blue/flatpak-install
-test -x /usr/libexec/oni-blue/apps-status && sh -n /usr/libexec/oni-blue/apps-status
-test -f /usr/lib/systemd/user/oni-apps-status.service && test -f /usr/lib/systemd/user/oni-apps-status.path
+test -x /usr/libexec/oni-blue/apps-status; sh -n /usr/libexec/oni-blue/apps-status
+test -f /usr/lib/systemd/user/oni-apps-status.service; test -f /usr/lib/systemd/user/oni-apps-status.path
 # Our user services skip the login screen: its user (greeter) runs user units too. By user,
 # not group: "Sync" in DMS Settings -> Greeter puts people in the greeter group.
 for u in /usr/lib/systemd/user/oni-*; do
-  grep -q '^\[Install\]' "$u" && { grep -q '^ConditionUser=!greeter$' "$u" || { echo "$u: add ConditionUser=!greeter"; exit 1; }; }
+  if grep -q '^\[Install\]' "$u"; then grep -q '^ConditionUser=!greeter$' "$u" || { echo "$u: add ConditionUser=!greeter"; exit 1; }; fi
 done
 ( ! grep -rq 'ConditionGroup=!gdm' /usr/lib/systemd/user/ )
 # Homebrew and the default browser
@@ -743,7 +783,7 @@ python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/vendor-browser').r
 test -x /usr/libexec/oni-blue/vendor-browser-user
 bash -n /usr/libexec/oni-blue/vendor-browser-user
 command -v gpg gpgv rpmkeys rpm2archive curl setfiles restorecon selinuxenabled update-desktop-database gtk-update-icon-cache systemd-run pkexec >/dev/null
-mv --help | grep -q -- '--exchange'   # the in-place swap (renameat2), coreutils 9.5+
+mv --help | grep -- '--exchange' >/dev/null   # the in-place swap (renameat2), coreutils 9.5+
 jq -e '.browsers | length > 0 and all(to_entries[]; (.key | test("^[a-z0-9_-]+$")) and (.value
        | .name and .maker and .package and .key and .icon and (.desktop | length > 0)
        and (.bin | length > 0 and all(.[]; test("^[A-Za-z0-9._-]+$"))) and (.desktopAlso | type == "array")
@@ -796,19 +836,19 @@ grep -q '^install-tailscale' /usr/share/oni-blue/just/oni-blue.just
 ( ! rpm -q tailscale )
 # Added by ujust only, never shipped (docs/MAINTAINING.md -> ujust install commands)
 for r in install-docker install-vscode channel ssh; do grep -q "^$r " /usr/share/oni-blue/just/oni-blue.just; done
-( ! rpm -q moby-engine ) && ( ! rpm -q code )
+( ! rpm -q moby-engine ); ( ! rpm -q code )
 ( ! systemctl -q is-enabled sshd.service )   # SSH stays off until ujust ssh on (owner, 2026-12-01)
 # install-docker layers Fedora's own Docker build under these names (Fedora 45: recheck
 # them with dnf repoquery after a Fedora upgrade)
 grep -q 'pkgs="moby-engine docker-compose docker-buildx"' /usr/share/oni-blue/just/oni-blue.just
-test -x /usr/libexec/oni-blue/self-test && bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
+test -x /usr/libexec/oni-blue/self-test; bash -n /usr/libexec/oni-blue/self-test   # used by scripts/vm-check.sh
 test -L /etc/systemd/user/timers.target.wants/oni-ai-apps-update.timer
 # Ollama and the AI Tools app (docs/MAINTAINING.md -> AI tools): per account, never on for all
 test -L /etc/systemd/user/timers.target.wants/oni-ollama-update.timer
 ( ! systemctl --global -q is-enabled oni-ollama.service )
-test -x /usr/libexec/oni-blue/ollama-update && bash -n /usr/libexec/oni-blue/ollama-update
+test -x /usr/libexec/oni-blue/ollama-update; bash -n /usr/libexec/oni-blue/ollama-update
 command -v zstd flock >/dev/null                      # ollama-update unpacks .tar.zst
-test -x /usr/libexec/oni-blue/ai-tools && /usr/libexec/oni-blue/ai-tools list >/dev/null
+test -x /usr/libexec/oni-blue/ai-tools; /usr/libexec/oni-blue/ai-tools list >/dev/null
 command -v gpg update-desktop-database setsid xdg-terminal-exec >/dev/null    # ai-tools: checks, menu entries, Devin, agents in the terminal
 # The AI Tools window: type to find a tool, click to install, open or remove it. It reads
 # `ai-tools list --json`; changes run ai-tools, its lines through stdbuf; desktop apps open with gio
@@ -824,13 +864,13 @@ for r in install-ollama ai; do grep -q "^$r " /usr/share/oni-blue/just/oni-blue.
 # Tab completion for ujust (fish and bash): every choice it offers still exists, and fish
 # finds it (ujust-complete --check names what's missing)
 /usr/libexec/oni-blue/ujust-complete --check
-test -f /usr/share/bash-completion/completions/ujust && bash -n /usr/share/bash-completion/completions/ujust
+test -f /usr/share/bash-completion/completions/ujust; bash -n /usr/share/bash-completion/completions/ujust
 mkdir -p /tmp/fishcheck
-HOME=/tmp/fishcheck fish -c 'complete -C "ujust dictation "' 2>/dev/null | grep -qx status
-HOME=/tmp/fishcheck fish -c 'complete -C "ujust dict"' 2>/dev/null | grep -q '^dictation	Dictation'
+HOME=/tmp/fishcheck fish -c 'complete -C "ujust dictation "' 2>/dev/null | grep -x status >/dev/null
+HOME=/tmp/fishcheck fish -c 'complete -C "ujust dict"' 2>/dev/null | grep '^dictation	Dictation' >/dev/null
 rm -rf /tmp/fishcheck
 # Dictation (Voxtype): x86 only, trimmed, off until turned on, its own hotkey off
-test -x /usr/libexec/oni-blue/dictation && bash -n /usr/libexec/oni-blue/dictation
+test -x /usr/libexec/oni-blue/dictation; bash -n /usr/libexec/oni-blue/dictation
 grep -q '^dictation ' /usr/share/oni-blue/just/oni-blue.just
 grep -q '"ALT + SPACE".*dictation toggle' /etc/skel/.config/hypr/dms/binds.lua
 grep -q 'define_submap, "oni-dictation"' /usr/share/oni-blue/hypr/general.lua    # no shortcuts while it types
@@ -844,21 +884,21 @@ if [ "$(uname -m)" = x86_64 ]; then
   # Voxtype's own settings app and Meetings stay out of the launcher (build-packages.sh)
   grep -q '^NoDisplay=true' /usr/share/applications/voxtype-configure.desktop
   grep -q '^NoDisplay=true' /usr/share/applications/voxtype-meetings.desktop
-  voxtype --version | grep -q '^voxtype '
+  voxtype --version | grep '^voxtype ' >/dev/null
   # No notification after each dictation (owner, 2026-12-08); older own copies lose it once
   grep -qx 'on_transcription = false' /etc/voxtype/config.toml
   grep -qx 'on_no_speech = true' /etc/voxtype/config.toml
   grep -qx 'ExecStartPre=-/usr/libexec/oni-blue/dictation prepare' /usr/lib/systemd/user/voxtype.service.d/oni-blue.conf
   # The lighter English model (owner, 2026-12-08), as Voxtype reads it; live typing off
   # until Voxtype types the last words at stop (build-packages.sh)
-  [ "$(voxtype config get whisper.model)" = tiny.en ] && [ "$(voxtype config get whisper.streaming)" = false ]
-  test -x /usr/lib/voxtype/voxtype-avx2 && test -f /usr/lib/systemd/user/voxtype.service
+  [ "$(voxtype config get whisper.model)" = tiny.en ]; [ "$(voxtype config get whisper.streaming)" = false ]
+  test -x /usr/lib/voxtype/voxtype-avx2; test -f /usr/lib/systemd/user/voxtype.service
   for p in cuda-12 cuda-13 migraphx voxtype-avx512 voxtype-vulkan voxtype-baseline; do
     test ! -e /usr/lib/voxtype/$p || { echo "FAIL: /usr/lib/voxtype/$p should be left out" >&2; exit 1; }
   done
   [ "$(du -sm /usr/lib/voxtype | cut -f1)" -lt 150 ] || { echo "FAIL: /usr/lib/voxtype grew past 150 MB" >&2; exit 1; }
   ( ! systemctl --global -q is-enabled voxtype.service )    # starts only once turned on
-  HOME=/tmp/vt XDG_RUNTIME_DIR=/tmp/vt voxtype config get hotkey.enabled | grep -qx false
+  HOME=/tmp/vt XDG_RUNTIME_DIR=/tmp/vt voxtype config get hotkey.enabled | grep -x false >/dev/null
   grep -qx 'pre_output_command = "/usr/libexec/oni-blue/dictation typing"' /etc/voxtype/config.toml
   grep -qx 'post_output_command = "/usr/libexec/oni-blue/dictation typed"' /etc/voxtype/config.toml
   rm -rf /tmp/vt
@@ -877,13 +917,13 @@ for t in oni-disk-watch oni-housekeeping; do test -L "/etc/systemd/user/timers.t
 grep -q '^BTRFS_SCRUB_MOUNTPOINTS="auto"' /etc/sysconfig/btrfsmaintenance
 grep -q 'smart-warn' /etc/smartmontools/smartd.conf
 grep -q '^AutomaticUpdatePolicy=stage' /etc/rpm-ostreed.conf
-ujust --summary | grep -q 'check-health' && ujust --summary | grep -q 'clean-system'
+ujust --summary | grep 'check-health' >/dev/null; ujust --summary | grep 'clean-system' >/dev/null
 # App downloads must never hold up boot (the desktop waits for boot to finish)
 grep -q '^Type=exec$' /usr/lib/systemd/system/oni-flatpak-install.service
 # DMS plugins must be real files, never links into another system
 # No plugins in the home folder: ours are system plugins (below)
 test ! -e /etc/skel/.config/dms/plugins
-( ! find /etc/xdg/quickshell/dms-plugins -type l | grep -q . )
+( ! find /etc/xdg/quickshell/dms-plugins -type l | grep . >/dev/null )
 # Oni Blue's own plugins: DMS's system plugin folder, so they update with the OS
 # and DMS skips its git update check. Home-folder plugins are off by policy
 # (/usr/share/dms/cli-policy.json; `ujust dms-plugins on` writes /etc/dms/ to allow them).
@@ -925,7 +965,7 @@ jq -e '.disable_user_plugins == true and .disable_registries == true' /usr/share
 test ! -e /etc/dms/cli-policy.json   # the user's override; never shipped
 # Emoji picker: plugin, its data, typing, and the Super+. bind
 test -f /etc/xdg/quickshell/dms-plugins/oniEmoji/plugin.json
-test -s /usr/share/unicode/emoji/emoji-test.txt && command -v wtype
+test -s /usr/share/unicode/emoji/emoji-test.txt; command -v wtype
 grep -q '"SUPER + period", hl.dsp.exec_cmd("oni-launcher emoji")' /etc/skel/.config/hypr/dms/binds.lua
 # Touchpad gestures: the Gestures plugin (on for new accounts) and gestures.lua, which
 # reads its choices; three fingers up opens the overview by default. None are left in
@@ -942,7 +982,7 @@ grep -q 'oni-blue/hypr/gestures.lua' /usr/share/oni-blue/hypr/general.lua
 # that run cmd-key (no Lua of ours binds keys behind DMS's back). Windows-style gestures
 # can switch apps. Every DMS language, with the same strings.
 P=/etc/xdg/quickshell/dms-plugins/oniPresets
-test -f $P/plugin.json && test -f $P/PresetsTab.qml
+test -f $P/plugin.json; test -f $P/PresetsTab.qml
 jq -e '.oniPresets.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
 test -x /usr/libexec/oni-blue/presets
 /usr/libexec/oni-blue/presets validate /usr/share/oni-blue/presets/presets.json >/dev/null
@@ -1010,7 +1050,7 @@ jq -e '[.barConfigs[0] | .leftWidgets, .centerWidgets, .rightWidgets | .[]? | ob
 test -f /usr/share/wireplumber/scripts/oni/camera-off.lua
 grep -q 'custom.oni-privacy = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf
 ( ! grep -q 'custom.oni-camera-off = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf )
-gst-inspect-1.0 pipewiresink >/dev/null && gst-inspect-1.0 videotestsrc >/dev/null
+gst-inspect-1.0 pipewiresink >/dev/null; gst-inspect-1.0 videotestsrc >/dev/null
 grep -q '<annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-blue/camera</annotate>' \
     /usr/share/polkit-1/actions/com.onitsoga.oniblue.camera.policy
 python3 -c "import xml.dom.minidom as m; m.parse('/usr/share/polkit-1/actions/com.onitsoga.oniblue.camera.policy')"
@@ -1026,7 +1066,7 @@ test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/OniWebApps.qml
 test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/OniWebAppsSettings.qml
 jq -e .oniWebApps.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
 # It waits for DMS's session file through two of DMS's inner names: a rename would stop it quietly
-grep -q 'property bool _hasLoaded' /usr/share/quickshell/dms/Common/SessionData.qml && grep -q 'property bool _parseError' /usr/share/quickshell/dms/Common/SessionData.qml
+grep -q 'property bool _hasLoaded' /usr/share/quickshell/dms/Common/SessionData.qml; grep -q 'property bool _parseError' /usr/share/quickshell/dms/Common/SessionData.qml
 # It writes only through these DMS setters, so DMS stays the only writer of session.json
 for f in hideApp showApp setAppOverride clearAppOverride; do grep -q "function $f" /usr/share/quickshell/dms/Common/SessionData.qml; done
 # Kernel free-memory reserve (ONI-133): our value, overridable from /etc/sysctl.d
@@ -1052,13 +1092,13 @@ test -f /usr/share/applications/com.mitchellh.ghostty.desktop
 test -f /usr/share/applications/com.onitsoga.OniBlue.PdfViewer.desktop
 /usr/libexec/oni-blue/pdf-viewer --check
 # Installs and updates from ArtCraft's OCI source need a session bus of their own
-command -v dbus-run-session >/dev/null && systemctl -q is-enabled dbus-broker.service
+command -v dbus-run-session >/dev/null; systemctl -q is-enabled dbus-broker.service
 grep -q "dbus-run-session" /usr/lib/systemd/system/oni-flatpak-update.service
 test -f /usr/share/wayland-sessions/hyprland-uwsm.desktop   # the ONI BLUE session (greeter memory, tmpfiles oni-blue-greeter.conf)
 # First boot and login: no wait for the whole boot, start-up screen, splash backdrop
 grep -q '^Exec=systemd-cat -t uwsm uwsm start -g -1 ' /usr/share/wayland-sessions/hyprland-uwsm.desktop
 test -L /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.service
-test -s /usr/share/oni-blue/startup/shell.qml && test -s /usr/share/oni-blue/mark/OniMark.qml
+test -s /usr/share/oni-blue/startup/shell.qml; test -s /usr/share/oni-blue/mark/OniMark.qml
 # Our apps and helper text speak the person's language (docs/MAINTAINING.md → Translations → Our apps)
 chmod 0755 /usr/share/oni-blue/i18n/oni_i18n.py
 test -s /usr/share/oni-blue/i18n/OniI18n.qml
@@ -1073,9 +1113,9 @@ test "$(wc -l < /usr/share/oni-blue/preload.list)" -gt 500
 python3 -c 'import gi; gi.require_version("GdkPixbuf", "2.0"); from gi.repository import GdkPixbuf'   # boot-backdrop
 grep -q 'SetBootProgressFunction' /usr/share/plymouth/themes/oni-blue/oni-blue.script   # real-time splash
 grep -q '^NAME="ONI BLUE DX"' /usr/lib/os-release
-grep -q '^ID=oni-blue$' /usr/lib/os-release && grep -q '^ID_LIKE="fedora"$' /usr/lib/os-release
+grep -q '^ID=oni-blue$' /usr/lib/os-release; grep -q '^ID_LIKE="fedora"$' /usr/lib/os-release
 grep -q '^LOGO=oni-blue-logo$' /usr/lib/os-release
-grep -q "^VERSION=\"$FEDORA_VER\"$" /usr/lib/os-release && ! grep -q '^OSTREE_VERSION=' /usr/lib/os-release
+grep -q "^VERSION=\"$FEDORA_VER\"$" /usr/lib/os-release; ( ! grep -q '^OSTREE_VERSION=' /usr/lib/os-release )
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue-logo.svg
 grep -q "^release = \"$FEDORA_VER\"$" /etc/containers/toolbox.conf
 # Wallpapers: the DMS defaults exist, and each mode has its folder
@@ -1085,7 +1125,7 @@ for p in $(jq -r '.wallpaperPath, .wallpaperPathDark, .wallpaperPathLight' /etc/
 test -s /usr/share/icons/hicolor/scalable/apps/oni-blue.svg
 test -s /usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png
 # Welcome guide: its own window (WebKitGTK), so it opens before any browser is installed
-test -s /usr/share/oni-blue/guide/index.html && test -f /usr/share/applications/com.onitsoga.OniBlue.Welcome.desktop
+test -s /usr/share/oni-blue/guide/index.html; test -f /usr/share/applications/com.onitsoga.OniBlue.Welcome.desktop
 test ! -e /usr/share/applications/oni-blue-welcome.desktop
 /usr/libexec/oni-blue/welcome --check
 ( ! grep -q xdg-open /usr/share/applications/com.onitsoga.OniBlue.Welcome.desktop )
@@ -1102,10 +1142,10 @@ test -s /etc/skel/.local/state/oni-blue/gtk-apply-pending
 test -L /etc/systemd/user/graphical-session.target.wants/oni-gtk-first-apply.service
 grep -q '^ConditionPathExists=%h/.local/state/oni-blue/gtk-apply-pending$' /usr/lib/systemd/user/oni-gtk-first-apply.service
 grep -q '^ConditionPathExists=!/usr/libexec/oni-blue/oni-install$' /usr/lib/systemd/user/oni-gtk-first-apply.service
-test -x /usr/libexec/oni-blue/gtk-first-apply && bash -n /usr/libexec/oni-blue/gtk-first-apply
+test -x /usr/libexec/oni-blue/gtk-first-apply; bash -n /usr/libexec/oni-blue/gtk-first-apply
 test -f /usr/share/quickshell/dms/scripts/gtk.sh
-grep -q 'apply)' /usr/share/quickshell/dms/scripts/gtk.sh && grep -q 'patch)' /usr/share/quickshell/dms/scripts/gtk.sh
-test -d /usr/share/themes/adw-gtk3 && test -d /usr/share/themes/adw-gtk3-dark
+grep -q 'apply)' /usr/share/quickshell/dms/scripts/gtk.sh; grep -q 'patch)' /usr/share/quickshell/dms/scripts/gtk.sh
+test -d /usr/share/themes/adw-gtk3; test -d /usr/share/themes/adw-gtk3-dark
 # The dock's launcher (left end of the dock) shows the full mark; its file must exist
 test -s "$(jq -r '.dockConfigs[0].launcherLogoCustomPath' /etc/skel/.config/dms/settings.json)"
 # Oni Blue's launcher (oniLauncher, card ONI-128): its dock button replaces DMS's for new
@@ -1116,7 +1156,7 @@ for f in plugin.json LauncherDaemon.qml LauncherWidget.qml LauncherSettings.qml 
 done
 jq -e '.dockConfigs[0].launcherEnabled == false and any(.dockConfigs[0].widgets[]; .widgetId == "oniLauncher" and .enabled == true)' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.oniLauncher.enabled == true and .oniLauncher.webOn == false' /etc/skel/.config/dms/plugin_settings.json >/dev/null
-test -x /usr/bin/oni-launcher && bash -n /usr/bin/oni-launcher
+test -x /usr/bin/oni-launcher; bash -n /usr/bin/oni-launcher
 # Super alone opens nothing (owner, 2026-12-03): Super+Space is the launcher
 ( ! grep -q 'Super_L' /etc/skel/.config/hypr/dms/binds.lua )
 for k in '"SUPER + SPACE", hl.dsp.exec_cmd("oni-launcher toggle")' '"SUPER + R", hl.dsp.exec_cmd("oni-launcher run")'; do
@@ -1138,10 +1178,10 @@ for f in oni-blue.script center.png comets.png ring-23.png tick-3-on.png wordmar
     grep "plymouth/themes/oni-blue/$f" <<<"$LSI" >/dev/null
 done
 # TPM + PIN unlock at start-up (ONI-117): systemd-cryptsetup and the TPM library it loads
-grep -q 'usr/bin/systemd-cryptsetup$' <<<"$LSI" && grep -q 'libtss2-esys' <<<"$LSI"
+grep -q 'usr/bin/systemd-cryptsetup$' <<<"$LSI"; grep -q 'libtss2-esys' <<<"$LSI"
 grep -q '^Theme=oni-blue' /etc/plymouth/plymouthd.conf
 grep -q 'rhgb' /usr/lib/bootc/kargs.d/10-oni-blue-splash.toml
-rpm -q power-profiles-daemon && ! rpm -q tuned
+rpm -q power-profiles-daemon; ( ! rpm -q tuned )
 test -f /etc/xdg/menus/hyprland-applications.menu
 test -L /etc/systemd/user/graphical-session.target.wants/dms.service
 test -d /usr/share/icons/Bibata-Modern-Classic
@@ -1159,7 +1199,7 @@ test -s /usr/share/licenses/papirus-icon-theme/LICENSE
   || { echo "FAIL: gtk-theme default is not adw-gtk3-dark" >&2; exit 1; }
 # GNOME Web is a Flatpak, so it can be uninstalled (owner, 2026-12-03); nothing
 # privacy-related on by default: its own settings file in skel turns suggestions off
-! rpm -q epiphany >/dev/null
+( ! rpm -q epiphany >/dev/null )
 grep -qx org.gnome.Epiphany /usr/share/oni-blue/flatpaks.list
 grep -qx 'use-search-suggestions=false' /etc/skel/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile
 test -d /usr/share/themes/adw-gtk3-dark/gtk-3.0
@@ -1191,10 +1231,10 @@ desktop-file-validate /usr/share/applications/oni-browser-picker.desktop
 test -s /usr/share/icons/hicolor/scalable/apps/oni-browser-picker.svg
 test -s /usr/share/icons/hicolor/scalable/apps/oni-your-style.svg
 # Fingerprint and security keys: DMS's probe looks for both PAM modules; oni-auth adds them
-test -f /usr/lib64/security/pam_fprintd.so && test -f /usr/lib64/security/pam_u2f.so
+test -f /usr/lib64/security/pam_fprintd.so; test -f /usr/lib64/security/pam_u2f.so
 command -v fprintd-enroll pamu2fcfg >/dev/null
-grep -q '^-auth .*pam_u2f.so' /etc/pam.d/sudo && ( ! grep -v '^#' /etc/pam.d/sudo | grep -q nouserok )   # sudo: key or finger, never a free pass
-test -x /usr/libexec/oni-blue/oni-auth && /usr/libexec/oni-blue/oni-auth selftest
+grep -q '^-auth .*pam_u2f.so' /etc/pam.d/sudo; ( ! grep -v '^#' /etc/pam.d/sudo | grep nouserok >/dev/null )   # sudo: key or finger, never a free pass
+test -x /usr/libexec/oni-blue/oni-auth; /usr/libexec/oni-blue/oni-auth selftest
 # Mail and Maps in DMS Default apps (ONI-155): web mail and OpenStreetMap entries
 chmod 0755 /usr/libexec/oni-blue/web-handler
 desktop-file-validate /usr/share/applications/oni-webmail-gmail.desktop /usr/share/applications/oni-webmail-outlook.desktop /usr/share/applications/oni-webmaps-osm.desktop /usr/share/applications/oni-web-ask.desktop
@@ -1204,7 +1244,7 @@ grep -qx 'x-scheme-handler/geo=oni-web-ask.desktop' /usr/share/applications/hypr
 test "$(/usr/libexec/oni-blue/web-handler --print osm geo:1,2)" = 'https://www.openstreetmap.org/?mlat=1&mlon=2#map=15/1/2'
 # No password manager in the image (owner, 2026-12-02): people pick their own. Security →
 # Saved passwords installs Bitwarden or KeePassXC from Flathub, 1Password with ujust
-( ! rpm -q keepassxc >/dev/null ) && ( ! rpm -q 1password >/dev/null ) && ( ! rpm -q bitwarden >/dev/null )
+( ! rpm -q keepassxc >/dev/null ); ( ! rpm -q 1password >/dev/null ); ( ! rpm -q bitwarden >/dev/null )
 grep -q '^install-1password ' /usr/share/oni-blue/just/oni-blue.just
 # Bitwarden's Flatpak unlocks with the system password through its own polkit action
 xmllint --noout /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy
@@ -1212,13 +1252,13 @@ grep -q '<action id="com.bitwarden.Bitwarden.unlock">' /usr/share/polkit-1/actio
 grep -q '^install-proton-pass-cli ' /usr/share/oni-blue/just/oni-blue.just
 # Proton Pass: its app and pass-cli through ai-tools (hidden from the AI Tools window and list)
 grep -q '^install-proton-pass ' /usr/share/oni-blue/just/oni-blue.just
-/usr/libexec/oni-blue/ai-tools list | grep -q '^proton-pass '
-/usr/libexec/oni-blue/ai-tools list | grep -q '^pass-cli '
+/usr/libexec/oni-blue/ai-tools list | grep '^proton-pass ' >/dev/null
+/usr/libexec/oni-blue/ai-tools list | grep '^pass-cli ' >/dev/null
 ( ! HOME=/tmp/aitools /usr/libexec/oni-blue/ai-tools list --json | jq -e 'any(.[]; .id == "pass-cli")' >/dev/null )
 # Saved passwords: passwd re-keys the keyring, the helper answers without a session (no
 # keyring service: "none"), gcr's socket asks it for SSH_AUTH_SOCK, the login check is on
-grep -B1 '^password[[:space:]]*substack[[:space:]]*postlogin' /etc/pam.d/passwd | grep -q '^-password[[:space:]]*optional[[:space:]]*pam_oo7.so$'
-test -x /usr/libexec/oni-blue/passwords && test -u /usr/sbin/unix_chkpwd
+grep -B1 '^password[[:space:]]*substack[[:space:]]*postlogin' /etc/pam.d/passwd | grep '^-password[[:space:]]*optional[[:space:]]*pam_oo7.so$' >/dev/null
+test -x /usr/libexec/oni-blue/passwords; test -u /usr/sbin/unix_chkpwd
 ( t=$(mktemp -d); HOME=$t XDG_RUNTIME_DIR=$t DBUS_SESSION_BUS_ADDRESS=unix:path=$t/none USER=nobody \
     timeout 60 /usr/libexec/oni-blue/passwords status | jq -e '.login == "none" and .ssh == "keyring" and (.managers | length) == 5 and .clis.pass and .clis.gopass and .clis.lpass and .clis.rbw and (.clis.bw | not)
       and .sshState["1password"] == "off" and .sshState.bitwarden == "off" and (.sshReady.keyring | not)
@@ -1240,10 +1280,10 @@ grep -qx io.github.kolunmi.Bazaar /usr/share/oni-blue/flatpaks.list
 grep -qx 'ExecStartPost=-/usr/libexec/oni-blue/passwords ssh-env' /usr/lib/systemd/user/gcr-ssh-agent.socket.d/10-oni-blue.conf
 test -L /etc/systemd/user/default.target.wants/oni-electron-keyring.service
 test -L /etc/systemd/user/default.target.wants/oni-electron-keyring.path
-( h=$(mktemp -d); HOME=$h /usr/libexec/oni-blue/electron-keyring && HOME=$h /usr/libexec/oni-blue/electron-keyring --list >/dev/null; rm -rf "$h" )
+( h=$(mktemp -d); HOME=$h /usr/libexec/oni-blue/electron-keyring; HOME=$h /usr/libexec/oni-blue/electron-keyring --list >/dev/null; rm -rf "$h" )
 test -L /etc/systemd/user/graphical-session.target.wants/oni-passwords-check.service
 # Auto-login's keyring: its PAM modules are here, and without auto-login it does nothing
-test -f /usr/lib64/security/pam_systemd_loadkey.so && test -f /usr/lib64/security/pam_oo7.so
+test -f /usr/lib64/security/pam_systemd_loadkey.so; test -f /usr/lib64/security/pam_oo7.so
 grep -q '^session  *optional  *pam_oo7.so$' /usr/lib/pam.d/oni-keyring-open
 systemctl -q is-enabled oni-autologin-keyring.service
 timeout 10 /usr/libexec/oni-blue/autologin-keyring
@@ -1253,7 +1293,7 @@ STARSHIP_CONFIG=/usr/share/oni-blue/starship.toml starship print-config >/dev/nu
 # Title-bar plugin must be built for this exact Hyprland, or it won't load
 test "$(cat /usr/lib64/hyprland/plugins/hyprbars.built-for)" = "$(rpm -q --qf '%{VERSION}' hyprland)"
 # Touchscreen gestures (hyprgrass, built in the same stage, so for the same Hyprland)
-test -f /usr/lib64/hyprland/plugins/libhyprgrass.so && test -f /usr/share/licenses/hyprgrass/LICENSE.wf-touch
+test -f /usr/lib64/hyprland/plugins/libhyprgrass.so; test -f /usr/share/licenses/hyprgrass/LICENSE.wf-touch
 grep -q 'libhyprgrass.so' /usr/share/oni-blue/hypr/gestures.lua
 
 # Build logs stay out of the shipped image (they hold nothing personal,
@@ -1294,14 +1334,14 @@ test -L /etc/systemd/user/graphical-session.target.wants/oni-update-ready.path
 # Its Restart… button opens DMS's power menu over IPC
 grep -q 'target: "powermenu"' /usr/share/quickshell/dms/DMSShellIPC.qml
 test -x /usr/libexec/oni-blue/whats-new
-HOME="$(mktemp -d)" /usr/libexec/oni-blue/whats-new print | grep -q .
+HOME="$(mktemp -d)" /usr/libexec/oni-blue/whats-new print | grep . >/dev/null
 grep -q 'oni-blue/whats-new show' /usr/share/applications/com.onitsoga.OniBlue.WhatsNew.desktop
 # Graphics: which image fits this PC's cards (standard, nvidia, nvidia-legacy) and the
 # switch, for ujust graphics, the installer and the login notice. mokutil reads Secure
 # Boot and queues NVIDIA's key. docs/MAINTAINING.md -> Graphics (NVIDIA images)
 test -x /usr/libexec/oni-blue/graphics
 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/graphics
-/usr/libexec/oni-blue/graphics recommend | grep -qxE 'standard|nvidia|nvidia-legacy'
+/usr/libexec/oni-blue/graphics recommend | grep -xE 'standard|nvidia|nvidia-legacy' >/dev/null
 /usr/libexec/oni-blue/graphics --json | jq -e '(.cards | type) == "array" and (.recommend | type) == "string"' >/dev/null
 test -L /etc/systemd/user/graphical-session.target.wants/oni-graphics-check.service
 grep -q '^graphics which=' /usr/share/oni-blue/just/oni-blue.just
@@ -1311,16 +1351,16 @@ test -L /etc/systemd/user/timers.target.wants/oni-container-apps.timer
 test -L /etc/systemd/user/default.target.wants/oni-container-apps.path
 test -L /etc/systemd/user/graphical-session.target.wants/oni-apps-rescan.path
 test -L /etc/systemd/user/graphical-session.target.wants/oni-apps-rescan.service
-test -x /usr/libexec/oni-blue/dock-pins && python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/dock-pins
+test -x /usr/libexec/oni-blue/dock-pins; python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/dock-pins
 test -x /usr/libexec/oni-blue/container-apps
 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/container-apps
 # Toolbox app (docs/MAINTAINING.md -> Toolbox app); toolbox create must still take -y
-test -x /usr/libexec/oni-blue/toolbox-open && bash -n /usr/libexec/oni-blue/toolbox-open
+test -x /usr/libexec/oni-blue/toolbox-open; bash -n /usr/libexec/oni-blue/toolbox-open
 grep -q 'toolbox-open --choose' /usr/share/applications/com.onitsoga.OniBlue.Toolbox.desktop
 grep -aq 'assumeyes' /usr/bin/toolbox
 # Homebrew and root (docs/MAINTAINING.md): /usr/bin/brew must come before Homebrew's own
 # bin in every PATH, which holds while ublue's hooks append Homebrew after the system folders
-test -x /usr/bin/brew && bash -n /usr/bin/brew && test -x /usr/libexec/oni-blue/brew-guard
+test -x /usr/bin/brew; bash -n /usr/bin/brew; test -x /usr/libexec/oni-blue/brew-guard
 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/brew-guard
 grep -q 'export PATH="${PATH}:${HOMEBREW_PREFIX}/bin' /etc/profile.d/brew.sh
 grep -q 'fish_add_path --move --append' /usr/share/fish/vendor_conf.d/ublue-brew.fish
@@ -1338,7 +1378,7 @@ grep -q '^install-tailscale ' /usr/share/oni-blue/just/oni-blue.just   # what br
 grep -qP '^com\\\.mitchellh\\\.ghostty\tbar$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt
 grep -q 'hyprbars-defaults.txt' /usr/share/oni-blue/hypr/general.lua
 ( ! grep -qvP '^#' /etc/skel/.config/hypr/hyprbars-user.txt )
-test -x /usr/bin/hyprbars-toggle && bash -n /usr/bin/hyprbars-toggle
+test -x /usr/bin/hyprbars-toggle; bash -n /usr/bin/hyprbars-toggle
 ( ! grep -qi zenity /usr/bin/hyprbars-toggle )   # title bars are set in DMS → Title bars only (owner, 2026-11-30)
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.TitleBars.desktop
 # Emoji picker reads its list on the first search (DMS doesn't refresh on late loads)

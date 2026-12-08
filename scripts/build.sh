@@ -4,10 +4,11 @@
 # ONI_RECHUNK=0 skips the repack for a quicker build.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-# Every language (.claude/rules/i18n.md), and no apostrophe inside a quoted admin block
-# (scripts/check-quotes.py), before a long build. No python3 on the host (NixOS): the
-# last build has one, else a Fedora container gets it
-check="python3 scripts/check-translations.py && python3 scripts/check-quotes.py"
+# Every language (.claude/rules/i18n.md), no apostrophe inside a quoted admin block
+# (scripts/check-quotes.py) and no build check set -e ignores (check-build-checks.py),
+# before a long build. No python3 on the host (NixOS): the last build has one, else a
+# Fedora container gets it
+check="python3 scripts/check-translations.py && python3 scripts/check-quotes.py && python3 scripts/check-build-checks.py"
 if command -v python3 >/dev/null; then sh -c "$check"
 elif podman image exists localhost/oni-blue-dx:dev; then podman run --rm -v "$PWD:/w:ro,z" -w /w localhost/oni-blue-dx:dev sh -c "$check"
 else podman run --rm -v "$PWD:/w:ro,z" -w /w registry.fedoraproject.org/fedora:45 sh -c "dnf -yq install python3 >/dev/null && $check"; fi
@@ -17,7 +18,7 @@ else podman run --rm -v "$PWD:/w:ro,z" -w /w registry.fedoraproject.org/fedora:4
 FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
 V="$FV.$(date -u +%Y%m%d).dev$(date -u +%H%M)"
 IMAGE_VERSION="$V" scripts/release-notes.sh
-podman build --label "org.opencontainers.image.version=$V" --build-arg "IMAGE_VERSION=$V" \
+podman build --jobs=0 --label "org.opencontainers.image.version=$V" --build-arg "IMAGE_VERSION=$V" \
     -t localhost/oni-blue-dx:dev .
 # The PIN login must never lock anyone out (real PAM files, libpam, ~2 min). Skipped when
 # nothing it tests changed since it last passed: its files, what run.sh mounts, and the
