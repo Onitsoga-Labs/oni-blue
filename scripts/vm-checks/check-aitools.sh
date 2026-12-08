@@ -1,12 +1,14 @@
 #!/bin/bash
-# Test VM only (account oni/oni). AI Tools agents in the launcher and the dock: an agent's
-# command line installed through AI Tools opens from the launcher and from a dock pin, in
-# the default terminal under its own window id, and keeps working after its program moves
-# (what most updates do) and after a desktop app updates. Downloads Claude Code and Claude
+# Test VM only (account oni/oni). The AI Tools window on the desktop: it opens from its
+# launcher entry as one floating window, typing finds a tool, Enter then Enter installs
+# Claude Code with the installer's lines showing, Open starts it in the terminal, the
+# desktop app installs with its maker's own menu entry and keeps it through an update,
+# Remove takes both away, Escape twice closes the window. Command lines get no launcher
+# entry, and one an older version wrote is deleted. Downloads Claude Code and Claude
 # Desktop from their makers (about 300 MB), so it runs only by name:
 #   scripts/vm-checks/run.sh aitools
-# An ai-tools placed in check-aitools/ replaces the image's, with translations/ next to it
-# (to test a change without a build; /usr goes through a temporary overlay).
+# Files placed in check-aitools/ replace the image's, to test a change without a build
+# (/usr goes through a temporary overlay): ai-tools, shell.qml, logos/, translations/.
 # Writes /mnt/oniout/check-aitools.txt and aitools-*.png.
 O=/mnt/oniout
 D=$O/check-aitools
@@ -19,109 +21,102 @@ P=0; F=0
 ok() { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; P=$((P+1)); else echo "FAIL  $1   ($2)"; F=$((F+1)); fi; }
 note() { echo "      $*"; }
 shot() { as timeout 30 grim "$O/aitools-$1.png" && note "screenshot aitools-$1.png"; }
+win() { as hyprctl clients -j | jq -c 'map(select(.title == "AI Tools" and (.class | test("quickshell"; "i"))))'; }
+count() { win | jq length; }
+key() { as wtype "$@"; sleep 0.4; }
+wait_for() { local i; for i in $(seq 1 "${2:-60}"); do eval "$1" >/dev/null 2>&1 && return 0; sleep 1; done; return 1; }
+front() { as hyprctl dispatch focuswindow "title:^(AI Tools)\$" >/dev/null; sleep 0.5; }
 AT=/usr/libexec/oni-blue/ai-tools
-ID=com.onitsoga.OniBlue.AiTools.claude_code
-E=$H/.local/share/applications/$ID.desktop
-S=$H/.local/state/dms/session.json
-wins() { as hyprctl clients -j | jq -r --arg c "$1" '[.[] | select(.class == $c)] | length'; }
-wait_win() { local i; for i in $(seq 1 40); do [ "$(wins "$1")" -ge 1 ] && return 0; sleep 0.5; done; return 1; }
-close_class() { as hyprctl clients -j | jq -r --arg c "$1" '.[] | select(.class == $c) | .pid' | xargs -r kill; sleep 1; }
-pin() { as sh -c "jq --arg i '$1' '.dockPins.dock = ((.dockPins.dock // []) - [\$i] + [\$i])' $S > $S.new && mv $S.new $S"; }
+APPS=$H/.local/share/applications
+OLD=com.onitsoga.OniBlue.AiTools.claude_code
 
-PHASE=${PHASE:-1}
-if [ "$PHASE" = 1 ]; then
-if [ -f $D/ai-tools ]; then
+if [ -d $D ]; then
     ostree admin unlock >/dev/null 2>&1 || rpm-ostree usroverlay >/dev/null 2>&1
-    install -m755 $D/ai-tools $AT
+    [ -f $D/ai-tools ] && install -m755 $D/ai-tools $AT
+    [ -f $D/shell.qml ] && install -m644 $D/shell.qml /usr/share/oni-blue/ai-tools-app/shell.qml
+    [ -d $D/logos ] && mkdir -p /usr/share/oni-blue/ai-tools-app/logos && cp $D/logos/*.svg /usr/share/oni-blue/ai-tools-app/logos/
     [ -d $D/translations ] && cp $D/translations/*.json /usr/share/oni-blue/i18n/translations/
 fi
 
-echo "== 1. Install Claude Code through AI Tools"
+echo "== 0. Clean start"
+# A VM left idle locks itself, and the keys below would go into the lock screen
+locked() { as dms ipc call lock isLocked 2>/dev/null | grep -qx true; }
+if locked; then
+    key oni; key -k Return
+    ok "unlocked the screen first" "wait_for '! locked' 15"
+fi
 as $AT remove claude-code >/dev/null 2>&1
-as timeout 600 $AT install claude-code 2>&1 | tail -4 | sed 's/^/      /'
-ok "claude runs" "as $H/.local/bin/claude --version"   # sudo looks commands up in its own PATH
-ok "a launcher entry" "[ -f $E ]"
-ok "its icon" "[ -f $H/.local/share/icons/hicolor/scalable/apps/$ID.svg ]"
-ok "the entry starts it through ai-tools run" "grep -qx 'Exec=$AT run claude-code' $E"
-ok "the window id it gets is the entry's" "grep -qx 'StartupWMClass=$ID' $E"
-command -v desktop-file-validate >/dev/null && ok "the entry is valid" "desktop-file-validate $E"
+pkill -u oni -f ai-tools-app/shell.qml; sleep 1
 
-echo; echo "== 2. From the launcher: type its name, press Enter"
-close_class $ID
-as oni-launcher open; sleep 1.5; as wtype "Claude Code"; sleep 2; shot 1-launcher
-python3 $O/press.py enter
-ok "a window with its own id opened" "wait_win $ID"
-sleep 4; shot 2-running
-note "title: $(as hyprctl clients -j | jq -r --arg c $ID '.[] | select(.class == $c) | .title')"
-ok "Claude Code runs in it" "pgrep -u oni -x claude"
+echo "== 1. From the launcher entry"
+as gio launch /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop >/dev/null 2>&1 &
+ok "the window opened" "wait_for '[ \$(count) -eq 1 ]' 20"
+sleep 2
+note "$(win | jq -c '.[0] | {floating, size, at}')"
+ok "it floats" "[ \"\$(win | jq '.[0].floating')\" = true ]"
+ok "the list has Claude's logo" "as $AT list --json | jq -e '.[] | select(.id == \"claude-code\") | .logo | endswith(\"logos/claude-code.svg\")'"
+shot 1-open
+as /usr/libexec/oni-blue/ai-tools-app; sleep 2
+ok "opened again: still one window" "[ \$(count) -eq 1 ]"
+
+echo "== 2. Type a name"
+key "claude c"; sleep 1; shot 2-typed
+
+echo "== 3. Enter, Enter: install Claude Code"
+key -k Return; key -k Return
+sleep 6; shot 3-installing
+ok "Claude Code installed (within 5 min)" "wait_for '[ -x $H/.local/bin/claude ]' 300"
+sleep 4; shot 4-installed
+ok "no launcher entry for the command line" "[ ! -e $APPS/$OLD.desktop ]"
+
+echo "== 4. An entry an older version wrote goes when the list is read"
+as mkdir -p $APPS $H/.local/share/icons/hicolor/scalable/apps
+as sh -c "printf '[Desktop Entry]\nType=Application\nName=Claude Code\nExec=$AT run claude-code\nIcon=$OLD\nX-Oni-AI-Tools=claude-code\n' > $APPS/$OLD.desktop"
+as sh -c "echo '<svg xmlns=\"http://www.w3.org/2000/svg\"/>' > $H/.local/share/icons/hicolor/scalable/apps/$OLD.svg"
+as $AT list --json >/dev/null
+ok "the old entry and its icon are gone" "[ ! -e $APPS/$OLD.desktop ] && [ ! -e $H/.local/share/icons/hicolor/scalable/apps/$OLD.svg ]"
+
+echo "== 5. Open it from the window"
+front
+before=$(as hyprctl clients -j | jq -c '[.[].address]')
+key -k Escape   # back to the search
+key -k Return   # to the first button: Open
+key -k Return
+ok "Claude Code runs (in the terminal)" "wait_for 'pgrep -u oni -x claude' 20"
 ok "in the home folder" "[ \"\$(readlink /proc/\$(pgrep -u oni -x claude | head -1)/cwd)\" = $H ]"
-close_class $ID
+sleep 3; shot 5-opened
+as hyprctl clients -j | jq -r --argjson b "$before" '.[] | select(.address as $a | $b | index($a) | not) | .pid' | xargs -r kill; sleep 1
 
-echo; echo "== 3. Pinned to the dock (DMS restarts to read the pin)"
-pin $ID
-as systemctl --user restart dms; sleep 10
-shot 3-dock
-note "pins: $(jq -c .dockPins.dock $S)"
-echo "PHASE1-DONE"
-fi
-
-if [ "$PHASE" = 2 ]; then   # DOCK_X DOCK_Y: the pin's place on the 1280x800 screenshot
-echo; echo "== 4. A click on the pin"
-close_class $ID
-python3 $O/click.py "$DOCK_X" "$DOCK_Y" 1280 800
-ok "the pin opens Claude Code" "wait_win $ID"
-sleep 3; shot 4-from-dock
-close_class $ID
-
-echo; echo "== 5. The program moves (an update does that): the pin still opens it"
-real=$(readlink -f $H/.local/bin/claude)
-moved=$H/.local/share/claude/versions/moved-by-check
-as mkdir -p "$(dirname $moved)"; as cp "$real" $moved; as ln -sfn $moved $H/.local/bin/claude
-python3 $O/click.py "$DOCK_X" "$DOCK_Y" 1280 800
-ok "the pin opens it after the move" "wait_win $ID"
-sleep 3
-ok "...the moved program runs" "find /proc/[0-9]*/exe -maxdepth 0 -lname '*moved-by-check*' 2>/dev/null | grep -q ."
-close_class $ID
-as ln -sfn "$real" $H/.local/bin/claude; as rm -f $moved
-
-echo; echo "== 6. A desktop app updates: Claude Desktop, pinned, goes back a version and updates"
-as timeout 900 $AT install claude-desktop 2>&1 | tail -3 | sed 's/^/      /'
+echo "== 6. The desktop app, with its progress bar (a second window, started on it)"
+pkill -u oni -f ai-tools-app/shell.qml; sleep 1
+as env ONI_AI_PICK=claude-code ONI_AI_DO=install:claude-desktop qs -n -p /usr/share/oni-blue/ai-tools-app/shell.qml >/dev/null 2>&1 &
+sleep 8; shot 6-app-installing
 CD=$H/.local/share/claude-desktop
-CE=$(grep -l "^Exec=.*claude-desktop/current/" $H/.local/share/applications/*.desktop | head -1)
-note "entry: $CE"
-ok "Claude Desktop has an entry that starts current/" "[ -n \"$CE\" ]"
-cid=$(basename "$CE" .desktop); pin "$cid"
+ok "Claude Desktop installed (within 8 min)" "wait_for '[ -d $CD/current ]' 480"
+sleep 4; shot 7-app-installed
+CE=$(grep -l "^Exec=.*claude-desktop/current/" $APPS/*.desktop 2>/dev/null | head -1)
+note "entry: $CE ($(grep -m1 '^Icon=' "$CE" 2>/dev/null))"
+ok "its menu entry is the maker's, pointing at current/" "[ -n \"$CE\" ] && ! grep -q X-Oni-AI-Tools \"$CE\""
+ok "with the maker's icon, not one of ours" "! grep -q '^Icon=com.onitsoga' \"$CE\""
+
+echo "== 7. An update keeps that one entry"
 v=$(basename "$(readlink $CD/current)"); note "version $v"
-# Pretend this is an older version, then let the daily update run
 as mv $CD/$v $CD/0.0.1; as ln -sfn 0.0.1 $CD/current
-as timeout 900 $AT update claude-desktop 2>&1 | tail -3 | sed 's/^/      /'
+as timeout 900 $AT update claude-desktop 2>&1 | tail -2 | sed 's/^/      /'
 ok "it updated back to $v" "[ \"\$(basename \$(readlink $CD/current))\" = $v ]"
-ok "its entry is the same file and still starts current/" "grep -q '^Exec=.*claude-desktop/current/' $CE"
-ok "no second entry for it" "[ \$(grep -l 'claude-desktop/current/' $H/.local/share/applications/*.desktop | wc -l) = 1 ]"
-sleep 3
-ok "the pin's entry is the app's own, not an alias" "[ -f $H/.local/share/applications/$cid.desktop ] && ! grep -q X-Oni-Pin-Alias=true $H/.local/share/applications/$cid.desktop"
-as systemctl --user restart dms; sleep 10
-shot 5-dock-after-update
-echo "PHASE2-DONE"
-fi
+ok "one entry for it, still starting current/" "[ \$(grep -l 'claude-desktop/current/' $APPS/*.desktop | wc -l) = 1 ] && grep -q '^Exec=.*claude-desktop/current/' \"$CE\""
 
-if [ "$PHASE" = 3 ]; then   # DOCK_X DOCK_Y: Claude Desktop's pin
-echo; echo "== 7. A click on Claude Desktop's pin after its update"
-cls=$(grep -h '^StartupWMClass=' $(grep -l "claude-desktop/current/" $H/.local/share/applications/*.desktop | head -1) | cut -d= -f2)
-before=$(as hyprctl clients -j | jq length)
-python3 $O/click.py "$DOCK_X" "$DOCK_Y" 1280 800
-for i in $(seq 1 60); do [ "$(as hyprctl clients -j | jq length)" -gt "$before" ] && break; sleep 1; done
-ok "the pin opens Claude Desktop" "pgrep -u oni -f claude-desktop/"
-note "windows: $(as hyprctl clients -j | jq -r '[.[].class] | join(" ")') (entry's class: $cls)"
-sleep 5; shot 6-claude-desktop
-pkill -u oni -f claude-desktop/; sleep 2
-fi
+echo "== 8. Remove the command line (takes the app too)"
+front
+key "claude"; key -k Return                     # to Open
+key -k Tab; key -k Return                       # Remove
+ok "Claude Code removed" "wait_for '[ ! -e $H/.local/bin/claude ]' 120"
+ok "Claude Desktop removed with it" "wait_for '[ ! -d $CD/current ]' 60"
+ok "its menu entry too" "! grep -l 'claude-desktop/current/' $APPS/*.desktop"
+sleep 3; shot 8-removed
 
-echo; echo "== Put the account back"
-if [ "$PHASE" = 3 ]; then
-    as $AT remove claude-code 2>&1 | tail -3 | sed 's/^/      /'
-    ok "removing it removes the entry and icon" "[ ! -e $E ] && [ ! -e $H/.local/share/icons/hicolor/scalable/apps/$ID.svg ]"
-    as sh -c "jq '.dockPins.dock = []' $S > $S.new && mv $S.new $S"
-    as systemctl --user restart dms
-fi
-echo "passed $P, failed $F"
+echo "== 9. Escape twice closes it"
+key -k Escape; key -k Escape; sleep 2
+ok "closed" "[ \$(count) -eq 0 ]"
+ok "nothing left running" "! pgrep -u oni -f ai-tools-app/shell.qml"
+echo; echo "passed $P, failed $F"

@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Stand-in for /usr/libexec/oni-blue/ai-tools in the window's offscreen test. `list --json`
+is the real list (the repo's ai-tools, with an empty home), with FAKE_INSTALLED (ids,
+comma-separated) marked installed and the repo's logos. install and remove print lines like the real one, with
+a progress bar; FAKE_FAIL=1 makes them fail. run and open do nothing."""
+import json, os, subprocess, sys, tempfile, time
+here = os.path.dirname(os.path.abspath(__file__))
+real = os.path.join(here, '..', '..', '..', 'system_files', 'usr', 'libexec', 'oni-blue', 'ai-tools')
+cmd = sys.argv[1:]
+if cmd == ['list', '--json']:
+    with tempfile.TemporaryDirectory() as h:
+        rows = json.loads(subprocess.run([sys.executable, '-I', real, 'list', '--json'], env=dict(os.environ, HOME=h),
+                                         capture_output=True, text=True, check=True).stdout)
+    on = set(filter(None, os.environ.get('FAKE_INSTALLED', '').split(',')))
+    logos = os.path.join(here, '..', '..', '..', 'system_files', 'usr', 'share', 'oni-blue', 'ai-tools-app', 'logos')
+    for r in rows:
+        f = os.path.abspath(os.path.join(logos, r['cli']['id'] + '.svg'))
+        r['logo'] = f if os.path.isfile(f) else ''      # the repo's logos, not the image's
+        r['cli']['installed'] = r['cli']['id'] in on
+        if r['app']:
+            r['app']['installed'] = r['app']['id'] in on
+            r['app']['open'] = r['app']['installed']
+    print(json.dumps(rows))
+elif cmd[:1] in (['install'], ['remove']):
+    n = cmd[1]
+    print(f"\n\033[1m{'Installing' if cmd[0] == 'install' else 'Removing'} {n}…\033[0m", flush=True)
+    print('Downloading from the maker…', flush=True)
+    for p in (5, 18, 37, 52):
+        sys.stdout.write('\r' + '#' * (p // 3) + ' ' * (34 - p // 3) + f' {p}.0%')
+        sys.stdout.flush()
+        time.sleep(float(os.environ.get('FAKE_STEP', '0.2')))
+    time.sleep(float(os.environ.get('FAKE_HOLD', '0')))
+    if os.environ.get('FAKE_FAIL') == '1':
+        print("\ncurl: (22) The requested URL returned error: 404", flush=True)
+        print(f"{n} didn't install. The lines above say why.")
+        sys.exit(1)
+    print(f'\n\033[32m{n} is installed.\033[0m')
+elif cmd[:1] in (['run'], ['open']):
+    pass
+else:
+    sys.exit(2)

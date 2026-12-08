@@ -1720,7 +1720,7 @@
     { g: N('In the terminal'), apps: [
       { n: N('Archive tools'), t: N('`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.') },
       { n: 'Homebrew', t: N('Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.') },
-      { n: N('AI coding tools'), t: N('Open AI Tools and type a number to install Claude Code, Codex, Hermes, OpenClaw, Ollama and more. Add + for the desktop app too. Node.js, npm, uv and a C/C++ compiler are already here. Each one then shows in the launcher, ready to pin to the dock.') },
+      { n: N('AI coding tools'), t: N('Open AI Tools, type a name such as Claude, Codex, Hermes or Ollama, and click Install. Its desktop app has its own Install button. Node.js, npm, uv and a C/C++ compiler are already here. Start a command line by typing its name in a terminal, such as claude; a desktop app shows in the launcher.') },
       { n: 'Toolbox', t: N('A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.') },
       { n: 'Tailscale', src: N('If you added it'), t: N('A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.') },
       { n: 'Docker', src: N('If you added it'), t: N('Containers with Docker. `ujust install-docker` adds Fedora\'s own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.') },

@@ -309,3 +309,23 @@ pcall(dofile, "/usr/share/oni-blue/hypr/gestures.lua")
 pcall(hl.define_submap, "oni-dictation", function()
     hl.bind("SUPER + ALT + F12", hl.dsp.submap("reset"))
 end)
+
+-- Alt+Space for accounts made before dictation existed: their dms/binds.lua (copied from
+-- /etc/skel when the account was made) has no Alt+Space line, so the key did nothing.
+-- Bound here only while neither keys file has an "ALT + SPACE" bind: once the account's
+-- own files have one (dictation adds the line when it's turned on, or the person changes
+-- the key in DMS Settings → Keybinds), theirs is the only one.
+do
+    local function has_alt_space(path)
+        local f = io.open(path, "r")
+        if not f then return false end
+        local t = (f:read("*a") or ""):upper()
+        f:close()
+        return t:find('"ALT%s*%+%s*SPACE"') ~= nil
+    end
+    local keys = _hb_cfg() .. "/hypr/dms/"
+    if not has_alt_space(keys .. "binds.lua") and not has_alt_space(keys .. "binds-user.lua") then
+        pcall(hl.bind, "ALT + SPACE", hl.dsp.exec_cmd("/usr/libexec/oni-blue/dictation toggle"),
+            { description = "Dictation (talk to type)" })
+    end
+end

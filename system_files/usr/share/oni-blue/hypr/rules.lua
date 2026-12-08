@@ -21,6 +21,8 @@ hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid
 hl.window_rule({ name = "oni-wallpapers-app", match = { title = "^(Wallpapers)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
 -- The Security app too: a settings window, like DMS's own
 hl.window_rule({ name = "oni-security-app", match = { title = "^(Security)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
+-- And AI Tools
+hl.window_rule({ name = "oni-ai-tools-app", match = { title = "^(AI Tools)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
 
 -- Open and save dialogs (Dux Files' portal backend) float in the middle, like GTK's.
 -- Dux Files doesn't link its dialog to the app's window, and the dialog has the same

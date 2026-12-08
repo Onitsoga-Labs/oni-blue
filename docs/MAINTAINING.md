@@ -655,20 +655,37 @@ your home folder.
 
 #### The AI Tools app and `ujust ai`
 
-`/usr/libexec/oni-blue/ai-tools` (Python) lists the tools and installs or removes the ones
-whose numbers you type. The launcher entry (`com.onitsoga.OniBlue.AiTools.desktop`) opens
-it in its own Ghostty window; `ujust ai` runs it in the terminal you're in, and `ujust ai
-install codex chatgpt`, `ujust ai remove codex` and `ujust ai list` skip the menu.
+`/usr/libexec/oni-blue/ai-tools` (Python) knows the tools and does every install, removal
+and update. Two ways in:
+- **The AI Tools window**, from the launcher entry (`com.onitsoga.OniBlue.AiTools.desktop`).
+  Owner (2026-12-07): no numbers to pick from; type names to filter, and click. Below.
+- **`ujust ai`**: the numbered list in the terminal you're in. `ujust ai install codex
+  chatgpt`, `ujust ai remove codex` and `ujust ai list` skip the list. `ai-tools` with no
+  arguments and no terminal opens the window.
 
 Each row is one maker's agent: its command line, and its desktop app when the maker has
 one for Linux. The owner asked (2026-12-07) for the choice of command lines alone or with
 the apps, and that a desktop app always comes with its command line:
-- `3` installs row 3's command line, `3+` the command line and the app. `all` installs
-  every command line not installed yet, `all+` the apps too.
-- `r 3` removes the app, then the command line. `r 3+` removes only the app.
+- In the window, each has its own Install, Open and Remove. The app's card says it comes
+  with its command line; the command line's says removing it removes the app.
+- In the terminal list, `3` installs row 3's command line, `3+` the command line and the
+  app. `all` installs every command line not installed yet, `all+` the apps too. `r 3`
+  removes the app, then the command line. `r 3+` removes only the app.
 - Installing an app installs its command line first; removing a command line removes its
   app first. `ai-tools install` and `remove` take either id (`codex`, `chatgpt`).
 - Two groups: Agents, and "Run AI models on this PC" (Ollama, LM Studio).
+
+The window (2026-12-07), our own Quickshell app like Security; it runs only while open:
+
+| Piece | Where |
+|---|---|
+| The window | `system_files/usr/share/oni-blue/ai-tools-app/shell.qml` (`FloatingWindow`, title `AI Tools`, never translated, class `org.quickshell`). The search and the list on the left, the picked tool on the right. Floats in the middle (`oni-ai-tools-app` in `hypr/rules.lua`), no title bar (`hypr/hyprbars-defaults.txt`), its own maximize and close (`OniWindowButtons.qml`). Colors and font from DMS's cache, icons from DMS's Material Symbols font, as in Security. Words in `translations/<lang>.json` through `OniI18n.qml`; tool names and makers stay as they are |
+| Launcher | `/usr/libexec/oni-blue/ai-tools-app`: focuses the open window (`hyprctl clients -j`, title and class), else `exec qs -n -p …/shell.qml` |
+| The list | `ai-tools list --json` (after `remove_old_entries`, like the terminal list): one object per row with `id` (the command line's), `name`, `by`, `group` (`agents` or `local`), `logo` (its file in `ai-tools-app/logos`, or empty), `letters` and `color` (the tile for a tool with no logo, from `LOOKS`), `cli` {`id`, `name`, `cmd`, `ok` (made for this PC), `installed`, `open` (an agent: Open starts it in the terminal)} and `app` {`id`, `name`, `ok`, `installed`, `own`, `open`} or null. Rows whose command line isn't made for this PC are hidden |
+| Search | Every word typed must be in the name, maker, command or app name (accents ignored), so "chatgpt" finds Codex. The pick follows the typing: a name or command that starts with the first word, else the first match. Arrows move through the list, Enter goes to the tool's first button, Escape clears the search, then closes. Typing anywhere goes to the search. All, or Installed only |
+| Changes | One at a time: `bash -c 'ai-tools install\|remove ID 2>&1 \| stdbuf -oL tr "\r" "\n"'`, so a progress bar's redraws arrive as lines. A line that's only a bar and a percentage moves the bar (`line()`); the others show under the tool, the last 300, selectable, without color codes. More clicks wait in line (`queue`). The exit code says done or not, then the list is read again. Closing while one runs asks once more |
+| Open | An agent's command line: `ai-tools run ID`, in the default terminal. A desktop app: `ai-tools open ID` starts its menu entry with `gio launch` (found in the app's `files` list), else our launcher script in `~/.local/bin`, else (Hermes Desktop) the program itself. Factory gets no Open button: its own installer writes its entry, which the launcher shows |
+| Testing | `scripts/test-aitools-app/run.sh [OUT]`, in the dev image (it needs python3, and DMS's icon font for the real look): `podman run --rm -v "$PWD:/repo:z" -w /repo -e HOME=/tmp/h -e XDG_RUNTIME_DIR=/tmp/xdg localhost/oni-blue-dx:dev bash -c 'mkdir -p /tmp/h /tmp/xdg && chmod 700 /tmp/xdg && scripts/test-aitools-app/run.sh output/aitools-shots'`. Ten states with a stand-in `ai-tools` (`bin/`): start, a search, Installed only, installing with its bar, a failure, done, no match, models, German, Arabic. `ONI_AI_TOOLS_CMD`, `ONI_AI_SEARCH`, `ONI_AI_FILTER`, `ONI_AI_PICK`, `ONI_AI_DO`, `ONI_AI_SHOT` |
 
 The list (2026-12-07), command line and then app:
 
@@ -677,7 +694,7 @@ The list (2026-12-07), command line and then app:
 | Claude | Anthropic | `claude` | Claude Desktop: Anthropic's apt repository (signed, below) |
 | Codex | OpenAI | `codex` | ChatGPT: OpenAI's apt repository (signed) |
 | Antigravity | Google | `agy` | Antigravity: newest link on its download page (HTTPS only), tar |
-| Grok Build | SpaceXSI | `grok` | Grok Build (`cursor`): cursor.com's latest-download API (HTTPS only), AppImage |
+| Grok Build | SpaceXAI | `grok` | Grok Build (`cursor`): cursor.com's latest-download API (HTTPS only), AppImage |
 | Copilot | GitHub | `copilot` | GitHub Copilot: `github/app` release, GitHub's SHA-256 for the file |
 | Amp | Amp | `amp` | Amp Desktop: Amp's apt repository (signed) |
 | OpenCode | Anomaly | `opencode` | OpenCode Desktop: its updater's `latest-linux.yml`, SHA-512 |
@@ -767,35 +784,47 @@ Desktop apps (`update_app` and friends in `ai-tools`):
   `yml`, `json`, `page` or `redirect`) and its format, and test install, update and remove
   in a container (below). To add a row: `row(...)` with a `cli(...)` that has the install
   command, the command it adds and what to delete. Read the installer to see where it
-  writes. Words the window shows go through `tr()`: add them to
-  `/usr/share/oni-blue/i18n/translations` in every language.
+  writes. Words `ai-tools` prints go through `tr()`: add them to
+  `/usr/share/oni-blue/i18n/translations` in every language. The window's own words are
+  in `ai-tools-app/translations`. A new row needs nothing in the window; give an agent a
+  logo with `scripts/update-ai-logos.py` (below), or letters in `LOOKS`.
 
-In the launcher and the dock (owner, 2026-12-07: "when they want to, they can run it from
-the app launcher and the dock, and it works properly"):
-- An agent's command line installed through AI Tools gets a launcher entry,
-  `~/.local/share/applications/com.onitsoga.OniBlue.AiTools.<id>.desktop`, and an icon of
-  its own: its letters on a color with a cursor bar under them (`LOOKS` and `icon_svg` in
-  `ai-tools`; no maker's logo is copied). Ollama and LM Studio's `lms` get none: run with
-  nothing, they print help and end.
-- The entry runs `ai-tools run <id>`, which finds the program at that moment and opens it
-  with `xdg-terminal-exec` (the default terminal, DMS Settings → Default apps → Terminal)
-  in the home folder. The terminal gets `--app-id=` set to the entry's id, which is also
-  its `StartupWMClass`, so the dock shows the window under the agent's pin, not under
-  Ghostty's. When the agent ends, the person's shell stays open in that window, so what it
-  printed can still be read.
-- Updates can't break it: the entry never names the program's path, and most agents'
-  updaters move it (a new version folder, a new link). An entry whose program is gone
-  (removed another way) is deleted when the list opens and at the daily update, and
-  `run` says so in a notification.
-- Only entries this list wrote are kept up: a command another installer put on PATH under
-  the same name (an unrelated `goose`) gets none.
-- Desktop apps: an update writes the menu entries again before `current` switches, so
-  `Exec=` stays the same and the reread (Dock pins after app updates) picks it up. An
-  entry the new version no longer has (renamed) is deleted, and `dock-pins` moves a pin
-  that used it.
+Command lines start from a terminal, by name (owner, 2026-12-07: "don't have it so
+terminal versions are added to the app launcher. They can summon terminal versions from
+the terminal"):
+- No launcher entry and no icon for a command line. On the images of 2026-12-07 and
+  2026-12-08 each agent got one (`com.onitsoga.OniBlue.AiTools.<id>.desktop` with a letter icon);
+  `remove_old_entries()` deletes those when the list opens and at the daily update (a
+  `shortcut:`, only entries with our `X-Oni-AI-Tools=` line).
+- The window's **Open** for an agent runs `ai-tools run <id>`: the program found at that
+  moment, in `xdg-terminal-exec` (the default terminal, DMS Settings → Default apps →
+  Terminal) in the home folder. When the agent ends, the person's shell stays open there.
+- Desktop apps keep their maker's own menu entry and icon, from the download (a tar with
+  none, Antigravity, gets an entry with the icon from its own `app.asar`). An update writes
+  the menu entries again before `current` switches, so `Exec=` stays the same and the
+  reread (Dock pins after app updates) picks it up. An entry the new version no longer has
+  (renamed) is deleted, and `dock-pins` moves a pin that used it.
 
-Tested 2026-12-07 in the VM (`scripts/vm-checks/run.sh aitools`, then `PHASE=2` and
-`PHASE=3` with the pin's place on the screenshot; Hyprland 0.57.2, DMS 2.1.2, 18 checks):
+Logos (owner, 2026-12-07: "the actual icons and logos so they're friendly to the eye and
+immediately understandable"): the window shows each tool's own mark, as its maker drew it,
+on a light tile (dark marks need the light ground; OpenAI and LM Studio ask that theirs
+not be recolored). Only in the window: launcher icons are the makers' own (above).
+- `system_files/usr/share/oni-blue/ai-tools-app/logos/<command line id>.svg`, with a
+  `README.md` naming each file's source and license. The marks stay their makers'
+  trademarks, used only to say which tool is which, as icon themes such as Papirus do.
+- `scripts/update-ai-logos.py` fetches them again and cleans them for Qt's SVG renderer
+  (SVG Tiny 1.2): it skips a nested `<svg>` (the opencode and Factory files wrap theirs in
+  one), styles and filters. Look at every logo on its tile afterwards (the window's
+  offscreen test, `1-start.png`).
+- Another desktop (2026-12-07) does the same: the marks ship
+  in the repo (an icon font for its menu, PNGs for its launcher entries), with a list of
+  where each came from; it downloads an icon only for a web app or TUI the person adds.
+- A tool with no file there shows its letters on its color (`LOOKS` in `ai-tools`): Aider,
+  whose logo is a word in a font embedded in the SVG, which Qt can't draw.
+
+Tested 2026-12-07 in the VM, while command lines still had launcher entries (the
+`aitools` check then had `PHASE=2` and `PHASE=3` for dock clicks; Hyprland 0.57.2, DMS
+2.1.2, 18 checks):
 Claude Code installed through AI Tools got its entry and icon, and the entry passed
 `desktop-file-validate`. Its name typed in the launcher and Enter opened it in Ghostty, in
 the home folder, under its own window id. Pinned, the dock showed its icon, and a click
@@ -878,8 +907,20 @@ typed where the cursor is. Speech becomes text on the PC (whisper.cpp); nothing 
 - `/usr/libexec/oni-blue/dictation` (and `ujust dictation on|off|status`): off until the
   person turns it on. The first `Alt+Space` asks; yes downloads a 142 MB model (English,
   or the multilingual one set to the account's language, written to the account's own
-  `~/.config/voxtype/config.toml`) and enables `voxtype.service` for that account. Older
-  accounts get the `Alt+Space` line added to their `binds.lua` then.
+  `~/.config/voxtype/config.toml`) and enables `voxtype.service` for that account.
+  **Dictation** in the launcher (`com.onitsoga.OniBlue.Dictation.desktop`, `dictation
+  open`) asks the same, or says how it works once it's on; ARM images hide it.
+- Older accounts: their `dms/binds.lua` came from `/etc/skel` before dictation existed,
+  so `Alt+Space` did nothing (owner, 2026-12-07). `general.lua` binds it while neither
+  `binds.lua` nor `binds-user.lua` has an `"ALT + SPACE"` bind; turning dictation on adds
+  the line to `binds.lua`, and from then on the account's own line is the only one. A
+  person who moves the key in DMS Settings → Keybinds gets an unbind line there, so ours
+  steps aside too. Lua binds show in `hyprctl binds -j` as a function: check the
+  description (`Dictation (talk to type)`).
+- Voxtype's own launcher entries are hidden (`build-packages.sh`): its settings app
+  ("Voxtype Configuration") saves through `pkexec` to swap its program files, which
+  fails on the read-only `/usr` ("pkexec exited with exit status 1"), and Meetings needs
+  Voxtype running.
 - Voxtype's own hotkey stays off: it reads `/dev/input`, which needs the `input` group.
   Hyprland's bind runs `voxtype record toggle` instead. Its DMS widget isn't used (it asks
   for the state twice a second); its tray icon and its Quickshell waveform are.
@@ -1473,7 +1514,7 @@ and end with `;`.
 
 ### Our apps
 
-Our Quickshell apps (Wallpapers, Browser picker, the start-up screen) run
+Our Quickshell apps (Wallpapers, Security, AI Tools, Browser picker, the start-up screen) run
 outside DMS, so `I18n` isn't there. They share one helper in `/usr/share/oni-blue/i18n/`.
 
 - Words: `<app>/translations/<lang>.json` next to the app's `shell.qml`, in DMS's format.

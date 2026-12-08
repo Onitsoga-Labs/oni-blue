@@ -44,7 +44,10 @@ t "the VM has the update"
 # service requires /boot, so stopping it runs the finalize at once, racing the unmount
 # ("symlinkat: Read-only file system"). Installed PCs have /boot on its own partition
 # in fstab, which ostree remounts itself (2026-12-07).
-scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo systemctl start boot.mount; sudo mount -o remount,bind,rw /boot; sudo systemd-run --on-active=2 systemctl reboot" 10 >/dev/null || true
+# Check it took: twice on 2026-12-07 the VM restarted with /boot still read-only, and with
+# 10 s and no output this step couldn't say why. Done by hand, the same lines worked.
+rw="$(scripts/vm-exec.sh "echo oni | sudo -S -p '' -v; sudo systemctl start boot.mount; sudo mount -o remount,bind,rw /boot; sudo touch /boot/.oni-rw && sudo rm /boot/.oni-rw && echo BOOT-RW; sudo systemd-run --on-active=2 systemctl reboot" 40 || true)"
+grep -q BOOT-RW <<<"$rw" || echo "/boot didn't become writable in the VM; the update may not be written at shutdown." >&2
 sleep 15
 scripts/vm-ready.sh
 want="$(jq -r '.manifests[] | select(.annotations["org.opencontainers.image.ref.name"] == "vmtest") | .digest' "$OCI/index.json")"

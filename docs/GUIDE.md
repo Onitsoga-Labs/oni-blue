@@ -202,7 +202,7 @@ top are what to type on the other device.
 |---|---|
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
-| Command-line and developer tools | **Homebrew**, for tools that run as you: `brew install <name>`. For AI agents such as Claude Code, Codex, Hermes and OpenClaw, their desktop apps, and Ollama or LM Studio for models on your own PC, open **AI Tools** and type a number (add `+` for the desktop app). Each one shows in the launcher afterwards, and you can pin it to the dock: an agent opens in the terminal. They also install with the command on their own website: Node.js, npm, uv and a C/C++ compiler are already here. For Fedora packages and `dnf`, open the **Toolbox** app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
+| Command-line and developer tools | **Homebrew**, for tools that run as you: `brew install <name>`. For AI agents such as Claude Code, Codex, Hermes and OpenClaw, their desktop apps, and Ollama or LM Studio for models on your own PC, open **AI Tools**, type its name and click **Install** (a desktop app has its own Install button). An agent starts from a terminal by its name, such as `claude`; a desktop app shows in the launcher, and you can pin it to the dock. They also install with the command on their own website: Node.js, npm, uv and a C/C++ compiler are already here. For Fedora packages and `dnf`, open the **Toolbox** app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
 | System services and drivers (VPNs like Tailscale, anything that runs as root) | **Part of the system**, not Homebrew. Look for a `ujust` command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
@@ -303,7 +303,7 @@ both. At 2% the computer shuts down. There's no hibernate: Secure Boot blocks it
 | Snipping Tool | `Super+Shift+S` or `Print` |
 | Clipboard history | `Super+V` |
 | Emoji panel (`Win+.`) | `Super+.` |
-| Voice typing (`Win+H`) | `Alt+Space`, talk, then `Alt+Space` again. The first time, it asks to turn on dictation |
+| Voice typing (`Win+H`) | `Alt+Space`, talk, then `Alt+Space` again. The first time, it asks to turn on dictation (so does **Dictation** in the launcher) |
 | Lock | `Super+L` |
 | Show desktop | `Super+D` |
 | Snap Layouts | Automatic tiling, plus `Super+arrows` |

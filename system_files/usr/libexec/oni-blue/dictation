@@ -3,7 +3,8 @@
 # Alt+Space again, and the words are typed where the cursor is. Speech becomes text on
 # this PC. Off until the person turns it on (a 142 MB speech model is downloaded then).
 #   dictation toggle   Alt+Space: start or stop; while it's off, offer to turn it on
-#   dictation on       download the model if needed, start Voxtype at every login,
+#   dictation open     Dictation in the launcher: offer to turn it on, or say how it works
+#   dictation on      download the model if needed, start Voxtype at every login,
 #                      add the Alt+Space key to an account made before it existed
 #   dictation off      stop Voxtype and don't start it at login (the model stays)
 #   dictation status
@@ -96,6 +97,14 @@ case "${1:-status}" in
             "$(T "Press Alt+Space, talk, then press Alt+Space again: your words are typed where the cursor is. Speech is turned into text on this PC and never leaves it. Turning it on downloads a 142 MB speech model.")")
         [ "$choice" = on ] && turn_on
         ;;
+    open)
+        # Dictation in the launcher: off, it offers to turn it on; on, it says how it works
+        if supported && running; then
+            note "$(T "Dictation")" "$(T "Dictation is on. Press Alt+Space, talk, then press Alt+Space again.")"
+            exit 0
+        fi
+        exec "$0" toggle
+        ;;
     on)  turn_on ;;
     off)
         systemctl --user disable --now voxtype.service 2>/dev/null
@@ -123,5 +132,5 @@ case "${1:-status}" in
         if running; then echo "Dictation is on (Alt+Space)."; else echo "Dictation is off. Turn it on: ujust dictation on"; fi
         have_model && echo "Speech model: downloaded" || echo "Speech model: not downloaded yet"
         ;;
-    *) echo "Use: dictation toggle|on|off|status (typing|typed: Voxtype's own)" >&2; exit 2 ;;
+    *) echo "Use: dictation toggle|open|on|off|status (typing|typed: Voxtype's own)" >&2; exit 2 ;;
 esac

@@ -194,11 +194,12 @@ test ! -e /usr/libexec/oni-blue/firewall-app   # merged into Security (2026-12-0
 command -v ss ip qs >/dev/null
 # Wallpapers and Security draw their own maximize and close (shared OniWindowButtons.qml),
 # so our title bar stays off them
-for t in Wallpapers Security; do grep -qP "^org\\\\.quickshell\tnobar\t$t\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
-for a in wallpapers-app security-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
+for t in Wallpapers Security "AI Tools"; do grep -qP "^org\\\\.quickshell\tnobar\t$t\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
+for a in wallpapers-app security-app ai-tools-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
 # Both float in the middle, like DMS's settings windows
 grep -q 'name = "oni-wallpapers-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
 grep -q 'name = "oni-security-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
+grep -q 'name = "oni-ai-tools-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
 grep -qx 'Exec=/usr/libexec/oni-blue/security-app' /usr/share/applications/com.onitsoga.OniBlue.Security.desktop
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Security.desktop
 test ! -e /usr/share/applications/com.onitsoga.OniBlue.Firewall.desktop
@@ -741,7 +742,16 @@ test -x /usr/libexec/oni-blue/ollama-update && bash -n /usr/libexec/oni-blue/oll
 command -v zstd flock >/dev/null                      # ollama-update unpacks .tar.zst
 test -x /usr/libexec/oni-blue/ai-tools && /usr/libexec/oni-blue/ai-tools list >/dev/null
 command -v gpg update-desktop-database setsid xdg-terminal-exec >/dev/null    # ai-tools: checks, menu entries, Devin, agents in the terminal
-grep -q '^Exec=/usr/libexec/oni-blue/ai-tools$' /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop
+# The AI Tools window: type to find a tool, click to install, open or remove it. It reads
+# `ai-tools list --json`; changes run ai-tools, its lines through stdbuf; desktop apps open with gio
+test -x /usr/libexec/oni-blue/ai-tools-app
+bash -n /usr/libexec/oni-blue/ai-tools-app
+test -s /usr/share/oni-blue/ai-tools-app/shell.qml
+command -v qs jq stdbuf gio >/dev/null
+HOME=/tmp/aitools /usr/libexec/oni-blue/ai-tools list --json | jq -e 'length > 15 and all(.[]; .cli.id and .cli.cmd and (.group == "agents" or .group == "local")) and ([.[] | select(.logo != "")] | length > 15)' >/dev/null    # with their logos
+rm -rf /tmp/aitools
+grep -qx 'Exec=/usr/libexec/oni-blue/ai-tools-app' /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop
 for r in install-ollama ai; do grep -q "^$r " /usr/share/oni-blue/just/oni-blue.just; done
 # Tab completion for ujust (fish and bash): every choice it offers still exists, and fish
 # finds it (ujust-complete --check names what's missing)
@@ -756,7 +766,16 @@ test -x /usr/libexec/oni-blue/dictation && bash -n /usr/libexec/oni-blue/dictati
 grep -q '^dictation ' /usr/share/oni-blue/just/oni-blue.just
 grep -q '"ALT + SPACE".*dictation toggle' /etc/skel/.config/hypr/dms/binds.lua
 grep -q 'define_submap, "oni-dictation"' /usr/share/oni-blue/hypr/general.lua    # no shortcuts while it types
+grep -q 'has_alt_space' /usr/share/oni-blue/hypr/general.lua    # Alt+Space for accounts made before dictation
+# Dictation in the launcher (it offers to turn it on); no Voxtype on ARM yet, so hidden there
+D=/usr/share/applications/com.onitsoga.OniBlue.Dictation.desktop
+[ "$(uname -m)" = x86_64 ] || sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$D"
+desktop-file-validate "$D"
+grep -qx 'Exec=/usr/libexec/oni-blue/dictation open' "$D"
 if [ "$(uname -m)" = x86_64 ]; then
+  # Voxtype's own settings app and Meetings stay out of the launcher (build-packages.sh)
+  grep -q '^NoDisplay=true' /usr/share/applications/voxtype-configure.desktop
+  grep -q '^NoDisplay=true' /usr/share/applications/voxtype-meetings.desktop
   voxtype --version | grep -q '^voxtype '
   test -x /usr/lib/voxtype/voxtype-avx2 && test -f /usr/lib/systemd/user/voxtype.service
   for p in cuda-12 cuda-13 migraphx voxtype-avx512 voxtype-vulkan voxtype-baseline; do
@@ -969,7 +988,7 @@ test -s /usr/share/oni-blue/startup/shell.qml && test -s /usr/share/oni-blue/mar
 chmod 0755 /usr/share/oni-blue/i18n/oni_i18n.py
 test -s /usr/share/oni-blue/i18n/OniI18n.qml
 test -x /usr/share/oni-blue/i18n/oni-tr
-for a in startup wallpapers-app browser-picker security-app; do
+for a in startup wallpapers-app browser-picker security-app ai-tools-app; do
     test -f "/usr/share/oni-blue/$a/OniI18n.qml"
     test -s "/usr/share/oni-blue/$a/translations/de.json"
 done

@@ -194,6 +194,13 @@ if [ "$(uname -m)" = x86_64 ]; then
     done
     rpm -i --nosignature "${VT_X[@]}" --excludepath="$(rpm -qpl /tmp/voxtype.rpm | grep -m1 -o '^/usr/share/voxtype/[^/]*-plugin')" /tmp/voxtype.rpm
     rm -f /tmp/voxtype.rpm
+    # Not in the launcher: Voxtype's own settings app saves through pkexec to swap its
+    # program files, which can't work on a read-only /usr ("pkexec exited with exit
+    # status 1", owner, 2026-12-07), and Meetings needs it running. Our Dictation entry
+    # (com.onitsoga.OniBlue.Dictation) turns it on instead.
+    for f in /usr/share/applications/voxtype-configure.desktop /usr/share/applications/voxtype-meetings.desktop; do
+        sed -i '/^\[Desktop Entry\]$/a NoDisplay=true' "$f"
+    done
     # While it types, no other shortcut runs, even with Alt still held from Alt+Space:
     # dictation typing/typed switch Hyprland into the oni-dictation submap and back (its
     # own example hooks, which this replaces, use Hyprland's old dispatch syntax)
