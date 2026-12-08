@@ -1,0 +1,14 @@
+# Electron apps (Signal, Slack, VS Code) keep their own secrets in the keyring: at login,
+# and when a Flatpak app is installed (oni-electron-keyring.path).
+# docs/MAINTAINING.md -> Saved passwords.
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Point Electron apps at the keyring
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/electron-keyring
+
+[Install]
+WantedBy=default.target

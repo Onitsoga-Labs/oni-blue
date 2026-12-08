@@ -279,11 +279,12 @@ systemctl --global enable oo7-daemon.service  # the password store; takes the lo
 # Fedora's file has a tab before postlogin
 grep -q pam_oo7 /etc/pam.d/passwd || sed -i 's/^\(password[[:space:]]*substack[[:space:]]*postlogin\)$/-password   optional\tpam_oo7.so\n\1/' /etc/pam.d/passwd
 chmod 0755 /usr/libexec/oni-blue/passwords /usr/libexec/oni-blue/bin/bw /usr/libexec/oni-blue/bin/keepassxc-cli \
-    /usr/libexec/oni-blue/browser-keyring
+    /usr/libexec/oni-blue/electron-keyring
 systemctl --global enable oni-passwords-check.service
-# Chromium browsers from Flathub keep saved passwords and cookies in the keyring (they'd use
-# "basic" on Hyprland): their flags file, at login and when an app is installed
-systemctl --global enable oni-browser-keyring.service oni-browser-keyring.path
+# Electron apps keep their own secrets in the keyring (they'd use "basic" on Hyprland):
+# Signal and Slack through their Flatpak override, VS Code through argv.json, at login and
+# when a Flatpak app is installed
+systemctl --global enable oni-electron-keyring.service oni-electron-keyring.path
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 systemctl --global enable oni-xembed-tray.service   # old X11 apps' tray icons in DMS's tray
 systemctl --global enable oni-dms-power-late.service   # power profiles after a slow first boot
@@ -1183,9 +1184,9 @@ test -x /usr/libexec/oni-blue/passwords && test -u /usr/sbin/unix_chkpwd
 ( t=$(mktemp -d); HOME=$t XDG_RUNTIME_DIR=$t DBUS_SESSION_BUS_ADDRESS=unix:path=$t/none USER=nobody \
     timeout 60 /usr/libexec/oni-blue/passwords status | jq -e '.login == "none" and .ssh == "keyring" and (.managers | length) == 5 and .clis.pass and .clis.gopass and .clis.lpass and .clis.rbw and (.clis.bw | not)'; rm -rf "$t" )
 grep -qx 'ExecStartPost=-/usr/libexec/oni-blue/passwords ssh-env' /usr/lib/systemd/user/gcr-ssh-agent.socket.d/10-oni-blue.conf
-test -L /etc/systemd/user/default.target.wants/oni-browser-keyring.service
-test -L /etc/systemd/user/default.target.wants/oni-browser-keyring.path
-( h=$(mktemp -d); HOME=$h /usr/libexec/oni-blue/browser-keyring && HOME=$h /usr/libexec/oni-blue/browser-keyring --list >/dev/null; rm -rf "$h" )
+test -L /etc/systemd/user/default.target.wants/oni-electron-keyring.service
+test -L /etc/systemd/user/default.target.wants/oni-electron-keyring.path
+( h=$(mktemp -d); HOME=$h /usr/libexec/oni-blue/electron-keyring && HOME=$h /usr/libexec/oni-blue/electron-keyring --list >/dev/null; rm -rf "$h" )
 test -L /etc/systemd/user/graphical-session.target.wants/oni-passwords-check.service
 STARSHIP_CONFIG=/usr/share/oni-blue/starship.toml starship print-config >/dev/null
 # Title-bar plugin must be built for this exact Hyprland, or it won't load

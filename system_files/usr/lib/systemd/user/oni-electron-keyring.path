@@ -1,14 +1,15 @@
 # Flatpak writes an app's menu entries last, once its files are in place, so a new entry
 # here means a new app (or an update) is ready: system installs (Bazaar) and your own.
+# Signal then has its setting before its first start.
 [Unit]
 # Not for the login screen: its user (greeter) runs user services too
 ConditionUser=!greeter
-Description=Watch for new browsers
+Description=Watch for new Electron apps
 
 [Path]
 PathChanged=/var/lib/flatpak/exports/share/applications
 PathChanged=%h/.local/share/flatpak/exports/share/applications
-Unit=oni-browser-keyring.service
+Unit=oni-electron-keyring.service
 
 [Install]
 WantedBy=default.target

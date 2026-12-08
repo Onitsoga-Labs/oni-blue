@@ -803,11 +803,11 @@ Desktop apps (`update_app` and friends in `ai-tools`):
   "basic text": saved on disk under a fixed key, not in the keyring. `ai-tools` adds
   `--password-store=gnome-libsecret` to the menu entry's `Exec=`, the launcher script and
   `ai-tools open` for an app whose files include `chrome-sandbox`,
-  `v8_context_snapshot.bin` or `chrome_crashpad_handler` (`chromium()`). No environment
-  variable does this. Tested 2026-12-07 with Claude Desktop 18.35363 and
+  `v8_context_snapshot.bin` or `chrome_crashpad_handler` (`chromium()`). The flag changes
+  only the store; `GNOME_DESKTOP_SESSION_ID` works too but makes Chromium take the desktop
+  for GNOME everywhere. Tested 2026-12-07 with Claude Desktop 18.35363 and
   `--enable-logging=stderr --v=1`: "BASIC_TEXT" without the flag, "GNOME_LIBSECRET" with
-  it. Chromium browsers from Flathub get it through their flags file (Saved passwords →
-  Browsers).
+  it. Flathub's Signal and Slack, and VS Code: Saved passwords → Browsers and Electron apps.
 - Apt repositories are read the way apt does: the key is imported into a throwaway GnuPG
   home and its fingerprint pinned, `InRelease` is used if there is one, else `Release`
   with `Release.gpg`, and the package's SHA-256 comes from the signed `Packages` list. On
@@ -3790,37 +3790,67 @@ on every account's PATH, so an agent can fetch a secret without anyone pasting i
   Proton Pass in a terminal). Its hint names the commands that hand a secret to a program
   without printing it: `op run`, `pass-cli run`, `gopass env`.
 
-**Browsers** (owner, 2026-12-07). Chromium browsers pick where to keep saved passwords
-and the key for cookies by the desktop's name, and on Hyprland they fell back to "basic":
-encrypted with a key that's the same on every computer. Every Chromium Flatpak on
-Flathub (Chrome, Chromium, Edge, Brave, Vivaldi, Opera, ungoogled Chromium) starts
-through cobalt (`refi64/cobalt`, in `org.chromium.Chromium.BaseApp`), which passes each
-line of `~/.var/app/<id>/config/<name>-flags.conf` to the browser. `<name>` is `Name=` in
-the app's `/app/etc/cobalt.ini`, else the id's last part, lowercased: `chrome`,
-`chromium`, `edge`, `brave`, `vivaldi`, `opera`.
-- `/usr/libexec/oni-blue/browser-keyring` adds `--password-store=gnome-libsecret` (with a
-  comment line) for each installed Flatpak that has a `cobalt.ini` and may talk to
-  `org.freedesktop.secrets` (its `metadata`), system and per-account installs. A flags
-  file that already mentions `password-store` stays as it is: that's how a person opts
-  out (`--password-store=basic`, or a `#` in front of ours). It follows Brave's
-  `MigrateFlagsFile`: an older `chrome-flags.conf` gets the line, and cobalt renames it.
-- `oni-browser-keyring.service` runs it at login; `oni-browser-keyring.path` runs it when
-  `exports/share/applications` changes in `/var/lib/flatpak` or `~/.local/share/flatpak`.
-  Flatpak writes those entries last, once the app's files are in place, so a browser
-  installed from Bazaar has the line before its first start. `browser-keyring --list`
-  shows what it found.
-- Only the flag, not `XDG_CURRENT_DESKTOP=GNOME` (Chromium would then pick the keyring
-  too, but portals and GTK read that name as well).
-- Cookies and passwords saved before stay readable: Chromium marks each value with the
-  key it used (`v10` for basic, `v11` for the keyring) and keeps the basic key for
-  reading. VM check `browser-keyring` (passed 2026-12-08): installs Chromium from
-  Flathub (a rerun takes the app out first), then checks the line appears by itself, a
-  person's own line stays, a cookie saved under basic still comes back, a new one starts
-  with `v11`, and Chromium's key is in the keyring. Chromium's log doesn't name the
-  backend at `--v=1`, so the check reads the cookie's prefix instead. Google Chrome
-  (`com.google.Chrome`, `chrome-flags.conf`) passed the same steps once by hand.
-- Electron apps from Flathub (Signal, Discord, Slack) have their own wrappers and
-  aren't covered.
+**Browsers and Electron apps** (owner, 2026-12-08). Chromium picks where to keep secrets
+by the desktop's name, and Hyprland isn't one it knows. Two parts of it answer differently:
+- Chromium's newer key code (`os_crypt_async`, `FreedesktopSecretKeyProvider`) picks the
+  keyring on a desktop it doesn't know. Browsers use it for saved passwords and cookies,
+  and Electron apps for cookies. Checked 2026-12-08 on Hyprland with no flag: Chromium 158
+  and Chrome 158 from Flathub saved cookies with the keyring's key (`v11`, not `v10`), and
+  so did Slack. Browsers need nothing.
+- Electron's `safeStorage` (an app's own tokens and keys) still uses the older code in
+  Electron 45, which falls back to "basic": a key that's the same on every computer.
+  Signal's own program, started with nothing set, kept its database key in plain text.
+  Electron's main branch dropped the older `safeStorage` methods in September 2026, so
+  this may go away as apps update; the VM check prints a note when it does.
+- ONI-299 (2026-12-07) added `--password-store=gnome-libsecret` to Flathub browsers'
+  flags files, before the first point was known. It was taken out on 2026-12-08. A line
+  it left behind (under `# ONI BLUE: keep saved passwords and cookies in the keyring`)
+  says what the browser does anyway; deleting it changes nothing.
+
+`/usr/libexec/oni-blue/electron-keyring` sets the store for the Electron apps it knows. It
+runs at login (`oni-electron-keyring.service`) and when `exports/share/applications`
+changes in `/var/lib/flatpak` or `~/.local/share/flatpak` (`oni-electron-keyring.path`).
+Flatpak writes those entries last, once the app's files are in place, so Signal has its
+setting before its first start. `electron-keyring --list` shows what it found.
+- Flatpaks get one variable in the account's Flatpak override (`flatpak override
+  --user`, kept in `~/.local/share/flatpak/overrides/<id>`), only for the apps in its
+  `ENV_APPS` list and only when the app may talk to `org.freedesktop.secrets` (its
+  `metadata`, then the system's and the account's overrides). An override that already
+  sets or unsets that variable (yours or the system's) stays; flatpak writes an unset one
+  as `NAME=` plus `unset-environment=NAME;`.
+  - Signal (`org.signal.Signal`): `SIGNAL_PASSWORD_STORE=gnome-libsecret`. Flathub's
+    launcher passes it as `--password-store`; its own default is `basic`, with a warning
+    at the first start that this skips. Signal moves an older account's plain-text
+    database key into the keyring and keeps the plain copy until a restart proves the
+    keyring's copy opens. After that, a start on `basic` stops at "Database error" until
+    the variable is back, so the script puts ours back if the override file is deleted.
+    Opt out before the move: `flatpak override --user --env=SIGNAL_PASSWORD_STORE=basic
+    org.signal.Signal`.
+  - Slack (`com.slack.Slack`, which calls `safeStorage`): its launcher passes nothing.
+    After `XDG_CURRENT_DESKTOP` and `DESKTOP_SESSION`, Chromium checks
+    `GNOME_DESKTOP_SESSION_ID`, which the script sets; nothing else in the app reads it
+    (GTK and portals read `XDG_CURRENT_DESKTOP`). Chromium in Slack then takes the desktop
+    for GNOME wherever it asks, proxy settings included: a proxy set only in `http_proxy`
+    may stop applying to Slack. Opt out: `flatpak override --user
+    --unset-env=GNOME_DESKTOP_SESSION_ID com.slack.Slack`.
+  - Not Discord: its Flathub package has no `org.freedesktop.secrets` permission, and
+    granting it would let Discord read every secret in the keyring.
+  - Add an app only after reading its launcher and what it does when the store changes.
+- VS Code (`ujust install-vscode`, `/usr/bin/code`) reads `"password-store"` from
+  `~/.vscode/argv.json`. The script writes the file with it if it's missing (VS Code then
+  keeps it), or adds the key after the opening brace of an existing one. A file that
+  already mentions `password-store` stays, and so does one it can't parse (JSON with
+  comments and trailing commas). Without it VS Code can't encrypt on Hyprland (its trace
+  log says "Encryption is available: false") and keeps secrets in memory only, so
+  sign-ins such as GitHub's are gone at its next start.
+- VM check `electron-keyring` (24 of 24 on 2026-12-08): installs Signal and Slack from
+  Flathub (a rerun takes them out first), and checks:
+  - the variable appears by itself, and a person's own value or unset variable stays;
+  - Signal moves an older plain-text key into the keyring and opens it after a restart;
+  - Signal's program on its own picks basic, and the keyring with `GNOME_DESKTOP_SESSION_ID`;
+  - Slack runs with it;
+  - VS Code (Microsoft's tarball, linked as `/usr/bin/code` for the test) gets the key in
+    `argv.json`, and can encrypt with it but not without it.
 
 **Should the keyring sync with a password manager?** (owner, 2026-12-07). No. Every
 desktop has two layers: the system keyring, where apps keep their own sign-ins

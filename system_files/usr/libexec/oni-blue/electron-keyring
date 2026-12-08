@@ -1,0 +1,196 @@
+#!/usr/bin/python3 -I
+"""Electron apps keep their own secrets in the keyring.
+
+Electron's safeStorage (an app's own tokens and keys) picks the store by the desktop's
+name. Hyprland isn't one it knows, so it falls back to "basic": encrypted with a key that's
+the same on every computer. (Cookies, and Chromium browsers, already use the keyring here:
+Chromium's newer key code picks it on desktops it doesn't know.)
+
+Flatpaks in ENV_APPS get one variable in your Flatpak override for them
+(flatpak override --user), if they may talk to the keyring (org.freedesktop.secrets). A
+value you set yourself stays, and so does a variable you unset
+(flatpak override --user --unset-env=NAME <id>).
+
+VS Code (the RPM from ujust install-vscode) reads "password-store" from ~/.vscode/argv.json.
+This writes it there, unless the file already mentions password-store.
+
+Runs as you: at login (oni-electron-keyring.service) and when a Flatpak app is installed
+(oni-electron-keyring.path). docs/MAINTAINING.md -> Saved passwords.
+
+    electron-keyring           add what's missing
+    electron-keyring --list    the apps it knows and where it sets them, changes nothing
+"""
+import configparser
+import json
+import os
+import re
+import subprocess
+import sys
+
+NOTE = 'ONI BLUE: keep sign-ins in the keyring (docs: Saved passwords)'
+HOME = os.path.expanduser('~')
+INSTALLS = ('/var/lib/flatpak/app', os.path.join(HOME, '.local/share/flatpak/app'))
+OVERRIDES = ('/var/lib/flatpak/overrides', os.path.join(HOME, '.local/share/flatpak/overrides'))  # yours last: it wins
+# Checked by hand (owner, 2026-12-08; both on Electron 45). Add an app only after reading
+# what its launcher passes and what the app does when the store changes: Signal stops with
+# an error if a later start uses the other store.
+ENV_APPS = {
+    # Its launcher passes --password-store=$SIGNAL_PASSWORD_STORE. Flathub sets basic and
+    # warns at the first start. Signal keeps its old key until a restart proves the
+    # keyring's copy opens.
+    'org.signal.Signal': ('SIGNAL_PASSWORD_STORE', 'gnome-libsecret'),
+    # Its launcher passes nothing. After XDG_CURRENT_DESKTOP and DESKTOP_SESSION, Chromium
+    # checks this old GNOME variable, which nothing else in the app reads (GTK and portals
+    # read XDG_CURRENT_DESKTOP).
+    'com.slack.Slack': ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'),
+    # Not Discord: its Flathub package can't reach the keyring, and allowing that would let
+    # it read every secret in it.
+}
+CODE = '/usr/bin/code'
+ARGV = os.path.join(HOME, '.vscode', 'argv.json')
+
+
+def keyfile(path):
+    """A Flatpak metadata or override file (names keep their case: variable names)."""
+    c = configparser.ConfigParser(interpolation=None, strict=False)
+    c.optionxform = str
+    try:
+        c.read(path, encoding='utf-8')
+    except (configparser.Error, OSError):
+        return None
+    return c
+
+
+def installed(app):
+    """The app's active folder, system install first, or None."""
+    for inst in INSTALLS:
+        active = os.path.join(inst, app, 'current', 'active')
+        if os.path.isdir(active):
+            return active
+    return None
+
+
+def may_use_keyring(app, active):
+    meta = keyfile(os.path.join(active, 'metadata'))
+    policy = meta.get('Session Bus Policy', 'org.freedesktop.secrets', fallback='') if meta else ''
+    for folder in OVERRIDES:
+        o = keyfile(os.path.join(folder, app))
+        if o and o.has_option('Session Bus Policy', 'org.freedesktop.secrets'):
+            policy = o.get('Session Bus Policy', 'org.freedesktop.secrets')
+    return policy in ('talk', 'own')
+
+
+def flatpaks():
+    """(app id, (variable, value)) for each app in ENV_APPS that's installed and may use the keyring."""
+    for app, var in ENV_APPS.items():
+        active = installed(app)
+        if active and may_use_keyring(app, active):
+            yield app, var
+
+
+def env_choice(app, name):
+    """True when an override (yours or the system's) sets or unsets the variable."""
+    for folder in OVERRIDES:
+        o = keyfile(os.path.join(folder, app))
+        if o and (o.has_option('Environment', name)
+                  or name in o.get('Context', 'unset-environment', fallback='').split(';')):
+            return True
+    return False
+
+
+def jsonc(text):
+    """(position just past the object's opening brace, whether a member follows, the parsed
+    object) for VS Code's argv.json (JSON with comments and trailing commas); None if it
+    isn't one."""
+    plain, i, n, brace = [], 0, len(text), None
+    while i < n:
+        c = text[i]
+        if c == '"':                                     # a string: copy it whole
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == '\\' else 1
+            plain.append(text[i:j + 1]); i = j + 1
+        elif text.startswith('//', i):
+            j = text.find('\n', i); i = n if j < 0 else j
+        elif text.startswith('/*', i):
+            j = text.find('*/', i + 2); i = n if j < 0 else j + 2
+        else:
+            if c == '{' and brace is None:
+                brace = (i + 1, len(''.join(plain)) + 1)
+            plain.append(c); i += 1
+    s = ''.join(plain)
+    try:
+        obj = json.loads(re.sub(r',(\s*[}\]])', r'\1', s))
+    except ValueError:
+        return None
+    if not isinstance(obj, dict) or brace is None:
+        return None
+    return brace[0], s[brace[1]:].lstrip()[:1] != '}', obj
+
+
+def code_choice():
+    try:
+        with open(ARGV, encoding='utf-8', errors='replace') as f:
+            return 'password-store' in f.read()
+    except OSError:
+        return False
+
+
+def add_code():
+    """Put "password-store" into argv.json. False when the file isn't one we can read."""
+    line = '\n\t// ' + NOTE + '\n\t"password-store": "gnome-libsecret"'
+    try:
+        with open(ARGV, encoding='utf-8') as f:
+            text = f.read()
+    except FileNotFoundError:
+        text = "// VS Code's command line options (Preferences: Configure Runtime Arguments)\n{\n}\n"
+    except (OSError, ValueError):
+        return False
+    found = jsonc(text)
+    if not found:
+        return False
+    at, more, _ = found
+    new = text[:at] + line + (',' if more else '') + text[at:]
+    checked = jsonc(new)
+    if not checked or checked[2].get('password-store') != 'gnome-libsecret':
+        return False
+    os.makedirs(os.path.dirname(ARGV), exist_ok=True)
+    tmp = ARGV + '.oni-new'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        f.write(new)
+    os.replace(tmp, ARGV)
+    return True
+
+
+def main(argv):
+    if argv == ['--list']:
+        for app, (name, _) in flatpaks():
+            print(f"{app}\t{name} in your Flatpak override\t{'set' if env_choice(app, name) else 'missing'}")
+        if os.path.exists(CODE):
+            print(f"code\t{ARGV}\t{'set' if code_choice() else 'missing'}")
+        return 0
+    if argv:
+        print(__doc__.strip().split('\n\n')[-1], file=sys.stderr)
+        return 2
+    failed = 0
+    for app, (name, value) in flatpaks():
+        if env_choice(app, name):
+            continue
+        r = subprocess.run(['/usr/bin/flatpak', 'override', '--user', f'--env={name}={value}', app],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        if r.returncode:
+            print(f'{app}: flatpak override failed: {r.stderr.strip()}', file=sys.stderr)
+            failed = 1
+        else:
+            print(f'{app}: {name}={value} in your Flatpak override')
+    if os.path.exists(CODE) and not code_choice():
+        if add_code():
+            print(f'code: "password-store": "gnome-libsecret" in {ARGV}')
+        else:
+            # Yours to fix (VS Code says so too); not a failure of this script
+            print(f"code: {ARGV} isn't JSON with comments; left as it is", file=sys.stderr)
+    return failed
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
