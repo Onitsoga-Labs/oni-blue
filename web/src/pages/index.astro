@@ -92,7 +92,7 @@ const galleryFull = await Promise.all(gallery.map(([img]) => full(img)));
 const facts = [
   `Fedora Silverblue ${FEDORA} with Universal Blue’s Homebrew, built as a bootc image every night for x86_64 and arm64`,
   'Every image is signed; PCs refuse an update we didn’t sign',
-  'A build reaches <code>:stable</code> only after it boots in a test VM',
+  'A build reaches <code>:stable</code> only after its x86 image boots in a test VM',
   'Apps live outside the image (Flatpak, Homebrew), so they update without a restart',
   'The DX edition adds Podman, toolbox, virt-manager, Ghostty and fish, set up properly',
 ];

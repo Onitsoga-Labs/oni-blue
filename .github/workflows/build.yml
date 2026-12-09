@@ -69,8 +69,13 @@ jobs:
         id: tags
         run: |
           OWNER="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
-          SHA="${GITHUB_SHA::12}"; DATE="$(date -u +%Y%m%d)"
+          SHA="${GITHUB_SHA::12}"
           for i in 1 2 3; do echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin && break; [ $i = 3 ] && exit 1; sleep 30; done
+          # The day in the build's version (the day the run started, image.yml), so the dated
+          # tags match it when the run crosses midnight UTC (build 103 got testing-20261209)
+          V="$(skopeo inspect --retry-times 3 "docker://$OWNER/$IMAGE_NAME:$SHA-amd64" | jq -r '.Labels["org.opencontainers.image.version"] // empty')" || V=""
+          DATE="$(cut -d. -f2 <<<"$V")"; [[ $DATE =~ ^[0-9]{8}$ ]] || DATE="$(date -u +%Y%m%d)"
+          echo "Version $V, dated tags $DATE"
           # GHCR answers 503 now and then; try each push 3 times
           push() { for i in 1 2 3; do podman manifest push --all "$@" && return 0; echo "push failed, try $i of 3"; sleep 30; done; return 1; }
           isos='[]'; : > refs.txt; : > tags.txt

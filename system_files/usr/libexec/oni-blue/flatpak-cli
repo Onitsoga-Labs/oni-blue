@@ -8,8 +8,10 @@
 # /run/media, never /tmp; Bitwarden sees only Downloads. Each run also gets the folder it
 # starts in and the folder of every path in its arguments ("-o /tmp/out.gcode", "-o/tmp/x",
 # "--outputdir=/tmp/x", Orca's "a.json;b.json"), as written (/mnt/x, not /var/mnt/x), so a
-# file in /tmp or /mnt works like one in your home folder. It ends with the command that
-# runs it (--die-with-parent): an agent's timeout stops the app too.
+# file in /tmp or /mnt works like one in your home folder. For bw and keepassxc-cli started
+# in the home folder itself, that's all of it, for that run: start them in a smaller folder
+# to share less. The app ends with the command that runs it (--die-with-parent, and
+# --watch-bus in a toolbox, where the app runs on the host): an agent's timeout stops it too.
 # docs/MAINTAINING.md -> 3D printing and maker boards, Saved passwords.
 name=${0##*/}
 pre=() env=() own= need=
@@ -36,7 +38,7 @@ esac
 rbw="rbw is here already: an unofficial Bitwarden command line that needs no app."
 
 if command -v flatpak >/dev/null 2>&1; then fp=(flatpak) host=
-elif command -v flatpak-spawn >/dev/null 2>&1; then fp=(flatpak-spawn --host flatpak) host=/run/host   # in a toolbox
+elif command -v flatpak-spawn >/dev/null 2>&1; then fp=(flatpak-spawn --host --watch-bus flatpak) host=/run/host   # in a toolbox
 else echo "$name: flatpak isn't available here." >&2; exit 127; fi
 if ! "${fp[@]}" info "$app" >/dev/null 2>&1; then
     if [[ $own ]]; then

@@ -183,12 +183,13 @@ grep -qx 'd /etc/oni-blue 0755 root root -' /usr/lib/tmpfiles.d/oni-blue-etc.con
 # line) with its app installed stays closed; a port typo in a saved rule drops that range
 # alone; an off rule above 1024 can't be deleted (its ports would open).
 if unshare -rn true 2>/dev/null; then
-  mkdir -p /tmp/fw/bad /tmp/fw/good /tmp/fw/typo /tmp/fw/kde/root/var/lib/flatpak/app/org.kde.kdeconnect
+  mkdir -p /tmp/fw/bad /tmp/fw/good /tmp/fw/typo /tmp/fw/kde/root/var/lib/flatpak/app/org.kde.kdeconnect /tmp/fw/bin
+  printf '#!/bin/sh\n[ "$3" = oni-firewall.service ]\n' > /tmp/fw/bin/systemctl; chmod 0755 /tmp/fw/bin/systemctl   # "ours is on"
   echo garbage > /tmp/fw/bad/x.nft
   echo 'add element inet oni_blue open_tcp { 22 }' > /tmp/fw/good/local.nft
   printf '%s\n' 'delete element inet oni_blue open_tcp { 1714-1764 }' 'delete element inet oni_blue open_udp { 1714-1764 }' > /tmp/fw/kde/local.nft
   echo '{"version":1,"rules":[{"id":"t","name":"T","ports":"80-70000, 81","proto":"tcp","on":true},{"id":"o","name":"O","ports":"53317","proto":"both","on":false}]}' > /tmp/fw/typo.json
-  unshare -rn bash -euc '
+  unshare -rn bash -euo pipefail -c '
     nft -c -f /usr/share/oni-blue/firewall/oni-blue.nft
     ONI_FW_DIR=/tmp/fw/bad ONI_FW_SAVED=/tmp/fw/bad.json /usr/libexec/oni-blue/firewall load 2>&1 | grep "yours are not" >/dev/null
     nft get element inet oni_blue open_tcp "{ 8080 }" >/dev/null
@@ -197,6 +198,13 @@ if unshare -rn true 2>/dev/null; then
     nft get element inet oni_blue open_tcp "{ 22 }" >/dev/null
     jq -e "any(.rules[]; .id == \"ssh\" and .on)" /tmp/fw/good.json >/dev/null
     ( ! grep -q element /tmp/fw/good/local.nft )
+    chmod 600 /tmp/fw/good.json; ONI_FW_DIR=/tmp/fw/good ONI_FW_SAVED=/tmp/fw/good.json /usr/libexec/oni-blue/firewall load
+    test "$(stat -c %a /tmp/fw/good.json)" = 644
+    cp /tmp/fw/good.json /tmp/fw/before.json   # a change even ours cannot load is undone
+    ( ! PATH=/tmp/fw/bin:$PATH ONI_FW_RULES=/tmp/fw/none.nft ONI_FW_DIR=/tmp/fw/good ONI_FW_SAVED=/tmp/fw/good.json /usr/libexec/oni-blue/firewall rule-on ssh off 2>/dev/null )
+    cmp /tmp/fw/good.json /tmp/fw/before.json
+    PATH=/tmp/fw/bin:$PATH ONI_FW_DIR=/tmp/fw/good ONI_FW_SAVED=/tmp/fw/good.json /usr/libexec/oni-blue/firewall rule-on ssh off >/dev/null
+    ( ! nft get element inet oni_blue open_tcp "{ 22 }" >/dev/null 2>&1 )
     ONI_FW_DIR=/tmp/fw/kde ONI_FW_SAVED=/tmp/fw/kde.json ONI_FW_ROOTFS=/tmp/fw/kde/root /usr/libexec/oni-blue/firewall load
     ( ! nft get element inet oni_blue open_tcp "{ 1720 }" >/dev/null 2>&1 )
     ( ! nft get element inet oni_blue open_udp "{ 1716 }" >/dev/null 2>&1 )
@@ -288,7 +296,8 @@ systemctl enable oni-flatpak-install.service  # desktop apps from Flathub (first
 systemctl enable oni-vendor-browsers.timer  # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily update of Chrome, Edge, Vivaldi from their makers)
 systemctl --global enable oni-vendor-browsers-notice.timer  # same shortcut: a notification when one of them stops getting updates
 systemctl --global enable oni-apps-status.service oni-apps-status.path  # a notice while they download
-chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status /usr/libexec/oni-blue/pdf-viewer
+chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status /usr/libexec/oni-blue/pdf-viewer /usr/libexec/oni-blue/flatpak-unused
+sh -n /usr/libexec/oni-blue/flatpak-unused; ( ! grep -rn -e '--system.*--unused' -e '--unused.*--system' /usr/share/oni-blue/just )   # flatpak-unused keeps other accounts' runtimes
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
 systemctl --global enable oo7-daemon.service  # the password store; takes the login password from pam_oo7 (its drop-in skips the greeter)
 # Saved passwords (docs/MAINTAINING.md -> Saved passwords): passwd re-keys the keyring too

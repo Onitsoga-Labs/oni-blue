@@ -60,6 +60,10 @@ class Fail(Exception):
     pass
 
 
+class Busy(Fail):
+    """Another run holds this app's lock: its files are that run's, never ours to clean up."""
+
+
 def why(e):
     """What went wrong: a Fail is already in the person's words, anything else gets its kind."""
     return str(e) if isinstance(e, Fail) else f'{type(e).__name__}: {e}'
@@ -580,7 +584,7 @@ def lock(a):
     try:
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        raise Fail(tr("%1 is already being installed or updated. Try again in a few minutes.", a['name']))
+        raise Busy(tr("%1 is already being installed or updated. Try again in a few minutes.", a['name']))
     return f
 
 
@@ -719,8 +723,8 @@ def install_app(a):
         except Exception as e:               # any error, not only ours: a line saying why, not a traceback
             print(why(e))
             ok = False
-            if not have_app(a):              # a first install that failed leaves nothing behind
-                shutil.rmtree(root(a), ignore_errors=True)
+            if not have_app(a) and not isinstance(e, Busy):   # a first install that failed leaves
+                shutil.rmtree(root(a), ignore_errors=True)        # nothing; a second one waits its turn
     if not ok:
         print(tr("%1 didn't install. The lines above say why.", a['name']))
         return False

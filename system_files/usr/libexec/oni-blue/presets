@@ -20,7 +20,7 @@ Nothing here runs at login or reload; only on a click (or once, at the first log
                 S = windows | mac | gnome | default
                 --cmd-copy: "Use ⌘ in apps, like a Mac" (Mac keys only)
                 --swap-alt-win: DMS's keyboardOptions gets altwin:swap_alt_win
-  presets reset                    everything back to ONI BLUE's defaults
+  presets reset                    everything back to ONI BLUE's defaults; gestures only while that plugin is on
   presets update                   download newer presets from GitHub (only when asked)
   presets validate FILE            check a presets file against the allowlist
   presets first-login              apply the installer's pick once (oni-presets-first-apply)
@@ -449,9 +449,13 @@ def scroll_for(presets, style):
     return dict(DEFAULT_SCROLL)
 
 
-def apply_gestures(values):
+def gestures_on():
     rc, out = dms("ipc", "call", "oniGestures", "ping", timeout=8)
-    if rc != 0 or not out.startswith("ONI_GESTURES_OK"):
+    return rc == 0 and out.startswith("ONI_GESTURES_OK")
+
+
+def apply_gestures(values):
+    if not gestures_on():
         return "plugin_off"
     for k in GESTURES:
         rc, out = dms("ipc", "call", "oniGestures", "set", k, values[k], timeout=8)
@@ -793,7 +797,9 @@ def main(argv):
                     return 2
             res = cmd_apply(**opts)
         elif cmd == "reset":
-            res = cmd_apply(keys="default", gestures="default", scroll="default", cmd_copy=False)
+            # Gestures only while the Gestures plugin is on, as in the Presets tab
+            res = cmd_apply(keys="default", gestures="default" if gestures_on() else None,
+                            scroll="default", cmd_copy=False)
         elif cmd == "update":
             res = cmd_update()
         elif cmd == "first-login":

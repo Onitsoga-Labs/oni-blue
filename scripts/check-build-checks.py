@@ -11,16 +11,28 @@ but the last, whose status is the group's.
 
 They also run with `pipefail`, so `cmd | grep -q x` fails at random: grep stops at the
 first match, and cmd's next write fails (SIGPIPE, or BrokenPipeError in Python). Write
-`cmd | grep x >/dev/null`, which reads everything.
+`cmd | grep x >/dev/null`, which reads everything. The same goes for every shell script
+the image ships that sets pipefail (RUNTIME), so those are checked for that too.
 
-    python3 scripts/check-build-checks.py            # the scripts that run build checks
-    python3 scripts/check-build-checks.py FILE...
+    python3 scripts/check-build-checks.py            # the build scripts, and the shipped ones
+    python3 scripts/check-build-checks.py FILE...    # these as build scripts
 """
+import glob
+import os
 import re
 import sys
 
 FILES = ["build_files/build.sh", "build_files/build-packages.sh", "nvidia/build.sh",
          "nvidia/checks.sh", "installer/build.sh"]
+RUNTIME = ["system_files/usr/libexec/oni-blue/*", "system_files/usr/libexec/oni-blue/bin/*",
+           "system_files/usr/bin/*", "installer/files/usr/libexec/oni-blue/*"]
+GREP_Q = re.compile(r"\|\s*grep((?:\s+-{1,2}[A-Za-z][\w-]*)*)")
+
+
+def grep_q(code):
+    """`| grep` with -q (alone or among other letters, in any option) or --quiet/--silent."""
+    return any(re.search(r"(?:^|\s)(?:-[A-Za-z]*q|--quiet|--silent)\b", m.group(1))
+               for m in GREP_Q.finditer(code))
 
 
 def commands(line):
@@ -96,7 +108,7 @@ def masked(text, inner=False):
     return found
 
 
-def check(path):
+def check(path, runtime=False):
     bad = 0
     lines = open(path, encoding="utf-8").read().split("\n")
     heredoc = None
@@ -117,20 +129,41 @@ def check(path):
         text = line.strip()
         if not text or text.startswith("#"):
             continue
-        code = "".join(c for _, c in commands(text))   # without the comment
-        if re.search(r"\|\s*grep\s+-[A-Za-z]*q", code):
+        cmds = commands(text)
+        code = "".join(c for _, c in cmds)   # without the comment
+        if grep_q(code):
             print(f"{path}:{start}: grep -q in a pipe fails at random with pipefail; "
                   f"write grep ... >/dev/null: {text[:100]}")
             bad += 1
-        if re.match(r"(if|elif|while|until)\b", text):
+        if runtime:
             continue
+        if re.match(r"(if|elif|while|until)\b", text):
+            # The condition is exempt from set -e; what runs after then/do on this line isn't
+            k = next((i for i, (_, c) in enumerate(cmds) if re.match(r"(then|do)\b", c)), None)
+            if k is None:
+                continue
+            rest = [(s, c) for s, c in cmds[k:] if c not in ("fi", "done")]
+            text = " ".join(f"{s} {c}" if s and i else c for i, (s, c) in enumerate(rest))
         for found in masked(text):
             print(f"{path}:{start}: set -e ignores this; write A; B or ( ! cmd ): {found[:120]}")
             bad += 1
     return bad
 
 
+def shipped():
+    """The shipped shell scripts that set pipefail."""
+    for p in sorted(f for g in RUNTIME for f in glob.glob(g)):
+        if not os.path.isfile(p) or os.path.islink(p):
+            continue
+        with open(p, encoding="utf-8", errors="replace") as f:
+            head = f.readline()
+            if re.match(r"#!.*\b(ba)?sh\b", head) and "pipefail" in head + f.read():
+                yield p
+
+
 bad = sum(check(p) for p in (sys.argv[1:] or FILES))
+if not sys.argv[1:]:
+    bad += sum(check(p, runtime=True) for p in shipped())
 if bad:
     sys.exit(f"{bad} build check(s) can't be trusted (see above).")
 print("Build checks: OK")

@@ -168,9 +168,12 @@ ok "Escape reaches it after the mouse moved over another window (it closed)" "! 
 
 # Two screens: you work on the second one (a headless output here), the picker must open
 # there and take the keyboard
+# Placed right of every screen: on a big VM screen (VM_RES=2560x1600) "auto" put it at
+# x=1280 with scale 2, inside the first screen, where the mouse can't reach it alone
 as hyprctl output create headless ONI-TEST >/dev/null; sleep 2
-echo "monitors: $(as hyprctl monitors -j | jq -c '[.[] | {name, x, width, focused}]')"
-HX=$(as hyprctl monitors -j | jq '.[] | select(.name == "ONI-TEST") | .x')
+HX=$(as hyprctl monitors -j | jq '[.[] | select(.name != "ONI-TEST") | .x + .width / .scale] | max | floor')
+as hyprctl eval "hl.monitor({ output = \"ONI-TEST\", mode = \"1920x1080\", position = \"${HX}x0\", scale = 1 })" >/dev/null; sleep 1
+echo "monitors: $(as hyprctl monitors -j | jq -c '[.[] | {name, x, width, scale, focused}]')"
 as hyprctl eval 'hl.dispatch(hl.dsp.focus({ monitor = "ONI-TEST" }))' >/dev/null
 mouse $((HX + 40)) 120; sleep 1
 echo "focused: $(as hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')"

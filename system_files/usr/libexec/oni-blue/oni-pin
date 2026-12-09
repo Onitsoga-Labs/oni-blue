@@ -443,8 +443,8 @@ def chip_kargs():
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, "/etc/crypttab")
-    except OSError:
-        pass
+    except OSError as e:   # the boot settings above are what unlock the disk; this only matches them
+        print(f"oni-passwd: /etc/crypttab not updated: {e}", file=sys.stderr)
     return True
 
 

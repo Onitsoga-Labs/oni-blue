@@ -514,7 +514,7 @@ artcraft state="on":
       off) for a in $(flatpak list --system --app --columns=application,origin | awk '$2 == "artcraft-oci" { print $1 }'); do
                flatpak uninstall --system -y "$a" || true
            done
-           flatpak uninstall --system -y --unused >/dev/null 2>&1 || true
+           /usr/libexec/oni-blue/flatpak-unused
            flatpak remote-delete --system --force artcraft-oci 2>/dev/null || true
            echo "ArtCraft's launcher and apps are gone, and nothing asks getartcraft.com any more."
            echo "Apps the launcher put in your home folder itself, if any, stay: remove them in the launcher first." ;;
@@ -742,7 +742,7 @@ install-vscode *args:
                 "baseurl=https://packages.microsoft.com/yumrepos/vscode" "enabled=1" "gpgcheck=1" \
                 "gpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/vscode.repo || exit 1
             rpm-ostree install --idempotent --apply-live -y code || rpm-ostree install --idempotent -y code \
-                || { rpm-ostree status --json | grep -q "\"code\"" || rm -f /etc/yum.repos.d/vscode.repo; exit 1; }
+                || { rpm-ostree status --json | grep "\"code\"" >/dev/null || rm -f /etc/yum.repos.d/vscode.repo; exit 1; }
             command -v code >/dev/null || exit 3
         fi' || rc=$?
     case $rc in
@@ -1009,8 +1009,8 @@ clean-system:
     set -u
     echo "Before: $(df -h --output=avail "$HOME" | tail -1 | tr -d ' ') free"
     /usr/libexec/oni-blue/housekeeping
-    echo "System apps: removing runtimes no app needs…"
-    flatpak uninstall --system --unused --noninteractive -y >/dev/null 2>&1 || true
+    echo "Apps: removing runtimes no app needs…"
+    /usr/libexec/oni-blue/flatpak-unused
     echo "System: removing cached update downloads and old versions beyond the last two…"
     rpm-ostree cleanup --base --repomd >/dev/null 2>&1 || true
     echo "After:  $(df -h --output=avail "$HOME" | tail -1 | tr -d ' ') free"

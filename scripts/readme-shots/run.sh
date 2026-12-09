@@ -10,7 +10,7 @@ cd "$(dirname "$0")/../.."
 RES="${SHOTS_RES:-2560x1600}"
 S=output/vmshare/shots; DEST=docs/images/showcase
 # The test VM answers on its monitor socket (a process search also matched other programs)
-vm_up() { [ -S output/monitor.sock ] && echo "info status" | socat -T2 - unix-connect:output/monitor.sock >/dev/null 2>&1; }
+vm_up() { local s="${VM_SOCKETS:-output}/monitor.sock"; [ -S "$s" ] && echo "info status" | socat -T2 - "unix-connect:$s" >/dev/null 2>&1; }
 command -v magick >/dev/null || { echo "Needs ImageMagick (magick)." >&2; exit 1; }
 
 BOOTED=

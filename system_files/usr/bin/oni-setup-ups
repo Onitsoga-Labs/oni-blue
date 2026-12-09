@@ -20,7 +20,7 @@ jq_edit() {   # jq_edit FILE ARGS...
   fi
 }
 
-dms_running() { timeout 5 dms ipc call plugins status oniUps 2>/dev/null | grep -qx 'loaded\|disabled'; }
+dms_running() { timeout 5 dms ipc call plugins status oniUps 2>/dev/null | grep -x 'loaded\|disabled' >/dev/null; }
 
 widget() {   # widget true|false: turn the UPS widget (Oni UPS) on or off
   # While DMS runs it owns both files and can overwrite them from memory, so go through

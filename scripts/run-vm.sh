@@ -46,6 +46,17 @@ ARCH="${VM_ARCH:-$HOST_ARCH}"   # the VM matches this PC: x86_64 or aarch64 (ARM
 [[ "$ARCH" == "$HOST_ARCH" || ( "$ARCH" == aarch64 && "$HOST_ARCH" == x86_64 ) ]] \
   || { echo "VM_ARCH=aarch64 is the one choice, on an x86 PC" >&2; exit 1; }
 DISK=output/qcow2/disk.qcow2 VARSFILE="output/VARS-$ARCH.fd" EXTRA=()
+# QEMU processes from this checkout already using disk $1 (any sockets): a second VM on it
+# would corrupt it, and a test install would delete it under the first
+disk_users() {
+  local here p; here="$(pwd -P)"
+  ps -eo pid=,comm= | awk '$2 ~ /qemu-system/ {print $1}' | while read -r p; do
+    [ "$(readlink "/proc/$p/cwd" 2>/dev/null)" = "$here" ] || continue
+    tr '\0' '\n' < "/proc/$p/cmdline" 2>/dev/null | grep -Fx -- "file=$1,if=virtio" >/dev/null && echo "$p"
+  done
+  return 0
+}
+in_use() { [ -z "$(disk_users "$1")" ] || { echo "A VM is already running on $1 (scripts/vm-stop.sh stops it)." >&2; exit 1; }; }
 if [[ -n "${VM_AUTOINSTALL:-}" ]]; then
   [[ -f "$VM_AUTOINSTALL" ]] || { echo "No answers file at $VM_AUTOINSTALL" >&2; exit 1; }
   ANSWERS="$(realpath "$VM_AUTOINSTALL")"
@@ -57,6 +68,7 @@ if [[ "${1:-}" == --iso ]]; then
   [[ "$ISO" != *,* ]] || { echo "The ISO's path can't have a comma (QEMU option)" >&2; exit 1; }
   DISK=output/iso/target.qcow2 VARSFILE="output/iso/VARS-$ARCH.fd"
   [[ "$ARCH" == "$HOST_ARCH" ]] || DISK="output/iso/target-$ARCH.qcow2"
+  in_use "$DISK"
   # A test install starts over: new empty disk, new boot settings
   [[ -n "${ANSWERS:-}" ]] && rm -f "$DISK" "$VARSFILE"
   mkdir -p output/iso   # not there yet when the ISO comes from VM_ISO
@@ -66,6 +78,7 @@ if [[ "${1:-}" == --iso ]]; then
   EXTRA=(-drive "file=$ISO,media=cdrom,readonly=on$THROTTLE" -boot order=dc)
   [[ -n "${ANSWERS:-}" ]] && EXTRA+=(-fw_cfg "name=opt/oni-blue/autoinstall,file=$ANSWERS")
 fi
+in_use "$DISK"
 
 # UEFI firmware: from nixpkgs on NixOS, from Fedora's edk2 packages on Oni Blue / Fedora.
 CODE="" VARS=""

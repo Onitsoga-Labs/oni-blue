@@ -224,6 +224,7 @@ Column {
             id: shadeRow
             width: parent.width
             readonly property var list: panel.hasColor ? CM.shades(panel.c, 9) : []
+            readonly property int selfAt: panel.hasColor ? CM.shadeAt(panel.c, 9) : -1
 
             Repeater {
                 model: shadeRow.list
@@ -232,7 +233,7 @@ Column {
                     id: shade
                     required property string modelData
                     required property int index
-                    readonly property bool isSelf: index === Math.floor(shadeRow.list.length / 2)
+                    readonly property bool isSelf: index === shadeRow.selfAt
                     width: shadeRow.width / shadeRow.list.length
                     height: 30
                     color: modelData

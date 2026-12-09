@@ -163,6 +163,23 @@ check "no share listed after Stop" until_st '(.shares | length) == 0'
 pkill -u oni -f 'oni-test-viewer'; pkill -u oni -f 'xdph-streaming-oni-test'
 
 echo
+echo "== 5b. Close app, Flatpak (its child-pid is bwrap as the sandbox's pid 1, which a TERM from outside never reaches)"
+fp=$(as flatpak list --app --columns=application 2>/dev/null | head -1)
+if [ -n "$fp" ]; then
+    running() { as flatpak ps --columns=application 2>/dev/null | grep -x "$fp" >/dev/null; }
+    bg flatpak-sleep flatpak run --command=sleep "$fp" 600
+    for _ in $(seq 30); do running && break; sleep 0.5; done
+    check "a Flatpak app runs ($fp, sleep 600 in its sandbox)" running
+    as /usr/libexec/oni-blue/privacy-apps close-app "$fp"
+    for _ in $(seq 20); do running || break; sleep 0.5; done
+    stopped() { ! running; }
+    check "Close app ends it (privacy-apps close-app $fp)" stopped
+    running && { echo "  still running: $(as flatpak ps 2>/dev/null)"; as flatpak kill "$fp" 2>/dev/null; }
+else
+    echo "  SKIP no Flatpak app here"
+fi
+
+echo
 echo "== 6. DMS log"
 log=$(as journalctl --user -u dms --since "$t0" --no-pager 2>/dev/null | grep -i 'oniPrivacy\|Privacy\(Daemon\|Widget\|Settings\)' | grep -iE 'error|warn|TypeError|ReferenceError|not defined|unavailable' \
     | grep -v 'oniPrivacy_state.json failed: File does not exist\|not placed in the graphics scene' | head -20)

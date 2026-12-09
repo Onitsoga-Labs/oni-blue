@@ -114,8 +114,11 @@ an hour. Now:
     editing system files or `build.sh` reuses that layer. It sees only
     `/etc/sysusers.d` and `/etc/greetd/config.toml` from system_files: a new file the
     package install needs goes in the Containerfile's COPY lines above it.
-  - RPMs stay in the build cache `/var/cache/libdnf5` (`keepcache=1`), shared by all
-    stages. Never add `dnf5 clean all`: it empties that cache. The cache is never in the image.
+  - RPMs stay in the build cache `/var/cache/libdnf5` (`keepcache=1`). The main stage has
+    one cache, and each throwaway stage its own (`id=dnf-hyprbars`, `dnf-xembed`,
+    `dnf-icons`): they build at the same time (`podman build --jobs=0`), and two dnf runs
+    must never share a cache. Never add `dnf5 clean all`: it empties the cache. The cache is
+    never in the image.
   - `scripts/build.sh` skips the PIN test when nothing it tests changed since it last
     passed (`output/.test-pin-passed`: its files, the image's packages and PAM config).
   - CI starts from an empty cache each run, so published builds still download everything.
@@ -1423,7 +1426,9 @@ To check in the VM: pin an app, rewrite its `.desktop` file in place with a new 
 `journalctl --user -u oni-apps-rescan` shows one run per change.
 Rename a pinned app's file, or add a second entry with the same `StartupWMClass` and a
 newer file: `ls ~/.local/share/applications` shows the `<pin>.desktop` alias, and the
-pin opens the new one.
+pin opens the new one. Offline, in seconds and in CI: `scripts/test-dock-pins/run.sh`
+(renamed entry, unpinned, two entries with one window class, your own file, nothing to
+open, `session.json` caught half-written).
 
 ### Who can update (owner, 2026-12-05)
 
@@ -1476,7 +1481,11 @@ nothing without `OnCalendar=`). Each of those services has `ExecCondition=/usr/b
 network the run is skipped, not failed. The weekly clean-up (`oni-housekeeping.timer`,
 no network needed) uses the same settings with `OnCalendar=weekly`. `oni-flatpak-update.service` runs no `flatpak uninstall --unused`
 after the update: as root it counts only root's own apps, so it removed the runtimes of
-apps people installed just for themselves. `ujust clean-system` does it as the person.
+apps people installed just for themselves. `ujust clean-system` and `ujust artcraft off`
+run `/usr/libexec/oni-blue/flatpak-unused` as the person instead. Run by you, Flatpak counts
+the system's apps and yours, still not another account's (`flatpak_dir_list_unused_refs` in
+Flatpak's `flatpak-dir.c`, checked 2026-12-09). So with a second account on the PC it cleans
+only your own runtimes and leaves the system's.
 
 ### Accounts (owner, 2026-12-06)
 
@@ -1753,7 +1762,8 @@ the same draft as picking that style in Keys, Gestures (only while the Gestures 
 on) and Scrolling, saved by the same `presets apply`. It shows picked only when every part
 is that style (`allOf`); a mix, or an older account still on `default`, shows none picked.
 Nothing is rewritten for such an account: `default` stays valid in the helper and its state,
-and "Back to Oni Blue's defaults" (`presets reset`) still sets it.
+and "Back to Oni Blue's defaults" (`presets reset`) still sets it. Both leave gestures out
+while the Gestures plugin is off (until 2026-12-09 `presets reset` failed then).
 
 **Nothing applies until Save** (owner, 2026-11-30). A tile, the ⌘ switches or "Back to
 Oni Blue's defaults" only changes a draft in the tab, which the lists show as a preview.
@@ -3857,8 +3867,11 @@ never stops WirePlumber and sound.
   camera is `kept`. With the camera on and the popout closed it doesn't run, and what it
   found is dropped.
 - Close for a Flatpak app: PipeWire has only its process id inside the sandbox, so Close
-  runs `privacy-apps close-app <app id>`: `SIGTERM` to the sandbox's main process
-  (`child-pid` from `flatpak ps`; `flatpak kill` would send `SIGKILL`).
+  runs `privacy-apps close-app <app id>`: `SIGTERM` to the app, the oldest child of each
+  sandbox's `child-pid` (from `flatpak ps`). That `child-pid` is bwrap as the sandbox's
+  pid 1, with no signal handlers, so the kernel drops a `SIGTERM` sent to it from outside
+  (until 2026-12-09 Close did nothing for Flatpaks). `flatpak kill` would send `SIGKILL`.
+  The `privacy` VM check closes a Flatpak running `sleep`.
 - Root helper safety: through pkexec (`PKEXEC_UID` set) it only takes `off` and `on`;
   `detach` checks the interface name and does nothing unless the file exists.
   `com.onitsoga.oniblue.camera.policy` is `allow_active yes` for that exact path only.
@@ -3940,12 +3953,17 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   for each port and protocol counts, and a TCP and a UDP line that agree become one line
   for both (the old Apps card wrote two, so KDE Connect's close lines match its rule). A
   close line that overlaps a default rule whose app is here turns that rule off: on wins,
-  so leaving it on would reopen a port closed before the update. The lines leave
-  `local.nft` only once the rules file is written (a failed write keeps them for the next
-  boot). The unit's `ProtectHome=read-only` lets the first load see apps installed per
+  so leaving it on would reopen a port closed before the update. The new rules file and
+  `local.nft` without those lines are both written first, then moved in, so a full disk
+  changes neither and the next boot tries again. Not handled, on purpose: Web server's two
+  old lines (80/tcp, 443/tcp) become "Port 80" and "Port 443" rules (the ports stay open as
+  before), and one old close line covering part of an app rule (22000/tcp alone) turns the
+  whole rule off. Only a PC on a build from before 2026-12-07 can meet either, and it errs
+  closed. The unit's `ProtectHome=read-only` lets the first load see apps installed per
   account (`~/.local/share/flatpak`, Homebrew in `/var/home/linuxbrew`); `true` hid
   `/var/home`, and their rules started off. The helper sets `umask 022`: the Security app
-  reads the rules file as the person, even after a `sudo` from a `umask 077` shell. At boot that
+  reads the rules file as the person, even after a `sudo` from a `umask 077` shell, and each
+  load makes a file saved that way readable again. At boot that
   is `oni-firewall.service`, whose `ProtectSystem=full` keeps `/etc` read-only except
   `/etc/oni-blue` (`ReadWritePaths`; `tmpfiles.d/oni-blue-etc.conf` makes the folder).
   Without that line the save failed at every boot until the first change (VM, 2026-12-08).
@@ -3958,7 +3976,10 @@ Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same pr
   ssh` and scripts: every rule with exactly those ports and protocol turns on or off, else
   a new "Port 8080" rule is added. `close` changes nothing and exits 5 when another rule
   that's on opens the port (Web server for `close 80/tcp`): on wins, so it would stay
-  open. The message names the rule. ssh: `ujust ssh on` (opens 22, enables sshd).
+  open. The message names the rule. ssh: `ujust ssh on` (opens 22, enables sshd). When
+  even our own rules won't load after a change, the change is undone and the command
+  exits 1, so the Security app shows the rules in force (a new rule saved twice was
+  added twice before 2026-12-09).
 - Tests: `build_files/build.sh` loads the rules in a throwaway namespace (8080 open,
   53317 closed by its off rule, an old `open 22` line moved to the SSH rule, KDE Connect's
   old TCP and UDP close lines still closed with the app there, a broken personal file that

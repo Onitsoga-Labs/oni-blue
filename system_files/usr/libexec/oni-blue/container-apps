@@ -206,6 +206,8 @@ def sync():
             # The app's own name, unless the PC, you or another container has it already
             taken_by_box = owned(f"{APPS}/{base}") not in (None, cname)
             target = base if base not in taken and not taken_by_box else f"{cname}-{base}"
+            if target != base and target in taken:
+                continue                  # yours under that name too: distrobox-export names its copies so
             e = cp["Desktop Entry"]
             if target != base:
                 e.setdefault("StartupWMClass", base[:-len(".desktop")])

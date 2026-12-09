@@ -7,7 +7,7 @@ ASKED="$HOME/.local/state/oni-blue/ups-asked"
 # Already set up and running? Nothing to ask.
 upsc ups@localhost >/dev/null 2>&1 && exit 0
 # UPower sees USB battery backups on its own, with no setup and no admin rights
-upower -e 2>/dev/null | grep -q '/ups_' || exit 0
+upower -e 2>/dev/null | grep '/ups_' >/dev/null || exit 0
 
 mkdir -p "${ASKED%/*}"
 # The person's language (DMS's Language setting, then the system locale); %1 is $2

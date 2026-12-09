@@ -1,0 +1,14 @@
+#!/bin/sh
+# Removes Flatpak runtimes no app needs: `ujust clean-system` and `ujust artcraft off`, as you.
+# For the system's runtimes Flatpak counts the system's apps and yours as users, not the
+# apps other accounts installed "just for me" (flatpak_dir_list_unused_refs in Flatpak's
+# flatpak-dir.c). With another account on this PC the system's runtimes stay, so its apps
+# keep starting; each account's own runtimes go when it runs this. docs/MAINTAINING.md ->
+# Updates on a schedule.
+flatpak uninstall --user --unused --noninteractive -y >/dev/null 2>&1 || true
+others=$(getent passwd | awk -F: -v me="$(id -un)" '$3 >= 1000 && $3 < 60000 && $1 != me && $7 !~ /(nologin|false)$/' | wc -l)
+if [ "$others" -eq 0 ]; then
+    flatpak uninstall --system --unused --noninteractive -y >/dev/null 2>&1 || true
+else
+    echo "Runtimes shared by the system's apps stay: another account on this PC may run its own apps on them."
+fi

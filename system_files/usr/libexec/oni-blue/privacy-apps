@@ -4,7 +4,7 @@
 #                              directly (/dev/video*), not through PipeWire
 #   privacy-apps close PID     close the app PID belongs to (its main process, politely)
 #   privacy-apps close-app ID  close a Flatpak app (PipeWire knows only its PID inside
-#                              the sandbox): its sandbox's main process, politely
+#                              the sandbox): the app in each of its sandboxes, politely
 # docs/MAINTAINING.md -> Privacy controls.
 set -euo pipefail
 [ "$(id -u)" != 0 ] || { echo "privacy-apps: not as root" >&2; exit 2; }
@@ -38,7 +38,11 @@ close)
     ;;
 close-app)
     [[ ${2:-} =~ ^[A-Za-z0-9_.-]+$ ]] || exit 2
-    flatpak ps --columns=application,child-pid | awk -F'\t' -v id="$2" '$1 == id && $2 > 1 {print $2}' | xargs -r kill -TERM
+    # child-pid is bwrap as pid 1 of the sandbox: it has no signal handlers, so the kernel
+    # drops a TERM sent from outside. Its oldest child is the app; when that ends, so does
+    # the sandbox.
+    flatpak ps --columns=application,child-pid | awk -F'\t' -v id="$2" '$1 == id && $2 > 1 {print $2}' |
+    while read -r c; do kill -TERM "$(pgrep -o -P "$c" || echo "$c")" 2>/dev/null || true; done
     ;;
 *)
     sed -n '2,8p' "$0" >&2; exit 2 ;;

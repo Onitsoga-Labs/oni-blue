@@ -67,18 +67,24 @@ first_rules() {
 
 rules_json() { if [ -s "$SAVED" ]; then cat "$SAVED"; else first_rules; fi; }
 
-# Root: write the rules once, then drop the old lines from local.nft (they're rules now; a
-# failed write keeps them, for the next try)
+# Root: write the rules once and drop the old lines from local.nft (they're rules now). Both
+# new files are written first, then moved in: a full disk changes neither, for the next try.
+# A file saved by a umask 077 sudo is made readable again (the Security app reads it as you).
 saved() {
-    [ -s "$SAVED" ] && return 0
-    { mkdir -p "${SAVED%/*}" && first_rules > "$SAVED.new" && mv "$SAVED.new" "$SAVED"; } || return 1
-    [ ! -f "$LOCAL" ] || sed -i "/$OLD/d" "$LOCAL"
+    [ -s "$SAVED" ] && { chmod a+r "$SAVED" 2>/dev/null || true; return 0; }
+    mkdir -p "${SAVED%/*}" && first_rules > "$SAVED.new" || return 1
+    if [ -f "$LOCAL" ]; then
+        { sed "/$OLD/d" "$LOCAL" > "$LOCAL.new" && mv "$LOCAL.new" "$LOCAL"; } || { rm -f "$SAVED.new" "$LOCAL.new"; return 1; }
+    fi
+    mv "$SAVED.new" "$SAVED"
 }
 
-# $@: jq arguments ending with a filter on {version, rules}; writes the result
+# $@: jq arguments ending with a filter on {version, rules}; writes the result. PREV keeps
+# the rules before the first change, for apply to put back.
 edit() {
     saved
     local new
+    [ -n "${PREV+x}" ] || PREV=$(cat "$SAVED")
     new=$(jq "$@" "$SAVED")
     printf '%s\n' "$new" > "$SAVED.new" && mv "$SAVED.new" "$SAVED"
 }
@@ -143,7 +149,7 @@ load() {
     # One of your files has an error: ours alone, so the firewall is never down. That still
     # counts as loaded: the service stays on, so rule changes keep applying and the Security
     # app shows it on (`ujust firewall status` names the error)
-    batch | nft -f -
+    batch | nft -f - || return 1
     echo "oni-firewall: a file in $DIR has an error (above). ONI BLUE's rules are on, yours are not." >&2
 }
 
@@ -160,8 +166,16 @@ ports() {
 }
 
 onoff() { case ${1:-} in on) echo true ;; off) echo false ;; *) usage ;; esac; }
-# After a rule changes: loaded now while ours is on; off or with firewalld, kept for later
-apply() { if systemctl -q is-active oni-firewall.service; then load; fi; }
+# After a rule changes: loaded now while ours is on; off or with firewalld, kept for later.
+# If even ours won't load, the change is undone, so the rules shown are the ones in force.
+apply() {
+    systemctl -q is-active oni-firewall.service || return 0
+    load && return 0
+    printf '%s\n' "$PREV" > "$SAVED.new" && mv "$SAVED.new" "$SAVED"
+    load || true
+    echo "The firewall couldn't load that change, so nothing changed. ujust firewall status says why." >&2
+    exit 1
+}
 newid() { echo "r$(date +%s%N)"; }
 
 case "${1:-}" in
@@ -234,7 +248,7 @@ case "${1:-}" in
             then .rules |= map(if .ports == $ports and .proto == $proto then .on = $on else . end)
             else .rules += [{id: $id, name: "Port \($ports)", icon: "lan", ports: $ports, proto: $proto, on: $on}] end'
     done
-    load
+    apply
     if [ "$op" = open ]; then echo "$* open to your network. It stays open after updates."
     else echo "$* closed. It stays closed after updates."; fi
     [[ " $* " == *" 22/tcp "* ]] && [ "$op" = open ] && ! systemctl -q is-active sshd.service &&

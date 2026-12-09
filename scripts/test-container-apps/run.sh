@@ -113,6 +113,14 @@ check "your file is untouched" is "$(cat "$APPS/oni-test-own.desktop")" "$mine"
 rmbox a; run
 check "…and still there after toolbox rm" is "$(cat "$APPS/oni-test-own.desktop")" "$mine"
 check "the container's copy is gone" test ! -e "$APPS/a-oni-test-own.desktop"
+new_home h5b; box a
+printf '[Desktop Entry]\nType=Application\nName=Mine\nExec=mine\n' > "$APPS/oni-test-own.desktop"
+printf '[Desktop Entry]\nType=Application\nName=Exported\nExec=distrobox-enter -n a -- oni-test-own\n' > "$APPS/a-oni-test-own.desktop"
+exported=$(cat "$APPS/a-oni-test-own.desktop")
+app a oni-test-own; run
+check "your own a-oni-test-own.desktop (distrobox-export's name) is untouched" is "$(cat "$APPS/a-oni-test-own.desktop")" "$exported"
+rmbox a; run
+check "…and still there after toolbox rm" is "$(cat "$APPS/a-oni-test-own.desktop")" "$exported"
 
 echo "== Distrobox, and entries that never show"
 new_home h6; box arch distrobox

@@ -44,12 +44,13 @@ jobs:
       - name: Every build check can fail
         run: python3 scripts/check-build-checks.py
 
-      # Seconds each, no image needed: launcher entries for toolbox apps, and the AI apps'
-      # download feeds, menu entries and failed updates
-      - name: Offline tests (container apps, AI tools)
+      # Seconds each, no image needed: launcher entries for toolbox apps, dock pins after an
+      # app's entry changes, and the AI apps' download feeds, menu entries and failed updates
+      - name: Offline tests (container apps, dock pins, AI tools)
         if: matrix.arch == 'amd64'
         run: |
           bash scripts/test-container-apps/run.sh
+          bash scripts/test-dock-pins/run.sh
           python3 scripts/test-ai-tools/run.py
 
       - name: Make room on the runner

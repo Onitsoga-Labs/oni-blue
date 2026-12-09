@@ -54,7 +54,7 @@ case "${1:-}" in
     for f in "${fingers[@]}"; do grep -qx "$f" <<<"$have" || { next="$f"; break; }; done
     [ -n "$next" ] || { json false full; exit 1; }
     # fprintd-enroll prints "Enroll result: enroll-stage-passed" per touch, "enroll-completed" at the end
-    if timeout 120 fprintd-enroll -f "$next" "$user" 2>&1 | tee /dev/stderr | grep -q 'enroll-completed'; then
+    if timeout 120 fprintd-enroll -f "$next" "$user" 2>&1 | tee /dev/stderr | grep 'enroll-completed' >/dev/null; then
       json true
     else failed "${PIPESTATUS[0]}" finger; exit 1; fi ;;
   finger-remove)

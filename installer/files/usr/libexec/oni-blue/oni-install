@@ -174,7 +174,7 @@ auto_answers() { # prints the checked answers as one JSON line; fails without va
 # Prints "set", or nothing when the chip had one already.
 tpm_lockout() {
     local auth
-    tpm2_getcap properties-variable 2>/dev/null | grep -q 'lockoutAuthSet: *0' || return 0
+    tpm2_getcap properties-variable 2>/dev/null | grep 'lockoutAuthSet: *0' >/dev/null || return 0
     auth="$(head -c 32 /dev/urandom | base64 | tr -d '=+/\n' | head -c 40)"
     install -d -m 0700 "$(dirname "$1")"
     ( umask 077; printf '%s' "$auth" > "$1" ) && sync "$1" || return 0
@@ -555,8 +555,12 @@ cmd_finish() {
     # The password rule, again here (the wizard has it): it locks the disk. Test installs
     # (fw_cfg answers) keep oni/oni.
     if [ "$(cat "$RUN/encrypt" 2>/dev/null)" = 1 ] && ! auto_answers >/dev/null 2>&1; then
-        local min=10; [ "$chip" = 1 ] && min=6
-        [ "${#pass}" -ge "$min" ] || die "The password must have at least $min characters."
+        # The wizard's own hint word for word, so it shows in the person's language
+        if [ "$chip" = 1 ]; then
+            [ "${#pass}" -ge 6 ] || die "At least 6 characters, not a common one: it locks the disk. This computer's security chip stops anyone guessing it."
+        else
+            [ "${#pass}" -ge 10 ] || die "At least 10 characters, hard to guess: it locks the disk. A few words with spaces are easy to remember."
+        fi
     fi
 
     # Wait for the copy (start runs in the background)
@@ -657,7 +661,7 @@ cmd_finish() {
         *) loc=en_US ;;
     esac
     # glibc-all-langpacks is in the image; a missing locale falls back to English
-    chroot "$d" locale -a 2>/dev/null | grep -qix "${loc}.utf8" || loc=en_US
+    chroot "$d" locale -a 2>/dev/null | grep -ix "${loc}.utf8" >/dev/null || loc=en_US   # not -q: pipefail
     echo "LANG=${loc}.UTF-8" > "$d/etc/locale.conf"
     echo "system language: ${loc}.UTF-8" >> "$LOG"
     echo "KEYMAP=$keymap" > "$d/etc/vconsole.conf"

@@ -330,12 +330,21 @@ function inkOn(c) {
 
 // ── Shades: darker to lighter, the color itself in the middle ──
 // Steps are even in OKLCH lightness, so they look even to the eye.
+var SHADE_LO = 0.18, SHADE_HI = 0.96;
+
+// Where the color itself sits among count shades: the middle, or the end of the side it
+// has no room on (black, white, a color past the darkest or lightest step), so no two
+// swatches are the same
+function shadeAt(c, count) {
+    var L = toOklch(c).L;
+    return L <= SHADE_LO ? 0 : L >= SHADE_HI ? count - 1 : Math.floor(count / 2);
+}
+
 function shades(c, count) {
     count = count || 7;
     var o = toOklch(c);
-    // A color darker than the darkest step (or lighter than the lightest) is its own end
-    var lo = Math.min(0.18, o.L), hi = Math.max(0.96, o.L);
-    var mid = Math.floor(count / 2);
+    var lo = SHADE_LO, hi = SHADE_HI;
+    var mid = shadeAt(c, count);
     var out = [];
     for (var i = 0; i < count; i++) {
         if (i === mid) {

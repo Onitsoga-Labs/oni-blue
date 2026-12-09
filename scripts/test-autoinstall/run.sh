@@ -189,7 +189,7 @@ check "finish: no plain password slot next to the chip (only when the chip is of
 check "finish: the chip gets the new PIN as NEWPIN (PIN alone waits for a prompt)" grep -q 'NEWPIN="$pass" PIN="$pass" systemd-cryptenroll' "$BACKEND"
 check "finish: a failed chip falls back to a plain slot only for 10 characters" grep -q '\[ "${#pass}" -ge 10 \] || die "The security chip' "$BACKEND"
 check "finish: the recovery key goes to the wizard only, never the log" bash -c 'grep -q "echo \"RECOVERY \$rk\"" "$0" && ! grep -q "RECOVERY.*>> *\"\$LOG\"" "$0"' "$BACKEND"
-check "finish: the password rule (10, or 6 with the chip) is checked here too" grep -q 'local min=10; \[ "$chip" = 1 \] && min=6' "$BACKEND"
+check "finish: the password rule (10, or 6 with the chip) is checked here too, in the wizard's words" bash -c 'grep -q "\[ \"\${#pass}\" -ge 6 \] || die \"At least 6 characters" "$0" && grep -q "\[ \"\${#pass}\" -ge 10 \] || die \"At least 10 characters" "$0"' "$BACKEND"
 
 echo "== backend: the wizard's language is the system's language"
 langblock() { # langblock LANG [KEYMAP]: finish's lines on a fake system; prints locale.conf

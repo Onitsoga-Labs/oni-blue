@@ -164,6 +164,8 @@ pr apply --gestures default --scroll default > /dev/null
 ck "back: Mac-like gestures, touchpad traditional" '[ "$(fake gestures.json "d[\"swipe3h\"], d[\"swipe3down\"]") $(fake settings.json "d[\"touchpadNaturalScroll\"]")" = "('"'"'desktops'"'"', '"'"'closeOverview'"'"') False" ]'
 FAKE_GESTURES_OFF=1 pr apply --gestures mac > $H/out.json
 ck "Gestures plugin off: says so, state unchanged" '[ "$(j $H/out.json "d[\"gestures\"]") $(state "d[\"gestures\"]")" = "plugin_off default" ]'
+FAKE_GESTURES_OFF=1 pr reset > $H/out.json; rc=$?
+ck "Gestures plugin off: reset still works, gestures left out" '[ $rc = 0 ] && [ "$(j $H/out.json "d[\"ok\"], d[\"gestures\"]")" = "(True, None)" ]'
 
 echo "== D: the person's own Lua in binds-user.lua is never lost"
 newhome D

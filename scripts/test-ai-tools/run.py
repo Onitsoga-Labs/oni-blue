@@ -8,6 +8,7 @@ Must end with "failed 0".
 """
 import base64
 import contextlib
+import fcntl
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -266,6 +267,15 @@ try:
     check('an install that fails on something unexpected says why in a line, not a traceback',
           got is False and "KeyError: 'icon.png'" in out.splitlines(), (got, out, err))
     check('…and leaves nothing behind', not os.path.exists(r), os.path.exists(r) and os.listdir(r))
+
+    mk(f'{r}/.dl.other/download')                                  # another first install, still running
+    with open(f'{r}/.lock', 'w') as held:
+        fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        got, out, err = run(m.install_app, ag)
+    check('a second install while one runs says so', got is False and tr(
+        '%1 is already being installed or updated. Try again in a few minutes.', ag['name']) in out, (got, out, err))
+    check("…and leaves the running one's files alone", os.path.isfile(f'{r}/.dl.other/download'))
+    shutil.rmtree(r, ignore_errors=True)
 
     mk(f'{r}/1.0.0/antigravity', '#!/bin/sh\n', 0o755)
     os.symlink('1.0.0', f'{r}/current')
