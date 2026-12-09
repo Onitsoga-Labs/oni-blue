@@ -245,10 +245,10 @@ apps stay. With Secure Boot on, a blue screen asks about a key at the next resta
 graphics card. Blender's Cycles can render with the card too. On NVIDIA, Blender from
 Bazaar already does; on AMD and Intel, run `ujust blender-gpu` once. It adds Blender from
 blender.org as **Blender (GPU rendering)**, tells you which card it renders with, and keeps
-it updated. A 3D mouse (3Dconnexion SpaceMouse) works as soon as you plug it in. Keep
-Blender's drawing backend on OpenGL, its default: set to Vulkan (Preferences → System),
-Blender closes as soon as it opens, a Blender bug. To get it back, run
-`flatpak run org.blender.Blender --gpu-backend opengl` and switch the setting back.
+it updated. A 3D mouse (3Dconnexion SpaceMouse) works as soon as you plug it in. Leave
+Blender's drawing backend (Preferences → System) on OpenGL, the default. With Vulkan, a
+Blender bug closes it as soon as it opens. If that happens, run
+`flatpak run org.blender.Blender --gpu-backend opengl` and set it back to OpenGL.
 
 ### Work apps
 
