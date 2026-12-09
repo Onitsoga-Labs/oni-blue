@@ -3980,7 +3980,9 @@ intuitive, nothing left to guessing. It runs only while open: closing the window
   password opens the disk, so only it changes the disk's password, the recovery key and the
   chip (`main` in `oni-pin disk --json`; `no("main")` otherwise), and only it may log in
   automatically. Owner (2026-12-03): one password for the main account and the disk, like
-  an Android phone's owner; other accounts never touch the disk.
+  an Android phone's owner; other accounts never touch the disk. On a disk that isn't
+  encrypted no password opens it, so the window calls the main account Administrator and
+  leaves the disk out of Accounts and Auto-login (2026-12-09).
 - **Other accounts** change their own password and PIN; the disk is never tried (a second
   admin's change used to try the chip and cost a wrong try).
 - **Admins** reset another account's password, never their own (change it as usual) and
@@ -3995,7 +3997,7 @@ intuitive, nothing left to guessing. It runs only while open: closing the window
 | Launcher | `/usr/libexec/oni-blue/security-app [page]` (`password`, `pin`, `finger`, `autologin`, `passwords`, `accounts`, `firewall`): focuses the open window (`hyprctl clients -j`, title and class), else `ONI_SECURITY_PAGE=page exec qs -n -p …/shell.qml`. `com.onitsoga.OniBlue.Security.desktop` runs it, icon `security-high`, keywords for firewall, password, PIN and the rest. `firewall-app` is gone (build check) |
 | Title bar | None (`org\.quickshell	nobar	Security` in `hypr/hyprbars-defaults.txt`): it draws its own maximize and close (`/usr/share/oni-blue/qml/OniWindowButtons.qml`), like Wallpapers |
 | Passwords | Typed into the window (like DMS's own forms), sent on `oni-pin`'s stdin, one per line, never on a command line. One change at a time (`job()`); the answer shows as a note at the bottom (`why` maps `oni-pin`'s and `oni-auth`'s reasons). While a change runs, Escape, the close button and Super+Q don't quit (`quit()`): the note says "Wait until this finishes." above the job's own line, and after Super+Q the window comes straight back, since Quickshell can't refuse a compositor close (VM test: `scripts/vm-checks/run.sh closeback`). Quitting mid-change would kill the helper: a new recovery key would never show, and a new password would leave the keyring on the old one |
-| Testing | `scripts/test-security/run.sh [OUT]`: every page for the main account, a second admin and a standard account, offscreen with stand-in helpers (`bin/`), no QML errors, pictures in OUT. `ONI_PIN_CMD`, `ONI_AUTH_CMD`, `ONI_DMS_CMD`, `ONI_PASSWORDS_CMD`, `ONI_FIREWALL_CMD` swap the helpers, `ONI_GREETD_CONFIG` the login screen's file, `ONI_SECURITY_PAGE` the page, `ONI_SECURITY_SHOT=<png>` saves the window and quits |
+| Testing | `scripts/test-security/run.sh [OUT]`: every page for the main account, a second admin, a standard account and the main account on a disk that isn't encrypted (`plain`), offscreen with stand-in helpers (`bin/`), no QML errors, pictures in OUT. `ONI_PIN_CMD`, `ONI_AUTH_CMD`, `ONI_DMS_CMD`, `ONI_PASSWORDS_CMD`, `ONI_FIREWALL_CMD` swap the helpers, `ONI_GREETD_CONFIG` the login screen's file, `ONI_SECURITY_PAGE` the page, `ONI_SECURITY_SHOT=<png>` saves the window and quits |
 
 **The Firewall page** (the policy stays Fedora Workstation's, no ufw, no deny-all; a quick
 DMS dash tab version is parked, not shipped, in `docs/design/firewall/dash-tab/`):

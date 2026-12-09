@@ -647,7 +647,8 @@ ShellRoot {
                                 }
                                 Text {
                                     Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
-                                    text: root.disk.main ? root.t("Main account: your password opens the disk")
+                                    // Without encryption no password opens the disk: the main account is then just an administrator
+                                    text: root.disk.main && root.disk.encrypted ? root.t("Main account: your password opens the disk")
                                         : root.disk.admin ? root.t("Administrator") : root.disk.ok ? root.t("Standard account") : ""
                                     font.family: root.font; font.pixelSize: 12; color: root.dim
                                 }
@@ -863,7 +864,10 @@ ShellRoot {
                     Page {
                         key: "autologin"
                         title: root.t("Auto-login")
-                        intro: root.disk.main || root.disk.ok === undefined ? root.t("At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.")
+                        // Not encrypted: no disk password to talk about; the switch's own line warns the main account
+                        intro: root.disk.encrypted === false
+                            ? (root.disk.main ? "" : root.t("Only the main account (%1) can log in automatically.").arg(root.ltr(root.disk.mainName || "")))
+                            : root.disk.main || root.disk.ok === undefined ? root.t("At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.")
                             : root.t("Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.").arg(root.ltr(root.disk.mainName || ""))
                         Card {
                             visible: !!root.disk.main
@@ -1142,7 +1146,8 @@ ShellRoot {
                     Page {
                         key: "accounts"
                         title: root.t("Accounts")
-                        intro: root.t("Everyone has their own password, PIN and files. Only the main account's password opens the disk.")
+                        intro: root.disk.encrypted === false ? root.t("Everyone has their own password and files.")
+                            : root.t("Everyone has their own password, PIN and files. Only the main account's password opens the disk.")
                         Card {
                             title: root.t("Accounts on this computer")
                             Repeater {
@@ -1157,7 +1162,7 @@ ShellRoot {
                                     Row2 {
                                         icon: acct.modelData.admin ? "shield_person" : "person"
                                         label: acct.modelData.full ? acct.modelData.full + "  ·  " + root.ltr(acct.modelData.name) : root.ltr(acct.modelData.name)
-                                        detail: [acct.isMe ? root.t("You") : "", acct.isMain ? root.t("Main account: opens the disk") : "",
+                                        detail: [acct.isMe ? root.t("You") : "", acct.isMain && root.disk.encrypted ? root.t("Main account: opens the disk") : "",
                                                  acct.modelData.admin ? root.t("Administrator") : root.t("Standard account")].filter(x => x).join("  ·  ")
                                         Btn {
                                             visible: !acct.isMe && !acct.isMain && !!root.disk.admin
