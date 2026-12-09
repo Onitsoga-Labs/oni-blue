@@ -1,0 +1,18 @@
+# If DMS stops while the screen is locked, the next DMS shows the lock screen again
+# instead of Hyprland's "lockscreen app died" page, which needs a text console to get
+# past. Runs after every DMS start, auto-restarts after a crash too; it does nothing
+# unless the screen is locked. docs/MAINTAINING.md -> Sleep and battery.
+[Unit]
+Description=Show the lock screen again if DMS restarted while the screen was locked
+ConditionUser=!greeter
+After=dms.service
+PartOf=dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/dms-relock
+Slice=background.slice
+
+[Install]
+WantedBy=dms.service

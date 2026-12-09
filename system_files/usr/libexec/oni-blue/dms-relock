@@ -1,0 +1,20 @@
+#!/bin/sh
+# After DMS starts: if Hyprland still holds the screen locked but DMS shows no lock
+# screen, ask DMS to lock. That happens when DMS stopped while the screen was locked (a
+# crash, or a restart): Hyprland keeps the screen locked behind its "lockscreen app
+# died" page, and DMS 2.1.2's own attempt to lock again at start ends its Wayland
+# connection. Needs misc:allow_session_lock_restore (/usr/share/oni-blue/hypr/general.lua).
+# Run by oni-dms-relock.service. docs/MAINTAINING.md -> Sleep and battery.
+locked() { [ "$(timeout 5 hyprctl -j locked 2>/dev/null | jq -r .locked 2>/dev/null)" = true ]; }
+locked || exit 0
+# DMS answers a few seconds after it starts. If its own lock attempt ends it first,
+# systemd starts DMS again, and this again with it (PartOf=dms.service).
+for _ in $(seq 40); do
+    s="$(timeout 5 dms ipc call lock isLocked 2>/dev/null)" && [ -n "$s" ] && break
+    s=""
+    sleep 1
+done
+[ "$s" = false ] || exit 0
+locked || exit 0
+echo "The screen was locked without a lock screen (DMS restarted): locking again"
+exec timeout 10 dms ipc call lock lock

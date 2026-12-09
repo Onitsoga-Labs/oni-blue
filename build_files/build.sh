@@ -310,6 +310,8 @@ systemctl --global enable oni-electron-keyring.service oni-electron-keyring.path
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 systemctl --global enable oni-xembed-tray.service   # old X11 apps' tray icons in DMS's tray
 systemctl --global enable oni-dms-power-late.service   # power profiles after a slow first boot
+chmod 0755 /usr/libexec/oni-blue/dms-relock
+systemctl --global enable oni-dms-relock.service   # lock screen back if DMS restarts while locked
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
 chmod 0755 /usr/bin/oni-launcher
 chmod 0755 /usr/libexec/oni-blue/wallpaper-any
@@ -729,6 +731,8 @@ test -x /usr/bin/xembedsniproxy; ( ! ldd /usr/bin/xembedsniproxy | grep 'not fou
 test -s /usr/share/licenses/xembedsniproxy/LGPL-2.1-or-later.txt
 test -L /etc/systemd/user/graphical-session.target.wants/oni-xembed-tray.service
 test -L /etc/systemd/user/graphical-session.target.wants/oni-dms-power-late.service
+test -L /etc/systemd/user/dms.service.wants/oni-dms-relock.service; test -x /usr/libexec/oni-blue/dms-relock
+grep -q 'allow_session_lock_restore = true' /usr/share/oni-blue/hypr/general.lua   # the restarted DMS may take the lock back
 grep -q 'name = "oni-xembed-container"' /usr/share/oni-blue/hypr/rules.lua   # its box stays invisible
 for f in /etc/xdg/uwsm/env-hyprland /usr/libexec/oni-blue/safe-mode; do grep -q '^export TERMINAL=' "$f"; done   # DMS falls back to xterm, not here
 grep -q '^close-app)' /usr/libexec/oni-blue/privacy-apps   # Close for Flatpak apps (sandbox PID)

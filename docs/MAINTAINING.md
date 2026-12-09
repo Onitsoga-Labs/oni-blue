@@ -78,10 +78,15 @@ an hour. Now:
   `output/vmshare`, starts `in-vm.sh` as a system unit in the VM over the serial login,
   and waits for `vm-checks-summary.txt` (pass and fail counts per check, then every
   FAIL line). It runs `scripts/vm-ready.sh` first (serial console, login, DMS up, oni's
-  desktop in front, one screenshot), each step with its own time limit, so a VM that
+  desktop in front, screens on and unlocked, one screenshot), each step with its own time limit, so a VM that
   isn't ready fails in a minute instead of hanging a check. While checks run it prints
   each result as it lands and, every minute, which check is still running. Each check
   stops after 10 minutes and each screenshot after 30 s (`timeout 30 grim`).
+- **Why "unlocked":** a VM left idle for 10 minutes is locked, and its screens are off
+  after 5. Checks that press keys then type into the lock screen, and `grim` hangs on a
+  screen that's off: a test install left idle for 30 minutes failed half the checks
+  (2026-12-09). The step taps Shift through QEMU's monitor and unlocks through DMS's
+  `lock unlock` IPC.
 - **Why "in front":** GDM 51 opened its login screen on another console after the
   automatic login and switched to it. oni's desktop kept running but drew nothing,
   so `grim` waited forever. `loginctl activate` brings it back (2026-12-01). greetd
@@ -201,6 +206,10 @@ What we do instead:
    `/etc/xdg/quickshell/dms-plugins` is still the system plugin folder
    (`Services/PluginService.qml`, and `HasUpdates` in `core/internal/plugins/manager.go`).
 5. Build, then test in the VM: each plugin loads, Settings → Plugins shows no errors.
+6. The lock screen after a DMS restart: `lock isLocked` and `lock lock` still exist in
+   `Modules/Lock/Lock.qml`'s IPC, and `scripts/vm-checks/run.sh relock` passes. If DMS
+   always locks again by itself at start (`followLoginctlLock`), `oni-dms-relock.service`
+   can go (Sleep and battery).
 
 ### Our plugins
 
@@ -2549,6 +2558,24 @@ never fire for a desktop session anyway.
 - Lock before sleep (`lockBeforeSuspend`): DMS holds a logind delay inhibitor ("Lock
   before suspend") and locks before any sleep, the lid's and the power button's too,
   so the computer wakes to the lock screen. The build checks the string in `/usr/bin/dms`.
+- DMS stopping while the screen is locked (a crash, or a restart such as
+  `oni-dms-power-late.service`'s) must not strand anyone. Hyprland keeps the screen
+  locked and shows its "lockscreen app died" page, which only a text console gets past
+  (`hyprctl eval 'hl.clear_crashed_lockscreen()'`). Two pieces bring DMS's lock screen
+  back, so the password unlocks as usual:
+  - `misc:allow_session_lock_restore = true` (`/usr/share/oni-blue/hypr/general.lua`): a
+    new lock screen may take over the dead one. Hyprland's default refuses that.
+  - `oni-dms-relock.service` (wanted by and part of `dms.service`, so it runs after every
+    DMS start, automatic restarts too) runs `/usr/libexec/oni-blue/dms-relock`: if
+    `hyprctl -j locked` says locked and `dms ipc call lock isLocked` says not, it calls
+    `dms ipc call lock lock`. DMS 2.1.2 tries to lock again by itself when it starts into a
+    locked session. Sometimes that works; sometimes it ends DMS's Wayland connection
+    ("Invalid argument") and the next DMS no longer knows the screen was locked. The
+    service covers that case. The screen never unlocks on its own either way.
+  - Found in a test install left idle (2026-12-09): the idle lock came on, a check
+    restarted DMS, and the VM sat on the "lockscreen app died" page. VM test:
+    `scripts/vm-checks/run.sh relock` (lock, kill DMS, the lock screen comes back,
+    the password typed on a keyboard unlocks; a restart while unlocked locks nothing).
 - Each timeout must be one of DMS's choices (`timeoutValues` in
   `Modules/Settings/PowerSleepTab.qml`), or DMS Settings shows "Never" for it. The build
   checks every one, and that the screens go dark before the lock.

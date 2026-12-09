@@ -286,6 +286,11 @@ pcall(hl.config, { decoration = { rounding_power = 4 } })
 -- Night, like the boot splash, for the moment before the wallpaper loads (not grey).
 -- Its own call, so a problem here can't stop the rest of this file.
 pcall(hl.config, { misc = { background_color = "rgb(10,16,32)" } })
+-- If DMS stops while the screen is locked (a crash, a restart), the screen stays locked
+-- behind Hyprland's "lockscreen app died" page. This lets the next DMS take the lock
+-- back (oni-dms-relock.service asks it to), so you unlock with your password as usual.
+-- The screen never unlocks on its own. docs/MAINTAINING.md -> Sleep and battery.
+pcall(hl.config, { misc = { allow_session_lock_restore = true } })
 -- No "Hyprland was updated" notice or donation pop-up: Oni Blue updates Hyprland for you
 pcall(hl.config, { ecosystem = { no_update_news = true, no_donation_nag = true } })
 
