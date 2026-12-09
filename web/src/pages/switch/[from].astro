@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import { section } from '../../lib/guide.js';
 import { breadcrumbs, organization } from '../../lib/site.js';
 
@@ -41,7 +42,8 @@ export function getStaticPaths() {
 
 const { name, heading, description, lead } = Astro.props;
 const { from } = Astro.params;
-const others = [['windows', 'From Windows'], ['mac', 'From a Mac'], ['linux', 'From another Linux']].filter(([k]) => k !== from);
+// The same three choices as the home page's "Where did everything go?", under the heading
+const choices = [['windows', 'Windows', 'windows-logo'], ['mac', 'Mac', 'apple-logo'], ['linux', 'Another Linux', 'linux-logo']];
 const schema = [
   breadcrumbs(Astro.site, [[name, `/switch/${from}/`]]),
   { '@context': 'https://schema.org', '@type': 'TechArticle', headline: heading, description, author: organization, publisher: organization },
@@ -52,6 +54,11 @@ const schema = [
   <header class="page-head">
     <h1>{heading}</h1>
     <p class="lead">{lead}</p>
+    <nav class="seg switch-from" aria-label="Coming from">
+      {choices.map(([k, label, icon]) => (
+        <a href={`/switch/${k}/`} aria-current={k === from ? 'page' : undefined}><Icon name={icon} />{label}</a>
+      ))}
+    </nav>
   </header>
   <article class="win read switch">
     <Fragment set:html={section(Astro.props.section)} />
@@ -60,7 +67,4 @@ const schema = [
       <a href="/guide/">Read the whole welcome guide</a>
     </p>
   </article>
-  <nav class="others" aria-label="Coming from somewhere else">
-    {others.map(([k, label]) => <a class="ghost" href={`/switch/${k}/`}>{label}</a>)}
-  </nav>
 </Base>

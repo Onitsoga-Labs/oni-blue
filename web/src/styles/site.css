@@ -84,7 +84,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* --- Glass: everything see-through is frosted (DESIGN.md) --------------------------- */
 /* Only the standard property: given both, the build's minifier keeps just the -webkit- one,
    which Chrome and Firefox ignore (check-glass.mjs fails the build on it). */
-.win, .bar, .dock, .pop, .launcher, .toast, .comet, .spot-card, .ghost, .launcher::backdrop, .zoom::after {
+.win, .bar, .dock, .pop, .launcher, .toast, .comet, .spot-card, .ghost, .switch-from a, .launcher::backdrop, .zoom::after {
   backdrop-filter: var(--glass);
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -322,15 +322,15 @@ main { width: min(var(--wide), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .finder-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; }
 .finder-head { display: grid; gap: 0.6rem; justify-items: end; }
 .seg { display: inline-flex; gap: 2px; padding: 0; margin: 0; border: 0; }
-.seg button, .seg label {
+.seg button, .seg label, .seg a {
   display: inline-flex; align-items: center; gap: 0.45rem; font: 700 0.95rem/1 var(--font); color: var(--text); background: var(--tint-2);
-  border: 0; padding: 0.8rem 1.15rem; cursor: pointer; border-radius: var(--r-s);
+  border: 0; padding: 0.8rem 1.15rem; cursor: pointer; border-radius: var(--r-s); text-decoration: none;
   transition: background-color 0.2s var(--ease), border-radius 0.25s var(--back-out), color 0.2s var(--ease);
 }
 .seg > :first-child { border-radius: 999px var(--r-s) var(--r-s) 999px; }
 .seg > :last-child { border-radius: var(--r-s) 999px 999px var(--r-s); }
-.seg button:hover, .seg label:hover { background: var(--hover); }
-.seg button[aria-pressed='true'], .seg label:has(input:checked) { background: var(--accent); color: var(--accent-ink); border-radius: 999px; }
+.seg button:hover, .seg label:hover, .seg a:hover { background: var(--hover); }
+.seg button[aria-pressed='true'], .seg label:has(input:checked), .seg a[aria-current='page'] { background: var(--accent); color: var(--accent-ink); border-radius: 999px; }
 .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .search { position: relative; width: min(24rem, 100%); }
@@ -700,6 +700,10 @@ html:not(.js) .wizard :is(.wiz-bar, .wiz-nav, [data-pane='machine'], [data-pane=
   .os-tabs .seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
   .os-tabs .seg button { justify-content: center; padding: 0.7rem 0.4rem; }
   .os-tabs .seg .icon { display: none; }
+  /* The switching pages' three choices: three equal names across the width */
+  .switch-from { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .switch-from a { justify-content: center; padding: 0.8rem 0.4rem; text-align: center; }
+  .switch-from .icon { display: none; }
 }
 
 /* Each pane asks one question, large, with its icon in a tile, as the installer's pages do */
@@ -923,8 +927,8 @@ html:not(.js) .os-panel + .os-panel { margin-top: 1rem; }
 .lost h1 { font-size: clamp(2.2rem, 1.2rem + 3vw, 3.6rem); margin-bottom: 0.9rem; }
 .lost .lead { margin-inline: auto; }
 .lost .actions { justify-content: center; }
-/* Switching pages: the other two, under the window */
-.others { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: var(--gap); }
+/* Switching pages: the three places people come from, right under the heading */
+.page-head .switch-from { margin-top: 1.6rem; }
 .board { display: block; width: 100%; height: min(82vh, 960px); min-height: 520px; border: 0; border-radius: var(--r-l); background: var(--panel); }
 
 /* --- Footer: one more window ----------------------------------------------------------- */
