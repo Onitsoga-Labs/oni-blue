@@ -5,8 +5,13 @@
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
-  // If site.js never runs, the download wizard shows all its steps at once (site.css)
-  setTimeout(() => root.classList.add('js-late'), 4000);
+  // If site.js never runs, the download wizard shows all its steps at once (site.css). If it
+  // never set up the first page (a missing file, an error), js-failed shows every section
+  // that waits for it and hides the controls that need it, so the page isn't left empty
+  setTimeout(() => {
+    root.classList.add('js-late');
+    if (!window.oniSite) root.classList.add('js-failed');
+  }, 4000);
   const KEY = 'oni-blue-look';
   const light = matchMedia('(prefers-color-scheme: light)');
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };

@@ -1380,6 +1380,8 @@ for (const form of document.querySelectorAll('[data-contact]')) {
 // --- Moving between pages: the same document, a new page in it ----------------------------
 let ctl = new AbortController();
 page(ctl);
+// The first page is set up: boot.js's fallback (js-failed) isn't needed
+window.oniSite = true;
 const decoded = (url) => { const img = new Image(); img.src = url; return img.decode().catch(() => {}); };
 const firstWall = (doc) => window.oniWall?.(doc.documentElement.dataset.walls.split(' ')[0], root.dataset.mode);
 // The next page's pictures are ready before it takes the screen, so nothing arrives late
