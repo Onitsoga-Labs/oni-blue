@@ -36,7 +36,7 @@ the last good build; the other images go on. GitHub emails the repo owner when a
 fails.
 
 Every `:stable` image on `main` also gets an installer ISO on the
-[download page](https://oniblue.onitsoga.com/download/), kept 7 days
+[download page](https://oniblue.onitsoga.com/download/), kept until a newer one replaces it
 ([WEBSITE.md](WEBSITE.md)): one per x86 image, and DX for ARM. The live system on every
 stick is DX (it starts on any graphics card); only the image it installs differs. Both
 architectures build as root on GitHub's runners (`make-iso.sh --no-vm`). ARM's ISO is

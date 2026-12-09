@@ -40,7 +40,7 @@ family. It's **Fedora Silverblue** with Universal Blue's Homebrew underneath, an
 > [!NOTE]
 > **Status: early, and working.** Nightly x86 and ARM images build, and the x86 ones pass
 > a boot test in a VM before PCs get them (ARM has no boot test yet). The installer ISO is new: every build that passes gets one
-> (x86), on the [download page](https://oniblue.onitsoga.com/download/) for 7 days. Or
+> (x86), on the [download page](https://oniblue.onitsoga.com/download/) until a newer one replaces it. Or
 > switch to Oni Blue from another bootc system. See the [Roadmap](#roadmap), or follow the
 > work as it happens on the [public board](https://kanbanmcp.com/p/YNzpQvCO-lysbChy5rZUE2okrL3gRaj9FBRagKDs-Oc?layout=rows&empty=hide).
 
@@ -502,8 +502,8 @@ against on purpose.
 > Early: the installer is new.
 
 **New install:** get the ISO from the [download page](https://oniblue.onitsoga.com/download/)
-(PCs with AMD, Intel or NVIDIA graphics, and ARM PCs; every build of the last 7 days, with
-checksums), or build it with `scripts/make-iso.sh`. The page asks which computer and which
+(PCs with AMD, Intel or NVIDIA graphics, and ARM PCs; the newest build of each, with its
+checksum), or build it with `scripts/make-iso.sh`. The page asks which computer and which
 graphics, and picks the installer. Write the ISO to a USB stick and boot it. The installer asks for your
 keyboard, the disk (encrypted by default), your account, extra wallpapers, Wi-Fi
 (optional) and your privacy choices (all sharing starts

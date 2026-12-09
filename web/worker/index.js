@@ -1,8 +1,9 @@
 // Runs only for /download… and /api/… (wrangler.jsonc): fills the download page with what is
 // in the bucket, so a new build shows up without a new deploy, and sends the contact form.
-// Everything else is a plain file.
+// Everything else is a plain file. On its cron (wrangler.jsonc) it deletes old installers.
 import { checksum, fileUrl, groupBuilds, listBuilds, renderBuilds } from './builds.js';
 import { contact } from './contact.js';
+import { prune } from './prune.js';
 import { capitals } from '../src/lib/caps.js';
 
 // One bucket listing a minute per Worker instance, not one per visitor (R2 bills each list)
@@ -53,5 +54,10 @@ export default {
     headers.delete('etag');
     headers.set('cache-control', 'public, max-age=300');
     return new Response(filled.body, { status: filled.status, headers });
+  },
+
+  // Old installers out of the bucket (prune.js). No web request reaches this.
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(prune(env.FILES, Number(env.KEEP_BUILDS) || 1));
   },
 };

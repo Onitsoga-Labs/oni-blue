@@ -12,7 +12,7 @@
 
 | Folder | What | Kept |
 |---|---|---|
-| `images/` | Installer ISOs, each with a `.sha256` | Every build of the last 7 days |
+| `images/` | Installer ISOs, each with a `.sha256` | The newest build of each image and architecture |
 | `media/` | Pictures and videos | Until deleted |
 | `brand/` | Logos, icons and wallpapers | Until deleted |
 
@@ -33,16 +33,36 @@ npx wrangler r2 object put oni-blue/media/name.webp --file name.webp --remote
    runner (on your own PC it builds in a VM instead). The live system is always DX;
    `PAYLOAD` is the image it installs.
 3. `scripts/upload-iso.sh` uploads `images/<image>-<version>-<arch>.iso` and its
-   checksum, then deletes that image's files for that architecture older than 7 days
-   (other images' files stay). `IMAGE` (default
+   checksum (the checksum first). It deletes nothing. `IMAGE` (default
    `oni-blue-dx`) and `ARCH` (default `x86_64`) set the name. The image is an edition
    (`oni-blue-dx`, later `oni-blue`), with `-nvidia` or `-nvidia-legacy` for NVIDIA's
    driver or `-asahi` for Apple Silicon Macs, and the arch is `x86_64` or `aarch64`. The
    download page reads the same pattern (`web/src/lib/editions.js`).
 
-Many builds in one day are all kept. The cleanup runs only after a good upload, so if
-builds fail for a week, the last good ISOs stay on the download page. (An R2 lifecycle
-rule would delete them, so there is none for `images/`.)
+## How old ISOs leave
+
+The website's Worker deletes them, on Cloudflare, with nothing on GitHub involved
+(owner, 2026-12-09: "so we don't have to rely on GitHub"). Its cron trigger
+(`wrangler.jsonc`, four times a day) runs `web/worker/prune.js`:
+
+- For each image and architecture it keeps the newest build, by version number, and
+  deletes older ones with their `.sha256`. `KEEP_BUILDS` in `wrangler.jsonc` sets how many
+  stay (1, the owner's choice); the download page shows a table of builds when there are
+  more than one.
+- The newest build always stays, however old. If builds fail for a week, or an image
+  stops being built, its last installer stays on the download page. An R2 lifecycle rule
+  deletes by age and would empty the page, so `images/` has none. (The bucket keeps
+  Cloudflare's own rule that ends unfinished multipart uploads after 7 days.)
+- A `.sha256` whose ISO never arrived (a failed upload) goes after 2 days. One whose ISO
+  is still uploading stays.
+- It touches only names the download page reads (`parseKey` in `web/src/lib/editions.js`).
+  Anything else in `images/`, and everything outside it, stays.
+- Each run logs one line, `{"prune": {"listed": …, "deleted": […]}}`: Cloudflare dashboard
+  → Workers → `oni-blue-web` → Logs. Tests: `web/test/prune.test.js` (part of `npm run
+  check`).
+
+A new deploy picks up a changed cron or `KEEP_BUILDS`. To clean up by hand, from `web/`:
+`npx wrangler r2 object delete oni-blue/images/<name> --remote`.
 
 A pull request that changes the installer builds the ISO too, and uploads nothing. To
 build and upload by hand: GitHub → Actions → **build-iso** → Run workflow, on `main`.

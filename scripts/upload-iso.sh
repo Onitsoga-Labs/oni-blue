@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Put an installer ISO in the download bucket, then drop builds older than 7 days.
+# Put an installer ISO in the download bucket. Older builds leave it by themselves: the
+# website's Worker deletes them on a cron (web/worker/prune.js), so this only uploads.
 #
 #   scripts/upload-iso.sh output/iso/install.iso 45.20261204.123
 #   IMAGE=oni-blue ARCH=aarch64 scripts/upload-iso.sh …   (another edition or architecture)
@@ -14,7 +15,6 @@ set -euo pipefail
 ISO="${1:?usage: upload-iso.sh <iso> <version>}"
 VERSION="${2:?usage: upload-iso.sh <iso> <version>}"
 BUCKET="${R2_BUCKET:-oni-blue}"
-KEEP_DAYS=7
 IMAGE="${IMAGE:-oni-blue-dx}"
 # CI's IMAGE is the full reference (ghcr.io/onitsoga-labs/oni-blue-dx@sha256:…): its name
 IMAGE="${IMAGE##*/}"; IMAGE="${IMAGE%%[@:]*}"
@@ -38,11 +38,5 @@ rclone copyto "$ISO.sha256" "r2:$BUCKET/images/$NAME.sha256"
 rclone copyto "$ISO" "r2:$BUCKET/images/$NAME" \
   --s3-chunk-size 100M --s3-upload-concurrency 4 --retries 5 --stats 60s --stats-one-line -v
 
-# Keep every build of the last 7 days, many a day included. Only after a good upload, so a
-# week of failed builds never leaves the download page empty (an R2 expiry rule would).
-# Only this image's own, for this architecture: an image that stopped passing its boot
-# test keeps its last installer until it passes again.
-rclone delete "r2:$BUCKET/images/" --include "$IMAGE-[0-9]*-$ARCH.iso*" \
-  --min-age "${KEEP_DAYS}d" --use-server-modtime -v
 echo "In the bucket now:"
 rclone lsl "r2:$BUCKET/images/"

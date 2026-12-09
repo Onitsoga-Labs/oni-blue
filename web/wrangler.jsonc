@@ -18,9 +18,13 @@
   },
   // The download bucket: images/ holds the installer ISOs (scripts/upload-iso.sh)
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "oni-blue" }],
+  // Old installers leave the bucket at 00:17, 06:17, 12:17 and 18:17 UTC (worker/prune.js)
+  "triggers": { "crons": ["17 */6 * * *"] },
   "vars": {
     // The bucket's public address
     "FILES_URL": "https://files.oniblue.onitsoga.com",
+    // Builds kept per image and architecture: the newest only (owner, 2026-12-09)
+    "KEEP_BUILDS": "1",
     // Contact form (worker/contact.js): the shared Onitsoga Labs Turnstile widget's public key.
     // Its secret is the TURNSTILE_SECRET secret, and the inbox is the CONTACT_TO secret.
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGBXbEw3dYMKKIsu",

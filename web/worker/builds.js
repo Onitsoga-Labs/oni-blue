@@ -65,7 +65,8 @@ const secureBoot = `<div class="secure-boot">
 </div>`;
 
 /** The block that replaces #builds on the download page: one section per edition, graphics
- *  and architecture, each with its newest build and every build of the last 7 days. */
+ *  and architecture, each with its newest build, and a table of every build when the bucket
+ *  keeps more than one (KEEP_BUILDS, prune.js). */
 export function renderBuilds(builds, shas, base) {
   if (!builds.length) {
     return `<div class="latest"><h2>No installer in the list right now</h2>
@@ -99,15 +100,15 @@ ${arch === 'aarch64' && !asahi ? '<p>This installer is for ARM computers that bo
 ${sha ? `<p class="sha"><span>SHA-256</span><code>${sha}</code><button type="button" data-copy="${sha}">${icon('copy')}<span>Copy</span></button><a href="${url(latest)}.sha256">${icon('file-text')}SHA-256 file</a></p>` : ''}
 ${nvidia ? secureBoot : ''}
 </div>
-<details class="all-builds">
-<summary>${icon('clock-counter-clockwise')}Every build from the last 7 days (${list.length})</summary>
-<p>Several builds on one day are all kept. If something is wrong with the newest, take an older one.</p>
+${list.length > 1 ? `<details class="all-builds">
+<summary>${icon('clock-counter-clockwise')}Every build here (${list.length})</summary>
+<p>If something is wrong with the newest, take an older one.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Built</th><th scope="col">Version</th><th scope="col" class="num">Size</th><th scope="col">Image</th><th scope="col">Checksum</th></tr></thead>
 <tbody>
 ${rows}
 </tbody></table></div>
-</details>
+</details>` : ''}
 </section>`;
   }).join('\n');
 }

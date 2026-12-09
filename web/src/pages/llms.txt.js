@@ -11,7 +11,7 @@ export const GET = ({ site }) => {
 
 ## Pages
 - [Home](${url('/')}): what Oni Blue is
-- [Download](${url('/download/')}): installer ISOs from the last 7 days, with checksums: x86_64 PCs with AMD or Intel graphics, x86_64 PCs with NVIDIA (GTX 16, RTX 20 and newer; GTX 900 and 10 series, not yet tested on real NVIDIA cards) and ARM PCs that boot with UEFI
+- [Download](${url('/download/')}): the newest installer ISO of each, with its checksum: x86_64 PCs with AMD or Intel graphics, x86_64 PCs with NVIDIA (GTX 16, RTX 20 and newer; GTX 900 and 10 series, not yet tested on real NVIDIA cards) and ARM PCs that boot with UEFI
 - [Features](${url('/features/')}): what comes with it
 - [Welcome guide](${url('/guide/')}): how it works, for people new to Linux
 - [Switching from Windows](${url('/switch/windows/')})
