@@ -964,18 +964,17 @@ html:not(.js) .os-panel + .os-panel { margin-top: 1rem; }
 .dock-item[aria-current]::after { content: ''; position: absolute; bottom: -6px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--accent); }
 .dock-sep { width: 1px; align-self: stretch; margin: 6px 2px; background: var(--edge); }
 .tip {
-  position: absolute; bottom: calc(100% + 12px); left: 50%; translate: -50% 4px; padding: 0.4rem 0.7rem; border-radius: var(--r-m);
+  position: absolute; bottom: calc(100% + 12px); left: 50%; translate: calc(-50% + var(--tip-x, 0px)) 4px; padding: 0.4rem 0.7rem; border-radius: var(--r-m);
   background: var(--panel-2); color: var(--text); box-shadow: var(--e2), inset 0 0 0 1px var(--edge);
   font: 700 0.82rem/1 var(--font); white-space: nowrap; pointer-events: none;
   opacity: 0; transition: opacity 0.15s var(--ease), translate 0.2s var(--back-out);
 }
-.dock-item:hover .tip, .dock-item:focus-visible .tip { opacity: 1; translate: -50% 0; }
+/* --tip-x: site.js slides a name that would leave the screen back inside it (8 px from the edge) */
+.dock-item:hover .tip, .dock-item:focus-visible .tip { opacity: 1; translate: calc(-50% + var(--tip-x, 0px)) 0; }
 /* Phones: a finger sliding along the dock shows each name, raised well above the finger */
 .dock { touch-action: none; }
 .dock-item.touched { scale: 1.12; }
-.dock-item.touched .tip { opacity: 1; translate: -50% -38px; padding: 0.55rem 0.9rem; font-size: 0.95rem; }
-.dock-item.launch.touched .tip { left: 0; translate: 0 -38px; }
-.dock-item.get.touched .tip { left: auto; right: 0; translate: 0 -38px; }
+.dock-item.touched .tip { opacity: 1; translate: calc(-50% + var(--tip-x, 0px)) -38px; padding: 0.55rem 0.9rem; font-size: 0.95rem; }
 
 /* --- Popups: quick settings and the terminal ------------------------------------------- */
 .pop {
@@ -1185,6 +1184,8 @@ html:not(.js) .os-panel + .os-panel { margin-top: 1rem; }
   /* Phones: the dock takes the whole width, its icons share it */
   .dock { left: 8px; right: 8px; translate: none; gap: 4px; padding: 6px; justify-content: space-between; }
   .dock-item { flex: 1 1 0; width: auto; max-width: 64px; height: 52px; }
+  /* Search everything stays a circle: it keeps its own width, the others share the rest */
+  .dock-item.launch { flex: none; width: 52px; }
   .hero { padding-bottom: 2rem; }
   .dock-item.extra, .dock-sep { display: none; }
   .qs { top: 62px; right: var(--gutter); }

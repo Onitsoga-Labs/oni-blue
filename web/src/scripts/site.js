@@ -262,8 +262,20 @@ if (hover.matches) {
 
 // --- The dock: always there, and it magnifies under the pointer -----------------------
 const dock = document.querySelector('.dock');
+// A dock item's name, kept 8 px inside the screen: one near an edge slides in from it.
+// scale: how much the item is magnified (its name grows with it, and so does the shift).
+const fitTip = (item, scale = 1) => {
+  const tip = item?.querySelector('.tip');
+  if (!tip) return;
+  const r = item.getBoundingClientRect();
+  const half = (tip.offsetWidth * scale) / 2, mid = (r.left + r.right) / 2, room = 8;
+  const shift = Math.max(room + half - mid, Math.min(0, innerWidth - room - half - mid));
+  tip.style.setProperty('--tip-x', `${(shift / scale).toFixed(1)}px`);
+};
 if (dock) {
   const items = [...dock.querySelectorAll('.dock-item')];
+  dock.addEventListener('pointerover', (e) => fitTip(e.target.closest('.dock-item'), Number(e.target.closest('.dock-item')?.style.getPropertyValue('--s')) || 1));
+  dock.addEventListener('focusin', (e) => fitTip(e.target.closest('.dock-item')));
   if (hover.matches && !calm.matches) {
     let centers = [];
     dock.addEventListener('pointerenter', () => {
@@ -274,6 +286,8 @@ if (dock) {
         const d = Math.abs(e.clientX - (centers[i] ?? 0));
         item.style.setProperty('--s', (1 + 0.42 * Math.max(0, 1 - d / 120)).toFixed(3));
       });
+      const under = e.target.closest('.dock-item');
+      if (under) fitTip(under, Number(under.style.getPropertyValue('--s')) || 1);
     });
     dock.addEventListener('pointerleave', () => items.forEach((item) => item.style.setProperty('--s', 1)));
   }
@@ -289,6 +303,7 @@ if (dock && !hover.matches) {
     current?.classList.remove('touched');
     current = item;
     current?.classList.add('touched');
+    fitTip(current, 1.12);   // .dock-item.touched grows to 1.12
   };
   dock.addEventListener('touchstart', (e) => { slid = false; touch(under(e.touches[0])); }, { passive: true });
   dock.addEventListener('touchmove', (e) => {
