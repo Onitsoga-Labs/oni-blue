@@ -123,6 +123,13 @@ on the OS side alone won't reach the site until something in `web/` changes.
 
 A push to `main` builds no OS image; that waits for the nightly build or a manual run.
 
+Files under `/_astro/` have hashed names and a year's cache (`web/public/_headers`). An
+address with no file goes to the Worker, which sends the 404 page with `no-store`
+(`notFound` in `web/worker/index.js`, tested in `web/test/notfound.test.js`). Before
+2026-12-09, Cloudflare sent that page itself and it took the year's cache too. A browser
+that asked for a new script while a deploy was still spreading then kept the 404 for a
+year, and that page's scripts stayed broken for it.
+
 ## Working on the site
 
 ```bash
