@@ -1212,7 +1212,8 @@ ShellRoot {
                         }
                         Card {
                             title: root.t("Add or remove accounts")
-                            note: root.t("Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.")
+                            note: root.disk.encrypted === false ? root.t("Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users.")
+                                : root.t("Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.")
                             Btn { icon: "open_in_new"; text: root.t("Open DMS Settings → Users"); onClicked: root.dmsOpen("users") }
                         }
                     }
