@@ -1,0 +1,14 @@
+# Blender (GPU rendering) updates (only for accounts that added it: ujust blender-gpu)
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Check for Blender (GPU rendering) updates every day
+
+[Timer]
+# At midnight if you're signed in, else within 10 minutes of signing in or waking the PC
+OnCalendar=daily
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

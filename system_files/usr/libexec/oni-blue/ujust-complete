@@ -14,6 +14,7 @@ choices() {
         artcraft|browser-picker|connectivity-check|countme|dms-plugins|location) echo on off ;;
         dictation|fastfetch|ram-saver|ssh) echo on off status ;;
         ai) echo install remove list update ;;
+        blender-gpu) echo install update remove status ;;
         channel) echo stable testing ;;
         file-dialogs) echo dux gtk ;;
         firewall) echo status open close off use-firewalld use-oni ;;

@@ -1724,7 +1724,8 @@
       { n: 'Toolbox', t: N('A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.') },
       { n: 'Tailscale', src: N('If you added it'), t: N('A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.') },
       { n: 'Docker', src: N('If you added it'), t: N('Containers with Docker. `ujust install-docker` adds Fedora\'s own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.') },
-      { n: 'VS Code', src: N('If you added it'), t: N('Microsoft\'s code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.') }
+      { n: 'VS Code', src: N('If you added it'), t: N('Microsoft\'s code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.') },
+      { n: N('Blender (GPU rendering)'), src: N('If you added it'), t: N('Blender from blender.org that renders with an AMD or Intel graphics card. `ujust blender-gpu` adds it, and it updates daily. `ujust blender-gpu remove` takes it away. On NVIDIA, Blender from Bazaar already renders with the card.') }
     ] }
   ];
   function initHave() {

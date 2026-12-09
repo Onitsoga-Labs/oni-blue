@@ -383,18 +383,19 @@ systemctl --global enable oni-presets-first-apply.service  # a new account's fir
 systemctl --global enable oni-thorium-update.timer   # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily Thorium update)
 systemctl --global enable oni-ai-apps-update.timer         # daily update of the desktop apps added in AI Tools
 systemctl --global enable oni-ollama-update.timer        # daily Ollama update, only once installed (ujust install-ollama)
+systemctl --global enable oni-blender-gpu-update.timer   # daily Blender (GPU rendering) update, only once added (ujust blender-gpu)
 systemctl --global enable oni-flatpak-update-user.timer    # daily update of apps installed "just for me" (--user)
 # The update timers run at midnight and catch up after the PC was off or asleep (an uptime
 # timer stops counting in sleep, and Persistent= needs OnCalendar=); with no network the
 # run is skipped. docs/MAINTAINING.md -> Who can update
 for t in system/oni-flatpak-update.timer system/oni-vendor-browsers.timer user/oni-flatpak-update-user.timer \
-         user/oni-ai-apps-update.timer user/oni-ollama-update.timer user/oni-thorium-update.timer \
+         user/oni-ai-apps-update.timer user/oni-ollama-update.timer user/oni-thorium-update.timer user/oni-blender-gpu-update.timer \
          system/rpm-ostreed-automatic.timer.d/10-oni-blue-nightly.conf; do
     grep -qx 'OnCalendar=daily' "/usr/lib/systemd/$t"
     grep -qx 'Persistent=true' "/usr/lib/systemd/$t"
 done
 for s in system/oni-flatpak-update.service system/oni-vendor-browsers.service user/oni-flatpak-update-user.service \
-         user/oni-ai-apps-update.service user/oni-ollama-update.service \
+         user/oni-ai-apps-update.service user/oni-ollama-update.service user/oni-blender-gpu-update.service \
          system/rpm-ostreed-automatic.service.d/20-oni-blue-online.conf; do     # Thorium's waits itself
     grep -q '^ExecCondition=.*nm-online' "/usr/lib/systemd/$s"
 done
@@ -720,6 +721,16 @@ udevadm verify --resolve-names=never /usr/lib/udev/rules.d/70-oni-blue-serial.ru
 test -f /usr/lib/udev/rules.d/73-seat-late.rules
 [[ 70-oni-blue-serial.rules < 73-seat-late.rules ]]
 command -v fusermount >/dev/null    # AppImages (Cura, OrcaSlicer, Bambu Studio) mount with FUSE 2
+# 3D modeling (docs/MAINTAINING.md -> 3D modeling): a 3D mouse starts spacenavd when it's
+# plugged in (never at boot without one), and ujust blender-gpu sets up GPU rendering on
+# AMD and Intel in a toolbox, updated daily once added
+rpm -q spacenavd >/dev/null
+udevadm verify --resolve-names=never /usr/lib/udev/rules.d/70-oni-blue-spacemouse.rules >/dev/null
+grep -q 'SYSTEMD_WANTS}+="spacenavd.service"' /usr/lib/udev/rules.d/70-oni-blue-spacemouse.rules
+( ! systemctl is-enabled spacenavd.service >/dev/null 2>&1 )
+test -x /usr/libexec/oni-blue/blender-gpu; bash -n /usr/libexec/oni-blue/blender-gpu
+test -L /etc/systemd/user/timers.target.wants/oni-blender-gpu-update.timer
+grep -q '^blender-gpu ' /usr/share/oni-blue/just/oni-blue.just
 # Work VPNs: an editor to create them, and every VPN type it offers has its plugin
 command -v nm-connection-editor kinit klist >/dev/null
 for v in openvpn openconnect libreswan sstp; do test -f /usr/lib/NetworkManager/VPN/nm-$v-service.name; done

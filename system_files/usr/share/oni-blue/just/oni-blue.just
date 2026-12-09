@@ -521,6 +521,14 @@ artcraft state="on":
       *)   echo "Use: ujust artcraft on|off"; exit 1 ;;
     esac
 
+# Blender that renders with an AMD or Intel graphics card: blender.org's own build in a
+# toolbox container that holds the card's runtime from Fedora (AMD about 4 GB, Intel about
+# 600 MB), updated daily. NVIDIA cards render in Blender from Bazaar already. "remove"
+# takes it off (your .blend files and Blender's settings stay); "status" says what's there.
+# Blender with GPU rendering on AMD and Intel graphics (remove, status)
+blender-gpu action="install":
+    /usr/libexec/oni-blue/blender-gpu {{action}}
+
 # Boot a bootc image in a throwaway VM and open a terminal in it (DX; x86 and ARM)
 test-image image="localhost/oni-blue-check":
     bcvk ephemeral run-ssh {{image}}

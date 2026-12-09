@@ -1,0 +1,12 @@
+# Blender (GPU rendering) updates (only for accounts that added it: ujust blender-gpu)
+[Unit]
+Description=Update Blender from blender.org and its toolbox container from Fedora
+ConditionPathExists=%h/.local/share/oni-blue/blender/current
+
+[Service]
+Type=oneshot
+# No internet now: skip, not fail (network-online.target is the system's; a user unit can't wait for it)
+ExecCondition=/usr/bin/nm-online -q -t 30
+ExecStart=/usr/libexec/oni-blue/blender-gpu update
+Nice=15
+IOSchedulingClass=idle

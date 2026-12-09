@@ -77,6 +77,14 @@ const gaming = [
   'Secure Boot can stay on. After the install, a blue screen asks once for NVIDIA’s key, with the password <code>universalblue</code>.',
 ];
 
+const making = [
+  'Blender, FreeCAD, OpenSCAD and the slicers (PrusaSlicer, OrcaSlicer, Bambu Studio, Cura) are in Bazaar’s Curated tab. They draw with your graphics card.',
+  'Blender renders on your graphics card too. NVIDIA cards do it from Bazaar. On AMD and Intel, <code>ujust blender-gpu</code> adds blender.org’s Blender with the runtime your card needs, and keeps both updated.',
+  'A 3D mouse (3Dconnexion SpaceMouse) works as soon as you plug it in.',
+  'A printer or board on USB opens for you, with no group to join. Network printers (Bambu, PrusaLink, OctoPrint, Klipper) work with the default firewall.',
+  'AI agents can slice for you: <code>prusa-slicer</code>, <code>orca-slicer</code> and <code>bambu-studio</code> run from a terminal.',
+];
+
 const developers = [
   'Podman and toolbox containers. The Toolbox app opens yours, or makes one.',
   'Virtual machines with QEMU, virt-manager and virt-viewer.',
@@ -90,7 +98,7 @@ const developers = [
   title="Features: Hyprland desktop on an atomic Fedora base | Oni Blue"
   description={description}
   schema={[breadcrumbs(Astro.site, [['Features', '/features/']])]}
-  spaces={[['desktop', 'Desktop'], ['safety', 'Safety'], ['security', 'Security'], ['apps', 'Apps'], ['gaming', 'Gaming'], ['developers', 'DX'], ['editions', 'Editions']]}
+  spaces={[['desktop', 'Desktop'], ['safety', 'Safety'], ['security', 'Security'], ['apps', 'Apps'], ['gaming', 'Gaming'], ['making', '3D'], ['developers', 'DX'], ['editions', 'Editions']]}
 >
   <header class="page-head">
     <h1>What comes with <em class="name">Oni Blue</em></h1>
@@ -123,6 +131,14 @@ const developers = [
         The <a href="/download/">download page</a> asks which graphics you have and picks the
         installer. We haven’t tested the NVIDIA images on a real NVIDIA card yet.
       </p>
+    </div>
+  </section>
+
+  <section class="tiles feat-row" id="making" aria-labelledby="making-title">
+    <div class="win feat span-12 reveal">
+      <p class="win-head"><Icon name="cube" />3D</p>
+      <h2 id="making-title">3D modeling and <em>printing</em></h2>
+      <ul class="two">{making.map((item) => <li set:html={item} />)}</ul>
     </div>
   </section>
 

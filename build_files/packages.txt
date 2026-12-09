@@ -93,6 +93,10 @@ zenity
 # slicers such as PrusaSlicer, Cura and OrcaSlicer ship AppImages built that way (owner, 2026-12-08)
 fuse-libs
 fuse
+# 3D mice (3Dconnexion SpaceMouse) in Blender, FreeCAD and other 3D apps: spacenavd reads
+# the mouse and serves apps on /run/spnav.sock. It starts only when one is plugged in
+# (70-oni-blue-spacemouse.rules). docs/MAINTAINING.md -> 3D modeling
+spacenavd
 # Work VPNs and sign-in (owner, 2026-12-08: work apps "if it needs any prerequisites...
 # we should be prepared for that"). NetworkManager already has OpenVPN and OpenConnect
 # (Cisco AnyConnect, GlobalProtect, Fortinet, Pulse) with their sign-in windows, but

@@ -1,0 +1,14 @@
+# 3D mice: a 3Dconnexion SpaceMouse (and the older ones Logitech made) starts spacenavd
+# when it's plugged in, by cable, receiver or Bluetooth. spacenavd hands its moves to
+# Blender, FreeCAD and other 3D apps on /run/spnav.sock, Flatpak apps included. Nothing
+# runs on a PC without one. The product list is spacenavd's own (dev.c); every 256f
+# device is 3Dconnexion's. docs/MAINTAINING.md -> 3D modeling
+ACTION!="add", GOTO="oni_spacemouse_end"
+SUBSYSTEM!="input", GOTO="oni_spacemouse_end"
+KERNEL!="event*", GOTO="oni_spacemouse_end"
+ATTRS{id/vendor}=="256f", GOTO="oni_spacemouse"
+ATTRS{id/vendor}=="046d", ATTRS{id/product}=="c603|c605|c606|c621|c623|c625|c626|c627|c628|c629|c62b|c640", GOTO="oni_spacemouse"
+GOTO="oni_spacemouse_end"
+LABEL="oni_spacemouse"
+TAG+="systemd", ENV{SYSTEMD_WANTS}+="spacenavd.service"
+LABEL="oni_spacemouse_end"

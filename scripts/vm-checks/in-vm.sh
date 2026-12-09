@@ -18,7 +18,9 @@ for name in $(cat $O/vm-checks-list); do
     [ -f "$f" ] || { echo "$name	MISSING" >> "$S.part"; continue; }
     t0=$(date +%s)
     rm -f "$O/check-$name.txt"   # from inside too: after the host's rm, 9p can hold a stale entry
-    timeout 600 bash "$f" > "$O/check-$name.run.txt" 2>&1; rc=$?
+    # A check that needs longer says so in its second line: "# vm-timeout: SECONDS"
+    lim=$(sed -n '2s/^# vm-timeout: *\([0-9][0-9]*\).*/\1/p' "$f")
+    timeout "${lim:-600}" bash "$f" > "$O/check-$name.run.txt" 2>&1; rc=$?
     r=$O/check-$name.txt
     [ -s "$r" ] || r=$O/check-$name.run.txt   # the check couldn't write its file: its output landed here
     p=$(grep -c '^PASS' "$r" 2>/dev/null); fl=$(grep -c '^FAIL' "$r" 2>/dev/null)

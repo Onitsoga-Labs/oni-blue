@@ -1,0 +1,264 @@
+#!/bin/bash
+# Blender that renders with the graphics card on AMD and Intel graphics (ujust blender-gpu).
+#
+# Blender from Bazaar (Flathub) renders Cycles on an NVIDIA card only: its sandbox has no
+# AMD HIP or Intel oneAPI runtime, and Fedora's HIP runtime pulls in 3 GB of compilers,
+# too much to put in everyone's image. So this keeps that weight on the PCs that ask:
+# - blender.org's own build, checked against blender.org's SHA-256 list, unpacked into
+#   ~/.local/share/oni-blue/blender/<version>, `current` pointing at it;
+# - a toolbox container (oni-blender, Fedora's own toolbox image) with the libraries it
+#   needs and the runtime for the card, from Fedora: rocm-hip for AMD (about 4 GB in the
+#   container), Intel's compute runtime and Level Zero for Intel (about 600 MB);
+# - its entry in the container, which container-apps puts in the launcher and dock.
+# A daily user timer (oni-blender-gpu-update) gets newer Blender releases and Fedora's
+# updates for the container. NVIDIA cards need none of this.
+#
+#   blender-gpu [install]   set it up, or finish a setup that stopped
+#   blender-gpu update      a newer Blender and the container's updates (the timer)
+#   blender-gpu remove      the container and Blender's program files (your .blend files
+#                           and Blender's own settings in ~/.config/blender stay)
+#   blender-gpu status      what's installed, and the cards Blender renders with
+#
+# Exit codes: 0 done, 1 failed, 2 wrong use, 3 nothing to do here (this PC doesn't need it).
+# Tests read the environment: ONI_BLENDER_GPU_VENDOR (amd, intel, nvidia, none: skips
+# reading the cards), ONI_BLENDER_SYSFS (/sys), ONI_BLENDER_OS_RELEASE, ONI_BLENDER_RELEASES
+# (blender.org's release folder, file:// works) and ONI_BLENDER_ARCH.
+# docs/MAINTAINING.md -> 3D modeling -> GPU rendering on AMD and Intel
+set -euo pipefail
+
+BOX=oni-blender
+ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/oni-blue/blender"
+RELEASES="${ONI_BLENDER_RELEASES:-https://download.blender.org/release}"
+SYSFS="${ONI_BLENDER_SYSFS:-/sys}"
+OS_RELEASE="${ONI_BLENDER_OS_RELEASE:-/usr/lib/os-release}"
+# What blender.org's build loads that Fedora's toolbox image doesn't have (checked with ldd
+# and Blender's own Wayland and X11 libraries, 5.3.1)
+DEPS=(libglvnd-glx libglvnd-opengl libglvnd-egl mesa-libGL mesa-libEGL mesa-dri-drivers
+      mesa-vulkan-drivers libXfixes libXi libXrender libXxf86vm libxkbcommon libdecor
+      libwayland-client libwayland-cursor libwayland-egl)
+RUNTIME_amd=(rocm-hip)
+RUNTIME_intel=(intel-compute-runtime oneapi-level-zero)
+CURL=(curl -fsSL --retry 2 --connect-timeout 20)
+
+say() { printf '%s\n' "$*"; }
+die() { printf '%s\n' "$*" >&2; exit 1; }
+box() { toolbox run -c "$BOX" "$@"; }
+has_box() { podman container exists "$BOX" 2>/dev/null; }
+installed() { [ -x "$ROOT/current/blender" ]; }
+current_version() { local t; t=$(readlink "$ROOT/current" 2>/dev/null) && printf '%s\n' "${t##*/}"; }
+
+# amd, intel, nvidia or none: the card that does the rendering. AMD before Intel (a PC with
+# both has the AMD card for its graphics); NVIDIA only when there's no AMD or Intel card.
+vendor() {
+    if [ -n "${ONI_BLENDER_GPU_VENDOR:-}" ]; then printf '%s\n' "$ONI_BLENDER_GPU_VENDOR"; return; fi
+    local found="" c v
+    for c in "$SYSFS"/class/drm/card*; do
+        [[ ${c##*/} =~ ^card[0-9]+$ ]] || continue          # card0-DP-1 and the like are screens
+        v=$(cat "$c/device/vendor" 2>/dev/null) || continue
+        found+=" $v"
+    done
+    case "$found" in
+        *0x1002*) echo amd ;;
+        *0x8086*) echo intel ;;
+        *0x10de*) echo nvidia ;;
+        *) echo none ;;
+    esac
+}
+
+# The newest Blender release with a Linux build, as X.Y.Z. A new series' folder can appear
+# before its Linux build does, so it looks back two series.
+latest() {
+    local series s files v
+    series=$("${CURL[@]}" --max-time 60 "$RELEASES/") || return 1
+    for s in $(grep -oE 'Blender[0-9]+\.[0-9]+' <<<"$series" | grep -oE '[0-9]+\.[0-9]+' | sort -uV | tail -3 | tac); do
+        files=$("${CURL[@]}" --max-time 60 "$RELEASES/Blender$s/") || continue
+        v=$(grep -oE "blender-${s//./\\.}\.[0-9]+-linux-x64\.tar\.xz" <<<"$files" | grep -oE "${s//./\\.}\.[0-9]+" | sort -uV | tail -1)
+        if [ -n "$v" ]; then printf '%s\n' "$v"; return 0; fi
+    done
+    return 1
+}
+
+# Download, check and unpack Blender VERSION into $ROOT/VERSION, then point `current` at it
+fetch() {
+    local ver=$1 series=${1%.*} name="blender-$1-linux-x64" want tmp
+    local base="$RELEASES/Blender$series"
+    want=$("${CURL[@]}" --max-time 60 "$base/blender-$ver.sha256" | awk -v f="$name.tar.xz" '$2 == f { print $1 }')
+    [[ $want =~ ^[0-9a-f]{64}$ ]] || die "blender.org lists no checksum for $name.tar.xz, so it isn't installed."
+    mkdir -p "$ROOT"
+    tmp=$(mktemp -d "$ROOT/.download.XXXXXX")
+    trap 'rm -rf "$tmp"' EXIT
+    say "Downloading Blender $ver from blender.org…"
+    "${CURL[@]}" --max-time 1800 -o "$tmp/$name.tar.xz" "$base/$name.tar.xz" || die "The download of Blender $ver failed. Try again later."
+    printf '%s  %s\n' "$want" "$tmp/$name.tar.xz" | sha256sum -c --quiet - >/dev/null 2>&1 ||
+        die "Blender $ver doesn't match blender.org's checksum, so it isn't installed. Try again later."
+    tar -xJf "$tmp/$name.tar.xz" -C "$tmp" || die "Blender $ver couldn't be unpacked (is the disk full?)."
+    [ -x "$tmp/$name/blender" ] || die "Blender $ver's download has no blender program in it."
+    rm -rf "${ROOT:?}/$ver"
+    mv "$tmp/$name" "$ROOT/$ver"
+    ln -sfn "$ver" "$ROOT/.current.new" && mv -T "$ROOT/.current.new" "$ROOT/current"
+    rm -rf "$tmp"; trap - EXIT
+}
+
+# A Blender from here is open. The launcher starts it as $ROOT/current/blender; one opened
+# before an update still runs from the old version's folder. toolbox shares the PC's
+# process list, so pgrep sees it.
+open_now() { pgrep -f -- "$ROOT/" >/dev/null 2>&1; }
+
+# Older versions go once no Blender from here is running (a running one still reads its files)
+prune() {
+    local cur d
+    cur=$(current_version) || return 0
+    open_now && return 0
+    for d in "$ROOT"/[0-9]*; do
+        [ -d "$d" ] && [ "${d##*/}" != "$cur" ] && rm -rf "$d"
+    done
+    return 0
+}
+
+# Blender's entry and icon inside the container: container-apps copies them to the launcher
+# with `toolbox run -c oni-blender` in front. The 3D mouse socket is the PC's, under /run/host.
+# OpenGL, Blender's default backend, every time: with Vulkan, Blender 5.3 and Mesa each give
+# the window a color-management surface, and Hyprland closes it at start (Blender issue
+# 167536, 2026-12). Cycles renders on the card either way. docs/MAINTAINING.md -> 3D modeling
+entry() {
+    local exe="$ROOT/current/blender" icon="$ROOT/current/blender.svg"
+    box sudo install -D -m 0644 "$icon" /usr/share/icons/hicolor/scalable/apps/blender.svg
+    box sudo tee /usr/share/applications/blender.desktop >/dev/null <<EOF
+[Desktop Entry]
+Type=Application
+Name=Blender (GPU rendering)
+GenericName=3D modeler
+Comment=Blender from blender.org, rendering with your graphics card
+Exec=env SPNAV_SOCKET=/run/host/run/spnav.sock "$exe" --gpu-backend opengl %f
+Icon=blender
+Terminal=false
+PrefersNonDefaultGPU=true
+Categories=Graphics;3DGraphics;
+MimeType=application/x-blender;
+StartupWMClass=blender
+EOF
+    /usr/libexec/oni-blue/container-apps >/dev/null 2>&1 || true
+}
+
+# The graphics cards Blender renders with, one per line (empty: it renders on the processor)
+gpus() {
+    local kind=$1 py
+    py="import bpy
+p = bpy.context.preferences.addons['cycles'].preferences
+p.compute_device_type = '$kind'
+p.refresh_devices()
+for d in p.devices:
+    if d.type == '$kind': print('ONI-GPU', d.name)"
+    box "$ROOT/current/blender" -b --factory-startup --python-expr "$py" 2>/dev/null | sed -n 's/^ONI-GPU //p'
+}
+
+install() {
+    [ "${ONI_BLENDER_ARCH:-$(uname -m)}" = x86_64 ] || { say "blender.org's Linux build is for x86 PCs only."; exit 3; }
+    local v image kind list space need
+    v=$(vendor)
+    image=$(sed -n 's/^IMAGE_ID=//p' "$OS_RELEASE" 2>/dev/null | tr -d '"')
+    case "$v" in
+        nvidia)
+            if [[ $image == *nvidia* ]]; then
+                say "Blender from Bazaar already renders with your NVIDIA card (CUDA and OptiX): install it there."
+            else
+                say "Your NVIDIA card renders in Blender once it has NVIDIA's driver: run ujust graphics, then install Blender from Bazaar."
+            fi
+            exit 3 ;;
+        none) say "This PC has no AMD or Intel graphics card for Blender to render with. Blender from Bazaar renders on the processor."; exit 3 ;;
+    esac
+    command -v toolbox >/dev/null || die "This needs toolbox, which comes with Oni Blue DX."
+    # Measured: Fedora's toolbox image and Intel's runtime 3.1 GB, with ROCm about 4.5 GB;
+    # Blender 1.3 GB, and its download while it unpacks 0.4 GB
+    [ "$v" = amd ] && need=7 || need=5
+    space=$(df -P --block-size=1G "$HOME" 2>/dev/null | awk 'NR == 2 { print $4 }') || true
+    if [[ $space =~ ^[0-9]+$ ]] && [ "$space" -lt "$need" ]; then
+        die "This needs about $need GB free in your home folder; there's $space GB."
+    fi
+
+    if ! has_box; then
+        say "Making the toolbox container $BOX…"
+        toolbox create -y -c "$BOX" || die "The toolbox container couldn't be made."
+    fi
+    local -n runtime="RUNTIME_$v"
+    say "Adding the libraries Blender needs and the $v graphics runtime (from Fedora)…"
+    box sudo dnf -y install --setopt=install_weak_deps=False "${DEPS[@]}" "${runtime[@]}" ||
+        die "Fedora's packages couldn't be installed in the container. Run ujust blender-gpu again to retry."
+
+    local ver
+    ver=$(latest) || die "blender.org's release list couldn't be read. Check the internet connection and try again."
+    if [ "$(current_version || true)" != "$ver" ]; then fetch "$ver"; else say "Blender $ver is already here."; fi
+    prune
+    entry
+
+    [ "$v" = amd ] && kind=HIP || kind=ONEAPI
+    list=$(gpus "$kind" || true)
+    if [ -n "$list" ]; then
+        say "Blender $ver renders with: $(paste -sd, <<<"$list" | sed 's/,/, /g')."
+        say "Open \"Blender (GPU rendering)\" from the launcher. In Preferences > System, pick $kind under Cycles Render Devices, then GPU Compute in the render settings."
+    else
+        say "Blender $ver is installed, but it found no $v card it can render with."
+        if [ "$v" = amd ]; then
+            say "Blender renders with Radeon RX 5000 and newer, and Ryzen graphics from the 6000 series on. This one renders on the processor."
+        else
+            say "Blender renders with Intel Arc graphics and Core Ultra's built-in Arc. This one renders on the processor."
+        fi
+        say "To take it off again: ujust blender-gpu remove"
+    fi
+}
+
+update() {
+    installed || exit 0
+    local ver cur
+    ver=$(latest) || die "blender.org's release list couldn't be read."
+    cur=$(current_version || true)
+    if [ "$cur" != "$ver" ] && [ "$(printf '%s\n%s\n' "$cur" "$ver" | sort -V | tail -1)" = "$ver" ]; then
+        fetch "$ver"
+        entry
+    fi
+    prune
+    if has_box; then
+        box sudo dnf -y -q upgrade --refresh >/dev/null || die "Fedora's updates for the container didn't install."
+    fi
+}
+
+remove() {
+    if has_box; then
+        open_now && die "Blender is still open. Close it, then run this again."
+        podman rm -f "$BOX" >/dev/null || die "The toolbox container $BOX couldn't be removed."
+    fi
+    rm -rf "$ROOT"
+    /usr/libexec/oni-blue/container-apps >/dev/null 2>&1 || true
+    say "Blender (GPU rendering) is removed. Your .blend files and Blender's settings (~/.config/blender) stay."
+}
+
+status() {
+    local v kind
+    if ! installed; then say "Not installed. ujust blender-gpu sets it up."; return 0; fi
+    v=$(vendor)
+    say "Blender $(current_version) from blender.org, in $ROOT"
+    if ! has_box; then say "Its toolbox container ($BOX) is missing: run ujust blender-gpu to make it again."; return 0; fi
+    case "$v" in amd) kind=HIP ;; intel) kind=ONEAPI ;; *) return 0 ;; esac
+    say "Renders with: $(gpus "$kind" | paste -sd, | sed 's/,/, /g')"
+}
+
+[ "${1:-}" = status ] && { status; exit 0; }   # reads only: works during an update too
+
+# One run at a time. flock holds the lock in its own process and runs this script again
+# without the lock file (-o). The toolbox container keeps running after `toolbox run`;
+# with the file open here, it inherited it and held the lock until the next restart
+# (VM test, 2026-12-09).
+if [ -z "${ONI_BLENDER_LOCKED:-}" ]; then
+    lock="${XDG_RUNTIME_DIR:-/tmp}/oni-blender-gpu.lock"
+    mkdir -p "${lock%/*}"
+    rc=0; ONI_BLENDER_LOCKED=1 flock -n -o -E 75 "$lock" "$BASH" "$0" "$@" || rc=$?
+    [ "$rc" = 75 ] && die "Blender (GPU rendering) is already being set up or updated. Try again in a few minutes."
+    exit "$rc"
+fi
+case "${1:-install}" in
+    install) install ;;
+    update) update ;;
+    remove) remove ;;
+    status) status ;;
+    *) echo "Usage: blender-gpu [install | update | remove | status]" >&2; exit 2 ;;
+esac

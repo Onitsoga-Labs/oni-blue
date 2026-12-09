@@ -241,6 +241,15 @@ to switch; `ujust graphics` in a terminal shows the same and switches too. Your 
 apps stay. With Secure Boot on, a blue screen asks about a key at the next restart: choose
 **Enroll MOK**, then **Continue** and **Yes**, type `universalblue` and choose **Reboot**.
 
+**3D modeling.** Blender, FreeCAD and OpenSCAD are in Bazaar, and they draw with your
+graphics card. Blender's Cycles can render with the card too. On NVIDIA, Blender from
+Bazaar already does; on AMD and Intel, run `ujust blender-gpu` once. It adds Blender from
+blender.org as **Blender (GPU rendering)**, tells you which card it renders with, and keeps
+it updated. A 3D mouse (3Dconnexion SpaceMouse) works as soon as you plug it in. Keep
+Blender's drawing backend on OpenGL, its default: set to Vulkan (Preferences → System),
+Blender closes as soon as it opens, a Blender bug. To get it back, run
+`flatpak run org.blender.Blender --gpu-backend opengl` and switch the setting back.
+
 ### Work apps
 
 Bazaar's **Curated** tab lists the apps people need for work, so you don't have to know

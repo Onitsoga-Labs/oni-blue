@@ -1134,11 +1134,7 @@ rendering things." What each kind needs, and where it comes from:
 - **ModemManager** probes new serial ports for modems and can send a printer stray
   `AT` commands. Fedora runs it with its default strict filter, which leaves ports that
   don't say they're modems alone.
-- **Blender with an AMD card:** the Flatpak renders Cycles on the CPU or, for NVIDIA,
-  with CUDA and OptiX through the NVIDIA image's driver, but has no AMD HIP: HIP needs
-  ROCm's runtime, which isn't in the Flatpak (Blender issue 120451; Fedora's forum says
-  to use blender.org's build or the RPM for HIP). blender.org's download runs as is
-  from the home folder; Eevee and the viewport use OpenGL and work on every card.
+- **Blender rendering with an AMD or Intel card:** `ujust blender-gpu` (3D modeling, below).
 - Bazaar's **Curated** tab lists the slicers and 3D apps (Work apps, below).
 - **AI agents, MCP servers and scripts** (owner, 2026-12-08: "the ai agents installed the
   way they are … cli or mcp no matter the situation?"). Fedora's Flatpak puts no app on
@@ -1209,6 +1205,100 @@ AppImage with the old runtime stopped with "fuse: failed to exec fusermount", an
 serial port (a `usb-serial` device hot-plugged through QEMU's monitor) opened only for
 `dialout`. After it, old and new AppImages ran and mounted as the person, and the port
 opened for oni without the group.
+
+### 3D modeling (owner, 2026-12-09)
+
+"Can this OS handle, meaning has the prerequisites, if there are any, to handle 3D modeling
+software and the like? If not, build that in too." What 3D apps need, and where each comes from:
+- **Drawing with the card** (the viewport, Eevee, FreeCAD, OpenSCAD, game engines, Onshape
+  in a browser): OpenGL and Vulkan. Mesa in the image and the GL extension in every Flatpak
+  have them for AMD and Intel; the NVIDIA images have NVIDIA's driver.
+- **Rendering with the card** (Blender's Cycles):
+  - NVIDIA: CUDA and OptiX. Blender from Bazaar has them through Flathub's NVIDIA GL
+    extension, which Flatpak installs to match the driver (Graphics -> Steam after a driver
+    update). Nothing to add.
+  - AMD: HIP, which needs ROCm's runtime (`libamdhip64.so.7`) and `/dev/kfd` (systemd
+    opens it to everyone, `0666`). Flathub's Blender has neither: the Freedesktop runtime
+    carries no ROCm, and its `--device=dri` doesn't include `/dev/kfd` (Blender issue
+    120451). In Fedora 45, `rocm-hip` requires `hipcc`, which requires `rocm-device-libs`,
+    which requires `rocm-llvm-static`: 3 GB installed for a 30 MB library, so it can't go
+    in the image.
+  - Intel: oneAPI, which needs Intel's compute runtime and the Level Zero loader
+    (`libze_loader.so.1`), about 470 MB with LLVM 22. The Flatpak has no Level Zero either
+    (Freedesktop's GL extension carries only Mesa's OpenCL, rusticl, checked in 25.08 and 26.08).
+- **`ujust blender-gpu`** (`/usr/libexec/oni-blue/blender-gpu`) puts that weight only on
+  the PCs that ask:
+  - a toolbox container `oni-blender` from Fedora's toolbox image (same release as the
+    image, `/etc/containers/toolbox.conf`). In it: the libraries blender.org's build needs
+    and Fedora's toolbox image lacks (from `ldd` on Blender 5.3.1 and the Wayland and X11
+    libraries Blender opens itself: libglvnd, Mesa's GL, EGL and Vulkan drivers, libXi,
+    libXfixes, libXrender, libXxf86vm, libxkbcommon, libdecor, Wayland's client, cursor and
+    EGL), then `rocm-hip` for AMD (the container's `/usr` comes to 4 GB) or
+    `intel-compute-runtime` and `oneapi-level-zero` for Intel. Weak dependencies stay out;
+  - blender.org's newest Linux build, found in `download.blender.org/release/` (the newest
+    `BlenderX.Y/` folder that has a `-linux-x64.tar.xz`, looking back two series, since a
+    new series' folder can appear before its Linux build), checked against the release's
+    `blender-X.Y.Z.sha256` list, unpacked into `~/.local/share/oni-blue/blender/<version>`
+    with `current` pointing at it;
+  - its entry, written inside the container (`/usr/share/applications/blender.desktop`
+    and Blender's icon), which container-apps turns into the launcher's "Blender (GPU
+    rendering)" with `toolbox run -c oni-blender` in front. Blender's window class (its
+    Wayland app id) is `blender`, the entry's id too, so the dock matches it. The entry
+    starts Blender with `--gpu-backend opengl` (Vulkan, below);
+  - at the end it runs Blender headless (`-b --factory-startup`) and prints the cards
+    Cycles lists for HIP or oneAPI, or says the card is too old: Blender's HIP needs RDNA
+    (Radeon RX 5000, Ryzen 6000 graphics) or newer, its oneAPI needs Arc (also Core Ultra's
+    built-in Arc).
+  - The daily `oni-blender-gpu-update.timer` (enabled for everyone, runs only once
+    `current` exists) gets a newer release (never an older one) and runs
+    `dnf upgrade` in the container. Old versions are deleted only while no Blender from
+    `~/.local/share/oni-blue/blender` is open (`pgrep -f` on that folder; toolbox shares the
+    PC's process list). Blender starts as `current/blender`, so a check for the version's own
+    folder alone misses it; `remove` refuses while it's open, for the same reason.
+  - `remove` deletes the container and the program files; `.blend` files and
+    `~/.config/blender` stay. NVIDIA cards and PCs without AMD or Intel graphics get a
+    message and exit 3: Blender from Bazaar is the answer there.
+  - Offline test: `scripts/test-blender-gpu/run.sh` (in CI too).
+  - VM test, 2026-12-09 (`scripts/vm-checks/run.sh blender`, the Intel path, 22 checks):
+    install in 45 s once Fedora's toolbox image is there; the container takes 3.1 GB with
+    that image, Blender 1.3 GB. Cycles renders a frame, the window opens from the launcher
+    entry, `remove` refuses while it's open, `update` and the daily service run, and
+    `remove` leaves `~/.config/blender`. The first run found that toolbox's helpers
+    (its `p11-kit server`) inherited the lock file and held the lock until a restart:
+    `flock -o` now keeps the lock out of everything the script starts.
+  - Tested 2026-12-09 on the owner's PC (Radeon 780M, gfx1103) in a `fedora-toolbox:45`
+    container with `rocm-hip` 7.2.2 and Blender 5.3.1: Cycles lists "AMD Radeon 780M
+    Graphics" under HIP and renders a 640x360 frame with 64 samples on it in 1.4 s.
+- **Blender's Vulkan backend doesn't start on Hyprland** (Blender 5.3.1 and Mesa 26.2,
+  2026-12-09; Blender issue 167536, open). A `WAYLAND_DEBUG=1` trace shows Blender give its
+  window a `wp_color_management_surface_v1`, then Mesa's Vulkan code give the same surface a
+  second one. The protocol forbids that, and Hyprland closes the connection ("CM Surface
+  already exists"). Any Mesa driver hits it, and so does Blender from Bazaar. OpenGL, still
+  Blender's default, works, and Cycles renders on the card with either. Two ways to land on
+  Vulkan anyway:
+  - choosing it in Preferences → System. Blender then closes at every start; from a
+    terminal, `flatpak run org.blender.Blender --gpu-backend opengl` opens it again, and
+    the preference can go back to OpenGL. `ujust blender-gpu`'s entry always passes
+    `--gpu-backend opengl`;
+  - an OpenGL Blender can't use. Blender then falls back to Vulkan by itself. The test VM
+    does this: its virtual GPU (virgl) gives Blender `EGL_BAD_MATCH`, so
+    `scripts/vm-checks/check-blender.sh` uses Mesa's software OpenGL
+    (`LIBGL_ALWAYS_SOFTWARE=1`). There both Blenders open (tested 2026-12-09).
+
+  When the upstream issue is fixed, drop `--gpu-backend opengl` from `entry()` in
+  `blender-gpu` and this note.
+- **3D mice** (3Dconnexion SpaceMouse and the older ones Logitech made): apps talk to
+  spacenavd over `/run/spnav.sock`; Flathub's Blender and FreeCAD bind that socket into
+  their sandbox (`--filesystem=/run/spnav.sock:ro`, `SPNAV_SOCKET`). spacenavd (Fedora
+  package) isn't enabled; `70-oni-blue-spacemouse.rules` starts it when a SpaceMouse is
+  plugged in (vendor `256f`, or Logitech's `046d` with spacenavd's own product list),
+  by cable, receiver or Bluetooth (the input device's `id/vendor`, which Bluetooth has
+  too). Blender in the toolbox reaches it at `/run/host/run/spnav.sock` (its entry sets
+  `SPNAV_SOCKET`). Fedora's unit is locked down (`ProtectSystem=strict` and more) and still
+  makes the socket, mode 0777, so it needs no drop-in. Tested 2026-12-09 in the VM
+  (`scripts/vm-checks/run.sh 3d`, a fake SpaceMouse through uinput): a plain mouse
+  starts nothing; the SpaceMouse starts spacenavd, which takes it, and oni's client reads
+  its moves from the socket.
 
 ### Work apps (owner, 2026-12-08)
 

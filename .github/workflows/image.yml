@@ -45,13 +45,15 @@ jobs:
         run: python3 scripts/check-build-checks.py
 
       # Seconds each, no image needed: launcher entries for toolbox apps, dock pins after an
-      # app's entry changes, and the AI apps' download feeds, menu entries and failed updates
-      - name: Offline tests (container apps, dock pins, AI tools)
+      # app's entry changes, the AI apps' download feeds, menu entries and failed updates,
+      # and Blender's GPU rendering setup (card, release, checksum, update, remove)
+      - name: Offline tests (container apps, dock pins, AI tools, Blender GPU)
         if: matrix.arch == 'amd64'
         run: |
           bash scripts/test-container-apps/run.sh
           bash scripts/test-dock-pins/run.sh
           python3 scripts/test-ai-tools/run.py
+          bash scripts/test-blender-gpu/run.sh
 
       - name: Make room on the runner
         run: |
