@@ -29,11 +29,12 @@ npx wrangler r2 object put oni-blue/media/name.webp --file name.webp --remote
    on a push). Each image that passed its boot test (`:stable`) gets an installer from
    `iso.yml`: `oni-blue-dx`, `oni-blue-dx-nvidia` and `oni-blue-dx-nvidia-legacy` for
    x86_64, and `oni-blue-dx` for aarch64.
-2. `iso.yml` builds the installer with `scripts/make-iso.sh`: in a KVM VM on x86, as root
-   on the runner on ARM (`--no-vm`; GitHub's ARM runners have no KVM). The live system is
-   always DX; `PAYLOAD` is the image it installs.
+2. `iso.yml` builds the installer with `scripts/make-iso.sh --no-vm`, as root on the
+   runner (on your own PC it builds in a VM instead). The live system is always DX;
+   `PAYLOAD` is the image it installs.
 3. `scripts/upload-iso.sh` uploads `images/<image>-<version>-<arch>.iso` and its
-   checksum, then deletes everything in `images/` older than 7 days. `IMAGE` (default
+   checksum, then deletes that image's files for that architecture older than 7 days
+   (other images' files stay). `IMAGE` (default
    `oni-blue-dx`) and `ARCH` (default `x86_64`) set the name. The image is an edition
    (`oni-blue-dx`, later `oni-blue`), with `-nvidia` or `-nvidia-legacy` for NVIDIA's
    driver or `-asahi` for Apple Silicon Macs, and the arch is `x86_64` or `aarch64`. The

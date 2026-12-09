@@ -6,7 +6,7 @@
 #   scripts/make-iso.sh --anaconda  Fedora's Anaconda installer instead (advanced:
 #                                   manual partitions, dual boot). Settings: disk_config/iso.toml
 #   scripts/make-iso.sh --no-vm     build as root right here (sudo) instead of in a VM: CI's
-#                                   ARM runners, which have no KVM
+#                                   runners, which have passwordless sudo
 # Environment:
 #   IMAGE=localhost/oni-blue-dx:dev     the live system on the stick (and the build VM)
 #   PAYLOAD=$IMAGE                      the image it installs, e.g. localhost/oni-blue-dx-nvidia:dev.

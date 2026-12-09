@@ -2905,13 +2905,15 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   the three MokManager steps first; the stick card, its auto-restart and Restart wait
   for **Got it** (`doneReady`). French keyboards get a line about the US layout
   (universalblue's a is the Q key on AZERTY). More in Graphics (NVIDIA images) → Secure Boot.
-- **ARM: `--no-vm`** (CI's ARM runner, no KVM). On GitHub's x86 runner it failed
-  (2026-12-09): osbuild wasn't allowed to mount its container storage ("permission
-  denied"), so x86 keeps the builder VM, about twice as slow. The same steps run as root on the machine
+- **CI: `--no-vm`**, on both runners: ARM's have no KVM, and on x86 the builder VM took
+  50 to 130 minutes against about 35 without it. The same steps run as root on the machine
   through sudo: root's image storage for this build only is `output/iso/work/storage`
   (`CONTAINERS_STORAGE_CONF`), your storage is read the same read-only way, and
   `output/iso/work` goes at exit (its mounts first). It needs passwordless sudo, so it's
-  for CI, not a desktop. Untested outside CI. What the first ARM builds (2026-12-07)
+  for CI, not a desktop. Untested outside CI. The x86 runner (Ubuntu 26.04) confines
+  bubblewrap, which osbuild runs each step in, so osbuild couldn't mount its image
+  storage there ("permission denied", 2026-12-09); `iso.yml` runs bootc-host-setup on
+  x86 for its AppArmor exception, which fixes that. What the first ARM builds (2026-12-07)
   needed: the builder runs with `--network host` (the runner's root podman has no bridge
   plugins); podman's database stays in `output/iso/work/libpod`
   (`CONTAINERS_CONF_OVERRIDE`), since the builder's own podman sees the store at
