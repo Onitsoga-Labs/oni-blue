@@ -61,6 +61,13 @@ The website's Worker deletes them, on Cloudflare, with nothing on GitHub involve
   → Workers → `oni-blue-web` → Logs. Tests: `web/test/prune.test.js` (part of `npm run
   check`).
 
+To run the cron itself on your PC, from `web/`: put files in a local bucket (`npx wrangler
+r2 object put oni-blue/images/<name> --local --file <file>`), start `npx wrangler dev
+--test-scheduled`, and open `http://localhost:8787/cdn-cgi/handler/scheduled`. The
+`/__scheduled` path from Cloudflare's docs gets the site's 404 page here. Tested this way on
+2026-12-09 with three builds of each image: it kept the newest of each and a file that
+isn't an installer.
+
 A new deploy picks up a changed cron or `KEEP_BUILDS`. To clean up by hand, from `web/`:
 `npx wrangler r2 object delete oni-blue/images/<name> --remote`.
 
