@@ -172,6 +172,15 @@ machine. Retake it after a visible change: `scripts/readme-shots/run.sh` (all sc
 - Steam: installed from Flathub on first run and shown at its sign-in window, never signed
   in. While Flathub fails, the scene skips with a note in `scenes.log`.
 - The test VM should be a plain install: apps added while testing show in the launcher.
+- Security and AI Tools float and open centered on the screen as it is at that moment, so
+  `fit` gives the screen its picture size first and `center` centers the window again.
+- Dictation: the first `Alt+Space` question, over a note in Text Editor (floating, so the
+  corner shows). If a test left dictation on, the scene turns it off for the picture and
+  on again after. A question left open from an earlier press holds dictation's lock and
+  the press then does nothing, so the scene closes any first.
+- Blender: installed from Flathub on first run (about 1.3 GB). `blender-scene.py` builds
+  the scene in the background and saves Blender's preferences with the splash off, so the
+  window opens straight to it. It runs on Mesa's software OpenGL in the VM.
 - No overview picture: in the VM, Hyprland's window capture (`hyprland_toplevel_export`)
   fails ("Ending recording due to screencopy failure" in DMS's log), so the overview shows
   only app icons. Shoot it on real hardware, or add a scene once the VM captures windows.

@@ -32,7 +32,7 @@ scripts/vm-ready.sh
 # What the VM needs: the scenes, the stand-in installer backend, the colorful wallpapers,
 # and the installer wizard from this checkout (the test disk has no installer).
 rm -rf "$S"; mkdir -p "$S/walls" "$S/out"
-cp -r scripts/readme-shots/scenes.sh scripts/readme-shots/fakebin installer/files/usr/share/oni-blue/installer "$S"/
+cp -r scripts/readme-shots/scenes.sh scripts/readme-shots/blender-scene.py scripts/readme-shots/fakebin installer/files/usr/share/oni-blue/installer "$S"/
 cp installer/files/usr/share/oni-blue/wallpapers/inspired/*.webp "$S/walls/"   # all: the Wallpapers app shows them
 
 # The installer's wallpaper list and thumbnails are made when its image is built

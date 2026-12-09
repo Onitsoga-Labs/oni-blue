@@ -47,6 +47,18 @@ function burst(from) {
   }
 }
 const copy = async (text) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+// The graphics, from what the browser's WebGL says. Firefox and Safari may only give a
+// generic name; then there's no guess. Nothing leaves the page
+const webglName = () => {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    if (!gl) return '';
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return name;
+  } catch { return ''; }
+};
 
 // --- Copy buttons ------------------------------------------------------------------
 for (const button of document.querySelectorAll('[data-copy]')) {
@@ -736,6 +748,8 @@ if (zooms.length) {
     img.src = a.href;
     img.alt = a.querySelector('img')?.alt ?? '';
     cap.innerHTML = a.dataset.caption ?? '';
+    // A picture in the features showcase brings its tool up behind the lightbox first
+    a.dispatchEvent(new Event('lightbox-show', { bubbles: true }));
     if (!opened) a.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'center' });
     const shown = img.src;
     img.decode().catch(() => {}).then(() => {
@@ -1123,20 +1137,8 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
   };
   addEventListener('hashchange', toHash, { signal: ctl.signal });
 
-  // The graphics, from what the browser's WebGL says. Firefox and Safari may only give a
-  // generic name; then there's no guess
-  const renderer = () => {
-    try {
-      const gl = document.createElement('canvas').getContext('webgl');
-      if (!gl) return '';
-      const info = gl.getExtension('WEBGL_debug_renderer_info');
-      const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      return name;
-    } catch { return ''; }
-  };
   const guessGraphics = () => {
-    const raw = renderer();
+    const raw = webglName();
     const kind = graphicsFromRenderer(raw);
     if (!kind) return;
     const g = byId(GRAPHICS, kind);
@@ -1172,6 +1174,96 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
   show();
   toHash();
   picker.dataset.ready = '';
+}
+
+// --- Made for Oni Blue (features): one tool at a time, picked in the sidebar -------------
+// Tabs: arrow keys, Home and End move between them, as in DMS Settings. Without JavaScript
+// the sidebar stays hidden and every tool shows
+const made = document.querySelector('[data-made]');
+if (made) {
+  const tabs = made.querySelector('.made-tabs');
+  const pill = tabs.querySelector('.made-pill');
+  const buttons = [...tabs.querySelectorAll('button')];
+  const panes = buttons.map((b) => document.getElementById(b.getAttribute('aria-controls')));
+  tabs.setAttribute('role', 'tablist');
+  tabs.setAttribute('aria-label', 'Made for Oni Blue');
+  buttons.forEach((b, i) => {
+    b.setAttribute('role', 'tab');
+    panes[i].setAttribute('role', 'tabpanel');
+    panes[i].setAttribute('aria-labelledby', b.id);
+  });
+  let at = Math.max(0, panes.findIndex((p) => p.classList.contains('on')));
+  const place = () => {
+    const b = buttons[at];
+    pill.style.cssText = `--x:${b.offsetLeft}px;--y:${b.offsetTop}px;--w:${b.offsetWidth}px;--h:${b.offsetHeight}px`;
+  };
+  const pick = (i, focus) => {
+    at = (i + buttons.length) % buttons.length;
+    buttons.forEach((b, j) => { b.setAttribute('aria-selected', String(j === at)); b.tabIndex = j === at ? 0 : -1; });
+    panes.forEach((p, j) => p.classList.toggle('on', j === at));
+    place();
+    // On phones the tabs are a row you swipe: keep the picked one in view
+    const b = buttons[at];
+    if (tabs.scrollWidth > tabs.clientWidth) {
+      const left = b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2;
+      tabs.scrollTo({ left, behavior: calm.matches ? 'instant' : 'smooth' });
+    }
+    if (focus) b.focus({ preventScroll: true });
+  };
+  buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+  tabs.addEventListener('keydown', (e) => {
+    const i = buttons.indexOf(e.target.closest('button'));
+    if (i < 0) return;
+    const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: buttons.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    pick(to, true);
+  });
+  made.addEventListener('lightbox-show', (e) => {
+    const i = panes.indexOf(e.target.closest('.made-pane'));
+    if (i >= 0 && i !== at) pick(i);
+  });
+  const hashed = panes.findIndex((p) => `#${p.id}` === unhash(location.hash));
+  pick(hashed >= 0 ? hashed : at);
+  // The pill takes its place before it can move, so it never slides in from the corner
+  requestAnimationFrame(() => { tabs.dataset.pill = ''; });
+  const sized = new ResizeObserver(() => place());
+  sized.observe(tabs);
+  ctl.signal.addEventListener('abort', () => sized.disconnect());
+}
+
+// --- Gaming (features): the driver row for this PC's graphics lights up -----------------
+// Asked once the section is near, so the page doesn't start WebGL for nothing
+const gpu = document.querySelector('[data-gpu]');
+if (gpu) {
+  const guess = () => {
+    const raw = webglName();
+    const kind = graphicsFromRenderer(raw);
+    if (!kind) return;
+    const g = GRAPHICS.find((x) => x.id === kind);
+    const row = g && gpu.querySelector(`[data-gpu-row="${kind}"]`);
+    if (row) {
+      const tag = document.createElement('b');
+      tag.className = 'gpu-here';
+      tag.textContent = 'This PC';
+      row.querySelector('strong').after(tag);
+      row.classList.add('here');
+    }
+    // Browsers draw with a laptop's built-in chip, so a laptop with NVIDIA too shows as Intel or AMD
+    const hybrid = kind === 'amd-intel' ? ' On a laptop that also has NVIDIA, pick NVIDIA: browsers often report only the built-in chip.' : '';
+    const line = gpu.querySelector('.gpu-guess');
+    line.textContent = g
+      ? `Your browser reports ${rendererName(raw)}.${hybrid} Nothing was sent anywhere.`
+      : `Your browser reports ${rendererName(raw)}, an NVIDIA chip. The download page helps you find its series. Nothing was sent anywhere.`;
+    line.hidden = false;
+  };
+  const near = new IntersectionObserver((seen) => {
+    if (!seen.some((e) => e.isIntersecting)) return;
+    near.disconnect();
+    guess();
+  }, { rootMargin: '600px 0px' });
+  near.observe(gpu);
+  ctl.signal.addEventListener('abort', () => near.disconnect());
 }
 
 // --- Contact form (worker/contact.js) ------------------------------------------------------

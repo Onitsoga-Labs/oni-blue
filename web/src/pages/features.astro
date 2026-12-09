@@ -2,17 +2,62 @@
 import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Command from '../components/Command.astro';
 import { GITHUB, breadcrumbs } from '../lib/site.js';
-import { EDITIONS } from '../lib/editions.js';
+import { EDITIONS, GRAPHICS } from '../lib/editions.js';
 import { FEDORA, WALLPAPER_MINUTES, key } from '../lib/os.js';
 import quick from '../../../docs/images/showcase/quick-settings.webp';
 import settings from '../../../docs/images/showcase/settings.webp';
 import dash from '../../../docs/images/showcase/dash.webp';
 import lock from '../../../docs/images/showcase/lock-screen.webp';
+import dictationShot from '../../../docs/images/showcase/dictation.webp';
+import aiShot from '../../../docs/images/showcase/ai-tools.webp';
+import pickerShot from '../../../docs/images/showcase/browser-picker.webp';
+import firewallShot from '../../../docs/images/showcase/firewall.webp';
+import securityShot from '../../../docs/images/showcase/security.webp';
+import emojiShot from '../../../docs/images/showcase/emoji.webp';
+import styleShot from '../../../docs/images/showcase/your-style.webp';
+import launcherShot from '../../../docs/images/showcase/launcher.webp';
+import blenderShot from '../../../docs/images/showcase/blender.webp';
 
 const shot = { widths: [480, 720, 1080, 1440], sizes: '(max-width: 980px) 100vw, 720px', formats: ['avif'], fallbackFormat: 'webp' };
+const stage = { ...shot, sizes: '(max-width: 980px) 100vw, 860px' };
 const full = async (img) => (await getImage({ src: img, width: 2560, format: 'webp' })).src;
-const description = 'What comes with Oni Blue: a Hyprland and DMS desktop, updates that can be undone, disk and memory protection, apps that update live, Steam with AMD, Intel or NVIDIA graphics, developer tools and AI tools.';
+const description = 'What comes with Oni Blue: a Hyprland and DMS desktop, dictation on your PC, a browser picker, a firewall you can read, updates that can be undone, Steam with AMD, Intel or NVIDIA graphics, 3D modeling, developer tools and AI tools.';
+
+// Oni Blue's own apps and tools, one at a time beside a sidebar (like DMS Settings). Each
+// picture is the real system in the test VM (scripts/readme-shots).
+const made = [
+  { id: 'dictation', name: 'Dictation', icon: 'microphone', keys: 'Alt+Space', img: dictationShot,
+    alt: 'A note open in Text Editor, and a notification in the corner: Turn on dictation?, with Turn on and Not now',
+    text: 'Press <kbd>Alt+Space</kbd>, talk, press it again, and your words are typed where the cursor is. Speech becomes text on your PC and never leaves it. It stays off until you say yes, then downloads a 75 MB model for English. On x86 PCs from 2013 on.' },
+  { id: 'ai', name: 'AI Tools', icon: 'sparkle', img: aiShot,
+    alt: 'The AI Tools app: Claude, Codex, Antigravity, Copilot and more in a list, and Claude Code and Claude Desktop with Install buttons',
+    text: '21 tools in one window: AI agents like Claude Code, Codex and Copilot, their makers’ desktop apps, and Ollama and LM Studio for models on your PC. Click Install and each one comes from its maker’s own installer. Nothing AI comes preinstalled.' },
+  { id: 'picker', name: 'Browser picker', icon: 'browsers', keys: 'Super+B', img: pickerShot,
+    alt: 'The browser picker over a window, with a card for each browser profile and a Private button',
+    text: 'Click a link and it asks which browser and profile to open it in, Flatpaks included, or a private window. Each profile’s web apps are there too. It asks only when there’s a choice, and <kbd>Super+B</kbd> opens it any time.' },
+  { id: 'firewall', name: 'Firewall', icon: 'wall', img: firewallShot,
+    alt: 'The Security app’s Firewall page: rules for SSH, Web server, LocalSend, KDE Connect, Syncthing and Steam, each with Edit and a switch, all off',
+    text: 'Rules you can read, each with a name and a switch: SSH, web server, LocalSend, KDE Connect, Syncthing and Steam. They start off. Add your own with a name, its ports, and TCP or UDP.' },
+  { id: 'signin', name: 'Sign-in', icon: 'fingerprint', img: securityShot,
+    alt: 'The Security app with Password, PIN, Fingerprint and keys, Auto-login, Saved passwords, Accounts and Firewall',
+    text: 'On an encrypted disk, a short PIN logs you in and unlocks the screen, like a phone. Fingerprints and security keys such as a YubiKey work too. The Security app keeps them together, with saved passwords and the accounts on this PC.' },
+  { id: 'emoji', name: 'Emoji', icon: 'smiley', keys: 'Super+.', img: emojiShot,
+    alt: 'The emoji panel: a search field, categories, a list of smileys and a big grinning face with Type, Copy only and Paste',
+    text: 'Search by name or by the words you’d type anyway, like “lol” or “+1”. Recent and most-used come first, in your skin tone. Enter types it.' },
+  { id: 'style', name: 'Your Style', icon: 'keyboard', img: styleShot,
+    alt: 'Your Style with Windows, Mac and GNOME choices for keys, gestures and scrolling',
+    text: 'Coming from Windows or a Mac? One pick sets shortcuts, touchpad gestures and scrolling to work the way your hands expect.' },
+  { id: 'launcher', name: 'Launcher', icon: 'magnifying-glass', keys: 'Super+Space', img: launcherShot,
+    alt: 'The Oni Blue launcher in light mode, listing apps over a pixel art wallpaper',
+    text: 'One search for apps, files, settings and the clipboard. Type <code>12*4</code> or <code>5 km in mi</code> and the answer shows up, offline.' },
+];
+for (const m of made) {
+  m.full = await full(m.img);
+  m.text = m.text.replace(/<kbd>([^<]+)<\/kbd>/g, (_, k) => `<kbd>${key(k)}</kbd>`);
+}
+
 
 // Each part of the OS beside the real screen. `flip` puts the picture on the left.
 const parts = [
@@ -25,8 +70,7 @@ const parts = [
       '<strong>Dux Modular Shell</strong> draws the bar, dock, launcher, notifications, quick settings, lock screen and settings.',
       `Colors follow your wallpaper, in light and dark. Wallpapers rotate every ${WALLPAPER_MINUTES} minutes.`,
       'Touchpad swipes you can change, and <strong>Your Style</strong> for Windows, Mac or GNOME habits.',
-      `A browser picker for every link, a task manager on <kbd>${key('Ctrl+Shift+Esc')}</kbd> and an emoji panel on <kbd>${key('Super+.')}</kbd>.`,
-      `Dictation on <kbd>${key('Alt+Space')}</kbd>: talk, and your words are typed. Speech becomes text on your PC, and it stays off until you turn it on.`,
+      `A task manager on <kbd>${key('Ctrl+Shift+Esc')}</kbd>, as on Windows.`,
     ],
   },
   {
@@ -67,30 +111,46 @@ const parts = [
   },
 ];
 for (const p of parts) p.full = await full(p.img);
+const blenderFull = await full(blenderShot);
 
 const gaming = [
   '<strong>Steam</strong> is one click away in Bazaar. Controllers and VR headsets work in it at once: Valve’s controller rules come with the system.',
   'Big Picture opens full screen, and comes back full screen when a game quits.',
   'Other windows can be see-through. Games stay solid, and a full-screen game keeps the screen awake while you play with a gamepad.',
-  'AMD and Intel graphics run on Mesa, Fedora’s open-source drivers, with nothing to install.',
-  'NVIDIA cards from the GTX 900 series on get an image with NVIDIA’s own driver, from the signed builds Universal Blue makes for Bazzite and Bluefin.',
-  'Secure Boot can stay on. After the install, a blue screen asks once for NVIDIA’s key, with the password <code>universalblue</code>.',
+  'Secure Boot can stay on. With NVIDIA, a blue screen after the install asks once for its key, with the password <code>universalblue</code>.',
 ];
 
 const making = [
-  'Blender, FreeCAD, OpenSCAD and the slicers (PrusaSlicer, OrcaSlicer, Bambu Studio, Cura) are in Bazaar’s Curated tab. They draw with your graphics card.',
-  'Blender renders on your graphics card too. NVIDIA cards do it from Bazaar. On AMD and Intel, <code>ujust blender-gpu</code> adds blender.org’s Blender with the runtime your card needs, and keeps both updated.',
-  'A 3D mouse (3Dconnexion SpaceMouse) works as soon as you plug it in.',
-  'A printer or board on USB opens for you, with no group to join. Network printers (Bambu, PrusaLink, OctoPrint, Klipper) work with the default firewall.',
+  'Blender, FreeCAD and OpenSCAD from Bazaar draw with your graphics card, on every PC.',
+  'A 3D mouse (3Dconnexion SpaceMouse) works as soon as you plug it in, by cable, receiver or Bluetooth.',
+  'PrusaSlicer, Bambu Studio and Cura are in Bazaar’s Curated tab. A printer or board on USB opens for you, with no group to join.',
+  'Network printers (Bambu, PrusaLink, OctoPrint, Klipper) work with the default firewall.',
   'AI agents can slice for you: <code>prusa-slicer</code>, <code>orca-slicer</code> and <code>bambu-studio</code> run from a terminal.',
+];
+
+// Cycles, Blender's renderer, on each kind of card (docs/FEATURES.md → 3D modeling)
+const render = [
+  { card: 'NVIDIA', how: 'Blender from Bazaar', tech: 'CUDA and OptiX, on the NVIDIA images' },
+  { card: 'AMD Radeon', how: 'Blender (GPU rendering)', tech: 'HIP, on RX 5000 or Ryzen 6000 graphics and newer' },
+  { card: 'Intel Arc', how: 'Blender (GPU rendering)', tech: 'Level Zero' },
 ];
 
 const developers = [
   'Podman and toolbox containers. The Toolbox app opens yours, or makes one.',
-  'Virtual machines with QEMU, virt-manager and virt-viewer.',
+  'Virtual machines with QEMU, virt-manager and virt-viewer, with a TPM for Windows 11.',
   'Ghostty with fish, starship, zoxide and eza.',
-  'The AI Tools app installs Claude Code, Codex, Hermes, OpenClaw, Ollama and more with each maker’s own installer, plus their desktop apps if you want them. Node.js, npm, uv and a C/C++ compiler are built in.',
+  'Node.js and npm, uv, gcc and cmake, gh and git-lfs are built in. Homebrew adds the rest without sudo.',
   `One system for x86_64 and ARM, on Fedora Silverblue ${FEDORA}, built every night.`,
+];
+
+// Real commands, each one copies. The comment says what it does.
+const cli = [
+  ['toolbox create', 'a Fedora container where dnf works'],
+  ['ujust ai', 'the AI Tools list, in the terminal'],
+  ['brew install lazygit', 'command-line tools, without sudo'],
+  ['virt-manager', 'virtual machines, Windows 11 too'],
+  ['gh auth login', 'sign in to GitHub'],
+  ['ujust update', 'the next version, ready at restart'],
 ];
 ---
 
@@ -98,12 +158,44 @@ const developers = [
   title="Features: Hyprland desktop on an atomic Fedora base | Oni Blue"
   description={description}
   schema={[breadcrumbs(Astro.site, [['Features', '/features/']])]}
-  spaces={[['desktop', 'Desktop'], ['safety', 'Safety'], ['security', 'Security'], ['apps', 'Apps'], ['gaming', 'Gaming'], ['making', '3D'], ['developers', 'DX'], ['editions', 'Editions']]}
+  spaces={[['made', 'Built in'], ['desktop', 'Desktop'], ['safety', 'Safety'], ['security', 'Security'], ['apps', 'Apps'], ['gaming', 'Gaming'], ['making', '3D'], ['developers', 'DX'], ['editions', 'Editions']]}
 >
   <header class="page-head">
     <h1>What comes with <em class="name">Oni Blue</em></h1>
     <p class="lead">All of this is set up on the first start. There’s nothing to wire together yourself.</p>
   </header>
+
+  <section class="tiles feat-row" id="made" aria-labelledby="made-title">
+    <div class="win made span-12 reveal">
+      <div class="made-head">
+        <h2 id="made-title">Made for <em>Oni Blue</em></h2>
+        <p class="lead">Apps and shortcuts we built for this desktop. They come with every install, and each picture is a real screenshot.</p>
+      </div>
+      <div class="made-body" data-made>
+        <div class="made-tabs needs-js">
+          {made.map((m, i) => (
+            <button type="button" id={`made-tab-${m.id}`} aria-controls={`made-${m.id}`}>
+              <Icon name={m.icon} /><span>{m.name}</span>{m.keys && <kbd>{key(m.keys)}</kbd>}
+            </button>
+          ))}
+          <i class="made-pill" aria-hidden="true"></i>
+        </div>
+        <div class="made-stage">
+          {made.map((m, i) => (
+            <article class={`made-pane${i === 0 ? ' on' : ''}`} id={`made-${m.id}`}>
+              <a class="zoom" href={m.full} data-group="features" data-caption={`<b>${m.name}.</b> ${m.text}`}>
+                <Picture src={m.img} {...stage} alt={m.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding={i === 0 ? 'sync' : 'async'} />
+              </a>
+              <div class="made-text">
+                <h3>{m.name}</h3>
+                <p set:html={m.text} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
 
   {parts.map((p, i) => (
     <section class={`tiles feat-row${p.flip ? ' flip' : ''}`} id={p.id} aria-labelledby={`${p.id}-title`}>
@@ -114,39 +206,83 @@ const developers = [
       </div>
       <figure class="win frame span-7 reveal">
         <a class="zoom" href={p.full} data-group="features" data-caption={p.caption}>
-          <Picture src={p.img} {...shot} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding={i === 0 ? 'sync' : 'async'} />
+          <Picture src={p.img} {...shot} alt={p.alt} loading="lazy" />
         </a>
       </figure>
     </section>
   ))}
 
   <section class="tiles feat-row" id="gaming" aria-labelledby="gaming-title">
-    <div class="win feat span-12 reveal">
-      <p class="win-head"><Icon name="game-controller" />Gaming</p>
-      <h2 id="gaming-title">Ready for <em>games</em></h2>
-      <ul class="two">{gaming.map((item) => <li set:html={item} />)}</ul>
-      <p>
-        New graphics card? <code>ujust graphics</code> switches to the image that fits and keeps
-        your files and apps, and Oni Blue offers the switch in a notification when it notices.
-        The <a href="/download/">download page</a> asks which graphics you have and picks the
-        installer. We haven’t tested the NVIDIA images on a real NVIDIA card yet.
-      </p>
+    <div class="win play span-12 reveal">
+      <div class="feat">
+        <p class="win-head"><Icon name="game-controller" />Gaming</p>
+        <h2 id="gaming-title">Ready for <em>games</em></h2>
+        <ul>{gaming.map((item) => <li set:html={item} />)}</ul>
+      </div>
+      <div class="gpu" data-gpu>
+        <h3 id="gpu-title">A driver for your graphics</h3>
+        <ul class="gpu-rows" aria-labelledby="gpu-title">
+          {GRAPHICS.map((g) => (
+            <li data-gpu-row={g.id}>
+              <Icon name={g.icon} />
+              <div><strong>{g.name}</strong><span>{g.text}</span></div>
+              <em>{g.tech}</em>
+            </li>
+          ))}
+        </ul>
+        <p class="gpu-guess" hidden></p>
+        <Command code="ujust graphics" label="Switch to the image for your graphics" />
+        <p class="gpu-note">
+          It switches to the image that fits, and keeps your files and apps. A notification offers
+          the switch when another image fits better. We haven’t tested the NVIDIA images on a real NVIDIA card yet.
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="tiles feat-row" id="making" aria-labelledby="making-title">
-    <div class="win feat span-12 reveal">
+  <section class="tiles feat-row flip" id="making" aria-labelledby="making-title">
+    <div class="win feat span-5 reveal">
       <p class="win-head"><Icon name="cube" />3D</p>
       <h2 id="making-title">3D modeling and <em>printing</em></h2>
-      <ul class="two">{making.map((item) => <li set:html={item} />)}</ul>
+      <ul>{making.map((item) => <li set:html={item} />)}</ul>
+    </div>
+    <figure class="win frame span-7 reveal">
+      <a class="zoom" href={blenderFull} data-group="features" data-caption="<b>Blender.</b> From Bazaar, drawing with the graphics card.">
+        <Picture src={blenderShot} {...shot} alt="Blender with Suzanne, its monkey head, inside a ring in the 3D viewport" loading="lazy" />
+      </a>
+    </figure>
+    <div class="win render span-12 reveal">
+      <div class="render-head">
+        <h3>Render on your graphics card</h3>
+        <p>Cycles, Blender’s renderer, runs on the card instead of the processor. On AMD and Intel, the command below adds the Blender that does it and keeps it updated.</p>
+      </div>
+      <ul class="render-rows">
+        {render.map((r) => (
+          <li><strong>{r.card}</strong><span>{r.how}</span><span>{r.tech}</span></li>
+        ))}
+      </ul>
+      <Command code="ujust blender-gpu" label="Set up Blender rendering on AMD and Intel cards" />
     </div>
   </section>
 
   <section class="tiles feat-row" id="developers" aria-labelledby="developers-title">
-    <div class="win feat span-12 reveal">
+    <div class="win feat span-5 reveal">
       <p class="win-head"><Icon name="code" />Developers</p>
       <h2 id="developers-title">Developers and <em>AI</em> (DX)</h2>
-      <ul class="two">{developers.map((item) => <li set:html={item} />)}</ul>
+      <ul>{developers.map((item) => <li set:html={item} />)}</ul>
+    </div>
+    <div class="win cli-win span-7 reveal">
+      <p class="win-head"><Icon name="terminal-window" />Ghostty</p>
+      <ul class="cli-lines">
+        {cli.map(([cmd, what]) => (
+          <li>
+            <button type="button" data-copy={cmd}>
+              <span>Copy</span><code>{cmd}</code><small>{what}</small>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="cli-note">Click a line to copy it.</p>
     </div>
   </section>
 

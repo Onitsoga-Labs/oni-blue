@@ -70,6 +70,18 @@ dark mode. One script takes them all again after a change (`scripts/readme-shots
 <td width="50%" valign="top"><img alt="DMS Settings, Theme and colors, on the Oni Blue moonrise light wallpaper" src="docs/images/showcase/settings.webp"><br><sub><b>Settings.</b> DMS Settings: the theme follows your wallpaper, or pick your own.</sub></td>
 <td width="50%" valign="top"><img alt="The lock screen on the Oni Blue city wallpaper" src="docs/images/showcase/lock-screen.webp"><br><sub><b>Lock screen.</b> PIN or fingerprint, over your wallpaper.</sub></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img alt="A note in Text Editor and the Turn on dictation? notification over a blue-hour wetland" src="docs/images/showcase/dictation.webp"><br><sub><b>Dictation.</b> Alt+Space, talk, Alt+Space again: your words are typed where the cursor is. Off until you say yes, and speech never leaves your PC.</sub></td>
+<td width="50%" valign="top"><img alt="The AI Tools app over a pixel-art library at night" src="docs/images/showcase/ai-tools.webp"><br><sub><b>AI Tools.</b> 21 AI agents, desktop apps and model runners, each from its maker's own installer. Nothing AI comes preinstalled.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img alt="The Security app's Firewall page with six named rules, all switched off, over an amber nebula" src="docs/images/showcase/firewall.webp"><br><sub><b>Firewall.</b> Rules with a name and a switch, all off for a new account. Add your own with a name, ports and TCP or UDP.</sub></td>
+<td width="50%" valign="top"><img alt="The emoji panel over a colorful pixel-art studio" src="docs/images/showcase/emoji.webp"><br><sub><b>Emoji.</b> Super+. searches by name or everyday word, recent and most-used first.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img alt="Blender with Suzanne, its monkey head, inside a ring" src="docs/images/showcase/blender.webp"><br><sub><b>Blender.</b> From Bazaar, drawing with the graphics card. On AMD and Intel, <code>ujust blender-gpu</code> renders on the card too.</sub></td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ### The installer

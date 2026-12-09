@@ -57,6 +57,11 @@ shot() {
     as grim -t png "$OUT/$1.png" && echo "  shot $1"
 }
 
+# A floating window (Security, AI Tools) opens centered on the screen as it is then: so the
+# screen gets its picture size first, and the window is centered again once it's up
+fit() { { [ "$(size)" = "$RES" ] && [ "$(blur)" = "$BLUR" ]; } || { screen; sleep 2.5; }; }
+center() { sleep "${1:-5}"; ev 'hl.dispatch(hl.dsp.window.center())'; }
+
 # Pictures/Wallpapers as an install leaves it (oni-install): dark ones in Dark, light in
 # Light, colorful ones in Any with a link in Dark and Light, and the styles as the
 # Wallpapers app's groups. Tone and style come from the installer's list (run.sh).
@@ -139,6 +144,56 @@ steam() {       # Steam from Flathub, to show games run; skipped while Flathub f
     done
     waitwin '^steam$' 5 && shot steam 6
 }
+firewall() {    # Security → Firewall: the rules a new account has, all off
+    # A test may have turned some on (check-firewall.sh turns SSH on): off for the picture, on again after
+    local fw=/usr/libexec/oni-blue/firewall on r
+    on=$($fw list 2>/dev/null | jq -r '.rules[] | select(.on) | .id')
+    for r in $on; do $fw rule-on "$r" off >/dev/null 2>&1; done
+    look dark pixel-oni-lighthouse-watch; fit
+    run "/usr/libexec/oni-blue/security-app firewall"; center 5; shot firewall 1.5
+    for r in $on; do $fw rule-on "$r" on >/dev/null 2>&1; done
+}
+aitools() {
+    look light pixel-oni-helium-library; fit
+    run "/usr/libexec/oni-blue/ai-tools-app"; center 8; shot ai-tools 1.5
+}
+dictation() {   # the first Alt+Space asks before anything downloads; the words go to the editor
+    look dark anime-blue-hour-wetlands; fit
+    # Turned on while testing: off for the picture, on again after (its model stays on disk)
+    local was=""; as systemctl --user -q is-active voxtype.service && { was=on; as /usr/libexec/oni-blue/dictation off >/dev/null 2>&1; }
+    local note="$HOMEDIR/Documents/Trip plan.txt"
+    as mkdir -p "$HOMEDIR/Documents"
+    printf 'Trip plan\n\nTrain at 9:40, platform 4\nPack the camera and the rain jacket\n\n' | as tee "$note" >/dev/null
+    run "flatpak run org.gnome.TextEditor '$note'"; waitwin 'TextEditor' 20; sleep 2
+    # Floating and smaller, so the wallpaper and the question in the corner both show
+    ev 'hl.dispatch(hl.dsp.window.float({ action = "toggle" }))'; sleep 0.5
+    ev 'hl.dispatch(hl.dsp.window.resize({ x = 980, y = 620 }))'; ev 'hl.dispatch(hl.dsp.window.center())'
+    # A question left from an earlier press holds dictation's lock, and Alt+Space then does nothing
+    pkill -u oni -f "[T]urn on dictation"; sleep 0.5
+    dmsc notifications disableDoNotDisturb
+    run "/usr/libexec/oni-blue/dictation toggle"; shot dictation 3
+    pkill -u oni -f "[T]urn on dictation"; dmsc notifications dismissAllPopups
+    dmsc notifications enableDoNotDisturbIndefinitely; rm -f "$note"
+    [ -n "$was" ] && as /usr/libexec/oni-blue/dictation on >/dev/null 2>&1
+}
+emoji() {
+    look dark pixel-vivid-prismatic-studio
+    as oni-launcher emoji; shot emoji 2
+}
+blender() {     # Blender from Flathub with a scene open; Mesa's software OpenGL in the VM
+    flatpak info --system org.blender.Blender >/dev/null 2>&1 \
+        || timeout 1500 flatpak install --system -y --noninteractive flathub org.blender.Blender \
+        || { echo "  blender: could not install from Flathub, no picture"; return 0; }
+    local f=$HOMEDIR/Documents/Suzanne.blend py=$HOMEDIR/.cache/oni-shot-scene.py
+    install -o oni -g oni -m 0644 "$DIR/blender-scene.py" "$py"; as mkdir -p "$HOMEDIR/Documents"
+    as flatpak run org.blender.Blender -b --python "$py" -- "$f" >"$DIR/blender.log" 2>&1
+    [ -f "$f" ] || { echo "  blender: no scene file, no picture"; return 0; }
+    look dark cosmic-amber-nebula
+    # A file on the command line skips the splash; Vulkan can't open on Hyprland (Blender 167536)
+    run "flatpak run --env=LIBGL_ALWAYS_SOFTWARE=1 org.blender.Blender --gpu-backend opengl '$f'"
+    waitwin '^blender$' 90 && shot blender 8
+    pkill -u oni -f "[S]uzanne.blend"; sleep 2; rm -f "$f" "$f"1 "$py"
+}
 lock() {
     look dark oni-blue-city-dark
     dmsc lock lock; shot lock-screen 3; dmsc lock unlock; sleep 1.5   # demo would show its edit bar
@@ -172,7 +227,7 @@ installer() {
     installer_page 8 privacy
 }
 
-ALL="desktop launcher quicksettings style dash wallpapers picker guide settings security steam installer lock"
+ALL="desktop launcher quicksettings style dash wallpapers picker guide settings security firewall aitools dictation emoji steam blender installer lock"
 setup
 for s in ${@:-$ALL}; do echo "== $s"; reset; "$s"; done
 reset
