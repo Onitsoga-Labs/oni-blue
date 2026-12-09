@@ -3,10 +3,10 @@
 # its boot test, so only ready builds are offered. A pull request that changes the
 # installer builds the DX ISO too, but uploads nothing.
 # The live system on the stick is DX (live), the image it installs can be another
-# (image: the NVIDIA ones). Both architectures build as root on the runner (make-iso.sh
-# --no-vm): GitHub's ARM runners have no KVM, and on x86 the builder VM took twice as long
-# (about 60 minutes against 30 on ARM, 2026-12-08). ARM is new, so its failure doesn't fail
-# the run.
+# (image: the NVIDIA ones). x86 builds in a VM (KVM). GitHub's ARM runners have no KVM,
+# so ARM builds as root on the runner (make-iso.sh --no-vm); new, so its failure doesn't
+# fail the run. --no-vm on the x86 runner failed (2026-12-09): osbuild wasn't allowed to
+# mount its container storage there ("permission denied"), so x86 keeps the VM.
 # Actions are pinned by commit; Renovate updates the pins (renovate.json).
 name: build-iso
 on:
@@ -46,6 +46,11 @@ jobs:
       - name: Make room on the runner
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
 
+      # KVM access and the AppArmor exception for the builder VM, as for the boot test
+      - uses: bootc-dev/actions/bootc-host-setup@4633830d94aef6d47d77fd0a56ac281354996863 # main, 2026-11
+        if: env.ARCH == 'x86_64'
+        with: { libvirt: 'true' }
+
       - name: Get the images
         run: |
           for r in "$LIVE" "$IMAGE"; do
@@ -60,7 +65,8 @@ jobs:
         # In make-iso.sh IMAGE is the live system (always DX); the job's IMAGE above is the
         # image it installs, so set it back here or an NVIDIA installer boots NVIDIA's image
         env: { IMAGE: localhost/oni-blue-dx:dev, PAYLOAD: localhost/oni-blue-payload:dev }
-        run: scripts/make-iso.sh --no-vm
+        run: |
+          if [ "$ARCH" = aarch64 ]; then scripts/make-iso.sh --no-vm; else scripts/make-iso.sh; fi
 
       # rclone from rclone.org, pinned and checked: Ubuntu's 1.60 gets "NotImplemented" from
       # R2 after each upload and only gets through on a retry. Not RCLONE_*: rclone reads
@@ -93,3 +99,7 @@ jobs:
             exit 0
           fi
           scripts/upload-iso.sh output/iso/install.iso "$VERSION"
+
+      - name: Builder VM console, if it failed
+        if: failure()
+        run: tail -150 output/iso/logs/console.txt 2>/dev/null || true

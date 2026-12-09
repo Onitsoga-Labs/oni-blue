@@ -2905,8 +2905,9 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   the three MokManager steps first; the stick card, its auto-restart and Restart wait
   for **Got it** (`doneReady`). French keyboards get a line about the US layout
   (universalblue's a is the Q key on AZERTY). More in Graphics (NVIDIA images) → Secure Boot.
-- **CI: `--no-vm`** (both architectures: GitHub's ARM runner has no KVM, and on x86 the
-  builder VM took about 60 minutes against 30 this way, 2026-12-08). The same steps run as root on the machine
+- **ARM: `--no-vm`** (CI's ARM runner, no KVM). On GitHub's x86 runner it failed
+  (2026-12-09): osbuild wasn't allowed to mount its container storage ("permission
+  denied"), so x86 keeps the builder VM, about twice as slow. The same steps run as root on the machine
   through sudo: root's image storage for this build only is `output/iso/work/storage`
   (`CONTAINERS_STORAGE_CONF`), your storage is read the same read-only way, and
   `output/iso/work` goes at exit (its mounts first). It needs passwordless sudo, so it's
