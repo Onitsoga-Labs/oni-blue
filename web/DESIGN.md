@@ -187,7 +187,7 @@ The hex values in the frontmatter are the dark-mode values unless the key starts
 - **Washi Cream** (cream): the text in dark mode, the ground in light mode.
 - **Mist** (mist): muted text in dark mode. Captions, leads, hints.
 - **Ink** (ink): the mark's ring in light mode.
-- **Key face and edge** (key-face, key-edge): keyboard keys in `kbd`.
+- **Key face and edge** (key-face, key-edge): the OS guide's keys. On the site, `kbd` is a raised keycap with its own mix so it stands out on any window: in dark mode mist mixed into panel-2 with a lighter outline and key-edge as its thicker bottom, in light mode the panel with a slate outline. The outline stays about 3:1 against the window (2026-12-09).
 - **Paper family** (washi-tint, paper-panel, paper-panel-2, paper-panel-3, paper-line, paper-muted, paper-accent-soft, paper-key-face, paper-key-edge): the light-mode values of the same roles. In light mode, raised panels are lighter than the paper and carry the shadow.
 
 ### Named Rules

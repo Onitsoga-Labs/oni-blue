@@ -221,20 +221,24 @@ const cli = [
       </div>
       <div class="gpu" data-gpu>
         <h3 id="gpu-title">A driver for your graphics</h3>
-        <ul class="gpu-rows" aria-labelledby="gpu-title">
+        <div class="gpu-rows" role="radiogroup" aria-labelledby="gpu-title">
           {GRAPHICS.map((g) => (
-            <li data-gpu-row={g.id}>
+            <label data-gpu-row={g.id}>
+              <input type="radio" name="gpu" autocomplete="off" value={g.id === 'amd-intel' ? 'standard' : g.id} />
               <Icon name={g.icon} />
-              <div><strong>{g.name}</strong><span>{g.text}</span></div>
+              <span class="gpu-text"><strong>{g.name}</strong><span>{g.text}</span></span>
               <em>{g.tech}</em>
-            </li>
+              <i class="gpu-dot" aria-hidden="true"></i>
+            </label>
           ))}
-        </ul>
+        </div>
         <p class="gpu-guess" hidden></p>
         <Command code="ujust graphics" label="Switch to the image for your graphics" />
         <p class="gpu-note">
-          It switches to the image that fits, and keeps your files and apps. A notification offers
-          the switch when another image fits better. We haven’t tested the NVIDIA images on a real NVIDIA card yet.
+          <span class="needs-js">Pick a row and the command switches to that image. </span>On its own,
+          <code>ujust graphics</code> finds the image that fits this PC and offers it. Your files and
+          apps stay either way. A notification offers the switch when another image fits better. We
+          haven’t tested the NVIDIA images on a real NVIDIA card yet.
         </p>
       </div>
     </div>

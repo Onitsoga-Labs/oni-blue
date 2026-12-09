@@ -1232,10 +1232,19 @@ if (made) {
   ctl.signal.addEventListener('abort', () => sized.disconnect());
 }
 
-// --- Gaming (features): the driver row for this PC's graphics lights up -----------------
-// Asked once the section is near, so the page doesn't start WebGL for nothing
+// --- Gaming (features): a row for each kind of graphics; this PC's is picked -------------
+// Picking a row puts its image on the command. The guess is asked once the section is near,
+// so the page doesn't start WebGL for nothing
 const gpu = document.querySelector('[data-gpu]');
 if (gpu) {
+  const code = gpu.querySelector('.command code');
+  const copyButton = gpu.querySelector('.command [data-copy]');
+  const pick = (input) => {
+    input.checked = true;
+    code.textContent = `ujust graphics ${input.value}`;
+    copyButton.dataset.copy = code.textContent;
+  };
+  gpu.addEventListener('change', (e) => { if (e.target.matches('input[name="gpu"]')) pick(e.target); });
   const guess = () => {
     const raw = webglName();
     const kind = graphicsFromRenderer(raw);
@@ -1247,7 +1256,8 @@ if (gpu) {
       tag.className = 'gpu-here';
       tag.textContent = 'This PC';
       row.querySelector('strong').after(tag);
-      row.classList.add('here');
+      // A guess never overrides a row someone picked
+      if (!gpu.querySelector('input[name="gpu"]:checked')) pick(row.querySelector('input'));
     }
     // Browsers draw with a laptop's built-in chip, so a laptop with NVIDIA too shows as Intel or AMD
     const hybrid = kind === 'amd-intel' ? ' On a laptop that also has NVIDIA, pick NVIDIA: browsers often report only the built-in chip.' : '';
